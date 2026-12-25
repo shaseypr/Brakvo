@@ -44,9 +44,9 @@ footer{margin-top:20px;color:var(--muted);text-align:center;font-size:.88rem}
   <header>
     <img src="icono.png" alt="Brakvo" width="54" height="54">
     <div>
-      <h1>🏰 Fortaleza Brakvo 3D</h1>
-      <p class="lema">Un solo lenguaje para crear cualquier cosa. Hasta juegos 3D.</p>
-      <p class="lema" style="color:var(--accent);font-size:.95rem">Módulo de juegos de Brakvo — motor 3D potente pero liviano</p>
+      <h1 data-es="🏰 Fortaleza Brakvo 3D" data-en="🏰 Brakvo Fortress 3D">🏰 Fortaleza Brakvo 3D</h1>
+      <p class="lema" data-es="Un solo lenguaje para crear cualquier cosa. Hasta juegos 3D." data-en="One language to create anything. Even 3D games.">Un solo lenguaje para crear cualquier cosa. Hasta juegos 3D.</p>
+      <p class="lema" style="color:var(--accent);font-size:.95rem" data-es="Módulo de juegos de Brakvo — motor 3D potente pero liviano · En español o en inglés: Brakvo es multilingüe" data-en="Brakvo games module — powerful yet lightweight 3D engine · In Spanish or English: Brakvo is multilingual">Módulo de juegos de Brakvo — motor 3D potente pero liviano · En español o en inglés: Brakvo es multilingüe</p>
     </div>
     <nav aria-label="Enlaces">
       <a href="juegos.html">Juegos</a><a href="aprende.html">Aprende</a>
@@ -57,9 +57,9 @@ footer{margin-top:20px;color:var(--muted);text-align:center;font-size:.88rem}
   <div class="escenario" id="escenario">
     <canvas id="lienzo" aria-label="Juego 3D Fortaleza Brakvo"></canvas>
     <div class="hud" aria-live="polite">
-      <span>🪙 Puntos: <b id="hud-puntos">0</b></span>
-      <span>❤️ Vidas: <b id="hud-vidas">3</b></span>
-      <span>⏱️ Tiempo: <b id="hud-tiempo">90</b></span>
+      <span>🪙 <span data-es="Puntos" data-en="Score">Puntos</span>: <b id="hud-puntos">0</b></span>
+      <span>❤️ <span data-es="Vidas" data-en="Lives">Vidas</span>: <b id="hud-vidas">3</b></span>
+      <span>⏱️ <span data-es="Tiempo" data-en="Time">Tiempo</span>: <b id="hud-tiempo">90</b></span>
       <span>🎞️ <b id="hud-fps">60</b> FPS</span>
     </div>
     <div class="mensaje" id="mensaje">
@@ -72,30 +72,31 @@ footer{margin-top:20px;color:var(--muted);text-align:center;font-size:.88rem}
   </div>
 
   <div class="barra" role="group" aria-label="Plantillas de juego">
-    <strong>Plantilla:</strong>
+    <strong data-es="Plantilla:" data-en="Template:">Plantilla:</strong>
+    <button type="button" id="btn-es" class="activo">ES</button><button type="button" id="btn-en">EN</button>
     <button type="button" data-plantilla="fortaleza" class="activo">🏰 Fortaleza 3D</button>
     <button type="button" data-plantilla="carrera">🏎️ Carrera 3D</button>
     <button type="button" data-plantilla="pelota">⚾ Pelota 3D</button>
     <span style="flex:1"></span>
-    <button type="button" id="btn-pausa">⏸️ Pausa</button>
-    <button type="button" id="btn-reiniciar">↻ Reiniciar</button>
+    <button type="button" id="btn-pausa" data-es="⏸️ Pausa" data-en="⏸️ Pause">⏸️ Pausa</button>
+    <button type="button" id="btn-reiniciar" data-es="↻ Reiniciar" data-en="↻ Restart">↻ Reiniciar</button>
   </div>
   <p class="ayuda">Muévete con <strong>WASD o flechas</strong>, salta con <strong>espacio</strong>. En el celular usa el joystick y el botón Saltar. Arrastra el fondo para girar la cámara. Recoge monedas doradas y esquiva los enemigos rojos.</p>
 
   <section class="panel" aria-label="Código Brakvo del juego">
-    <h2>📜 Código Brakvo del juego</h2>
+    <h2 data-es="📜 Código Brakvo del juego" data-en="📜 Brakvo code of the game">📜 Código Brakvo del juego</h2>
     <p>La lógica principal —velocidad, valor de la moneda, vidas, tiempo y reglas— está escrita en <strong>Brakvo</strong> y corre con una sesión viva: el motor llama <code>actualizar(dt)</code> en cada cuadro sin re-leer todo el código. Cámbiala y toca el botón verde.</p>
     <textarea id="codigo" spellcheck="false" aria-label="Código Brakvo editable del juego"></textarea>
     <div class="barra">
-      <button class="principal" id="btn-ejecutar" type="button">▶ Ejecutar mi versión</button>
-      <button id="btn-original" type="button">Volver al código original</button>
+      <button class="principal" id="btn-ejecutar" type="button" data-es="▶ Ejecutar mi versión" data-en="▶ Run my version">▶ Ejecutar mi versión</button>
+      <button id="btn-original" type="button" data-es="Volver al código original" data-en="Back to original code">Volver al código original</button>
     </div>
     <div class="error" id="error" role="alert"></div>
     <div class="salida" id="salida"></div>
   </section>
 
   <section class="panel" aria-label="Cómo crear tu juego 3D en Brakvo">
-    <h2>🎮 Crea tu juego 3D en Brakvo en 5 pasos</h2>
+    <h2 data-es="🎮 Crea tu juego 3D en Brakvo en 5 pasos" data-en="🎮 Create your 3D game in Brakvo in 5 steps">🎮 Crea tu juego 3D en Brakvo en 5 pasos</h2>
     <ol>
       <li>Escoge una plantilla y juega un turno para ver qué hace.</li>
       <li>Cambia un número en el código: <code>velocidad</code>, <code>valor_moneda</code>, <code>vidas</code> o <code>tiempo</code>.</li>
@@ -240,11 +241,87 @@ var CODIGO_PELOTA = [
   '}'
 ].join('\n');
 
+
+var CODIGO_FORTALEZA_EN = [
+  '// brakvo:en',
+  '// Brakvo Fortress 3D — change the numbers and run your version',
+  'let speed = 9',
+  'let coin_value = 10',
+  'let goal = 100',
+  'let points = 0',
+  'let lives = 3',
+  'let time = 90',
+  '',
+  'fn update(dt) {',
+  '  player_velocity(axis_x() * speed, axis_z() * speed)',
+  '  if key("space") { jump(10.5) }',
+  '  spin_coins(dt)',
+  '  let collected = check_coins()',
+  '  if collected > 0 {',
+  '    points += collected * coin_value',
+  '    sound("collect")',
+  '  }',
+  '  let hits = check_enemies()',
+  '  if hits > 0 {',
+  '    lives -= hits',
+  '    sound("hit")',
+  '  }',
+  '  time -= dt',
+  '  show(points, lives, time)',
+  '  if points >= goal { win() }',
+  '  if lives <= 0 { lose() }',
+  '  if time <= 0 { lose() }',
+  '}'
+].join('\n');
+
+var CODIGO_CARRERA_EN = CODIGO_FORTALEZA_EN
+  .replace('let speed = 9', 'let speed = 15')
+  .replace('let coin_value = 10', 'let coin_value = 20')
+  .replace('let goal = 100', 'let goal = 200')
+  .replace('let time = 90', 'let time = 75');
+
+var CODIGO_PELOTA_EN = [
+  '// brakvo:en',
+  '// Brakvo Baseball 3D — press space when the ball is close',
+  'let points = 0',
+  'let lives = 3',
+  'let time = 60',
+  'let home_runs = 0',
+  '',
+  'fn update(dt) {',
+  '  player_velocity(axis_x() * 5, axis_z() * 5)',
+  '  if key("space") {',
+  '    let result = bat()',
+  '    if result == 2 {',
+  '      home_runs += 1',
+  '      add_score(50)',
+  '      sound("win")',
+  '    }',
+  '    if result == 1 {',
+  '      add_score(20)',
+  '      sound("collect")',
+  '    }',
+  '  }',
+  '  let misses = check_pitch()',
+  '  if misses > 0 {',
+  '    lives -= misses',
+  '    sound("hit")',
+  '  }',
+  '  time -= dt',
+  '  show(points, lives, time)',
+  '  if home_runs >= 3 { win() }',
+  '  if lives <= 0 { lose() }',
+  '  if time <= 0 { lose() }',
+  '}'
+].join('\n');
+
 var PLANTILLAS = {
-  fortaleza: { codigo: CODIGO_FORTALEZA, construir: construirFortaleza },
-  carrera: { codigo: CODIGO_CARRERA, construir: construirCarrera },
-  pelota: { codigo: CODIGO_PELOTA, construir: construirPelota }
+  fortaleza: { codigo: { es: CODIGO_FORTALEZA, en: CODIGO_FORTALEZA_EN }, construir: construirFortaleza },
+  carrera: { codigo: { es: CODIGO_CARRERA, en: CODIGO_CARRERA_EN }, construir: construirCarrera },
+  pelota: { codigo: { es: CODIGO_PELOTA, en: CODIGO_PELOTA_EN }, construir: construirPelota }
 };
+var idiomaActual = 'es';
+var nombreActualizar = 'actualizar';
 
 function moneda(x, y, z) {
   var m = juego.cilindro({ x: x, y: y, z: z, radio: 0.48, alto: 0.14, rotX: Math.PI / 2,
@@ -411,7 +488,7 @@ function terminar(gano) {
 }
 
 function crearHost() {
-  return {
+  var host = {
     eje_x: function () {
       var t = juego.entrada.teclas;
       var x = juego.entrada.ejeX;
@@ -528,9 +605,49 @@ function crearHost() {
       document.getElementById('hud-tiempo').textContent = Math.max(0, Math.ceil(tiempo || 0));
       return null;
     },
+    sumar_puntos: function (n) {
+      if (!sesion) return 0;
+      var nombre = sesion.variable('puntos') != null ? 'puntos' : 'points';
+      var nuevo = (sesion.variable(nombre) || 0) + (n || 0);
+      sesion.ponerVariable(nombre, nuevo);
+      return nuevo;
+    },
     ganar: function () { terminar(true); return null; },
     perder: function () { terminar(false); return null; }
   };
+  /* Alias bilingües: el mismo juego se programa en español o en inglés. */
+  host.axis_x = host.eje_x; host.axis_z = host.eje_z;
+  host.key = function (nombre) {
+    var mapa = { space: 'espacio', up: 'arriba', down: 'abajo', left: 'izquierda', right: 'derecha' };
+    return host.tecla(mapa[String(nombre).toLowerCase()] || nombre);
+  };
+  host.player_velocity = host.velocidad_jugador;
+  host.move_player = host.velocidad_jugador;
+  host.jump = host.saltar;
+  host.position_x = host.posicion_x; host.position_y = host.posicion_y; host.position_z = host.posicion_z;
+  host.spin_coins = host.girar_monedas;
+  host.check_coins = host.revisar_monedas;
+  host.check_enemies = host.revisar_enemigos;
+  host.bat = host.batear;
+  host.check_pitch = host.revisar_lanzamiento;
+  host.create_box = host.crear_caja;
+  host.create_sphere = host.crear_esfera;
+  host.move_object = host.mover_objeto;
+  host.move = host.mover_objeto;
+  host.rotate_object = host.girar_objeto;
+  host.rotate = host.girar_objeto;
+  host.set_color = function (id, color) { var o = objetosUsuario[id]; if (o) o.ponerColor(color); return null; };
+  host.poner_color = host.set_color;
+  host.random = host.aleatorio;
+  host.sound = function (nombre) {
+    var mapa = { collect: 'recoger', hit: 'choque', jump: 'salto', win: 'ganar', lose: 'perder' };
+    return host.sonido(mapa[String(nombre).toLowerCase()] || nombre);
+  };
+  host.show = host.mostrar;
+  host.add_score = host.sumar_puntos;
+  host.win = host.ganar;
+  host.lose = host.perder;
+  return host;
 }
 
 function actualizarPelota(dt) {
@@ -570,14 +687,17 @@ function reiniciar(codigo) {
   if (sesion.error) {
     estado = 'error';
     mostrarError('Tu código Brakvo tiene un problema:\n' + sesion.error + '\nCorrige la línea y toca Ejecutar mi versión.');
-  } else if (!sesion.tiene('actualizar')) {
+  } else if (!sesion.tiene('actualizar') && !sesion.tiene('update')) {
     estado = 'error';
-    mostrarError('Falta la función actualizar(dt) en tu código. El motor la llama en cada cuadro del juego.');
+    mostrarError(idiomaActual === 'en'
+      ? 'Your code is missing fn update(dt). The engine calls it every frame.'
+      : 'Falta la función actualizar(dt) en tu código. El motor la llama en cada cuadro del juego.');
   }
+  nombreActualizar = sesion.tiene('actualizar') ? 'actualizar' : 'update';
   if (sesion.output) document.getElementById('salida').textContent = sesion.output;
   document.getElementById('hud-puntos').textContent = '0';
-  document.getElementById('hud-vidas').textContent = sesion.variable('vidas') != null ? sesion.variable('vidas') : '3';
-  document.getElementById('hud-tiempo').textContent = sesion.variable('tiempo') != null ? Math.ceil(sesion.variable('tiempo')) : '—';
+  document.getElementById('hud-vidas').textContent = (sesion.variable('vidas') != null ? sesion.variable('vidas') : (sesion.variable('lives') != null ? sesion.variable('lives') : '3'));
+  document.getElementById('hud-tiempo').textContent = (sesion.variable('tiempo') != null ? Math.ceil(sesion.variable('tiempo')) : (sesion.variable('time') != null ? Math.ceil(sesion.variable('time')) : '—'));
 }
 
 juego.alActualizar = function (dt) {
@@ -586,7 +706,7 @@ juego.alActualizar = function (dt) {
   moverEnemigos(dt);
   if (estado === 'jugando' && sesion) {
     actualizarPelota(dt);
-    var r = sesion.llamar('actualizar', [dt]);
+    var r = sesion.llamar(nombreActualizar, [dt]);
     if (r.output) document.getElementById('salida').textContent = r.output;
     if (r.error) {
       estado = 'error';
@@ -604,7 +724,7 @@ function cargarPlantilla(nombre) {
   document.querySelectorAll('[data-plantilla]').forEach(function (b) {
     b.className = b.getAttribute('data-plantilla') === nombre ? 'activo' : '';
   });
-  areaCodigo.value = PLANTILLAS[nombre].codigo;
+  areaCodigo.value = PLANTILLAS[nombre].codigo[idiomaActual];
   reiniciar(areaCodigo.value);
 }
 document.querySelectorAll('[data-plantilla]').forEach(function (b) {
@@ -616,9 +736,22 @@ document.getElementById('btn-reiniciar').addEventListener('click', function () {
 document.getElementById('mensaje-reiniciar').addEventListener('click', function () { reiniciar(areaCodigo.value); });
 var btnPausa = document.getElementById('btn-pausa');
 btnPausa.addEventListener('click', function () {
-  if (juego.pausado) { juego.reanudar(); btnPausa.textContent = '⏸️ Pausa'; }
-  else { juego.pausar(); btnPausa.textContent = '▶ Seguir'; }
+  if (juego.pausado) { juego.reanudar(); btnPausa.textContent = idiomaActual === 'en' ? '⏸️ Pause' : '⏸️ Pausa'; }
+  else { juego.pausar(); btnPausa.textContent = idiomaActual === 'en' ? '▶ Resume' : '▶ Seguir'; }
 });
+
+function aplicarIdioma(idioma) {
+  idiomaActual = idioma;
+  document.documentElement.lang = idioma;
+  document.querySelectorAll('[data-es]').forEach(function (el) {
+    el.textContent = el.getAttribute('data-' + idioma);
+  });
+  document.getElementById('btn-es').className = idioma === 'es' ? 'activo' : '';
+  document.getElementById('btn-en').className = idioma === 'en' ? 'activo' : '';
+  cargarPlantilla(plantillaActual);
+}
+document.getElementById('btn-es').addEventListener('click', function () { aplicarIdioma('es'); });
+document.getElementById('btn-en').addEventListener('click', function () { aplicarIdioma('en'); });
 
 cargarPlantilla('fortaleza');
 juego.iniciar();

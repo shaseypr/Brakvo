@@ -1641,6 +1641,11 @@ function createSession(source, host) {
       const owner = globalEnv.find(nombre);
       return owner ? owner.vars.get(nombre) : null;
     },
+    ponerVariable(nombre, valor) {
+      const owner = globalEnv.find(nombre) || globalEnv;
+      owner.vars.set(nombre, valor === undefined ? null : valor);
+      return valor;
+    },
     llamar(nombre, args) {
       if (sessionError) return { output: '', error: sessionError, valor: null };
       const owner = globalEnv.find(nombre);

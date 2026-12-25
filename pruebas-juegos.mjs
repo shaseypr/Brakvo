@@ -113,4 +113,45 @@ grupo('referencias HTML y archivos del motor', () => {
   assert.doesNotMatch(motor, /https?:\/\//, 'motor sin CDN ni URLs externas');
 });
 
+grupo('plantillas EN + alias bilingües: update(dt) corre 120 frames', () => {
+  const html = readFileSync(new URL('./docs/juego-3d.html', import.meta.url), 'utf8');
+  for (const alias of ['create_box','create_sphere','move_object','rotate_object','set_color',
+      'player_velocity','check_coins','check_enemies','add_score','host.key','host.sound','host.win']) {
+    assert.ok(html.includes(alias), 'falta alias ' + alias);
+  }
+  const fortalezaEN = extraerCodigo(html, 'CODIGO_FORTALEZA_EN');
+  const codigosEN = {
+    FORTALEZA_EN: fortalezaEN,
+    CARRERA_EN: fortalezaEN.replace('let speed = 9','let speed = 15')
+      .replace('let coin_value = 10','let coin_value = 20')
+      .replace('let goal = 100','let goal = 200').replace('let time = 90','let time = 75'),
+    PELOTA_EN: extraerCodigo(html, 'CODIGO_PELOTA_EN')
+  };
+  for (const [nombre, codigo] of Object.entries(codigosEN)) {
+    let frames = 0;
+    const hostEN = {
+      axis_x: () => 0, axis_z: () => -1, key: () => false,
+      player_velocity: () => null, jump: () => null, spin_coins: () => 10,
+      check_coins: () => (frames === 10 ? 1 : 0),
+      check_enemies: () => (frames === 20 ? 1 : 0),
+      bat: () => 0, check_pitch: () => 0,
+      create_box: () => 1, create_sphere: () => 2,
+      move_object: () => null, rotate_object: () => null, set_color: () => null,
+      random: (a) => a, sound: () => null, show: () => null,
+      add_score: () => 0, win: () => null, lose: () => null
+    };
+    const sesion = Brakvo.createSession(codigo, hostEN);
+    assert.equal(sesion.error, null, nombre + ': ' + sesion.error);
+    assert.equal(sesion.tiene('update'), true, nombre);
+    for (frames = 0; frames < 120; frames++) {
+      const r = sesion.llamar('update', [1 / 60]);
+      assert.equal(r.error, null, nombre + ' frame ' + frames + ': ' + r.error);
+    }
+    console.log('  ', nombre, 'points=', sesion.variable('points'), 'lives=', sesion.variable('lives'));
+  }
+  const hub = readFileSync(new URL('./docs/juegos.html', import.meta.url), 'utf8');
+  assert.match(hub, /Brakvo es multilingüe/);
+  assert.match(hub, /In Spanish or English/);
+});
+
 console.log('\n' + grupos + '/' + grupos + ' grupos de pruebas Brakvo Juegos OK');

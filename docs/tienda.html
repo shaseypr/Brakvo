@@ -40,7 +40,7 @@ button:disabled{opacity:.55;cursor:wait}
 input,textarea,select{border-radius:9px;border:1px solid #5b6b7a;background:#0b1017;color:var(--text);padding:10px 12px;font-size:1rem;font-family:inherit}
 .email-row input{flex:1;min-width:190px;min-height:44px}
 .email-row span,.nota{color:var(--muted);font-size:.88rem}
-#compra-estado,#solicitud-estado,#pago-estado{color:var(--gold);font-weight:700;text-align:center;min-height:1.4em}
+#compra-estado,#solicitud-estado,#pago-estado,#codigo-estado{color:var(--gold);font-weight:700;text-align:center;min-height:1.4em}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
 .calc{display:grid;grid-template-columns:1fr 1.4fr;gap:18px;align-items:start}
 .calc label{font-weight:800;display:block;margin-bottom:6px}
@@ -168,7 +168,7 @@ footer nav{justify-content:center;margin-bottom:8px}
   </section>
 
   <h2>🚀 Vende tu creación</h2>
-  <p class="sub">¿Hiciste un juego o programa con Brakvo? Envía tu solicitud. La revisamos antes de publicar; si se aprueba, tu producto sale en esta tienda y cobras tu 85% del neto de cada venta.</p>
+  <p class="sub">¿Hiciste un juego o programa con Brakvo? Envía tu solicitud. La revisamos antes de publicar; si se aprueba, tu producto sale en esta tienda y cobras tu 85% del neto de cada venta. Al enviar creas tu <strong>código privado de creador</strong>: guárdalo y no lo compartas, porque protege tu balance y tus pagos. Si ya tienes código, pon el mismo.</p>
   <section class="panel">
     <form class="vende" id="form-solicitud" novalidate>
       <div>
@@ -187,6 +187,14 @@ footer nav{justify-content:center;margin-bottom:8px}
         <label for="sol-precio">Precio en USD ($1 a $500)</label>
         <input id="sol-precio" type="number" min="1" max="500" step="0.01" value="10" required>
       </div>
+      <div>
+        <label for="sol-codigo">🔐 Crea tu código privado (mínimo 6 caracteres)</label>
+        <input id="sol-codigo" type="password" autocomplete="new-password" minlength="6" maxlength="128" placeholder="Solo tú debes saberlo" required>
+      </div>
+      <div>
+        <label for="sol-codigo2">Repite tu código privado</label>
+        <input id="sol-codigo2" type="password" autocomplete="new-password" minlength="6" maxlength="128" placeholder="Escríbelo otra vez" required>
+      </div>
       <div class="ancho">
         <label for="sol-descripcion">Descripción: qué es, qué trae y cómo se entrega</label>
         <textarea id="sol-descripcion" maxlength="2000" placeholder="Ej. Juego 3D de carreras hecho en Brakvo, 3 pistas, se entrega como ZIP con el juego y guía. Lo hice yo completo." required></textarea>
@@ -201,7 +209,7 @@ footer nav{justify-content:center;margin-bottom:8px}
       </div>
       <div class="ancho check">
         <input id="sol-terminos" type="checkbox">
-        <label for="sol-terminos">Acepto los <a href="#terminos">términos de vendedor</a>: <strong>85/15 del neto</strong>, cobro <strong>sin mínimo</strong> pidiendo la cantidad que desee de mi balance acumulado (pago en 3 días laborables; hoy manual), reembolsos revierten el reparto y mi producto es mío y legal.</label>
+        <label for="sol-terminos">Acepto los <a href="#terminos">términos de vendedor</a>: <strong>85/15 del neto</strong>, cobro <strong>sin mínimo</strong> pidiendo la cantidad que desee de mi balance acumulado (pago en 3 días laborables; hoy manual), reembolsos revierten el reparto, mi producto es mío y legal, y mi <strong>código privado</strong> protege mi balance: sin código no se muestra balance ni se procesa mi solicitud de pago.</label>
       </div>
       <div class="ancho">
         <button type="submit" id="sol-boton">Enviar mi solicitud de creador</button>
@@ -211,7 +219,7 @@ footer nav{justify-content:center;margin-bottom:8px}
   </section>
 
   <h2>💸 Pedir mi pago</h2>
-  <p class="sub">¿Ya vendiste en la Tienda Brakvo? <strong>No hay mínimo para cobrar.</strong> Pide tu pago cuando quieras, por la <strong>cantidad que desees</strong> hasta tu balance acumulado disponible: todo, una parte, lo que tú decidas. Esa cantidad queda reservada para ti y se paga a tu email PayPal dentro de <strong>3 días laborables</strong>. Hoy el pago es manual porque PayPal no aprobó Payouts en este momento para IRA Digital Services; cuando se apruebe, tu solicitud podrá procesarse automática.</p>
+  <p class="sub">¿Ya vendiste en la Tienda Brakvo? <strong>No hay mínimo para cobrar.</strong> Pide tu pago cuando quieras, por la <strong>cantidad que desees</strong> hasta tu balance acumulado disponible: todo, una parte, lo que tú decidas. Necesitas tu <strong>código privado de creador</strong>: sin código no se muestra tu balance ni se procesa la solicitud, aunque alguien sepa tu email. Esa cantidad queda reservada para ti y se paga a tu email PayPal dentro de <strong>3 días laborables</strong>. Hoy el pago es manual porque PayPal no aprobó Payouts en este momento para IRA Digital Services; cuando se apruebe, tu solicitud podrá procesarse automática.</p>
   <section class="panel">
     <form class="vende" id="form-pago" novalidate>
       <div>
@@ -221,6 +229,10 @@ footer nav{justify-content:center;margin-bottom:8px}
       <div>
         <label for="pago-cantidad">Cantidad que deseas cobrar (USD, sin mínimo)</label>
         <input id="pago-cantidad" type="number" min="0.01" step="0.01" placeholder="Ej. 5.00" required>
+      </div>
+      <div class="ancho">
+        <label for="pago-codigo">🔐 Tu código privado de creador</label>
+        <input id="pago-codigo" type="password" autocomplete="current-password" maxlength="128" placeholder="El código que creaste al enviar tu producto" required>
       </div>
       <div class="ancho">
         <label for="pago-nota">Nota opcional</label>
@@ -235,7 +247,38 @@ footer nav{justify-content:center;margin-bottom:8px}
       </div>
     </form>
     <p id="pago-estado" aria-live="polite"></p>
-    <p class="nota">Si pides más de tu balance disponible, la página te dice tu máximo exacto y puedes pedir esa cantidad o menos. ¿Necesitas ayuda? WhatsApp <a href="https://wa.me/17879148153?text=Hola%20Israel%2C%20soy%20creador%20de%20la%20Tienda%20Brakvo%20y%20necesito%20ayuda%20con%20mi%20pago.">787 914 8153</a>.</p>
+    <p class="nota">Con tu código correcto, si pides más de tu balance disponible la página te dice tu máximo exacto. Sin código o con código incorrecto no se muestra ningún balance. ¿Olvidaste tu código? Pide reseteo por WhatsApp <a href="https://wa.me/17879148153?text=Hola%20Israel%2C%20soy%20creador%20de%20la%20Tienda%20Brakvo%20y%20olvid%C3%A9%20mi%20c%C3%B3digo%20privado.%20Quiero%20resetearlo.">787 914 8153</a> verificando tu identidad con Israel: te dará un código temporal de un solo uso para cambiarlo abajo. ¿Necesitas ayuda? WhatsApp <a href="https://wa.me/17879148153?text=Hola%20Israel%2C%20soy%20creador%20de%20la%20Tienda%20Brakvo%20y%20necesito%20ayuda%20con%20mi%20pago.">787 914 8153</a>.</p>
+  </section>
+
+  <h2>🔐 Cambiar mi código</h2>
+  <p class="sub">Cambia tu código privado cuando quieras con tu código actual. Si Israel te dio un <strong>código temporal</strong> por reseteo, úsalo aquí una vez para poner tu código nuevo: hasta cambiarlo no podrás pedir pago. ¿Lo olvidaste? Pide reseteo por WhatsApp <a href="https://wa.me/17879148153?text=Hola%20Israel%2C%20soy%20creador%20de%20la%20Tienda%20Brakvo%20y%20olvid%C3%A9%20mi%20c%C3%B3digo%20privado.%20Quiero%20resetearlo.">787 914 8153</a> verificando tu identidad.</p>
+  <section class="panel">
+    <form class="vende" id="form-codigo" novalidate>
+      <div>
+        <label for="codigo-email">Tu email de PayPal</label>
+        <input id="codigo-email" type="email" autocomplete="email" placeholder="tu@paypal.com" required>
+      </div>
+      <div>
+        <label for="codigo-actual">Código actual o temporal</label>
+        <input id="codigo-actual" type="password" autocomplete="current-password" maxlength="128" required>
+      </div>
+      <div>
+        <label for="codigo-nuevo">Código nuevo (mínimo 6 caracteres)</label>
+        <input id="codigo-nuevo" type="password" autocomplete="new-password" minlength="6" maxlength="128" required>
+      </div>
+      <div>
+        <label for="codigo-nuevo2">Repite tu código nuevo</label>
+        <input id="codigo-nuevo2" type="password" autocomplete="new-password" minlength="6" maxlength="128" required>
+      </div>
+      <div class="oculto-hp" aria-hidden="true">
+        <label for="codigo-web">No rellenes esto</label>
+        <input id="codigo-web" tabindex="-1" autocomplete="off">
+      </div>
+      <div class="ancho">
+        <button type="submit" id="codigo-boton">Cambiar mi código privado</button>
+      </div>
+    </form>
+    <p id="codigo-estado" aria-live="polite"></p>
   </section>
 
   <h2 id="terminos">📜 Términos claros, sin letra pequeña escondida</h2>
@@ -248,6 +291,10 @@ footer nav{justify-content:center;margin-bottom:8px}
     <article class="termino-card">
       <h3>💸 Cuándo cobras: cuando tú pidas</h3>
       <p><strong>Sin mínimo.</strong> Pide tu pago cuando quieras en el formulario <strong>«Pedir mi pago»</strong>, por la <strong>cantidad que desees</strong> hasta tu balance acumulado disponible: todo o una parte. Esa cantidad queda reservada para ti y se paga a tu email PayPal dentro de <strong>3 días laborables</strong>. Hoy es <strong>manual</strong>: PayPal no aprobó Payouts en este momento para IRA Digital Services; cuando se apruebe, tu solicitud podrá procesarse automática.</p>
+    </article>
+    <article class="termino-card">
+      <h3>🔐 Tu código privado protege tu balance</h3>
+      <p>Al enviar tu producto creas tu <strong>código privado</strong> (mínimo 6 caracteres). Guárdalo y no lo compartas: <strong>sin código no se muestra tu balance ni se procesa tu solicitud de pago</strong>, aunque alguien sepa tu email PayPal. Se guarda solo como huella cifrada, nunca en claro. ¿Lo olvidaste? Reseteo por WhatsApp 787 914 8153 verificando tu identidad: recibes un código temporal para cambiarlo.</p>
     </article>
     <article class="termino-card">
       <h3>🏢 Quién te paga</h3>
@@ -279,7 +326,11 @@ footer nav{justify-content:center;margin-bottom:8px}
   <section class="faq">
     <section>
       <h3>¿Cuándo cobro mi 85%?</h3>
-      <p>Cuando tú lo pidas. <strong>No hay mínimo:</strong> en el formulario «Pedir mi pago» pones tu email PayPal y la <strong>cantidad que desees</strong> hasta tu balance acumulado disponible, y se te paga dentro de <strong>3 días laborables</strong>. Puedes pedir todo tu balance o solo una parte y dejar el resto acumulado. Hoy el pago es manual porque PayPal no aprobó Payouts en este momento para IRA Digital Services; cuando se apruebe, tu solicitud podrá procesarse automática. WhatsApp 787 914 8153 solo como ayuda.</p>
+      <p>Cuando tú lo pidas. <strong>No hay mínimo:</strong> en el formulario «Pedir mi pago» pones tu email PayPal, tu <strong>código privado</strong> y la <strong>cantidad que desees</strong> hasta tu balance acumulado disponible, y se te paga dentro de <strong>3 días laborables</strong>. Puedes pedir todo tu balance o solo una parte y dejar el resto acumulado. Hoy el pago es manual porque PayPal no aprobó Payouts en este momento para IRA Digital Services; cuando se apruebe, tu solicitud podrá procesarse automática. WhatsApp 787 914 8153 solo como ayuda.</p>
+    </section>
+    <section>
+      <h3>¿Para qué es mi código privado?</h3>
+      <p>Protege tu dinero: <strong>sin código no se muestra tu balance ni se procesa tu solicitud de pago</strong>, aunque alguien conozca tu email PayPal. Lo creas al enviar tu producto (mínimo 6 caracteres), se guarda solo como huella cifrada y puedes cambiarlo en «Cambiar mi código». Si lo olvidas, pide reseteo por WhatsApp 787 914 8153 verificando tu identidad con Israel.</p>
     </section>
     <section>
       <h3>¿El 85% es del precio completo?</h3>
@@ -299,13 +350,13 @@ footer nav{justify-content:center;margin-bottom:8px}
     </section>
     <section>
       <h3>¿Necesito cuenta para comprar o vender?</h3>
-      <p>Para comprar no: email opcional y pagas con PayPal. Para vender solo necesitas tu email de PayPal y pasar la revisión de tu producto.</p>
+      <p>Para comprar no: email opcional y pagas con PayPal. Para vender necesitas tu email de PayPal, crear tu código privado y pasar la revisión de tu producto.</p>
     </section>
   </section>
 
   <section class="panel" style="margin-top:22px">
     <h3 style="margin-top:0">In English, in short</h3>
-    <p class="nota" style="font-size:.95rem">Brakvo Store: build with Brakvo, sell here, keep <strong>85% of the net</strong> after PayPal's fee (example: $10 sale, ~$0.84 fee, $9.16 net, you get $7.79, Brakvo $1.37). There is <strong>no minimum to get paid</strong>: request your payment whenever you want, for <strong>any amount you choose</strong> up to your accumulated available balance, using the “Pedir mi pago” form above. That amount is reserved for you and paid to your PayPal email within 3 business days. It is <strong>manual today</strong> because PayPal did not approve Payouts at this time for the IRA Digital Services business account; once approved, your request can be processed automatically. Every sale is recorded in a ledger marked pending/queued/paid with date, and each payout has a unique id so it never pays twice. Official packs above download as ZIP with a PDF receipt right after PayPal confirms.</p>
+    <p class="nota" style="font-size:.95rem">Brakvo Store: build with Brakvo, sell here, keep <strong>85% of the net</strong> after PayPal's fee (example: $10 sale, ~$0.84 fee, $9.16 net, you get $7.79, Brakvo $1.37). There is <strong>no minimum to get paid</strong>: request your payment whenever you want, for <strong>any amount you choose</strong> up to your accumulated available balance, using the “Pedir mi pago” form above with your PayPal email and your <strong>private creator code</strong> (created when you submit your product; without it, no balance is shown and no payment request is processed). Forgot it? Ask for a reset on WhatsApp 787 914 8153 after identity verification. That amount is reserved for you and paid to your PayPal email within 3 business days. It is <strong>manual today</strong> because PayPal did not approve Payouts at this time for the IRA Digital Services business account; once approved, your request can be processed automatically. Every sale is recorded in a ledger marked pending/queued/paid with date, and each payout has a unique id so it never pays twice. Official packs above download as ZIP with a PDF receipt right after PayPal confirms.</p>
   </section>
 
   <footer>
@@ -388,9 +439,18 @@ footer nav{justify-content:center;margin-bottom:8px}
       precio: parseFloat(document.getElementById('sol-precio').value),
       descripcion: document.getElementById('sol-descripcion').value.trim(),
       enlace: document.getElementById('sol-enlace').value.trim(),
+      codigo_privado: document.getElementById('sol-codigo').value,
       sitio_web: document.getElementById('sol-web').value,
       acepta_terminos: document.getElementById('sol-terminos').checked
     };
+    if (datos.codigo_privado.length < 6) {
+      solEstado.textContent = 'Crea tu código privado de creador (mínimo 6 caracteres). Guárdalo y no lo compartas: protege tu balance.';
+      return;
+    }
+    if (datos.codigo_privado !== document.getElementById('sol-codigo2').value) {
+      solEstado.textContent = 'Los dos códigos no coinciden. Escríbelos igual en ambos campos.';
+      return;
+    }
     var boton = document.getElementById('sol-boton');
     boton.disabled = true;
     solEstado.textContent = 'Enviando tu solicitud…';
@@ -416,11 +476,16 @@ footer nav{justify-content:center;margin-bottom:8px}
     var datosPago = {
       email_paypal: document.getElementById('pago-email').value.trim(),
       cantidad: parseFloat(document.getElementById('pago-cantidad').value),
+      codigo_privado: document.getElementById('pago-codigo').value,
       nota: document.getElementById('pago-nota').value.trim(),
       sitio_web: document.getElementById('pago-web').value
     };
     if (datosPago.email_paypal.indexOf('@') < 1) {
       pagoEstado.textContent = 'Pon tu email de PayPal válido: ahí te enviamos tu pago.';
+      return;
+    }
+    if (!datosPago.codigo_privado) {
+      pagoEstado.textContent = 'Pon tu código privado de creador: sin código no se muestra tu balance ni se procesa la solicitud.';
       return;
     }
     if (!isFinite(datosPago.cantidad) || datosPago.cantidad <= 0) {
@@ -441,6 +506,45 @@ footer nav{justify-content:center;margin-bottom:8px}
     }).catch(function () {
       pagoEstado.textContent = 'No se pudo conectar. Intenta de nuevo o WhatsApp 787 914 8153.';
       botonPago.disabled = false;
+    });
+  });
+  // Cambiar código privado (o usar el temporal de reseteo una vez).
+  var formCodigo = document.getElementById('form-codigo');
+  var codigoEstado = document.getElementById('codigo-estado');
+  formCodigo.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var datosCodigo = {
+      email_paypal: document.getElementById('codigo-email').value.trim(),
+      codigo_actual: document.getElementById('codigo-actual').value,
+      codigo_nuevo: document.getElementById('codigo-nuevo').value,
+      sitio_web: document.getElementById('codigo-web').value
+    };
+    if (datosCodigo.email_paypal.indexOf('@') < 1 || !datosCodigo.codigo_actual) {
+      codigoEstado.textContent = 'Email o código incorrecto. Revisa tu email PayPal y tu código actual o temporal.';
+      return;
+    }
+    if (datosCodigo.codigo_nuevo.length < 6) {
+      codigoEstado.textContent = 'Tu código nuevo debe tener mínimo 6 caracteres.';
+      return;
+    }
+    if (datosCodigo.codigo_nuevo !== document.getElementById('codigo-nuevo2').value) {
+      codigoEstado.textContent = 'Los dos códigos nuevos no coinciden. Escríbelos igual en ambos campos.';
+      return;
+    }
+    var botonCodigo = document.getElementById('codigo-boton');
+    botonCodigo.disabled = true;
+    codigoEstado.textContent = 'Cambiando tu código…';
+    fetch(API + '/tienda/creadores/cambiar-codigo', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(datosCodigo)
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      codigoEstado.textContent = d.ok ? ('✅ ' + d.aviso) : (d.error || 'No se pudo cambiar. Intenta de nuevo o WhatsApp 787 914 8153.');
+      if (d.ok) formCodigo.reset();
+      botonCodigo.disabled = false;
+    }).catch(function () {
+      codigoEstado.textContent = 'No se pudo conectar. Intenta de nuevo o WhatsApp 787 914 8153.';
+      botonCodigo.disabled = false;
     });
   });
 })();

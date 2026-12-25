@@ -265,6 +265,7 @@ const solBase = {
   descripcion: 'Juego 3D de carreras hecho en Brakvo, se entrega como ZIP con guía.',
   enlace: 'https://brakvo.pages.dev/juegos.html',
   acepta_terminos: true,
+  codigo_privado: 'maria-codigo-123',
 };
 r = await worker.fetch(req('/tienda/solicitudes', { metodo: 'POST', cuerpo: { ...solBase, email_paypal: 'mal' } }), envConCredenciales);
 assert.equal(r.status, 400);
@@ -284,7 +285,24 @@ assert.match(j.aviso, /no hay mínimo/);
 assert.match(j.aviso, /cantidad que desees hasta tu balance acumulado disponible/);
 assert.match(j.aviso, /no aprobó Payouts en este momento/);
 const solId = j.solicitud;
-ok('solicitud creador: validación, términos, honeypot anti-spam y aviso cobro sin mínimo');
+const filaMaria = DB.sqlite.prepare('SELECT * FROM tienda_creadores WHERE email_paypal = ?').get('maria@ejemplo.com');
+assert.ok(filaMaria, 'se creó la fila de creadora con código');
+assert.notEqual(filaMaria.codigo_hash, 'maria-codigo-123', 'hash no es texto plano');
+assert.ok(!JSON.stringify(filaMaria).includes('maria-codigo-123'), 'código en claro no queda en D1');
+assert.ok(filaMaria.sal.length >= 32 && filaMaria.iteraciones >= 100000, 'sal aleatoria + PBKDF2');
+assert.equal(filaMaria.debe_cambiar, 0);
+// Segunda solicitud mismo email: código malo = genérico y no guarda; correcto asocia
+const antesSol2 = DB.sqlite.prepare('SELECT COUNT(*) AS n FROM tienda_solicitudes').get().n;
+r = await worker.fetch(req('/tienda/solicitudes', { metodo: 'POST', headers: { 'cf-connecting-ip': '10.0.0.51' }, cuerpo: { ...solBase, codigo_privado: 'codigo-malo-999' } }), envConCredenciales);
+j = await r.json();
+assert.equal(r.status, 401);
+assert.match(j.error, /Email o código incorrecto/);
+assert.equal(DB.sqlite.prepare('SELECT COUNT(*) AS n FROM tienda_solicitudes').get().n, antesSol2, 'código malo no guarda solicitud');
+r = await worker.fetch(req('/tienda/solicitudes', { metodo: 'POST', headers: { 'cf-connecting-ip': '10.0.0.52' }, cuerpo: { ...solBase, producto_nombre: 'Otro juego de María' } }), envConCredenciales);
+assert.equal(r.status, 200, 'mismo email con código correcto sí asocia');
+r = await worker.fetch(req('/tienda/solicitudes', { metodo: 'POST', headers: { 'cf-connecting-ip': '10.0.0.53' }, cuerpo: { ...solBase, email_paypal: 'nueva@ejemplo.com', codigo_privado: 'corto' } }), envConCredenciales);
+assert.equal(r.status, 400, 'código menor de 6 rechazado');
+ok('solicitud creador: código privado creado como hash con sal; email existente exige código correcto');
 
 // Admin protegido; ventas/solicitudes; aprobar solicitud
 r = await worker.fetch(req('/admin/tienda/ventas'), envConCredenciales);
@@ -296,8 +314,7 @@ assert.ok(j.ventas.length >= 2);
 assert.ok(j.totales_usd.bruto >= 35);
 r = await admin('/admin/tienda/solicitudes');
 j = await r.json();
-assert.equal(j.solicitudes[0].id, solId);
-assert.equal(j.solicitudes[0].estado, 'pendiente');
+assert.ok(j.solicitudes.some((x) => x.id === solId && x.estado === 'pendiente'));
 r = await admin('/admin/tienda/solicitud-estado', { metodo: 'POST', cuerpo: { id: solId, estado: 'aprobada' } });
 j = await r.json();
 assert.equal(j.solicitud.estado, 'aprobada');
@@ -312,10 +329,44 @@ function ventaPendiente(email, centavos, sufijo) {
   ).run(id, 'tie_test_' + sufijo, centavos, centavos, centavos, email);
   return id;
 }
-const pedirPago = (cuerpo, env = envConCredenciales) =>
-  worker.fetch(req('/tienda/solicitudes-pago', { metodo: 'POST', cuerpo }), env);
+const CODIGO_PRUEBA = 'codigo-prueba-123';
+async function sembrarCodigo(email, codigo = CODIGO_PRUEBA) {
+  const sal = 'ab'.repeat(16);
+  const material = await crypto.subtle.importKey('raw', new TextEncoder().encode(codigo), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits(
+    { name: 'PBKDF2', hash: 'SHA-256', salt: new Uint8Array(sal.match(/.{2}/g).map((h) => parseInt(h, 16))), iterations: 100000 },
+    material, 256,
+  );
+  const hash = [...new Uint8Array(bits)].map((b) => b.toString(16).padStart(2, '0')).join('');
+  DB.sqlite.prepare(
+    'INSERT INTO tienda_creadores (email_paypal, codigo_hash, sal, iteraciones, debe_cambiar, creado, actualizado) VALUES (?, ?, ?, 100000, 0, ?, ?) ON CONFLICT(email_paypal) DO UPDATE SET codigo_hash = excluded.codigo_hash, sal = excluded.sal, debe_cambiar = 0',
+  ).run(email.toLowerCase(), hash, sal, '2026-12-25T00:00:00.000Z', '2026-12-25T00:00:00.000Z');
+}
+for (const e of ['pagadora@ejemplo.com', 'solo@ejemplo.com', 'fallo@ejemplo.com', 'sincred@ejemplo.com', 'permiso@ejemplo.com', 'reembolso@ejemplo.com', 'limite@ejemplo.com', 'cambio@ejemplo.com']) {
+  await sembrarCodigo(e);
+}
+let ipPago = 100;
+const pedirPago = (cuerpo, env = envConCredenciales, ip = null) =>
+  worker.fetch(req('/tienda/solicitudes-pago', {
+    metodo: 'POST',
+    headers: { 'cf-connecting-ip': ip || ('10.1.0.' + (++ipPago)) },
+    cuerpo: { codigo_privado: CODIGO_PRUEBA, ...cuerpo },
+  }), env);
 
-// Sin balance: rechazado con máximo $0; cantidad inválida y email malo 400
+// Sin código / código malo / email sin código: genérico, sin balance
+r = await pedirPago({ email_paypal: 'nadie@ejemplo.com', cantidad: 5, codigo_privado: '' });
+j = await r.json();
+assert.equal(r.status, 401);
+assert.match(j.error, /Email o código incorrecto/);
+assert.equal(j.balance_disponible_usd, undefined, 'sin código no se revela balance');
+assert.equal(j.maximo_disponible_usd, undefined);
+r = await pedirPago({ email_paypal: 'pagadora@ejemplo.com', cantidad: 5, codigo_privado: 'codigo-malo-999' });
+j = await r.json();
+assert.equal(r.status, 401);
+assert.match(j.error, /Email o código incorrecto/);
+assert.equal(j.balance_disponible_usd, undefined, 'código malo no revela balance aunque el email exista');
+// Con código correcto pero sin balance: rechazado con máximo $0
+await sembrarCodigo('nadie@ejemplo.com');
 r = await pedirPago({ email_paypal: 'nadie@ejemplo.com', cantidad: 5 });
 j = await r.json();
 assert.equal(r.status, 409);
@@ -326,7 +377,7 @@ assert.equal(r.status, 400);
 r = await pedirPago({ email_paypal: 'nadie@ejemplo.com', cantidad: 0 });
 assert.equal(r.status, 400);
 assert.match((await r.json()).error, /No hay mínimo/);
-ok('pedir pago sin balance rechazado; validación email/cantidad');
+ok('pedir pago exige código: sin código/malo genérico sin balance; correcto sin balance 409');
 
 // Parcial válido reserva; pedir más que lo disponible tras reserva, no
 ventaPendiente('pagadora@ejemplo.com', 1234, 'p1'); // balance $12.34
@@ -491,6 +542,62 @@ r = await pedirPago({ email_paypal: 'reembolso@ejemplo.com', cantidad: 0.8 });
 assert.equal(r.status, 409);
 assert.equal((await r.json()).balance_disponible_usd, 0.79);
 ok('reembolso ajusta la reserva pendiente y el balance disponible cuadra');
+
+// Rate-limit de fallos de código: 10 malos y el 11, aun correcto, espera
+ventaPendiente('limite@ejemplo.com', 2000, 'l1');
+for (let i = 0; i < 10; i++) {
+  r = await pedirPago({ email_paypal: 'limite@ejemplo.com', cantidad: 1, codigo_privado: 'malo-' + i }, envConCredenciales, '10.9.9.9');
+  assert.equal(r.status, 401);
+  assert.equal((await r.json()).balance_disponible_usd, undefined);
+}
+r = await pedirPago({ email_paypal: 'limite@ejemplo.com', cantidad: 1 }, envConCredenciales, '10.9.9.9');
+assert.equal(r.status, 429, 'tras 10 fallos por IP+email se bloquea una hora');
+r = await pedirPago({ email_paypal: 'limite@ejemplo.com', cantidad: 1 }, envConCredenciales, '10.9.9.10');
+assert.equal(r.status, 200, 'otra IP con código correcto sí puede pedir');
+ok('rate-limit código: 10 fallos/hora por IP+email; sin revelar balance');
+
+// Cambiar código + reseteo admin con temporal de un solo uso para cambiar
+ventaPendiente('cambio@ejemplo.com', 2000, 'k1');
+const cambiarCodigo = (cuerpo, ip) => worker.fetch(req('/tienda/creadores/cambiar-codigo', {
+  metodo: 'POST', headers: { 'cf-connecting-ip': ip }, cuerpo,
+}), envConCredenciales);
+r = await cambiarCodigo({ email_paypal: 'cambio@ejemplo.com', codigo_actual: 'malo-123456', codigo_nuevo: 'nuevo-codigo-456' }, '10.8.0.1');
+assert.equal(r.status, 401);
+assert.match((await r.json()).error, /Email o código incorrecto/);
+r = await cambiarCodigo({ email_paypal: 'cambio@ejemplo.com', codigo_actual: CODIGO_PRUEBA, codigo_nuevo: 'nuevo-codigo-456' }, '10.8.0.2');
+assert.equal(r.status, 200);
+r = await pedirPago({ email_paypal: 'cambio@ejemplo.com', cantidad: 1, codigo_privado: CODIGO_PRUEBA });
+assert.equal(r.status, 401, 'código viejo ya no funciona tras cambiar');
+r = await pedirPago({ email_paypal: 'cambio@ejemplo.com', cantidad: 3, codigo_privado: 'nuevo-codigo-456' });
+assert.equal(r.status, 200, 'código nuevo sí pide pago');
+// Admin sin secreto no resetea ni lista; con secreto temporal una vez
+r = await worker.fetch(req('/admin/tienda/creadores/resetear-codigo', { metodo: 'POST', cuerpo: { email_paypal: 'cambio@ejemplo.com' } }), envConCredenciales);
+assert.equal(r.status, 401);
+r = await worker.fetch(req('/admin/tienda/creadores'), envConCredenciales);
+assert.equal(r.status, 401);
+r = await admin('/admin/tienda/creadores');
+j = await r.json();
+assert.ok(j.creadores.some((c) => c.email_paypal === 'cambio@ejemplo.com'));
+assert.ok(!JSON.stringify(j).includes('codigo_hash') && !JSON.stringify(j).includes('nuevo-codigo-456'), 'admin no ve hashes ni códigos');
+r = await admin('/admin/tienda/creadores/resetear-codigo', { metodo: 'POST', cuerpo: { email_paypal: 'cambio@ejemplo.com' } });
+j = await r.json();
+assert.equal(r.status, 200);
+const temporal = j.codigo_temporal;
+assert.match(temporal, /^Brakvo-[0-9A-F]{6}-[0-9A-F]{6}$/);
+assert.ok(!JSON.stringify(DB.sqlite.prepare('SELECT * FROM tienda_creadores WHERE email_paypal = ?').get('cambio@ejemplo.com')).includes(temporal), 'temporal no queda en claro');
+r = await pedirPago({ email_paypal: 'cambio@ejemplo.com', cantidad: 1, codigo_privado: 'nuevo-codigo-456' });
+assert.equal(r.status, 401, 'reseteo invalida el código anterior');
+r = await pedirPago({ email_paypal: 'cambio@ejemplo.com', cantidad: 1, codigo_privado: temporal });
+j = await r.json();
+assert.equal(r.status, 403, 'temporal no pide pago: primero cambiar');
+assert.equal(j.balance_disponible_usd, undefined, 'temporal tampoco revela balance');
+r = await cambiarCodigo({ email_paypal: 'cambio@ejemplo.com', codigo_actual: temporal, codigo_nuevo: 'codigo-final-789' }, '10.8.0.3');
+assert.equal(r.status, 200, 'temporal sirve una vez para cambiar');
+r = await cambiarCodigo({ email_paypal: 'cambio@ejemplo.com', codigo_actual: temporal, codigo_nuevo: 'otro-codigo-000' }, '10.8.0.4');
+assert.equal(r.status, 401, 'temporal ya usado no sirve otra vez');
+r = await pedirPago({ email_paypal: 'cambio@ejemplo.com', cantidad: 2, codigo_privado: 'codigo-final-789' });
+assert.equal(r.status, 200, 'código final pide pago');
+ok('cambiar código y reseteo admin: temporal invalida viejo, solo cambia una vez, admin sin secreto 401');
 
 // Reembolso revoca entrega y revierte ledger
 r = await ipn({

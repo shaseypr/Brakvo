@@ -178,3 +178,17 @@ WHERE estado_pago_creador = 'pagado'
        (SELECT id FROM tienda_payouts WHERE estado = 'cancelado_manual'))
   AND COALESCE(pagado_creador_en, creado) < '2026-12-25T18:25:00.000Z'
 GROUP BY lower(creador_email);
+
+-- Código privado de creador: protege balance y solicitudes de pago.
+-- Solo hash PBKDF2-SHA256 con sal aleatoria por creador; nunca texto plano.
+-- debe_cambiar=1 marca un código temporal de reseteo admin: solo sirve
+-- para cambiarlo por uno nuevo, no para pedir pago.
+CREATE TABLE IF NOT EXISTS tienda_creadores (
+  email_paypal TEXT PRIMARY KEY,
+  codigo_hash TEXT NOT NULL,
+  sal TEXT NOT NULL,
+  iteraciones INTEGER NOT NULL DEFAULT 100000,
+  debe_cambiar INTEGER NOT NULL DEFAULT 0,
+  creado TEXT NOT NULL,
+  actualizado TEXT NOT NULL
+);

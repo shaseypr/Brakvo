@@ -27,6 +27,9 @@ import { CONTENIDO_TIENDA } from './tienda-contenido.mjs';
 const ORDENES_TIENDA_POR_HORA_IP = 20;
 const SOLICITUDES_POR_HORA_IP = 5;
 const SOLICITUDES_PAGO_POR_HORA_IP = 20;
+const FALLOS_CODIGO_POR_HORA = 10;
+const ITERACIONES_CODIGO = 100000;
+const ERROR_CODIGO = 'Email o código incorrecto. Revisa tu email PayPal y tu código privado de creador; si lo olvidaste, pide reseteo por WhatsApp 787 914 8153.';
 
 // Estimación de comisión PayPal cuando el IPN no trae mc_fee.
 // La calculadora de la página usa la misma fórmula y dice "estimada".
@@ -141,6 +144,66 @@ export function crearTienda(d) {
   const codificador = new TextEncoder();
   const emailValido = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e) && e.length <= 160;
 
+  // --- Código privado de creador (PBKDF2-SHA256, sal por creador) ---
+  const hexABytes = (hex) => new Uint8Array((hex.match(/.{2}/g) || []).map((h) => parseInt(h, 16)));
+  async function hashCodigo(codigo, salHex, iteraciones = ITERACIONES_CODIGO) {
+    const material = await crypto.subtle.importKey('raw', codificador.encode(String(codigo)), 'PBKDF2', false, ['deriveBits']);
+    const bits = await crypto.subtle.deriveBits(
+      { name: 'PBKDF2', hash: 'SHA-256', salt: hexABytes(salHex), iterations: iteraciones },
+      material, 256,
+    );
+    return [...new Uint8Array(bits)].map((b) => b.toString(16).padStart(2, '0')).join('');
+  }
+  async function guardarCodigo(db, email, codigo, debeCambiar = 0) {
+    const sal = aleatorioHex(16);
+    const hash = await hashCodigo(codigo, sal);
+    const ahora = new Date().toISOString();
+    await db.prepare(
+      `INSERT INTO tienda_creadores (email_paypal, codigo_hash, sal, iteraciones, debe_cambiar, creado, actualizado)
+       VALUES (?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT(email_paypal) DO UPDATE SET codigo_hash = excluded.codigo_hash,
+         sal = excluded.sal, iteraciones = excluded.iteraciones,
+         debe_cambiar = excluded.debe_cambiar, actualizado = excluded.actualizado`,
+    ).bind(email, hash, sal, ITERACIONES_CODIGO, debeCambiar, ahora, ahora).run();
+  }
+  async function verificarCodigo(db, email, codigo) {
+    const fila = await db.prepare('SELECT * FROM tienda_creadores WHERE email_paypal = ?').bind(email).first();
+    if (!fila) {
+      // Trabajo equivalente para no revelar por tiempo si el email existe.
+      await hashCodigo(String(codigo || ''), '00'.repeat(16));
+      return { ok: false, existe: false, debeCambiar: false };
+    }
+    const hash = await hashCodigo(String(codigo || ''), fila.sal, Number(fila.iteraciones) || ITERACIONES_CODIGO);
+    return { ok: igualSeguro(hash, fila.codigo_hash), existe: true, debeCambiar: !!fila.debe_cambiar };
+  }
+  async function llaveFallos(ip, email) {
+    const ventana = Math.floor(Date.now() / 3600000);
+    return `ritmo:tienda-codigo-fallo:${ip}:${await sha256Hex(email)}:3600:${ventana}`;
+  }
+  async function fallosCodigo(db, ip, email) {
+    const fila = await db.prepare('SELECT conteo FROM ritmo WHERE llave = ?').bind(await llaveFallos(ip, email)).first();
+    return fila ? Number(fila.conteo) || 0 : 0;
+  }
+  async function registrarFalloCodigo(db, ip, email) {
+    await db.prepare('INSERT INTO ritmo (llave, conteo) VALUES (?, 1) ON CONFLICT(llave) DO UPDATE SET conteo = conteo + 1')
+      .bind(await llaveFallos(ip, email)).run();
+  }
+  // Autentica email+código sin revelar balance ni si el email existe.
+  // Devuelve { ok:true, debeCambiar } o { respuesta } lista para retornar.
+  async function autenticarCreador(request, env, email, codigo) {
+    const ip = request.headers.get('cf-connecting-ip') || 'local';
+    if ((await fallosCodigo(env.DB, ip, email)) >= FALLOS_CODIGO_POR_HORA) {
+      return { respuesta: json({ ok: false, error: 'Demasiados intentos con código incorrecto. Espera una hora o pide ayuda por WhatsApp 787 914 8153.' }, 429) };
+    }
+    const v = await verificarCodigo(env.DB, email, codigo);
+    if (!v.ok) {
+      await registrarFalloCodigo(env.DB, ip, email);
+      return { respuesta: json({ ok: false, error: ERROR_CODIGO }, 401) };
+    }
+    return { ok: true, debeCambiar: v.debeCambiar };
+  }
+  const codigoValido = (c) => typeof c === 'string' && c.length >= 6 && c.length <= 128;
+
   // Balance disponible de un creador, en centavos. Ganado = 85% de ventas
   // no revertidas (un reembolso tras pago resta como deuda futura).
   // Obligaciones = payouts PayPal en curso/completados + solicitudes de
@@ -217,7 +280,7 @@ export function crearTienda(d) {
         moneda: 'USD',
         creador: p.creador_nombre,
       })),
-      reparto: 'Creador 85% / Brakvo 15% del neto tras comisión PayPal. Sin mínimo para cobrar: pide tu pago cuando quieras, por la cantidad que desees hasta tu balance acumulado disponible, en el formulario Pedir mi pago de la tienda. Se paga a tu email PayPal dentro de 3 días laborables. Hoy es manual porque PayPal no aprobó Payouts en este momento para la cuenta Business IRA Digital Services; cuando se apruebe, tu solicitud podrá procesarse automática. WhatsApp 787 914 8153 solo como ayuda.',
+      reparto: 'Creador 85% / Brakvo 15% del neto tras comisión PayPal. Sin mínimo para cobrar: pide tu pago cuando quieras, por la cantidad que desees hasta tu balance acumulado disponible, en el formulario Pedir mi pago de la tienda con tu email PayPal y tu código privado de creador (sin código no se muestra balance ni se procesa la solicitud). Se paga a tu email PayPal dentro de 3 días laborables. Hoy es manual porque PayPal no aprobó Payouts en este momento para la cuenta Business IRA Digital Services; cuando se apruebe, tu solicitud podrá procesarse automática. WhatsApp 787 914 8153 solo como ayuda.',
     });
   }
 
@@ -378,6 +441,7 @@ export function crearTienda(d) {
     const emailPaypal = String(datos.email_paypal || '').trim().toLowerCase();
     const descripcion = String(datos.descripcion || '').trim().slice(0, 2000);
     const enlace = String(datos.enlace || '').trim().slice(0, 500);
+    const codigoPrivado = typeof datos.codigo_privado === 'string' ? datos.codigo_privado : '';
     const precio = Number(datos.precio);
     if (productoNombre.length < 3) return json({ ok: false, error: 'Ponle nombre a tu producto (mínimo 3 letras).' }, 400);
     if (creadorNombre.length < 2) return json({ ok: false, error: 'Pon tu nombre de creador.' }, 400);
@@ -389,6 +453,9 @@ export function crearTienda(d) {
     if (enlace && !/^https?:\/\/[^\s]+$/i.test(enlace)) {
       return json({ ok: false, error: 'El enlace debe empezar con http:// o https://, o déjalo vacío y cuéntanos la entrega en la descripción.' }, 400);
     }
+    if (!codigoValido(codigoPrivado)) {
+      return json({ ok: false, error: 'Crea tu código privado de creador (mínimo 6 caracteres) o pon el que ya tienes. Guárdalo y no lo compartas: protege tu balance y tus pagos.' }, 400);
+    }
     if (datos.acepta_terminos !== true) {
       return json({ ok: false, error: 'Acepta los términos: revisión antes de publicar, 85/15 del neto, cobro sin mínimo pidiendo la cantidad que desees de tu balance, y producto tuyo hecho con Brakvo.' }, 400);
     }
@@ -396,6 +463,22 @@ export function crearTienda(d) {
     const ip = request.headers.get('cf-connecting-ip') || 'local';
     if (!(await limiteOk(db, `tienda-solicitudes:${ip}`, SOLICITUDES_POR_HORA_IP, 3600))) {
       return json({ ok: false, error: 'Demasiadas solicitudes desde tu conexión. Espera una hora o escríbenos por WhatsApp 787 914 8153.' }, 429);
+    }
+    // Código privado: si el email ya tiene uno, esta solicitud solo se
+    // asocia con el código correcto (error genérico, sin revelar si el
+    // email existe). Si es nuevo, el código enviado queda creado.
+    const creadorPrevio = await db.prepare('SELECT email_paypal FROM tienda_creadores WHERE email_paypal = ?').bind(emailPaypal).first();
+    if (creadorPrevio) {
+      const auth = await autenticarCreador(request, env, emailPaypal, codigoPrivado);
+      if (!auth.ok) return auth.respuesta;
+      if (auth.debeCambiar) {
+        return json({ ok: false, error: 'Tu código es temporal. Cámbialo primero en la sección «Cambiar mi código» de la tienda y luego envía tu solicitud.' }, 403);
+      }
+    } else {
+      await guardarCodigo(db, emailPaypal, codigoPrivado, 0);
+      // Carrera: si otro envío creó el código a la vez, verifica el nuestro.
+      const auth = await autenticarCreador(request, env, emailPaypal, codigoPrivado);
+      if (!auth.ok) return auth.respuesta;
     }
     const id = 'sol_' + aleatorioHex(12);
     await db
@@ -407,7 +490,7 @@ export function crearTienda(d) {
       ok: true,
       solicitud: id,
       estado: 'pendiente_revision',
-      aviso: 'Solicitud recibida. La revisamos antes de publicar: si se aprueba, tu producto sale en la Tienda Brakvo y te quedas con el 85% del neto de cada venta. Para cobrar no hay mínimo: pide tu pago cuando quieras, por la cantidad que desees hasta tu balance acumulado disponible, en el formulario Pedir mi pago de la tienda; se paga a tu email PayPal dentro de 3 días laborables. Hoy es manual porque PayPal no aprobó Payouts en este momento para IRA Digital Services; cuando se apruebe, tu solicitud podrá procesarse automática.',
+      aviso: 'Solicitud recibida. La revisamos antes de publicar: si se aprueba, tu producto sale en la Tienda Brakvo y te quedas con el 85% del neto de cada venta. Para cobrar no hay mínimo: pide tu pago cuando quieras, por la cantidad que desees hasta tu balance acumulado disponible, en el formulario Pedir mi pago de la tienda con tu email PayPal y tu código privado (guárdalo, no lo compartas); se paga a tu email PayPal dentro de 3 días laborables. Hoy es manual porque PayPal no aprobó Payouts en este momento para IRA Digital Services; cuando se apruebe, tu solicitud podrá procesarse automática.',
     });
   }
 
@@ -421,6 +504,7 @@ export function crearTienda(d) {
     }
     const email = String(datos.email_paypal || datos.email || '').trim().toLowerCase();
     const nota = String(datos.nota || '').trim().slice(0, 300);
+    const codigoPrivado = typeof datos.codigo_privado === 'string' ? datos.codigo_privado : '';
     const cantidad = Number(datos.cantidad);
     if (!emailValido(email)) {
       return json({ ok: false, error: 'Pon tu email de PayPal válido: ahí te enviamos tu pago.' }, 400);
@@ -434,6 +518,12 @@ export function crearTienda(d) {
     }
     const db = env.DB;
     const ip = request.headers.get('cf-connecting-ip') || 'local';
+    // Código privado ANTES de calcular o mostrar cualquier balance.
+    const auth = await autenticarCreador(request, env, email, codigoPrivado);
+    if (!auth.ok) return auth.respuesta;
+    if (auth.debeCambiar) {
+      return json({ ok: false, error: 'Tu código es temporal. Cámbialo primero en la sección «Cambiar mi código» de la tienda y luego pide tu pago con tu código nuevo.' }, 403);
+    }
     if (!(await limiteOk(db, `tienda-pedir-pago:${ip}`, SOLICITUDES_PAGO_POR_HORA_IP, 3600))) {
       return json({ ok: false, error: 'Demasiadas solicitudes de pago desde tu conexión. Espera una hora o escríbenos por WhatsApp 787 914 8153.' }, 429);
     }
@@ -471,6 +561,33 @@ export function crearTienda(d) {
       cantidad_usd: usd(montoCentavos),
       balance_restante_disponible_usd: usd(Math.max(0, restante)),
       aviso: `Solicitud recibida por $${usd(montoCentavos).toFixed(2)}. Esa cantidad quedó reservada de tu balance y se pagará a tu email PayPal dentro de 3 días laborables. Hoy el pago es manual porque PayPal no aprobó Payouts en este momento para IRA Digital Services; cuando se apruebe, las solicitudes podrán procesarse automáticas.`,
+    });
+  }
+
+  // Cambiar código privado: email + código actual (o temporal) + nuevo.
+  async function cambiarCodigo(request, env) {
+    const { datos, error } = await leerJson(request);
+    if (error) return json({ ok: false, error }, 400);
+    if (String(datos.sitio_web || '').trim() !== '') {
+      return json({ ok: true, aviso: 'Código actualizado.' });
+    }
+    const email = String(datos.email_paypal || datos.email || '').trim().toLowerCase();
+    const actual = typeof datos.codigo_actual === 'string' ? datos.codigo_actual : '';
+    const nuevo = typeof datos.codigo_nuevo === 'string' ? datos.codigo_nuevo : '';
+    if (!emailValido(email)) return json({ ok: false, error: ERROR_CODIGO }, 401);
+    if (!codigoValido(nuevo)) {
+      return json({ ok: false, error: 'Tu código nuevo debe tener mínimo 6 caracteres. Guárdalo y no lo compartas.' }, 400);
+    }
+    if (nuevo === actual) {
+      return json({ ok: false, error: 'Tu código nuevo debe ser distinto al actual.' }, 400);
+    }
+    const auth = await autenticarCreador(request, env, email, actual);
+    if (!auth.ok) return auth.respuesta;
+    await guardarCodigo(env.DB, email, nuevo, 0);
+    log('tienda_codigo_cambiado', {});
+    return json({
+      ok: true,
+      aviso: 'Código privado actualizado. Desde ahora pide tu pago con tu código nuevo; el anterior ya no funciona.',
     });
   }
 
@@ -874,6 +991,14 @@ export function crearTienda(d) {
   // Admin de tienda (el Worker ya verificó el secreto admin).
   async function admin(request, env, ruta) {
     const db = env.DB;
+    if (ruta === '/admin/tienda/creadores' && request.method === 'GET') {
+      const filas = await db.prepare('SELECT email_paypal, debe_cambiar, creado, actualizado FROM tienda_creadores ORDER BY creado DESC LIMIT 200').all();
+      return json({
+        ok: true,
+        creadores: (filas.results || []).map((c) => ({ ...c, debe_cambiar: !!c.debe_cambiar })),
+        nota: 'Nunca se muestran códigos ni hashes. Reseteo: POST /admin/tienda/creadores/resetear-codigo { "email_paypal": "..." } devuelve UN código temporal una sola vez para entregarlo al creador tras verificar su identidad; debe cambiarlo antes de pedir pago.',
+      });
+    }
     if (ruta === '/admin/tienda/ventas' && request.method === 'GET') {
       const ventas = await db.prepare('SELECT * FROM tienda_ventas ORDER BY creado DESC LIMIT 200').all();
       const creadores = await db
@@ -982,6 +1107,19 @@ export function crearTienda(d) {
     }
     const { datos, error } = await leerJson(request);
     if (error) return json({ ok: false, error }, 400);
+    if (ruta === '/admin/tienda/creadores/resetear-codigo' && request.method === 'POST') {
+      const email = String(datos.email_paypal || datos.email || '').trim().toLowerCase();
+      if (!emailValido(email)) return json({ ok: false, error: 'Envía { "email_paypal": "creador@ejemplo.com" } válido.' }, 400);
+      const temporal = 'Brakvo-' + aleatorioHex(3).toUpperCase() + '-' + aleatorioHex(3).toUpperCase();
+      await guardarCodigo(db, email, temporal, 1);
+      log('tienda_codigo_reseteado_admin', {});
+      return json({
+        ok: true,
+        email_paypal: email,
+        codigo_temporal: temporal,
+        aviso: 'Entrégale este código temporal al creador SOLO tras verificar su identidad (ej. WhatsApp). Se muestra una sola vez, invalida su código anterior y solo sirve para cambiarlo en «Cambiar mi código»; no puede pedir pago hasta poner uno nuevo. No queda guardado en claro.',
+      });
+    }
     if (ruta === '/admin/tienda/solicitudes-pago/estado' && request.method === 'POST') {
       const id = String(datos.id || '').trim();
       const estado = String(datos.estado || '').trim();
@@ -1135,5 +1273,5 @@ export function crearTienda(d) {
     return json({ ok: false, error: 'Ruta admin de tienda no encontrada' }, 404);
   }
 
-  return { catalogo, crearOrden, estadoOrden, descargar, crearSolicitud, crearSolicitudPago, ipn, admin, procesarPayouts };
+  return { catalogo, crearOrden, estadoOrden, descargar, crearSolicitud, crearSolicitudPago, cambiarCodigo, ipn, admin, procesarPayouts };
 }

@@ -181,7 +181,10 @@ sigue bajo licencia propietaria de su dueño (ver abajo).
   ventas hechas en la tienda.
 - **Cobro sin mínimo:** el creador pide su pago cuando quiera, por la
   cantidad que desee hasta su balance acumulado disponible, en el
-  formulario «Pedir mi pago» de la tienda. Esa cantidad queda reservada
+  formulario «Pedir mi pago» de la tienda con su email PayPal y su
+  **código privado de creador** (lo crea al enviar su producto, mínimo 6
+  caracteres; se guarda solo como hash con sal y sin código no se muestra
+  balance ni se procesa la solicitud). Esa cantidad queda reservada
   y se paga a su email PayPal dentro de 3 días laborables. Hoy el pago es
   manual desde la cuenta Business IRA Digital Services porque PayPal no
   aprobó Payouts en este momento; cuando se apruebe, la solicitud podrá

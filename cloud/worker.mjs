@@ -1066,7 +1066,7 @@ export default {
             comprar: 'POST /ordenes { "paquete": "cloud10"|"cloud100", "email": "opcional" } -> pago PayPal automático; recibo PDF y manual PDF incluido en la página al pagar',
             estado_orden: 'GET /ordenes/:id?token=... (entrega la clave una vez tras pago)',
             manual: 'GET /ordenes/:id/manual?token=TOKEN (manual PDF incluido, solo orden pagada)',
-            tienda: 'GET /tienda/productos · POST /tienda/ordenes { "producto": "pack-juegos-3d", "email": "opcional" } -> pago PayPal; descarga ZIP y recibo tras confirmar. Creadores: 85% del neto y cobro sin mínimo: POST /tienda/solicitudes-pago { "email_paypal": "...", "cantidad": 5.00 } pide la cantidad deseada hasta el balance acumulado disponible; pago manual dentro de 3 días laborables porque PayPal no aprobó Payouts en este momento para IRA Digital Services, automático cuando se apruebe. https://brakvo.pages.dev/tienda.html',
+            tienda: 'GET /tienda/productos · POST /tienda/ordenes { "producto": "pack-juegos-3d", "email": "opcional" } -> pago PayPal; descarga ZIP y recibo tras confirmar. Creadores: 85% del neto y cobro sin mínimo: POST /tienda/solicitudes-pago { "email_paypal": "...", "codigo_privado": "...", "cantidad": 5.00 } pide la cantidad deseada hasta el balance acumulado disponible; pago manual dentro de 3 días laborables porque PayPal no aprobó Payouts en este momento para IRA Digital Services, automático cuando se apruebe. https://brakvo.pages.dev/tienda.html',
           },
           demo: `Clave demo pública "${CLAVE_DEMO}": ${DEMO_POR_DIA_IP} ejecuciones/día por IP.`,
           paquetes:
@@ -1088,6 +1088,7 @@ export default {
       if (request.method === 'GET' && mTiendaOrden) return await tienda.estadoOrden(request, env, mTiendaOrden[1]);
       if (request.method === 'POST' && ruta === '/tienda/solicitudes') return await tienda.crearSolicitud(request, env);
       if (request.method === 'POST' && ruta === '/tienda/solicitudes-pago') return await tienda.crearSolicitudPago(request, env);
+      if (request.method === 'POST' && ruta === '/tienda/creadores/cambiar-codigo') return await tienda.cambiarCodigo(request, env);
       if (request.method === 'POST' && ruta === '/paypal/ipn') return await paypalIpn(request, env);
       if (ruta.startsWith('/admin/')) return await admin(request, env, ruta);
       return json({ ok: false, error: 'Ruta no encontrada. Usa GET /salud, POST /ejecutar o POST /ordenes' }, 404);

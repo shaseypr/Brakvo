@@ -114,7 +114,7 @@ la entrega ZIP solo sale con orden pagada + token, nunca pública).
   ninguna cantidad. El creador pide su pago cuando quiera, por la
   cantidad que desee hasta su balance acumulado disponible, en el
   formulario «Pedir mi pago» (`POST /tienda/solicitudes-pago`
-  `{ "email_paypal": "...", "cantidad": 5.00, "nota": "opcional" }`).
+  `{ "email_paypal": "...", "codigo_privado": "...", "cantidad": 5.00, "nota": "opcional" }`).
   La solicitud pendiente **reserva** ese dinero (inserción atómica
   condicionada al balance: el mismo dinero no se puede pedir dos veces),
   pagada lo consume y rechazada lo libera. Balance disponible =
@@ -122,6 +122,17 @@ la entrega ZIP solo sale con orden pagada + token, nunca pública).
   menos payouts en curso/completados y solicitudes
   pendientes/pagando/pagadas. Pagos parciales cuadran en
   `tienda_pagos_solicitudes` sin marcar ventas pagadas en bloque.
+- **Código privado de creador**: al enviar su producto crea un código
+  (mínimo 6 caracteres) que se guarda solo como hash PBKDF2-SHA256 con
+  sal aleatoria en `tienda_creadores`, nunca en claro. Pedir pago exige
+  email + código antes de calcular o mostrar balance; código malo o email
+  sin código devuelve error genérico sin balance y suma al límite de 10
+  fallos/hora por IP+email. Cambiar código:
+  `POST /tienda/creadores/cambiar-codigo`. Olvido: reseteo por WhatsApp
+  verificando identidad; admin `POST /admin/tienda/creadores/resetear-codigo`
+  devuelve un código temporal una sola vez (invalida el anterior y solo
+  sirve para cambiarlo). Admin nunca ve códigos ni hashes
+  (`GET /admin/tienda/creadores` solo lista email/estado).
 - **Hoy el pago es manual**: PayPal no aprobó Payouts en este momento
   para IRA Digital Services («We weren't able to approve your
   application at this time», verificado 2026-12-25). Israel paga desde

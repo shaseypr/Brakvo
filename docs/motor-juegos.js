@@ -158,7 +158,7 @@
     'attribute vec3 pos; attribute vec3 col; attribute float tam;',
     'uniform mat4 vp; varying vec3 vCol;',
     'void main(){ vCol = col; vec4 p = vp * vec4(pos,1.0);',
-    ' gl_PointSize = tam * 140.0 / max(1.0, -p.z); gl_Position = p; }'
+    ' gl_PointSize = min(tam * 140.0 / max(1.0, -p.z), 42.0); gl_Position = p; }'
   ].join('\n');
   var FS_P = [
     'precision mediump float; varying vec3 vCol;',

@@ -29,10 +29,43 @@ pre{background:#04101f;border-radius:12px;padding:13px;overflow:auto;color:#d9f6
 .datos{display:flex;gap:9px;flex-wrap:wrap}.datos span{background:#04101f;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:700}
 footer{margin-top:22px;color:var(--muted);text-align:center;font-size:.88rem}
 </style>
+<style id="brakvo-compacto">
+/* Páginas cortas estilo Tienda + botón Atrás (orden de Israel) */
+main{width:min(880px,calc(100% - 24px))!important;padding:12px 0 24px!important}
+.brakvo-backbar{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.brakvo-back{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px!important;border-radius:999px!important;border:1px solid var(--line,#35424f)!important;background:var(--panel,#171e28)!important;color:var(--text,#f4f7fa)!important;font:800 .95rem system-ui,sans-serif!important;cursor:pointer;text-decoration:none}
+.brakvo-back:hover{filter:brightness(1.15)}
+.brakvo-backbar .brakvo-marca{font-weight:900;font-size:1.05rem}
+header,.brand{flex-wrap:wrap!important;gap:8px!important;padding-bottom:8px!important}
+header img,.logo-brakvo{width:38px!important;height:38px!important;border-radius:10px!important}
+header nav,.brand nav,nav[aria-label]{flex-wrap:nowrap!important;overflow-x:auto;max-width:100%;scrollbar-width:none;padding-bottom:2px}
+header nav::-webkit-scrollbar,.brand nav::-webkit-scrollbar{display:none}
+header nav a,.brand nav a,nav[aria-label] a{flex:none;white-space:nowrap}
+header nav a:nth-of-type(n+6),.brand nav a:nth-of-type(n+6){display:none!important}
+h1{font-size:clamp(1.5rem,6vw,2.15rem)!important;line-height:1.08!important}
+h2{font-size:1.15rem!important;margin:18px 0 8px!important}
+.hero{margin:12px 0 10px!important}
+.hero p,.intro,.sub,.lema{margin:6px 0!important}
+.owner{font-size:.82rem!important}
+.card,.panel,section.panel,.tarjeta{padding:14px!important;border-radius:14px!important}
+.rejilla,.grid,.versiones,.planes,.cloud-grid,.faq{gap:10px!important}
+.tarjeta .emoji{font-size:1.5rem!important;line-height:1.1}
+.tarjeta p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+details.bacc{background:var(--panel,#171e28);border:1px solid var(--line,#35424f);border-radius:14px;padding:0 14px;margin-top:12px}
+details.bacc>summary{cursor:pointer;font-weight:900;font-size:1.05rem;padding:13px 0;list-style:none}
+details.bacc>summary::-webkit-details-marker{display:none}
+details.bacc>summary::after{content:" ▸";opacity:.75}
+details.bacc[open]>summary::after{content:" ▾"}
+details.bacc>*:last-child{margin-bottom:14px}
+footer{margin-top:18px!important;padding:12px 0!important;font-size:.82rem!important}
+pre{padding:11px!important}
+@media(max-width:640px){main{width:calc(100% - 20px)!important}.tarjeta p{-webkit-line-clamp:2}}
+</style>
 </head>
 <body>
 <main>
   <header>
+    <button type="button" class="brakvo-back" data-brakvo-back onclick="if(history.length>1){history.back()}else{location.href='./'}" aria-label="Retroceder a la página anterior">← Atrás</button>
     <img src="icono.png" alt="Brakvo" width="64" height="64">
     <div>
       <h1 data-es="🎮 Brakvo Juegos" data-en="🎮 Brakvo Games">🎮 Brakvo Juegos</h1>
@@ -48,7 +81,7 @@ footer{margin-top:22px;color:var(--muted);text-align:center;font-size:.88rem}
     </nav>
   </header>
 
-  <p class="intro"><strong>Brakvo es un solo lenguaje general</strong> para programar cualquier cosa: web, API y Cloud, archivos, base de datos, interfaz, programas nativos/WASM y celular. <strong>Dentro de ese mismo Brakvo</strong> vive su módulo de juegos, un motor 3D potente pero liviano. No es otro lenguaje ni otro producto: es el mismo Brakvo, en español, creando también juegos hasta 3D, sin instalar nada y también sin internet como app instalable.</p>
+  <p class="intro">Un solo lenguaje para todo. Hasta juegos 3D, sin instalar.</p>
   <div class="datos">
     <span>🧊 WebGL propio</span><span>🪶 Un solo archivo liviano</span><span>📱 Joystick táctil</span>
     <span>🔊 Sonido</span><span>✨ Partículas</span><span>📴 Funciona offline</span>
@@ -83,8 +116,7 @@ footer{margin-top:22px;color:var(--muted);text-align:center;font-size:.88rem}
     </article>
   </div>
 
-  <section class="panel" aria-label="Cómo crear tu juego 3D en Brakvo">
-    <h2 data-es="🛠️ Tu juego 3D en Brakvo, en 5 pasos" data-en="🛠️ Your 3D game in Brakvo, in 5 steps">🛠️ Tu juego 3D en Brakvo, en 5 pasos</h2>
+  <details class="bacc"><summary data-es="🛠️ Tu juego 3D en Brakvo, en 5 pasos" data-en="🛠️ Your 3D game in Brakvo, in 5 steps">🛠️ Tu juego 3D en Brakvo, en 5 pasos</summary>
     <ol>
       <li>Abre <a data-plantilla-link="fortaleza" href="juego-3d.html?plantilla=fortaleza&amp;idioma=es" style="color:var(--accent);font-weight:700" data-es="Fortaleza Brakvo 3D" data-en="Brakvo Fortress 3D">Fortaleza Brakvo 3D</a> y juega un turno.</li>
       <li>Baja al panel <strong>Código Brakvo del juego</strong>.</li>
@@ -112,7 +144,7 @@ sea cantidad = 4
 imprimir("Total: ${precio * cantidad}")</pre>
     <p>Y juego 3D, con la función <code>actualizar(dt)</code> de arriba. Un solo lenguaje, un solo aprendizaje: lo que aprendes para tus programas te sirve para tus juegos, y al revés.</p>
     <p>Potente pero liviano: el módulo de juegos completo vive en un solo archivo, carga al instante, ajusta la calidad solo si tu celular lo necesita y queda guardado para jugar sin internet.</p>
-  </section>
+  </details>
 
   <footer>Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.<br>© 2026 Israel Requena Arzuaga. Todos los derechos reservados.</footer>
 </main>

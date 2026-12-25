@@ -29,10 +29,43 @@ footer{margin-top:34px;color:var(--muted);font-size:.92rem}
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style id="brakvo-compacto">
+/* Páginas cortas estilo Tienda + botón Atrás (orden de Israel) */
+main{width:min(880px,calc(100% - 24px))!important;padding:12px 0 24px!important}
+.brakvo-backbar{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.brakvo-back{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px!important;border-radius:999px!important;border:1px solid var(--line,#35424f)!important;background:var(--panel,#171e28)!important;color:var(--text,#f4f7fa)!important;font:800 .95rem system-ui,sans-serif!important;cursor:pointer;text-decoration:none}
+.brakvo-back:hover{filter:brightness(1.15)}
+.brakvo-backbar .brakvo-marca{font-weight:900;font-size:1.05rem}
+header,.brand{flex-wrap:wrap!important;gap:8px!important;padding-bottom:8px!important}
+header img,.logo-brakvo{width:38px!important;height:38px!important;border-radius:10px!important}
+header nav,.brand nav,nav[aria-label]{flex-wrap:nowrap!important;overflow-x:auto;max-width:100%;scrollbar-width:none;padding-bottom:2px}
+header nav::-webkit-scrollbar,.brand nav::-webkit-scrollbar{display:none}
+header nav a,.brand nav a,nav[aria-label] a{flex:none;white-space:nowrap}
+header nav a:nth-of-type(n+6),.brand nav a:nth-of-type(n+6){display:none!important}
+h1{font-size:clamp(1.5rem,6vw,2.15rem)!important;line-height:1.08!important}
+h2{font-size:1.15rem!important;margin:18px 0 8px!important}
+.hero{margin:12px 0 10px!important}
+.hero p,.intro,.sub,.lema{margin:6px 0!important}
+.owner{font-size:.82rem!important}
+.card,.panel,section.panel,.tarjeta{padding:14px!important;border-radius:14px!important}
+.rejilla,.grid,.versiones,.planes,.cloud-grid,.faq{gap:10px!important}
+.tarjeta .emoji{font-size:1.5rem!important;line-height:1.1}
+.tarjeta p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+details.bacc{background:var(--panel,#171e28);border:1px solid var(--line,#35424f);border-radius:14px;padding:0 14px;margin-top:12px}
+details.bacc>summary{cursor:pointer;font-weight:900;font-size:1.05rem;padding:13px 0;list-style:none}
+details.bacc>summary::-webkit-details-marker{display:none}
+details.bacc>summary::after{content:" ▸";opacity:.75}
+details.bacc[open]>summary::after{content:" ▾"}
+details.bacc>*:last-child{margin-bottom:14px}
+footer{margin-top:18px!important;padding:12px 0!important;font-size:.82rem!important}
+pre{padding:11px!important}
+@media(max-width:640px){main{width:calc(100% - 20px)!important}.tarjeta p{-webkit-line-clamp:2}}
+</style>
 </head>
 <body>
 <main>
   <nav>
+    <button type="button" class="brakvo-back" data-brakvo-back onclick="if(history.length>1){history.back()}else{location.href='./'}" aria-label="Retroceder a la página anterior">← Atrás</button>
     <a class="logo-nombre" href="index.html"><img class="logo-brakvo" src="icono.png" alt="Brakvo" width="42" height="42">Brakvo</a>
     <a href="index.html">Playground</a>
     <a href="aprende.html">Aprende gratis</a>
@@ -43,7 +76,7 @@ footer{margin-top:34px;color:var(--muted);font-size:.92rem}
 
   <p class="kicker">BRAKVO CLOUD · YA EN PRODUCCIÓN</p>
   <h1>Ejecuta código en un sandbox seguro</h1>
-  <p class="sub">Tu app o tu empresa manda código Brakvo y Brakvo Cloud lo corre <strong>sin archivos, sin red, sin shell y sin entorno</strong>, con límites anti-bucle. Pagas por ejecución, sin servidor que mantener.</p>
+  <p class="sub">Tu app manda código Brakvo y Cloud lo corre en <strong>sandbox seguro</strong>. Pagas por ejecución.</p>
 
   <section class="card">
     <h2>Pruébalo ahora mismo (demo gratis)</h2>
@@ -55,8 +88,7 @@ imprimir("Hola desde Juncos, fib(10)=${fib(10)}")</textarea>
     <pre id="salida">La salida aparece aquí…</pre>
   </section>
 
-  <section class="card">
-    <h2>Así lo llama tu app</h2>
+  <details class="bacc"><summary>💻 Así lo llama tu app (ejemplo)</summary>
 <pre><code>curl -X POST https://brakvo-cloud.shaseytheproducer.workers.dev/ejecutar \
   -H 'content-type: application/json' \
   -H 'X-Brakvo-Clave: tu-clave' \
@@ -64,7 +96,7 @@ imprimir("Hola desde Juncos, fib(10)=${fib(10)}")</textarea>
 
 → {"ok":true,"salida":"5\n","error":null,"ejecuciones_restantes":9999}</code></pre>
     <p>Guía completa con ejemplos en JavaScript y Python: <a href="https://github.com/shaseypr/Brakvo/blob/main/docs/cloud.md" style="color:var(--blue)">docs/cloud.md</a></p>
-  </section>
+  </details>
 
   <div class="grid">
     <section class="card">
@@ -81,15 +113,14 @@ imprimir("Hola desde Juncos, fib(10)=${fib(10)}")</textarea>
     </section>
   </div>
 
-  <section class="card">
-    <h2>Cómo recibes tu clave</h2>
+  <details class="bacc"><summary>🔑 Cómo recibes tu clave</summary>
     <p>Compra <strong>100% automática</strong>, sin esperar a nadie:<br>
     1. En <a href="precios.html#comprar" style="color:var(--blue)">Precios</a> escoges paquete (email opcional, solo soporte) y pagas en PayPal. Al confirmar salen tu clave, tu recibo PDF y tu manual PDF incluido en la página.<br>
     2. Pagas en PayPal (pago seguro, no tocamos tu tarjeta).<br>
     3. PayPal confirma y tu clave <code>brk_live_...</code> aparece sola en la página de confirmación, <strong>una sola vez</strong>: guárdala bien.<br>
     4. Al agotarse, compras otro paquete igual de automático. WhatsApp <strong>787 914 8153</strong> solo para soporte.</p>
     <p>Seguridad: claves guardadas solo como hash SHA-256, descuento atómico exacto, límite de ritmo y sandbox sin acceso a tu servidor.</p>
-  </section>
+  </details>
 
   <footer>Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico. © 2026 Israel Requena Arzuaga. Todos los derechos reservados. <a href="precios.html" style="color:var(--blue)">Precios: gratis para personas, Cloud por uso</a>.</footer>
 </main>

@@ -37,10 +37,43 @@ pre{background:#04101f;border-radius:12px;padding:13px;overflow:auto;color:#d9f6
 .sin-resultados{color:var(--muted);text-align:center;padding:22px}
 footer{margin-top:22px;color:var(--muted);text-align:center;font-size:.88rem}
 </style>
+<style id="brakvo-compacto">
+/* Páginas cortas estilo Tienda + botón Atrás (orden de Israel) */
+main{width:min(880px,calc(100% - 24px))!important;padding:12px 0 24px!important}
+.brakvo-backbar{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.brakvo-back{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px!important;border-radius:999px!important;border:1px solid var(--line,#35424f)!important;background:var(--panel,#171e28)!important;color:var(--text,#f4f7fa)!important;font:800 .95rem system-ui,sans-serif!important;cursor:pointer;text-decoration:none}
+.brakvo-back:hover{filter:brightness(1.15)}
+.brakvo-backbar .brakvo-marca{font-weight:900;font-size:1.05rem}
+header,.brand{flex-wrap:wrap!important;gap:8px!important;padding-bottom:8px!important}
+header img,.logo-brakvo{width:38px!important;height:38px!important;border-radius:10px!important}
+header nav,.brand nav,nav[aria-label]{flex-wrap:nowrap!important;overflow-x:auto;max-width:100%;scrollbar-width:none;padding-bottom:2px}
+header nav::-webkit-scrollbar,.brand nav::-webkit-scrollbar{display:none}
+header nav a,.brand nav a,nav[aria-label] a{flex:none;white-space:nowrap}
+header nav a:nth-of-type(n+6),.brand nav a:nth-of-type(n+6){display:none!important}
+h1{font-size:clamp(1.5rem,6vw,2.15rem)!important;line-height:1.08!important}
+h2{font-size:1.15rem!important;margin:18px 0 8px!important}
+.hero{margin:12px 0 10px!important}
+.hero p,.intro,.sub,.lema{margin:6px 0!important}
+.owner{font-size:.82rem!important}
+.card,.panel,section.panel,.tarjeta{padding:14px!important;border-radius:14px!important}
+.rejilla,.grid,.versiones,.planes,.cloud-grid,.faq{gap:10px!important}
+.tarjeta .emoji{font-size:1.5rem!important;line-height:1.1}
+.tarjeta p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+details.bacc{background:var(--panel,#171e28);border:1px solid var(--line,#35424f);border-radius:14px;padding:0 14px;margin-top:12px}
+details.bacc>summary{cursor:pointer;font-weight:900;font-size:1.05rem;padding:13px 0;list-style:none}
+details.bacc>summary::-webkit-details-marker{display:none}
+details.bacc>summary::after{content:" ▸";opacity:.75}
+details.bacc[open]>summary::after{content:" ▾"}
+details.bacc>*:last-child{margin-bottom:14px}
+footer{margin-top:18px!important;padding:12px 0!important;font-size:.82rem!important}
+pre{padding:11px!important}
+@media(max-width:640px){main{width:calc(100% - 20px)!important}.tarjeta p{-webkit-line-clamp:2}}
+</style>
 </head>
 <body>
 <main>
   <header>
+    <button type="button" class="brakvo-back" data-brakvo-back onclick="if(history.length>1){history.back()}else{location.href='./'}" aria-label="Retroceder a la página anterior">← Atrás</button>
     <img src="icono.png" alt="Brakvo" width="64" height="64">
     <div>
       <h1 data-es="📚 Brakvo Librerías" data-en="📚 Brakvo Libraries">📚 Brakvo Librerías</h1>
@@ -56,10 +89,7 @@ footer{margin-top:22px;color:var(--muted);text-align:center;font-size:.88rem}
     </nav>
   </header>
 
-  <p class="intro" data-es="Las librerías viven dentro del mismo Brakvo: funcionan en el playground, en tus juegos y en Brakvo Cloud, sin red ni archivos. Sin importar, no existen: nada se agrega solo a tu programa." data-en="The libraries live inside the same Brakvo: they work in the playground, in your games and in Brakvo Cloud, with no network or files. Without importing, they do not exist: nothing is added to your program on its own.">Las librerías viven dentro del mismo Brakvo: funcionan en el playground, en tus juegos y en Brakvo Cloud, sin red ni archivos. Sin importar, no existen: nada se agrega solo a tu programa.</p>
-
-  <section class="panel" aria-label="Cómo importar">
-    <h2 data-es="🧩 Cómo importar" data-en="🧩 How to import">🧩 Cómo importar</h2>
+  <details class="bacc"><summary data-es="🧩 Cómo importar" data-en="🧩 How to import">🧩 Cómo importar</summary>
     <pre class="solo-es">usar "matematicas"
 imprimir(matematicas.raiz(81))        // 9
 imprimir(math.sqrt(81))               // también vale: mismo módulo
@@ -75,13 +105,12 @@ use "money", "stats"                  // several at once
 use "random" as rand                  // with another name (alias)
 print(rand.dice())</pre>
     <p data-es="Cada función tiene nombre en español y en inglés. Copia un ejemplo de abajo, pégalo en el playground y dale Ejecutar; o escoge el ejemplo de librerías en el selector del playground." data-en="Every function has a Spanish and an English name. Copy an example below, paste it into the playground and press Run; or pick the libraries example in the playground selector.">Cada función tiene nombre en español y en inglés. Copia un ejemplo de abajo, pégalo en el playground y dale Ejecutar; o escoge el ejemplo de librerías en el selector del playground.</p>
-  </section>
+  </details>
 
-  <section class="panel" aria-label="Uso libre comercial">
-    <h2 data-es="✅ Uso libre comercial" data-en="✅ Free commercial use">✅ Uso libre comercial</h2>
+  <details class="bacc"><summary data-es="✅ Uso libre comercial" data-en="✅ Free commercial use">✅ Uso libre comercial</summary>
     <p data-es="Las 12 librerías oficiales estándar de Brakvo son GRATIS para usarlas en tus programas propios, incluidos programas comerciales y programas que vendas, también compilados con las librerías embebidas dentro de tu programa, sin regalías y sin pedir permiso. Tus programas siguen siendo tuyos." data-en="The 12 official Brakvo standard libraries are FREE to use in your own programs, including commercial programs and programs you sell, also compiled with the libraries embedded inside your program, with no royalties and no permission needed. Your programs remain yours.">Las 12 librerías oficiales estándar de Brakvo son GRATIS para usarlas en tus programas propios, incluidos programas comerciales y programas que vendas, también compilados con las librerías embebidas dentro de tu programa, sin regalías y sin pedir permiso. Tus programas siguen siendo tuyos.</p>
     <p data-es="Esto no daña ni transfiere el proyecto: las librerías siguen siendo de Israel Requena Arzuaga. No puedes extraerlas ni revenderlas como producto propio, copiar su código fuente para crear otro lenguaje o fork, quitar los avisos de titularidad, ni usar la marca Brakvo para confundir sobre el origen oficial." data-en="This does not harm or transfer the project: the libraries remain the property of Israel Requena Arzuaga. You may not extract or resell them as your own product, copy their source code to create another language or fork, remove ownership notices, or use the Brakvo mark in a way that confuses people about the official origin.">Esto no daña ni transfiere el proyecto: las librerías siguen siendo de Israel Requena Arzuaga. No puedes extraerlas ni revenderlas como producto propio, copiar su código fuente para crear otro lenguaje o fork, quitar los avisos de titularidad, ni usar la marca Brakvo para confundir sobre el origen oficial.</p>
-  </section>
+  </details>
 
   <input class="buscar" id="buscar" type="search" autocomplete="off"
     placeholder="Buscar módulo o función… ej. promedio, dinero, color"
@@ -124,14 +153,14 @@ function render() {
       mod.funciones + ' ' + mod.codeEs + ' ' + mod.codeEn).toLowerCase();
     if (q && todo.indexOf(q) === -1) return;
     visibles++;
-    var tarjeta = document.createElement('article');
+    var tarjeta = document.createElement('details');
     tarjeta.className = 'tarjeta';
-    var titulo = document.createElement('h2');
+    var titulo = document.createElement('summary'); titulo.style.cssText='cursor:pointer;font-weight:900;font-size:1.08rem;list-style:none';
     titulo.textContent = texto(mod.es, mod.en) + ' ';
     var otro = document.createElement('span');
     otro.className = 'en';
     otro.textContent = '· ' + texto(mod.en, mod.es);
-    titulo.appendChild(otro);
+    titulo.appendChild(otro); var resumen=document.createElement('span'); resumen.style.cssText='display:block;font-weight:400;font-size:.9rem;color:var(--muted);margin-top:3px'; resumen.textContent=texto(mod.descEs,mod.descEn); titulo.appendChild(resumen);
     var desc = document.createElement('p');
     desc.textContent = texto(mod.descEs, mod.descEn);
     var funciones = document.createElement('p');

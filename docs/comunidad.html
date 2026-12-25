@@ -34,10 +34,43 @@ ul.reglas{margin:8px 0 0;padding-left:22px;color:var(--muted)}ul.reglas li{margi
 code{background:#04101f;border-radius:6px;padding:1px 6px;color:#9be7ff}
 footer{margin-top:22px;color:var(--muted);text-align:center;font-size:.88rem}
 </style>
+<style id="brakvo-compacto">
+/* Páginas cortas estilo Tienda + botón Atrás (orden de Israel) */
+main{width:min(880px,calc(100% - 24px))!important;padding:12px 0 24px!important}
+.brakvo-backbar{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.brakvo-back{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px!important;border-radius:999px!important;border:1px solid var(--line,#35424f)!important;background:var(--panel,#171e28)!important;color:var(--text,#f4f7fa)!important;font:800 .95rem system-ui,sans-serif!important;cursor:pointer;text-decoration:none}
+.brakvo-back:hover{filter:brightness(1.15)}
+.brakvo-backbar .brakvo-marca{font-weight:900;font-size:1.05rem}
+header,.brand{flex-wrap:wrap!important;gap:8px!important;padding-bottom:8px!important}
+header img,.logo-brakvo{width:38px!important;height:38px!important;border-radius:10px!important}
+header nav,.brand nav,nav[aria-label]{flex-wrap:nowrap!important;overflow-x:auto;max-width:100%;scrollbar-width:none;padding-bottom:2px}
+header nav::-webkit-scrollbar,.brand nav::-webkit-scrollbar{display:none}
+header nav a,.brand nav a,nav[aria-label] a{flex:none;white-space:nowrap}
+header nav a:nth-of-type(n+6),.brand nav a:nth-of-type(n+6){display:none!important}
+h1{font-size:clamp(1.5rem,6vw,2.15rem)!important;line-height:1.08!important}
+h2{font-size:1.15rem!important;margin:18px 0 8px!important}
+.hero{margin:12px 0 10px!important}
+.hero p,.intro,.sub,.lema{margin:6px 0!important}
+.owner{font-size:.82rem!important}
+.card,.panel,section.panel,.tarjeta{padding:14px!important;border-radius:14px!important}
+.rejilla,.grid,.versiones,.planes,.cloud-grid,.faq{gap:10px!important}
+.tarjeta .emoji{font-size:1.5rem!important;line-height:1.1}
+.tarjeta p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+details.bacc{background:var(--panel,#171e28);border:1px solid var(--line,#35424f);border-radius:14px;padding:0 14px;margin-top:12px}
+details.bacc>summary{cursor:pointer;font-weight:900;font-size:1.05rem;padding:13px 0;list-style:none}
+details.bacc>summary::-webkit-details-marker{display:none}
+details.bacc>summary::after{content:" ▸";opacity:.75}
+details.bacc[open]>summary::after{content:" ▾"}
+details.bacc>*:last-child{margin-bottom:14px}
+footer{margin-top:18px!important;padding:12px 0!important;font-size:.82rem!important}
+pre{padding:11px!important}
+@media(max-width:640px){main{width:calc(100% - 20px)!important}.tarjeta p{-webkit-line-clamp:2}}
+</style>
 </head>
 <body>
 <main>
   <header>
+    <button type="button" class="brakvo-back" data-brakvo-back onclick="if(history.length>1){history.back()}else{location.href='./'}" aria-label="Retroceder a la página anterior">← Atrás</button>
     <img src="icono.png" alt="Brakvo" width="64" height="64">
     <div>
       <h1 data-es="👥 Brakvo Comunidad" data-en="👥 Brakvo Community">👥 Brakvo Comunidad</h1>
@@ -51,8 +84,6 @@ footer{margin-top:22px;color:var(--muted);text-align:center;font-size:.88rem}
       <a href="descargar.html" data-es="Descargar" data-en="Download">Descargar</a><a href="./">Playground</a>
     </nav>
   </header>
-
-  <p class="intro" data-es="Aquí se ven los proyectos hechos con Brakvo, se practica con retos cortos y se comparte lo que cada quien crea. No necesitas instalar nada para empezar: juega, abre el código, cámbialo y enséñanos tu versión." data-en="Here you can see projects built with Brakvo, practice with short challenges, and share what you create. Nothing to install to get started: play, open the code, change it, and show us your version.">Aquí se ven los proyectos hechos con Brakvo, se practica con retos cortos y se comparte lo que cada quien crea. No necesitas instalar nada para empezar: juega, abre el código, cámbialo y enséñanos tu versión.</p>
 
   <h2 class="seccion" data-es="🖼️ Galería de proyectos" data-en="🖼️ Project gallery">🖼️ Galería de proyectos</h2>
   <div class="rejilla">
@@ -96,7 +127,7 @@ footer{margin-top:22px;color:var(--muted);text-align:center;font-size:.88rem}
     </article>
   </div>
 
-  <h2 class="seccion" data-es="🏆 Retos de programación" data-en="🏆 Programming challenges">🏆 Retos de programación</h2>
+  <details class="bacc"><summary data-es="🏆 Retos de programación" data-en="🏆 Programming challenges">🏆 Retos de programación</summary>
   <p class="intro" data-es="Retos cortos con meta clara. Hazlos en el Playground o en Brakvo Fácil, y cuando lo logres, comparte tu código con la comunidad." data-en="Short challenges with a clear goal. Do them in the Playground or in Brakvo Fácil, and when you crack one, share your code with the community.">Retos cortos con meta clara. Hazlos en el Playground o en Brakvo Fácil, y cuando lo logres, comparte tu código con la comunidad.</p>
   <div class="rejilla">
     <article class="tarjeta">
@@ -143,8 +174,9 @@ footer{margin-top:22px;color:var(--muted);text-align:center;font-size:.88rem}
     </article>
   </div>
 
-  <section class="panel" aria-label="Comparte tu proyecto">
-    <h2 data-es="📣 Comparte tu proyecto" data-en="📣 Share your project">📣 Comparte tu proyecto</h2>
+  </details>
+
+  <details class="bacc"><summary data-es="📣 Comparte tu proyecto" data-en="📣 Share your project">📣 Comparte tu proyecto</summary>
     <p data-es="¿Hiciste un juego, una calculadora, una app para tu negocio o resolviste un reto? Enséñalo. Cuéntanos qué hace, pega tu código Brakvo o un enlace, y lo destacamos en la galería. Los mejores proyectos de la comunidad se muestran aquí con tu nombre." data-en="Did you build a game, a calculator, an app for your business, or solve a challenge? Show it off. Tell us what it does, paste your Brakvo code or a link, and we will feature it in the gallery. The best community projects are shown here with your name.">¿Hiciste un juego, una calculadora, una app para tu negocio o resolviste un reto? Enséñalo. Cuéntanos qué hace, pega tu código Brakvo o un enlace, y lo destacamos en la galería. Los mejores proyectos de la comunidad se muestran aquí con tu nombre.</p>
     <div class="botones">
       <a class="boton" href="https://wa.me/17879148153?text=Hola%2C%20hice%20un%20proyecto%20en%20Brakvo%20y%20quiero%20compartirlo%20con%20la%20comunidad.%20Se%20llama%3A%20" data-es="💬 Compartir por WhatsApp" data-en="💬 Share on WhatsApp">💬 Compartir por WhatsApp</a>
@@ -155,10 +187,9 @@ footer{margin-top:22px;color:var(--muted);text-align:center;font-size:.88rem}
       <a class="boton secundario" href="https://github.com/shaseypr/Brakvo/issues/new?template=error.yml" data-es="🐞 Reportar un error" data-en="🐞 Report a bug">🐞 Reportar un error</a>
       <a class="boton secundario" href="https://github.com/shaseypr/Brakvo/issues/new?template=idea.yml" data-es="💡 Proponer una idea" data-en="💡 Propose an idea">💡 Proponer una idea</a>
     </div>
-  </section>
+  </details>
 
-  <section class="panel" aria-label="Reglas de la comunidad">
-    <h2 data-es="🤝 Reglas simples" data-en="🤝 Simple rules">🤝 Reglas simples</h2>
+  <details class="bacc"><summary data-es="🤝 Reglas simples" data-en="🤝 Simple rules">🤝 Reglas simples</summary>
     <ul class="reglas">
       <li data-es="Respeto siempre: se critica el código, nunca a la persona. Aquí mucha gente está aprendiendo." data-en="Respect always: critique the code, never the person. Many people here are learning.">Respeto siempre: se critica el código, nunca a la persona. Aquí mucha gente está aprendiendo.</li>
       <li data-es="Cero spam y cero acoso. Nada de publicidad repetida ni mensajes en cadena." data-en="Zero spam and zero harassment. No repeated ads or chain messages.">Cero spam y cero acoso. Nada de publicidad repetida ni mensajes en cadena.</li>
@@ -166,10 +197,9 @@ footer{margin-top:22px;color:var(--muted);text-align:center;font-size:.88rem}
       <li data-es="Nada de datos personales de otros: ni teléfonos, ni direcciones, ni contraseñas, en código o mensajes." data-en="No other people's personal data: no phone numbers, addresses, or passwords in code or messages.">Nada de datos personales de otros: ni teléfonos, ni direcciones, ni contraseñas, en código o mensajes.</li>
       <li data-es="Pregunta sin miedo y ayuda cuando puedas. Una respuesta corta y clara vale oro." data-en="Ask without fear and help when you can. A short, clear answer is worth gold.">Pregunta sin miedo y ayuda cuando puedas. Una respuesta corta y clara vale oro.</li>
     </ul>
-  </section>
+  </details>
 
-  <section class="panel" aria-label="Sigue explorando Brakvo">
-    <h2 data-es="🧭 Sigue explorando" data-en="🧭 Keep exploring">🧭 Sigue explorando</h2>
+  <details class="bacc"><summary data-es="🧭 Sigue explorando" data-en="🧭 Keep exploring">🧭 Sigue explorando</summary>
     <div class="botones">
       <a class="boton" href="aprende.html" data-es="🎓 Curso gratis: Aprende" data-en="🎓 Free course: Learn">🎓 Curso gratis: Aprende</a>
       <a class="boton" href="juegos.html" data-es="🎮 Juegos Brakvo" data-en="🎮 Brakvo Games">🎮 Juegos Brakvo</a>
@@ -179,7 +209,7 @@ footer{margin-top:22px;color:var(--muted);text-align:center;font-size:.88rem}
       <a class="boton secundario" href="https://github.com/shaseypr/Brakvo" data-es="🐙 Repositorio en GitHub" data-en="🐙 GitHub repository">🐙 Repositorio en GitHub</a>
       <a class="boton secundario" href="https://github.com/shaseypr/Brakvo/issues" data-es="💬 Temas abiertos en GitHub" data-en="💬 Open topics on GitHub">💬 Temas abiertos en GitHub</a>
     </div>
-  </section>
+  </details>
 
   <footer>Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.<br>© 2026 Israel Requena Arzuaga. Todos los derechos reservados.</footer>
 </main>

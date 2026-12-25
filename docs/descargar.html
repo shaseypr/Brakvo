@@ -47,10 +47,43 @@ footer{margin-top:18px;padding-top:12px;border-top:1px solid var(--line);font-si
 @media(max-width:640px){.versiones{grid-template-columns:1fr}}
 .logo-nombre{display:inline-flex;align-items:center;gap:9px}.logo-brakvo{width:42px;height:42px;border-radius:10px;background:#fff;object-fit:contain;flex:none}.logo-brakvo.grande{width:56px;height:56px;border-radius:13px}
 </style>
+<style id="brakvo-compacto">
+/* Páginas cortas estilo Tienda + botón Atrás (orden de Israel) */
+main{width:min(880px,calc(100% - 24px))!important;padding:12px 0 24px!important}
+.brakvo-backbar{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.brakvo-back{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px!important;border-radius:999px!important;border:1px solid var(--line,#35424f)!important;background:var(--panel,#171e28)!important;color:var(--text,#f4f7fa)!important;font:800 .95rem system-ui,sans-serif!important;cursor:pointer;text-decoration:none}
+.brakvo-back:hover{filter:brightness(1.15)}
+.brakvo-backbar .brakvo-marca{font-weight:900;font-size:1.05rem}
+header,.brand{flex-wrap:wrap!important;gap:8px!important;padding-bottom:8px!important}
+header img,.logo-brakvo{width:38px!important;height:38px!important;border-radius:10px!important}
+header nav,.brand nav,nav[aria-label]{flex-wrap:nowrap!important;overflow-x:auto;max-width:100%;scrollbar-width:none;padding-bottom:2px}
+header nav::-webkit-scrollbar,.brand nav::-webkit-scrollbar{display:none}
+header nav a,.brand nav a,nav[aria-label] a{flex:none;white-space:nowrap}
+header nav a:nth-of-type(n+6),.brand nav a:nth-of-type(n+6){display:none!important}
+h1{font-size:clamp(1.5rem,6vw,2.15rem)!important;line-height:1.08!important}
+h2{font-size:1.15rem!important;margin:18px 0 8px!important}
+.hero{margin:12px 0 10px!important}
+.hero p,.intro,.sub,.lema{margin:6px 0!important}
+.owner{font-size:.82rem!important}
+.card,.panel,section.panel,.tarjeta{padding:14px!important;border-radius:14px!important}
+.rejilla,.grid,.versiones,.planes,.cloud-grid,.faq{gap:10px!important}
+.tarjeta .emoji{font-size:1.5rem!important;line-height:1.1}
+.tarjeta p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+details.bacc{background:var(--panel,#171e28);border:1px solid var(--line,#35424f);border-radius:14px;padding:0 14px;margin-top:12px}
+details.bacc>summary{cursor:pointer;font-weight:900;font-size:1.05rem;padding:13px 0;list-style:none}
+details.bacc>summary::-webkit-details-marker{display:none}
+details.bacc>summary::after{content:" ▸";opacity:.75}
+details.bacc[open]>summary::after{content:" ▾"}
+details.bacc>*:last-child{margin-bottom:14px}
+footer{margin-top:18px!important;padding:12px 0!important;font-size:.82rem!important}
+pre{padding:11px!important}
+@media(max-width:640px){main{width:calc(100% - 20px)!important}.tarjeta p{-webkit-line-clamp:2}}
+</style>
 </head>
 <body>
 <main>
   <div class="brand">
+    <button type="button" class="brakvo-back" data-brakvo-back onclick="if(history.length>1){history.back()}else{location.href='./'}" aria-label="Retroceder a la página anterior">← Atrás</button>
     <a class="name logo-nombre" href="./"><img class="logo-brakvo grande" src="icono.png" alt="Brakvo" width="56" height="56">Brakvo</a>
     <nav aria-label="Enlaces de Brakvo">
       <a href="./">Playground</a>
@@ -93,8 +126,7 @@ footer{margin-top:18px;padding-top:12px;border-top:1px solid var(--line);font-si
     <a href="https://github.com/shaseypr/Brakvo/releases/tag/v0.4.0-dev.1">ZIP completo de binarios</a>
   </p>
 
-  <section class="pasos" aria-label="Cómo instalar">
-    <h2 id="pasos-titulo">Instalar en 3 pasos</h2>
+  <details class="bacc" open><summary id="pasos-titulo">Instalar en 3 pasos</summary>
     <ol id="pasos-lista">
       <li>Descarga el paquete de tu sistema y descomprímelo.</li>
       <li>Abre <strong>Instalar-Brakvo</strong> con doble clic.</li>
@@ -104,18 +136,17 @@ footer{margin-top:18px;padding-top:12px;border-top:1px solid var(--line);font-si
     <pre>// brakvo:es
 imprimir("Hola desde Brakvo")</pre>
     <p id="pasos-extra">Sin instalar nada también puedes probarlo ya: <a href="facil.html">Brakvo Fácil en el navegador</a> · <a href="aprende.html">curso gratis de 10 minutos</a>.</p>
-  </section>
+  </details>
 
-  <section class="celular" id="celular" aria-label="Brakvo en el celular">
-    <h2>📱 Brakvo en tu celular</h2>
+  <details class="bacc" id="celular"><summary>📱 Brakvo en tu celular</summary>
     <p>Brakvo es una <strong>app instalable desde el navegador</strong>: queda en tu pantalla de inicio y funciona sin internet. Todavía no está en tiendas de aplicaciones; esta es la vía oficial hoy.</p>
     <button type="button" class="cta" id="btn-instalar-app">📲 Instalar app Brakvo</button>
     <p><strong>Android:</strong> toca el botón de arriba si aparece, o el menú <strong>⋮</strong> del navegador → <strong>Instalar app</strong> (o «Añadir a pantalla de inicio»).</p>
     <p><strong>iPhone / iPad:</strong> abre esta página en Safari, toca <strong>Compartir</strong> (el cuadrito con la flecha) → <strong>Añadir a pantalla de inicio</strong> → <strong>Añadir</strong>.</p>
     <p>Avanzado en Android: con Termux puedes correr el binario ARM64 del <a href="https://github.com/shaseypr/Brakvo/releases/tag/v0.4.0-dev.1">ZIP completo de binarios</a>. Para la mayoría, la app instalable y <a href="facil.html">Brakvo Fácil en el navegador</a> es lo más simple.</p>
-  </section>
+  </details>
 
-  <p class="aviso"><strong>Aviso honesto:</strong> Brakvo todavía no tiene firma digital, así que Windows SmartScreen o macOS pueden pedirte confirmar la primera vez («Más información» → «Ejecutar de todas formas» en Windows; clic derecho → «Abrir» en Mac). Es normal en programas nuevos. El paquete trae su licencia y el ejemplo <code>hola.brakvo</code> para probar al instante.</p>
+  <details class="bacc"><summary>⚠️ Aviso honesto: firma digital</summary><p class="aviso"> Brakvo todavía no tiene firma digital, así que Windows SmartScreen o macOS pueden pedirte confirmar la primera vez («Más información» → «Ejecutar de todas formas» en Windows; clic derecho → «Abrir» en Mac). Es normal en programas nuevos. El paquete trae su licencia y el ejemplo <code>hola.brakvo</code> para probar al instante.</p></details>
 
   <footer>Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.<br>© 2026 Israel Requena Arzuaga. Todos los derechos reservados. · <a href="precios.html">Precios: gratis para personas, Cloud por uso</a></footer>
 </main>
@@ -197,6 +228,7 @@ imprimir("Hola desde Brakvo")</pre>
     promptInstalar.userChoice.then(function () { promptInstalar = null; btnApp.style.display = 'none'; });
   });
 
+  if (location.hash === '#celular') { var c = document.getElementById('celular'); if (c) c.open = true; }
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(function () {});
 })();
 </script>

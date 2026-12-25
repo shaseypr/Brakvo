@@ -2,13 +2,25 @@
 # Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.
 # © 2026 Israel Requena Arzuaga. Todos los derechos reservados.
 #
-# Desplegar:  npx wrangler deploy   (desde esta carpeta cloud/)
+# Desplegar todo (esquema + Worker + chequeo):  bash desplegar.sh
 # Secreto admin (una sola vez, nunca en el repo):
 #             npx wrangler secret put BRAKVO_ADMIN_SECRETO
 name = "brakvo-cloud"
 main = "worker.mjs"
 compatibility_date = "2026-12-01"
 workers_dev = true
+
+# Variables públicas (no son secretos): receptor PayPal de Shasey, páginas y API.
+# El IPN se manda por transacción con notify_url, no hay que tocar ajustes
+# de la cuenta PayPal para recibirlo.
+[vars]
+PAYPAL_RECEPTOR = "shaseytheproducer@gmail.com"
+SITIO_URL = "https://shaseypr.github.io/Brakvo"
+API_URL = "https://brakvo-cloud.shaseytheproducer.workers.dev"
+
+# Cron horario: expira órdenes pendientes >7 días y poda contadores.
+[triggers]
+crons = ["17 * * * *"]
 
 [[d1_databases]]
 binding = "DB"

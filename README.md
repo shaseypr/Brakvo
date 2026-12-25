@@ -128,7 +128,7 @@ Ver [SECURITY.md](SECURITY.md).
 **Gratis para personas; empresas e IA pagan.** El playground y los binarios
 oficiales son gratis, y puedes escribir, ejecutar y vender tus propios
 programas hechos en Brakvo. Las empresas y la inteligencia artificial pagan
-por Brakvo Cloud IA (ejecuciones en sandbox seguro, ya en producción: 10,000 por $10 o 100,000 por $50, clave por WhatsApp 787 914 8153),
+por Brakvo Cloud IA (ejecuciones en sandbox seguro, ya en producción con compra 100% automática por PayPal: 10,000 por $10 o 100,000 por $50, clave entregada sola al confirmar el pago; WhatsApp 787 914 8153 solo soporte),
 soporte, plan Pro/Empresa y licencia comercial. Precios:
 https://shaseypr.github.io/Brakvo/precios.html — el código fuente de Brakvo
 sigue bajo licencia propietaria de su dueño (ver abajo).

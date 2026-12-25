@@ -52,6 +52,15 @@ li::before{content:"✓";position:absolute;left:2px;color:var(--accent);font-wei
 .faq p{margin:0;color:var(--muted)}
 footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted);text-align:center}
 footer nav{justify-content:center;margin-bottom:14px}
+.compra{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end;margin-top:22px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:20px}
+.compra label{font-weight:800;display:block;margin-bottom:8px}
+.compra input{width:100%;min-height:50px;border-radius:10px;border:1px solid #5b6b7a;background:#0b1017;color:var(--text);padding:12px 14px;font-size:1rem}
+.compra .opciones{display:flex;gap:10px;flex-wrap:wrap}
+.compra button{border:0;cursor:pointer;font-weight:800;border-radius:10px;padding:14px 18px;min-height:50px;background:#0070ba;color:#fff;font-size:1rem}
+.compra button:hover{filter:brightness(1.12)}
+.compra button:disabled{opacity:.55;cursor:wait}
+#compra-estado{grid-column:1/-1;margin:0;color:var(--muted)}
+@media(max-width:700px){.compra{grid-template-columns:1fr}.compra button{width:100%}}
 @media(max-width:900px){.grid{grid-template-columns:1fr}.paquetes,.faq{grid-template-columns:1fr}.card.destacado{order:-1}}
 @media(max-width:560px){main{width:calc(100% - 28px);padding:20px 0 32px}.hero{margin-top:26px}.cloud{padding:22px 18px}.card{padding:22px 18px}}
 </style>
@@ -127,7 +136,7 @@ footer nav{justify-content:center;margin-bottom:14px}
   <section class="cloud" aria-labelledby="cloud-title">
     <p class="kicker">BRAKVO CLOUD IA · YA EN PRODUCCIÓN</p>
     <h2 id="cloud-title">Ejecuta código de IA en un sandbox seguro</h2>
-    <p>Para compañías de inteligencia artificial y plataformas que necesitan correr código generado sin dar acceso a archivos, red ni sistema sin permiso. El servidor Cloud <strong>ya está en producción</strong>: compras tu clave por WhatsApp, pagas por PayPal y a ejecutar. Pruébalo gratis con la clave demo en la <a href="cloud.html">página de Cloud</a>.</p>
+    <p>Para compañías de inteligencia artificial y plataformas que necesitan correr código generado sin dar acceso a archivos, red ni sistema sin permiso. El servidor Cloud <strong>ya está en producción y la compra es 100% automática</strong>: pones tu email, pagas en PayPal y tu clave aparece sola en la página de confirmación, sin esperar a nadie. Pruébalo gratis con la clave demo en la <a href="cloud.html">página de Cloud</a>.</p>
     <div class="paquetes">
       <article class="paquete">
         <p class="ej">PAQUETE INICIAL</p>
@@ -137,7 +146,7 @@ footer nav{justify-content:center;margin-bottom:14px}
           <li>Sandbox sin shell, red ni archivos por defecto</li>
           <li>Ideal para probar tu integración</li>
         </ul>
-        <a class="cta wa" href="https://wa.me/17879148153?text=Hola%20Israel%2C%20quiero%20comprar%20Brakvo%20Cloud%2010%2C000%20ejecuciones%20por%20%2410.">Comprar clave por WhatsApp</a>
+        <a class="cta primary" href="#comprar" data-paquete="cloud10">Comprar automático con PayPal</a>
       </article>
       <article class="paquete">
         <p class="ej">PAQUETE CRECIMIENTO</p>
@@ -147,9 +156,21 @@ footer nav{justify-content:center;margin-bottom:14px}
           <li>Mitad de precio por ejecución vs. paquete inicial</li>
           <li>Para productos de IA con usuarios reales</li>
         </ul>
-        <a class="cta wa" href="https://wa.me/17879148153?text=Hola%20Israel%2C%20quiero%20comprar%20Brakvo%20Cloud%20100%2C000%20ejecuciones%20por%20%2450.">Comprar clave por WhatsApp</a>
+        <a class="cta primary" href="#comprar" data-paquete="cloud100">Comprar automático con PayPal</a>
       </article>
     </div>
+
+    <form class="compra" id="comprar" novalidate>
+      <div>
+        <label for="email">Tu email (recibo y soporte)</label>
+        <input id="email" name="email" type="email" autocomplete="email" placeholder="tu@empresa.com" required>
+      </div>
+      <div class="opciones">
+        <button type="submit" data-paquete="cloud10">Pagar $10 · 10,000 con PayPal</button>
+        <button type="submit" data-paquete="cloud100">Pagar $50 · 100,000 con PayPal</button>
+      </div>
+      <p id="compra-estado">Pago seguro en PayPal. Al confirmar, vuelves aquí y tu clave <code>brk_live_...</code> aparece sola, una sola vez: guárdala bien. WhatsApp 787 914 8153 solo para soporte.</p>
+    </form>
   </section>
 
   <section class="faq" aria-label="Preguntas frecuentes">
@@ -163,7 +184,7 @@ footer nav{justify-content:center;margin-bottom:14px}
     </section>
     <section>
       <h3>¿Brakvo Cloud IA ya funciona?</h3>
-      <p>Sí, ya está en producción. Prueba la demo gratis en la página de Cloud y compra tu clave por WhatsApp: 10,000 ejecuciones $10 o 100,000 por $50.</p>
+      <p>Sí, ya está en producción con compra automática: pagas en PayPal y tu clave aparece sola en la página de confirmación. 10,000 ejecuciones $10 o 100,000 por $50. La clave se muestra una sola vez, guárdala bien.</p>
     </section>
     <section>
       <h3>¿Dónde empiezo?</h3>
@@ -181,5 +202,45 @@ footer nav{justify-content:center;margin-bottom:14px}
     <p>Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.<br>© 2026 Israel Requena Arzuaga. Todos los derechos reservados.</p>
   </footer>
 </main>
+
+<script>
+(function () {
+  var API = 'https://brakvo-cloud.shaseytheproducer.workers.dev';
+  var form = document.getElementById('comprar');
+  var estado = document.getElementById('compra-estado');
+  var email = document.getElementById('email');
+  document.querySelectorAll('[data-paquete]').forEach(function (el) {
+    if (el.tagName === 'A') el.addEventListener('click', function () { setTimeout(function(){ email.focus(); }, 300); });
+  });
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var paquete = (ev.submitter && ev.submitter.dataset.paquete) || 'cloud10';
+    if (!email.value || email.value.indexOf('@') < 1) {
+      estado.textContent = 'Pon un email válido para tu recibo y soporte.';
+      email.focus();
+      return;
+    }
+    var botones = form.querySelectorAll('button');
+    botones.forEach(function (b) { b.disabled = true; });
+    estado.textContent = 'Creando tu orden y llevándote a PayPal…';
+    fetch(API + '/ordenes', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ paquete: paquete, email: email.value.trim() })
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      if (d.ok && d.pago_url) {
+        try { localStorage.setItem('brakvo-orden-estado', d.estado_url); } catch (e) {}
+        location.href = d.pago_url;
+      } else {
+        estado.textContent = d.error || 'No se pudo crear la orden. Intenta de nuevo o soporte WhatsApp 787 914 8153.';
+        botones.forEach(function (b) { b.disabled = false; });
+      }
+    }).catch(function () {
+      estado.textContent = 'No se pudo conectar. Intenta de nuevo o soporte WhatsApp 787 914 8153.';
+      botones.forEach(function (b) { b.disabled = false; });
+    });
+  });
+})();
+</script>
 </body>
 </html>

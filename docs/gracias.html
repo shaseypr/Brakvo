@@ -1,0 +1,125 @@
+<!doctype html>
+<!-- Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico. © 2026 Israel Requena Arzuaga. Todos los derechos reservados. Licencia Propietaria Brakvo. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex">
+<title>Brakvo | Tu clave de Cloud</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1218;--panel:#171e28;--line:#35424f;--text:#f4f7fa;--muted:#c2cdd8;--accent:#afff59;--accent-ink:#16210d;--gold:#ffd166;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 480px at 85% -10%,#1d2b1a 0%,var(--bg) 55%);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(760px,calc(100% - 36px));margin:auto;padding:36px 0 48px}
+a{color:var(--accent)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px;margin-top:22px}
+h1{font-size:clamp(1.9rem,5vw,2.8rem);letter-spacing:-.04em;line-height:1.05;margin:0}
+.kicker{font:700 12px/1.4 var(--mono);letter-spacing:.12em;color:var(--accent);margin:0 0 10px}
+.sub,.nota{color:var(--muted)}
+.estado{font:700 15px/1.5 var(--mono);padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#10161f;word-break:break-word}
+.clave{font:700 clamp(15px,3.4vw,20px)/1.5 var(--mono);word-break:break-all;background:#141d12;border:1px solid #567849;border-radius:12px;padding:16px;color:#e6ffd2}
+pre{background:#010409;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;font-size:.9rem}
+button{background:var(--accent);color:var(--accent-ink);border:0;font-weight:800;padding:13px 20px;border-radius:12px;cursor:pointer;font-size:1rem;min-height:48px}
+button:hover{filter:brightness(1.08)}
+.alerta{color:var(--gold);font-weight:700}
+footer{margin-top:30px;color:var(--muted);font-size:.92rem;text-align:center}
+.oculto{display:none}
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">BRAKVO CLOUD · COMPRA AUTOMÁTICA</p>
+  <h1>Tu clave de Brakvo Cloud</h1>
+  <p class="sub">Esta página consulta tu orden sola. Cuando PayPal confirme el pago, tu clave <code>brk_live_...</code> aparece aquí <strong>una sola vez</strong>: cópiala y guárdala en un lugar seguro. No cierres esta página hasta guardarla.</p>
+
+  <section class="card" aria-live="polite">
+    <p class="estado" id="estado">Consultando tu orden…</p>
+    <div id="entrega" class="oculto">
+      <p class="alerta">⚠️ Guarda tu clave ahora. Por seguridad se muestra una sola vez y no se puede recuperar.</p>
+      <p class="clave" id="clave"></p>
+      <button id="copiar" type="button">Copiar mi clave</button>
+      <p class="nota">Pruébala así:</p>
+      <pre id="uso"></pre>
+      <p class="nota">Guía completa: <a href="cloud.html">página de Cloud</a> · <a href="https://github.com/shaseypr/Brakvo/blob/main/docs/cloud.md">docs/cloud.md</a></p>
+    </div>
+    <p class="nota" id="ayuda"></p>
+  </section>
+
+  <footer>Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.<br>© 2026 Israel Requena Arzuaga. Todos los derechos reservados. Soporte WhatsApp 787 914 8153.</footer>
+</main>
+<script>
+(function () {
+  var API = 'https://brakvo-cloud.shaseytheproducer.workers.dev';
+  var params = new URLSearchParams(location.search);
+  var orden = params.get('orden') || '';
+  var token = params.get('token') || '';
+  var estadoEl = document.getElementById('estado');
+  var entregaEl = document.getElementById('entrega');
+  var claveEl = document.getElementById('clave');
+  var usoEl = document.getElementById('uso');
+  var ayudaEl = document.getElementById('ayuda');
+  var intentos = 0;
+
+  // Si la clave ya se entregó en este navegador, se muestra desde aquí
+  // (el servidor ya borró su copia: entrega única de verdad).
+  var guardada = null;
+  try { guardada = localStorage.getItem('brakvo-clave-' + orden); } catch (e) {}
+  if (guardada) { mostrar(guardada, 'Ya tienes tu clave guardada en este navegador:'); return; }
+  if (!orden || !token) {
+    estadoEl.textContent = 'Falta tu orden o token en el enlace.';
+    ayudaEl.innerHTML = 'Vuelve a <a href="precios.html">Precios</a> para comprar, o soporte WhatsApp 787 914 8153 con tu recibo de PayPal.';
+    return;
+  }
+
+  function mostrar(clave, titulo) {
+    estadoEl.textContent = '✅ Pago confirmado. ' + titulo;
+    claveEl.textContent = clave;
+    usoEl.textContent =
+      "curl -X POST " + API + "/ejecutar \\\n" +
+      "  -H 'content-type: application/json' \\\n" +
+      "  -H 'X-Brakvo-Clave: " + clave + "' \\\n" +
+      "  -d '{\"codigo\":\"imprimir(2 + 3)\"}'";
+    entregaEl.classList.remove('oculto');
+  }
+
+  document.getElementById('copiar').addEventListener('click', function () {
+    var texto = claveEl.textContent;
+    if (navigator.clipboard) navigator.clipboard.writeText(texto);
+    this.textContent = '¡Copiada! Guárdala bien';
+  });
+
+  function consultar() {
+    intentos++;
+    fetch(API + '/ordenes/' + encodeURIComponent(orden) + '?token=' + encodeURIComponent(token))
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d.clave) {
+          try { localStorage.setItem('brakvo-clave-' + orden, d.clave); } catch (e) {}
+          mostrar(d.clave, 'Aquí está tu clave (' + d.ejecuciones.toLocaleString('es') + ' ejecuciones):');
+          return;
+        }
+        if (d.estado === 'pendiente') {
+          estadoEl.textContent = '⏳ Esperando confirmación de PayPal… (orden ' + orden + ') Deja esta página abierta; se actualiza sola.';
+          if (intentos < 100) setTimeout(consultar, 3000);
+          else ayudaEl.textContent = 'Tarda más de lo normal. Si PayPal ya te cobró, soporte WhatsApp 787 914 8153 con tu orden ' + orden + '.';
+          return;
+        }
+        if (d.clave_ya_entregada) {
+          estadoEl.textContent = '✅ Orden pagada. Tu clave ya fue entregada en esta página.';
+          ayudaEl.textContent = 'Si no la guardaste, soporte WhatsApp 787 914 8153 con tu orden ' + orden + ' y tu recibo de PayPal.';
+          return;
+        }
+        estadoEl.textContent = 'Estado de tu orden: ' + (d.estado || 'desconocido') + '.';
+        ayudaEl.innerHTML = d.aviso || 'Soporte WhatsApp 787 914 8153.';
+      })
+      .catch(function () {
+        estadoEl.textContent = 'No se pudo consultar tu orden. Reintentando…';
+        if (intentos < 100) setTimeout(consultar, 4000);
+      });
+  }
+  consultar();
+})();
+</script>
+</body>
+</html>

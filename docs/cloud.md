@@ -77,11 +77,24 @@ print(r.json())
 - **10,000 ejecuciones — $10**
 - **100,000 ejecuciones — $50**
 
-1. Escríbele a Israel por WhatsApp **787 914 8153** con el paquete que quieres.
-2. Pagas por PayPal (él te confirma el enlace y el total antes de cobrar).
-3. Recibes tu clave `brk_live_...` por el mismo chat. Guárdala: en el
-   servidor solo queda su hash SHA-256, no se puede recuperar.
-4. Cuando se agote, recargas el mismo paquete y se suma a tu misma clave.
+Compra **100% automática**, sin esperar a nadie:
+
+1. Entra a https://shaseypr.github.io/Brakvo/precios.html#comprar, pon tu
+   email y escoge paquete.
+2. Pagas en PayPal. Nuestro servidor verifica el pago con PayPal (IPN
+   verificado: receptor, monto exacto, USD y transacción única).
+3. Tu clave `brk_live_...` aparece sola en la página de confirmación,
+   **una sola vez**. Guárdala: en el servidor solo queda su hash SHA-256
+   y no se puede recuperar.
+4. Cuando se agote, compras otro paquete igual de automático y recibes
+   una clave nueva. WhatsApp **787 914 8153** solo para soporte.
+
+API de órdenes (para integradores): `POST /ordenes`
+`{"paquete":"cloud10"|"cloud100","email":"tu@empresa.com"}` devuelve
+`pago_url` (PayPal) y `estado_url`; `GET /ordenes/:id?token=...`
+entrega la clave una vez tras el pago verificado. Un pago = una clave:
+los reintentos de IPN no duplican. Reembolsos verificados desactivan
+la clave automáticamente.
 
 ## Seguridad
 
@@ -91,7 +104,20 @@ print(r.json())
   es atómico en base de datos (metering exacto).
 - Límite de ritmo por clave e IP para la demo.
 
-## Para el dueño: emitir claves
+## Para el dueño: operación automática
+
+La venta Cloud corre sola (órdenes + IPN + entrega de clave + reembolsos
++ expiración de órdenes pendientes por cron horario). Para mirar el
+negocio sin tocar nada:
+
+```bash
+curl https://brakvo-cloud.shaseytheproducer.workers.dev/admin/stats \
+  -H 'X-Brakvo-Admin: TU_SECRETO'
+curl https://brakvo-cloud.shaseytheproducer.workers.dev/admin/ordenes \
+  -H 'X-Brakvo-Admin: TU_SECRETO'
+```
+
+Emitir/recargar claves a mano (soporte, cortesías) sigue disponible:
 
 Con el secreto admin del Worker (nunca en el repo):
 

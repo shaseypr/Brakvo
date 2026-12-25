@@ -1,7 +1,7 @@
 /* Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.
    Service worker: la app funciona sin internet; precios/compra siempre frescos de la red. */
 'use strict';
-var CACHE = 'brakvo-v7-librerias-comunidad';
+var CACHE = 'brakvo-v8-tienda';
 var ESTATICOS = [
   '/', '/index.html', '/aprende.html', '/juego-pelota.html', '/descargar.html',
   '/facil.html', '/cloud.html', '/brakvo-engine.js', '/motor-juegos.js',
@@ -25,7 +25,7 @@ self.addEventListener('fetch', function (e) {
   var esJuego = /juegos?(-3d|-pelota)?\.html$/.test(url.pathname) ||
                 url.pathname.indexOf('motor-juegos.js') !== -1 ||
                 url.pathname.indexOf('brakvo-engine.js') !== -1;
-  var fresco = url.pathname.indexOf('precios') !== -1 || url.pathname.indexOf('gracias') !== -1 ||
+  var fresco = url.pathname.indexOf('precios') !== -1 || url.pathname.indexOf('tienda') !== -1 || url.pathname.indexOf('gracias') !== -1 ||
                esJuego || e.request.mode === 'navigate' ||
                url.origin !== self.location.origin;
   if (fresco) {

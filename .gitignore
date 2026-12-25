@@ -5,3 +5,6 @@
 *.bundle
 .env
 .blood/
+
+# Contenido generado de la Tienda (se regenera al desplegar)
+cloud/tienda-contenido.mjs

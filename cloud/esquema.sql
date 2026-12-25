@@ -47,3 +47,88 @@ CREATE TABLE IF NOT EXISTS pagos (
   resultado TEXT,
   recibido TEXT NOT NULL
 );
+
+-- Tienda Brakvo 85/15: catálogo en servidor (precio nunca viene del cliente),
+-- órdenes con token solo como hash, ledger de ventas con reparto del NETO
+-- tras comisión PayPal, y solicitudes de creadores pendientes de revisión.
+CREATE TABLE IF NOT EXISTS tienda_productos (
+  id TEXT PRIMARY KEY,
+  nombre TEXT NOT NULL,
+  descripcion TEXT NOT NULL DEFAULT '',
+  precio_centavos INTEGER NOT NULL,
+  creador_nombre TEXT NOT NULL,
+  creador_email TEXT NOT NULL,
+  activo INTEGER NOT NULL DEFAULT 1,
+  creado TEXT NOT NULL
+);
+INSERT OR IGNORE INTO tienda_productos (id, nombre, descripcion, precio_centavos, creador_nombre, creador_email, activo, creado) VALUES
+  ('pack-juegos-3d', 'Pack Plantillas Juegos 3D', 'Fortaleza, Carrera y Pelota 3D con código Brakvo editable, motor de juegos y guía corta en español.', 1500, 'Israel Requena Arzuaga (Brakvo oficial)', 'shaseytheproducer@gmail.com', 1, '2026-12-25T00:00:00.000Z'),
+  ('pack-ejemplos-librerias', 'Pack Ejemplos y Librerías', 'Ejemplos listos de tienda/dinero, estadística, colores y mini-juego, más la guía para usar las 12 librerías.', 1000, 'Israel Requena Arzuaga (Brakvo oficial)', 'shaseytheproducer@gmail.com', 1, '2026-12-25T00:00:00.000Z'),
+  ('todo-creador-brakvo', 'Todo Creador Brakvo', 'Ambos packs completos (Juegos 3D + Ejemplos y Librerías) más el manual PDF completo de Brakvo.', 2500, 'Israel Requena Arzuaga (Brakvo oficial)', 'shaseytheproducer@gmail.com', 1, '2026-12-25T00:00:00.000Z');
+CREATE TABLE IF NOT EXISTS tienda_ordenes (
+  id TEXT PRIMARY KEY,
+  token_hash TEXT NOT NULL,
+  producto_id TEXT NOT NULL,
+  email TEXT NOT NULL DEFAULT '',
+  monto_centavos INTEGER NOT NULL,
+  moneda TEXT NOT NULL DEFAULT 'USD',
+  estado TEXT NOT NULL DEFAULT 'pendiente',
+  txn_id TEXT UNIQUE,
+  pagador_email TEXT,
+  descargas INTEGER NOT NULL DEFAULT 0,
+  creado TEXT NOT NULL,
+  pagado_en TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_tienda_ordenes_estado ON tienda_ordenes (estado, creado);
+-- Ledger: una venta por orden. Reparto 85/15 sobre el neto (bruto - fee PayPal).
+-- estado_pago_creador: pendiente | en_cola | pagando | pagado | fallido | revertido | revertido_tras_pago | propio
+-- (propio = producto oficial de Brakvo, todo queda en casa).
+CREATE TABLE IF NOT EXISTS tienda_ventas (
+  id TEXT PRIMARY KEY,
+  orden_id TEXT NOT NULL UNIQUE,
+  producto_id TEXT NOT NULL,
+  bruto_centavos INTEGER NOT NULL,
+  fee_centavos INTEGER NOT NULL,
+  fee_estimado INTEGER NOT NULL DEFAULT 0,
+  neto_centavos INTEGER NOT NULL,
+  creador_centavos INTEGER NOT NULL,
+  brakvo_centavos INTEGER NOT NULL,
+  creador_nombre TEXT NOT NULL DEFAULT '',
+  creador_email TEXT NOT NULL DEFAULT '',
+  estado_pago_creador TEXT NOT NULL DEFAULT 'pendiente',
+  payout_id TEXT,
+  creado TEXT NOT NULL,
+  pagado_creador_en TEXT,
+  nota TEXT NOT NULL DEFAULT ''
+);
+-- Payouts automáticos a creadores al llegar a $20 (PayPal Payouts).
+-- id = sender_batch_id idempotente (único por creador + conjunto de ventas):
+-- reintentar nunca crea un segundo pago. Sin credenciales/aprobación el
+-- payout queda en_cola con alerta en admin, nunca marcado pagado.
+-- estado: en_cola | reintentable | procesando | completado | fallido
+CREATE TABLE IF NOT EXISTS tienda_payouts (
+  id TEXT PRIMARY KEY,
+  creador_email TEXT NOT NULL,
+  creador_nombre TEXT NOT NULL DEFAULT '',
+  monto_centavos INTEGER NOT NULL,
+  ventas_ids TEXT NOT NULL DEFAULT '[]',
+  estado TEXT NOT NULL DEFAULT 'en_cola',
+  paypal_batch_id TEXT,
+  intentos INTEGER NOT NULL DEFAULT 0,
+  ultimo_error TEXT NOT NULL DEFAULT '',
+  creado TEXT NOT NULL,
+  actualizado TEXT NOT NULL,
+  completado_en TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_tienda_payouts_estado ON tienda_payouts (estado, creado);
+CREATE TABLE IF NOT EXISTS tienda_solicitudes (
+  id TEXT PRIMARY KEY,
+  producto_nombre TEXT NOT NULL,
+  creador_nombre TEXT NOT NULL,
+  email_paypal TEXT NOT NULL,
+  precio_centavos INTEGER NOT NULL,
+  descripcion TEXT NOT NULL,
+  enlace TEXT NOT NULL DEFAULT '',
+  estado TEXT NOT NULL DEFAULT 'pendiente',
+  creado TEXT NOT NULL
+);

@@ -5,6 +5,12 @@
 # Desplegar todo (esquema + Worker + chequeo):  bash desplegar.sh
 # Secreto admin (una sola vez, nunca en el repo):
 #             npx wrangler secret put BRAKVO_ADMIN_SECRETO
+# PayPal Payouts automático a creadores al llegar a $20 (Tienda 85/15).
+# Credenciales SOLO como secrets del Worker, nunca en repo/página/chat:
+#             npx wrangler secret put PAYPAL_CLIENT_ID
+#             npx wrangler secret put PAYPAL_SECRET
+# Sin esos secrets (o sin aprobación de Payouts) los pagos quedan en
+# cola automática con alerta en GET /admin/tienda/payouts.
 name = "brakvo-cloud"
 main = "worker.mjs"
 compatibility_date = "2026-12-01"
@@ -17,6 +23,8 @@ workers_dev = true
 PAYPAL_RECEPTOR = "shaseytheproducer@gmail.com"
 SITIO_URL = "https://brakvo.pages.dev"
 API_URL = "https://brakvo-cloud.shaseytheproducer.workers.dev"
+# Entorno de Payouts: "live" en producción, "sandbox" para probar.
+PAYPAL_ENV = "live"
 
 # Cron horario: expira órdenes pendientes >7 días y poda contadores.
 [triggers]

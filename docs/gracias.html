@@ -57,10 +57,171 @@ footer{margin-top:30px;color:var(--muted);font-size:.92rem;text-align:center}
     <p class="nota" id="ayuda"></p>
   </section>
 
+  <section class="card oculto" id="tienda-card" aria-live="polite">
+    <p class="kicker">TIENDA BRAKVO · TU COMPRA</p>
+    <h1 style="font-size:1.7rem">Tu producto de la Tienda Brakvo</h1>
+    <p class="estado" id="tienda-estado" style="margin-top:16px">Consultando tu orden…</p>
+    <div id="tienda-entrega" class="oculto">
+      <p class="nota">✅ Pago confirmado. Descarga tu producto y guarda tu recibo PDF:</p>
+      <p><a id="tienda-descargar" href="#" style="display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:800;padding:13px 20px;border-radius:12px;text-decoration:none;min-height:48px">⬇️ Descargar mi producto (ZIP)</a></p>
+      <p><button id="tienda-recibo" type="button">Descargar recibo PDF</button></p>
+      <p class="nota" id="tienda-reparto"></p>
+      <p class="nota">Guarda este enlace con tu token: es tu llave de descarga. ¿Creaste algo con tu pack? <a href="tienda.html">Véndelo en la Tienda Brakvo y quédate con el 85%</a>.</p>
+    </div>
+    <p class="nota" id="tienda-ayuda"></p>
+  </section>
+
   <footer>Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.<br>© 2026 Israel Requena Arzuaga. Todos los derechos reservados. Soporte WhatsApp 787 914 8153.</footer>
 </main>
 <script>
+// Modo Tienda Brakvo: orden tie_... -> descarga ZIP + recibo con reparto.
 (function () {
+  var params = new URLSearchParams(location.search);
+  var orden = params.get('orden') || '';
+  var token = params.get('token') || '';
+  if (orden.indexOf('tie_') !== 0) return;
+  window.__brakvoTienda = true;
+  var API = 'https://brakvo-cloud.shaseytheproducer.workers.dev';
+  document.querySelector('main > .kicker').textContent = 'TIENDA BRAKVO · COMPRA AUTOMÁTICA';
+  document.querySelector('main > h1').textContent = 'Gracias por tu compra';
+  document.querySelector('main > .sub').textContent = 'Esta página consulta tu orden sola. Cuando PayPal confirme el pago, aquí salen tu descarga ZIP y tu recibo PDF con el reparto 85/15 del neto.';
+  document.querySelector('section.card').classList.add('oculto');
+  var card = document.getElementById('tienda-card');
+  card.classList.remove('oculto');
+  var estadoEl = document.getElementById('tienda-estado');
+  var entregaEl = document.getElementById('tienda-entrega');
+  var ayudaEl = document.getElementById('tienda-ayuda');
+  var datos = null;
+  var intentos = 0;
+
+  function bytesWinAnsi(texto) {
+    var especiales = { '—': 0x97, '–': 0x96, '‘': 0x91, '’': 0x92, '“': 0x93, '”': 0x94, '•': 0x95, '…': 0x85, '€': 0x80 };
+    var out = [];
+    for (var i = 0; i < texto.length; i++) {
+      var ch = texto[i], code = texto.charCodeAt(i);
+      if (especiales[ch]) out.push(especiales[ch]);
+      else if (code < 256) out.push(code);
+      else out.push(63);
+    }
+    return out;
+  }
+  function escaparPDF(texto) {
+    return String(texto).replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
+  }
+  function generarReciboTienda(d) {
+    var fecha = d.pagado_en ? new Date(d.pagado_en).toLocaleString('es-PR') : '';
+    var r = d.reparto || {};
+    var lineas = [
+      { t: 'BRAKVO', f: 'F2', s: 30, salto: 40 },
+      { t: 'Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico.', f: 'F1', s: 11, salto: 16 },
+      { t: 'Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.', f: 'F1', s: 11, salto: 30 },
+      { t: 'RECIBO DE COMPRA — TIENDA BRAKVO', f: 'F2', s: 17, salto: 34 },
+      { t: 'Orden: ' + (d.orden || ''), f: 'F1', s: 12, salto: 22 },
+      { t: 'Fecha de pago: ' + fecha, f: 'F1', s: 12, salto: 22 },
+      { t: 'Producto: ' + (d.producto_nombre || d.producto || ''), f: 'F1', s: 12, salto: 22 },
+      { t: 'Creador: ' + (d.creador || ''), f: 'F1', s: 12, salto: 22 },
+      { t: 'Monto pagado: $' + Number(d.monto || 0).toFixed(2) + ' ' + (d.moneda || 'USD'), f: 'F2', s: 13, salto: 24 },
+      { t: 'Método de pago: ' + (d.metodo_pago || 'PayPal'), f: 'F1', s: 12, salto: 22 },
+      { t: 'Estado: Pagado', f: 'F1', s: 12, salto: 26 }
+    ];
+    if (d.reparto) {
+      lineas.push({ t: 'Reparto 85/15 del neto:', f: 'F2', s: 12, salto: 22 });
+      lineas.push({ t: '  Bruto: $' + Number(r.bruto).toFixed(2) + ' · Comisión PayPal' + (r.comision_estimada ? ' (estimada)' : '') + ': $' + Number(r.comision_paypal).toFixed(2) + ' · Neto: $' + Number(r.neto).toFixed(2), f: 'F1', s: 12, salto: 22 });
+      lineas.push({ t: '  Creador 85%: $' + Number(r.creador_85).toFixed(2) + ' · Brakvo 15%: $' + Number(r.brakvo_15).toFixed(2), f: 'F1', s: 12, salto: 22 });
+      if (r.producto_oficial) lineas.push({ t: '  Producto oficial Brakvo: ambas partes quedan en casa.', f: 'F1', s: 12, salto: 22 });
+      lineas.push({ t: '', f: 'F1', s: 12, salto: 8 });
+    }
+    if (d.email) lineas.push({ t: 'Email: ' + d.email, f: 'F1', s: 12, salto: 22 });
+    if (d.txn_id) lineas.push({ t: 'Transacción PayPal: ' + d.txn_id, f: 'F1', s: 12, salto: 22 });
+    lineas.push({ t: 'Soporte WhatsApp: 787 914 8153', f: 'F1', s: 12, salto: 22 });
+    lineas.push({ t: '© 2026 Israel Requena Arzuaga. Todos los derechos reservados.', f: 'F1', s: 11, salto: 16 });
+    var y = 742, contenido = '';
+    lineas.forEach(function (l) {
+      if (l.t) contenido += 'BT /' + l.f + ' ' + l.s + ' Tf 56 ' + y + ' Td (' + escaparPDF(l.t) + ') Tj ET\n';
+      y -= l.salto;
+    });
+    var objetos = [
+      '<< /Type /Catalog /Pages 2 0 R >>',
+      '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+      '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>',
+      '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
+      '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>',
+      '<< /Length ' + bytesWinAnsi(contenido).length + ' >>\nstream\n' + contenido + 'endstream'
+    ];
+    var bytes = bytesWinAnsi('%PDF-1.4\n');
+    var offsets = [];
+    objetos.forEach(function (obj, i) {
+      offsets.push(bytes.length);
+      bytes = bytes.concat(bytesWinAnsi((i + 1) + ' 0 obj\n' + obj + '\nendobj\n'));
+    });
+    var xref = bytes.length;
+    var tabla = 'xref\n0 ' + (objetos.length + 1) + '\n0000000000 65535 f \n';
+    offsets.forEach(function (o) { tabla += String(o).padStart(10, '0') + ' 00000 n \n'; });
+    tabla += 'trailer\n<< /Size ' + (objetos.length + 1) + ' /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF';
+    bytes = bytes.concat(bytesWinAnsi(tabla));
+    return new Blob([new Uint8Array(bytes)], { type: 'application/pdf' });
+  }
+
+  document.getElementById('tienda-recibo').addEventListener('click', function () {
+    if (!datos) return;
+    var url = URL.createObjectURL(generarReciboTienda(datos));
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'recibo-tienda-brakvo-' + (datos.orden || orden) + '.pdf';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    this.textContent = 'Recibo descargado ✓';
+  });
+
+  if (!token) {
+    estadoEl.textContent = 'Falta tu token en el enlace. Tu descarga aparecerá aquí cuando PayPal confirme el pago.';
+    ayudaEl.innerHTML = 'Vuelve a la <a href="tienda.html">Tienda Brakvo</a> o soporte WhatsApp 787 914 8153.';
+    return;
+  }
+  function consultar() {
+    intentos++;
+    fetch(API + '/tienda/ordenes/' + encodeURIComponent(orden) + '?token=' + encodeURIComponent(token))
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d.estado === 'pagada') {
+          datos = d;
+          estadoEl.textContent = '✅ Pago confirmado: ' + d.producto_nombre + ' — $' + Number(d.monto).toFixed(2) + ' USD';
+          document.getElementById('tienda-descargar').href = d.descarga_url;
+          if (d.reparto) {
+            document.getElementById('tienda-reparto').textContent =
+              'Reparto de tu compra: bruto $' + Number(d.reparto.bruto).toFixed(2) +
+              ', comisión PayPal' + (d.reparto.comision_estimada ? ' estimada' : '') + ' $' + Number(d.reparto.comision_paypal).toFixed(2) +
+              ', neto $' + Number(d.reparto.neto).toFixed(2) +
+              ' → creador 85% $' + Number(d.reparto.creador_85).toFixed(2) +
+              ', Brakvo 15% $' + Number(d.reparto.brakvo_15).toFixed(2) +
+              (d.reparto.producto_oficial ? ' (producto oficial: ambas partes quedan en casa).' : '.');
+          }
+          entregaEl.classList.remove('oculto');
+          return;
+        }
+        if (d.estado === 'pendiente') {
+          estadoEl.textContent = '⏳ Esperando confirmación de PayPal… (orden ' + orden + ') Tu descarga y tu recibo PDF aparecerán aquí cuando PayPal confirme el pago. Deja esta página abierta; se actualiza sola.';
+          if (intentos < 100) setTimeout(consultar, 3000);
+          else ayudaEl.textContent = 'Tarda más de lo normal. Si PayPal ya te cobró, soporte WhatsApp 787 914 8153 con tu orden ' + orden + '.';
+          return;
+        }
+        estadoEl.textContent = 'Estado de tu orden: ' + (d.estado || 'desconocido') + '.';
+        ayudaEl.textContent = d.aviso || d.error || 'Soporte WhatsApp 787 914 8153.';
+      })
+      .catch(function () {
+        estadoEl.textContent = 'No se pudo consultar tu orden. Reintentando…';
+        if (intentos < 100) setTimeout(consultar, 4000);
+      });
+  }
+  consultar();
+})();
+</script>
+
+<script>
+(function () {
+  if (window.__brakvoTienda) return;
   var API = 'https://brakvo-cloud.shaseytheproducer.workers.dev';
   var params = new URLSearchParams(location.search);
   var orden = params.get('orden') || '';

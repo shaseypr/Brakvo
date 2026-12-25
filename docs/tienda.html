@@ -1,0 +1,357 @@
+<!doctype html>
+<!-- Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico. © 2026 Israel Requena Arzuaga. Todos los derechos reservados. Licencia Propietaria Brakvo. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Tienda Brakvo: crea con Brakvo, vende aquí y quédate con el 85% del neto. Packs de juegos 3D, ejemplos y librerías. Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico.">
+<title>Brakvo | Tienda 85/15</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1218;--panel:#171e28;--panel2:#10161f;--line:#35424f;--text:#f4f7fa;--muted:#c2cdd8;--accent:#afff59;--accent-ink:#16210d;--gold:#ffd166}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 480px at 85% -10%,#1d2b1a 0%,var(--bg) 55%);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(920px,calc(100% - 32px));margin:auto;padding:18px 0 34px}
+a{color:var(--accent)}
+.brand{display:flex;gap:10px;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.name{font-weight:800;font-size:20px;color:var(--text);text-decoration:none}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-weight:700;font-size:13px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel2)}
+.hero{text-align:center;margin:26px 0 6px}
+.kicker{font:700 12px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.12em;color:var(--accent);margin:0 0 8px}
+h1{font-size:clamp(1.9rem,5.5vw,3rem);line-height:1.08;margin:0;letter-spacing:-.03em}
+.hero p{color:var(--muted);margin:10px auto 0;max-width:62ch}
+.owner{font-size:.88rem;font-weight:700;color:#e6ffd2}
+h2{font-size:1.45rem;margin:34px 0 6px}
+.sub{color:var(--muted);margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.card.destacada{border-color:#567849;background:linear-gradient(180deg,#1a2618,var(--panel))}
+.card h3{margin:0;font-size:1.08rem}
+.precio{font-size:2rem;font-weight:800;line-height:1;margin:4px 0}
+.precio small{font-size:.85rem;color:var(--muted);font-weight:700}
+.card p{color:var(--muted);margin:0;font-size:.94rem}
+.card ul{margin:6px 0 10px;padding-left:18px;color:var(--muted);font-size:.92rem}
+button,.cta{margin-top:auto;display:block;width:100%;text-align:center;text-decoration:none;font-weight:800;font-size:1rem;border-radius:11px;padding:12px;min-height:48px;border:0;cursor:pointer;background:var(--accent);color:var(--accent-ink)}
+button:hover,.cta:hover{filter:brightness(1.1)}
+button:disabled{opacity:.55;cursor:wait}
+.email-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:14px 0 0}
+.email-row label{font-weight:800}
+input,textarea,select{border-radius:9px;border:1px solid #5b6b7a;background:#0b1017;color:var(--text);padding:10px 12px;font-size:1rem;font-family:inherit}
+.email-row input{flex:1;min-width:190px;min-height:44px}
+.email-row span,.nota{color:var(--muted);font-size:.88rem}
+#compra-estado,#solicitud-estado{color:var(--gold);font-weight:700;text-align:center;min-height:1.4em}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.calc{display:grid;grid-template-columns:1fr 1.4fr;gap:18px;align-items:start}
+.calc label{font-weight:800;display:block;margin-bottom:6px}
+.calc input{width:100%;font-size:1.3rem;font-weight:800}
+.tabla{width:100%;border-collapse:collapse;font-size:.98rem}
+.tabla td{padding:7px 4px;border-bottom:1px solid var(--line)}
+.tabla td:last-child{text-align:right;font-weight:800}
+.tabla .total td{border-bottom:0;color:var(--accent);font-size:1.08rem}
+form.vende{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+form.vende .ancho{grid-column:1/-1}
+form.vende label{font-weight:700;font-size:.93rem;display:block;margin-bottom:5px}
+form.vende input,form.vende textarea{width:100%}
+form.vende textarea{min-height:96px;resize:vertical}
+.check{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:.93rem}
+.check input{width:22px;height:22px;flex:none;margin-top:2px}
+.oculto-hp{position:absolute;left:-9999px;top:-9999px;height:0;overflow:hidden}
+.terminos li,.faq p{color:var(--muted)}
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.faq section{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--panel2)}
+.faq h3{margin:0 0 5px;font-size:1rem}
+.faq p{margin:0;font-size:.93rem}
+footer{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);font-size:.87rem;color:var(--muted);text-align:center}
+footer nav{justify-content:center;margin-bottom:8px}
+.logo-nombre{display:inline-flex;align-items:center;gap:9px}.logo-brakvo{width:42px;height:42px;border-radius:10px;background:#fff;object-fit:contain;flex:none}
+@media(max-width:760px){.grid,.calc,.faq,form.vende{grid-template-columns:1fr}}
+</style>
+<meta name="theme-color" content="#0e1218">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+<main>
+  <header class="brand">
+    <a class="name logo-nombre" href="./"><img class="logo-brakvo" src="icono.png" alt="Brakvo" width="42" height="42">Brakvo</a>
+    <nav aria-label="Enlaces de Brakvo">
+      <a href="./">Playground</a>
+      <a href="aprende.html">Aprende gratis</a>
+      <a href="juegos.html">🎮 Juegos</a>
+      <a href="librerias.html">📚 Librerías</a>
+      <a href="tienda.html" aria-current="page">🛒 Tienda</a>
+      <a href="precios.html">Precios</a>
+      <a href="descargar.html">Descargar</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <p class="kicker">TIENDA BRAKVO · 85/15</p>
+    <h1>Crea con Brakvo. Vende aquí.<br>Quédate con el 85%.</h1>
+    <p>Compra packs oficiales listos para usar, o vende tu propio juego o programa hecho con Brakvo. El reparto es <strong>85% para el creador y 15% para Brakvo, del neto</strong> después de la comisión de PayPal.</p>
+    <p class="owner">Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.</p>
+  </section>
+
+  <h2>🛒 Packs oficiales</h2>
+  <p class="sub">Pagas con PayPal y al confirmar salen tu descarga ZIP y tu recibo PDF en la página. Sin cuenta y sin esperar email.</p>
+
+  <div class="grid" id="catalogo">
+    <article class="card">
+      <h3>🎮 Pack Plantillas Juegos 3D</h3>
+      <p class="precio">$15 <small>USD</small></p>
+      <p>Fortaleza, Carrera y Pelota 3D con código Brakvo editable.</p>
+      <ul>
+        <li>3 plantillas jugables completas</li>
+        <li>Motor de juegos incluido, sin internet</li>
+        <li>Guía corta del motor en español</li>
+        <li>Edita el código y ejecuta tu versión</li>
+      </ul>
+      <button type="button" data-producto="pack-juegos-3d">Comprar $15 con PayPal</button>
+    </article>
+    <article class="card">
+      <h3>📚 Pack Ejemplos y Librerías</h3>
+      <p class="precio">$10 <small>USD</small></p>
+      <p>Ejemplos listos para correr, editar y vender lo que crees.</p>
+      <ul>
+        <li>Tienda/dinero, estadística y mini-juego</li>
+        <li>Inventario y notas completos</li>
+        <li>Guía de las 12 librerías</li>
+        <li>Lo esencial del lenguaje, paso a paso</li>
+      </ul>
+      <button type="button" data-producto="pack-ejemplos-librerias">Comprar $10 con PayPal</button>
+    </article>
+    <article class="card destacada">
+      <h3>🏰 Todo Creador Brakvo</h3>
+      <p class="precio">$25 <small>USD</small></p>
+      <p>Ambos packs completos más el manual PDF de Brakvo.</p>
+      <ul>
+        <li>Plantillas Juegos 3D ($15)</li>
+        <li>Ejemplos y Librerías ($10)</li>
+        <li>Manual completo en PDF incluido</li>
+        <li>Todo en una sola descarga</li>
+      </ul>
+      <button type="button" data-producto="todo-creador-brakvo">Comprar $25 con PayPal</button>
+    </article>
+  </div>
+
+  <div class="email-row">
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="email" placeholder="tu@email.com">
+    <span>Email opcional, solo soporte. Tu descarga y recibo PDF salen en la página al pagar.</span>
+  </div>
+  <p id="compra-estado" aria-live="polite"></p>
+
+  <h2>🧮 Calculadora del reparto 85/15</h2>
+  <p class="sub">El 85/15 se calcula sobre el <strong>neto</strong>, no sobre el precio bruto: primero PayPal cobra su comisión. Ejemplo real con $10: comisión estimada $0.84, neto $9.16, creador <strong>$7.79</strong>, Brakvo <strong>$1.37</strong>. No son $8.50/$1.50.</p>
+  <section class="panel calc" aria-label="Calculadora de reparto">
+    <div>
+      <label for="calc-precio">Precio de tu producto (USD)</label>
+      <input id="calc-precio" type="number" min="1" max="500" step="0.01" value="10">
+      <p class="nota">Comisión PayPal estimada: 3.49% + $0.49 por venta. La comisión real que cobre PayPal en cada pago es la que manda en el ledger.</p>
+    </div>
+    <table class="tabla">
+      <tr><td>Precio bruto</td><td id="calc-bruto">$10.00</td></tr>
+      <tr><td>Comisión PayPal (estimada)</td><td id="calc-fee">−$0.84</td></tr>
+      <tr><td>Neto a repartir</td><td id="calc-neto">$9.16</td></tr>
+      <tr class="total"><td>Tú, creador (85% del neto)</td><td id="calc-creador">$7.79</td></tr>
+      <tr><td>Brakvo (15% del neto)</td><td id="calc-brakvo">$1.37</td></tr>
+    </table>
+  </section>
+
+  <h2>🚀 Vende tu creación</h2>
+  <p class="sub">¿Hiciste un juego o programa con Brakvo? Envía tu solicitud. La revisamos antes de publicar; si se aprueba, tu producto sale en esta tienda y cobras tu 85% del neto de cada venta.</p>
+  <section class="panel">
+    <form class="vende" id="form-solicitud" novalidate>
+      <div>
+        <label for="sol-producto">Nombre de tu producto</label>
+        <input id="sol-producto" maxlength="120" placeholder="Ej. Carreras del Malecón 3D" required>
+      </div>
+      <div>
+        <label for="sol-creador">Tu nombre de creador</label>
+        <input id="sol-creador" maxlength="120" placeholder="Ej. María de Ponce" required>
+      </div>
+      <div>
+        <label for="sol-email">Tu email de PayPal (ahí te pagamos)</label>
+        <input id="sol-email" type="email" autocomplete="email" placeholder="tu@paypal.com" required>
+      </div>
+      <div>
+        <label for="sol-precio">Precio en USD ($1 a $500)</label>
+        <input id="sol-precio" type="number" min="1" max="500" step="0.01" value="10" required>
+      </div>
+      <div class="ancho">
+        <label for="sol-descripcion">Descripción: qué es, qué trae y cómo se entrega</label>
+        <textarea id="sol-descripcion" maxlength="2000" placeholder="Ej. Juego 3D de carreras hecho en Brakvo, 3 pistas, se entrega como ZIP con el juego y guía. Lo hice yo completo." required></textarea>
+      </div>
+      <div class="ancho">
+        <label for="sol-enlace">Enlace a tu creación o demo (opcional)</label>
+        <input id="sol-enlace" type="url" maxlength="500" placeholder="https://...">
+      </div>
+      <div class="oculto-hp" aria-hidden="true">
+        <label for="sol-web">No rellenes esto</label>
+        <input id="sol-web" tabindex="-1" autocomplete="off">
+      </div>
+      <div class="ancho check">
+        <input id="sol-terminos" type="checkbox">
+        <label for="sol-terminos">Acepto los términos: revisión antes de publicar, reparto 85/15 del neto tras comisión PayPal, pago automático a mi PayPal cuando mi balance llegue a $20 una vez activado PayPal Payouts en la cuenta de la tienda (mientras se activa, rondas día 1 y 15, o antes por solicitud WhatsApp con $20+), reembolsos revierten el reparto, y mi producto es mío, hecho con Brakvo, sin nada ilegal ni copiado.</label>
+      </div>
+      <div class="ancho">
+        <button type="submit" id="sol-boton">Enviar mi solicitud de creador</button>
+      </div>
+    </form>
+    <p id="solicitud-estado" aria-live="polite"></p>
+  </section>
+
+  <h2>📜 Términos claros, sin letra pequeña escondida</h2>
+  <section class="panel terminos">
+    <ul>
+      <li><strong>Reparto:</strong> 85% para el creador y 15% para Brakvo, calculado sobre el <strong>neto</strong> de cada venta después de la comisión que cobre PayPal. Ejemplo: venta de $10, comisión estimada $0.84, neto $9.16, creador $7.79, Brakvo $1.37.</li>
+      <li><strong>Cuándo cobras: pago automático al llegar a $20.</strong> Cuando tu balance llega a <strong>$20</strong>, tu pago se envía <strong>automático a tu PayPal</strong> una vez activado PayPal Payouts en la cuenta de la tienda. El sistema revisa balances cada hora y envía tu 85% acumulado a tu email PayPal sin que tengas que pedirlo.</li>
+      <li><strong>Mientras Payouts se activa</strong> (requiere aprobación de PayPal en la cuenta de la tienda), el pago completo del comprador cae al PayPal de Israel Requena Arzuaga y tu 85% se paga desde ahí en rondas el <strong>día 1 y 15 de cada mes</strong> al llegar a $20, o antes si lo solicitas por <a href="https://wa.me/17879148153?text=Hola%20Israel%2C%20soy%20creador%20de%20la%20Tienda%20Brakvo%20y%20quiero%20solicitar%20mi%20pago%20de%20%2420%2B.">WhatsApp 787 914 8153</a> teniendo $20 o más, dentro de <strong>3 días laborables</strong> tras la ronda o tu solicitud. Si un pago automático no puede salir, queda <strong>en cola</strong> en el ledger, nunca se marca pagado sin envío real.</li>
+      <li><strong>Ledger transparente:</strong> cada venta queda registrada con bruto, comisión, neto, tu 85% y el 15% de Brakvo. Tu balance se marca <strong>pendiente / en cola / pagando / pagado / fallido, con fecha</strong>, y cada pago automático lleva un identificador único para que un reintento nunca te pague doble ni te deje sin pago.</li>
+      <li><strong>Revisión:</strong> ningún producto se publica sin revisión previa. Debe ser tuyo, hecho con Brakvo, funcional y legal. Nada copiado, nada ilegal, nada que engañe al comprador.</li>
+      <li><strong>Reembolsos:</strong> si PayPal reembolsa o revierte una venta, la entrega se revoca y el reparto de esa venta se revierte en el ledger. Si ya se te había pagado, se descuenta de tu próximo balance.</li>
+      <li><strong>Tu producto sigue siendo tuyo.</strong> Las librerías estándar de Brakvo son gratis también en programas comerciales, sin regalías. Brakvo solo cobra su 15% del neto cuando la venta ocurre en esta tienda.</li>
+      <li><strong>Productos oficiales:</strong> los packs de arriba son de Brakvo (Israel Requena Arzuaga); en ellos el 85% y el 15% quedan en casa.</li>
+    </ul>
+  </section>
+
+  <h2>❓ Preguntas frecuentes</h2>
+  <section class="faq">
+    <section>
+      <h3>¿Cuándo cobro mi 85%?</h3>
+      <p><strong>Automático al llegar a $20:</strong> cuando tu balance llega a $20, tu pago se envía automático a tu PayPal una vez activado PayPal Payouts en la cuenta de la tienda; el sistema revisa cada hora. Mientras Payouts se activa, cobras en rondas el <strong>día 1 y 15 de cada mes</strong>, o antes si lo solicitas por WhatsApp teniendo $20+, dentro de 3 días laborables. El ledger marca pendiente/en cola/pagado con fecha.</p>
+    </section>
+    <section>
+      <h3>¿El 85% es del precio completo?</h3>
+      <p>No: es del neto tras la comisión de PayPal. En una venta de $10 con comisión estimada de $0.84, el neto es $9.16 y tu 85% es $7.79. La calculadora de arriba te lo muestra con tu precio.</p>
+    </section>
+    <section>
+      <h3>¿Cómo recibo lo que compré?</h3>
+      <p>Al confirmar PayPal, la página de confirmación te da el botón de descarga ZIP y tu recibo PDF. Guarda ese enlace: lleva tu token personal de descarga.</p>
+    </section>
+    <section>
+      <h3>¿Puedo vender fuera de la tienda?</h3>
+      <p>Sí. Tus programas son tuyos y las librerías son gratis sin regalías. El 15% de Brakvo solo aplica a ventas hechas dentro de esta tienda, donde nosotros ponemos el escaparate, el cobro y la entrega.</p>
+    </section>
+    <section>
+      <h3>¿Qué pasa si me reembolsan una venta?</h3>
+      <p>Se revoca la entrega al comprador y el reparto de esa venta se revierte en el ledger. Si ya cobraste ese 85%, se descuenta de tu próximo balance.</p>
+    </section>
+    <section>
+      <h3>¿Necesito cuenta para comprar o vender?</h3>
+      <p>Para comprar no: email opcional y pagas con PayPal. Para vender solo necesitas tu email de PayPal y pasar la revisión de tu producto.</p>
+    </section>
+  </section>
+
+  <section class="panel" style="margin-top:22px">
+    <h3 style="margin-top:0">In English, in short</h3>
+    <p class="nota" style="font-size:.95rem">Brakvo Store: build with Brakvo, sell here, keep <strong>85% of the net</strong> after PayPal's fee (example: $10 sale, ~$0.84 fee, $9.16 net, you get $7.79, Brakvo $1.37). When your balance reaches $20, your payment is sent <strong>automatically to your PayPal</strong> once PayPal Payouts is activated on the store account (checked hourly). Until activation completes, payouts run in rounds on the <strong>1st and 15th</strong> of each month, or earlier on WhatsApp request with $20+, within 3 business days. Every sale is recorded in a ledger marked pending/queued/paid with date, and each automatic payout has a unique id so a retry never pays twice. Official packs above download as ZIP with a PDF receipt right after PayPal confirms.</p>
+  </section>
+
+  <footer>
+    <nav aria-label="Enlaces finales">
+      <a href="./">Playground</a>
+      <a href="juegos.html">Juegos</a>
+      <a href="librerias.html">Librerías</a>
+      <a href="comunidad.html">Comunidad</a>
+      <a href="precios.html">Precios</a>
+      <a href="https://github.com/shaseypr/Brakvo">GitHub</a>
+    </nav>
+    <p>Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.<br>© 2026 Israel Requena Arzuaga. Todos los derechos reservados. Soporte WhatsApp 787 914 8153.</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var API = 'https://brakvo-cloud.shaseytheproducer.workers.dev';
+  var estado = document.getElementById('compra-estado');
+  var email = document.getElementById('email');
+
+  // Compra: el precio lo pone el servidor según el producto, nunca el cliente.
+  document.querySelectorAll('[data-producto]').forEach(function (boton) {
+    boton.addEventListener('click', function () {
+      if (email.value.trim() && email.value.indexOf('@') < 1) {
+        estado.textContent = 'Ese email no se ve válido. Corrígelo o déjalo vacío: es opcional, tu descarga y recibo salen al pagar.';
+        email.focus();
+        return;
+      }
+      var botones = document.querySelectorAll('[data-producto]');
+      botones.forEach(function (b) { b.disabled = true; });
+      estado.textContent = 'Creando tu orden y llevándote a PayPal…';
+      fetch(API + '/tienda/ordenes', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ producto: boton.dataset.producto, email: email.value.trim() })
+      }).then(function (r) { return r.json(); }).then(function (d) {
+        if (d.ok && d.pago_url) {
+          try { localStorage.setItem('brakvo-tienda-orden-estado', d.estado_url); } catch (e) {}
+          location.href = d.pago_url;
+        } else {
+          estado.textContent = d.error || 'No se pudo crear la orden. Intenta de nuevo o soporte WhatsApp 787 914 8153.';
+          botones.forEach(function (b) { b.disabled = false; });
+        }
+      }).catch(function () {
+        estado.textContent = 'No se pudo conectar. Intenta de nuevo o soporte WhatsApp 787 914 8153.';
+        botones.forEach(function (b) { b.disabled = false; });
+      });
+    });
+  });
+
+  // Calculadora 85/15 del neto (misma fórmula estimada del servidor).
+  var precio = document.getElementById('calc-precio');
+  function dinero(n) { return '$' + n.toFixed(2); }
+  function calcular() {
+    var bruto = Math.max(0, parseFloat(precio.value) || 0);
+    var fee = Math.round(bruto * 100 * 0.0349) / 100 + 0.49;
+    if (bruto <= 0) fee = 0;
+    var neto = Math.max(0, bruto - fee);
+    var creador = Math.round(neto * 0.85 * 100) / 100;
+    var brakvo = Math.round((neto - creador) * 100) / 100;
+    document.getElementById('calc-bruto').textContent = dinero(bruto);
+    document.getElementById('calc-fee').textContent = '−' + dinero(fee);
+    document.getElementById('calc-neto').textContent = dinero(neto);
+    document.getElementById('calc-creador').textContent = dinero(creador);
+    document.getElementById('calc-brakvo').textContent = dinero(brakvo);
+  }
+  precio.addEventListener('input', calcular);
+  calcular();
+
+  // Solicitud de creador.
+  var form = document.getElementById('form-solicitud');
+  var solEstado = document.getElementById('solicitud-estado');
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var datos = {
+      producto_nombre: document.getElementById('sol-producto').value.trim(),
+      creador_nombre: document.getElementById('sol-creador').value.trim(),
+      email_paypal: document.getElementById('sol-email').value.trim(),
+      precio: parseFloat(document.getElementById('sol-precio').value),
+      descripcion: document.getElementById('sol-descripcion').value.trim(),
+      enlace: document.getElementById('sol-enlace').value.trim(),
+      sitio_web: document.getElementById('sol-web').value,
+      acepta_terminos: document.getElementById('sol-terminos').checked
+    };
+    var boton = document.getElementById('sol-boton');
+    boton.disabled = true;
+    solEstado.textContent = 'Enviando tu solicitud…';
+    fetch(API + '/tienda/solicitudes', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(datos)
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      solEstado.textContent = d.ok ? ('✅ ' + d.aviso) : (d.error || 'No se pudo enviar. Intenta de nuevo o WhatsApp 787 914 8153.');
+      if (d.ok) form.reset();
+      boton.disabled = false;
+    }).catch(function () {
+      solEstado.textContent = 'No se pudo conectar. Intenta de nuevo o WhatsApp 787 914 8153.';
+      boton.disabled = false;
+    });
+  });
+})();
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(function(){});</script>
+</body>
+</html>

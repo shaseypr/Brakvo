@@ -20,6 +20,12 @@
 //   POST /admin/recargar        suma ejecuciones a una clave existente
 //   GET  /admin/stats           órdenes, ingresos, claves activas (admin)
 //   GET  /admin/ordenes         últimas órdenes, email enmascarado (admin)
+//   Tienda Brakvo 85/15 (cloud/tienda.mjs): GET /tienda/productos,
+//   POST /tienda/ordenes, GET /tienda/ordenes/:id?token=.. (estado),
+//   GET /tienda/ordenes/:id/descargar?token=.. (ZIP solo pagada+token),
+//   POST /tienda/solicitudes (vender tu creación, revisión previa),
+//   GET /admin/tienda/ventas|solicitudes, POST /admin/tienda/pagar-creador.
+//   El IPN distingue Cloud (custom ord_...) de Tienda (custom tie_...).
 //
 // Las claves se guardan SOLO como hash SHA-256 en D1 (binding DB), con
 // descuento atómico de ejecuciones (metering exacto). La clave de una orden
@@ -30,6 +36,7 @@
 // PAYPAL_RECEPTOR (email que recibe), SITIO_URL (páginas), API_URL (este Worker).
 
 import '../docs/brakvo-engine.js';
+import { crearTienda } from './tienda.mjs';
 
 const VERSION = '0.4.0-dev.1';
 const FRASE =
@@ -43,6 +50,11 @@ const MAX_SALIDA = 20000; // caracteres de salida devuelta
 const RITMO_POR_MINUTO = 60; // ejecuciones por clave/IP por minuto
 const ORDENES_POR_HORA_IP = 20; // órdenes nuevas por IP por hora (anti-spam)
 const ORDEN_VENCE_DIAS = 7; // orden pendiente sin pagar expira a los 7 días
+
+const tienda = crearTienda({
+  json, sha256Hex, igualSeguro, aleatorioHex, limiteOk, leerJson, config, log,
+  generarManualPdf,
+});
 
 const PAQUETES = {
   cloud10: { ejecuciones: 10000, montoCentavos: 1000, nombre: 'Brakvo Cloud 10,000 ejecuciones' },
@@ -790,6 +802,10 @@ async function paypalIpn(request, env) {
     return new Response('INVALID', { status: 400 });
   }
   const p = new URLSearchParams(cuerpo);
+  // Tienda Brakvo: mismo IPN verificado, órdenes tie_... van a tienda.mjs.
+  if ((p.get('custom') || p.get('invoice') || '').startsWith('tie_')) {
+    return await tienda.ipn(p, env, cfg);
+  }
   const ordenId = p.get('custom') || p.get('invoice') || '';
   const txnId = p.get('txn_id') || '';
   const estadoPago = p.get('payment_status') || '';
@@ -901,6 +917,8 @@ async function admin(request, env, ruta) {
   }
   const db = env.DB;
 
+  if (ruta.startsWith('/admin/tienda/')) return await tienda.admin(request, env, ruta);
+
   if (ruta === '/admin/stats' && request.method === 'GET') {
     const porEstado = await db
       .prepare('SELECT estado, COUNT(*) AS n, COALESCE(SUM(monto_centavos),0) AS centavos FROM ordenes GROUP BY estado')
@@ -998,6 +1016,10 @@ async function limpieza(env) {
     .prepare('UPDATE ordenes SET estado = ? WHERE estado = ? AND creado < ? RETURNING id')
     .bind('expirada', 'pendiente', limiteOrden)
     .all();
+  await db
+    .prepare('UPDATE tienda_ordenes SET estado = ? WHERE estado = ? AND creado < ?')
+    .bind('expirada', 'pendiente', limiteOrden)
+    .run();
   const dia = new Date().toISOString().slice(0, 10);
   await db.prepare("DELETE FROM demo WHERE llave NOT LIKE ?").bind(`%:${dia}`).run();
   const minutoViejo = Math.floor(Date.now() / 60000) - 180;
@@ -1008,6 +1030,14 @@ async function limpieza(env) {
     .bind(minutoViejo)
     .run();
   log('limpieza', { ordenes_expiradas: (expiradas.results || []).length });
+  // Cron horario también corre los Payouts automáticos de la Tienda:
+  // balances de creadores >= $20 se pagan solos vía PayPal Payouts si
+  // las credenciales están en secrets; si no, quedan en cola con alerta.
+  try {
+    await tienda.procesarPayouts(env);
+  } catch (e) {
+    log('tienda_payouts_error_cron', { detalle: String(e && e.message || e).slice(0, 160) });
+  }
 }
 
 export default {
@@ -1028,6 +1058,7 @@ export default {
             comprar: 'POST /ordenes { "paquete": "cloud10"|"cloud100", "email": "opcional" } -> pago PayPal automático; recibo PDF y manual PDF incluido en la página al pagar',
             estado_orden: 'GET /ordenes/:id?token=... (entrega la clave una vez tras pago)',
             manual: 'GET /ordenes/:id/manual?token=TOKEN (manual PDF incluido, solo orden pagada)',
+            tienda: 'GET /tienda/productos · POST /tienda/ordenes { "producto": "pack-juegos-3d", "email": "opcional" } -> pago PayPal; descarga ZIP y recibo tras confirmar. Creadores: 85% del neto, pago automático al llegar a $20 vía PayPal Payouts una vez activado (mientras, rondas 1 y 15). https://brakvo.pages.dev/tienda.html',
           },
           demo: `Clave demo pública "${CLAVE_DEMO}": ${DEMO_POR_DIA_IP} ejecuciones/día por IP.`,
           paquetes:
@@ -1041,6 +1072,13 @@ export default {
       if (request.method === 'GET' && mManual) return await manualOrden(request, env, mManual[1]);
       const mOrden = ruta.match(/^\/ordenes\/(ord_[0-9a-f]{24})$/);
       if (request.method === 'GET' && mOrden) return await estadoOrden(request, env, mOrden[1]);
+      if (request.method === 'GET' && ruta === '/tienda/productos') return await tienda.catalogo(request, env);
+      if (request.method === 'POST' && ruta === '/tienda/ordenes') return await tienda.crearOrden(request, env);
+      const mTiendaDescarga = ruta.match(/^\/tienda\/ordenes\/(tie_[0-9a-f]{24})\/descargar$/);
+      if (request.method === 'GET' && mTiendaDescarga) return await tienda.descargar(request, env, mTiendaDescarga[1]);
+      const mTiendaOrden = ruta.match(/^\/tienda\/ordenes\/(tie_[0-9a-f]{24})$/);
+      if (request.method === 'GET' && mTiendaOrden) return await tienda.estadoOrden(request, env, mTiendaOrden[1]);
+      if (request.method === 'POST' && ruta === '/tienda/solicitudes') return await tienda.crearSolicitud(request, env);
       if (request.method === 'POST' && ruta === '/paypal/ipn') return await paypalIpn(request, env);
       if (ruta.startsWith('/admin/')) return await admin(request, env, ruta);
       return json({ ok: false, error: 'Ruta no encontrada. Usa GET /salud, POST /ejecutar o POST /ordenes' }, 404);

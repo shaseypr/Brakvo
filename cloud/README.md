@@ -90,3 +90,60 @@ curl -X POST https://brakvo-cloud.shaseytheproducer.workers.dev/admin/recargar \
   primera venta real es la prueba final de que PayPal acepta el flujo
   `_xclick` + IPN en esta cuenta. Si PayPal rechazara pagos web en la
   cuenta, el paso sería convertirla a cuenta Business (gratis) en PayPal.
+
+## Tienda Brakvo 85/15 y Payouts automático
+
+Página: https://brakvo.pages.dev/tienda.html · Código: `tienda.mjs`
+(packs generados por `generar-tienda.mjs` desde archivos reales del repo;
+la entrega ZIP solo sale con orden pagada + token, nunca pública).
+
+- Catálogo en servidor (`tienda_productos`): Pack Plantillas Juegos 3D
+  $15, Pack Ejemplos y Librerías $10, Todo Creador Brakvo $25. El precio
+  nunca viene del cliente. Mismo flujo `_xclick` + IPN verificado que
+  Cloud; el IPN distingue Cloud (`custom ord_...`) de Tienda (`tie_...`).
+- Reparto **85% creador / 15% Brakvo del neto** tras comisión PayPal
+  (`mc_fee` real del IPN; si no viene, estimación 3.49% + $0.49 marcada
+  estimada). Ejemplo $10: fee $0.84, neto $9.16, creador $7.79, Brakvo
+  $1.37. Ledger en `tienda_ventas`, solicitudes en `tienda_solicitudes`.
+- **Pago automático al llegar a $20**: el cron horario
+  (`procesarPayouts`) revisa balances de creadores ≥ $20.00 y crea un
+  PayPal Payout idempotente (`sender_batch_id` único por creador +
+  conjunto de ventas, `sender_item_id` = payout) a su email PayPal.
+  Ledger: `pendiente → en_cola → pagando → pagado/fallido` con fecha.
+  Reintentos reusan el mismo `sender_batch_id`: nunca doble pago.
+- **Sin credenciales o sin aprobación de Payouts**: el pago queda
+  `en_cola` automática con alerta en `GET /admin/tienda/payouts`
+  (secreto admin), jamás marcado pagado sin envío real. Mientras tanto
+  Israel paga en rondas día 1 y 15 (o antes por solicitud WhatsApp con
+  $20+, dentro de 3 días laborables) y marca con
+  `POST /admin/tienda/pagar-creador`, lo que cancela el payout en cola
+  de esas ventas para que el automático no pague doble.
+- Admin: `GET /admin/tienda/ventas`, `GET /admin/tienda/solicitudes`,
+  `GET /admin/tienda/payouts`,
+  `POST /admin/tienda/payouts/procesar` (corre el cron ahora mismo),
+  `POST /admin/tienda/pagar-creador`,
+  `POST /admin/tienda/solicitud-estado`.
+
+### Activar Payouts automático (lo que debe hacer Israel, una sola vez)
+
+1. Convertir la cuenta PayPal receptora a **Business** (Configuración →
+   Información de la cuenta → Convertir a Business; gratis).
+2. En **developer.paypal.com** → Apps & Credentials → crear una app
+   **Live** para la Tienda Brakvo y copiar su **Client ID** y **Secret**.
+3. Solicitar/activar **Payouts** en esa cuenta/app (PayPal lo aprueba
+   caso por caso; puede pedir datos del negocio). Sin esta aprobación
+   la API responde sin permiso y los pagos quedan en cola con alerta.
+4. Entregar Client ID y Secret **por vía segura** (nunca por chat ni en
+   el repo): se guardan como secrets del Worker con
+   `npx wrangler secret put PAYPAL_CLIENT_ID` y
+   `npx wrangler secret put PAYPAL_SECRET` desde `cloud/`, con
+   `PAYPAL_ENV = "live"` en `wrangler.toml` (usa `"sandbox"` para probar
+   con credenciales sandbox primero).
+5. Verificar con `GET /admin/tienda/payouts`: debe decir
+   `credenciales_configuradas: true` y sin alerta. Desde ahí, cada
+   balance de creador que llegue a $20 se paga solo en el cron horario.
+
+Tests: `node cloud/test.mjs` (Cloud 21 grupos) y
+`node cloud/test-tienda.mjs` (Tienda+Payouts 18 grupos con mock PayPal:
+$19.99 no paga, $20.00 un solo payout, reintento sin duplicar, fallo
+reintentable, sin credenciales en cola).

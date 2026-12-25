@@ -1,18 +1,29 @@
-# Roadmap privado de Brakvo
+# Hoja de ruta de Brakvo
+
+**Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.**
 
 ## Entregado
 
-- `0.2.0-dev.2`: CLI Linux x86-64 con 26 palabras clave en español, comandos y guías bilingües, compilación nativa y WebAssembly a través de Blood 0.0.22.
-- Baterías HTTP, SQLite/SQL y UI web: fuentes de origen incluidas y llamadas verificadas en pruebas de un archivo. Aún no se integran con `ejecutar` ni `compilar`.
-- Laboratorio web privado para cambiar dos números y ejecutar una función de ejemplo ya compilada. No compila texto editable.
+- `0.3.0-dev.1`: **núcleo independiente de Blood** — lexer, parser e
+  intérprete propios en Go, sandbox por defecto (sin shell/red/archivos/
+  entorno), español e inglés, funciones/recursión, condicionales, bucles,
+  listas/mapas, interpolación, `intenta/captura`, pruebas `prueba/test`,
+  errores con línea/columna bilingües y límites de seguridad. Corre
+  `hola.brakvo`, `hello.brakvo` y `ejemplo.brakvo` sin `BRAKVO_BLOOD`.
+- `0.2.0-dev.2`: etapa anterior derivada de Blood 0.0.22 (CLI traductora,
+  playground WebAssembly de demostración). Queda como legado.
 
 ## Pendiente
 
-- Compilador autoalojado: retomar cuando haya una máquina con más memoria. Ver `autoalojamiento.md` para probar el punto fijo y los dos dialectos.
-- Ampliar la sintaxis y los diagnósticos en español, y el uso de bibliotecas desde programas completos.
+- Compilación nativa y WebAssembly desde el núcleo propio.
+- Baterías opcionales seguras (SQLite/HTTP/UI) con capacidades explícitas
+  por flag del usuario, nunca por defecto.
+- `segun/match`, estructuras/enumeraciones con semántica completa y chequeo
+  de tipos estático opcional.
+- Playground web que compile/ejecute código editable con el núcleo propio.
+- Gestor de paquetes y biblioteca estándar más amplia, sin romper el sandbox.
 
-## Backlog aprobado, sin iniciar
+## Backlog, sin iniciar
 
-- **Puente Brakvo↔Python:** usar bibliotecas de Python desde Brakvo, al estilo de PyCall de Julia. Empezar por las bibliotecas más pedidas cuando se priorice esta fase grande; la lista aún no está decidida. No iniciar diseño ni implementación en el tramo actual.
-
-**Pausa:** no iniciar nuevos hitos ni cambios de GitHub mientras se espera la respuesta del usuario sobre GitHub o una instrucción para retomar. Todo sigue privado; cualquier publicación pública requiere autorización expresa.
+- Puente Brakvo↔Python al estilo PyCall, solo si se prioriza y con el mismo
+  modelo de capacidades explícitas.

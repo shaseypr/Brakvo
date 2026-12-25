@@ -12,7 +12,7 @@
 </style>
 </head>
 <body><main>
-<header class="brand"><div class="name">Brakvo</div><span class="chip">0.2.0-dev.2</span></header>
+<header class="brand"><div class="name">Brakvo</div><span class="chip">0.3.0-dev.1</span></header>
 <section class="hero"><p class="kicker">LABORATORIO 01 / WEBASSEMBLY</p><h1>Programa en español.<br>Ejecuta en el navegador.</h1><p>Cambia los números para llamar a una función de Brakvo compilada a WebAssembly. Funciona sin conexión.</p></section>
 <div class="grid"><section class="card" aria-labelledby="source"><h2 id="source">demo.brakvo</h2><pre class="code"><code><span class="comment">// brakvo:es</span>
 @export("calcular")
@@ -24,7 +24,7 @@
     <span class="kw">retorna</span> 42u8
 }</code></pre></section>
 <section class="card run" aria-labelledby="runner"><h2 id="runner">Ejecutar calcular()</h2><form class="pad" id="form"><div class="fields"><label>Base<input name="base" type="number" min="0" max="65535" step="1" required value="7"></label><label>Factor<input name="factor" type="number" min="0" max="65535" step="1" required value="6"></label></div><button disabled>Ejecutar</button><output role="status" aria-live="polite">Cargando módulo…</output></form></section></div>
-<footer>El código se muestra como referencia. La página ejecuta un módulo WebAssembly equivalente a demo.brakvo; no incluye un compilador web.</footer>
+<footer>Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico. El código se muestra como referencia; la página ejecuta un módulo WebAssembly equivalente a demo.brakvo y no incluye un compilador web. El núcleo independiente corre con la CLI del repo, sin Blood.</footer>
 </main>
 <script>
 'use strict';

@@ -1,0 +1,29 @@
+// brakvo:es
+// Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico.
+// Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.
+privado funcion fib(n) {
+    si n < 2 {
+        retorna n
+    }
+    retorna fib(n - 1) + fib(n - 2)
+}
+
+publico funcion main() {
+    sea total = 0
+    para i en 1..=5 {
+        total = total + i
+    }
+    sea isla = {"nombre": "Puerto Rico", "pueblo": "Juncos"}
+    imprimir("Hola desde ${isla["pueblo"]}, ${isla["nombre"]}")
+    imprimir("fib(10) = ${fib(10)}")
+    imprimir("1+2+3+4+5 = ${total}")
+    si fib(10) == 55 && total == 15 {
+        imprimir("Brakvo independiente: ok")
+    } sino {
+        imprimir("algo salio mal")
+    }
+}
+
+prueba "fib y suma" {
+    afirma fib(10) == 55
+}

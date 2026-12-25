@@ -5,7 +5,7 @@
 publico funcion main() {
     archivos.escribir("saludo.txt", "Hola, Juncos")
     imprimir(archivos.leer("saludo.txt"))
-    bd.abrir("ejemplo-ia")
+    bd.abrir("ejemplo-bd")
     bd.poner("lenguaje", "Brakvo")
     imprimir("bd dice: ${bd.obtener("lenguaje")}")
 }

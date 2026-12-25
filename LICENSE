@@ -20,8 +20,8 @@ PERMITIDO GRATIS, sin pedir permiso:
 4. Citar fragmentos cortos de la documentación con atribución a
    Israel Requena Arzuaga, y referirse al lenguaje por su nombre Brakvo
    para indicar compatibilidad (ver TRADEMARK.md).
-5. Que asistentes/modelos de IA ayuden a escribir código EN Brakvo y a
-   explicar el lenguaje usando la documentación pública.
+5. Usar herramientas de terceros para ayudarte a escribir código EN
+   Brakvo y a explicar el lenguaje usando la documentación pública.
 
 LIBRERÍAS ESTÁNDAR OFICIALES — USO LIBRE COMERCIAL:
 Las 12 librerías oficiales estándar de Brakvo (matematicas, texto, listas,
@@ -72,7 +72,7 @@ Copyright © 2026 Israel Requena Arzuaga, from Juncos, Puerto Rico.
 All rights reserved, from Brakvo v0.4.0-dev.1 onward.
 Free: use official binaries/playground; write, run, share and sell your own
 programs written IN Brakvo, including compiled programs with the unmodified
-embedded runtime; AI assistants may help write Brakvo code. The 12 official
+embedded runtime; third-party tools may help you write Brakvo code. The 12 official
 standard libraries are free to use in your own programs, including commercial
 and sold programs compiled with the libraries embedded, with no royalties and
 no permission needed; you may not extract or resell the libraries themselves,

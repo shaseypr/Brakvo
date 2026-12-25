@@ -5,7 +5,7 @@ Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel 
 
 API en producción: `https://brakvo-cloud.shaseytheproducer.workers.dev`
 Comprar: https://brakvo.pages.dev/precios.html#comprar ·
-Guía clientes/IA: [`../docs/cloud.md`](../docs/cloud.md) ·
+Guía para clientes: [`../docs/cloud.md`](../docs/cloud.md) ·
 Página pública: https://brakvo.pages.dev/cloud.html
 
 ## Cómo corre solo el negocio

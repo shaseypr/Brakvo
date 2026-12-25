@@ -204,5 +204,5 @@ versiones. El material legado de Blood conserva sus avisos MIT de terceros.
 Ver [LICENSE](LICENSE), [NOTICE.md](NOTICE.md), [TRADEMARK.md](TRADEMARK.md)
 y [licenses/](licenses/).
 
-- [Guía rápida](docs/guia.md) · [Guía técnica](docs/ia.md) · [Gramática EBNF](docs/gramatica.md) · [llms.txt](llms.txt) · [Documentación en español](cli/LEEME.md) · [English documentation](cli/README.md) · [Extensión VS Code](vscode-brakvo/README.md)
+- [Guía rápida](docs/guia.md) · [Gramática EBNF](docs/gramatica.md) · [Documentación en español](cli/LEEME.md) · [English documentation](cli/README.md) · [Extensión VS Code](vscode-brakvo/README.md)
 - [Seguridad](SECURITY.md) · [Hoja de ruta](docs/roadmap.md) · [Propiedad y avisos](NOTICE.md) · [Comunidad](https://brakvo.pages.dev/comunidad.html) · [Librerías](https://brakvo.pages.dev/librerias.html) · [Contribuir](CONTRIBUTING.md) · [Código de Conducta](CODE_OF_CONDUCT.md)

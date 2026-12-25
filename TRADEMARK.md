@@ -14,8 +14,8 @@ ante la USPTO ni otra oficina. No se afirma registro alguno.
 ## Uso permitido del nombre
 
 - Referirse al lenguaje oficial: «escrito en Brakvo», «compatible con
-  Brakvo», «programa Brakvo», tutoriales, artículos, videos y respuestas de
-  IA que expliquen o ayuden a programar en Brakvo.
+  Brakvo», «programa Brakvo», tutoriales, artículos, videos y guías que
+  expliquen o ayuden a programar en Brakvo.
 - Nombrar tu programa propio indicando que está hecho con Brakvo, sin
   sugerir que es oficial ni respaldado por el dueño.
 

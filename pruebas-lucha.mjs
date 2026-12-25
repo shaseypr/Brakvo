@@ -9,7 +9,19 @@ check('boton atras', html.includes('← Atrás'));
 check('4 luchadores en Brakvo', (html.match(/crear_luchador\(/g) || []).length >= 4);
 check('remate propio', html.includes('Sello de la Fortaleza'));
 check('createSession', html.includes('createSession'));
-check('controles J K L U', ['KeyJ','KeyK','KeyL','KeyU'].every(k => html.includes(k)));
+check('controles J K L U O I', ['KeyJ','KeyK','KeyL','KeyU','KeyO','KeyI'].every(k => html.includes(k)));
+check('poses por luchador', ['kael-poses','amanita-poses','guardian-poses','robot-poses'].every(a => html.includes(a)));
+check('magia unica', ['Onda del Sol','Esporas Reales','Bola de Magma','Láser Visor','Teletransporte Sello','Enredadera Hongo','Suelo de Lava','Misil Teledirigido'].every(a => html.includes(a)));
+check('remates por luchador', ['Sello de la Fortaleza','Jardín de Amanita','Corazón del Volcán','Sobrecarga Total'].every(a => html.includes(a)));
+check('sangre ajustable', html.includes('btn-sangre') && html.includes('sea sangre = 1'));
+check('brazo sale y vuelve', html.includes('arrancarBrazo') && html.includes('brazosVolando') && html.includes('Pegado otra vez'));
+check('gritos sintetizados', html.includes('function grito'));
+check('entorno vivo', html.includes('dibujarEntorno') && html.includes('ambiente'));
+check('apk 1.1', html.includes('Brakvo-Lucha-1.1.apk'));
+for (const a of ['kael-poses','amanita-poses','guardian-poses','robot-poses','brazo-kael','brazo-amanita','brazo-guardian','brazo-robot']) {
+  const p2 = `docs/lucha/${a}.webp`;
+  check('asset ' + a, existsSync(p2) && statSync(p2).size > 3000);
+}
 check('gamepad', html.includes('getGamepads'));
 check('sin marcas ajenas', !/mortal|netherrealm|warner|fatality/i.test(html));
 for (const a of ['kael','amanita','guardian','robot','arena-fortaleza','arena-cueva','arena-volcan']) {

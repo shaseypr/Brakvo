@@ -191,7 +191,7 @@ grupo('regresión arranque: registro alActualizar, enlaces, overlay y caché', (
   assert.match(motor, /webglcontextlost/);
   assert.match(motor, /webglcontextrestored/);
   const sw = readFileSync(new URL('./docs/sw.js', import.meta.url), 'utf8');
-  assert.match(sw, /brakvo-v12-lucha/);
+  assert.match(sw, /brakvo-v13-lucha-brutal/);
   assert.match(sw, /esJuego/);
   const pelota = readFileSync(new URL('./docs/juego-pelota.html', import.meta.url), 'utf8');
   for (const id of ['btn-esperar','btn-suave','btn-fuerte','mensaje','lanzamiento','error-juego']) {

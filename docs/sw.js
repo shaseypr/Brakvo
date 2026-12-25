@@ -1,13 +1,15 @@
 /* Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.
    Service worker: la app funciona sin internet; precios/compra siempre frescos de la red. */
 'use strict';
-var CACHE = 'brakvo-v12-lucha';
+var CACHE = 'brakvo-v13-lucha-brutal';
 var ESTATICOS = [
   '/', '/index.html', '/aprende.html', '/juego-pelota.html', '/descargar.html',
   '/facil.html', '/cloud.html', '/brakvo-engine.js', '/motor-juegos.js',
   '/juegos.html', '/juego-3d.html', '/plataformas.html', '/en-vivo.html', '/librerias.html', '/comunidad.html', '/manifest.webmanifest',
   '/plataformas-logo.png', '/plataformas-icono.png', '/consola.html', '/lucha.html', '/lucha-logo.webp',
   '/lucha/kael.webp', '/lucha/amanita.webp', '/lucha/guardian.webp', '/lucha/robot.webp',
+  '/lucha/kael-poses.webp', '/lucha/amanita-poses.webp', '/lucha/guardian-poses.webp', '/lucha/robot-poses.webp',
+  '/lucha/brazo-kael.webp', '/lucha/brazo-amanita.webp', '/lucha/brazo-guardian.webp', '/lucha/brazo-robot.webp',
   '/lucha/arena-fortaleza.webp', '/lucha/arena-cueva.webp', '/lucha/arena-volcan.webp', '/icono-192.png', '/icono-512.png', '/apple-touch-icon.png', '/icono.png', '/logo.png', '/favicon.ico'
 ];
 self.addEventListener('install', function (e) {

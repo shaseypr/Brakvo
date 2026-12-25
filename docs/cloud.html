@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Brakvo Cloud: API segura para ejecutar Brakvo en sandbox. Para IA y empresas. Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico.">
+<title>Brakvo | Cloud — API segura para IA y empresas</title>
+<style>
+:root{--bg:#0d1117;--card:#161b22;--line:#30363d;--text:#e6edf3;--muted:#9fb0c3;--accent:#2ea043;--blue:#388bfd}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+main{width:min(920px,calc(100% - 36px));margin:0 auto;padding:28px 0 44px}
+nav{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:26px}nav a{color:var(--blue);text-decoration:none;font-weight:600}
+.kicker{color:var(--accent);font-weight:700;letter-spacing:.08em;font-size:.82rem;margin:0 0 8px}
+h1{font-size:clamp(2rem,5vw,3.2rem);letter-spacing:-.03em;margin:0 0 12px}
+.sub{color:var(--muted);max-width:72ch;font-size:1.08rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:22px}
+pre{background:#010409;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;font-size:.92rem}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:16px}
+.precio{font-size:2rem;font-weight:800}.precio small{font-size:1rem;color:var(--muted);font-weight:500}
+.cta{display:inline-block;margin-top:14px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:12px 18px;border-radius:12px}
+.cta.azul{background:var(--blue)}
+textarea{width:100%;min-height:130px;background:#010409;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:14px;font-family:ui-monospace,Menlo,monospace;font-size:.95rem}
+button{margin-top:12px;background:var(--accent);color:#fff;border:0;font-weight:700;padding:12px 20px;border-radius:12px;cursor:pointer;font-size:1rem}
+#salida{white-space:pre-wrap;min-height:56px}
+footer{margin-top:34px;color:var(--muted);font-size:.92rem}
+</style>
+</head>
+<body>
+<main>
+  <nav>
+    <a href="index.html">Playground</a>
+    <a href="precios.html">Precios</a>
+    <a href="cloud.html" aria-current="page">Cloud</a>
+    <a href="https://github.com/shaseypr/Brakvo">GitHub</a>
+  </nav>
+
+  <p class="kicker">BRAKVO CLOUD · YA EN PRODUCCIÓN</p>
+  <h1>Ejecuta código de IA en un sandbox seguro</h1>
+  <p class="sub">Tu IA o tu empresa manda código Brakvo y Brakvo Cloud lo corre <strong>sin archivos, sin red, sin shell y sin entorno</strong>, con límites anti-bucle. Pagas por ejecución, sin servidor que mantener.</p>
+
+  <section class="card">
+    <h2>Pruébalo ahora mismo (demo gratis)</h2>
+    <p>Clave demo pública: 20 ejecuciones/día por IP. Edita el código y dale ejecutar — esto llama a la API real.</p>
+    <textarea id="codigo">// brakvo:es
+funcion fib(n) { si n &lt; 2 { retorna n } retorna fib(n-1) + fib(n-2) }
+imprimir("Hola desde Juncos, fib(10)=${fib(10)}")</textarea>
+    <button id="correr" type="button">▶ Ejecutar en Brakvo Cloud</button>
+    <pre id="salida">La salida aparece aquí…</pre>
+  </section>
+
+  <section class="card">
+    <h2>Así lo llama tu IA o tu app</h2>
+<pre><code>curl -X POST https://brakvo-cloud.shaseytheproducer.workers.dev/ejecutar \
+  -H 'content-type: application/json' \
+  -H 'X-Brakvo-Clave: tu-clave' \
+  -d '{"codigo":"imprimir(2 + 3)"}'
+
+→ {"ok":true,"salida":"5\n","error":null,"ejecuciones_restantes":9999}</code></pre>
+    <p>Guía completa con ejemplos en JavaScript y Python: <a href="https://github.com/shaseypr/Brakvo/blob/main/docs/cloud.md" style="color:var(--blue)">docs/cloud.md</a></p>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Cloud 10,000</h2>
+      <p class="precio">$10 <small>/ 10,000 ejecuciones</small></p>
+      <p>Para probar en producción y proyectos pequeños.</p>
+      <a class="cta" href="https://wa.me/17879148153?text=Hola%20Israel%2C%20quiero%20comprar%20Brakvo%20Cloud%2010%2C000%20ejecuciones%20por%20%2410.">Comprar clave por WhatsApp</a>
+    </section>
+    <section class="card">
+      <h2>Cloud 100,000</h2>
+      <p class="precio">$50 <small>/ 100,000 ejecuciones</small></p>
+      <p>Para plataformas de IA y empresas con volumen. Sale a mitad de precio por ejecución.</p>
+      <a class="cta" href="https://wa.me/17879148153?text=Hola%20Israel%2C%20quiero%20comprar%20Brakvo%20Cloud%20100%2C000%20ejecuciones%20por%20%2450.">Comprar clave por WhatsApp</a>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>Cómo recibes tu clave</h2>
+    <p>1. Escríbele a Israel por WhatsApp <strong>787 914 8153</strong> con tu paquete.<br>
+    2. Pagas por PayPal (te confirma enlace y total antes de cobrar).<br>
+    3. Recibes tu clave <code>brk_live_...</code> por el mismo chat y a ejecutar.<br>
+    4. Al agotarse, recargas y se suma a tu misma clave.</p>
+    <p>Seguridad: claves guardadas solo como hash SHA-256, descuento atómico exacto, límite de ritmo y sandbox sin acceso a tu servidor.</p>
+  </section>
+
+  <footer>Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico. © 2026 Israel Requena Arzuaga. Todos los derechos reservados. <a href="precios.html" style="color:var(--blue)">Precios: gratis para personas, empresas/IA pagan</a>.</footer>
+</main>
+<script>
+document.getElementById('correr').addEventListener('click', async () => {
+  const salida = document.getElementById('salida');
+  salida.textContent = 'Ejecutando en Brakvo Cloud…';
+  try {
+    const r = await fetch('https://brakvo-cloud.shaseytheproducer.workers.dev/ejecutar', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'X-Brakvo-Clave': 'brakvo-demo' },
+      body: JSON.stringify({ codigo: document.getElementById('codigo').value }),
+    });
+    const d = await r.json();
+    salida.textContent = (d.salida || '') + (d.error ? ('Error: ' + d.error + '\n') : '') +
+      '[demo: te quedan ' + d.ejecuciones_restantes + ' ejecuciones hoy]';
+  } catch (e) {
+    salida.textContent = 'No se pudo conectar con Brakvo Cloud. Intenta de nuevo.';
+  }
+});
+</script>
+</body>
+</html>

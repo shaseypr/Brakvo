@@ -21,7 +21,7 @@ nav a{color:var(--muted);text-decoration:none;font-weight:700;font-size:13px;pad
 h1{font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.1;margin:0}
 .hero p{color:var(--muted);margin:8px auto 0;max-width:56ch}
 .owner{font-size:.86rem;font-weight:700;color:#e6ffd2}
-.planes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.planes{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:16px;align-items:start}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:4px}
 .card h2{margin:0;font-size:1rem}
 .precio{font-size:1.7rem;font-weight:800;line-height:1;margin:2px 0}
@@ -30,7 +30,7 @@ h1{font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.1;margin:0}
 .cta,button{margin-top:auto;display:block;width:100%;text-align:center;text-decoration:none;font-weight:800;font-size:.95rem;border-radius:9px;padding:10px 12px;min-height:42px;border:0;cursor:pointer;background:var(--accent);color:var(--accent-ink)}
 .cta:hover,button:hover{filter:brightness(1.1)}
 button:disabled{opacity:.55;cursor:wait}
-.compra{grid-column:1/-1}.cloud-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.compra{min-width:0}.cloud-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .email-row{grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
 .email-row label{font-weight:800;font-size:.92rem}
 .email-row input{flex:1;min-width:180px;min-height:40px;border-radius:9px;border:1px solid #5b6b7a;background:#0b1017;color:var(--text);padding:9px 12px;font-size:.95rem}
@@ -44,6 +44,7 @@ button:disabled{opacity:.55;cursor:wait}
 footer{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted);text-align:center}
 footer nav{justify-content:center;margin-bottom:8px}
 @media(max-width:620px){.planes,.faq,.cloud-grid{grid-template-columns:1fr}}
+@media(max-width:700px){.planes{grid-template-columns:1fr}.cloud-grid{grid-template-columns:1fr}.faq{grid-template-columns:1fr}}
 </style>
 </head>
 <body>

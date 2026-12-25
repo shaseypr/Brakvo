@@ -33,6 +33,18 @@ section.panel{background:var(--panel);border:1px solid var(--line);border-radius
 h2{margin:0 0 8px}textarea{width:100%;min-height:300px;border-radius:12px;border:1px solid var(--line);background:#04101f;color:#d9f6ff;padding:13px;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .error{display:none;background:#3b0d12;border:1px solid var(--red);color:#ffd7d7;border-radius:11px;padding:10px 13px;margin-top:10px;white-space:pre-wrap}
 .error.visible{display:block}
+.error-escenario{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;background:rgba(3,9,16,.88);z-index:8;padding:20px}
+.error-escenario.visible{display:flex}.error-escenario div{background:#3b0d12;border:2px solid var(--red);border-radius:18px;padding:22px 26px;max-width:480px}.error-escenario h2{margin:0 0 8px}.error-escenario p{color:#ffd7d7;white-space:pre-wrap;margin:0 0 14px}
+.panel-pelota{display:none;background:var(--panel);border:2px solid var(--gold);border-radius:16px;padding:13px 15px;margin-top:12px}
+.panel-pelota.visible{display:block}.panel-pelota .fila{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.panel-pelota .dato{background:#04101f;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-weight:800}
+.panel-pelota .mensaje-juego{font-size:1.08rem;font-weight:900;margin:10px 0 4px;min-height:1.5em}
+.panel-pelota .botones-pelota{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:10px}
+.panel-pelota .botones-pelota button{min-height:60px;font-size:1.02rem}
+.panel-pelota .botones-pelota .suave{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+.panel-pelota .botones-pelota .fuerte{background:var(--green);color:#04150a;border-color:var(--green)}
+.panel-pelota button:disabled{opacity:.45;cursor:wait}
+@media(max-width:640px){.panel-pelota .botones-pelota{grid-template-columns:1fr}.panel-pelota .botones-pelota button{min-height:56px}}
 .salida{color:var(--muted);white-space:pre-wrap;margin-top:8px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem}
 ol{margin:6px 0;padding-left:22px}code{background:#04101f;border-radius:6px;padding:1px 6px;color:#9be7ff}
 pre{background:#04101f;border-radius:12px;padding:13px;overflow:auto;color:#d9f6ff}
@@ -55,12 +67,20 @@ footer{margin-top:20px;color:var(--muted);text-align:center;font-size:.88rem}
   </header>
 
   <div class="escenario" id="escenario">
-    <canvas id="lienzo" aria-label="Juego 3D Fortaleza Brakvo"></canvas>
+    <canvas id="lienzo" width="960" height="540" aria-label="Juego 3D Fortaleza Brakvo"></canvas>
     <div class="hud" aria-live="polite">
-      <span>🪙 <span data-es="Puntos" data-en="Score">Puntos</span>: <b id="hud-puntos">0</b></span>
-      <span>❤️ <span data-es="Vidas" data-en="Lives">Vidas</span>: <b id="hud-vidas">3</b></span>
-      <span>⏱️ <span data-es="Tiempo" data-en="Time">Tiempo</span>: <b id="hud-tiempo">90</b></span>
+      <span>🪙 <span id="hud-label-puntos" data-es="Puntos" data-en="Score">Puntos</span>: <b id="hud-puntos">0</b></span>
+      <span>❤️ <span id="hud-label-vidas" data-es="Vidas" data-en="Lives">Vidas</span>: <b id="hud-vidas">3</b></span>
+      <span>⏱️ <span id="hud-label-tiempo" data-es="Tiempo" data-en="Time">Tiempo</span>: <b id="hud-tiempo">90</b></span>
       <span>🎞️ <b id="hud-fps">60</b> FPS</span>
+    </div>
+    <div class="error-escenario" id="error-escenario" role="alert">
+      <div>
+        <h2>⚠️ El juego 3D no pudo arrancar</h2>
+        <p id="error-escenario-texto">Hubo un problema dibujando en 3D en este teléfono.</p>
+        <button class="principal" type="button" onclick="location.reload()">↻ Recargar el juego</button>
+        <p style="margin:12px 0 0"><a href="juego-pelota.html?clasica=1" style="color:var(--accent);font-weight:800">⚾ Pelota de respaldo mientras tanto</a></p>
+      </div>
     </div>
     <div class="mensaje" id="mensaje">
       <div>
@@ -70,6 +90,24 @@ footer{margin-top:20px;color:var(--muted);text-align:center;font-size:.88rem}
       </div>
     </div>
   </div>
+
+  <section class="panel-pelota" id="panel-pelota" aria-label="Marcador y botones de Pelota Brakvo 3D">
+    <div class="fila">
+      <span class="dato">🏟️ <span id="pelota-entrada">Entrada 1 de 3</span></span>
+      <span class="dato">🎯 Conteo <b id="pelota-conteo">0-0</b></span>
+      <span class="dato">🚫 Outs <b id="pelota-outs">0</b></span>
+      <span class="dato">◆ Bases <b id="pelota-bases">◇◇◇</b></span>
+      <span class="dato">🇵🇷 Carreras <b id="pelota-carreras">0</b></span>
+      <span class="dato">📋 <b id="pelota-marcador">0 · 0 · 0</b></span>
+    </div>
+    <p class="mensaje-juego" id="mensaje-pelota" aria-live="polite">¡Play ball, pana! Espera el lanzamiento y toca Swing cuando la bola venga cerca.</p>
+    <div class="botones-pelota">
+      <button type="button" id="btn-esperar-pelota">👀 Esperar</button>
+      <button type="button" class="suave" id="btn-suave-pelota">🏏 Swing suave</button>
+      <button type="button" class="fuerte" id="btn-fuerte-pelota">💥 Swing fuerte</button>
+    </div>
+    <p class="ayuda" style="margin-bottom:0">En computadora también puedes batear con <strong>espacio</strong> (swing fuerte). La cámara es de transmisión: detrás del catcher al lanzar y sigue la bola al batear.</p>
+  </section>
 
   <div class="barra" role="group" aria-label="Plantillas de juego">
     <strong data-es="Plantilla:" data-en="Template:">Plantilla:</strong>
@@ -81,7 +119,7 @@ footer{margin-top:20px;color:var(--muted);text-align:center;font-size:.88rem}
     <button type="button" id="btn-pausa" data-es="⏸️ Pausa" data-en="⏸️ Pause">⏸️ Pausa</button>
     <button type="button" id="btn-reiniciar" data-es="↻ Reiniciar" data-en="↻ Restart">↻ Reiniciar</button>
   </div>
-  <p class="ayuda">Muévete con <strong>WASD o flechas</strong>, salta con <strong>espacio</strong>. En el celular usa el joystick y el botón Saltar. Arrastra el fondo para girar la cámara. Recoge monedas doradas y esquiva los enemigos rojos.</p>
+  <p class="ayuda">Muévete con <strong>WASD o flechas</strong>, salta con <strong>espacio</strong>. En el celular usa el joystick y el botón Saltar. Arrastra el fondo para girar la cámara. Recoge monedas doradas y esquiva los enemigos rojos. En Pelota 3D usa los botones grandes Esperar / Swing suave / Swing fuerte.</p>
 
   <section class="panel" aria-label="Código Brakvo del juego">
     <h2 data-es="📜 Código Brakvo del juego" data-en="📜 Brakvo code of the game">📜 Código Brakvo del juego</h2>
@@ -129,21 +167,61 @@ imprimir("Total: ${precio * cantidad}")</pre>
   <footer>Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.<br>© 2026 Israel Requena Arzuaga. Todos los derechos reservados.</footer>
 </main>
 
+<script>
+'use strict';
+/* Red de seguridad: ningún error de arranque deja el lienzo mudo. */
+window.mostrarErrorEscenario = function (mensaje) {
+  var caja = document.getElementById('error-escenario');
+  var texto = document.getElementById('error-escenario-texto');
+  if (texto) texto.textContent = String(mensaje || 'Hubo un problema dibujando en 3D en este teléfono.');
+  if (caja) caja.className = 'error-escenario visible';
+};
+window.ocultarErrorEscenario = function () {
+  var caja = document.getElementById('error-escenario');
+  if (caja) caja.className = 'error-escenario';
+};
+window.addEventListener('error', function (e) {
+  if (e && e.message) window.mostrarErrorEscenario('Error al arrancar el juego: ' + e.message + '\nToca Recargar el juego.');
+});
+window.addEventListener('unhandledrejection', function (e) {
+  var razon = e && e.reason ? (e.reason.message || e.reason) : 'error desconocido';
+  window.mostrarErrorEscenario('Error al arrancar el juego: ' + razon + '\nToca Recargar el juego.');
+});
+</script>
 <script src="brakvo-engine.js"></script>
 <script src="motor-juegos.js"></script>
 <script>
 'use strict';
 var canvas = document.getElementById('lienzo');
-var juego = BrakvoJuegos.crear(canvas, { controlesTactiles: true, limite: 27, gravedad: -24 });
+var juego;
+try {
+  if (typeof BrakvoJuegos === 'undefined') throw new Error('No cargó el motor de juegos (motor-juegos.js). Revisa tu conexión y recarga.');
+  if (typeof BrakvoPlayground === 'undefined') throw new Error('No cargó el motor Brakvo (brakvo-engine.js). Revisa tu conexión y recarga.');
+  juego = BrakvoJuegos.crear(canvas, { controlesTactiles: true, limite: 27, gravedad: -24 });
+} catch (e) {
+  window.mostrarErrorEscenario((e && e.message ? e.message : e) + '\nToca Recargar el juego para intentarlo otra vez.');
+  throw e;
+}
 juego.ponerCielo('#2f7fd0', '#cfeeff');
 juego.ponerNiebla('#a8d8f0', 48, 135);
 juego.ponerLuz(0.5, 0.85, 0.35, 0.42);
+juego.alPerderContexto(function () {
+  window.mostrarErrorEscenario('El teléfono pausó el dibujo 3D (contexto WebGL perdido). Espera un momento o toca Recargar el juego.');
+});
+juego.alRestaurarContexto(function () { window.ocultarErrorEscenario(); });
+juego.alError(function (e) {
+  window.mostrarErrorEscenario('Error dibujando el juego 3D: ' + (e && e.message ? e.message : e) + '\nToca Recargar el juego.');
+});
 
 var estado = 'jugando';
 var plantillaActual = 'fortaleza';
 var sesion = null;
 var jugador = null, partes = [], monedas = [], enemigos = [], pelota = null, bate = null;
 var invulnerable = 0, tiempoGlobal = 0, lanzamiento = 0, pelotaVolando = false, objetosUsuario = {};
+var humanos = [], fildeadores = [], corredores = [], publico = [];
+var bateador = null, pitcher = null, catcher = null, arbitro = null, pelotaSombra = null;
+var estadoPelota = null;
+var BASES_PELOTA = [{x:0,z:14},{x:9,z:5},{x:0,z:-4},{x:-9,z:5},{x:0,z:14}];
 
 var CODIGO_FORTALEZA = [
   '// Fortaleza Brakvo 3D — cambia los números y ejecuta tu versión',
@@ -208,36 +286,100 @@ var CODIGO_CARRERA = [
 ].join('\n');
 
 var CODIGO_PELOTA = [
-  '// Pelota Brakvo 3D — toca espacio cuando la bola esté cerca',
-  'sea puntos = 0',
-  'sea vidas = 3',
-  'sea tiempo = 60',
-  'sea jonrones = 0',
+  '// Pelota Brakvo 3D completa — jugadores, estadio y reglas en Brakvo',
+  '// Cambia entradas, velocidad, dificultad o meta y ejecuta tu versión.',
+  '// Eventos: 1 bola, 2 strike cantado, 3 strike swing, 4 foul,',
+  '// 5 sencillo, 6 doble, 7 triple, 8 jonrón, 9 out fildeado.',
+  'sea entradas_totales = 3',
+  'sea velocidad_lanzamiento = 13',
+  'sea dificultad = 2',
+  'sea meta_carreras = 3',
+  'sea carreras = 0',
+  'sea entrada = 1',
+  'sea outs = 0',
+  'sea bolas = 0',
+  'sea strikes = 0',
+  'sea base1 = 0',
+  'sea base2 = 0',
+  'sea base3 = 0',
+  'sea carreras_entrada_1 = 0',
+  'sea carreras_entrada_2 = 0',
+  'sea carreras_entrada_3 = 0',
   '',
-  'funcion actualizar(dt) {',
-  '  velocidad_jugador(eje_x() * 5, eje_z() * 5)',
-  '  si tecla("espacio") {',
-  '    sea resultado = batear()',
-  '    si resultado == 2 {',
-  '      jonrones += 1',
-  '      puntos += 50',
-  '      sonido("ganar")',
-  '    }',
-  '    si resultado == 1 {',
-  '      puntos += 20',
-  '      sonido("recoger")',
+  'funcion anotar(n) {',
+  '  carreras += n',
+  '  si entrada == 1 { carreras_entrada_1 += n }',
+  '  si entrada == 2 { carreras_entrada_2 += n }',
+  '  si entrada >= 3 { carreras_entrada_3 += n }',
+  '}',
+  'funcion terminar_turno() { bolas = 0; strikes = 0 }',
+  'funcion revisar_fin() {',
+  '  si carreras >= meta_carreras { ganar(); retorna }',
+  '  si outs >= 3 {',
+  '    si entrada >= entradas_totales { perder() } sino {',
+  '      entrada += 1; outs = 0; base1 = 0; base2 = 0; base3 = 0',
+  '      mostrar_mensaje_pelota("Se acabó la entrada. ¡Vamos pa la próxima, pana!")',
   '    }',
   '  }',
-  '  sea fallos = revisar_lanzamiento()',
-  '  si fallos > 0 {',
-  '    vidas -= fallos',
+  '}',
+  'funcion avanzar_bateador(bases_hit) {',
+  '  sea anotaron = 0',
+  '  si bases_hit == 1 { anotaron = base2 + base3; base3 = 0; base2 = base1; base1 = 1 }',
+  '  si bases_hit == 2 { anotaron = base2 + base3; base3 = base1; base2 = 1; base1 = 0 }',
+  '  si bases_hit == 3 { anotaron = base1 + base2 + base3; base1 = 0; base2 = 0; base3 = 1 }',
+  '  si bases_hit == 4 { anotaron = base1 + base2 + base3 + 1; base1 = 0; base2 = 0; base3 = 0 }',
+  '  anotar(anotaron)',
+  '  retorna anotaron',
+  '}',
+  'funcion aplicar_evento(evento) {',
+  '  si evento == 1 {',
+  '    bolas += 1',
+  '    si bolas >= 4 {',
+  '      sea anotaron = 0',
+  '      si base1 == 1 && base2 == 1 && base3 == 1 { anotaron = 1 } sino {',
+  '        si base1 == 1 && base2 == 1 { base3 = 1 }',
+  '        si base1 == 1 { base2 = 1 }',
+  '        base1 = 1',
+  '      }',
+  '      anotar(anotaron); terminar_turno()',
+  '      mostrar_mensaje_pelota("Base por bolas. ¡A primera, sin prisa, boricua!")',
+  '    } sino { mostrar_mensaje_pelota("Bola. Buen ojo, pana.") }',
+  '  }',
+  '  si evento == 2 || evento == 3 {',
+  '    strikes += 1',
+  '    si strikes >= 3 {',
+  '      outs += 1; terminar_turno()',
+  '      mostrar_mensaje_pelota("¡Ponche! El pitcher ganó ese turno.")',
+  '    } sino {',
+  '      si evento == 2 { mostrar_mensaje_pelota("Strike cantado. Esa había que tirarle.") }',
+  '      si evento == 3 { mostrar_mensaje_pelota("Swing y falla. ¡Casi, pana!") }',
+  '    }',
+  '  }',
+  '  si evento == 4 {',
+  '    si strikes < 2 { strikes += 1 }',
+  '    mostrar_mensaje_pelota("Foul. Sigues vivo en el turno.")',
+  '  }',
+  '  si evento >= 5 && evento <= 8 {',
+  '    sea anotaron2 = avanzar_bateador(evento - 4)',
+  '    terminar_turno()',
+  '    si evento == 5 { mostrar_mensaje_pelota("¡Sencillo al jardín! Bateo inteligente.") }',
+  '    si evento == 6 { mostrar_mensaje_pelota("¡Doble contra la verja! ¡Qué palo!") }',
+  '    si evento == 7 { mostrar_mensaje_pelota("¡Triple! Corriendo como si debieras dinero.") }',
+  '    si evento == 8 { mostrar_mensaje_pelota("¡JONRÓN! ¡La sacaste del parque, boricua!") }',
+  '    si anotaron2 > 0 { sonido("ganar") } sino { sonido("recoger") }',
+  '  }',
+  '  si evento == 9 {',
+  '    outs += 1; terminar_turno()',
+  '    mostrar_mensaje_pelota("¡Out fildeado! La defensa se la llevó.")',
   '    sonido("choque")',
   '  }',
-  '  tiempo -= dt',
-  '  mostrar(puntos, vidas, tiempo)',
-  '  si jonrones >= 3 { ganar() }',
-  '  si vidas <= 0 { perder() }',
-  '  si tiempo <= 0 { perder() }',
+  '  revisar_fin()',
+  '}',
+  'funcion actualizar(dt) {',
+  '  sea evento = evento_pelota()',
+  '  si evento > 0 { aplicar_evento(evento) }',
+  '  actualizar_animacion_pelota(dt, velocidad_lanzamiento, dificultad)',
+  '  mostrar_pelota(carreras, outs, entrada, bolas, strikes, base1, base2, base3, carreras_entrada_1, carreras_entrada_2, carreras_entrada_3, entradas_totales)',
   '}'
 ].join('\n');
 
@@ -282,36 +424,99 @@ var CODIGO_CARRERA_EN = CODIGO_FORTALEZA_EN
 
 var CODIGO_PELOTA_EN = [
   '// brakvo:en',
-  '// Brakvo Baseball 3D — press space when the ball is close',
-  'let points = 0',
-  'let lives = 3',
-  'let time = 60',
-  'let home_runs = 0',
+  '// Brakvo Baseball 3D — full players, stadium and rules in Brakvo',
+  '// Events: 1 ball, 2 called strike, 3 swinging strike, 4 foul,',
+  '// 5 single, 6 double, 7 triple, 8 home run, 9 fielded out.',
+  'let total_innings = 3',
+  'let pitch_speed = 13',
+  'let difficulty = 2',
+  'let run_goal = 3',
+  'let runs = 0',
+  'let inning = 1',
+  'let outs = 0',
+  'let balls = 0',
+  'let strikes = 0',
+  'let base1 = 0',
+  'let base2 = 0',
+  'let base3 = 0',
+  'let inning1_runs = 0',
+  'let inning2_runs = 0',
+  'let inning3_runs = 0',
   '',
-  'fn update(dt) {',
-  '  player_velocity(axis_x() * 5, axis_z() * 5)',
-  '  if key("space") {',
-  '    let result = bat()',
-  '    if result == 2 {',
-  '      home_runs += 1',
-  '      add_score(50)',
-  '      sound("win")',
-  '    }',
-  '    if result == 1 {',
-  '      add_score(20)',
-  '      sound("collect")',
+  'fn score_runs(n) {',
+  '  runs += n',
+  '  if inning == 1 { inning1_runs += n }',
+  '  if inning == 2 { inning2_runs += n }',
+  '  if inning >= 3 { inning3_runs += n }',
+  '}',
+  'fn end_at_bat() { balls = 0; strikes = 0 }',
+  'fn check_end() {',
+  '  if runs >= run_goal { win(); return }',
+  '  if outs >= 3 {',
+  '    if inning >= total_innings { lose() } else {',
+  '      inning += 1; outs = 0; base1 = 0; base2 = 0; base3 = 0',
+  '      show_baseball_message("Inning over. Next one, let us go!")',
   '    }',
   '  }',
-  '  let misses = check_pitch()',
-  '  if misses > 0 {',
-  '    lives -= misses',
+  '}',
+  'fn advance_batter(bases_hit) {',
+  '  let scored = 0',
+  '  if bases_hit == 1 { scored = base2 + base3; base3 = 0; base2 = base1; base1 = 1 }',
+  '  if bases_hit == 2 { scored = base2 + base3; base3 = base1; base2 = 1; base1 = 0 }',
+  '  if bases_hit == 3 { scored = base1 + base2 + base3; base1 = 0; base2 = 0; base3 = 1 }',
+  '  if bases_hit == 4 { scored = base1 + base2 + base3 + 1; base1 = 0; base2 = 0; base3 = 0 }',
+  '  score_runs(scored)',
+  '  return scored',
+  '}',
+  'fn apply_event(event) {',
+  '  if event == 1 {',
+  '    balls += 1',
+  '    if balls >= 4 {',
+  '      let scored = 0',
+  '      if base1 == 1 && base2 == 1 && base3 == 1 { scored = 1 } else {',
+  '        if base1 == 1 && base2 == 1 { base3 = 1 }',
+  '        if base1 == 1 { base2 = 1 }',
+  '        base1 = 1',
+  '      }',
+  '      score_runs(scored); end_at_bat()',
+  '      show_baseball_message("Walk. Take first base!")',
+  '    } else { show_baseball_message("Ball. Good eye.") }',
+  '  }',
+  '  if event == 2 || event == 3 {',
+  '    strikes += 1',
+  '    if strikes >= 3 {',
+  '      outs += 1; end_at_bat()',
+  '      show_baseball_message("Strikeout! The pitcher won that battle.")',
+  '    } else {',
+  '      if event == 2 { show_baseball_message("Called strike.") }',
+  '      if event == 3 { show_baseball_message("Swing and a miss!") }',
+  '    }',
+  '  }',
+  '  if event == 4 {',
+  '    if strikes < 2 { strikes += 1 }',
+  '    show_baseball_message("Foul ball. Still alive.")',
+  '  }',
+  '  if event >= 5 && event <= 8 {',
+  '    let scored2 = advance_batter(event - 4)',
+  '    end_at_bat()',
+  '    if event == 5 { show_baseball_message("Single to the outfield!") }',
+  '    if event == 6 { show_baseball_message("Double off the wall!") }',
+  '    if event == 7 { show_baseball_message("Triple! Run, run, run!") }',
+  '    if event == 8 { show_baseball_message("HOME RUN! Out of the park!") }',
+  '    if scored2 > 0 { sound("win") } else { sound("collect") }',
+  '  }',
+  '  if event == 9 {',
+  '    outs += 1; end_at_bat()',
+  '    show_baseball_message("Fielded out! Great defense.")',
   '    sound("hit")',
   '  }',
-  '  time -= dt',
-  '  show(points, lives, time)',
-  '  if home_runs >= 3 { win() }',
-  '  if lives <= 0 { lose() }',
-  '  if time <= 0 { lose() }',
+  '  check_end()',
+  '}',
+  'fn update(dt) {',
+  '  let event = baseball_event()',
+  '  if event > 0 { apply_event(event) }',
+  '  update_baseball_animation(dt, pitch_speed, difficulty)',
+  '  show_baseball(runs, outs, inning, balls, strikes, base1, base2, base3, inning1_runs, inning2_runs, inning3_runs, total_innings)',
   '}'
 ].join('\n');
 
@@ -418,21 +623,599 @@ function construirCarrera() {
   crearJugador(0, 30, true);
 }
 
-function construirPelota() {
-  juego.plano({ x: 0, y: -0.02, z: 0, ancho: 64, profundo: 64, color: '#35a852' });
-  juego.caja({ x: 0, y: 0.03, z: 2, ancho: 26, alto: 0.06, profundo: 34, color: '#c98f4e' });
-  juego.cilindro({ x: 0, y: 0.25, z: -10, radio: 2.4, alto: 0.5, color: '#b97f43' });
-  [[0,12],[-9,2],[0,-8],[9,2]].forEach(function (b) {
-    juego.caja({ x: b[0], y: 0.12, z: b[1], ancho: 1.5, alto: 0.18, profundo: 1.5, color: '#ffffff', rotY: Math.PI / 4 });
+/* ===== Pelota Brakvo 3D completa: jugadores humanoides, estadio y juego =====
+   Equipo defensor completo (pitcher, catcher, cuadro y jardines), bateador,
+   corredores, árbitro, público y cámara de transmisión. Las reglas viven en
+   el código Brakvo editable; aquí se anima lo que Brakvo decide. */
+function reiniciarEstadoPelota() {
+  humanos = []; fildeadores = []; corredores = []; publico = [];
+  bateador = null; pitcher = null; catcher = null; arbitro = null; pelotaSombra = null;
+  estadoPelota = {
+    fase: 'preparacion', timer: 1.4, eventos: [], accionTomada: false, tomar: false,
+    swingTipo: 2, swingT: 0, lanzamiento: null, t: 0, dur: 1,
+    desde: {x:0,y:1.8,z:4.4}, hasta: {x:0,y:1.2,z:15.5}, altura: 0,
+    resultado: '', basesHit: 0, basesAntes: [0,0,0], eventoPendiente: 0,
+    pendienteCaminata: false, pendientePonche: false, especialIniciado: false,
+    celebrando: 0, tiro: null, velocidadConfig: 13, dificultadConfig: 2,
+    mensaje: '', objetos: 0
+  };
+}
+function parteHumano(h, tipo, op, dx, dy, dz, nombre) {
+  op.x = h.x + dx; op.y = dy; op.z = h.z + dz;
+  var o = juego[tipo](op);
+  h.partes.push({ o: o, dx: dx, dy: dy, dz: dz, nombre: nombre,
+    rotX: op.rotX || 0, rotY: op.rotY || 0, rotZ: op.rotZ || 0 });
+  return o;
+}
+var PIELES = ['#8d5524', '#c68642', '#e0ac69', '#f2c49b', '#6b4423'];
+function crearHumano(x, z, rotY, equipo, rol) {
+  var pr = equipo === 'pr';
+  var uniforme = pr ? '#ffffff' : '#dc2626';
+  var acento = pr ? '#0057b8' : '#7f1d1d';
+  var pantalon = pr ? '#f8fafc' : '#d1d5db';
+  if (rol === 'arbitro') { uniforme = '#111827'; acento = '#f5b921'; pantalon = '#111827'; }
+  if (rol === 'catcher') uniforme = acento;
+  var piel = PIELES[Math.floor(Math.random() * PIELES.length)];
+  var h = { x: x, z: z, y: 0, rotY: rotY, equipo: equipo, rol: rol, partes: [],
+    casa: { x: x, z: z, rotY: rotY }, cola: [], corriendo: false, volviendo: false,
+    fase: Math.random() * 6, visible: true, velocidad: 6.4,
+    agachado: rol === 'catcher' || rol === 'arbitro',
+    poseBrazoIzq: null, poseBrazoDer: null, posePiernaIzq: null, posePiernaDer: null };
+  h.raiz = juego.caja({ x: x, y: 0.05, z: z, ancho: 0.1, alto: 0.1, profundo: 0.1, color: '#000000', visible: false, nombre: rol });
+  parteHumano(h, 'cilindro', { radio: 0.17, alto: 0.95, color: pantalon }, -0.23, 0.48, 0, 'piernaIzq');
+  parteHumano(h, 'cilindro', { radio: 0.17, alto: 0.95, color: pantalon }, 0.23, 0.48, 0, 'piernaDer');
+  parteHumano(h, 'caja', { ancho: 0.8, alto: 0.98, profundo: 0.44, color: uniforme }, 0, 1.42, 0, 'torso');
+  parteHumano(h, 'caja', { ancho: 0.82, alto: 0.17, profundo: 0.46, color: acento }, 0, 1.08, 0, 'franja');
+  parteHumano(h, 'caja', { ancho: 0.44, alto: 0.44, profundo: 0.06, color: acento }, 0, 1.52, -0.25, 'numero');
+  parteHumano(h, 'cilindro', { radio: 0.14, alto: 0.85, color: uniforme, rotZ: 0.28 }, -0.55, 1.42, 0, 'brazoIzq');
+  parteHumano(h, 'cilindro', { radio: 0.14, alto: 0.85, color: uniforme, rotZ: -0.28 }, 0.55, 1.42, 0, 'brazoDer');
+  if (equipo === 'rival' || rol === 'catcher') {
+    parteHumano(h, 'esfera', { radio: rol === 'catcher' ? 0.34 : 0.26, color: '#7c4a21' }, -0.72, 0.98, 0.22, 'guante');
+  }
+  parteHumano(h, 'esfera', { radio: 0.35, color: piel }, 0, 2.22, 0, 'cabeza');
+  parteHumano(h, 'cilindro', { radio: 0.39, alto: 0.2, color: acento }, 0, 2.52, 0, 'gorra');
+  parteHumano(h, 'caja', { ancho: 0.52, alto: 0.07, profundo: 0.42, color: acento }, 0, 2.44, 0.42, 'visera');
+  if (rol === 'catcher' || rol === 'arbitro') {
+    parteHumano(h, 'caja', { ancho: 0.55, alto: 0.62, profundo: 0.12, color: '#111827' }, 0, 2.18, 0.36, 'careta');
+  }
+  humanos.push(h);
+  posicionarHumano(h, 0);
+  return h;
+}
+function posicionarHumano(h, dt) {
+  h.fase += dt * (h.corriendo ? 11 : 2.4);
+  var cos = Math.cos(h.rotY), sin = Math.sin(h.rotY);
+  var rebote = h.corriendo ? Math.abs(Math.sin(h.fase)) * 0.13 : Math.sin(h.fase) * 0.025;
+  h.raiz.x = h.x; h.raiz.z = h.z;
+  h.partes.forEach(function (p) {
+    var dy = h.agachado ? p.dy * 0.72 : p.dy;
+    p.o.x = h.x + p.dx * cos + p.dz * sin;
+    p.o.z = h.z - p.dx * sin + p.dz * cos;
+    p.o.y = h.y + dy + (p.nombre.indexOf('pierna') === 0 ? rebote * 0.35 : rebote);
+    p.o.visible = h.visible;
+    p.o.rotY = h.rotY + p.rotY;
+    p.o.rotX = p.rotX;
+    p.o.rotZ = p.rotZ;
+    if (h.corriendo) {
+      if (p.nombre === 'piernaIzq') p.o.rotX += Math.sin(h.fase) * 0.8;
+      if (p.nombre === 'piernaDer') p.o.rotX += Math.sin(h.fase + Math.PI) * 0.8;
+      if (p.nombre === 'brazoIzq' && h.poseBrazoIzq == null) p.o.rotX += Math.sin(h.fase + Math.PI) * 0.65;
+      if (p.nombre === 'brazoDer' && h.poseBrazoDer == null) p.o.rotX += Math.sin(h.fase) * 0.65;
+    }
+    if (p.nombre === 'brazoIzq' && h.poseBrazoIzq != null) p.o.rotX = h.poseBrazoIzq;
+    if (p.nombre === 'brazoDer' && h.poseBrazoDer != null) p.o.rotX = h.poseBrazoDer;
+    if (p.nombre === 'piernaIzq' && h.posePiernaIzq != null) p.o.rotX = h.posePiernaIzq;
+    if (p.nombre === 'piernaDer' && h.posePiernaDer != null) p.o.rotX = h.posePiernaDer;
+    if (p.nombre === 'guante' && h.rol === 'catcher') {
+      p.o.x = h.x + Math.sin(h.rotY) * 0.75;
+      p.o.z = h.z + Math.cos(h.rotY) * 0.75;
+      p.o.y = 0.95 + rebote;
+    }
   });
-  juego.caja({ x: 0, y: 3.2, z: -25, ancho: 30, alto: 6.4, profundo: 0.7, color: '#1e3a5f', solido: true });
-  for (var i = -3; i <= 3; i++) juego.caja({ x: i * 4.2, y: 6.9, z: -25, ancho: 2.4, alto: 1, profundo: 0.8, color: '#f5b921' });
-  torre(-19, -25); torre(19, -25);
-  [[-16,14],[16,14],[-20,-4],[20,-4]].forEach(function (a) { arbol(a[0], a[1], 1.1); });
-  crearJugador(1.6, 12, false);
-  bate = juego.cilindro({ x: 2.7, y: 1.7, z: 11.6, radio: 0.14, alto: 1.9, rotZ: -0.7, color: '#d6a35c' });
-  pelota = juego.esfera({ x: 0, y: 1.5, z: -10, radio: 0.34, color: '#ffffff', emisivo: '#333333' });
-  pelota.vz = 0; lanzamiento = 1.2; pelotaVolando = false;
+}
+function mandarHumano(h, puntos, velocidad) {
+  if (!h) return;
+  h.cola = puntos.map(function (p) { return { x: p.x, z: p.z }; });
+  if (velocidad) h.velocidad = velocidad;
+  h.volviendo = false;
+}
+function volverCasaHumano(h, velocidad) {
+  if (!h) return;
+  h.cola = [{ x: h.casa.x, z: h.casa.z }];
+  h.velocidad = velocidad || 5.2;
+  h.volviendo = true;
+}
+function actualizarHumanos(dt) {
+  humanos.forEach(function (h) {
+    if (h.visible && h.cola.length) {
+      var meta = h.cola[0];
+      var dx = meta.x - h.x, dz = meta.z - h.z;
+      var dist = Math.hypot(dx, dz);
+      var paso = h.velocidad * dt;
+      h.corriendo = true;
+      if (dist <= Math.max(paso, 0.08)) {
+        h.x = meta.x; h.z = meta.z; h.cola.shift();
+        if (!h.cola.length) {
+          h.corriendo = false;
+          if (h.volviendo) { h.rotY = h.casa.rotY; h.volviendo = false; }
+        }
+      } else {
+        h.x += dx / dist * paso; h.z += dz / dist * paso;
+        h.rotY = Math.atan2(dx, dz);
+      }
+    } else h.corriendo = false;
+    posicionarHumano(h, dt);
+  });
+}
+function caminoBases(desde, pasos) {
+  var puntos = [];
+  for (var i = 1; i <= pasos; i++) {
+    var b = BASES_PELOTA[Math.min(desde + i, 4)];
+    puntos.push({ x: b.x, z: b.z });
+  }
+  return puntos;
+}
+function mensajePelota(texto) {
+  if (estadoPelota) estadoPelota.mensaje = texto;
+  var el = document.getElementById('mensaje-pelota');
+  if (el) el.textContent = texto;
+}
+function camaraBroadcast(dt, inmediata) {
+  var meta = { x: 3.4, y: 6.4, z: 27, ox: 0, oy: 1.3, oz: -2 };
+  juego.camara.siguiendo = null;
+  if (inmediata) {
+    juego.camara.x = meta.x; juego.camara.y = meta.y; juego.camara.z = meta.z;
+    juego.camara.objetivoX = meta.ox; juego.camara.objetivoY = meta.oy; juego.camara.objetivoZ = meta.oz;
+    return;
+  }
+  var k = Math.min(1, dt * 2.6);
+  juego.camara.x += (meta.x - juego.camara.x) * k;
+  juego.camara.y += (meta.y - juego.camara.y) * k;
+  juego.camara.z += (meta.z - juego.camara.z) * k;
+  juego.camara.objetivoX += (meta.ox - juego.camara.objetivoX) * k;
+  juego.camara.objetivoY += (meta.oy - juego.camara.objetivoY) * k;
+  juego.camara.objetivoZ += (meta.oz - juego.camara.objetivoZ) * k;
+}
+function construirEstadioPelota() {
+  var i, j;
+  /* Grama con franjas */
+  for (i = -4; i <= 4; i++) {
+    juego.caja({ x: i * 9, y: -0.04, z: -8, ancho: 9, alto: 0.08, profundo: 86,
+      color: i % 2 ? '#2f9e44' : '#37b24d' });
+  }
+  /* Tierra del cuadro, caminos entre bases, montículo y home */
+  juego.caja({ x: 0, y: 0.02, z: 5, ancho: 25.5, alto: 0.07, profundo: 25.5, color: '#c98f4e', rotY: Math.PI / 4 });
+  juego.caja({ x: 0, y: 0.045, z: 5, ancho: 19, alto: 0.07, profundo: 19, color: '#35a852', rotY: Math.PI / 4 });
+  juego.cilindro({ x: 0, y: 0.22, z: 5, radio: 2.5, alto: 0.45, color: '#b97f43' });
+  juego.caja({ x: 0, y: 0.48, z: 5, ancho: 1.5, alto: 0.1, profundo: 0.45, color: '#ffffff' });
+  juego.cilindro({ x: 0, y: 0.05, z: 14, radio: 2.1, alto: 0.1, color: '#c98f4e' });
+  BASES_PELOTA.slice(0, 4).forEach(function (b, idx) {
+    juego.caja({ x: b.x, y: 0.14, z: b.z, ancho: idx === 0 ? 1.15 : 1.25, alto: 0.2,
+      profundo: idx === 0 ? 1.15 : 1.25, color: '#ffffff', rotY: Math.PI / 4 });
+  });
+  /* Líneas de foul y cajas de bateo */
+  juego.caja({ x: -17, y: 0.07, z: -3, ancho: 0.28, alto: 0.06, profundo: 49, color: '#ffffff', rotY: Math.PI / 4 });
+  juego.caja({ x: 17, y: 0.07, z: -3, ancho: 0.28, alto: 0.06, profundo: 49, color: '#ffffff', rotY: -Math.PI / 4 });
+  juego.caja({ x: -1.7, y: 0.07, z: 14, ancho: 1.7, alto: 0.05, profundo: 3.4, color: '#ffffff' });
+  juego.caja({ x: 1.7, y: 0.07, z: 14, ancho: 1.7, alto: 0.05, profundo: 3.4, color: '#ffffff' });
+  /* Pared del outfield en arco con franja amarilla */
+  for (i = -4; i <= 4; i++) {
+    var ang = i * 0.26;
+    var wx = Math.sin(ang) * 43, wz = 14 - Math.cos(ang) * 50;
+    juego.caja({ x: wx, y: 1.7, z: wz, ancho: 11.5, alto: 3.4, profundo: 0.7, color: '#14532d', rotY: -ang, solido: true });
+    juego.caja({ x: wx, y: 3.5, z: wz, ancho: 11.5, alto: 0.28, profundo: 0.8, color: '#f5b921', rotY: -ang });
+  }
+  /* Postes de foul */
+  [-34, 34].forEach(function (x) {
+    juego.cilindro({ x: x, y: 6, z: -20, radio: 0.22, alto: 12, color: '#f5b921', emisivo: '#6b4300' });
+  });
+  /* Gradas escalonadas + público de colores */
+  for (j = 0; j < 3; j++) {
+    juego.caja({ x: 0, y: 2.2 + j * 1.7, z: -41 - j * 3.2, ancho: 68, alto: 1.5, profundo: 3.4, color: j % 2 ? '#1e3a5f' : '#24466e' });
+  }
+  var coloresPublico = ['#ffffff', '#35d3ff', '#f5b921', '#ef4444', '#22c55e', '#f2c49b', '#0057b8'];
+  for (i = 0; i < 72; i++) {
+    var fila = i % 3;
+    var persona = juego.caja({
+      x: -31 + (i * 0.87) % 62 + Math.sin(i * 7.3) * 0.3,
+      y: 3.45 + fila * 1.7, z: -41 - fila * 3.2,
+      ancho: 0.58, alto: 0.95, profundo: 0.42,
+      color: coloresPublico[i % coloresPublico.length]
+    });
+    persona.datos.baseY = persona.y;
+    persona.datos.fase = i * 0.7;
+    publico.push(persona);
+  }
+  /* Pizarra central */
+  juego.caja({ x: 0, y: 8.6, z: -43, ancho: 19, alto: 6.4, profundo: 0.8, color: '#081c34' });
+  juego.caja({ x: 0, y: 10.4, z: -42.5, ancho: 15, alto: 1.1, profundo: 0.3, color: '#f5b921', emisivo: '#6b4300' });
+  juego.caja({ x: -4.5, y: 8.2, z: -42.5, ancho: 5.5, alto: 2.2, profundo: 0.3, color: '#35d3ff', emisivo: '#075985' });
+  juego.caja({ x: 4.5, y: 8.2, z: -42.5, ancho: 5.5, alto: 2.2, profundo: 0.3, color: '#ffffff', emisivo: '#334155' });
+  /* Torres de luces */
+  [[-32,-30],[32,-30],[-36,8],[36,8]].forEach(function (pos) {
+    juego.cilindro({ x: pos[0], y: 6.5, z: pos[1], radio: 0.32, alto: 13, color: '#334155' });
+    juego.caja({ x: pos[0], y: 13.4, z: pos[1], ancho: 3.4, alto: 1.5, profundo: 0.5, color: '#111827' });
+    [-1, 0, 1].forEach(function (dx) {
+      juego.esfera({ x: pos[0] + dx * 1.05, y: 13.4, z: pos[1] + 0.35, radio: 0.34, color: '#fff7cc', emisivo: '#f5b921' });
+    });
+  });
+  /* Dugouts laterales */
+  [-14.5, 14.5].forEach(function (x) {
+    juego.caja({ x: x, y: 1.15, z: 17, ancho: 8, alto: 2.3, profundo: 2.4, color: '#1e3a5f' });
+    juego.caja({ x: x, y: 2.55, z: 16.7, ancho: 8.6, alto: 0.3, profundo: 3.1, color: '#f5b921' });
+  });
+  torre(-40, -36); torre(40, -36);
+  [[-30,18],[30,18],[-38,-8],[38,-8]].forEach(function (a) { arbol(a[0], a[1], 1.25); });
+}
+function construirPelota() {
+  reiniciarEstadoPelota();
+  construirEstadioPelota();
+  /* Equipo defensor completo, rival rojo */
+  pitcher = crearHumano(0, 5, 0, 'rival', 'pitcher');
+  catcher = crearHumano(0, 15.9, Math.PI, 'rival', 'catcher');
+  var defensores = [
+    [8.2, 4.2, 'primera'], [4.6, -2.6, 'segunda'], [-4.6, -2.6, 'shortstop'],
+    [-8.2, 4.2, 'tercera'], [-19, -20, 'left'], [0, -27, 'center'], [19, -20, 'right']
+  ];
+  fildeadores = [pitcher, catcher];
+  defensores.forEach(function (d) {
+    var h = crearHumano(d[0], d[1], Math.atan2(0 - d[0], 14 - d[1]), 'rival', d[2]);
+    fildeadores.push(h);
+  });
+  /* Tu equipo: azul/blanco estilo PR */
+  bateador = crearHumano(1.55, 14, Math.PI, 'pr', 'bateador');
+  crearHumano(7.6, 17.6, Math.atan2(0 - 7.6, 5 - 17.6), 'pr', 'en-espera');
+  corredores = [1, 2, 3].map(function (n) {
+    var b = BASES_PELOTA[n];
+    var h = crearHumano(b.x, b.z, Math.atan2(0 - b.x, 5 - b.z), 'pr', 'corredor');
+    h.visible = false;
+    posicionarHumano(h, 0);
+    return h;
+  });
+  arbitro = crearHumano(0, 17.5, Math.PI, 'arbitro', 'arbitro');
+  jugador = bateador.raiz;
+  partes = [];
+  bate = juego.cilindro({ x: 2.5, y: 2.2, z: 13.4, radio: 0.13, alto: 2.3, color: '#d6a35c', nombre: 'bate' });
+  pelota = juego.esfera({ x: 0.55, y: 1.6, z: 4.5, radio: 0.34, color: '#ffffff', emisivo: '#444444', nombre: 'pelota' });
+  pelotaSombra = juego.cilindro({ x: 0.55, y: 0.06, z: 4.5, radio: 0.42, alto: 0.05, color: '#14532d' });
+  juego.limite = 0;
+  camaraBroadcast(0, true);
+  estadoPelota.objetos = juego.objetos.length;
+  var panel = document.getElementById('panel-pelota');
+  if (panel) panel.setAttribute('data-objetos', String(estadoPelota.objetos));
+  mensajePelota(idiomaActual === 'en'
+    ? 'Play ball! Wait for the pitch and tap Swing when the ball gets close.'
+    : '¡Play ball, pana! Espera el lanzamiento y toca Swing cuando la bola venga cerca.');
+}
+function posicionarBate() {
+  if (!bate || !bateador) return;
+  var swing = estadoPelota && estadoPelota.swingT > 0 ? 1 - estadoPelota.swingT / 0.38 : 0;
+  var angulo = -0.75 + swing * 2.7;
+  var radio = 1.05;
+  bate.x = bateador.x + Math.sin(bateador.rotY + angulo) * radio;
+  bate.z = bateador.z + Math.cos(bateador.rotY + angulo) * radio;
+  bate.y = 1.75 + Math.sin(swing * Math.PI) * 0.25;
+  bate.rotY = bateador.rotY + angulo;
+  bate.rotZ = swing > 0 && swing < 1 ? -1.25 : -0.55;
+  bate.rotX = 0.25;
+  bateador.poseBrazoIzq = swing > 0 && swing < 1 ? -1.9 + swing * 1.4 : -1.15;
+  bateador.poseBrazoDer = swing > 0 && swing < 1 ? -1.7 + swing * 1.2 : -0.95;
+}
+function sincronizarCorredores() {
+  if (!sesion) return;
+  corredores.forEach(function (h, i) {
+    var ocupada = sesion.variable('base' + (i + 1)) === 1;
+    var b = BASES_PELOTA[i + 1];
+    h.visible = ocupada;
+    h.cola = []; h.corriendo = false;
+    h.x = b.x; h.z = b.z;
+    h.rotY = Math.atan2(0 - b.x, 5 - b.z);
+    posicionarHumano(h, 0);
+  });
+}
+function resetPosicionesPelota() {
+  fildeadores.forEach(function (h) { volverCasaHumano(h, 6.5); });
+  if (catcher) { catcher.x = 0; catcher.z = 15.9; catcher.rotY = Math.PI; }
+  if (arbitro) { arbitro.x = 0; arbitro.z = 17.5; arbitro.rotY = Math.PI; arbitro.poseBrazoDer = null; }
+  if (bateador) {
+    bateador.cola = []; bateador.corriendo = false;
+    bateador.x = 1.55; bateador.z = 14; bateador.rotY = Math.PI; bateador.visible = true;
+    bateador.poseBrazoIzq = null; bateador.poseBrazoDer = null;
+  }
+  if (pelota) { pelota.x = 0.55; pelota.y = 1.6; pelota.z = 4.5; pelota.visible = true; }
+  sincronizarCorredores();
+  posicionarBate();
+}
+function prepararLanzamiento() {
+  var tipos = idiomaActual === 'en'
+    ? ['fastball', 'curveball', 'changeup', 'slider']
+    : ['recta', 'curva', 'cambio', 'slider'];
+  var esStrike = Math.random() < 0.62;
+  var zonaX, zonaY;
+  if (esStrike) {
+    zonaX = (Math.random() - 0.5) * 1.0;
+    zonaY = 0.85 + Math.random() * 0.75;
+  } else if (Math.random() < 0.65) {
+    zonaX = (Math.random() < 0.5 ? -1 : 1) * (0.8 + Math.random() * 0.45);
+    zonaY = 0.8 + Math.random() * 0.9;
+  } else {
+    zonaX = (Math.random() - 0.5) * 1.2;
+    zonaY = Math.random() < 0.5 ? 0.42 : 1.98;
+  }
+  estadoPelota.lanzamiento = {
+    tipo: tipos[Math.floor(Math.random() * tipos.length)],
+    esStrike: esStrike, zonaX: zonaX, zonaY: zonaY,
+    curva: (Math.random() - 0.5) * 0.85
+  };
+  estadoPelota.basesAntes = sesion
+    ? [sesion.variable('base1') || 0, sesion.variable('base2') || 0, sesion.variable('base3') || 0]
+    : [0, 0, 0];
+  estadoPelota.accionTomada = false;
+  estadoPelota.eventoPendiente = 0;
+  estadoPelota.fase = 'windup';
+  estadoPelota.timer = 0.85;
+  mensajePelota(idiomaActual === 'en'
+    ? 'Here comes the ' + estadoPelota.lanzamiento.tipo + '... get ready!'
+    : 'Viene la ' + estadoPelota.lanzamiento.tipo + '... ¡prepárate, pana!');
+}
+function soltarLanzamiento() {
+  var l = estadoPelota.lanzamiento;
+  var velocidad = Math.max(8, Math.min(24,
+    estadoPelota.velocidadConfig + (estadoPelota.dificultadConfig - 2) * 2 + Math.random() * 2));
+  estadoPelota.desde = { x: 0.55, y: 2.05, z: 4.45 };
+  estadoPelota.hasta = { x: l.zonaX, y: l.zonaY, z: 15.55 };
+  estadoPelota.t = 0;
+  estadoPelota.dur = 11.4 / velocidad;
+  estadoPelota.fase = 'lanzamiento';
+  if (pitcher) { pitcher.poseBrazoDer = -2.9; pitcher.posePiernaIzq = 0.35; }
+}
+function terminarLanzamientoSinSwing() {
+  var l = estadoPelota.lanzamiento;
+  var evento = estadoPelota.eventoPendiente || (l.esStrike ? 2 : 1);
+  estadoPelota.eventos.push(evento);
+  var bolasAntes = sesion ? (sesion.variable('bolas') != null ? sesion.variable('bolas') : sesion.variable('balls')) : 0;
+  var strikesAntes = sesion ? sesion.variable('strikes') : 0;
+  estadoPelota.pendienteCaminata = evento === 1 && bolasAntes >= 3;
+  estadoPelota.pendientePonche = (evento === 2 || evento === 3) && strikesAntes >= 2;
+  estadoPelota.especialIniciado = false;
+  if (arbitro && (evento === 2 || evento === 3)) arbitro.poseBrazoDer = -2.9;
+  if (catcher) catcher.x = l.zonaX * 0.55;
+  pelota.x = l.zonaX; pelota.y = l.zonaY; pelota.z = 15.45;
+  estadoPelota.fase = 'pausa';
+  estadoPelota.timer = estadoPelota.pendienteCaminata ? 2.3 : 1.25;
+}
+function iniciarTiro(desdeHumano, hasta) {
+  estadoPelota.tiro = {
+    t: 0, dur: 0.65,
+    desde: { x: desdeHumano.x, y: 1.8, z: desdeHumano.z },
+    hasta: { x: hasta.x, y: 1.5, z: hasta.z }
+  };
+  desdeHumano.poseBrazoDer = -2.7;
+  setTimeout(function () { desdeHumano.poseBrazoDer = null; }, 450);
+}
+function registrarAccionPelota(tipo) {
+  if (plantillaActual !== 'pelota' || !estadoPelota || estado !== 'jugando') return;
+  if (tipo === 0) {
+    estadoPelota.tomar = true;
+    mensajePelota(idiomaActual === 'en' ? 'Taking the pitch. Good eye...' : 'Esperando el lanzamiento. Buen ojo...');
+    return;
+  }
+  estadoPelota.swingTipo = tipo;
+  estadoPelota.swingT = 0.38;
+  posicionarBate();
+  if (estadoPelota.fase === 'lanzamiento' && !estadoPelota.accionTomada) {
+    evaluarSwingPelota(tipo);
+  } else if (estadoPelota.fase !== 'lanzamiento') {
+    mensajePelota(idiomaActual === 'en'
+      ? 'Practice swing. Tap Swing again when the ball gets close!'
+      : 'Swing de práctica. ¡Toca Swing otra vez cuando la bola venga cerca!');
+  }
+}
+function evaluarSwingPelota(tipo) {
+  estadoPelota.accionTomada = true;
+  estadoPelota.tomar = false;
+  var l = estadoPelota.lanzamiento;
+  var timing = pelota.z - 13.55;
+  var ventana = (tipo === 1 ? 2.7 : 2.0) - Math.max(0, estadoPelota.dificultadConfig - 1) * 0.28;
+  var calidad = 102 - Math.abs(timing) / Math.max(0.6, ventana) * 72
+    - (l.esStrike ? 0 : 16) - Math.max(0, estadoPelota.dificultadConfig - 1) * 5
+    + Math.random() * 16;
+  if (Math.abs(timing) > ventana || calidad < 30) {
+    estadoPelota.eventoPendiente = 3;
+    mensajePelota(idiomaActual === 'en' ? 'Swing and a miss!' : '¡Swing y falla!');
+    return;
+  }
+  if (calidad < 50) {
+    estadoPelota.eventos.push(4);
+    estadoPelota.desde = { x: pelota.x, y: pelota.y, z: pelota.z };
+    estadoPelota.hasta = { x: pelota.x + (timing < 0 ? -13 : 13), y: 0.4, z: pelota.z + 10 };
+    estadoPelota.altura = 5;
+    estadoPelota.t = 0; estadoPelota.dur = 0.85;
+    estadoPelota.fase = 'foul';
+    juego.sonido.choque();
+    return;
+  }
+  var potencia = calidad + (tipo === 2 ? 13 : 0);
+  var basesHit = 0;
+  if (potencia >= 96) basesHit = 4;
+  else if (potencia >= 86) basesHit = 3;
+  else if (potencia >= 74) basesHit = 2;
+  else if (potencia >= 60 || Math.random() < 0.45) basesHit = 1;
+  estadoPelota.basesHit = basesHit;
+  estadoPelota.resultado = basesHit === 0 ? 'out' : 'hit';
+  var angulo = timing < -0.75 ? -0.62 : (timing > 0.75 ? 0.62 : (Math.random() - 0.5) * 0.55);
+  var distancia = basesHit === 4 ? 57 : basesHit === 3 ? 45 : basesHit === 2 ? 39 :
+    basesHit === 1 ? 27 + Math.random() * 6 : 19 + Math.random() * 11;
+  var destino = { x: Math.sin(angulo) * distancia, y: basesHit === 4 ? 7 : 0.45, z: 14 - Math.cos(angulo) * distancia };
+  estadoPelota.desde = { x: pelota.x, y: pelota.y, z: pelota.z };
+  estadoPelota.hasta = destino;
+  estadoPelota.altura = basesHit === 4 ? 15 : basesHit === 0 ? 9 : 7;
+  estadoPelota.t = 0;
+  estadoPelota.dur = Math.max(1.05, Math.min(2.3, distancia / 25));
+  estadoPelota.fase = 'bateada';
+  juego.sonido.recoger();
+  juego.explosion(pelota.x, pelota.y, pelota.z, '#ffffff', 18);
+  juego.camara.angulo = 0.22;
+  juego.camara.seguir(pelota, 17, 8.5);
+  /* Fildeador más cercano va por la bola; los demás cubren. */
+  var cercano = null, mejor = 1e9;
+  fildeadores.forEach(function (h) {
+    if (h.rol === 'pitcher' || h.rol === 'catcher') return;
+    var d = Math.hypot(h.x - destino.x, h.z - destino.z);
+    if (d < mejor) { mejor = d; cercano = h; }
+  });
+  estadoPelota.fildeadorBola = cercano;
+  fildeadores.forEach(function (h) {
+    if (h.rol === 'pitcher' || h.rol === 'catcher') return;
+    if (h === cercano) mandarHumano(h, [{ x: destino.x, z: destino.z }], 7.6);
+    else mandarHumano(h, [{ x: h.casa.x + (destino.x - h.casa.x) * 0.22, z: h.casa.z + (destino.z - h.casa.z) * 0.22 }], 5.6);
+  });
+  /* Corredores y bateador salen según el batazo. */
+  if (basesHit > 0) {
+    corredores.forEach(function (h, i) {
+      if (estadoPelota.basesAntes[i] === 1) {
+        h.visible = true;
+        mandarHumano(h, caminoBases(i + 1, basesHit), 6.8);
+      }
+    });
+    mandarHumano(bateador, caminoBases(0, basesHit), 6.9);
+  } else {
+    mandarHumano(bateador, [{ x: 4.5, z: 9.5 }, { x: 1.55, z: 14 }], 6.2);
+    corredores.forEach(function (h, i) {
+      if (estadoPelota.basesAntes[i] === 1) {
+        var b = BASES_PELOTA[i + 1], sig = BASES_PELOTA[i + 2];
+        mandarHumano(h, [{ x: b.x + (sig.x - b.x) * 0.22, z: b.z + (sig.z - b.z) * 0.22 }, { x: b.x, z: b.z }], 5.8);
+      }
+    });
+  }
+}
+function llegadaBateada() {
+  var basesHit = estadoPelota.basesHit;
+  if (basesHit === 4) {
+    estadoPelota.eventos.push(8);
+    estadoPelota.celebrando = 3.2;
+    bateador.poseBrazoIzq = -3.0; bateador.poseBrazoDer = -3.0;
+    juego.explosion(pelota.x, pelota.y + 2, pelota.z, '#f5b921', 80);
+    juego.explosion(0, 9, -30, '#35d3ff', 60);
+    juego.sonido.ganar();
+  } else if (basesHit === 0) {
+    estadoPelota.eventos.push(9);
+    if (estadoPelota.fildeadorBola) iniciarTiro(estadoPelota.fildeadorBola, BASES_PELOTA[1]);
+    juego.sonido.choque();
+  } else {
+    estadoPelota.eventos.push(4 + basesHit);
+    if (estadoPelota.fildeadorBola) iniciarTiro(estadoPelota.fildeadorBola, { x: 0, z: 5 });
+  }
+  estadoPelota.fase = 'jugada';
+  estadoPelota.timer = basesHit === 4 ? 3.6 : 2.7;
+}
+function actualizarBotonesPelota() {
+  var activo = estadoPelota && estado === 'jugando' &&
+    ['preparacion', 'windup', 'lanzamiento'].indexOf(estadoPelota.fase) !== -1;
+  ['btn-esperar-pelota', 'btn-suave-pelota', 'btn-fuerte-pelota'].forEach(function (id) {
+    var b = document.getElementById(id);
+    if (b) b.disabled = !activo;
+  });
+}
+function actualizarAnimacionPelota(dt, velocidadConfig, dificultadConfig) {
+  if (plantillaActual !== 'pelota' || !estadoPelota || !pelota) return;
+  if (velocidadConfig != null) estadoPelota.velocidadConfig = Number(velocidadConfig) || 13;
+  if (dificultadConfig != null) estadoPelota.dificultadConfig = Number(dificultadConfig) || 2;
+  if (estadoPelota.swingT > 0) estadoPelota.swingT = Math.max(0, estadoPelota.swingT - dt);
+  if (estadoPelota.celebrando > 0) estadoPelota.celebrando -= dt;
+  publico.forEach(function (p) {
+    p.y = p.datos.baseY + (estadoPelota.celebrando > 0
+      ? Math.abs(Math.sin(tiempoGlobal * 7 + p.datos.fase)) * 0.42
+      : Math.sin(tiempoGlobal * 1.6 + p.datos.fase) * 0.05);
+  });
+  if (estado !== 'jugando' && estadoPelota.fase !== 'fin') {
+    estadoPelota.fase = 'fin';
+    if (estado === 'ganado') estadoPelota.celebrando = 4;
+  }
+  var ep = estadoPelota;
+  if (ep.fase === 'preparacion') {
+    camaraBroadcast(dt, false);
+    if (pitcher) { pitcher.poseBrazoDer = null; pitcher.posePiernaIzq = null; }
+    pelota.x = 0.55; pelota.y = 1.6; pelota.z = 4.5;
+    ep.timer -= dt;
+    if (ep.timer <= 0 && estado === 'jugando') prepararLanzamiento();
+  } else if (ep.fase === 'windup') {
+    camaraBroadcast(dt, false);
+    ep.timer -= dt;
+    var progreso = 1 - Math.max(0, ep.timer) / 0.85;
+    if (pitcher) {
+      pitcher.poseBrazoDer = -Math.sin(progreso * Math.PI) * 2.9;
+      pitcher.posePiernaIzq = Math.sin(progreso * Math.PI) * 1.15;
+      pitcher.y = Math.sin(progreso * Math.PI) * 0.16;
+    }
+    pelota.x = 0.55; pelota.y = 1.6 + Math.sin(progreso * Math.PI) * 0.75; pelota.z = 4.5;
+    if (ep.timer <= 0) soltarLanzamiento();
+  } else if (ep.fase === 'lanzamiento') {
+    camaraBroadcast(dt, false);
+    ep.t += dt;
+    var k = Math.min(1, ep.t / ep.dur);
+    pelota.x = ep.desde.x + (ep.hasta.x - ep.desde.x) * k + Math.sin(k * Math.PI) * ep.lanzamiento.curva;
+    pelota.y = ep.desde.y + (ep.hasta.y - ep.desde.y) * k;
+    pelota.z = ep.desde.z + (ep.hasta.z - ep.desde.z) * k;
+    if (catcher) catcher.x += (ep.hasta.x * 0.55 - catcher.x) * Math.min(1, dt * 7);
+    if (pitcher) { pitcher.poseBrazoDer = -2.9 + k * 2.2; pitcher.y = 0; }
+    if (k >= 1) terminarLanzamientoSinSwing();
+  } else if (ep.fase === 'foul' || ep.fase === 'bateada') {
+    ep.t += dt;
+    var kb = Math.min(1, ep.t / ep.dur);
+    pelota.x = ep.desde.x + (ep.hasta.x - ep.desde.x) * kb;
+    pelota.z = ep.desde.z + (ep.hasta.z - ep.desde.z) * kb;
+    pelota.y = ep.desde.y + (ep.hasta.y - ep.desde.y) * kb + Math.sin(kb * Math.PI) * ep.altura;
+    if (ep.fase === 'bateada' && ep.basesHit === 4 && kb > 0.72 && ep.celebrando <= 0) {
+      ep.celebrando = 3.2;
+      juego.explosion(pelota.x, pelota.y, pelota.z, '#f5b921', 55);
+    }
+    if (kb >= 1) {
+      if (ep.fase === 'foul') { ep.fase = 'pausa'; ep.timer = 1.05; ep.especialIniciado = true; }
+      else llegadaBateada();
+    }
+  } else if (ep.fase === 'jugada') {
+    if (ep.tiro) {
+      ep.tiro.t += dt;
+      var kt = Math.min(1, ep.tiro.t / ep.tiro.dur);
+      pelota.x = ep.tiro.desde.x + (ep.tiro.hasta.x - ep.tiro.desde.x) * kt;
+      pelota.z = ep.tiro.desde.z + (ep.tiro.hasta.z - ep.tiro.desde.z) * kt;
+      pelota.y = ep.tiro.desde.y + (ep.tiro.hasta.y - ep.tiro.desde.y) * kt + Math.sin(kt * Math.PI) * 1.6;
+      if (kt >= 1) ep.tiro = null;
+    }
+    ep.timer -= dt;
+    if (ep.timer <= 0) { ep.fase = 'pausa'; ep.timer = 0.85; ep.especialIniciado = true; camaraBroadcast(dt, false); }
+  } else if (ep.fase === 'pausa') {
+    camaraBroadcast(dt, false);
+    if (!ep.especialIniciado) {
+      ep.especialIniciado = true;
+      if (ep.pendienteCaminata) {
+        mandarHumano(bateador, caminoBases(0, 1), 5.6);
+        corredores.forEach(function (h, i) {
+          var forzado = (i === 0 && ep.basesAntes[0] === 1) ||
+            (i === 1 && ep.basesAntes[0] === 1 && ep.basesAntes[1] === 1) ||
+            (i === 2 && ep.basesAntes[0] === 1 && ep.basesAntes[1] === 1 && ep.basesAntes[2] === 1);
+          if (forzado) { h.visible = true; mandarHumano(h, caminoBases(i + 1, 1), 5.6); }
+        });
+      }
+      if (ep.pendientePonche) mandarHumano(bateador, [{ x: 7.5, z: 17.6 }], 5.2);
+    }
+    ep.timer -= dt;
+    if (ep.timer <= 0 && estado === 'jugando') {
+      ep.pendienteCaminata = false; ep.pendientePonche = false; ep.tomar = false;
+      resetPosicionesPelota();
+      ep.fase = 'preparacion'; ep.timer = 0.85;
+      mensajePelota(idiomaActual === 'en' ? 'Next batter. Here comes the pitch...' : 'Siguiente turno. Viene el lanzamiento...');
+    }
+  }
+  if (pelotaSombra) {
+    pelotaSombra.x = pelota.x; pelotaSombra.z = pelota.z;
+    var escalaSombra = Math.max(0.45, 1.15 - pelota.y * 0.045);
+    pelotaSombra.escala = escalaSombra;
+  }
+  actualizarHumanos(dt);
+  posicionarBate();
+  actualizarBotonesPelota();
 }
 
 function sincronizarPartes(dt) {
@@ -446,12 +1229,6 @@ function sincronizarPartes(dt) {
     p.o.rotY = giro;
     if (p.rueda) p.o.rotX += (jugador.vz || 0) * dt * 1.4;
   });
-  if (bate && plantillaActual === 'pelota') {
-    bate.x = jugador.x + 1.05; bate.z = jugador.z - 0.35;
-    bate.y = jugador.y + 0.75;
-    if (bate.datos.golpe > 0) { bate.datos.golpe -= dt * 5; bate.rotZ = -0.7 - Math.sin(Math.max(0, bate.datos.golpe) * Math.PI) * 1.7; }
-    else bate.rotZ = -0.7;
-  }
 }
 
 function moverEnemigos(dt) {
@@ -477,11 +1254,17 @@ function terminar(gano) {
   if (estado !== 'jugando') return;
   estado = gano ? 'ganado' : 'perdido';
   if (jugador) { jugador.vx = 0; jugador.vz = 0; }
-  var puntos = sesion ? sesion.variable('puntos') : 0;
+  var puntos = 0;
+  if (sesion) {
+    var nombresPuntos = plantillaActual === 'pelota' ? ['carreras', 'runs', 'puntos', 'points'] : ['puntos', 'points', 'carreras', 'runs'];
+    for (var ip = 0; ip < nombresPuntos.length; ip++) {
+      if (sesion.variable(nombresPuntos[ip]) != null) { puntos = sesion.variable(nombresPuntos[ip]); break; }
+    }
+  }
   document.getElementById('mensaje-titulo').textContent = gano ? '🏆 ¡Ganaste, campeón!' : '💥 Fin del juego';
   document.getElementById('mensaje-texto').textContent = gano
-    ? 'Completaste la meta con ' + Math.round(puntos || 0) + ' puntos. Cambia el código Brakvo y hazlo más difícil.'
-    : 'Te quedaste sin vidas o sin tiempo con ' + Math.round(puntos || 0) + ' puntos. Inténtalo otra vez.';
+    ? plantillaActual === 'pelota' ? '¡Ganaste el juego con ' + Math.round(puntos || 0) + ' carreras! Cambia entradas o dificultad en el código Brakvo.' : 'Completaste la meta con ' + Math.round(puntos || 0) + ' puntos. Cambia el código Brakvo y hazlo más difícil.'
+    : plantillaActual === 'pelota' ? 'Se acabó el juego con ' + Math.round(puntos || 0) + ' carreras. La revancha es gratis, pana.' : 'Te quedaste sin vidas o sin tiempo con ' + Math.round(puntos || 0) + ' puntos. Inténtalo otra vez.';
   document.getElementById('mensaje').className = 'mensaje visible';
   if (gano) { juego.sonido.ganar(); if (jugador) juego.explosion(jugador.x, jugador.y + 2, jugador.z, '#f5b921', 70); }
   else juego.sonido.perder();
@@ -567,21 +1350,35 @@ function crearHost() {
       }
       return 0;
     },
-    batear: function () {
-      if (!pelota || !pelotaVolando || pelota.datos.bateada) return 0;
-      if (bate) bate.datos.golpe = 1;
-      var dist = Math.abs(pelota.z - jugador.z);
-      if (dist > 3.4) return 0;
-      pelota.datos.bateada = true;
-      pelota.vz = dist < 1.1 ? -34 : -24;
-      pelota.vy = dist < 1.1 ? 15 : 9;
-      pelota.vx = (Math.random() - 0.5) * 7;
-      juego.explosion(pelota.x, pelota.y, pelota.z, '#ffffff', 24);
-      return dist < 1.1 ? 2 : 1;
+    batear: function () { registrarAccionPelota(2); return 0; },
+    revisar_lanzamiento: function () { return 0; },
+    evento_pelota: function () {
+      return estadoPelota && estadoPelota.eventos.length ? estadoPelota.eventos.shift() : 0;
     },
-    revisar_lanzamiento: function () {
-      if (pelota && pelota.datos.falloPendiente) { pelota.datos.falloPendiente = false; return 1; }
-      return 0;
+    actualizar_animacion_pelota: function (dt, velocidad, dificultad) {
+      actualizarAnimacionPelota(dt, velocidad, dificultad);
+      return null;
+    },
+    mostrar_mensaje_pelota: function (texto) { mensajePelota(String(texto)); return null; },
+    mostrar_pelota: function (carreras, outs, entrada, bolas, strikes, b1, b2, b3, e1, e2, e3, entradasTotales) {
+      document.getElementById('hud-puntos').textContent = Math.round(carreras || 0);
+      document.getElementById('hud-vidas').textContent = Math.round(outs || 0);
+      document.getElementById('hud-tiempo').textContent = Math.round(entrada || 1);
+      var elEntrada = document.getElementById('pelota-entrada');
+      if (elEntrada) elEntrada.textContent = (idiomaActual === 'en' ? 'Inning ' : 'Entrada ') +
+        Math.round(entrada || 1) + (idiomaActual === 'en' ? ' of ' : ' de ') + Math.round(entradasTotales || 3);
+      var elConteo = document.getElementById('pelota-conteo');
+      if (elConteo) elConteo.textContent = Math.round(bolas || 0) + '-' + Math.round(strikes || 0);
+      var elOuts = document.getElementById('pelota-outs');
+      if (elOuts) elOuts.textContent = Math.round(outs || 0);
+      var elBases = document.getElementById('pelota-bases');
+      if (elBases) elBases.textContent = (b1 ? '◆' : '◇') + (b2 ? '◆' : '◇') + (b3 ? '◆' : '◇') +
+        '  1B·2B·3B';
+      var elCarreras = document.getElementById('pelota-carreras');
+      if (elCarreras) elCarreras.textContent = Math.round(carreras || 0);
+      var elMarcador = document.getElementById('pelota-marcador');
+      if (elMarcador) elMarcador.textContent = Math.round(e1 || 0) + ' · ' + Math.round(e2 || 0) + ' · ' + Math.round(e3 || 0);
+      return null;
     },
     crear_caja: function (x, y, z, ancho, alto, profundo, color) {
       var o = juego.caja({ x: x, y: y, z: z, ancho: ancho, alto: alto, profundo: profundo, color: color || '#f5b921' });
@@ -630,6 +1427,10 @@ function crearHost() {
   host.check_enemies = host.revisar_enemigos;
   host.bat = host.batear;
   host.check_pitch = host.revisar_lanzamiento;
+  host.baseball_event = host.evento_pelota;
+  host.update_baseball_animation = host.actualizar_animacion_pelota;
+  host.show_baseball_message = host.mostrar_mensaje_pelota;
+  host.show_baseball = host.mostrar_pelota;
   host.create_box = host.crear_caja;
   host.create_sphere = host.crear_esfera;
   host.move_object = host.mover_objeto;
@@ -650,32 +1451,26 @@ function crearHost() {
   return host;
 }
 
-function actualizarPelota(dt) {
-  if (plantillaActual !== 'pelota' || !pelota) return;
-  if (!pelotaVolando) {
-    lanzamiento -= dt;
-    pelota.x = 0; pelota.y = 1.5; pelota.z = -10;
-    if (lanzamiento <= 0) {
-      pelotaVolando = true; pelota.datos.bateada = false;
-      pelota.vx = (Math.random() - 0.5) * 1.6; pelota.vy = 1.2; pelota.vz = 17 + Math.random() * 5;
-    }
-    return;
-  }
-  pelota.vy -= 7 * dt;
-  pelota.x += pelota.vx * dt; pelota.y += pelota.vy * dt; pelota.z += pelota.vz * dt;
-  if (pelota.y < 0.34) { pelota.y = 0.34; pelota.vy *= -0.55; }
-  if (!pelota.datos.bateada && pelota.z > jugador.z + 2.2) {
-    pelota.datos.falloPendiente = true;
-    pelotaVolando = false; lanzamiento = 1.4;
-  }
-  if (pelota.datos.bateada && (pelota.z < -27 || pelota.y < 0.4 && pelota.vz < 0)) {
-    pelotaVolando = false; lanzamiento = 1.4;
-  }
+function actualizarEtiquetasHUD() {
+  var esPelota = plantillaActual === 'pelota';
+  var en = idiomaActual === 'en';
+  document.getElementById('hud-label-puntos').textContent = esPelota ? (en ? 'Runs' : 'Carreras') : (en ? 'Score' : 'Puntos');
+  document.getElementById('hud-label-vidas').textContent = esPelota ? 'Outs' : (en ? 'Lives' : 'Vidas');
+  document.getElementById('hud-label-tiempo').textContent = esPelota ? (en ? 'Inning' : 'Entrada') : (en ? 'Time' : 'Tiempo');
+  var panel = document.getElementById('panel-pelota');
+  if (panel) panel.className = 'panel-pelota' + (esPelota ? ' visible' : '');
+  var btnEsperar = document.getElementById('btn-esperar-pelota');
+  if (btnEsperar) btnEsperar.textContent = en ? '👀 Take pitch' : '👀 Esperar';
+  var btnSuave = document.getElementById('btn-suave-pelota');
+  if (btnSuave) btnSuave.textContent = en ? '🏏 Soft swing' : '🏏 Swing suave';
+  var btnFuerte = document.getElementById('btn-fuerte-pelota');
+  if (btnFuerte) btnFuerte.textContent = en ? '💥 Power swing' : '💥 Swing fuerte';
 }
-
 function reiniciar(codigo) {
   juego.escena.limpiar();
   monedas = []; enemigos = []; partes = []; jugador = null; pelota = null; bate = null;
+  reiniciarEstadoPelota();
+  actualizarEtiquetasHUD();
   objetosUsuario = {}; invulnerable = 0; estado = 'jugando';
   juego.limite = plantillaActual === 'carrera' ? 34 : 27;
   document.getElementById('mensaje').className = 'mensaje';
@@ -695,17 +1490,28 @@ function reiniciar(codigo) {
   }
   nombreActualizar = sesion.tiene('actualizar') ? 'actualizar' : 'update';
   if (sesion.output) document.getElementById('salida').textContent = sesion.output;
-  document.getElementById('hud-puntos').textContent = '0';
-  document.getElementById('hud-vidas').textContent = (sesion.variable('vidas') != null ? sesion.variable('vidas') : (sesion.variable('lives') != null ? sesion.variable('lives') : '3'));
-  document.getElementById('hud-tiempo').textContent = (sesion.variable('tiempo') != null ? Math.ceil(sesion.variable('tiempo')) : (sesion.variable('time') != null ? Math.ceil(sesion.variable('time')) : '—'));
+  if (plantillaActual === 'pelota') {
+    document.getElementById('hud-puntos').textContent = '0';
+    document.getElementById('hud-vidas').textContent = '0';
+    document.getElementById('hud-tiempo').textContent = '1';
+  } else {
+    document.getElementById('hud-puntos').textContent = '0';
+    document.getElementById('hud-vidas').textContent = (sesion.variable('vidas') != null ? sesion.variable('vidas') : (sesion.variable('lives') != null ? sesion.variable('lives') : '3'));
+    document.getElementById('hud-tiempo').textContent = (sesion.variable('tiempo') != null ? Math.ceil(sesion.variable('tiempo')) : (sesion.variable('time') != null ? Math.ceil(sesion.variable('time')) : '—'));
+  }
+  /* Escena visible de inmediato: cielo, suelo y fortaleza aunque el
+     código Brakvo tenga un error o el próximo cuadro tarde. */
+  try { juego.dibujar(); } catch (e) { window.mostrarErrorEscenario('Error dibujando el juego 3D: ' + (e && e.message ? e.message : e) + '\nToca Recargar el juego.'); }
 }
 
-juego.alActualizar = function (dt) {
+juego.alActualizar(function (dt) {
   tiempoGlobal += dt;
   if (invulnerable > 0) invulnerable -= dt;
   moverEnemigos(dt);
+  if (plantillaActual === 'pelota' && estado === 'error') {
+    actualizarAnimacionPelota(dt, 13, 2);
+  }
   if (estado === 'jugando' && sesion) {
-    actualizarPelota(dt);
     var r = sesion.llamar(nombreActualizar, [dt]);
     if (r.output) document.getElementById('salida').textContent = r.output;
     if (r.error) {
@@ -715,7 +1521,7 @@ juego.alActualizar = function (dt) {
     }
   }
   sincronizarPartes(dt);
-};
+});
 juego.alCambiarFPS = function (fps) { document.getElementById('hud-fps').textContent = fps; };
 
 var areaCodigo = document.getElementById('codigo');
@@ -734,6 +1540,20 @@ document.getElementById('btn-ejecutar').addEventListener('click', function () { 
 document.getElementById('btn-original').addEventListener('click', function () { cargarPlantilla(plantillaActual); });
 document.getElementById('btn-reiniciar').addEventListener('click', function () { reiniciar(areaCodigo.value); });
 document.getElementById('mensaje-reiniciar').addEventListener('click', function () { reiniciar(areaCodigo.value); });
+document.getElementById('btn-esperar-pelota').addEventListener('click', function () { registrarAccionPelota(0); });
+document.getElementById('btn-suave-pelota').addEventListener('click', function () { registrarAccionPelota(1); });
+document.getElementById('btn-fuerte-pelota').addEventListener('click', function () { registrarAccionPelota(2); });
+document.addEventListener('keydown', function (e) {
+  if (plantillaActual === 'pelota' && e.key === ' ' && !e.repeat &&
+      estadoPelota && estadoPelota.fase === 'lanzamiento') {
+    registrarAccionPelota(2);
+  }
+});
+canvas.addEventListener('pointerdown', function () {
+  if (plantillaActual === 'pelota' && estadoPelota && estadoPelota.fase === 'lanzamiento') {
+    registrarAccionPelota(2);
+  }
+});
 var btnPausa = document.getElementById('btn-pausa');
 btnPausa.addEventListener('click', function () {
   if (juego.pausado) { juego.reanudar(); btnPausa.textContent = idiomaActual === 'en' ? '⏸️ Pause' : '⏸️ Pausa'; }
@@ -748,15 +1568,35 @@ function aplicarIdioma(idioma) {
   });
   document.getElementById('btn-es').className = idioma === 'es' ? 'activo' : '';
   document.getElementById('btn-en').className = idioma === 'en' ? 'activo' : '';
+  actualizarEtiquetasHUD();
   cargarPlantilla(plantillaActual);
 }
 document.getElementById('btn-es').addEventListener('click', function () { aplicarIdioma('es'); });
 document.getElementById('btn-en').addEventListener('click', function () { aplicarIdioma('en'); });
 
-cargarPlantilla('fortaleza');
-juego.iniciar();
+/* Enlaces directos: juego-3d.html?plantilla=carrera|pelota|fortaleza&idioma=es|en */
+try {
+  var parametros = new URLSearchParams(window.location.search);
+  var plantillaPedida = parametros.get('plantilla');
+  if (plantillaPedida && PLANTILLAS[plantillaPedida]) plantillaActual = plantillaPedida;
+  var idiomaPedido = parametros.get('idioma') || parametros.get('lang');
+  aplicarIdioma(idiomaPedido === 'en' ? 'en' : 'es');
+  juego.iniciar();
+} catch (e) {
+  window.mostrarErrorEscenario('Error al arrancar el juego: ' + (e && e.message ? e.message : e) + '\nToca Recargar el juego.');
+}
 
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+if ('serviceWorker' in navigator) {
+  var yaControlaba = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js').then(function (reg) { if (reg.update) reg.update(); }).catch(function () {});
+  navigator.serviceWorker.addEventListener('controllerchange', function () {
+    /* Llegó una versión nueva del arreglo: recarga una sola vez para usarla. */
+    if (yaControlaba && !sessionStorage.getItem('brakvo-sw-recargado')) {
+      sessionStorage.setItem('brakvo-sw-recargado', '1');
+      location.reload();
+    }
+  });
+}
 </script>
 </body>
 </html>

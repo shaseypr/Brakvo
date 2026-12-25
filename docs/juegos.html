@@ -57,20 +57,20 @@ footer{margin-top:22px;color:var(--muted);text-align:center;font-size:.88rem}
       <div class="emoji">🏰</div>
       <h2 data-es="Fortaleza Brakvo 3D" data-en="Brakvo Fortress 3D">Fortaleza Brakvo 3D</h2>
       <p>Explora la fortaleza del logo, recoge monedas doradas, salta y esquiva enemigos rojos. Código Brakvo editable en la misma página.</p>
-      <a href="juego-3d.html" data-es="▶ Jugar en 3D" data-en="▶ Play in 3D">▶ Jugar en 3D</a>
+      <a data-plantilla-link="fortaleza" href="juego-3d.html?plantilla=fortaleza&amp;idioma=es" data-es="▶ Jugar en 3D" data-en="▶ Play in 3D">▶ Jugar en 3D</a>
     </article>
     <article class="tarjeta">
       <div class="emoji">🏎️</div>
       <h2 data-es="Carrera Brakvo 3D" data-en="Brakvo Racing 3D">Carrera Brakvo 3D</h2>
       <p>Pista, carro, conos y monedas a toda velocidad. Plantilla dentro del juego 3D, lista para cambiarle la velocidad en Brakvo.</p>
-      <a href="juego-3d.html" data-es="▶ Correr en 3D" data-en="▶ Race in 3D">▶ Correr en 3D</a>
+      <a data-plantilla-link="carrera" href="juego-3d.html?plantilla=carrera&amp;idioma=es" data-es="▶ Correr en 3D" data-en="▶ Race in 3D">▶ Correr en 3D</a>
     </article>
     <article class="tarjeta">
       <div class="emoji">⚾</div>
       <h2 data-es="Pelota Brakvo 3D" data-en="Brakvo Baseball 3D">Pelota Brakvo 3D</h2>
-      <p>Batea en 3D: toca espacio cuando la bola esté cerca y busca tres jonrones. También está la Pelota clásica por turnos.</p>
-      <a href="juego-3d.html" data-es="▶ Batear en 3D" data-en="▶ Bat in 3D">▶ Batear en 3D</a>
-      <a class="secundario" href="juego-pelota.html" data-es="⚾ Pelota clásica" data-en="⚾ Classic baseball">⚾ Pelota clásica</a>
+      <p>Juego completo con jugadores de verdad: bateador, pitcher, catcher, cuadro completo, jardineros, corredores, árbitro, estadio con público, conteo, entradas y marcador. Botones Esperar / Swing suave / Swing fuerte.</p>
+      <a data-plantilla-link="pelota" href="juego-3d.html?plantilla=pelota&amp;idioma=es" data-es="▶ Batear en 3D" data-en="▶ Bat in 3D">▶ Batear en 3D</a>
+      <a class="secundario" href="juego-pelota.html?clasica=1" data-es="⚾ Respaldo clásico" data-en="⚾ Classic backup">⚾ Respaldo clásico</a>
     </article>
     <article class="tarjeta">
       <div class="emoji">🎓</div>
@@ -84,7 +84,7 @@ footer{margin-top:22px;color:var(--muted);text-align:center;font-size:.88rem}
   <section class="panel" aria-label="Cómo crear tu juego 3D en Brakvo">
     <h2 data-es="🛠️ Tu juego 3D en Brakvo, en 5 pasos" data-en="🛠️ Your 3D game in Brakvo, in 5 steps">🛠️ Tu juego 3D en Brakvo, en 5 pasos</h2>
     <ol>
-      <li>Abre <a href="juego-3d.html" style="color:var(--accent);font-weight:700" data-es="Fortaleza Brakvo 3D" data-en="Brakvo Fortress 3D">Fortaleza Brakvo 3D</a> y juega un turno.</li>
+      <li>Abre <a data-plantilla-link="fortaleza" href="juego-3d.html?plantilla=fortaleza&amp;idioma=es" style="color:var(--accent);font-weight:700" data-es="Fortaleza Brakvo 3D" data-en="Brakvo Fortress 3D">Fortaleza Brakvo 3D</a> y juega un turno.</li>
       <li>Baja al panel <strong>Código Brakvo del juego</strong>.</li>
       <li>Cambia números como <code>velocidad</code>, <code>valor_moneda</code>, <code>vidas</code> y <code>tiempo</code>.</li>
       <li>Toca <strong>Ejecutar mi versión</strong>: tu código corre en vivo, cuadro a cuadro.</li>
@@ -122,10 +122,13 @@ function aplicarIdioma(idioma){
   document.getElementById('btn-es').style.color = idioma === 'es' ? '#231600' : 'var(--text)';
   document.getElementById('btn-en').style.background = idioma === 'en' ? 'var(--gold)' : 'var(--panel)';
   document.getElementById('btn-en').style.color = idioma === 'en' ? '#231600' : 'var(--text)';
+  document.querySelectorAll('[data-plantilla-link]').forEach(function(el){
+    el.href = 'juego-3d.html?plantilla=' + el.getAttribute('data-plantilla-link') + '&idioma=' + idioma;
+  });
 }
 document.getElementById('btn-es').addEventListener('click', function(){ aplicarIdioma('es'); });
 document.getElementById('btn-en').addEventListener('click', function(){ aplicarIdioma('en'); });
-if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(function(){});
+if('serviceWorker' in navigator){var yaControlaba=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').then(function(r){if(r.update)r.update();}).catch(function(){});navigator.serviceWorker.addEventListener('controllerchange',function(){if(yaControlaba&&!sessionStorage.getItem('brakvo-sw-recargado')){sessionStorage.setItem('brakvo-sw-recargado','1');location.reload();}});}
 </script>
 </body>
 </html>

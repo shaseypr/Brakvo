@@ -211,31 +211,62 @@
   Objeto.prototype.velocidad = function (vx, vy, vz) { this.vx = vx; this.vy = vy; this.vz = vz; return this; };
   Objeto.prototype.eliminar = function () { this.eliminado = true; this.visible = false; };
 
+  /* Contexto WebGL con respaldos para Android: primero bonito (antialias),
+     luego liviano (sin antialias, potencia por defecto) y por último el
+     nombre experimental viejo. Nunca lienzo mudo: si todo falla, crear()
+     lanza un error claro que la página muestra en pantalla. */
+  function obtenerContextoGL(canvas) {
+    var intentos = [
+      ['webgl', { antialias: true, alpha: false, depth: true, stencil: false, powerPreference: 'high-performance' }],
+      ['webgl', { antialias: false, alpha: false, depth: true, stencil: false, powerPreference: 'default' }],
+      ['experimental-webgl', { antialias: false, alpha: false, depth: true, stencil: false }],
+      ['experimental-webgl', undefined]
+    ];
+    for (var i = 0; i < intentos.length; i++) {
+      try {
+        var ctx = intentos[i][1] ? canvas.getContext(intentos[i][0], intentos[i][1])
+                                  : canvas.getContext(intentos[i][0]);
+        if (ctx) return ctx;
+      } catch (e) { /* sigue con el próximo intento */ }
+    }
+    return null;
+  }
+
   function crear(canvas, opciones) {
     opciones = opciones || {};
-    var gl = canvas.getContext('webgl', { antialias: true }) || canvas.getContext('experimental-webgl');
-    if (!gl) throw new Error('Este navegador no tiene WebGL disponible');
-    var prog = programa(gl, VS, FS);
-    var progP = programa(gl, VS_P, FS_P);
-    var loc = {};
-    ['pos','nor'].forEach(function (n) { loc[n] = gl.getAttribLocation(prog, n); });
-    ['mvp','modelo','color','emisivo','luzDir','ambiente','nieblaColor','niebla','camaraPos','esCielo','cieloArriba','cieloAbajo']
-      .forEach(function (n) { loc[n] = gl.getUniformLocation(prog, n); });
-    var locP = { pos: gl.getAttribLocation(progP, 'pos'), col: gl.getAttribLocation(progP, 'col'),
-      tam: gl.getAttribLocation(progP, 'tam'), vp: gl.getUniformLocation(progP, 'vp') };
-
-    var geometrias = {};
-    [['caja', geometriaCaja], ['esfera', geometriaEsfera],
-     ['cilindro', function () { return geometriaCilindro(false); }],
-     ['cono', function () { return geometriaCilindro(true); }],
-     ['plano', geometriaPlano]].forEach(function (par) {
-      var datos = new Float32Array(par[1]());
-      var buf = gl.createBuffer();
-      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-      gl.bufferData(gl.ARRAY_BUFFER, datos, gl.STATIC_DRAW);
-      geometrias[par[0]] = { buf: buf, vertices: datos.length / 6 };
-    });
-    var bufParticulas = gl.createBuffer();
+    var gl = null, prog = null, progP = null, loc = {}, locP = {};
+    var geometrias = {}, bufParticulas = null;
+    function iniciarGL(nuevoGl) {
+      gl = nuevoGl;
+      prog = programa(gl, VS, FS);
+      progP = programa(gl, VS_P, FS_P);
+      loc = {};
+      ['pos','nor'].forEach(function (n) { loc[n] = gl.getAttribLocation(prog, n); });
+      ['mvp','modelo','color','emisivo','luzDir','ambiente','nieblaColor','niebla','camaraPos','esCielo','cieloArriba','cieloAbajo']
+        .forEach(function (n) { loc[n] = gl.getUniformLocation(prog, n); });
+      locP = { pos: gl.getAttribLocation(progP, 'pos'), col: gl.getAttribLocation(progP, 'col'),
+        tam: gl.getAttribLocation(progP, 'tam'), vp: gl.getUniformLocation(progP, 'vp') };
+      geometrias = {};
+      [['caja', geometriaCaja], ['esfera', geometriaEsfera],
+       ['cilindro', function () { return geometriaCilindro(false); }],
+       ['cono', function () { return geometriaCilindro(true); }],
+       ['plano', geometriaPlano]].forEach(function (par) {
+        var datos = new Float32Array(par[1]());
+        var buf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, datos, gl.STATIC_DRAW);
+        geometrias[par[0]] = { buf: buf, vertices: datos.length / 6 };
+      });
+      bufParticulas = gl.createBuffer();
+      if (typeof juego !== 'undefined' && juego) juego.gl = gl;
+    }
+    var contextoInicial = obtenerContextoGL(canvas);
+    if (!contextoInicial) {
+      throw new Error('Este navegador no pudo abrir WebGL (el dibujo 3D). ' +
+        'Prueba recargar la página, cerrar otras pestañas o actualizar Chrome. ' +
+        'El curso, Brakvo Fácil y la Pelota clásica siguen funcionando sin 3D.');
+    }
+    iniciarGL(contextoInicial);
 
     var juego = {
       canvas: canvas, gl: gl, objetos: [], particulas: [],
@@ -244,6 +275,8 @@
       sueloY: opciones.sueloY != null ? opciones.sueloY : 0,
       limite: opciones.limite || 0,
       _alActualizar: null, _ultimo: 0, _raf: 0, _fpsAcum: 0, _fpsN: 0, _fpsTiempo: 0,
+      contextoPerdido: false, _alPerderContexto: null, _alRestaurarContexto: null,
+      _alError: null, _errorReportado: false,
       _calidadTiempo: 0,
       pixelRatio: Math.min(global.devicePixelRatio || 1, 2),
       pixelRatioMax: Math.min(global.devicePixelRatio || 1, 2),
@@ -337,6 +370,39 @@
       return colisionAABB(a, b);
     };
     juego.alActualizar = function (fn) { juego._alActualizar = fn; };
+    juego.alPerderContexto = function (fn) { juego._alPerderContexto = fn; };
+    juego.alRestaurarContexto = function (fn) { juego._alRestaurarContexto = fn; };
+    juego.alError = function (fn) { juego._alError = fn; };
+    function reportarError(e) {
+      if (typeof console !== 'undefined' && console.error) console.error(e);
+      if (juego._alError && !juego._errorReportado) {
+        juego._errorReportado = true;
+        try { juego._alError(e); } catch (e2) { /* el aviso nunca rompe el juego */ }
+      }
+    }
+    juego._reportarError = reportarError;
+    /* Android puede quitar el contexto WebGL (memoria, otra app, GPU).
+       Se avisa en pantalla y al volver se recrean shaders y buffers. */
+    canvas.addEventListener('webglcontextlost', function (e) {
+      e.preventDefault();
+      juego.contextoPerdido = true;
+      if (juego._raf) global.cancelAnimationFrame(juego._raf);
+      if (juego._alPerderContexto) juego._alPerderContexto();
+    });
+    canvas.addEventListener('webglcontextrestored', function () {
+      try {
+        iniciarGL(obtenerContextoGL(canvas) || gl);
+        juego.contextoPerdido = false;
+        juego._errorReportado = false;
+        redimensionar();
+        dibujar();
+        if (juego._alRestaurarContexto) juego._alRestaurarContexto();
+        if (juego.corriendo) {
+          juego._ultimo = performance.now();
+          juego._raf = global.requestAnimationFrame(cuadro);
+        }
+      } catch (e) { reportarError(e); }
+    });
 
     /* Entrada: teclado */
     function esTeclaJuego(k) {
@@ -403,7 +469,8 @@
     if (opciones.controlesTactiles) juego.crearControlesTactiles();
 
     function redimensionar() {
-      var ancho = canvas.clientWidth || canvas.width, alto = canvas.clientHeight || canvas.height;
+      var ancho = canvas.clientWidth || (canvas.parentElement && canvas.parentElement.clientWidth) || 960;
+      var alto = canvas.clientHeight || 540;
       var w = Math.max(1, Math.round(ancho * juego.pixelRatio));
       var h = Math.max(1, Math.round(alto * juego.pixelRatio));
       if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
@@ -453,6 +520,7 @@
     juego.fisica = fisica;
 
     function dibujar() {
+      if (juego.contextoPerdido || (gl.isContextLost && gl.isContextLost())) return false;
       redimensionar();
       var cam = juego.camara;
       if (cam.siguiendo) {
@@ -532,6 +600,7 @@
         gl.disableVertexAttribArray(locP.col);
         gl.disableVertexAttribArray(locP.tam);
       }
+      return true;
     }
     juego.dibujar = dibujar;
 
@@ -558,14 +627,23 @@
         }
         if (juego.alCambiarFPS) juego.alCambiarFPS(juego.fps);
       }
-      if (juego._alActualizar) juego._alActualizar(dt);
-      fisica(dt);
-      dibujar();
+      try {
+        if (juego._alActualizar) juego._alActualizar(dt);
+        fisica(dt);
+        dibujar();
+        juego._errorReportado = false;
+      } catch (e) {
+        juego.pausado = true;
+        reportarError(e);
+      }
     }
     juego.iniciar = function () {
       if (juego.corriendo) return;
       juego.corriendo = true; juego.pausado = false;
       juego._ultimo = performance.now();
+      /* Primer cuadro inmediato: cielo, suelo y fortaleza visibles aunque
+         el siguiente cuadro tarde o la lógica del juego falle. */
+      try { dibujar(); } catch (e) { reportarError(e); throw e; }
       juego._raf = global.requestAnimationFrame(cuadro);
     };
     juego.pausar = function () { juego.pausado = true; };

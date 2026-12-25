@@ -79,6 +79,8 @@ grupo('plantillas Fortaleza/Carrera/Pelota: setup + 120 frames simulados', () =>
       revisar_monedas: () => (frames === 10 ? 1 : 0),
       revisar_enemigos: () => (frames === 20 ? 1 : 0),
       batear: () => 0, revisar_lanzamiento: () => 0,
+      evento_pelota: () => 0, actualizar_animacion_pelota: () => null,
+      mostrar_mensaje_pelota: () => null, mostrar_pelota: () => null,
       crear_caja: () => 1, crear_esfera: () => 2,
       mover_objeto: () => null, girar_objeto: () => null,
       aleatorio: (a, b) => a, sonido: () => null, mostrar: () => null,
@@ -91,8 +93,14 @@ grupo('plantillas Fortaleza/Carrera/Pelota: setup + 120 frames simulados', () =>
       const r = sesion.llamar('actualizar', [1 / 60]);
       assert.equal(r.error, null, nombre + ' frame ' + frames + ': ' + r.error);
     }
-    assert.ok(sesion.variable('tiempo') < 90, nombre + ' tiempo baja');
-    console.log('  ', nombre, 'puntos=', sesion.variable('puntos'), 'vidas=', sesion.variable('vidas'), 'fin=', fin || 'sigue');
+    if (nombre === 'CODIGO_PELOTA') {
+      assert.equal(sesion.variable('entrada'), 1);
+      assert.equal(sesion.variable('carreras'), 0);
+      console.log('  ', nombre, 'carreras=', sesion.variable('carreras'), 'outs=', sesion.variable('outs'), 'entrada=', sesion.variable('entrada'));
+    } else {
+      assert.ok(sesion.variable('tiempo') < 90, nombre + ' tiempo baja');
+      console.log('  ', nombre, 'puntos=', sesion.variable('puntos'), 'vidas=', sesion.variable('vidas'), 'fin=', fin || 'sigue');
+    }
   }
 });
 
@@ -135,6 +143,8 @@ grupo('plantillas EN + alias bilingües: update(dt) corre 120 frames', () => {
       check_coins: () => (frames === 10 ? 1 : 0),
       check_enemies: () => (frames === 20 ? 1 : 0),
       bat: () => 0, check_pitch: () => 0,
+      baseball_event: () => 0, update_baseball_animation: () => null,
+      show_baseball_message: () => null, show_baseball: () => null,
       create_box: () => 1, create_sphere: () => 2,
       move_object: () => null, rotate_object: () => null, set_color: () => null,
       random: (a) => a, sound: () => null, show: () => null,
@@ -147,11 +157,179 @@ grupo('plantillas EN + alias bilingües: update(dt) corre 120 frames', () => {
       const r = sesion.llamar('update', [1 / 60]);
       assert.equal(r.error, null, nombre + ' frame ' + frames + ': ' + r.error);
     }
-    console.log('  ', nombre, 'points=', sesion.variable('points'), 'lives=', sesion.variable('lives'));
+    if (nombre === 'PELOTA_EN') {
+      assert.equal(sesion.variable('inning'), 1);
+      console.log('  ', nombre, 'runs=', sesion.variable('runs'), 'outs=', sesion.variable('outs'), 'inning=', sesion.variable('inning'));
+    } else {
+      console.log('  ', nombre, 'points=', sesion.variable('points'), 'lives=', sesion.variable('lives'));
+    }
   }
   const hub = readFileSync(new URL('./docs/juegos.html', import.meta.url), 'utf8');
   assert.match(hub, /Brakvo es multilingüe/);
   assert.match(hub, /In Spanish or English/);
+});
+
+
+grupo('regresión arranque: registro alActualizar, enlaces, overlay y caché', () => {
+  const juego3d = readFileSync(new URL('./docs/juego-3d.html', import.meta.url), 'utf8');
+  // El bug que dejó Fortaleza sin lógica: asignar en vez de registrar.
+  assert.doesNotMatch(juego3d, /juego\.alActualizar\s*=/, 'no asignar juego.alActualizar');
+  assert.match(juego3d, /juego\.alActualizar\(function \(dt\)/);
+  assert.match(juego3d, /id="error-escenario"/);
+  assert.match(juego3d, /Recargar el juego/);
+  assert.match(juego3d, /URLSearchParams\(window\.location\.search\)/);
+  assert.match(juego3d, /parametros\.get\('plantilla'\)/);
+  assert.match(juego3d, /juego\.dibujar\(\)/);
+  const hub = readFileSync(new URL('./docs/juegos.html', import.meta.url), 'utf8');
+  assert.match(hub, /juego-3d\.html\?plantilla=fortaleza/);
+  assert.match(hub, /juego-3d\.html\?plantilla=carrera/);
+  assert.match(hub, /juego-3d\.html\?plantilla=pelota/);
+  const motor = readFileSync(new URL('./docs/motor-juegos.js', import.meta.url), 'utf8');
+  assert.match(motor, /antialias: false/);
+  assert.match(motor, /powerPreference: 'default'/);
+  assert.match(motor, /experimental-webgl/);
+  assert.match(motor, /webglcontextlost/);
+  assert.match(motor, /webglcontextrestored/);
+  const sw = readFileSync(new URL('./docs/sw.js', import.meta.url), 'utf8');
+  assert.match(sw, /brakvo-v6-arreglo-juegos/);
+  assert.match(sw, /esJuego/);
+  const pelota = readFileSync(new URL('./docs/juego-pelota.html', import.meta.url), 'utf8');
+  for (const id of ['btn-esperar','btn-suave','btn-fuerte','mensaje','lanzamiento','error-juego']) {
+    assert.ok(pelota.includes('id="' + id + '"'), 'pelota falta #' + id);
+  }
+  assert.match(pelota, /mostrarErrorPelota/);
+  assert.doesNotMatch(pelota, /\bIA\b/);
+});
+
+grupo('arranque WebGL simulado: respaldo, primer cuadro, actualizar y contexto', () => {
+  let dibujos = 0, atributo = 0;
+  const gl = {
+    ARRAY_BUFFER: 1, STATIC_DRAW: 2, DYNAMIC_DRAW: 3, VERTEX_SHADER: 4, FRAGMENT_SHADER: 5,
+    COMPILE_STATUS: 6, LINK_STATUS: 7, FLOAT: 8, TRIANGLES: 9, POINTS: 10,
+    DEPTH_TEST: 11, COLOR_BUFFER_BIT: 12, DEPTH_BUFFER_BIT: 13,
+    createShader: () => ({}), shaderSource: () => {}, compileShader: () => {},
+    getShaderParameter: () => true, getShaderInfoLog: () => '',
+    createProgram: () => ({}), attachShader: () => {}, linkProgram: () => {},
+    getProgramParameter: () => true, getProgramInfoLog: () => '',
+    getAttribLocation: () => atributo++, getUniformLocation: () => ({}),
+    createBuffer: () => ({}), bindBuffer: () => {}, bufferData: () => {},
+    viewport: () => {}, enable: () => {}, clearColor: () => {}, clear: () => {},
+    useProgram: () => {}, uniform3fv: () => {}, uniform1f: () => {}, uniform2f: () => {},
+    uniform3f: () => {}, uniformMatrix4fv: () => {},
+    enableVertexAttribArray: () => {}, disableVertexAttribArray: () => {},
+    vertexAttribPointer: () => {}, drawArrays: () => { dibujos++; },
+    depthMask: () => {}, isContextLost: () => false
+  };
+  const oyentes = {};
+  const intentos = [];
+  const canvas = {
+    clientWidth: 390, clientHeight: 500, width: 960, height: 540, parentElement: null,
+    addEventListener: (nombre, fn) => { oyentes[nombre] = fn; },
+    getContext: (tipo, attrs) => {
+      intentos.push([tipo, attrs]);
+      return intentos.length === 1 ? null : gl; // el primer intento falla: debe usar el respaldo
+    }
+  };
+  let cuadroCb = null;
+  globalThis.addEventListener = () => {};
+  globalThis.requestAnimationFrame = (cb) => { cuadroCb = cb; return 1; };
+  globalThis.cancelAnimationFrame = () => {};
+  const juego = Motor.crear(canvas, { limite: 27, gravedad: -24 });
+  assert.equal(intentos.length, 2, 'usó el respaldo sin antialias');
+  assert.equal(intentos[1][1].antialias, false);
+  assert.equal(intentos[1][1].powerPreference, 'default');
+  juego.plano({ x: 0, y: 0, z: 0, ancho: 62, profundo: 62, color: '#3f9e4d' });
+  const jugador = juego.caja({ x: 0, y: 1, z: 18, ancho: 1, alto: 1.5, profundo: 1, color: '#2563eb', gravedad: true });
+  juego.caja({ x: 0, y: 3, z: -14, ancho: 13, alto: 6, profundo: 7, color: '#1e3a5f', solido: true });
+  juego.camara.x = 0; juego.camara.y = 8; juego.camara.z = 31;
+  juego.camara.seguir(jugador, 13, 7);
+  let actualizaciones = 0;
+  juego.alActualizar(() => { actualizaciones++; });
+  juego.iniciar(); // primer cuadro inmediato, sin esperar RAF
+  assert.ok(dibujos >= 4, 'cielo + suelo + jugador + fortaleza dibujados: ' + dibujos);
+  assert.equal(canvas.width, 390, 'canvas con tamaño real de móvil');
+  assert.ok(cuadroCb, 'RAF programado');
+  cuadroCb(performance.now() + 16);
+  assert.equal(actualizaciones, 1, 'la lógica registrada corre en el cuadro');
+  // Contexto perdido y restaurado (Android)
+  let perdido = false, restaurado = false;
+  juego.alPerderContexto(() => { perdido = true; });
+  juego.alRestaurarContexto(() => { restaurado = true; });
+  oyentes['webglcontextlost']({ preventDefault: () => {} });
+  assert.equal(perdido, true);
+  assert.equal(juego.dibujar(), false);
+  const antes = dibujos;
+  oyentes['webglcontextrestored']();
+  assert.equal(restaurado, true);
+  assert.equal(juego.contextoPerdido, false);
+  assert.ok(dibujos > antes, 'redibuja al restaurar el contexto');
+  juego.detener();
+});
+
+
+grupo('Pelota completa: reglas Brakvo conteo, bases, entradas y corredores', () => {
+  const html = readFileSync(new URL('./docs/juego-3d.html', import.meta.url), 'utf8');
+  // Jugadores humanoides y equipo completo, nada de emojis como producto.
+  for (const rol of ['pitcher','catcher','primera','segunda','tercera','shortstop',
+      'left','center','right','bateador','arbitro','corredor','en-espera']) {
+    assert.ok(html.includes("'" + rol + "'"), 'falta jugador ' + rol);
+  }
+  for (const pieza of ['crearHumano','construirEstadioPelota','camaraBroadcast',
+      'btn-esperar-pelota','btn-suave-pelota','btn-fuerte-pelota','panel-pelota',
+      'publico','Pared del outfield','Gradas escalonadas','Torres de luces']) {
+    assert.ok(html.includes(pieza), 'falta ' + pieza);
+  }
+  const clasica = readFileSync(new URL('./docs/juego-pelota.html', import.meta.url), 'utf8');
+  assert.match(clasica, /juego-3d\.html\?plantilla=pelota/);
+  assert.match(clasica, /clasica/);
+  const hub = readFileSync(new URL('./docs/juegos.html', import.meta.url), 'utf8');
+  assert.match(hub, /jugadores de verdad/);
+  assert.match(hub, /juego-pelota\.html\?clasica=1/);
+
+  function sesionPelota(codigo, eventos, en) {
+    const cola = eventos.slice();
+    let fin = '';
+    const host = en ? {
+      baseball_event: () => cola.length ? cola.shift() : 0,
+      update_baseball_animation: () => null, show_baseball_message: () => null,
+      show_baseball: () => null, sound: () => null,
+      win: () => { fin = 'win'; }, lose: () => { fin = 'lose'; }
+    } : {
+      evento_pelota: () => cola.length ? cola.shift() : 0,
+      actualizar_animacion_pelota: () => null, mostrar_mensaje_pelota: () => null,
+      mostrar_pelota: () => null, sonido: () => null,
+      ganar: () => { fin = 'ganar'; }, perder: () => { fin = 'perder'; }
+    };
+    const sesion = Brakvo.createSession(codigo, host);
+    assert.equal(sesion.error, null, sesion.error);
+    const fn = en ? 'update' : 'actualizar';
+    for (let i = 0; i < eventos.length; i++) {
+      const r = sesion.llamar(fn, [1 / 60]);
+      assert.equal(r.error, null, 'evento ' + eventos[i] + ': ' + r.error);
+    }
+    return { sesion, fin: () => fin };
+  }
+  // ES: base por bolas + sencillo + jonrón = 3 carreras y gana por meta.
+  let r = sesionPelota(extraerCodigo(html, 'CODIGO_PELOTA'), [1,1,1,1, 5, 8], false);
+  assert.equal(r.sesion.variable('carreras'), 3);
+  assert.equal(r.sesion.variable('base1'), 0);
+  assert.equal(r.fin(), 'ganar');
+  // ES: outs cambian entrada, foul con 2 strikes no poncha, fin de juego pierde.
+  r = sesionPelota(extraerCodigo(html, 'CODIGO_PELOTA'),
+    [9,9,9, 2,2,4,4,4, 3, 9, 9, 9,9,9], false);
+  assert.equal(r.sesion.variable('entrada'), 3);
+  assert.equal(r.sesion.variable('outs'), 3);
+  assert.equal(r.fin(), 'perder');
+  // ES: doble anota desde segunda, triple deja corredor en tercera.
+  r = sesionPelota(extraerCodigo(html, 'CODIGO_PELOTA'), [1,1,1,1, 1,1,1,1, 6], false);
+  assert.equal(r.sesion.variable('carreras'), 1, 'doble con bases en 1ra y 2da anota una');
+  assert.equal(r.sesion.variable('base2'), 1);
+  assert.equal(r.sesion.variable('base3'), 1);
+  // EN: walk + double + single = 2 runs, batter left on first.
+  r = sesionPelota(extraerCodigo(html, 'CODIGO_PELOTA_EN'), [1,1,1,1, 6, 5], true);
+  assert.equal(r.sesion.variable('runs'), 2);
+  assert.equal(r.sesion.variable('base1'), 1);
+  assert.equal(r.sesion.variable('base2'), 0);
 });
 
 console.log('\n' + grupos + '/' + grupos + ' grupos de pruebas Brakvo Juegos OK');

@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brakvo Consola — tu consola propia en TV, celular y PC</title>
+<meta name="description" content="Brakvo Consola: pantalla de inicio tipo consola con perfiles, catálogo jugable, control Bluetooth/USB y modo TV. Plataformas, juegos 3D, Aprende y Tienda Brakvo.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#050d1a">
+<style>
+:root{--bg:#050d1a;--panel:#0d2440;--text:#f2f7ff;--muted:#b9d6ee;--accent:#35d3ff;--gold:#f5b921;--green:#22c55e;--line:#1d4d79}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1100px 620px at 50% -10%,#14406e,#050d1a 65%);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+main{width:min(1180px,calc(100% - 24px));margin:auto;padding:14px 0 30px}
+.barra{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brakvo-back{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:800 .95rem system-ui,sans-serif;cursor:pointer}
+.marca{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.04em}
+.marca img{width:44px;height:44px;border-radius:11px;background:#fff;object-fit:contain}
+.marca .nombre{font-size:1.35rem;line-height:1}
+.marca .nombre b{color:var(--gold)}
+.marca small{display:block;color:var(--muted);font-weight:700;letter-spacing:.14em;font-size:.68rem}
+.barra .derecha{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pildora{background:rgba(13,36,64,.85);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-weight:800}
+.barra button{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:9px 14px;font-weight:800;cursor:pointer}
+#avatar{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:900;color:#04101f;vertical-align:-11px;margin-right:7px}
+h1{font-size:clamp(1.5rem,4.5vw,2.3rem);margin:20px 0 2px}
+.sub{color:var(--muted);margin:2px 0 14px}
+.catalogo{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tarjeta{position:relative;display:flex;flex-direction:column;gap:6px;background:linear-gradient(160deg,#12325a,#0a1e38);border:2px solid var(--line);border-radius:18px;padding:16px;color:var(--text);text-decoration:none;min-height:190px;outline:none;transition:transform .12s,border-color .12s,box-shadow .12s}
+.tarjeta .emoji{font-size:2.7rem;line-height:1.1}
+.tarjeta img.portada{width:100%;height:96px;object-fit:cover;border-radius:12px}
+.tarjeta h2{font-size:1.12rem;margin:0;line-height:1.2}
+.tarjeta p{margin:0;color:var(--muted);font-size:.9rem;flex:1}
+.tarjeta .jugar{font-weight:900;color:var(--green)}
+.tarjeta:focus,.tarjeta.foco{border-color:var(--gold);box-shadow:0 0 0 4px rgba(245,185,33,.45),0 14px 34px rgba(0,0,0,.5);transform:scale(1.045);z-index:2}
+.paneles{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.panel{background:rgba(13,36,64,.88);border:1px solid var(--line);border-radius:16px;padding:15px}
+.panel h2{font-size:1.08rem;margin:0 0 10px}
+.perfiles{display:flex;gap:9px;flex-wrap:wrap}
+.perfil{display:flex;align-items:center;gap:8px;border:2px solid var(--line);background:#081c34;color:var(--text);border-radius:999px;padding:6px 14px 6px 7px;font-weight:800;cursor:pointer}
+.perfil .cara{width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#04101f;font-weight:900}
+.perfil.activo{border-color:var(--gold)}
+.perfil:focus,button:focus,input:focus{outline:3px solid rgba(245,185,33,.65);outline-offset:2px}
+form.nuevo{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+form.nuevo input[type=text]{flex:1;min-width:140px;background:#04101f;border:1px solid var(--line);border-radius:11px;color:var(--text);padding:11px 13px;font:inherit}
+.colores{display:flex;gap:7px;align-items:center}
+.colores button{width:32px;height:32px;border-radius:50%;border:3px solid transparent;cursor:pointer;padding:0}
+.colores button.elegido{border-color:#fff}
+form.nuevo button.crear{background:var(--green);color:#04150a;border:0;border-radius:11px;padding:11px 16px;font-weight:900;cursor:pointer}
+.logros{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.logros li{display:flex;gap:10px;align-items:center;background:#081c34;border:1px solid var(--line);border-radius:12px;padding:9px 12px;color:var(--muted);font-weight:700}
+.logros li.ganado{color:var(--text);border-color:var(--gold)}
+.ayuda{color:var(--muted);font-size:.92rem;margin-top:14px}
+kbd{background:#04101f;border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:0 7px;font-family:inherit;font-weight:800}
+footer{margin-top:20px;color:var(--muted);text-align:center;font-size:.82rem}
+@media(max-width:900px){.catalogo{grid-template-columns:repeat(2,1fr)}.paneles{grid-template-columns:1fr}}
+@media(max-width:430px){.catalogo{grid-template-columns:1fr 1fr;gap:10px}.tarjeta{min-height:168px;padding:12px}.tarjeta .emoji{font-size:2.1rem}}
+</style>
+</head>
+<body>
+<main>
+  <div class="barra">
+    <button type="button" class="brakvo-back" onclick="if(history.length>1){history.back()}else{location.href='./'}" aria-label="Retroceder a la página anterior">← Atrás</button>
+    <div class="marca">
+      <img src="icono.png" alt="Logo Brakvo">
+      <div class="nombre">BRAKVO <b>CONSOLA</b><small>DE JUNCOS, PUERTO RICO</small></div>
+    </div>
+    <div class="derecha">
+      <span class="pildora" id="reloj">--:--</span>
+      <span class="pildora">🪙 <b id="monedas">0</b></span>
+      <span class="pildora"><span id="avatar">?</span><span id="perfil-actual">Jugador</span></span>
+      <button type="button" id="btn-sonido" aria-label="Sonido sí o no">🔊</button>
+      <button type="button" id="btn-tv">⛶ Modo TV</button>
+    </div>
+  </div>
+
+  <h1>¿A qué jugamos hoy?</h1>
+  <p class="sub">Muévete con las flechas del teclado o con tu control Bluetooth/USB. <kbd>Enter</kbd> o botón A para jugar.</p>
+
+  <section class="catalogo" id="catalogo" aria-label="Catálogo de juegos Brakvo">
+    <a class="tarjeta" href="plataformas.html">
+      <img class="portada" src="plataformas-logo.png" alt="Brakvo Plataformas: Rescate de Amanita">
+      <h2>Brakvo Plataformas: Rescate de Amanita</h2>
+      <p><strong style="color:#ffd94d">🏆 El primer juego completo creado en Brakvo.</strong> Aventura de 5 zonas y más de 10 minutos. Rescata a la Princesa Amanita.</p>
+      <span class="jugar">▶ Jugar</span>
+    </a>
+    <a class="tarjeta" href="descargas/Brakvo-Plataformas-1.0.apk" download>
+      <div class="emoji">📱</div>
+      <h2>Plataformas APK Android</h2>
+      <p>El juego completo sin internet, versión 1.0, 0.39 MB. Instálalo en tu Android.</p>
+      <span class="jugar">⬇ Descargar APK</span>
+    </a>
+    <a class="tarjeta" href="juego-3d.html?plantilla=fortaleza&amp;idioma=es">
+      <div class="emoji">🏰</div>
+      <h2>Fortaleza Brakvo 3D</h2>
+      <p>Explora la fortaleza, recoge monedas y esquiva enemigos. Código editable.</p>
+      <span class="jugar">▶ Jugar en 3D</span>
+    </a>
+    <a class="tarjeta" href="juego-3d.html?plantilla=carrera&amp;idioma=es">
+      <div class="emoji">🏎️</div>
+      <h2>Carrera Brakvo 3D</h2>
+      <p>Pista, carro, conos y monedas a toda velocidad.</p>
+      <span class="jugar">▶ Correr en 3D</span>
+    </a>
+    <a class="tarjeta" href="juego-3d.html?plantilla=pelota&amp;idioma=es">
+      <div class="emoji">⚾</div>
+      <h2>Pelota Brakvo 3D</h2>
+      <p>Bateo completo con jugadores, estadio, conteo y marcador.</p>
+      <span class="jugar">▶ Batear en 3D</span>
+    </a>
+    <a class="tarjeta" href="aprende.html">
+      <div class="emoji">🎓</div>
+      <h2>Aprende Brakvo</h2>
+      <p>Curso gratis de 10 minutos, en español, desde cero.</p>
+      <span class="jugar">▶ Aprender</span>
+    </a>
+    <a class="tarjeta" href="tienda.html">
+      <div class="emoji">🛒</div>
+      <h2>Tienda Brakvo 85/15</h2>
+      <p>Crea con Brakvo, vende aquí y quédate con el 85% del neto.</p>
+      <span class="jugar">▶ Entrar</span>
+    </a>
+    <a class="tarjeta" href="./">
+      <div class="emoji">⌨️</div>
+      <h2>Playground Brakvo</h2>
+      <p>Programa en español o inglés y ejecuta al instante, sin instalar.</p>
+      <span class="jugar">▶ Programar</span>
+    </a>
+  </section>
+
+  <section class="paneles">
+    <div class="panel">
+      <h2>👤 Perfiles de esta consola</h2>
+      <div class="perfiles" id="perfiles"></div>
+      <form class="nuevo" id="form-perfil">
+        <input type="text" id="nombre-perfil" maxlength="18" placeholder="Nombre del jugador" aria-label="Nombre del jugador">
+        <div class="colores" id="colores" aria-label="Color del avatar"></div>
+        <button type="submit" class="crear">+ Crear perfil</button>
+      </form>
+      <p class="ayuda">Los perfiles se guardan solo en este equipo. Toca un perfil para activarlo.</p>
+    </div>
+    <div class="panel">
+      <h2>🏆 Logros Brakvo</h2>
+      <ul class="logros" id="logros"></ul>
+    </div>
+  </section>
+
+  <section class="panel" style="margin-top:16px">
+    <h2>⚡ Hecha para jugar y crear</h2>
+    <div class="zonas" style="display:flex;gap:7px;flex-wrap:wrap">
+      <span class="pildora">🚀 Arranca en segundos, sin instalación pesada</span>
+      <span class="pildora">📴 Juega offline con el APK</span>
+      <span class="pildora">📺 Mismo juego en web, APK y TV</span>
+      <span class="pildora">🎮 Control Bluetooth/USB + táctil</span>
+      <span class="pildora">👤 Perfiles, logros y guardado local</span>
+      <span class="pildora">🛒 Tienda integrada 85/15</span>
+      <span class="pildora">⌨️ Crea en español con Brakvo y publica con un botón</span>
+      <span class="pildora">🏰 Sandbox seguro por defecto</span>
+    </div>
+    <p class="ayuda">Medido hoy en esta máquina: la consola pesa 18 KB, el juego completo 90 KB + motor 134 KB, el APK 0.39 MB y la página del juego cargó en 189 ms en red local. Meta de la consola: abrir y jugar en menos de 2 segundos y 60 FPS en hardware modesto. Siendo honestos: en librerías y comunidad todavía vamos creciendo; en jugar y crear sin complicarte, Brakvo Consola va directo.</p>
+  </section>
+
+  <p class="ayuda">🎮 Control: conecta un control Bluetooth o USB y muévete con la cruceta o la palanca; botón <strong>A</strong> entra, botón <strong>B</strong> retrocede. Sin control, flechas + <kbd>Enter</kbd> hacen lo mismo. <span id="estado-control">Buscando control…</span></p>
+
+  <footer>Brakvo Consola — Brakvo, lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.<br>© 2026 Israel Requena Arzuaga. Todos los derechos reservados.</footer>
+</main>
+<script>
+'use strict';
+var COLORES = ['#f5b921','#35d3ff','#22c55e','#ff7bac','#a78bfa','#ff8a5c'];
+var colorElegido = COLORES[0];
+var sonido = localStorage.getItem('brakvo-consola-sonido') !== 'no';
+var audioCtx = null;
+function beep(f){
+  if(!sonido) return;
+  try{
+    if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if(audioCtx.state === 'suspended') audioCtx.resume();
+    var t = audioCtx.currentTime, o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = 'triangle'; o.frequency.value = f || 660;
+    g.gain.setValueAtTime(.08, t);
+    g.gain.exponentialRampToValueAtTime(.001, t + .12);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(t); o.stop(t + .14);
+  }catch(e){}
+}
+/* Reloj */
+function reloj(){
+  var ahora = new Date();
+  document.getElementById('reloj').textContent =
+    ahora.toLocaleTimeString('es-PR', {hour:'numeric', minute:'2-digit', timeZone:'America/Puerto_Rico'});
+}
+reloj(); setInterval(reloj, 15000);
+/* Perfiles locales */
+function leerPerfiles(){
+  try{
+    var p = JSON.parse(localStorage.getItem('brakvo-consola-perfiles') || 'null');
+    if(p && Array.isArray(p.lista) && p.lista.length) return p;
+  }catch(e){}
+  return { lista:[{nombre:'Isrrra', color:COLORES[0]}], activo:0 };
+}
+function guardarPerfiles(p){
+  try{ localStorage.setItem('brakvo-consola-perfiles', JSON.stringify(p)); }catch(e){}
+}
+function pintarPerfiles(){
+  var p = leerPerfiles();
+  var caja = document.getElementById('perfiles');
+  caja.innerHTML = '';
+  p.lista.forEach(function(perfil, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'perfil' + (i === p.activo ? ' activo' : '');
+    var cara = document.createElement('span');
+    cara.className = 'cara';
+    cara.style.background = perfil.color;
+    cara.textContent = (perfil.nombre || '?').charAt(0).toUpperCase();
+    b.appendChild(cara);
+    b.appendChild(document.createTextNode(perfil.nombre));
+    b.addEventListener('click', function(){
+      var actual = leerPerfiles(); actual.activo = i; guardarPerfiles(actual);
+      pintarPerfiles(); beep(880);
+    });
+    caja.appendChild(b);
+  });
+  var activo = p.lista[p.activo] || p.lista[0];
+  document.getElementById('perfil-actual').textContent = activo.nombre;
+  var avatar = document.getElementById('avatar');
+  avatar.style.background = activo.color;
+  avatar.textContent = (activo.nombre || '?').charAt(0).toUpperCase();
+}
+var cajaColores = document.getElementById('colores');
+COLORES.forEach(function(color, i){
+  var b = document.createElement('button');
+  b.type = 'button';
+  b.style.background = color;
+  b.className = i === 0 ? 'elegido' : '';
+  b.setAttribute('aria-label', 'Color ' + (i+1));
+  b.addEventListener('click', function(){
+    colorElegido = color;
+    cajaColores.querySelectorAll('button').forEach(function(x){ x.classList.remove('elegido'); });
+    b.classList.add('elegido');
+  });
+  cajaColores.appendChild(b);
+});
+document.getElementById('form-perfil').addEventListener('submit', function(e){
+  e.preventDefault();
+  var nombre = document.getElementById('nombre-perfil').value.trim().slice(0, 18);
+  if(!nombre) return;
+  var p = leerPerfiles();
+  p.lista.push({nombre:nombre, color:colorElegido});
+  p.activo = p.lista.length - 1;
+  guardarPerfiles(p);
+  document.getElementById('nombre-perfil').value = '';
+  pintarPerfiles(); beep(1047);
+});
+pintarPerfiles();
+/* Monedas y logros desde el progreso de Plataformas */
+function progreso(){
+  try{ return JSON.parse(localStorage.getItem('brakvo-plataformas-progreso') || 'null') || {}; }
+  catch(e){ return {}; }
+}
+var prog = progreso();
+document.getElementById('monedas').textContent = prog.monedas || 0;
+var LOGROS = [
+  { icono:'🍄', texto:'Entrar a la Pradera Reino Hongo', ganado:(prog.zona || 0) >= 0 && !!prog.respawnX },
+  { icono:'🔑', texto:'Llegar a la Cueva de Cristal', ganado:(prog.zona || 0) >= 1 },
+  { icono:'🌵', texto:'Cruzar el Desierto del Sol', ganado:(prog.zona || 0) >= 3 },
+  { icono:'⭐', texto:'Encontrar 5 estrellas secretas', ganado:(prog.secretas || 0) >= 5 },
+  { icono:'🪙', texto:'Juntar 100 monedas Brakvo', ganado:(prog.monedas || 0) >= 100 },
+  { icono:'🌋', texto:'Llegar a la Fortaleza Volcán', ganado:(prog.zona || 0) >= 4 }
+];
+var listaLogros = document.getElementById('logros');
+LOGROS.forEach(function(l){
+  var li = document.createElement('li');
+  if(l.ganado) li.className = 'ganado';
+  li.textContent = (l.ganado ? '🏆 ' : '🔒 ') + l.icono + ' ' + l.texto;
+  listaLogros.appendChild(li);
+});
+/* Ajustes: sonido y modo TV */
+var btnSonido = document.getElementById('btn-sonido');
+btnSonido.textContent = sonido ? '🔊' : '🔇';
+btnSonido.addEventListener('click', function(){
+  sonido = !sonido;
+  try{ localStorage.setItem('brakvo-consola-sonido', sonido ? 'si' : 'no'); }catch(e){}
+  btnSonido.textContent = sonido ? '🔊' : '🔇';
+  beep(880);
+});
+document.getElementById('btn-tv').addEventListener('click', function(){
+  beep(784);
+  if(document.fullscreenElement) document.exitFullscreen();
+  else if(document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+});
+/* Navegación tipo consola: flechas + Enter, foco grande visible */
+var tarjetas = Array.prototype.slice.call(document.querySelectorAll('.tarjeta'));
+var foco = 0;
+function ponerFoco(i, enfocar){
+  foco = Math.max(0, Math.min(tarjetas.length - 1, i));
+  tarjetas.forEach(function(t, j){ t.classList.toggle('foco', j === foco); });
+  if(enfocar !== false) tarjetas[foco].focus({preventScroll:false});
+}
+function columnas(){
+  var arriba = tarjetas[0].offsetTop, n = 0;
+  tarjetas.forEach(function(t){ if(t.offsetTop === arriba) n++; });
+  return Math.max(1, n);
+}
+function mover(dx, dy){
+  var cols = columnas();
+  var destino = foco + dx + dy * cols;
+  if(dx !== 0 && Math.floor(destino / cols) !== Math.floor(foco / cols)) return;
+  if(destino < 0 || destino >= tarjetas.length) return;
+  ponerFoco(destino);
+  beep(660);
+}
+document.addEventListener('keydown', function(e){
+  if(e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+  if(e.key === 'ArrowRight'){ e.preventDefault(); mover(1, 0); }
+  else if(e.key === 'ArrowLeft'){ e.preventDefault(); mover(-1, 0); }
+  else if(e.key === 'ArrowDown'){ e.preventDefault(); mover(0, 1); }
+  else if(e.key === 'ArrowUp'){ e.preventDefault(); mover(0, -1); }
+});
+tarjetas.forEach(function(t, i){
+  t.addEventListener('mouseenter', function(){ ponerFoco(i, false); });
+  t.addEventListener('focus', function(){ foco = i; tarjetas.forEach(function(x,j){ x.classList.toggle('foco', j === i); }); });
+  t.addEventListener('click', function(){ beep(1047); });
+});
+ponerFoco(0, false);
+/* Gamepad API: cruceta/palanca + A entra, B retrocede */
+var ultimoMando = 0;
+function leerMando(){
+  requestAnimationFrame(leerMando);
+  var mandos = navigator.getGamepads ? navigator.getGamepads() : [];
+  var mando = null;
+  for(var i=0;i<mandos.length;i++) if(mandos[i] && mandos[i].connected){ mando = mandos[i]; break; }
+  var estado = document.getElementById('estado-control');
+  if(!mando){ estado.textContent = 'Sin control conectado: flechas + Enter.'; return; }
+  estado.textContent = '🎮 Control conectado: ' + mando.id.slice(0, 42);
+  var ahora = performance.now();
+  if(ahora - ultimoMando < 190) return;
+  var b = mando.buttons, ejeX = mando.axes[0] || 0, ejeY = mando.axes[1] || 0;
+  var izq = (b[14] && b[14].pressed) || ejeX < -.55;
+  var der = (b[15] && b[15].pressed) || ejeX > .55;
+  var arr = (b[12] && b[12].pressed) || ejeY < -.55;
+  var aba = (b[13] && b[13].pressed) || ejeY > .55;
+  if(izq){ mover(-1, 0); ultimoMando = ahora; }
+  else if(der){ mover(1, 0); ultimoMando = ahora; }
+  else if(arr){ mover(0, -1); ultimoMando = ahora; }
+  else if(aba){ mover(0, 1); ultimoMando = ahora; }
+  else if(b[0] && b[0].pressed){ ultimoMando = ahora + 400; beep(1047); tarjetas[foco].click(); }
+  else if(b[1] && b[1].pressed){ ultimoMando = ahora + 400; history.back(); }
+}
+requestAnimationFrame(leerMando);
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
+window.BrakvoConsola = {
+  tarjetas: tarjetas.length,
+  focoActual: function(){ return foco; },
+  mover: mover,
+  perfiles: function(){ return leerPerfiles().lista.length; }
+};
+</script>
+</body>
+</html>

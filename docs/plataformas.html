@@ -1,0 +1,1791 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brakvo Plataformas: Rescate de Amanita — aventura de 5 zonas en Brakvo</title>
+<meta name="description" content="Aventura original de plataformas programada en Brakvo: 5 zonas, más de 10 minutos, Princesa Amanita, checkpoints, llaves, trampolines y guardián de lava. Juega en web o descarga el APK Android.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#081c34">
+<style>
+:root{--bg:#07182b;--panel:#0d2440;--text:#f2f7ff;--muted:#b9d6ee;--accent:#35d3ff;--gold:#f5b921;--green:#22c55e;--line:#1d4d79;--rojo:#ff5a5a}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#07182b,#030910);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(880px,calc(100% - 20px));margin:auto;padding:12px 0 24px}
+.brakvo-back{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:800 .95rem system-ui,sans-serif;cursor:pointer}
+nav{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;margin-top:10px}nav::-webkit-scrollbar{display:none}
+nav a{flex:none;color:var(--accent);font-weight:700;text-decoration:none;white-space:nowrap}
+#logo-juego{width:100%;height:auto;display:block;border-radius:16px;border:2px solid var(--line);margin-top:12px}
+h1{font-size:clamp(1.4rem,5.5vw,2rem);line-height:1.1;margin:12px 0 4px}
+.sub{color:var(--muted);margin:4px 0 10px}
+#descargar-apk{display:block;text-align:center;background:var(--green);color:#04150a;font-weight:900;text-decoration:none;border-radius:14px;padding:15px;margin:12px 0 4px;font-size:1.12rem}
+.apk-datos{color:var(--muted);font-size:.85rem;text-align:center;margin:4px 0 0;word-break:break-all}
+.hud{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.hud span{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-weight:800;font-size:.92rem}
+.hud button{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:7px 13px;font-weight:800;cursor:pointer}
+.hud .empuja{margin-left:auto}
+#btn-continuar{display:none;background:var(--gold);color:#231600;border:0}
+#lienzo{width:100%;height:auto;display:block;border:2px solid var(--line);border-radius:14px;background:#87c7ee;touch-action:none}
+#mensaje{min-height:1.6em;font-weight:900;color:var(--gold);margin:8px 0 0;text-align:center}
+.tactil{display:flex;gap:10px;margin-top:8px}
+.tactil button{flex:1;min-height:64px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:1.5rem;font-weight:900;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.tactil button:active{background:var(--accent);color:#04263a}
+.tactil button.salto{flex:1.4;background:var(--green);color:#04150a;font-size:1.15rem}
+.tarjeta{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
+.tarjeta h2{font-size:1.1rem;margin:0 0 8px}
+details.tarjeta>summary{cursor:pointer;font-weight:900;font-size:1.05rem;list-style:none}
+details.tarjeta>summary::-webkit-details-marker{display:none}
+details.tarjeta>summary::after{content:" ▸";opacity:.75}
+details.tarjeta[open]>summary::after{content:" ▾"}
+textarea{width:100%;height:360px;background:#04101f;color:#d9f6ff;border:1px solid var(--line);border-radius:12px;padding:12px;font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;white-space:pre;overflow:auto}
+pre{background:#04101f;border:1px solid var(--line);border-radius:12px;padding:11px;overflow:auto;color:#d9f6ff;font:12.5px/1.55 ui-monospace,Menlo,Consolas,monospace}
+.acciones{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.acciones button{border:0;border-radius:12px;padding:13px 18px;font-weight:900;cursor:pointer;font-size:1rem}
+#ejecutar{background:var(--green);color:#04150a}
+#restaurar{background:var(--panel);color:var(--text);border:1px solid var(--line)}
+#error{display:none;background:#3a0d12;border:1px solid var(--rojo);color:#ffd7d7;border-radius:12px;padding:10px 12px;margin-top:10px;font-weight:700}
+#salida{display:none;background:#04101f;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px;color:#9be7ff;white-space:pre-wrap}
+ol.pasos{padding-left:22px;margin:8px 0}ol.pasos li{margin:10px 0}
+.zonas{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}
+.zonas span{background:#04101f;border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-weight:700;font-size:.9rem}
+footer{margin-top:18px;color:var(--muted);text-align:center;font-size:.82rem}
+kbd{background:#04101f;border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:0 7px;font-family:inherit;font-weight:800}
+</style>
+</head>
+<body>
+<main>
+  <button type="button" class="brakvo-back" onclick="if(history.length>1){history.back()}else{location.href='./'}" aria-label="Retroceder a la página anterior">← Atrás</button>
+  <nav aria-label="Enlaces">
+    <a href="./">Playground</a><a href="juegos.html">🎮 Juegos</a><a href="aprende.html">Aprende</a><a href="librerias.html">📚 Librerías</a><a href="tienda.html">🛒 Tienda 85/15</a>
+  </nav>
+  <img id="logo-juego" src="plataformas-logo.png" alt="Brakvo Plataformas: Rescate de Amanita — el héroe Brakvo saltando junto a la Princesa Amanita, del mismo tamaño, frente a la fortaleza" width="1600" height="900">
+  <h1>🏃 Brakvo Plataformas: Rescate de Amanita</h1>
+  <p class="sub" style="background:#f5b921;color:#231600;font-weight:900;border-radius:999px;padding:8px 14px;display:inline-block">🏆 El primer juego completo creado en Brakvo</p>
+  <p class="sub">Aventura completa original programada <strong>en Brakvo</strong>: <strong>5 zonas y más de 10 minutos</strong> de juego. Recoge la llave de cada zona, activa checkpoints, aplasta enemigos, vence al guardián de lava y rescata a la Princesa Amanita.</p>
+  <div class="zonas">
+    <span>🍄 1 Pradera Reino Hongo</span><span>💎 2 Cueva de Cristal</span><span>🌵 3 Desierto del Sol</span><span>❄️ 4 Montaña de Nieve</span><span>🌋 5 Fortaleza Volcán</span>
+  </div>
+  <a id="descargar-apk" href="descargas/Brakvo-Plataformas-1.0.apk" download>📱 Descargar APK Android — jugar sin internet</a>
+  <p class="apk-datos" id="apk-datos">Versión 1.0 · 0.39 MB · Android 7.0+ · Si Android pregunta, permite instalar apps de esta fuente. En iPhone se juega aquí en la web, sin descargar.<br>SHA-256: bb22e0743a9ae00029c39e27c9a1f8d19b8df6d8cfd352627edb667e0dce48c3</p>
+
+  <div class="hud" aria-live="polite">
+    <span>🏆 <b id="hud-puntos">0</b></span>
+    <span>🪙 <b id="hud-monedas">0</b></span>
+    <span>⭐ <b id="hud-secretas">0</b>/15</span>
+    <span>❤️ <b id="hud-vidas">3</b></span>
+    <span id="hud-llave" style="display:none">🔑 ¡Llave!</span>
+    <span>🗺️ <b id="hud-nivel">1/5 Pradera</b></span>
+    <span>⏱️ <b id="hud-tiempo">0:00</b></span>
+    <button type="button" id="btn-continuar" class="empuja">▶ Continuar guardado</button>
+    <button type="button" id="btn-sonido" aria-label="Silenciar o activar sonido">🔊</button>
+    <button type="button" id="btn-reiniciar">↻ Reiniciar</button>
+  </div>
+  <canvas id="lienzo" width="960" height="540" aria-label="Juego Brakvo Plataformas: Rescate de Amanita"></canvas>
+  <p id="mensaje">Corre con ◀ ▶ o las flechas. Salta con ESPACIO. El Anciano Hongo te da pistas.</p>
+  <div class="tactil">
+    <button type="button" id="t-izq" aria-label="Izquierda">◀</button>
+    <button type="button" id="t-der" aria-label="Derecha">▶</button>
+    <button type="button" id="t-salto" class="salto" aria-label="Saltar">⤒ SALTO</button>
+  </div>
+  <p class="sub" style="margin-top:10px">Teclado: <kbd>◀</kbd><kbd>▶</kbd> o <kbd>A</kbd><kbd>D</kbd> correr · <kbd>ESPACIO</kbd>/<kbd>W</kbd>/<kbd>▲</kbd> saltar (deja apretado = más alto). Tu progreso se guarda solo en cada checkpoint 🚩.</p>
+
+  <section class="tarjeta">
+    <h2>⌨️ El código Brakvo de esta aventura</h2>
+    <p class="sub">Las zonas, el largo de cada mundo, la gravedad, la velocidad, los enemigos y la Princesa se controlan desde este código Brakvo. Cámbialo y toca <strong>Ejecutar mi versión</strong>.</p>
+    <textarea id="codigo" spellcheck="false" aria-label="Código Brakvo del juego"></textarea>
+    <div class="acciones">
+      <button type="button" id="ejecutar">▶ Ejecutar mi versión</button>
+      <button type="button" id="restaurar">Restaurar original</button>
+    </div>
+    <div id="error" role="alert"></div>
+    <div id="salida"></div>
+  </section>
+
+  <details class="tarjeta">
+    <summary>🧭 Paso a paso: cómo se hizo en Brakvo</summary>
+    <ol class="pasos">
+      <li><strong>Las 5 zonas.</strong> Una lista en Brakvo nombra los mundos y <code>largo_zona</code> decide cuánto dura la aventura:
+        <pre>sea zonas = ["Pradera Reino Hongo", "Cueva de Cristal",
+  "Desierto del Sol", "Montaña de Nieve", "Fortaleza Volcán"]
+sea largo_zona = 400</pre></li>
+      <li><strong>El jugador.</strong> Gravedad, velocidad y salto con nombre:
+        <pre>sea gravedad = 2000
+sea velocidad = 265
+sea fuerza_salto = 800
+sea velocidad_enemigos = 55</pre></li>
+      <li><strong>Personajes.</strong> Anciano Hongo con pistas, un enemigo distinto por zona y la Princesa Amanita, del mismo tamaño que el héroe:
+        <pre>crear_princesa("Amanita",
+  "¡Lo lograste! El Reino Hongo de Brakvo está a salvo")</pre></li>
+      <li><strong>Ejecutar y jugar.</strong> Brakvo llama <code>actualizar(dt)</code> en cada cuadro:
+        <pre>funcion actualizar(dt) {
+  si tecla("izquierda") { velocidad_jugador(-velocidad) }
+  sino si tecla("derecha") { velocidad_jugador(velocidad) }
+  sino { velocidad_jugador(0) }
+  si tecla("salto") y en_suelo() { saltar(fuerza_salto) }
+}</pre></li>
+    </ol>
+    <p class="sub">Lo honesto: zonas, reglas, movimiento y personajes se definen en Brakvo; el dibujo, la física de choques y el sonido los pone el motor anfitrión del navegador, igual que en los juegos 3D. Juego y personajes 100% originales de Brakvo.</p>
+  </details>
+
+  <footer>Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.<br>© 2026 Israel Requena Arzuaga. Todos los derechos reservados.</footer>
+</main>
+<script src="brakvo-engine.js"></script>
+<script>
+'use strict';
+var CODIGO_ORIGINAL = "// ===== BRAKVO PLATAFORMAS =====\n// Rescate de Amanita: aventura original\n// de 5 zonas y mas de 10 minutos.\n// Cambia numeros y toca\n// \"Ejecutar mi version\".\n\n// --- Paso 1: las 5 zonas ---\nsea zonas = [\n  \"Pradera Reino Hongo\",\n  \"Cueva de Cristal\",\n  \"Desierto del Sol\",\n  \"Montaña de Nieve\",\n  \"Fortaleza Volcán\"\n]\nsea largo_zona = 400\n\n// --- Paso 2: jugador y gravedad ---\nsea gravedad = 2000\nsea velocidad = 265\nsea fuerza_salto = 800\n\n// --- Paso 3: enemigos y premios ---\nsea velocidad_enemigos = 55\nsea valor_moneda = 10\nsea vidas = 3\n\n// --- La Princesa Hongo ---\n// Original de Brakvo: gorro de hongo\n// crema y coral, vestido verde y\n// dorado, cetro con moneda Brakvo.\n// Te espera en la Fortaleza Volcan,\n// del mismo tamano que el heroe.\ncrear_princesa(\"Amanita\",\n  \"¡Lo lograste! El Reino Hongo de Brakvo está a salvo\")\n\nimprimir(\"Brakvo Plataformas listo\")\nimprimir(\"5 zonas: busca la llave de cada una\")\nimprimir(\"Rescata a la Princesa Amanita\")\n\n// --- Paso 4: ejecutar y jugar ---\n// Brakvo llama actualizar(dt) en\n// cada cuadro del juego.\nfuncion actualizar(dt) {\n  si tecla(\"izquierda\") {\n    velocidad_jugador(-velocidad)\n  } sino si tecla(\"derecha\") {\n    velocidad_jugador(velocidad)\n  } sino {\n    velocidad_jugador(0)\n  }\n  si tecla(\"salto\") y en_suelo() {\n    saltar(fuerza_salto)\n  }\n}\n";
+var TILE = 36, VISTA_W = 960, VISTA_H = 540;
+var ALTURA_HEROE = 51, ALTURA_PRINCESA = 51;
+var lienzo = document.getElementById('lienzo');
+var ctx = lienzo.getContext('2d');
+var teclas = { izquierda:false, derecha:false, salto:false };
+var sesion = null, config = null, juego = null;
+var sonidoActivo = true, audioCtx = null, huboInteraccion = false;
+var tiempoGlobal = 0, princesaPendiente = null;
+var parametros = new URLSearchParams(location.search);
+
+var TEMAS = [
+ { corto:'Pradera', cielo:['#6ec3f2','#bfe8ff','#e8f8ff'], lejos:'#7fc97f', suelo:'#123a63', sueloTop:'#35d3ff', plat:'#8a5a2b', platTop:'#c98d45',
+   enemigo:'robot', pista:'¡Hola, héroe! Aplasta robots cayéndoles encima. La llave abre la puerta de piedra. 🍄',
+   notas:[262,330,392,523,392,330] },
+ { corto:'Cueva', cielo:['#0a1026','#14204a','#1d2f5e'], lejos:'#1c2a52', suelo:'#2a3358', sueloTop:'#67e8f9', plat:'#3b4470', platTop:'#8be9ff',
+   enemigo:'murcielago', pista:'Cuidado: las estalactitas tiemblan antes de caer. Los murciélagos vuelan en olas. 💎',
+   notas:[220,262,311,392,311,262] },
+ { corto:'Desierto', cielo:['#f7b733','#ffd98a','#fff3d6'], lejos:'#e8b96a', suelo:'#b97e35', sueloTop:'#ffd94d', plat:'#9a6b2f', platTop:'#e0aa54',
+   enemigo:'cangrejo', pista:'La arena movediza te frena: salta sin parar para salir. Los cangrejos corren y se detienen. 🌵',
+   notas:[294,370,440,587,440,370] },
+ { corto:'Nieve', cielo:['#8fd0f5','#d6f0ff','#ffffff'], lejos:'#cfe9f7', suelo:'#5b84a8', sueloTop:'#ffffff', plat:'#7aa5c4', platTop:'#eaf7ff',
+   enemigo:'pinguino', pista:'El hielo resbala y el viento empuja. Frena con tiempo y salta con el viento a favor. ❄️',
+   notas:[330,392,494,659,494,392] },
+ { corto:'Volcán', cielo:['#2b0f14','#571c1c','#8a3324'], lejos:'#3d1a1a', suelo:'#33272b', sueloTop:'#ff7b3d', plat:'#4a3436', platTop:'#ff9a52',
+   enemigo:'lava', pista:'El guardián de lava guarda a la Princesa. Aplástalo 3 veces y esquiva sus bolas de fuego. 🌋',
+   notas:[196,233,294,392,294,233] }
+];
+
+function numero(v, defecto, min, max){
+  v = Number(v);
+  if(!isFinite(v)) return defecto;
+  return Math.max(min, Math.min(max, v));
+}
+function esSolido(c){ return c === '#' || c === '=' || c === 'B' || c === 'D' || c === 'I'; }
+function rngSemilla(semilla){
+  var a = semilla >>> 0;
+  return function(){
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    var t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+
+/* ---------- Generación de zonas: patrones justos y alcanzables ----------
+   Salto del héroe: ~4.2 tiles de alto y ~5.6 de largo.
+   Huecos máximos 4, subidas máximas 3 entre plataformas. */
+function generarZona(idx){
+  var tema = TEMAS[idx];
+  var ancho = idx === 4 ? Math.max(280, config.largoZona - 60) : config.largoZona;
+  var alto = 15, rnd = rngSemilla(20261225 + idx * 7919);
+  var celdas = [], i, j;
+  for(i = 0; i < alto; i++){ celdas.push([]); for(j = 0; j < ancho; j++) celdas[i].push('.'); }
+  var datos = { celdas:celdas, ancho:ancho, alto:alto, monedas:[], enemigos:[], moviles:[], caen:[],
+                estalactitas:[], fuentes:[], npcs:[], decor:[], meta:null, inicio:{x:2*TILE, y:12*TILE-8},
+                checkpoints:[], guardian:null, princesaX:null, cameoX:null };
+  function suelo(a, b, tipo){
+    tipo = tipo || '#';
+    for(var x = a; x <= b && x < ancho; x++){ celdas[13][x] = tipo; celdas[14][x] = '#'; }
+  }
+  function plat(x, y, largo){ for(var k = 0; k < largo; k++) if(x+k < ancho) celdas[y][x+k] = '='; }
+  function moneda(x, y, tipo){ datos.monedas.push({x:x*TILE+6, y:y*TILE+6, w:24, h:24, tomada:false, tipo:tipo||'moneda', fase:(x*7+y*13)%10}); }
+  function monedasLinea(x, y, n){ for(var k=0;k<n;k++) moneda(x+k, y); }
+  function enemigo(x, tipo){
+    tipo = tipo || tema.enemigo;
+    var e = { tipo:tipo, x:x*TILE+3, y:12*TILE+6, w:30, h:30, vx:-config.velEnemigos, vy:0,
+              vivo:true, aplastado:0, fase:rnd()*6.28, baseY:8*TILE, hp:1, invencible:0, disparo:2 };
+    if(tipo === 'murcielago'){ e.y = 8*TILE; e.baseY = 8*TILE; e.vx = -70; }
+    if(tipo === 'cangrejo'){ e.vx = -85; }
+    if(tipo === 'pinguino'){ e.vx = -95; }
+    if(tipo === 'lava'){ e.vx = -45; }
+    datos.enemigos.push(e);
+    return e;
+  }
+  function checkpoint(x){
+    celdas[12][x] = 'C';
+    datos.checkpoints.push({ x:x*TILE, activado:false });
+  }
+  // Inicio tranquilo con el Anciano Hongo
+  suelo(0, 23);
+  datos.npcs.push({ tipo:'anciano', x:7*TILE, texto:tema.pista });
+  monedasLinea(11, 11, 3);
+  celdas[9][16] = 'B';
+  checkpoint(3);
+  datos.checkpoints[0].activado = true;
+
+  var patrones = ['hueco','pinchos','escalera','enemigos','puente','trampolin','movil','caen','peligro','escalera'];
+  var x = 24, bloque = 0, llavePuesta = false, puertaPuesta = false, siguienteCheckpoint = 95;
+  var secretasEn = [3, 9, 15];
+  while(x < ancho - 38){
+    if(!llavePuesta && x > ancho * 0.46){
+      // La llave, arriba de una escalera de plataformas alcanzable
+      suelo(x, x+21);
+      plat(x+3, 11, 3); plat(x+7, 9, 3); plat(x+11, 7, 4);
+      moneda(x+12, 6, 'llave');
+      monedasLinea(x+4, 10, 2); monedasLinea(x+8, 8, 2);
+      enemigo(x+17);
+      datos.npcs.push({ tipo:'anciano', x:(x+2)*TILE, texto:'La llave dorada está arriba. Sube por las plataformas. 🔑' });
+      llavePuesta = true; x += 22; bloque++; continue;
+    }
+    if(llavePuesta && !puertaPuesta && x > ancho * 0.62){
+      suelo(x, x+19);
+      checkpoint(x+3);
+      for(var dy = 7; dy <= 12; dy++) celdas[dy][x+11] = 'D';
+      datos.npcs.push({ tipo:'anciano', x:(x+6)*TILE, texto:'Puerta de piedra: se abre sola si traes la llave. 🚪' });
+      enemigo(x+15);
+      puertaPuesta = true; x += 20; bloque++; continue;
+    }
+    var patron = patrones[(bloque + idx * 3) % patrones.length];
+    var secreta = secretasEn.indexOf(bloque) !== -1;
+    if(patron === 'hueco'){
+      suelo(x, x+4); suelo(x+9, x+17);
+      moneda(x+6, 11); moneda(x+7, 10); moneda(x+8, 11);
+      if(secreta){ plat(x+5, 7, 3); moneda(x+6, 6, 'estrella'); }
+      x += 18;
+    } else if(patron === 'pinchos'){
+      suelo(x, x+17);
+      celdas[12][x+7] = '^'; celdas[12][x+8] = '^'; celdas[12][x+9] = '^';
+      plat(x+6, 10, 5); monedasLinea(x+7, 9, 3);
+      enemigo(x+14);
+      x += 18;
+    } else if(patron === 'escalera'){
+      suelo(x, x+19);
+      plat(x+3, 11, 3); plat(x+7, 9, 3); plat(x+11, 7, 4); plat(x+16, 9, 3);
+      monedasLinea(x+4, 10, 2); monedasLinea(x+8, 8, 2);
+      if(secreta) moneda(x+12, 6, 'estrella'); else monedasLinea(x+12, 6, 2);
+      if(bloque % 4 === 1) moneda(x+17, 8, 'corazon');
+      x += 20;
+    } else if(patron === 'enemigos'){
+      suelo(x, x+19);
+      celdas[9][x+6] = 'B'; celdas[9][x+13] = 'B';
+      enemigo(x+8); enemigo(x+15);
+      monedasLinea(x+9, 11, 3);
+      x += 20;
+    } else if(patron === 'puente'){
+      suelo(x, x+3); suelo(x+15, x+19);
+      plat(x+5, 12, 2); plat(x+8, 12, 2); plat(x+11, 12, 2);
+      monedasLinea(x+6, 10, 5);
+      if(secreta){ plat(x+8, 8, 3); moneda(x+9, 7, 'estrella'); }
+      x += 20;
+    } else if(patron === 'trampolin'){
+      suelo(x, x+19);
+      celdas[12][x+8] = 'T';
+      for(var wy = 9; wy <= 12; wy++) celdas[wy][x+12] = '#';
+      plat(x+12, 8, 6);
+      monedasLinea(x+13, 7, 3);
+      if(secreta) moneda(x+16, 6, 'estrella');
+      enemigo(x+16);
+      x += 20;
+    } else if(patron === 'movil'){
+      suelo(x, x+3); suelo(x+16, x+20);
+      datos.moviles.push({ x:(x+5)*TILE, y:11*TILE, w:3*TILE, h:16, baseX:(x+5)*TILE, baseY:11*TILE,
+                           dx:4.2*TILE, dy:0, periodo:3.6, fase:rnd()*6.28, px:0, py:0 });
+      monedasLinea(x+7, 9, 4);
+      x += 21;
+    } else if(patron === 'caen'){
+      suelo(x, x+3); suelo(x+16, x+20);
+      [5, 9, 13].forEach(function(off){
+        datos.caen.push({ x:(x+off)*TILE, y:11*TILE, w:2.4*TILE, h:15, baseY:11*TILE,
+                          estado:'quieta', t:0, vy:0 });
+      });
+      monedasLinea(x+7, 9, 5);
+      x += 21;
+    } else { // peligro propio de la zona
+      if(idx === 0){
+        suelo(x, x+19); enemigo(x+7); enemigo(x+13);
+        plat(x+9, 10, 4); monedasLinea(x+10, 9, 2);
+        datos.decor.push({tipo:'flor', x:(x+4)*TILE}); datos.decor.push({tipo:'flor', x:(x+16)*TILE});
+      } else if(idx === 1){
+        suelo(x, x+19);
+        [5, 10, 15].forEach(function(off){
+          datos.estalactitas.push({ x:(x+off)*TILE+8, y:2*TILE, baseY:2*TILE, estado:'quieta', t:0, vy:0 });
+        });
+        enemigo(x+9); enemigo(x+16);
+        datos.decor.push({tipo:'cristal', x:(x+3)*TILE}); datos.decor.push({tipo:'cristal', x:(x+17)*TILE});
+      } else if(idx === 2){
+        suelo(x, x+19);
+        for(var q = x+6; q <= x+12; q++) celdas[13][q] = 'Q';
+        plat(x+7, 10, 5); monedasLinea(x+8, 9, 3);
+        enemigo(x+16);
+        datos.decor.push({tipo:'cactus', x:(x+3)*TILE}); datos.decor.push({tipo:'cactus', x:(x+18)*TILE});
+      } else if(idx === 3){
+        suelo(x, x+19, 'I');
+        enemigo(x+9); enemigo(x+15);
+        plat(x+11, 10, 4); monedasLinea(x+12, 9, 2);
+        datos.decor.push({tipo:'pino', x:(x+4)*TILE}); datos.decor.push({tipo:'pino', x:(x+17)*TILE});
+      } else {
+        suelo(x, x+19);
+        for(var l = x+7; l <= x+10; l++) celdas[13][l] = 'L';
+        plat(x+7, 10, 4); monedasLinea(x+8, 9, 2);
+        datos.fuentes.push({ x:(x+8.5)*TILE, y:13*TILE, t:rnd()*2, periodo:2.6 });
+        enemigo(x+15);
+      }
+      if(secreta){ plat(x+9, 7, 3); moneda(x+10, 6, 'estrella'); }
+      x += 20;
+    }
+    bloque++;
+    if(x >= siguienteCheckpoint && x < ancho - 45){
+      checkpoint(Math.min(x + 1, ancho - 40));
+      siguienteCheckpoint += 95;
+    }
+  }
+  // Final de la zona: suelo firme, checkpoint y meta
+  suelo(ancho - 38, ancho - 1);
+  checkpoint(ancho - 36);
+  datos.meta = { x:(ancho - 7) * TILE, y:12 * TILE, w:TILE, h:TILE };
+  if(idx === 0){
+    datos.cameoX = (ancho - 13) * TILE;
+    datos.npcs.push({ tipo:'anciano', x:(ancho - 20)*TILE,
+      texto:'¡La Princesa Amanita está tras la reja! Dice que la rescates en la Fortaleza Volcán. 🍄' });
+  }
+  if(idx === 4){
+    for(var l2 = ancho - 30; l2 <= ancho - 28; l2++) celdas[13][l2] = 'L';
+    for(var l3 = ancho - 16; l3 <= ancho - 14; l3++) celdas[13][l3] = 'L';
+    var g = enemigo(ancho - 22, 'guardian');
+    g.w = 54; g.h = 62; g.y = 13*TILE - 62; g.hp = 3; g.vx = -60;
+    datos.guardian = g;
+    datos.princesaX = (ancho - 7) * TILE - 26;
+    moneda(ancho - 33, 11, 'corazon');
+  }
+  return datos;
+}
+/* ---------- Estado, guardado y HUD ---------- */
+function cargarZona(idx, conservar){
+  var datos = generarZona(idx);
+  var anterior = conservar && juego ? juego : null;
+  juego = {
+    zona: idx, datos: datos,
+    jugador:{ x:datos.inicio.x, y:datos.inicio.y, w:28, h:44, vx:0, vxObjetivo:0, vy:0,
+              suelo:false, coyote:0, cara:1, anim:0, invencible:0, plataforma:null },
+    camara:0, respawnX:datos.inicio.x,
+    puntos: anterior ? anterior.puntos : 0,
+    monedas: anterior ? anterior.monedas : 0,
+    secretas: anterior ? anterior.secretas : 0,
+    vidas: anterior ? anterior.vidas : config.vidas,
+    tiempo: anterior ? anterior.tiempo : 0,
+    llave:false, estado:'jugando', saltoArmado:true, bolas:[], avisoZona:3.2, musicaT:0, nota:0
+  };
+  pintarHUD();
+}
+function formatoTiempo(s){
+  var m = Math.floor(s/60), ss = Math.floor(s%60);
+  return m + ':' + (ss < 10 ? '0' : '') + ss;
+}
+function pintarHUD(){
+  if(!juego) return;
+  document.getElementById('hud-puntos').textContent = juego.puntos;
+  document.getElementById('hud-monedas').textContent = juego.monedas;
+  document.getElementById('hud-secretas').textContent = juego.secretas;
+  document.getElementById('hud-vidas').textContent = Math.max(0, juego.vidas);
+  document.getElementById('hud-llave').style.display = juego.llave ? '' : 'none';
+  document.getElementById('hud-nivel').textContent =
+    (juego.zona+1) + '/5 ' + TEMAS[juego.zona].corto;
+  document.getElementById('hud-tiempo').textContent = formatoTiempo(juego.tiempo);
+}
+function avisar(texto){ document.getElementById('mensaje').textContent = texto; }
+function guardarProgreso(){
+  try{
+    localStorage.setItem('brakvo-plataformas-progreso', JSON.stringify({
+      zona:juego.zona, respawnX:juego.respawnX, puntos:juego.puntos,
+      monedas:juego.monedas, secretas:juego.secretas,
+      vidas:Math.max(1, juego.vidas), tiempo:juego.tiempo
+    }));
+    var b = document.getElementById('btn-continuar');
+    if(b) b.style.display = '';
+  }catch(e){}
+}
+function leerProgreso(){
+  try{
+    var p = JSON.parse(localStorage.getItem('brakvo-plataformas-progreso') || 'null');
+    return p && typeof p.zona === 'number' ? p : null;
+  }catch(e){ return null; }
+}
+function celdaEn(tx, ty){
+  var d = juego.datos;
+  if(tx < 0 || tx >= d.ancho) return '#';
+  if(ty < 0 || ty >= d.alto) return '.';
+  return d.celdas[ty][tx];
+}
+function choca(x, y, w, h){
+  var x0 = Math.floor(x/TILE), x1 = Math.floor((x+w-.01)/TILE);
+  var y0 = Math.floor(y/TILE), y1 = Math.floor((y+h-.01)/TILE);
+  var golpes = [];
+  for(var ty = y0; ty <= y1; ty++) for(var tx = x0; tx <= x1; tx++){
+    if(esSolido(celdaEn(tx,ty))) golpes.push({tx:tx, ty:ty, c:celdaEn(tx,ty)});
+  }
+  return golpes;
+}
+function solapa(a, b){
+  return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+}
+
+/* ---------- Sonido original WebAudio + ambiente por zona ---------- */
+function sonido(tipo){
+  if(!sonidoActivo || !huboInteraccion) return;
+  try{
+    if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if(audioCtx.state === 'suspended') audioCtx.resume();
+    var t = audioCtx.currentTime;
+    var notas = { salto:[320,640,.14], moneda:[990,1320,.12], bloque:[660,990,.14],
+      aplastar:[220,70,.16], dano:[300,110,.25], meta:[523,659,.35], ganar:[523,784,.6],
+      llave:[784,1175,.22], puerta:[392,587,.3], checkpoint:[659,988,.2],
+      trampolin:[240,880,.2], estrella:[1047,1568,.3], corazon:[587,880,.25],
+      fuego:[180,90,.2], guardian:[140,70,.4] }[tipo];
+    if(!notas) return;
+    var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = (tipo === 'moneda' || tipo === 'estrella' || tipo === 'llave') ? 'sine' : 'triangle';
+    o.frequency.setValueAtTime(notas[0], t);
+    o.frequency.exponentialRampToValueAtTime(Math.max(40, notas[1]), t + notas[2]);
+    g.gain.setValueAtTime(.14, t);
+    g.gain.exponentialRampToValueAtTime(.001, t + notas[2]);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(t); o.stop(t + notas[2] + .02);
+    if(tipo === 'ganar' || tipo === 'meta'){
+      [659,784,1047].forEach(function(f,i){
+        var o2 = audioCtx.createOscillator(), g2 = audioCtx.createGain();
+        o2.type = 'triangle'; o2.frequency.value = f;
+        g2.gain.setValueAtTime(.12, t + .12*(i+1));
+        g2.gain.exponentialRampToValueAtTime(.001, t + .12*(i+1) + .3);
+        o2.connect(g2); g2.connect(audioCtx.destination);
+        o2.start(t + .12*(i+1)); o2.stop(t + .12*(i+1) + .32);
+      });
+    }
+  }catch(e){}
+}
+function musicaAmbiente(dt){
+  if(!sonidoActivo || !huboInteraccion || !juego || juego.estado !== 'jugando') return;
+  juego.musicaT -= dt;
+  if(juego.musicaT > 0) return;
+  juego.musicaT = .46;
+  try{
+    if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if(audioCtx.state === 'suspended') audioCtx.resume();
+    var escala = TEMAS[juego.zona].notas;
+    var f = escala[juego.nota % escala.length];
+    juego.nota++;
+    var t = audioCtx.currentTime;
+    var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = juego.zona === 1 ? 'sine' : 'triangle';
+    o.frequency.value = f;
+    g.gain.setValueAtTime(.045, t);
+    g.gain.exponentialRampToValueAtTime(.001, t + .42);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(t); o.stop(t + .44);
+  }catch(e){}
+}
+
+/* ---------- Host Brakvo ---------- */
+var host = {
+  tecla: function(nombre){
+    nombre = String(nombre).toLowerCase();
+    if(nombre === 'izquierda' || nombre === 'left') return teclas.izquierda;
+    if(nombre === 'derecha' || nombre === 'right') return teclas.derecha;
+    if(nombre === 'salto' || nombre === 'jump' || nombre === 'arriba' || nombre === 'up') return teclas.salto;
+    return false;
+  },
+  en_suelo: function(){ return !!(juego && juego.jugador.suelo); },
+  velocidad_jugador: function(vx){
+    if(juego) juego.jugador.vxObjetivo = numero(vx, 0, -700, 700);
+    return juego ? juego.jugador.vxObjetivo : 0;
+  },
+  saltar: function(fuerza){
+    if(!juego) return false;
+    var j = juego.jugador;
+    if((j.suelo || j.coyote > 0) && juego.saltoArmado){
+      j.vy = -numero(fuerza, config.fuerzaSalto, 200, 1400);
+      j.suelo = false; j.coyote = 0; juego.saltoArmado = false; j.plataforma = null;
+      sonido('salto');
+      return true;
+    }
+    return false;
+  },
+  sumar_puntos: function(n){
+    if(juego){ juego.puntos += numero(n, 0, -100000, 100000); pintarHUD(); }
+    return juego ? juego.puntos : 0;
+  },
+  posicion_x: function(){ return juego ? Math.round(juego.jugador.x) : 0; },
+  zona_actual: function(){ return juego ? juego.zona + 1 : 1; },
+  crear_princesa: function(nombre, dialogo){
+    princesaPendiente = {
+      nombre: String(nombre || 'Amanita').slice(0, 40),
+      dialogo: String(dialogo || '¡Lo lograste! El Reino Hongo de Brakvo está a salvo').slice(0, 140)
+    };
+    return princesaPendiente.nombre;
+  }
+};
+function mostrarError(texto){
+  var e = document.getElementById('error');
+  if(texto){ e.textContent = '⚠️ ' + texto; e.style.display = 'block'; }
+  else { e.textContent = ''; e.style.display = 'none'; }
+}
+function ejecutarCodigo(){
+  var fuente = document.getElementById('codigo').value;
+  princesaPendiente = null;
+  var nueva = window.BrakvoPlayground.createSession(fuente, host);
+  if(nueva.error){ mostrarError(nueva.error); return false; }
+  if(!nueva.tiene('actualizar')){
+    mostrarError('Falta la función actualizar(dt) en tu código. Sin ella el héroe no se mueve.');
+    return false;
+  }
+  var zonas = nueva.variable('zonas');
+  var nombres = TEMAS.map(function(t,i){
+    return Array.isArray(zonas) && typeof zonas[i] === 'string' && zonas[i]
+      ? String(zonas[i]).slice(0, 42)
+      : ['Pradera Reino Hongo','Cueva de Cristal','Desierto del Sol','Montaña de Nieve','Fortaleza Volcán'][i];
+  });
+  sesion = nueva;
+  config = {
+    gravedad: numero(nueva.variable('gravedad'), 2000, 300, 5000),
+    velocidad: numero(nueva.variable('velocidad'), 265, 60, 700),
+    fuerzaSalto: numero(nueva.variable('fuerza_salto'), 800, 200, 1400),
+    valorMoneda: numero(nueva.variable('valor_moneda'), 10, 0, 10000),
+    vidas: Math.round(numero(nueva.variable('vidas'), 3, 1, 99)),
+    largoZona: Math.round(numero(nueva.variable('largo_zona'), 400, 140, 700)),
+    velEnemigos: numero(nueva.variable('velocidad_enemigos'), 55, 10, 300),
+    nombresZonas: nombres,
+    princesa: princesaPendiente || {
+      nombre: String(nueva.variable('princesa') || 'Amanita').slice(0, 40),
+      dialogo: String(nueva.variable('dialogo_princesa') || '¡Lo lograste! El Reino Hongo de Brakvo está a salvo').slice(0, 140)
+    }
+  };
+  mostrarError('');
+  var salida = document.getElementById('salida');
+  if(nueva.output){ salida.textContent = nueva.output; salida.style.display = 'block'; }
+  else salida.style.display = 'none';
+  cargarZona(0, false);
+  avisar('▶ Tu aventura está corriendo: Zona 1, ' + config.nombresZonas[0] + '. ¡A rescatar a la Princesa ' + config.princesa.nombre + '!');
+  return true;
+}
+
+function perderVida(motivo){
+  var j = juego.jugador;
+  if(j.invencible > 0 && motivo !== 'hueco' && motivo !== 'lava') return;
+  juego.vidas--;
+  sonido('dano');
+  pintarHUD();
+  if(juego.vidas <= 0){
+    juego.estado = 'perdido';
+    avisar('💀 Sin vidas en ' + config.nombresZonas[juego.zona] + '. Toca ▶ Continuar guardado o ↻ Reiniciar. ¡Tú puedes!');
+    guardarProgreso();
+    return;
+  }
+  avisar(motivo === 'hueco' ? '🕳️ ¡Al hueco! Vuelves al checkpoint. Vidas: ' + juego.vidas :
+         motivo === 'lava' ? '🌋 ¡Lava! Vuelves al checkpoint. Vidas: ' + juego.vidas :
+         motivo === 'pinchos' ? '🌵 ¡Pinchos! Vidas: ' + juego.vidas :
+         motivo === 'fuego' ? '🔥 ¡Bola de fuego! Vidas: ' + juego.vidas :
+         '💥 ¡Te tocaron! Vidas: ' + juego.vidas);
+  j.x = juego.respawnX; j.y = 11 * TILE;
+  j.vx = 0; j.vxObjetivo = 0; j.vy = 0; j.invencible = 1.6; j.plataforma = null;
+  juego.camara = Math.max(0, Math.min(juego.datos.ancho*TILE - VISTA_W, j.x - 300));
+  guardarProgreso();
+}
+function completarZona(){
+  if(juego.zona < 4){
+    sonido('meta');
+    var puntos = juego.puntos + 250, monedas = juego.monedas, secretas = juego.secretas,
+        vidas = juego.vidas, tiempo = juego.tiempo;
+    cargarZona(juego.zona + 1, false);
+    juego.puntos = puntos; juego.monedas = monedas; juego.secretas = secretas;
+    juego.vidas = vidas; juego.tiempo = tiempo;
+    pintarHUD(); guardarProgreso();
+    avisar('🏰 ¡Zona completa! +250. Ahora: ' + config.nombresZonas[juego.zona] + '. Busca la llave 🔑');
+  } else {
+    juego.estado = 'ganado';
+    juego.puntos += 500; pintarHUD(); sonido('ganar'); guardarProgreso();
+    avisar('🏆 ¡RESCATE COMPLETO en ' + formatoTiempo(juego.tiempo) + '! La Princesa ' +
+           config.princesa.nombre + ' dice: «' + config.princesa.dialogo + '»');
+  }
+}
+
+/* ---------- Física y reglas ---------- */
+function paso(dt){
+  if(!juego || !sesion) return;
+  tiempoGlobal += dt;
+  var j = juego.jugador, d = juego.datos;
+  if(juego.estado !== 'jugando') return;
+  juego.tiempo += dt;
+  if(juego.avisoZona > 0) juego.avisoZona -= dt;
+  musicaAmbiente(dt);
+  if(!teclas.salto) juego.saltoArmado = true;
+  var r = sesion.llamar('actualizar', [dt]);
+  if(r.error){ mostrarError(r.error); juego.estado = 'error'; return; }
+  if(r.output){
+    var salida = document.getElementById('salida');
+    salida.textContent = r.output; salida.style.display = 'block';
+  }
+
+  // Superficie bajo los pies: hielo resbala, arena movediza frena
+  var pieTx = Math.floor((j.x + j.w/2) / TILE);
+  var pieTy = Math.floor((j.y + j.h + 4) / TILE);
+  var superficie = celdaEn(pieTx, pieTy);
+  var enArena = celdaEn(pieTx, Math.floor((j.y + j.h - 8) / TILE)) === 'Q';
+  var objetivo = j.vxObjetivo;
+  if(enArena) objetivo = Math.max(-95, Math.min(95, objetivo));
+  var aceleracion = superficie === 'I' && j.suelo ? 2.2 : (j.suelo ? 20 : 9);
+  j.vx += (objetivo - j.vx) * Math.min(1, dt * aceleracion);
+  // Viento de la Montaña de Nieve: ráfagas con aviso visual
+  if(juego.zona === 3){
+    var rafaga = Math.sin(tiempoGlobal * .55);
+    if(rafaga > .35) j.x += (rafaga - .35) * 190 * dt;
+  }
+
+  j.vy += config.gravedad * dt;
+  if(!teclas.salto && j.vy < -270) j.vy = -270;
+  if(enArena && j.vy > 55) j.vy = 55;
+  if(j.vy > 1150) j.vy = 1150;
+  if(Math.abs(j.vx) > 12) j.cara = j.vx > 0 ? 1 : -1;
+  if(j.suelo && Math.abs(j.vx) > 10) j.anim += dt * Math.abs(j.vx) / 26;
+  if(j.invencible > 0) j.invencible -= dt;
+
+  // Plataformas móviles: se mueven y cargan al héroe
+  d.moviles.forEach(function(m){
+    var nx = m.baseX + Math.sin(tiempoGlobal * 6.283 / m.periodo + m.fase) * m.dx;
+    var ny = m.baseY + Math.sin(tiempoGlobal * 6.283 / m.periodo + m.fase) * m.dy;
+    var dx = nx - m.x, dy = ny - m.y;
+    if(j.plataforma === m){ j.x += dx; j.y = ny - j.h; }
+    m.x = nx; m.y = ny;
+  });
+  // Plataformas que caen
+  d.caen.forEach(function(p){
+    if(p.estado === 'temblando'){
+      p.t += dt;
+      if(p.t > .55){ p.estado = 'cayendo'; p.vy = 0; if(j.plataforma === p) j.plataforma = null; }
+    } else if(p.estado === 'cayendo'){
+      p.vy += config.gravedad * dt; p.y += p.vy * dt;
+      if(p.y > d.alto * TILE + 60){ p.estado = 'espera'; p.t = 0; }
+    } else if(p.estado === 'espera'){
+      p.t += dt;
+      if(p.t > 2.6){ p.y = p.baseY; p.estado = 'quieta'; p.t = 0; }
+    }
+  });
+
+  // Horizontal
+  j.x += j.vx * dt;
+  var golpes = choca(j.x, j.y, j.w, j.h);
+  if(golpes.length){
+    if(j.vx > 0) j.x = Math.min.apply(null, golpes.map(function(g){return g.tx;})) * TILE - j.w - .01;
+    else if(j.vx < 0) j.x = (Math.max.apply(null, golpes.map(function(g){return g.tx;})) + 1) * TILE + .01;
+    j.vx = 0;
+  }
+  if(j.x < 0) j.x = 0;
+  var maxX = d.ancho * TILE - j.w;
+  if(j.x > maxX) j.x = maxX;
+
+  // Vertical
+  var estabaEnSuelo = j.suelo, piesAntes = j.y + j.h;
+  j.y += j.vy * dt;
+  j.suelo = false;
+  var plataformaAntes = j.plataforma;
+  j.plataforma = null;
+  golpes = choca(j.x, j.y, j.w, j.h);
+  if(golpes.length){
+    if(j.vy > 0){
+      j.y = Math.min.apply(null, golpes.map(function(g){return g.ty;})) * TILE - j.h - .01;
+      j.vy = 0; j.suelo = true;
+    } else if(j.vy < 0){
+      var techo = Math.max.apply(null, golpes.map(function(g){return g.ty;}));
+      j.y = (techo + 1) * TILE + .01;
+      j.vy = 0;
+      golpes.forEach(function(g){
+        if(g.ty === techo && g.c === 'B'){
+          d.celdas[g.ty][g.tx] = '=';
+          juego.monedas++; juego.puntos += config.valorMoneda;
+          sonido('bloque'); pintarHUD();
+          avisar('⭐ ¡Bloque estrella! +' + config.valorMoneda + ' puntos.');
+        }
+      });
+    }
+  }
+  // Plataformas de un sentido (móviles y que caen)
+  if(j.vy >= 0){
+    var todas = d.moviles.concat(d.caen.filter(function(p){ return p.estado === 'quieta' || p.estado === 'temblando'; }));
+    for(var pi = 0; pi < todas.length; pi++){
+      var p = todas[pi];
+      if(j.x + j.w > p.x + 2 && j.x < p.x + p.w - 2 &&
+         piesAntes <= p.y + 14 && j.y + j.h >= p.y && j.y + j.h <= p.y + 26){
+        j.y = p.y - j.h; j.vy = 0; j.suelo = true; j.plataforma = p;
+        if(p.estado === 'quieta'){ p.estado = 'temblando'; p.t = 0; }
+        break;
+      }
+    }
+  }
+  if(j.suelo) j.coyote = .09;
+  else if(estabaEnSuelo && j.vy >= 0) j.coyote = Math.max(j.coyote, .09);
+  else j.coyote -= dt;
+
+  if(j.y > d.alto * TILE + 80){ perderVida('hueco'); return; }
+  var centroTx = Math.floor((j.x + j.w/2) / TILE);
+  var piesTy = Math.floor((j.y + j.h - 6) / TILE);
+  var celdaPies = celdaEn(centroTx, piesTy);
+  if(celdaPies === '^'){ perderVida('pinchos'); return; }
+  if(celdaPies === 'L' || celdaEn(centroTx, piesTy + 1) === 'L' && j.suelo){ perderVida('lava'); return; }
+  if(celdaPies === 'T' && j.vy > -200){
+    j.vy = -1180; j.suelo = false; sonido('trampolin');
+    avisar('🍄 ¡Trampolín hongo! ¡A volar!');
+  }
+  if(celdaPies === 'C'){
+    var cpX = centroTx * TILE;
+    if(cpX > juego.respawnX + 10){
+      juego.respawnX = cpX;
+      d.checkpoints.forEach(function(c){ if(Math.abs(c.x - cpX) < TILE) c.activado = true; });
+      sonido('checkpoint'); guardarProgreso();
+      avisar('🚩 Checkpoint activado. Progreso guardado en ' + config.nombresZonas[juego.zona] + '.');
+    }
+  }
+  // Puerta de piedra con llave
+  if(juego.llave){
+    var cercaPuerta = false;
+    for(var dtx = centroTx - 2; dtx <= centroTx + 2 && !cercaPuerta; dtx++)
+      for(var dty = 6; dty <= 12; dty++)
+        if(celdaEn(dtx, dty) === 'D') cercaPuerta = true;
+    if(cercaPuerta){
+      for(var gx = 0; gx < d.ancho; gx++)
+        for(var gy = 0; gy < d.alto; gy++)
+          if(d.celdas[gy][gx] === 'D') d.celdas[gy][gx] = '.';
+      juego.llave = false;
+      sonido('puerta'); pintarHUD();
+      avisar('🔑🚪 ¡La llave abrió la puerta de piedra! Sigue, héroe.');
+    }
+  }
+
+  // Objetos: monedas, estrellas secretas, corazones, llave
+  d.monedas.forEach(function(m){
+    if(m.tomada || !solapa(j, m)) return;
+    m.tomada = true;
+    if(m.tipo === 'llave'){
+      juego.llave = true; sonido('llave');
+      avisar('🔑 ¡Llave dorada! Llévala a la puerta de piedra.');
+    } else if(m.tipo === 'estrella'){
+      juego.secretas++; juego.puntos += 250; sonido('estrella');
+      avisar('⭐ ¡Estrella secreta ' + juego.secretas + ' de 15! +250 puntos.');
+    } else if(m.tipo === 'corazon'){
+      juego.vidas = Math.min(9, juego.vidas + 1); sonido('corazon');
+      avisar('❤️ ¡Corazón! Vidas: ' + juego.vidas);
+    } else {
+      juego.monedas++; juego.puntos += config.valorMoneda; sonido('moneda');
+      if(juego.monedas % 30 === 0){
+        juego.vidas = Math.min(9, juego.vidas + 1);
+        avisar('🪙 ¡30 monedas = 1 vida extra! Vidas: ' + juego.vidas);
+      }
+    }
+    pintarHUD();
+  });
+
+  // Estalactitas de la cueva: tiemblan con aviso y caen
+  d.estalactitas.forEach(function(s){
+    if(s.estado === 'quieta'){
+      if(Math.abs((s.x + 10) - (j.x + j.w/2)) < 46 && j.y > s.y) { s.estado = 'temblando'; s.t = 0; }
+    } else if(s.estado === 'temblando'){
+      s.t += dt;
+      if(s.t > .55){ s.estado = 'cayendo'; s.vy = 0; }
+    } else if(s.estado === 'cayendo'){
+      s.vy += config.gravedad * dt; s.y += s.vy * dt;
+      if(solapa(j, {x:s.x, y:s.y, w:20, h:44})){ perderVida('pinchos'); return; }
+      if(s.y > 13 * TILE){ s.estado = 'espera'; s.t = 0; }
+    } else if(s.estado === 'espera'){
+      s.t += dt;
+      if(s.t > 3){ s.y = s.baseY; s.estado = 'quieta'; }
+    }
+  });
+  if(juego.estado !== 'jugando') return;
+
+  // Fuentes de bolas de fuego del volcán
+  d.fuentes.forEach(function(f){
+    f.t -= dt;
+    if(f.t <= 0 && Math.abs(f.x - j.x) < 900){
+      f.t = f.periodo;
+      juego.bolas.push({ x:f.x, y:f.y - 14, w:22, h:22, vx:(j.x > f.x ? 90 : -90), vy:-720, r:11 });
+      sonido('fuego');
+    }
+  });
+  // Enemigos por zona
+  d.enemigos.forEach(function(e){
+    if(!e.vivo){ if(e.aplastado > 0) e.aplastado -= dt; return; }
+    if(e.invencible > 0) e.invencible -= dt;
+    if(Math.abs(e.x - j.x) > 1100 && e.tipo !== 'guardian') return;
+    if(e.tipo === 'murcielago'){
+      e.x += e.vx * dt;
+      e.y = e.baseY + Math.sin(tiempoGlobal * 3.2 + e.fase) * 42;
+      var frenteB = e.vx > 0 ? e.x + e.w + 30 : e.x - 30;
+      if(frenteB < 0 || frenteB > d.ancho * TILE) e.vx = -e.vx;
+      if(Math.abs(e.x - j.x) > 620) e.vx = j.x > e.x ? Math.abs(e.vx) : -Math.abs(e.vx);
+    } else {
+      var velocidad = e.vx;
+      if(e.tipo === 'cangrejo' && Math.sin(tiempoGlobal * 1.6 + e.fase) > .55) velocidad = 0;
+      if(e.tipo === 'lava' && e.sueloE){ e.vy = -520; e.sueloE = false; }
+      e.vy += config.gravedad * dt;
+      if(e.vy > 900) e.vy = 900;
+      var frenteX = velocidad > 0 ? e.x + e.w + 2 : e.x - 2;
+      var pieTxE = Math.floor(frenteX / TILE), pieTyE = Math.floor((e.y + e.h + 4) / TILE);
+      var sueloFrente = esSolido(celdaEn(pieTxE, pieTyE)) || celdaEn(pieTxE, pieTyE) === 'Q';
+      if(e.tipo !== 'guardian' && velocidad !== 0 && !sueloFrente && e.sueloE) e.vx = -e.vx;
+      e.x += velocidad * dt;
+      if(choca(e.x, e.y, e.w, e.h).length){ e.x -= velocidad * dt; e.vx = -e.vx; }
+      e.y += e.vy * dt;
+      e.sueloE = false;
+      var g2 = choca(e.x, e.y, e.w, e.h);
+      if(g2.length && e.vy > 0){
+        e.y = Math.min.apply(null, g2.map(function(g){return g.ty;})) * TILE - e.h - .01;
+        e.vy = 0; e.sueloE = true;
+      }
+      if(e.y > d.alto * TILE + 80){ e.vivo = false; return; }
+      if(e.tipo === 'guardian'){
+        var limiteIzq = (d.ancho - 34) * TILE, limiteDer = (d.ancho - 11) * TILE;
+        if(e.x < limiteIzq){ e.x = limiteIzq; e.vx = Math.abs(e.vx); }
+        if(e.x > limiteDer){ e.x = limiteDer; e.vx = -Math.abs(e.vx); }
+        e.disparo -= dt;
+        if(e.disparo <= 0 && Math.abs(e.x - j.x) < 760){
+          e.disparo = 2.3;
+          juego.bolas.push({ x:e.x + e.w/2, y:e.y + 8, w:24, h:24,
+                             vx:(j.x > e.x ? 230 : -230), vy:-330, r:12 });
+          sonido('fuego');
+        }
+      }
+    }
+    if(solapa(j, e)){
+      if(j.vy > 60 && (j.y + j.h) - e.y < 24){
+        if(e.tipo === 'guardian'){
+          if(e.invencible <= 0){
+            e.hp--; e.invencible = 1; sonido('guardian');
+            j.vy = teclas.salto ? -700 : -480;
+            if(e.hp <= 0){
+              e.vivo = false; e.aplastado = .6; juego.puntos += 1000; pintarHUD();
+              avisar('🌋💥 ¡Guardián de lava vencido! +1000. ¡Corre con la Princesa ' + config.princesa.nombre + '!');
+            } else {
+              avisar('🌋 ¡Golpe al guardián! Le quedan ' + e.hp + ' de 3. ¡Otra vez!');
+            }
+          } else {
+            j.vy = -520;
+          }
+        } else {
+          e.vivo = false; e.aplastado = .45;
+          j.vy = teclas.salto ? -640 : -430;
+          juego.puntos += 100; sonido('aplastar'); pintarHUD();
+          avisar('💥 ¡Enemigo aplastado! +100 puntos.');
+        }
+      } else if(e.invencible <= 0 || e.tipo !== 'guardian'){
+        perderVida('enemigo');
+      }
+    }
+  });
+  if(juego.estado !== 'jugando') return;
+  // Bolas de fuego
+  juego.bolas = juego.bolas.filter(function(b){
+    b.vy += config.gravedad * .55 * dt;
+    b.x += b.vx * dt; b.y += b.vy * dt;
+    if(b.y > 13 * TILE) return false;
+    if(solapa(j, b)){ perderVida('fuego'); return false; }
+    return true;
+  });
+  if(juego.estado !== 'jugando') return;
+
+  // Meta de la zona / rescate final
+  var meta = d.meta;
+  if(meta && j.x + j.w > meta.x && j.x < meta.x + meta.w && j.y + j.h > meta.y - TILE * 2){
+    if(juego.zona === 4 && d.guardian && d.guardian.vivo){
+      j.x = meta.x - j.w - 90;
+      avisar('🌋 El guardián de lava bloquea la fortaleza. Aplástalo 3 veces para rescatar a la Princesa.');
+    } else {
+      completarZona();
+    }
+    return;
+  }
+  var destino = j.x + j.w/2 - VISTA_W/2;
+  var maxCam = Math.max(0, d.ancho * TILE - VISTA_W);
+  juego.camara += (Math.max(0, Math.min(maxCam, destino)) - juego.camara) * Math.min(1, dt * 8);
+  if(Math.floor(juego.tiempo * 2) !== Math.floor((juego.tiempo - dt) * 2)) pintarHUD();
+}
+
+/* ---------- Dibujo original Brakvo ---------- */
+function redondeado(x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
+}
+/* Princesa Amanita: piel trigueña, trenzas oscuras, gorro de hongo
+   crema/coral con puntos, vestido verde azulado/dorado en capas,
+   cetro con moneda Brakvo. Altura 51px, igual que el héroe. */
+function dibujarPrincesa(cx, piesY, alegria){
+  var saltoAlegria = alegria ? Math.abs(Math.sin(tiempoGlobal*7)) * 9 : 0;
+  var balanceo = Math.sin(tiempoGlobal*2.4) * 1.2;
+  ctx.save();
+  ctx.translate(cx + balanceo, piesY - saltoAlegria);
+  ctx.scale(1, 51/54.5); // altura total 51px, igual que el héroe
+  var capas = [ ['#0f766e',-4,17], ['#14b8a6',-11,15], ['#f5b921',-18,13], ['#0d9488',-25,11] ];
+  capas.forEach(function(capa){
+    ctx.fillStyle = capa[0];
+    ctx.beginPath();
+    ctx.moveTo(-capa[2], capa[1]);
+    ctx.quadraticCurveTo(0, capa[1]+7, capa[2], capa[1]);
+    ctx.lineTo(capa[2]-4, capa[1]-8);
+    ctx.quadraticCurveTo(0, capa[1]-3, -capa[2]+4, capa[1]-8);
+    ctx.closePath(); ctx.fill();
+  });
+  ctx.strokeStyle = 'rgba(4,47,46,.45)'; ctx.lineWidth = 1.4;
+  for(var i=-2;i<=2;i++){ ctx.beginPath(); ctx.moveTo(i*4,-24); ctx.lineTo(i*7,-5); ctx.stroke(); }
+  ctx.fillStyle = '#0f766e'; redondeado(-7,-37,14,14,5); ctx.fill();
+  ctx.fillStyle = '#f5b921'; ctx.fillRect(-7,-27,14,3);
+  ctx.strokeStyle = '#8a5a33'; ctx.lineWidth = 5.5; ctx.lineCap = 'round';
+  var saludo = Math.sin(tiempoGlobal*8) * .45;
+  ctx.beginPath(); ctx.moveTo(6,-34);
+  ctx.lineTo(14 + Math.sin(saludo)*5, -45 + Math.cos(saludo)*3); ctx.stroke();
+  ctx.fillStyle = '#a9713f'; ctx.beginPath();
+  ctx.arc(14 + Math.sin(saludo)*5, -45 + Math.cos(saludo)*3, 3.4, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-6,-34); ctx.lineTo(-14,-25); ctx.stroke();
+  ctx.strokeStyle = '#9a6b00'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(-15,-12); ctx.lineTo(-17,-38); ctx.stroke();
+  ctx.fillStyle = '#f5b921'; ctx.beginPath(); ctx.arc(-17,-43,7,0,7); ctx.fill();
+  ctx.strokeStyle = '#9a6b00'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(-17,-43,7,0,7); ctx.stroke();
+  ctx.fillStyle = '#7a5200'; ctx.font = '900 9px system-ui'; ctx.textAlign='center';
+  ctx.fillText('B',-17,-40); ctx.textAlign='left';
+  ctx.fillStyle = '#1c120b';
+  [-9,9].forEach(function(lado){
+    for(var k=0;k<4;k++){ ctx.beginPath(); ctx.arc(lado + (k%2?1.6:-1.6), -38 + k*5, 3.6, 0, 7); ctx.fill(); }
+  });
+  ctx.fillStyle = '#a9713f'; ctx.beginPath(); ctx.arc(0,-42,7.5,0,7); ctx.fill();
+  ctx.fillStyle = '#1c120b';
+  [-6,-3,0,3,6].forEach(function(px){ ctx.beginPath(); ctx.arc(px,-47.5,3.2,0,7); ctx.fill(); });
+  ctx.beginPath(); ctx.arc(-2.8,-42,1.15,0,7); ctx.arc(2.8,-42,1.15,0,7); ctx.fill();
+  ctx.strokeStyle = '#5e3c1a'; ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.arc(0,-39.6,3,.15*Math.PI,.85*Math.PI); ctx.stroke();
+  ctx.fillStyle = 'rgba(255,120,110,.55)';
+  ctx.beginPath(); ctx.arc(-5,-39.8,1.9,0,7); ctx.arc(5,-39.8,1.9,0,7); ctx.fill();
+  ctx.fillStyle = '#ff8a70';
+  ctx.beginPath(); ctx.ellipse(0,-47,18,7.5,0,Math.PI,0); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#fff1d6';
+  ctx.beginPath(); ctx.ellipse(0,-47,18,3.4,0,0,Math.PI); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#fff7e6';
+  [[-9,-50.5,2.6],[-2,-50.6,3.1],[6,-51,2.4],[11,-49,1.8]].forEach(function(p){
+    ctx.beginPath(); ctx.ellipse(p[0],p[1],p[2],p[2]*.62,0,0,7); ctx.fill();
+  });
+  ctx.strokeStyle = '#c2502e'; ctx.lineWidth = 1.8;
+  ctx.beginPath(); ctx.ellipse(0,-47,18,7.5,0,Math.PI,0); ctx.stroke();
+  ctx.restore();
+}
+function dibujarAnciano(cx, piesY){
+  ctx.save(); ctx.translate(cx, piesY);
+  ctx.fillStyle = '#5b4a8a';
+  ctx.beginPath(); ctx.moveTo(-13,0); ctx.quadraticCurveTo(0,-30,13,0); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#f5b921'; ctx.fillRect(-10,-8,20,3);
+  ctx.strokeStyle = '#8a5a33'; ctx.lineWidth = 5; ctx.lineCap='round';
+  ctx.beginPath(); ctx.moveTo(8,-24); ctx.lineTo(16,-14); ctx.stroke();
+  ctx.strokeStyle = '#6b4423'; ctx.lineWidth = 3.4;
+  ctx.beginPath(); ctx.moveTo(17,0); ctx.lineTo(15,-34); ctx.stroke();
+  ctx.fillStyle = '#67e8f9'; ctx.beginPath(); ctx.arc(15,-37,4.6,0,7); ctx.fill();
+  ctx.fillStyle = '#a9713f'; ctx.beginPath(); ctx.arc(0,-38,8,0,7); ctx.fill();
+  ctx.fillStyle = '#f2f2f2';
+  ctx.beginPath(); ctx.moveTo(-7,-34); ctx.quadraticCurveTo(0,-16,7,-34); ctx.quadraticCurveTo(0,-29,-7,-34); ctx.fill();
+  ctx.fillStyle = '#17110c';
+  ctx.beginPath(); ctx.arc(-2.8,-39,1.2,0,7); ctx.arc(2.8,-39,1.2,0,7); ctx.fill();
+  ctx.fillStyle = '#b08968';
+  ctx.beginPath(); ctx.ellipse(0,-44,17,7,0,Math.PI,0); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#e8dcc8';
+  [[-8,-47,2.4],[1,-49,2.8],[9,-46.5,2]].forEach(function(p){
+    ctx.beginPath(); ctx.ellipse(p[0],p[1],p[2],p[2]*.6,0,0,7); ctx.fill();
+  });
+  ctx.restore();
+}
+function burbujaDialogo(cx, y, texto){
+  ctx.save();
+  ctx.font = '800 14px system-ui';
+  var palabras = String(texto).split(' '), lineas = [], actual = '';
+  palabras.forEach(function(p){
+    if((actual + ' ' + p).trim().length > 30){ lineas.push(actual.trim()); actual = p; }
+    else actual += ' ' + p;
+  });
+  if(actual.trim()) lineas.push(actual.trim());
+  lineas = lineas.slice(0, 4);
+  var ancho = 0;
+  lineas.forEach(function(l){ ancho = Math.max(ancho, ctx.measureText(l).width); });
+  ancho += 26;
+  var alto = lineas.length * 19 + 16;
+  var x = Math.max(8, Math.min(VISTA_W - ancho - 8, cx - ancho/2));
+  var yy = Math.max(8, y - alto);
+  ctx.fillStyle = 'rgba(255,255,255,.96)';
+  redondeado(x, yy, ancho, alto, 12); ctx.fill();
+  ctx.strokeStyle = '#0d2440'; ctx.lineWidth = 2.5; redondeado(x, yy, ancho, alto, 12); ctx.stroke();
+  var puntaX = Math.max(x+18, Math.min(x+ancho-18, cx));
+  ctx.fillStyle = 'rgba(255,255,255,.96)';
+  ctx.beginPath();
+  ctx.moveTo(puntaX-8, yy+alto-2); ctx.lineTo(puntaX+8, yy+alto-2); ctx.lineTo(puntaX, yy+alto+12);
+  ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#0d2440'; ctx.textAlign = 'center';
+  lineas.forEach(function(l,i){ ctx.fillText(l, x + ancho/2, yy + 23 + i*19); });
+  ctx.textAlign = 'left';
+  ctx.restore();
+}
+function etiquetaNombre(cx, y, texto){
+  ctx.save();
+  ctx.font = '800 12px system-ui';
+  var ancho = ctx.measureText(texto).width + 16;
+  ctx.fillStyle = 'rgba(4,16,31,.78)';
+  redondeado(cx - ancho/2, y, ancho, 20, 9); ctx.fill();
+  ctx.fillStyle = '#ffd94d'; ctx.textAlign='center';
+  ctx.fillText(texto, cx, y + 14);
+  ctx.textAlign='left';
+  ctx.restore();
+}
+function dibujarEnemigo(e, cam){
+  var x = e.x - cam, y = e.y;
+  if(x < -90 || x > VISTA_W + 90) return;
+  if(!e.vivo){
+    if(e.aplastado > 0){
+      ctx.fillStyle = 'rgba(91,107,122,.9)';
+      redondeado(x-2, y+e.h-10, e.w+4, 10, 4); ctx.fill();
+    }
+    return;
+  }
+  var dir = e.vx >= 0 ? 1 : -1;
+  ctx.save(); ctx.translate(x + e.w/2, y + e.h); ctx.scale(dir, 1);
+  if(e.tipo === 'robot'){
+    ctx.fillStyle = '#33414f'; redondeado(-13,-8,26,8,4); ctx.fill();
+    ctx.fillStyle = '#b8c9d6'; redondeado(-15,-24,30,18,7); ctx.fill();
+    ctx.strokeStyle = '#33414f'; ctx.lineWidth = 2; redondeado(-15,-24,30,18,7); ctx.stroke();
+    ctx.fillStyle = '#33414f'; ctx.fillRect(-1,-34,2,10);
+    ctx.fillStyle = '#ff5a5a'; ctx.beginPath(); ctx.arc(0,-36,4+Math.sin(tiempoGlobal*8+e.fase),0,7); ctx.fill();
+    ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.arc(-6,-16,5,0,7); ctx.arc(7,-16,5,0,7); ctx.fill();
+    ctx.fillStyle = '#c81e1e';
+    ctx.beginPath(); ctx.arc(-4,-16,2.6,0,7); ctx.arc(9,-16,2.6,0,7); ctx.fill();
+    ctx.fillStyle = '#f5b921'; ctx.fillRect(-4,-10,8,3);
+  } else if(e.tipo === 'murcielago'){
+    var ala = Math.sin(tiempoGlobal*16 + e.fase) * 10;
+    ctx.fillStyle = '#4c3a8a';
+    ctx.beginPath(); ctx.moveTo(-4,-16); ctx.quadraticCurveTo(-26,-26-ala,-30,-8);
+    ctx.quadraticCurveTo(-18,-12,-14,-4); ctx.quadraticCurveTo(-8,-10,-4,-8); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(4,-16); ctx.quadraticCurveTo(26,-26-ala,30,-8);
+    ctx.quadraticCurveTo(18,-12,14,-4); ctx.quadraticCurveTo(8,-10,4,-8); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#6d5bd0'; ctx.beginPath(); ctx.ellipse(0,-13,11,13,0,0,7); ctx.fill();
+    ctx.fillStyle = '#67e8f9';
+    ctx.beginPath(); ctx.moveTo(-7,-24); ctx.lineTo(-4,-31); ctx.lineTo(-1,-24); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(7,-24); ctx.lineTo(4,-31); ctx.lineTo(1,-24); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#a5f3fc';
+    ctx.beginPath(); ctx.arc(-4,-16,2.6,0,7); ctx.arc(4,-16,2.6,0,7); ctx.fill();
+    ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.moveTo(-4,-9); ctx.lineTo(-2,-5); ctx.lineTo(0,-9); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(4,-9); ctx.lineTo(2,-5); ctx.lineTo(0,-9); ctx.closePath(); ctx.fill();
+  } else if(e.tipo === 'cangrejo'){
+    var pasoPata = Math.sin(tiempoGlobal*14 + e.fase) * 3;
+    ctx.strokeStyle = '#c2410c'; ctx.lineWidth = 3.4; ctx.lineCap='round';
+    [-10,-3,4].forEach(function(off,i){
+      ctx.beginPath(); ctx.moveTo(off,-8); ctx.lineTo(off-5, i%2 ? pasoPata*.4 : -pasoPata*.4); ctx.stroke();
+    });
+    ctx.fillStyle = '#f2603c'; ctx.beginPath(); ctx.ellipse(0,-14,16,10,0,0,7); ctx.fill();
+    ctx.fillStyle = '#ff8a5c'; ctx.beginPath(); ctx.ellipse(0,-18,12,6,0,0,7); ctx.fill();
+    ctx.fillStyle = '#e04a26';
+    ctx.beginPath(); ctx.arc(19,-20,7,0,7); ctx.fill();
+    ctx.beginPath(); ctx.arc(-19,-18,6,0,7); ctx.fill();
+    ctx.fillStyle = '#fff3d6';
+    ctx.beginPath(); ctx.moveTo(19,-20); ctx.lineTo(27,-25); ctx.lineTo(26,-16); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#7c2d12'; ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.moveTo(-4,-22); ctx.lineTo(-5,-29); ctx.moveTo(4,-22); ctx.lineTo(5,-29); ctx.stroke();
+    ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.arc(-5,-30,3.4,0,7); ctx.arc(5,-30,3.4,0,7); ctx.fill();
+    ctx.fillStyle = '#17110c';
+    ctx.beginPath(); ctx.arc(-4,-30,1.6,0,7); ctx.arc(6,-30,1.6,0,7); ctx.fill();
+  } else if(e.tipo === 'pinguino'){
+    var bamboleo = Math.sin(tiempoGlobal*10 + e.fase) * .14;
+    ctx.rotate(bamboleo);
+    ctx.fillStyle = '#f59e0b';
+    ctx.beginPath(); ctx.ellipse(-7,-2,7,3,0,0,7); ctx.ellipse(8,-2,7,3,0,0,7); ctx.fill();
+    ctx.fillStyle = '#1f2a3a'; ctx.beginPath(); ctx.ellipse(0,-17,13,17,0,0,7); ctx.fill();
+    ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.ellipse(2,-14,8.5,12,0,0,7); ctx.fill();
+    ctx.fillStyle = '#1f2a3a';
+    ctx.beginPath(); ctx.ellipse(-13,-18,4.5,10,.5,0,7); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(13,-18,4.5,10,-.5,0,7); ctx.fill();
+    ctx.fillStyle = '#67e8f9'; redondeado(-9,-35,18,6,3); ctx.fill();
+    ctx.fillStyle = '#f59e0b';
+    ctx.beginPath(); ctx.moveTo(4,-27); ctx.lineTo(13,-24.5); ctx.lineTo(4,-22); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#17110c'; ctx.beginPath(); ctx.arc(4,-28,1.9,0,7); ctx.fill();
+    ctx.fillStyle = 'rgba(255,150,150,.6)'; ctx.beginPath(); ctx.arc(0,-23,2.6,0,7); ctx.fill();
+  } else if(e.tipo === 'lava'){
+    var brinco = e.sueloE ? 0 : -3;
+    ctx.fillStyle = '#7c2d12';
+    ctx.beginPath(); ctx.ellipse(0,-11+brinco,16,12,0,0,7); ctx.fill();
+    ctx.fillStyle = '#f2603c';
+    ctx.beginPath(); ctx.ellipse(0,-15+brinco,13,9,0,0,7); ctx.fill();
+    ctx.fillStyle = '#ffd94d';
+    ctx.beginPath(); ctx.arc(-6,-18+brinco,3.4,0,7); ctx.arc(5,-21+brinco,2.6,0,7); ctx.arc(8,-13+brinco,2.2,0,7); ctx.fill();
+    ctx.fillStyle = '#fff7d6';
+    ctx.beginPath(); ctx.arc(-4,-15+brinco,3,0,7); ctx.arc(6,-15+brinco,3,0,7); ctx.fill();
+    ctx.fillStyle = '#7c2d12';
+    ctx.beginPath(); ctx.arc(-3,-15+brinco,1.5,0,7); ctx.arc(7,-15+brinco,1.5,0,7); ctx.fill();
+  } else if(e.tipo === 'guardian'){
+    if(e.invencible > 0 && Math.floor(tiempoGlobal*14)%2 === 0) ctx.globalAlpha = .45;
+    ctx.fillStyle = '#2b1c20';
+    redondeado(-24,-20,17,20,6); ctx.fill();
+    redondeado(8,-20,17,20,6); ctx.fill();
+    ctx.fillStyle = '#453036'; redondeado(-27,-56,54,42,13); ctx.fill();
+    ctx.strokeStyle = '#171014'; ctx.lineWidth = 3; redondeado(-27,-56,54,42,13); ctx.stroke();
+    ctx.strokeStyle = '#ff7b3d'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(-20,-48); ctx.lineTo(-8,-36); ctx.lineTo(-16,-24); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(18,-50); ctx.lineTo(9,-38); ctx.lineTo(17,-26); ctx.stroke();
+    var nucleo = 9 + Math.sin(tiempoGlobal*6)*1.6;
+    ctx.fillStyle = '#ffd94d'; ctx.beginPath(); ctx.arc(0,-36,nucleo,0,7); ctx.fill();
+    ctx.fillStyle = '#ff5a1f'; ctx.beginPath(); ctx.arc(0,-36,nucleo*.55,0,7); ctx.fill();
+    ctx.fillStyle = '#5c4249';
+    ctx.beginPath(); ctx.moveTo(-24,-54); ctx.quadraticCurveTo(-38,-72,-30,-78);
+    ctx.quadraticCurveTo(-20,-68,-14,-58); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(24,-54); ctx.quadraticCurveTo(38,-72,30,-78);
+    ctx.quadraticCurveTo(20,-68,14,-58); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#ffd94d';
+    ctx.beginPath(); ctx.arc(-9,-60,3.6,0,7); ctx.arc(9,-60,3.6,0,7); ctx.fill();
+    ctx.strokeStyle = '#171014'; ctx.lineWidth = 3.4;
+    ctx.beginPath(); ctx.moveTo(-15,-66); ctx.lineTo(-4,-62); ctx.moveTo(15,-66); ctx.lineTo(4,-62); ctx.stroke();
+    ctx.fillStyle = '#fff';
+    [-10,-3,4].forEach(function(off){
+      ctx.beginPath(); ctx.moveTo(off,-50); ctx.lineTo(off+3,-43); ctx.lineTo(off+6,-50); ctx.closePath(); ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+    // Barra de vida del guardián
+    ctx.fillStyle = 'rgba(4,16,31,.8)'; redondeado(-30,-92,60,10,5); ctx.fill();
+    ctx.fillStyle = '#ff5a1f'; redondeado(-28,-90,56*Math.max(0,e.hp)/3,6,3); ctx.fill();
+  }
+  ctx.restore();
+}
+function dibujarHeroe(j, cam){
+  var jx = j.x - cam, jy = j.y;
+  if(j.invencible > 0 && Math.floor(tiempoGlobal*14)%2 === 0) return;
+  var corriendo = j.suelo && Math.abs(j.vx) > 10;
+  var pierna = corriendo ? Math.sin(j.anim)*9 : 0;
+  var enAire = !j.suelo;
+  ctx.save();
+  ctx.translate(jx + j.w/2, jy);
+  ctx.scale(j.cara, 1);
+  ctx.strokeStyle = '#0b2c52'; ctx.lineWidth = 8; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(-3,30); ctx.lineTo(enAire ? -9 : -3-pierna, 42); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(4,30); ctx.lineTo(enAire ? 10 : 4+pierna, 42); ctx.stroke();
+  ctx.fillStyle = '#f5b921';
+  redondeado((enAire?-16:-10-pierna),40,13,6,3); ctx.fill();
+  redondeado((enAire?4:-3+pierna),40,13,6,3); ctx.fill();
+  ctx.fillStyle = '#1463b8'; redondeado(-11,13,23,20,7); ctx.fill();
+  ctx.fillStyle = '#f5b921'; ctx.fillRect(-11,27,23,4);
+  ctx.strokeStyle = '#8a5a33'; ctx.lineWidth = 7;
+  ctx.beginPath(); ctx.moveTo(-8,17); ctx.lineTo(enAire?-16:-8+pierna*.7, enAire?8:29); ctx.stroke();
+  ctx.fillStyle = '#a06a3b'; ctx.beginPath(); ctx.arc(1,5,10,0,7); ctx.fill();
+  ctx.fillStyle = '#17110c';
+  ctx.beginPath(); ctx.arc(0,1,10,Math.PI*.95,Math.PI*2.05); ctx.fill();
+  ctx.fillRect(-10,-4,20,5);
+  ctx.beginPath(); ctx.arc(6,5,1.8,0,7); ctx.fill();
+  ctx.strokeStyle = '#5e3c1a'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(5,9,4,.15*Math.PI,.75*Math.PI); ctx.stroke();
+  ctx.fillStyle = '#f5b921';
+  ctx.beginPath();
+  ctx.moveTo(9,14); ctx.lineTo(24,17); ctx.lineTo(23,30); ctx.quadraticCurveTo(22,39,16,43);
+  ctx.quadraticCurveTo(10,39,9,30); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = '#0d2440'; ctx.lineWidth = 2.5; ctx.stroke();
+  ctx.fillStyle = '#0d2440'; ctx.font = '900 14px system-ui'; ctx.textAlign='center';
+  ctx.fillText('B',16,32); ctx.textAlign='left';
+  ctx.restore();
+}
+function fondoZona(idx, cam){
+  var tema = TEMAS[idx], i;
+  var cielo = ctx.createLinearGradient(0,0,0,VISTA_H);
+  cielo.addColorStop(0,tema.cielo[0]); cielo.addColorStop(.65,tema.cielo[1]); cielo.addColorStop(1,tema.cielo[2]);
+  ctx.fillStyle = cielo; ctx.fillRect(0,0,VISTA_W,VISTA_H);
+  if(idx === 0 || idx === 2){
+    ctx.fillStyle = idx === 0 ? '#ffd94d' : '#ffdf6b';
+    ctx.beginPath(); ctx.arc(852,74,idx === 2 ? 44 : 34,0,7); ctx.fill();
+    ctx.fillStyle = 'rgba(255,214,64,.35)';
+    ctx.beginPath(); ctx.arc(852,74,idx === 2 ? 62 : 48,0,7); ctx.fill();
+  }
+  if(idx !== 1 && idx !== 4){
+    ctx.fillStyle = idx === 3 ? 'rgba(255,255,255,.95)' : 'rgba(255,255,255,.9)';
+    for(i=0;i<9;i++){
+      var nx = ((i*263 - cam*.25) % 1150 + 1150) % 1150 - 90, ny = 42 + (i%3)*44;
+      ctx.beginPath();
+      ctx.ellipse(nx,ny,44,17,0,0,7); ctx.ellipse(nx+30,ny+5,34,14,0,0,7); ctx.ellipse(nx-32,ny+6,30,13,0,0,7);
+      ctx.fill();
+    }
+  }
+  ctx.fillStyle = tema.lejos;
+  if(idx === 1){
+    for(i=0;i<14;i++){
+      var sx = ((i*170 - cam*.35) % 1300 + 1300) % 1300 - 80;
+      ctx.beginPath(); ctx.moveTo(sx,0); ctx.lineTo(sx+26,120+(i%4)*36); ctx.lineTo(sx+52,0); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = 'rgba(103,232,249,.5)';
+      ctx.beginPath(); ctx.moveTo(sx+18,430); ctx.lineTo(sx+30,368-(i%3)*22); ctx.lineTo(sx+42,430); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = tema.lejos;
+    }
+  } else if(idx === 4){
+    var vx = ((900 - cam*.3) % 1500 + 1500) % 1500 - 260;
+    ctx.beginPath(); ctx.moveTo(vx,468); ctx.lineTo(vx+190,150); ctx.lineTo(vx+250,150); ctx.lineTo(vx+440,468); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#ff5a1f';
+    ctx.beginPath(); ctx.ellipse(vx+220,152,34,10,0,0,7); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,123,61,.85)'; ctx.lineWidth = 7;
+    ctx.beginPath(); ctx.moveTo(vx+220,158); ctx.quadraticCurveTo(vx+205,260,vx+228,400); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,190,120,.8)';
+    for(i=0;i<26;i++){
+      var ax = (i*173 + tiempoGlobal*22) % VISTA_W, ay = (i*97 + tiempoGlobal*36) % 430;
+      ctx.fillRect(ax, ay, 3, 3);
+    }
+  } else {
+    for(i=0;i<7;i++){
+      var hx = ((i*340 - cam*.45) % 1500 + 1500) % 1500 - 240;
+      ctx.beginPath(); ctx.ellipse(hx,545,230,idx === 3 ? 190 : 150,0,Math.PI,0); ctx.fill();
+      if(idx === 3){
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath(); ctx.ellipse(hx,392,74,30,0,Math.PI,0); ctx.fill();
+        ctx.fillStyle = tema.lejos;
+      }
+    }
+    if(idx === 3){
+      ctx.fillStyle = 'rgba(255,255,255,.92)';
+      for(i=0;i<50;i++){
+        var fx = (i*137 - tiempoGlobal*46) % VISTA_W; if(fx < 0) fx += VISTA_W;
+        var fy = (i*83 + tiempoGlobal*58) % VISTA_H;
+        ctx.beginPath(); ctx.arc(fx, fy, 2.4, 0, 7); ctx.fill();
+      }
+      var rafaga = Math.sin(tiempoGlobal*.55);
+      if(rafaga > .35){
+        ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = 3;
+        for(i=0;i<6;i++){
+          var wy = 90 + i*58, wx = ((tiempoGlobal*520 + i*190) % 1250) - 160;
+          ctx.beginPath(); ctx.moveTo(wx,wy); ctx.lineTo(wx+92,wy); ctx.stroke();
+        }
+        ctx.fillStyle = '#0d4d79'; ctx.font = '900 17px system-ui';
+        ctx.fillText('💨 ¡Viento!', 18, 34);
+      }
+    }
+  }
+}
+function dibujar(){
+  if(!juego) return;
+  var cam = juego.camara, d = juego.datos, j = juego.jugador, tema = TEMAS[juego.zona];
+  fondoZona(juego.zona, cam);
+  var tx0 = Math.max(0, Math.floor(cam/TILE)), tx1 = Math.min(d.ancho-1, Math.ceil((cam+VISTA_W)/TILE));
+  for(var ty=0; ty<d.alto; ty++) for(var tx=tx0; tx<=tx1; tx++){
+    var c = d.celdas[ty][tx], x = tx*TILE - cam, y = ty*TILE;
+    if(c === '#' || c === 'I'){
+      ctx.fillStyle = c === 'I' ? '#9fd4ef' : tema.suelo; ctx.fillRect(x,y,TILE,TILE);
+      ctx.fillStyle = c === 'I' ? '#eaf7ff' : tema.sueloTop; ctx.fillRect(x,y,TILE,8);
+      ctx.strokeStyle = 'rgba(4,16,31,.5)'; ctx.lineWidth = 2; ctx.strokeRect(x+1,y+1,TILE-2,TILE-2);
+      if(c === '#' && (tx+ty)%3===0){ ctx.fillStyle = 'rgba(245,185,33,.75)'; ctx.fillRect(x+15,y+19,6,6); }
+      if(c === 'I'){ ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.beginPath(); ctx.moveTo(x+5,y+24); ctx.lineTo(x+20,y+15); ctx.stroke(); }
+    } else if(c === '='){
+      ctx.fillStyle = tema.plat; redondeado(x,y+4,TILE,15,5); ctx.fill();
+      ctx.fillStyle = tema.platTop; redondeado(x,y+4,TILE,7,5); ctx.fill();
+    } else if(c === 'B'){
+      var rebote = Math.sin(tiempoGlobal*4 + tx) * 2;
+      ctx.fillStyle = '#f5b921'; redondeado(x+2,y+2+rebote,TILE-4,TILE-4,8); ctx.fill();
+      ctx.strokeStyle = '#9a6b00'; ctx.lineWidth = 3; redondeado(x+2,y+2+rebote,TILE-4,TILE-4,8); ctx.stroke();
+      ctx.fillStyle = '#fff3c4'; ctx.beginPath();
+      var cx2=x+TILE/2, cy2=y+TILE/2+rebote;
+      for(var si=0;si<10;si++){
+        var ang=-Math.PI/2+si*Math.PI/5, rad=si%2?5:11;
+        var px=cx2+Math.cos(ang)*rad, py=cy2+Math.sin(ang)*rad;
+        if(si===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+      }
+      ctx.closePath(); ctx.fill();
+    } else if(c === 'D'){
+      ctx.fillStyle = '#4a5568'; ctx.fillRect(x,y,TILE,TILE);
+      ctx.strokeStyle = '#222b38'; ctx.lineWidth = 2; ctx.strokeRect(x+2,y+2,TILE-4,TILE-4);
+      ctx.fillStyle = '#2d3748'; ctx.beginPath(); ctx.arc(x+18,y+18,4,0,7); ctx.fill();
+      if(ty === 9){
+        ctx.fillStyle = '#ffd94d'; ctx.font = '900 20px system-ui'; ctx.textAlign='center';
+        ctx.fillText('🔒', x+18, y+26); ctx.textAlign='left';
+      }
+    } else if(c === '^'){
+      ctx.fillStyle = juego.zona === 1 ? '#a5f3fc' : '#dfe9f2';
+      for(var pi2=0;pi2<3;pi2++){
+        ctx.beginPath();
+        ctx.moveTo(x+2+pi2*12, y+TILE); ctx.lineTo(x+8+pi2*12, y+9); ctx.lineTo(x+14+pi2*12, y+TILE);
+        ctx.closePath(); ctx.fill();
+      }
+      ctx.fillStyle = '#7d93a8'; ctx.fillRect(x,y+TILE-5,TILE,5);
+    } else if(c === 'T'){
+      ctx.fillStyle = '#fff1d6'; redondeado(x+13,y+16,10,20,4); ctx.fill();
+      ctx.fillStyle = '#ff8a70';
+      ctx.beginPath(); ctx.ellipse(x+18,y+17,19,11,0,Math.PI,0); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#fff7e6';
+      ctx.beginPath(); ctx.ellipse(x+11,y+11,3.4,2.2,0,0,7); ctx.ellipse(x+24,y+9,2.8,1.9,0,0,7); ctx.fill();
+    } else if(c === 'L'){
+      ctx.fillStyle = '#c2410c'; ctx.fillRect(x,y,TILE,TILE);
+      ctx.fillStyle = '#ff7b3d';
+      var onda = Math.sin(tiempoGlobal*5 + tx*1.7) * 3;
+      ctx.beginPath(); ctx.ellipse(x+18,y+6+onda*.3,19,7,0,0,7); ctx.fill();
+      ctx.fillStyle = '#ffd94d';
+      ctx.beginPath(); ctx.arc(x+10+onda,y+12,3,0,7); ctx.arc(x+25-onda,y+18,2.4,0,7); ctx.fill();
+    } else if(c === 'Q'){
+      ctx.fillStyle = '#d9a84e'; ctx.fillRect(x,y,TILE,TILE);
+      ctx.strokeStyle = 'rgba(122,82,0,.65)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(x+18,y+14,13,5,0,0,7); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(x+18,y+14,7,2.6,0,0,7); ctx.stroke();
+    } else if(c === 'C'){
+      var activado = d.checkpoints.some(function(cp){ return Math.abs(cp.x - tx*TILE) < TILE && cp.activado; });
+      ctx.fillStyle = '#6b4423'; ctx.fillRect(x+16,y-34,4,TILE+34);
+      ctx.fillStyle = activado ? '#22c55e' : '#94a3b8';
+      var ondaF = Math.sin(tiempoGlobal*6 + tx) * 3;
+      ctx.beginPath(); ctx.moveTo(x+20,y-34); ctx.lineTo(x+44,y-26+ondaF); ctx.lineTo(x+20,y-17); ctx.closePath(); ctx.fill();
+    }
+  }
+  // Decoración de zona
+  d.decor.forEach(function(dec){
+    var x = dec.x - cam, sueloY = 13*TILE;
+    if(x < -60 || x > VISTA_W + 60) return;
+    if(dec.tipo === 'flor'){
+      ctx.strokeStyle = '#1d7a3a'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(x,sueloY); ctx.lineTo(x,sueloY-18); ctx.stroke();
+      ctx.fillStyle = '#ff7bac';
+      for(var fi=0;fi<5;fi++){
+        var fa = fi/5*6.283;
+        ctx.beginPath(); ctx.arc(x+Math.cos(fa)*6, sueloY-23+Math.sin(fa)*6, 5, 0, 7); ctx.fill();
+      }
+      ctx.fillStyle = '#ffd94d'; ctx.beginPath(); ctx.arc(x,sueloY-23,4.4,0,7); ctx.fill();
+    } else if(dec.tipo === 'cristal'){
+      ctx.fillStyle = 'rgba(103,232,249,.88)';
+      ctx.beginPath(); ctx.moveTo(x,sueloY); ctx.lineTo(x+10,sueloY-46); ctx.lineTo(x+22,sueloY); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = 'rgba(165,243,252,.8)';
+      ctx.beginPath(); ctx.moveTo(x+16,sueloY); ctx.lineTo(x+26,sueloY-30); ctx.lineTo(x+34,sueloY); ctx.closePath(); ctx.fill();
+    } else if(dec.tipo === 'cactus'){
+      ctx.fillStyle = '#1d8a4c';
+      redondeado(x-7,sueloY-58,15,58,7); ctx.fill();
+      redondeado(x-22,sueloY-42,10,24,5); ctx.fill();
+      redondeado(x+13,sueloY-48,10,28,5); ctx.fill();
+      ctx.fillStyle = '#ff7bac'; ctx.beginPath(); ctx.arc(x,sueloY-62,5,0,7); ctx.fill();
+    } else if(dec.tipo === 'pino'){
+      ctx.fillStyle = '#6b4423'; ctx.fillRect(x-4,sueloY-18,8,18);
+      ctx.fillStyle = '#14532d';
+      [0,1,2].forEach(function(nivel){
+        var w = 42 - nivel*10, yy = sueloY - 14 - nivel*24;
+        ctx.beginPath(); ctx.moveTo(x-w/2,yy); ctx.lineTo(x,yy-34); ctx.lineTo(x+w/2,yy); ctx.closePath(); ctx.fill();
+      });
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.ellipse(x,sueloY-84,10,5,0,0,7); ctx.fill();
+    }
+  });
+  // Plataformas móviles y que caen
+  d.moviles.forEach(function(m){
+    var x = m.x - cam;
+    if(x < -140 || x > VISTA_W + 40) return;
+    ctx.fillStyle = '#0d9488'; redondeado(x,m.y,m.w,m.h,7); ctx.fill();
+    ctx.fillStyle = '#5eead4'; redondeado(x,m.y,m.w,6,5); ctx.fill();
+    ctx.fillStyle = '#f5b921'; ctx.font = '900 13px system-ui'; ctx.textAlign='center';
+    ctx.fillText('B', x + m.w/2, m.y + 14); ctx.textAlign='left';
+  });
+  d.caen.forEach(function(p){
+    if(p.estado === 'espera') return;
+    var x = p.x - cam + (p.estado === 'temblando' ? Math.sin(tiempoGlobal*55)*2 : 0);
+    if(x < -140 || x > VISTA_W + 40) return;
+    ctx.fillStyle = p.estado === 'temblando' ? '#d97706' : '#b08968';
+    redondeado(x,p.y,p.w,p.h,6); ctx.fill();
+    ctx.strokeStyle = 'rgba(60,35,10,.7)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(x+12,p.y+3); ctx.lineTo(x+30,p.y+12); ctx.lineTo(x+52,p.y+4); ctx.stroke();
+  });
+  // Estalactitas
+  d.estalactitas.forEach(function(s){
+    if(s.estado === 'espera') return;
+    var x = s.x - cam + (s.estado === 'temblando' ? Math.sin(tiempoGlobal*60)*2.4 : 0);
+    if(x < -60 || x > VISTA_W + 60) return;
+    ctx.fillStyle = '#8be9ff';
+    ctx.beginPath(); ctx.moveTo(x,s.y); ctx.lineTo(x+10,s.y+46); ctx.lineTo(x+20,s.y); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.75)';
+    ctx.beginPath(); ctx.moveTo(x+6,s.y); ctx.lineTo(x+10,s.y+34); ctx.lineTo(x+13,s.y); ctx.closePath(); ctx.fill();
+    if(s.estado === 'temblando'){
+      ctx.fillStyle = '#ff5a5a'; ctx.font = '900 20px system-ui'; ctx.textAlign='center';
+      ctx.fillText('!', x+10, s.y - 8); ctx.textAlign='left';
+    }
+  });
+  // Fortaleza meta + Princesa (cameo zona 1 tras reja, rescate zona 5)
+  if(d.meta){
+    var mx = d.meta.x - cam - 34, my = d.meta.y + TILE;
+    ctx.fillStyle = juego.zona === 4 ? '#2b1c20' : '#0d2440';
+    ctx.fillRect(mx-26,my-118,88,118); ctx.fillRect(mx-46,my-88,26,88); ctx.fillRect(mx+56,my-88,26,88);
+    for(var bi=0;bi<4;bi++) ctx.fillRect(mx-22+bi*23,my-136,15,20);
+    ctx.fillStyle = juego.zona === 4 ? '#ff7b3d' : '#35d3ff'; ctx.fillRect(mx-26,my-118,88,5);
+    ctx.fillStyle = '#04101f'; redondeado(mx+2,my-58,32,58,14); ctx.fill();
+    ctx.fillStyle = '#f5b921'; ctx.fillRect(mx+15,my-190,4,56);
+    var ondaB = Math.sin(tiempoGlobal*6)*4;
+    ctx.fillStyle = '#22c55e';
+    ctx.beginPath(); ctx.moveTo(mx+19,my-190); ctx.lineTo(mx+63,my-178+ondaB); ctx.lineTo(mx+19,my-164); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#04150a'; ctx.font = '900 17px system-ui'; ctx.fillText('B', mx+26, my-171+ondaB/2);
+    ctx.fillStyle = '#fff'; ctx.font = '900 15px system-ui'; ctx.textAlign='center';
+    ctx.fillText(juego.zona === 4 ? 'FORTALEZA' : 'META', mx+18, my-142); ctx.textAlign='left';
+  }
+  var princesaCx = null, piesPrincesa = 13*TILE;
+  if(juego.zona === 4 && d.princesaX !== null) princesaCx = d.princesaX - cam;
+  else if(juego.zona === 0 && d.cameoX !== null) princesaCx = d.cameoX - cam;
+  if(princesaCx !== null && princesaCx > -90 && princesaCx < VISTA_W + 90){
+    ctx.fillStyle = 'rgba(255,217,77,.34)';
+    ctx.beginPath(); ctx.ellipse(princesaCx, piesPrincesa - 26, 30, 32, 0, 0, 7); ctx.fill();
+    dibujarPrincesa(princesaCx, piesPrincesa, juego.estado === 'ganado');
+    if(juego.zona === 0){
+      ctx.strokeStyle = 'rgba(30,41,59,.92)'; ctx.lineWidth = 4;
+      for(var ri=-2;ri<=2;ri++){
+        ctx.beginPath(); ctx.moveTo(princesaCx + ri*13, piesPrincesa - 66);
+        ctx.lineTo(princesaCx + ri*13, piesPrincesa); ctx.stroke();
+      }
+      ctx.beginPath(); ctx.moveTo(princesaCx-32,piesPrincesa-62); ctx.lineTo(princesaCx+32,piesPrincesa-62); ctx.stroke();
+    }
+    etiquetaNombre(princesaCx, piesPrincesa + 6, 'Princesa ' + config.princesa.nombre);
+    var cercaPrincesa = Math.abs((princesaCx + cam) - (j.x + j.w/2)) < 430;
+    if(cercaPrincesa || juego.estado === 'ganado'){
+      if(juego.estado === 'ganado')
+        burbujaDialogo(princesaCx, piesPrincesa - ALTURA_PRINCESA - 14, '¡Lo lograste! El Reino Hongo de Brakvo está a salvo 🍄');
+      else if(juego.zona === 0)
+        burbujaDialogo(princesaCx, piesPrincesa - ALTURA_PRINCESA - 14, '¡Héroe! Estoy tras la reja. Rescátame en la Fortaleza Volcán 🌋');
+      else
+        burbujaDialogo(princesaCx, piesPrincesa - ALTURA_PRINCESA - 14, '¡Aquí estoy! Vence al guardián y sálvame 🍄');
+    }
+  }
+  // NPCs Anciano Hongo con pistas
+  d.npcs.forEach(function(npc){
+    var x = npc.x - cam;
+    if(x < -70 || x > VISTA_W + 70) return;
+    dibujarAnciano(x, 13*TILE);
+    etiquetaNombre(x, 13*TILE + 6, 'Anciano Hongo');
+    if(Math.abs(npc.x - (j.x + j.w/2)) < 240)
+      burbujaDialogo(x, 13*TILE - 58, npc.texto);
+  });
+  // Objetos
+  d.monedas.forEach(function(m){
+    if(m.tomada) return;
+    var x = m.x - cam + 12, y = m.y + 12 + Math.sin(tiempoGlobal*4 + m.fase)*3;
+    if(x < -40 || x > VISTA_W+40) return;
+    if(m.tipo === 'llave'){
+      ctx.save(); ctx.translate(x,y); ctx.rotate(Math.sin(tiempoGlobal*3)*.25);
+      ctx.strokeStyle = '#f5b921'; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.arc(-7,-4,7,0,7); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-2,1); ctx.lineTo(13,13); ctx.stroke();
+      ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(8,8); ctx.lineTo(13,4); ctx.moveTo(12,12); ctx.lineTo(17,8); ctx.stroke();
+      ctx.restore();
+    } else if(m.tipo === 'estrella'){
+      ctx.save(); ctx.translate(x,y); ctx.rotate(Math.sin(tiempoGlobal*3+m.fase)*.3);
+      ctx.fillStyle = '#ffd94d'; ctx.beginPath();
+      for(var ei=0;ei<10;ei++){
+        var ea=-Math.PI/2+ei*Math.PI/5, er=ei%2?7:16;
+        var ex=Math.cos(ea)*er, ey=Math.sin(ea)*er;
+        if(ei===0)ctx.moveTo(ex,ey);else ctx.lineTo(ex,ey);
+      }
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#9a6b00'; ctx.lineWidth = 2.4; ctx.stroke();
+      ctx.restore();
+    } else if(m.tipo === 'corazon'){
+      ctx.save(); ctx.translate(x,y);
+      ctx.fillStyle = '#ff4d6d'; ctx.beginPath();
+      ctx.moveTo(0,11);
+      ctx.bezierCurveTo(-17,-2,-11,-15,0,-6);
+      ctx.bezierCurveTo(11,-15,17,-2,0,11);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,.75)';
+      ctx.beginPath(); ctx.arc(-5,-6,3,0,7); ctx.fill();
+      ctx.restore();
+    } else {
+      var giro = Math.abs(Math.cos(tiempoGlobal*3.4 + m.fase));
+      ctx.save(); ctx.translate(x,y); ctx.scale(.35+.65*giro,1);
+      ctx.fillStyle = '#f5b921'; ctx.beginPath(); ctx.arc(0,0,12,0,7); ctx.fill();
+      ctx.strokeStyle = '#9a6b00'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0,0,12,0,7); ctx.stroke();
+      ctx.fillStyle = '#7a5200'; ctx.font = '900 14px system-ui'; ctx.textAlign='center';
+      ctx.fillText('B',0,5); ctx.restore(); ctx.textAlign='left';
+    }
+  });
+  d.enemigos.forEach(function(e){ dibujarEnemigo(e, cam); });
+  // Bolas de fuego
+  juego.bolas.forEach(function(b){
+    var x = b.x - cam + 11, y = b.y + 11;
+    ctx.fillStyle = 'rgba(255,90,31,.4)';
+    ctx.beginPath(); ctx.arc(x,y,17+Math.sin(tiempoGlobal*18)*3,0,7); ctx.fill();
+    ctx.fillStyle = '#ff7b3d'; ctx.beginPath(); ctx.arc(x,y,11,0,7); ctx.fill();
+    ctx.fillStyle = '#ffd94d'; ctx.beginPath(); ctx.arc(x-3,y-3,5.5,0,7); ctx.fill();
+  });
+  dibujarHeroe(j, cam);
+  // Letrero de zona al entrar
+  if(juego.avisoZona > 0 && juego.estado === 'jugando'){
+    var alfa = Math.min(1, juego.avisoZona);
+    ctx.save(); ctx.globalAlpha = alfa;
+    ctx.fillStyle = 'rgba(4,16,31,.82)'; redondeado(230,20,500,76,16); ctx.fill();
+    ctx.strokeStyle = '#f5b921'; ctx.lineWidth = 3; redondeado(230,20,500,76,16); ctx.stroke();
+    ctx.fillStyle = '#ffd94d'; ctx.font = '900 27px system-ui'; ctx.textAlign='center';
+    ctx.fillText('Zona ' + (juego.zona+1) + ' de 5', VISTA_W/2, 54);
+    ctx.fillStyle = '#fff'; ctx.font = '800 21px system-ui';
+    ctx.fillText(config.nombresZonas[juego.zona], VISTA_W/2, 82);
+    ctx.textAlign='left'; ctx.restore();
+  }
+  if(juego.estado === 'ganado'){
+    ctx.fillStyle = 'rgba(4,16,31,.84)'; redondeado(120,12,720,150,16); ctx.fill();
+    ctx.strokeStyle = '#f5b921'; ctx.lineWidth = 3; redondeado(120,12,720,150,16); ctx.stroke();
+    ctx.fillStyle = '#f5b921'; ctx.font = '900 38px system-ui'; ctx.textAlign='center';
+    ctx.fillText('🏆 ¡RESCATE COMPLETO!', VISTA_W/2, 52);
+    ctx.fillStyle = '#fff'; ctx.font = '800 19px system-ui';
+    ctx.fillText('Tiempo ' + formatoTiempo(juego.tiempo) + ' · Puntos ' + juego.puntos +
+                 ' · Monedas ' + juego.monedas + ' · Secretas ' + juego.secretas + '/15', VISTA_W/2, 84);
+    ctx.fillStyle = '#ffd94d'; ctx.font = '900 20px system-ui';
+    ctx.fillText('El primer juego completo creado en Brakvo', VISTA_W/2, 114);
+    ctx.fillStyle = '#b9d6ee'; ctx.font = '700 16px system-ui';
+    ctx.fillText('Creado en Brakvo por Israel Requena Arzuaga · Juncos, Puerto Rico · 25 de diciembre de 2026', VISTA_W/2, 140);
+    ctx.textAlign='left';
+  } else if(juego.estado === 'perdido'){
+    ctx.fillStyle = 'rgba(4,16,31,.72)'; ctx.fillRect(0,0,VISTA_W,VISTA_H);
+    ctx.fillStyle = '#ff8a8a'; ctx.font = '900 52px system-ui'; ctx.textAlign='center';
+    ctx.fillText('💀 SIN VIDAS', VISTA_W/2, 232);
+    ctx.fillStyle = '#fff'; ctx.font = '800 23px system-ui';
+    ctx.fillText(config.nombresZonas[juego.zona] + ' · Puntos: ' + juego.puntos, VISTA_W/2, 280);
+    ctx.font = '700 20px system-ui'; ctx.fillStyle = '#b9d6ee';
+    ctx.fillText('Toca ▶ Continuar guardado o ↻ Reiniciar', VISTA_W/2, 318);
+    ctx.textAlign='left';
+  }
+}
+
+/* ---------- Controles ---------- */
+function teclaFisica(e, valor){
+  var k = e.key;
+  if(k === 'ArrowLeft' || k === 'a' || k === 'A'){ teclas.izquierda = valor; e.preventDefault(); }
+  else if(k === 'ArrowRight' || k === 'd' || k === 'D'){ teclas.derecha = valor; e.preventDefault(); }
+  else if(k === 'ArrowUp' || k === 'w' || k === 'W' || k === ' '){ teclas.salto = valor; e.preventDefault(); }
+  if(valor) huboInteraccion = true;
+}
+window.addEventListener('keydown', function(e){ if(!e.repeat) teclaFisica(e, true); });
+window.addEventListener('keyup', function(e){ teclaFisica(e, false); });
+function botonTactil(id, nombre){
+  var b = document.getElementById(id);
+  function on(e){ e.preventDefault(); huboInteraccion = true; teclas[nombre] = true; }
+  function off(e){ e.preventDefault(); teclas[nombre] = false; }
+  b.addEventListener('pointerdown', on);
+  b.addEventListener('pointerup', off);
+  b.addEventListener('pointerleave', off);
+  b.addEventListener('pointercancel', off);
+  b.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+}
+botonTactil('t-izq','izquierda');
+botonTactil('t-der','derecha');
+botonTactil('t-salto','salto');
+document.getElementById('ejecutar').addEventListener('click', function(){ huboInteraccion = true; ejecutarCodigo(); });
+document.getElementById('restaurar').addEventListener('click', function(){
+  document.getElementById('codigo').value = CODIGO_ORIGINAL;
+  ejecutarCodigo();
+});
+document.getElementById('btn-reiniciar').addEventListener('click', function(){
+  if(config){
+    try{ localStorage.removeItem('brakvo-plataformas-progreso'); }catch(e){}
+    document.getElementById('btn-continuar').style.display = 'none';
+    cargarZona(0, false);
+    avisar('↻ Aventura nueva desde la Pradera Reino Hongo. ¡A rescatar a la Princesa!');
+  }
+});
+document.getElementById('btn-continuar').addEventListener('click', function(){
+  var p = leerProgreso();
+  if(!p || !config) return;
+  cargarZona(Math.max(0, Math.min(4, p.zona)), false);
+  juego.puntos = p.puntos || 0; juego.monedas = p.monedas || 0;
+  juego.secretas = p.secretas || 0; juego.vidas = Math.max(1, p.vidas || 3);
+  juego.tiempo = p.tiempo || 0;
+  juego.respawnX = p.respawnX || juego.respawnX;
+  juego.jugador.x = juego.respawnX; juego.jugador.y = 11 * TILE;
+  juego.camara = Math.max(0, Math.min(juego.datos.ancho*TILE - VISTA_W, juego.jugador.x - 300));
+  pintarHUD();
+  avisar('▶ Continuando en ' + config.nombresZonas[juego.zona] + ' desde tu checkpoint.');
+});
+document.getElementById('btn-sonido').addEventListener('click', function(){
+  sonidoActivo = !sonidoActivo;
+  huboInteraccion = true;
+  this.textContent = sonidoActivo ? '🔊' : '🔇';
+});
+
+/* ---------- Arranque, escenas de captura y bucle ---------- */
+document.getElementById('codigo').value = CODIGO_ORIGINAL;
+ejecutarCodigo();
+if(leerProgreso()) document.getElementById('btn-continuar').style.display = '';
+var modoDemo = parametros.has('demo');
+function pilotoAutomatico(){
+  if(!juego || juego.estado !== 'jugando') return;
+  var j = juego.jugador;
+  teclas.derecha = true; teclas.izquierda = false;
+  var frente = Math.floor((j.x + j.w + 16) / TILE);
+  var pies = Math.floor((j.y + j.h + 6) / TILE);
+  var cuerpo = Math.floor((j.y + j.h/2) / TILE);
+  var hueco = !esSolido(celdaEn(frente, pies)) && celdaEn(frente, pies) !== 'Q' && celdaEn(frente, pies) !== 'L';
+  var pared = esSolido(celdaEn(frente, cuerpo)) && celdaEn(frente, cuerpo) !== 'D';
+  var peligro = celdaEn(frente, pies-1) === '^' || celdaEn(frente, pies) === 'L' ||
+                celdaEn(frente, pies-1) === 'T';
+  var enemigoCerca = juego.datos.enemigos.some(function(e){
+    return e.vivo && e.x > j.x && e.x - j.x < 100 && Math.abs(e.y - j.y) < 60;
+  });
+  teclas.salto = j.suelo && (hueco || pared || peligro || enemigoCerca);
+}
+if(parametros.get('escena') === 'zona'){
+  var zonaEscena = Math.max(0, Math.min(4, Number(parametros.get('nivel') || 1) - 1));
+  cargarZona(zonaEscena, false);
+  juego.avisoZona = 2.4;
+  var txEscena = 64;
+  while(txEscena < juego.datos.ancho - 40 &&
+        !(esSolido(juego.datos.celdas[13][txEscena]) && juego.datos.celdas[12][txEscena] === '.')) txEscena++;
+  juego.jugador.x = txEscena * TILE; juego.jugador.y = 13 * TILE - juego.jugador.h;
+  juego.jugador.suelo = true;
+  juego.camara = Math.max(0, juego.jugador.x - 320);
+  dibujar();
+}
+if(parametros.get('escena') === 'meta' || parametros.get('escena') === 'princesa'){
+  cargarZona(4, false);
+  var metaEscena = juego.datos.meta;
+  juego.jugador.x = metaEscena.x - 150;
+  juego.jugador.y = 13 * TILE - juego.jugador.h;
+  juego.jugador.suelo = true;
+  if(juego.datos.guardian) juego.datos.guardian.x = metaEscena.x - 250;
+  juego.camara = Math.max(0, Math.min(juego.datos.ancho*TILE - VISTA_W, metaEscena.x - 600));
+  if(parametros.has('ganado')){
+    juego.estado = 'ganado'; juego.puntos = 8450; juego.monedas = 132; juego.secretas = 11;
+    juego.tiempo = 684; pintarHUD();
+    if(juego.datos.guardian) juego.datos.guardian.vivo = false;
+    avisar('🏆 ¡RESCATE COMPLETO! La Princesa ' + config.princesa.nombre + ' dice: «' + config.princesa.dialogo + '»');
+  }
+  dibujar();
+}
+var ultimo = performance.now(), acumulador = 0;
+function bucle(ahora){
+  requestAnimationFrame(bucle);
+  var dt = Math.min(.05, (ahora - ultimo) / 1000);
+  ultimo = ahora;
+  acumulador += dt;
+  var pasoFijo = 1/120, vueltas = 0;
+  while(acumulador >= pasoFijo && vueltas < 12){
+    if(modoDemo) pilotoAutomatico();
+    paso(pasoFijo);
+    acumulador -= pasoFijo; vueltas++;
+  }
+  if(vueltas === 12) acumulador = 0;
+  dibujar();
+}
+requestAnimationFrame(bucle);
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
+
+/* API de prueba automática */
+window.BrakvoPlataformas = {
+  estado: function(){
+    var totalTiles = 0;
+    for(var i=0;i<5;i++) totalTiles += i === 4 ? Math.max(280, config.largoZona - 60) : config.largoZona;
+    var distanciaPx = totalTiles * TILE;
+    return { zona:juego.zona+1, nombreZona:config.nombresZonas[juego.zona], estado:juego.estado,
+             puntos:juego.puntos, monedas:juego.monedas, secretas:juego.secretas,
+             vidas:juego.vidas, llave:juego.llave, tiempo:juego.tiempo,
+             x:juego.jugador.x, y:juego.jugador.y, vx:juego.jugador.vx, vy:juego.jugador.vy,
+             suelo:juego.jugador.suelo,
+             enemigosVivos:juego.datos.enemigos.filter(function(e){return e.vivo;}).length,
+             guardianVivo:!!(juego.datos.guardian && juego.datos.guardian.vivo),
+             guardianHp:juego.datos.guardian ? juego.datos.guardian.hp : null,
+             anchoZona:juego.datos.ancho, totalTiles:totalTiles,
+             distanciaPx:distanciaPx,
+             minutosCorriendo:distanciaPx / config.velocidad / 60,
+             minutosEstimados:distanciaPx / (config.velocidad * .42) / 60,
+             princesa:{ nombre:config.princesa.nombre, dialogo:config.princesa.dialogo,
+                        visible:juego.estado === 'ganado' ||
+                          (juego.zona === 4 && Math.abs((juego.datos.princesaX||0) - juego.jugador.x) < 430) ||
+                          (juego.zona === 0 && Math.abs((juego.datos.cameoX||0) - juego.jugador.x) < 430),
+                        altura:ALTURA_PRINCESA },
+             alturaHeroe:ALTURA_HEROE };
+  },
+  simular: function(segundos, teclasSim){
+    var dt = 1/120, n = Math.round(segundos / dt);
+    for(var i=0;i<n;i++){
+      teclas.izquierda = !!teclasSim.izquierda;
+      teclas.derecha = !!teclasSim.derecha;
+      teclas.salto = !!teclasSim.salto;
+      paso(dt);
+    }
+    teclas.izquierda = teclas.derecha = teclas.salto = false;
+    dibujar();
+    return this.estado();
+  },
+  teletransportar: function(x, y){
+    juego.jugador.x = x; juego.jugador.y = y;
+    juego.jugador.vx = 0; juego.jugador.vxObjetivo = 0; juego.jugador.vy = 0;
+    juego.jugador.invencible = Math.max(juego.jugador.invencible, .5);
+  },
+  primeraMoneda: function(){
+    var m = juego.datos.monedas.filter(function(m){return !m.tomada && m.tipo === 'moneda';})[0];
+    return m ? {x:m.x, y:m.y} : null;
+  },
+  primerEnemigo: function(){
+    var e = juego.datos.enemigos.filter(function(e){return e.vivo && e.tipo !== 'guardian';})[0];
+    return e ? {x:e.x, y:e.y, tipo:e.tipo} : null;
+  },
+  meta: function(){ return juego.datos.meta; },
+  cargarZona: function(n){ cargarZona(Math.max(0, Math.min(4, n-1)), false); dibujar(); return this.estado(); },
+  darLlave: function(){ juego.llave = true; pintarHUD(); },
+  reiniciar: function(){ cargarZona(0, false); return this.estado(); },
+  ejecutar: ejecutarCodigo
+};
+if(parametros.has('prueba')){
+  var res = { zonas:[] };
+  try{
+    res.inicio = window.BrakvoPlataformas.estado();
+    res.trasCorrer = window.BrakvoPlataformas.simular(1.2, {derecha:true});
+    res.corrio = res.trasCorrer.x > res.inicio.x + 150;
+    window.BrakvoPlataformas.teletransportar(76, 424);
+    window.BrakvoPlataformas.simular(.6, {});
+    var yAntes = window.BrakvoPlataformas.estado().y;
+    var enAire = window.BrakvoPlataformas.simular(.22, {salto:true});
+    res.salto = enAire.y < yAntes - 40;
+    window.BrakvoPlataformas.simular(1.4, {});
+    res.aterrizo = window.BrakvoPlataformas.estado().suelo === true;
+    var m = window.BrakvoPlataformas.primeraMoneda();
+    var puntosAntes = window.BrakvoPlataformas.estado().puntos;
+    window.BrakvoPlataformas.teletransportar(m.x, m.y);
+    window.BrakvoPlataformas.simular(.1, {});
+    res.moneda = window.BrakvoPlataformas.estado().puntos > puntosAntes;
+    var e = window.BrakvoPlataformas.primerEnemigo();
+    var vivosAntes = window.BrakvoPlataformas.estado().enemigosVivos;
+    window.BrakvoPlataformas.teletransportar(e.x, e.y - 60);
+    juego.jugador.vy = 500;
+    window.BrakvoPlataformas.simular(.35, {});
+    res.aplasto = window.BrakvoPlataformas.estado().enemigosVivos < vivosAntes;
+    // Recorrido por las 5 zonas: cargar, correr un tramo y llegar a la meta
+    for(var z=1; z<=5; z++){
+      var est = window.BrakvoPlataformas.cargarZona(z);
+      window.BrakvoPlataformas.simular(.8, {derecha:true});
+      var meta = window.BrakvoPlataformas.meta();
+      if(z < 5){
+        window.BrakvoPlataformas.teletransportar(meta.x - 10, meta.y - 20);
+        window.BrakvoPlataformas.simular(.15, {});
+        res.zonas.push({ zona:z, nombre:est.nombreZona, ancho:est.anchoZona,
+                         enemigos:est.enemigosVivos,
+                         pasoA:window.BrakvoPlataformas.estado().zona });
+      } else {
+        // Guardián de lava: 3 aplastones
+        res.guardianAntes = window.BrakvoPlataformas.estado().guardianHp;
+        for(var golpe=0; golpe<3; golpe++){
+          var g = juego.datos.guardian;
+          g.invencible = 0;
+          window.BrakvoPlataformas.teletransportar(g.x + 12, g.y - 70);
+          juego.jugador.vy = 560;
+          window.BrakvoPlataformas.simular(.4, {});
+        }
+        res.guardianVencido = !window.BrakvoPlataformas.estado().guardianVivo;
+        meta = window.BrakvoPlataformas.meta();
+        window.BrakvoPlataformas.teletransportar(meta.x - 10, meta.y - 20);
+        window.BrakvoPlataformas.simular(.15, {});
+        res.zonas.push({ zona:z, nombre:est.nombreZona, ancho:est.anchoZona,
+                         enemigos:est.enemigosVivos, guardianHp:res.guardianAntes });
+      }
+    }
+    var fin = window.BrakvoPlataformas.estado();
+    res.gano = fin.estado === 'ganado';
+    res.princesaVisible = !!(fin.princesa && fin.princesa.visible);
+    res.princesaDialogo = !!(fin.princesa && fin.princesa.dialogo.indexOf('Reino Hongo de Brakvo') !== -1);
+    res.mismoTamano = Math.abs(fin.alturaHeroe - fin.princesa.altura) <= 4;
+    res.alturas = { heroe:fin.alturaHeroe, princesa:fin.princesa.altura };
+    res.totalTiles = fin.totalTiles;
+    res.distanciaPx = fin.distanciaPx;
+    res.minutosCorriendo = Math.round(fin.minutosCorriendo * 10) / 10;
+    res.minutosEstimados = Math.round(fin.minutosEstimados * 10) / 10;
+    res.todo = !!(res.corrio && res.salto && res.aterrizo && res.moneda && res.aplasto &&
+                  res.zonas.length === 5 && res.guardianVencido && res.gano &&
+                  res.princesaVisible && res.princesaDialogo && res.mismoTamano &&
+                  res.minutosEstimados > 10);
+  }catch(err){ res.error = String(err && err.message || err); res.todo = false; }
+  var pre = document.createElement('pre');
+  pre.id = 'resultado-prueba';
+  pre.textContent = 'PRUEBA-PLATAFORMAS ' + JSON.stringify(res);
+  document.body.appendChild(pre);
+  document.title = res.todo ? 'PRUEBA OK' : 'PRUEBA FALLO';
+}
+</script>
+</body>
+</html>

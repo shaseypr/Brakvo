@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brakvo en vivo — construyendo el juego de plataformas</title>
+<meta name="description" content="Pantalla en vivo: paso a paso cómo se construye el juego de plataformas en Brakvo.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#081c34">
+<style>
+:root{--bg:#07182b;--panel:#0d2440;--text:#f2f7ff;--muted:#b9d6ee;--accent:#35d3ff;--gold:#f5b921;--green:#22c55e;--line:#1d4d79}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#07182b,#030910);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(880px,calc(100% - 20px));margin:auto;padding:12px 0 24px}
+.brakvo-back{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:800 .95rem system-ui,sans-serif;cursor:pointer}
+h1{font-size:clamp(1.5rem,6vw,2.15rem);line-height:1.08;margin:12px 0 4px}
+.sub{color:var(--muted);margin:4px 0 12px}
+.punto{display:inline-block;width:12px;height:12px;border-radius:50%;background:#ff3b30;margin-right:8px;animation:pulso 1.2s infinite}
+@keyframes pulso{0%,100%{opacity:1}50%{opacity:.25}}
+.tarjeta{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
+.tarjeta h2{font-size:1.05rem;margin:0 0 8px}
+#paso{font-size:1.25rem;font-weight:900;color:var(--gold);margin:0}
+#detalle{color:var(--muted);margin:6px 0 0}
+#hora{color:var(--accent);font-weight:700;font-size:.9rem;margin-top:8px}
+pre{background:#04101f;border:1px solid var(--line);border-radius:12px;padding:12px;overflow:auto;max-height:340px;color:#d9f6ff;font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;white-space:pre}
+ol.pasos{margin:0;padding-left:22px;color:var(--muted)}
+ol.pasos li{margin:4px 0}
+ol.pasos li.hecho{color:var(--green);font-weight:700}
+ol.pasos li.actual{color:var(--gold);font-weight:900}
+#captura{width:100%;border-radius:12px;border:1px solid var(--line);display:none}
+#jugar{display:none;text-align:center;background:var(--green);color:#04150a;font-weight:900;text-decoration:none;border-radius:12px;padding:14px;margin-top:12px;font-size:1.1rem}
+footer{margin-top:18px;color:var(--muted);text-align:center;font-size:.82rem}
+</style>
+</head>
+<body>
+<main>
+  <button type="button" class="brakvo-back" onclick="if(history.length>1){history.back()}else{location.href='./'}" aria-label="Retroceder a la página anterior">← Atrás</button>
+  <h1><span class="punto"></span>Brakvo en vivo</h1>
+  <p class="sub">Construyendo el juego de plataformas paso a paso, en tu lenguaje. Esta pantalla se actualiza sola cada 5 segundos.</p>
+
+  <section class="tarjeta">
+    <p id="paso">Cargando…</p>
+    <p id="detalle"></p>
+    <p id="hora"></p>
+    <a id="jugar" href="plataformas.html">▶ Jugar Brakvo Plataformas</a>
+  </section>
+
+  <section class="tarjeta">
+    <h2>⌨️ Código Brakvo que se está escribiendo</h2>
+    <pre id="codigo">// esperando el primer fragmento…</pre>
+  </section>
+
+  <section class="tarjeta">
+    <h2>📸 Última captura</h2>
+    <img id="captura" alt="Última captura del juego en construcción">
+    <p id="sin-captura" style="color:var(--muted);margin:0">Todavía no hay captura. Sale aquí en cuanto el juego se vea en pantalla.</p>
+  </section>
+
+  <section class="tarjeta">
+    <h2>🧭 Los pasos</h2>
+    <ol class="pasos" id="lista">
+      <li data-paso="1">El mapa del nivel, escrito en Brakvo</li>
+      <li data-paso="2">El jugador: correr, gravedad y salto</li>
+      <li data-paso="3">Monedas, enemigos robot y la meta</li>
+      <li data-paso="4">Creando a la Princesa Amanita, del mismo tamaño que el héroe</li>
+      <li data-paso="5">Expansión: 5 zonas, +10 minutos, personajes y obstáculos nuevos</li>
+      <li data-paso="7">Ejecutar y probar las 5 zonas hasta la Princesa</li>
+      <li data-paso="6">Listo: juego publicado y video del proceso</li>
+    </ol>
+  </section>
+
+  <footer>Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.<br>© 2026 Israel Requena Arzuaga. Todos los derechos reservados.</footer>
+</main>
+<script>
+function pintar(e){
+  document.getElementById('paso').textContent = e.titulo || 'Trabajando…';
+  document.getElementById('detalle').textContent = e.detalle || '';
+  document.getElementById('hora').textContent = e.hora ? ('Última actualización: ' + e.hora + ' (hora de Puerto Rico)') : '';
+  if(e.codigo) document.getElementById('codigo').textContent = e.codigo;
+  var img = document.getElementById('captura');
+  if(e.captura){ img.src = e.captura + '?t=' + Date.now(); img.style.display='block'; document.getElementById('sin-captura').style.display='none'; }
+  document.querySelectorAll('#lista li').forEach(function(li){
+    var n = Number(li.getAttribute('data-paso'));
+    li.className = n < e.paso ? 'hecho' : (n === e.paso ? 'actual' : '');
+    li.textContent = li.textContent.replace(/^[✔▶] /, '');
+    if(n < e.paso) li.textContent = '✔ ' + li.textContent;
+    if(n === e.paso) li.textContent = '▶ ' + li.textContent;
+  });
+  if(e.listo) document.getElementById('jugar').style.display = 'block';
+}
+function cargar(){
+  fetch('en-vivo-estado.json?t=' + Date.now(), {cache:'no-store'})
+    .then(function(r){ return r.json(); }).then(pintar).catch(function(){});
+}
+cargar();
+setInterval(cargar, 5000);
+</script>
+</body>
+</html>

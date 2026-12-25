@@ -1,0 +1,9 @@
+{
+  "paso": 6,
+  "titulo": "¡Listo! Brakvo Plataformas: Rescate de Amanita + Brakvo Consola 🎮",
+  "detalle": "🏆 El primer juego completo creado en Brakvo. Aventura completa de 5 zonas y más de 10 minutos: Pradera Reino Hongo, Cueva de Cristal, Desierto del Sol, Montaña de Nieve y Fortaleza Volcán. Llaves, checkpoints con guardado, trampolines, plataformas móviles, Anciano Hongo, enemigos por zona, guardián de lava y la Princesa Amanita del mismo tamaño que el héroe. Juega en la web, descarga el APK Android sin internet o entra por Brakvo Consola con perfiles y control Bluetooth/USB. Creado en Brakvo por Israel Requena Arzuaga · Juncos, Puerto Rico · 25 de diciembre de 2026.",
+  "codigo": "// BRAKVO PLATAFORMAS: Rescate de Amanita\nsea zonas = [\n  \"Pradera Reino Hongo\",\n  \"Cueva de Cristal\",\n  \"Desierto del Sol\",\n  \"Montaña de Nieve\",\n  \"Fortaleza Volcán\"\n]\nsea largo_zona = 400\ncrear_princesa(\"Amanita\",\n  \"¡Lo lograste! El Reino Hongo de Brakvo está a salvo\")\n\n// Jugar: brakvo.pages.dev/plataformas.html\n// APK:   brakvo.pages.dev/descargas/Brakvo-Plataformas-1.0.apk\n// Consola: brakvo.pages.dev/consola.html",
+  "hora": "04:31:51 PM",
+  "captura": "captura-zonas.png",
+  "listo": true
+}

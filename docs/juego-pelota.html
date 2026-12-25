@@ -1,0 +1,376 @@
+<!doctype html>
+<!-- Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico. © 2026 Israel Requena Arzuaga. Todos los derechos reservados. Licencia Propietaria Brakvo. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Pelota Brakvo: juego de béisbol gratis en el navegador. La lógica de cada turno está escrita en Brakvo. Creado en Juncos, Puerto Rico.">
+<title>Brakvo | ⚾ Pelota Brakvo</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1218;--panel:#171e28;--panel2:#10161f;--line:#35424f;--text:#f4f7fa;--muted:#c2cdd8;--accent:#afff59;--accent-ink:#16210d;--gold:#ffd166;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 520px at 50% -10%,#1d3a1a 0%,var(--bg) 58%);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(860px,calc(100% - 32px));margin:auto;padding:24px 0 42px}a{color:var(--accent)}
+.brand{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.name{font-weight:800;font-size:24px;color:var(--text);text-decoration:none}nav{display:flex;gap:8px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-weight:700;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel2)}
+.hero{text-align:center;margin:26px 0 16px}.kicker{font:700 12px/1.4 var(--mono);letter-spacing:.12em;color:var(--accent);margin:0 0 8px}
+h1{font-size:clamp(2.1rem,7vw,3.6rem);line-height:1.05;letter-spacing:-.04em;margin:0}.hero p{color:var(--muted);max-width:62ch;margin:10px auto 0}
+.owner{font-size:.88rem;font-weight:700;color:#e6ffd2}
+.juego{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.campo{position:relative;height:320px;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#14532d 0%,#166534 55%,#14532d 100%);border:1px solid #2f7d4f}
+.diamante{position:absolute;left:50%;top:52%;width:190px;height:190px;transform:translate(-50%,-50%) rotate(45deg);background:#b45309;border:3px solid #f8fafc;border-radius:10px;opacity:.95}
+.monticulo{position:absolute;left:50%;top:52%;width:54px;height:54px;transform:translate(-50%,-50%);background:#d6a05a;border-radius:50%;border:2px solid #fff7ed}
+.base{position:absolute;width:30px;height:30px;background:#f8fafc;border:3px solid #94a3b8;border-radius:6px;transform:translate(-50%,-50%) rotate(45deg);z-index:2}
+.base.ocupada{background:var(--gold);border-color:#fff;box-shadow:0 0 18px var(--gold)}
+#b1{left:calc(50% + 96px);top:52%}#b2{left:50%;top:calc(52% - 96px)}#b3{left:calc(50% - 96px);top:52%}#home{left:50%;top:calc(52% + 96px)}
+.jugador{position:absolute;z-index:3;font-size:34px;transform:translate(-50%,-50%);filter:drop-shadow(0 3px 3px rgba(0,0,0,.45))}
+#pitcher{left:50%;top:47%}#bateador{left:calc(50% + 48px);top:calc(52% + 92px)}
+.pelota{position:absolute;z-index:4;left:50%;top:52%;font-size:22px;transform:translate(-50%,-50%);transition:all .45s ease}
+.pelota.lanzada{top:calc(52% + 88px);font-size:28px}
+.marcador{width:100%;border-collapse:collapse;text-align:center;font-weight:800;margin-bottom:14px}
+.marcador th,.marcador td{border:1px solid var(--line);padding:9px 6px}.marcador th{color:var(--muted);font-size:.85rem}
+.conteo{display:flex;gap:16px;flex-wrap:wrap;font-weight:800;margin:12px 0}.puntos{letter-spacing:3px;color:var(--gold)}
+.lanzamiento{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:13px 15px;min-height:76px}
+.lanzamiento strong{color:var(--accent)}.mensaje{font-size:1.12rem;font-weight:800;margin:14px 0;min-height:3.4em}
+.botones{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.botones button,.otra{border:0;border-radius:13px;padding:16px 10px;min-height:62px;font-weight:900;font-size:1.02rem;cursor:pointer;background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.botones .suave{background:#1d4ed8;color:#fff}.botones .fuerte{background:var(--accent);color:var(--accent-ink)}
+button:disabled{opacity:.5;cursor:wait}.otra{display:none;width:100%;background:var(--accent);color:var(--accent-ink);margin-top:12px}
+.otra.visible{display:block}
+details{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+summary{cursor:pointer;font-weight:900;color:var(--accent)}
+details p{color:var(--muted)}pre{background:#010409;border:1px solid var(--line);border-radius:12px;padding:15px;overflow:auto;font:13px/1.6 var(--mono);max-height:520px}
+footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;text-align:center}
+@media(max-width:720px){.juego{grid-template-columns:1fr}.campo{height:300px}.botones{grid-template-columns:1fr}.botones button{min-height:56px}}
+</style>
+</head>
+<body>
+<main>
+  <header class="brand">
+    <a class="name" href="./">Brakvo</a>
+    <nav aria-label="Enlaces de Brakvo">
+      <a href="./">Playground</a><a href="aprende.html">Aprende gratis</a><a href="juego-pelota.html" aria-current="page">⚾ Jugar pelota</a><a href="precios.html">Precios</a><a href="cloud.html">Cloud</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <p class="kicker">JUEGO GRATIS · LÓGICA ESCRITA EN BRAKVO</p>
+    <h1>⚾ Pelota Brakvo</h1>
+    <p>Tres entradas contra el pitcher CPU. Tú decides: esperar, swing suave o swing fuerte. Cada turno lo decide código Brakvo corriendo en tu navegador.</p>
+    <p class="owner">Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.</p>
+  </section>
+
+  <section class="juego">
+    <div class="campo" aria-label="Diamante de béisbol">
+      <div class="diamante"></div><div class="monticulo"></div>
+      <div class="base" id="b2" title="Segunda base"></div>
+      <div class="base" id="b3" title="Tercera base"></div>
+      <div class="base" id="b1" title="Primera base"></div>
+      <div class="base" id="home" title="Home"></div>
+      <div class="jugador" id="pitcher">🧢</div>
+      <div class="jugador" id="bateador">🏏</div>
+      <div class="pelota" id="pelota">⚾</div>
+    </div>
+
+    <section class="card">
+      <table class="marcador" aria-label="Marcador">
+        <thead><tr><th>Equipo</th><th>1</th><th>2</th><th>3</th><th>Carreras</th></tr></thead>
+        <tbody><tr><td>Tú 🇵🇷</td><td id="m1">0</td><td id="m2">0</td><td id="m3">0</td><td id="mtotal">0</td></tr></tbody>
+      </table>
+      <p style="margin:0"><strong id="entrada">Entrada 1 de 3</strong> · Bateador <span id="turno">1</span></p>
+      <div class="conteo">
+        <span>Bolas <span class="puntos" id="bolas">○○○○</span></span>
+        <span>Strikes <span class="puntos" id="strikes">○○○</span></span>
+        <span>Outs <span class="puntos" id="outs">○○○</span></span>
+      </div>
+      <p class="lanzamiento" id="lanzamiento"><strong>Pitcher listo.</strong><br>Escoge tu jugada. El lanzamiento se revela al batear o esperar.</p>
+      <p class="mensaje" id="mensaje" aria-live="polite">¡Play ball, pana! A batear se ha dicho. 🇵🇷</p>
+      <div class="botones">
+        <button id="btn-esperar" type="button">👀 Esperar</button>
+        <button class="suave" id="btn-suave" type="button">🏏 Swing suave</button>
+        <button class="fuerte" id="btn-fuerte" type="button">💥 Swing fuerte</button>
+      </div>
+      <button class="otra" id="otra" type="button">🔁 Jugar otra vez</button>
+    </section>
+  </section>
+
+  <details>
+    <summary>Ver el código Brakvo que decide</summary>
+    <p>Este es el código real que corre en cada lanzamiento con <code>brakvo-engine.js</code>. JavaScript solo sortea tipo, velocidad, zona y calidad del contacto, pasa el estado y dibuja la pantalla. Bolas, strikes, outs, bases, carreras y el mensaje los decide Brakvo.</p>
+    <pre id="codigo-brakvo"></pre>
+    <p>¿Quieres escribir código así? <a href="aprende.html">Aprende Brakvo en 10 minutos, gratis</a>.</p>
+  </details>
+
+  <footer>© 2026 Israel Requena Arzuaga. Todos los derechos reservados. Soporte WhatsApp 787 914 8153.</footer>
+</main>
+<script src="brakvo-engine.js"></script>
+<script>
+const LOGICA_BRAKVO = `
+// Pelota Brakvo: decide cada lanzamiento.
+// accion: 0 esperar, 1 swing suave, 2 swing fuerte
+// zona: 0 fuera, 1 esquina, 2 centro
+// calidad: 0 a 99, contacto/suerte del swing
+funcion avanzar(basesHit, b1, b2, b3) {
+  sea carreras = 0
+  sea n1 = 0
+  sea n2 = 0
+  sea n3 = 0
+  si basesHit == 1 {
+    carreras = b2 + b3
+    n1 = 1
+    n2 = b1
+  }
+  si basesHit == 2 {
+    carreras = b2 + b3
+    n2 = 1
+    n3 = b1
+  }
+  si basesHit == 3 {
+    carreras = b1 + b2 + b3
+    n3 = 1
+  }
+  si basesHit == 4 {
+    carreras = b1 + b2 + b3 + 1
+  }
+  retorna [carreras, n1, n2, n3]
+}
+
+funcion decidir(accion, zona, calidad, bolas, strikes, b1, b2, b3, outs) {
+  sea resultado = "bola"
+  sea mensaje = "Bola. Buen ojo, pana."
+  sea nBolas = bolas
+  sea nStrikes = strikes
+  sea nOuts = outs
+  sea n1 = b1
+  sea n2 = b2
+  sea n3 = b3
+  sea carreras = 0
+  sea termina = 0
+
+  si accion == 0 {
+    si zona == 0 {
+      nBolas = bolas + 1
+      si nBolas >= 4 {
+        resultado = "base_por_bolas"
+        mensaje = "Base por bolas. ¡A primera, sin prisa!"
+        termina = 1
+        nBolas = 0
+        nStrikes = 0
+        si b1 == 1 && b2 == 1 && b3 == 1 {
+          carreras = 1
+        } sino {
+          si b1 == 1 && b2 == 1 { n3 = 1 }
+          si b1 == 1 { n2 = 1 }
+          n1 = 1
+        }
+      }
+    } sino {
+      nStrikes = strikes + 1
+      si nStrikes >= 3 {
+        resultado = "ponche"
+        mensaje = "¡Ponche cantado! El pitcher te dejó mirando."
+        nOuts = outs + 1
+        termina = 1
+        nBolas = 0
+        nStrikes = 0
+      } sino {
+        resultado = "strike_cantado"
+        mensaje = "Strike cantado. Esa había que tirarle."
+      }
+    }
+  } sino {
+    sea umbral = 88
+    si accion == 1 && zona == 2 { umbral = 35 }
+    si accion == 1 && zona == 1 { umbral = 55 }
+    si accion == 1 && zona == 0 { umbral = 78 }
+    si accion == 2 && zona == 2 { umbral = 50 }
+    si accion == 2 && zona == 1 { umbral = 70 }
+    si accion == 2 && zona == 0 { umbral = 88 }
+
+    si calidad < umbral {
+      nStrikes = strikes + 1
+      si nStrikes >= 3 {
+        resultado = "ponche"
+        mensaje = "¡Swing y ponche! Te fuiste con la mala."
+        nOuts = outs + 1
+        termina = 1
+        nBolas = 0
+        nStrikes = 0
+      } sino {
+        resultado = "swing_falla"
+        mensaje = "Swing y falla. ¡Casi, pana!"
+      }
+    } sino {
+      si calidad < umbral + 12 {
+        resultado = "foul"
+        mensaje = "Foul. Sigues vivo en el turno."
+        si strikes < 2 { nStrikes = strikes + 1 }
+      } sino {
+        sea basesHit = 1
+        si accion == 1 && calidad >= 86 { basesHit = 2 }
+        si accion == 1 && calidad >= 96 { basesHit = 4 }
+        si accion == 2 && calidad >= 76 { basesHit = 2 }
+        si accion == 2 && calidad >= 84 { basesHit = 3 }
+        si accion == 2 && calidad >= 92 { basesHit = 4 }
+        sea avance = avanzar(basesHit, b1, b2, b3)
+        carreras = avance[0]
+        n1 = avance[1]
+        n2 = avance[2]
+        n3 = avance[3]
+        termina = 1
+        nBolas = 0
+        nStrikes = 0
+        si basesHit == 1 {
+          resultado = "sencillo"
+          mensaje = "¡Sencillo al jardín! Eso es bateo inteligente."
+        }
+        si basesHit == 2 {
+          resultado = "doble"
+          mensaje = "¡Doble contra la verja! ¡Qué palo!"
+        }
+        si basesHit == 3 {
+          resultado = "triple"
+          mensaje = "¡Triple! Corriendo como si debieras dinero."
+        }
+        si basesHit == 4 {
+          resultado = "jonron"
+          mensaje = "¡JONRÓN! ¡La sacaste del parque, boricua!"
+        }
+        si carreras > 0 {
+          mensaje = mensaje + " Anotaron " + texto(carreras) + "."
+        }
+      }
+    }
+  }
+
+  imprimir("resultado=" + resultado)
+  imprimir("bolas=" + texto(nBolas))
+  imprimir("strikes=" + texto(nStrikes))
+  imprimir("outs=" + texto(nOuts))
+  imprimir("base1=" + texto(n1))
+  imprimir("base2=" + texto(n2))
+  imprimir("base3=" + texto(n3))
+  imprimir("carreras=" + texto(carreras))
+  imprimir("termina=" + texto(termina))
+  imprimir("mensaje=" + mensaje)
+}
+`;
+
+(function () {
+  document.getElementById('codigo-brakvo').textContent = LOGICA_BRAKVO.trim();
+  var estado;
+  var ocupado = false;
+  var el = {};
+  ['m1','m2','m3','mtotal','entrada','turno','bolas','strikes','outs','lanzamiento','mensaje','pelota','otra'].forEach(function (id) { el[id] = document.getElementById(id); });
+  var botones = [document.getElementById('btn-esperar'), document.getElementById('btn-suave'), document.getElementById('btn-fuerte')];
+
+  function nuevoJuego() {
+    estado = { entrada: 1, outs: 0, bolas: 0, strikes: 0, bases: [0,0,0], marcador: [0,0,0], turno: 1, fin: false };
+    ocupado = false;
+    el.otra.classList.remove('visible');
+    el.lanzamiento.innerHTML = '<strong>Pitcher listo.</strong><br>Escoge tu jugada. El lanzamiento se revela al batear o esperar.';
+    el.mensaje.textContent = '¡Play ball, pana! A batear se ha dicho. 🇵🇷';
+    pintar();
+  }
+  function puntos(n, total) {
+    var s = '';
+    for (var i = 0; i < total; i++) s += i < n ? '●' : '○';
+    return s;
+  }
+  function pintar() {
+    el.m1.textContent = estado.marcador[0];
+    el.m2.textContent = estado.marcador[1];
+    el.m3.textContent = estado.marcador[2];
+    el.mtotal.textContent = estado.marcador[0] + estado.marcador[1] + estado.marcador[2];
+    el.entrada.textContent = estado.fin ? 'Juego terminado' : 'Entrada ' + estado.entrada + ' de 3';
+    el.turno.textContent = estado.turno;
+    el.bolas.textContent = puntos(estado.bolas, 4);
+    el.strikes.textContent = puntos(estado.strikes, 3);
+    el.outs.textContent = puntos(Math.min(estado.outs, 3), 3);
+    ['b1','b2','b3'].forEach(function (id, i) {
+      document.getElementById(id).classList.toggle('ocupada', estado.bases[i] === 1);
+    });
+    botones.forEach(function (b) { b.disabled = ocupado || estado.fin; });
+  }
+  function sortearLanzamiento() {
+    var tipos = [
+      { nombre: 'Recta', min: 88, max: 97 },
+      { nombre: 'Curva', min: 74, max: 83 },
+      { nombre: 'Cambio', min: 78, max: 86 },
+      { nombre: 'Slider', min: 82, max: 90 }
+    ];
+    var tipo = tipos[Math.floor(Math.random() * tipos.length)];
+    var velocidad = tipo.min + Math.floor(Math.random() * (tipo.max - tipo.min + 1));
+    var r = Math.random();
+    var zona = r < 0.35 ? 0 : (r < 0.70 ? 1 : 2);
+    var zonaTexto = zona === 0 ? 'fuera de la zona' : (zona === 1 ? 'en la esquina' : 'por el centro');
+    return { tipo: tipo.nombre, velocidad: velocidad, zona: zona, zonaTexto: zonaTexto, calidad: Math.floor(Math.random() * 100) };
+  }
+  function jugar(accion) {
+    if (ocupado || estado.fin) return;
+    ocupado = true;
+    var lanzamiento = sortearLanzamiento();
+    el.pelota.classList.remove('lanzada');
+    void el.pelota.offsetWidth;
+    el.pelota.classList.add('lanzada');
+    pintar();
+
+    var llamada = '\ndecidir(' + [accion, lanzamiento.zona, lanzamiento.calidad, estado.bolas, estado.strikes,
+      estado.bases[0], estado.bases[1], estado.bases[2], estado.outs].join(', ') + ')';
+    var r = window.BrakvoPlayground.runBrakvo(LOGICA_BRAKVO + llamada);
+    if (r.error) {
+      el.mensaje.textContent = 'Error en la lógica Brakvo: ' + r.error;
+      ocupado = false;
+      pintar();
+      return;
+    }
+    var datos = {};
+    r.output.trim().split('\n').forEach(function (linea) {
+      var i = linea.indexOf('=');
+      if (i > 0) datos[linea.slice(0, i)] = linea.slice(i + 1);
+    });
+
+    setTimeout(function () {
+      estado.bolas = Number(datos.bolas);
+      estado.strikes = Number(datos.strikes);
+      estado.outs = Number(datos.outs);
+      estado.bases = [Number(datos.base1), Number(datos.base2), Number(datos.base3)];
+      var carreras = Number(datos.carreras);
+      estado.marcador[estado.entrada - 1] += carreras;
+      el.lanzamiento.innerHTML = '<strong>' + lanzamiento.tipo + ' de ' + lanzamiento.velocidad + ' mph</strong>, ' +
+        lanzamiento.zonaTexto + '.<br>Resultado decidido por Brakvo: <strong>' + datos.resultado.replace(/_/g, ' ') + '</strong>';
+      el.mensaje.textContent = datos.mensaje;
+
+      if (Number(datos.termina) === 1) estado.turno++;
+      if (estado.outs >= 3) {
+        if (estado.entrada >= 3) {
+          estado.fin = true;
+          var total = estado.marcador[0] + estado.marcador[1] + estado.marcador[2];
+          el.mensaje.textContent += ' 🏁 Fin del juego: anotaste ' + total + (total === 1 ? ' carrera.' : ' carreras.') +
+            (total >= 5 ? ' ¡Eso fue una paliza, campeón!' : total >= 2 ? ' Buen juego, pana.' : ' El pitcher ganó hoy; la revancha es gratis.');
+          el.otra.classList.add('visible');
+        } else {
+          estado.entrada++;
+          estado.outs = 0;
+          estado.bolas = 0;
+          estado.strikes = 0;
+          estado.bases = [0,0,0];
+          el.mensaje.textContent += ' Se acabó la entrada. Vamos pa’ la ' + estado.entrada + '.';
+        }
+      }
+      ocupado = false;
+      el.pelota.classList.remove('lanzada');
+      pintar();
+    }, 480);
+  }
+  botones[0].addEventListener('click', function () { jugar(0); });
+  botones[1].addEventListener('click', function () { jugar(1); });
+  botones[2].addEventListener('click', function () { jugar(2); });
+  el.otra.addEventListener('click', nuevoJuego);
+  nuevoJuego();
+})();
+</script>
+</body>
+</html>

@@ -5,62 +5,45 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="Precios de Brakvo: gratis para personas; empresas e IA pagan Cloud, soporte y licencia comercial. Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico.">
+<meta name="description" content="Precios de Brakvo: gratis para personas; la IA paga Cloud por ejecuciones. Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico.">
 <title>Brakvo | Precios</title>
 <style>
-:root{color-scheme:dark;--bg:#0e1218;--panel:#171e28;--panel2:#10161f;--line:#35424f;--text:#f4f7fa;--muted:#c2cdd8;--accent:#afff59;--accent-ink:#16210d;--gold:#ffd166;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+:root{color-scheme:dark;--bg:#0e1218;--panel:#171e28;--panel2:#10161f;--line:#35424f;--text:#f4f7fa;--muted:#c2cdd8;--accent:#afff59;--accent-ink:#16210d}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(900px 480px at 85% -10%,#1d2b1a 0%,var(--bg) 55%);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{width:min(1180px,calc(100% - 40px));margin:auto;padding:28px 0 44px}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(860px,calc(100% - 28px));margin:auto;padding:16px 0 26px}
 a{color:var(--accent)}
-.brand{display:flex;gap:14px;align-items:center;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.name{font-weight:800;font-size:24px;letter-spacing:-.04em;color:var(--text);text-decoration:none}
-nav{display:flex;gap:8px;flex-wrap:wrap}
-nav a{color:var(--muted);text-decoration:none;font-weight:700;font-size:14.5px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel2)}
-nav a:hover,nav a:focus-visible{color:var(--accent);border-color:#567849}
-.hero{margin:38px 0 8px;text-align:center}
-.kicker{margin:0 0 10px;font:700 12px/1.4 var(--mono);letter-spacing:.12em;color:var(--accent)}
-h1{font-size:clamp(2.1rem,6vw,3.8rem);line-height:1.04;letter-spacing:-.05em;margin:0}
-.hero .sub{max-width:66ch;margin:16px auto 0;color:var(--muted);font-size:1.08rem}
-.owner{max-width:72ch;margin:18px auto 0;padding:12px 16px;border:1px solid #567849;border-radius:12px;background:#141d12;color:#e6ffd2;font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px;align-items:stretch}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;position:relative}
-.card.destacado{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 18px 44px rgba(0,0,0,.35)}
-.badge{position:absolute;top:-13px;left:22px;background:var(--accent);color:var(--accent-ink);font:800 12px/1 var(--mono);letter-spacing:.06em;padding:7px 10px;border-radius:999px}
-.badge.gold{background:var(--gold);color:#2a1e05}
-.card h2{margin:4px 0 2px;font-size:1.35rem;letter-spacing:-.02em}
-.para{color:var(--muted);margin:0 0 14px;font-size:.96rem}
-.precio{font-size:2.5rem;font-weight:800;letter-spacing:-.04em;line-height:1}
-.precio small{font-size:1rem;font-weight:700;color:var(--muted);letter-spacing:0}
-ul{margin:16px 0 22px;padding:0;list-style:none;color:var(--muted)}
-li{padding:6px 0 6px 28px;position:relative}
-li::before{content:"✓";position:absolute;left:2px;color:var(--accent);font-weight:800}
-.cta{margin-top:auto;display:block;text-align:center;text-decoration:none;font-weight:800;border-radius:10px;padding:13px 16px;min-height:48px;border:1px solid #5b6b7a;background:var(--panel2);color:var(--text)}
-.cta:hover,.cta:focus-visible{filter:brightness(1.15);outline:3px solid var(--accent);outline-offset:2px}
-.cta.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.cta.wa{background:#12351f;border-color:#2f7d4f;color:#b9ffd2}
-.nota{font-size:.88rem;color:var(--muted);margin:12px 0 0;text-align:center}
-.cloud{margin-top:34px;background:linear-gradient(160deg,#182233,#121a26);border:1px solid #3d5a80;border-radius:18px;padding:28px}
-.cloud h2{margin:0 0 6px;font-size:1.7rem;letter-spacing:-.03em}
-.cloud p{color:var(--muted);max-width:72ch;margin:0 0 20px}
-.paquetes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.paquete{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column}
-.paquete .ej{font:700 13px/1.4 var(--mono);letter-spacing:.08em;color:var(--gold);margin:0 0 6px}
-.faq{margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.faq section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
-.faq h3{margin:0 0 8px;font-size:1.05rem}
-.faq p{margin:0;color:var(--muted)}
-footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted);text-align:center}
-footer nav{justify-content:center;margin-bottom:14px}
-.compra{margin-top:6px}.compra .email-row{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px}.compra .ayuda{margin:8px 0 0;font-size:.9rem}
-.compra label{font-weight:800;display:block;margin-bottom:8px}
-.compra input{width:100%;min-height:50px;border-radius:10px;border:1px solid #5b6b7a;background:#0b1017;color:var(--text);padding:12px 14px;font-size:1rem}
-.compra button{margin-top:auto;border:0;cursor:pointer;font-weight:800;border-radius:10px;padding:14px 18px;min-height:52px;background:var(--accent);color:var(--accent-ink);font-size:1rem;width:100%}
-.compra button:hover{filter:brightness(1.12)}
-.compra button:disabled{opacity:.55;cursor:wait}
-#compra-estado{margin:14px 0 0;color:var(--muted)}
-@media(max-width:900px){.grid{grid-template-columns:1fr}.paquetes,.faq{grid-template-columns:1fr}.card.destacado{order:-1}}
-@media(max-width:560px){main{width:calc(100% - 28px);padding:20px 0 32px}.hero{margin-top:26px}.cloud{padding:22px 18px}.card{padding:22px 18px}}
+.brand{display:flex;gap:10px;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.name{font-weight:800;font-size:20px;color:var(--text);text-decoration:none}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-weight:700;font-size:13px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel2)}
+.hero{text-align:center;margin:20px 0 4px}
+h1{font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.1;margin:0}
+.hero p{color:var(--muted);margin:8px auto 0;max-width:56ch}
+.owner{font-size:.86rem;font-weight:700;color:#e6ffd2}
+.planes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.card h2{margin:0;font-size:1rem}
+.precio{font-size:1.7rem;font-weight:800;line-height:1;margin:2px 0}
+.precio small{font-size:.85rem;color:var(--muted);font-weight:700}
+.desc{color:var(--muted);margin:0 0 10px;font-size:.92rem}
+.cta,button{margin-top:auto;display:block;width:100%;text-align:center;text-decoration:none;font-weight:800;font-size:.95rem;border-radius:9px;padding:10px 12px;min-height:42px;border:0;cursor:pointer;background:var(--accent);color:var(--accent-ink)}
+.cta:hover,button:hover{filter:brightness(1.1)}
+button:disabled{opacity:.55;cursor:wait}
+.compra{grid-column:1/-1}.cloud-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.email-row{grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.email-row label{font-weight:800;font-size:.92rem}
+.email-row input{flex:1;min-width:180px;min-height:40px;border-radius:9px;border:1px solid #5b6b7a;background:#0b1017;color:var(--text);padding:9px 12px;font-size:.95rem}
+.email-row span{color:var(--muted);font-size:.86rem}
+#compra-estado{margin:10px 0 0;color:var(--muted);font-size:.88rem;text-align:center}
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.faq section{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.faq h3{margin:0 0 4px;font-size:.95rem}
+.faq p{margin:0;color:var(--muted);font-size:.9rem}
+.empresa{text-align:center;color:var(--muted);margin:16px 0 0;font-size:.92rem}
+footer{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted);text-align:center}
+footer nav{justify-content:center;margin-bottom:8px}
+@media(max-width:620px){.planes,.faq,.cloud-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -71,128 +54,76 @@ footer nav{justify-content:center;margin-bottom:14px}
       <a href="./">Playground</a>
       <a href="precios.html" aria-current="page">Precios</a>
       <a href="cloud.html">Cloud</a>
-      <a href="https://github.com/shaseypr/Brakvo/releases">Descargas</a>
       <a href="https://github.com/shaseypr/Brakvo">GitHub</a>
     </nav>
   </header>
 
   <section class="hero">
-    <p class="kicker">PRECIOS / GRATIS PARA PERSONAS</p>
-    <h1>Aprende y crea gratis.<br>Las empresas y la IA pagan.</h1>
-    <p class="sub">Brakvo es gratis para que cualquier persona programe en español, compile sus programas y hasta los venda. El dinero viene de empresas e inteligencia artificial que necesitan Cloud seguro, soporte y licencia comercial.</p>
+    <h1>Gratis para ti. La IA paga por uso.</h1>
     <p class="owner">Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.</p>
   </section>
 
-  <section class="grid" aria-label="Planes de Brakvo">
+  <section class="planes" aria-label="Planes de Brakvo, de menor a mayor">
     <article class="card">
       <h2>Gratis</h2>
-      <p class="para">Para estudiantes, creadores y todo el que empieza.</p>
       <p class="precio">$0</p>
-      <ul>
-        <li>Playground en el navegador, sin instalar nada</li>
-        <li>Binarios oficiales: Windows, macOS, Linux y Android</li>
-        <li>Escribe, ejecuta y compila programas en español o inglés</li>
-        <li>Vende tus propios programas hechos en Brakvo</li>
-        <li>Sandbox súper seguro por defecto</li>
-      </ul>
-      <a class="cta primary" href="./">Probar el playground</a>
-      <p class="nota"><a href="https://github.com/shaseypr/Brakvo/releases">Descargar Brakvo gratis</a></p>
-    </article>
-
-    <article class="card destacado">
-      <span class="badge">ACCESO ANTICIPADO</span>
-      <h2>Pro</h2>
-      <p class="para">Para programadores que quieren ir más rápido.</p>
-      <p class="precio">$9<small>/mes</small></p>
-      <ul>
-        <li>Todo lo del plan Gratis</li>
-        <li>Extras Pro en acceso anticipado</li>
-        <li>Soporte prioritario directo</li>
-        <li>Acceso temprano a funciones nuevas</li>
-        <li>Tu nombre en la lista de fundadores</li>
-      </ul>
-      <a class="cta wa" href="https://wa.me/17879148153?text=Hola%20Israel%2C%20quiero%20acceso%20anticipado%20a%20Brakvo%20Pro%20%28%249/mes%29.">Quiero acceso anticipado por WhatsApp</a>
-      <p class="nota">Sin cobro todavía: primero entras a la lista y te avisamos.</p>
+      <p class="desc">Programa en español y vende tus programas.</p>
+      <a class="cta" href="./">Probar gratis</a>
     </article>
 
     <article class="card">
-      <h2>Empresa</h2>
-      <p class="para">Para negocios y equipos que usan Brakvo en serio.</p>
-      <p class="precio">$49<small>/programador/mes</small></p>
-      <ul>
-        <li>Todo lo del plan Pro</li>
-        <li>Soporte para tu equipo</li>
-        <li>Licencia comercial interna</li>
-        <li>Ayuda de migración a Brakvo</li>
-        <li>Prioridad en funciones para empresas</li>
-      </ul>
-      <a class="cta wa" href="https://wa.me/17879148153?text=Hola%20Israel%2C%20quiero%20Brakvo%20Empresa%20%28%2449/programador/mes%29%20para%20mi%20equipo.">Hablar por WhatsApp</a>
-      <p class="nota">Cuéntanos tu equipo y te respondemos directo.</p>
+      <h2>Pro</h2>
+      <p class="precio">$9<small>/mes</small></p>
+      <p class="desc">Extras y soporte prioritario. Acceso anticipado, sin cobro todavía.</p>
+      <a class="cta" href="https://wa.me/17879148153?text=Hola%20Israel%2C%20quiero%20Brakvo%20Pro.">Quiero Pro</a>
     </article>
-  </section>
 
-  <section class="cloud" aria-labelledby="cloud-title">
-    <p class="kicker">BRAKVO CLOUD IA · YA EN PRODUCCIÓN</p>
-    <h2 id="cloud-title">Ejecuta código de IA en un sandbox seguro</h2>
-    <p>Para compañías de inteligencia artificial y plataformas que necesitan correr código generado sin dar acceso a archivos, red ni sistema sin permiso. El servidor Cloud <strong>ya está en producción y la compra es 100% automática</strong>: pagas en PayPal y tu clave y tu recibo PDF aparecen solos en la página de confirmación, sin esperar a nadie. El email es opcional. Pruébalo gratis con la clave demo en la <a href="cloud.html">página de Cloud</a>.</p>
     <form class="compra" id="comprar" novalidate>
       <div class="email-row">
-        <label for="email">1) Tu email (opcional, solo soporte)</label>
-        <input id="email" name="email" type="email" autocomplete="email" placeholder="tu@empresa.com (opcional)">
-        <p class="ayuda">No necesitas email: tu recibo PDF se genera en la página al pagar.</p>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" placeholder="tu@empresa.com">
+        <span>Email opcional, solo soporte. Recibo PDF al pagar.</span>
       </div>
-      <p style="font-weight:800;color:var(--text);margin:0 0 12px">2) Escoge tu paquete y paga:</p>
-      <div class="paquetes">
-        <article class="paquete">
-          <p class="ej">PAQUETE INICIAL</p>
-          <p class="precio">$10</p>
-          <ul>
-            <li>10,000 ejecuciones en Brakvo Cloud IA</li>
-            <li>Sandbox sin shell, red ni archivos por defecto</li>
-            <li>Ideal para probar tu integración</li>
-          </ul>
-          <button type="submit" data-paquete="cloud10">Pagar $10 con PayPal</button>
-        </article>
-        <article class="paquete">
-          <p class="ej">PAQUETE CRECIMIENTO</p>
-          <p class="precio">$50</p>
-          <ul>
-            <li>100,000 ejecuciones en Brakvo Cloud IA</li>
-            <li>Mitad de precio por ejecución vs. paquete inicial</li>
-            <li>Para productos de IA con usuarios reales</li>
-          </ul>
-          <button type="submit" data-paquete="cloud100">Pagar $50 con PayPal</button>
-        </article>
+
+      <div class="cloud-grid">
+      <article class="card">
+        <h2>Cloud Inicial</h2>
+        <p class="precio">$10</p>
+        <p class="desc">10,000 ejecuciones seguras para tu IA.</p>
+        <button type="submit" data-paquete="cloud10">Pagar $10 con PayPal</button>
+      </article>
+
+      <article class="card">
+        <h2>Cloud Crecimiento</h2>
+        <p class="precio">$50</p>
+        <p class="desc">100,000 ejecuciones. Mitad de precio por uso.</p>
+        <button type="submit" data-paquete="cloud100">Pagar $50 con PayPal</button>
+      </article>
       </div>
-      <p id="compra-estado">Pago seguro en PayPal. Al confirmar el pago, vuelves aquí y salen juntos tu clave <code>brk_live_...</code> (una sola vez: guárdala bien) y tu botón para descargar el recibo PDF. Antes de pagar no hay recibo. WhatsApp 787 914 8153 solo para soporte.</p>
+
+      <p id="compra-estado">Al pagar salen tu clave y tu recibo PDF en la página de confirmación.</p>
     </form>
   </section>
 
   <section class="faq" aria-label="Preguntas frecuentes">
     <section>
       <h3>¿De verdad es gratis?</h3>
-      <p>Sí. El playground y los binarios oficiales son gratis, y puedes vender los programas que tú escribas en Brakvo. Pagan las empresas y la IA por Cloud, soporte y licencia comercial.</p>
+      <p>Sí. Playground y descargas gratis; puedes vender tus programas.</p>
     </section>
     <section>
-      <h3>¿Puedo copiar el código fuente de Brakvo?</h3>
-      <p>No. El código fuente de Brakvo está bajo licencia propietaria de su dueño, Israel Requena Arzuaga. Usar Brakvo y vender tus programas sí; copiar, bifurcar o revender el lenguaje requiere permiso escrito.</p>
-    </section>
-    <section>
-      <h3>¿Brakvo Cloud IA ya funciona?</h3>
-      <p>Sí, ya está en producción con compra automática: pagas en PayPal y tu clave aparece sola en la página de confirmación. 10,000 ejecuciones $10 o 100,000 por $50. La clave se muestra una sola vez, guárdala bien.</p>
-    </section>
-    <section>
-      <h3>¿Dónde empiezo?</h3>
-      <p>En el <a href="./">playground</a>, sin instalar nada. Cuando quieras el programa completo, descarga los binarios desde <a href="https://github.com/shaseypr/Brakvo/releases">GitHub Releases</a> y mira el código y la guía en <a href="https://github.com/shaseypr/Brakvo">GitHub</a>.</p>
+      <h3>¿Puedo copiar Brakvo?</h3>
+      <p>No. El código es propiedad de Israel Requena Arzuaga; usarlo sí, copiarlo no.</p>
     </section>
   </section>
+
+  <p class="empresa">¿Empresa o licencia comercial? <a href="https://wa.me/17879148153?text=Hola%20Israel%2C%20quiero%20licencia%20comercial%20de%20Brakvo.">WhatsApp 787 914 8153</a></p>
 
   <footer>
     <nav aria-label="Enlaces finales">
       <a href="./">Playground</a>
+      <a href="cloud.html">Cloud</a>
       <a href="https://github.com/shaseypr/Brakvo/releases">Descargas</a>
       <a href="https://github.com/shaseypr/Brakvo">GitHub</a>
-      <a href="https://wa.me/17879148153?text=Hola%20Israel%2C%20quiero%20informaci%C3%B3n%20de%20Brakvo.">WhatsApp</a>
     </nav>
     <p>Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.<br>© 2026 Israel Requena Arzuaga. Todos los derechos reservados.</p>
   </footer>
@@ -204,14 +135,11 @@ footer nav{justify-content:center;margin-bottom:14px}
   var form = document.getElementById('comprar');
   var estado = document.getElementById('compra-estado');
   var email = document.getElementById('email');
-  document.querySelectorAll('[data-paquete]').forEach(function (el) {
-    if (el.tagName === 'A') el.addEventListener('click', function () { setTimeout(function(){ email.focus(); }, 300); });
-  });
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
     var paquete = (ev.submitter && ev.submitter.dataset.paquete) || 'cloud10';
     if (email.value.trim() && email.value.indexOf('@') < 1) {
-      estado.textContent = 'Ese email no se ve válido. Corrígelo o déjalo vacío: no necesitas email, tu recibo PDF se genera en la página al pagar.';
+      estado.textContent = 'Ese email no se ve válido. Corrígelo o déjalo vacío: es opcional, tu recibo PDF sale al pagar.';
       email.focus();
       return;
     }

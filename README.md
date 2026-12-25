@@ -15,6 +15,7 @@ sin encabezado. Guía rápida: [docs/guia.md](docs/guia.md).
 ## Úsalo ya
 
 - **Playground:** https://shaseypr.github.io/Brakvo/
+- **Precios:** https://shaseypr.github.io/Brakvo/precios.html
 - **Descargas:** https://github.com/shaseypr/Brakvo/releases
 - **Código:** este repositorio.
 
@@ -120,6 +121,16 @@ Ver [SECURITY.md](SECURITY.md).
   estáticos); la CLI Go es la referencia completa.
 - `traducir` y `compiler/Brakvo-lexer.patch` son legado opcional de la etapa
   derivada de Blood; **no se requieren** para usar Brakvo.
+
+## Modelo
+
+**Gratis para personas; empresas e IA pagan.** El playground y los binarios
+oficiales son gratis, y puedes escribir, ejecutar y vender tus propios
+programas hechos en Brakvo. Las empresas y la inteligencia artificial pagan
+por Brakvo Cloud IA (ejecuciones en sandbox seguro, hoy en acceso anticipado),
+soporte, plan Pro/Empresa y licencia comercial. Precios:
+https://shaseypr.github.io/Brakvo/precios.html — el código fuente de Brakvo
+sigue bajo licencia propietaria de su dueño (ver abajo).
 
 ## Propiedad y licencias
 

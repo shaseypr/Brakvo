@@ -20,7 +20,7 @@ nav{margin-left:auto;display:flex;gap:12px;flex-wrap:wrap}nav a{color:var(--acce
 .escenario{position:relative;margin-top:14px;border:2px solid var(--line);border-radius:18px;overflow:hidden;background:#87c7ee}
 canvas{display:block;width:100%;height:min(66vh,560px);min-height:340px;touch-action:none}
 .hud{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none;z-index:4}
-.hud span{background:rgba(8,28,52,.82);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;font-weight:800}
+.hud>span{background:rgba(8,28,52,.82);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;font-weight:800}
 .mensaje{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;background:rgba(3,9,16,.55);z-index:6;padding:20px}
 .mensaje.visible{display:flex}.mensaje div{background:rgba(8,28,52,.94);border:2px solid var(--gold);border-radius:18px;padding:22px 28px;max-width:440px}
 .mensaje h2{margin:0 0 6px;font-size:1.8rem}.mensaje p{margin:0 0 14px;color:var(--muted)}
@@ -761,7 +761,7 @@ function mensajePelota(texto) {
   if (el) el.textContent = texto;
 }
 function camaraBroadcast(dt, inmediata) {
-  var meta = { x: 3.4, y: 6.4, z: 27, ox: 0, oy: 1.3, oz: -2 };
+  var meta = { x: 5.6, y: 6.4, z: 27, ox: 0, oy: 1.3, oz: -2 };
   juego.camara.siguiendo = null;
   if (inmediata) {
     juego.camara.x = meta.x; juego.camara.y = meta.y; juego.camara.z = meta.z;
@@ -1459,6 +1459,11 @@ function actualizarEtiquetasHUD() {
   document.getElementById('hud-label-tiempo').textContent = esPelota ? (en ? 'Inning' : 'Entrada') : (en ? 'Time' : 'Tiempo');
   var panel = document.getElementById('panel-pelota');
   if (panel) panel.className = 'panel-pelota' + (esPelota ? ' visible' : '');
+  /* En Pelota mandan los botones grandes: joystick/Saltar solo estorban. */
+  if (juego._controles) {
+    juego._controles.base.style.display = esPelota ? 'none' : '';
+    juego._controles.boton.style.display = esPelota ? 'none' : '';
+  }
   var btnEsperar = document.getElementById('btn-esperar-pelota');
   if (btnEsperar) btnEsperar.textContent = en ? '👀 Take pitch' : '👀 Esperar';
   var btnSuave = document.getElementById('btn-suave-pelota');

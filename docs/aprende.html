@@ -1,0 +1,207 @@
+<!doctype html>
+<!-- Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico. © 2026 Israel Requena Arzuaga. Todos los derechos reservados. Licencia Propietaria Brakvo. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Aprende Brakvo en 10 minutos: curso gratis e interactivo en español, sin cuenta. Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico.">
+<title>Brakvo | Aprende en 10 minutos</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1218;--panel:#171e28;--panel2:#10161f;--line:#35424f;--text:#f4f7fa;--muted:#c2cdd8;--accent:#afff59;--accent-ink:#16210d;--gold:#ffd166;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 480px at 85% -10%,#1d2b1a 0%,var(--bg) 55%);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(860px,calc(100% - 32px));margin:auto;padding:24px 0 42px}a{color:var(--accent)}
+.brand{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.name{font-weight:800;font-size:24px;color:var(--text);text-decoration:none}nav{display:flex;gap:8px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-weight:700;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel2)}
+.hero{text-align:center;margin:28px 0 18px}.kicker{font:700 12px/1.4 var(--mono);letter-spacing:.12em;color:var(--accent);margin:0 0 8px}
+h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.05;letter-spacing:-.04em;margin:0}.hero p{color:var(--muted);max-width:62ch;margin:12px auto 0}
+.owner{font-size:.88rem;font-weight:700;color:#e6ffd2}.progreso{height:12px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:18px 0 8px}
+.barra{height:100%;width:0;background:var(--accent);transition:width .3s}.conteo{text-align:center;color:var(--muted);font-weight:700;margin:0 0 14px}
+.pasos{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-bottom:16px}
+.pasos button{width:42px;height:42px;border-radius:50%;padding:0;background:var(--panel);color:var(--muted);border:1px solid var(--line);font-weight:800;cursor:pointer}
+.pasos button.activo{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}.pasos button.hecho{border-color:var(--accent);color:var(--accent)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}.card h2{margin:0 0 8px;font-size:1.55rem;letter-spacing:-.02em}
+.explica{color:var(--muted);margin:0 0 16px}.reto{background:#141d12;border:1px solid #567849;border-radius:12px;padding:13px 15px;margin:0 0 14px}
+.reto strong{color:var(--accent)}label{font:700 13px var(--mono);color:var(--muted);display:block;margin-bottom:7px}
+textarea{display:block;width:100%;min-height:190px;resize:vertical;border:1px solid #5b6b7a;border-radius:12px;background:#010409;color:#e8eff7;padding:15px;font:14.5px/1.65 var(--mono);tab-size:2}
+.acciones{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.acciones button,.siguiente{border:0;border-radius:11px;padding:13px 18px;min-height:48px;font-weight:800;font-size:1rem;cursor:pointer;background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.acciones .ejecutar,.siguiente{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.salida{white-space:pre-wrap;overflow-wrap:anywhere;background:#010409;border:1px solid var(--line);border-radius:12px;padding:15px;min-height:76px;font:14.5px/1.6 var(--mono);margin:0}
+.salida:empty::before{content:"La salida aparece aquí al ejecutar.";color:var(--muted)}
+.estado{font-weight:800;margin:14px 0 0;min-height:1.6em}.estado.ok{color:var(--accent)}.estado.mal{color:var(--gold)}
+.pie{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px}.pie button{border:1px solid var(--line);border-radius:11px;padding:12px 16px;min-height:48px;font-weight:800;cursor:pointer;background:var(--panel2);color:var(--text)}
+.pie .siguiente{background:var(--accent);color:var(--accent-ink)}button:disabled{opacity:.45;cursor:not-allowed}
+.cierre{display:none;margin-top:18px;background:linear-gradient(160deg,#182233,#121a26);border:1px solid #3d5a80;border-radius:18px;padding:22px}.cierre.visible{display:block}
+.cierre a{display:inline-block;margin:8px 8px 0 0;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:800;padding:12px 16px;border-radius:11px}
+footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;text-align:center}
+@media(max-width:560px){main{width:calc(100% - 24px)}.card{padding:17px}textarea{min-height:210px;font-size:13.5px}.acciones button{flex:1}.pie button{flex:1}}
+</style>
+</head>
+<body>
+<main>
+  <header class="brand">
+    <a class="name" href="./">Brakvo</a>
+    <nav aria-label="Enlaces de Brakvo">
+      <a href="./">Playground</a><a href="aprende.html" aria-current="page">Aprende</a><a href="precios.html">Precios</a><a href="cloud.html">Cloud</a><a href="https://github.com/shaseypr/Brakvo">GitHub</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <p class="kicker">CURSO GRATIS · SIN CUENTA · EN ESPAÑOL</p>
+    <h1>Aprende Brakvo en 10 minutos</h1>
+    <p>Diez lecciones cortitas. Lee, toca <strong>Ejecutar</strong>, haz el reto y sigue. No necesitas saber programar ni inglés.</p>
+    <p class="owner">Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.</p>
+  </section>
+
+  <div class="progreso" aria-hidden="true"><div class="barra" id="barra"></div></div>
+  <p class="conteo" id="conteo"></p>
+  <div class="pasos" id="pasos" aria-label="Lecciones"></div>
+
+  <section class="card">
+    <p class="kicker" id="numero"></p>
+    <h2 id="titulo"></h2>
+    <p class="explica" id="explica"></p>
+    <p class="reto"><strong>Reto:</strong> <span id="reto"></span></p>
+    <label for="codigo">Tu código Brakvo (puedes cambiarlo)</label>
+    <textarea id="codigo" spellcheck="false"></textarea>
+    <div class="acciones">
+      <button class="ejecutar" id="ejecutar" type="button">▶ Ejecutar</button>
+      <button id="solucion" type="button">Ver solución</button>
+      <button id="reiniciar" type="button">Reiniciar código</button>
+    </div>
+    <label>Salida</label>
+    <pre class="salida" id="salida"></pre>
+    <p class="estado" id="estado" aria-live="polite"></p>
+    <div class="pie">
+      <button id="anterior" type="button">← Anterior</button>
+      <button class="siguiente" id="siguiente" type="button">Siguiente lección →</button>
+    </div>
+  </section>
+
+  <section class="cierre" id="cierre">
+    <h2>🎉 Ya programas en Brakvo</h2>
+    <p>Aprendiste a imprimir, guardar datos, decidir, repetir, crear funciones y trabajar con listas y mapas. Brakvo además es <strong>súper seguro por defecto</strong>: un programa no toca archivos, red ni sistema sin permiso explícito.</p>
+    <p>Para usarlo en tu computadora es gratis. Si una IA o empresa necesita correr código en servidor, Brakvo Cloud cobra por ejecución e incluye el manual PDF al comprar.</p>
+    <a href="./">Abrir playground</a><a href="cloud.html">Ver Brakvo Cloud</a><a href="precios.html">Ver precios</a>
+  </section>
+
+  <footer>© 2026 Israel Requena Arzuaga. Todos los derechos reservados. Soporte WhatsApp 787 914 8153.</footer>
+</main>
+<script src="brakvo-engine.js"></script>
+<script>
+(function () {
+  var LECCIONES = [
+    { titulo:'Imprimir: tu primer programa', explica:'imprimir muestra un mensaje en pantalla. El texto va entre comillas. Eso es todo: ya estás programando.', reto:'Cambia el mensaje para que la salida diga exactamente: Hola Puerto Rico', esperado:'Hola Puerto Rico',
+      codigo:'imprimir("Hola Brakvo")', solucion:'imprimir("Hola Puerto Rico")' },
+    { titulo:'Variables: guardar datos con sea', explica:'sea crea una variable: una cajita con nombre. Dentro de un texto, ${nombre} mete el valor de la cajita.', reto:'Cambia el nombre a Luis y la edad a 25. La salida debe decir: Hola Luis, tienes 25 años', esperado:'Hola Luis, tienes 25 años',
+      codigo:'sea nombre = "Ana"\nsea edad = 30\nimprimir("Hola ${nombre}, tienes ${edad} años")',
+      solucion:'sea nombre = "Luis"\nsea edad = 25\nimprimir("Hola ${nombre}, tienes ${edad} años")' },
+    { titulo:'Números y operaciones', explica:'Brakvo suma, resta, multiplica y divide con + - * /. Guarda el resultado en una variable y muéstralo.', reto:'Cambia el precio a 12. La salida debe decir: Total: 36', esperado:'Total: 36',
+      codigo:'sea precio = 10\nsea cantidad = 3\nsea total = precio * cantidad\nimprimir("Total: ${total}")',
+      solucion:'sea precio = 12\nsea cantidad = 3\nsea total = precio * cantidad\nimprimir("Total: ${total}")' },
+    { titulo:'Decidir con si / sino', explica:'si revisa una condición. Si se cumple hace una cosa; sino, hace la otra. Así un programa decide solo.', reto:'Cambia la nota a 60. La salida debe decir: Sigue practicando', esperado:'Sigue practicando',
+      codigo:'sea nota = 85\nsi nota >= 70 {\n  imprimir("Aprobado")\n} sino {\n  imprimir("Sigue practicando")\n}',
+      solucion:'sea nota = 60\nsi nota >= 70 {\n  imprimir("Aprobado")\n} sino {\n  imprimir("Sigue practicando")\n}' },
+    { titulo:'Repetir con para', explica:'para repite un bloque por cada número del rango. 1..=3 significa 1, 2 y 3. La variable i cambia en cada vuelta.', reto:'Cambia el rango a 1..=5 para que la salida incluya: vuelta 5', esperado:'vuelta 5',
+      codigo:'para i en 1..=3 {\n  imprimir("vuelta ${i}")\n}',
+      solucion:'para i en 1..=5 {\n  imprimir("vuelta ${i}")\n}' },
+    { titulo:'Repetir con mientras', explica:'mientras repite hasta que la condición deje de cumplirse. Ojo: dentro debes cambiar la variable, o nunca para. Brakvo corta bucles infinitos por seguridad.', reto:'Cambia el límite a 5 para que la salida incluya: Cuenta: 5', esperado:'Cuenta: 5',
+      codigo:'sea n = 1\nmientras n <= 3 {\n  imprimir("Cuenta: ${n}")\n  n += 1\n}',
+      solucion:'sea n = 1\nmientras n <= 5 {\n  imprimir("Cuenta: ${n}")\n  n += 1\n}' },
+    { titulo:'Funciones: tu propia orden', explica:'funcion crea una orden tuya. Recibe datos entre paréntesis y devuelve un resultado con retorna. La llamas por su nombre.', reto:'Llama doble con 9 en vez de 6. La salida debe decir: El doble es 18', esperado:'El doble es 18',
+      codigo:'funcion doble(x) {\n  retorna x * 2\n}\nimprimir("El doble es ${doble(6)}")',
+      solucion:'funcion doble(x) {\n  retorna x * 2\n}\nimprimir("El doble es ${doble(9)}")' },
+    { titulo:'Listas: muchos datos juntos', explica:'Una lista guarda varios valores en orden. Empieza en la posición 0. agregar mete uno nuevo y largo cuenta cuántos hay.', reto:'Agrega "mango" a la lista. La salida debe decir: Hay 4 frutas', esperado:'Hay 4 frutas',
+      codigo:'sea frutas = ["china", "piña", "guineo"]\nimprimir("Primera: ${frutas[0]}")\nimprimir("Hay ${largo(frutas)} frutas")',
+      solucion:'sea frutas = ["china", "piña", "guineo"]\nagregar(frutas, "mango")\nimprimir("Primera: ${frutas[0]}")\nimprimir("Hay ${largo(frutas)} frutas")' },
+    { titulo:'Mapas: datos con nombre', explica:'Un mapa guarda pares nombre → valor, como una ficha. Lees cada dato con su nombre entre corchetes.', reto:'Cambia la ciudad a Ponce. La salida debe decir: Luis vive en Ponce', esperado:'Luis vive en Ponce',
+      codigo:'sea persona = {"nombre": "Luis", "ciudad": "Juncos"}\nimprimir("${persona["nombre"]} vive en ${persona["ciudad"]}")',
+      solucion:'sea persona = {"nombre": "Luis", "ciudad": "Ponce"}\nimprimir("${persona["nombre"]} vive en ${persona["ciudad"]}")' },
+    { titulo:'Proyecto final: total de una compra', explica:'Junta todo: una lista de precios, un para que los suma y un si que decide. Así se ve un programa útil de verdad.', reto:'Agrega un precio 40 a la lista. La salida debe decir Total: 100 y también Compra grande', esperado:'Total: 100',
+      codigo:'sea precios = [10, 20, 30]\nsea total = 0\npara precio en precios {\n  total += precio\n}\nimprimir("Total: ${total}")\nsi total >= 100 {\n  imprimir("Compra grande")\n} sino {\n  imprimir("Compra pequeña")\n}',
+      solucion:'sea precios = [10, 20, 30, 40]\nsea total = 0\npara precio en precios {\n  total += precio\n}\nimprimir("Total: ${total}")\nsi total >= 100 {\n  imprimir("Compra grande")\n} sino {\n  imprimir("Compra pequeña")\n}' }
+  ];
+
+  var actual = 0;
+  var hechos = [];
+  try { hechos = JSON.parse(localStorage.getItem('brakvo-curso-progreso') || '[]'); } catch (e) { hechos = []; }
+  if (!Array.isArray(hechos)) hechos = [];
+
+  var el = {};
+  ['barra','conteo','pasos','numero','titulo','explica','reto','codigo','salida','estado','anterior','siguiente','cierre'].forEach(function (id) { el[id] = document.getElementById(id); });
+
+  LECCIONES.forEach(function (_, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = String(i + 1);
+    b.setAttribute('aria-label', 'Lección ' + (i + 1));
+    b.addEventListener('click', function () { mostrar(i); });
+    el.pasos.appendChild(b);
+  });
+
+  function guardar() { try { localStorage.setItem('brakvo-curso-progreso', JSON.stringify(hechos)); } catch (e) {} }
+  function pintarProgreso() {
+    var n = hechos.filter(Boolean).length;
+    el.barra.style.width = (n * 10) + '%';
+    el.conteo.textContent = n + ' de 10 retos completados' + (n === 10 ? ' · ¡Curso completado! 🎉' : '');
+    Array.prototype.forEach.call(el.pasos.children, function (b, i) {
+      b.classList.toggle('activo', i === actual);
+      b.classList.toggle('hecho', !!hechos[i]);
+      b.textContent = hechos[i] ? '✓' : String(i + 1);
+    });
+    el.cierre.classList.toggle('visible', n === 10);
+  }
+  function mostrar(i) {
+    actual = Math.max(0, Math.min(LECCIONES.length - 1, i));
+    var l = LECCIONES[actual];
+    el.numero.textContent = 'LECCIÓN ' + (actual + 1) + ' DE 10';
+    el.titulo.textContent = l.titulo;
+    el.explica.textContent = l.explica;
+    el.reto.textContent = l.reto;
+    el.codigo.value = l.codigo;
+    el.salida.textContent = '';
+    el.estado.textContent = hechos[actual] ? '✓ Reto ya completado. Puedes practicar otra vez.' : '';
+    el.estado.className = 'estado' + (hechos[actual] ? ' ok' : '');
+    el.anterior.disabled = actual === 0;
+    el.siguiente.textContent = actual === LECCIONES.length - 1 ? 'Terminar ✓' : 'Siguiente lección →';
+    pintarProgreso();
+  }
+  document.getElementById('ejecutar').addEventListener('click', function () {
+    var r = window.BrakvoPlayground.runBrakvo(el.codigo.value);
+    el.salida.textContent = r.output || '';
+    if (r.error) {
+      el.estado.textContent = '⚠️ ' + r.error + ' — corrige y vuelve a ejecutar.';
+      el.estado.className = 'estado mal';
+      return;
+    }
+    var esperado = LECCIONES[actual].esperado;
+    var salidaOk = r.output.indexOf(esperado) !== -1;
+    if (actual === 9) salidaOk = salidaOk && r.output.indexOf('Compra grande') !== -1;
+    if (salidaOk) {
+      hechos[actual] = true; guardar();
+      el.estado.textContent = '✓ ¡Reto completado! Muy bien.';
+      el.estado.className = 'estado ok';
+    } else {
+      el.estado.textContent = 'Corre sin errores ✓. Ahora ajusta el código hasta cumplir el reto.';
+      el.estado.className = 'estado mal';
+    }
+    pintarProgreso();
+  });
+  document.getElementById('solucion').addEventListener('click', function () {
+    el.codigo.value = LECCIONES[actual].solucion;
+    el.estado.textContent = 'Solución puesta. Dale Ejecutar y mira por qué funciona.';
+    el.estado.className = 'estado';
+  });
+  document.getElementById('reiniciar').addEventListener('click', function () { mostrar(actual); });
+  el.anterior.addEventListener('click', function () { mostrar(actual - 1); });
+  el.siguiente.addEventListener('click', function () {
+    if (actual === LECCIONES.length - 1) {
+      el.cierre.classList.add('visible');
+      el.cierre.scrollIntoView({ behavior: 'smooth' });
+    } else mostrar(actual + 1);
+  });
+  mostrar(0);
+})();
+</script>
+</body>
+</html>

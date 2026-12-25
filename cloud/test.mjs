@@ -242,6 +242,27 @@ assert.equal(j.salida, '5\n');
 assert.equal(j.ejecuciones_restantes, 9999);
 ok('clave comprada ejecuta y metering descuenta');
 
+// Manual PDF incluido: solo orden pagada + token, sin la clave dentro
+r = await worker.fetch(req(`/ordenes/${orden}/manual`), env);
+assert.equal(r.status, 400);
+r = await worker.fetch(req(`/ordenes/${orden}/manual?token=${'0'.repeat(48)}`), env);
+assert.equal(r.status, 404);
+r = await worker.fetch(req(`/ordenes/${orden}/manual?token=${token}`), env);
+assert.equal(r.status, 200);
+assert.match(r.headers.get('content-type'), /application\/pdf/);
+assert.match(r.headers.get('content-disposition'), /manual-brakvo\.pdf/);
+const manualBytes = new Uint8Array(await r.arrayBuffer());
+const manualTexto = Buffer.from(manualBytes).toString('latin1');
+assert.ok(manualTexto.startsWith('%PDF-1.4'), 'manual no es PDF');
+assert.match(manualTexto, /Manual completo de Brakvo/);
+assert.match(manualTexto, /Israel Requena Arzuaga/);
+assert.match(manualTexto, /Brakvo Cloud API/);
+assert.match(manualTexto, /Licencia propietaria y soporte/);
+assert.match(manualTexto, /Todos los derechos reservados/);
+assert.ok(!manualTexto.includes(claveComprada), 'manual contiene la clave completa');
+assert.ok(manualBytes.length > 8000, 'manual demasiado pequeno: ' + manualBytes.length);
+ok('manual PDF incluido: pagada+token descarga, sin token/token malo no, sin clave dentro');
+
 // IPN duplicado (mismo txn) no duplica clave ni recarga
 const clavesAntes = env.DB.sqlite.prepare('SELECT COUNT(*) AS n FROM claves').get().n;
 r = await ipn(ipnBase);
@@ -267,6 +288,12 @@ assert.equal(j.monto, 50);
 assert.ok(j.pago_url.includes('paypal.com'), 'orden sin email devuelve pago_url');
 assert.equal(env.DB.sqlite.prepare('SELECT email FROM ordenes WHERE id = ?').get(orden2).email, '');
 ok('orden SIN email aceptada (email opcional, recibo PDF en la página)');
+
+r = await worker.fetch(req(`/ordenes/${orden2}/manual?token=${token2}`), env);
+assert.equal(r.status, 403);
+j = await r.json();
+assert.match(j.error, /manual PDF incluido aparecerá aquí cuando PayPal confirme/);
+ok('manual PDF: orden pendiente no descarga');
 r = await ipn({ ...ipnBase, custom: orden2, mc_gross: '50.00' }); // mismo txn_id TXN-PRUEBA-1
 assert.equal(r.status, 200);
 r = await worker.fetch(req(`/ordenes/${orden2}?token=${token2}`), env);

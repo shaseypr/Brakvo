@@ -390,6 +390,304 @@ async function asegurarClaveOrden(env, orden) {
   return { ...orden, clave_hash: hash, clave_cifrada: cifrada };
 }
 
+// ---- Manual PDF incluido al comprar (solo orden pagada + token) ----
+// PDF multipágina generado en el servidor, sin librerías. No lleva la
+// clave del cliente ni ningún secreto.
+function bytesWinAnsiManual(texto) {
+  const especiales = { '—': 0x97, '–': 0x96, '‘': 0x91, '’': 0x92, '“': 0x93, '”': 0x94, '•': 0x95, '…': 0x85, '€': 0x80, '✓': 0x76 };
+  const out = [];
+  for (const ch of String(texto)) {
+    const code = ch.codePointAt(0);
+    if (especiales[ch]) out.push(especiales[ch]);
+    else if (code < 256) out.push(code);
+    else out.push(63);
+  }
+  return out;
+}
+function escaparPdfManual(texto) {
+  return String(texto).replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
+}
+function partirLineaManual(texto, maximo) {
+  const palabras = String(texto).split(/\s+/).filter(Boolean);
+  if (!palabras.length) return [''];
+  const lineas = [];
+  let actual = '';
+  for (const palabra of palabras) {
+    if (palabra.length > maximo) {
+      if (actual) lineas.push(actual);
+      for (let i = 0; i < palabra.length; i += maximo) lineas.push(palabra.slice(i, i + maximo));
+      actual = '';
+    } else if (!actual) actual = palabra;
+    else if ((actual + ' ' + palabra).length <= maximo) actual += ' ' + palabra;
+    else { lineas.push(actual); actual = palabra; }
+  }
+  if (actual) lineas.push(actual);
+  return lineas;
+}
+function generarManualPdf(orden) {
+  const H = (t) => ({ t, f: 'F2', s: 17, salto: 27, max: 52 });
+  const H2 = (t) => ({ t, f: 'F2', s: 13, salto: 21, max: 68 });
+  const P = (t) => ({ t, f: 'F1', s: 11, salto: 16, max: 88 });
+  const C = (t) => ({ t: '    ' + t, f: 'F3', s: 10, salto: 15, max: 92, crudo: true });
+  const B = () => ({ t: '', f: 'F1', s: 11, salto: 10, max: 88 });
+  const paquete = (PAQUETES[orden.paquete] || {}).nombre || orden.paquete;
+  const crudas = [
+    { t: 'BRAKVO', f: 'F2', s: 34, salto: 46, max: 30 },
+    { t: 'Manual completo de Brakvo', f: 'F2', s: 20, salto: 32, max: 44 },
+    P('Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico.'),
+    P('Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.'),
+    B(),
+    P('Este manual viene incluido con tu compra de Brakvo Cloud.'),
+    P('Paquete: ' + paquete + ' · Orden: ' + orden.id),
+    P('Curso gratis interactivo: https://brakvo.pages.dev/aprende.html'),
+    P('Playground gratis: https://brakvo.pages.dev/'),
+    B(), H('Índice'),
+    P('1. Qué es Brakvo y cómo empezar'),
+    P('2. Sintaxis en español e inglés'),
+    P('3. Variables, textos y números'),
+    P('4. Decisiones y repeticiones'),
+    P('5. Funciones'),
+    P('6. Listas y mapas'),
+    P('7. segun / match y estructuras'),
+    P('8. Errores e intenta / captura'),
+    P('9. Seguridad y capacidades'),
+    P('10. CLI: ejecutar, verificar y compilar nativo/WASM'),
+    P('11. Brakvo Cloud API'),
+    P('12. Ejemplos completos'),
+    P('13. Licencia propietaria y soporte'),
+    B(), H('1. Qué es Brakvo y cómo empezar'),
+    P('Brakvo es un lenguaje de programación en español e inglés, súper seguro por defecto. Puedes programar en el playground sin instalar nada, descargar el CLI gratis para tu computadora, o ejecutar código en servidor con Brakvo Cloud pagando por ejecución.'),
+    P('Tu primer programa es una sola línea:'),
+    C('imprimir("Hola Puerto Rico")'),
+    P('Si nunca has programado, haz primero el curso gratis Aprende Brakvo en 10 minutos en brakvo.pages.dev/aprende.html. Cada lección se ejecuta en el navegador y trae un reto con comprobación automática.'),
+    B(), H('2. Sintaxis en español e inglés'),
+    P('Brakvo acepta palabras clave en español o en inglés. Un archivo puede empezar con // brakvo:es o // brakvo:en. Las equivalencias principales son:'),
+    C('sea = let        constante = const     funcion = fn'),
+    C('retorna = return si = if               sino = else'),
+    C('para = for       mientras = while      bucle = loop'),
+    C('romper = break   continua = continue   imprimir = print'),
+    C('verdadero = true falso = false         nulo = null'),
+    C('segun = match    cuando = case         estructura = struct'),
+    C('intenta = try    captura = catch       falla = fail'),
+    P('Los comentarios empiezan con //. Los bloques van entre llaves { }. No necesitas punto y coma al final de cada línea.'),
+    B(), H('3. Variables, textos y números'),
+    P('sea crea una variable que puede cambiar. constante crea un valor que no debe cambiar. Dentro de un texto, ${...} inserta un valor.'),
+    C('sea nombre = "Ana"'),
+    C('sea edad = 30'),
+    C('constante pueblo = "Juncos"'),
+    C('imprimir("Hola ${nombre}, tienes ${edad} años")'),
+    P('Operaciones: + suma, - resta, * multiplica, / divide y % da el resto. Comparaciones: == igual, != distinto, < menor, <= menor o igual, > mayor, >= mayor o igual. Lógica: && significa y, || significa o, ! significa no.'),
+    C('sea precio = 12'),
+    C('sea total = precio * 3'),
+    C('imprimir("Total: ${total}")'),
+    P('Funciones nativas seguras útiles: largo(x), texto(x), entero(x), decimal(x), tipo(x), absoluto(x), minimo(lista), maximo(lista), agregar(lista, valor), claves(mapa) y rango(n).'),
+    B(), H('4. Decisiones y repeticiones'),
+    H2('si / sino'),
+    C('sea nota = 85'),
+    C('si nota >= 70 {'),
+    C('  imprimir("Aprobado")'),
+    C('} sino {'),
+    C('  imprimir("Sigue practicando")'),
+    C('}'),
+    H2('para y rangos'),
+    P('para recorre rangos, listas, textos y mapas. 1..5 llega hasta 4; 1..=5 incluye el 5.'),
+    C('para i en 1..=5 {'),
+    C('  imprimir("vuelta ${i}")'),
+    C('}'),
+    H2('mientras y bucle'),
+    P('mientras repite mientras la condición sea verdadera. Dentro debes cambiar algo para que termine. romper sale del bucle y continua salta a la próxima vuelta. Brakvo corta bucles infinitos con un límite de pasos.'),
+    C('sea n = 1'),
+    C('mientras n <= 5 {'),
+    C('  imprimir("Cuenta: ${n}")'),
+    C('  n += 1'),
+    C('}'),
+    B(), H('5. Funciones'),
+    P('funcion crea tu propia orden. Recibe datos entre paréntesis y devuelve un resultado con retorna. Una función puede llamarse a sí misma: eso es recursión.'),
+    C('funcion doble(x) {'),
+    C('  retorna x * 2'),
+    C('}'),
+    C('imprimir("El doble es ${doble(9)}")'),
+    C('funcion fib(n) {'),
+    C('  si n < 2 { retorna n }'),
+    C('  retorna fib(n - 1) + fib(n - 2)'),
+    C('}'),
+    C('imprimir("fib(10) = ${fib(10)}")'),
+    P('También hay funciones anónimas y closures: una función puede recordar variables de donde nació.'),
+    C('sea hacerContador = funcion() {'),
+    C('  sea n = 0'),
+    C('  retorna funcion() { n += 1; retorna n }'),
+    C('}'),
+    B(), H('6. Listas y mapas'),
+    P('Una lista guarda valores en orden y empieza en la posición 0. agregar mete un valor nuevo y largo cuenta cuántos hay.'),
+    C('sea frutas = ["china", "piña", "guineo"]'),
+    C('agregar(frutas, "mango")'),
+    C('imprimir(frutas[0])'),
+    C('imprimir("Hay ${largo(frutas)} frutas")'),
+    C('para fruta en frutas { imprimir(fruta) }'),
+    P('Un mapa guarda pares nombre y valor, como una ficha. Se lee con el nombre entre corchetes.'),
+    C('sea persona = {"nombre": "Luis", "ciudad": "Juncos"}'),
+    C('persona["edad"] = 30'),
+    C('imprimir("${persona["nombre"]} vive en ${persona["ciudad"]}")'),
+    B(), H('7. segun / match y estructuras'),
+    P('segun compara un valor contra varios casos. cuando marca cada caso y sino es el caso por defecto. En inglés: match, case y default.'),
+    C('segun nota {'),
+    C('  cuando 100 { imprimir("Perfecto") }'),
+    C('  cuando 90 { imprimir("Excelente") }'),
+    C('  sino { imprimir("Sigue") }'),
+    C('}'),
+    P('Una estructura define una ficha con campos y tipos. Brakvo valida campos y tipos al crearla.'),
+    C('estructura Persona {'),
+    C('  nombre: texto,'),
+    C('  edad: entero'),
+    C('}'),
+    C('sea ana = Persona{ nombre: "Ana", edad: 30 }'),
+    C('imprimir("Hola ${ana.nombre}, tienes ${ana.edad} años")'),
+    B(), H('8. Errores e intenta / captura'),
+    P('Los errores dicen línea y causa en español o inglés según el idioma del programa. intenta ejecuta un bloque y captura recibe el fallo sin tumbar todo el programa. falla lanza un error tuyo y afirma comprueba una condición.'),
+    C('intenta {'),
+    C('  falla("ups")'),
+    C('} captura e {'),
+    C('  imprimir("Capturado: ${e}")'),
+    C('}'),
+    C('afirma(2 + 2 == 4, "la suma falló")'),
+    P('Consejo: lee la línea que marca el error, revisa comillas y llaves, y ejecuta cambios pequeños paso a paso en el playground.'),
+    B(), H('9. Seguridad y capacidades'),
+    P('Brakvo es súper seguro por defecto: un programa no tiene acceso a archivos, red, shell, variables de entorno ni eval. En Brakvo Cloud el sandbox además limita tamaño de código, pasos de ejecución, profundidad, salida y ritmo por clave.'),
+    P('En el CLI local, las baterías de archivos, HTTP, base de datos e interfaz solo se activan con capacidades explícitas que tú autorizas con banderas, por ejemplo --permitir-archivos=RUTA, --permitir-red, --permitir-red-local o --permitir-ui. Sin bandera, el acceso falla con error claro. Nunca compartas tu clave brk_live: quien la tenga puede gastar tus ejecuciones.'),
+    B(), H('10. CLI: ejecutar, verificar y compilar'),
+    P('Descarga Brakvo gratis desde https://github.com/shaseypr/Brakvo/releases para Windows, macOS, Linux o Android. Comandos principales:'),
+    C('brakvo ejecutar programa.brakvo'),
+    C('brakvo verificar programa.brakvo'),
+    C('brakvo probar programa.brakvo'),
+    C('brakvo formatear programa.brakvo'),
+    C('brakvo compilar programa.brakvo -o programa'),
+    C('brakvo compilar programa.brakvo --wasm -o programa.wasm'),
+    P('compilar produce un ejecutable nativo que corre sin Brakvo, sin Blood y sin Go en la máquina destino. --wasm genera WebAssembly para WASI y --wasm-web genera la versión de navegador con su HTML. También puedes compilar para otro sistema con las opciones de sistema y arquitectura que muestra brakvo --help.'),
+    P('Extensión de VS Code incluida en el repo, carpeta vscode-brakvo: resaltado en español e inglés y snippets. Guía completa: https://brakvo.pages.dev/ y docs/guia.md en GitHub.'),
+    B(), H('11. Brakvo Cloud API'),
+    P('Brakvo Cloud ejecuta código Brakvo en servidor seguro y cobra por ejecución: 10,000 ejecuciones por $10 o 100,000 por $50. La compra es automática en https://brakvo.pages.dev/precios.html; al confirmar PayPal salen tu clave, tu recibo PDF y este manual incluido.'),
+    P('Ejecutar con tu clave:'),
+    C('curl -X POST https://brakvo-cloud.shaseytheproducer.workers.dev/ejecutar \\'),
+    C('  -H "content-type: application/json" \\'),
+    C('  -H "X-Brakvo-Clave: tu-clave" \\'),
+    C('  -d \'{"codigo":"imprimir(2 + 3)"}\''),
+    P('Respuesta: {"ok":true,"salida":"5\\n","error":null,"ejecuciones_restantes":9999}. GET /salud dice si el servicio está vivo. La clave demo pública brakvo-demo permite probar con límite diario por IP. Sin clave o con clave mala la API responde 401; con paquete agotado responde 402.'),
+    P('Para IA: la guía para modelos está en https://brakvo.pages.dev/llms.txt. Pégale ese enlace a tu asistente para que escriba Brakvo correcto sin inventar sintaxis.'),
+    B(), H('12. Ejemplos completos'),
+    H2('Total de una compra'),
+    C('sea precios = [10, 20, 30, 40]'),
+    C('sea total = 0'),
+    C('para precio en precios { total += precio }'),
+    C('imprimir("Total: ${total}")'),
+    C('si total >= 100 { imprimir("Compra grande") }'),
+    H2('Notas con promedio'),
+    C('funcion promedio(notas) {'),
+    C('  sea suma = 0'),
+    C('  para nota en notas { suma += nota }'),
+    C('  retorna suma / largo(notas)'),
+    C('}'),
+    C('imprimir("Promedio: ${promedio([80, 90, 100])}")'),
+    H2('Ficha de cliente'),
+    C('sea cliente = {"nombre": "María", "pueblo": "Juncos", "activo": verdadero}'),
+    C('si cliente["activo"] {'),
+    C('  imprimir("${cliente["nombre"]} de ${cliente["pueblo"]} está activa")'),
+    C('}'),
+    B(), H('13. Licencia propietaria y soporte'),
+    P('Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.'),
+    P('© 2026 Israel Requena Arzuaga. Todos los derechos reservados. Licencia Propietaria Brakvo: puedes usar Brakvo gratis y escribir, ejecutar y vender tus propios programas escritos en Brakvo, incluida tu clave de Cloud según tu paquete. No puedes copiar, modificar, redistribuir ni bifurcar el código fuente de Brakvo, ni crear un lenguaje derivado de él, sin permiso escrito de Israel Requena Arzuaga. Brakvo es marca reclamada de su dueño.'),
+    P('Soporte: WhatsApp 787 914 8153. Sitio: https://brakvo.pages.dev · Curso gratis: https://brakvo.pages.dev/aprende.html · Precios: https://brakvo.pages.dev/precios.html · Código y descargas: https://github.com/shaseypr/Brakvo'),
+    P('Gracias por apoyar un lenguaje creado en Juncos, Puerto Rico. De Juncos para el mundo.'),
+  ];
+  const lineas = [];
+  for (const item of crudas) {
+    if (!item.t) { lineas.push(item); continue; }
+    const partes = item.crudo ? [item.t] : partirLineaManual(item.t, item.max || 88);
+    partes.forEach((parte, i) => lineas.push({ ...item, t: parte, salto: i === partes.length - 1 ? item.salto : Math.min(item.salto, 16) }));
+  }
+  const paginas = [];
+  let pagina = [];
+  let y = 742;
+  for (const linea of lineas) {
+    if (y - linea.salto < 56 && pagina.length) { paginas.push(pagina); pagina = []; y = 742; }
+    pagina.push({ ...linea, y });
+    y -= linea.salto;
+  }
+  if (pagina.length) paginas.push(pagina);
+
+  const objetos = [];
+  const agregar = (contenido) => { objetos.push(contenido); return objetos.length; };
+  const idCatalogo = 1;
+  const idPaginas = 2;
+  const idsPagina = paginas.map((_, i) => 3 + i * 2);
+  const idsContenido = paginas.map((_, i) => 4 + i * 2);
+  const baseFuentes = 3 + paginas.length * 2;
+  objetos[idCatalogo - 1] = '<< /Type /Catalog /Pages ' + idPaginas + ' 0 R >>';
+  objetos[idPaginas - 1] = '<< /Type /Pages /Kids [' + idsPagina.map((id) => id + ' 0 R').join(' ') + '] /Count ' + paginas.length + ' >>';
+  paginas.forEach((lineasPagina, indice) => {
+    let contenido = '';
+    for (const l of lineasPagina) {
+      if (l.t) contenido += 'BT /' + l.f + ' ' + l.s + ' Tf 56 ' + l.y + ' Td (' + escaparPdfManual(l.t) + ') Tj ET\n';
+    }
+    const pie = 'Brakvo · Manual incluido · Página ' + (indice + 1) + ' de ' + paginas.length;
+    contenido += 'BT /F1 9 Tf 56 34 Td (' + escaparPdfManual(pie) + ') Tj ET\n';
+    objetos[idsPagina[indice] - 1] =
+      '<< /Type /Page /Parent ' + idPaginas + ' 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 ' +
+      baseFuentes + ' 0 R /F2 ' + (baseFuentes + 1) + ' 0 R /F3 ' + (baseFuentes + 2) + ' 0 R >> >> /Contents ' +
+      idsContenido[indice] + ' 0 R >>';
+    objetos[idsContenido[indice] - 1] =
+      '<< /Length ' + bytesWinAnsiManual(contenido).length + ' >>\nstream\n' + contenido + 'endstream';
+  });
+  objetos[baseFuentes - 1] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
+  objetos[baseFuentes] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
+  objetos[baseFuentes + 1] = '<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>';
+
+  let bytes = bytesWinAnsiManual('%PDF-1.4\n');
+  const offsets = [];
+  objetos.forEach((obj, i) => {
+    offsets.push(bytes.length);
+    bytes = bytes.concat(bytesWinAnsiManual((i + 1) + ' 0 obj\n' + obj + '\nendobj\n'));
+  });
+  const xref = bytes.length;
+  let tabla = 'xref\n0 ' + (objetos.length + 1) + '\n0000000000 65535 f \n';
+  offsets.forEach((o) => { tabla += String(o).padStart(10, '0') + ' 00000 n \n'; });
+  tabla += 'trailer\n<< /Size ' + (objetos.length + 1) + ' /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF';
+  bytes = bytes.concat(bytesWinAnsiManual(tabla));
+  return new Uint8Array(bytes);
+}
+
+async function manualOrden(request, env, id) {
+  const url = new URL(request.url);
+  const token = url.searchParams.get('token') || request.headers.get('x-brakvo-token') || '';
+  if (!/^ord_[0-9a-f]{24}$/.test(id) || !token) {
+    return json({ ok: false, error: 'Orden o token inválido' }, 400);
+  }
+  const db = env.DB;
+  const ip = request.headers.get('cf-connecting-ip') || 'local';
+  if (!(await limiteOk(db, `manual:${ip}`, 60, 60))) {
+    return json({ ok: false, error: 'Demasiadas descargas: espera un minuto' }, 429);
+  }
+  const orden = await db.prepare('SELECT * FROM ordenes WHERE id = ?').bind(id).first();
+  if (!orden || !igualSeguro(await sha256Hex(token), orden.token_hash)) {
+    return json({ ok: false, error: 'Orden no encontrada o token incorrecto' }, 404);
+  }
+  if (orden.estado !== 'pagada') {
+    return json(
+      { ok: false, error: 'Tu manual PDF incluido aparecerá aquí cuando PayPal confirme el pago.' },
+      403,
+    );
+  }
+  log('manual_descargado', { orden: id });
+  return new Response(generarManualPdf(orden), {
+    status: 200,
+    headers: {
+      'content-type': 'application/pdf',
+      'content-disposition': 'attachment; filename="manual-brakvo.pdf"',
+      'cache-control': 'private, no-store',
+      'access-control-allow-origin': '*',
+    },
+  });
+}
+
 async function estadoOrden(request, env, id) {
   const url = new URL(request.url);
   const token = url.searchParams.get('token') || request.headers.get('x-brakvo-token') || '';
@@ -726,8 +1024,9 @@ export default {
           endpoints: {
             salud: 'GET /salud',
             ejecutar: 'POST /ejecutar con header X-Brakvo-Clave y { "codigo": "..." }',
-            comprar: 'POST /ordenes { "paquete": "cloud10"|"cloud100", "email": "opcional" } -> pago PayPal automático; recibo PDF en la página al pagar',
+            comprar: 'POST /ordenes { "paquete": "cloud10"|"cloud100", "email": "opcional" } -> pago PayPal automático; recibo PDF y manual PDF incluido en la página al pagar',
             estado_orden: 'GET /ordenes/:id?token=... (entrega la clave una vez tras pago)',
+            manual: 'GET /ordenes/:id/manual?token=TOKEN (manual PDF incluido, solo orden pagada)',
           },
           demo: `Clave demo pública "${CLAVE_DEMO}": ${DEMO_POR_DIA_IP} ejecuciones/día por IP.`,
           paquetes:
@@ -737,6 +1036,8 @@ export default {
       }
       if (request.method === 'POST' && ruta === '/ejecutar') return await ejecutar(request, env);
       if (request.method === 'POST' && ruta === '/ordenes') return await crearOrden(request, env);
+      const mManual = ruta.match(/^\/ordenes\/(ord_[0-9a-f]{24})\/manual$/);
+      if (request.method === 'GET' && mManual) return await manualOrden(request, env, mManual[1]);
       const mOrden = ruta.match(/^\/ordenes\/(ord_[0-9a-f]{24})$/);
       if (request.method === 'GET' && mOrden) return await estadoOrden(request, env, mOrden[1]);
       if (request.method === 'POST' && ruta === '/paypal/ipn') return await paypalIpn(request, env);

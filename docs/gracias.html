@@ -31,7 +31,7 @@ footer{margin-top:30px;color:var(--muted);font-size:.92rem;text-align:center}
 <main>
   <p class="kicker">BRAKVO CLOUD · COMPRA AUTOMÁTICA</p>
   <h1>Tu clave de Brakvo Cloud</h1>
-  <p class="sub">Esta página consulta tu orden sola. Cuando PayPal confirme el pago, aquí salen juntos tu clave <code>brk_live_...</code> (<strong>una sola vez</strong>: cópiala y guárdala) y tu botón <strong>Descargar recibo PDF</strong>. Antes de pagar no hay recibo.</p>
+  <p class="sub">Esta página consulta tu orden sola. Cuando PayPal confirme el pago, aquí salen juntos tu clave <code>brk_live_...</code> (<strong>una sola vez</strong>: cópiala y guárdala), tu botón <strong>Descargar recibo PDF</strong> y tu <strong>manual PDF incluido</strong>. Tu manual PDF incluido aparecerá aquí cuando PayPal confirme el pago.</p>
 
   <section class="card" aria-live="polite">
     <p class="estado" id="estado">Consultando tu orden…</p>
@@ -46,6 +46,9 @@ footer{margin-top:30px;color:var(--muted);font-size:.92rem;text-align:center}
     <div id="recibo" class="oculto">
       <p class="nota">🧾 Tu pago está confirmado. Descarga tu recibo oficial en PDF, generado aquí mismo en esta página:</p>
       <button id="descargar-recibo" type="button">Descargar recibo PDF</button>
+      <p class="nota">📘 Tu compra incluye el manual completo de Brakvo en PDF:</p>
+      <a id="descargar-manual" href="#" download="manual-brakvo.pdf" style="display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:800;padding:13px 20px;border-radius:12px;text-decoration:none;min-height:48px">Descargar manual PDF incluido</a>
+      <p class="nota">¿Nuevo en Brakvo? Empieza gratis: <a href="aprende.html">Aprende Brakvo en 10 minutos</a>.</p>
     </div>
     <p class="nota" id="ayuda"></p>
   </section>
@@ -64,6 +67,7 @@ footer{margin-top:30px;color:var(--muted);font-size:.92rem;text-align:center}
   var usoEl = document.getElementById('uso');
   var ayudaEl = document.getElementById('ayuda');
   var reciboEl = document.getElementById('recibo');
+  var manualEl = document.getElementById('descargar-manual');
   var intentos = 0;
   var claveActual = '';
   var datosRecibo = null;
@@ -144,6 +148,7 @@ footer{margin-top:30px;color:var(--muted);font-size:.92rem;text-align:center}
         txn_id: d.txn_id || null, metodo_pago: d.metodo_pago || 'PayPal'
       }));
     } catch (e) {}
+    if (orden && token) manualEl.href = API + '/ordenes/' + encodeURIComponent(orden) + '/manual?token=' + encodeURIComponent(token);
     reciboEl.classList.remove('oculto');
   }
 
@@ -207,7 +212,7 @@ footer{margin-top:30px;color:var(--muted);font-size:.92rem;text-align:center}
         }
         if (d.estado === 'pendiente') {
           if (guardada) return;
-          estadoEl.textContent = '⏳ Esperando confirmación de PayPal… (orden ' + orden + ') Tu recibo PDF aparecerá aquí cuando PayPal confirme el pago. Deja esta página abierta; se actualiza sola.';
+          estadoEl.textContent = '⏳ Esperando confirmación de PayPal… (orden ' + orden + ') Tu recibo PDF y tu manual PDF incluido aparecerán aquí cuando PayPal confirme el pago. Deja esta página abierta; se actualiza sola.';
           if (intentos < 100) setTimeout(consultar, 3000);
           else ayudaEl.textContent = 'Tarda más de lo normal. Si PayPal ya te cobró, soporte WhatsApp 787 914 8153 con tu orden ' + orden + '.';
           return;
@@ -215,7 +220,7 @@ footer{margin-top:30px;color:var(--muted);font-size:.92rem;text-align:center}
         if (d.clave_ya_entregada) {
           guardarDatosRecibo(d);
           if (!guardada) {
-            estadoEl.textContent = '✅ Orden pagada. Tu clave ya fue entregada en esta página y tu recibo PDF está listo para descargar aquí mismo.';
+            estadoEl.textContent = '✅ Orden pagada. Tu clave ya fue entregada en esta página y tu recibo PDF y tu manual PDF incluido están listos para descargar aquí mismo.';
             ayudaEl.textContent = 'Si no guardaste la clave, soporte WhatsApp 787 914 8153 con tu orden ' + orden + '.';
           }
           return;

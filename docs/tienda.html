@@ -10,68 +10,81 @@
 <style>
 :root{color-scheme:dark;--bg:#0e1218;--panel:#171e28;--panel2:#10161f;--line:#35424f;--text:#f4f7fa;--muted:#c2cdd8;--accent:#afff59;--accent-ink:#16210d;--gold:#ffd166}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(900px 480px at 85% -10%,#1d2b1a 0%,var(--bg) 55%);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{width:min(920px,calc(100% - 32px));margin:auto;padding:18px 0 34px}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 480px at 85% -10%,#1d2b1a 0%,var(--bg) 55%);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(860px,calc(100% - 24px));margin:auto;padding:12px 0 24px}
 a{color:var(--accent)}
-.brand{display:flex;gap:10px;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.name{font-weight:800;font-size:20px;color:var(--text);text-decoration:none}
-nav{display:flex;gap:6px;flex-wrap:wrap}
-nav a{color:var(--muted);text-decoration:none;font-weight:700;font-size:13px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel2)}
-.hero{text-align:center;margin:26px 0 6px}
-.kicker{font:700 12px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.12em;color:var(--accent);margin:0 0 8px}
-h1{font-size:clamp(1.9rem,5.5vw,3rem);line-height:1.08;margin:0;letter-spacing:-.03em}
-.hero p{color:var(--muted);margin:10px auto 0;max-width:62ch}
-.owner{font-size:.88rem;font-weight:700;color:#e6ffd2}
-h2{font-size:1.45rem;margin:34px 0 6px}
-.sub{color:var(--muted);margin:0 0 14px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.brand{display:flex;gap:8px;align-items:center;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.name{font-weight:800;font-size:18px;color:var(--text);text-decoration:none}
+nav{display:flex;gap:5px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-weight:700;font-size:12.5px;padding:4px 9px;border:1px solid var(--line);border-radius:999px;background:var(--panel2)}
+.hero{text-align:center;margin:16px 0 4px}
+h1{font-size:clamp(1.55rem,5vw,2.2rem);line-height:1.1;margin:0;letter-spacing:-.02em}
+.hero p{color:var(--muted);margin:6px auto 0;max-width:56ch}
+.owner{font-size:.78rem;font-weight:700;color:#e6ffd2}
+.quick{display:flex;gap:8px;justify-content:center;margin:12px 0 2px;flex-wrap:wrap}
+.quick a{flex:1 1 0;max-width:220px;text-align:center;text-decoration:none;font-weight:800;font-size:.86rem;border-radius:11px;padding:11px 2px;white-space:nowrap;min-height:44px;background:var(--accent);color:var(--accent-ink)}
+.quick a.sec{background:var(--panel);color:var(--text);border:1px solid var(--line)}
+h2{font-size:1.12rem;margin:20px 0 4px}
+.sub,.nota{color:var(--muted);font-size:.88rem}
+.sub{margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:5px}
 .card.destacada{border-color:#567849;background:linear-gradient(180deg,#1a2618,var(--panel))}
-.card h3{margin:0;font-size:1.08rem}
-.precio{font-size:2rem;font-weight:800;line-height:1;margin:4px 0}
-.precio small{font-size:.85rem;color:var(--muted);font-weight:700}
-.card p{color:var(--muted);margin:0;font-size:.94rem}
-.card ul{margin:6px 0 10px;padding-left:18px;color:var(--muted);font-size:.92rem}
-button,.cta{margin-top:auto;display:block;width:100%;text-align:center;text-decoration:none;font-weight:800;font-size:1rem;border-radius:11px;padding:12px;min-height:48px;border:0;cursor:pointer;background:var(--accent);color:var(--accent-ink)}
-button:hover,.cta:hover{filter:brightness(1.1)}
+.card h3{margin:0;font-size:1rem}
+.precio{font-size:1.7rem;font-weight:800;line-height:1;margin:2px 0}
+.precio small{font-size:.8rem;color:var(--muted);font-weight:700}
+.card p{color:var(--muted);margin:0;font-size:.9rem}
+details.incluye{font-size:.88rem;color:var(--muted)}
+details.incluye summary{cursor:pointer;color:var(--accent);font-weight:700;padding:2px 0}
+details.incluye ul{margin:4px 0 2px;padding-left:17px}
+button{margin-top:auto;display:block;width:100%;text-align:center;font-weight:800;font-size:.98rem;border-radius:11px;padding:11px;min-height:44px;border:0;cursor:pointer;background:var(--accent);color:var(--accent-ink)}
+button:hover,.quick a:hover{filter:brightness(1.1)}
 button:disabled{opacity:.55;cursor:wait}
-.email-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:14px 0 0}
-.email-row label{font-weight:800}
-input,textarea,select{border-radius:9px;border:1px solid #5b6b7a;background:#0b1017;color:var(--text);padding:10px 12px;font-size:1rem;font-family:inherit}
-.email-row input{flex:1;min-width:190px;min-height:44px}
-.email-row span,.nota{color:var(--muted);font-size:.88rem}
-#compra-estado,#solicitud-estado,#pago-estado,#codigo-estado{color:var(--gold);font-weight:700;text-align:center;min-height:1.4em}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
-.calc{display:grid;grid-template-columns:1fr 1.4fr;gap:18px;align-items:start}
-.calc label{font-weight:800;display:block;margin-bottom:6px}
-.calc input{width:100%;font-size:1.3rem;font-weight:800}
-.tabla{width:100%;border-collapse:collapse;font-size:.98rem}
-.tabla td{padding:7px 4px;border-bottom:1px solid var(--line)}
+.email-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:10px 0 0}
+.email-row label{font-weight:800;font-size:.9rem}
+input,textarea{border-radius:9px;border:1px solid #5b6b7a;background:#0b1017;color:var(--text);padding:9px 11px;font-size:1rem;font-family:inherit;min-height:44px}
+.email-row input{flex:1;min-width:170px}
+.email-row span{color:var(--muted);font-size:.82rem}
+#compra-estado,#solicitud-estado,#pago-estado,#codigo-estado{color:var(--gold);font-weight:700;text-align:center;min-height:1.3em;margin:6px 0 0;font-size:.92rem}
+details.acordeon{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:10px 0 0;scroll-margin-top:12px}
+details.acordeon>summary{cursor:pointer;font-weight:800;font-size:1.02rem;padding:14px 16px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px}
+details.acordeon>summary::-webkit-details-marker{display:none}
+details.acordeon>summary::after{content:"▸";color:var(--accent);font-size:1.1rem;flex:none}
+details.acordeon[open]>summary::after{content:"▾"}
+details.acordeon .cuerpo{padding:0 14px 14px}
+details.acordeon .cuerpo>p{color:var(--muted);font-size:.9rem;margin:0 0 10px}
+.calc{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:start}
+.calc label{font-weight:800;display:block;margin-bottom:5px;font-size:.9rem}
+.calc input{width:100%;font-size:1.2rem;font-weight:800}
+.tabla{width:100%;border-collapse:collapse;font-size:.92rem}
+.tabla td{padding:4px 2px;border-bottom:1px solid var(--line)}
 .tabla td:last-child{text-align:right;font-weight:800}
-.tabla .total td{border-bottom:0;color:var(--accent);font-size:1.08rem}
-form.vende{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tabla .total td{color:var(--accent)}
+.tabla tr:last-child td{border-bottom:0}
+form.vende{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 form.vende .ancho{grid-column:1/-1}
-form.vende label{font-weight:700;font-size:.93rem;display:block;margin-bottom:5px}
+form.vende label{font-weight:700;font-size:.88rem;display:block;margin-bottom:4px}
 form.vende input,form.vende textarea{width:100%}
-form.vende textarea{min-height:96px;resize:vertical}
-.check{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:.93rem;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-form.vende .check input[type=checkbox]{width:22px;height:22px;flex:0 0 22px;margin:2px 0 0;padding:0;accent-color:var(--accent);cursor:pointer}
-form.vende .check label{flex:1 1 auto;min-width:0;margin:0;font-weight:600;line-height:1.45;cursor:pointer}
+form.vende textarea{min-height:72px;resize:vertical}
+.check{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:.9rem;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+form.vende .check input[type=checkbox]{width:22px;height:22px;min-height:22px;flex:0 0 22px;margin:2px 0 0;padding:0;accent-color:var(--accent);cursor:pointer}
+form.vende .check label{flex:1 1 auto;min-width:0;margin:0;font-weight:600;line-height:1.4;cursor:pointer}
 .oculto-hp{position:absolute;left:-9999px;top:-9999px;height:0;overflow:hidden}
-#terminos{scroll-margin-top:16px}
-.terminos-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.termino-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.termino-card h3{margin:0 0 6px;font-size:1.02rem}
-.termino-card p{margin:0;color:var(--muted);font-size:.94rem}
-.faq p{color:var(--muted)}
-.faq{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.faq section{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--panel2)}
-.faq h3{margin:0 0 5px;font-size:1rem}
-.faq p{margin:0;font-size:.93rem}
-footer{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);font-size:.87rem;color:var(--muted);text-align:center}
-footer nav{justify-content:center;margin-bottom:8px}
-.logo-nombre{display:inline-flex;align-items:center;gap:9px}.logo-brakvo{width:42px;height:42px;border-radius:10px;background:#fff;object-fit:contain;flex:none}
-@media(max-width:760px){.grid,.calc,.faq,form.vende,.terminos-grid{grid-template-columns:1fr}}
+#comprar,#terminos{scroll-margin-top:12px}
+.terminos-caja{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.terminos-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin:0;padding:0;list-style:none;font-size:.88rem;color:var(--muted)}
+.terminos-grid strong{color:var(--text)}
+details.mini{background:var(--panel2);border:1px solid var(--line);border-radius:12px;margin:8px 0 0}
+details.mini>summary{cursor:pointer;font-weight:800;padding:11px 14px;list-style:none;min-height:44px}
+details.mini>summary::-webkit-details-marker{display:none}
+details.mini .cuerpo{padding:0 14px 12px;color:var(--muted);font-size:.9rem}
+details.mini h3{margin:10px 0 2px;font-size:.95rem;color:var(--text)}
+details.mini p{margin:0}
+footer{margin-top:20px;padding-top:12px;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted);text-align:center}
+footer p{margin:4px 0}
+.logo-nombre{display:inline-flex;align-items:center;gap:8px}.logo-brakvo{width:36px;height:36px;border-radius:9px;background:#fff;object-fit:contain;flex:none}
+@media(max-width:760px){.grid,form.vende,.terminos-grid{grid-template-columns:1fr}.calc{grid-template-columns:120px 1fr}}
 </style>
 <meta name="theme-color" content="#0e1218">
 <link rel="manifest" href="manifest.webmanifest">
@@ -82,293 +95,240 @@ footer nav{justify-content:center;margin-bottom:8px}
 <body>
 <main>
   <header class="brand">
-    <a class="name logo-nombre" href="./"><img class="logo-brakvo" src="icono.png" alt="Brakvo" width="42" height="42">Brakvo</a>
+    <a class="name logo-nombre" href="./"><img class="logo-brakvo" src="icono.png" alt="Brakvo" width="36" height="36">Brakvo</a>
     <nav aria-label="Enlaces de Brakvo">
       <a href="./">Playground</a>
-      <a href="aprende.html">Aprende gratis</a>
       <a href="juegos.html">🎮 Juegos</a>
       <a href="librerias.html">📚 Librerías</a>
-      <a href="tienda.html" aria-current="page">🛒 Tienda</a>
       <a href="precios.html">Precios</a>
-      <a href="descargar.html">Descargar</a>
     </nav>
   </header>
 
   <section class="hero">
-    <p class="kicker">TIENDA BRAKVO · 85/15</p>
-    <h1>Crea con Brakvo. Vende aquí.<br>Quédate con el 85%.</h1>
-    <p>Compra packs oficiales listos para usar, o vende tu propio juego o programa hecho con Brakvo. El reparto es <strong>85% para el creador y 15% para Brakvo, del neto</strong> después de la comisión de PayPal.</p>
-    <p class="owner">Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.</p>
+    <h1>🏰 Tienda Brakvo · 85/15</h1>
+    <p>Crea con Brakvo, vende aquí y quédate con el <strong>85% del neto</strong>.</p>
+    <p class="owner">Dueño: Israel Requena Arzuaga · Juncos, Puerto Rico</p>
+    <div class="quick">
+      <a href="#comprar">🛒 Comprar</a>
+      <a class="sec" href="#vender" data-abrir="vender">🚀 Vender</a>
+      <a class="sec" href="#pedir-pago" data-abrir="pedir-pago">💸 Pedir mi pago</a>
+    </div>
   </section>
 
-  <h2>🛒 Packs oficiales</h2>
-  <p class="sub">Pagas con PayPal a la cuenta Business <strong>IRA Digital Services</strong> (isrrrawebsymuchomas@gmail.com) y al confirmar salen tu descarga ZIP y tu recibo PDF en la página. Sin cuenta y sin esperar email.</p>
-
+  <h2 id="comprar">🛒 Packs oficiales</h2>
+  <p class="sub">Pagas con PayPal a <strong>IRA Digital Services</strong> y al confirmar salen tu descarga ZIP y tu recibo PDF aquí mismo.</p>
   <div class="grid" id="catalogo">
     <article class="card">
-      <h3>🎮 Pack Plantillas Juegos 3D</h3>
+      <h3>🎮 Plantillas Juegos 3D</h3>
       <p class="precio">$15 <small>USD</small></p>
-      <p>Fortaleza, Carrera y Pelota 3D con código Brakvo editable.</p>
-      <ul>
-        <li>3 plantillas jugables completas</li>
-        <li>Motor de juegos incluido, sin internet</li>
-        <li>Guía corta del motor en español</li>
-        <li>Edita el código y ejecuta tu versión</li>
-      </ul>
-      <button type="button" data-producto="pack-juegos-3d">Comprar $15 con PayPal</button>
+      <p>Fortaleza, Carrera y Pelota 3D editables.</p>
+      <details class="incluye"><summary>Qué incluye</summary>
+        <ul><li>3 plantillas jugables con código Brakvo</li><li>Motor de juegos incluido, sin internet</li><li>Guía corta del motor en español</li></ul>
+      </details>
+      <button type="button" data-producto="pack-juegos-3d">Comprar $15</button>
     </article>
     <article class="card">
-      <h3>📚 Pack Ejemplos y Librerías</h3>
+      <h3>📚 Ejemplos y Librerías</h3>
       <p class="precio">$10 <small>USD</small></p>
-      <p>Ejemplos listos para correr, editar y vender lo que crees.</p>
-      <ul>
-        <li>Tienda/dinero, estadística y mini-juego</li>
-        <li>Inventario y notas completos</li>
-        <li>Guía de las 12 librerías</li>
-        <li>Lo esencial del lenguaje, paso a paso</li>
-      </ul>
-      <button type="button" data-producto="pack-ejemplos-librerias">Comprar $10 con PayPal</button>
+      <p>Ejemplos listos para correr y editar.</p>
+      <details class="incluye"><summary>Qué incluye</summary>
+        <ul><li>Tienda/dinero, estadística y mini-juego</li><li>Inventario y notas completos</li><li>Guía de las 12 librerías</li></ul>
+      </details>
+      <button type="button" data-producto="pack-ejemplos-librerias">Comprar $10</button>
     </article>
     <article class="card destacada">
       <h3>🏰 Todo Creador Brakvo</h3>
       <p class="precio">$25 <small>USD</small></p>
-      <p>Ambos packs completos más el manual PDF de Brakvo.</p>
-      <ul>
-        <li>Plantillas Juegos 3D ($15)</li>
-        <li>Ejemplos y Librerías ($10)</li>
-        <li>Manual completo en PDF incluido</li>
-        <li>Todo en una sola descarga</li>
-      </ul>
-      <button type="button" data-producto="todo-creador-brakvo">Comprar $25 con PayPal</button>
+      <p>Ambos packs + manual PDF.</p>
+      <details class="incluye"><summary>Qué incluye</summary>
+        <ul><li>Plantillas Juegos 3D ($15)</li><li>Ejemplos y Librerías ($10)</li><li>Manual completo en PDF, una descarga</li></ul>
+      </details>
+      <button type="button" data-producto="todo-creador-brakvo">Comprar $25</button>
     </article>
   </div>
-
   <div class="email-row">
     <label for="email">Email</label>
     <input id="email" type="email" autocomplete="email" placeholder="tu@email.com">
-    <span>Email opcional, solo soporte. Tu descarga y recibo PDF salen en la página al pagar.</span>
+    <span>Opcional, solo soporte.</span>
   </div>
   <p id="compra-estado" aria-live="polite"></p>
 
-  <h2>🧮 Calculadora del reparto 85/15</h2>
-  <p class="sub">El 85/15 se calcula sobre el <strong>neto</strong>, no sobre el precio bruto: primero PayPal cobra su comisión. Ejemplo real con $10: comisión estimada $0.84, neto $9.16, creador <strong>$7.79</strong>, Brakvo <strong>$1.37</strong>. No son $8.50/$1.50.</p>
-  <section class="panel calc" aria-label="Calculadora de reparto">
-    <div>
-      <label for="calc-precio">Precio de tu producto (USD)</label>
-      <input id="calc-precio" type="number" min="1" max="500" step="0.01" value="10">
-      <p class="nota">Comisión PayPal estimada: 3.49% + $0.49 por venta. La comisión real que cobre PayPal en cada pago es la que manda en el ledger.</p>
+  <details class="acordeon" id="calculadora">
+    <summary>🧮 Calcula tu 85%</summary>
+    <div class="cuerpo">
+      <div class="calc">
+        <div>
+          <label for="calc-precio">Precio (USD)</label>
+          <input id="calc-precio" type="number" min="1" max="500" step="0.01" value="10">
+        </div>
+        <table class="tabla">
+          <tr><td>Bruto</td><td id="calc-bruto">$10.00</td></tr>
+          <tr><td>Comisión PayPal est.</td><td id="calc-fee">−$0.84</td></tr>
+          <tr><td>Neto</td><td id="calc-neto">$9.16</td></tr>
+          <tr class="total"><td>Tú (85%)</td><td id="calc-creador">$7.79</td></tr>
+          <tr><td>Brakvo (15%)</td><td id="calc-brakvo">$1.37</td></tr>
+        </table>
+      </div>
+      <p class="nota" style="margin:8px 0 0">El 85/15 es del neto tras la comisión de PayPal (estimada 3.49% + $0.49; la real manda en el ledger).</p>
     </div>
-    <table class="tabla">
-      <tr><td>Precio bruto</td><td id="calc-bruto">$10.00</td></tr>
-      <tr><td>Comisión PayPal (estimada)</td><td id="calc-fee">−$0.84</td></tr>
-      <tr><td>Neto a repartir</td><td id="calc-neto">$9.16</td></tr>
-      <tr class="total"><td>Tú, creador (85% del neto)</td><td id="calc-creador">$7.79</td></tr>
-      <tr><td>Brakvo (15% del neto)</td><td id="calc-brakvo">$1.37</td></tr>
-    </table>
+  </details>
+
+  <details class="acordeon" id="vender">
+    <summary>🚀 Vende tu creación</summary>
+    <div class="cuerpo">
+      <p>Envía tu juego o programa hecho con Brakvo. Lo revisamos antes de publicar y creas tu <strong>código privado</strong> (si ya tienes, pon el mismo).</p>
+      <form class="vende" id="form-solicitud" novalidate>
+        <div>
+          <label for="sol-producto">Producto</label>
+          <input id="sol-producto" maxlength="120" placeholder="Ej. Carreras del Malecón 3D" required>
+        </div>
+        <div>
+          <label for="sol-creador">Tu nombre</label>
+          <input id="sol-creador" maxlength="120" placeholder="Ej. María de Ponce" required>
+        </div>
+        <div>
+          <label for="sol-email">Email de PayPal</label>
+          <input id="sol-email" type="email" autocomplete="email" placeholder="tu@paypal.com" required>
+        </div>
+        <div>
+          <label for="sol-precio">Precio USD ($1–$500)</label>
+          <input id="sol-precio" type="number" min="1" max="500" step="0.01" value="10" required>
+        </div>
+        <div>
+          <label for="sol-codigo">🔐 Código privado (mín. 6)</label>
+          <input id="sol-codigo" type="password" autocomplete="new-password" minlength="6" maxlength="128" placeholder="Solo tú debes saberlo" required>
+        </div>
+        <div>
+          <label for="sol-codigo2">Repite tu código</label>
+          <input id="sol-codigo2" type="password" autocomplete="new-password" minlength="6" maxlength="128" placeholder="Otra vez" required>
+        </div>
+        <div class="ancho">
+          <label for="sol-descripcion">Descripción y entrega</label>
+          <textarea id="sol-descripcion" maxlength="2000" placeholder="Qué es, qué trae y cómo se entrega. Ej. Juego 3D, ZIP con guía, hecho por mí." required></textarea>
+        </div>
+        <div class="ancho">
+          <label for="sol-enlace">Enlace o demo (opcional)</label>
+          <input id="sol-enlace" type="url" maxlength="500" placeholder="https://...">
+        </div>
+        <div class="oculto-hp" aria-hidden="true">
+          <label for="sol-web">No rellenes esto</label>
+          <input id="sol-web" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="ancho check">
+          <input id="sol-terminos" type="checkbox">
+          <label for="sol-terminos">Acepto los <a href="#terminos">términos</a>: <strong>85/15 del neto</strong>, cobro sin mínimo por la cantidad que desee (3 días laborables, hoy manual), reembolsos revierten el reparto, mi producto es mío y legal, y mi código privado protege mi balance.</label>
+        </div>
+        <div class="ancho">
+          <button type="submit" id="sol-boton">Enviar mi solicitud</button>
+        </div>
+      </form>
+      <p id="solicitud-estado" aria-live="polite"></p>
+    </div>
+  </details>
+
+  <details class="acordeon" id="pedir-pago">
+    <summary>💸 Pedir mi pago · sin mínimo</summary>
+    <div class="cuerpo">
+      <p>Pide la <strong>cantidad que desees</strong> de tu balance acumulado, todo o una parte. Se reserva para ti y se paga a tu PayPal en <strong>3 días laborables</strong> (hoy manual; automático cuando PayPal apruebe Payouts).</p>
+      <form class="vende" id="form-pago" novalidate>
+        <div>
+          <label for="pago-email">Email de PayPal</label>
+          <input id="pago-email" type="email" autocomplete="email" placeholder="tu@paypal.com" required>
+        </div>
+        <div>
+          <label for="pago-cantidad">Cantidad USD</label>
+          <input id="pago-cantidad" type="number" min="0.01" step="0.01" placeholder="Ej. 5.00" required>
+        </div>
+        <div class="ancho">
+          <label for="pago-codigo">🔐 Código privado</label>
+          <input id="pago-codigo" type="password" autocomplete="current-password" maxlength="128" placeholder="El que creaste al enviar tu producto" required>
+        </div>
+        <div class="ancho">
+          <label for="pago-nota">Nota (opcional)</label>
+          <input id="pago-nota" maxlength="300" placeholder="Ej. Cobro una parte y dejo el resto">
+        </div>
+        <div class="oculto-hp" aria-hidden="true">
+          <label for="pago-web">No rellenes esto</label>
+          <input id="pago-web" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="ancho">
+          <button type="submit" id="pago-boton">Pedir mi pago</button>
+        </div>
+      </form>
+      <p id="pago-estado" aria-live="polite"></p>
+      <p class="nota" style="margin:6px 0 0">Sin tu código no se muestra balance ni se procesa la solicitud. ¿Lo olvidaste? Reseteo por WhatsApp <a href="https://wa.me/17879148153?text=Hola%20Israel%2C%20soy%20creador%20de%20la%20Tienda%20Brakvo%20y%20olvid%C3%A9%20mi%20c%C3%B3digo%20privado.%20Quiero%20resetearlo.">787 914 8153</a> verificando tu identidad.</p>
+    </div>
+  </details>
+
+  <details class="acordeon" id="cambiar-codigo">
+    <summary>🔐 Cambiar mi código</summary>
+    <div class="cuerpo">
+      <p>Usa tu código actual, o el <strong>temporal</strong> de reseteo una sola vez para poner uno nuevo.</p>
+      <form class="vende" id="form-codigo" novalidate>
+        <div>
+          <label for="codigo-email">Email de PayPal</label>
+          <input id="codigo-email" type="email" autocomplete="email" placeholder="tu@paypal.com" required>
+        </div>
+        <div>
+          <label for="codigo-actual">Código actual o temporal</label>
+          <input id="codigo-actual" type="password" autocomplete="current-password" maxlength="128" required>
+        </div>
+        <div>
+          <label for="codigo-nuevo">Código nuevo (mín. 6)</label>
+          <input id="codigo-nuevo" type="password" autocomplete="new-password" minlength="6" maxlength="128" required>
+        </div>
+        <div>
+          <label for="codigo-nuevo2">Repite el nuevo</label>
+          <input id="codigo-nuevo2" type="password" autocomplete="new-password" minlength="6" maxlength="128" required>
+        </div>
+        <div class="oculto-hp" aria-hidden="true">
+          <label for="codigo-web">No rellenes esto</label>
+          <input id="codigo-web" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="ancho">
+          <button type="submit" id="codigo-boton">Cambiar mi código</button>
+        </div>
+      </form>
+      <p id="codigo-estado" aria-live="polite"></p>
+    </div>
+  </details>
+
+  <h2 id="terminos">📜 Términos en corto</h2>
+  <section class="terminos-caja" aria-label="Términos para vendedores">
+    <ul class="terminos-grid">
+      <li>💰 <strong>Reparto 85/15 del neto</strong> tras comisión PayPal. Ej. $10 → neto $9.16 → tú $7.79, Brakvo $1.37.</li>
+      <li>💸 <strong>Cobro sin mínimo:</strong> pides la cantidad que desees de tu balance; pago en 3 días laborables, hoy manual (PayPal no aprobó Payouts aún; automático cuando lo apruebe).</li>
+      <li>🔐 <strong>Código privado:</strong> sin código no se muestra tu balance ni se procesa tu pago. Se guarda cifrado; reseteo por WhatsApp 787 914 8153 verificando identidad.</li>
+      <li>🏢 <strong>Quién paga:</strong> IRA Digital Services (isrrrawebsymuchomas@gmail.com). Ledger por venta con identificador único: nunca doble pago.</li>
+      <li>🔎 <strong>Revisión:</strong> tu producto debe ser tuyo, hecho con Brakvo, funcional y legal. Las librerías son gratis sin regalías; el 15% solo aplica en esta tienda.</li>
+      <li>↩️ <strong>Reembolsos</strong> revierten el reparto (si ya cobraste, se descuenta del próximo balance). Los packs oficiales son de Brakvo: 85% y 15% quedan en casa.</li>
+    </ul>
   </section>
 
-  <h2>🚀 Vende tu creación</h2>
-  <p class="sub">¿Hiciste un juego o programa con Brakvo? Envía tu solicitud. La revisamos antes de publicar; si se aprueba, tu producto sale en esta tienda y cobras tu 85% del neto de cada venta. Al enviar creas tu <strong>código privado de creador</strong>: guárdalo y no lo compartas, porque protege tu balance y tus pagos. Si ya tienes código, pon el mismo.</p>
-  <section class="panel">
-    <form class="vende" id="form-solicitud" novalidate>
-      <div>
-        <label for="sol-producto">Nombre de tu producto</label>
-        <input id="sol-producto" maxlength="120" placeholder="Ej. Carreras del Malecón 3D" required>
-      </div>
-      <div>
-        <label for="sol-creador">Tu nombre de creador</label>
-        <input id="sol-creador" maxlength="120" placeholder="Ej. María de Ponce" required>
-      </div>
-      <div>
-        <label for="sol-email">Tu email de PayPal (ahí te pagamos)</label>
-        <input id="sol-email" type="email" autocomplete="email" placeholder="tu@paypal.com" required>
-      </div>
-      <div>
-        <label for="sol-precio">Precio en USD ($1 a $500)</label>
-        <input id="sol-precio" type="number" min="1" max="500" step="0.01" value="10" required>
-      </div>
-      <div>
-        <label for="sol-codigo">🔐 Crea tu código privado (mínimo 6 caracteres)</label>
-        <input id="sol-codigo" type="password" autocomplete="new-password" minlength="6" maxlength="128" placeholder="Solo tú debes saberlo" required>
-      </div>
-      <div>
-        <label for="sol-codigo2">Repite tu código privado</label>
-        <input id="sol-codigo2" type="password" autocomplete="new-password" minlength="6" maxlength="128" placeholder="Escríbelo otra vez" required>
-      </div>
-      <div class="ancho">
-        <label for="sol-descripcion">Descripción: qué es, qué trae y cómo se entrega</label>
-        <textarea id="sol-descripcion" maxlength="2000" placeholder="Ej. Juego 3D de carreras hecho en Brakvo, 3 pistas, se entrega como ZIP con el juego y guía. Lo hice yo completo." required></textarea>
-      </div>
-      <div class="ancho">
-        <label for="sol-enlace">Enlace a tu creación o demo (opcional)</label>
-        <input id="sol-enlace" type="url" maxlength="500" placeholder="https://...">
-      </div>
-      <div class="oculto-hp" aria-hidden="true">
-        <label for="sol-web">No rellenes esto</label>
-        <input id="sol-web" tabindex="-1" autocomplete="off">
-      </div>
-      <div class="ancho check">
-        <input id="sol-terminos" type="checkbox">
-        <label for="sol-terminos">Acepto los <a href="#terminos">términos de vendedor</a>: <strong>85/15 del neto</strong>, cobro <strong>sin mínimo</strong> pidiendo la cantidad que desee de mi balance acumulado (pago en 3 días laborables; hoy manual), reembolsos revierten el reparto, mi producto es mío y legal, y mi <strong>código privado</strong> protege mi balance: sin código no se muestra balance ni se procesa mi solicitud de pago.</label>
-      </div>
-      <div class="ancho">
-        <button type="submit" id="sol-boton">Enviar mi solicitud de creador</button>
-      </div>
-    </form>
-    <p id="solicitud-estado" aria-live="polite"></p>
-  </section>
-
-  <h2>💸 Pedir mi pago</h2>
-  <p class="sub">¿Ya vendiste en la Tienda Brakvo? <strong>No hay mínimo para cobrar.</strong> Pide tu pago cuando quieras, por la <strong>cantidad que desees</strong> hasta tu balance acumulado disponible: todo, una parte, lo que tú decidas. Necesitas tu <strong>código privado de creador</strong>: sin código no se muestra tu balance ni se procesa la solicitud, aunque alguien sepa tu email. Esa cantidad queda reservada para ti y se paga a tu email PayPal dentro de <strong>3 días laborables</strong>. Hoy el pago es manual porque PayPal no aprobó Payouts en este momento para IRA Digital Services; cuando se apruebe, tu solicitud podrá procesarse automática.</p>
-  <section class="panel">
-    <form class="vende" id="form-pago" novalidate>
-      <div>
-        <label for="pago-email">Tu email de PayPal (el mismo de tu producto)</label>
-        <input id="pago-email" type="email" autocomplete="email" placeholder="tu@paypal.com" required>
-      </div>
-      <div>
-        <label for="pago-cantidad">Cantidad que deseas cobrar (USD, sin mínimo)</label>
-        <input id="pago-cantidad" type="number" min="0.01" step="0.01" placeholder="Ej. 5.00" required>
-      </div>
-      <div class="ancho">
-        <label for="pago-codigo">🔐 Tu código privado de creador</label>
-        <input id="pago-codigo" type="password" autocomplete="current-password" maxlength="128" placeholder="El código que creaste al enviar tu producto" required>
-      </div>
-      <div class="ancho">
-        <label for="pago-nota">Nota opcional</label>
-        <input id="pago-nota" maxlength="300" placeholder="Ej. Quiero cobrar una parte y dejar el resto acumulado">
-      </div>
-      <div class="oculto-hp" aria-hidden="true">
-        <label for="pago-web">No rellenes esto</label>
-        <input id="pago-web" tabindex="-1" autocomplete="off">
-      </div>
-      <div class="ancho">
-        <button type="submit" id="pago-boton">Pedir mi pago</button>
-      </div>
-    </form>
-    <p id="pago-estado" aria-live="polite"></p>
-    <p class="nota">Con tu código correcto, si pides más de tu balance disponible la página te dice tu máximo exacto. Sin código o con código incorrecto no se muestra ningún balance. ¿Olvidaste tu código? Pide reseteo por WhatsApp <a href="https://wa.me/17879148153?text=Hola%20Israel%2C%20soy%20creador%20de%20la%20Tienda%20Brakvo%20y%20olvid%C3%A9%20mi%20c%C3%B3digo%20privado.%20Quiero%20resetearlo.">787 914 8153</a> verificando tu identidad con Israel: te dará un código temporal de un solo uso para cambiarlo abajo. ¿Necesitas ayuda? WhatsApp <a href="https://wa.me/17879148153?text=Hola%20Israel%2C%20soy%20creador%20de%20la%20Tienda%20Brakvo%20y%20necesito%20ayuda%20con%20mi%20pago.">787 914 8153</a>.</p>
-  </section>
-
-  <h2>🔐 Cambiar mi código</h2>
-  <p class="sub">Cambia tu código privado cuando quieras con tu código actual. Si Israel te dio un <strong>código temporal</strong> por reseteo, úsalo aquí una vez para poner tu código nuevo: hasta cambiarlo no podrás pedir pago. ¿Lo olvidaste? Pide reseteo por WhatsApp <a href="https://wa.me/17879148153?text=Hola%20Israel%2C%20soy%20creador%20de%20la%20Tienda%20Brakvo%20y%20olvid%C3%A9%20mi%20c%C3%B3digo%20privado.%20Quiero%20resetearlo.">787 914 8153</a> verificando tu identidad.</p>
-  <section class="panel">
-    <form class="vende" id="form-codigo" novalidate>
-      <div>
-        <label for="codigo-email">Tu email de PayPal</label>
-        <input id="codigo-email" type="email" autocomplete="email" placeholder="tu@paypal.com" required>
-      </div>
-      <div>
-        <label for="codigo-actual">Código actual o temporal</label>
-        <input id="codigo-actual" type="password" autocomplete="current-password" maxlength="128" required>
-      </div>
-      <div>
-        <label for="codigo-nuevo">Código nuevo (mínimo 6 caracteres)</label>
-        <input id="codigo-nuevo" type="password" autocomplete="new-password" minlength="6" maxlength="128" required>
-      </div>
-      <div>
-        <label for="codigo-nuevo2">Repite tu código nuevo</label>
-        <input id="codigo-nuevo2" type="password" autocomplete="new-password" minlength="6" maxlength="128" required>
-      </div>
-      <div class="oculto-hp" aria-hidden="true">
-        <label for="codigo-web">No rellenes esto</label>
-        <input id="codigo-web" tabindex="-1" autocomplete="off">
-      </div>
-      <div class="ancho">
-        <button type="submit" id="codigo-boton">Cambiar mi código privado</button>
-      </div>
-    </form>
-    <p id="codigo-estado" aria-live="polite"></p>
-  </section>
-
-  <h2 id="terminos">📜 Términos claros, sin letra pequeña escondida</h2>
-  <p class="sub">Lo esencial en tarjetas. Esto es lo que aceptas al enviar tu solicitud de vendedor.</p>
-  <section class="terminos-grid" aria-label="Términos para vendedores">
-    <article class="termino-card">
-      <h3>💰 Reparto 85/15</h3>
-      <p><strong>85% para ti, 15% para Brakvo</strong>, sobre el <strong>neto</strong> tras la comisión de PayPal. Ejemplo: venta de $10 → comisión estimada $0.84 → neto $9.16 → tú <strong>$7.79</strong>, Brakvo $1.37.</p>
-    </article>
-    <article class="termino-card">
-      <h3>💸 Cuándo cobras: cuando tú pidas</h3>
-      <p><strong>Sin mínimo.</strong> Pide tu pago cuando quieras en el formulario <strong>«Pedir mi pago»</strong>, por la <strong>cantidad que desees</strong> hasta tu balance acumulado disponible: todo o una parte. Esa cantidad queda reservada para ti y se paga a tu email PayPal dentro de <strong>3 días laborables</strong>. Hoy es <strong>manual</strong>: PayPal no aprobó Payouts en este momento para IRA Digital Services; cuando se apruebe, tu solicitud podrá procesarse automática.</p>
-    </article>
-    <article class="termino-card">
-      <h3>🔐 Tu código privado protege tu balance</h3>
-      <p>Al enviar tu producto creas tu <strong>código privado</strong> (mínimo 6 caracteres). Guárdalo y no lo compartas: <strong>sin código no se muestra tu balance ni se procesa tu solicitud de pago</strong>, aunque alguien sepa tu email PayPal. Se guarda solo como huella cifrada, nunca en claro. ¿Lo olvidaste? Reseteo por WhatsApp 787 914 8153 verificando tu identidad: recibes un código temporal para cambiarlo.</p>
-    </article>
-    <article class="termino-card">
-      <h3>🏢 Quién te paga</h3>
-      <p>El pago del comprador cae a la cuenta Business <strong>IRA Digital Services</strong> (isrrrawebsymuchomas@gmail.com) de Israel Requena Arzuaga, y tu 85% se paga desde ahí. Pides tu pago en el formulario de arriba; WhatsApp <a href="https://wa.me/17879148153?text=Hola%20Israel%2C%20soy%20creador%20de%20la%20Tienda%20Brakvo%20y%20necesito%20ayuda%20con%20mi%20pago.">787 914 8153</a> queda solo como ayuda.</p>
-    </article>
-    <article class="termino-card">
-      <h3>🧾 Ledger transparente</h3>
-      <p>Cada venta queda registrada: bruto, comisión, neto, tu 85% y el 15% de Brakvo. Tu balance disponible descuenta lo ya pagado y lo reservado en solicitudes pendientes, para que el mismo dinero no se pida dos veces. Cada solicitud y pago lleva un identificador único: nunca doble pago, nunca pago perdido. Nada se marca pagado sin envío real.</p>
-    </article>
-    <article class="termino-card">
-      <h3>🔎 Revisión antes de publicar</h3>
-      <p>Ningún producto sale sin revisión previa. Debe ser <strong>tuyo, hecho con Brakvo, funcional y legal</strong>. Nada copiado, nada ilegal, nada que engañe al comprador.</p>
-    </article>
-    <article class="termino-card">
-      <h3>↩️ Reembolsos</h3>
-      <p>Si PayPal reembolsa o revierte una venta, la entrega se revoca y el reparto de esa venta se revierte en el ledger. Si ya cobraste ese 85%, se descuenta de tu próximo balance.</p>
-    </article>
-    <article class="termino-card">
-      <h3>©️ Tu producto es tuyo</h3>
-      <p>Tus programas siguen siendo tuyos y las librerías estándar de Brakvo son <strong>gratis también en programas comerciales, sin regalías</strong>. El 15% solo aplica a ventas hechas en esta tienda.</p>
-    </article>
-    <article class="termino-card">
-      <h3>🏰 Productos oficiales</h3>
-      <p>Los packs de arriba son de Brakvo (Israel Requena Arzuaga); en ellos el 85% y el 15% quedan en casa.</p>
-    </article>
-  </section>
-
-  <h2>❓ Preguntas frecuentes</h2>
-  <section class="faq">
-    <section>
-      <h3>¿Cuándo cobro mi 85%?</h3>
-      <p>Cuando tú lo pidas. <strong>No hay mínimo:</strong> en el formulario «Pedir mi pago» pones tu email PayPal, tu <strong>código privado</strong> y la <strong>cantidad que desees</strong> hasta tu balance acumulado disponible, y se te paga dentro de <strong>3 días laborables</strong>. Puedes pedir todo tu balance o solo una parte y dejar el resto acumulado. Hoy el pago es manual porque PayPal no aprobó Payouts en este momento para IRA Digital Services; cuando se apruebe, tu solicitud podrá procesarse automática. WhatsApp 787 914 8153 solo como ayuda.</p>
-    </section>
-    <section>
-      <h3>¿Para qué es mi código privado?</h3>
-      <p>Protege tu dinero: <strong>sin código no se muestra tu balance ni se procesa tu solicitud de pago</strong>, aunque alguien conozca tu email PayPal. Lo creas al enviar tu producto (mínimo 6 caracteres), se guarda solo como huella cifrada y puedes cambiarlo en «Cambiar mi código». Si lo olvidas, pide reseteo por WhatsApp 787 914 8153 verificando tu identidad con Israel.</p>
-    </section>
-    <section>
-      <h3>¿El 85% es del precio completo?</h3>
-      <p>No: es del neto tras la comisión de PayPal. En una venta de $10 con comisión estimada de $0.84, el neto es $9.16 y tu 85% es $7.79. La calculadora de arriba te lo muestra con tu precio.</p>
-    </section>
-    <section>
+  <details class="mini">
+    <summary>❓ Preguntas frecuentes</summary>
+    <div class="cuerpo">
       <h3>¿Cómo recibo lo que compré?</h3>
-      <p>Al confirmar PayPal, la página de confirmación te da el botón de descarga ZIP y tu recibo PDF. Guarda ese enlace: lleva tu token personal de descarga.</p>
-    </section>
-    <section>
+      <p>Al confirmar PayPal, la página te da la descarga ZIP y tu recibo PDF. Guarda ese enlace: lleva tu token personal.</p>
       <h3>¿Puedo vender fuera de la tienda?</h3>
-      <p>Sí. Tus programas son tuyos y las librerías son gratis sin regalías. El 15% de Brakvo solo aplica a ventas hechas dentro de esta tienda, donde nosotros ponemos el escaparate, el cobro y la entrega.</p>
-    </section>
-    <section>
-      <h3>¿Qué pasa si me reembolsan una venta?</h3>
-      <p>Se revoca la entrega al comprador y el reparto de esa venta se revierte en el ledger. Si ya cobraste ese 85%, se descuenta de tu próximo balance.</p>
-    </section>
-    <section>
-      <h3>¿Necesito cuenta para comprar o vender?</h3>
-      <p>Para comprar no: email opcional y pagas con PayPal. Para vender necesitas tu email de PayPal, crear tu código privado y pasar la revisión de tu producto.</p>
-    </section>
-  </section>
+      <p>Sí. Tu producto es tuyo y las librerías son gratis sin regalías. El 15% solo aplica a ventas dentro de esta tienda.</p>
+      <h3>¿Necesito cuenta?</h3>
+      <p>Para comprar no: email opcional y pagas con PayPal. Para vender: email de PayPal, tu código privado y pasar la revisión.</p>
+      <h3>¿Y si me reembolsan una venta?</h3>
+      <p>Se revoca la entrega y el reparto se revierte; si ya cobraste, se descuenta de tu próximo balance.</p>
+    </div>
+  </details>
 
-  <section class="panel" style="margin-top:22px">
-    <h3 style="margin-top:0">In English, in short</h3>
-    <p class="nota" style="font-size:.95rem">Brakvo Store: build with Brakvo, sell here, keep <strong>85% of the net</strong> after PayPal's fee (example: $10 sale, ~$0.84 fee, $9.16 net, you get $7.79, Brakvo $1.37). There is <strong>no minimum to get paid</strong>: request your payment whenever you want, for <strong>any amount you choose</strong> up to your accumulated available balance, using the “Pedir mi pago” form above with your PayPal email and your <strong>private creator code</strong> (created when you submit your product; without it, no balance is shown and no payment request is processed). Forgot it? Ask for a reset on WhatsApp 787 914 8153 after identity verification. That amount is reserved for you and paid to your PayPal email within 3 business days. It is <strong>manual today</strong> because PayPal did not approve Payouts at this time for the IRA Digital Services business account; once approved, your request can be processed automatically. Every sale is recorded in a ledger marked pending/queued/paid with date, and each payout has a unique id so it never pays twice. Official packs above download as ZIP with a PDF receipt right after PayPal confirms.</p>
-  </section>
+  <details class="mini">
+    <summary>🇺🇸 In English, in short</summary>
+    <div class="cuerpo">
+      <p>Build with Brakvo, sell here, keep <strong>85% of the net</strong> after PayPal's fee ($10 sale → $9.16 net → you $7.79, Brakvo $1.37). <strong>No minimum payout:</strong> request any amount up to your accumulated balance with your PayPal email and private creator code; paid within 3 business days, manual today until PayPal approves Payouts. Without your code, no balance is shown. Forgot it? WhatsApp 787 914 8153.</p>
+    </div>
+  </details>
 
   <footer>
-    <nav aria-label="Enlaces finales">
-      <a href="./">Playground</a>
-      <a href="juegos.html">Juegos</a>
-      <a href="librerias.html">Librerías</a>
-      <a href="comunidad.html">Comunidad</a>
-      <a href="precios.html">Precios</a>
-      <a href="https://github.com/shaseypr/Brakvo">GitHub</a>
-    </nav>
-    <p>Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.<br>© 2026 Israel Requena Arzuaga. Todos los derechos reservados. Soporte WhatsApp 787 914 8153.</p>
+    <p>Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga.</p>
+    <p>© 2026 Israel Requena Arzuaga · Soporte WhatsApp 787 914 8153 · <a href="comunidad.html">Comunidad</a> · <a href="https://github.com/shaseypr/Brakvo">GitHub</a></p>
   </footer>
 </main>
 
@@ -547,6 +507,15 @@ footer nav{justify-content:center;margin-bottom:8px}
       botonCodigo.disabled = false;
     });
   });
+})();
+</script>
+<script>
+(function () {
+  function abrir(id) { var d = document.getElementById(id); if (d && d.tagName === 'DETAILS') d.open = true; }
+  document.querySelectorAll('[data-abrir]').forEach(function (a) {
+    a.addEventListener('click', function () { abrir(a.dataset.abrir); });
+  });
+  if (location.hash) abrir(location.hash.slice(1));
 })();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(function(){});</script>

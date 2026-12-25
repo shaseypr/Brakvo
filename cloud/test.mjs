@@ -51,7 +51,7 @@ const env = {
   DB: dbReal(),
   BRAKVO_ADMIN_SECRETO: 'secreto-de-prueba',
   PAYPAL_RECEPTOR: 'shaseytheproducer@gmail.com',
-  SITIO_URL: 'https://shaseypr.github.io/Brakvo',
+  SITIO_URL: 'https://brakvo.pages.dev',
   API_URL: 'https://brakvo-cloud.shaseytheproducer.workers.dev',
 };
 const req = (ruta, opciones = {}) =>

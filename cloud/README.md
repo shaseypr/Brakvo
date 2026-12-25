@@ -4,9 +4,9 @@ Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel 
 © 2026 Israel Requena Arzuaga. Todos los derechos reservados. Licencia Propietaria Brakvo.
 
 API en producción: `https://brakvo-cloud.shaseytheproducer.workers.dev`
-Comprar: https://shaseypr.github.io/Brakvo/precios.html#comprar ·
+Comprar: https://brakvo.pages.dev/precios.html#comprar ·
 Guía clientes/IA: [`../docs/cloud.md`](../docs/cloud.md) ·
-Página pública: https://shaseypr.github.io/Brakvo/cloud.html
+Página pública: https://brakvo.pages.dev/cloud.html
 
 ## Cómo corre solo el negocio
 

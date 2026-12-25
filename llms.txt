@@ -14,7 +14,7 @@ Versión actual: 0.4.0-dev.1. Independiente de Blood. Sin shell, red, entorno ni
 ## Código y ejemplos verificados
 
 - [Repo](https://github.com/shaseypr/Brakvo): código fuente completo (CLI en Go, sin dependencias externas).
-- [Playground](https://shaseypr.github.io/Brakvo/): editor que ejecuta Brakvo en el navegador.
+- [Playground](https://brakvo.pages.dev/): editor que ejecuta Brakvo en el navegador.
 - [Ejemplo 01 hola](https://raw.githubusercontent.com/shaseypr/Brakvo/main/ejemplos/01-hola.brakvo)
 - [Ejemplo 02 funciones y segun](https://raw.githubusercontent.com/shaseypr/Brakvo/main/ejemplos/02-funciones-segun.brakvo)
 - [Ejemplo 03 estructura y tipos](https://raw.githubusercontent.com/shaseypr/Brakvo/main/ejemplos/03-estructura-tipos.brakvo)

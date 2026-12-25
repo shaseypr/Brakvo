@@ -52,7 +52,7 @@ const PAQUETES = {
 function config(env) {
   return {
     receptor: (env.PAYPAL_RECEPTOR || 'shaseytheproducer@gmail.com').toLowerCase(),
-    sitio: (env.SITIO_URL || 'https://shaseypr.github.io/Brakvo').replace(/\/+$/, ''),
+    sitio: (env.SITIO_URL || 'https://brakvo.pages.dev').replace(/\/+$/, ''),
     api: (env.API_URL || 'https://brakvo-cloud.shaseytheproducer.workers.dev').replace(/\/+$/, ''),
     paypal: (env.PAYPAL_URL || 'https://www.paypal.com/cgi-bin/webscr').replace(/\/+$/, ''),
     ipnVerificacion:
@@ -174,7 +174,7 @@ async function ejecutar(request, env) {
       {
         ok: false,
         error:
-          'Falta el header X-Brakvo-Clave. Prueba con la clave demo pública "brakvo-demo" o compra automática en https://shaseypr.github.io/Brakvo/precios.html',
+          'Falta el header X-Brakvo-Clave. Prueba con la clave demo pública "brakvo-demo" o compra automática en https://brakvo.pages.dev/precios.html',
       },
       401,
     );
@@ -211,7 +211,7 @@ async function ejecutar(request, env) {
       return json(
         {
           ok: false,
-          error: `Clave demo agotada por hoy (${DEMO_POR_DIA_IP}/día por IP). Compra automática: 10,000 ejecuciones $10 o 100,000 por $50 en https://shaseypr.github.io/Brakvo/precios.html`,
+          error: `Clave demo agotada por hoy (${DEMO_POR_DIA_IP}/día por IP). Compra automática: 10,000 ejecuciones $10 o 100,000 por $50 en https://brakvo.pages.dev/precios.html`,
           ejecuciones_restantes: 0,
           demo: true,
         },
@@ -229,7 +229,7 @@ async function ejecutar(request, env) {
         {
           ok: false,
           error:
-            'Demo global agotada por hoy. Compra automática: 10,000 ejecuciones $10 o 100,000 por $50 en https://shaseypr.github.io/Brakvo/precios.html',
+            'Demo global agotada por hoy. Compra automática: 10,000 ejecuciones $10 o 100,000 por $50 en https://brakvo.pages.dev/precios.html',
           ejecuciones_restantes: 0,
           demo: true,
         },
@@ -256,7 +256,7 @@ async function ejecutar(request, env) {
         {
           ok: false,
           error:
-            'Paquete agotado. Compra otro paquete automático en https://shaseypr.github.io/Brakvo/precios.html (10,000 por $10 o 100,000 por $50).',
+            'Paquete agotado. Compra otro paquete automático en https://brakvo.pages.dev/precios.html (10,000 por $10 o 100,000 por $50).',
           ejecuciones_restantes: 0,
         },
         402,
@@ -731,7 +731,7 @@ export default {
           },
           demo: `Clave demo pública "${CLAVE_DEMO}": ${DEMO_POR_DIA_IP} ejecuciones/día por IP.`,
           paquetes:
-            '10,000 ejecuciones $10 · 100,000 ejecuciones $50 · compra automática en https://shaseypr.github.io/Brakvo/precios.html · soporte WhatsApp 787 914 8153',
+            '10,000 ejecuciones $10 · 100,000 ejecuciones $50 · compra automática en https://brakvo.pages.dev/precios.html · soporte WhatsApp 787 914 8153',
           sandbox: 'Sin archivos, sin red, sin shell, sin entorno. Límites de pasos/salida activos.',
         });
       }

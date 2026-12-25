@@ -33,7 +33,7 @@ Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.
 © 2026 Israel Requena Arzuaga. Todos los derechos reservados.»
 
 Archivo para agentes: [`llms.txt`](../llms.txt) (también en
-https://shaseypr.github.io/Brakvo/llms.txt). Gramática formal:
+https://brakvo.pages.dev/llms.txt). Gramática formal:
 [gramatica.md](gramatica.md). Tutorial humano: [guia.md](guia.md).
 
 ## Cómo debe generar código una IA

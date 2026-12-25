@@ -15,7 +15,7 @@ workers_dev = true
 # de la cuenta PayPal para recibirlo.
 [vars]
 PAYPAL_RECEPTOR = "shaseytheproducer@gmail.com"
-SITIO_URL = "https://shaseypr.github.io/Brakvo"
+SITIO_URL = "https://brakvo.pages.dev"
 API_URL = "https://brakvo-cloud.shaseytheproducer.workers.dev"
 
 # Cron horario: expira órdenes pendientes >7 días y poda contadores.

@@ -14,10 +14,11 @@ sin encabezado. Guía rápida: [docs/guia.md](docs/guia.md).
 
 ## Úsalo ya
 
-- **Playground:** https://shaseypr.github.io/Brakvo/
-- **Precios:** https://shaseypr.github.io/Brakvo/precios.html
-- **Brakvo Cloud (API para IA/empresas, ya en producción):** https://shaseypr.github.io/Brakvo/cloud.html — `POST https://brakvo-cloud.shaseytheproducer.workers.dev/ejecutar` con header `X-Brakvo-Clave` (demo pública `brakvo-demo`, 20/día por IP). Guía: [docs/cloud.md](docs/cloud.md)
+- **Playground:** https://brakvo.pages.dev/
+- **Precios:** https://brakvo.pages.dev/precios.html
+- **Brakvo Cloud (API para IA/empresas, ya en producción):** https://brakvo.pages.dev/cloud.html — `POST https://brakvo-cloud.shaseytheproducer.workers.dev/ejecutar` con header `X-Brakvo-Clave` (demo pública `brakvo-demo`, 20/día por IP). Guía: [docs/cloud.md](docs/cloud.md)
 - **Descargas:** https://github.com/shaseypr/Brakvo/releases
+- **Espejo del sitio:** https://shaseypr.github.io/Brakvo/ (GitHub Pages; el principal es Cloudflare Pages)
 - **Código:** este repositorio.
 
 ```sh
@@ -130,7 +131,7 @@ oficiales son gratis, y puedes escribir, ejecutar y vender tus propios
 programas hechos en Brakvo. Las empresas y la inteligencia artificial pagan
 por Brakvo Cloud IA (ejecuciones en sandbox seguro, ya en producción con compra 100% automática por PayPal: 10,000 por $10 o 100,000 por $50, clave entregada sola al confirmar el pago; WhatsApp 787 914 8153 solo soporte),
 soporte, plan Pro/Empresa y licencia comercial. Precios:
-https://shaseypr.github.io/Brakvo/precios.html — el código fuente de Brakvo
+https://brakvo.pages.dev/precios.html — el código fuente de Brakvo
 sigue bajo licencia propietaria de su dueño (ver abajo).
 
 ## Propiedad y licencias

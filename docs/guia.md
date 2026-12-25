@@ -118,5 +118,5 @@ brakvo probar programa.brakvo
 - `ejemplos/notas.brakvo` — app de notas persistentes con `bd.*`.
 - `ejemplos/inventario.brakvo` — inventario con `archivos.*` + página `ui.*`.
 - `ejemplos/benchmark.brakvo` — fib(25) + bucle de un millón.
-- Playground en el navegador: https://shaseypr.github.io/Brakvo/
+- Playground en el navegador: https://brakvo.pages.dev/
 - Extensión VS Code local: carpeta `vscode-brakvo/`.

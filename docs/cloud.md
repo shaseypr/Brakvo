@@ -79,7 +79,7 @@ print(r.json())
 
 Compra **100% automática**, sin esperar a nadie:
 
-1. Entra a https://shaseypr.github.io/Brakvo/precios.html#comprar, pon tu
+1. Entra a https://brakvo.pages.dev/precios.html#comprar, pon tu
    email y escoge paquete.
 2. Pagas en PayPal. Nuestro servidor verifica el pago con PayPal (IPN
    verificado: receptor, monto exacto, USD y transacción única).

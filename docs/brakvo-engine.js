@@ -1130,6 +1130,10 @@ function makeBuiltins() {
       return true;
     },
     assert: null,
+    seno: (ctx, args, line) => { needArgs(ctx, 'seno', args, 1, 1, line); return Math.sin(needNumber(ctx, 'seno', args[0], line)); },
+    coseno: (ctx, args, line) => { needArgs(ctx, 'coseno', args, 1, 1, line); return Math.cos(needNumber(ctx, 'coseno', args[0], line)); },
+    raiz: (ctx, args, line) => { needArgs(ctx, 'raiz', args, 1, 1, line); return Math.sqrt(needNumber(ctx, 'raiz', args[0], line)); },
+    redondear: (ctx, args, line) => { needArgs(ctx, 'redondear', args, 1, 1, line); return Math.round(needNumber(ctx, 'redondear', args[0], line)); },
     booleano: (ctx, args, line) => { needArgs(ctx, 'booleano/bool', args, 1, 1, line); return truthy(args[0]); },
     bool: (ctx, args, line) => { needArgs(ctx, 'booleano/bool', args, 1, 1, line); return truthy(args[0]); }
   };
@@ -1168,6 +1172,15 @@ function lookupId(ctx, env, name, line) {
   const owner = env.find(name);
   if (owner) return owner.vars.get(name);
   if (ctx.structs.has(name)) return { __brakvoCtor: true, name };
+  if (ctx.host && Object.prototype.hasOwnProperty.call(ctx.host, normWord(name))) {
+    const hostFn = ctx.host[normWord(name)];
+    return { __brakvoBuiltin: true, name, fn: (c, args, line) => {
+      let value;
+      try { value = hostFn.apply(null, args); }
+      catch (e) { runtimeErr(c, line, 'Error del juego en ' + name + ': ' + (e && e.message ? e.message : e), 'Host error in ' + name); }
+      return value === undefined ? null : value;
+    } };
+  }
   const builtin = BUILTINS[normWord(name)];
   if (builtin) return { __brakvoBuiltin: true, name, fn: builtin };
   runtimeErr(ctx, line, "Nombre no definido: '" + name + "'", "Undefined name: '" + name + "'");
@@ -1571,4 +1584,80 @@ function runBrakvo(source) {
   }
 }
 
-globalThis.BrakvoPlayground = { runBrakvo, examples: BRAKVO_EXAMPLES };
+/* Sesión persistente con host opcional (juegos): parsea una vez, ejecuta el
+   nivel superior una vez y permite llamar funciones Brakvo cada frame con
+   globals vivos. Sin host, ninguna función externa existe: el sandbox de
+   Cloud/playground queda intacto. El host solo recibe valores simples
+   (números, texto, booleanos, listas) y devuelve valores simples o ids. */
+function formatSessionError(lang, signal) {
+  if (signal instanceof BrakvoError) {
+    return signal.line ? tr(lang, 'Línea ', 'Line ') + signal.line + ': ' + signal.message : signal.message;
+  }
+  if (signal instanceof ReturnSignal) return tr(lang, "'retorna' fuera de una función", "'return' outside a function");
+  if (signal instanceof BreakSignal || signal instanceof ContinueSignal) {
+    return tr(lang, "'romper'/'continua' fuera de un bucle", "'break'/'continue' outside a loop");
+  }
+  return tr(lang, 'Error interno: ', 'Internal error: ') + (signal && signal.message ? signal.message : String(signal));
+}
+function createSession(source, host) {
+  const src = String(source == null ? '' : source);
+  const lang = /brakvo\s*:\s*en\b/i.test(src) ? 'en' : 'es';
+  const hostTable = {};
+  if (host && typeof host === 'object') {
+    for (const key of Object.keys(host)) {
+      if (typeof host[key] === 'function') hostTable[normWord(key)] = host[key];
+    }
+  }
+  const ctx = {
+    lang, steps: 0, depth: 0, output: [], outputLength: 0,
+    structs: new Map(), calledMain: false,
+    host: Object.keys(hostTable).length ? hostTable : null
+  };
+  const globalEnv = new Env(null);
+  let sessionError = null;
+  try {
+    if (src.length > LIMITS.source) {
+      throw new BrakvoError(tr(lang, 'Código demasiado largo (límite ' + LIMITS.source + ' caracteres)',
+        'Code too long (limit ' + LIMITS.source + ' characters)'), null, { fatal: true });
+    }
+    const program = makeParser(tokenize(src, lang), lang).parseProgram();
+    execBlock(ctx, { kind: 'block', stmts: program, line: 1 }, globalEnv, false);
+  } catch (signal) {
+    sessionError = formatSessionError(lang, signal);
+  }
+  function drain() {
+    const out = ctx.output.join('');
+    ctx.output = []; ctx.outputLength = 0;
+    return out;
+  }
+  return {
+    error: sessionError,
+    output: drain(),
+    tiene(nombre) {
+      const owner = globalEnv.find(nombre);
+      return !!(owner && owner.vars.get(nombre) && owner.vars.get(nombre).__brakvoFn);
+    },
+    variable(nombre) {
+      const owner = globalEnv.find(nombre);
+      return owner ? owner.vars.get(nombre) : null;
+    },
+    llamar(nombre, args) {
+      if (sessionError) return { output: '', error: sessionError, valor: null };
+      const owner = globalEnv.find(nombre);
+      const fn = owner ? owner.vars.get(nombre) : null;
+      if (!fn || !fn.__brakvoFn) {
+        return { output: '', error: tr(lang, "No existe la función '" + nombre + "' en tu código",
+          "Function '" + nombre + "' does not exist in your code"), valor: null };
+      }
+      ctx.steps = 0; ctx.depth = 0;
+      try {
+        const valor = callValue(ctx, fn, Array.isArray(args) ? args : [], 1);
+        return { output: drain(), error: null, valor: valor === undefined ? null : valor };
+      } catch (signal) {
+        return { output: drain(), error: formatSessionError(lang, signal), valor: null };
+      }
+    }
+  };
+}
+
+globalThis.BrakvoPlayground = { runBrakvo, createSession, examples: BRAKVO_EXAMPLES };

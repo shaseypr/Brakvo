@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brakvo Juegos 3D — motor 3D potente pero liviano</title>
+<meta name="description" content="Fortaleza Brakvo 3D: juego 3D en el navegador con lógica escrita en Brakvo. Brakvo Juegos, motor 3D potente pero liviano, sin instalar nada.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#081c34">
+<style>
+:root{--bg:#07182b;--panel:#0d2440;--panel2:#102c4e;--text:#f2f7ff;--muted:#b9d6ee;--accent:#35d3ff;--gold:#f5b921;--green:#22c55e;--red:#ef4444;--line:#1d4d79}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#07182b,#030910);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(980px,calc(100% - 24px));margin:auto;padding:16px 0 34px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header img{width:54px;height:54px;border-radius:13px;background:#fff;object-fit:contain}
+h1{font-size:clamp(1.5rem,5vw,2.3rem);margin:0;line-height:1.1}.lema{color:var(--gold);font-weight:800;margin:2px 0 0}
+nav{margin-left:auto;display:flex;gap:12px;flex-wrap:wrap}nav a{color:var(--accent);font-weight:700;text-decoration:none}
+.escenario{position:relative;margin-top:14px;border:2px solid var(--line);border-radius:18px;overflow:hidden;background:#87c7ee}
+canvas{display:block;width:100%;height:min(66vh,560px);min-height:340px;touch-action:none}
+.hud{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none;z-index:4}
+.hud span{background:rgba(8,28,52,.82);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;font-weight:800}
+.mensaje{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;background:rgba(3,9,16,.55);z-index:6;padding:20px}
+.mensaje.visible{display:flex}.mensaje div{background:rgba(8,28,52,.94);border:2px solid var(--gold);border-radius:18px;padding:22px 28px;max-width:440px}
+.mensaje h2{margin:0 0 6px;font-size:1.8rem}.mensaje p{margin:0 0 14px;color:var(--muted)}
+.barra{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px;align-items:center}
+button{border:0;border-radius:11px;padding:11px 16px;font-weight:800;font-size:.98rem;cursor:pointer;background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+button.activo{background:var(--gold);color:#231600;border-color:var(--gold)}
+button.principal{background:var(--green);color:#04150a;border-color:var(--green)}
+.ayuda{color:var(--muted);margin:8px 0 0}
+section.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:16px}
+h2{margin:0 0 8px}textarea{width:100%;min-height:300px;border-radius:12px;border:1px solid var(--line);background:#04101f;color:#d9f6ff;padding:13px;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.error{display:none;background:#3b0d12;border:1px solid var(--red);color:#ffd7d7;border-radius:11px;padding:10px 13px;margin-top:10px;white-space:pre-wrap}
+.error.visible{display:block}
+.salida{color:var(--muted);white-space:pre-wrap;margin-top:8px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem}
+ol{margin:6px 0;padding-left:22px}code{background:#04101f;border-radius:6px;padding:1px 6px;color:#9be7ff}
+pre{background:#04101f;border-radius:12px;padding:13px;overflow:auto;color:#d9f6ff}
+footer{margin-top:20px;color:var(--muted);text-align:center;font-size:.88rem}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icono.png" alt="Brakvo" width="54" height="54">
+    <div>
+      <h1>🏰 Fortaleza Brakvo 3D</h1>
+      <p class="lema">Un solo lenguaje para crear cualquier cosa. Hasta juegos 3D.</p>
+      <p class="lema" style="color:var(--accent);font-size:.95rem">Módulo de juegos de Brakvo — motor 3D potente pero liviano</p>
+    </div>
+    <nav aria-label="Enlaces">
+      <a href="juegos.html">Juegos</a><a href="aprende.html">Aprende</a>
+      <a href="facil.html">Fácil</a><a href="descargar.html">Descargar</a><a href="./">Playground</a>
+    </nav>
+  </header>
+
+  <div class="escenario" id="escenario">
+    <canvas id="lienzo" aria-label="Juego 3D Fortaleza Brakvo"></canvas>
+    <div class="hud" aria-live="polite">
+      <span>🪙 Puntos: <b id="hud-puntos">0</b></span>
+      <span>❤️ Vidas: <b id="hud-vidas">3</b></span>
+      <span>⏱️ Tiempo: <b id="hud-tiempo">90</b></span>
+      <span>🎞️ <b id="hud-fps">60</b> FPS</span>
+    </div>
+    <div class="mensaje" id="mensaje">
+      <div>
+        <h2 id="mensaje-titulo">¡Ganaste!</h2>
+        <p id="mensaje-texto"></p>
+        <button class="principal" id="mensaje-reiniciar" type="button">▶ Jugar otra vez</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="barra" role="group" aria-label="Plantillas de juego">
+    <strong>Plantilla:</strong>
+    <button type="button" data-plantilla="fortaleza" class="activo">🏰 Fortaleza 3D</button>
+    <button type="button" data-plantilla="carrera">🏎️ Carrera 3D</button>
+    <button type="button" data-plantilla="pelota">⚾ Pelota 3D</button>
+    <span style="flex:1"></span>
+    <button type="button" id="btn-pausa">⏸️ Pausa</button>
+    <button type="button" id="btn-reiniciar">↻ Reiniciar</button>
+  </div>
+  <p class="ayuda">Muévete con <strong>WASD o flechas</strong>, salta con <strong>espacio</strong>. En el celular usa el joystick y el botón Saltar. Arrastra el fondo para girar la cámara. Recoge monedas doradas y esquiva los enemigos rojos.</p>
+
+  <section class="panel" aria-label="Código Brakvo del juego">
+    <h2>📜 Código Brakvo del juego</h2>
+    <p>La lógica principal —velocidad, valor de la moneda, vidas, tiempo y reglas— está escrita en <strong>Brakvo</strong> y corre con una sesión viva: el motor llama <code>actualizar(dt)</code> en cada cuadro sin re-leer todo el código. Cámbiala y toca el botón verde.</p>
+    <textarea id="codigo" spellcheck="false" aria-label="Código Brakvo editable del juego"></textarea>
+    <div class="barra">
+      <button class="principal" id="btn-ejecutar" type="button">▶ Ejecutar mi versión</button>
+      <button id="btn-original" type="button">Volver al código original</button>
+    </div>
+    <div class="error" id="error" role="alert"></div>
+    <div class="salida" id="salida"></div>
+  </section>
+
+  <section class="panel" aria-label="Cómo crear tu juego 3D en Brakvo">
+    <h2>🎮 Crea tu juego 3D en Brakvo en 5 pasos</h2>
+    <ol>
+      <li>Escoge una plantilla y juega un turno para ver qué hace.</li>
+      <li>Cambia un número en el código: <code>velocidad</code>, <code>valor_moneda</code>, <code>vidas</code> o <code>tiempo</code>.</li>
+      <li>Toca <strong>Ejecutar mi versión</strong> y prueba tu cambio al instante.</li>
+      <li>Usa las funciones del juego dentro de <code>actualizar(dt)</code>: <code>eje_x()</code>, <code>eje_z()</code>, <code>tecla("espacio")</code>, <code>velocidad_jugador(vx, vz)</code>, <code>saltar(fuerza)</code>, <code>revisar_monedas()</code>, <code>revisar_enemigos()</code>, <code>sonido("recoger")</code>, <code>mostrar(puntos, vidas, tiempo)</code>, <code>ganar()</code> y <code>perder()</code>.</li>
+      <li>Crea tus propios objetos desde Brakvo con <code>crear_caja(x, y, z, ancho, alto, profundo, "#f5b921")</code> o <code>crear_esfera(x, y, z, radio, "#35d3ff")</code>, y muévelos con <code>mover_objeto(id, x, y, z)</code> y <code>girar_objeto(id, giro)</code>.</li>
+    </ol>
+    <p>Ejemplo mínimo:</p>
+    <pre>sea puntos = 0
+sea vidas = 3
+sea tiempo = 60
+
+funcion actualizar(dt) {
+  velocidad_jugador(eje_x() * 9, eje_z() * 9)
+  si tecla("espacio") { saltar(10) }
+  girar_monedas(dt)
+  puntos += revisar_monedas() * 10
+  vidas -= revisar_enemigos()
+  tiempo -= dt
+  mostrar(puntos, vidas, tiempo)
+  si vidas &lt;= 0 { perder() }
+}</pre>
+    <p>Brakvo sigue siendo <strong>un lenguaje general</strong> para cualquier programa —web, API y Cloud, archivos, base de datos, interfaz, nativo/WASM y celular— y este motor es un <strong>módulo dentro del mismo Brakvo</strong>, no un lenguaje aparte. El mismo código que calcula un total en un programa normal mueve al jugador aquí con <code>actualizar(dt)</code>.</p>
+    <pre>sea precio = 25
+sea cantidad = 4
+imprimir("Total: ${precio * cantidad}")</pre>
+    <p>El módulo es WebGL propio, sin librerías externas: luz, niebla, cielo, partículas, física simple, cámara que sigue, joystick y sonido, todo en un archivo liviano que también funciona sin internet como app instalable.</p>
+  </section>
+
+  <footer>Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.<br>© 2026 Israel Requena Arzuaga. Todos los derechos reservados.</footer>
+</main>
+
+<script src="brakvo-engine.js"></script>
+<script src="motor-juegos.js"></script>
+<script>
+'use strict';
+var canvas = document.getElementById('lienzo');
+var juego = BrakvoJuegos.crear(canvas, { controlesTactiles: true, limite: 27, gravedad: -24 });
+juego.ponerCielo('#2f7fd0', '#cfeeff');
+juego.ponerNiebla('#a8d8f0', 48, 135);
+juego.ponerLuz(0.5, 0.85, 0.35, 0.42);
+
+var estado = 'jugando';
+var plantillaActual = 'fortaleza';
+var sesion = null;
+var jugador = null, partes = [], monedas = [], enemigos = [], pelota = null, bate = null;
+var invulnerable = 0, tiempoGlobal = 0, lanzamiento = 0, pelotaVolando = false, objetosUsuario = {};
+
+var CODIGO_FORTALEZA = [
+  '// Fortaleza Brakvo 3D — cambia los números y ejecuta tu versión',
+  'sea velocidad = 9',
+  'sea valor_moneda = 10',
+  'sea meta = 100',
+  'sea puntos = 0',
+  'sea vidas = 3',
+  'sea tiempo = 90',
+  '',
+  'funcion actualizar(dt) {',
+  '  velocidad_jugador(eje_x() * velocidad, eje_z() * velocidad)',
+  '  si tecla("espacio") { saltar(10.5) }',
+  '  girar_monedas(dt)',
+  '  sea recogidas = revisar_monedas()',
+  '  si recogidas > 0 {',
+  '    puntos += recogidas * valor_moneda',
+  '    sonido("recoger")',
+  '  }',
+  '  sea golpes = revisar_enemigos()',
+  '  si golpes > 0 {',
+  '    vidas -= golpes',
+  '    sonido("choque")',
+  '  }',
+  '  tiempo -= dt',
+  '  mostrar(puntos, vidas, tiempo)',
+  '  si puntos >= meta { ganar() }',
+  '  si vidas <= 0 { perder() }',
+  '  si tiempo <= 0 { perder() }',
+  '}'
+].join('\n');
+
+var CODIGO_CARRERA = [
+  '// Carrera Brakvo 3D — más velocidad, monedas en la pista',
+  'sea velocidad = 15',
+  'sea valor_moneda = 20',
+  'sea meta = 200',
+  'sea puntos = 0',
+  'sea vidas = 3',
+  'sea tiempo = 75',
+  '',
+  'funcion actualizar(dt) {',
+  '  velocidad_jugador(eje_x() * velocidad, eje_z() * velocidad)',
+  '  si tecla("espacio") { saltar(8) }',
+  '  girar_monedas(dt)',
+  '  sea recogidas = revisar_monedas()',
+  '  si recogidas > 0 {',
+  '    puntos += recogidas * valor_moneda',
+  '    sonido("recoger")',
+  '  }',
+  '  sea golpes = revisar_enemigos()',
+  '  si golpes > 0 {',
+  '    vidas -= golpes',
+  '    sonido("choque")',
+  '  }',
+  '  tiempo -= dt',
+  '  mostrar(puntos, vidas, tiempo)',
+  '  si puntos >= meta { ganar() }',
+  '  si vidas <= 0 { perder() }',
+  '  si tiempo <= 0 { perder() }',
+  '}'
+].join('\n');
+
+var CODIGO_PELOTA = [
+  '// Pelota Brakvo 3D — toca espacio cuando la bola esté cerca',
+  'sea puntos = 0',
+  'sea vidas = 3',
+  'sea tiempo = 60',
+  'sea jonrones = 0',
+  '',
+  'funcion actualizar(dt) {',
+  '  velocidad_jugador(eje_x() * 5, eje_z() * 5)',
+  '  si tecla("espacio") {',
+  '    sea resultado = batear()',
+  '    si resultado == 2 {',
+  '      jonrones += 1',
+  '      puntos += 50',
+  '      sonido("ganar")',
+  '    }',
+  '    si resultado == 1 {',
+  '      puntos += 20',
+  '      sonido("recoger")',
+  '    }',
+  '  }',
+  '  sea fallos = revisar_lanzamiento()',
+  '  si fallos > 0 {',
+  '    vidas -= fallos',
+  '    sonido("choque")',
+  '  }',
+  '  tiempo -= dt',
+  '  mostrar(puntos, vidas, tiempo)',
+  '  si jonrones >= 3 { ganar() }',
+  '  si vidas <= 0 { perder() }',
+  '  si tiempo <= 0 { perder() }',
+  '}'
+].join('\n');
+
+var PLANTILLAS = {
+  fortaleza: { codigo: CODIGO_FORTALEZA, construir: construirFortaleza },
+  carrera: { codigo: CODIGO_CARRERA, construir: construirCarrera },
+  pelota: { codigo: CODIGO_PELOTA, construir: construirPelota }
+};
+
+function moneda(x, y, z) {
+  var m = juego.cilindro({ x: x, y: y, z: z, radio: 0.48, alto: 0.14, rotX: Math.PI / 2,
+    color: '#f5b921', emisivo: '#6b4300', nombre: 'moneda' });
+  m.datos.baseY = y;
+  monedas.push(m);
+  return m;
+}
+function enemigo(x, z, eje, rango, velocidadPatrulla) {
+  var e = juego.esfera({ x: x, y: 0.75, z: z, radio: 0.75, color: '#dc2626', emisivo: '#450a0a', nombre: 'enemigo' });
+  e.datos = { eje: eje, centro: eje === 'x' ? x : z, rango: rango, velocidad: velocidadPatrulla, fase: Math.random() * 6 };
+  var ojo = juego.esfera({ x: x, y: 1.0, z: z + 0.62, radio: 0.18, color: '#ffffff' });
+  var pupila = juego.esfera({ x: x, y: 1.0, z: z + 0.78, radio: 0.09, color: '#111827' });
+  e.datos.ojo = ojo; e.datos.pupila = pupila;
+  enemigos.push(e);
+  return e;
+}
+function arbol(x, z, escala) {
+  juego.cilindro({ x: x, y: 0.8 * escala, z: z, radio: 0.28 * escala, alto: 1.6 * escala, color: '#7c4a21', solido: true });
+  juego.cono({ x: x, y: 2.6 * escala, z: z, radio: 1.25 * escala, alto: 2.8 * escala, color: '#15803d' });
+}
+function torre(x, z) {
+  juego.cilindro({ x: x, y: 3.4, z: z, radio: 2.1, alto: 6.8, color: '#334155', solido: true });
+  juego.cono({ x: x, y: 8.3, z: z, radio: 2.7, alto: 3.2, color: '#b45309' });
+  juego.caja({ x: x, y: 6.95, z: z, ancho: 4.5, alto: 0.35, profundo: 4.5, color: '#f5b921' });
+  juego.esfera({ x: x, y: 10.15, z: z, radio: 0.34, color: '#35d3ff', emisivo: '#075985' });
+}
+function crearJugador(x, z, esCarro) {
+  jugador = juego.caja({ x: x, y: 1.0, z: z, ancho: esCarro ? 1.7 : 0.95, alto: esCarro ? 0.8 : 1.5,
+    profundo: esCarro ? 3.0 : 0.95, color: esCarro ? '#dc2626' : '#2563eb', gravedad: true, nombre: 'jugador' });
+  partes = [];
+  if (esCarro) {
+    partes.push({ o: juego.caja({ ancho: 1.35, alto: 0.65, profundo: 1.4, color: '#111827' }), dx: 0, dy: 0.68, dz: -0.15 });
+    [[-0.85, 1.0], [0.85, 1.0], [-0.85, -1.0], [0.85, -1.0]].forEach(function (p) {
+      partes.push({ o: juego.cilindro({ radio: 0.42, alto: 0.3, rotZ: Math.PI / 2, color: '#111827' }), dx: p[0], dy: -0.45, dz: p[1], rueda: true });
+    });
+    partes.push({ o: juego.caja({ ancho: 1.2, alto: 0.18, profundo: 0.3, color: '#f5b921', emisivo: '#6b4300' }), dx: 0, dy: 0.15, dz: 1.55 });
+  } else {
+    partes.push({ o: juego.esfera({ radio: 0.46, color: '#f2c49b' }), dx: 0, dy: 1.15, dz: 0 });
+    partes.push({ o: juego.cono({ radio: 0.62, alto: 0.85, color: '#f5b921' }), dx: 0, dy: 1.78, dz: 0 });
+    partes.push({ o: juego.caja({ ancho: 0.72, alto: 0.8, profundo: 0.18, color: '#35d3ff', emisivo: '#075985' }), dx: 0, dy: 0.05, dz: 0.55 });
+    partes.push({ o: juego.caja({ ancho: 0.16, alto: 1.25, profundo: 0.16, color: '#e5e7eb' }), dx: 0.72, dy: 0.25, dz: 0.25 });
+  }
+  juego.camara.angulo = 0;
+  juego.camara.x = x; juego.camara.y = 8; juego.camara.z = z + 13;
+  juego.camara.seguir(jugador, esCarro ? 15 : 13, esCarro ? 8 : 7);
+}
+
+function construirFortaleza() {
+  juego.plano({ x: 0, y: 0, z: 0, ancho: 62, profundo: 62, color: '#3f9e4d' });
+  juego.caja({ x: 0, y: 0.03, z: 8, ancho: 5, alto: 0.06, profundo: 42, color: '#d6b25e' });
+  juego.caja({ x: 0, y: 0.03, z: -8, ancho: 42, alto: 0.06, profundo: 5, color: '#d6b25e' });
+  /* Fortaleza central con almenas, como el logo */
+  juego.caja({ x: 0, y: 3, z: -14, ancho: 13, alto: 6, profundo: 7, color: '#1e3a5f', solido: true });
+  for (var i = -2; i <= 2; i++) {
+    juego.caja({ x: i * 2.7, y: 6.7, z: -10.8, ancho: 1.7, alto: 1.5, profundo: 0.9, color: '#1e3a5f' });
+  }
+  juego.caja({ x: 0, y: 1.7, z: -10.35, ancho: 2.6, alto: 3.4, profundo: 0.35, color: '#f5b921', emisivo: '#6b4300' });
+  juego.caja({ x: 0, y: 4.6, z: -10.3, ancho: 1.5, alto: 1.5, profundo: 0.3, color: '#35d3ff', emisivo: '#075985' });
+  torre(-11, -14); torre(11, -14); torre(-24, 20); torre(24, 20);
+  /* Muros laterales sólidos */
+  juego.caja({ x: -18, y: 1.1, z: -2, ancho: 1.2, alto: 2.2, profundo: 20, color: '#475569', solido: true });
+  juego.caja({ x: 18, y: 1.1, z: -2, ancho: 1.2, alto: 2.2, profundo: 20, color: '#475569', solido: true });
+  juego.caja({ x: -8, y: 0.8, z: 12, ancho: 7, alto: 1.6, profundo: 1.1, color: '#64748b', solido: true });
+  juego.caja({ x: 9, y: 0.8, z: 4, ancho: 1.1, alto: 1.6, profundo: 8, color: '#64748b', solido: true });
+  [[-14,16,1.1],[14,14,1.25],[-22,-6,1],[22,-8,1.15],[-7,-20,0.9],[8,20,1]].forEach(function (a) { arbol(a[0], a[1], a[2]); });
+  for (var m = 0; m < 10; m++) moneda(-20 + m * 4.4, 1.1, 8 + Math.sin(m * 1.7) * 3);
+  [[-12,-2],[12,-4],[-4,16],[6,12],[0,-6],[-16,6],[16,8],[3,20],[-9,-18],[9,-18]].forEach(function (p) { moneda(p[0], 1.1, p[1]); });
+  enemigo(-10, 2, 'x', 6, 1.5); enemigo(10, 10, 'z', 6, 1.8);
+  enemigo(0, -4, 'x', 8, 2.1); enemigo(-15, 15, 'z', 5, 1.6); enemigo(15, -12, 'x', 5, 1.9);
+  crearJugador(0, 18, false);
+}
+
+function construirCarrera() {
+  juego.plano({ x: 0, y: -0.02, z: 0, ancho: 70, profundo: 90, color: '#2f8f46' });
+  juego.caja({ x: 0, y: 0.02, z: 0, ancho: 13, alto: 0.08, profundo: 76, color: '#334155' });
+  for (var i = -9; i <= 9; i++) {
+    juego.caja({ x: 0, y: 0.09, z: i * 4, ancho: 0.45, alto: 0.05, profundo: 2.1, color: '#ffffff' });
+    juego.caja({ x: -6.2, y: 0.09, z: i * 4, ancho: 0.5, alto: 0.05, profundo: 3.6, color: i % 2 ? '#ef4444' : '#ffffff' });
+    juego.caja({ x: 6.2, y: 0.09, z: i * 4, ancho: 0.5, alto: 0.05, profundo: 3.6, color: i % 2 ? '#ffffff' : '#ef4444' });
+  }
+  juego.caja({ x: 0, y: 4.6, z: -34, ancho: 15, alto: 1.1, profundo: 0.7, color: '#f5b921', emisivo: '#6b4300' });
+  juego.caja({ x: -7, y: 2.3, z: -34, ancho: 0.8, alto: 4.6, profundo: 0.8, color: '#1e3a5f', solido: true });
+  juego.caja({ x: 7, y: 2.3, z: -34, ancho: 0.8, alto: 4.6, profundo: 0.8, color: '#1e3a5f', solido: true });
+  for (var m = 0; m < 10; m++) moneda(Math.sin(m * 1.3) * 4.2, 1.0, 26 - m * 6.2);
+  [[-3.5,14],[3.5,2],[-3,-12],[3,-24],[0,-18]].forEach(function (p) {
+    var cono = juego.cono({ x: p[0], y: 0.75, z: p[1], radio: 0.75, alto: 1.5, color: '#f97316', nombre: 'enemigo' });
+    cono.datos = { eje: 'x', centro: p[0], rango: 0, velocidad: 0, fase: 0, esCono: true };
+    enemigos.push(cono);
+  });
+  [[-14,20],[14,12],[-15,-8],[15,-20],[-13,-30],[13,28]].forEach(function (a) { arbol(a[0], a[1], 1.15); });
+  torre(-17, -34); torre(17, -34);
+  juego.limite = 34;
+  crearJugador(0, 30, true);
+}
+
+function construirPelota() {
+  juego.plano({ x: 0, y: -0.02, z: 0, ancho: 64, profundo: 64, color: '#35a852' });
+  juego.caja({ x: 0, y: 0.03, z: 2, ancho: 26, alto: 0.06, profundo: 34, color: '#c98f4e' });
+  juego.cilindro({ x: 0, y: 0.25, z: -10, radio: 2.4, alto: 0.5, color: '#b97f43' });
+  [[0,12],[-9,2],[0,-8],[9,2]].forEach(function (b) {
+    juego.caja({ x: b[0], y: 0.12, z: b[1], ancho: 1.5, alto: 0.18, profundo: 1.5, color: '#ffffff', rotY: Math.PI / 4 });
+  });
+  juego.caja({ x: 0, y: 3.2, z: -25, ancho: 30, alto: 6.4, profundo: 0.7, color: '#1e3a5f', solido: true });
+  for (var i = -3; i <= 3; i++) juego.caja({ x: i * 4.2, y: 6.9, z: -25, ancho: 2.4, alto: 1, profundo: 0.8, color: '#f5b921' });
+  torre(-19, -25); torre(19, -25);
+  [[-16,14],[16,14],[-20,-4],[20,-4]].forEach(function (a) { arbol(a[0], a[1], 1.1); });
+  crearJugador(1.6, 12, false);
+  bate = juego.cilindro({ x: 2.7, y: 1.7, z: 11.6, radio: 0.14, alto: 1.9, rotZ: -0.7, color: '#d6a35c' });
+  pelota = juego.esfera({ x: 0, y: 1.5, z: -10, radio: 0.34, color: '#ffffff', emisivo: '#333333' });
+  pelota.vz = 0; lanzamiento = 1.2; pelotaVolando = false;
+}
+
+function sincronizarPartes(dt) {
+  if (!jugador) return;
+  var giro = jugador.rotY;
+  var cos = Math.cos(giro), sin = Math.sin(giro);
+  partes.forEach(function (p) {
+    p.o.x = jugador.x + p.dx * cos + p.dz * sin;
+    p.o.z = jugador.z - p.dx * sin + p.dz * cos;
+    p.o.y = jugador.y + p.dy;
+    p.o.rotY = giro;
+    if (p.rueda) p.o.rotX += (jugador.vz || 0) * dt * 1.4;
+  });
+  if (bate && plantillaActual === 'pelota') {
+    bate.x = jugador.x + 1.05; bate.z = jugador.z - 0.35;
+    bate.y = jugador.y + 0.75;
+    if (bate.datos.golpe > 0) { bate.datos.golpe -= dt * 5; bate.rotZ = -0.7 - Math.sin(Math.max(0, bate.datos.golpe) * Math.PI) * 1.7; }
+    else bate.rotZ = -0.7;
+  }
+}
+
+function moverEnemigos(dt) {
+  enemigos.forEach(function (e) {
+    if (e.eliminado || e.datos.esCono) return;
+    e.datos.fase += dt * e.datos.velocidad;
+    var pos = e.datos.centro + Math.sin(e.datos.fase) * e.datos.rango;
+    if (e.datos.eje === 'x') e.x = pos; else e.z = pos;
+    e.y = 0.75 + Math.abs(Math.sin(tiempoGlobal * 5 + e.datos.fase)) * 0.22;
+    if (e.datos.ojo) {
+      e.datos.ojo.x = e.x; e.datos.ojo.y = e.y + 0.25; e.datos.ojo.z = e.z + 0.62;
+      e.datos.pupila.x = e.x; e.datos.pupila.y = e.y + 0.25; e.datos.pupila.z = e.z + 0.78;
+    }
+  });
+}
+
+function mostrarError(texto) {
+  var el = document.getElementById('error');
+  if (texto) { el.textContent = '⚠️ ' + texto; el.className = 'error visible'; }
+  else { el.textContent = ''; el.className = 'error'; }
+}
+function terminar(gano) {
+  if (estado !== 'jugando') return;
+  estado = gano ? 'ganado' : 'perdido';
+  if (jugador) { jugador.vx = 0; jugador.vz = 0; }
+  var puntos = sesion ? sesion.variable('puntos') : 0;
+  document.getElementById('mensaje-titulo').textContent = gano ? '🏆 ¡Ganaste, campeón!' : '💥 Fin del juego';
+  document.getElementById('mensaje-texto').textContent = gano
+    ? 'Completaste la meta con ' + Math.round(puntos || 0) + ' puntos. Cambia el código Brakvo y hazlo más difícil.'
+    : 'Te quedaste sin vidas o sin tiempo con ' + Math.round(puntos || 0) + ' puntos. Inténtalo otra vez.';
+  document.getElementById('mensaje').className = 'mensaje visible';
+  if (gano) { juego.sonido.ganar(); if (jugador) juego.explosion(jugador.x, jugador.y + 2, jugador.z, '#f5b921', 70); }
+  else juego.sonido.perder();
+}
+
+function crearHost() {
+  return {
+    eje_x: function () {
+      var t = juego.entrada.teclas;
+      var x = juego.entrada.ejeX;
+      if (t['a'] || t['arrowleft']) x -= 1;
+      if (t['d'] || t['arrowright']) x += 1;
+      return Math.max(-1, Math.min(1, x));
+    },
+    eje_z: function () {
+      var t = juego.entrada.teclas;
+      var z = juego.entrada.ejeZ;
+      if (t['w'] || t['arrowup']) z -= 1;
+      if (t['s'] || t['arrowdown']) z += 1;
+      return Math.max(-1, Math.min(1, z));
+    },
+    tecla: function (nombre) {
+      nombre = String(nombre).toLowerCase();
+      if (nombre === 'espacio') return juego.entrada.consumirSalto() || !!juego.entrada.teclas[' '];
+      var mapa = { arriba: 'arrowup', abajo: 'arrowdown', izquierda: 'arrowleft', derecha: 'arrowright' };
+      return !!juego.entrada.teclas[mapa[nombre] || nombre];
+    },
+    velocidad_jugador: function (vx, vz) {
+      if (!jugador || estado !== 'jugando') return null;
+      /* Movimiento relativo a la cámara: adelante es hacia donde mira. */
+      var fx = jugador.x - juego.camara.x, fz = jugador.z - juego.camara.z;
+      var fl = Math.hypot(fx, fz) || 1; fx /= fl; fz /= fl;
+      var rx = -fz, rz = fx;
+      jugador.vx = rx * vx + fx * (-vz);
+      jugador.vz = rz * vx + fz * (-vz);
+      var mag = Math.hypot(jugador.vx, jugador.vz);
+      if (mag > 0.4) jugador.rotY = Math.atan2(jugador.vx, jugador.vz);
+      return null;
+    },
+    saltar: function (fuerza) {
+      if (jugador && jugador.enSuelo && estado === 'jugando') {
+        jugador.vy = fuerza || 10; jugador.enSuelo = false; juego.sonido.salto();
+      }
+      return null;
+    },
+    posicion_x: function () { return jugador ? jugador.x : 0; },
+    posicion_y: function () { return jugador ? jugador.y : 0; },
+    posicion_z: function () { return jugador ? jugador.z : 0; },
+    girar_monedas: function (dt) {
+      monedas.forEach(function (m) {
+        if (m.eliminado) return;
+        m.rotY += dt * 3.4;
+        m.y = m.datos.baseY + Math.sin(tiempoGlobal * 3 + m.x) * 0.16;
+      });
+      return monedas.filter(function (m) { return !m.eliminado; }).length;
+    },
+    revisar_monedas: function () {
+      if (!jugador) return 0;
+      var n = 0;
+      monedas.forEach(function (m) {
+        if (m.eliminado) return;
+        var d = Math.hypot(jugador.x - m.x, jugador.z - m.z);
+        if (d < 1.35 && Math.abs(jugador.y - m.y) < 2.1) {
+          m.eliminar(); n++;
+          juego.explosion(m.x, m.y, m.z, '#f5b921', 22);
+        }
+      });
+      return n;
+    },
+    revisar_enemigos: function () {
+      if (!jugador || invulnerable > 0) return 0;
+      for (var i = 0; i < enemigos.length; i++) {
+        var e = enemigos[i];
+        if (e.eliminado) continue;
+        var d = Math.hypot(jugador.x - e.x, jugador.z - e.z);
+        if (d < 1.45 && Math.abs(jugador.y - e.y) < 1.9) {
+          invulnerable = 1.6;
+          var dx = jugador.x - e.x, dz = jugador.z - e.z, l = Math.hypot(dx, dz) || 1;
+          jugador.vx = dx / l * 9; jugador.vz = dz / l * 9; jugador.vy = 6;
+          juego.explosion(jugador.x, jugador.y + 1, jugador.z, '#ef4444', 26);
+          return 1;
+        }
+      }
+      return 0;
+    },
+    batear: function () {
+      if (!pelota || !pelotaVolando || pelota.datos.bateada) return 0;
+      if (bate) bate.datos.golpe = 1;
+      var dist = Math.abs(pelota.z - jugador.z);
+      if (dist > 3.4) return 0;
+      pelota.datos.bateada = true;
+      pelota.vz = dist < 1.1 ? -34 : -24;
+      pelota.vy = dist < 1.1 ? 15 : 9;
+      pelota.vx = (Math.random() - 0.5) * 7;
+      juego.explosion(pelota.x, pelota.y, pelota.z, '#ffffff', 24);
+      return dist < 1.1 ? 2 : 1;
+    },
+    revisar_lanzamiento: function () {
+      if (pelota && pelota.datos.falloPendiente) { pelota.datos.falloPendiente = false; return 1; }
+      return 0;
+    },
+    crear_caja: function (x, y, z, ancho, alto, profundo, color) {
+      var o = juego.caja({ x: x, y: y, z: z, ancho: ancho, alto: alto, profundo: profundo, color: color || '#f5b921' });
+      objetosUsuario[o.id] = o; return o.id;
+    },
+    crear_esfera: function (x, y, z, radio, color) {
+      var o = juego.esfera({ x: x, y: y, z: z, radio: radio, color: color || '#35d3ff' });
+      objetosUsuario[o.id] = o; return o.id;
+    },
+    mover_objeto: function (id, x, y, z) { var o = objetosUsuario[id]; if (o) o.mover(x, y, z); return null; },
+    girar_objeto: function (id, giro) { var o = objetosUsuario[id]; if (o) o.rotY += giro || 0; return null; },
+    aleatorio: function (min, max) { return min + Math.random() * ((max == null ? 1 : max) - min); },
+    sonido: function (nombre) {
+      var s = juego.sonido[String(nombre)];
+      if (s) s.call(juego.sonido);
+      return null;
+    },
+    mostrar: function (puntos, vidas, tiempo) {
+      document.getElementById('hud-puntos').textContent = Math.round(puntos || 0);
+      document.getElementById('hud-vidas').textContent = Math.max(0, Math.round(vidas || 0));
+      document.getElementById('hud-tiempo').textContent = Math.max(0, Math.ceil(tiempo || 0));
+      return null;
+    },
+    ganar: function () { terminar(true); return null; },
+    perder: function () { terminar(false); return null; }
+  };
+}
+
+function actualizarPelota(dt) {
+  if (plantillaActual !== 'pelota' || !pelota) return;
+  if (!pelotaVolando) {
+    lanzamiento -= dt;
+    pelota.x = 0; pelota.y = 1.5; pelota.z = -10;
+    if (lanzamiento <= 0) {
+      pelotaVolando = true; pelota.datos.bateada = false;
+      pelota.vx = (Math.random() - 0.5) * 1.6; pelota.vy = 1.2; pelota.vz = 17 + Math.random() * 5;
+    }
+    return;
+  }
+  pelota.vy -= 7 * dt;
+  pelota.x += pelota.vx * dt; pelota.y += pelota.vy * dt; pelota.z += pelota.vz * dt;
+  if (pelota.y < 0.34) { pelota.y = 0.34; pelota.vy *= -0.55; }
+  if (!pelota.datos.bateada && pelota.z > jugador.z + 2.2) {
+    pelota.datos.falloPendiente = true;
+    pelotaVolando = false; lanzamiento = 1.4;
+  }
+  if (pelota.datos.bateada && (pelota.z < -27 || pelota.y < 0.4 && pelota.vz < 0)) {
+    pelotaVolando = false; lanzamiento = 1.4;
+  }
+}
+
+function reiniciar(codigo) {
+  juego.escena.limpiar();
+  monedas = []; enemigos = []; partes = []; jugador = null; pelota = null; bate = null;
+  objetosUsuario = {}; invulnerable = 0; estado = 'jugando';
+  juego.limite = plantillaActual === 'carrera' ? 34 : 27;
+  document.getElementById('mensaje').className = 'mensaje';
+  mostrarError('');
+  document.getElementById('salida').textContent = '';
+  PLANTILLAS[plantillaActual].construir();
+  sincronizarPartes(0);
+  sesion = BrakvoPlayground.createSession(codigo, crearHost());
+  if (sesion.error) {
+    estado = 'error';
+    mostrarError('Tu código Brakvo tiene un problema:\n' + sesion.error + '\nCorrige la línea y toca Ejecutar mi versión.');
+  } else if (!sesion.tiene('actualizar')) {
+    estado = 'error';
+    mostrarError('Falta la función actualizar(dt) en tu código. El motor la llama en cada cuadro del juego.');
+  }
+  if (sesion.output) document.getElementById('salida').textContent = sesion.output;
+  document.getElementById('hud-puntos').textContent = '0';
+  document.getElementById('hud-vidas').textContent = sesion.variable('vidas') != null ? sesion.variable('vidas') : '3';
+  document.getElementById('hud-tiempo').textContent = sesion.variable('tiempo') != null ? Math.ceil(sesion.variable('tiempo')) : '—';
+}
+
+juego.alActualizar = function (dt) {
+  tiempoGlobal += dt;
+  if (invulnerable > 0) invulnerable -= dt;
+  moverEnemigos(dt);
+  if (estado === 'jugando' && sesion) {
+    actualizarPelota(dt);
+    var r = sesion.llamar('actualizar', [dt]);
+    if (r.output) document.getElementById('salida').textContent = r.output;
+    if (r.error) {
+      estado = 'error';
+      if (jugador) { jugador.vx = 0; jugador.vz = 0; }
+      mostrarError('Error corriendo tu código Brakvo:\n' + r.error + '\nCorrige y toca Ejecutar mi versión. La página sigue viva.');
+    }
+  }
+  sincronizarPartes(dt);
+};
+juego.alCambiarFPS = function (fps) { document.getElementById('hud-fps').textContent = fps; };
+
+var areaCodigo = document.getElementById('codigo');
+function cargarPlantilla(nombre) {
+  plantillaActual = nombre;
+  document.querySelectorAll('[data-plantilla]').forEach(function (b) {
+    b.className = b.getAttribute('data-plantilla') === nombre ? 'activo' : '';
+  });
+  areaCodigo.value = PLANTILLAS[nombre].codigo;
+  reiniciar(areaCodigo.value);
+}
+document.querySelectorAll('[data-plantilla]').forEach(function (b) {
+  b.addEventListener('click', function () { cargarPlantilla(b.getAttribute('data-plantilla')); });
+});
+document.getElementById('btn-ejecutar').addEventListener('click', function () { reiniciar(areaCodigo.value); });
+document.getElementById('btn-original').addEventListener('click', function () { cargarPlantilla(plantillaActual); });
+document.getElementById('btn-reiniciar').addEventListener('click', function () { reiniciar(areaCodigo.value); });
+document.getElementById('mensaje-reiniciar').addEventListener('click', function () { reiniciar(areaCodigo.value); });
+var btnPausa = document.getElementById('btn-pausa');
+btnPausa.addEventListener('click', function () {
+  if (juego.pausado) { juego.reanudar(); btnPausa.textContent = '⏸️ Pausa'; }
+  else { juego.pausar(); btnPausa.textContent = '▶ Seguir'; }
+});
+
+cargarPlantilla('fortaleza');
+juego.iniciar();
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+</script>
+</body>
+</html>

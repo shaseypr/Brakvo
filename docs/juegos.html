@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brakvo Juegos — motor 3D potente pero liviano</title>
+<meta name="description" content="Juegos Brakvo: Fortaleza 3D, Carrera 3D, Pelota 3D y Pelota Brakvo. Motor 3D potente pero liviano, en español, sin instalar nada.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#081c34">
+<style>
+:root{--bg:#07182b;--panel:#0d2440;--text:#f2f7ff;--muted:#b9d6ee;--accent:#35d3ff;--gold:#f5b921;--green:#22c55e;--line:#1d4d79}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#07182b,#030910);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(920px,calc(100% - 24px));margin:auto;padding:20px 0 36px}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header img{width:64px;height:64px;border-radius:15px;background:#fff;object-fit:contain}
+h1{margin:0;font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.1}.lema{color:var(--gold);font-weight:800;margin:3px 0 0}
+nav{margin-left:auto;display:flex;gap:12px;flex-wrap:wrap}nav a{color:var(--accent);font-weight:700;text-decoration:none}
+.intro{color:var(--muted);max-width:68ch}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.tarjeta{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.tarjeta .emoji{font-size:2.6rem;line-height:1}.tarjeta h2{margin:0;font-size:1.3rem}.tarjeta p{margin:0;color:var(--muted);flex:1}
+.tarjeta a{display:block;text-align:center;background:var(--green);color:#04150a;font-weight:900;text-decoration:none;border-radius:12px;padding:12px}
+.tarjeta a.secundario{background:var(--gold);color:#231600}
+section.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:18px}
+section.panel h2{margin-top:0}ol{padding-left:22px}code{background:#04101f;border-radius:6px;padding:1px 6px;color:#9be7ff}
+pre{background:#04101f;border-radius:12px;padding:13px;overflow:auto;color:#d9f6ff}
+.datos{display:flex;gap:9px;flex-wrap:wrap}.datos span{background:#04101f;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:700}
+footer{margin-top:22px;color:var(--muted);text-align:center;font-size:.88rem}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icono.png" alt="Brakvo" width="64" height="64">
+    <div>
+      <h1>🎮 Brakvo Juegos</h1>
+      <p class="lema">Un solo lenguaje para crear cualquier cosa. Hasta juegos 3D.</p>
+    </div>
+    <nav aria-label="Enlaces">
+      <a href="aprende.html">Aprende</a><a href="facil.html">Fácil</a>
+      <a href="descargar.html">Descargar</a><a href="./">Playground</a>
+    </nav>
+  </header>
+
+  <p class="intro"><strong>Brakvo es un solo lenguaje general</strong> para programar cualquier cosa: web, API y Cloud, archivos, base de datos, interfaz, programas nativos/WASM y celular. <strong>Dentro de ese mismo Brakvo</strong> vive su módulo de juegos, un motor 3D potente pero liviano. No es otro lenguaje ni otro producto: es el mismo Brakvo, en español, creando también juegos hasta 3D, sin instalar nada y también sin internet como app instalable.</p>
+  <div class="datos">
+    <span>🧊 WebGL propio</span><span>🪶 Un solo archivo liviano</span><span>📱 Joystick táctil</span>
+    <span>🔊 Sonido</span><span>✨ Partículas</span><span>📴 Funciona offline</span>
+  </div>
+
+  <div class="rejilla">
+    <article class="tarjeta">
+      <div class="emoji">🏰</div>
+      <h2>Fortaleza Brakvo 3D</h2>
+      <p>Explora la fortaleza del logo, recoge monedas doradas, salta y esquiva enemigos rojos. Código Brakvo editable en la misma página.</p>
+      <a href="juego-3d.html">▶ Jugar en 3D</a>
+    </article>
+    <article class="tarjeta">
+      <div class="emoji">🏎️</div>
+      <h2>Carrera Brakvo 3D</h2>
+      <p>Pista, carro, conos y monedas a toda velocidad. Plantilla dentro del juego 3D, lista para cambiarle la velocidad en Brakvo.</p>
+      <a href="juego-3d.html">▶ Correr en 3D</a>
+    </article>
+    <article class="tarjeta">
+      <div class="emoji">⚾</div>
+      <h2>Pelota Brakvo 3D</h2>
+      <p>Batea en 3D: toca espacio cuando la bola esté cerca y busca tres jonrones. También está la Pelota clásica por turnos.</p>
+      <a href="juego-3d.html">▶ Batear en 3D</a>
+      <a class="secundario" href="juego-pelota.html">⚾ Pelota clásica</a>
+    </article>
+    <article class="tarjeta">
+      <div class="emoji">🎓</div>
+      <h2>Aprende y crea el tuyo</h2>
+      <p>Curso gratis de 10 minutos y editor fácil sin terminal. Primero aprendes Brakvo, después haces tu juego.</p>
+      <a href="aprende.html">🎓 Aprende gratis</a>
+      <a class="secundario" href="facil.html">🟢 Brakvo Fácil</a>
+    </article>
+  </div>
+
+  <section class="panel" aria-label="Cómo crear tu juego 3D en Brakvo">
+    <h2>🛠️ Tu juego 3D en Brakvo, en 5 pasos</h2>
+    <ol>
+      <li>Abre <a href="juego-3d.html" style="color:var(--accent);font-weight:700">Fortaleza Brakvo 3D</a> y juega un turno.</li>
+      <li>Baja al panel <strong>Código Brakvo del juego</strong>.</li>
+      <li>Cambia números como <code>velocidad</code>, <code>valor_moneda</code>, <code>vidas</code> y <code>tiempo</code>.</li>
+      <li>Toca <strong>Ejecutar mi versión</strong>: tu código corre en vivo, cuadro a cuadro.</li>
+      <li>Agrega reglas en <code>actualizar(dt)</code> y objetos con <code>crear_caja(...)</code> y <code>crear_esfera(...)</code>.</li>
+    </ol>
+    <pre>sea puntos = 0
+sea vidas = 3
+sea tiempo = 60
+
+funcion actualizar(dt) {
+  velocidad_jugador(eje_x() * 9, eje_z() * 9)
+  si tecla("espacio") { saltar(10) }
+  girar_monedas(dt)
+  puntos += revisar_monedas() * 10
+  vidas -= revisar_enemigos()
+  tiempo -= dt
+  mostrar(puntos, vidas, tiempo)
+  si vidas &lt;= 0 { perder() }
+}</pre>
+    <p>El mismo Brakvo sirve para un programa normal y para un juego. Programa normal:</p>
+    <pre>sea precio = 25
+sea cantidad = 4
+imprimir("Total: ${precio * cantidad}")</pre>
+    <p>Y juego 3D, con la función <code>actualizar(dt)</code> de arriba. Un solo lenguaje, un solo aprendizaje: lo que aprendes para tus programas te sirve para tus juegos, y al revés.</p>
+    <p>Potente pero liviano: el módulo de juegos completo vive en un solo archivo, carga al instante, ajusta la calidad solo si tu celular lo necesita y queda guardado para jugar sin internet.</p>
+  </section>
+
+  <footer>Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.<br>© 2026 Israel Requena Arzuaga. Todos los derechos reservados.</footer>
+</main>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(function(){});</script>
+</body>
+</html>

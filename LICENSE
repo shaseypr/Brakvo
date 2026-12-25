@@ -23,6 +23,19 @@ PERMITIDO GRATIS, sin pedir permiso:
 5. Que asistentes/modelos de IA ayuden a escribir código EN Brakvo y a
    explicar el lenguaje usando la documentación pública.
 
+LIBRERÍAS ESTÁNDAR OFICIALES — USO LIBRE COMERCIAL:
+Las 12 librerías oficiales estándar de Brakvo (matematicas, texto, listas,
+mapas, fechas, json, aleatorio, estadistica, dinero, validacion, colores y
+utilidades, con sus nombres en inglés) son GRATIS para usarlas en tus
+programas propios, incluidos programas comerciales y programas que vendas,
+también compilados con las librerías embebidas dentro de tu programa, sin
+regalías y sin pedir permiso. Tus programas siguen siendo tuyos.
+Esto no transfiere la propiedad de las librerías, que siguen siendo de
+Israel Requena Arzuaga: no puedes extraerlas ni revenderlas como producto
+propio, copiar su código fuente para crear otro lenguaje o una bifurcación
+(fork), quitar los avisos de titularidad, ni usar la marca Brakvo de forma
+que confunda sobre el origen oficial.
+
 PROHIBIDO sin permiso previo y por escrito de Israel Requena Arzuaga:
 1. Copiar, reproducir o redistribuir el código fuente de Brakvo, en todo o
    en parte sustancial, fuera de lo permitido arriba.
@@ -59,7 +72,12 @@ Copyright © 2026 Israel Requena Arzuaga, from Juncos, Puerto Rico.
 All rights reserved, from Brakvo v0.4.0-dev.1 onward.
 Free: use official binaries/playground; write, run, share and sell your own
 programs written IN Brakvo, including compiled programs with the unmodified
-embedded runtime; AI assistants may help write Brakvo code.
+embedded runtime; AI assistants may help write Brakvo code. The 12 official
+standard libraries are free to use in your own programs, including commercial
+and sold programs compiled with the libraries embedded, with no royalties and
+no permission needed; you may not extract or resell the libraries themselves,
+copy their source to build another language or fork, remove ownership notices,
+or use the Brakvo mark in a confusing way.
 Forbidden without prior written permission from Israel Requena Arzuaga:
 copying, modifying or redistributing Brakvo source code; forking,
 rebranding, or creating a derivative language/compiler/runtime from Brakvo

@@ -179,6 +179,14 @@ sigue bajo licencia propietaria de su dueño (ver abajo).
   — qué trae Brakvo de fábrica (textos, listas, mapas, archivos, red, base de
   datos embebida, interfaz y motor de juegos 3D) y cómo usar cada parte, en
   español y en inglés.
+- **Uso libre comercial:** las 12 librerías oficiales estándar de Brakvo son
+  GRATIS para usarlas en tus programas propios, incluidos programas
+  comerciales y programas que vendas, también compilados con las librerías
+  embebidas, sin regalías ni pedir permiso. Tus programas son tuyos. Lo que
+  no puedes es extraer o revender las librerías como producto propio, copiar
+  su código fuente para crear otro lenguaje o fork, quitar los avisos de
+  titularidad de Israel Requena Arzuaga, ni usar la marca Brakvo para
+  confundir sobre el origen oficial (ver [LICENSE](LICENSE)).
 - Las baterías con capacidades (archivos, red, base de datos, interfaz) vienen
   apagadas por defecto y se encienden solo con tu permiso explícito; ver
   «Seguridad por diseño» arriba y [SECURITY.md](SECURITY.md).

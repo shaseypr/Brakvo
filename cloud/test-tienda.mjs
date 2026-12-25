@@ -80,7 +80,8 @@ const DB = dbReal();
 const envBase = {
   DB,
   BRAKVO_ADMIN_SECRETO: 'secreto-de-prueba',
-  PAYPAL_RECEPTOR: 'shaseytheproducer@gmail.com',
+  PAYPAL_RECEPTOR: 'shaseytheproducer@gmail.com', // Cloud, no se toca
+  PAYPAL_RECEPTOR_TIENDA: 'isrrrawebsymuchomas@gmail.com', // Tienda: Business IRA Digital Services
   SITIO_URL: 'https://brakvo.pages.dev',
   API_URL: 'https://brakvo-cloud.shaseytheproducer.workers.dev',
 };
@@ -126,7 +127,8 @@ assert.deepEqual(j.productos.map((p) => [p.id, p.precio]), [
   ['pack-juegos-3d', 15],
   ['todo-creador-brakvo', 25],
 ]);
-assert.match(j.reparto, /automático a tu PayPal una vez activado PayPal Payouts/);
+assert.match(j.reparto, /no aprobó Payouts en este momento/);
+assert.match(j.reparto, /hoy el pago no es automático/);
 assert.match(j.reparto, /día 1 y 15/);
 ok('catálogo tienda: 3 packs oficiales con precio de servidor y términos Payouts/rondas');
 
@@ -143,7 +145,7 @@ assert.equal(j.monto, 10, 'el precio lo pone el servidor');
 assert.match(j.orden, /^tie_[0-9a-f]{24}$/);
 const pagoUrl = new URL(j.pago_url);
 assert.equal(pagoUrl.searchParams.get('amount'), '10.00');
-assert.equal(pagoUrl.searchParams.get('business'), 'shaseytheproducer@gmail.com');
+assert.equal(pagoUrl.searchParams.get('business'), 'isrrrawebsymuchomas@gmail.com', 'tienda cobra en IRA Digital Services, no en el receptor Cloud');
 assert.equal(pagoUrl.searchParams.get('custom'), j.orden);
 assert.match(j.estado_url, /gracias\.html\?tienda=1&orden=tie_/);
 const orden = j.orden;
@@ -164,7 +166,7 @@ assert.equal(r.status, 400);
 ok('entrega protegida: pendiente 403, sin token 400, token malo 404');
 
 const ipnBase = {
-  receiver_email: 'shaseytheproducer@gmail.com',
+  receiver_email: 'isrrrawebsymuchomas@gmail.com',
   mc_gross: '10.00',
   mc_fee: '0.84',
   mc_currency: 'USD',
@@ -186,6 +188,14 @@ j = await r.json();
 assert.equal(j.estado, 'pendiente');
 ok('IPN tienda falso/monto malo rechazado, sigue pendiente');
 
+// IPN con el receptor viejo (Cloud/Shasey) se rechaza en tienda
+r = await ipn({ ...ipnBase, receiver_email: 'shaseytheproducer@gmail.com', txn_id: 'TXN-TIENDA-RECEPTOR-VIEJO' });
+assert.equal(r.status, 200);
+r = await worker.fetch(req(`/tienda/ordenes/${orden}?token=${token}`), envConCredenciales);
+j = await r.json();
+assert.equal(j.estado, 'pendiente', 'receptor viejo no paga la orden de tienda');
+ok('IPN tienda con receptor viejo de Cloud rechazado; solo IRA Digital Services paga');
+
 // IPN válido con mc_fee real: paga, ledger propio 779/137, descarga ZIP real
 r = await ipn(ipnBase);
 assert.equal(r.status, 200);
@@ -199,6 +209,8 @@ assert.deepEqual(
 );
 assert.equal(j.reparto.comision_estimada, false);
 assert.equal(j.reparto.producto_oficial, true);
+assert.equal(j.receptor_tienda, 'isrrrawebsymuchomas@gmail.com');
+assert.match(j.metodo_pago, /IRA Digital Services/);
 const venta = DB.sqlite.prepare('SELECT * FROM tienda_ventas WHERE orden_id = ?').get(orden);
 assert.equal(venta.estado_pago_creador, 'propio');
 assert.equal(venta.creador_centavos, 779);
@@ -267,7 +279,8 @@ r = await worker.fetch(req('/tienda/solicitudes', { metodo: 'POST', cuerpo: solB
 j = await r.json();
 assert.equal(r.status, 200);
 assert.equal(j.estado, 'pendiente_revision');
-assert.match(j.aviso, /automático a tu PayPal una vez activado PayPal Payouts/);
+assert.match(j.aviso, /no aprobó Payouts en este momento/);
+assert.match(j.aviso, /hoy no es automático/);
 assert.match(j.aviso, /día 1 y 15/);
 const solId = j.solicitud;
 ok('solicitud creador: validación, términos, honeypot anti-spam y aviso Payouts/rondas');

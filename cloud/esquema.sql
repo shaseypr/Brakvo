@@ -62,9 +62,14 @@ CREATE TABLE IF NOT EXISTS tienda_productos (
   creado TEXT NOT NULL
 );
 INSERT OR IGNORE INTO tienda_productos (id, nombre, descripcion, precio_centavos, creador_nombre, creador_email, activo, creado) VALUES
-  ('pack-juegos-3d', 'Pack Plantillas Juegos 3D', 'Fortaleza, Carrera y Pelota 3D con código Brakvo editable, motor de juegos y guía corta en español.', 1500, 'Israel Requena Arzuaga (Brakvo oficial)', 'shaseytheproducer@gmail.com', 1, '2026-12-25T00:00:00.000Z'),
-  ('pack-ejemplos-librerias', 'Pack Ejemplos y Librerías', 'Ejemplos listos de tienda/dinero, estadística, colores y mini-juego, más la guía para usar las 12 librerías.', 1000, 'Israel Requena Arzuaga (Brakvo oficial)', 'shaseytheproducer@gmail.com', 1, '2026-12-25T00:00:00.000Z'),
-  ('todo-creador-brakvo', 'Todo Creador Brakvo', 'Ambos packs completos (Juegos 3D + Ejemplos y Librerías) más el manual PDF completo de Brakvo.', 2500, 'Israel Requena Arzuaga (Brakvo oficial)', 'shaseytheproducer@gmail.com', 1, '2026-12-25T00:00:00.000Z');
+  ('pack-juegos-3d', 'Pack Plantillas Juegos 3D', 'Fortaleza, Carrera y Pelota 3D con código Brakvo editable, motor de juegos y guía corta en español.', 1500, 'Israel Requena Arzuaga (Brakvo oficial)', 'isrrrawebsymuchomas@gmail.com', 1, '2026-12-25T00:00:00.000Z'),
+  ('pack-ejemplos-librerias', 'Pack Ejemplos y Librerías', 'Ejemplos listos de tienda/dinero, estadística, colores y mini-juego, más la guía para usar las 12 librerías.', 1000, 'Israel Requena Arzuaga (Brakvo oficial)', 'isrrrawebsymuchomas@gmail.com', 1, '2026-12-25T00:00:00.000Z'),
+  ('todo-creador-brakvo', 'Todo Creador Brakvo', 'Ambos packs completos (Juegos 3D + Ejemplos y Librerías) más el manual PDF completo de Brakvo.', 2500, 'Israel Requena Arzuaga (Brakvo oficial)', 'isrrrawebsymuchomas@gmail.com', 1, '2026-12-25T00:00:00.000Z');
+-- 2026-12-25: la Tienda cobra en la cuenta Business IRA Digital Services;
+-- actualiza las filas oficiales ya sembradas en D1 (Cloud no se toca).
+UPDATE tienda_productos SET creador_email = 'isrrrawebsymuchomas@gmail.com'
+WHERE id IN ('pack-juegos-3d', 'pack-ejemplos-librerias', 'todo-creador-brakvo')
+  AND creador_email = 'shaseytheproducer@gmail.com';
 CREATE TABLE IF NOT EXISTS tienda_ordenes (
   id TEXT PRIMARY KEY,
   token_hash TEXT NOT NULL,

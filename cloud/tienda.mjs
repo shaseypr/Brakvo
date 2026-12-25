@@ -3,13 +3,17 @@
 // Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.
 // © 2026 Israel Requena Arzuaga. Todos los derechos reservados.
 //
-// Modelo honesto: el comprador paga al PayPal de Israel. El reparto es
+// Modelo honesto: el comprador paga al PayPal Business de IRA Digital
+// Services (isrrrawebsymuchomas@gmail.com), separado del receptor Cloud. El reparto es
 // 85% creador / 15% Brakvo sobre el NETO tras la comisión de PayPal
 // (mc_fee real del IPN; si no viene, estimación 3.49% + $0.49 marcada
 // como estimada). El pago a creadores es manual por lotes cuando su
 // balance llega a $20, a su email PayPal, usando el ledger tienda_ventas.
-// Pago AUTOMÁTICO al llegar a $20 vía PayPal Payouts (cron horario,
-// batch idempotente) una vez activado Payouts en la cuenta de la tienda
+// Pago a creadores al llegar a $20: PayPal NO aprobó Payouts en este
+// momento para IRA Digital Services (2026-12-25), así que hoy sale en
+// rondas 1 y 15 o por solicitud WhatsApp. El cron/batch idempotente de
+// Payouts queda listo y pasará a automático cuando PayPal lo apruebe y
+// se activen las credenciales en la cuenta de la tienda
 // con credenciales en secrets del Worker (PAYPAL_CLIENT_ID/PAYPAL_SECRET/
 // PAYPAL_ENV, nunca en repo/página/chat). Sin credenciales o sin
 // aprobación, el pago queda EN COLA automática con alerta en admin y
@@ -184,7 +188,7 @@ export function crearTienda(d) {
         moneda: 'USD',
         creador: p.creador_nombre,
       })),
-      reparto: 'Creador 85% / Brakvo 15% del neto tras comisión PayPal. Cuando tu balance llega a $20, tu pago se envía automático a tu PayPal una vez activado PayPal Payouts en la cuenta de la tienda; mientras se activa, rondas de pago el día 1 y 15 de cada mes, o antes por solicitud WhatsApp con $20+, dentro de 3 días laborables.',
+      reparto: 'Creador 85% / Brakvo 15% del neto tras comisión PayPal. Al llegar tu balance a $20 cobras en rondas de pago el día 1 y 15 de cada mes, o antes por solicitud WhatsApp 787 914 8153, dentro de 3 días laborables. PayPal no aprobó Payouts en este momento para la cuenta Business IRA Digital Services, así que hoy el pago no es automático; cuando Payouts se apruebe pasará a automático al llegar a $20.',
     });
   }
 
@@ -217,7 +221,7 @@ export function crearTienda(d) {
     const estadoUrl = `${cfg.sitio}/gracias.html?tienda=1&orden=${id}&token=${token}`;
     const pago = new URLSearchParams({
       cmd: '_xclick',
-      business: cfg.receptor,
+      business: cfg.receptorTienda,
       item_name: 'Tienda Brakvo: ' + producto.nombre,
       item_number: producto.id,
       amount: (producto.precio_centavos / 100).toFixed(2),
@@ -281,7 +285,8 @@ export function crearTienda(d) {
       pagado_en: orden.pagado_en || null,
       email: orden.email || null,
       txn_id: orden.txn_id || null,
-      metodo_pago: 'PayPal',
+      metodo_pago: 'PayPal · IRA Digital Services (' + cfg.receptorTienda + ')',
+      receptor_tienda: cfg.receptorTienda,
     };
     if (orden.estado !== 'pagada') {
       return json({
@@ -373,7 +378,7 @@ export function crearTienda(d) {
       ok: true,
       solicitud: id,
       estado: 'pendiente_revision',
-      aviso: 'Solicitud recibida. La revisamos antes de publicar: si se aprueba, tu producto sale en la Tienda Brakvo y te quedas con el 85% del neto de cada venta. Cuando tu balance llega a $20, tu pago se envía automático a tu PayPal una vez activado PayPal Payouts en la cuenta de la tienda; mientras se activa, rondas el día 1 y 15 de cada mes, o antes si lo solicitas por WhatsApp 787 914 8153 teniendo $20+, dentro de 3 días laborables. El ledger marca tu balance pendiente/en cola/pagado con fecha.',
+      aviso: 'Solicitud recibida. La revisamos antes de publicar: si se aprueba, tu producto sale en la Tienda Brakvo y te quedas con el 85% del neto de cada venta. Al llegar tu balance a $20 cobras en rondas el día 1 y 15 de cada mes, o antes si lo solicitas por WhatsApp 787 914 8153, dentro de 3 días laborables. PayPal no aprobó Payouts en este momento para IRA Digital Services, así que hoy no es automático; cuando se apruebe pasará a automático. El ledger marca tu balance pendiente/en cola/pagado con fecha.',
     });
   }
 
@@ -405,7 +410,7 @@ export function crearTienda(d) {
     const montoOk = esReembolso
       ? Math.abs(brutoCentavos) === orden.monto_centavos
       : brutoCentavos === orden.monto_centavos;
-    if (receptor !== cfg.receptor || moneda !== 'USD' || !montoOk) {
+    if (receptor !== cfg.receptorTienda || moneda !== 'USD' || !montoOk) {
       await registrar('tienda_datos_no_coinciden');
       log('tienda_ipn_rechazado', { motivo: 'receptor/moneda/monto', orden: ordenId });
       return new Response('datos no coinciden', { status: 200 });
@@ -461,8 +466,8 @@ export function crearTienda(d) {
     const feeCentavos = feeEstimado ? estimarFeeCentavos(orden.monto_centavos) : Math.round(feeCrudo * 100);
     const reparto = calcularReparto(orden.monto_centavos, feeCentavos);
     const producto = await db.prepare('SELECT * FROM tienda_productos WHERE id = ?').bind(orden.producto_id).first();
-    const creadorEmail = producto ? producto.creador_email : cfg.receptor;
-    const esPropio = creadorEmail.toLowerCase() === cfg.receptor;
+    const creadorEmail = producto ? producto.creador_email : cfg.receptorTienda;
+    const esPropio = creadorEmail.toLowerCase() === cfg.receptorTienda;
     await db
       .prepare(
         'INSERT INTO tienda_ventas (id, orden_id, producto_id, bruto_centavos, fee_centavos, fee_estimado, neto_centavos, creador_centavos, brakvo_centavos, creador_nombre, creador_email, estado_pago_creador, creado, nota) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(orden_id) DO NOTHING',
@@ -751,7 +756,7 @@ export function crearTienda(d) {
           parte_brakvo_15: totales.brakvo / 100,
           por_pagar_a_creadores: totales.por_pagar_creadores / 100,
         },
-        nota: 'Pago automático al llegar a $20 vía PayPal Payouts (cron horario) una vez activado con secrets PAYPAL_CLIENT_ID/PAYPAL_SECRET. Sin credenciales/aprobación los pagos quedan en cola automática con alerta en GET /admin/tienda/payouts; mientras tanto paga en rondas día 1 y 15 (o antes por solicitud WhatsApp con $20+, dentro de 3 días laborables) y marca con POST /admin/tienda/pagar-creador { "creador_email": "..." }.',
+        nota: 'PayPal no aprobó Payouts en este momento para IRA Digital Services (2026-12-25): hoy el pago a creadores al llegar a $20 sale en rondas día 1 y 15 o antes por solicitud WhatsApp, dentro de 3 días laborables; marca con POST /admin/tienda/pagar-creador { "creador_email": "..." }. El cron/Payouts idempotente queda listo y pasará a automático cuando PayPal lo apruebe y haya secrets PAYPAL_CLIENT_ID/PAYPAL_SECRET; sin eso queda en cola con alerta en GET /admin/tienda/payouts, nunca pagado sin envío real.',
       });
     }
     if (ruta === '/admin/tienda/payouts' && request.method === 'GET') {

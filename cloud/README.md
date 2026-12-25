@@ -91,7 +91,7 @@ curl -X POST https://brakvo-cloud.shaseytheproducer.workers.dev/admin/recargar \
   `_xclick` + IPN en esta cuenta. Si PayPal rechazara pagos web en la
   cuenta, el paso sería convertirla a cuenta Business (gratis) en PayPal.
 
-## Tienda Brakvo 85/15 y Payouts automático
+## Tienda Brakvo 85/15 y pago a creadores
 
 Página: https://brakvo.pages.dev/tienda.html · Código: `tienda.mjs`
 (packs generados por `generar-tienda.mjs` desde archivos reales del repo;
@@ -101,16 +101,25 @@ la entrega ZIP solo sale con orden pagada + token, nunca pública).
   $15, Pack Ejemplos y Librerías $10, Todo Creador Brakvo $25. El precio
   nunca viene del cliente. Mismo flujo `_xclick` + IPN verificado que
   Cloud; el IPN distingue Cloud (`custom ord_...`) de Tienda (`tie_...`).
+  Receptores separados: Cloud cobra en `PAYPAL_RECEPTOR`
+  (shaseytheproducer@gmail.com) y la Tienda en `PAYPAL_RECEPTOR_TIENDA`
+  (isrrrawebsymuchomas@gmail.com, cuenta Business IRA Digital Services,
+  confirmado por Israel 2026-12-25). El IPN de tienda rechaza el
+  receptor viejo de Cloud.
 - Reparto **85% creador / 15% Brakvo del neto** tras comisión PayPal
   (`mc_fee` real del IPN; si no viene, estimación 3.49% + $0.49 marcada
   estimada). Ejemplo $10: fee $0.84, neto $9.16, creador $7.79, Brakvo
   $1.37. Ledger en `tienda_ventas`, solicitudes en `tienda_solicitudes`.
-- **Pago automático al llegar a $20**: el cron horario
-  (`procesarPayouts`) revisa balances de creadores ≥ $20.00 y crea un
-  PayPal Payout idempotente (`sender_batch_id` único por creador +
-  conjunto de ventas, `sender_item_id` = payout) a su email PayPal.
-  Ledger: `pendiente → en_cola → pagando → pagado/fallido` con fecha.
-  Reintentos reusan el mismo `sender_batch_id`: nunca doble pago.
+- **Pago al llegar a $20 — hoy NO automático**: PayPal no aprobó
+  Payouts en este momento para IRA Digital Services («We weren't able
+  to approve your application at this time», verificado 2026-12-25).
+  Mientras se apela/activa, Israel paga en rondas día 1 y 15 o antes
+  por solicitud WhatsApp con $20+, dentro de 3 días laborables. El
+  cron horario (`procesarPayouts`) y el PayPal Payout idempotente
+  (`sender_batch_id` único por creador + conjunto de ventas) quedan
+  listos: cuando Payouts se apruebe y haya credenciales, el pago
+  pasará a automático. Ledger: `pendiente → en_cola → pagando →
+  pagado/fallido` con fecha; reintentos nunca pagan doble.
 - **Sin credenciales o sin aprobación de Payouts**: el pago queda
   `en_cola` automática con alerta en `GET /admin/tienda/payouts`
   (secreto admin), jamás marcado pagado sin envío real. Mientras tanto
@@ -124,10 +133,15 @@ la entrega ZIP solo sale con orden pagada + token, nunca pública).
   `POST /admin/tienda/pagar-creador`,
   `POST /admin/tienda/solicitud-estado`.
 
-### Activar Payouts automático (lo que debe hacer Israel, una sola vez)
+### Activar Payouts automático (cuando PayPal lo apruebe)
 
-1. Convertir la cuenta PayPal receptora a **Business** (Configuración →
-   Información de la cuenta → Convertir a Business; gratis).
+La cuenta receptora de la tienda ya es **Business: IRA Digital
+Services** (isrrrawebsymuchomas@gmail.com). PayPal no aprobó Payouts
+en este momento (2026-12-25); toca apelar/reintentar la solicitud.
+Cuando se apruebe:
+
+1. Confirmar en el perfil Business IRA Digital Services que Payouts
+   quedó habilitado.
 2. En **developer.paypal.com** → Apps & Credentials → crear una app
    **Live** para la Tienda Brakvo y copiar su **Client ID** y **Secret**.
 3. Solicitar/activar **Payouts** en esa cuenta/app (PayPal lo aprueba

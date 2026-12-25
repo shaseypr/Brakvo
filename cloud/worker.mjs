@@ -33,7 +33,8 @@
 // hasta su única entrega; después se borra el cifrado.
 // El secreto admin vive en el entorno del Worker (BRAKVO_ADMIN_SECRETO),
 // nunca en este repo. Variables públicas en wrangler.toml [vars]:
-// PAYPAL_RECEPTOR (email que recibe), SITIO_URL (páginas), API_URL (este Worker).
+// PAYPAL_RECEPTOR (Cloud) y PAYPAL_RECEPTOR_TIENDA (Tienda, cuenta
+// Business IRA Digital Services), SITIO_URL (páginas), API_URL (este Worker).
 
 import '../docs/brakvo-engine.js';
 import { crearTienda } from './tienda.mjs';
@@ -64,6 +65,9 @@ const PAQUETES = {
 function config(env) {
   return {
     receptor: (env.PAYPAL_RECEPTOR || 'shaseytheproducer@gmail.com').toLowerCase(),
+    // Tienda cobra en la cuenta Business IRA Digital Services (confirmada
+    // por Israel 2026-12-25); Cloud sigue en el receptor de Shasey.
+    receptorTienda: (env.PAYPAL_RECEPTOR_TIENDA || 'isrrrawebsymuchomas@gmail.com').toLowerCase(),
     sitio: (env.SITIO_URL || 'https://brakvo.pages.dev').replace(/\/+$/, ''),
     api: (env.API_URL || 'https://brakvo-cloud.shaseytheproducer.workers.dev').replace(/\/+$/, ''),
     paypal: (env.PAYPAL_URL || 'https://www.paypal.com/cgi-bin/webscr').replace(/\/+$/, ''),
@@ -1058,7 +1062,7 @@ export default {
             comprar: 'POST /ordenes { "paquete": "cloud10"|"cloud100", "email": "opcional" } -> pago PayPal automático; recibo PDF y manual PDF incluido en la página al pagar',
             estado_orden: 'GET /ordenes/:id?token=... (entrega la clave una vez tras pago)',
             manual: 'GET /ordenes/:id/manual?token=TOKEN (manual PDF incluido, solo orden pagada)',
-            tienda: 'GET /tienda/productos · POST /tienda/ordenes { "producto": "pack-juegos-3d", "email": "opcional" } -> pago PayPal; descarga ZIP y recibo tras confirmar. Creadores: 85% del neto, pago automático al llegar a $20 vía PayPal Payouts una vez activado (mientras, rondas 1 y 15). https://brakvo.pages.dev/tienda.html',
+            tienda: 'GET /tienda/productos · POST /tienda/ordenes { "producto": "pack-juegos-3d", "email": "opcional" } -> pago PayPal; descarga ZIP y recibo tras confirmar. Creadores: 85% del neto, pago al llegar a $20 en rondas 1 y 15 o por solicitud WhatsApp (PayPal no aprobó Payouts en este momento para IRA Digital Services; automático cuando se apruebe). https://brakvo.pages.dev/tienda.html',
           },
           demo: `Clave demo pública "${CLAVE_DEMO}": ${DEMO_POR_DIA_IP} ejecuciones/día por IP.`,
           paquetes:

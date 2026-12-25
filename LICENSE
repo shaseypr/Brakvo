@@ -1,22 +1,68 @@
-MIT License
+Licencia Propietaria Brakvo / Brakvo Proprietary License
 
-Copyright © 2026 Israel Requena Arzuaga (Brakvo original code; see NOTICE.md)
-Copyright (c) 2026 Anomaly (derived/legacy Blood material only; see NOTICE.md)
+Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico.
+Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Copyright © 2026 Israel Requena Arzuaga, de Juncos, Puerto Rico.
+Todos los derechos reservados. / All rights reserved.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+Aplica a Brakvo v0.4.0-dev.1 en adelante: código fuente original de Brakvo,
+runtime, compilador, CLI, playground, extensión de editor, ejemplos y
+documentación de esta etapa, salvo el material de terceros indicado abajo.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+PERMITIDO GRATIS, sin pedir permiso:
+1. Usar los binarios oficiales de Brakvo y el playground oficial, en casa,
+   escuela, trabajo o negocio.
+2. Escribir, ejecutar, compartir y VENDER programas propios escritos EN
+   Brakvo. Tus programas son tuyos.
+3. Distribuir tus programas compilados con `brakvo compilar`, incluyendo el
+   runtime Brakvo embebido sin modificar, como parte de tu programa.
+4. Citar fragmentos cortos de la documentación con atribución a
+   Israel Requena Arzuaga, y referirse al lenguaje por su nombre Brakvo
+   para indicar compatibilidad (ver TRADEMARK.md).
+5. Que asistentes/modelos de IA ayuden a escribir código EN Brakvo y a
+   explicar el lenguaje usando la documentación pública.
+
+PROHIBIDO sin permiso previo y por escrito de Israel Requena Arzuaga:
+1. Copiar, reproducir o redistribuir el código fuente de Brakvo, en todo o
+   en parte sustancial, fuera de lo permitido arriba.
+2. Modificar el código fuente de Brakvo o crear obras derivadas de él.
+3. Bifurcar (fork) el proyecto, rebrandearlo, o crear un lenguaje,
+   compilador, intérprete o runtime derivado del código fuente Brakvo.
+4. Revender, sublicenciar o cobrar por Brakvo mismo o por su código fuente.
+5. Quitar o alterar avisos de copyright, autoría, origen o esta licencia.
+6. Usar el nombre Brakvo o su logo en productos que confundan sobre el
+   origen oficial (ver TRADEMARK.md).
+
+SIN GARANTÍA: Brakvo se ofrece "tal cual", sin garantía de ningún tipo,
+expresa o implícita. En ningún caso el dueño será responsable por daños
+derivados del uso o la imposibilidad de uso de Brakvo.
+
+VERSIONES ANTERIORES: las versiones publicadas antes de v0.4.0-dev.1 bajo
+licencia MIT (v0.2.0-dev.2 y v0.3.0-dev.1) siguen bajo MIT para esas
+versiones concretas; una licencia MIT ya concedida no se puede revocar
+retroactivamente. Esta licencia propietaria rige desde v0.4.0-dev.1.
+
+MATERIAL DE TERCEROS: el material legado derivado de Blood conserva sus
+avisos y licencia MIT de origen (Copyright (c) 2026 Anomaly, solo para ese
+material legado; ver NOTICE.md y licenses/). Nada en esta licencia reclama
+ese material de terceros como propio ni cambia sus términos.
+
+Permisos comerciales o de otro tipo: contacta al dueño, Israel Requena
+Arzuaga, de Juncos, Puerto Rico, a través del repositorio oficial
+https://github.com/shaseypr/Brakvo
+
+---
+
+ENGLISH SUMMARY (the Spanish text above controls):
+Copyright © 2026 Israel Requena Arzuaga, from Juncos, Puerto Rico.
+All rights reserved, from Brakvo v0.4.0-dev.1 onward.
+Free: use official binaries/playground; write, run, share and sell your own
+programs written IN Brakvo, including compiled programs with the unmodified
+embedded runtime; AI assistants may help write Brakvo code.
+Forbidden without prior written permission from Israel Requena Arzuaga:
+copying, modifying or redistributing Brakvo source code; forking,
+rebranding, or creating a derivative language/compiler/runtime from Brakvo
+source; reselling Brakvo itself; removing copyright/origin notices.
+No warranty. Earlier MIT releases (v0.2/v0.3) remain MIT for those versions.
+Third-party legacy Blood material keeps its MIT notices (see NOTICE.md).

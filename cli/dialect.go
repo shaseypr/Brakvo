@@ -1,3 +1,7 @@
+// Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico.
+// Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.
+// © 2026 Israel Requena Arzuaga. Todos los derechos reservados (ver ../LICENSE).
+// Nota: traductor legado de la etapa derivada de Blood; avisos de terceros en ../NOTICE.md.
 package main
 
 import (

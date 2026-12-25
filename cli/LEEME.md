@@ -1,7 +1,7 @@
 # Brakvo 0.4.0-dev.1 — CLI independiente
 
 **Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.**
-Copyright © 2026 Israel Requena Arzuaga. Licencia MIT.
+© 2026 Israel Requena Arzuaga. Todos los derechos reservados.
 
 Lexer, parser, intérprete, tipos graduales, baterías seguras y compilador
 propios en Go: **no necesita Blood ni `BRAKVO_BLOOD`**. Guía completa:

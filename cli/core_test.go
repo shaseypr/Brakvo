@@ -1,4 +1,4 @@
-// Copyright © 2026 Israel Requena Arzuaga. Licencia MIT.
+// © 2026 Israel Requena Arzuaga. Todos los derechos reservados.
 package main
 
 import (

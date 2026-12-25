@@ -1,6 +1,6 @@
 // Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico.
 // Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.
-// Copyright © 2026 Israel Requena Arzuaga. Licencia MIT (ver ../LICENSE y ../NOTICE.md).
+// © 2026 Israel Requena Arzuaga. Todos los derechos reservados (ver ../LICENSE y ../NOTICE.md).
 package main
 
 import (
@@ -11,7 +11,11 @@ import (
 	"strings"
 )
 
-const version = "Brakvo 0.4.0-dev.1 (independiente, compila nativo/WASM, sin Blood)"
+const huellaOrigen = "brakvo-38e0e7e31f90"
+
+const version = "Brakvo 0.4.0-dev.1 (independiente, compila nativo/WASM, sin Blood)\n" +
+	"Origen: Juncos, Puerto Rico · Huella: " + huellaOrigen + "\n" +
+	"© 2026 Israel Requena Arzuaga. Todos los derechos reservados."
 
 const help = `Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico.
 Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.

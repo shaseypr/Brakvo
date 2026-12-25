@@ -55,3 +55,11 @@ favor da un tiempo razonable para corregir antes de divulgar públicamente.
   `ejecutar/run`, `verificar/check` o `probar/test`. Aun así, revisa código
   de terceros antes de correrlo, como con cualquier lenguaje.
 - Nunca subas tokens, claves, archivos `.env` ni keystores a este repo.
+
+
+## Licencia y autoría
+
+Desde v0.4.0-dev.1 Brakvo es software propietario de Israel Requena
+Arzuaga, de Juncos, Puerto Rico (© 2026, todos los derechos reservados;
+ver LICENSE y TRADEMARK.md). Reportar vulnerabilidades no concede derechos
+sobre el código fuente. Las versiones v0.2/v0.3 bajo MIT siguen bajo MIT.

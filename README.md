@@ -3,7 +3,7 @@
 **Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.**
 
 Propietario/Dueño: Israel Requena Arzuaga.
-Copyright © 2026 Israel Requena Arzuaga. Licencia MIT (ver [LICENSE](LICENSE) y [NOTICE.md](NOTICE.md)).
+© 2026 Israel Requena Arzuaga. Todos los derechos reservados. Licencia propietaria Brakvo desde v0.4 (ver [LICENSE](LICENSE), [NOTICE.md](NOTICE.md) y [TRADEMARK.md](TRADEMARK.md)).
 
 **0.4.0-dev.1 — compila nativo/WASM, baterías seguras, segun y estructuras.**
 Brakvo ejecuta y compila programas `.brakvo` con su propio lexer, parser e
@@ -123,10 +123,16 @@ Ver [SECURITY.md](SECURITY.md).
 
 ## Propiedad y licencias
 
-El código original de Brakvo (núcleo, CLI, ejemplos y documentación de esta
-etapa) es de su dueño, Israel Requena Arzuaga, bajo licencia MIT. El material
-derivado/legado de Blood conserva sus avisos y licencias MIT de origen; ver
-[NOTICE.md](NOTICE.md) y [licenses/](licenses/) para la separación exacta.
+El código original de Brakvo es de su dueño, **Israel Requena Arzuaga, de
+Juncos, Puerto Rico**, bajo la **Licencia Propietaria Brakvo** desde
+v0.4.0-dev.1: gratis usar binarios oficiales/playground y escribir, ejecutar
+y vender programas propios escritos EN Brakvo (incluidos compilados con el
+runtime embebido); prohibido sin permiso escrito copiar, modificar,
+redistribuir o bifurcar el código fuente, o crear un lenguaje derivado de él.
+Las versiones v0.2/v0.3 publicadas bajo MIT siguen bajo MIT para esas
+versiones. El material legado de Blood conserva sus avisos MIT de terceros.
+Ver [LICENSE](LICENSE), [NOTICE.md](NOTICE.md), [TRADEMARK.md](TRADEMARK.md)
+y [licenses/](licenses/).
 
 - [Guía rápida](docs/guia.md) · [Brakvo para IA](docs/ia.md) · [Gramática EBNF](docs/gramatica.md) · [llms.txt](llms.txt) · [Documentación en español](cli/LEEME.md) · [English documentation](cli/README.md) · [Extensión VS Code](vscode-brakvo/README.md)
 - [Seguridad](SECURITY.md) · [Hoja de ruta](docs/roadmap.md) · [Propiedad y avisos](NOTICE.md)

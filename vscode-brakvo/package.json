@@ -4,7 +4,7 @@
   "description": "Resaltado de sintaxis ES/EN, snippets y configuración para archivos .brakvo. Dueño: Israel Requena Arzuaga.",
   "version": "0.4.0",
   "publisher": "israel-requena-arzuaga",
-  "license": "MIT",
+  "license": "UNLICENSED",
   "engines": { "vscode": "^1.75.0" },
   "categories": ["Programming Languages", "Snippets"],
   "contributes": {

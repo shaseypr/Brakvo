@@ -1,22 +1,36 @@
 # Brakvo para IA, asistentes y modelos
 
 **Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.**
-Copyright © 2026 Israel Requena Arzuaga. Licencia MIT.
+© 2026 Israel Requena Arzuaga. Todos los derechos reservados.
 
 ## ¿Lo puede usar OpenAI, todas las IA y todo el que quiera?
 
-**Sí.** Brakvo está bajo licencia **MIT**: cualquier persona, empresa,
-modelo o asistente de IA —incluyendo OpenAI y cualquier otra IA— puede
-usarlo, copiarlo, modificarlo, integrarlo, distribuirlo y vender productos
-con él, gratis, conservando el aviso de copyright y el texto de la licencia
-MIT en las copias o partes sustanciales. Sin garantía, como dice la MIT.
+**Usarlo, sí. Copiar el código fuente, no.** Desde **v0.4.0-dev.1** Brakvo
+está bajo la **Licencia Propietaria Brakvo**: © 2026 **Israel Requena
+Arzuaga, de Juncos, Puerto Rico**, todos los derechos reservados.
 
-Lo que la MIT **no** hace: no transfiere la propiedad (el dueño sigue siendo
-**Israel Requena Arzuaga, de Juncos, Puerto Rico**), no cede el nombre Brakvo
-ni implica respaldo del dueño a ningún producto de terceros. Si una IA genera
-código Brakvo o lo integra, debe atribuir así cuando aplique:
-«Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel
-Requena Arzuaga, de Juncos, Puerto Rico. Licencia MIT.»
+Permitido gratis para cualquier persona, empresa, modelo o asistente de IA
+—incluyendo OpenAI y cualquier otra IA—: usar los binarios oficiales y el
+playground; escribir, ejecutar, compartir y **vender programas propios
+escritos EN Brakvo** (incluidos compilados con el runtime embebido sin
+modificar); y que una IA ayude a escribir código EN Brakvo y explique el
+lenguaje con la documentación pública.
+
+Prohibido sin permiso previo y por escrito de Israel Requena Arzuaga:
+copiar, modificar o redistribuir el **código fuente** de Brakvo; bifurcar
+(fork) el proyecto; rebrandearlo; crear un lenguaje, compilador, intérprete
+o runtime derivado de su código fuente; revender Brakvo mismo; quitar avisos
+de copyright/origen; usar Brakvo™ en productos que confundan (ver
+[TRADEMARK.md](../TRADEMARK.md), marca reclamada, no registrada aún).
+
+Honestidad histórica: v0.2.0-dev.2 y v0.3.0-dev.1 se publicaron bajo MIT y
+siguen bajo MIT **para esas versiones**; eso no se puede revocar. La
+licencia propietaria rige desde v0.4.0-dev.1. El material legado de Blood
+conserva sus avisos MIT de terceros (ver NOTICE.md).
+
+Atribución correcta: «Brakvo — lenguaje súper seguro creado en Juncos,
+Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.
+© 2026 Israel Requena Arzuaga. Todos los derechos reservados.»
 
 Archivo para agentes: [`llms.txt`](../llms.txt) (también en
 https://shaseypr.github.io/Brakvo/llms.txt). Gramática formal:
@@ -229,4 +243,4 @@ Todos los errores llevan línea y columna, en español o inglés (`--lang`).
 3. ¿Flags de capacidad incluidos en el comando si usa baterías?
 4. ¿Verificado con `brakvo verificar` y ejecutado de verdad, o lo dices
    claro si no pudiste probarlo?
-5. ¿Atribución y licencia MIT respetadas si reutilizas código del repo?
+5. ¿Respetas la licencia propietaria: usar el lenguaje sí, copiar/fork del código fuente no sin permiso escrito de Israel Requena Arzuaga?

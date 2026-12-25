@@ -1,7 +1,7 @@
 # Gramática formal de Brakvo (EBNF, subconjunto implementado en 0.4)
 
 **Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.**
-Copyright © 2026 Israel Requena Arzuaga. Licencia MIT.
+© 2026 Israel Requena Arzuaga. Todos los derechos reservados.
 
 Gramática del subconjunto que el parser de la CLI (`cli/core.go`) realmente
 acepta en 0.4.0-dev.1. Notación EBNF: `|` alternativa, `[ x ]` opcional,

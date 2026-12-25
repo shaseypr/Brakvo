@@ -1,6 +1,6 @@
 // Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico.
 // Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.
-// Copyright © 2026 Israel Requena Arzuaga. Licencia MIT (ver ../LICENSE y ../NOTICE.md).
+// © 2026 Israel Requena Arzuaga. Todos los derechos reservados (ver ../LICENSE y ../NOTICE.md).
 package main
 
 // Compilación Brakvo 0.4:
@@ -101,6 +101,9 @@ type compileOptions struct {
 func generatedMain(src string) string {
 	return `// Generado por brakvo compilar. Brakvo — lenguaje súper seguro creado en
 // Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.
+// Runtime Brakvo embebido: © 2026 Israel Requena Arzuaga, todos los derechos
+// reservados (Licencia Propietaria Brakvo). Tu programa .brakvo es tuyo y
+// puedes distribuirlo/venderlo compilado con el runtime sin modificar.
 package main
 
 import (

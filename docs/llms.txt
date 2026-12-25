@@ -1,7 +1,7 @@
 # Brakvo
 
 > Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.
-> Lenguaje de programación en español e inglés, sandbox por defecto, compila a ejecutable nativo y WebAssembly. Licencia MIT: cualquier persona, empresa o IA (incluyendo OpenAI y demás modelos/asistentes) puede usarlo, copiarlo, modificarlo y distribuirlo conservando el aviso de copyright y la licencia. El dueño sigue siendo Israel Requena Arzuaga; la licencia no transfiere la propiedad ni el nombre.
+> Lenguaje de programación en español e inglés, sandbox por defecto, compila a ejecutable nativo y WebAssembly. Licencia Propietaria Brakvo desde v0.4.0-dev.1 (© 2026 Israel Requena Arzuaga, todos los derechos reservados): cualquier persona, empresa o IA (incluyendo OpenAI y demás modelos/asistentes) puede usar gratis los binarios oficiales/playground, escribir/ejecutar/vender programas propios EN Brakvo y recibir ayuda de IA para programar en Brakvo. Prohibido sin permiso escrito de Israel Requena Arzuaga copiar, modificar, redistribuir o bifurcar el código fuente Brakvo o crear un lenguaje derivado de él. Versiones v0.2/v0.3 bajo MIT siguen bajo MIT para esas versiones.
 
 Versión actual: 0.4.0-dev.1. Independiente de Blood. Sin shell, red, entorno ni archivos por defecto; las baterías (archivos/http/bd/ui) se encienden solo con flags explícitos del usuario.
 
@@ -38,4 +38,5 @@ Versión actual: 0.4.0-dev.1. Independiente de Blood. Sin shell, red, entorno ni
 
 - [SECURITY.md](https://raw.githubusercontent.com/shaseypr/Brakvo/main/SECURITY.md): modelo de seguridad y reporte privado de vulnerabilidades.
 - [NOTICE.md](https://raw.githubusercontent.com/shaseypr/Brakvo/main/NOTICE.md): propiedad de Israel Requena Arzuaga y separación del material legado derivado de Blood.
-- [LICENSE](https://raw.githubusercontent.com/shaseypr/Brakvo/main/LICENSE): MIT. Copyright © 2026 Israel Requena Arzuaga.
+- [LICENSE](https://raw.githubusercontent.com/shaseypr/Brakvo/main/LICENSE): Licencia Propietaria Brakvo. © 2026 Israel Requena Arzuaga. Todos los derechos reservados.
+- [TRADEMARK.md](https://raw.githubusercontent.com/shaseypr/Brakvo/main/TRADEMARK.md): Brakvo™ marca reclamada de Israel Requena Arzuaga (no registrada aún).

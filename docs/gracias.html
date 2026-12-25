@@ -31,7 +31,7 @@ footer{margin-top:30px;color:var(--muted);font-size:.92rem;text-align:center}
 <main>
   <p class="kicker">BRAKVO CLOUD · COMPRA AUTOMÁTICA</p>
   <h1>Tu clave de Brakvo Cloud</h1>
-  <p class="sub">Esta página consulta tu orden sola. Cuando PayPal confirme el pago, tu clave <code>brk_live_...</code> aparece aquí <strong>una sola vez</strong>: cópiala y guárdala en un lugar seguro. No cierres esta página hasta guardarla.</p>
+  <p class="sub">Esta página consulta tu orden sola. Cuando PayPal confirme el pago, aquí salen juntos tu clave <code>brk_live_...</code> (<strong>una sola vez</strong>: cópiala y guárdala) y tu botón <strong>Descargar recibo PDF</strong>. Antes de pagar no hay recibo.</p>
 
   <section class="card" aria-live="polite">
     <p class="estado" id="estado">Consultando tu orden…</p>
@@ -42,6 +42,10 @@ footer{margin-top:30px;color:var(--muted);font-size:.92rem;text-align:center}
       <p class="nota">Pruébala así:</p>
       <pre id="uso"></pre>
       <p class="nota">Guía completa: <a href="cloud.html">página de Cloud</a> · <a href="https://github.com/shaseypr/Brakvo/blob/main/docs/cloud.md">docs/cloud.md</a></p>
+    </div>
+    <div id="recibo" class="oculto">
+      <p class="nota">🧾 Tu pago está confirmado. Descarga tu recibo oficial en PDF, generado aquí mismo en esta página:</p>
+      <button id="descargar-recibo" type="button">Descargar recibo PDF</button>
     </div>
     <p class="nota" id="ayuda"></p>
   </section>
@@ -59,20 +63,92 @@ footer{margin-top:30px;color:var(--muted);font-size:.92rem;text-align:center}
   var claveEl = document.getElementById('clave');
   var usoEl = document.getElementById('uso');
   var ayudaEl = document.getElementById('ayuda');
+  var reciboEl = document.getElementById('recibo');
   var intentos = 0;
+  var claveActual = '';
+  var datosRecibo = null;
 
-  // Si la clave ya se entregó en este navegador, se muestra desde aquí
-  // (el servidor ya borró su copia: entrega única de verdad).
-  var guardada = null;
-  try { guardada = localStorage.getItem('brakvo-clave-' + orden); } catch (e) {}
-  if (guardada) { mostrar(guardada, 'Ya tienes tu clave guardada en este navegador:'); return; }
-  if (!orden || !token) {
-    estadoEl.textContent = 'Falta tu orden o token en el enlace.';
-    ayudaEl.innerHTML = 'Vuelve a <a href="precios.html">Precios</a> para comprar, o soporte WhatsApp 787 914 8153 con tu recibo de PayPal.';
-    return;
+  // RECIBO-PDF-INICIO (sin librerías: PDF válido construido a mano)
+  function bytesWinAnsi(texto) {
+    var especiales = { '—': 0x97, '–': 0x96, '‘': 0x91, '’': 0x92, '“': 0x93, '”': 0x94, '•': 0x95, '…': 0x85, '€': 0x80 };
+    var out = [];
+    for (var i = 0; i < texto.length; i++) {
+      var ch = texto[i], code = texto.charCodeAt(i);
+      if (especiales[ch]) out.push(especiales[ch]);
+      else if (code < 256) out.push(code);
+      else out.push(63);
+    }
+    return out;
+  }
+  function escaparPDF(texto) {
+    return String(texto).replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
+  }
+  function generarReciboPDF(d, clave) {
+    var fecha = d.pagado_en ? new Date(d.pagado_en).toLocaleString('es-PR') : '';
+    var lineas = [
+      { t: 'BRAKVO', f: 'F2', s: 30, salto: 40 },
+      { t: 'Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico.', f: 'F1', s: 11, salto: 16 },
+      { t: 'Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.', f: 'F1', s: 11, salto: 30 },
+      { t: 'RECIBO DE COMPRA', f: 'F2', s: 18, salto: 34 },
+      { t: 'Orden: ' + (d.orden || ''), f: 'F1', s: 12, salto: 22 },
+      { t: 'Fecha de pago: ' + fecha, f: 'F1', s: 12, salto: 22 },
+      { t: 'Paquete: ' + (d.paquete_nombre || d.paquete || ''), f: 'F1', s: 12, salto: 22 },
+      { t: 'Ejecuciones: ' + Number(d.ejecuciones || 0).toLocaleString('es'), f: 'F1', s: 12, salto: 22 },
+      { t: 'Monto: $' + Number(d.monto || 0).toFixed(2) + ' ' + (d.moneda || 'USD'), f: 'F2', s: 13, salto: 24 },
+      { t: 'Método de pago: ' + (d.metodo_pago || 'PayPal'), f: 'F1', s: 12, salto: 22 },
+      { t: 'Estado: Pagado', f: 'F1', s: 12, salto: 22 }
+    ];
+    if (d.email) lineas.push({ t: 'Email: ' + d.email, f: 'F1', s: 12, salto: 22 });
+    if (d.txn_id) lineas.push({ t: 'Transacción PayPal: ' + d.txn_id, f: 'F1', s: 12, salto: 22 });
+    if (clave && clave.length >= 4) lineas.push({ t: 'Clave: terminada en ....' + clave.slice(-4), f: 'F1', s: 12, salto: 34 });
+    else lineas.push({ t: '', f: 'F1', s: 12, salto: 12 });
+    lineas.push({ t: 'Soporte WhatsApp: 787 914 8153', f: 'F1', s: 12, salto: 22 });
+    lineas.push({ t: '© 2026 Israel Requena Arzuaga. Todos los derechos reservados.', f: 'F1', s: 11, salto: 16 });
+
+    var y = 742, contenido = '';
+    lineas.forEach(function (l) {
+      if (l.t) contenido += 'BT /' + l.f + ' ' + l.s + ' Tf 56 ' + y + ' Td (' + escaparPDF(l.t) + ') Tj ET\n';
+      y -= l.salto;
+    });
+    var objetos = [
+      '<< /Type /Catalog /Pages 2 0 R >>',
+      '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+      '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>',
+      '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
+      '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>',
+      '<< /Length ' + bytesWinAnsi(contenido).length + ' >>\nstream\n' + contenido + 'endstream'
+    ];
+    var bytes = bytesWinAnsi('%PDF-1.4\n');
+    var offsets = [];
+    objetos.forEach(function (obj, i) {
+      offsets.push(bytes.length);
+      bytes = bytes.concat(bytesWinAnsi((i + 1) + ' 0 obj\n' + obj + '\nendobj\n'));
+    });
+    var xref = bytes.length;
+    var tabla = 'xref\n0 ' + (objetos.length + 1) + '\n0000000000 65535 f \n';
+    offsets.forEach(function (o) { tabla += String(o).padStart(10, '0') + ' 00000 n \n'; });
+    tabla += 'trailer\n<< /Size ' + (objetos.length + 1) + ' /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF';
+    bytes = bytes.concat(bytesWinAnsi(tabla));
+    return new Blob([new Uint8Array(bytes)], { type: 'application/pdf' });
+  }
+  // RECIBO-PDF-FIN
+
+  function guardarDatosRecibo(d) {
+    if (!d || d.estado !== 'pagada') return;
+    datosRecibo = d;
+    try {
+      localStorage.setItem('brakvo-recibo-' + orden, JSON.stringify({
+        orden: d.orden, paquete: d.paquete, paquete_nombre: d.paquete_nombre,
+        ejecuciones: d.ejecuciones, monto: d.monto, moneda: d.moneda,
+        estado: d.estado, pagado_en: d.pagado_en, email: d.email || null,
+        txn_id: d.txn_id || null, metodo_pago: d.metodo_pago || 'PayPal'
+      }));
+    } catch (e) {}
+    reciboEl.classList.remove('oculto');
   }
 
-  function mostrar(clave, titulo) {
+  function mostrar(clave, titulo, datos) {
+    claveActual = clave;
     estadoEl.textContent = '✅ Pago confirmado. ' + titulo;
     claveEl.textContent = clave;
     usoEl.textContent =
@@ -81,13 +157,43 @@ footer{margin-top:30px;color:var(--muted);font-size:.92rem;text-align:center}
       "  -H 'X-Brakvo-Clave: " + clave + "' \\\n" +
       "  -d '{\"codigo\":\"imprimir(2 + 3)\"}'";
     entregaEl.classList.remove('oculto');
+    if (datos) guardarDatosRecibo(datos);
   }
 
   document.getElementById('copiar').addEventListener('click', function () {
-    var texto = claveEl.textContent;
-    if (navigator.clipboard) navigator.clipboard.writeText(texto);
+    if (navigator.clipboard) navigator.clipboard.writeText(claveEl.textContent);
     this.textContent = '¡Copiada! Guárdala bien';
   });
+
+  document.getElementById('descargar-recibo').addEventListener('click', function () {
+    if (!datosRecibo) return;
+    var blob = generarReciboPDF(datosRecibo, claveActual);
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'recibo-brakvo-' + (datosRecibo.orden || orden) + '.pdf';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    this.textContent = 'Recibo descargado ✓';
+  });
+
+  // Clave ya entregada en este navegador: se muestra desde aquí y aun así
+  // se consulta el estado (con token) para activar el recibo PDF.
+  var guardada = null, reciboGuardado = null;
+  try {
+    guardada = localStorage.getItem('brakvo-clave-' + orden);
+    reciboGuardado = JSON.parse(localStorage.getItem('brakvo-recibo-' + orden) || 'null');
+  } catch (e) {}
+  if (guardada) mostrar(guardada, 'Ya tienes tu clave guardada en este navegador:', reciboGuardado);
+  if (!orden || !token) {
+    if (!guardada) {
+      estadoEl.textContent = 'Falta tu orden o token en el enlace. Tu recibo PDF aparecerá aquí cuando PayPal confirme el pago.';
+      ayudaEl.innerHTML = 'Vuelve a <a href="precios.html">Precios</a> para comprar, o soporte WhatsApp 787 914 8153.';
+    }
+    return;
+  }
 
   function consultar() {
     intentos++;
@@ -96,25 +202,33 @@ footer{margin-top:30px;color:var(--muted);font-size:.92rem;text-align:center}
       .then(function (d) {
         if (d.clave) {
           try { localStorage.setItem('brakvo-clave-' + orden, d.clave); } catch (e) {}
-          mostrar(d.clave, 'Aquí está tu clave (' + d.ejecuciones.toLocaleString('es') + ' ejecuciones):');
+          mostrar(d.clave, 'Aquí está tu clave (' + d.ejecuciones.toLocaleString('es') + ' ejecuciones):', d);
           return;
         }
         if (d.estado === 'pendiente') {
-          estadoEl.textContent = '⏳ Esperando confirmación de PayPal… (orden ' + orden + ') Deja esta página abierta; se actualiza sola.';
+          if (guardada) return;
+          estadoEl.textContent = '⏳ Esperando confirmación de PayPal… (orden ' + orden + ') Tu recibo PDF aparecerá aquí cuando PayPal confirme el pago. Deja esta página abierta; se actualiza sola.';
           if (intentos < 100) setTimeout(consultar, 3000);
           else ayudaEl.textContent = 'Tarda más de lo normal. Si PayPal ya te cobró, soporte WhatsApp 787 914 8153 con tu orden ' + orden + '.';
           return;
         }
         if (d.clave_ya_entregada) {
-          estadoEl.textContent = '✅ Orden pagada. Tu clave ya fue entregada en esta página.';
-          ayudaEl.textContent = 'Si no la guardaste, soporte WhatsApp 787 914 8153 con tu orden ' + orden + ' y tu recibo de PayPal.';
+          guardarDatosRecibo(d);
+          if (!guardada) {
+            estadoEl.textContent = '✅ Orden pagada. Tu clave ya fue entregada en esta página y tu recibo PDF está listo para descargar aquí mismo.';
+            ayudaEl.textContent = 'Si no guardaste la clave, soporte WhatsApp 787 914 8153 con tu orden ' + orden + '.';
+          }
           return;
         }
-        estadoEl.textContent = 'Estado de tu orden: ' + (d.estado || 'desconocido') + '.';
-        ayudaEl.innerHTML = d.aviso || 'Soporte WhatsApp 787 914 8153.';
+        guardarDatosRecibo(d);
+        if (!guardada) {
+          estadoEl.textContent = 'Estado de tu orden: ' + (d.estado || 'desconocido') + '. Tu recibo PDF aparecerá aquí cuando PayPal confirme el pago.';
+          ayudaEl.innerHTML = d.aviso || 'Soporte WhatsApp 787 914 8153.';
+        }
       })
       .catch(function () {
-        estadoEl.textContent = 'No se pudo consultar tu orden. Reintentando…';
+        if (guardada) return;
+        estadoEl.textContent = 'No se pudo consultar tu orden. Reintentando… Tu recibo PDF aparecerá aquí cuando PayPal confirme el pago.';
         if (intentos < 100) setTimeout(consultar, 4000);
       });
   }

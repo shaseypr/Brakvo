@@ -9,7 +9,7 @@
 // Endpoints:
 //   GET  /salud                 estado del servicio
 //   POST /ejecutar              { "codigo": "..." } + header X-Brakvo-Clave
-//   POST /ordenes               { "paquete": "cloud10"|"cloud100", "email": "..." }
+//   POST /ordenes               { "paquete": "cloud10"|"cloud100", "email": "..." } (email OPCIONAL)
 //                               -> orden pendiente + URL de pago PayPal + estado
 //   GET  /ordenes/:id?token=..  estado; tras pago verificado entrega la clave
 //                               brk_live UNA sola vez (luego no se puede recuperar)
@@ -303,9 +303,14 @@ async function crearOrden(request, env) {
       400,
     );
   }
+  // Email OPCIONAL (solo soporte): el recibo PDF se genera en la página
+  // al pagar, no depende del email. Solo se rechaza si viene mal formado.
   const email = String(datos.email || '').trim().toLowerCase();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 160) {
-    return json({ ok: false, error: 'Email inválido: lo necesitamos para tu recibo y soporte.' }, 400);
+  if (email && (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 160)) {
+    return json(
+      { ok: false, error: 'Email inválido. Corrígelo o déjalo vacío: no necesitas email, tu recibo PDF se genera en la página al pagar.' },
+      400,
+    );
   }
   const db = env.DB;
   const ip = request.headers.get('cf-connecting-ip') || 'local';
@@ -410,6 +415,12 @@ async function estadoOrden(request, env, id) {
     estado: orden.estado,
     creado: orden.creado,
     pagado_en: orden.pagado_en || null,
+    // Datos de recibo solo para quien trae el token de la orden: la
+    // página genera el PDF en el navegador, sin depender del email.
+    email: orden.email || null,
+    txn_id: orden.txn_id || null,
+    metodo_pago: 'PayPal',
+    paquete_nombre: (PAQUETES[orden.paquete] || {}).nombre || orden.paquete,
   };
   if (orden.estado !== 'pagada') {
     return json({
@@ -427,7 +438,7 @@ async function estadoOrden(request, env, id) {
       estado: 'pagada',
       clave_ya_entregada: true,
       aviso:
-        'Tu clave ya fue entregada en esta página y no se puede recuperar por seguridad. Si la perdiste, soporte WhatsApp 787 914 8153 con tu orden y recibo PayPal.',
+        'Tu clave ya fue entregada en esta página y no se puede recuperar por seguridad. Tu recibo PDF se descarga en esta misma página. Si perdiste la clave, soporte WhatsApp 787 914 8153 con tu orden.',
     });
   }
   // Entrega única atómica: solo esta respuesta lleva la clave; el cifrado
@@ -715,7 +726,7 @@ export default {
           endpoints: {
             salud: 'GET /salud',
             ejecutar: 'POST /ejecutar con header X-Brakvo-Clave y { "codigo": "..." }',
-            comprar: 'POST /ordenes { "paquete": "cloud10"|"cloud100", "email": "..." } -> pago PayPal automático',
+            comprar: 'POST /ordenes { "paquete": "cloud10"|"cloud100", "email": "opcional" } -> pago PayPal automático; recibo PDF en la página al pagar',
             estado_orden: 'GET /ordenes/:id?token=... (entrega la clave una vez tras pago)',
           },
           demo: `Clave demo pública "${CLAVE_DEMO}": ${DEMO_POR_DIA_IP} ejecuciones/día por IP.`,

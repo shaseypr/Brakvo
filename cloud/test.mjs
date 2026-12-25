@@ -209,6 +209,11 @@ assert.equal(r.status, 200);
 r = await worker.fetch(req(`/ordenes/${orden}?token=${token}`), env);
 j = await r.json();
 assert.equal(j.estado, 'pagada');
+assert.equal(j.email, 'cliente@ejemplo.com');
+assert.equal(j.txn_id, 'TXN-PRUEBA-1');
+assert.equal(j.metodo_pago, 'PayPal');
+assert.match(j.paquete_nombre, /10,000/);
+assert.ok(j.pagado_en);
 assert.match(j.clave, /^brk_live_[0-9a-f]{48}$/);
 assert.match(j.uso, /X-Brakvo-Clave: brk_live_/);
 const claveComprada = j.clave;
@@ -218,6 +223,9 @@ j = await r.json();
 assert.equal(j.estado, 'pagada');
 assert.equal(j.clave, undefined);
 assert.equal(j.clave_ya_entregada, true);
+// Datos de recibo siguen disponibles con token tras entregar la clave
+assert.equal(j.txn_id, 'TXN-PRUEBA-1');
+assert.equal(j.email, 'cliente@ejemplo.com');
 // En D1 no queda la clave en texto plano ni cifrada tras entregar
 const filaPagada = env.DB.sqlite.prepare('SELECT * FROM ordenes WHERE id = ?').get(orden);
 assert.equal(filaPagada.clave_cifrada, null);
@@ -249,13 +257,16 @@ ok('IPN duplicado/segundo pago idempotente: un pago = una clave');
 
 // El mismo txn no puede pagar otra orden
 r = await worker.fetch(
-  req('/ordenes', { metodo: 'POST', cuerpo: { paquete: 'cloud100', email: 'otra@ejemplo.com' } }),
+  req('/ordenes', { metodo: 'POST', cuerpo: { paquete: 'cloud100' } }), // sin email: opcional
   env,
 );
 j = await r.json();
 const orden2 = j.orden;
 const token2 = new URL(j.estado_url).searchParams.get('token');
 assert.equal(j.monto, 50);
+assert.ok(j.pago_url.includes('paypal.com'), 'orden sin email devuelve pago_url');
+assert.equal(env.DB.sqlite.prepare('SELECT email FROM ordenes WHERE id = ?').get(orden2).email, '');
+ok('orden SIN email aceptada (email opcional, recibo PDF en la página)');
 r = await ipn({ ...ipnBase, custom: orden2, mc_gross: '50.00' }); // mismo txn_id TXN-PRUEBA-1
 assert.equal(r.status, 200);
 r = await worker.fetch(req(`/ordenes/${orden2}?token=${token2}`), env);

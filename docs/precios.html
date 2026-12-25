@@ -134,12 +134,12 @@ footer nav{justify-content:center;margin-bottom:14px}
   <section class="cloud" aria-labelledby="cloud-title">
     <p class="kicker">BRAKVO CLOUD IA · YA EN PRODUCCIÓN</p>
     <h2 id="cloud-title">Ejecuta código de IA en un sandbox seguro</h2>
-    <p>Para compañías de inteligencia artificial y plataformas que necesitan correr código generado sin dar acceso a archivos, red ni sistema sin permiso. El servidor Cloud <strong>ya está en producción y la compra es 100% automática</strong>: pones tu email, pagas en PayPal y tu clave aparece sola en la página de confirmación, sin esperar a nadie. Pruébalo gratis con la clave demo en la <a href="cloud.html">página de Cloud</a>.</p>
+    <p>Para compañías de inteligencia artificial y plataformas que necesitan correr código generado sin dar acceso a archivos, red ni sistema sin permiso. El servidor Cloud <strong>ya está en producción y la compra es 100% automática</strong>: pagas en PayPal y tu clave y tu recibo PDF aparecen solos en la página de confirmación, sin esperar a nadie. El email es opcional. Pruébalo gratis con la clave demo en la <a href="cloud.html">página de Cloud</a>.</p>
     <form class="compra" id="comprar" novalidate>
       <div class="email-row">
-        <label for="email">1) Tu email</label>
-        <input id="email" name="email" type="email" autocomplete="email" placeholder="tu@empresa.com" required>
-        <p class="ayuda">Obligado solo para tu recibo y soporte. Tu clave aparece en pantalla al pagar.</p>
+        <label for="email">1) Tu email (opcional, solo soporte)</label>
+        <input id="email" name="email" type="email" autocomplete="email" placeholder="tu@empresa.com (opcional)">
+        <p class="ayuda">No necesitas email: tu recibo PDF se genera en la página al pagar.</p>
       </div>
       <p style="font-weight:800;color:var(--text);margin:0 0 12px">2) Escoge tu paquete y paga:</p>
       <div class="paquetes">
@@ -164,7 +164,7 @@ footer nav{justify-content:center;margin-bottom:14px}
           <button type="submit" data-paquete="cloud100">Pagar $50 con PayPal</button>
         </article>
       </div>
-      <p id="compra-estado">Pago seguro en PayPal. Al confirmar, vuelves aquí y tu clave <code>brk_live_...</code> aparece sola, una sola vez: guárdala bien. WhatsApp 787 914 8153 solo para soporte.</p>
+      <p id="compra-estado">Pago seguro en PayPal. Al confirmar el pago, vuelves aquí y salen juntos tu clave <code>brk_live_...</code> (una sola vez: guárdala bien) y tu botón para descargar el recibo PDF. Antes de pagar no hay recibo. WhatsApp 787 914 8153 solo para soporte.</p>
     </form>
   </section>
 
@@ -210,8 +210,8 @@ footer nav{justify-content:center;margin-bottom:14px}
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
     var paquete = (ev.submitter && ev.submitter.dataset.paquete) || 'cloud10';
-    if (!email.value || email.value.indexOf('@') < 1) {
-      estado.textContent = 'Pon un email válido para tu recibo y soporte.';
+    if (email.value.trim() && email.value.indexOf('@') < 1) {
+      estado.textContent = 'Ese email no se ve válido. Corrígelo o déjalo vacío: no necesitas email, tu recibo PDF se genera en la página al pagar.';
       email.focus();
       return;
     }

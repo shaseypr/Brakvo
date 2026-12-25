@@ -54,10 +54,16 @@ form.vende .ancho{grid-column:1/-1}
 form.vende label{font-weight:700;font-size:.93rem;display:block;margin-bottom:5px}
 form.vende input,form.vende textarea{width:100%}
 form.vende textarea{min-height:96px;resize:vertical}
-.check{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:.93rem}
-.check input{width:22px;height:22px;flex:none;margin-top:2px}
+.check{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:.93rem;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+form.vende .check input[type=checkbox]{width:22px;height:22px;flex:0 0 22px;margin:2px 0 0;padding:0;accent-color:var(--accent);cursor:pointer}
+form.vende .check label{flex:1 1 auto;min-width:0;margin:0;font-weight:600;line-height:1.45;cursor:pointer}
 .oculto-hp{position:absolute;left:-9999px;top:-9999px;height:0;overflow:hidden}
-.terminos li,.faq p{color:var(--muted)}
+#terminos{scroll-margin-top:16px}
+.terminos-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.termino-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.termino-card h3{margin:0 0 6px;font-size:1.02rem}
+.termino-card p{margin:0;color:var(--muted);font-size:.94rem}
+.faq p{color:var(--muted)}
 .faq{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .faq section{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--panel2)}
 .faq h3{margin:0 0 5px;font-size:1rem}
@@ -65,7 +71,7 @@ form.vende textarea{min-height:96px;resize:vertical}
 footer{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);font-size:.87rem;color:var(--muted);text-align:center}
 footer nav{justify-content:center;margin-bottom:8px}
 .logo-nombre{display:inline-flex;align-items:center;gap:9px}.logo-brakvo{width:42px;height:42px;border-radius:10px;background:#fff;object-fit:contain;flex:none}
-@media(max-width:760px){.grid,.calc,.faq,form.vende{grid-template-columns:1fr}}
+@media(max-width:760px){.grid,.calc,.faq,form.vende,.terminos-grid{grid-template-columns:1fr}}
 </style>
 <meta name="theme-color" content="#0e1218">
 <link rel="manifest" href="manifest.webmanifest">
@@ -195,7 +201,7 @@ footer nav{justify-content:center;margin-bottom:8px}
       </div>
       <div class="ancho check">
         <input id="sol-terminos" type="checkbox">
-        <label for="sol-terminos">Acepto los términos: revisión antes de publicar, reparto 85/15 del neto tras comisión PayPal, pago a mi PayPal cuando mi balance llegue a $20 en rondas día 1 y 15, o antes por solicitud WhatsApp con $20+, dentro de 3 días laborables (PayPal no aprobó Payouts en este momento para IRA Digital Services, así que hoy no es automático; pasará a automático cuando se apruebe), reembolsos revierten el reparto, y mi producto es mío, hecho con Brakvo, sin nada ilegal ni copiado.</label>
+        <label for="sol-terminos">Acepto los <a href="#terminos">términos de vendedor</a>: <strong>85/15 del neto</strong>, cobro a los <strong>$20</strong> en rondas 1 y 15 o WhatsApp (3 días laborables; hoy no automático), reembolsos revierten el reparto y mi producto es mío y legal.</label>
       </div>
       <div class="ancho">
         <button type="submit" id="sol-boton">Enviar mi solicitud de creador</button>
@@ -204,18 +210,41 @@ footer nav{justify-content:center;margin-bottom:8px}
     <p id="solicitud-estado" aria-live="polite"></p>
   </section>
 
-  <h2>📜 Términos claros, sin letra pequeña escondida</h2>
-  <section class="panel terminos">
-    <ul>
-      <li><strong>Reparto:</strong> 85% para el creador y 15% para Brakvo, calculado sobre el <strong>neto</strong> de cada venta después de la comisión que cobre PayPal. Ejemplo: venta de $10, comisión estimada $0.84, neto $9.16, creador $7.79, Brakvo $1.37.</li>
-      <li><strong>Cuándo cobras: al llegar a $20, en rondas.</strong> Cuando tu balance llega a <strong>$20</strong>, tu 85% acumulado se paga a tu email PayPal en rondas el <strong>día 1 y 15 de cada mes</strong>, o antes si lo solicitas por WhatsApp, dentro de <strong>3 días laborables</strong>. Hoy <strong>no es automático</strong>: PayPal no aprobó Payouts en este momento para la cuenta Business IRA Digital Services. Mientras se apela/activa, cobras por rondas o solicitud; cuando Payouts se apruebe, el pago pasará a automático al llegar a $20.</li>
-      <li><strong>Quién cobra y quién te paga:</strong> el pago completo del comprador cae a la cuenta Business <strong>IRA Digital Services</strong> (isrrrawebsymuchomas@gmail.com) de Israel Requena Arzuaga, y tu 85% se paga desde ahí en las rondas o por tu solicitud a <a href="https://wa.me/17879148153?text=Hola%20Israel%2C%20soy%20creador%20de%20la%20Tienda%20Brakvo%20y%20quiero%20solicitar%20mi%20pago%20de%20%2420%2B.">WhatsApp 787 914 8153</a>. Tu balance queda <strong>en cola</strong> en el ledger hasta pagarse, y nunca se marca pagado sin envío real.</li>
-      <li><strong>Ledger transparente:</strong> cada venta queda registrada con bruto, comisión, neto, tu 85% y el 15% de Brakvo. Tu balance se marca <strong>pendiente / en cola / pagando / pagado / fallido, con fecha</strong>, y cada pago lleva un identificador único para que nunca se te pague doble ni quedes sin pago.</li>
-      <li><strong>Revisión:</strong> ningún producto se publica sin revisión previa. Debe ser tuyo, hecho con Brakvo, funcional y legal. Nada copiado, nada ilegal, nada que engañe al comprador.</li>
-      <li><strong>Reembolsos:</strong> si PayPal reembolsa o revierte una venta, la entrega se revoca y el reparto de esa venta se revierte en el ledger. Si ya se te había pagado, se descuenta de tu próximo balance.</li>
-      <li><strong>Tu producto sigue siendo tuyo.</strong> Las librerías estándar de Brakvo son gratis también en programas comerciales, sin regalías. Brakvo solo cobra su 15% del neto cuando la venta ocurre en esta tienda.</li>
-      <li><strong>Productos oficiales:</strong> los packs de arriba son de Brakvo (Israel Requena Arzuaga); en ellos el 85% y el 15% quedan en casa.</li>
-    </ul>
+  <h2 id="terminos">📜 Términos claros, sin letra pequeña escondida</h2>
+  <p class="sub">Lo esencial en tarjetas. Esto es lo que aceptas al enviar tu solicitud de vendedor.</p>
+  <section class="terminos-grid" aria-label="Términos para vendedores">
+    <article class="termino-card">
+      <h3>💰 Reparto 85/15</h3>
+      <p><strong>85% para ti, 15% para Brakvo</strong>, sobre el <strong>neto</strong> tras la comisión de PayPal. Ejemplo: venta de $10 → comisión estimada $0.84 → neto $9.16 → tú <strong>$7.79</strong>, Brakvo $1.37.</p>
+    </article>
+    <article class="termino-card">
+      <h3>📅 Cuándo cobras: a los $20</h3>
+      <p>Al llegar tu balance a <strong>$20</strong>, cobras en rondas el <strong>día 1 y 15</strong> de cada mes, o antes si lo pides por WhatsApp, dentro de <strong>3 días laborables</strong>. Hoy <strong>no es automático</strong>: PayPal no aprobó Payouts en este momento para IRA Digital Services; cuando se apruebe, pasará a automático a los $20.</p>
+    </article>
+    <article class="termino-card">
+      <h3>🏢 Quién te paga</h3>
+      <p>El pago del comprador cae a la cuenta Business <strong>IRA Digital Services</strong> (isrrrawebsymuchomas@gmail.com) de Israel Requena Arzuaga, y tu 85% se paga desde ahí. Para pedir tu pago: <a href="https://wa.me/17879148153?text=Hola%20Israel%2C%20soy%20creador%20de%20la%20Tienda%20Brakvo%20y%20quiero%20solicitar%20mi%20pago%20de%20%2420%2B.">WhatsApp 787 914 8153</a>.</p>
+    </article>
+    <article class="termino-card">
+      <h3>🧾 Ledger transparente</h3>
+      <p>Cada venta queda registrada: bruto, comisión, neto, tu 85% y el 15% de Brakvo. Tu balance se marca <strong>pendiente / en cola / pagando / pagado / fallido, con fecha</strong>, y cada pago lleva un identificador único: nunca doble pago, nunca pago perdido. Nada se marca pagado sin envío real.</p>
+    </article>
+    <article class="termino-card">
+      <h3>🔎 Revisión antes de publicar</h3>
+      <p>Ningún producto sale sin revisión previa. Debe ser <strong>tuyo, hecho con Brakvo, funcional y legal</strong>. Nada copiado, nada ilegal, nada que engañe al comprador.</p>
+    </article>
+    <article class="termino-card">
+      <h3>↩️ Reembolsos</h3>
+      <p>Si PayPal reembolsa o revierte una venta, la entrega se revoca y el reparto de esa venta se revierte en el ledger. Si ya cobraste ese 85%, se descuenta de tu próximo balance.</p>
+    </article>
+    <article class="termino-card">
+      <h3>©️ Tu producto es tuyo</h3>
+      <p>Tus programas siguen siendo tuyos y las librerías estándar de Brakvo son <strong>gratis también en programas comerciales, sin regalías</strong>. El 15% solo aplica a ventas hechas en esta tienda.</p>
+    </article>
+    <article class="termino-card">
+      <h3>🏰 Productos oficiales</h3>
+      <p>Los packs de arriba son de Brakvo (Israel Requena Arzuaga); en ellos el 85% y el 15% quedan en casa.</p>
+    </article>
   </section>
 
   <h2>❓ Preguntas frecuentes</h2>

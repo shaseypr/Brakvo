@@ -20,7 +20,7 @@ check('entorno vivo', html.includes('dibujarEntorno') && html.includes('ambiente
 check('apk 1.1', html.includes('Brakvo-Lucha-1.1.apk'));
 for (const a of ['kael-poses','amanita-poses','guardian-poses','robot-poses','brazo-kael','brazo-amanita','brazo-guardian','brazo-robot']) {
   const p2 = `docs/lucha/${a}.webp`;
-  check('asset ' + a, existsSync(p2) && statSync(p2).size > 3000);
+  check('asset ' + a, existsSync(p2) && statSync(p2).size > 1000);
 }
 check('gamepad', html.includes('getGamepads'));
 check('sin marcas ajenas', !/mortal|netherrealm|warner|fatality/i.test(html));

@@ -173,6 +173,20 @@ sigue bajo licencia propietaria de su dueño (ver abajo).
   **Descargar:** https://brakvo.pages.dev/descargar.html ·
   **Precios:** https://brakvo.pages.dev/precios.html
 
+## Tienda Brakvo
+
+- **Tienda 85/15:** https://brakvo.pages.dev/tienda.html — packs oficiales
+  y venta de creaciones hechas con Brakvo. El creador se queda con el
+  **85% del neto** tras la comisión de PayPal; Brakvo cobra 15% solo de
+  ventas hechas en la tienda.
+- **Cobro sin mínimo:** el creador pide su pago cuando quiera, por la
+  cantidad que desee hasta su balance acumulado disponible, en el
+  formulario «Pedir mi pago» de la tienda. Esa cantidad queda reservada
+  y se paga a su email PayPal dentro de 3 días laborables. Hoy el pago es
+  manual desde la cuenta Business IRA Digital Services porque PayPal no
+  aprobó Payouts en este momento; cuando se apruebe, la solicitud podrá
+  procesarse automática.
+
 ## Librerías
 
 - **Catálogo de librerías de Brakvo:** https://brakvo.pages.dev/librerias.html

@@ -7,20 +7,16 @@
 // Services (isrrrawebsymuchomas@gmail.com), separado del receptor Cloud. El reparto es
 // 85% creador / 15% Brakvo sobre el NETO tras la comisión de PayPal
 // (mc_fee real del IPN; si no viene, estimación 3.49% + $0.49 marcada
-// como estimada). El pago a creadores es manual por lotes cuando su
-// balance llega a $20, a su email PayPal, usando el ledger tienda_ventas.
-// Pago a creadores al llegar a $20: PayPal NO aprobó Payouts en este
-// momento para IRA Digital Services (2026-12-25), así que hoy sale en
-// rondas 1 y 15 o por solicitud WhatsApp. El cron/batch idempotente de
-// Payouts queda listo y pasará a automático cuando PayPal lo apruebe y
-// se activen las credenciales en la cuenta de la tienda
-// con credenciales en secrets del Worker (PAYPAL_CLIENT_ID/PAYPAL_SECRET/
-// PAYPAL_ENV, nunca en repo/página/chat). Sin credenciales o sin
-// aprobación, el pago queda EN COLA automática con alerta en admin y
-// nunca se marca pagado sin envío real; mientras tanto Israel paga en
-// rondas el día 1 y 15 de cada mes, o antes por solicitud WhatsApp con
-// $20+, dentro de 3 días laborables. Ledger: pendiente/en_cola/pagando/
-// pagado/fallido con fecha.
+// como estimada). NO hay mínimo para cobrar: el creador pide su pago
+// cuando quiera, por la cantidad que desee hasta su balance acumulado
+// disponible, y la solicitud reserva ese dinero para que no se pida dos
+// veces. PayPal NO aprobó Payouts en este momento para IRA Digital
+// Services (2026-12-25), así que hoy Israel paga manual a su email PayPal
+// dentro de 3 días laborables y marca la solicitud pagada en admin.
+// Cuando Payouts se apruebe y haya credenciales en secrets del Worker
+// (PAYPAL_CLIENT_ID/PAYPAL_SECRET/PAYPAL_ENV, nunca en repo/página/chat),
+// el cron procesará esas mismas solicitudes automático e idempotente.
+// Nunca se marca pagado sin envío real.
 //
 // La entrega NO es un ZIP público: el Worker arma el ZIP en memoria
 // desde el contenido empaquetado (tienda-contenido.mjs, generado desde
@@ -30,7 +26,7 @@ import { CONTENIDO_TIENDA } from './tienda-contenido.mjs';
 
 const ORDENES_TIENDA_POR_HORA_IP = 20;
 const SOLICITUDES_POR_HORA_IP = 5;
-const PAGO_MINIMO_CREADOR_CENTAVOS = 2000; // $20
+const SOLICITUDES_PAGO_POR_HORA_IP = 20;
 
 // Estimación de comisión PayPal cuando el IPN no trae mc_fee.
 // La calculadora de la página usa la misma fórmula y dice "estimada".
@@ -145,6 +141,39 @@ export function crearTienda(d) {
   const codificador = new TextEncoder();
   const emailValido = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e) && e.length <= 160;
 
+  // Balance disponible de un creador, en centavos. Ganado = 85% de ventas
+  // no revertidas (un reembolso tras pago resta como deuda futura).
+  // Obligaciones = payouts PayPal en curso/completados + solicitudes de
+  // pago pendientes/pagando/pagadas. Un payout cancelado_manual no cuenta
+  // aparte: el pago manual que lo canceló ya quedó como solicitud pagada
+  // (o migrada en esquema.sql para pagos anteriores a esta política). Una solicitud pendiente
+  // reserva su cantidad; una pagada la consume; una rechazada la libera.
+  // Los productos oficiales ('propio') no generan balance pagable.
+  const SQL_BALANCE_CENTAVOS = `(
+    COALESCE((SELECT SUM(CASE
+        WHEN estado_pago_creador IN ('pendiente','en_cola','pagando','fallido','pagado')
+          THEN creador_centavos
+        WHEN estado_pago_creador = 'revertido_tras_pago'
+          THEN -creador_centavos
+        ELSE 0 END)
+      FROM tienda_ventas
+      WHERE lower(creador_email) = ? AND estado_pago_creador <> 'propio'), 0)
+    - COALESCE((SELECT SUM(monto_centavos) FROM tienda_payouts
+      WHERE lower(creador_email) = ?
+        AND estado IN ('en_cola','reintentable','procesando','completado')), 0)
+    - COALESCE((SELECT SUM(monto_centavos) FROM tienda_pagos_solicitudes
+      WHERE lower(email_paypal) = ?
+        AND estado IN ('pendiente','pagando','pagada')), 0)
+  )`;
+  async function balanceDisponibleCentavos(db, email) {
+    const fila = await db
+      .prepare(`SELECT ${SQL_BALANCE_CENTAVOS} AS centavos`)
+      .bind(email, email, email)
+      .first();
+    return fila ? Number(fila.centavos) || 0 : 0;
+  }
+  const usd = (centavos) => Math.round(centavos) / 100;
+
   function archivosDeProducto(productoId, orden) {
     const de = (lista, prefijo = '') =>
       lista.map(([nombre, clave]) => ({
@@ -188,7 +217,7 @@ export function crearTienda(d) {
         moneda: 'USD',
         creador: p.creador_nombre,
       })),
-      reparto: 'Creador 85% / Brakvo 15% del neto tras comisión PayPal. Al llegar tu balance a $20 cobras en rondas de pago el día 1 y 15 de cada mes, o antes por solicitud WhatsApp 787 914 8153, dentro de 3 días laborables. PayPal no aprobó Payouts en este momento para la cuenta Business IRA Digital Services, así que hoy el pago no es automático; cuando Payouts se apruebe pasará a automático al llegar a $20.',
+      reparto: 'Creador 85% / Brakvo 15% del neto tras comisión PayPal. Sin mínimo para cobrar: pide tu pago cuando quieras, por la cantidad que desees hasta tu balance acumulado disponible, en el formulario Pedir mi pago de la tienda. Se paga a tu email PayPal dentro de 3 días laborables. Hoy es manual porque PayPal no aprobó Payouts en este momento para la cuenta Business IRA Digital Services; cuando se apruebe, tu solicitud podrá procesarse automática. WhatsApp 787 914 8153 solo como ayuda.',
     });
   }
 
@@ -361,7 +390,7 @@ export function crearTienda(d) {
       return json({ ok: false, error: 'El enlace debe empezar con http:// o https://, o déjalo vacío y cuéntanos la entrega en la descripción.' }, 400);
     }
     if (datos.acepta_terminos !== true) {
-      return json({ ok: false, error: 'Acepta los términos: revisión antes de publicar, 85/15 del neto, pago desde $20 y producto tuyo hecho con Brakvo.' }, 400);
+      return json({ ok: false, error: 'Acepta los términos: revisión antes de publicar, 85/15 del neto, cobro sin mínimo pidiendo la cantidad que desees de tu balance, y producto tuyo hecho con Brakvo.' }, 400);
     }
     const db = env.DB;
     const ip = request.headers.get('cf-connecting-ip') || 'local';
@@ -378,7 +407,70 @@ export function crearTienda(d) {
       ok: true,
       solicitud: id,
       estado: 'pendiente_revision',
-      aviso: 'Solicitud recibida. La revisamos antes de publicar: si se aprueba, tu producto sale en la Tienda Brakvo y te quedas con el 85% del neto de cada venta. Al llegar tu balance a $20 cobras en rondas el día 1 y 15 de cada mes, o antes si lo solicitas por WhatsApp 787 914 8153, dentro de 3 días laborables. PayPal no aprobó Payouts en este momento para IRA Digital Services, así que hoy no es automático; cuando se apruebe pasará a automático. El ledger marca tu balance pendiente/en cola/pagado con fecha.',
+      aviso: 'Solicitud recibida. La revisamos antes de publicar: si se aprueba, tu producto sale en la Tienda Brakvo y te quedas con el 85% del neto de cada venta. Para cobrar no hay mínimo: pide tu pago cuando quieras, por la cantidad que desees hasta tu balance acumulado disponible, en el formulario Pedir mi pago de la tienda; se paga a tu email PayPal dentro de 3 días laborables. Hoy es manual porque PayPal no aprobó Payouts en este momento para IRA Digital Services; cuando se apruebe, tu solicitud podrá procesarse automática.',
+    });
+  }
+
+  // Pedir mi pago: sin mínimo. El creador pide la cantidad que desee hasta
+  // su balance acumulado disponible; la fila pendiente reserva el dinero.
+  async function crearSolicitudPago(request, env) {
+    const { datos, error } = await leerJson(request);
+    if (error) return json({ ok: false, error }, 400);
+    if (String(datos.sitio_web || '').trim() !== '') {
+      return json({ ok: true, aviso: 'Solicitud de pago recibida.' });
+    }
+    const email = String(datos.email_paypal || datos.email || '').trim().toLowerCase();
+    const nota = String(datos.nota || '').trim().slice(0, 300);
+    const cantidad = Number(datos.cantidad);
+    if (!emailValido(email)) {
+      return json({ ok: false, error: 'Pon tu email de PayPal válido: ahí te enviamos tu pago.' }, 400);
+    }
+    if (!Number.isFinite(cantidad) || cantidad <= 0 || cantidad > 100000) {
+      return json({ ok: false, error: 'Pon la cantidad en USD que deseas cobrar de tu balance acumulado. No hay mínimo: puede ser cualquier cantidad mayor que $0.' }, 400);
+    }
+    const montoCentavos = Math.round(cantidad * 100);
+    if (montoCentavos < 1) {
+      return json({ ok: false, error: 'La cantidad debe ser al menos $0.01.' }, 400);
+    }
+    const db = env.DB;
+    const ip = request.headers.get('cf-connecting-ip') || 'local';
+    if (!(await limiteOk(db, `tienda-pedir-pago:${ip}`, SOLICITUDES_PAGO_POR_HORA_IP, 3600))) {
+      return json({ ok: false, error: 'Demasiadas solicitudes de pago desde tu conexión. Espera una hora o escríbenos por WhatsApp 787 914 8153.' }, 429);
+    }
+    const id = 'pag_' + aleatorioHex(12);
+    const ahora = new Date().toISOString();
+    // Inserción atómica condicionada al balance: dos solicitudes a la vez
+    // no pueden reservar el mismo dinero.
+    const creada = await db
+      .prepare(
+        `INSERT INTO tienda_pagos_solicitudes
+           (id, email_paypal, monto_centavos, nota, estado, origen, creado, actualizado)
+         SELECT ?, ?, ?, ?, 'pendiente', 'creador', ?, ?
+         WHERE ${SQL_BALANCE_CENTAVOS} >= ?
+         RETURNING id`,
+      )
+      .bind(id, email, montoCentavos, nota, ahora, ahora, email, email, email, montoCentavos)
+      .first();
+    if (!creada) {
+      const disponible = await balanceDisponibleCentavos(db, email);
+      return json({
+        ok: false,
+        error: disponible > 0
+          ? `Tu balance disponible es $${usd(disponible).toFixed(2)}. Puedes pedir esa cantidad o menos, sin mínimo.`
+          : 'Ese email todavía no tiene balance disponible en la Tienda Brakvo. Revisa que sea el mismo email PayPal de tu producto; si necesitas ayuda, WhatsApp 787 914 8153.',
+        balance_disponible_usd: usd(Math.max(0, disponible)),
+        maximo_disponible_usd: usd(Math.max(0, disponible)),
+      }, 409);
+    }
+    const restante = await balanceDisponibleCentavos(db, email);
+    log('tienda_solicitud_pago', { solicitud: id, monto_centavos: montoCentavos });
+    return json({
+      ok: true,
+      solicitud: id,
+      estado: 'pendiente',
+      cantidad_usd: usd(montoCentavos),
+      balance_restante_disponible_usd: usd(Math.max(0, restante)),
+      aviso: `Solicitud recibida por $${usd(montoCentavos).toFixed(2)}. Esa cantidad quedó reservada de tu balance y se pagará a tu email PayPal dentro de 3 días laborables. Hoy el pago es manual porque PayPal no aprobó Payouts en este momento para IRA Digital Services; cuando se apruebe, las solicitudes podrán procesarse automáticas.`,
     });
   }
 
@@ -418,6 +510,7 @@ export function crearTienda(d) {
     if (esReembolso) {
       const padre = p.get('parent_txn_id') || '';
       if (orden.estado === 'pagada' && orden.txn_id === padre) {
+        const ventaPrevia = await db.prepare('SELECT * FROM tienda_ventas WHERE orden_id = ?').bind(ordenId).first();
         await db.prepare('UPDATE tienda_ordenes SET estado = ? WHERE id = ?').bind('reembolsada', ordenId).run();
         // La entrega se revoca sola (descargar exige estado pagada) y el
         // ledger marca el reparto revertido; si ya se pagó al creador,
@@ -426,6 +519,44 @@ export function crearTienda(d) {
           .prepare("UPDATE tienda_ventas SET estado_pago_creador = CASE WHEN estado_pago_creador = 'pagado' THEN 'revertido_tras_pago' ELSE 'revertido' END, nota = 'Reembolso PayPal: reparto revertido' WHERE orden_id = ?")
           .bind(ordenId)
           .run();
+        // Si esa venta respaldaba una solicitud de pago aún pendiente, la
+        // reserva se reduce (de la más nueva a la más vieja) para que el
+        // balance no quede prometido dos veces. Si ya se pagó, el estado
+        // revertido_tras_pago resta como deuda del balance futuro.
+        if (ventaPrevia && ['pendiente', 'fallido', 'en_cola', 'pagando'].includes(ventaPrevia.estado_pago_creador)) {
+          let porAjustar = ventaPrevia.creador_centavos;
+          const reservas = await db
+            .prepare("SELECT * FROM tienda_pagos_solicitudes WHERE lower(email_paypal) = ? AND estado = 'pendiente' ORDER BY creado DESC")
+            .bind(String(ventaPrevia.creador_email || '').toLowerCase())
+            .all();
+          for (const reserva of reservas.results || []) {
+            if (porAjustar <= 0) break;
+            const rebaja = Math.min(porAjustar, reserva.monto_centavos);
+            const nuevoMonto = reserva.monto_centavos - rebaja;
+            await db
+              .prepare('UPDATE tienda_pagos_solicitudes SET monto_centavos = ?, estado = ?, nota_admin = ?, actualizado = ? WHERE id = ?')
+              .bind(
+                nuevoMonto,
+                nuevoMonto > 0 ? 'pendiente' : 'ajustada_reembolso',
+                `Ajustada por reembolso de la orden ${ordenId}: -$${(rebaja / 100).toFixed(2)}`,
+                new Date().toISOString(),
+                reserva.id,
+              )
+              .run();
+            porAjustar -= rebaja;
+          }
+          // Payout legacy en cola que incluía esta venta: se cancela y las
+          // demás ventas vuelven a pendiente (su dinero sigue disponible).
+          if (ventaPrevia.payout_id) {
+            const payoutPrevio = await db.prepare('SELECT * FROM tienda_payouts WHERE id = ?').bind(ventaPrevia.payout_id).first();
+            if (payoutPrevio && ['en_cola', 'reintentable'].includes(payoutPrevio.estado)) {
+              await db.prepare("UPDATE tienda_payouts SET estado = 'cancelado_reembolso', ultimo_error = 'venta_reembolsada', actualizado = ? WHERE id = ?")
+                .bind(new Date().toISOString(), payoutPrevio.id).run();
+              await db.prepare("UPDATE tienda_ventas SET estado_pago_creador = 'pendiente', payout_id = NULL WHERE payout_id = ? AND estado_pago_creador IN ('en_cola','pagando')")
+                .bind(payoutPrevio.id).run();
+            }
+          }
+        }
         log('tienda_reembolso', { orden: ordenId });
       }
       await registrar('tienda_reembolso');
@@ -491,7 +622,7 @@ export function crearTienda(d) {
   }
 
 
-  // --- PayPal Payouts automático al llegar a $20 ---
+  // --- PayPal Payouts para solicitudes «Pedir mi pago» (sin mínimo) ---
   // Credenciales SOLO por secrets del Worker: PAYPAL_CLIENT_ID,
   // PAYPAL_SECRET y PAYPAL_ENV ('sandbox'|'live'). Nunca en repo/página.
   // Sin credenciales o sin aprobación de Payouts, el pago queda en cola
@@ -536,6 +667,24 @@ export function crearTienda(d) {
       .prepare('UPDATE tienda_payouts SET estado = ?, paypal_batch_id = COALESCE(?, paypal_batch_id), ultimo_error = ?, actualizado = ?, completado_en = CASE WHEN ? = \'completado\' THEN ? ELSE completado_en END WHERE id = ?')
       .bind(estado, extra.paypal_batch_id || null, String(extra.ultimo_error || '').slice(0, 300), ahora, estado, ahora, payout.id)
       .run();
+    // Si el payout nació de una solicitud «Pedir mi pago», esa solicitud es
+    // la que cambia de estado; las ventas no se marcan pagadas en bloque
+    // porque el pago pudo ser parcial.
+    const solicitud = await env.DB
+      .prepare('SELECT * FROM tienda_pagos_solicitudes WHERE payout_id = ?')
+      .bind(payout.id)
+      .first();
+    if (solicitud) {
+      const estadoSolicitud = estado === 'completado' ? 'pagada'
+        : estado === 'procesando' ? 'pagando'
+        : 'pendiente'; // en_cola/reintentable/fallido: reserva sigue, pago manual posible
+      await env.DB
+        .prepare('UPDATE tienda_pagos_solicitudes SET estado = ?, actualizado = ?, pagado_en = CASE WHEN ? = \'pagada\' THEN ? ELSE pagado_en END, nota_admin = ? WHERE id = ?')
+        .bind(estadoSolicitud, ahora, estadoSolicitud, ahora, String(extra.ultimo_error || '').slice(0, 300), solicitud.id)
+        .run();
+      log('tienda_payout_estado', { payout: payout.id, estado, solicitud: solicitud.id, monto_centavos: payout.monto_centavos });
+      return estado;
+    }
     const estadoVenta = { completado: 'pagado', procesando: 'pagando', fallido: 'fallido' }[estado] || 'en_cola';
     if (estadoVenta === 'pagado') {
       await env.DB
@@ -572,7 +721,7 @@ export function crearTienda(d) {
             // Idempotente: mismo payout = mismo sender_batch_id siempre.
             sender_batch_id: payout.id,
             email_subject: 'Tu pago de la Tienda Brakvo (85%)',
-            email_message: 'Tu balance de creador en la Tienda Brakvo llegó a $20 y este es tu pago automático del 85% del neto. Gracias por crear con Brakvo, desde Juncos, Puerto Rico.',
+            email_message: 'Este es el pago que pediste de tu balance de creador en la Tienda Brakvo (85% del neto de tus ventas). Gracias por crear con Brakvo, desde Juncos, Puerto Rico.',
           },
           items: [{
             recipient_type: 'EMAIL',
@@ -649,14 +798,17 @@ export function crearTienda(d) {
     }
   }
 
-  // Cron horario + botón admin: revisa procesando, reintenta cola y crea
-  // payouts nuevos para balances >= $20. Seguro de correr repetido.
+  // Cron horario + botón admin: revisa procesando, reintenta cola y, si
+  // Payouts está aprobado con credenciales, procesa las solicitudes
+  // «Pedir mi pago» pendientes por la cantidad exacta que pidió cada
+  // creador (sin mínimo). Sin credenciales/aprobación quedan pendientes
+  // para pago manual. Seguro de correr repetido.
   async function procesarPayouts(env) {
     const db = env.DB;
     const resumen = {
       credenciales_configuradas: credencialesPayouts(env),
       entorno: String(env.PAYPAL_ENV || 'live').toLowerCase(),
-      revisados: 0, reintentados: 0, creados: 0, completados: 0, en_cola: 0, fallidos: 0,
+      revisados: 0, reintentados: 0, creados: 0, completados: 0, en_cola: 0, fallidos: 0, solicitudes_pendientes: 0, sin_minimo: true,
       alerta: null,
     };
     const contar = (estado) => {
@@ -678,46 +830,38 @@ export function crearTienda(d) {
       resumen.reintentados++;
       contar(await enviarPayout(env, payout));
     }
-    const balances = await db
-      .prepare(
-        "SELECT creador_email, MAX(creador_nombre) AS creador_nombre, SUM(creador_centavos) AS total FROM tienda_ventas WHERE estado_pago_creador = 'pendiente' GROUP BY creador_email HAVING total >= ? ORDER BY total DESC",
-      )
-      .bind(PAGO_MINIMO_CREADOR_CENTAVOS)
+    const solicitudes = await db
+      .prepare("SELECT * FROM tienda_pagos_solicitudes WHERE estado = 'pendiente' AND origen = 'creador' ORDER BY creado ASC LIMIT 20")
       .all();
-    for (const balance of balances.results || []) {
-      const ventas = await db
-        .prepare("SELECT id, creador_centavos FROM tienda_ventas WHERE creador_email = ? AND estado_pago_creador = 'pendiente' ORDER BY creado ASC")
-        .bind(balance.creador_email)
-        .all();
-      const filas = ventas.results || [];
-      const total = filas.reduce((n, v) => n + v.creador_centavos, 0);
-      if (total < PAGO_MINIMO_CREADOR_CENTAVOS || !filas.length) continue;
-      const ids = filas.map((v) => v.id);
-      // sender_batch_id determinista por creador + conjunto exacto de ventas.
-      const huella = await sha256Hex(balance.creador_email + '|' + ids.slice().sort().join(',') + '|' + total);
-      const payoutId = 'brakvo-payout-' + huella.slice(0, 24);
-      const ahora = new Date().toISOString();
-      const creado = await db
-        .prepare('INSERT INTO tienda_payouts (id, creador_email, creador_nombre, monto_centavos, ventas_ids, estado, creado, actualizado) VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO NOTHING RETURNING id')
-        .bind(payoutId, balance.creador_email, balance.creador_nombre || '', total, JSON.stringify(ids), 'en_cola', ahora, ahora)
-        .first();
-      if (!creado) continue; // ya existía: idempotente, no duplicar
-      const reclamo = await db
-        .prepare("UPDATE tienda_ventas SET estado_pago_creador = 'en_cola', payout_id = ? WHERE id IN (" + ids.map(() => '?').join(',') + ") AND estado_pago_creador = 'pendiente' RETURNING id")
-        .bind(payoutId, ...ids)
-        .all();
-      if ((reclamo.results || []).length !== ids.length) {
-        await db.prepare("UPDATE tienda_payouts SET estado = 'fallido', ultimo_error = 'reclamo_incompleto_de_ventas', actualizado = ? WHERE id = ?")
-          .bind(new Date().toISOString(), payoutId).run();
-        resumen.fallidos++;
-        continue;
+    resumen.solicitudes_pendientes = (solicitudes.results || []).length;
+    if (credencialesPayouts(env)) {
+      for (const solicitud of solicitudes.results || []) {
+        // sender_batch_id determinista por solicitud: reintentar no duplica.
+        const huella = await sha256Hex('solicitud-pago|' + solicitud.id + '|' + solicitud.email_paypal + '|' + solicitud.monto_centavos);
+        const payoutId = 'brakvo-payout-' + huella.slice(0, 24);
+        const ahora = new Date().toISOString();
+        await db
+          .prepare('INSERT INTO tienda_payouts (id, creador_email, creador_nombre, monto_centavos, ventas_ids, estado, creado, actualizado) VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO NOTHING')
+          .bind(payoutId, solicitud.email_paypal, '', solicitud.monto_centavos, '[]', 'en_cola', ahora, ahora)
+          .run();
+        const reclamo = await db
+          .prepare("UPDATE tienda_pagos_solicitudes SET estado = 'pagando', payout_id = ?, actualizado = ? WHERE id = ? AND estado = 'pendiente' RETURNING id")
+          .bind(payoutId, ahora, solicitud.id)
+          .first();
+        if (!reclamo) continue;
+        resumen.creados++;
+        const payout = await db.prepare('SELECT * FROM tienda_payouts WHERE id = ?').bind(payoutId).first();
+        contar(await enviarPayout(env, payout));
       }
-      resumen.creados++;
-      const payout = await db.prepare('SELECT * FROM tienda_payouts WHERE id = ?').bind(payoutId).first();
-      contar(await enviarPayout(env, payout));
+      const restantes = await db
+        .prepare("SELECT COUNT(*) AS n FROM tienda_pagos_solicitudes WHERE estado IN ('pendiente','pagando') AND origen = 'creador'")
+        .first();
+      resumen.solicitudes_pendientes = restantes ? Number(restantes.n) || 0 : 0;
     }
-    if (!resumen.credenciales_configuradas && resumen.en_cola > 0) {
-      resumen.alerta = 'ALERTA: hay pagos de creadores en cola automática y faltan credenciales de PayPal Payouts (secrets PAYPAL_CLIENT_ID/PAYPAL_SECRET). Mientras se activa, paga en rondas día 1 y 15.';
+    if (!resumen.credenciales_configuradas && resumen.solicitudes_pendientes > 0) {
+      resumen.alerta = 'ALERTA: hay solicitudes de pago de creadores pendientes y PayPal Payouts no está activado (faltan secrets PAYPAL_CLIENT_ID/PAYPAL_SECRET o aprobación). Págalas manual desde IRA Digital Services dentro de 3 días laborables y márcalas pagadas en admin.';
+    } else if (resumen.en_cola > 0) {
+      resumen.alerta = 'Hay payouts en cola/reintentables: revisa ultimo_error (puede faltar aprobación de Payouts). Las solicitudes siguen reservadas y también se pueden pagar manual marcándolas en admin.';
     }
     log('tienda_payouts_procesados', {
       credenciales: resumen.credenciales_configuradas,
@@ -732,39 +876,81 @@ export function crearTienda(d) {
     const db = env.DB;
     if (ruta === '/admin/tienda/ventas' && request.method === 'GET') {
       const ventas = await db.prepare('SELECT * FROM tienda_ventas ORDER BY creado DESC LIMIT 200').all();
-      const balances = await db
+      const creadores = await db
         .prepare(
-          "SELECT creador_email, creador_nombre, COUNT(*) AS ventas, SUM(creador_centavos) AS pendiente_centavos FROM tienda_ventas WHERE estado_pago_creador = 'pendiente' GROUP BY creador_email, creador_nombre ORDER BY pendiente_centavos DESC",
+          `SELECT lower(creador_email) AS creador_email, MAX(creador_nombre) AS creador_nombre,
+                  COUNT(*) AS ventas
+             FROM tienda_ventas WHERE estado_pago_creador <> 'propio'
+            GROUP BY lower(creador_email)
+           UNION
+           SELECT lower(email_paypal), '', 0 FROM tienda_pagos_solicitudes
+            GROUP BY lower(email_paypal)`,
         )
         .all();
+      const balances = [];
+      let porPagarCentavos = 0;
+      for (const c of creadores.results || []) {
+        const disponible = await balanceDisponibleCentavos(db, c.creador_email);
+        const reservado = await db
+          .prepare("SELECT COALESCE(SUM(monto_centavos),0) AS centavos FROM tienda_pagos_solicitudes WHERE lower(email_paypal) = ? AND estado IN ('pendiente','pagando')")
+          .bind(c.creador_email)
+          .first();
+        porPagarCentavos += Math.max(0, disponible) + Number(reservado?.centavos || 0);
+        balances.push({
+          creador_email: c.creador_email,
+          creador_nombre: c.creador_nombre || '',
+          ventas: c.ventas,
+          balance_disponible_centavos: disponible,
+          balance_disponible_usd: usd(disponible),
+          reservado_en_solicitudes_usd: usd(Number(reservado?.centavos || 0)),
+          puede_pedir_pago: disponible > 0,
+        });
+      }
+      balances.sort((a, b) => b.balance_disponible_centavos - a.balance_disponible_centavos);
       const totales = await db
         .prepare(
-          "SELECT COALESCE(SUM(bruto_centavos),0) AS bruto, COALESCE(SUM(neto_centavos),0) AS neto, COALESCE(SUM(brakvo_centavos),0) AS brakvo, COALESCE(SUM(CASE WHEN estado_pago_creador='pendiente' THEN creador_centavos ELSE 0 END),0) AS por_pagar_creadores FROM tienda_ventas WHERE estado_pago_creador NOT IN ('revertido','revertido_tras_pago')",
+          "SELECT COALESCE(SUM(bruto_centavos),0) AS bruto, COALESCE(SUM(neto_centavos),0) AS neto, COALESCE(SUM(brakvo_centavos),0) AS brakvo FROM tienda_ventas WHERE estado_pago_creador NOT IN ('revertido','revertido_tras_pago')",
         )
         .first();
+      const solicitudesPago = await db
+        .prepare('SELECT * FROM tienda_pagos_solicitudes ORDER BY creado DESC LIMIT 100')
+        .all();
       return json({
         ok: true,
         ventas: ventas.results || [],
-        balances_pendientes: (balances.results || []).map((b) => ({
-          ...b,
-          pendiente_usd: b.pendiente_centavos / 100,
-          listo_para_pagar: b.pendiente_centavos >= PAGO_MINIMO_CREADOR_CENTAVOS,
-        })),
+        balances,
+        balances_pendientes: balances,
+        solicitudes_pago: (solicitudesPago.results || []).map((x) => ({ ...x, cantidad_usd: usd(x.monto_centavos) })),
         totales_usd: {
           bruto: totales.bruto / 100,
           neto: totales.neto / 100,
           parte_brakvo_15: totales.brakvo / 100,
-          por_pagar_a_creadores: totales.por_pagar_creadores / 100,
+          por_pagar_a_creadores: usd(porPagarCentavos),
         },
-        nota: 'PayPal no aprobó Payouts en este momento para IRA Digital Services (2026-12-25): hoy el pago a creadores al llegar a $20 sale en rondas día 1 y 15 o antes por solicitud WhatsApp, dentro de 3 días laborables; marca con POST /admin/tienda/pagar-creador { "creador_email": "..." }. El cron/Payouts idempotente queda listo y pasará a automático cuando PayPal lo apruebe y haya secrets PAYPAL_CLIENT_ID/PAYPAL_SECRET; sin eso queda en cola con alerta en GET /admin/tienda/payouts, nunca pagado sin envío real.',
+        nota: 'Sin mínimo: cada creador pide su pago cuando quiera, por la cantidad que desee hasta su balance disponible, en POST /tienda/solicitudes-pago. Hoy Israel paga manual desde IRA Digital Services dentro de 3 días laborables y marca la solicitud con POST /admin/tienda/solicitudes-pago/estado { "id": "pag_...", "estado": "pagada" } (o "rechazada" para liberar la reserva). PayPal no aprobó Payouts en este momento; cuando se apruebe, el cron procesará las solicitudes pendientes automático.',
+      });
+    }
+    if (ruta === '/admin/tienda/solicitudes-pago' && request.method === 'GET') {
+      const filas = await db.prepare('SELECT * FROM tienda_pagos_solicitudes ORDER BY creado DESC LIMIT 200').all();
+      const solicitudes = [];
+      for (const x of filas.results || []) {
+        solicitudes.push({
+          ...x,
+          cantidad_usd: usd(x.monto_centavos),
+          balance_disponible_usd: usd(await balanceDisponibleCentavos(db, String(x.email_paypal).toLowerCase())),
+        });
+      }
+      return json({
+        ok: true,
+        solicitudes_pago: solicitudes,
+        pendientes: solicitudes.filter((x) => x.estado === 'pendiente').length,
+        nota: 'Paga manual desde PayPal IRA Digital Services al email_paypal por cantidad_usd y marca POST /admin/tienda/solicitudes-pago/estado { "id": "pag_...", "estado": "pagada" }. Rechazar libera la reserva. Sin mínimo: el creador pidió la cantidad que deseó de su balance.',
       });
     }
     if (ruta === '/admin/tienda/payouts' && request.method === 'GET') {
       const payouts = await db.prepare('SELECT * FROM tienda_payouts ORDER BY creado DESC LIMIT 100').all();
-      const balances = await db
-        .prepare(
-          "SELECT creador_email, estado_pago_creador, COUNT(*) AS ventas, SUM(creador_centavos) AS centavos FROM tienda_ventas WHERE estado_pago_creador IN ('pendiente','en_cola','pagando','fallido') GROUP BY creador_email, estado_pago_creador ORDER BY creador_email",
-        )
+      const solicitudes = await db
+        .prepare("SELECT * FROM tienda_pagos_solicitudes WHERE estado IN ('pendiente','pagando') ORDER BY creado ASC LIMIT 100")
         .all();
       const conCredenciales = credencialesPayouts(env);
       const enCola = (payouts.results || []).filter((x) => x.estado === 'en_cola' || x.estado === 'reintentable').length;
@@ -774,16 +960,17 @@ export function crearTienda(d) {
           credenciales_configuradas: conCredenciales,
           entorno: String(env.PAYPAL_ENV || 'live').toLowerCase(),
           activado: conCredenciales,
-          minimo_usd: PAGO_MINIMO_CREADOR_CENTAVOS / 100,
-          alerta: !conCredenciales
-            ? 'ALERTA: PayPal Payouts NO está activado (faltan secrets PAYPAL_CLIENT_ID/PAYPAL_SECRET). Los balances de $20+ quedan en cola automática; mientras tanto paga en rondas día 1 y 15. Para activar: PayPal Business + app en developer.paypal.com + solicitar/activar Payouts + guardar Client ID/Secret como secrets del Worker.'
+          minimo_usd: null,
+          politica: 'Sin mínimo: el creador pide la cantidad que desee hasta su balance disponible. Payouts, cuando PayPal lo apruebe, procesa esa solicitud; hoy se paga manual dentro de 3 días laborables.',
+          alerta: !conCredenciales && (solicitudes.results || []).length
+            ? 'ALERTA: hay solicitudes de pago pendientes y PayPal Payouts NO está activado (faltan secrets o aprobación). Págalas manual desde IRA Digital Services y márcalas pagadas en /admin/tienda/solicitudes-pago.'
             : enCola > 0
               ? 'Hay payouts en cola/reintentables: revisa ultimo_error (puede faltar aprobación de Payouts en la cuenta).'
               : null,
         },
         payouts: payouts.results || [],
-        balances: (balances.results || []).map((b) => ({ ...b, usd: b.centavos / 100 })),
-        nota: 'POST /admin/tienda/payouts/procesar corre el mismo proceso del cron horario ahora mismo. Cada payout usa sender_batch_id idempotente: reintentar no duplica el pago.',
+        solicitudes_pago_pendientes: (solicitudes.results || []).map((x) => ({ ...x, cantidad_usd: usd(x.monto_centavos) })),
+        nota: 'POST /admin/tienda/payouts/procesar corre el mismo proceso del cron horario ahora mismo. Solo procesa solicitudes pedidas por creadores, sin mínimo, con sender_batch_id idempotente.',
       });
     }
     if (ruta === '/admin/tienda/payouts/procesar' && request.method === 'POST') {
@@ -795,33 +982,135 @@ export function crearTienda(d) {
     }
     const { datos, error } = await leerJson(request);
     if (error) return json({ ok: false, error }, 400);
+    if (ruta === '/admin/tienda/solicitudes-pago/estado' && request.method === 'POST') {
+      const id = String(datos.id || '').trim();
+      const estado = String(datos.estado || '').trim();
+      const notaAdmin = String(datos.nota || '').trim().slice(0, 300);
+      if (!/^pag_[0-9a-f]{24}$/.test(id) || !['pagada', 'rechazada'].includes(estado)) {
+        return json({ ok: false, error: 'Envía { "id": "pag_...", "estado": "pagada"|"rechazada" }' }, 400);
+      }
+      const ahora = new Date().toISOString();
+      const fila = await db
+        .prepare(
+          `UPDATE tienda_pagos_solicitudes
+              SET estado = ?, actualizado = ?,
+                  pagado_en = CASE WHEN ? = 'pagada' THEN ? ELSE pagado_en END,
+                  nota_admin = CASE WHEN ? <> '' THEN ? ELSE nota_admin END
+            WHERE id = ? AND estado = 'pendiente'
+            RETURNING *`,
+        )
+        .bind(estado, ahora, estado, ahora, notaAdmin, notaAdmin, id)
+        .first();
+      if (!fila) {
+        const existe = await db.prepare('SELECT estado FROM tienda_pagos_solicitudes WHERE id = ?').bind(id).first();
+        return json({
+          ok: false,
+          error: existe
+            ? `Esa solicitud ya está «${existe.estado}» y no se puede cambiar desde pendiente.`
+            : 'Solicitud de pago no encontrada',
+        }, existe ? 409 : 404);
+      }
+      if (fila.payout_id) {
+        await db.prepare("UPDATE tienda_payouts SET estado = 'cancelado_manual', ultimo_error = ?, actualizado = ? WHERE id = ? AND estado IN ('en_cola','reintentable')")
+          .bind(estado === 'pagada' ? 'pagado_manual_por_admin' : 'solicitud_rechazada_por_admin', ahora, fila.payout_id)
+          .run();
+      }
+      const restante = await balanceDisponibleCentavos(db, String(fila.email_paypal).toLowerCase());
+      log('tienda_solicitud_pago_estado', { solicitud: id, estado, monto_centavos: fila.monto_centavos });
+      return json({
+        ok: true,
+        solicitud: { ...fila, cantidad_usd: usd(fila.monto_centavos) },
+        balance_restante_disponible_usd: usd(restante),
+        aviso: estado === 'pagada'
+          ? 'Marcada pagada: esa cantidad quedó consumida del balance. Recuerda que el dinero se envía manual por PayPal desde IRA Digital Services al email del creador.'
+          : 'Rechazada: la reserva se liberó y esa cantidad volvió al balance disponible del creador.',
+      });
+    }
     if (ruta === '/admin/tienda/pagar-creador' && request.method === 'POST') {
+      // Atajo legacy: pagar TODO el balance no pagado de un creador. El flujo
+      // normal nuevo es que el creador pida su cantidad y admin marque esa
+      // solicitud pagada. Si ya hubo pagos parciales por solicitud, este
+      // atajo se detiene para no descuadrar el ledger.
       const email = String(datos.creador_email || '').trim().toLowerCase();
       const ventaId = String(datos.venta_id || '').trim();
       if (!email && !ventaId) {
-        return json({ ok: false, error: 'Envía { "creador_email": "..." } para marcar todo su balance pendiente, o { "venta_id": "..." } para una venta.' }, 400);
+        return json({ ok: false, error: 'Envía { "creador_email": "..." } para pagar todo su balance no pagado, o { "venta_id": "..." } para una venta. Para pagos parciales usa las solicitudes de pago.' }, 400);
       }
       const ahora = new Date().toISOString();
-      const filas = ventaId
+      let emailCreador = email;
+      let ventaObjetivo = null;
+      if (ventaId) {
+        ventaObjetivo = await db.prepare('SELECT * FROM tienda_ventas WHERE id = ?').bind(ventaId).first();
+        if (!ventaObjetivo || !['pendiente', 'en_cola', 'fallido'].includes(ventaObjetivo.estado_pago_creador)) {
+          return json({ ok: true, ventas_marcadas: 0, total_pagado_usd: 0, aviso: 'No había una venta pendiente con ese id para marcar.' });
+        }
+        emailCreador = String(ventaObjetivo.creador_email || '').toLowerCase();
+      }
+      const parciales = await db
+        .prepare("SELECT COUNT(*) AS n FROM tienda_pagos_solicitudes WHERE lower(email_paypal) = ? AND estado IN ('pagada','pagando') AND origen = 'creador'")
+        .bind(emailCreador)
+        .first();
+      if (Number(parciales?.n || 0) > 0) {
+        return json({
+          ok: false,
+          error: 'Este creador ya tiene pagos parciales por solicitud. Usa GET /admin/tienda/solicitudes-pago y marca cada solicitud pagada/rechazada para no descuadrar su balance.',
+        }, 409);
+      }
+      // Cantidad real a enviar: todo lo ganado no revertido menos lo ya
+      // pagado por payout completado/manual. Las reservas pendientes se
+      // cancelan porque este atajo paga el balance completo de una vez.
+      const ganado = await db
+        .prepare(
+          `SELECT COALESCE(SUM(CASE
+              WHEN estado_pago_creador IN ('pendiente','en_cola','pagando','fallido','pagado') THEN creador_centavos
+              WHEN estado_pago_creador = 'revertido_tras_pago' THEN -creador_centavos
+              ELSE 0 END), 0) AS centavos
+             FROM tienda_ventas
+            WHERE lower(creador_email) = ? AND estado_pago_creador <> 'propio'`,
+        )
+        .bind(emailCreador)
+        .first();
+      const yaPagado = await db
+        .prepare(
+          `SELECT
+             COALESCE((SELECT SUM(monto_centavos) FROM tienda_payouts
+                        WHERE lower(creador_email) = ? AND estado = 'completado'), 0)
+           + COALESCE((SELECT SUM(monto_centavos) FROM tienda_pagos_solicitudes
+                        WHERE lower(email_paypal) = ? AND estado = 'pagada'), 0) AS centavos`,
+        )
+        .bind(emailCreador, emailCreador)
+        .first();
+      const totalCentavos = ventaObjetivo
+        ? ventaObjetivo.creador_centavos
+        : Math.max(0, Number(ganado?.centavos || 0) - Number(yaPagado?.centavos || 0));
+      const filas = ventaObjetivo
         ? await db.prepare("UPDATE tienda_ventas SET estado_pago_creador = 'pagado', pagado_creador_en = ? WHERE id = ? AND estado_pago_creador IN ('pendiente','en_cola','fallido') RETURNING id, creador_centavos, creador_email, payout_id").bind(ahora, ventaId).all()
-        : await db.prepare("UPDATE tienda_ventas SET estado_pago_creador = 'pagado', pagado_creador_en = ? WHERE creador_email = ? AND estado_pago_creador IN ('pendiente','en_cola','fallido') RETURNING id, creador_centavos, creador_email, payout_id").bind(ahora, email).all();
-      // Si se pagó manual en ronda, cancela el payout en cola de esas ventas
-      // para que el automático no pague doble después.
-      const payoutIds = [...new Set((filas.results || []).map((v) => v.payout_id).filter(Boolean))];
+        : await db.prepare("UPDATE tienda_ventas SET estado_pago_creador = 'pagado', pagado_creador_en = ? WHERE lower(creador_email) = ? AND estado_pago_creador IN ('pendiente','en_cola','fallido') RETURNING id, creador_centavos, creador_email, payout_id").bind(ahora, emailCreador).all();
+      const marcadas = filas.results || [];
+      if (!marcadas.length || totalCentavos <= 0) {
+        return json({ ok: true, ventas_marcadas: 0, total_pagado_usd: 0, aviso: 'No había balance pendiente para pagar.' });
+      }
+      await db.prepare("UPDATE tienda_pagos_solicitudes SET estado = 'cancelada_manual', nota_admin = 'Cancelada: admin pagó el balance completo con pagar-creador', actualizado = ? WHERE lower(email_paypal) = ? AND estado = 'pendiente'")
+        .bind(ahora, emailCreador).run();
+      const payoutIds = [...new Set(marcadas.map((v) => v.payout_id).filter(Boolean))];
       for (const pid of payoutIds) {
-        await db.prepare("UPDATE tienda_payouts SET estado = 'cancelado_manual', ultimo_error = 'pagado_manual_en_ronda', actualizado = ? WHERE id = ? AND estado IN ('en_cola','reintentable')")
+        await db.prepare("UPDATE tienda_payouts SET estado = 'cancelado_manual', ultimo_error = 'pagado_manual_por_admin', actualizado = ? WHERE id = ? AND estado IN ('en_cola','reintentable')")
           .bind(ahora, pid).run();
       }
-      const marcadas = filas.results || [];
-      const totalCentavos = marcadas.reduce((n, v) => n + v.creador_centavos, 0);
+      // Registro de obligación pagada: sin esto, las ventas marcadas
+      // volverían a contar como balance disponible.
+      await db
+        .prepare('INSERT INTO tienda_pagos_solicitudes (id, email_paypal, monto_centavos, nota, estado, origen, nota_admin, creado, actualizado, pagado_en) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+        .bind('pag_' + aleatorioHex(12), emailCreador, totalCentavos, '', 'pagada', 'manual_admin',
+          ventaObjetivo ? 'Pago manual admin de una venta' : 'Pago manual admin del balance completo', ahora, ahora, ahora)
+        .run();
       log('tienda_pago_creador_marcado', { ventas: marcadas.length, total_centavos: totalCentavos });
       return json({
         ok: true,
         ventas_marcadas: marcadas.length,
-        total_pagado_usd: totalCentavos / 100,
-        aviso: marcadas.length
-          ? 'Marcado como pagado en el ledger. Recuerda enviar el dinero por PayPal al email del creador si aún no lo enviaste.'
-          : 'No había ventas pendientes para marcar.',
+        total_pagado_usd: usd(totalCentavos),
+        balance_restante_disponible_usd: usd(await balanceDisponibleCentavos(db, emailCreador)),
+        aviso: 'Marcado como pagado en el ledger y balance consumido. Recuerda enviar esa cantidad por PayPal desde IRA Digital Services al email del creador si aún no la enviaste.',
       });
     }
     if (ruta === '/admin/tienda/solicitud-estado' && request.method === 'POST') {
@@ -846,5 +1135,5 @@ export function crearTienda(d) {
     return json({ ok: false, error: 'Ruta admin de tienda no encontrada' }, 404);
   }
 
-  return { catalogo, crearOrden, estadoOrden, descargar, crearSolicitud, ipn, admin, procesarPayouts };
+  return { catalogo, crearOrden, estadoOrden, descargar, crearSolicitud, crearSolicitudPago, ipn, admin, procesarPayouts };
 }

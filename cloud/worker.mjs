@@ -24,7 +24,10 @@
 //   POST /tienda/ordenes, GET /tienda/ordenes/:id?token=.. (estado),
 //   GET /tienda/ordenes/:id/descargar?token=.. (ZIP solo pagada+token),
 //   POST /tienda/solicitudes (vender tu creación, revisión previa),
-//   GET /admin/tienda/ventas|solicitudes, POST /admin/tienda/pagar-creador.
+//   POST /tienda/solicitudes-pago (pedir mi pago: cantidad deseada del
+//   balance acumulado, sin mínimo; reserva el dinero),
+//   GET /admin/tienda/ventas|solicitudes|solicitudes-pago,
+//   POST /admin/tienda/solicitudes-pago/estado, pagar-creador (legacy).
 //   El IPN distingue Cloud (custom ord_...) de Tienda (custom tie_...).
 //
 // Las claves se guardan SOLO como hash SHA-256 en D1 (binding DB), con
@@ -1034,9 +1037,10 @@ async function limpieza(env) {
     .bind(minutoViejo)
     .run();
   log('limpieza', { ordenes_expiradas: (expiradas.results || []).length });
-  // Cron horario también corre los Payouts automáticos de la Tienda:
-  // balances de creadores >= $20 se pagan solos vía PayPal Payouts si
-  // las credenciales están en secrets; si no, quedan en cola con alerta.
+  // Cron horario también procesa solicitudes «Pedir mi pago» de la
+  // Tienda vía PayPal Payouts si está aprobado con credenciales en
+  // secrets; si no, quedan pendientes para pago manual con alerta.
+  // Sin mínimo: solo se paga lo que cada creador pidió de su balance.
   try {
     await tienda.procesarPayouts(env);
   } catch (e) {
@@ -1062,7 +1066,7 @@ export default {
             comprar: 'POST /ordenes { "paquete": "cloud10"|"cloud100", "email": "opcional" } -> pago PayPal automático; recibo PDF y manual PDF incluido en la página al pagar',
             estado_orden: 'GET /ordenes/:id?token=... (entrega la clave una vez tras pago)',
             manual: 'GET /ordenes/:id/manual?token=TOKEN (manual PDF incluido, solo orden pagada)',
-            tienda: 'GET /tienda/productos · POST /tienda/ordenes { "producto": "pack-juegos-3d", "email": "opcional" } -> pago PayPal; descarga ZIP y recibo tras confirmar. Creadores: 85% del neto, pago al llegar a $20 en rondas 1 y 15 o por solicitud WhatsApp (PayPal no aprobó Payouts en este momento para IRA Digital Services; automático cuando se apruebe). https://brakvo.pages.dev/tienda.html',
+            tienda: 'GET /tienda/productos · POST /tienda/ordenes { "producto": "pack-juegos-3d", "email": "opcional" } -> pago PayPal; descarga ZIP y recibo tras confirmar. Creadores: 85% del neto y cobro sin mínimo: POST /tienda/solicitudes-pago { "email_paypal": "...", "cantidad": 5.00 } pide la cantidad deseada hasta el balance acumulado disponible; pago manual dentro de 3 días laborables porque PayPal no aprobó Payouts en este momento para IRA Digital Services, automático cuando se apruebe. https://brakvo.pages.dev/tienda.html',
           },
           demo: `Clave demo pública "${CLAVE_DEMO}": ${DEMO_POR_DIA_IP} ejecuciones/día por IP.`,
           paquetes:
@@ -1083,6 +1087,7 @@ export default {
       const mTiendaOrden = ruta.match(/^\/tienda\/ordenes\/(tie_[0-9a-f]{24})$/);
       if (request.method === 'GET' && mTiendaOrden) return await tienda.estadoOrden(request, env, mTiendaOrden[1]);
       if (request.method === 'POST' && ruta === '/tienda/solicitudes') return await tienda.crearSolicitud(request, env);
+      if (request.method === 'POST' && ruta === '/tienda/solicitudes-pago') return await tienda.crearSolicitudPago(request, env);
       if (request.method === 'POST' && ruta === '/paypal/ipn') return await paypalIpn(request, env);
       if (ruta.startsWith('/admin/')) return await admin(request, env, ruta);
       return json({ ok: false, error: 'Ruta no encontrada. Usa GET /salud, POST /ejecutar o POST /ordenes' }, 404);

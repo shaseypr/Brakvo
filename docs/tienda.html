@@ -40,7 +40,7 @@ button:disabled{opacity:.55;cursor:wait}
 input,textarea,select{border-radius:9px;border:1px solid #5b6b7a;background:#0b1017;color:var(--text);padding:10px 12px;font-size:1rem;font-family:inherit}
 .email-row input{flex:1;min-width:190px;min-height:44px}
 .email-row span,.nota{color:var(--muted);font-size:.88rem}
-#compra-estado,#solicitud-estado{color:var(--gold);font-weight:700;text-align:center;min-height:1.4em}
+#compra-estado,#solicitud-estado,#pago-estado{color:var(--gold);font-weight:700;text-align:center;min-height:1.4em}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
 .calc{display:grid;grid-template-columns:1fr 1.4fr;gap:18px;align-items:start}
 .calc label{font-weight:800;display:block;margin-bottom:6px}
@@ -201,13 +201,41 @@ footer nav{justify-content:center;margin-bottom:8px}
       </div>
       <div class="ancho check">
         <input id="sol-terminos" type="checkbox">
-        <label for="sol-terminos">Acepto los <a href="#terminos">términos de vendedor</a>: <strong>85/15 del neto</strong>, cobro a los <strong>$20</strong> en rondas 1 y 15 o WhatsApp (3 días laborables; hoy no automático), reembolsos revierten el reparto y mi producto es mío y legal.</label>
+        <label for="sol-terminos">Acepto los <a href="#terminos">términos de vendedor</a>: <strong>85/15 del neto</strong>, cobro <strong>sin mínimo</strong> pidiendo la cantidad que desee de mi balance acumulado (pago en 3 días laborables; hoy manual), reembolsos revierten el reparto y mi producto es mío y legal.</label>
       </div>
       <div class="ancho">
         <button type="submit" id="sol-boton">Enviar mi solicitud de creador</button>
       </div>
     </form>
     <p id="solicitud-estado" aria-live="polite"></p>
+  </section>
+
+  <h2>💸 Pedir mi pago</h2>
+  <p class="sub">¿Ya vendiste en la Tienda Brakvo? <strong>No hay mínimo para cobrar.</strong> Pide tu pago cuando quieras, por la <strong>cantidad que desees</strong> hasta tu balance acumulado disponible: todo, una parte, lo que tú decidas. Esa cantidad queda reservada para ti y se paga a tu email PayPal dentro de <strong>3 días laborables</strong>. Hoy el pago es manual porque PayPal no aprobó Payouts en este momento para IRA Digital Services; cuando se apruebe, tu solicitud podrá procesarse automática.</p>
+  <section class="panel">
+    <form class="vende" id="form-pago" novalidate>
+      <div>
+        <label for="pago-email">Tu email de PayPal (el mismo de tu producto)</label>
+        <input id="pago-email" type="email" autocomplete="email" placeholder="tu@paypal.com" required>
+      </div>
+      <div>
+        <label for="pago-cantidad">Cantidad que deseas cobrar (USD, sin mínimo)</label>
+        <input id="pago-cantidad" type="number" min="0.01" step="0.01" placeholder="Ej. 5.00" required>
+      </div>
+      <div class="ancho">
+        <label for="pago-nota">Nota opcional</label>
+        <input id="pago-nota" maxlength="300" placeholder="Ej. Quiero cobrar una parte y dejar el resto acumulado">
+      </div>
+      <div class="oculto-hp" aria-hidden="true">
+        <label for="pago-web">No rellenes esto</label>
+        <input id="pago-web" tabindex="-1" autocomplete="off">
+      </div>
+      <div class="ancho">
+        <button type="submit" id="pago-boton">Pedir mi pago</button>
+      </div>
+    </form>
+    <p id="pago-estado" aria-live="polite"></p>
+    <p class="nota">Si pides más de tu balance disponible, la página te dice tu máximo exacto y puedes pedir esa cantidad o menos. ¿Necesitas ayuda? WhatsApp <a href="https://wa.me/17879148153?text=Hola%20Israel%2C%20soy%20creador%20de%20la%20Tienda%20Brakvo%20y%20necesito%20ayuda%20con%20mi%20pago.">787 914 8153</a>.</p>
   </section>
 
   <h2 id="terminos">📜 Términos claros, sin letra pequeña escondida</h2>
@@ -218,16 +246,16 @@ footer nav{justify-content:center;margin-bottom:8px}
       <p><strong>85% para ti, 15% para Brakvo</strong>, sobre el <strong>neto</strong> tras la comisión de PayPal. Ejemplo: venta de $10 → comisión estimada $0.84 → neto $9.16 → tú <strong>$7.79</strong>, Brakvo $1.37.</p>
     </article>
     <article class="termino-card">
-      <h3>📅 Cuándo cobras: a los $20</h3>
-      <p>Al llegar tu balance a <strong>$20</strong>, cobras en rondas el <strong>día 1 y 15</strong> de cada mes, o antes si lo pides por WhatsApp, dentro de <strong>3 días laborables</strong>. Hoy <strong>no es automático</strong>: PayPal no aprobó Payouts en este momento para IRA Digital Services; cuando se apruebe, pasará a automático a los $20.</p>
+      <h3>💸 Cuándo cobras: cuando tú pidas</h3>
+      <p><strong>Sin mínimo.</strong> Pide tu pago cuando quieras en el formulario <strong>«Pedir mi pago»</strong>, por la <strong>cantidad que desees</strong> hasta tu balance acumulado disponible: todo o una parte. Esa cantidad queda reservada para ti y se paga a tu email PayPal dentro de <strong>3 días laborables</strong>. Hoy es <strong>manual</strong>: PayPal no aprobó Payouts en este momento para IRA Digital Services; cuando se apruebe, tu solicitud podrá procesarse automática.</p>
     </article>
     <article class="termino-card">
       <h3>🏢 Quién te paga</h3>
-      <p>El pago del comprador cae a la cuenta Business <strong>IRA Digital Services</strong> (isrrrawebsymuchomas@gmail.com) de Israel Requena Arzuaga, y tu 85% se paga desde ahí. Para pedir tu pago: <a href="https://wa.me/17879148153?text=Hola%20Israel%2C%20soy%20creador%20de%20la%20Tienda%20Brakvo%20y%20quiero%20solicitar%20mi%20pago%20de%20%2420%2B.">WhatsApp 787 914 8153</a>.</p>
+      <p>El pago del comprador cae a la cuenta Business <strong>IRA Digital Services</strong> (isrrrawebsymuchomas@gmail.com) de Israel Requena Arzuaga, y tu 85% se paga desde ahí. Pides tu pago en el formulario de arriba; WhatsApp <a href="https://wa.me/17879148153?text=Hola%20Israel%2C%20soy%20creador%20de%20la%20Tienda%20Brakvo%20y%20necesito%20ayuda%20con%20mi%20pago.">787 914 8153</a> queda solo como ayuda.</p>
     </article>
     <article class="termino-card">
       <h3>🧾 Ledger transparente</h3>
-      <p>Cada venta queda registrada: bruto, comisión, neto, tu 85% y el 15% de Brakvo. Tu balance se marca <strong>pendiente / en cola / pagando / pagado / fallido, con fecha</strong>, y cada pago lleva un identificador único: nunca doble pago, nunca pago perdido. Nada se marca pagado sin envío real.</p>
+      <p>Cada venta queda registrada: bruto, comisión, neto, tu 85% y el 15% de Brakvo. Tu balance disponible descuenta lo ya pagado y lo reservado en solicitudes pendientes, para que el mismo dinero no se pida dos veces. Cada solicitud y pago lleva un identificador único: nunca doble pago, nunca pago perdido. Nada se marca pagado sin envío real.</p>
     </article>
     <article class="termino-card">
       <h3>🔎 Revisión antes de publicar</h3>
@@ -251,7 +279,7 @@ footer nav{justify-content:center;margin-bottom:8px}
   <section class="faq">
     <section>
       <h3>¿Cuándo cobro mi 85%?</h3>
-      <p>Al llegar tu balance a <strong>$20</strong> cobras en rondas el <strong>día 1 y 15 de cada mes</strong>, o antes si lo solicitas por WhatsApp 787 914 8153, dentro de <strong>3 días laborables</strong>. Hoy no es automático: PayPal no aprobó Payouts en este momento para IRA Digital Services. Mientras se apela/activa pagamos por rondas o solicitud, y cuando Payouts se apruebe pasará a automático al llegar a $20. El ledger marca pendiente/en cola/pagado con fecha.</p>
+      <p>Cuando tú lo pidas. <strong>No hay mínimo:</strong> en el formulario «Pedir mi pago» pones tu email PayPal y la <strong>cantidad que desees</strong> hasta tu balance acumulado disponible, y se te paga dentro de <strong>3 días laborables</strong>. Puedes pedir todo tu balance o solo una parte y dejar el resto acumulado. Hoy el pago es manual porque PayPal no aprobó Payouts en este momento para IRA Digital Services; cuando se apruebe, tu solicitud podrá procesarse automática. WhatsApp 787 914 8153 solo como ayuda.</p>
     </section>
     <section>
       <h3>¿El 85% es del precio completo?</h3>
@@ -277,7 +305,7 @@ footer nav{justify-content:center;margin-bottom:8px}
 
   <section class="panel" style="margin-top:22px">
     <h3 style="margin-top:0">In English, in short</h3>
-    <p class="nota" style="font-size:.95rem">Brakvo Store: build with Brakvo, sell here, keep <strong>85% of the net</strong> after PayPal's fee (example: $10 sale, ~$0.84 fee, $9.16 net, you get $7.79, Brakvo $1.37). When your balance reaches $20, you are paid in rounds on the <strong>1st and 15th</strong> of each month, or earlier on WhatsApp request, within 3 business days. It is <strong>not automatic today</strong>: PayPal did not approve Payouts at this time for the IRA Digital Services business account. While that is appealed/activated we pay by rounds or request; once Payouts is approved, payment will become automatic at $20. Every sale is recorded in a ledger marked pending/queued/paid with date, and each payout has a unique id so it never pays twice. Official packs above download as ZIP with a PDF receipt right after PayPal confirms.</p>
+    <p class="nota" style="font-size:.95rem">Brakvo Store: build with Brakvo, sell here, keep <strong>85% of the net</strong> after PayPal's fee (example: $10 sale, ~$0.84 fee, $9.16 net, you get $7.79, Brakvo $1.37). There is <strong>no minimum to get paid</strong>: request your payment whenever you want, for <strong>any amount you choose</strong> up to your accumulated available balance, using the “Pedir mi pago” form above. That amount is reserved for you and paid to your PayPal email within 3 business days. It is <strong>manual today</strong> because PayPal did not approve Payouts at this time for the IRA Digital Services business account; once approved, your request can be processed automatically. Every sale is recorded in a ledger marked pending/queued/paid with date, and each payout has a unique id so it never pays twice. Official packs above download as ZIP with a PDF receipt right after PayPal confirms.</p>
   </section>
 
   <footer>
@@ -377,6 +405,42 @@ footer nav{justify-content:center;margin-bottom:8px}
     }).catch(function () {
       solEstado.textContent = 'No se pudo conectar. Intenta de nuevo o WhatsApp 787 914 8153.';
       boton.disabled = false;
+    });
+  });
+
+  // Pedir mi pago: sin mínimo, cantidad deseada hasta el balance disponible.
+  var formPago = document.getElementById('form-pago');
+  var pagoEstado = document.getElementById('pago-estado');
+  formPago.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var datosPago = {
+      email_paypal: document.getElementById('pago-email').value.trim(),
+      cantidad: parseFloat(document.getElementById('pago-cantidad').value),
+      nota: document.getElementById('pago-nota').value.trim(),
+      sitio_web: document.getElementById('pago-web').value
+    };
+    if (datosPago.email_paypal.indexOf('@') < 1) {
+      pagoEstado.textContent = 'Pon tu email de PayPal válido: ahí te enviamos tu pago.';
+      return;
+    }
+    if (!isFinite(datosPago.cantidad) || datosPago.cantidad <= 0) {
+      pagoEstado.textContent = 'Pon la cantidad que deseas cobrar de tu balance. No hay mínimo.';
+      return;
+    }
+    var botonPago = document.getElementById('pago-boton');
+    botonPago.disabled = true;
+    pagoEstado.textContent = 'Enviando tu solicitud de pago…';
+    fetch(API + '/tienda/solicitudes-pago', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(datosPago)
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      pagoEstado.textContent = d.ok ? ('✅ ' + d.aviso) : (d.error || 'No se pudo enviar. Intenta de nuevo o WhatsApp 787 914 8153.');
+      if (d.ok) formPago.reset();
+      botonPago.disabled = false;
+    }).catch(function () {
+      pagoEstado.textContent = 'No se pudo conectar. Intenta de nuevo o WhatsApp 787 914 8153.';
+      botonPago.disabled = false;
     });
   });
 })();

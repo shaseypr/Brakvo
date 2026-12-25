@@ -1,4 +1,4 @@
-// Tests Tienda Brakvo 85/15 + PayPal Payouts automático: node cloud/test-tienda.mjs
+// Tests Tienda Brakvo 85/15 + solicitudes de pago sin mínimo + Payouts: node cloud/test-tienda.mjs
 // Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.
 // SQLite real con el mismo esquema que D1; PayPal IPN y Payouts con mock.
 import assert from 'node:assert';
@@ -127,10 +127,11 @@ assert.deepEqual(j.productos.map((p) => [p.id, p.precio]), [
   ['pack-juegos-3d', 15],
   ['todo-creador-brakvo', 25],
 ]);
+assert.match(j.reparto, /Sin mínimo para cobrar/);
+assert.match(j.reparto, /cantidad que desees hasta tu balance acumulado disponible/);
 assert.match(j.reparto, /no aprobó Payouts en este momento/);
-assert.match(j.reparto, /hoy el pago no es automático/);
-assert.match(j.reparto, /día 1 y 15/);
-ok('catálogo tienda: 3 packs oficiales con precio de servidor y términos Payouts/rondas');
+assert.doesNotMatch(j.reparto, /llegar a \$20|rondas/);
+ok('catálogo tienda: 3 packs oficiales con precio de servidor y cobro sin mínimo');
 
 // Orden: producto inválido 404; precio del cliente ignorado
 r = await worker.fetch(req('/tienda/ordenes', { metodo: 'POST', cuerpo: { producto: 'inventado' } }), envConCredenciales);
@@ -279,11 +280,11 @@ r = await worker.fetch(req('/tienda/solicitudes', { metodo: 'POST', cuerpo: solB
 j = await r.json();
 assert.equal(r.status, 200);
 assert.equal(j.estado, 'pendiente_revision');
+assert.match(j.aviso, /no hay mínimo/);
+assert.match(j.aviso, /cantidad que desees hasta tu balance acumulado disponible/);
 assert.match(j.aviso, /no aprobó Payouts en este momento/);
-assert.match(j.aviso, /hoy no es automático/);
-assert.match(j.aviso, /día 1 y 15/);
 const solId = j.solicitud;
-ok('solicitud creador: validación, términos, honeypot anti-spam y aviso Payouts/rondas');
+ok('solicitud creador: validación, términos, honeypot anti-spam y aviso cobro sin mínimo');
 
 // Admin protegido; ventas/solicitudes; aprobar solicitud
 r = await worker.fetch(req('/admin/tienda/ventas'), envConCredenciales);
@@ -302,7 +303,7 @@ j = await r.json();
 assert.equal(j.solicitud.estado, 'aprobada');
 ok('admin tienda protegido: ventas, ledger, solicitudes y aprobación');
 
-// --- Payouts automático al llegar a $20 ---
+// --- Pedir mi pago: sin mínimo, cantidad deseada, reserva de balance ---
 function ventaPendiente(email, centavos, sufijo) {
   const id = 'ven_test_' + sufijo;
   DB.sqlite.prepare(
@@ -311,113 +312,185 @@ function ventaPendiente(email, centavos, sufijo) {
   ).run(id, 'tie_test_' + sufijo, centavos, centavos, centavos, email);
   return id;
 }
+const pedirPago = (cuerpo, env = envConCredenciales) =>
+  worker.fetch(req('/tienda/solicitudes-pago', { metodo: 'POST', cuerpo }), env);
 
-// Balance $19.99 no paga
-ventaPendiente('creadora@ejemplo.com', 1999, 'a1');
+// Sin balance: rechazado con máximo $0; cantidad inválida y email malo 400
+r = await pedirPago({ email_paypal: 'nadie@ejemplo.com', cantidad: 5 });
+j = await r.json();
+assert.equal(r.status, 409);
+assert.equal(j.balance_disponible_usd, 0);
+assert.match(j.error, /todavía no tiene balance disponible/);
+r = await pedirPago({ email_paypal: 'mal', cantidad: 5 });
+assert.equal(r.status, 400);
+r = await pedirPago({ email_paypal: 'nadie@ejemplo.com', cantidad: 0 });
+assert.equal(r.status, 400);
+assert.match((await r.json()).error, /No hay mínimo/);
+ok('pedir pago sin balance rechazado; validación email/cantidad');
+
+// Parcial válido reserva; pedir más que lo disponible tras reserva, no
+ventaPendiente('pagadora@ejemplo.com', 1234, 'p1'); // balance $12.34
+r = await pedirPago({ email_paypal: 'Pagadora@Ejemplo.com', cantidad: 5, nota: 'una parte' });
+j = await r.json();
+assert.equal(r.status, 200);
+assert.equal(j.estado, 'pendiente');
+assert.equal(j.cantidad_usd, 5);
+assert.equal(j.balance_restante_disponible_usd, 7.34);
+const pagoParcial1 = j.solicitud;
+r = await pedirPago({ email_paypal: 'pagadora@ejemplo.com', cantidad: 8 });
+j = await r.json();
+assert.equal(r.status, 409);
+assert.equal(j.maximo_disponible_usd, 7.34);
+assert.match(j.error, /Tu balance disponible es \$7\.34/);
+r = await pedirPago({ email_paypal: 'pagadora@ejemplo.com', cantidad: 7.34 });
+j = await r.json();
+assert.equal(r.status, 200);
+assert.equal(j.balance_restante_disponible_usd, 0);
+const pagoParcial2 = j.solicitud;
+// Doble solicitud del mismo dinero: ya todo reservado
+r = await pedirPago({ email_paypal: 'pagadora@ejemplo.com', cantidad: 0.01 });
+assert.equal(r.status, 409);
+assert.equal((await r.json()).balance_disponible_usd, 0);
+ok('pedir parcial reserva balance; más que disponible y doble pedido rechazados');
+
+// Admin protegido; listar; marcar pagada consume; repetir 409; rechazar libera
+r = await worker.fetch(req('/admin/tienda/solicitudes-pago'), envConCredenciales);
+assert.equal(r.status, 401);
+r = await admin('/admin/tienda/solicitudes-pago');
+j = await r.json();
+assert.equal(j.ok, true);
+assert.ok(j.solicitudes_pago.some((x) => x.id === pagoParcial1 && x.cantidad_usd === 5));
+r = await admin('/admin/tienda/solicitudes-pago/estado', { metodo: 'POST', cuerpo: { id: pagoParcial1, estado: 'pagada' } });
+j = await r.json();
+assert.equal(j.solicitud.estado, 'pagada');
+assert.ok(j.solicitud.pagado_en);
+assert.equal(j.balance_restante_disponible_usd, 0, 'la otra reserva sigue apartada');
+r = await admin('/admin/tienda/solicitudes-pago/estado', { metodo: 'POST', cuerpo: { id: pagoParcial1, estado: 'pagada' } });
+assert.equal(r.status, 409);
+r = await admin('/admin/tienda/solicitudes-pago/estado', { metodo: 'POST', cuerpo: { id: pagoParcial2, estado: 'rechazada' } });
+j = await r.json();
+assert.equal(j.solicitud.estado, 'rechazada');
+assert.equal(j.balance_restante_disponible_usd, 7.34, 'rechazar libera la reserva');
+ok('admin solicitudes-pago: 401 sin secreto, pagada consume, rechazada libera');
+
+// Balance solo NO crea payout: hace falta que el creador pida su pago
+ventaPendiente('solo@ejemplo.com', 5000, 's1');
 llamadasPayouts = [];
 r = await admin('/admin/tienda/payouts/procesar', { metodo: 'POST', cuerpo: {} });
 j = await r.json();
-assert.equal(j.resumen.creados, 0);
 assert.equal(llamadasPayouts.length, 0);
-assert.equal(DB.sqlite.prepare("SELECT COUNT(*) AS n FROM tienda_payouts WHERE creador_email='creadora@ejemplo.com'").get().n, 0);
-ok('Payouts: balance $19.99 no paga nada');
+assert.equal(DB.sqlite.prepare("SELECT COUNT(*) AS n FROM tienda_payouts WHERE creador_email='solo@ejemplo.com'").get().n, 0);
+ok('sin solicitud del creador no hay payout, aunque el balance sea grande');
 
-// Balance $20.00 exacto crea UN solo payout y marca pagado
-ventaPendiente('creadora@ejemplo.com', 1, 'a2');
+// Con Payouts aprobado (mock), la solicitud pedida se procesa por su cantidad exacta
+r = await pedirPago({ email_paypal: 'pagadora@ejemplo.com', cantidad: 7.34 });
+j = await r.json();
+const pagoAuto = j.solicitud;
 r = await admin('/admin/tienda/payouts/procesar', { metodo: 'POST', cuerpo: {} });
 j = await r.json();
 assert.equal(j.resumen.creados, 1);
 assert.equal(j.resumen.completados, 1);
 assert.equal(llamadasPayouts.length, 1);
-const batch = llamadasPayouts[0];
-assert.match(batch.sender_batch_header.sender_batch_id, /^brakvo-payout-[0-9a-f]{24}$/);
-assert.equal(batch.items[0].receiver, 'creadora@ejemplo.com');
-assert.equal(batch.items[0].amount.value, '20.00');
-assert.equal(batch.items[0].amount.currency, 'USD');
-assert.equal(batch.items[0].sender_item_id, batch.sender_batch_header.sender_batch_id);
-const payout1 = DB.sqlite.prepare("SELECT * FROM tienda_payouts WHERE creador_email='creadora@ejemplo.com'").get();
-assert.equal(payout1.estado, 'completado');
-assert.ok(payout1.completado_en);
-assert.equal(DB.sqlite.prepare("SELECT COUNT(*) AS n FROM tienda_ventas WHERE creador_email='creadora@ejemplo.com' AND estado_pago_creador='pagado' AND pagado_creador_en IS NOT NULL").get().n, 2);
-ok('Payouts: $20.00 exacto crea un payout idempotente y ledger queda pagado con fecha');
+assert.equal(llamadasPayouts[0].items[0].receiver, 'pagadora@ejemplo.com');
+assert.equal(llamadasPayouts[0].items[0].amount.value, '7.34');
+assert.match(llamadasPayouts[0].sender_batch_header.sender_batch_id, /^brakvo-payout-[0-9a-f]{24}$/);
+assert.equal(DB.sqlite.prepare('SELECT estado FROM tienda_pagos_solicitudes WHERE id = ?').get(pagoAuto).estado, 'pagada');
+// Pago parcial: la venta no se marca pagada en bloque; balance queda en $0
+assert.equal(DB.sqlite.prepare("SELECT estado_pago_creador FROM tienda_ventas WHERE id='ven_test_p1'").get().estado_pago_creador, 'pendiente');
+r = await pedirPago({ email_paypal: 'pagadora@ejemplo.com', cantidad: 0.01 });
+assert.equal(r.status, 409, 'pagos parciales consumieron todo el balance');
+ok('Payouts procesa la solicitud por la cantidad pedida ($7.34, sin mínimo)');
 
-// Reintento no duplica
-r = await admin('/admin/tienda/payouts/procesar', { metodo: 'POST', cuerpo: {} });
-j = await r.json();
-assert.equal(j.resumen.creados, 0);
-assert.equal(llamadasPayouts.length, 1, 'segunda corrida no envía otro payout');
-assert.equal(DB.sqlite.prepare("SELECT COUNT(*) AS n FROM tienda_payouts WHERE creador_email='creadora@ejemplo.com'").get().n, 1);
-ok('Payouts: reintento/cron repetido no duplica el pago');
-
-// Fallo transitorio queda reintentable y el reintento reusa sender_batch_id
-ventaPendiente('otro@ejemplo.com', 2500, 'b1');
+// Fallo transitorio: solicitud sigue pendiente/reservada; reintento mismo batch
+ventaPendiente('fallo@ejemplo.com', 2500, 'f1');
+r = await pedirPago({ email_paypal: 'fallo@ejemplo.com', cantidad: 10 });
+const pagoFallo = (await r.json()).solicitud;
 payoutModo = 'http500';
 llamadasPayouts = [];
 r = await admin('/admin/tienda/payouts/procesar', { metodo: 'POST', cuerpo: {} });
-j = await r.json();
-assert.equal(j.resumen.creados, 1);
-let payout2 = DB.sqlite.prepare("SELECT * FROM tienda_payouts WHERE creador_email='otro@ejemplo.com'").get();
-assert.equal(payout2.estado, 'reintentable');
-assert.equal(DB.sqlite.prepare("SELECT estado_pago_creador FROM tienda_ventas WHERE id='ven_test_b1'").get().estado_pago_creador, 'en_cola');
-const batchIdFallo = llamadasPayouts[0].sender_batch_header.sender_batch_id;
+assert.equal(DB.sqlite.prepare('SELECT estado FROM tienda_pagos_solicitudes WHERE id = ?').get(pagoFallo).estado, 'pendiente');
+const batchFallo = llamadasPayouts[0].sender_batch_header.sender_batch_id;
 payoutModo = 'success';
 r = await admin('/admin/tienda/payouts/procesar', { metodo: 'POST', cuerpo: {} });
-j = await r.json();
-payout2 = DB.sqlite.prepare("SELECT * FROM tienda_payouts WHERE creador_email='otro@ejemplo.com'").get();
-assert.equal(payout2.estado, 'completado');
+assert.equal(DB.sqlite.prepare('SELECT estado FROM tienda_pagos_solicitudes WHERE id = ?').get(pagoFallo).estado, 'pagada');
 assert.equal(llamadasPayouts.length, 2);
-assert.equal(llamadasPayouts[1].sender_batch_header.sender_batch_id, batchIdFallo, 'mismo sender_batch_id al reintentar');
-assert.equal(DB.sqlite.prepare("SELECT COUNT(*) AS n FROM tienda_payouts WHERE creador_email='otro@ejemplo.com'").get().n, 1);
-ok('Payouts: fallo 500 queda reintentable; reintento con mismo sender_batch_id paga una vez');
+assert.equal(llamadasPayouts[1].sender_batch_header.sender_batch_id, batchFallo);
+assert.equal(DB.sqlite.prepare("SELECT COUNT(*) AS n FROM tienda_payouts WHERE creador_email='fallo@ejemplo.com'").get().n, 1);
+ok('Payouts fallo 500: reserva intacta; reintento con mismo sender_batch_id paga una vez');
 
-// Sin credenciales queda en cola automática con alerta, nunca pagado
+// Sin credenciales: solicitud pendiente para pago manual, nunca pagada sola
 ventaPendiente('sincred@ejemplo.com', 3000, 'c1');
+r = await pedirPago({ email_paypal: 'sincred@ejemplo.com', cantidad: 12.5 }, envSinCredenciales);
+const pagoSinCred = (await r.json()).solicitud;
 llamadasPayouts = [];
 r = await admin('/admin/tienda/payouts/procesar', { metodo: 'POST', cuerpo: {} }, envSinCredenciales);
 j = await r.json();
 assert.equal(j.resumen.credenciales_configuradas, false);
-assert.equal(j.resumen.creados, 1);
-assert.match(j.resumen.alerta, /en cola automática/);
-assert.equal(llamadasPayouts.length, 0, 'sin credenciales no se llama a PayPal');
-let payout3 = DB.sqlite.prepare("SELECT * FROM tienda_payouts WHERE creador_email='sincred@ejemplo.com'").get();
-assert.equal(payout3.estado, 'en_cola');
-assert.match(payout3.ultimo_error, /sin_credenciales/);
-assert.equal(DB.sqlite.prepare("SELECT estado_pago_creador FROM tienda_ventas WHERE id='ven_test_c1'").get().estado_pago_creador, 'en_cola');
+assert.equal(j.resumen.solicitudes_pendientes, 1);
+assert.match(j.resumen.alerta, /Págalas manual/);
+assert.equal(llamadasPayouts.length, 0);
+assert.equal(DB.sqlite.prepare('SELECT estado FROM tienda_pagos_solicitudes WHERE id = ?').get(pagoSinCred).estado, 'pendiente');
 r = await admin('/admin/tienda/payouts', {}, envSinCredenciales);
 j = await r.json();
-assert.equal(j.payouts_automaticos.credenciales_configuradas, false);
+assert.equal(j.payouts_automaticos.minimo_usd, null);
+assert.match(j.payouts_automaticos.politica, /Sin mínimo/);
 assert.match(j.payouts_automaticos.alerta, /NO está activado/);
-assert.match(j.payouts_automaticos.alerta, /developer\.paypal\.com/);
-ok('Payouts sin credenciales: en cola automática + alerta admin, sin fingir pago');
+ok('sin credenciales Payouts: solicitud pendiente manual con alerta, sin fingir pago');
 
-// Al poner credenciales, la cola sale sola con el mismo payout
+// Al activar credenciales, la solicitud pendiente sale sola por su cantidad
 r = await admin('/admin/tienda/payouts/procesar', { metodo: 'POST', cuerpo: {} }, envConCredenciales);
-j = await r.json();
-payout3 = DB.sqlite.prepare("SELECT * FROM tienda_payouts WHERE creador_email='sincred@ejemplo.com'").get();
-assert.equal(payout3.estado, 'completado');
+assert.equal(DB.sqlite.prepare('SELECT estado FROM tienda_pagos_solicitudes WHERE id = ?').get(pagoSinCred).estado, 'pagada');
 assert.equal(llamadasPayouts.length, 1);
-assert.equal(llamadasPayouts[0].items[0].amount.value, '30.00');
-ok('Payouts: al activar credenciales la cola se paga sola, un solo batch');
+assert.equal(llamadasPayouts[0].items[0].amount.value, '12.50');
+ok('al activar Payouts, la solicitud pendiente se procesa sola');
 
-// Permiso denegado (Payouts no aprobado) también queda en cola, no pagado
+// Permiso denegado: queda pendiente; admin paga manual y cancela el payout
 ventaPendiente('permiso@ejemplo.com', 2100, 'd1');
+r = await pedirPago({ email_paypal: 'permiso@ejemplo.com', cantidad: 9.99 });
+const pagoPermiso = (await r.json()).solicitud;
 payoutModo = 'permiso';
 r = await admin('/admin/tienda/payouts/procesar', { metodo: 'POST', cuerpo: {} });
 payoutModo = 'success';
-const payout4 = DB.sqlite.prepare("SELECT * FROM tienda_payouts WHERE creador_email='permiso@ejemplo.com'").get();
-assert.equal(payout4.estado, 'en_cola');
-assert.match(payout4.ultimo_error, /payouts_no_aprobado_o_sin_permiso/);
-assert.equal(DB.sqlite.prepare("SELECT estado_pago_creador FROM tienda_ventas WHERE id='ven_test_d1'").get().estado_pago_creador, 'en_cola');
-// Pago manual en ronda cancela el payout en cola: no hay doble pago después
+assert.equal(DB.sqlite.prepare('SELECT estado FROM tienda_pagos_solicitudes WHERE id = ?').get(pagoPermiso).estado, 'pendiente');
+const payoutPermiso = DB.sqlite.prepare("SELECT * FROM tienda_payouts WHERE creador_email='permiso@ejemplo.com'").get();
+assert.equal(payoutPermiso.estado, 'en_cola');
+assert.match(payoutPermiso.ultimo_error, /payouts_no_aprobado_o_sin_permiso/);
 llamadasPayouts = [];
-r = await admin('/admin/tienda/pagar-creador', { metodo: 'POST', cuerpo: { creador_email: 'permiso@ejemplo.com' } });
+r = await admin('/admin/tienda/solicitudes-pago/estado', { metodo: 'POST', cuerpo: { id: pagoPermiso, estado: 'pagada' } });
 j = await r.json();
-assert.equal(j.ventas_marcadas, 1);
-assert.equal(j.total_pagado_usd, 21);
+assert.equal(j.solicitud.estado, 'pagada');
+assert.equal(j.balance_restante_disponible_usd, 11.01);
 assert.equal(DB.sqlite.prepare("SELECT estado FROM tienda_payouts WHERE creador_email='permiso@ejemplo.com'").get().estado, 'cancelado_manual');
 r = await admin('/admin/tienda/payouts/procesar', { metodo: 'POST', cuerpo: {} });
 assert.equal(llamadasPayouts.length, 0, 'tras pago manual el automático no paga doble');
-ok('Payouts no aprobado: en cola; pago manual en ronda cancela la cola sin doble pago');
+ok('Payouts no aprobado: pendiente; pago manual admin cancela payout sin doble pago');
+
+// Reembolso de una venta que respaldaba una reserva: la solicitud se ajusta
+DB.sqlite.prepare(
+  `INSERT INTO tienda_ordenes (id, token_hash, producto_id, email, monto_centavos, moneda, estado, txn_id, creado, pagado_en)
+   VALUES ('tie_aaaaaaaaaaaaaaaaaaa00001', 'hash', 'producto-creador', '', 500, 'USD', 'pagada', 'TXN-REF-CREADOR', '2026-12-25T00:00:00.000Z', '2026-12-25T00:00:00.000Z')`,
+).run();
+DB.sqlite.prepare(
+  `INSERT INTO tienda_ventas (id, orden_id, producto_id, bruto_centavos, fee_centavos, fee_estimado, neto_centavos, creador_centavos, brakvo_centavos, creador_nombre, creador_email, estado_pago_creador, creado)
+   VALUES ('ven_test_r1', 'tie_aaaaaaaaaaaaaaaaaaa00001', 'producto-creador', 500, 0, 0, 500, 300, 200, 'Reembolso', 'reembolso@ejemplo.com', 'pendiente', '2026-12-25T00:00:00.000Z')`,
+).run();
+ventaPendiente('reembolso@ejemplo.com', 479, 'r2'); // balance total $7.79
+r = await pedirPago({ email_paypal: 'reembolso@ejemplo.com', cantidad: 7 });
+const pagoReembolso = (await r.json()).solicitud;
+r = await ipn({
+  receiver_email: 'isrrrawebsymuchomas@gmail.com',
+  mc_gross: '-5.00', mc_fee: '0.00', mc_currency: 'USD',
+  payment_status: 'Refunded', custom: 'tie_aaaaaaaaaaaaaaaaaaa00001',
+  txn_id: 'TXN-REF-CREADOR-DEV', parent_txn_id: 'TXN-REF-CREADOR',
+});
+assert.equal(r.status, 200);
+const solicitudAjustada = DB.sqlite.prepare('SELECT * FROM tienda_pagos_solicitudes WHERE id = ?').get(pagoReembolso);
+assert.equal(solicitudAjustada.monto_centavos, 400, 'reserva baja de $7.00 a $4.00 tras reembolso de $3.00');
+assert.equal(solicitudAjustada.estado, 'pendiente');
+r = await pedirPago({ email_paypal: 'reembolso@ejemplo.com', cantidad: 0.8 });
+assert.equal(r.status, 409);
+assert.equal((await r.json()).balance_disponible_usd, 0.79);
+ok('reembolso ajusta la reserva pendiente y el balance disponible cuadra');
 
 // Reembolso revoca entrega y revierte ledger
 r = await ipn({
@@ -434,4 +507,4 @@ assert.equal(r.status, 403, 'reembolso revoca la descarga');
 assert.equal(DB.sqlite.prepare('SELECT estado_pago_creador FROM tienda_ventas WHERE orden_id = ?').get(orden).estado_pago_creador, 'revertido');
 ok('reembolso tienda: descarga revocada y reparto revertido en ledger');
 
-console.log(`\nTienda Brakvo + Payouts: ${pasaron} grupos de tests pasaron.`);
+console.log(`\nTienda Brakvo + Pedir mi pago sin mínimo + Payouts: ${pasaron} grupos de tests pasaron.`);

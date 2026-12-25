@@ -110,28 +110,40 @@ la entrega ZIP solo sale con orden pagada + token, nunca pública).
   (`mc_fee` real del IPN; si no viene, estimación 3.49% + $0.49 marcada
   estimada). Ejemplo $10: fee $0.84, neto $9.16, creador $7.79, Brakvo
   $1.37. Ledger en `tienda_ventas`, solicitudes en `tienda_solicitudes`.
-- **Pago al llegar a $20 — hoy NO automático**: PayPal no aprobó
-  Payouts en este momento para IRA Digital Services («We weren't able
-  to approve your application at this time», verificado 2026-12-25).
-  Mientras se apela/activa, Israel paga en rondas día 1 y 15 o antes
-  por solicitud WhatsApp con $20+, dentro de 3 días laborables. El
-  cron horario (`procesarPayouts`) y el PayPal Payout idempotente
-  (`sender_batch_id` único por creador + conjunto de ventas) quedan
-  listos: cuando Payouts se apruebe y haya credenciales, el pago
-  pasará a automático. Ledger: `pendiente → en_cola → pagando →
-  pagado/fallido` con fecha; reintentos nunca pagan doble.
-- **Sin credenciales o sin aprobación de Payouts**: el pago queda
-  `en_cola` automática con alerta en `GET /admin/tienda/payouts`
-  (secreto admin), jamás marcado pagado sin envío real. Mientras tanto
-  Israel paga en rondas día 1 y 15 (o antes por solicitud WhatsApp con
-  $20+, dentro de 3 días laborables) y marca con
-  `POST /admin/tienda/pagar-creador`, lo que cancela el payout en cola
-  de esas ventas para que el automático no pague doble.
+- **Cobro sin mínimo, a solicitud del creador**: no hay que llegar a
+  ninguna cantidad. El creador pide su pago cuando quiera, por la
+  cantidad que desee hasta su balance acumulado disponible, en el
+  formulario «Pedir mi pago» (`POST /tienda/solicitudes-pago`
+  `{ "email_paypal": "...", "cantidad": 5.00, "nota": "opcional" }`).
+  La solicitud pendiente **reserva** ese dinero (inserción atómica
+  condicionada al balance: el mismo dinero no se puede pedir dos veces),
+  pagada lo consume y rechazada lo libera. Balance disponible =
+  85% de ventas no revertidas (reembolso tras pago resta como deuda)
+  menos payouts en curso/completados y solicitudes
+  pendientes/pagando/pagadas. Pagos parciales cuadran en
+  `tienda_pagos_solicitudes` sin marcar ventas pagadas en bloque.
+- **Hoy el pago es manual**: PayPal no aprobó Payouts en este momento
+  para IRA Digital Services («We weren't able to approve your
+  application at this time», verificado 2026-12-25). Israel paga desde
+  esa cuenta Business al email PayPal del creador dentro de 3 días
+  laborables y marca `POST /admin/tienda/solicitudes-pago/estado`
+  `{ "id": "pag_...", "estado": "pagada" }` (o `"rechazada"` para
+  liberar la reserva). Lista en `GET /admin/tienda/solicitudes-pago`.
+  WhatsApp 787 914 8153 queda solo como ayuda.
+- **Cuando Payouts se apruebe**: el cron horario (`procesarPayouts`)
+  procesará las solicitudes pendientes por la cantidad exacta pedida,
+  con `sender_batch_id` idempotente por solicitud; reintentar nunca
+  paga doble y nada se marca pagado sin envío real. Sin
+  credenciales/aprobación, las solicitudes quedan pendientes para pago
+  manual con alerta en `GET /admin/tienda/payouts`.
 - Admin: `GET /admin/tienda/ventas`, `GET /admin/tienda/solicitudes`,
+  `GET /admin/tienda/solicitudes-pago`,
+  `POST /admin/tienda/solicitudes-pago/estado`,
   `GET /admin/tienda/payouts`,
   `POST /admin/tienda/payouts/procesar` (corre el cron ahora mismo),
-  `POST /admin/tienda/pagar-creador`,
-  `POST /admin/tienda/solicitud-estado`.
+  `POST /admin/tienda/pagar-creador` (atajo legacy: pagar todo el
+  balance no pagado; se detiene si ya hubo pagos parciales por
+  solicitud), `POST /admin/tienda/solicitud-estado`.
 
 ### Activar Payouts automático (cuando PayPal lo apruebe)
 
@@ -155,9 +167,11 @@ Cuando se apruebe:
    con credenciales sandbox primero).
 5. Verificar con `GET /admin/tienda/payouts`: debe decir
    `credenciales_configuradas: true` y sin alerta. Desde ahí, cada
-   balance de creador que llegue a $20 se paga solo en el cron horario.
+   solicitud «Pedir mi pago» pendiente se procesa sola en el cron
+   horario por la cantidad exacta que pidió el creador, sin mínimo.
 
 Tests: `node cloud/test.mjs` (Cloud 21 grupos) y
-`node cloud/test-tienda.mjs` (Tienda+Payouts 18 grupos con mock PayPal:
-$19.99 no paga, $20.00 un solo payout, reintento sin duplicar, fallo
-reintentable, sin credenciales en cola).
+`node cloud/test-tienda.mjs` (Tienda + solicitudes de pago sin mínimo +
+Payouts con mock PayPal: pedir sin balance rechazado, parcial reserva,
+doble pedido del mismo dinero rechazado, marcar pagada consume,
+rechazar libera, reembolso ajusta la reserva).

@@ -106,10 +106,11 @@ CREATE TABLE IF NOT EXISTS tienda_ventas (
   pagado_creador_en TEXT,
   nota TEXT NOT NULL DEFAULT ''
 );
--- Payouts automáticos a creadores al llegar a $20 (PayPal Payouts).
--- id = sender_batch_id idempotente (único por creador + conjunto de ventas):
--- reintentar nunca crea un segundo pago. Sin credenciales/aprobación el
--- payout queda en_cola con alerta en admin, nunca marcado pagado.
+-- Payouts de PayPal para solicitudes de pago de creadores. NO hay mínimo:
+-- el creador pide la cantidad que desee hasta su balance disponible.
+-- id = sender_batch_id idempotente por solicitud: reintentar nunca crea un
+-- segundo pago. Sin credenciales/aprobación, la solicitud queda pendiente
+-- para pago manual; nunca se marca pagada sin envío real.
 -- estado: en_cola | reintentable | procesando | completado | fallido
 CREATE TABLE IF NOT EXISTS tienda_payouts (
   id TEXT PRIMARY KEY,
@@ -137,3 +138,43 @@ CREATE TABLE IF NOT EXISTS tienda_solicitudes (
   estado TEXT NOT NULL DEFAULT 'pendiente',
   creado TEXT NOT NULL
 );
+
+-- Solicitudes de pago del creador: pide cuando quiera la cantidad que
+-- desee hasta su balance acumulado disponible, sin mínimo. Una solicitud
+-- pendiente/pagando RESERVA ese dinero; pagada lo consume; rechazada lo
+-- libera. Así los pagos parciales cuadran sin tocar el 85% de cada venta.
+-- estado: pendiente | pagando | pagada | rechazada | ajustada_reembolso |
+--         cancelada_manual
+CREATE TABLE IF NOT EXISTS tienda_pagos_solicitudes (
+  id TEXT PRIMARY KEY,
+  email_paypal TEXT NOT NULL,
+  monto_centavos INTEGER NOT NULL,
+  nota TEXT NOT NULL DEFAULT '',
+  estado TEXT NOT NULL DEFAULT 'pendiente',
+  payout_id TEXT,
+  origen TEXT NOT NULL DEFAULT 'creador',
+  nota_admin TEXT NOT NULL DEFAULT '',
+  creado TEXT NOT NULL,
+  actualizado TEXT NOT NULL,
+  pagado_en TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_tienda_pagos_solicitudes_email
+  ON tienda_pagos_solicitudes (email_paypal, estado, creado);
+-- Migración única de pagos manuales anteriores a esta política: ventas ya
+-- marcadas pagadas sin payout se registran como obligación pagada para que
+-- su dinero no vuelva a aparecer como balance disponible. El corte de fecha
+-- evita duplicar pagos manuales nuevos, que ya crean su propia fila.
+INSERT OR IGNORE INTO tienda_pagos_solicitudes
+  (id, email_paypal, monto_centavos, nota, estado, origen, nota_admin, creado, actualizado, pagado_en)
+SELECT
+  'pag_legado_' || substr(hex(lower(creador_email)), 1, 24),
+  lower(creador_email), SUM(creador_centavos), '', 'pagada', 'migracion',
+  'Pago manual anterior a las solicitudes parciales',
+  MIN(COALESCE(pagado_creador_en, creado)), MIN(COALESCE(pagado_creador_en, creado)),
+  MIN(COALESCE(pagado_creador_en, creado))
+FROM tienda_ventas
+WHERE estado_pago_creador = 'pagado'
+  AND (payout_id IS NULL OR payout_id IN
+       (SELECT id FROM tienda_payouts WHERE estado = 'cancelado_manual'))
+  AND COALESCE(pagado_creador_en, creado) < '2026-12-25T18:25:00.000Z'
+GROUP BY lower(creador_email);

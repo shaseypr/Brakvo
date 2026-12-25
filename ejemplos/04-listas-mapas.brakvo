@@ -1,0 +1,9 @@
+// brakvo:es
+publico funcion main() {
+    sea nums = [3, 1, 2]
+    nums = agregar(nums, 4)
+    sea isla = {"nombre": "Puerto Rico", "pueblo": "Juncos"}
+    sea total = 0
+    para n en nums { total = total + n }
+    imprimir("${isla["pueblo"]}, ${isla["nombre"]}: suma=${total} largo=${largo(nums)} claves=${claves(isla)}")
+}

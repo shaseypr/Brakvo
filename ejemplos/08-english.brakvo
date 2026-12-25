@@ -1,0 +1,12 @@
+struct Person {
+    name: string,
+    town: string,
+    age: int
+}
+pub fn main() {
+    let p: Person = Person{name: "Israel", town: "Juncos", age: 42}
+    match p.town {
+        case "Juncos" { print("Hello ${p.name} from Juncos, Puerto Rico") }
+        default { print("Hello ${p.name}") }
+    }
+}

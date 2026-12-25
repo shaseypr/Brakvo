@@ -1,0 +1,9 @@
+// brakvo:es
+publico funcion main() {
+    intenta {
+        falla "boom controlado"
+    } captura e {
+        imprimir("capturado: ${e}")
+    }
+    imprimir("el programa sigue")
+}

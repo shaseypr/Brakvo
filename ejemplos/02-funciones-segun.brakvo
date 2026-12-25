@@ -1,0 +1,12 @@
+// brakvo:es
+funcion fib(n) {
+    si n < 2 { retorna n }
+    retorna fib(n - 1) + fib(n - 2)
+}
+publico funcion main() {
+    segun fib(10) {
+        cuando 55 { imprimir("fib(10) = 55") }
+        sino { imprimir("algo salio mal") }
+    }
+    para i en 1..=3 { imprimir("vuelta ${i}") }
+}

@@ -1,0 +1,7 @@
+// brakvo:es
+// ui.pagina genera HTML seguro escapado (sin servidor). Para servirla:
+//   brakvo ejecutar app.brakvo --permitir-ui   con ui.servir(8765, "Titulo", "Texto")
+publico funcion main() {
+    sea pagina = ui.pagina("Brakvo <seguro>", "Hecho en Juncos, Puerto Rico")
+    imprimir("pagina generada, largo=${largo(pagina)}, titulo escapado ok")
+}

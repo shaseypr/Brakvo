@@ -128,5 +128,5 @@ etapa) es de su dueño, Israel Requena Arzuaga, bajo licencia MIT. El material
 derivado/legado de Blood conserva sus avisos y licencias MIT de origen; ver
 [NOTICE.md](NOTICE.md) y [licenses/](licenses/) para la separación exacta.
 
-- [Guía rápida](docs/guia.md) · [Documentación en español](cli/LEEME.md) · [English documentation](cli/README.md) · [Extensión VS Code](vscode-brakvo/README.md)
+- [Guía rápida](docs/guia.md) · [Brakvo para IA](docs/ia.md) · [Gramática EBNF](docs/gramatica.md) · [llms.txt](llms.txt) · [Documentación en español](cli/LEEME.md) · [English documentation](cli/README.md) · [Extensión VS Code](vscode-brakvo/README.md)
 - [Seguridad](SECURITY.md) · [Hoja de ruta](docs/roadmap.md) · [Propiedad y avisos](NOTICE.md)

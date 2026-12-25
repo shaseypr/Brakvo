@@ -1,0 +1,11 @@
+// brakvo:es
+estructura Persona {
+    nombre: texto,
+    pueblo: texto,
+    edad: entero
+}
+publico funcion main() {
+    sea p: Persona = Persona{nombre: "Israel", pueblo: "Juncos", edad: 42}
+    sea nota: entero = 95
+    imprimir("${p.nombre} de ${p.pueblo}, ${p.edad} años, nota ${nota}")
+}

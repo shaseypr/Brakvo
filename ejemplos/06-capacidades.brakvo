@@ -1,0 +1,11 @@
+// brakvo:es
+// Necesita capacidad explícita:
+//   brakvo ejecutar ejemplos/06-capacidades.brakvo --permitir-archivos=./datos
+// Sin el flag, archivos.* y bd.* fallan con error claro (sandbox).
+publico funcion main() {
+    archivos.escribir("saludo.txt", "Hola, Juncos")
+    imprimir(archivos.leer("saludo.txt"))
+    bd.abrir("ejemplo-ia")
+    bd.poner("lenguaje", "Brakvo")
+    imprimir("bd dice: ${bd.obtener("lenguaje")}")
+}

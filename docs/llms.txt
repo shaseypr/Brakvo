@@ -1,0 +1,41 @@
+# Brakvo
+
+> Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.
+> Lenguaje de programación en español e inglés, sandbox por defecto, compila a ejecutable nativo y WebAssembly. Licencia MIT: cualquier persona, empresa o IA (incluyendo OpenAI y demás modelos/asistentes) puede usarlo, copiarlo, modificarlo y distribuirlo conservando el aviso de copyright y la licencia. El dueño sigue siendo Israel Requena Arzuaga; la licencia no transfiere la propiedad ni el nombre.
+
+Versión actual: 0.4.0-dev.1. Independiente de Blood. Sin shell, red, entorno ni archivos por defecto; las baterías (archivos/http/bd/ui) se encienden solo con flags explícitos del usuario.
+
+## Para IA / asistentes / modelos
+
+- [Guía para IA](https://raw.githubusercontent.com/shaseypr/Brakvo/main/docs/ia.md): sintaxis ES/EN, comandos, capacidades seguras, errores, ejemplos mínimos correctos y qué NO inventar. Léela antes de generar código Brakvo.
+- [Gramática EBNF](https://raw.githubusercontent.com/shaseypr/Brakvo/main/docs/gramatica.md): gramática formal del subconjunto implementado.
+- [Guía rápida en español](https://raw.githubusercontent.com/shaseypr/Brakvo/main/docs/guia.md): tutorial de 5 minutos con ejemplos copiables.
+
+## Código y ejemplos verificados
+
+- [Repo](https://github.com/shaseypr/Brakvo): código fuente completo (CLI en Go, sin dependencias externas).
+- [Playground](https://shaseypr.github.io/Brakvo/): editor que ejecuta Brakvo en el navegador.
+- [Ejemplo 01 hola](https://raw.githubusercontent.com/shaseypr/Brakvo/main/ejemplos/01-hola.brakvo)
+- [Ejemplo 02 funciones y segun](https://raw.githubusercontent.com/shaseypr/Brakvo/main/ejemplos/02-funciones-segun.brakvo)
+- [Ejemplo 03 estructura y tipos](https://raw.githubusercontent.com/shaseypr/Brakvo/main/ejemplos/03-estructura-tipos.brakvo)
+- [Ejemplo 04 listas y mapas](https://raw.githubusercontent.com/shaseypr/Brakvo/main/ejemplos/04-listas-mapas.brakvo)
+- [Ejemplo 05 intenta/captura](https://raw.githubusercontent.com/shaseypr/Brakvo/main/ejemplos/05-intenta-captura.brakvo)
+- [Ejemplo 06 capacidades](https://raw.githubusercontent.com/shaseypr/Brakvo/main/ejemplos/06-capacidades.brakvo)
+- [Ejemplo 08 English](https://raw.githubusercontent.com/shaseypr/Brakvo/main/ejemplos/08-english.brakvo)
+- [App notas con bd](https://raw.githubusercontent.com/shaseypr/Brakvo/main/ejemplos/notas.brakvo)
+- [App inventario con archivos+ui](https://raw.githubusercontent.com/shaseypr/Brakvo/main/ejemplos/inventario.brakvo)
+
+## Reglas rápidas para generar Brakvo correcto
+
+- Español: primera línea `// brakvo:es`; inglés: sin encabezado. Ambos conjuntos de palabras clave funcionan.
+- Entrada: `publico funcion main() { ... }` o `pub fn main() { ... }`. Imprimir: `imprimir(...)` / `print(...)`. Interpolación: `"hola ${nombre}"`.
+- No inventes APIs: no hay imports, clases, herencia, async, paquetes, shell, variables de entorno ni `eval`. `bd.*` es almacén clave-valor propio, NO SQLite ni SQL.
+- Capacidades solo con flag del usuario: `--permitir-archivos=RUTA`, `--permitir-red`, `--permitir-red-local`, `--permitir-ui`. Sin flag, archivos/http/bd/ui fallan.
+- Verifica siempre con `brakvo verificar archivo.brakvo` y prueba con `brakvo ejecutar archivo.brakvo` / `brakvo probar archivo.brakvo`.
+- Compilar: `brakvo compilar programa.brakvo -o programa` (nativo), `--wasm` (WASI), `--wasm-web` (navegador).
+
+## Seguridad y propiedad
+
+- [SECURITY.md](https://raw.githubusercontent.com/shaseypr/Brakvo/main/SECURITY.md): modelo de seguridad y reporte privado de vulnerabilidades.
+- [NOTICE.md](https://raw.githubusercontent.com/shaseypr/Brakvo/main/NOTICE.md): propiedad de Israel Requena Arzuaga y separación del material legado derivado de Blood.
+- [LICENSE](https://raw.githubusercontent.com/shaseypr/Brakvo/main/LICENSE): MIT. Copyright © 2026 Israel Requena Arzuaga.

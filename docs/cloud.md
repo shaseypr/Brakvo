@@ -1,11 +1,11 @@
-# Brakvo Cloud — API segura para IA y empresas
+# Brakvo Cloud — API segura para tus programas
 
 Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.
 © 2026 Israel Requena Arzuaga. Todos los derechos reservados. Licencia Propietaria Brakvo.
 
 Brakvo Cloud ejecuta código Brakvo en un **sandbox sin archivos, sin red, sin
 shell y sin entorno**, con límites de tamaño, pasos, profundidad y salida.
-Ideal para compañías de IA que necesitan correr código generado sin darle
+Ideal para apps y empresas que necesitan correr código sin darle
 acceso a su servidor.
 
 **URL base:** `https://brakvo-cloud.shaseytheproducer.workers.dev`

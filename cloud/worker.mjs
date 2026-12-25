@@ -572,7 +572,7 @@ function generarManualPdf(orden) {
     C('  -H "X-Brakvo-Clave: tu-clave" \\'),
     C('  -d \'{"codigo":"imprimir(2 + 3)"}\''),
     P('Respuesta: {"ok":true,"salida":"5\\n","error":null,"ejecuciones_restantes":9999}. GET /salud dice si el servicio está vivo. La clave demo pública brakvo-demo permite probar con límite diario por IP. Sin clave o con clave mala la API responde 401; con paquete agotado responde 402.'),
-    P('Para IA: la guía para modelos está en https://brakvo.pages.dev/llms.txt. Pégale ese enlace a tu asistente para que escriba Brakvo correcto sin inventar sintaxis.'),
+    P('Guía rápida en línea: https://brakvo.pages.dev/aprende.html — curso gratis de 10 minutos con ejemplos que se ejecutan en la página.'),
     B(), H('12. Ejemplos completos'),
     H2('Total de una compra'),
     C('sea precios = [10, 20, 30, 40]'),

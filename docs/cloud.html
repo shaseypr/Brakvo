@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Brakvo Cloud: API segura para ejecutar Brakvo en sandbox. Para IA y empresas. Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico.">
-<title>Brakvo | Cloud — API segura para IA y empresas</title>
+<meta name="description" content="Brakvo Cloud: API segura para ejecutar Brakvo en sandbox, para tus programas y tu empresa. Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico.">
+<title>Brakvo | Cloud — API segura para tus programas</title>
 <style>
 :root{--bg:#0d1117;--card:#161b22;--line:#30363d;--text:#e6edf3;--muted:#9fb0c3;--accent:#2ea043;--blue:#388bfd}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
@@ -37,8 +37,8 @@ footer{margin-top:34px;color:var(--muted);font-size:.92rem}
   </nav>
 
   <p class="kicker">BRAKVO CLOUD · YA EN PRODUCCIÓN</p>
-  <h1>Ejecuta código de IA en un sandbox seguro</h1>
-  <p class="sub">Tu IA o tu empresa manda código Brakvo y Brakvo Cloud lo corre <strong>sin archivos, sin red, sin shell y sin entorno</strong>, con límites anti-bucle. Pagas por ejecución, sin servidor que mantener.</p>
+  <h1>Ejecuta código en un sandbox seguro</h1>
+  <p class="sub">Tu app o tu empresa manda código Brakvo y Brakvo Cloud lo corre <strong>sin archivos, sin red, sin shell y sin entorno</strong>, con límites anti-bucle. Pagas por ejecución, sin servidor que mantener.</p>
 
   <section class="card">
     <h2>Pruébalo ahora mismo (demo gratis)</h2>
@@ -51,7 +51,7 @@ imprimir("Hola desde Juncos, fib(10)=${fib(10)}")</textarea>
   </section>
 
   <section class="card">
-    <h2>Así lo llama tu IA o tu app</h2>
+    <h2>Así lo llama tu app</h2>
 <pre><code>curl -X POST https://brakvo-cloud.shaseytheproducer.workers.dev/ejecutar \
   -H 'content-type: application/json' \
   -H 'X-Brakvo-Clave: tu-clave' \
@@ -71,7 +71,7 @@ imprimir("Hola desde Juncos, fib(10)=${fib(10)}")</textarea>
     <section class="card">
       <h2>Cloud 100,000</h2>
       <p class="precio">$50 <small>/ 100,000 ejecuciones</small></p>
-      <p>Para plataformas de IA y empresas con volumen. Incluye manual PDF. Sale a mitad de precio por ejecución.</p>
+      <p>Para apps y empresas con volumen. Incluye manual PDF. Sale a mitad de precio por ejecución.</p>
       <a class="cta" href="precios.html#comprar">Comprar automático con PayPal</a>
     </section>
   </div>
@@ -86,7 +86,7 @@ imprimir("Hola desde Juncos, fib(10)=${fib(10)}")</textarea>
     <p>Seguridad: claves guardadas solo como hash SHA-256, descuento atómico exacto, límite de ritmo y sandbox sin acceso a tu servidor.</p>
   </section>
 
-  <footer>Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico. © 2026 Israel Requena Arzuaga. Todos los derechos reservados. <a href="precios.html" style="color:var(--blue)">Precios: gratis para personas, empresas/IA pagan</a>.</footer>
+  <footer>Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico. © 2026 Israel Requena Arzuaga. Todos los derechos reservados. <a href="precios.html" style="color:var(--blue)">Precios: gratis para personas, Cloud por uso</a>.</footer>
 </main>
 <script>
 document.getElementById('correr').addEventListener('click', async () => {

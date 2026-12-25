@@ -16,7 +16,7 @@ sin encabezado. Guía rápida: [docs/guia.md](docs/guia.md).
 
 - **Playground:** https://brakvo.pages.dev/
 - **Precios:** https://brakvo.pages.dev/precios.html
-- **Brakvo Cloud (API para IA/empresas, ya en producción):** https://brakvo.pages.dev/cloud.html — `POST https://brakvo-cloud.shaseytheproducer.workers.dev/ejecutar` con header `X-Brakvo-Clave` (demo pública `brakvo-demo`, 20/día por IP). Guía: [docs/cloud.md](docs/cloud.md)
+- **Brakvo Cloud (API para tus programas y tu empresa, ya en producción):** https://brakvo.pages.dev/cloud.html — `POST https://brakvo-cloud.shaseytheproducer.workers.dev/ejecutar` con header `X-Brakvo-Clave` (demo pública `brakvo-demo`, 20/día por IP). Guía: [docs/cloud.md](docs/cloud.md)
 - **Descargas:** https://github.com/shaseypr/Brakvo/releases
 - **Espejo del sitio:** https://shaseypr.github.io/Brakvo/ (GitHub Pages; el principal es Cloudflare Pages)
 - **Código:** este repositorio.
@@ -126,10 +126,10 @@ Ver [SECURITY.md](SECURITY.md).
 
 ## Modelo
 
-**Gratis para personas; empresas e IA pagan.** El playground y los binarios
+**Gratis para personas; Cloud se paga por uso.** El playground y los binarios
 oficiales son gratis, y puedes escribir, ejecutar y vender tus propios
-programas hechos en Brakvo. Las empresas y la inteligencia artificial pagan
-por Brakvo Cloud IA (ejecuciones en sandbox seguro, ya en producción con compra 100% automática por PayPal: 10,000 por $10 o 100,000 por $50, clave entregada sola al confirmar el pago; WhatsApp 787 914 8153 solo soporte),
+programas hechos en Brakvo. Las apps y empresas pagan
+por Brakvo Cloud (ejecuciones en sandbox seguro, ya en producción con compra 100% automática por PayPal: 10,000 por $10 o 100,000 por $50, clave entregada sola al confirmar el pago; WhatsApp 787 914 8153 solo soporte),
 soporte, plan Pro/Empresa y licencia comercial. Precios:
 https://brakvo.pages.dev/precios.html — el código fuente de Brakvo
 sigue bajo licencia propietaria de su dueño (ver abajo).
@@ -147,5 +147,5 @@ versiones. El material legado de Blood conserva sus avisos MIT de terceros.
 Ver [LICENSE](LICENSE), [NOTICE.md](NOTICE.md), [TRADEMARK.md](TRADEMARK.md)
 y [licenses/](licenses/).
 
-- [Guía rápida](docs/guia.md) · [Brakvo para IA](docs/ia.md) · [Gramática EBNF](docs/gramatica.md) · [llms.txt](llms.txt) · [Documentación en español](cli/LEEME.md) · [English documentation](cli/README.md) · [Extensión VS Code](vscode-brakvo/README.md)
+- [Guía rápida](docs/guia.md) · [Guía técnica](docs/ia.md) · [Gramática EBNF](docs/gramatica.md) · [llms.txt](llms.txt) · [Documentación en español](cli/LEEME.md) · [English documentation](cli/README.md) · [Extensión VS Code](vscode-brakvo/README.md)
 - [Seguridad](SECURITY.md) · [Hoja de ruta](docs/roadmap.md) · [Propiedad y avisos](NOTICE.md)

@@ -7,7 +7,7 @@ Gramática del subconjunto que el parser de la CLI (`cli/core.go`) realmente
 acepta en 0.4.0-dev.1. Notación EBNF: `|` alternativa, `[ x ]` opcional,
 `{ x }` cero o más, `"..."` literal. Las palabras clave en español e inglés
 son equivalentes; la gramática usa la forma española y la tabla final da el
-equivalente inglés. Guía para IA: [ia.md](ia.md).
+equivalente inglés. Guía técnica: [ia.md](ia.md).
 
 ## Léxico
 

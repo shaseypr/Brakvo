@@ -1,0 +1,253 @@
+/* Pruebas Librerías Brakvo v1: módulos usar/use en el motor JS.
+   Correr: node pruebas-librerias.mjs
+   Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico.
+   Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico. */
+import { createRequire } from 'node:module';
+import { readFileSync, existsSync } from 'node:fs';
+import assert from 'node:assert';
+
+const require = createRequire(import.meta.url);
+require('./docs/brakvo-engine.js');
+const Brakvo = globalThis.BrakvoPlayground;
+let grupos = 0;
+function grupo(nombre, fn) { fn(); grupos++; console.log('OK', nombre); }
+function ok(codigo, esperado) {
+  const r = Brakvo.runBrakvo(codigo);
+  assert.equal(r.error, null, codigo + ' -> ' + r.error);
+  if (esperado !== undefined) assert.ok(r.output.includes(esperado),
+    codigo + ' salida=' + JSON.stringify(r.output) + ' esperaba ' + JSON.stringify(esperado));
+  return r.output;
+}
+function mal(codigo, patron) {
+  const r = Brakvo.runBrakvo(codigo);
+  assert.ok(r.error, codigo + ' debió fallar y dio ' + JSON.stringify(r.output));
+  assert.match(r.error, patron, codigo + ' error=' + r.error);
+  return r.error;
+}
+
+grupo('catálogo: 12 módulos ES/EN con funciones', () => {
+  assert.equal(Brakvo.modules.length, 12);
+  assert.deepEqual(Brakvo.modules.map(m => m.es),
+    ['matematicas', 'texto', 'listas', 'mapas', 'fechas', 'json', 'aleatorio',
+     'estadistica', 'dinero', 'validacion', 'colores', 'utilidades']);
+  assert.deepEqual(Brakvo.modules.map(m => m.en),
+    ['math', 'text', 'lists', 'maps', 'dates', 'json', 'random',
+     'stats', 'money', 'validation', 'colors', 'utils']);
+  for (const m of Brakvo.modules) {
+    assert.ok(m.funciones.length >= 5, m.es + ' funciones');
+    assert.equal(m.funciones.length, m.functions.length, m.es + ' pares ES/EN');
+  }
+  assert.deepEqual(Brakvo.librerias, Brakvo.modules);
+});
+
+grupo('cada módulo corre en español', () => {
+  ok('usar "matematicas"\nimprimir(matematicas.raiz(81), matematicas.factorial(5), matematicas.es_par(4))', '9 120 verdadero');
+  ok('usar "texto"\nimprimir(texto.mayusculas("juncos"), texto.quitar_acentos("áéí"), texto.unir(["a","b"], "-"))', 'JUNCOS aei a-b');
+  ok('usar "listas"\nimprimir(listas.ordenar([3,1,2]), listas.sumar([1,2,3]), listas.unicos([1,1,2]))', '[1, 2, 3] 6 [1, 2]');
+  ok('usar "mapas"\nsea m = {"a": 1}\nimprimir(mapas.claves(m), mapas.obtener(m, "b", 9), mapas.tiene(m, "a"))', '["a"] 9 verdadero');
+  ok('usar "fechas"\nimprimir(fechas.sumar_dias("2026-12-25", 7), fechas.diferencia_dias("2026-12-25", "2027-01-01"))', '2027-01-01 7');
+  ok('usar "json"\nsea d = json.desde_json("{\\"a\\": [1, 2]}")\nimprimir(d.a[1], json.a_json(d))', '2 {"a":[1,2]}');
+  ok('usar "aleatorio" como azar\nazar.sembrar(42)\nimprimir(azar.dado())', '4');
+  ok('usar "estadistica"\nimprimir(estadistica.promedio([10,20,30]), estadistica.mediana([1,3,2]), estadistica.moda([2,2,3]))', '20 2 2');
+  ok('usar "dinero"\nimprimir(dinero.formatear(1234.5), dinero.con_impuesto(100, 11.5), dinero.dividir_entre(10, 3))',
+    '$1,234.50 111.5 [3.34, 3.33, 3.33]');
+  ok('usar "validacion"\nimprimir(validacion.es_correo("ana@ejemplo.com"), validacion.es_correo("no"), validacion.es_codigo_postal("00777"))',
+    'verdadero falso verdadero');
+  ok('usar "colores"\nimprimir(colores.rgb(245, 185, 33), colores.dorado, colores.contraste("#f5b921"), colores.desde_hex("#35d3ff"))',
+    '#f5b921 #f5b921 #000000 [53, 211, 255]');
+  ok('usar "utilidades"\nimprimir(utilidades.por_defecto(nulo, "x"), utilidades.igual([1,2],[1,2]), utilidades.a_lista(1..=3))',
+    'x verdadero [1, 2, 3]');
+});
+
+grupo('each module runs in English', () => {
+  const en = c => '// brakvo:en\n' + c;
+  ok(en('use "math"\nprint(math.sqrt(81), math.factorial(5), math.is_even(4))'), '9 120 true');
+  ok(en('use "text"\nprint(text.upper("juncos"), text.remove_accents("áéí"), text.join(["a","b"], "-"))'), 'JUNCOS aei a-b');
+  ok(en('use "lists"\nprint(lists.sort([3,1,2]), lists.sum([1,2,3]), lists.unique([1,1,2]))'), '[1, 2, 3] 6 [1, 2]');
+  ok(en('use "maps"\nlet m = {"a": 1}\nprint(maps.keys(m), maps.get(m, "b", 9), maps.has(m, "a"))'), '["a"] 9 true');
+  ok(en('use "dates"\nprint(dates.add_days("2026-12-25", 7), dates.diff_days("2026-12-25", "2027-01-01"))'), '2027-01-01 7');
+  ok(en('use "json"\nlet d = json.from_json("{\\"a\\": [1, 2]}")\nprint(d.a[1], json.to_json(d))'), '2 {"a":[1,2]}');
+  ok(en('use "random" as rand\nrand.seed(42)\nprint(rand.dice())'), '4');
+  ok(en('use "stats"\nprint(stats.mean([10,20,30]), stats.median([1,3,2]), stats.mode([2,2,3]))'), '20 2 2');
+  ok(en('use "money"\nprint(money.format(1234.5), money.with_tax(100, 11.5), money.split(10, 3))'),
+    '$1,234.50 111.5 [3.34, 3.33, 3.33]');
+  ok(en('use "validation"\nprint(validation.is_email("ana@example.com"), validation.is_email("no"), validation.is_zip("00777"))'),
+    'true false true');
+  ok(en('use "colors"\nprint(colors.rgb(245, 185, 33), colors.gold, colors.contrast("#f5b921"), colors.from_hex("#35d3ff"))'),
+    '#f5b921 #f5b921 #000000 [53, 211, 255]');
+  ok(en('use "utils"\nprint(utils.default_to(null, "x"), utils.equals([1,2],[1,2]), utils.to_list(1..=3))'),
+    'x true [1, 2, 3]');
+  /* namespace cruzado: importar en un idioma deja el otro nombre vivo */
+  ok(en('use "math"\nprint(matematicas.raiz(16))'), '4');
+  ok('usar "matematicas"\nimprimir(math.sqrt(16))', '4');
+});
+
+grupo('sintaxis: variantes, alias, acentos, reimportar, ámbito', () => {
+  ok('usar matematicas\nimprimir(matematicas.raiz(9))', '3');
+  ok('importar "texto"\nimprimir(texto.mayusculas("a"))', 'A');
+  ok('// brakvo:en\nimport "math"\nprint(math.sqrt(9))', '3');
+  ok('usar "dinero", "texto"\nimprimir(dinero.formatear(5), texto.mayusculas("ok"))', '$5.00 OK');
+  ok('usar "matemáticas"\nimprimir(matematicas.raíz(25), matematicas["raiz"](36))', '5 6');
+  ok('usar "estadística"\nimprimir(estadistica.promedio([2, 4]))', '3');
+  ok('usar "aleatorio" como azar\nazar.sembrar(42)\nsea a = azar.dado()\nusar "aleatorio" como azar\nimprimir(a, azar.dado())',
+    '4'); /* reimportar no reinicia la semilla: segundo dado no es 4 otra vez por reinicio */
+  const segunda = ok('usar "aleatorio" como azar\nazar.sembrar(42)\nsea a = azar.dado()\nusar "aleatorio" como azar\nimprimir(azar.dado())');
+  const directa = ok('usar "aleatorio" como azar\nazar.sembrar(42)\nazar.dado()\nimprimir(azar.dado())');
+  assert.equal(segunda, directa);
+  ok('funcion area(r) {\n  usar "matematicas"\n  retorna matematicas.redondear(matematicas.pi * r * r, 2)\n}\nimprimir(area(1))', '3.14');
+  mal('funcion area(r) { usar "matematicas" retorna r }\nimprimir(matematicas.pi)', /se importa primero/);
+  ok('si verdadero {\n  usar "texto"\n  imprimir(texto.mayusculas("dentro"))\n}', 'DENTRO');
+  ok('usar "utilidades"\nimprimir(tipo(utilidades), utilidades)', 'librería <librería utilidades>');
+});
+
+grupo('errores claros: desconocido, función que no existe, choque de nombre', () => {
+  mal('usar "noexiste"', /Módulo desconocido: "noexiste"\. Módulos disponibles: matematicas/);
+  mal('// brakvo:en\nuse "nope"', /Unknown module: "nope"\. Available modules: math/);
+  mal('usar "matematicas"\nimprimir(matematicas.inventada(1))', /La librería 'matematicas' no tiene 'inventada'/);
+  mal('// brakvo:en\nuse "math"\nprint(math.invented(1))', /Library 'math' has no 'invented'/);
+  mal('sea dinero = 5\nusar "dinero"', /Ya existe el nombre "dinero".*como dinero2/);
+  ok('sea dinero = 5\nusar "dinero" como plata\nimprimir(dinero, plata.formatear(2))', '5 $2.00');
+  mal('usar "matematicas"\nmatematicas.pi = 3', /Las librerías no se pueden modificar/);
+  mal('usar 123', /Se esperaba el nombre del módulo/);
+});
+
+grupo('sin importar no existen; usar/use siguen siendo nombres libres', () => {
+  mal('imprimir(matematicas.raiz(9))', /Esa librería se importa primero: usar "matematicas"/);
+  mal('// brakvo:en\nprint(math.sqrt(9))', /Import that library first: use "math"/);
+  mal('imprimir(promedio([1, 2]))', /Nombre no definido: 'promedio'/);
+  mal('imprimir(dinero.formatear(5))', /usar "dinero"/);
+  ok('sea usar = 5\nimprimir(usar)', '5');
+  ok('funcion usar(x) { retorna x + 1 }\nimprimir(usar(1))', '2');
+  ok('// brakvo:en\nlet use = 7\nprint(use)', '7');
+  ok('imprimir(texto(42), largo([1,2]), raiz(9))', '42 2 3'); /* builtins intactos */
+});
+
+grupo('compatibilidad texto() y aleatorio() del host de juegos', () => {
+  ok('usar "texto"\nimprimir(texto(42), texto.mayusculas("juncos"))', '42 JUNCOS');
+  const sesion = Brakvo.createSession([
+    'usar "aleatorio", "matematicas"',
+    'funcion actualizar(dt) { retorna aleatorio(1, 6) + matematicas.raiz(16) }'
+  ].join('\n'), { aleatorio: (a, b) => b });
+  assert.equal(sesion.error, null, sesion.error);
+  assert.equal(sesion.llamar('actualizar', [0.1]).valor, 10); /* host manda: 6 + 4 */
+  const sinHost = Brakvo.createSession(
+    'usar "aleatorio" como azar\nazar.sembrar(42)\nfuncion actualizar(dt) { retorna azar.dado() }');
+  assert.equal(sinHost.error, null, sinHost.error);
+  assert.equal(sinHost.llamar('actualizar', [0.1]).valor, 4);
+  assert.notEqual(sinHost.llamar('actualizar', [0.1]).valor, undefined);
+  ok('usar "aleatorio"\naleatorio.sembrar(42)\nimprimir(aleatorio(1, 6))', '4'); /* sin host: entre */
+});
+
+grupo('sesión con host + módulos persiste entre frames', () => {
+  let mostrado = 0;
+  const sesion = Brakvo.createSession([
+    'usar "estadistica", "dinero"',
+    'sea ventas = []',
+    'funcion actualizar(dt) {',
+    '  agregar(ventas, dt * 100)',
+    '  mostrar(dinero.formatear(estadistica.suma(ventas)))',
+    '  retorna largo(ventas)',
+    '}'
+  ].join('\n'), { mostrar: v => { mostrado = v; } });
+  assert.equal(sesion.error, null, sesion.error);
+  assert.equal(sesion.llamar('actualizar', [0.5]).valor, 1);
+  assert.equal(sesion.llamar('actualizar', [0.5]).valor, 2);
+  assert.equal(mostrado, '$100.00');
+  /* Cloud/playground sin host: solo módulos puros */
+  ok('usar "json", "fechas"\nimprimir(json.a_json({"fecha": fechas.sumar_dias("2026-01-31", 1)}))',
+    '{"fecha":"2026-02-01"}');
+});
+
+grupo('callbacks y no-mutación en listas/mapas/utilidades', () => {
+  ok('usar "listas"\nsea n = [3, 1, 2]\nsea o = listas.ordenar(n)\nimprimir(n, o)', '[3, 1, 2] [1, 2, 3]');
+  ok('usar "listas"\nimprimir(listas.mapear([1,2,3], funcion(x, i) { retorna x + i }))', '[1, 3, 5]');
+  ok('usar "listas"\nimprimir(listas.reducir([1,2,3], funcion(a, b) { retorna a + b }, 100))', '106');
+  ok('usar "mapas"\nsea m = {"a": 1, "b": 2}\nimprimir(mapas.mapear_valores(m, funcion(v) { retorna v * 10 }), m)',
+    '{"a": 10, "b": 20} {"a": 1, "b": 2}');
+  ok('usar "utilidades"\nimprimir(utilidades.repetir_veces(3, funcion(i) { retorna i * i }))', '[0, 1, 4]');
+  ok('usar "utilidades"\nimprimir(utilidades.intentar(funcion() { falla("ups") }, "respaldo"))', 'respaldo');
+  ok('usar "listas"\nimprimir(listas.ordenar(["pera", "ana", "luis"]), listas.rango(1, 10, 3), listas.trozos([1,2,3,4,5], 2))',
+    '["ana", "luis", "pera"] [1, 4, 7] [[1, 2], [3, 4], [5]]');
+});
+
+grupo('fechas y aleatorio deterministas', () => {
+  ok('usar "fechas"\nimprimir(fechas.dia_semana("2000-01-01"), fechas.nombre_dia("2000-01-01"), fechas.nombre_mes("2026-12-25"))',
+    '6 sábado diciembre');
+  ok('usar "fechas"\nimprimir(fechas.sumar_meses("2026-01-31", 1), fechas.es_bisiesto(2024), fechas.es_bisiesto(2026), fechas.dias_en_mes(2024, 2))',
+    '2026-02-28 verdadero falso 29');
+  ok('usar "fechas"\nimprimir(fechas.edad("2000-06-15", "2026-06-14"), fechas.edad("2000-06-15", "2026-06-15"), fechas.es_valida("2026-02-30"))',
+    '25 26 falso');
+  mal('usar "fechas"\nimprimir(fechas.sumar_dias("2026-02-30", 1))', /Fecha inválida/);
+  mal('usar "fechas"\nimprimir(fechas.sumar_dias("25/12/2026", 1))', /AAAA-MM-DD/);
+  const corrida = 'usar "aleatorio" como azar\nazar.sembrar(7)\nimprimir(azar.entre(1, 100), azar.dado(), azar.elegir(["a","b","c"]), azar.mezclar([1,2,3,4]))';
+  assert.equal(ok(corrida), ok(corrida)); /* misma semilla, misma secuencia */
+  ok('usar "listas"\nimprimir(listas.mezclar([1,2,3,4], 7))', ok('usar "listas"\nimprimir(listas.mezclar([1,2,3,4], 7))').trim());
+});
+
+grupo('json seguro: datos sí, funciones y ciclos no', () => {
+  ok('usar "json"\nestructura Persona { nombre: texto, edad: entero }\nsea p = Persona{ nombre: "Ana", edad: 30 }\nimprimir(json.a_json(p))',
+    '{"nombre":"Ana","edad":30}');
+  ok('usar "json"\nimprimir(json.es_valido("{\\"a\\":1}"), json.es_valido("{mal"), json.a_json([1], verdadero))',
+    'verdadero falso [\n  1\n]');
+  mal('usar "json"\nimprimir(json.desde_json("{mal"))', /JSON inválido/);
+  mal('usar "json"\nimprimir(json.a_json(funcion() { retorna 1 }))', /JSON no acepta valores de tipo funcion/);
+  mal('usar "json"\nsea l = [1]\nagregar(l, l)\nimprimir(json.a_json(l))', /ciclos/);
+  mal('usar "json"\nimprimir(json.a_json(matematicas))', /Nombre no definido/);
+  mal('usar "json", "matematicas"\nimprimir(json.a_json(matematicas))', /Una librería no se puede convertir a JSON/);
+});
+
+grupo('valores exactos: estadística, dinero, validación, colores', () => {
+  ok('usar "estadistica"\nsea n = [2,4,4,4,5,5,7,9]\nimprimir(estadistica.varianza(n), estadistica.desviacion_estandar(n), estadistica.percentil(n, 50))',
+    '4 2 4.5');
+  ok('usar "dinero"\nimprimir(dinero.formatear(-1234.5), dinero.precio_con_descuento(80, 25), dinero.cambio(20, 18.56), dinero.a_centavos(1.23))',
+    '-$1,234.50 60 1.44 123');
+  ok('usar "validacion"\nimprimir(validacion.contrasena_fuerte("Clave123"), validacion.contrasena_fuerte("clave"), validacion.es_telefono("787-555-1234"), validacion.solo_letras("Ana María"))',
+    'verdadero falso verdadero verdadero');
+  ok('usar "colores"\nimprimir(colores.mezclar("#000000", "#ffffff"), colores.aclarar("#000000", 1), colores.oscurecer("#ffffff", 1), colores.invertir("#35d3ff"), colores.hsl_a_hex(0, 100, 50))',
+    '#808080 #ffffff #000000 #ca2c00 #ff0000');
+  ok('usar "matematicas"\nimprimir(matematicas.mcd(12, 18), matematicas.mcm(4, 6), matematicas.porcentaje(25, 200), matematicas.hipotenusa(3, 4))',
+    '6 12 12.5 5');
+});
+
+grupo('ejemplos del motor y archivos ejemplos/09-11 corren', () => {
+  for (const ejemplo of Brakvo.examples) {
+    const r = Brakvo.runBrakvo(ejemplo.code);
+    assert.equal(r.error, null, ejemplo.id + ': ' + r.error);
+    assert.ok(r.output.length > 0, ejemplo.id + ' sin salida');
+  }
+  const casos = {
+    '09-tienda-dinero.brakvo': 'Total con impuesto 11.5%: $18.56',
+    '10-estadistica.brakvo': 'Promedio: 81.875',
+    '11-colores-mini-juego.brakvo': '¡Ganaste con 190 puntos!'
+  };
+  for (const [archivo, esperado] of Object.entries(casos)) {
+    const codigo = readFileSync(new URL('./ejemplos/' + archivo, import.meta.url), 'utf8');
+    ok(codigo, esperado);
+  }
+});
+
+grupo('página librerias.html: catálogo, ejemplos verificados y nav', () => {
+  const html = readFileSync(new URL('./docs/librerias.html', import.meta.url), 'utf8');
+  assert.match(html, /icono\.png/);
+  assert.match(html, /Israel Requena Arzuaga, de Juncos, Puerto Rico/);
+  assert.doesNotMatch(html, /\bIA\b/);
+  assert.match(html, /id="buscar"/);
+  assert.match(html, /href="\.\/"/);
+  assert.match(html, /href="facil\.html"/);
+  const datos = JSON.parse(html.match(/<script type="application\/json" id="datos-librerias">([\s\S]*?)<\/script>/)[1]);
+  assert.equal(datos.length, 12);
+  assert.deepEqual(datos.map(d => d.es), Brakvo.modules.map(m => m.es));
+  for (const mod of datos) {
+    ok(mod.codeEs);
+    ok('// brakvo:en\n' + mod.codeEn);
+  }
+  for (const pagina of ['docs/index.html', 'docs/juegos.html']) {
+    assert.ok(existsSync(new URL('./' + pagina, import.meta.url)), pagina);
+    assert.match(readFileSync(new URL('./' + pagina, import.meta.url), 'utf8'),
+      /href="librerias\.html"/, pagina + ' enlaza Librerías');
+  }
+  const motor = readFileSync(new URL('./docs/brakvo-engine.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(motor, /\beval\s*\(|new Function|fetch\s*\(/, 'motor sin eval ni red');
+});
+
+console.log('\n' + grupos + '/' + grupos + ' grupos de pruebas Librerías Brakvo OK');

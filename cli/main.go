@@ -27,6 +27,9 @@ Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.
   brakvo compilar archivo.brakvo --wasm -o programa.wasm      (WASI: Node/wasmtime)
   brakvo compilar archivo.brakvo --wasm-web -o programa.wasm  (navegador: +HTML)
   brakvo compilar archivo.brakvo -o programa.exe --os=windows --arch=amd64
+    (transpila Brakvo->Go cuando puede: tu propio código compilado, sin
+     sandbox de pasos/capacidades; baterías/estructuras/clausuras van por
+     la ruta embebida con sandbox. --sin-transpilar fuerza la embebida)
   brakvo formatear archivo.brakvo [--escribir]
   brakvo traducir archivo.brakvo   (legado: sintaxis tipo Blood, opcional)
   brakvo --version | --lang=en --help
@@ -37,6 +40,10 @@ Capacidades (apagadas por defecto; sin flag, archivos/http/bd/ui fallan):
   --permitir-red-local            además localhost y http.servidor (127.0.0.1)
   --permitir-ui                   ui.servir página local segura
 
+Módulos: usar "matematicas", "dinero" · usar "aleatorio" como azar ·
+  usar "./mi_modulo.brakvo" (local, confinado a la carpeta del programa).
+  12 librerías puras: matematicas texto listas mapas fechas json aleatorio
+  estadistica dinero validacion colores utilidades (use "math" en inglés).
 Español con // brakvo:es en la primera línea; inglés sin encabezado.
 Independiente: no necesita Blood ni BRAKVO_BLOOD. El ejecutable compilado
 corre sin Brakvo, sin Blood y sin Go en la máquina destino.
@@ -50,6 +57,9 @@ Owner: Israel Requena Arzuaga, from Juncos, Puerto Rico.
   brakvo check file.brakvo            (includes gradual type checking)
   brakvo test file.brakvo [capabilities]
   brakvo build file.brakvo -o program
+    (transpiles Brakvo->Go when it can: your own compiled code, no
+     step/capability sandbox; batteries/structs/closures use the embedded
+     sandboxed route. --no-transpile forces the embedded route)
   brakvo build file.brakvo --wasm -o program.wasm      (WASI: Node/wasmtime)
   brakvo build file.brakvo --wasm-web -o program.wasm  (browser: +HTML)
   brakvo format file.brakvo [--write]
@@ -62,6 +72,10 @@ Capabilities (off by default; without a flag files/http/db/ui fail):
   --allow-local-network     plus localhost and http.server (127.0.0.1)
   --allow-ui                ui.serve safe local page
 
+Modules: use "math", "money" · use "random" as rand ·
+  use "./my_module.brakvo" (local, confined to the program folder).
+  12 pure libraries: math text lists maps dates json random stats money
+  validation colors utils (usar "matematicas" in Spanish).
 Spanish with // brakvo:es on line one; English with no header.
 Independent: no Blood and no BRAKVO_BLOOD required. Compiled executables
 run without Brakvo, Blood or Go on the target machine.
@@ -133,6 +147,11 @@ func run(args []string) int {
 		if err != nil {
 			return fail("%v", err)
 		}
+		if exe, err := os.Executable(); err == nil {
+			// Módulos locales del programa autocontenido: junto al
+			// ejecutable, confinados a esa carpeta.
+			caps.baseDir = filepath.Dir(exe)
+		}
 		code, err := runSourceCaps(string(payload), os.Stdout, os.Stderr, rest, caps)
 		if err != nil {
 			fmt.Fprintf(os.Stderr, "Brakvo: %v\n", err)
@@ -186,6 +205,10 @@ func run(args []string) int {
 	raw, err := readSource(src)
 	if err != nil {
 		return fail("%v", err)
+	}
+	if abs, err := filepath.Abs(src); err == nil {
+		caps.baseDir = filepath.Dir(abs)
+		caps.baseFile = abs
 	}
 	switch op {
 	case "traducir":
@@ -247,6 +270,8 @@ func runCompile(src string, rest []string) int {
 			opts.goos = strings.TrimPrefix(a, "--os=")
 		case strings.HasPrefix(a, "--arch="):
 			opts.goarch = strings.TrimPrefix(a, "--arch=")
+		case a == "--sin-transpilar" || a == "--no-transpile":
+			opts.noTranspile = true
 		default:
 			return fail(lang("opción de compilar desconocida %q; usa --help", "unknown build option %q; see --help"), a)
 		}
@@ -264,7 +289,11 @@ func runCompile(src string, rest []string) int {
 	if err != nil {
 		return fail("%v", err)
 	}
-	method, err := compileProgram(raw, out, opts)
+	baseDir, mainName := "", ""
+	if abs, err := filepath.Abs(src); err == nil {
+		baseDir, mainName = filepath.Dir(abs), filepath.Base(abs)
+	}
+	method, err := compileProgramBase(raw, out, opts, baseDir, mainName)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Brakvo: %s: %v\n", filepath.Base(src), err)
 		return 1

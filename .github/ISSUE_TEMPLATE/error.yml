@@ -1,0 +1,60 @@
+name: "🐞 Reportar un error"
+description: "Algo en Brakvo no funciona como debería. Cuéntanos con un ejemplo mínimo."
+title: "[Error] "
+labels: ["error"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por reportar. Un ejemplo mínimo y claro ayuda a corregirlo rápido.
+        Comunidad: https://brakvo.pages.dev/comunidad.html
+  - type: textarea
+    id: esperado
+    attributes:
+      label: "¿Qué esperabas que pasara?"
+      placeholder: "Ejemplo: que imprimiera Total: 100"
+    validations:
+      required: true
+  - type: textarea
+    id: paso
+    attributes:
+      label: "¿Qué pasó en realidad?"
+      placeholder: "Ejemplo: salió un error en la línea 3 y no imprimió nada"
+    validations:
+      required: true
+  - type: textarea
+    id: codigo
+    attributes:
+      label: "Código Brakvo mínimo que reproduce el problema"
+      description: "Pega el código completo más corto que demuestre el error. Sin contraseñas ni datos personales."
+      render: brakvo
+      placeholder: |
+        // brakvo:es
+        imprimir("hola")
+    validations:
+      required: true
+  - type: dropdown
+    id: donde
+    attributes:
+      label: "¿Dónde lo corriste?"
+      options:
+        - "Playground web (brakvo.pages.dev)"
+        - "Brakvo Fácil"
+        - "Juego 3D (Fortaleza / Pelota / Carrera)"
+        - "CLI (brakvo ejecutar / compilar)"
+        - "Brakvo Cloud"
+        - "Otro"
+    validations:
+      required: true
+  - type: input
+    id: entorno
+    attributes:
+      label: "Sistema y navegador / versión de Brakvo"
+      description: "Ejemplo: Android + Chrome, Windows 11, Brakvo 0.4.0-dev.1"
+      placeholder: "Android + Chrome"
+  - type: textarea
+    id: mensaje
+    attributes:
+      label: "Mensaje de error exacto (si salió alguno)"
+      render: text
+      placeholder: "Pega aquí el mensaje completo, con línea y columna si lo muestra"

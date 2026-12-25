@@ -85,19 +85,35 @@ Brakvo independiente: ok
   `std.sys.Stdio.write_out(...)`, marcador `?`. Errores con línea/columna
   en español o inglés (`--lang=es|en`).
 
+## Rendimiento
+
+El rendimiento de Brakvo es **medido en cada versión** y se publica con sus
+números reales, sin comparaciones inventadas contra otros lenguajes.
+Programas en `cli/benchdata/` (método en `cli/benchdata/LEEME.md`).
+
+Desde esta versión, `brakvo compilar` **transpila tu código Brakvo a Go
+directo** (funciones, aritmética, bucles y tipos inferidos) y lo compila
+nativo: cómputo típico en liga Go. Si tu programa usa baterías, estructuras
+complejas, clausuras o `intenta/captura`, cae solo al runtime embebido de
+siempre, con el mismo sandbox. El binario transpilado es tu propio código:
+no lleva límite de pasos ni capacidades (no hay baterías en esa ruta).
+
 ## Benchmark honesto (esta VM, 2026-12-25)
 
-`ejemplos/benchmark.brakvo`: fib(25) recursivo + bucle de 1,000,000
-(`fib(25)=75025 suma=2999997`), 5 corridas, AMD EPYC, Linux x86-64:
+Mediana de pared de proceso (incluye arranque ~2.6 ms), AMD EPYC, Linux
+x86-64, salidas idénticas antes/después:
 
-| Modo | Mediana |
-|---|---|
-| Intérprete (`brakvo ejecutar`) | 0.715 s |
-| Nativo compilado (`./benchmark-nativo`) | 0.675 s |
+| Programa | Intérprete antes | Intérprete ahora | Compilado antes (embebido) | Compilado ahora (transpilado) |
+|---|---:|---:|---:|---:|
+| fib(25) recursivo | 220.6 ms | 73.6 ms (3.0x) | 206.0 ms | 2.87 ms (71.8x) |
+| Bucle suma 1..=1,000,000 | 731.3 ms | 109.9 ms (6.7x) | 753.6 ms | 2.72 ms (277x) |
+| Primos ≤ 10,000 | 91.7 ms | 44.5 ms (2.1x) | 73.5 ms | 2.79 ms (26.3x) |
+| Listas/strings 50k vueltas | 67.3 ms | 33.5 ms (2.0x) | 53.5 ms | 9.28 ms (5.8x) |
 
-Claro: el nativo hoy embebe el mismo runtime intérprete, así que la ganancia
-es **distribución sin dependencias**, no velocidad. Sin comparaciones contra
-otros lenguajes porque no se midieron en igualdad aquí.
+Claro: fib/bucle/primos compilados ya están dominados por el arranque del
+proceso; listas/strings dinámicas siguen siendo lo más lento (valores
+dinámicos + formateo). El intérprete mejoró 2–6.7x y conserva sandbox,
+capacidades y límites de pasos/recursión.
 
 ## Seguridad por diseño
 
@@ -136,6 +152,37 @@ soporte, plan Pro/Empresa y licencia comercial. Precios:
 https://brakvo.pages.dev/precios.html — el código fuente de Brakvo
 sigue bajo licencia propietaria de su dueño (ver abajo).
 
+## Comunidad
+
+- **Página de la comunidad:** https://brakvo.pages.dev/comunidad.html —
+  galería de proyectos (Fortaleza 3D, Pelota 3D, Carrera 3D, calculadora,
+  inventario, notas), retos de programación por nivel y cómo compartir tu
+  proyecto.
+- **Comparte tu proyecto:** plantilla
+  [Muestra tu proyecto](https://github.com/shaseypr/Brakvo/issues/new?template=muestra-tu-proyecto.yml)
+  en GitHub, o por WhatsApp al **787 914 8153** (https://wa.me/17879148153).
+- **Reporta errores y propón ideas:**
+  [plantilla de error](https://github.com/shaseypr/Brakvo/issues/new?template=error.yml) ·
+  [plantilla de idea](https://github.com/shaseypr/Brakvo/issues/new?template=idea.yml) ·
+  [temas abiertos](https://github.com/shaseypr/Brakvo/issues)
+- **Cómo aportar:** [CONTRIBUTING.md](CONTRIBUTING.md) — ejemplos,
+  documentación y retos bienvenidos; el núcleo es propietario y no se forkea
+  sin permiso de su dueño. Conducta: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+- **Aprende gratis:** https://brakvo.pages.dev/aprende.html ·
+  **Juegos:** https://brakvo.pages.dev/juegos.html ·
+  **Descargar:** https://brakvo.pages.dev/descargar.html ·
+  **Precios:** https://brakvo.pages.dev/precios.html
+
+## Librerías
+
+- **Catálogo de librerías de Brakvo:** https://brakvo.pages.dev/librerias.html
+  — qué trae Brakvo de fábrica (textos, listas, mapas, archivos, red, base de
+  datos embebida, interfaz y motor de juegos 3D) y cómo usar cada parte, en
+  español y en inglés.
+- Las baterías con capacidades (archivos, red, base de datos, interfaz) vienen
+  apagadas por defecto y se encienden solo con tu permiso explícito; ver
+  «Seguridad por diseño» arriba y [SECURITY.md](SECURITY.md).
+
 ## Propiedad y licencias
 
 El código original de Brakvo es de su dueño, **Israel Requena Arzuaga, de
@@ -150,4 +197,4 @@ Ver [LICENSE](LICENSE), [NOTICE.md](NOTICE.md), [TRADEMARK.md](TRADEMARK.md)
 y [licenses/](licenses/).
 
 - [Guía rápida](docs/guia.md) · [Guía técnica](docs/ia.md) · [Gramática EBNF](docs/gramatica.md) · [llms.txt](llms.txt) · [Documentación en español](cli/LEEME.md) · [English documentation](cli/README.md) · [Extensión VS Code](vscode-brakvo/README.md)
-- [Seguridad](SECURITY.md) · [Hoja de ruta](docs/roadmap.md) · [Propiedad y avisos](NOTICE.md)
+- [Seguridad](SECURITY.md) · [Hoja de ruta](docs/roadmap.md) · [Propiedad y avisos](NOTICE.md) · [Comunidad](https://brakvo.pages.dev/comunidad.html) · [Librerías](https://brakvo.pages.dev/librerias.html) · [Contribuir](CONTRIBUTING.md) · [Código de Conducta](CODE_OF_CONDUCT.md)

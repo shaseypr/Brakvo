@@ -395,9 +395,10 @@ type letStmt struct {
 	typ   string
 }
 type matchCase struct {
-	vals []expr // nil = default
-	body []stmt
-	p    pos
+	vals   []expr // nil = default
+	body   []stmt
+	p      pos
+	hasLet bool // anotado al parsear: el bloque declara sea/let directo
 }
 type matchStmt struct {
 	base
@@ -416,23 +417,34 @@ type returnStmt struct {
 }
 type ifStmt struct {
 	base
-	cond      expr
-	then, els []stmt
+	cond                  expr
+	then, els             []stmt
+	thenHasLet, elsHasLet bool
 }
 type whileStmt struct {
 	base
-	cond expr
-	body []stmt
+	cond         expr
+	body         []stmt
+	bodyHasLet   bool
+	hasBreakCont bool // romper/continua que apuntan a este bucle
+	hasBreak     bool
 }
 type forStmt struct {
 	base
-	name string
-	iter expr
-	body []stmt
+	name         string
+	iter         expr
+	body         []stmt
+	bodyHasLet   bool
+	bodyHasFn    bool // alguna funcion anonima (captura entorno) en el cuerpo
+	hasBreakCont bool
+	hasBreak     bool
 }
 type loopStmt struct {
 	base
-	body []stmt
+	body         []stmt
+	bodyHasLet   bool
+	hasBreakCont bool
+	hasBreak     bool
 }
 type breakStmt struct{ base }
 type continueStmt struct{ base }
@@ -446,13 +458,15 @@ type failStmt struct {
 }
 type tryStmt struct {
 	base
-	body    []stmt
-	errName string
-	catch   []stmt
+	body       []stmt
+	errName    string
+	catch      []stmt
+	bodyHasLet bool
 }
 type blockStmt struct {
 	base
-	body []stmt
+	body   []stmt
+	hasLet bool
 }
 
 type funcDecl struct {
@@ -595,7 +609,254 @@ func parseProgram(src string) (prog *program, err error) {
 			prog.top = append(prog.top, p.parseStmt())
 		}
 	}
+	annotateProgram(prog)
 	return prog, nil
+}
+
+// ---------- Anotaciones para el intérprete rápido ----------
+// Se calculan una sola vez al parsear (sin mutación en runtime, seguro si el
+// mismo programa corre en paralelo): qué bloques declaran sea/let directo
+// (esos necesitan entorno propio; los demás pueden correr en el entorno
+// padre sin cambiar semántica) y qué bucles tienen romper/continua propios
+// (solo esos necesitan el recover por iteración).
+
+func blockHasLet(body []stmt) bool {
+	for _, s := range body {
+		switch s.(type) {
+		case *letStmt, *useStmt: // usar/use declara el namespace en el bloque
+			return true
+		}
+	}
+	return false
+}
+
+func stmtOwnExprs(s stmt) []expr {
+	switch st := s.(type) {
+	case *letStmt:
+		if st.value != nil {
+			return []expr{st.value}
+		}
+	case *assignStmt:
+		return []expr{st.target, st.value}
+	case *returnStmt:
+		if st.value != nil {
+			return []expr{st.value}
+		}
+	case *ifStmt:
+		return []expr{st.cond}
+	case *whileStmt:
+		return []expr{st.cond}
+	case *forStmt:
+		return []expr{st.iter}
+	case *matchStmt:
+		out := []expr{st.subject}
+		for _, c := range st.cases {
+			out = append(out, c.vals...)
+		}
+		return out
+	case *assertStmt:
+		return []expr{st.x}
+	case *failStmt:
+		return []expr{st.x}
+	case *exprStmt:
+		return []expr{st.x}
+	}
+	return nil
+}
+
+func stmtChildBlocks(s stmt) [][]stmt {
+	switch st := s.(type) {
+	case *ifStmt:
+		return [][]stmt{st.then, st.els}
+	case *whileStmt:
+		return [][]stmt{st.body}
+	case *forStmt:
+		return [][]stmt{st.body}
+	case *loopStmt:
+		return [][]stmt{st.body}
+	case *blockStmt:
+		return [][]stmt{st.body}
+	case *tryStmt:
+		return [][]stmt{st.body, st.catch}
+	case *matchStmt:
+		out := make([][]stmt, 0, len(st.cases))
+		for _, c := range st.cases {
+			out = append(out, c.body)
+		}
+		return out
+	}
+	return nil
+}
+
+// subExprs enumera las subexpresiones directas (sin entrar en cuerpos fn).
+func subExprs(x expr) []expr {
+	switch ex := x.(type) {
+	case *strExpr:
+		var out []expr
+		for _, part := range ex.parts {
+			if e, ok := part.(expr); ok {
+				out = append(out, e)
+			}
+		}
+		return out
+	case *unaryExpr:
+		return []expr{ex.x}
+	case *binaryExpr:
+		return []expr{ex.l, ex.r}
+	case *callExpr:
+		return append([]expr{ex.fn}, ex.args...)
+	case *indexExpr:
+		return []expr{ex.x, ex.idx}
+	case *memberExpr:
+		return []expr{ex.x}
+	case *arrayExpr:
+		return ex.elems
+	case *mapExpr:
+		return ex.vals
+	case *rangeExpr:
+		return []expr{ex.lo, ex.hi}
+	case *structExpr:
+		return ex.vals
+	}
+	return nil
+}
+
+// scanBreakCont busca romper/continua que apunten al bucle dueño de body.
+// Los de bucles anidados no cuentan; los dentro de una funcion anonima
+// cuentan como propios (conservador: esa clausura podría llamarse dentro
+// del bucle y su panic llegaría hasta aquí, como en el intérprete original).
+func scanBreakCont(body []stmt) (hasBreakCont, hasBreak bool) {
+	var scanBlock func([]stmt, bool)
+	var scanExpr func(expr, bool)
+	scanExpr = func(x expr, nested bool) {
+		if fn, ok := x.(*fnExpr); ok {
+			// La clausura puede escaparse y llamarse en cualquier bucle
+			// envolvente: su romper/continua cuenta para todos (conservador).
+			scanBlock(fn.body, false)
+			return
+		}
+		for _, sub := range subExprs(x) {
+			scanExpr(sub, nested)
+		}
+	}
+	scanBlock = func(b []stmt, nested bool) {
+		for _, s := range b {
+			switch s.(type) {
+			case *breakStmt:
+				if !nested {
+					hasBreakCont, hasBreak = true, true
+				}
+			case *continueStmt:
+				if !nested {
+					hasBreakCont = true
+				}
+			}
+			for _, e := range stmtOwnExprs(s) {
+				scanExpr(e, nested)
+			}
+			inner := nested
+			switch s.(type) {
+			case *whileStmt, *forStmt, *loopStmt:
+				inner = true
+			}
+			for _, child := range stmtChildBlocks(s) {
+				scanBlock(child, inner)
+			}
+		}
+	}
+	scanBlock(body, false)
+	return hasBreakCont, hasBreak
+}
+
+func blockHasFn(body []stmt) bool {
+	found := false
+	var scanExpr func(expr)
+	var scanBlock func([]stmt)
+	scanExpr = func(x expr) {
+		if found {
+			return
+		}
+		if _, ok := x.(*fnExpr); ok {
+			found = true
+			return
+		}
+		for _, sub := range subExprs(x) {
+			scanExpr(sub)
+		}
+	}
+	scanBlock = func(b []stmt) {
+		for _, s := range b {
+			if found {
+				return
+			}
+			for _, e := range stmtOwnExprs(s) {
+				scanExpr(e)
+			}
+			for _, child := range stmtChildBlocks(s) {
+				scanBlock(child)
+			}
+		}
+	}
+	scanBlock(body)
+	return found
+}
+
+func annotateProgram(prog *program) {
+	annotateBlock(prog.top)
+	for _, fn := range prog.funcs {
+		annotateBlock(fn.body)
+	}
+	for _, t := range prog.tests {
+		annotateBlock(t.body)
+	}
+}
+
+func annotateBlock(body []stmt) {
+	for _, s := range body {
+		annotateStmt(s)
+	}
+}
+
+func annotateStmt(s stmt) {
+	switch st := s.(type) {
+	case *ifStmt:
+		st.thenHasLet = blockHasLet(st.then)
+		st.elsHasLet = blockHasLet(st.els)
+	case *whileStmt:
+		st.bodyHasLet = blockHasLet(st.body)
+		st.hasBreakCont, st.hasBreak = scanBreakCont(st.body)
+	case *forStmt:
+		st.bodyHasLet = blockHasLet(st.body)
+		st.bodyHasFn = blockHasFn(st.body)
+		st.hasBreakCont, st.hasBreak = scanBreakCont(st.body)
+	case *loopStmt:
+		st.bodyHasLet = blockHasLet(st.body)
+		st.hasBreakCont, st.hasBreak = scanBreakCont(st.body)
+	case *blockStmt:
+		st.hasLet = blockHasLet(st.body)
+	case *tryStmt:
+		st.bodyHasLet = blockHasLet(st.body)
+	case *matchStmt:
+		for i := range st.cases {
+			st.cases[i].hasLet = blockHasLet(st.cases[i].body)
+		}
+	}
+	for _, e := range stmtOwnExprs(s) {
+		annotateExpr(e)
+	}
+	for _, child := range stmtChildBlocks(s) {
+		annotateBlock(child)
+	}
+}
+
+func annotateExpr(x expr) {
+	if fn, ok := x.(*fnExpr); ok {
+		annotateBlock(fn.body)
+		return
+	}
+	for _, sub := range subExprs(x) {
+		annotateExpr(sub)
+	}
 }
 
 func (p *parser) skipSemis() {
@@ -799,20 +1060,20 @@ func (p *parser) parseStmt() stmt {
 				els = p.parseBlock()
 			}
 		}
-		return &ifStmt{base{t.p}, cond, then, els}
+		return &ifStmt{base: base{t.p}, cond: cond, then: then, els: els}
 	case p.at("while"):
 		p.next()
 		cond := p.parseExpr()
-		return &whileStmt{base{t.p}, cond, p.parseBlock()}
+		return &whileStmt{base: base{t.p}, cond: cond, body: p.parseBlock()}
 	case p.at("loop"):
 		p.next()
-		return &loopStmt{base{t.p}, p.parseBlock()}
+		return &loopStmt{base: base{t.p}, body: p.parseBlock()}
 	case p.at("for"):
 		p.next()
 		name := p.expectIdent().lit
 		p.expect("in")
 		iter := p.parseExpr()
-		return &forStmt{base{t.p}, name, iter, p.parseBlock()}
+		return &forStmt{base: base{t.p}, name: name, iter: iter, body: p.parseBlock()}
 	case p.at("break"):
 		p.next()
 		return &breakStmt{base{t.p}}
@@ -833,11 +1094,11 @@ func (p *parser) parseStmt() stmt {
 			if p.cur().kind == "ident" && !p.at("{") {
 				errName = p.next().lit
 			}
-			return &tryStmt{base{t.p}, body, errName, p.parseBlock()}
+			return &tryStmt{base: base{t.p}, body: body, errName: errName, catch: p.parseBlock()}
 		}
-		return &tryStmt{base{t.p}, body, errName, nil}
+		return &tryStmt{base: base{t.p}, body: body, errName: errName}
 	case p.at("{"):
-		return &blockStmt{base{t.p}, p.parseBlock()}
+		return &blockStmt{base: base{t.p}, body: p.parseBlock()}
 	case p.at("match"):
 		p.next()
 		subject := p.parseExpr()
@@ -872,6 +1133,9 @@ func (p *parser) parseStmt() stmt {
 		return ms
 	case p.at("struct"):
 		panic(errAt(t.p, "declara la estructura fuera de funciones, al principio del archivo", "declare structs at top level, outside functions"))
+	case isUseStmtStart(p):
+		st, _ := p.tryParseUseStmt()
+		return st
 	case p.at("provide"):
 		panic(errAt(t.p, "provide es de la etapa anterior; usa las baterías con capacidades: archivos/http/bd/ui con su flag --permitir-*", "provide is from the previous stage; use capability batteries: archivos/http/bd/ui with their --permitir-* flag"))
 	}
@@ -887,11 +1151,130 @@ func (p *parser) parseStmt() stmt {
 
 func (p *parser) parseExpr() expr { return p.parseOr() }
 
+// makeBinary pliega constantes literales en tiempo de parseo (2+3 -> 5).
+// Solo pliega operaciones válidas sin error: 1/0, "a"-"b" o 1<"a" quedan
+// como binaryExpr para que el chequeo de tipos y el runtime den el mismo
+// error de siempre. Sin efectos secundarios que perder: ambos lados son
+// literales.
+func makeBinary(p pos, op string, l, r expr) expr {
+	ll, lok := l.(*litExpr)
+	rl, rok := r.(*litExpr)
+	if lok && rok {
+		if v, ok := foldBinary(op, ll.v, rl.v); ok {
+			return &litExpr{base{p}, v}
+		}
+	}
+	return &binaryExpr{base{p}, op, l, r}
+}
+
+func foldBinary(op string, l, r any) (any, bool) {
+	switch op {
+	case "&&":
+		return truthy(l) && truthy(r), true
+	case "||":
+		return truthy(l) || truthy(r), true
+	case "==":
+		return valuesEqual(l, r), true
+	case "!=":
+		return !valuesEqual(l, r), true
+	case "+":
+		if ls, ok := l.(string); ok {
+			return ls + formatValue(r), true
+		}
+		if rs, ok := r.(string); ok {
+			return formatValue(l) + rs, true
+		}
+	}
+	lf, lok := toFloat(l)
+	rf, rok := toFloat(r)
+	if lok && rok {
+		li, lInt := l.(int64)
+		ri, rInt := r.(int64)
+		bothInt := lInt && rInt
+		switch op {
+		case "+":
+			if bothInt {
+				return li + ri, true
+			}
+			return lf + rf, true
+		case "-":
+			if bothInt {
+				return li - ri, true
+			}
+			return lf - rf, true
+		case "*":
+			if bothInt {
+				return li * ri, true
+			}
+			return lf * rf, true
+		case "/":
+			if rf == 0 {
+				return nil, false // error en runtime, como siempre
+			}
+			if bothInt {
+				return li / ri, true
+			}
+			return lf / rf, true
+		case "%":
+			if bothInt {
+				if ri == 0 {
+					return nil, false
+				}
+				return li % ri, true
+			}
+			return math.Mod(lf, rf), true
+		case "<":
+			return lf < rf, true
+		case ">":
+			return lf > rf, true
+		case "<=":
+			return lf <= rf, true
+		case ">=":
+			return lf >= rf, true
+		}
+		return nil, false
+	}
+	if ls, ok := l.(string); ok {
+		if rs, ok := r.(string); ok {
+			switch op {
+			case "<":
+				return ls < rs, true
+			case ">":
+				return ls > rs, true
+			case "<=":
+				return ls <= rs, true
+			case ">=":
+				return ls >= rs, true
+			}
+		}
+	}
+	return nil, false
+}
+
+func makeUnary(p pos, op string, x expr) expr {
+	if lit, ok := x.(*litExpr); ok {
+		switch op {
+		case "!":
+			return &litExpr{base{p}, !truthy(lit.v)}
+		case "+":
+			return lit
+		case "-":
+			switch n := lit.v.(type) {
+			case int64:
+				return &litExpr{base{p}, -n}
+			case float64:
+				return &litExpr{base{p}, -n}
+			}
+		}
+	}
+	return &unaryExpr{base{p}, op, x}
+}
+
 func (p *parser) parseOr() expr {
 	l := p.parseAnd()
 	for p.at("||") {
 		t := p.next()
-		l = &binaryExpr{base{t.p}, "||", l, p.parseAnd()}
+		l = makeBinary(t.p, "||", l, p.parseAnd())
 	}
 	return l
 }
@@ -899,7 +1282,7 @@ func (p *parser) parseAnd() expr {
 	l := p.parseEquality()
 	for p.at("&&") {
 		t := p.next()
-		l = &binaryExpr{base{t.p}, "&&", l, p.parseEquality()}
+		l = makeBinary(t.p, "&&", l, p.parseEquality())
 	}
 	return l
 }
@@ -907,7 +1290,7 @@ func (p *parser) parseEquality() expr {
 	l := p.parseComparison()
 	for p.at("==") || p.at("!=") {
 		t := p.next()
-		l = &binaryExpr{base{t.p}, t.lit, l, p.parseComparison()}
+		l = makeBinary(t.p, t.lit, l, p.parseComparison())
 	}
 	return l
 }
@@ -916,7 +1299,7 @@ func (p *parser) parseComparison() expr {
 	for p.at("<") || p.at(">") || p.at("<=") || p.at(">=") {
 		// do not eat a generic argument list: name<Type>(...)
 		t := p.next()
-		l = &binaryExpr{base{t.p}, t.lit, l, p.parseRange()}
+		l = makeBinary(t.p, t.lit, l, p.parseRange())
 	}
 	return l
 }
@@ -932,7 +1315,7 @@ func (p *parser) parseAdditive() expr {
 	l := p.parseMultiplicative()
 	for p.at("+") || p.at("-") {
 		t := p.next()
-		l = &binaryExpr{base{t.p}, t.lit, l, p.parseMultiplicative()}
+		l = makeBinary(t.p, t.lit, l, p.parseMultiplicative())
 	}
 	return l
 }
@@ -940,14 +1323,14 @@ func (p *parser) parseMultiplicative() expr {
 	l := p.parseUnary()
 	for p.at("*") || p.at("/") || p.at("%") {
 		t := p.next()
-		l = &binaryExpr{base{t.p}, t.lit, l, p.parseUnary()}
+		l = makeBinary(t.p, t.lit, l, p.parseUnary())
 	}
 	return l
 }
 func (p *parser) parseUnary() expr {
 	if p.at("-") || p.at("!") || p.at("+") {
 		t := p.next()
-		return &unaryExpr{base{t.p}, t.lit, p.parseUnary()}
+		return makeUnary(t.p, t.lit, p.parseUnary())
 	}
 	p.eat("mut")
 	p.eat("move")
@@ -1223,18 +1606,90 @@ func parseStringParts(t token) expr {
 
 // ---------- Interpreter ----------
 
+// env: los ámbitos locales típicos tienen 1-4 nombres; guardarlos en un
+// slice con búsqueda lineal evita asignar dos mapas por llamada/iteración
+// (era el costo dominante del intérprete). Al pasar de 8 nombres se promueve
+// a mapa. El ámbito global usa mapa desde el inicio (builtins + baterías).
+// Semántica idéntica: sea/let redefine en el mismo ámbito, la asignación
+// busca hacia afuera y las constantes no se pueden cambiar.
+type envEntry struct {
+	name  string
+	v     any
+	isCon bool
+}
+
 type env struct {
-	vars   map[string]any
-	consts map[string]bool
-	parent *env
+	vars    map[string]any // no nil solo en modo mapa (global o promovido)
+	consts  map[string]bool
+	entries []envEntry // modo slice (ámbitos pequeños)
+	parent  *env
+	dir     string // carpeta del archivo dueño (módulos locales relativos)
 }
 
 func newEnv(parent *env) *env {
-	return &env{vars: map[string]any{}, consts: map[string]bool{}, parent: parent}
+	e := &env{parent: parent}
+	if parent != nil {
+		e.dir = parent.dir
+	}
+	return e
 }
+
+func (e *env) lookupLocal(name string) (any, bool) {
+	if e.vars != nil {
+		v, ok := e.vars[name]
+		return v, ok
+	}
+	for i := range e.entries {
+		if e.entries[i].name == name {
+			return e.entries[i].v, true
+		}
+	}
+	return nil, false
+}
+
+// define declara o redefine name en este ámbito (sea/let, parámetros,
+// variable de para/for, error de captura).
+func (e *env) define(name string, v any, isCon bool) {
+	if e.vars != nil {
+		e.vars[name] = v
+		if isCon {
+			if e.consts == nil {
+				e.consts = map[string]bool{}
+			}
+			e.consts[name] = true
+		}
+		return
+	}
+	for i := range e.entries {
+		if e.entries[i].name == name {
+			e.entries[i].v = v
+			if isCon {
+				e.entries[i].isCon = true
+			}
+			return
+		}
+	}
+	if len(e.entries) >= 8 {
+		e.vars = make(map[string]any, len(e.entries)+8)
+		for _, en := range e.entries {
+			e.vars[en.name] = en.v
+			if en.isCon {
+				if e.consts == nil {
+					e.consts = map[string]bool{}
+				}
+				e.consts[en.name] = true
+			}
+		}
+		e.entries = nil
+		e.define(name, v, isCon)
+		return
+	}
+	e.entries = append(e.entries, envEntry{name, v, isCon})
+}
+
 func (e *env) get(name string) (any, bool) {
 	for cur := e; cur != nil; cur = cur.parent {
-		if v, ok := cur.vars[name]; ok {
+		if v, ok := cur.lookupLocal(name); ok {
 			return v, true
 		}
 	}
@@ -1242,12 +1697,24 @@ func (e *env) get(name string) (any, bool) {
 }
 func (e *env) set(name string, v any, p pos) error {
 	for cur := e; cur != nil; cur = cur.parent {
-		if _, ok := cur.vars[name]; ok {
-			if cur.consts[name] {
-				return errfAt(p, "no se puede cambiar la constante %q", "cannot change constant %q", name)
+		if cur.vars != nil {
+			if _, ok := cur.vars[name]; ok {
+				if cur.consts[name] {
+					return errfAt(p, "no se puede cambiar la constante %q", "cannot change constant %q", name)
+				}
+				cur.vars[name] = v
+				return nil
 			}
-			cur.vars[name] = v
-			return nil
+			continue
+		}
+		for i := range cur.entries {
+			if cur.entries[i].name == name {
+				if cur.entries[i].isCon {
+					return errfAt(p, "no se puede cambiar la constante %q", "cannot change constant %q", name)
+				}
+				cur.entries[i].v = v
+				return nil
+			}
 		}
 	}
 	return errfAt(p, "nombre no declarado: %q (decláralo con sea/let)", "undeclared name: %q (declare it with let/sea)", name)
@@ -1271,11 +1738,51 @@ type interp struct {
 	depth    int
 	caps     capabilities
 	db       *brakvoDB
+	// returning/retVal: retorna sin panic. Antes cada llamada pagaba un
+	// panic+recover al retornar; ahora returnStmt marca la bandera,
+	// execBlock/loops la propagan parando, y call() la consume. Solo
+	// call() la limpia; un retorna a nivel superior es error claro.
+	// romper/continua siguen siendo panic (pueden cruzar funciones y el
+	// unwind inmediato es su semántica actual).
+	returning bool
+	retVal    any
+	// Módulos (modulos.go): carpeta del programa, bundle compilado,
+	// instancias ya importadas y pila para detectar ciclos locales.
+	baseDir     string
+	bundle      map[string]string
+	modCache    map[string]*moduleNS
+	importStack []string
+	importNames []string
+	// argFree: buffers de argumentos reciclados entre llamadas. Ningún
+	// builtin retiene el slice args tras retornar (verificado en
+	// batteries.go: extraen valores, no guardan el slice), y las
+	// clausuras copian los parámetros a su entorno.
+	argFree [][]any
 }
 
-type returnSignal struct{ v any }
 type breakSignal struct{}
 type continueSignal struct{}
+
+func (in *interp) getArgs(n int) []any {
+	for i := len(in.argFree) - 1; i >= 0; i-- {
+		if cap(in.argFree[i]) >= n {
+			buf := in.argFree[i]
+			in.argFree = append(in.argFree[:i], in.argFree[i+1:]...)
+			return buf[:n]
+		}
+	}
+	return make([]any, n)
+}
+
+func (in *interp) putArgs(buf []any) {
+	if buf == nil || cap(buf) > 64 || len(in.argFree) >= 64 {
+		return
+	}
+	for i := range buf {
+		buf[i] = nil // no retener valores entre llamadas
+	}
+	in.argFree = append(in.argFree, buf[:0])
+}
 
 func (in *interp) step(p pos) error {
 	in.steps++
@@ -1286,6 +1793,13 @@ func (in *interp) step(p pos) error {
 }
 
 func formatValue(v any) string {
+	return formatValueDepth(v, 0)
+}
+
+func formatValueDepth(v any, depth int) string {
+	if depth > 100 {
+		return "..."
+	}
 	switch x := v.(type) {
 	case nil:
 		return lang("nulo", "nil")
@@ -1306,7 +1820,7 @@ func formatValue(v any) string {
 	case []any:
 		parts := make([]string, len(x))
 		for i, e := range x {
-			parts[i] = formatValue(e)
+			parts[i] = formatValueDepth(e, depth+1)
 		}
 		return "[" + strings.Join(parts, ", ") + "]"
 	case map[string]any:
@@ -1317,21 +1831,45 @@ func formatValue(v any) string {
 		sort.Strings(keys)
 		parts := make([]string, 0, len(keys))
 		for _, k := range keys {
-			parts = append(parts, k+": "+formatValue(x[k]))
+			parts = append(parts, k+": "+formatValueDepth(x[k], depth+1))
 		}
 		return "{" + strings.Join(parts, ", ") + "}"
 	case *structVal:
 		parts := make([]string, 0, len(x.order))
 		for _, k := range x.order {
-			parts = append(parts, k+": "+formatValue(x.fields[k]))
+			parts = append(parts, k+": "+formatValueDepth(x.fields[k], depth+1))
 		}
 		return x.typeName + "{" + strings.Join(parts, ", ") + "}"
+	case *moduleNS:
+		return x.display()
 	case *closure:
 		return lang("<funcion ", "<fn ") + x.name + ">"
 	case builtin:
 		return lang("<funcion nativa>", "<native fn>")
 	default:
 		return fmt.Sprintf("%v", v)
+	}
+}
+
+// writeValue escribe formatValue(v) directo en el builder para los
+// escalares comunes, sin string intermedio.
+func writeValue(sb *strings.Builder, v any) {
+	switch x := v.(type) {
+	case string:
+		sb.WriteString(x)
+	case int64:
+		var buf [20]byte
+		sb.Write(strconv.AppendInt(buf[:0], x, 10))
+	case bool:
+		if x {
+			sb.WriteString(lang("verdadero", "true"))
+		} else {
+			sb.WriteString(lang("falso", "false"))
+		}
+	case nil:
+		sb.WriteString(lang("nulo", "nil"))
+	default:
+		sb.WriteString(formatValue(v))
 	}
 }
 
@@ -1353,6 +1891,8 @@ func typeName(v any) string {
 		return lang("mapa", "map")
 	case *structVal:
 		return x.typeName
+	case *moduleNS:
+		return lang("librería", "library")
 	default:
 		return lang("funcion", "function")
 	}
@@ -1390,29 +1930,68 @@ func toFloat(v any) (float64, bool) {
 }
 
 func valuesEqual(a, b any) bool {
-	if af, ok := toFloat(a); ok {
+	if am, ok := a.(*moduleNS); ok {
+		bm, ok := b.(*moduleNS)
+		return ok && am == bm
+	}
+	if _, ok := b.(*moduleNS); ok {
+		return false
+	}
+	if ai, ok := a.(int64); ok {
+		if bi, ok := b.(int64); ok {
+			return ai == bi
+		}
+		if bf, ok := b.(float64); ok {
+			return float64(ai) == bf
+		}
+		return false
+	}
+	if af, ok := a.(float64); ok {
 		if bf, ok := toFloat(b); ok {
 			return af == bf
 		}
 		return false
 	}
+	switch av := a.(type) {
+	case nil:
+		return b == nil
+	case string:
+		bv, ok := b.(string)
+		return ok && av == bv
+	case bool:
+		bv, ok := b.(bool)
+		return ok && av == bv
+	}
 	return reflect.DeepEqual(a, b)
 }
 
 func (in *interp) makeGlobal() {
-	g := newEnv(nil)
+	g := &env{vars: map[string]any{}, dir: in.baseDir}
+	if in.bundle != nil {
+		g.dir = "." // claves relativas del bundle compilado
+	}
 	in.global = g
 	printFn := func(newline bool) builtin {
 		return func(in *interp, args []any, p pos) (any, error) {
-			parts := make([]string, len(args))
+			if len(args) == 1 {
+				s := formatValue(args[0])
+				if newline {
+					s += "\n"
+				}
+				_, err := io.WriteString(in.out, s)
+				return nil, err
+			}
+			var sb strings.Builder
 			for i, a := range args {
-				parts[i] = formatValue(a)
+				if i > 0 {
+					sb.WriteByte(' ')
+				}
+				sb.WriteString(formatValue(a))
 			}
-			s := strings.Join(parts, " ")
 			if newline {
-				s += "\n"
+				sb.WriteByte('\n')
 			}
-			_, err := io.WriteString(in.out, s)
+			_, err := io.WriteString(in.out, sb.String())
 			return nil, err
 		}
 	}
@@ -1501,6 +2080,8 @@ func lengthOf(args []any, p pos) (any, error) {
 		return int64(len(x)), nil
 	case *structVal:
 		return int64(len(x.fields)), nil
+	case *moduleNS:
+		return int64(len(x.order)), nil
 	}
 	return nil, errfAt(p, "largo no aplica a %s", "len does not apply to %s", typeName(args[0]))
 }
@@ -1558,6 +2139,13 @@ func pushBuiltin(in *interp, args []any, p pos) (any, error) {
 func keysBuiltin(in *interp, args []any, p pos) (any, error) {
 	if len(args) != 1 {
 		return nil, errAt(p, "claves(mapa) recibe 1 argumento", "keys(map) takes 1 argument")
+	}
+	if ns, ok := args[0].(*moduleNS); ok {
+		out := make([]any, len(ns.order))
+		for i, k := range ns.order {
+			out[i] = k
+		}
+		return out, nil
 	}
 	if sv, ok := args[0].(*structVal); ok {
 		out := make([]any, len(sv.order))
@@ -1645,9 +2233,9 @@ func rangeBuiltin(in *interp, args []any, p pos) (any, error) {
 		}
 		return nil, errAt(p, "rango demasiado grande", "range too large")
 	}
-	out := make([]any, 0, hi-lo)
+	out := make([]any, hi-lo)
 	for i := lo; i < hi; i++ {
-		out = append(out, i)
+		out[i-lo] = i
 	}
 	return out, nil
 }
@@ -1657,8 +2245,22 @@ func (in *interp) execBlock(body []stmt, e *env) (err error) {
 		if err := in.exec(s, e); err != nil {
 			return err
 		}
+		if in.returning {
+			return nil
+		}
 	}
 	return nil
+}
+
+// execBlockScoped corre un bloque en entorno hijo solo si declara sea/let
+// directo; sin declaraciones propias, el entorno hijo vacío no cambia
+// ninguna resolución (las clausuras capturan el padre, que resuelve igual)
+// y se ahorra una asignación por bloque/iteración.
+func (in *interp) execBlockScoped(body []stmt, e *env, hasLet bool) error {
+	if hasLet {
+		e = newEnv(e)
+	}
+	return in.execBlock(body, e)
 }
 
 func (in *interp) exec(s stmt, e *env) (err error) {
@@ -1675,10 +2277,7 @@ func (in *interp) exec(s stmt, e *env) (err error) {
 			}
 		}
 		if st.name != "_" {
-			e.vars[st.name] = v
-			if st.isCon {
-				e.consts[st.name] = true
-			}
+			e.define(st.name, v, st.isCon)
 		}
 		return nil
 	case *assignStmt:
@@ -1705,16 +2304,18 @@ func (in *interp) exec(s stmt, e *env) (err error) {
 				return err
 			}
 		}
-		panic(returnSignal{v})
+		in.returning = true
+		in.retVal = v
+		return nil
 	case *ifStmt:
 		cond, err := in.eval(st.cond, e)
 		if err != nil {
 			return err
 		}
 		if truthy(cond) {
-			return in.execBlock(st.then, newEnv(e))
+			return in.execBlockScoped(st.then, e, st.thenHasLet)
 		}
-		return in.execBlock(st.els, newEnv(e))
+		return in.execBlockScoped(st.els, e, st.elsHasLet)
 	case *whileStmt:
 		for {
 			if err := in.step(st.p); err != nil {
@@ -1727,7 +2328,7 @@ func (in *interp) exec(s stmt, e *env) (err error) {
 			if !truthy(cond) {
 				return nil
 			}
-			if sig := in.execLoopBody(st.body, e); sig != nil {
+			if sig := in.execLoopBody(st.body, e, st.bodyHasLet, st.hasBreakCont); sig != nil {
 				if _, isBreak := sig.(breakSignal); isBreak {
 					return nil
 				}
@@ -1735,6 +2336,9 @@ func (in *interp) exec(s stmt, e *env) (err error) {
 					continue
 				}
 				return sig.(error)
+			}
+			if in.returning {
+				return nil
 			}
 		}
 	case *loopStmt:
@@ -1742,7 +2346,7 @@ func (in *interp) exec(s stmt, e *env) (err error) {
 			if err := in.step(st.p); err != nil {
 				return err
 			}
-			if sig := in.execLoopBody(st.body, e); sig != nil {
+			if sig := in.execLoopBody(st.body, e, st.bodyHasLet, st.hasBreakCont); sig != nil {
 				if _, isBreak := sig.(breakSignal); isBreak {
 					return nil
 				}
@@ -1750,34 +2354,13 @@ func (in *interp) exec(s stmt, e *env) (err error) {
 					continue
 				}
 				return sig.(error)
+			}
+			if in.returning {
+				return nil
 			}
 		}
 	case *forStmt:
-		iter, err := in.eval(st.iter, e)
-		if err != nil {
-			return err
-		}
-		items, err := iterable(iter, st.p)
-		if err != nil {
-			return err
-		}
-		for _, item := range items {
-			if err := in.step(st.p); err != nil {
-				return err
-			}
-			child := newEnv(e)
-			child.vars[st.name] = item
-			if sig := in.execLoopBody(st.body, child); sig != nil {
-				if _, isBreak := sig.(breakSignal); isBreak {
-					return nil
-				}
-				if _, isCont := sig.(continueSignal); isCont {
-					continue
-				}
-				return sig.(error)
-			}
-		}
-		return nil
+		return in.execFor(st, e)
 	case *breakStmt:
 		panic(breakSignal{})
 	case *continueStmt:
@@ -1817,16 +2400,18 @@ func (in *interp) exec(s stmt, e *env) (err error) {
 					return err
 				}
 				if valuesEqual(subject, v) {
-					return in.execBlock(c.body, newEnv(e))
+					return in.execBlockScoped(c.body, e, c.hasLet)
 				}
 			}
 		}
 		if def != nil {
-			return in.execBlock(def.body, newEnv(e))
+			return in.execBlockScoped(def.body, e, def.hasLet)
 		}
 		return nil
 	case *blockStmt:
-		return in.execBlock(st.body, newEnv(e))
+		return in.execBlockScoped(st.body, e, st.hasLet)
+	case *useStmt:
+		return in.execUse(st, e)
 	case *exprStmt:
 		_, err := in.eval(st.x, e)
 		return err
@@ -1834,8 +2419,111 @@ func (in *interp) exec(s stmt, e *env) (err error) {
 	return errAt(s.stmtPos(), "instrucción no soportada", "unsupported statement")
 }
 
-// execLoopBody converts break/continue panics into signals; other panics pass through.
-func (in *interp) execLoopBody(body []stmt, e *env) (sig any) {
+// execFor: para/for. Si el iterable es un rango literal (0..n / 0..=n) se
+// itera en int64 directo sin materializar la lista de []any con un boxing
+// por número (era el costo dominante de los bucles). Mismos errores, mismo
+// límite de tamaño de rango y mismo conteo de pasos que evaluar el rango
+// como lista: paso del rango + pasos de lo/hi + un paso por vuelta.
+// El entorno hijo se reusa entre vueltas solo si el cuerpo no declara
+// sea/let directo ni crea clausuras que pudieran capturarlo; si no, cada
+// vuelta estrena entorno como siempre.
+func (in *interp) execFor(st *forStmt, e *env) error {
+	reuse := !st.bodyHasLet && !st.bodyHasFn
+	var child *env
+	run := func(item any) (done bool, err error) {
+		if err := in.step(st.p); err != nil {
+			return true, err
+		}
+		if reuse {
+			if child == nil {
+				child = newEnv(e)
+				child.define(st.name, item, false)
+			} else if len(child.entries) > 0 {
+				child.entries[0].v = item
+			} else {
+				child.define(st.name, item, false)
+			}
+		} else {
+			child = newEnv(e)
+			child.define(st.name, item, false)
+		}
+		sig := in.execLoopBody(st.body, child, st.bodyHasLet, st.hasBreakCont)
+		if sig == nil {
+			return in.returning, nil
+		}
+		if _, isBreak := sig.(breakSignal); isBreak {
+			return true, nil
+		}
+		if _, isCont := sig.(continueSignal); isCont {
+			return false, nil
+		}
+		return true, sig.(error)
+	}
+	if re, ok := st.iter.(*rangeExpr); ok {
+		if err := in.step(re.p); err != nil {
+			return err
+		}
+		lo, err := in.eval(re.lo, e)
+		if err != nil {
+			return err
+		}
+		hi, err := in.eval(re.hi, e)
+		if err != nil {
+			return err
+		}
+		loI, ok1 := lo.(int64)
+		hiI, ok2 := hi.(int64)
+		if !ok1 || !ok2 {
+			return errAt(re.p, "el rango necesita enteros, ej. 0..5", "a range needs integers, e.g. 0..5")
+		}
+		end := hiI
+		if re.inclusive {
+			end++
+		}
+		if end-loI > 1_000_000 {
+			return errAt(re.p, "rango demasiado grande", "range too large")
+		}
+		for i := loI; i < end; i++ {
+			done, err := run(i)
+			if err != nil {
+				return err
+			}
+			if done {
+				return nil
+			}
+		}
+		return nil
+	}
+	iter, err := in.eval(st.iter, e)
+	if err != nil {
+		return err
+	}
+	items, err := iterable(iter, st.p)
+	if err != nil {
+		return err
+	}
+	for _, item := range items {
+		done, err := run(item)
+		if err != nil {
+			return err
+		}
+		if done {
+			return nil
+		}
+	}
+	return nil
+}
+
+// execLoopBody convierte los panics de romper/continua en señales; el resto
+// pasa de largo. Si el cuerpo no tiene romper/continua propios (anotado al
+// parsear) se corre directo, sin defer/recover por iteración.
+func (in *interp) execLoopBody(body []stmt, e *env, hasLet, hasBreakCont bool) (sig any) {
+	if !hasBreakCont {
+		if err := in.execBlockScoped(body, e, hasLet); err != nil {
+			return err
+		}
+		return nil
+	}
 	defer func() {
 		if r := recover(); r != nil {
 			switch r.(type) {
@@ -1846,7 +2534,7 @@ func (in *interp) execLoopBody(body []stmt, e *env) (sig any) {
 			}
 		}
 	}()
-	if err := in.execBlock(body, newEnv(e)); err != nil {
+	if err := in.execBlockScoped(body, e, hasLet); err != nil {
 		return err
 	}
 	return nil
@@ -1856,7 +2544,7 @@ func (in *interp) execTry(st *tryStmt, e *env) (err error) {
 	defer func() {
 		if r := recover(); r != nil {
 			switch v := r.(type) {
-			case returnSignal, breakSignal, continueSignal:
+			case breakSignal, continueSignal:
 				panic(r)
 			case error:
 				if st.catch == nil {
@@ -1864,17 +2552,17 @@ func (in *interp) execTry(st *tryStmt, e *env) (err error) {
 					return
 				}
 				child := newEnv(e)
-				child.vars[st.errName] = v.Error()
+				child.define(st.errName, v.Error(), false)
 				err = in.execBlock(st.catch, child)
 			default:
 				panic(r)
 			}
 		}
 	}()
-	err = in.execBlock(st.body, newEnv(e))
+	err = in.execBlockScoped(st.body, e, st.bodyHasLet)
 	if err != nil && st.catch != nil {
 		child := newEnv(e)
-		child.vars[st.errName] = err.Error()
+		child.define(st.errName, err.Error(), false)
 		return in.execBlock(st.catch, child)
 	}
 	return err
@@ -1893,6 +2581,9 @@ func iterable(v any, p pos) ([]any, error) {
 	case map[string]any:
 		keys, _ := keysBuiltin(nil, []any{x}, p)
 		return keys.([]any), nil
+	case *moduleNS:
+		keys, _ := keysBuiltin(nil, []any{x}, p)
+		return keys.([]any), nil
 	}
 	return nil, errfAt(p, "no se puede recorrer %s con para/for", "cannot iterate %s with for", typeName(v))
 }
@@ -1902,6 +2593,11 @@ func (in *interp) assign(target expr, v any, e *env) error {
 	case *varExpr:
 		if t.name == "_" {
 			return nil
+		}
+		if _, ok := e.get(t.name); !ok {
+			if hint := moduleNameHint(t.name, t.p); hint != nil {
+				return hint
+			}
 		}
 		return e.set(t.name, v, t.p)
 	case *indexExpr:
@@ -1914,6 +2610,8 @@ func (in *interp) assign(target expr, v any, e *env) error {
 			return err
 		}
 		switch o := obj.(type) {
+		case *moduleNS:
+			return o.immutableErr(t.p)
 		case *structVal:
 			k, ok := idx.(string)
 			if !ok {
@@ -1941,6 +2639,9 @@ func (in *interp) assign(target expr, v any, e *env) error {
 		if err != nil {
 			return err
 		}
+		if ns, ok := obj.(*moduleNS); ok {
+			return ns.immutableErr(t.p)
+		}
 		if sv, ok := obj.(*structVal); ok {
 			return in.setStructField(sv, t.name, v, t.p)
 		}
@@ -1962,6 +2663,13 @@ func (in *interp) eval(x expr, e *env) (any, error) {
 		return ex.v, nil
 	case *strExpr:
 		var sb strings.Builder
+		grow := 0
+		for _, part := range ex.parts {
+			if s, ok := part.(string); ok {
+				grow += len(s)
+			}
+		}
+		sb.Grow(grow + 16)
 		for _, part := range ex.parts {
 			if s, ok := part.(string); ok {
 				sb.WriteString(s)
@@ -1970,7 +2678,7 @@ func (in *interp) eval(x expr, e *env) (any, error) {
 				if err != nil {
 					return nil, err
 				}
-				sb.WriteString(formatValue(v))
+				writeValue(&sb, v)
 			}
 			if sb.Len() > 10_000_000 {
 				return nil, errAt(ex.p, "texto demasiado grande", "string too large")
@@ -1980,6 +2688,9 @@ func (in *interp) eval(x expr, e *env) (any, error) {
 	case *varExpr:
 		if v, ok := e.get(ex.name); ok {
 			return v, nil
+		}
+		if hint := moduleNameHint(ex.name, ex.p); hint != nil {
+			return nil, hint
 		}
 		if ex.name == "sql" || ex.name == "sqlite" {
 			return nil, errAt(ex.p, "no hay SQLite en Brakvo; usa bd.* (almacén embebido propio) con --permitir-archivos=RUTA", "there is no SQLite in Brakvo; use bd.* (built-in embedded store) with --permitir-archivos=PATH")
@@ -2051,26 +2762,26 @@ func (in *interp) eval(x expr, e *env) (any, error) {
 		if end-loI > 1_000_000 {
 			return nil, errAt(ex.p, "rango demasiado grande", "range too large")
 		}
-		var out []any
-		for i := loI; i < end; i++ {
-			out = append(out, i)
+		if end <= loI {
+			return []any{}, nil
 		}
-		if out == nil {
-			out = []any{}
+		out := make([]any, end-loI)
+		for i := loI; i < end; i++ {
+			out[i-loI] = i
 		}
 		return out, nil
 	case *arrayExpr:
-		out := make([]any, 0, len(ex.elems))
-		for _, el := range ex.elems {
+		out := make([]any, len(ex.elems))
+		for i, el := range ex.elems {
 			v, err := in.eval(el, e)
 			if err != nil {
 				return nil, err
 			}
-			out = append(out, v)
+			out[i] = v
 		}
 		return out, nil
 	case *mapExpr:
-		out := map[string]any{}
+		out := make(map[string]any, len(ex.keys))
 		for i, k := range ex.keys {
 			v, err := in.eval(ex.vals[i], e)
 			if err != nil {
@@ -2089,6 +2800,12 @@ func (in *interp) eval(x expr, e *env) (any, error) {
 			return nil, err
 		}
 		switch o := obj.(type) {
+		case *moduleNS:
+			k, ok := idx.(string)
+			if !ok {
+				return nil, errAt(ex.p, "el miembro de una librería se nombra con texto, ej. matematicas[\"raiz\"]", "a library member is named with a string, e.g. math[\"sqrt\"]")
+			}
+			return o.member(k, ex.p)
 		case *structVal:
 			k, ok := idx.(string)
 			if !ok {
@@ -2112,11 +2829,17 @@ func (in *interp) eval(x expr, e *env) (any, error) {
 			return o[i], nil
 		case string:
 			i, ok := idx.(int64)
-			runes := []rune(o)
-			if !ok || i < 0 || i >= int64(len(runes)) {
+			if !ok || i < 0 {
 				return nil, errAt(ex.p, "índice de texto fuera de rango", "string index out of range")
 			}
-			return string(runes[i]), nil
+			n := int64(0)
+			for _, r := range o {
+				if n == i {
+					return string(r), nil
+				}
+				n++
+			}
+			return nil, errAt(ex.p, "índice de texto fuera de rango", "string index out of range")
 		case map[string]any:
 			k, ok := idx.(string)
 			if !ok {
@@ -2133,6 +2856,9 @@ func (in *interp) eval(x expr, e *env) (any, error) {
 		obj, err := in.eval(ex.x, e)
 		if err != nil {
 			return nil, err
+		}
+		if ns, ok := obj.(*moduleNS); ok {
+			return ns.member(ex.name, ex.p)
 		}
 		if sv, ok := obj.(*structVal); ok {
 			if v, ok := sv.fields[ex.name]; ok {
@@ -2167,20 +2893,82 @@ func (in *interp) eval(x expr, e *env) (any, error) {
 		if err != nil {
 			return nil, err
 		}
-		args := make([]any, 0, len(ex.args))
-		for _, a := range ex.args {
-			v, err := in.eval(a, e)
-			if err != nil {
-				return nil, err
+		var args []any
+		if len(ex.args) > 0 {
+			args = in.getArgs(len(ex.args))
+			for i, a := range ex.args {
+				v, err := in.eval(a, e)
+				if err != nil {
+					in.putArgs(args)
+					return nil, err
+				}
+				args[i] = v
 			}
-			args = append(args, v)
 		}
-		return in.call(fn, args, ex.p)
+		result, err := in.call(fn, args, ex.p)
+		in.putArgs(args)
+		return result, err
 	}
 	return nil, errAt(x.exprPos(), "expresión no soportada", "unsupported expression")
 }
 
 func (in *interp) binary(op string, l, r any, p pos) (any, error) {
+	// Fast-path entero: el caso dominante en bucles/recursión, sin pasar
+	// por toFloat ni valuesEqual. Misma semántica y mismos errores.
+	if li, ok := l.(int64); ok {
+		if ri, ok := r.(int64); ok {
+			switch op {
+			case "+":
+				return li + ri, nil
+			case "-":
+				return li - ri, nil
+			case "*":
+				return li * ri, nil
+			case "/":
+				if ri == 0 {
+					return nil, errAt(p, "división por cero", "division by zero")
+				}
+				return li / ri, nil
+			case "%":
+				if ri == 0 {
+					return nil, errAt(p, "módulo por cero", "modulo by zero")
+				}
+				return li % ri, nil
+			case "<":
+				return li < ri, nil
+			case ">":
+				return li > ri, nil
+			case "<=":
+				return li <= ri, nil
+			case ">=":
+				return li >= ri, nil
+			case "==":
+				return li == ri, nil
+			case "!=":
+				return li != ri, nil
+			}
+		}
+	}
+	if ls, ok := l.(string); ok {
+		if rs, ok := r.(string); ok {
+			switch op {
+			case "+":
+				return ls + rs, nil
+			case "<":
+				return ls < rs, nil
+			case ">":
+				return ls > rs, nil
+			case "<=":
+				return ls <= rs, nil
+			case ">=":
+				return ls >= rs, nil
+			case "==":
+				return ls == rs, nil
+			case "!=":
+				return ls != rs, nil
+			}
+		}
+	}
 	switch op {
 	case "==":
 		return valuesEqual(l, r), nil
@@ -2270,6 +3058,11 @@ func (in *interp) call(fn any, args []any, p pos) (result any, err error) {
 	switch f := fn.(type) {
 	case builtin:
 		return f(in, args, p)
+	case *moduleNS:
+		if f.call != nil {
+			return f.call(in, args, p)
+		}
+		return nil, errfAt(p, "la librería '%s' no se puede llamar como función; llama una de sus funciones, ej. %s.<funcion>(...)", "library '%s' cannot be called as a function; call one of its functions, e.g. %s.<function>(...)", lang(f.es, f.en), lang(f.es, f.en))
 	case *closure:
 		if len(args) != len(f.params) {
 			return nil, errfAt(p, "%s espera %d argumentos y recibió %d", "%s expects %d arguments and got %d", f.name, len(f.params), len(args))
@@ -2278,22 +3071,27 @@ func (in *interp) call(fn any, args []any, p pos) (result any, err error) {
 			return nil, errAt(p, "recursión demasiado profunda", "recursion too deep")
 		}
 		in.depth++
-		defer func() { in.depth-- }()
 		child := newEnv(f.env)
-		for i, name := range f.params {
-			child.vars[name] = args[i]
+		if len(f.params) > 0 {
+			child.entries = make([]envEntry, 0, len(f.params))
+			for i, name := range f.params {
+				child.define(name, args[i], false)
+			}
 		}
 		defer func() {
+			in.depth--
 			if r := recover(); r != nil {
-				if ret, ok := r.(returnSignal); ok {
-					result, err = ret.v, nil
-				} else {
-					panic(r)
-				}
+				panic(r) // romper/continua que cruza la función, como antes
 			}
 		}()
 		if err := in.execBlock(f.body, child); err != nil {
 			return nil, err
+		}
+		if in.returning {
+			in.returning = false
+			v := in.retVal
+			in.retVal = nil
+			return v, nil
 		}
 		return nil, nil
 	}
@@ -2307,7 +3105,22 @@ func newInterp(prog *program, out, errOut io.Writer) *interp {
 }
 
 func newInterpCaps(prog *program, out, errOut io.Writer, caps capabilities) *interp {
-	in := &interp{out: out, errOut: errOut, prog: prog, maxSteps: 10_000_000, caps: caps}
+	in := &interp{out: out, errOut: errOut, prog: prog, maxSteps: 10_000_000, caps: caps,
+		baseDir: caps.baseDir, bundle: caps.bundle}
+	if caps.baseFile != "" {
+		// El archivo principal cuenta en la pila: importarse a sí mismo
+		// (directo o en ciclo) es ciclo de importación.
+		key := caps.baseFile
+		if caps.bundle != nil {
+			key = "local:" + caps.baseFile
+		} else if resolved, err := filepathEvalSymlinks(caps.baseFile); err == nil {
+			key = "local:" + resolved
+		} else {
+			key = "local:" + caps.baseFile
+		}
+		in.importStack = []string{key}
+		in.importNames = []string{filepathBase(caps.baseFile)}
+	}
 	in.makeGlobal()
 	return in
 }
@@ -2325,6 +3138,9 @@ func runSourceCaps(src string, out, errOut io.Writer, args []string, caps capabi
 	in := newInterpCaps(prog, out, errOut, caps)
 	if err := in.execBlock(prog.top, in.global); err != nil {
 		return 1, err
+	}
+	if in.returning {
+		return 1, errAt(pos{1, 1}, "retorna fuera de una función", "return outside a function")
 	}
 	mainFn, ok := in.global.vars["main"]
 	if !ok {
@@ -2391,10 +3207,7 @@ func runTestsCaps(src string, out, errOut io.Writer, caps capabilities) (int, er
 		err := func() (err error) {
 			defer func() {
 				if r := recover(); r != nil {
-					if ret, ok := r.(returnSignal); ok {
-						_ = ret
-						err = nil
-					} else if e, ok := r.(error); ok {
+					if e, ok := r.(error); ok {
 						err = e
 					} else {
 						panic(r)
@@ -2404,7 +3217,10 @@ func runTestsCaps(src string, out, errOut io.Writer, caps capabilities) (int, er
 			if err := in.execBlock(prog.top, in.global); err != nil {
 				return err
 			}
-			return in.execBlock(t.body, newEnv(in.global))
+			in.returning, in.retVal = false, nil
+			err = in.execBlock(t.body, newEnv(in.global))
+			in.returning, in.retVal = false, nil
+			return err
 		}()
 		if err != nil {
 			failures++

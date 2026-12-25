@@ -1,0 +1,9 @@
+// brakvo:es
+// Suma 1..=1000000 (5_000_000 excede el límite de 10M pasos del intérprete).
+publico funcion main() {
+    sea total = 0
+    para i en 1..=1000000 {
+        total = total + i
+    }
+    imprimir("suma=${total}")
+}

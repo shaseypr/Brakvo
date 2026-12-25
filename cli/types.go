@@ -49,6 +49,8 @@ func valueType(v any) string {
 		return "mapa"
 	case *structVal:
 		return x.typeName
+	case *moduleNS:
+		return "libreria"
 	default:
 		return "funcion"
 	}

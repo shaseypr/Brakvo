@@ -1,0 +1,24 @@
+// brakvo:es
+// Tienda con librerías: dinero, listas y texto.
+// Importa con usar "modulo" y llama las funciones bajo su nombre:
+// dinero.formatear(...), listas.sumar(...), texto.mayusculas(...)
+usar "dinero", "listas", "texto"
+
+sea productos = [
+  {"nombre": "café", "precio": 8.50},
+  {"nombre": "pan", "precio": 3.25},
+  {"nombre": "queso", "precio": 6.75}
+]
+
+sea subtotal = listas.reducir(productos, funcion(total, p) { retorna total + p.precio }, 0)
+sea con_descuento = dinero.precio_con_descuento(subtotal, 10)
+sea total = dinero.con_impuesto(con_descuento, 11.5)
+
+para p en productos {
+  imprimir("${texto.capitalizar(p.nombre)}: ${dinero.formatear(p.precio)}")
+}
+imprimir("Subtotal: ${dinero.formatear(subtotal)}")
+imprimir("Descuento 10%: -${dinero.formatear(dinero.monto_descuento(subtotal, 10))}")
+imprimir("Total con impuesto 11.5%: ${dinero.formatear(total)}")
+imprimir("Entre 3 personas: ${listas.mapear(dinero.dividir_entre(total, 3), funcion(x) { retorna dinero.formatear(x) })}")
+imprimir("Cambio de $20: ${dinero.formatear(dinero.cambio(20, total))}")

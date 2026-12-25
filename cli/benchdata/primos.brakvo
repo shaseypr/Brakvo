@@ -1,0 +1,16 @@
+// brakvo:es
+funcion esPrimo(n) {
+    sea d = 2
+    mientras d * d <= n {
+        si n % d == 0 { retorna falso }
+        d = d + 1
+    }
+    retorna verdadero
+}
+publico funcion main() {
+    sea cuenta = 0
+    para n en 2..=10000 {
+        si esPrimo(n) { cuenta = cuenta + 1 }
+    }
+    imprimir("primos=${cuenta}")
+}

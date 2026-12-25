@@ -1,0 +1,57 @@
+name: "💡 Proponer una idea"
+description: "Una mejora para Brakvo: lenguaje, juegos, documentación, ejemplos o comunidad."
+title: "[Idea] "
+labels: ["idea"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Las ideas claras y pequeñas tienen más oportunidad. Cuenta el problema
+        que resuelve y cómo se vería en código.
+        Nota: el núcleo de Brakvo es propietario; las propuestas que lo tocan
+        necesitan el visto bueno de su dueño, Israel Requena Arzuaga, antes de
+        escribir código. Ejemplos y documentación siempre son bienvenidos.
+  - type: textarea
+    id: problema
+    attributes:
+      label: "¿Qué problema resuelve tu idea?"
+      placeholder: "Ejemplo: cuando hago inventarios repito el mismo cálculo en cada producto…"
+    validations:
+      required: true
+  - type: textarea
+    id: propuesta
+    attributes:
+      label: "Tu propuesta"
+      description: "Cómo funcionaría, paso a paso si hace falta."
+      placeholder: "Ejemplo: una función suma_lista(lista) que devuelva el total…"
+    validations:
+      required: true
+  - type: textarea
+    id: ejemplo
+    attributes:
+      label: "Ejemplo en código Brakvo (como te gustaría escribirlo)"
+      render: brakvo
+      placeholder: |
+        // brakvo:es
+        sea precios = [10, 25, 4]
+        imprimir(suma_lista(precios))
+  - type: dropdown
+    id: area
+    attributes:
+      label: "Área de la idea"
+      options:
+        - "Lenguaje Brakvo"
+        - "Juegos 3D"
+        - "Playground / Brakvo Fácil"
+        - "Documentación / curso"
+        - "Ejemplos y retos"
+        - "Comunidad"
+        - "Brakvo Cloud / precios"
+        - "Otro"
+    validations:
+      required: true
+  - type: input
+    id: para_quien
+    attributes:
+      label: "¿Para quién sirve?"
+      placeholder: "Principiantes, negocios, creadores de juegos…"

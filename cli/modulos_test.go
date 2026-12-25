@@ -1,0 +1,415 @@
+// © 2026 Israel Requena Arzuaga. Todos los derechos reservados.
+package main
+
+import (
+	"bytes"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"runtime"
+	"strings"
+	"testing"
+)
+
+func runModErr(t *testing.T, src, patron string) {
+	t.Helper()
+	var out bytes.Buffer
+	_, err := runSource(src, &out, &out, nil)
+	if err == nil || !strings.Contains(err.Error(), patron) {
+		t.Fatalf("src=%q err=%v out=%q; esperaba error con %q", src, err, out.String(), patron)
+	}
+}
+
+func runModBase(t *testing.T, src, baseDir, baseFile string) (string, error) {
+	t.Helper()
+	var out bytes.Buffer
+	caps := capabilities{baseDir: baseDir, baseFile: baseFile}
+	_, err := runSourceCaps(src, &out, &out, nil, caps)
+	return out.String(), err
+}
+
+// Catálogo idéntico al del motor JS (docs/brakvo-engine.js): 12 módulos,
+// mismos nombres ES/EN y mismo conjunto de funciones por módulo.
+func TestModulosCatalogoParidadJS(t *testing.T) {
+	registerLibs()
+	if len(libDefs) != 12 {
+		t.Fatalf("módulos=%d, esperaba 12", len(libDefs))
+	}
+	esperadoES := []string{"matematicas", "texto", "listas", "mapas", "fechas", "json",
+		"aleatorio", "estadistica", "dinero", "validacion", "colores", "utilidades"}
+	esperadoEN := []string{"math", "text", "lists", "maps", "dates", "json",
+		"random", "stats", "money", "validation", "colors", "utils"}
+	funcionesES := map[string][]string{
+		"matematicas": {"absoluto", "raiz", "raiz_cuadrada", "potencia", "redondear", "piso", "techo", "truncar", "minimo", "maximo", "limitar", "signo", "es_par", "es_impar", "factorial", "mcd", "mcm", "porcentaje", "hipotenusa", "seno", "coseno", "tangente", "logaritmo", "exponencial", "grados_a_radianes", "radianes_a_grados"},
+		"texto":       {"mayusculas", "minusculas", "capitalizar", "titulo", "recortar", "contiene", "empieza_con", "termina_con", "reemplazar", "dividir", "unir", "repetir", "invertir", "largo", "rellenar_izquierda", "rellenar_derecha", "subtexto", "indice_de", "contar", "quitar_acentos", "es_vacio", "a_lista"},
+		"listas":      {"largo", "agregar", "primero", "ultimo", "sacar", "invertir", "ordenar", "contiene", "indice_de", "unir", "sumar", "filtrar", "mapear", "reducir", "para_cada", "unicos", "aplanar", "trozos", "rango", "copiar", "es_vacia", "mezclar", "tomar", "saltar", "rebanar"},
+		"mapas":       {"claves", "valores", "tiene", "obtener", "poner", "quitar", "fusionar", "copiar", "largo", "es_vacio", "entradas", "de_pares", "invertir", "mapear_valores"},
+		"fechas":      {"hoy", "ahora", "fecha", "anio", "mes", "dia", "dia_semana", "nombre_dia", "nombre_mes", "sumar_dias", "sumar_meses", "diferencia_dias", "es_bisiesto", "dias_en_mes", "es_valida", "formatear", "comparar", "antes", "despues", "edad"},
+		"json":        {"a_json", "desde_json", "es_valido", "codificar", "decodificar"},
+		"aleatorio":   {"sembrar", "numero", "entre", "decimal_entre", "elegir", "mezclar", "moneda", "dado", "muestra"},
+		"estadistica": {"suma", "promedio", "mediana", "moda", "minimo", "maximo", "rango", "varianza", "desviacion_estandar", "percentil", "conteo", "frecuencias", "resumen", "desviacion", "promedio"},
+		"dinero":      {"formatear", "redondear", "impuesto", "con_impuesto", "monto_descuento", "precio_con_descuento", "propina", "total_con_propina", "dividir_entre", "a_centavos", "desde_centavos", "porcentaje_de", "cambio"},
+		"validacion":  {"es_correo", "es_telefono", "es_numero", "es_entero", "es_texto", "es_lista", "es_mapa", "es_booleano", "no_vacio", "largo_entre", "entre", "es_url", "es_fecha", "es_codigo_postal", "solo_letras", "solo_digitos", "contrasena_fuerte"},
+		"colores":     {"rgb", "rgba", "desde_hex", "mezclar", "aclarar", "oscurecer", "invertir", "es_claro", "contraste", "aleatorio", "hsl_a_hex"},
+		"utilidades":  {"es_nulo", "por_defecto", "tipo", "copiar", "igual", "es_vacio", "a_lista", "a_texto", "a_numero", "rango", "repetir_veces", "intentar", "listar_modulos", "version_librerias"},
+	}
+	for i, def := range libDefs {
+		if def.es != esperadoES[i] || def.en != esperadoEN[i] {
+			t.Fatalf("módulo %d = %s/%s, esperaba %s/%s", i, def.es, def.en, esperadoES[i], esperadoEN[i])
+		}
+		ns := def.build()
+		for _, nombre := range funcionesES[def.es] {
+			if _, ok := ns.lookupRaw(nombre); !ok {
+				t.Errorf("%s no tiene %s", def.es, nombre)
+			}
+		}
+		// Cada función ES tiene su par EN en el namespace.
+		for _, f := range def.funcs {
+			if _, ok := ns.lookupRaw(f.en); !ok {
+				t.Errorf("%s no tiene el par inglés %s", def.es, f.en)
+			}
+		}
+	}
+}
+
+func TestModulosCadaUnoEnEspanol(t *testing.T) {
+	casos := []struct{ src, want string }{
+		{`usar "matematicas"` + "\n" + `imprimir(matematicas.raiz(81), matematicas.factorial(5), matematicas.es_par(4))`, "9 120 verdadero\n"},
+		{`usar "texto"` + "\n" + `imprimir(texto.mayusculas("juncos"), texto.quitar_acentos("áéí"), texto.unir(["a","b"], "-"))`, "JUNCOS aei a-b\n"},
+		{`usar "listas"` + "\n" + `imprimir(listas.ordenar([3,1,2]), listas.sumar([1,2,3]), listas.unicos([1,1,2]))`, "[1, 2, 3] 6 [1, 2]\n"},
+		{`usar "mapas"` + "\n" + `sea m = {"a": 1}` + "\n" + `imprimir(mapas.claves(m), mapas.obtener(m, "b", 9), mapas.tiene(m, "a"))`, "[a] 9 verdadero\n"},
+		{`usar "fechas"` + "\n" + `imprimir(fechas.sumar_dias("2026-12-25", 7), fechas.diferencia_dias("2026-12-25", "2027-01-01"))`, "2027-01-01 7\n"},
+		{`usar "json"` + "\n" + `sea d = json.desde_json("{\"a\": [1, 2]}")` + "\n" + `imprimir(d.a[1], json.a_json(d))`, "2 {\"a\":[1,2]}\n"},
+		{"usar \"aleatorio\" como azar\nazar.sembrar(42)\nimprimir(azar.dado())", "4\n"},
+		{`usar "estadistica"` + "\n" + `imprimir(estadistica.promedio([10,20,30]), estadistica.mediana([1,3,2]), estadistica.moda([2,2,3]))`, "20 2 2\n"},
+		{`usar "dinero"` + "\n" + `imprimir(dinero.formatear(1234.5), dinero.con_impuesto(100, 11.5), dinero.dividir_entre(10, 3))`, "$1,234.50 111.5 [3.34, 3.33, 3.33]\n"},
+		{`usar "validacion"` + "\n" + `imprimir(validacion.es_correo("ana@ejemplo.com"), validacion.es_correo("no"), validacion.es_codigo_postal("00777"))`, "verdadero falso verdadero\n"},
+		{`usar "colores"` + "\n" + `imprimir(colores.rgb(245, 185, 33), colores.dorado, colores.contraste("#f5b921"), colores.desde_hex("#35d3ff"))`, "#f5b921 #f5b921 #000000 [53, 211, 255]\n"},
+		{`usar "utilidades"` + "\n" + `imprimir(utilidades.por_defecto(nulo, "x"), utilidades.igual([1,2],[1,2]), utilidades.a_lista(1..=3))`, "x verdadero [1, 2, 3]\n"},
+		// Namespace cruzado: importar en un idioma deja el otro vivo.
+		{`usar "matematicas"` + "\n" + `imprimir(math.sqrt(16), matematicas.raíz(25), matematicas["raiz"](36))`, "4 5 6\n"},
+	}
+	for _, c := range casos {
+		if got := runOK(t, "// brakvo:es\n"+c.src); got != c.want {
+			t.Errorf("src=%q got=%q want=%q", c.src, got, c.want)
+		}
+	}
+}
+
+func TestModulosEachInEnglish(t *testing.T) {
+	english = true
+	defer func() { english = false }()
+	casos := []struct{ src, want string }{
+		{"use \"math\"\nprint(math.sqrt(81), math.factorial(5), math.is_even(4))", "9 120 true\n"},
+		{"use \"text\"\nprint(text.upper(\"juncos\"), text.remove_accents(\"áéí\"), text.join([\"a\",\"b\"], \"-\"))", "JUNCOS aei a-b\n"},
+		{"use \"lists\"\nprint(lists.sort([3,1,2]), lists.sum([1,2,3]), lists.unique([1,1,2]))", "[1, 2, 3] 6 [1, 2]\n"},
+		{"use \"maps\"\nlet m = {\"a\": 1}\nprint(maps.keys(m), maps.get(m, \"b\", 9), maps.has(m, \"a\"))", "[a] 9 true\n"},
+		{"use \"dates\"\nprint(dates.add_days(\"2026-12-25\", 7), dates.diff_days(\"2026-12-25\", \"2027-01-01\"))", "2027-01-01 7\n"},
+		{"use \"random\" as rand\nrand.seed(42)\nprint(rand.dice())", "4\n"},
+		{"use \"stats\"\nprint(stats.mean([10,20,30]), stats.median([1,3,2]), stats.mode([2,2,3]))", "20 2 2\n"},
+		{"use \"money\"\nprint(money.format(1234.5), money.with_tax(100, 11.5), money.split(10, 3))", "$1,234.50 111.5 [3.34, 3.33, 3.33]\n"},
+		{"use \"validation\"\nprint(validation.is_email(\"ana@example.com\"), validation.is_email(\"no\"), validation.is_zip(\"00777\"))", "true false true\n"},
+		{"use \"colors\"\nprint(colors.rgb(245, 185, 33), colors.gold, colors.contrast(\"#f5b921\"), colors.from_hex(\"#35d3ff\"))", "#f5b921 #f5b921 #000000 [53, 211, 255]\n"},
+		{"use \"utils\"\nprint(utils.default_to(null, \"x\"), utils.equals([1,2],[1,2]), utils.to_list(1..=3))", "x true [1, 2, 3]\n"},
+		{"use \"math\"\nprint(matematicas.raiz(16), tipo(math), math)", "4 library <library math>\n"},
+		{"import \"math\"\nprint(math.sqrt(9))", "3\n"},
+		{"let use = 7\nprint(use)", "7\n"},
+	}
+	for _, c := range casos {
+		if got := runOK(t, c.src); got != c.want {
+			t.Errorf("src=%q got=%q want=%q", c.src, got, c.want)
+		}
+	}
+	runModErr(t, "use \"nope\"", "Unknown module: \"nope\". Available modules: math")
+	runModErr(t, "print(math.sqrt(9))", "Import that library first: use \"math\"")
+	runModErr(t, "use \"math\"\nprint(math.invented(1))", "Library 'math' has no 'invented'")
+}
+
+func TestModulosSintaxisAliasAmbito(t *testing.T) {
+	ok := []struct{ src, want string }{
+		{"usar matematicas\nimprimir(matematicas.raiz(9))", "3\n"},
+		{"importar \"texto\"\nimprimir(texto.mayusculas(\"a\"))", "A\n"},
+		{"usar \"dinero\", \"texto\"\nimprimir(dinero.formatear(5), texto.mayusculas(\"ok\"))", "$5.00 OK\n"},
+		{"usar \"matemáticas\"\nimprimir(matematicas.raiz(25))", "5\n"},
+		{"usar \"estadística\"\nimprimir(estadistica.promedio([2, 4]))", "3\n"},
+		{"usar \"brakvo/matematicas\"\nimprimir(matematicas.raiz(49))", "7\n"},
+		{"funcion area(r) {\n  usar \"matematicas\"\n  retorna matematicas.redondear(matematicas.pi * r * r, 2)\n}\nimprimir(area(1))", "3.14\n"},
+		{"si verdadero {\n  usar \"texto\"\n  imprimir(texto.mayusculas(\"dentro\"))\n}", "DENTRO\n"},
+		{"usar \"utilidades\"\nimprimir(tipo(utilidades), utilidades, utilidades.version_librerias())", "librería <librería utilidades> 1.0\n"},
+		{"usar \"utilidades\"\nimprimir(utilidades.listar_modulos())", "[matematicas, texto, listas, mapas, fechas, json, aleatorio, estadistica, dinero, validacion, colores, utilidades]\n"},
+		// texto/aleatorio llamables como en el JS; builtins intactos.
+		{"usar \"texto\"\nimprimir(texto(42), texto.mayusculas(\"juncos\"))", "42 JUNCOS\n"},
+		{"usar \"aleatorio\"\naleatorio.sembrar(42)\nimprimir(aleatorio(1, 6))", "4\n"},
+		{"imprimir(texto(42), largo([1,2]))", "42 2\n"},
+		// usar/use/importar/import siguen siendo nombres libres.
+		{"sea usar = 5\nimprimir(usar, usar + 1)", "5 6\n"},
+		{"funcion usar(x) { retorna x + 1 }\nimprimir(usar(1))", "2\n"},
+		{"sea usar = [10, 20]\nimprimir(usar[1])", "20\n"},
+		{"sea usar = 1\nusar = 2\nusar += 3\nimprimir(usar)", "5\n"},
+		{"sea importar = 3\nimprimir(importar - 1)", "2\n"},
+		// Choque resuelto con alias.
+		{"sea dinero = 5\nusar \"dinero\" como plata\nimprimir(dinero, plata.formatear(2))", "5 $2.00\n"},
+		// Sombra en ámbito interior: el nombre exterior no se toca.
+		{"sea dinero = 5\nsi verdadero {\n  usar \"dinero\"\n  imprimir(dinero.formatear(2))\n}\nimprimir(dinero)", "$2.00\n5\n"},
+	}
+	for _, c := range ok {
+		if got := runOK(t, "// brakvo:es\n"+c.src); got != c.want {
+			t.Errorf("src=%q got=%q want=%q", c.src, got, c.want)
+		}
+	}
+	// Reimportar no reinicia la semilla: misma secuencia que sin reimportar.
+	conReimport := runOK(t, "// brakvo:es\nusar \"aleatorio\" como azar\nazar.sembrar(42)\nsea a = azar.dado()\nusar \"aleatorio\" como azar\nimprimir(a, azar.dado())")
+	sinReimport := runOK(t, "// brakvo:es\nusar \"aleatorio\" como azar\nazar.sembrar(42)\nsea a = azar.dado()\nimprimir(a, azar.dado())")
+	if conReimport != sinReimport || !strings.HasPrefix(conReimport, "4 ") {
+		t.Errorf("reimportar cambió la secuencia: %q vs %q", conReimport, sinReimport)
+	}
+	// Importar dentro de función/bloque no filtra el nombre fuera.
+	runModErr(t, "// brakvo:es\nfuncion area(r) { usar \"matematicas\" retorna r }\nimprimir(matematicas.pi)", "se importa primero")
+	runModErr(t, "// brakvo:es\nsi verdadero { usar \"texto\" }\nimprimir(texto.mayusculas(\"x\"))", "no tiene el campo")
+}
+
+func TestModulosErroresClaros(t *testing.T) {
+	runModErr(t, "// brakvo:es\nusar \"noexiste\"", "Módulo desconocido: \"noexiste\". Módulos disponibles: matematicas")
+	runModErr(t, "// brakvo:es\nusar \"matematicas\"\nimprimir(matematicas.inventada(1))", "La librería 'matematicas' no tiene 'inventada'")
+	runModErr(t, "// brakvo:es\nsea dinero = 5\nusar \"dinero\"", "Ya existe el nombre \"dinero\"")
+	runModErr(t, "// brakvo:es\nsea dinero = 5\nusar \"dinero\"", "como dinero2")
+	runModErr(t, "// brakvo:es\nusar \"matematicas\" como m\nimprimir(matematicas.pi)", "se importa primero")
+	runModErr(t, "// brakvo:es\nusar \"matematicas\"\nmatematicas.pi = 3", "Las librerías no se pueden modificar")
+	runModErr(t, "// brakvo:es\nusar \"matematicas\"\nmatematicas[\"pi\"] = 3", "Las librerías no se pueden modificar")
+	runModErr(t, "// brakvo:es\nusar \"matematicas\"\nmatematicas = 3", "constante")
+	runModErr(t, "// brakvo:es\nusar 123", "Se esperaba el nombre del módulo")
+	runModErr(t, "// brakvo:es\nimprimir(matematicas.raiz(9))", "Esa librería se importa primero: usar \"matematicas\"")
+	runModErr(t, "// brakvo:es\nimprimir(dinero.formatear(5))", "usar \"dinero\"")
+	runModErr(t, "// brakvo:es\nimprimir(promedio([1, 2]))", "nombre no declarado")
+	runModErr(t, "// brakvo:es\nusar \"matematicas\"\nimprimir(matematicas())", "no se puede llamar como función")
+	runModErr(t, "// brakvo:es\nusar \"matematicas\"\nimprimir(matematicas.raiz(\"x\"))", "espera un número")
+	runModErr(t, "// brakvo:es\nusar \"matematicas\"\nimprimir(matematicas.raiz())", "espera 1..2 argumentos")
+}
+
+func TestModulosCallbacksYValores(t *testing.T) {
+	ok := []struct{ src, want string }{
+		{"usar \"listas\"\nsea n = [3, 1, 2]\nsea o = listas.ordenar(n)\nimprimir(n, o)", "[3, 1, 2] [1, 2, 3]\n"},
+		{"usar \"listas\"\nimprimir(listas.mapear([1,2,3], funcion(x, i) { retorna x + i }))", "[1, 3, 5]\n"},
+		{"usar \"listas\"\nimprimir(listas.filtrar([1,2,3,4], funcion(n) { retorna n % 2 == 0 }))", "[2, 4]\n"},
+		{"usar \"listas\"\nimprimir(listas.reducir([1,2,3], funcion(a, b) { retorna a + b }, 100))", "106\n"},
+		{"usar \"listas\"\nsea total = 0\nlistas.para_cada([1,2,3], funcion(n) { total = total + n })\nimprimir(total)", "6\n"},
+		{"usar \"listas\"\nimprimir(listas.ordenar([\"pera\", \"ana\", \"luis\"]), listas.rango(1, 10, 3), listas.trozos([1,2,3,4,5], 2))", "[ana, luis, pera] [1, 4, 7] [[1, 2], [3, 4], [5]]\n"},
+		{"usar \"mapas\"\nsea m = {\"a\": 1, \"b\": 2}\nimprimir(mapas.mapear_valores(m, funcion(v) { retorna v * 10 }), m)", "{a: 10, b: 20} {a: 1, b: 2}\n"},
+		{"usar \"utilidades\"\nimprimir(utilidades.repetir_veces(3, funcion(i) { retorna i * i }))", "[0, 1, 4]\n"},
+		{"usar \"utilidades\"\nimprimir(utilidades.intentar(funcion() { falla(\"ups\") }, \"respaldo\"))", "respaldo\n"},
+		{"usar \"utilidades\"\nsea a = [[1]]\nsea b = utilidades.copiar(a)\nb[0][0] = 9\nimprimir(a, b)", "[[1]] [[9]]\n"},
+		{"usar \"fechas\"\nimprimir(fechas.dia_semana(\"2000-01-01\"), fechas.nombre_dia(\"2000-01-01\"), fechas.nombre_mes(\"2026-12-25\"))", "6 sábado diciembre\n"},
+		{"usar \"fechas\"\nimprimir(fechas.sumar_meses(\"2026-01-31\", 1), fechas.es_bisiesto(2024), fechas.es_bisiesto(2026), fechas.dias_en_mes(2024, 2))", "2026-02-28 verdadero falso 29\n"},
+		{"usar \"fechas\"\nimprimir(fechas.edad(\"2000-06-15\", \"2026-06-14\"), fechas.edad(\"2000-06-15\", \"2026-06-15\"), fechas.es_valida(\"2026-02-30\"))", "25 26 falso\n"},
+		{"usar \"estadistica\"\nsea n = [2,4,4,4,5,5,7,9]\nimprimir(estadistica.varianza(n), estadistica.desviacion_estandar(n), estadistica.percentil(n, 50))", "4 2 4.5\n"},
+		{"usar \"dinero\"\nimprimir(dinero.formatear(-1234.5), dinero.precio_con_descuento(80, 25), dinero.cambio(20, 18.56), dinero.a_centavos(1.23))", "-$1,234.50 60 1.44 123\n"},
+		{"usar \"validacion\"\nimprimir(validacion.contrasena_fuerte(\"Clave123\"), validacion.contrasena_fuerte(\"clave\"), validacion.es_telefono(\"787-555-1234\"), validacion.solo_letras(\"Ana María\"))", "verdadero falso verdadero verdadero\n"},
+		{"usar \"colores\"\nimprimir(colores.mezclar(\"#000000\", \"#ffffff\"), colores.aclarar(\"#000000\", 1), colores.oscurecer(\"#ffffff\", 1), colores.invertir(\"#35d3ff\"), colores.hsl_a_hex(0, 100, 50))", "#808080 #ffffff #000000 #ca2c00 #ff0000\n"},
+		{"usar \"matematicas\"\nimprimir(matematicas.mcd(12, 18), matematicas.mcm(4, 6), matematicas.porcentaje(25, 200), matematicas.hipotenusa(3, 4))", "6 12 12.5 5\n"},
+		{"usar \"json\"\nestructura Persona { nombre: texto, edad: entero }\nsea p = Persona{ nombre: \"Ana\", edad: 30 }\nimprimir(json.a_json(p))", "{\"nombre\":\"Ana\",\"edad\":30}\n"},
+		{"usar \"json\"\nimprimir(json.es_valido(\"{\\\"a\\\":1}\"), json.es_valido(\"{mal\"))", "verdadero falso\n"},
+	}
+	for _, c := range ok {
+		if got := runOK(t, "// brakvo:es\n"+c.src); got != c.want {
+			t.Errorf("src=%q got=%q want=%q", c.src, got, c.want)
+		}
+	}
+	// JSON bonito con indentación de 2, como JSON.stringify(..., 2).
+	if got := runOK(t, "// brakvo:es\nusar \"json\"\nimprimir(json.a_json([1], verdadero))"); got != "[\n  1\n]\n" {
+		t.Errorf("json bonito=%q", got)
+	}
+	runModErr(t, "// brakvo:es\nusar \"fechas\"\nimprimir(fechas.sumar_dias(\"2026-02-30\", 1))", "Fecha inválida")
+	runModErr(t, "// brakvo:es\nusar \"fechas\"\nimprimir(fechas.sumar_dias(\"25/12/2026\", 1))", "AAAA-MM-DD")
+	runModErr(t, "// brakvo:es\nusar \"json\"\nimprimir(json.desde_json(\"{mal\"))", "JSON inválido")
+	runModErr(t, "// brakvo:es\nusar \"json\"\nimprimir(json.a_json(funcion() { retorna 1 }))", "JSON no acepta valores de tipo funcion")
+	runModErr(t, "// brakvo:es\nusar \"json\"\nsea m = {}\nm[\"yo\"] = m\nimprimir(json.a_json(m))", "ciclos")
+	runModErr(t, "// brakvo:es\nusar \"json\"\nsea l = [1]\nl[0] = l\nimprimir(json.a_json(l))", "ciclos")
+	runModErr(t, "// brakvo:es\nusar \"json\", \"matematicas\"\nimprimir(json.a_json(matematicas))", "Una librería no se puede convertir a JSON")
+	// Aleatorio determinista: misma semilla, misma secuencia exacta.
+	corrida := "// brakvo:es\nusar \"aleatorio\" como azar\nazar.sembrar(7)\nimprimir(azar.entre(1, 100), azar.dado(), azar.elegir([\"a\",\"b\",\"c\"]), azar.mezclar([1,2,3,4]))"
+	if a, b := runOK(t, corrida), runOK(t, corrida); a != b {
+		t.Errorf("aleatorio no determinista: %q vs %q", a, b)
+	}
+	mezcla := "// brakvo:es\nusar \"listas\"\nimprimir(listas.mezclar([1,2,3,4], 7))"
+	if a, b := runOK(t, mezcla), runOK(t, mezcla); a != b {
+		t.Errorf("listas.mezclar no determinista: %q vs %q", a, b)
+	}
+}
+
+func writeModFile(t *testing.T, dir, name, content string) string {
+	t.Helper()
+	full := filepath.Join(dir, name)
+	if err := os.MkdirAll(filepath.Dir(full), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(full, []byte(content), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	return full
+}
+
+func TestModuloLocalConfinado(t *testing.T) {
+	dir := t.TempDir()
+	writeModFile(t, dir, "saludos.brakvo", "// brakvo:es\nsea contador = 0\nsea _secreto = 99\nfuncion hola(nombre) { contador = contador + 1\n  retorna \"Hola \" + nombre }\nfuncion veces() { retorna contador }\n")
+	writeModFile(t, dir, "sub/extra.brakvo", "// brakvo:es\nusar \"../saludos.brakvo\" como saludos\nfuncion saluda() { retorna saludos.hola(\"desde sub\") }\n")
+	writeModFile(t, dir, "mi-modulo.brakvo", "// brakvo:es\nsea valor = 7\n")
+	main := writeModFile(t, dir, "main.brakvo", "// brakvo:es\nusar \"./saludos.brakvo\", \"./sub/extra.brakvo\", \"./mi-modulo.brakvo\"\nimprimir(saludos.hola(\"Juncos\"), extra.saluda(), saludos.veces(), saludos.contador, mi_modulo.valor)\n")
+	raw, err := os.ReadFile(main)
+	if err != nil {
+		t.Fatal(err)
+	}
+	out, err := runModBase(t, string(raw), dir, main)
+	if err != nil || out != "Hola Juncos Hola desde sub 2 2 7\n" {
+		t.Fatalf("local: out=%q err=%v", out, err)
+	}
+	// Alias y reimportar: misma instancia, el contador no se reinicia.
+	out, err = runModBase(t, "// brakvo:es\nusar \"./saludos.brakvo\" como s\ns.hola(\"a\")\nusar \"./saludos.brakvo\"\nimprimir(saludos.veces())", dir, main)
+	if err != nil || out != "1\n" {
+		t.Fatalf("local alias/reimport: out=%q err=%v", out, err)
+	}
+	// Lo privado (_secreto) no se exporta; el namespace no se muta.
+	if _, err := runModBase(t, "// brakvo:es\nusar \"./saludos.brakvo\"\nimprimir(saludos._secreto)", dir, main); err == nil || !strings.Contains(err.Error(), "no tiene '_secreto'") {
+		t.Fatalf("privado exportado o error raro: %v", err)
+	}
+	if _, err := runModBase(t, "// brakvo:es\nusar \"./saludos.brakvo\"\nsaludos.contador = 5", dir, main); err == nil || !strings.Contains(err.Error(), "no se pueden modificar") {
+		t.Fatalf("namespace local mutable o error raro: %v", err)
+	}
+	// Estructura del módulo vía su constructor.
+	writeModFile(t, dir, "figuras.brakvo", "// brakvo:es\nestructura Punto { x: entero, y: entero }\nfuncion origen() { retorna Punto{ x: 0, y: 0 } }\n")
+	out, err = runModBase(t, "// brakvo:es\nusar \"./figuras.brakvo\", \"json\"\nsea p = figuras.Punto(3, 4)\nimprimir(p.x, p.y, json.a_json(figuras.origen()))", dir, main)
+	if err != nil || out != "3 4 {\"x\":0,\"y\":0}\n" {
+		t.Fatalf("local struct: out=%q err=%v", out, err)
+	}
+}
+
+func TestModuloLocalEscapeCicloYLímites(t *testing.T) {
+	dir := t.TempDir()
+	outside := t.TempDir()
+	writeModFile(t, outside, "fuera.brakvo", "// brakvo:es\nsea x = 1\n")
+	writeModFile(t, dir, "a.brakvo", "// brakvo:es\nusar \"./b.brakvo\"\nsea x = 1\n")
+	writeModFile(t, dir, "b.brakvo", "// brakvo:es\nusar \"./a.brakvo\"\nsea y = 2\n")
+	main := writeModFile(t, dir, "main.brakvo", "// brakvo:es\nusar \"./main.brakvo\"\n")
+	casos := []struct{ src, patron string }{
+		{"usar \"../fuera.brakvo\"", "sale de la carpeta del programa"},
+		{"usar \"sub/../../fuera.brakvo\"", "sale de la carpeta del programa"},
+		{"usar \"" + filepath.Join(outside, "fuera.brakvo") + "\"", "no absoluta"},
+		{"usar \"https://ejemplo.com/x.brakvo\"", "no se importan módulos por red"},
+		{"usar \"./noexiste.brakvo\"", "no encontré el módulo local"},
+		{"usar \"./a.txt\"", ".brakvo"},
+		{"usar \"./a.brakvo\"\nimprimir(a.x)", "ciclo de importación"},
+		{"usar \"./main.brakvo\"", "ciclo de importación"},
+	}
+	for _, c := range casos {
+		if _, err := runModBase(t, "// brakvo:es\n"+c.src, dir, main); err == nil || !strings.Contains(err.Error(), c.patron) {
+			t.Errorf("src=%q err=%v; esperaba %q", c.src, err, c.patron)
+		}
+	}
+	// Symlink que escapa: rechazado aunque el nombre viva dentro.
+	if err := os.Symlink(filepath.Join(outside, "fuera.brakvo"), filepath.Join(dir, "enlace.brakvo")); err == nil {
+		if _, err := runModBase(t, "// brakvo:es\nusar \"./enlace.brakvo\"\nimprimir(enlace.x)", dir, main); err == nil || !strings.Contains(err.Error(), "enlace que sale") {
+			t.Errorf("symlink escape: err=%v", err)
+		}
+	}
+	// Symlink interno: permitido.
+	writeModFile(t, dir, "real.brakvo", "// brakvo:es\nsea x = 3\n")
+	if err := os.Symlink(filepath.Join(dir, "real.brakvo"), filepath.Join(dir, "alias.brakvo")); err == nil {
+		out, err := runModBase(t, "// brakvo:es\nusar \"./alias.brakvo\"\nimprimir(alias.x)", dir, main)
+		if err != nil || out != "3\n" {
+			t.Errorf("symlink interno: out=%q err=%v", out, err)
+		}
+	}
+	// Tamaño límite 1 MiB.
+	writeModFile(t, dir, "grande.brakvo", "// brakvo:es\n// "+strings.Repeat("x", (1<<20)+10)+"\nsea x = 1\n")
+	if _, err := runModBase(t, "// brakvo:es\nusar \"./grande.brakvo\"", dir, main); err == nil || !strings.Contains(err.Error(), "1 MiB") {
+		t.Errorf("módulo grande: err=%v", err)
+	}
+	// Error dentro del módulo: contexto con su nombre de archivo.
+	writeModFile(t, dir, "roto.brakvo", "// brakvo:es\nsea x = noexiste + 1\n")
+	if _, err := runModBase(t, "// brakvo:es\nusar \"./roto.brakvo\"", dir, main); err == nil || !strings.Contains(err.Error(), "roto.brakvo:") {
+		t.Errorf("error de módulo sin contexto: %v", err)
+	}
+}
+
+func TestEjemplos09a11EnCLI(t *testing.T) {
+	ejemplos, err := filepath.Abs(filepath.Join("..", "ejemplos"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	casos := map[string]string{
+		"09-tienda-dinero.brakvo":      "Total con impuesto 11.5%: $18.56",
+		"10-estadistica.brakvo":        "Promedio: 81.875",
+		"11-colores-mini-juego.brakvo": "¡Ganaste con 190 puntos!",
+	}
+	for archivo, esperado := range casos {
+		full := filepath.Join(ejemplos, archivo)
+		raw, err := os.ReadFile(full)
+		if err != nil {
+			t.Skipf("ejemplo no disponible: %v", err)
+		}
+		out, err := runModBase(t, string(raw), ejemplos, full)
+		if err != nil || !strings.Contains(out, esperado) {
+			t.Errorf("%s: out=%q err=%v; esperaba %q", archivo, out, err, esperado)
+		}
+	}
+}
+
+func TestCompilarConModulos(t *testing.T) {
+	if findGo() == "" {
+		t.Skip("Go toolchain not available for compile test")
+	}
+	// El transpilador detecta usar/use y cae al fallback embebido.
+	src := "// brakvo:es\nusar \"matematicas\", \"dinero\"\nimprimir(matematicas.raiz(81), dinero.formatear(1234.5))\n"
+	if _, reason := transpileProgram(src); !strings.Contains(reason, "módulos") {
+		t.Fatalf("transpileProgram debio caer a fallback por módulos, reason=%q", reason)
+	}
+	method, out := compileAndRun(t, src, compileOptions{})
+	if !strings.Contains(method, "embebido") || out != "9 $1,234.50\n" {
+		t.Fatalf("compilar con módulo puro: method=%q out=%q", method, out)
+	}
+	// Módulo local empaquetado: el binario corre lejos de la carpeta
+	// del programa y sin el .brakvo al lado.
+	dir := t.TempDir()
+	writeModFile(t, dir, "saludos.brakvo", "// brakvo:es\nfuncion hola(n) { retorna \"Hola \" + n }\n")
+	mainSrc := "// brakvo:es\nusar \"./saludos.brakvo\", \"matematicas\"\nimprimir(saludos.hola(\"Juncos\"), matematicas.raiz(81))\n"
+	main := writeModFile(t, dir, "main.brakvo", mainSrc)
+	bin := filepath.Join(t.TempDir(), "programa")
+	if runtime.GOOS == "windows" {
+		bin += ".exe"
+	}
+	method, err := compileProgramBase([]byte(mainSrc), bin, compileOptions{}, dir, filepath.Base(main))
+	if err != nil {
+		t.Fatalf("compilar con módulo local: %v", err)
+	}
+	if !strings.Contains(method, "embebido") {
+		t.Fatalf("método=%q, esperaba ruta embebida", method)
+	}
+	if err := os.Remove(filepath.Join(dir, "saludos.brakvo")); err != nil {
+		t.Fatal(err)
+	}
+	cmd := exec.Command(bin)
+	cmd.Dir = t.TempDir()
+	raw, err := cmd.CombinedOutput()
+	if err != nil || string(raw) != "Hola Juncos 9\n" {
+		t.Fatalf("binario con bundle: out=%q err=%v", raw, err)
+	}
+}
+
+func TestVerificarYFormatearConModulos(t *testing.T) {
+	src := "// brakvo:es\nusar \"matematicas\", \"dinero\" como plata\nsea r = matematicas.raiz(81)\nimprimir(r, plata.formatear(r))\n"
+	if err := checkSource(src); err != nil {
+		t.Fatalf("verificar con módulos: %v", err)
+	}
+	una := formatSource(src)
+	if dos := formatSource(una); una != dos {
+		t.Fatalf("formatear no idempotente con usar:\n%s\n---\n%s", una, dos)
+	}
+	if got := runOK(t, una); got != "9 $9.00\n" {
+		t.Fatalf("formateado no corre igual: %q", got)
+	}
+	// probar: los bloques prueba también importan.
+	var out bytes.Buffer
+	failures, err := runTests("// brakvo:es\nusar \"matematicas\"\nprueba \"raiz\" { afirma matematicas.raiz(81) == 9 }", &out, &out)
+	if err != nil || failures != 0 {
+		t.Fatalf("probar con módulos: failures=%d err=%v out=%q", failures, err, out.String())
+	}
+}

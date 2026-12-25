@@ -1,0 +1,70 @@
+name: "📣 Muestra tu proyecto"
+description: "Comparte un juego, app o programa hecho en Brakvo para destacarlo en la galería de la comunidad."
+title: "[Proyecto] "
+labels: ["proyecto-comunidad"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ¡Queremos ver lo que creaste! Los proyectos destacados se muestran en
+        la galería: https://brakvo.pages.dev/comunidad.html
+        Comparte solo proyectos tuyos o con permiso de su autor, y da crédito
+        si partiste del código de otra persona. Sin contraseñas ni datos
+        personales en el código.
+  - type: input
+    id: nombre
+    attributes:
+      label: "Nombre de tu proyecto"
+      placeholder: "Ejemplo: Fortaleza de monedas locas"
+    validations:
+      required: true
+  - type: textarea
+    id: descripcion
+    attributes:
+      label: "¿Qué hace tu proyecto?"
+      description: "Dos o tres oraciones: qué se juega o se resuelve, y qué tiene de especial."
+      placeholder: "Ejemplo: versión de Fortaleza donde las monedas valen 25 y el enemigo corre el doble…"
+    validations:
+      required: true
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: "Tipo de proyecto"
+      options:
+        - "Juego 3D"
+        - "Juego (otro)"
+        - "App de negocio (inventario, notas, calculadora…)"
+        - "Programa / herramienta"
+        - "Reto resuelto"
+        - "Otro"
+    validations:
+      required: true
+  - type: textarea
+    id: codigo
+    attributes:
+      label: "Tu código Brakvo (o la parte más importante)"
+      description: "Pégalo completo si es corto. Si es largo, pega lo principal y deja el enlace abajo."
+      render: brakvo
+      placeholder: |
+        // brakvo:es
+        imprimir("¡Hola desde mi proyecto!")
+  - type: input
+    id: enlace
+    attributes:
+      label: "Enlace a tu proyecto (opcional)"
+      description: "Página, repositorio o video donde se vea funcionando."
+      placeholder: "https://…"
+  - type: input
+    id: autor
+    attributes:
+      label: "Tu nombre o apodo para el crédito en la galería"
+      placeholder: "Ejemplo: María de Ponce"
+    validations:
+      required: true
+  - type: checkboxes
+    id: permiso
+    attributes:
+      label: "Permiso de publicación"
+      options:
+        - label: "Este proyecto es mío (o tengo permiso de su autor) y autorizo mostrarlo en la galería de la comunidad Brakvo con mi crédito."
+          required: true

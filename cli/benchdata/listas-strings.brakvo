@@ -1,0 +1,12 @@
+// brakvo:es
+publico funcion main() {
+    sea nums = [3, 1, 4, 1, 5, 9, 2, 6]
+    sea isla = {"nombre": "Puerto Rico", "pueblo": "Juncos"}
+    sea total = 0
+    sea s = ""
+    para i en 0..50000 {
+        total = total + nums[i % 8]
+        s = "v=${i} ${isla["pueblo"]}"
+    }
+    imprimir("total=${total} s=${s} largo=${largo(nums)}")
+}

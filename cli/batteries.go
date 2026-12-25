@@ -34,6 +34,12 @@ type capabilities struct {
 	allowNetwork bool
 	allowLocal   bool
 	allowUI      bool
+	// Módulos locales (no es un flag): carpeta/archivo del programa
+	// principal que confina usar "./x.brakvo", y bundle de módulos
+	// empaquetados al compilar (si no es nil, no se lee disco).
+	baseDir  string
+	baseFile string
+	bundle   map[string]string
 }
 
 func parseCaps(args []string) (capabilities, []string, error) {

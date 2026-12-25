@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brakvo Comunidad — proyectos, retos y gente creando en español</title>
+<meta name="description" content="Comunidad Brakvo: galería de proyectos y juegos 3D, retos de programación para todos los niveles y cómo compartir tu proyecto. Brakvo, creado en Juncos, Puerto Rico.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#081c34">
+<style>
+:root{--bg:#07182b;--panel:#0d2440;--text:#f2f7ff;--muted:#b9d6ee;--accent:#35d3ff;--gold:#f5b921;--green:#22c55e;--line:#1d4d79}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#07182b,#030910);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(920px,calc(100% - 24px));margin:auto;padding:20px 0 36px}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header img{width:64px;height:64px;border-radius:15px;background:#fff;object-fit:contain}
+h1{margin:0;font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.1}.lema{color:var(--gold);font-weight:800;margin:3px 0 0}
+nav{margin-left:auto;display:flex;gap:12px;flex-wrap:wrap;align-items:center}nav a{color:var(--accent);font-weight:700;text-decoration:none}
+.intro{color:var(--muted);max-width:68ch}
+h2.seccion{margin:28px 0 4px;font-size:1.45rem}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}
+.tarjeta{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.tarjeta .emoji{font-size:2.6rem;line-height:1}.tarjeta h3{margin:0;font-size:1.2rem}.tarjeta p{margin:0;color:var(--muted);flex:1}
+.tarjeta a,.boton{display:block;text-align:center;background:var(--green);color:#04150a;font-weight:900;text-decoration:none;border-radius:12px;padding:12px}
+.tarjeta a.secundario,.boton.secundario{background:var(--gold);color:#231600}
+.nivel{align-self:flex-start;background:#04101f;border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:.82rem;font-weight:800;color:var(--accent)}
+.meta{color:var(--gold);font-weight:700}
+section.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:18px}
+section.panel h2{margin-top:0}section.panel p{color:var(--muted)}
+section.panel a{color:var(--accent);font-weight:700}
+.botones{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+ul.reglas{margin:8px 0 0;padding-left:22px;color:var(--muted)}ul.reglas li{margin:6px 0}
+code{background:#04101f;border-radius:6px;padding:1px 6px;color:#9be7ff}
+footer{margin-top:22px;color:var(--muted);text-align:center;font-size:.88rem}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icono.png" alt="Brakvo" width="64" height="64">
+    <div>
+      <h1 data-es="👥 Brakvo Comunidad" data-en="👥 Brakvo Community">👥 Brakvo Comunidad</h1>
+      <p class="lema" data-es="Gente creando en español, desde Puerto Rico para el mundo." data-en="People creating in Spanish, from Puerto Rico to the world.">Gente creando en español, desde Puerto Rico para el mundo.</p>
+      <p class="lema" style="color:var(--accent);font-size:.95rem" data-es="En español o en inglés: Brakvo es multilingüe" data-en="In Spanish or English: Brakvo is multilingual">En español o en inglés: Brakvo es multilingüe</p>
+    </div>
+    <nav aria-label="Enlaces">
+      <button type="button" id="btn-es" style="border:0;border-radius:9px;padding:6px 12px;font-weight:900;cursor:pointer;background:var(--gold);color:#231600">ES</button><button type="button" id="btn-en" style="border:1px solid var(--line);border-radius:9px;padding:6px 12px;font-weight:900;cursor:pointer;background:var(--panel);color:var(--text)">EN</button>
+      <a href="aprende.html" data-es="Aprende" data-en="Learn">Aprende</a><a href="juegos.html" data-es="Juegos" data-en="Games">Juegos</a>
+      <a href="descargar.html" data-es="Descargar" data-en="Download">Descargar</a><a href="./">Playground</a>
+    </nav>
+  </header>
+
+  <p class="intro" data-es="Aquí se ven los proyectos hechos con Brakvo, se practica con retos cortos y se comparte lo que cada quien crea. No necesitas instalar nada para empezar: juega, abre el código, cámbialo y enséñanos tu versión." data-en="Here you can see projects built with Brakvo, practice with short challenges, and share what you create. Nothing to install to get started: play, open the code, change it, and show us your version.">Aquí se ven los proyectos hechos con Brakvo, se practica con retos cortos y se comparte lo que cada quien crea. No necesitas instalar nada para empezar: juega, abre el código, cámbialo y enséñanos tu versión.</p>
+
+  <h2 class="seccion" data-es="🖼️ Galería de proyectos" data-en="🖼️ Project gallery">🖼️ Galería de proyectos</h2>
+  <div class="rejilla">
+    <article class="tarjeta">
+      <div class="emoji">🏰</div>
+      <h3 data-es="Fortaleza Brakvo 3D" data-en="Brakvo Fortress 3D">Fortaleza Brakvo 3D</h3>
+      <p data-es="Explora la fortaleza del logo, recoge monedas doradas, salta y esquiva enemigos rojos. El código Brakvo se edita en la misma página." data-en="Explore the fortress from the logo, collect gold coins, jump, and dodge red enemies. The Brakvo code is editable on the same page.">Explora la fortaleza del logo, recoge monedas doradas, salta y esquiva enemigos rojos. El código Brakvo se edita en la misma página.</p>
+      <a data-plantilla-link="fortaleza" href="juego-3d.html?plantilla=fortaleza&amp;idioma=es" data-es="▶ Jugar en 3D" data-en="▶ Play in 3D">▶ Jugar en 3D</a>
+    </article>
+    <article class="tarjeta">
+      <div class="emoji">⚾</div>
+      <h3 data-es="Pelota Brakvo 3D" data-en="Brakvo Baseball 3D">Pelota Brakvo 3D</h3>
+      <p data-es="Béisbol completo: bateador, pitcher, cuadro, jardineros, estadio con público, conteo, entradas y marcador. Botones Esperar / Swing suave / Swing fuerte." data-en="Full baseball: batter, pitcher, infield, outfielders, stadium with a crowd, count, innings, and scoreboard. Wait / Soft swing / Hard swing buttons.">Béisbol completo: bateador, pitcher, cuadro, jardineros, estadio con público, conteo, entradas y marcador. Botones Esperar / Swing suave / Swing fuerte.</p>
+      <a data-plantilla-link="pelota" href="juego-3d.html?plantilla=pelota&amp;idioma=es" data-es="▶ Batear en 3D" data-en="▶ Bat in 3D">▶ Batear en 3D</a>
+    </article>
+    <article class="tarjeta">
+      <div class="emoji">🏎️</div>
+      <h3 data-es="Carrera Brakvo 3D" data-en="Brakvo Racing 3D">Carrera Brakvo 3D</h3>
+      <p data-es="Pista, carro, conos y monedas a toda velocidad. Plantilla lista para cambiarle la velocidad y las reglas en Brakvo." data-en="Track, car, cones, and coins at full speed. A template ready for you to change the speed and the rules in Brakvo.">Pista, carro, conos y monedas a toda velocidad. Plantilla lista para cambiarle la velocidad y las reglas en Brakvo.</p>
+      <a data-plantilla-link="carrera" href="juego-3d.html?plantilla=carrera&amp;idioma=es" data-es="▶ Correr en 3D" data-en="▶ Race in 3D">▶ Correr en 3D</a>
+    </article>
+    <article class="tarjeta">
+      <div class="emoji">🧮</div>
+      <h3 data-es="Calculadora en Brakvo" data-en="Calculator in Brakvo">Calculadora en Brakvo</h3>
+      <p data-es="Ejemplo corto en Brakvo Fácil: sumas, precios y totales escritos en español, sin terminal. Cámbialo por los números de tu negocio." data-en="A short example in Brakvo Fácil: sums, prices, and totals written in Spanish, no terminal. Swap in your own business numbers.">Ejemplo corto en Brakvo Fácil: sumas, precios y totales escritos en español, sin terminal. Cámbialo por los números de tu negocio.</p>
+      <a href="facil.html" data-es="🧮 Abrir en Brakvo Fácil" data-en="🧮 Open in Brakvo Fácil">🧮 Abrir en Brakvo Fácil</a>
+    </article>
+    <article class="tarjeta">
+      <div class="emoji">📦</div>
+      <h3 data-es="Inventario de negocio" data-en="Business inventory">Inventario de negocio</h3>
+      <p data-es="App de ejemplo con estructura Producto, archivos seguros y página local: café, pan y leche con cantidad y precio. El código vive en el repositorio, en ejemplos/." data-en="Sample app with a Producto structure, safe files, and a local page: coffee, bread, and milk with quantity and price. The code lives in the repository, under ejemplos/.">App de ejemplo con estructura Producto, archivos seguros y página local: café, pan y leche con cantidad y precio. El código vive en el repositorio, en ejemplos/.</p>
+      <a href="https://github.com/shaseypr/Brakvo/blob/HEAD/ejemplos/inventario.brakvo" data-es="📦 Ver el código" data-en="📦 See the code">📦 Ver el código</a>
+      <a class="secundario" href="aprende.html" data-es="🎓 Aprende a hacerlo" data-en="🎓 Learn how">🎓 Aprende a hacerlo</a>
+    </article>
+    <article class="tarjeta">
+      <div class="emoji">🗒️</div>
+      <h3 data-es="Notas que se guardan" data-en="Notes that save themselves">Notas que se guardan</h3>
+      <p data-es="App de notas persistentes con la base de datos embebida de Brakvo: agregas una nota y sigue ahí cuando vuelves. Código en ejemplos/ del repositorio." data-en="Persistent notes app using Brakvo's embedded database: add a note and it is still there when you come back. Code under ejemplos/ in the repository.">App de notas persistentes con la base de datos embebida de Brakvo: agregas una nota y sigue ahí cuando vuelves. Código en ejemplos/ del repositorio.</p>
+      <a href="https://github.com/shaseypr/Brakvo/blob/HEAD/ejemplos/notas.brakvo" data-es="🗒️ Ver el código" data-en="🗒️ See the code">🗒️ Ver el código</a>
+      <a class="secundario" href="./" data-es="▶ Probar en el Playground" data-en="▶ Try it in the Playground">▶ Probar en el Playground</a>
+    </article>
+  </div>
+
+  <h2 class="seccion" data-es="🏆 Retos de programación" data-en="🏆 Programming challenges">🏆 Retos de programación</h2>
+  <p class="intro" data-es="Retos cortos con meta clara. Hazlos en el Playground o en Brakvo Fácil, y cuando lo logres, comparte tu código con la comunidad." data-en="Short challenges with a clear goal. Do them in the Playground or in Brakvo Fácil, and when you crack one, share your code with the community.">Retos cortos con meta clara. Hazlos en el Playground o en Brakvo Fácil, y cuando lo logres, comparte tu código con la comunidad.</p>
+  <div class="rejilla">
+    <article class="tarjeta">
+      <span class="nivel" data-es="🌱 Principiante" data-en="🌱 Beginner">🌱 Principiante</span>
+      <h3 data-es="La cuenta del colmado" data-en="The corner-store bill">La cuenta del colmado</h3>
+      <p data-es="Escribe un programa con tres productos, su precio y cantidad. Calcula el subtotal, suma el IVU de 11.5% y muestra el total con un mensaje claro." data-en="Write a program with three products, their price and quantity. Compute the subtotal, add 11.5% sales tax, and show the total with a clear message.">Escribe un programa con tres productos, su precio y cantidad. Calcula el subtotal, suma el IVU de 11.5% y muestra el total con un mensaje claro.</p>
+      <p class="meta" data-es="🎯 Meta: total correcto y legible, sin tocar el código para cambiar precios." data-en="🎯 Goal: a correct, readable total, with prices you can change without touching the logic.">🎯 Meta: total correcto y legible, sin tocar el código para cambiar precios.</p>
+      <a href="facil.html" data-es="🌱 Empezar en Brakvo Fácil" data-en="🌱 Start in Brakvo Fácil">🌱 Empezar en Brakvo Fácil</a>
+    </article>
+    <article class="tarjeta">
+      <span class="nivel" data-es="🌱 Principiante" data-en="🌱 Beginner">🌱 Principiante</span>
+      <h3 data-es="Tabla de multiplicar con estilo" data-en="Multiplication table with style">Tabla de multiplicar con estilo</h3>
+      <p data-es="Con un bucle para, imprime la tabla del 7 del 1 al 12. Extra: marca con ⭐ los resultados mayores de 50." data-en="With a for loop, print the 7 times table from 1 to 12. Bonus: mark results over 50 with ⭐.">Con un bucle para, imprime la tabla del 7 del 1 al 12. Extra: marca con ⭐ los resultados mayores de 50.</p>
+      <p class="meta" data-es="🎯 Meta: 12 líneas exactas usando un solo bucle." data-en="🎯 Goal: exactly 12 lines using a single loop.">🎯 Meta: 12 líneas exactas usando un solo bucle.</p>
+      <a href="./" data-es="▶ Empezar en el Playground" data-en="▶ Start in the Playground">▶ Empezar en el Playground</a>
+    </article>
+    <article class="tarjeta">
+      <span class="nivel" data-es="🔥 Intermedio" data-en="🔥 Intermediate">🔥 Intermedio</span>
+      <h3 data-es="Inventario que avisa" data-en="Inventory that warns you">Inventario que avisa</h3>
+      <p data-es="Parte del ejemplo de inventario: guarda productos en una lista de estructuras y muestra solo los que tengan menos de 5 unidades, con el valor total en almacén." data-en="Start from the inventory example: store products in a list of structures and show only those with fewer than 5 units, plus the total warehouse value.">Parte del ejemplo de inventario: guarda productos en una lista de estructuras y muestra solo los que tengan menos de 5 unidades, con el valor total en almacén.</p>
+      <p class="meta" data-es="🎯 Meta: lista de productos bajos + valor total, calculado con una función." data-en="🎯 Goal: low-stock list + total value, computed by a function.">🎯 Meta: lista de productos bajos + valor total, calculado con una función.</p>
+      <a href="https://github.com/shaseypr/Brakvo/blob/HEAD/ejemplos/inventario.brakvo" data-es="📦 Partir del ejemplo" data-en="📦 Start from the example">📦 Partir del ejemplo</a>
+    </article>
+    <article class="tarjeta">
+      <span class="nivel" data-es="🔥 Intermedio" data-en="🔥 Intermediate">🔥 Intermedio</span>
+      <h3 data-es="Notas con buscador" data-en="Notes with search">Notas con buscador</h3>
+      <p data-es="Extiende la app de notas: además de agregar y listar, agrega un comando buscar que muestre solo las notas que contengan una palabra." data-en="Extend the notes app: besides adding and listing, add a search command that shows only the notes containing a word.">Extiende la app de notas: además de agregar y listar, agrega un comando buscar que muestre solo las notas que contengan una palabra.</p>
+      <p class="meta" data-es="🎯 Meta: buscar café encuentra la nota de café y ninguna otra." data-en="🎯 Goal: searching for café finds the coffee note and no other.">🎯 Meta: buscar café encuentra la nota de café y ninguna otra.</p>
+      <a href="https://github.com/shaseypr/Brakvo/blob/HEAD/ejemplos/notas.brakvo" data-es="🗒️ Partir del ejemplo" data-en="🗒️ Start from the example">🗒️ Partir del ejemplo</a>
+    </article>
+    <article class="tarjeta">
+      <span class="nivel" data-es="🎮 Juegos" data-en="🎮 Games">🎮 Juegos</span>
+      <h3 data-es="Tu Fortaleza, tus reglas" data-en="Your Fortress, your rules">Tu Fortaleza, tus reglas</h3>
+      <p data-es="Abre Fortaleza 3D, baja al código Brakvo y cambia el juego: monedas que valen 25, 5 vidas, 90 segundos y un enemigo más rápido. Ejecuta tu versión y juega." data-en="Open Fortress 3D, scroll to the Brakvo code, and change the game: coins worth 25, 5 lives, 90 seconds, and a faster enemy. Run your version and play.">Abre Fortaleza 3D, baja al código Brakvo y cambia el juego: monedas que valen 25, 5 vidas, 90 segundos y un enemigo más rápido. Ejecuta tu versión y juega.</p>
+      <p class="meta" data-es="🎯 Meta: tu versión corre con tus reglas y se puede ganar." data-en="🎯 Goal: your version runs with your rules and can be won.">🎯 Meta: tu versión corre con tus reglas y se puede ganar.</p>
+      <a data-plantilla-link="fortaleza" href="juego-3d.html?plantilla=fortaleza&amp;idioma=es" data-es="🏰 Abrir Fortaleza 3D" data-en="🏰 Open Fortress 3D">🏰 Abrir Fortaleza 3D</a>
+    </article>
+    <article class="tarjeta">
+      <span class="nivel" data-es="🎮 Juegos" data-en="🎮 Games">🎮 Juegos</span>
+      <h3 data-es="Home run o nada" data-en="Home run or nothing">Home run o nada</h3>
+      <p data-es="En Pelota 3D, ajusta la fuerza del swing fuerte en el código hasta conectar un jonrón. Comparte qué número usaste y cuántas entradas te tomó." data-en="In Baseball 3D, tune the hard-swing power in the code until you hit a home run. Share the number you used and how many innings it took.">En Pelota 3D, ajusta la fuerza del swing fuerte en el código hasta conectar un jonrón. Comparte qué número usaste y cuántas entradas te tomó.</p>
+      <p class="meta" data-es="🎯 Meta: un jonrón con tu ajuste, contado en tu mensaje a la comunidad." data-en="🎯 Goal: one home run with your tweak, told in your message to the community.">🎯 Meta: un jonrón con tu ajuste, contado en tu mensaje a la comunidad.</p>
+      <a data-plantilla-link="pelota" href="juego-3d.html?plantilla=pelota&amp;idioma=es" data-es="⚾ Abrir Pelota 3D" data-en="⚾ Open Baseball 3D">⚾ Abrir Pelota 3D</a>
+    </article>
+  </div>
+
+  <section class="panel" aria-label="Comparte tu proyecto">
+    <h2 data-es="📣 Comparte tu proyecto" data-en="📣 Share your project">📣 Comparte tu proyecto</h2>
+    <p data-es="¿Hiciste un juego, una calculadora, una app para tu negocio o resolviste un reto? Enséñalo. Cuéntanos qué hace, pega tu código Brakvo o un enlace, y lo destacamos en la galería. Los mejores proyectos de la comunidad se muestran aquí con tu nombre." data-en="Did you build a game, a calculator, an app for your business, or solve a challenge? Show it off. Tell us what it does, paste your Brakvo code or a link, and we will feature it in the gallery. The best community projects are shown here with your name.">¿Hiciste un juego, una calculadora, una app para tu negocio o resolviste un reto? Enséñalo. Cuéntanos qué hace, pega tu código Brakvo o un enlace, y lo destacamos en la galería. Los mejores proyectos de la comunidad se muestran aquí con tu nombre.</p>
+    <div class="botones">
+      <a class="boton" href="https://wa.me/17879148153?text=Hola%2C%20hice%20un%20proyecto%20en%20Brakvo%20y%20quiero%20compartirlo%20con%20la%20comunidad.%20Se%20llama%3A%20" data-es="💬 Compartir por WhatsApp" data-en="💬 Share on WhatsApp">💬 Compartir por WhatsApp</a>
+      <a class="boton secundario" href="https://github.com/shaseypr/Brakvo/issues/new?template=muestra-tu-proyecto.yml" data-es="🐙 Compartir en GitHub" data-en="🐙 Share on GitHub">🐙 Compartir en GitHub</a>
+    </div>
+    <p data-es="WhatsApp de la comunidad: 787 914 8153. En GitHub también puedes reportar errores y proponer ideas." data-en="Community WhatsApp: 787 914 8153. On GitHub you can also report bugs and propose ideas.">WhatsApp de la comunidad: 787 914 8153. En GitHub también puedes reportar errores y proponer ideas.</p>
+    <div class="botones">
+      <a class="boton secundario" href="https://github.com/shaseypr/Brakvo/issues/new?template=error.yml" data-es="🐞 Reportar un error" data-en="🐞 Report a bug">🐞 Reportar un error</a>
+      <a class="boton secundario" href="https://github.com/shaseypr/Brakvo/issues/new?template=idea.yml" data-es="💡 Proponer una idea" data-en="💡 Propose an idea">💡 Proponer una idea</a>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Reglas de la comunidad">
+    <h2 data-es="🤝 Reglas simples" data-en="🤝 Simple rules">🤝 Reglas simples</h2>
+    <ul class="reglas">
+      <li data-es="Respeto siempre: se critica el código, nunca a la persona. Aquí mucha gente está aprendiendo." data-en="Respect always: critique the code, never the person. Many people here are learning.">Respeto siempre: se critica el código, nunca a la persona. Aquí mucha gente está aprendiendo.</li>
+      <li data-es="Cero spam y cero acoso. Nada de publicidad repetida ni mensajes en cadena." data-en="Zero spam and zero harassment. No repeated ads or chain messages.">Cero spam y cero acoso. Nada de publicidad repetida ni mensajes en cadena.</li>
+      <li data-es="Comparte solo proyectos tuyos o con permiso de su autor, y da crédito cuando partas del código de otra persona." data-en="Share only your own projects or ones you have permission for, and give credit when you build on someone else's code.">Comparte solo proyectos tuyos o con permiso de su autor, y da crédito cuando partas del código de otra persona.</li>
+      <li data-es="Nada de datos personales de otros: ni teléfonos, ni direcciones, ni contraseñas, en código o mensajes." data-en="No other people's personal data: no phone numbers, addresses, or passwords in code or messages.">Nada de datos personales de otros: ni teléfonos, ni direcciones, ni contraseñas, en código o mensajes.</li>
+      <li data-es="Pregunta sin miedo y ayuda cuando puedas. Una respuesta corta y clara vale oro." data-en="Ask without fear and help when you can. A short, clear answer is worth gold.">Pregunta sin miedo y ayuda cuando puedas. Una respuesta corta y clara vale oro.</li>
+    </ul>
+  </section>
+
+  <section class="panel" aria-label="Sigue explorando Brakvo">
+    <h2 data-es="🧭 Sigue explorando" data-en="🧭 Keep exploring">🧭 Sigue explorando</h2>
+    <div class="botones">
+      <a class="boton" href="aprende.html" data-es="🎓 Curso gratis: Aprende" data-en="🎓 Free course: Learn">🎓 Curso gratis: Aprende</a>
+      <a class="boton" href="juegos.html" data-es="🎮 Juegos Brakvo" data-en="🎮 Brakvo Games">🎮 Juegos Brakvo</a>
+      <a class="boton secundario" href="librerias.html" data-es="📚 Librerías" data-en="📚 Libraries">📚 Librerías</a>
+      <a class="boton secundario" href="descargar.html" data-es="⬇️ Descargar Brakvo" data-en="⬇️ Download Brakvo">⬇️ Descargar Brakvo</a>
+      <a class="boton secundario" href="precios.html" data-es="💲 Precios" data-en="💲 Pricing">💲 Precios</a>
+      <a class="boton secundario" href="https://github.com/shaseypr/Brakvo" data-es="🐙 Repositorio en GitHub" data-en="🐙 GitHub repository">🐙 Repositorio en GitHub</a>
+      <a class="boton secundario" href="https://github.com/shaseypr/Brakvo/issues" data-es="💬 Temas abiertos en GitHub" data-en="💬 Open topics on GitHub">💬 Temas abiertos en GitHub</a>
+    </div>
+  </section>
+
+  <footer>Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.<br>© 2026 Israel Requena Arzuaga. Todos los derechos reservados.</footer>
+</main>
+<script>
+function aplicarIdioma(idioma){
+  document.documentElement.lang = idioma;
+  document.querySelectorAll('[data-es]').forEach(function(el){ el.textContent = el.getAttribute('data-' + idioma); });
+  document.getElementById('btn-es').style.background = idioma === 'es' ? 'var(--gold)' : 'var(--panel)';
+  document.getElementById('btn-es').style.color = idioma === 'es' ? '#231600' : 'var(--text)';
+  document.getElementById('btn-en').style.background = idioma === 'en' ? 'var(--gold)' : 'var(--panel)';
+  document.getElementById('btn-en').style.color = idioma === 'en' ? '#231600' : 'var(--text)';
+  document.querySelectorAll('[data-plantilla-link]').forEach(function(el){
+    el.href = 'juego-3d.html?plantilla=' + el.getAttribute('data-plantilla-link') + '&idioma=' + idioma;
+  });
+}
+document.getElementById('btn-es').addEventListener('click', function(){ aplicarIdioma('es'); });
+document.getElementById('btn-en').addEventListener('click', function(){ aplicarIdioma('en'); });
+if('serviceWorker' in navigator){var yaControlaba=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').then(function(r){if(r.update)r.update();}).catch(function(){});navigator.serviceWorker.addEventListener('controllerchange',function(){if(yaControlaba&&!sessionStorage.getItem('brakvo-sw-recargado')){sessionStorage.setItem('brakvo-sw-recargado','1');location.reload();}});}
+</script>
+</body>
+</html>

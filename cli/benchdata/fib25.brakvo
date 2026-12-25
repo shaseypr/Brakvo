@@ -1,0 +1,8 @@
+// brakvo:es
+funcion fib(n) {
+    si n < 2 { retorna n }
+    retorna fib(n - 1) + fib(n - 2)
+}
+publico funcion main() {
+    imprimir("fib(25)=${fib(25)}")
+}

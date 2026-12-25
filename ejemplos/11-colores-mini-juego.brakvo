@@ -1,0 +1,25 @@
+// brakvo:es
+// Mini-juego de consola con librerías: colores, aleatorio y matematicas.
+// En un juego 3D usa el alias para no tapar aleatorio(a, b) del juego:
+//   usar "aleatorio" como azar
+usar "colores", "matematicas", "texto"
+usar "aleatorio" como azar
+
+azar.sembrar(42)
+
+sea heroe = colores.rgb(53, 211, 255)
+sea fondo = colores.oscurecer(colores.azul, 0.5)
+imprimir("Héroe ${heroe} sobre fondo ${fondo}; texto legible: ${colores.contraste(fondo)}")
+imprimir("Mezcla héroe+dorado: ${colores.mezclar(heroe, colores.dorado)}")
+
+sea puntos = 0
+sea vida = 100
+para turno en 1..=5 {
+  sea dado = azar.dado()
+  sea premio = azar.elegir(["moneda", "gema", "estrella"])
+  puntos += dado * 10
+  vida = matematicas.limitar(vida - azar.entre(0, 12), 0, 100)
+  imprimir("Turno ${turno}: dado ${dado}, premio ${premio}, puntos ${puntos}, vida ${vida}")
+}
+imprimir("Vida final: [${texto.repetir("#", entero(vida / 10))}] ${vida}/100")
+si puntos >= 150 { imprimir("¡Ganaste con ${puntos} puntos!") } sino { imprimir("Fin del juego: ${puntos} puntos") }

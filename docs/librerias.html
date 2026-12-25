@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brakvo Librerías — 12 módulos listos para usar</title>
+<meta name="description" content="Librerías estándar de Brakvo: matemáticas, texto, listas, mapas, fechas, JSON, aleatorio, estadística, dinero, validación, colores y utilidades. En español o inglés, con usar/use.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#081c34">
+<style>
+:root{--bg:#07182b;--panel:#0d2440;--text:#f2f7ff;--muted:#b9d6ee;--accent:#35d3ff;--gold:#f5b921;--green:#22c55e;--line:#1d4d79}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#07182b,#030910);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(920px,calc(100% - 24px));margin:auto;padding:20px 0 36px}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header img{width:64px;height:64px;border-radius:15px;background:#fff;object-fit:contain}
+h1{margin:0;font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.1}.lema{color:var(--gold);font-weight:800;margin:3px 0 0}
+nav{margin-left:auto;display:flex;gap:12px;flex-wrap:wrap;align-items:center}nav a{color:var(--accent);font-weight:700;text-decoration:none}
+nav button{border:1px solid var(--line);border-radius:9px;padding:6px 12px;font-weight:900;cursor:pointer;background:var(--panel);color:var(--text)}
+nav button.activo{background:var(--gold);color:#231600;border-color:var(--gold)}
+.intro{color:var(--muted);max-width:68ch}
+section.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:18px}
+section.panel h2{margin-top:0}code{background:#04101f;border-radius:6px;padding:1px 6px;color:#9be7ff}
+pre{background:#04101f;border-radius:12px;padding:13px;overflow:auto;color:#d9f6ff;margin:10px 0}
+.buscar{width:100%;padding:13px 15px;border-radius:12px;border:1px solid var(--line);background:#04101f;color:var(--text);font-size:1rem;margin-top:16px}
+.buscar:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:16px}
+.tarjeta{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.tarjeta h2{margin:0;font-size:1.2rem}.tarjeta h2 .en{color:var(--accent);font-size:.95rem}
+.tarjeta p{margin:0;color:var(--muted)}
+.funciones{font-size:.86rem;color:var(--muted);word-break:break-word}
+.tarjeta pre{flex:1;font-size:.86rem}
+.acciones{display:flex;gap:9px;flex-wrap:wrap}
+.acciones button,.acciones a{flex:1;text-align:center;border:0;border-radius:12px;padding:11px;font-weight:900;cursor:pointer;text-decoration:none;font-size:.95rem}
+.copiar{background:var(--gold);color:#231600}.probar{background:var(--green);color:#04150a}
+.sin-resultados{color:var(--muted);text-align:center;padding:22px}
+footer{margin-top:22px;color:var(--muted);text-align:center;font-size:.88rem}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icono.png" alt="Brakvo" width="64" height="64">
+    <div>
+      <h1 data-es="📚 Brakvo Librerías" data-en="📚 Brakvo Libraries">📚 Brakvo Librerías</h1>
+      <p class="lema" data-es="12 módulos listos: importa y usa, en español o inglés." data-en="12 ready modules: import and use, in Spanish or English.">12 módulos listos: importa y usa, en español o inglés.</p>
+    </div>
+    <nav aria-label="Enlaces">
+      <button type="button" id="btn-es" class="activo">ES</button><button type="button" id="btn-en">EN</button>
+      <a href="aprende.html" data-es="Aprende" data-en="Learn">Aprende</a>
+      <a href="juegos.html" data-es="🎮 Juegos" data-en="🎮 Games">🎮 Juegos</a>
+      <a href="facil.html">Fácil</a>
+      <a href="./">Playground</a>
+    </nav>
+  </header>
+
+  <p class="intro" data-es="Las librerías viven dentro del mismo Brakvo: funcionan en el playground, en tus juegos y en Brakvo Cloud, sin red ni archivos. Sin importar, no existen: nada se agrega solo a tu programa." data-en="The libraries live inside the same Brakvo: they work in the playground, in your games and in Brakvo Cloud, with no network or files. Without importing, they do not exist: nothing is added to your program on its own.">Las librerías viven dentro del mismo Brakvo: funcionan en el playground, en tus juegos y en Brakvo Cloud, sin red ni archivos. Sin importar, no existen: nada se agrega solo a tu programa.</p>
+
+  <section class="panel" aria-label="Cómo importar">
+    <h2 data-es="🧩 Cómo importar" data-en="🧩 How to import">🧩 Cómo importar</h2>
+    <pre class="solo-es">usar "matematicas"
+imprimir(matematicas.raiz(81))        // 9
+imprimir(math.sqrt(81))               // también vale: mismo módulo
+
+usar "dinero", "estadistica"          // varios de una vez
+usar "aleatorio" como azar            // con otro nombre (alias)
+imprimir(azar.dado())</pre>
+    <pre class="solo-en" hidden>use "math"
+print(math.sqrt(81))                  // 9
+print(matematicas.raiz(81))           // also works: same module
+
+use "money", "stats"                  // several at once
+use "random" as rand                  // with another name (alias)
+print(rand.dice())</pre>
+    <p data-es="Cada función tiene nombre en español y en inglés. Copia un ejemplo de abajo, pégalo en el playground y dale Ejecutar; o escoge el ejemplo de librerías en el selector del playground." data-en="Every function has a Spanish and an English name. Copy an example below, paste it into the playground and press Run; or pick the libraries example in the playground selector.">Cada función tiene nombre en español y en inglés. Copia un ejemplo de abajo, pégalo en el playground y dale Ejecutar; o escoge el ejemplo de librerías en el selector del playground.</p>
+  </section>
+
+  <input class="buscar" id="buscar" type="search" autocomplete="off"
+    placeholder="Buscar módulo o función… ej. promedio, dinero, color"
+    aria-label="Buscar módulo o función">
+  <div class="rejilla" id="rejilla"></div>
+  <p class="sin-resultados" id="sin-resultados" hidden></p>
+
+  <footer>Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.<br>© 2026 Israel Requena Arzuaga. Todos los derechos reservados.</footer>
+</main>
+
+<script type="application/json" id="datos-librerias">
+[
+{"es":"matematicas","en":"math","descEs":"Raíz, potencias, redondeo, límites, factorial, trigonometría y constantes pi/e/tau.","descEn":"Roots, powers, rounding, clamping, factorial, trigonometry and pi/e/tau constants.","funciones":"raiz/sqrt · potencia/power · redondear/round · piso/floor · techo/ceil · limitar/clamp · es_par/is_even · factorial · mcd/gcd · porcentaje/percent · seno/sin · pi · e","codeEs":"usar \"matematicas\"\nimprimir(matematicas.raiz(81))\nimprimir(matematicas.redondear(3.14159, 2))\nimprimir(matematicas.limitar(150, 0, 100))","codeEn":"use \"math\"\nprint(math.sqrt(81))\nprint(math.round(3.14159, 2))\nprint(math.clamp(150, 0, 100))"},
+{"es":"texto","en":"text","descEs":"Mayúsculas, recortar, dividir, unir, reemplazar, buscar y quitar acentos.","descEn":"Uppercase, trim, split, join, replace, search and remove accents.","funciones":"mayusculas/upper · minusculas/lower · capitalizar/capitalize · recortar/trim · contiene/contains · reemplazar/replace · dividir/split · unir/join · repetir/repeat · quitar_acentos/remove_accents","codeEs":"usar \"texto\"\nsea nombre = texto.recortar(\"  juncos  \")\nimprimir(texto.capitalizar(nombre))\nimprimir(texto.dividir(\"pan,queso,café\", \",\"))","codeEn":"use \"text\"\nlet town = text.trim(\"  juncos  \")\nprint(text.capitalize(town))\nprint(text.split(\"bread,cheese,coffee\", \",\"))"},
+{"es":"listas","en":"lists","descEs":"Ordenar, filtrar, mapear, reducir, únicos, trozos y rangos. Acepta funciones tuyas.","descEn":"Sort, filter, map, reduce, unique, chunks and ranges. Takes your own functions.","funciones":"ordenar/sort · filtrar/filter · mapear/map · reducir/reduce · contiene/contains · unicos/unique · aplanar/flatten · trozos/chunk · rango/range · mezclar/shuffle · tomar/take","codeEs":"usar \"listas\"\nsea notas = [95, 60, 80, 70]\nimprimir(listas.ordenar(notas))\nimprimir(listas.filtrar(notas, funcion(n) { retorna n >= 70 }))","codeEn":"use \"lists\"\nlet grades = [95, 60, 80, 70]\nprint(lists.sort(grades))\nprint(lists.filter(grades, fn(n) { return n >= 70 }))"},
+{"es":"mapas","en":"maps","descEs":"Claves, valores, obtener con defecto, fusionar, entradas y pares.","descEn":"Keys, values, get with a default, merge, entries and pairs.","funciones":"claves/keys · valores/values · tiene/has · obtener/get · poner/set · quitar/remove · fusionar/merge · entradas/entries · de_pares/from_pairs · mapear_valores/map_values","codeEs":"usar \"mapas\"\nsea persona = {\"nombre\": \"Ana\", \"pueblo\": \"Juncos\"}\nimprimir(mapas.claves(persona))\nimprimir(mapas.obtener(persona, \"edad\", \"sin edad\"))","codeEn":"use \"maps\"\nlet person = {\"name\": \"Ana\", \"town\": \"Juncos\"}\nprint(maps.keys(person))\nprint(maps.get(person, \"age\", \"no age\"))"},
+{"es":"fechas","en":"dates","descEs":"Fechas como texto AAAA-MM-DD: sumar días y meses, diferencia, edad y formato.","descEn":"Dates as YYYY-MM-DD text: add days and months, difference, age and formatting.","funciones":"hoy/today · fecha/date · sumar_dias/add_days · sumar_meses/add_months · diferencia_dias/diff_days · nombre_dia/day_name · es_bisiesto/is_leap_year · formatear/format · edad/age","codeEs":"usar \"fechas\"\nsea fiesta = fechas.sumar_dias(\"2026-12-25\", 7)\nimprimir(fiesta)\nimprimir(fechas.formatear(fiesta))\nimprimir(fechas.nombre_dia(\"2026-12-25\"))","codeEn":"use \"dates\"\nlet party = dates.add_days(\"2026-12-25\", 7)\nprint(party)\nprint(dates.format(party))\nprint(dates.day_name(\"2026-12-25\"))"},
+{"es":"json","en":"json","descEs":"Convierte mapas y listas a JSON y de vuelta. Solo datos, seguro, sin sorpresas.","descEn":"Turn maps and lists into JSON and back. Data only, safe, no surprises.","funciones":"a_json/to_json · desde_json/from_json · es_valido/is_valid · codificar/stringify · decodificar/parse","codeEs":"usar \"json\"\nsea datos = {\"pueblo\": \"Juncos\", \"puntos\": [10, 20]}\nsea texto_json = json.a_json(datos)\nimprimir(texto_json)\nimprimir(json.desde_json(texto_json).pueblo)","codeEn":"use \"json\"\nlet data = {\"town\": \"Juncos\", \"points\": [10, 20]}\nlet json_text = json.to_json(data)\nprint(json_text)\nprint(json.from_json(json_text).town)"},
+{"es":"aleatorio","en":"random","descEs":"Dados, elegir, mezclar y muestras con semilla reproducible: sembrar(n) y repite igual.","descEn":"Dice, choice, shuffle and samples with a reproducible seed: seed(n) and it repeats the same.","funciones":"sembrar/seed · numero/number · entre/between · decimal_entre/float_between · elegir/choice · mezclar/shuffle · moneda/coin · dado/dice · muestra/sample","codeEs":"usar \"aleatorio\" como azar\nazar.sembrar(42)\nimprimir(azar.dado())\nimprimir(azar.elegir([\"moneda\", \"gema\", \"estrella\"]))","codeEn":"use \"random\" as rand\nrand.seed(42)\nprint(rand.dice())\nprint(rand.choice([\"coin\", \"gem\", \"star\"]))"},
+{"es":"estadistica","en":"stats","descEs":"Promedio, mediana, moda, percentil, frecuencias y resumen completo de una lista.","descEn":"Mean, median, mode, percentile, frequencies and a full summary of a list.","funciones":"suma/sum · promedio/mean · mediana/median · moda/mode · rango/range · varianza/variance · desviacion_estandar/stddev · percentil/percentile · frecuencias/frequencies · resumen/summary","codeEs":"usar \"estadistica\"\nsea notas = [95, 80, 80, 70, 100]\nimprimir(estadistica.promedio(notas))\nimprimir(estadistica.mediana(notas))\nimprimir(estadistica.resumen(notas))","codeEn":"use \"stats\"\nlet grades = [95, 80, 80, 70, 100]\nprint(stats.mean(grades))\nprint(stats.median(grades))\nprint(stats.summary(grades))"},
+{"es":"dinero","en":"money","descEs":"Formato $1,234.50, impuesto, descuento, propina, dividir la cuenta y cambio.","descEn":"$1,234.50 formatting, tax, discounts, tips, splitting the bill and change.","funciones":"formatear/format · redondear/round · impuesto/tax · con_impuesto/with_tax · precio_con_descuento/price_after_discount · propina/tip · dividir_entre/split · cambio/change · a_centavos/to_cents","codeEs":"usar \"dinero\"\nsea total = dinero.con_impuesto(100, 11.5)\nimprimir(dinero.formatear(total))\nimprimir(dinero.dividir_entre(total, 3))","codeEn":"use \"money\"\nlet total = money.with_tax(100, 11.5)\nprint(money.format(total))\nprint(money.split(total, 3))"},
+{"es":"validacion","en":"validation","descEs":"Revisa correos, teléfonos, números, fechas, URL y contraseñas fuertes. Devuelve verdadero/falso.","descEn":"Check emails, phones, numbers, dates, URLs and strong passwords. Returns true/false.","funciones":"es_correo/is_email · es_telefono/is_phone · es_numero/is_number · es_entero/is_integer · no_vacio/not_empty · entre/between · es_url/is_url · es_fecha/is_date · contrasena_fuerte/is_strong_password","codeEs":"usar \"validacion\"\nimprimir(validacion.es_correo(\"ana@ejemplo.com\"))\nimprimir(validacion.es_telefono(\"787-555-1234\"))\nimprimir(validacion.entre(85, 0, 100))","codeEn":"use \"validation\"\nprint(validation.is_email(\"ana@example.com\"))\nprint(validation.is_phone(\"787-555-1234\"))\nprint(validation.between(85, 0, 100))"},
+{"es":"colores","en":"colors","descEs":"Colores para juegos y páginas: rgb, mezclar, aclarar, oscurecer, contraste y nombres listos.","descEn":"Colors for games and pages: rgb, mix, lighten, darken, contrast and ready names.","funciones":"rgb · rgba · desde_hex/from_hex · mezclar/mix · aclarar/lighten · oscurecer/darken · invertir/invert · es_claro/is_light · contraste/contrast · dorado/gold · celeste/sky","codeEs":"usar \"colores\"\nimprimir(colores.rgb(53, 211, 255))\nimprimir(colores.mezclar(colores.azul, colores.dorado))\nimprimir(colores.contraste(colores.dorado))","codeEn":"use \"colors\"\nprint(colors.rgb(53, 211, 255))\nprint(colors.mix(colors.blue, colors.gold))\nprint(colors.contrast(colors.gold))"},
+{"es":"utilidades","en":"utils","descEs":"Ayudas generales: valor por defecto, copiar, comparar, convertir a lista y repetir con función.","descEn":"General helpers: default values, copy, compare, convert to list and repeat with a function.","funciones":"es_nulo/is_null · por_defecto/default_to · tipo/type · copiar/copy · igual/equals · es_vacio/is_empty · a_lista/to_list · repetir_veces/times · intentar/try_call · listar_modulos/list_modules","codeEs":"usar \"utilidades\"\nimprimir(utilidades.por_defecto(nulo, \"sin nombre\"))\nimprimir(utilidades.igual([1, 2], [1, 2]))\nimprimir(utilidades.listar_modulos())","codeEn":"use \"utils\"\nprint(utils.default_to(null, \"no name\"))\nprint(utils.equals([1, 2], [1, 2]))\nprint(utils.list_modules())"}
+]
+</script>
+<script>
+var idioma = 'es';
+var datos = JSON.parse(document.getElementById('datos-librerias').textContent);
+var rejilla = document.getElementById('rejilla');
+var buscar = document.getElementById('buscar');
+var sinResultados = document.getElementById('sin-resultados');
+function texto(es, en) { return idioma === 'en' ? en : es; }
+function render() {
+  var q = buscar.value.trim().toLowerCase();
+  rejilla.innerHTML = '';
+  var visibles = 0;
+  datos.forEach(function (mod) {
+    var todo = (mod.es + ' ' + mod.en + ' ' + mod.descEs + ' ' + mod.descEn + ' ' +
+      mod.funciones + ' ' + mod.codeEs + ' ' + mod.codeEn).toLowerCase();
+    if (q && todo.indexOf(q) === -1) return;
+    visibles++;
+    var tarjeta = document.createElement('article');
+    tarjeta.className = 'tarjeta';
+    var titulo = document.createElement('h2');
+    titulo.textContent = texto(mod.es, mod.en) + ' ';
+    var otro = document.createElement('span');
+    otro.className = 'en';
+    otro.textContent = '· ' + texto(mod.en, mod.es);
+    titulo.appendChild(otro);
+    var desc = document.createElement('p');
+    desc.textContent = texto(mod.descEs, mod.descEn);
+    var funciones = document.createElement('p');
+    funciones.className = 'funciones';
+    funciones.textContent = mod.funciones;
+    var codigo = document.createElement('pre');
+    codigo.textContent = texto(mod.codeEs, mod.codeEn);
+    var acciones = document.createElement('div');
+    acciones.className = 'acciones';
+    var copiar = document.createElement('button');
+    copiar.type = 'button';
+    copiar.className = 'copiar';
+    copiar.textContent = texto('📋 Copiar ejemplo', '📋 Copy example');
+    copiar.addEventListener('click', function () {
+      var ejemplo = texto(mod.codeEs, mod.codeEn);
+      function listo() {
+        copiar.textContent = texto('✅ Copiado', '✅ Copied');
+        setTimeout(render, 1400);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(ejemplo).then(listo, function () { respaldo(); });
+      } else respaldo();
+      function respaldo() {
+        var area = document.createElement('textarea');
+        area.value = ejemplo;
+        document.body.appendChild(area);
+        area.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(area);
+        listo();
+      }
+    });
+    var probar = document.createElement('a');
+    probar.className = 'probar';
+    probar.href = './';
+    probar.textContent = texto('▶ Probar en playground', '▶ Try in playground');
+    acciones.appendChild(copiar);
+    acciones.appendChild(probar);
+    tarjeta.appendChild(titulo);
+    tarjeta.appendChild(desc);
+    tarjeta.appendChild(funciones);
+    tarjeta.appendChild(codigo);
+    tarjeta.appendChild(acciones);
+    rejilla.appendChild(tarjeta);
+  });
+  sinResultados.hidden = visibles > 0;
+  sinResultados.textContent = texto(
+    'Ningún módulo coincide con esa búsqueda. Prueba: promedio, dinero, fecha, color…',
+    'No module matches that search. Try: mean, money, date, color…');
+}
+function aplicarIdioma(nuevo) {
+  idioma = nuevo;
+  document.documentElement.lang = nuevo;
+  document.querySelectorAll('[data-es]').forEach(function (el) {
+    el.textContent = el.getAttribute('data-' + nuevo);
+  });
+  document.querySelectorAll('.solo-es').forEach(function (el) { el.hidden = nuevo !== 'es'; });
+  document.querySelectorAll('.solo-en').forEach(function (el) { el.hidden = nuevo !== 'en'; });
+  document.getElementById('btn-es').className = nuevo === 'es' ? 'activo' : '';
+  document.getElementById('btn-en').className = nuevo === 'en' ? 'activo' : '';
+  buscar.placeholder = texto(
+    'Buscar módulo o función… ej. promedio, dinero, color',
+    'Search a module or function… e.g. mean, money, color');
+  render();
+}
+document.getElementById('btn-es').addEventListener('click', function () { aplicarIdioma('es'); });
+document.getElementById('btn-en').addEventListener('click', function () { aplicarIdioma('en'); });
+buscar.addEventListener('input', render);
+render();
+if ('serviceWorker' in navigator) { var yaControlaba = !!navigator.serviceWorker.controller; navigator.serviceWorker.register('sw.js').then(function (r) { if (r.update) r.update(); }).catch(function () {}); navigator.serviceWorker.addEventListener('controllerchange', function () { if (yaControlaba && !sessionStorage.getItem('brakvo-sw-recargado')) { sessionStorage.setItem('brakvo-sw-recargado', '1'); location.reload(); } }); }
+</script>
+</body>
+</html>

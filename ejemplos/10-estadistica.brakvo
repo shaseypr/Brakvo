@@ -1,0 +1,18 @@
+// brakvo:es
+// Estadística con librerías: estadistica y listas.
+// English works too: use "stats", "lists" and stats.mean(...).
+usar "estadistica", "listas"
+
+sea notas = [95, 80, 80, 70, 60, 100, 80, 90]
+sea r = estadistica.resumen(notas)
+
+imprimir("Notas: ${notas}")
+imprimir("Cantidad: ${r.conteo}  Suma: ${r.suma}")
+imprimir("Promedio: ${r.promedio}  Mediana: ${r.mediana}  Moda: ${estadistica.moda(notas)}")
+imprimir("Mínimo: ${r.minimo}  Máximo: ${r.maximo}  Rango: ${estadistica.rango(notas)}")
+imprimir("Percentil 75: ${estadistica.percentil(notas, 75)}")
+
+sea aprobadas = listas.filtrar(notas, funcion(n) { retorna n >= 70 })
+imprimir("Aprobadas (70+): ${aprobadas} = ${largo(aprobadas)} de ${largo(notas)}")
+imprimir("Ordenadas: ${listas.ordenar(notas)}")
+imprimir("Frecuencias: ${estadistica.frecuencias(notas)}")

@@ -1,0 +1,47 @@
+{
+  "Programa Brakvo (ES)": {
+    "prefix": "brakvo-es",
+    "body": ["// brakvo:es", "publico funcion main() {", "\timprimir(\"Hola, Puerto Rico\")", "\t$0", "}"],
+    "description": "Programa mínimo en español"
+  },
+  "Brakvo program (EN)": {
+    "prefix": "brakvo-en",
+    "body": ["pub fn main() {", "\tprint(\"Hello, Puerto Rico\")", "\t$0", "}"],
+    "description": "Minimal English program"
+  },
+  "Funcion": {
+    "prefix": "funcion",
+    "body": ["funcion ${1:nombre}(${2:param}) {", "\tretorna $0", "}"],
+    "description": "Función Brakvo"
+  },
+  "Si / sino": {
+    "prefix": "si",
+    "body": ["si ${1:condicion} {", "\t$2", "} sino {", "\t$0", "}"],
+    "description": "Condicional si/sino"
+  },
+  "Segun": {
+    "prefix": "segun",
+    "body": ["segun ${1:valor} {", "\tcuando ${2:1} { $3 }", "\tsino { $0 }", "}"],
+    "description": "segun/cuando/sino"
+  },
+  "Estructura": {
+    "prefix": "estructura",
+    "body": ["estructura ${1:Nombre} {", "\t${2:campo}: ${3:texto},", "\t${4:otro}: ${5:entero}", "}"],
+    "description": "Estructura tipada"
+  },
+  "Para rango": {
+    "prefix": "para",
+    "body": ["para ${1:i} en ${2:0}..${3:10} {", "\timprimir(${1:i})", "}"],
+    "description": "Bucle para con rango"
+  },
+  "Prueba": {
+    "prefix": "prueba",
+    "body": ["prueba \"${1:nombre}\" {", "\tafirma $0", "}"],
+    "description": "Prueba Brakvo"
+  },
+  "Notas con bd": {
+    "prefix": "bd",
+    "body": ["bd.abrir(\"${1:datos}\")", "bd.poner(\"${2:clave}\", ${3:valor})", "imprimir(bd.obtener(\"${2:clave}\"))"],
+    "description": "BD embebida (necesita --permitir-archivos=RUTA)"
+  }
+}

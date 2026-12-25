@@ -11,38 +11,57 @@ import (
 	"strings"
 )
 
-const version = "Brakvo 0.3.0-dev.1 (núcleo independiente, sin Blood)"
+const version = "Brakvo 0.4.0-dev.1 (independiente, compila nativo/WASM, sin Blood)"
 
 const help = `Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico.
 Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.
 
-  brakvo ejecutar archivo.brakvo [-- argumentos]
-  brakvo verificar archivo.brakvo
-  brakvo probar archivo.brakvo
+  brakvo ejecutar archivo.brakvo [capacidades] [-- argumentos]
+  brakvo verificar archivo.brakvo        (incluye chequeo de tipos gradual)
+  brakvo probar archivo.brakvo [capacidades]
+  brakvo compilar archivo.brakvo -o programa
+  brakvo compilar archivo.brakvo --wasm -o programa.wasm      (WASI: Node/wasmtime)
+  brakvo compilar archivo.brakvo --wasm-web -o programa.wasm  (navegador: +HTML)
+  brakvo compilar archivo.brakvo -o programa.exe --os=windows --arch=amd64
+  brakvo formatear archivo.brakvo [--escribir]
   brakvo traducir archivo.brakvo   (legado: sintaxis tipo Blood, opcional)
-  brakvo --version
-  brakvo --lang=en --help
+  brakvo --version | --lang=en --help
+
+Capacidades (apagadas por defecto; sin flag, archivos/http/bd/ui fallan):
+  --permitir-archivos=RUTA_BASE   archivos.* y bd.* confinados a esa carpeta
+  --permitir-red                  http.obtener/publicar (sin IPs privadas)
+  --permitir-red-local            además localhost y http.servidor (127.0.0.1)
+  --permitir-ui                   ui.servir página local segura
 
 Español con // brakvo:es en la primera línea; inglés sin encabezado.
-Núcleo propio independiente: no necesita Blood ni BRAKVO_BLOOD.
-Sandbox por defecto: los programas .brakvo no tienen acceso a shell,
-red, variables de entorno ni archivos. Solo corren cuando tú lo pides.
+Independiente: no necesita Blood ni BRAKVO_BLOOD. El ejecutable compilado
+corre sin Brakvo, sin Blood y sin Go en la máquina destino.
+Sandbox por defecto: sin shell, red, entorno ni archivos.
 `
 
 const helpEN = `Brakvo — a super-safe language created in Juncos, Puerto Rico.
 Owner: Israel Requena Arzuaga, from Juncos, Puerto Rico.
 
-  brakvo run file.brakvo [-- arguments]
-  brakvo check file.brakvo
-  brakvo test file.brakvo
+  brakvo run file.brakvo [capabilities] [-- arguments]
+  brakvo check file.brakvo            (includes gradual type checking)
+  brakvo test file.brakvo [capabilities]
+  brakvo build file.brakvo -o program
+  brakvo build file.brakvo --wasm -o program.wasm      (WASI: Node/wasmtime)
+  brakvo build file.brakvo --wasm-web -o program.wasm  (browser: +HTML)
+  brakvo format file.brakvo [--write]
   brakvo translate file.brakvo   (legacy: Blood-like syntax, optional)
-  brakvo --version
-  brakvo --lang=es --help
+  brakvo --version | --lang=es --help
+
+Capabilities (off by default; without a flag files/http/db/ui fail):
+  --allow-files=BASE_PATH   files.* and db.* confined to that folder
+  --allow-network           http.get/post (no private IPs)
+  --allow-local-network     plus localhost and http.server (127.0.0.1)
+  --allow-ui                ui.serve safe local page
 
 Spanish with // brakvo:es on line one; English with no header.
-Independent core: no Blood and no BRAKVO_BLOOD required.
-Sandbox by default: .brakvo programs have no shell, network,
-environment-variable or filesystem access. They run only when you ask.
+Independent: no Blood and no BRAKVO_BLOOD required. Compiled executables
+run without Brakvo, Blood or Go on the target machine.
+Sandbox by default: no shell, network, environment or files.
 `
 
 var english bool
@@ -105,6 +124,18 @@ func readSource(path string) ([]byte, error) {
 
 func run(args []string) int {
 	english = false
+	if payload := embeddedPayload(); payload != nil {
+		caps, rest, err := parseCaps(args)
+		if err != nil {
+			return fail("%v", err)
+		}
+		code, err := runSourceCaps(string(payload), os.Stdout, os.Stderr, rest, caps)
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "Brakvo: %v\n", err)
+			return 1
+		}
+		return code
+	}
 	for len(args) > 0 && (args[0] == "--lang=en" || args[0] == "--lang=es") {
 		english = args[0] == "--lang=en"
 		args = args[1:]
@@ -120,16 +151,13 @@ func run(args []string) int {
 	op := args[0]
 	if translated, ok := map[string]string{
 		"run": "ejecutar", "check": "verificar", "test": "probar",
-		"translate": "traducir", "build": "compilar",
+		"translate": "traducir", "build": "compilar", "compile": "compilar",
+		"format": "formatear", "fmt": "formatear",
 	}[op]; ok {
 		op = translated
 	}
 	switch op {
-	case "ejecutar", "verificar", "probar", "traducir":
-	case "compilar":
-		return fail("%s", lang(
-			"la compilación nativa/WASM todavía no está en el núcleo independiente; usa: brakvo ejecutar archivo.brakvo",
-			"native/WASM compilation is not in the independent core yet; use: brakvo run file.brakvo"))
+	case "ejecutar", "verificar", "probar", "traducir", "compilar", "formatear":
 	default:
 		return fail(lang("comando desconocido %q; usa --help", "unknown command %q; see --help"), args[0])
 	}
@@ -137,18 +165,18 @@ func run(args []string) int {
 		return fail("%s", lang("falta indicar el archivo fuente", "missing source file"))
 	}
 	src := args[1]
-	var extra []string
-	if op == "ejecutar" && len(args) > 2 {
-		if args[2] != "--" {
-			return fail("%s", lang("separa los argumentos del programa con --", "put -- before program arguments"))
-		}
-		extra = args[3:]
-	} else if op != "ejecutar" && len(args) != 2 {
-		if op == "probar" && len(args) >= 3 && (args[2] == "--baterias" || args[2] == "--batteries") {
-			return fail("%s", lang(
-				"las baterías SQLite/HTTP/UI son opcionales y todavía no están en el núcleo independiente; prueba sin --baterias",
-				"SQLite/HTTP/UI batteries are optional and not in the independent core yet; test without --batteries"))
-		}
+	rest := args[2:]
+	if op == "compilar" {
+		return runCompile(src, rest)
+	}
+	if op == "formatear" {
+		return runFormat(src, rest)
+	}
+	caps, extra, err := parseCaps(rest)
+	if err != nil {
+		return fail("%v", err)
+	}
+	if (op == "verificar" || op == "traducir") && len(extra) > 0 {
 		return fail("%s", lang("el comando recibe un solo archivo fuente", "this command takes one source file"))
 	}
 	raw, err := readSource(src)
@@ -170,11 +198,11 @@ func run(args []string) int {
 			fmt.Fprintf(os.Stderr, "Brakvo: %s: %v\n", filepath.Base(src), err)
 			return 1
 		}
-		fmt.Printf(lang("Brakvo: %s pasó la verificación (núcleo independiente, sin Blood).\n",
-			"Brakvo: %s passed verification (independent core, no Blood).\n"), filepath.Base(src))
+		fmt.Printf(lang("Brakvo: %s pasó la verificación (tipos graduales ok, sin Blood).\n",
+			"Brakvo: %s passed verification (gradual types ok, no Blood).\n"), filepath.Base(src))
 		return 0
 	case "probar":
-		failures, err := runTests(string(raw), os.Stdout, os.Stderr)
+		failures, err := runTestsCaps(string(raw), os.Stdout, os.Stderr, caps)
 		if err != nil {
 			fmt.Fprintf(os.Stderr, "Brakvo: %s: %v\n", filepath.Base(src), err)
 			return 1
@@ -184,13 +212,90 @@ func run(args []string) int {
 		}
 		return 0
 	default:
-		code, err := runSource(string(raw), os.Stdout, os.Stderr, extra)
+		code, err := runSourceCaps(string(raw), os.Stdout, os.Stderr, extra, caps)
 		if err != nil {
 			fmt.Fprintf(os.Stderr, "Brakvo: %s: %v\n", filepath.Base(src), err)
 			return 1
 		}
 		return code
 	}
+}
+
+func runCompile(src string, rest []string) int {
+	var opts compileOptions
+	out := ""
+	for i := 0; i < len(rest); i++ {
+		a := rest[i]
+		switch {
+		case a == "-o" || a == "--salida" || a == "--output":
+			if i+1 >= len(rest) {
+				return fail("%s", lang("falta la ruta tras -o", "missing path after -o"))
+			}
+			i++
+			out = rest[i]
+		case strings.HasPrefix(a, "-o="):
+			out = strings.TrimPrefix(a, "-o=")
+		case a == "--wasm":
+			opts.wasm = true
+		case a == "--wasm-web":
+			opts.wasmWeb = true
+		case strings.HasPrefix(a, "--os="):
+			opts.goos = strings.TrimPrefix(a, "--os=")
+		case strings.HasPrefix(a, "--arch="):
+			opts.goarch = strings.TrimPrefix(a, "--arch=")
+		default:
+			return fail(lang("opción de compilar desconocida %q; usa --help", "unknown build option %q; see --help"), a)
+		}
+	}
+	if out == "" {
+		base := strings.TrimSuffix(filepath.Base(src), ".brakvo")
+		out = base
+		if opts.wasm || opts.wasmWeb {
+			out = base + ".wasm"
+		} else if opts.goos == "windows" {
+			out = base + ".exe"
+		}
+	}
+	raw, err := readSource(src)
+	if err != nil {
+		return fail("%v", err)
+	}
+	method, err := compileProgram(raw, out, opts)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Brakvo: %s: %v\n", filepath.Base(src), err)
+		return 1
+	}
+	fmt.Printf(lang("Brakvo: compilado %s -> %s (%s).\n", "Brakvo: built %s -> %s (%s).\n"), filepath.Base(src), out, method)
+	return 0
+}
+
+func runFormat(src string, rest []string) int {
+	write := false
+	for _, a := range rest {
+		if a == "--escribir" || a == "--write" || a == "-w" {
+			write = true
+		} else {
+			return fail(lang("opción de formatear desconocida %q; usa --escribir", "unknown format option %q; use --write"), a)
+		}
+	}
+	raw, err := readSource(src)
+	if err != nil {
+		return fail("%v", err)
+	}
+	if _, err := parseProgram(string(raw)); err != nil {
+		fmt.Fprintf(os.Stderr, "Brakvo: %s: %v\n", filepath.Base(src), err)
+		return 1
+	}
+	formatted := formatSource(string(raw))
+	if write {
+		if err := os.WriteFile(src, []byte(formatted), 0o644); err != nil {
+			return fail("%s", lang("no pude escribir el archivo formateado", "could not write the formatted file"))
+		}
+		fmt.Printf(lang("Brakvo: %s formateado.\n", "Brakvo: %s formatted.\n"), filepath.Base(src))
+		return 0
+	}
+	fmt.Print(formatted)
+	return 0
 }
 
 // diagnosticHint is kept for the legacy translate path and old tests.

@@ -53,7 +53,8 @@ var keywords = map[string]string{
 	"prueba": "test", "afirma": "assert", "publico": "pub",
 	"privado": "priv", "constante": "const", "estructura": "struct",
 	"enumeracion": "enum", "mientras": "while", "para": "for",
-	"en": "in", "segun": "match", "romper": "break",
+	"en": "in", "segun": "match", "cuando": "case", "caso": "case",
+	"defecto": "default", "romper": "break",
 	"continua": "continue", "mutable": "mut", "mueve": "move",
 	"bucle": "loop", "falla": "fail", "intenta": "try", "captura": "catch",
 	"nulo": "nil", "nada": "nil",
@@ -375,6 +376,12 @@ type fnExpr struct {
 	params []string
 	body   []stmt
 }
+type structExpr struct {
+	base
+	name string
+	keys []string
+	vals []expr
+}
 
 type exprStmt struct {
 	base
@@ -385,6 +392,17 @@ type letStmt struct {
 	name  string
 	value expr
 	isCon bool
+	typ   string
+}
+type matchCase struct {
+	vals []expr // nil = default
+	body []stmt
+	p    pos
+}
+type matchStmt struct {
+	base
+	subject expr
+	cases   []matchCase
 }
 type assignStmt struct {
 	base
@@ -438,10 +456,26 @@ type blockStmt struct {
 }
 
 type funcDecl struct {
+	name       string
+	params     []string
+	paramTypes []string
+	retType    string
+	body       []stmt
+	p          pos
+}
+type structField struct {
+	name string
+	typ  string
+}
+type structDecl struct {
 	name   string
-	params []string
-	body   []stmt
+	fields []structField
 	p      pos
+}
+type structVal struct {
+	typeName string
+	order    []string
+	fields   map[string]any
 }
 type testDecl struct {
 	name string
@@ -449,16 +483,18 @@ type testDecl struct {
 	p    pos
 }
 type program struct {
-	funcs map[string]*funcDecl
-	tests []testDecl
-	top   []stmt
+	funcs   map[string]*funcDecl
+	structs map[string]*structDecl
+	tests   []testDecl
+	top     []stmt
 }
 
 // ---------- Parser ----------
 
 type parser struct {
-	toks []token
-	i    int
+	toks        []token
+	i           int
+	structNames map[string]bool
 }
 
 func (p *parser) cur() token { return p.toks[p.i] }
@@ -506,7 +542,8 @@ func parseProgram(src string) (prog *program, err error) {
 		return nil, lerr
 	}
 	p := &parser{toks: toks}
-	prog = &program{funcs: map[string]*funcDecl{}}
+	prog = &program{funcs: map[string]*funcDecl{}, structs: map[string]*structDecl{}}
+	p.structNames = map[string]bool{}
 	defer func() {
 		if r := recover(); r != nil {
 			if be, ok := r.(error); ok {
@@ -544,9 +581,12 @@ func parseProgram(src string) (prog *program, err error) {
 			}
 			p.next()
 			prog.tests = append(prog.tests, testDecl{unescape(nameTok.lit), p.parseBlock(), start.p})
-		case p.at("struct") || p.at("enum"):
-			// Type declarations are accepted and ignored by the core runtime;
-			// values are dynamic maps. Skip to the matching closing brace.
+		case p.at("struct"):
+			sd := p.parseStructDecl()
+			prog.structs[sd.name] = sd
+			p.structNames[sd.name] = true
+		case p.at("enum"):
+			// Enum declarations are accepted; variants are plain values for now.
 			for !p.at("{") && p.cur().kind != "eof" {
 				p.next()
 			}
@@ -615,12 +655,64 @@ func (p *parser) skipType(stops ...string) {
 	}
 }
 
+// parseTypeName consumes one type annotation and returns its canonical name.
+func (p *parser) parseTypeName() string {
+	if p.eat("[") {
+		p.expect("]")
+		_ = p.parseTypeName()
+		return "lista"
+	}
+	t := p.cur()
+	if t.kind != "ident" {
+		p.skipType(",", ")", "=", ";", "}", "{")
+		return ""
+	}
+	name := p.next().lit
+	for p.at(".") {
+		p.next()
+		name = p.expectIdent().lit
+	}
+	if p.at("<") {
+		p.skipBalanced("<", ">")
+	}
+	return normalizeType(name)
+}
+
+func (p *parser) parseStructDecl() *structDecl {
+	start := p.expect("struct")
+	name := p.expectIdent().lit
+	p.expect("{")
+	sd := &structDecl{name: name, p: start.p}
+	for !p.at("}") {
+		if p.cur().kind == "eof" {
+			panic(errAt(start.p, "falta cerrar la estructura con }", "missing closing } for struct"))
+		}
+		p.skipSemis()
+		if p.at("}") {
+			break
+		}
+		p.eat("pub")
+		p.eat("priv")
+		fname := p.expectIdent().lit
+		typ := ""
+		if p.eat(":") {
+			typ = p.parseTypeName()
+		}
+		sd.fields = append(sd.fields, structField{fname, typ})
+		p.eat(",")
+		p.skipSemis()
+	}
+	p.expect("}")
+	return sd
+}
+
 func (p *parser) parseFunc() *funcDecl {
 	start := p.expect("fn")
 	name := p.expectIdent().lit
-	params := p.parseParams()
+	params, paramTypes := p.parseParams()
+	retType := ""
 	if p.eat("->") {
-		p.skipType("{")
+		retType = p.parseTypeName()
 	}
 	// optional capability clauses: needs { ... } fails { ... }
 	for p.at("needs") || p.at("fails") {
@@ -630,26 +722,28 @@ func (p *parser) parseFunc() *funcDecl {
 		}
 	}
 	body := p.parseBlock()
-	return &funcDecl{name, params, body, start.p}
+	return &funcDecl{name: name, params: params, paramTypes: paramTypes, retType: retType, body: body, p: start.p}
 }
 
-func (p *parser) parseParams() []string {
+func (p *parser) parseParams() ([]string, []string) {
 	p.expect("(")
-	var params []string
+	var params, types []string
 	for !p.at(")") {
 		p.eat("mut")
 		p.eat("move")
 		name := p.expectIdent().lit
 		params = append(params, name)
+		typ := ""
 		if p.eat(":") {
-			p.skipType(",", ")")
+			typ = p.parseTypeName()
 		}
+		types = append(types, typ)
 		if !p.eat(",") {
 			break
 		}
 	}
 	p.expect(")")
-	return params
+	return params, types
 }
 
 func (p *parser) parseBlock() []stmt {
@@ -678,14 +772,15 @@ func (p *parser) parseStmt() stmt {
 		p.next()
 		p.eat("mut")
 		name := p.expectIdent().lit
+		typ := ""
 		if p.eat(":") {
-			p.skipType("=", ";", "}")
+			typ = p.parseTypeName()
 		}
 		var v expr
 		if p.eat("=") {
 			v = p.parseExpr()
 		}
-		return &letStmt{base{t.p}, name, v, isCon}
+		return &letStmt{base{t.p}, name, v, isCon, typ}
 	case p.at("return"):
 		p.next()
 		if p.at("}") || p.at(";") || p.cur().kind == "eof" {
@@ -744,9 +839,41 @@ func (p *parser) parseStmt() stmt {
 	case p.at("{"):
 		return &blockStmt{base{t.p}, p.parseBlock()}
 	case p.at("match"):
-		panic(errAt(t.p, "segun/match todavía no está en el núcleo independiente; usa si/sino", "match is not in the independent core yet; use if/else"))
+		p.next()
+		subject := p.parseExpr()
+		p.expect("{")
+		ms := &matchStmt{base: base{t.p}, subject: subject}
+		for !p.at("}") {
+			p.skipSemis()
+			if p.at("}") {
+				break
+			}
+			ct := p.cur()
+			mc := matchCase{p: ct.p}
+			switch {
+			case p.at("case") || p.at("cuando") || p.at("caso"):
+				p.next()
+				mc.vals = append(mc.vals, p.parseExpr())
+				for p.eat(",") {
+					mc.vals = append(mc.vals, p.parseExpr())
+				}
+			case p.at("default") || p.at("defecto") || p.at("otro") || p.at("else"):
+				p.next()
+			default:
+				panic(errfAt(ct.p, "en segun/match se esperaba cuando/case o sino/default y se encontró %q", "in match expected case or default but found %q", displayTok(ct)))
+			}
+			p.eat("=>")
+			p.eat(":")
+			mc.body = p.parseBlock()
+			ms.cases = append(ms.cases, mc)
+			p.skipSemis()
+		}
+		p.expect("}")
+		return ms
+	case p.at("struct"):
+		panic(errAt(t.p, "declara la estructura fuera de funciones, al principio del archivo", "declare structs at top level, outside functions"))
 	case p.at("provide"):
-		panic(errAt(t.p, "provide/baterías (SQLite/HTTP/UI) son opcionales y no están en el núcleo independiente todavía", "provide/batteries (SQLite/HTTP/UI) are optional and not in the independent core yet"))
+		panic(errAt(t.p, "provide es de la etapa anterior; usa las baterías con capacidades: archivos/http/bd/ui con su flag --permitir-*", "provide is from the previous stage; use capability batteries: archivos/http/bd/ui with their --permitir-* flag"))
 	}
 	x := p.parseExpr()
 	for _, op := range []string{"=", "+=", "-=", "*=", "/=", "%="} {
@@ -970,13 +1097,37 @@ func (p *parser) parsePrimary() expr {
 		return &litExpr{base{t.p}, "." + name}
 	case p.at("fn"):
 		p.next()
-		params := p.parseParams()
+		params, _ := p.parseParams()
 		if p.eat("->") {
 			p.skipType("{")
 		}
 		return &fnExpr{base{t.p}, params, p.parseBlock()}
 	case t.kind == "ident":
 		p.next()
+		if p.structNames[t.lit] && p.at("{") {
+			p.next()
+			se := &structExpr{base: base{t.p}, name: t.lit}
+			for !p.at("}") {
+				kt := p.cur()
+				var key string
+				if kt.kind == "string" {
+					key = unescape(kt.lit)
+					p.next()
+				} else {
+					key = p.expectIdent().lit
+				}
+				if !p.eat(":") {
+					p.expect("=")
+				}
+				se.keys = append(se.keys, key)
+				se.vals = append(se.vals, p.parseExpr())
+				if !p.eat(",") {
+					break
+				}
+			}
+			p.expect("}")
+			return se
+		}
 		return &varExpr{base{t.p}, t.lit}
 	}
 	panic(errfAt(t.p, "se esperaba un valor y se encontró %q", "expected a value but found %q", displayTok(t)))
@@ -1118,6 +1269,8 @@ type interp struct {
 	steps    int
 	maxSteps int
 	depth    int
+	caps     capabilities
+	db       *brakvoDB
 }
 
 type returnSignal struct{ v any }
@@ -1167,6 +1320,12 @@ func formatValue(v any) string {
 			parts = append(parts, k+": "+formatValue(x[k]))
 		}
 		return "{" + strings.Join(parts, ", ") + "}"
+	case *structVal:
+		parts := make([]string, 0, len(x.order))
+		for _, k := range x.order {
+			parts = append(parts, k+": "+formatValue(x.fields[k]))
+		}
+		return x.typeName + "{" + strings.Join(parts, ", ") + "}"
 	case *closure:
 		return lang("<funcion ", "<fn ") + x.name + ">"
 	case builtin:
@@ -1177,7 +1336,7 @@ func formatValue(v any) string {
 }
 
 func typeName(v any) string {
-	switch v.(type) {
+	switch x := v.(type) {
 	case nil:
 		return lang("nulo", "nil")
 	case bool:
@@ -1192,6 +1351,8 @@ func typeName(v any) string {
 		return lang("lista", "array")
 	case map[string]any:
 		return lang("mapa", "map")
+	case *structVal:
+		return x.typeName
 	default:
 		return lang("funcion", "function")
 	}
@@ -1318,6 +1479,10 @@ func (in *interp) makeGlobal() {
 			"Stdio": map[string]any{"write_out": writeOut, "write_err": writeErr},
 		},
 	}
+	for name := range in.prog.structs {
+		g.vars[name] = makeStructConstructor(name)
+	}
+	installBatteries(in, g)
 	for name, fn := range in.prog.funcs {
 		g.vars[name] = &closure{fn.params, fn.body, g, name}
 	}
@@ -1334,6 +1499,8 @@ func lengthOf(args []any, p pos) (any, error) {
 		return int64(len(x)), nil
 	case map[string]any:
 		return int64(len(x)), nil
+	case *structVal:
+		return int64(len(x.fields)), nil
 	}
 	return nil, errfAt(p, "largo no aplica a %s", "len does not apply to %s", typeName(args[0]))
 }
@@ -1391,6 +1558,13 @@ func pushBuiltin(in *interp, args []any, p pos) (any, error) {
 func keysBuiltin(in *interp, args []any, p pos) (any, error) {
 	if len(args) != 1 {
 		return nil, errAt(p, "claves(mapa) recibe 1 argumento", "keys(map) takes 1 argument")
+	}
+	if sv, ok := args[0].(*structVal); ok {
+		out := make([]any, len(sv.order))
+		for i, k := range sv.order {
+			out[i] = k
+		}
+		return out, nil
 	}
 	m, ok := args[0].(map[string]any)
 	if !ok {
@@ -1625,6 +1799,32 @@ func (in *interp) exec(s stmt, e *env) (err error) {
 		return errAt(st.p, formatValue(v), formatValue(v))
 	case *tryStmt:
 		return in.execTry(st, e)
+	case *matchStmt:
+		subject, err := in.eval(st.subject, e)
+		if err != nil {
+			return err
+		}
+		var def *matchCase
+		for i := range st.cases {
+			c := &st.cases[i]
+			if c.vals == nil {
+				def = c
+				continue
+			}
+			for _, ve := range c.vals {
+				v, err := in.eval(ve, e)
+				if err != nil {
+					return err
+				}
+				if valuesEqual(subject, v) {
+					return in.execBlock(c.body, newEnv(e))
+				}
+			}
+		}
+		if def != nil {
+			return in.execBlock(def.body, newEnv(e))
+		}
+		return nil
 	case *blockStmt:
 		return in.execBlock(st.body, newEnv(e))
 	case *exprStmt:
@@ -1714,6 +1914,12 @@ func (in *interp) assign(target expr, v any, e *env) error {
 			return err
 		}
 		switch o := obj.(type) {
+		case *structVal:
+			k, ok := idx.(string)
+			if !ok {
+				return errAt(t.p, "el campo de una estructura se nombra con texto", "struct field name must be a string")
+			}
+			return in.setStructField(o, k, v, t.p)
 		case []any:
 			i, ok := idx.(int64)
 			if !ok || i < 0 || i >= int64(len(o)) {
@@ -1734,6 +1940,9 @@ func (in *interp) assign(target expr, v any, e *env) error {
 		obj, err := in.eval(t.x, e)
 		if err != nil {
 			return err
+		}
+		if sv, ok := obj.(*structVal); ok {
+			return in.setStructField(sv, t.name, v, t.p)
 		}
 		if m, ok := obj.(map[string]any); ok {
 			m[t.name] = v
@@ -1772,8 +1981,8 @@ func (in *interp) eval(x expr, e *env) (any, error) {
 		if v, ok := e.get(ex.name); ok {
 			return v, nil
 		}
-		if ex.name == "sql" || ex.name == "http" || ex.name == "ui" {
-			return nil, errfAt(ex.p, "%s es una batería opcional (SQLite/HTTP/UI) y no está en el núcleo independiente todavía", "%s is an optional battery (SQLite/HTTP/UI) and is not in the independent core yet", ex.name)
+		if ex.name == "sql" || ex.name == "sqlite" {
+			return nil, errAt(ex.p, "no hay SQLite en Brakvo; usa bd.* (almacén embebido propio) con --permitir-archivos=RUTA", "there is no SQLite in Brakvo; use bd.* (built-in embedded store) with --permitir-archivos=PATH")
 		}
 		return nil, errfAt(ex.p, "nombre no declarado: %q", "undeclared name: %q", ex.name)
 	case *unaryExpr:
@@ -1880,6 +2089,15 @@ func (in *interp) eval(x expr, e *env) (any, error) {
 			return nil, err
 		}
 		switch o := obj.(type) {
+		case *structVal:
+			k, ok := idx.(string)
+			if !ok {
+				return nil, errAt(ex.p, "el campo de una estructura se nombra con texto", "struct field name must be a string")
+			}
+			if v, ok := o.fields[k]; ok {
+				return v, nil
+			}
+			return nil, errfAt(ex.p, "%s no tiene el campo %q", "%s has no field %q", o.typeName, k)
 		case []any:
 			i, ok := idx.(int64)
 			if !ok {
@@ -1916,6 +2134,12 @@ func (in *interp) eval(x expr, e *env) (any, error) {
 		if err != nil {
 			return nil, err
 		}
+		if sv, ok := obj.(*structVal); ok {
+			if v, ok := sv.fields[ex.name]; ok {
+				return v, nil
+			}
+			return nil, errfAt(ex.p, "%s no tiene el campo %q", "%s has no field %q", sv.typeName, ex.name)
+		}
 		if m, ok := obj.(map[string]any); ok {
 			if v, ok := m[ex.name]; ok {
 				return v, nil
@@ -1926,6 +2150,16 @@ func (in *interp) eval(x expr, e *env) (any, error) {
 			return lengthOf([]any{obj}, ex.p)
 		}
 		return nil, errfAt(ex.p, "%s no tiene el campo %q", "%s has no field %q", typeName(obj), ex.name)
+	case *structExpr:
+		vals := map[string]any{}
+		for i, k := range ex.keys {
+			v, err := in.eval(ex.vals[i], e)
+			if err != nil {
+				return nil, err
+			}
+			vals[k] = v
+		}
+		return in.makeStruct(ex.name, vals, ex.p)
 	case *fnExpr:
 		return &closure{ex.params, ex.body, e, "anonima"}, nil
 	case *callExpr:
@@ -2069,18 +2303,26 @@ func (in *interp) call(fn any, args []any, p pos) (result any, err error) {
 // ---------- Entry points ----------
 
 func newInterp(prog *program, out, errOut io.Writer) *interp {
-	in := &interp{out: out, errOut: errOut, prog: prog, maxSteps: 10_000_000}
+	return newInterpCaps(prog, out, errOut, capabilities{})
+}
+
+func newInterpCaps(prog *program, out, errOut io.Writer, caps capabilities) *interp {
+	in := &interp{out: out, errOut: errOut, prog: prog, maxSteps: 10_000_000, caps: caps}
 	in.makeGlobal()
 	return in
 }
 
 // runSource executes a program with the independent core. Returns a process exit code.
 func runSource(src string, out, errOut io.Writer, args []string) (int, error) {
+	return runSourceCaps(src, out, errOut, args, capabilities{})
+}
+
+func runSourceCaps(src string, out, errOut io.Writer, args []string, caps capabilities) (int, error) {
 	prog, err := parseProgram(src)
 	if err != nil {
 		return 1, err
 	}
-	in := newInterp(prog, out, errOut)
+	in := newInterpCaps(prog, out, errOut, caps)
 	if err := in.execBlock(prog.top, in.global); err != nil {
 		return 1, err
 	}
@@ -2122,12 +2364,19 @@ func runSource(src string, out, errOut io.Writer, args []string) (int, error) {
 }
 
 func checkSource(src string) error {
-	_, err := parseProgram(src)
-	return err
+	prog, err := parseProgram(src)
+	if err != nil {
+		return err
+	}
+	return staticCheck(prog)
 }
 
 // runTests executes prueba/test blocks. Returns number of failures.
 func runTests(src string, out, errOut io.Writer) (int, error) {
+	return runTestsCaps(src, out, errOut, capabilities{})
+}
+
+func runTestsCaps(src string, out, errOut io.Writer, caps capabilities) (int, error) {
 	prog, err := parseProgram(src)
 	if err != nil {
 		return 1, err
@@ -2138,7 +2387,7 @@ func runTests(src string, out, errOut io.Writer) (int, error) {
 	}
 	failures := 0
 	for _, t := range prog.tests {
-		in := newInterp(prog, out, errOut)
+		in := newInterpCaps(prog, out, errOut, caps)
 		err := func() (err error) {
 			defer func() {
 				if r := recover(); r != nil {

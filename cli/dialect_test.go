@@ -62,8 +62,8 @@ func TestAliasesReference(t *testing.T) {
 	if err := json.Unmarshal(raw, &m); err != nil {
 		t.Fatal(err)
 	}
-	if len(m) != 26 {
-		t.Fatalf("want 26 aliases, got %d", len(m))
+	if len(m) != 29 {
+		t.Fatalf("want 29 aliases, got %d", len(m))
 	}
 	for from, to := range m {
 		if len(from) < len(to) {

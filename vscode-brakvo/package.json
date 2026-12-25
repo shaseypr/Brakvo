@@ -1,0 +1,27 @@
+{
+  "name": "brakvo",
+  "displayName": "Brakvo — lenguaje súper seguro de Juncos, Puerto Rico",
+  "description": "Resaltado de sintaxis ES/EN, snippets y configuración para archivos .brakvo. Dueño: Israel Requena Arzuaga.",
+  "version": "0.4.0",
+  "publisher": "israel-requena-arzuaga",
+  "license": "MIT",
+  "engines": { "vscode": "^1.75.0" },
+  "categories": ["Programming Languages", "Snippets"],
+  "contributes": {
+    "languages": [{
+      "id": "brakvo",
+      "aliases": ["Brakvo", "brakvo"],
+      "extensions": [".brakvo"],
+      "configuration": "./language-configuration.json"
+    }],
+    "grammars": [{
+      "language": "brakvo",
+      "scopeName": "source.brakvo",
+      "path": "./syntaxes/brakvo.tmLanguage.json"
+    }],
+    "snippets": [{
+      "language": "brakvo",
+      "path": "./snippets/brakvo.json"
+    }]
+  }
+}

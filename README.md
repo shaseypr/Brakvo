@@ -5,11 +5,12 @@
 Propietario/Dueño: Israel Requena Arzuaga.
 Copyright © 2026 Israel Requena Arzuaga. Licencia MIT (ver [LICENSE](LICENSE) y [NOTICE.md](NOTICE.md)).
 
-**0.3.0-dev.1 — núcleo independiente.** Brakvo ya ejecuta programas `.brakvo`
-con su propio lexer, parser e intérprete en Go (`cli/core.go`), **sin Blood y
-sin `BRAKVO_BLOOD`**. Escribe en español (`funcion`, `sea`, `si`, `retorna`,
-`para`, `mientras`…) con `// brakvo:es`, o en inglés (`fn`, `let`, `if`,
-`return`, `for`, `while`…) sin encabezado.
+**0.4.0-dev.1 — compila nativo/WASM, baterías seguras, segun y estructuras.**
+Brakvo ejecuta y compila programas `.brakvo` con su propio lexer, parser e
+intérprete en Go (`cli/`), **sin Blood y sin `BRAKVO_BLOOD`**. Escribe en
+español (`funcion`, `sea`, `si`, `segun`, `estructura`, `retorna`…) con
+`// brakvo:es`, o en inglés (`fn`, `let`, `if`, `match`, `struct`, `return`…)
+sin encabezado. Guía rápida: [docs/guia.md](docs/guia.md).
 
 ## Úsalo ya
 
@@ -21,11 +22,15 @@ sin `BRAKVO_BLOOD`**. Escribe en español (`funcion`, `sea`, `si`, `retorna`,
 cd cli
 go test ./...
 CGO_ENABLED=0 go build -trimpath -o brakvo .
-./brakvo verificar hola.brakvo
-./brakvo ejecutar hola.brakvo
-./brakvo ejecutar ejemplo.brakvo
-./brakvo probar ejemplo.brakvo
-./brakvo --lang=en run hello.brakvo
+./brakvo verificar ejemplo2.brakvo
+./brakvo ejecutar ejemplo2.brakvo
+./brakvo probar ejemplo2.brakvo
+./brakvo compilar ejemplo.brakvo -o ejemplo        # ejecutable nativo
+./ejemplo                                          # sin Brakvo/Blood/Go
+./brakvo compilar ejemplo.brakvo --wasm -o ejemplo.wasm      # WASI
+./brakvo compilar ejemplo.brakvo --wasm-web -o ejemplo.wasm  # navegador
+./brakvo formatear ejemplo.brakvo --escribir
+./brakvo ejecutar ../ejemplos/notas.brakvo --permitir-archivos=./datos -- agregar "comprar cafe"
 ```
 
 Salida de `ejemplo.brakvo`:
@@ -37,40 +42,84 @@ fib(10) = 55
 Brakvo independiente: ok
 ```
 
-## Qué soporta el núcleo hoy
+## Qué soporta hoy (0.4)
 
-Funciones y recursión, variables y constantes, `si/sino`, `mientras`, `bucle`,
-`para x en 0..5` / `0..=5` / listas / textos / mapas, `romper`, `continua`,
-enteros, decimales, textos con interpolación `${...}`, booleanos, `nulo`,
-listas y mapas con indexación, operadores aritméticos/comparación/lógicos,
-cierres (closures), `intenta/captura`, `falla`, `afirma`, pruebas
-`prueba "nombre" { ... }`, y funciones nativas seguras: `imprimir/print`,
-`escribir/write`, `largo/len`, `texto/str`, `entero/int`, `decimal/float`,
-`tipo/type`, `agregar/push`, `claves/keys`, `absoluto/abs`, `minimo/min`,
-`maximo/max`, `rango/range`. También acepta la forma de los ejemplos
-anteriores: tipos anotados (`: u64`, `-> u64`), `needs { ... }`,
-`fails { ... }`, `std.sys.Stdio.write_out(...)` y el marcador `?`.
-Errores con línea y columna en español o inglés (`--lang=es|en`).
+- **Lenguaje:** funciones/recursión/closures, variables y constantes,
+  `si/sino`, **`segun/cuando/sino` y `match/case/default`**, `mientras`,
+  `bucle`, `para x en 0..5` / `0..=5` / listas / textos / mapas, `romper`,
+  `continua`, enteros, decimales, textos con interpolación `${...}`,
+  booleanos, `nulo`, listas y mapas, operadores completos, `intenta/captura`,
+  `falla`, `afirma`, pruebas `prueba "nombre" { ... }`.
+- **Estructuras tipadas:** `estructura Persona { nombre: texto, edad: entero }`
+  con `Persona{...}`, `Persona(...)` o `Persona({...})`, acceso/asignación de
+  campos validados y error si falta/sobra un campo o el tipo no coincide.
+- **Tipos graduales:** anota si quieres (`sea x: entero = 5`,
+  `funcion f(a: entero) -> entero`); `verificar` caza asignaciones,
+  operaciones, argumentos y retornos incompatibles cuando el tipo se conoce.
+  Lo dinámico sin anotar sigue válido.
+- **Compilar:** `compilar -o programa` produce ejecutable nativo (Linux,
+  Windows, macOS, Android/ARM con `--os/--arch`) que corre sin Brakvo, Blood
+  ni Go; `--wasm` produce WASM WASI (Node/wasmtime) y `--wasm-web` WASM de
+  navegador con HTML + `wasm_exec.js`. Método honesto: se genera un programa
+  Go con el runtime Brakvo y tu fuente embebidos y se compila AOT con el
+  toolchain de Go; sin Go, el nativo de tu plataforma sale autocontenido.
+  Aún no es un transpilador AST→máquina propio (roadmap), así que el binario
+  pesa ~8 MB y rinde parecido al intérprete (ver benchmark abajo).
+- **Baterías con capacidades** (apagadas por defecto, ver Seguridad):
+  `archivos.leer/escribir/existe/listar`, `http.obtener/publicar/servidor/
+  escuchar`, `bd.abrir/poner/obtener/borrar/claves/cerrar` (almacén embebido
+  propio clave-valor JSON persistente; **no es SQLite**) y
+  `ui.pagina/servir/escuchar`.
+- **Herramientas:** `formatear` idempotente, playground web real (editor que
+  ejecuta Brakvo en el navegador, JS puro), extensión VS Code local en
+  `vscode-brakvo/`, apps ejemplo en `ejemplos/` (notas, inventario).
+- Nativas seguras: `imprimir/print`, `escribir/write`, `largo/len`,
+  `texto/str`, `entero/int`, `decimal/float`, `tipo/type`, `agregar/push`,
+  `claves/keys`, `absoluto/abs`, `minimo/min`, `maximo/max`, `rango/range`.
+  Compatibilidad con ejemplos anteriores: `: u64`, `-> u64`, `needs/fails`,
+  `std.sys.Stdio.write_out(...)`, marcador `?`. Errores con línea/columna
+  en español o inglés (`--lang=es|en`).
+
+## Benchmark honesto (esta VM, 2026-12-25)
+
+`ejemplos/benchmark.brakvo`: fib(25) recursivo + bucle de 1,000,000
+(`fib(25)=75025 suma=2999997`), 5 corridas, AMD EPYC, Linux x86-64:
+
+| Modo | Mediana |
+|---|---|
+| Intérprete (`brakvo ejecutar`) | 0.715 s |
+| Nativo compilado (`./benchmark-nativo`) | 0.675 s |
+
+Claro: el nativo hoy embebe el mismo runtime intérprete, así que la ganancia
+es **distribución sin dependencias**, no velocidad. Sin comparaciones contra
+otros lenguajes porque no se midieron en igualdad aquí.
 
 ## Seguridad por diseño
 
 Sandbox por defecto: un programa `.brakvo` **no** tiene acceso a shell ni
-comandos, red, variables de entorno ni archivos, y no hay `eval`. La CLI solo
-ejecuta el archivo que tú indicas explícitamente, valida que sea un archivo
-regular de máximo 8 MiB, y el runtime aplica límites de pasos, recursión,
-tamaño de listas/rangos/textos, con errores claros ante índice fuera de
-rango y división por cero. Ver [SECURITY.md](SECURITY.md).
+comandos, red, variables de entorno ni archivos, y no hay `eval`. Las
+baterías se encienden solo con tu flag explícito y quedan confinadas:
+`--permitir-archivos=RUTA` (sin `../` ni symlinks que escapen, máx 4 MiB),
+`--permitir-red` (HTTP con timeout 10 s, máx 1 MiB y bloqueo anti-SSRF de
+IPs privadas/locales), `--permitir-red-local` (localhost y servidores solo
+en `127.0.0.1`) y `--permitir-ui` (página local con HTML escapado y CSP).
+Los programas compilados piden las mismas capacidades al correr; no quedan
+horneadas. Límites de pasos, recursión y tamaños siempre activos.
+Ver [SECURITY.md](SECURITY.md).
 
-## Qué todavía no
+## Qué todavía no (honesto)
 
-Sin paridad total con la etapa anterior: **no** hay compilación nativa ni
-WASM desde la CLI todavía (`compilar` lo dice claro), ni baterías
-SQLite/HTTP/UI (`baterias.brakvo` queda como referencia opcional/roadmap),
-ni `segun/match`, estructuras con campos tipados ni chequeo de tipos
-estático. El playground web sigue siendo una demo WebAssembly equivalente a
-`demo.brakvo`, no un compilador web. `traducir` y
-`compiler/Brakvo-lexer.patch` son material legado/opcional de la etapa
-derivada de Blood; **no se requieren** para usar Brakvo.
+- Compilar embebe el runtime intérprete: binario ~8 MB (WASM ~14 MB) y
+  velocidad parecida al intérprete. Transpilador AST→Go/máquina propio y
+  binarios livianos: roadmap.
+- `bd.*` es almacén clave-valor propio, **no SQLite** ni SQL. Adaptador
+  SQLite real: roadmap.
+- Sin gestor de paquetes, sin imports entre archivos, sin enumeraciones con
+  semántica completa, sin servidor HTTP público (solo `127.0.0.1`).
+- Playground JS es un subconjunto del lenguaje (sin baterías ni tipos
+  estáticos); la CLI Go es la referencia completa.
+- `traducir` y `compiler/Brakvo-lexer.patch` son legado opcional de la etapa
+  derivada de Blood; **no se requieren** para usar Brakvo.
 
 ## Propiedad y licencias
 
@@ -79,5 +128,5 @@ etapa) es de su dueño, Israel Requena Arzuaga, bajo licencia MIT. El material
 derivado/legado de Blood conserva sus avisos y licencias MIT de origen; ver
 [NOTICE.md](NOTICE.md) y [licenses/](licenses/) para la separación exacta.
 
-- [Documentación en español](cli/LEEME.md) · [English documentation](cli/README.md)
+- [Guía rápida](docs/guia.md) · [Documentación en español](cli/LEEME.md) · [English documentation](cli/README.md) · [Extensión VS Code](vscode-brakvo/README.md)
 - [Seguridad](SECURITY.md) · [Hoja de ruta](docs/roadmap.md) · [Propiedad y avisos](NOTICE.md)

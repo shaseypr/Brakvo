@@ -1,0 +1,21 @@
+// brakvo:es
+// App ejemplo: inventario con archivos.* + página ui.* segura.
+// Uso: brakvo ejecutar ejemplos/inventario.brakvo --permitir-archivos=./datos --permitir-ui
+// Luego abre http://127.0.0.1:8765/ (Ctrl+C para parar).
+estructura Producto {
+    nombre: texto,
+    cantidad: entero,
+    precio: decimal
+}
+
+publico funcion main() {
+    archivos.escribir("inventario.txt", "cafe,12,4.50\npan,30,1.25\nleche,8,3.75\n")
+    sea lineas = archivos.leer("inventario.txt")
+    imprimir("Inventario guardado y leído desde la carpeta permitida:")
+    imprimir(lineas)
+    sea cafe = Producto{nombre: "cafe", cantidad: 12, precio: 4.5}
+    imprimir("Producto destacado: ${cafe.nombre} x${cafe.cantidad} precio ${cafe.precio}")
+    imprimir("Sirviendo página en http://127.0.0.1:8765/ (Ctrl+C para parar)")
+    ui.servir(8765, "Inventario Brakvo", "Cafe x12, pan x30, leche x8. Hecho en Juncos, Puerto Rico.")
+    retorna 0
+}

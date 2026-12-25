@@ -1,0 +1,26 @@
+// brakvo:es
+// App ejemplo: notas persistentes con bd.* (almacén embebido propio, no SQLite).
+// Uso: brakvo ejecutar ejemplos/notas.brakvo --permitir-archivos=./datos -- agregar "comprar cafe"
+//      brakvo ejecutar ejemplos/notas.brakvo --permitir-archivos=./datos -- listar
+publico funcion main(argumentos) {
+    bd.abrir("notas")
+    si largo(argumentos) >= 2 && argumentos[0] == "agregar" {
+        sea total = bd.obtener("total")
+        si total == nulo { total = 0 }
+        total = total + 1
+        bd.poner("nota-${total}", argumentos[1])
+        bd.poner("total", total)
+        imprimir("Nota ${total} guardada: ${argumentos[1]}")
+        retorna 0
+    }
+    sea total = bd.obtener("total")
+    si total == nulo || total == 0 {
+        imprimir("No hay notas. Agrega una: -- agregar \"tu nota\"")
+        retorna 0
+    }
+    para i en 1..=total {
+        sea clave = "nota-" + texto(i)
+        imprimir("${i}. ${bd.obtener(clave)}")
+    }
+    retorna 0
+}

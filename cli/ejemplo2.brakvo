@@ -1,0 +1,39 @@
+// brakvo:es
+// Brakvo 0.4: segun, estructuras tipadas y tipos graduales.
+estructura Persona {
+    nombre: texto,
+    pueblo: texto,
+    edad: entero
+}
+
+funcion saludo(p: Persona) -> texto {
+    segun p.pueblo {
+        cuando "Juncos" {
+            retorna "¡Qué es la que hay, ${p.nombre}, de Juncos!"
+        }
+        cuando "Humacao", "Las Piedras" {
+            retorna "Saludos, ${p.nombre}, del este."
+        }
+        sino {
+            retorna "Hola, ${p.nombre}."
+        }
+    }
+}
+
+publico funcion main() {
+    sea israel: Persona = Persona{nombre: "Israel", pueblo: "Juncos", edad: 42}
+    imprimir(saludo(israel))
+    imprimir("${israel.nombre} tiene ${israel.edad} años y tipo=${tipo(israel)}")
+    sea nota: entero = 95
+    segun nota {
+        cuando 100 { imprimir("perfecto") }
+        cuando 95 { imprimir("excelente") }
+        sino { imprimir("sigue practicando") }
+    }
+}
+
+prueba "estructura y segun" {
+    sea p = Persona("Ana", "Humacao", 30)
+    afirma p.edad == 30
+    afirma saludo(p) == "Saludos, Ana, del este."
+}

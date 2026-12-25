@@ -1,0 +1,13 @@
+// brakvo:es
+// Benchmark reproducible: fib recursivo + bucle de suma.
+funcion fib(n) {
+    si n < 2 { retorna n }
+    retorna fib(n - 1) + fib(n - 2)
+}
+publico funcion main() {
+    sea total = 0
+    para i en 0..1000000 {
+        total = total + i % 7
+    }
+    imprimir("fib(25)=${fib(25)} suma=${total}")
+}

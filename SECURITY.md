@@ -18,8 +18,8 @@ tokens o claves. Incluye versión, pasos para reproducir y un ejemplo mínimo
 
 | Versión | Soporte |
 |---|---|
-| 0.3.0-dev.1 (núcleo independiente) | Sí, línea actual |
-| 0.2.0-dev.2 y anteriores (dependían de Blood) | No; actualiza a 0.3+ |
+| 0.4.0-dev.1 (nativo/WASM + baterías seguras) | Sí, línea actual |
+| 0.3.0-dev.1 y anteriores | No; actualiza a 0.4+ |
 
 ## Política de divulgación
 
@@ -31,8 +31,18 @@ favor da un tiempo razonable para corregir antes de divulgar públicamente.
 
 - **Sandbox por defecto:** los programas `.brakvo` no tienen acceso a
   shell/comandos, red, variables de entorno ni sistema de archivos. No hay
-  `eval` ni carga dinámica de código. Cualquier capacidad futura de ese tipo
-  requerirá un flag explícito del usuario.
+  `eval` ni carga dinámica de código.
+- **Capacidades explícitas (0.4):** `archivos.*`/`bd.*` solo con
+  `--permitir-archivos=RUTA_BASE`, confinados a esa carpeta (rutas relativas,
+  sin `../`, symlinks que escapen rechazados, máx 4 MiB por archivo, bd máx
+  16 MiB con guardado atómico). `http.*` cliente solo con `--permitir-red`:
+  solo http/https, timeout 10 s, respuesta máx 1 MiB, máximo 5 redirecciones
+  y bloqueo anti-SSRF de IPs privadas/loopback/link-local resueltas en el
+  dialer; `--permitir-red-local` lo levanta a propósito. Servidores
+  `http.servidor`/`ui.servir` escuchan **solo en 127.0.0.1**, con timeouts y
+  cuerpo máx 1 MiB; UI escapa todo HTML y envía CSP restrictiva. Sin el flag
+  correspondiente, cada llamada de batería falla con error claro (probado en
+  tests). Los ejecutables compilados exigen los mismos flags al correr.
 - **Sin `unsafe`** en el código Go del núcleo y sin dependencias externas
   (solo biblioteca estándar de Go).
 - **Límites seguros:** archivo fuente máximo 8 MiB y regular (symlinks solo

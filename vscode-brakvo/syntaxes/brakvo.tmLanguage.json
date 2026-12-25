@@ -1,0 +1,54 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Brakvo",
+  "scopeName": "source.brakvo",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#numbers" },
+    { "include": "#keywords" },
+    { "include": "#types" },
+    { "include": "#builtins" },
+    { "include": "#functions" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        { "name": "comment.line.double-slash.brakvo", "match": "//.*$" },
+        { "name": "comment.block.brakvo", "begin": "/\\*", "end": "\\*/" }
+      ]
+    },
+    "strings": {
+      "patterns": [{
+        "name": "string.quoted.double.brakvo",
+        "begin": "\"", "end": "\"",
+        "patterns": [
+          { "name": "constant.character.escape.brakvo", "match": "\\\\." },
+          { "name": "variable.interpolation.brakvo", "begin": "\\$\\{", "end": "\\}", "patterns": [{ "include": "$self" }] }
+        ]
+      }]
+    },
+    "numbers": {
+      "patterns": [{ "name": "constant.numeric.brakvo", "match": "\\b\\d+(\\.\\d+)?(u8|u16|u32|u64|i64|f64)?\\b" }]
+    },
+    "keywords": {
+      "patterns": [
+        { "name": "keyword.control.brakvo", "match": "\\b(si|sino|segun|cuando|caso|defecto|mientras|para|en|bucle|romper|continua|retorna|intenta|captura|falla|afirma|if|else|match|case|default|while|for|in|loop|break|continue|return|try|catch|fail|assert)\\b" },
+        { "name": "keyword.declaration.brakvo", "match": "\\b(funcion|fn|sea|let|constante|const|estructura|struct|enumeracion|enum|publico|privado|pub|priv|prueba|test|mutable|mut)\\b" },
+        { "name": "constant.language.brakvo", "match": "\\b(verdadero|falso|nulo|nada|true|false|nil|null)\\b" }
+      ]
+    },
+    "types": {
+      "patterns": [{ "name": "support.type.brakvo", "match": "\\b(texto|entero|decimal|booleano|lista|mapa|cualquiera|string|str|int|float|bool|array|map|any|u8|u16|u32|u64|i64|f64)\\b" }]
+    },
+    "builtins": {
+      "patterns": [
+        { "name": "support.function.builtin.brakvo", "match": "\\b(imprimir|print|println|escribir|write|largo|len|texto|str|entero|int|decimal|float|tipo|type|agregar|push|claves|keys|absoluto|abs|minimo|min|maximo|max|rango|range)\\b" },
+        { "name": "support.class.battery.brakvo", "match": "\\b(archivos|files|http|bd|db|ui|std)\\b" }
+      ]
+    },
+    "functions": {
+      "patterns": [{ "name": "entity.name.function.brakvo", "match": "\\b[A-Za-z_][A-Za-z0-9_]*(?=\\s*\\()" }]
+    }
+  }
+}

@@ -1,26 +1,18 @@
 // brakvo:es
-namespace brakvo_ejemplos;
-
-prueba "Brakvo package: SQLite in memory" {
-    provide { std.sys.Clock.Fixed, std.sys.MemFs } {
-        provide { sql.sqlite.Memory } {
-            sql.exec_script("CREATE TABLE saludos(valor TEXT NOT NULL)")?
-            sea _ = sql.exec("INSERT INTO saludos(valor) VALUES (?)", [sql.text("Hola, Brakvo")])?
-            afirma sql.scalar<str>("SELECT valor FROM saludos", [])? == "Hola, Brakvo"
-        }
+// Baterías con capacidades explícitas (Brakvo 0.4). Sin flags, todo falla
+// con error claro. Pruébalo así:
+//   brakvo ejecutar baterias.brakvo --permitir-archivos=./datos --permitir-ui
+// bd.* es el almacén embebido propio de Brakvo (clave-valor JSON), NO SQLite.
+publico funcion main() {
+    intenta {
+        archivos.escribir("saludo.txt", "Hola, Puerto Rico")
+        imprimir(archivos.leer("saludo.txt"))
+        bd.abrir("ejemplo")
+        bd.poner("saludo", "Hola, Juncos")
+        imprimir(bd.obtener("saludo"))
+        imprimir(ui.pagina("Brakvo", "Página segura generada por ui.pagina"))
+    } captura e {
+        imprimir("Capacidad no permitida o error: ${e}")
+        imprimir("Corre con: brakvo ejecutar baterias.brakvo --permitir-archivos=./datos")
     }
-}
-
-prueba "Brakvo package: offline HTTP" {
-    provide { http.Client.Stub(.empty()) } {
-        http.ClientStubCtrl.on_get("/saludo", 200u16, "Hola, Brakvo")
-        sea respuesta = http.Client.execute(http.ClientRequest.get("/saludo"))?
-        afirma respuesta.status == 200u16
-        afirma respuesta.body.view_of().eq(std.bytes.of_str("Hola, Brakvo").view_of())
-    }
-}
-
-prueba "Brakvo package: headless UI surface" {
-    sea escena = ui.web.Surface.open<u8>(320.0, 240.0, verdadero)
-    afirma ui.web.Surface.focus_value(escena) is .None
 }

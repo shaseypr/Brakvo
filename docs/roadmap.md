@@ -4,6 +4,14 @@
 
 ## Entregado
 
+- `0.4.0-dev.1`: **compila nativo y WASM** (`compilar`, `--wasm` WASI,
+  `--wasm-web` navegador, cross-compile `--os/--arch`), **baterías con
+  capacidades explícitas** (`archivos.*`, `http.*` anti-SSRF, `bd.*` almacén
+  embebido propio persistente —no SQLite—, `ui.*` local escapada),
+  **`segun/cuando/sino` + `match/case/default`**, **estructuras tipadas**,
+  **chequeo de tipos gradual** en `verificar`, **formateador** idempotente,
+  **playground web real** (editor JS puro que ejecuta Brakvo), **extensión
+  VS Code** local, guía rápida y apps ejemplo (notas, inventario).
 - `0.3.0-dev.1`: **núcleo independiente de Blood** — lexer, parser e
   intérprete propios en Go, sandbox por defecto (sin shell/red/archivos/
   entorno), español e inglés, funciones/recursión, condicionales, bucles,
@@ -15,13 +23,12 @@
 
 ## Pendiente
 
-- Compilación nativa y WebAssembly desde el núcleo propio.
-- Baterías opcionales seguras (SQLite/HTTP/UI) con capacidades explícitas
-  por flag del usuario, nunca por defecto.
-- `segun/match`, estructuras/enumeraciones con semántica completa y chequeo
-  de tipos estático opcional.
-- Playground web que compile/ejecute código editable con el núcleo propio.
-- Gestor de paquetes y biblioteca estándar más amplia, sin romper el sandbox.
+- Transpilador AST→Go/máquina propio: binarios livianos y velocidad real
+  (hoy el nativo embebe el runtime intérprete, ~8 MB, rinde parecido).
+- Adaptador SQLite real además del almacén `bd.*` propio.
+- Imports entre archivos/módulos y gestor de paquetes, sin romper el sandbox.
+- Enumeraciones con semántica completa; tipos más estrictos opcionales.
+- Publicar la extensión VS Code al marketplace y binarios firmados.
 
 ## Backlog, sin iniciar
 

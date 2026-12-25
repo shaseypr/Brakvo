@@ -1,45 +1,31 @@
-# Brakvo 0.3.0-dev.1 — independent CLI
+# Brakvo 0.4.0-dev.1 — independent CLI
 
 **Brakvo — a super-safe language created in Juncos, Puerto Rico. Owner: Israel Requena Arzuaga, from Juncos, Puerto Rico.**
 Copyright © 2026 Israel Requena Arzuaga. MIT license.
 
-The core is original (lexer, parser and interpreter in `core.go`): **no
-Blood and no `BRAKVO_BLOOD` required**, no network or shell, and programs run
-in a sandbox with no filesystem, environment or command access.
-
-## Use
+Own lexer, parser, interpreter, gradual types, capability batteries and
+compiler in Go: **no Blood and no `BRAKVO_BLOOD` required**. Write Spanish
+with `// brakvo:es` or English with no header; both keyword sets work.
 
 ```sh
 cd cli
 go test ./...
 CGO_ENABLED=0 go build -trimpath -o brakvo .
 ./brakvo --lang=en --help
-./brakvo --lang=en check hello.brakvo
-./brakvo --lang=en run hello.brakvo
-./brakvo ejecutar ejemplo.brakvo
-./brakvo probar ejemplo.brakvo
-./brakvo run program.brakvo -- arg1 arg2
+./brakvo check ejemplo2.brakvo
+./brakvo run hello.brakvo
+./brakvo build ejemplo.brakvo -o ejemplo && ./ejemplo
+./brakvo build ejemplo.brakvo --wasm -o ejemplo.wasm
+./brakvo format ejemplo.brakvo --write
+./brakvo run ../ejemplos/notas.brakvo --allow-files=./datos -- agregar "comprar cafe"
 ```
 
-Spanish with `// brakvo:es` on line one (26 keywords in `palabras.json`);
-English with no header. Both keyword sets and native functions
-(`imprimir/print`, `largo/len`, …) are accepted.
-
-## Example
-
-```brakvo
-pub fn fib(n) {
-    if n < 2 { return n }
-    return fib(n - 1) + fib(n - 2)
-}
-pub fn main() {
-    println("fib(10) = ${fib(10)}")
-}
-```
-
-## Honest limits
-
-No native/WASM compilation yet (`build` says so), no SQLite/HTTP/UI
-batteries, no `match`, no static type checking. `translate` is optional
-legacy output toward Blood-like syntax. See `../README.md`, `../SECURITY.md`
-and `../docs/roadmap.md`.
+Language: functions/recursion/closures, `if/else`, `match/case/default`
+(`segun/cuando/sino`), loops, typed structs (`struct Persona { nombre: texto }`
+/ `estructura`), gradual type checking in `check`, lists/maps, string
+interpolation, `try/catch`, tests. Capabilities are off by default:
+`--allow-files=BASE`, `--allow-network` (SSRF-blocked), `--allow-local-network`,
+`--allow-ui`; without a flag `files/http/db/ui` fail clearly. `db.*` is
+Brakvo's own embedded persistent key-value store, not SQLite. Building uses
+the Go toolchain when present; the resulting executable runs without Brakvo,
+Blood or Go. See [../docs/guia.md](../docs/guia.md) (Spanish quick guide).

@@ -24,5 +24,8 @@
   "bucle": "loop",
   "falla": "fail",
   "intenta": "try",
-  "captura": "catch"
+  "captura": "catch",
+  "cuando": "case",
+  "caso": "case",
+  "defecto": "default"
 }

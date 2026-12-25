@@ -1,12 +1,14 @@
 /* Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.
    Service worker: la app funciona sin internet; precios/compra siempre frescos de la red. */
 'use strict';
-var CACHE = 'brakvo-v11-consola';
+var CACHE = 'brakvo-v12-lucha';
 var ESTATICOS = [
   '/', '/index.html', '/aprende.html', '/juego-pelota.html', '/descargar.html',
   '/facil.html', '/cloud.html', '/brakvo-engine.js', '/motor-juegos.js',
   '/juegos.html', '/juego-3d.html', '/plataformas.html', '/en-vivo.html', '/librerias.html', '/comunidad.html', '/manifest.webmanifest',
-  '/plataformas-logo.png', '/plataformas-icono.png', '/consola.html', '/icono-192.png', '/icono-512.png', '/apple-touch-icon.png', '/icono.png', '/logo.png', '/favicon.ico'
+  '/plataformas-logo.png', '/plataformas-icono.png', '/consola.html', '/lucha.html', '/lucha-logo.webp',
+  '/lucha/kael.webp', '/lucha/amanita.webp', '/lucha/guardian.webp', '/lucha/robot.webp',
+  '/lucha/arena-fortaleza.webp', '/lucha/arena-cueva.webp', '/lucha/arena-volcan.webp', '/icono-192.png', '/icono-512.png', '/apple-touch-icon.png', '/icono.png', '/logo.png', '/favicon.ico'
 ];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ESTATICOS); }).then(function () { return self.skipWaiting(); }));
@@ -22,7 +24,7 @@ self.addEventListener('fetch', function (e) {
   // Compra, precios y JUEGOS: siempre red primero, nunca una copia vieja.
   // Así un arreglo de juego-3d/juego-pelota/motor llega sin borrar datos;
   // si no hay internet, se usa la copia guardada.
-  var esJuego = /juegos?(-3d|-pelota)?\.html$/.test(url.pathname) || /plataformas\.html$/.test(url.pathname) || /en-vivo/.test(url.pathname) ||
+  var esJuego = /juegos?(-3d|-pelota)?\.html$/.test(url.pathname) || /plataformas\.html$/.test(url.pathname) || /lucha\.html$/.test(url.pathname) || /en-vivo/.test(url.pathname) ||
                 url.pathname.indexOf('motor-juegos.js') !== -1 ||
                 url.pathname.indexOf('brakvo-engine.js') !== -1;
   var fresco = url.pathname.indexOf('descargas') !== -1 || url.pathname.indexOf('precios') !== -1 || url.pathname.indexOf('tienda') !== -1 || url.pathname.indexOf('gracias') !== -1 ||

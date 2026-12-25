@@ -1,0 +1,30 @@
+BRAKVO PARA macOS
+Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.
+Licencia Propietaria Brakvo (ver LICENSE.txt). Gratis para personas:
+puedes escribir, ejecutar y vender tus propios programas en Brakvo.
+
+CUAL PAQUETE BAJO
+- Mac con chip Apple (M1, M2, M3, M4...): Brakvo-macOS-AppleSilicon.zip
+- Mac Intel (antes de 2021 aprox.): Brakvo-macOS-Intel.zip
+  Para saberlo: menu Apple > Acerca de esta Mac > Chip/Procesador.
+
+INSTALAR (1 minuto)
+1. Descomprime el ZIP.
+2. Clic derecho (o Control+clic) en Instalar-Brakvo.command y toca
+   "Abrir". Si macOS avisa que es de un desarrollador no identificado,
+   toca "Abrir" otra vez. Es normal: Brakvo aun no tiene firma digital
+   de Apple. Si no deja, ve a Ajustes > Privacidad y seguridad y toca
+   "Abrir de todas formas".
+3. Al terminar veras en pantalla: Hola desde Brakvo
+
+USARLO
+- Abre una terminal nueva y escribe:  brakvo ejecutar hola.brakvo
+  (hay un hola.brakvo de ejemplo en tu Escritorio)
+- Tu primer programa: crea un archivo llamado hola.brakvo con esto:
+    // brakvo:es
+    imprimir("Hola desde Brakvo")
+- Curso gratis: https://brakvo.pages.dev/aprende.html
+- Sin instalar nada, en el navegador: https://brakvo.pages.dev/
+
+DESINSTALAR
+En la terminal:  rm ~/.local/bin/brakvo

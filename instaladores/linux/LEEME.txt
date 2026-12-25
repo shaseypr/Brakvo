@@ -1,0 +1,25 @@
+BRAKVO PARA LINUX (x86_64)
+Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.
+Licencia Propietaria Brakvo (ver LICENSE.txt). Gratis para personas:
+puedes escribir, ejecutar y vender tus propios programas en Brakvo.
+
+INSTALAR (1 minuto)
+1. Descomprime el paquete.
+2. En la terminal, dentro de la carpeta:  bash instalar.sh
+   (o doble clic si tu sistema lo permite)
+3. Al terminar veras en pantalla: Hola desde Brakvo
+Se instala en ~/.local/bin/brakvo, sin sudo y sin tocar el sistema.
+Si tu maquina es ARM64 (Raspberry Pi, etc.), baja el ZIP completo de
+binarios: https://github.com/shaseypr/Brakvo/releases/tag/v0.4.0-dev.1
+
+USARLO
+- Abre una terminal nueva y escribe:  brakvo ejecutar hola.brakvo
+- Doble clic en archivos .brakvo si tu escritorio acepto la asociacion.
+- Tu primer programa: crea un archivo llamado hola.brakvo con esto:
+    // brakvo:es
+    imprimir("Hola desde Brakvo")
+- Curso gratis: https://brakvo.pages.dev/aprende.html
+- Sin instalar nada, en el navegador: https://brakvo.pages.dev/
+
+DESINSTALAR
+bash desinstalar.sh

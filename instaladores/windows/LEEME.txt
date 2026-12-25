@@ -1,0 +1,26 @@
+BRAKVO PARA WINDOWS
+Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.
+Licencia Propietaria Brakvo (ver LICENSE.txt). Gratis para personas:
+puedes escribir, ejecutar y vender tus propios programas en Brakvo.
+
+INSTALAR (1 minuto)
+1. Descomprime este ZIP en una carpeta.
+2. Doble clic en Instalar-Brakvo.bat.
+   - Si Windows SmartScreen avisa que es un programa sin firma digital,
+     toca "Mas informacion" y luego "Ejecutar de todas formas".
+     Es normal en programas nuevos sin certificado de firma.
+3. Al terminar veras en pantalla: Hola desde Brakvo
+
+USARLO
+- Doble clic en cualquier archivo .brakvo (hay un hola.brakvo de
+  ejemplo en tu Escritorio).
+- O abre una terminal nueva y escribe:  brakvo ejecutar hola.brakvo
+- Tu primer programa: crea un archivo llamado hola.brakvo con esto:
+    // brakvo:es
+    imprimir("Hola desde Brakvo")
+- Curso gratis: https://brakvo.pages.dev/aprende.html
+- Sin instalar nada, en el navegador: https://brakvo.pages.dev/
+
+DESINSTALAR
+Doble clic en Desinstalar-Brakvo.bat. Quita el programa, la
+asociacion .brakvo y la entrada del PATH. Tus archivos se quedan.

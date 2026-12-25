@@ -45,13 +45,16 @@ details p{color:var(--muted)}pre{background:#010409;border:1px solid var(--line)
 footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;text-align:center}
 @media(max-width:720px){.juego{grid-template-columns:1fr}.campo{height:300px}.botones{grid-template-columns:1fr}.botones button{min-height:56px}}
 </style>
+<meta name="theme-color" content="#0e1218">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
 <main>
   <header class="brand">
     <a class="name" href="./">Brakvo</a>
     <nav aria-label="Enlaces de Brakvo">
-      <a href="./">Playground</a><a href="aprende.html">Aprende gratis</a><a href="juego-pelota.html" aria-current="page">⚾ Jugar pelota</a><a href="precios.html">Precios</a><a href="cloud.html">Cloud</a>
+      <a href="./">Playground</a><a href="aprende.html">Aprende gratis</a><a href="juego-pelota.html" aria-current="page">⚾ Jugar pelota</a><a href="descargar.html">Descargar</a><a href="precios.html">Precios</a><a href="cloud.html">Cloud</a>
     </nav>
   </header>
 
@@ -372,5 +375,6 @@ funcion decidir(accion, zona, calidad, bolas, strikes, b1, b2, b3, outs) {
   nuevoJuego();
 })();
 </script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(function(){});</script>
 </body>
 </html>

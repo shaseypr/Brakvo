@@ -46,6 +46,9 @@ footer nav{justify-content:center;margin-bottom:8px}
 @media(max-width:620px){.planes,.faq,.cloud-grid{grid-template-columns:1fr}}
 @media(max-width:700px){.planes{grid-template-columns:1fr}.cloud-grid{grid-template-columns:1fr}.faq{grid-template-columns:1fr}}
 </style>
+<meta name="theme-color" content="#0e1218">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
 <main>
@@ -56,6 +59,7 @@ footer nav{justify-content:center;margin-bottom:8px}
       <a href="aprende.html">Aprende gratis</a>
       <a href="juego-pelota.html">⚾ Jugar pelota</a>
       <a href="precios.html" aria-current="page">Precios</a>
+      <a href="descargar.html">Descargar</a>
       <a href="cloud.html">Cloud</a>
       <a href="https://github.com/shaseypr/Brakvo">GitHub</a>
     </nav>
@@ -119,7 +123,7 @@ footer nav{justify-content:center;margin-bottom:8px}
     <nav aria-label="Enlaces finales">
       <a href="./">Playground</a>
       <a href="cloud.html">Cloud</a>
-      <a href="https://github.com/shaseypr/Brakvo/releases">Descargas</a>
+      <a href="descargar.html">Descargar</a>
       <a href="https://github.com/shaseypr/Brakvo">GitHub</a>
     </nav>
     <p>Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.<br>© 2026 Israel Requena Arzuaga. Todos los derechos reservados.</p>
@@ -162,5 +166,6 @@ footer nav{justify-content:center;margin-bottom:8px}
   });
 })();
 </script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(function(){});</script>
 </body>
 </html>

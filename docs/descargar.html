@@ -1,0 +1,201 @@
+<!doctype html>
+<!-- Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico. © 2026 Israel Requena Arzuaga. Todos los derechos reservados. Licencia Propietaria Brakvo. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Descarga Brakvo gratis: versión Fácil para principiantes sin terminal y versión Regular completa para Windows, Mac y Linux. App instalable para Android y iPhone.">
+<meta name="theme-color" content="#0e1218">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Brakvo | Descargar</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1218;--panel:#171e28;--panel2:#10161f;--line:#35424f;--text:#f4f7fa;--muted:#c2cdd8;--accent:#afff59;--accent-ink:#16210d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(860px,calc(100% - 28px));margin:auto;padding:16px 0 28px}
+a{color:var(--accent)}
+.brand{display:flex;gap:10px;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.name{font-weight:800;font-size:20px;color:var(--text);text-decoration:none}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-weight:700;font-size:13px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel2)}
+.hero{text-align:center;margin:20px 0 6px}
+h1{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.1;margin:0}
+.owner{font-size:.86rem;font-weight:700;color:#e6ffd2}
+.versiones{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.card.destacada{border:2px solid var(--accent)}
+.badge{align-self:flex-start;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:.78rem;border-radius:999px;padding:2px 10px}
+.card h2{margin:0;font-size:1.35rem}
+.card p{color:var(--muted);margin:0 0 12px}
+.cta{margin-top:auto;display:block;text-align:center;text-decoration:none;font-weight:800;font-size:1.05rem;border-radius:10px;padding:14px 12px;min-height:52px;background:var(--accent);color:var(--accent-ink)}
+.cta.secundario{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+code{background:#0a0f14;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.92em}
+pre{background:#0a0f14;border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto}
+.pasos,.celular{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:14px}
+.pasos h2,.celular h2{margin:0 0 8px;font-size:1.15rem}
+.pasos ol{margin:0;padding-left:22px}
+.pasos li{margin:6px 0}
+.sistemas{margin-top:14px;text-align:center;color:var(--muted);font-size:.92rem}
+.sistemas a{margin:0 4px;white-space:nowrap}
+.aviso{color:var(--muted);font-size:.9rem;margin-top:14px}
+#btn-instalar-app{display:none;width:100%;border:0;cursor:pointer;font:inherit}
+footer{margin-top:18px;padding-top:12px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted);text-align:center}
+@media(max-width:640px){.versiones{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">
+    <a class="name" href="./">Brakvo</a>
+    <nav aria-label="Enlaces de Brakvo">
+      <a href="./">Playground</a>
+      <a href="aprende.html">Aprende gratis</a>
+      <a href="juego-pelota.html">⚾ Jugar pelota</a>
+      <a href="descargar.html" aria-current="page">Descargar</a>
+      <a href="precios.html">Precios</a>
+      <a href="cloud.html">Cloud</a>
+    </nav>
+  </div>
+
+  <section class="hero">
+    <h1>Descarga Brakvo gratis</h1>
+    <p class="owner">Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.</p>
+    <p>Dos versiones, mismo lenguaje. Escoge la tuya:</p>
+  </section>
+
+  <section class="versiones">
+    <article class="card destacada" id="card-facil">
+      <span class="badge">Recomendado</span>
+      <h2>🟢 Brakvo Fácil</h2>
+      <p><strong>Para principiantes.</strong> Sin terminal: editor visual con botones grandes, ejemplos listos, botón Ejecutar y curso gratis. Doble clic y a programar en español.</p>
+      <a class="cta" id="btn-facil" href="descargas/Brakvo-Windows.zip">⬇ Descargar Brakvo Fácil</a>
+    </article>
+
+    <article class="card" id="card-regular">
+      <h2>🛠️ Brakvo Regular</h2>
+      <p><strong>Completo, para quien ya programa.</strong> Instalador con el comando <code>brakvo</code>, compilador nativo/WASM, extensión de VS Code y API Cloud.</p>
+      <a class="cta secundario" id="btn-regular" href="descargas/Brakvo-Windows.zip">⬇ Descargar Brakvo Regular</a>
+    </article>
+  </section>
+
+  <p class="sistemas" id="detectado">Detectando tu sistema…</p>
+  <p class="sistemas">Otros sistemas:
+    <a href="descargas/Brakvo-Windows.zip">Windows</a> ·
+    <a href="descargas/Brakvo-macOS-AppleSilicon.zip">Mac Apple Silicon</a> ·
+    <a href="descargas/Brakvo-macOS-Intel.zip">Mac Intel</a> ·
+    <a href="descargas/Brakvo-Linux.zip">Linux</a> ·
+    <a href="#celular">Android / iPhone</a> ·
+    <a href="https://github.com/shaseypr/Brakvo/releases/tag/v0.4.0-dev.1">ZIP completo de binarios</a>
+  </p>
+
+  <section class="pasos" aria-label="Cómo instalar">
+    <h2 id="pasos-titulo">Instalar en 3 pasos</h2>
+    <ol id="pasos-lista">
+      <li>Descarga el paquete de tu sistema y descomprímelo.</li>
+      <li>Abre <strong>Instalar-Brakvo</strong> con doble clic.</li>
+      <li>Abre <strong>Brakvo-Facil.html</strong> en tu Escritorio, escoge un ejemplo y toca <strong>▶ Ejecutar</strong>.</li>
+    </ol>
+    <p>Tu primer programa se ve así:</p>
+    <pre>// brakvo:es
+imprimir("Hola desde Brakvo")</pre>
+    <p id="pasos-extra">Sin instalar nada también puedes probarlo ya: <a href="facil.html">Brakvo Fácil en el navegador</a> · <a href="aprende.html">curso gratis de 10 minutos</a>.</p>
+  </section>
+
+  <section class="celular" id="celular" aria-label="Brakvo en el celular">
+    <h2>📱 Brakvo en tu celular</h2>
+    <p>Brakvo es una <strong>app instalable desde el navegador</strong>: queda en tu pantalla de inicio y funciona sin internet. Todavía no está en tiendas de aplicaciones; esta es la vía oficial hoy.</p>
+    <button type="button" class="cta" id="btn-instalar-app">📲 Instalar app Brakvo</button>
+    <p><strong>Android:</strong> toca el botón de arriba si aparece, o el menú <strong>⋮</strong> del navegador → <strong>Instalar app</strong> (o «Añadir a pantalla de inicio»).</p>
+    <p><strong>iPhone / iPad:</strong> abre esta página en Safari, toca <strong>Compartir</strong> (el cuadrito con la flecha) → <strong>Añadir a pantalla de inicio</strong> → <strong>Añadir</strong>.</p>
+    <p>Avanzado en Android: con Termux puedes correr el binario ARM64 del <a href="https://github.com/shaseypr/Brakvo/releases/tag/v0.4.0-dev.1">ZIP completo de binarios</a>. Para la mayoría, la app instalable y <a href="facil.html">Brakvo Fácil en el navegador</a> es lo más simple.</p>
+  </section>
+
+  <p class="aviso"><strong>Aviso honesto:</strong> Brakvo todavía no tiene firma digital, así que Windows SmartScreen o macOS pueden pedirte confirmar la primera vez («Más información» → «Ejecutar de todas formas» en Windows; clic derecho → «Abrir» en Mac). Es normal en programas nuevos. El paquete trae su licencia y el ejemplo <code>hola.brakvo</code> para probar al instante.</p>
+
+  <footer>Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.<br>© 2026 Israel Requena Arzuaga. Todos los derechos reservados. · <a href="precios.html">Precios: gratis para personas, Cloud por uso</a></footer>
+</main>
+<script>
+(function () {
+  var PAQUETES = {
+    windows: { archivo: 'descargas/Brakvo-Windows.zip', nombre: 'Windows' },
+    macArm: { archivo: 'descargas/Brakvo-macOS-AppleSilicon.zip', nombre: 'Mac Apple Silicon' },
+    macIntel: { archivo: 'descargas/Brakvo-macOS-Intel.zip', nombre: 'Mac Intel' },
+    linux: { archivo: 'descargas/Brakvo-Linux.zip', nombre: 'Linux' }
+  };
+  var ua = navigator.userAgent || '';
+  var esMovil = /Android|iPhone|iPad|iPod/i.test(ua);
+  var sistema = null;
+  if (/Windows/i.test(ua)) sistema = PAQUETES.windows;
+  else if (/Macintosh|Mac OS X/i.test(ua) && !esMovil) sistema = PAQUETES.macArm;
+  else if (/Linux|X11/i.test(ua) && !/Android/i.test(ua)) sistema = PAQUETES.linux;
+
+  var btnFacil = document.getElementById('btn-facil');
+  var btnRegular = document.getElementById('btn-regular');
+  var detectado = document.getElementById('detectado');
+
+  function aplicar(paq) {
+    btnFacil.href = paq.archivo;
+    btnRegular.href = paq.archivo;
+    btnFacil.textContent = '⬇ Descargar Brakvo Fácil para ' + paq.nombre;
+    btnRegular.textContent = '⬇ Descargar Brakvo Regular para ' + paq.nombre;
+    detectado.textContent = 'Tu sistema: ' + paq.nombre + '. Los dos botones bajan el mismo paquete completo; la guía cambia según la versión que escojas.';
+  }
+  if (esMovil) {
+    btnFacil.href = '#celular';
+    btnRegular.href = 'facil.html';
+    btnFacil.textContent = '📱 Instalar Brakvo en tu celular';
+    btnRegular.textContent = '▶ Usar Brakvo Fácil en el navegador';
+    detectado.textContent = 'Estás en un celular: instala la app desde el navegador o usa Brakvo Fácil sin instalar nada.';
+  } else if (sistema) {
+    aplicar(sistema);
+    // Mac: intentar distinguir Apple Silicon de Intel si el navegador lo permite.
+    if (sistema === PAQUETES.macArm && navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+      navigator.userAgentData.getHighEntropyValues(['architecture']).then(function (v) {
+        if (v && v.architecture === 'x86') aplicar(PAQUETES.macIntel);
+      }).catch(function () {});
+    }
+  } else {
+    detectado.textContent = 'Escoge tu sistema en los enlaces de abajo.';
+  }
+
+  // Modo según la versión escogida (?modo=facil | ?modo=regular)
+  var modo = new URLSearchParams(location.search).get('modo');
+  function guiar(m) {
+    var lista = document.getElementById('pasos-lista');
+    var extra = document.getElementById('pasos-extra');
+    document.getElementById('card-facil').classList.toggle('destacada', m !== 'regular');
+    document.getElementById('card-regular').classList.toggle('destacada', m === 'regular');
+    if (m === 'regular') {
+      document.getElementById('pasos-titulo').textContent = 'Brakvo Regular en 3 pasos';
+      lista.innerHTML =
+        '<li>Descarga el paquete de tu sistema y descomprímelo.</li>' +
+        '<li>Abre <strong>Instalar-Brakvo</strong> con doble clic (en Linux: <code>bash instalar.sh</code>). Instala el comando <code>brakvo</code> y asocia los archivos <code>.brakvo</code>.</li>' +
+        '<li>Abre una terminal nueva y corre tu programa: <code>brakvo ejecutar hola.brakvo</code></li>';
+      extra.innerHTML = 'Compila a ejecutable con <code>brakvo compilar hola.brakvo -o programa</code>. Extensión de VS Code y código en <a href="https://github.com/shaseypr/Brakvo">GitHub</a>; API en <a href="cloud.html">Brakvo Cloud</a>.';
+    }
+  }
+  if (modo === 'regular' || modo === 'facil') guiar(modo);
+  btnFacil.addEventListener('click', function () { guiar('facil'); });
+  btnRegular.addEventListener('click', function () { guiar('regular'); });
+
+  // Instalar app en Android cuando el navegador lo ofrece.
+  var promptInstalar = null;
+  var btnApp = document.getElementById('btn-instalar-app');
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    promptInstalar = e;
+    btnApp.style.display = 'block';
+  });
+  btnApp.addEventListener('click', function () {
+    if (!promptInstalar) return;
+    promptInstalar.prompt();
+    promptInstalar.userChoice.then(function () { promptInstalar = null; btnApp.style.display = 'none'; });
+  });
+
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(function () {});
+})();
+</script>
+</body>
+</html>

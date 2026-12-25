@@ -1,0 +1,39 @@
+/* Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.
+   Service worker: la app funciona sin internet; precios/compra siempre frescos de la red. */
+'use strict';
+var CACHE = 'brakvo-v1';
+var ESTATICOS = [
+  '/', '/index.html', '/aprende.html', '/juego-pelota.html', '/descargar.html',
+  '/facil.html', '/cloud.html', '/brakvo-engine.js', '/manifest.webmanifest',
+  '/icono-192.png', '/icono-512.png', '/apple-touch-icon.png'
+];
+self.addEventListener('install', function (e) {
+  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ESTATICOS); }).then(function () { return self.skipWaiting(); }));
+});
+self.addEventListener('activate', function (e) {
+  e.waitUntil(caches.keys().then(function (claves) {
+    return Promise.all(claves.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
+  }).then(function () { return self.clients.claim(); }));
+});
+self.addEventListener('fetch', function (e) {
+  var url = new URL(e.request.url);
+  if (e.request.method !== 'GET') return;
+  // Compra y precios: siempre red primero, nunca una copia vieja.
+  var fresco = url.pathname.indexOf('precios') !== -1 || url.pathname.indexOf('gracias') !== -1 ||
+               url.origin !== self.location.origin;
+  if (fresco) {
+    e.respondWith(fetch(e.request).catch(function () { return caches.match(e.request); }));
+    return;
+  }
+  // Páginas y archivos de la app: caché primero, red de respaldo y actualiza.
+  e.respondWith(caches.match(e.request).then(function (guardado) {
+    var red = fetch(e.request).then(function (resp) {
+      if (resp && resp.ok) {
+        var copia = resp.clone();
+        caches.open(CACHE).then(function (c) { c.put(e.request, copia); });
+      }
+      return resp;
+    }).catch(function () { return guardado; });
+    return guardado || red;
+  }));
+});

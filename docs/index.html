@@ -59,6 +59,9 @@ footer{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);font-si
   .controls button{flex:1}
 }
 </style>
+<meta name="theme-color" content="#0e1218">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
 <main>
@@ -69,7 +72,7 @@ footer{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);font-si
       <a href="juego-pelota.html">⚾ Jugar pelota</a>
       <a href="precios.html">Precios</a>
       <a href="cloud.html">Cloud</a>
-      <a href="https://github.com/shaseypr/Brakvo/releases">Descargas</a>
+      <a href="descargar.html">Descargar</a>
       <a href="https://github.com/shaseypr/Brakvo">GitHub</a>
       <span class="chip">0.4.0-dev.1 · playground JS</span>
     </nav>
@@ -203,5 +206,6 @@ para i en 1..=3 {
   run();
 })();
 </script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(function(){});</script>
 </body>
 </html>

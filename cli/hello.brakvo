@@ -1,0 +1,7 @@
+pub fn main() -> u8 {
+    let ok = true
+    if ok {
+        return 0u8
+    }
+    return 1u8
+}

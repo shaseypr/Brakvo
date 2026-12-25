@@ -1,0 +1,158 @@
+diff --git a/compiler/syntax/parse/lex.blood b/compiler/syntax/parse/lex.blood
+index d9540937..3d3f43fb 100644
+--- a/compiler/syntax/parse/lex.blood
++++ b/compiler/syntax/parse/lex.blood
+@@ -127,6 +127,50 @@ priv fn lex_doc_bind(mut docs: Vec<SurfaceDoc>, pending_start: u64, target: u32)
+     end
+ }
+ 
++/// Raze's Spanish mode is an explicit, exact first-line opt-in. Test the raw
++/// source before skipping comments; a shebang or incidental mention does not opt in.
++priv fn raze_has_dialect_mark(bytes: [u8], mark: [u8]) -> bool {
++    let n = mark.len
++    bytes.len >= n && std.bytes.eq(bytes[0..n], mark)
++        && (bytes.len == n || bytes[n] == '\n' || bytes[n] == '\r')
++}
++
++priv fn raze_spanish_enabled(bytes: [u8]) -> bool {
++    raze_has_dialect_mark(bytes, b"// brakvo:es") || raze_has_dialect_mark(bytes, b"// razelang:es") || raze_has_dialect_mark(bytes, b"// raze:es")
++}
++
++/// Map only complete unescaped word tokens. The parser still gets the original
++/// canonical token kinds and original byte spans, never rewritten source.
++priv fn raze_spanish_word(word: [u8]) -> Tok {
++    if std.bytes.eq(word, b"funcion") { Tok.Keyword { k: Keyword.Fn } }
++    else if std.bytes.eq(word, b"sea") { Tok.Keyword { k: Keyword.Let } }
++    else if std.bytes.eq(word, b"si") { Tok.Keyword { k: Keyword.If } }
++    else if std.bytes.eq(word, b"sino") { Tok.Keyword { k: Keyword.Else } }
++    else if std.bytes.eq(word, b"retorna") { Tok.Keyword { k: Keyword.Return } }
++    else if std.bytes.eq(word, b"verdadero") { Tok.Keyword { k: Keyword.True } }
++    else if std.bytes.eq(word, b"falso") { Tok.Keyword { k: Keyword.False } }
++    else if std.bytes.eq(word, b"prueba") { Tok.Keyword { k: Keyword.Test } }
++    else if std.bytes.eq(word, b"afirma") { Tok.ExprHead { k: ExprHead.Assert } }
++    else if std.bytes.eq(word, b"publico") { Tok.Context { k: ContextWord.Pub } }
++    else if std.bytes.eq(word, b"privado") { Tok.Keyword { k: Keyword.Priv } }
++    else if std.bytes.eq(word, b"constante") { Tok.Keyword { k: Keyword.Const } }
++    else if std.bytes.eq(word, b"estructura") { Tok.Keyword { k: Keyword.Struct } }
++    else if std.bytes.eq(word, b"enumeracion") { Tok.Keyword { k: Keyword.Enum } }
++    else if std.bytes.eq(word, b"mientras") { Tok.Keyword { k: Keyword.While } }
++    else if std.bytes.eq(word, b"para") { Tok.Keyword { k: Keyword.For } }
++    else if std.bytes.eq(word, b"en") { Tok.Context { k: ContextWord.In } }
++    else if std.bytes.eq(word, b"segun") { Tok.Keyword { k: Keyword.Match } }
++    else if std.bytes.eq(word, b"romper") { Tok.Keyword { k: Keyword.Break } }
++    else if std.bytes.eq(word, b"continua") { Tok.Keyword { k: Keyword.Continue } }
++    else if std.bytes.eq(word, b"mutable") { Tok.Keyword { k: Keyword.Mut } }
++    else if std.bytes.eq(word, b"mueve") { Tok.Keyword { k: Keyword.Move } }
++    else if std.bytes.eq(word, b"bucle") { Tok.Keyword { k: Keyword.Loop } }
++    else if std.bytes.eq(word, b"falla") { Tok.ExprHead { k: ExprHead.Fail } }
++    else if std.bytes.eq(word, b"intenta") { Tok.ExprHead { k: ExprHead.Try } }
++    else if std.bytes.eq(word, b"captura") { Tok.Context { k: ContextWord.Catch } }
++    else { Tok.Word }
++}
++
+ /// Core lexer loop shared by `parse_lex`, `parse_lex_for_parse`, and `lex_for_parse_docs`.
+ /// Keeping a single call site for `lex_one` guarantees LLVM inlines it into the token loop.
+ @overflow(wrap)
+@@ -136,6 +180,7 @@ priv fn lex_stream_into(src: str, keep_punct: bool, route_docs: bool, keep_doc_t
+     let bytes: [u8] = src
+     try { std.bytes.validate_utf8(bytes)? } catch { std.Malformed { at } => fail parse_gap(at.to_u32(), "invalid UTF-8 byte sequence") }
+     let n = bytes.len
++    let raze_es = shebang is ShebangMode.Allow && raze_spanish_enabled(bytes)
+     let need: u64 = n / 3u64 + 16u64
+     if out.cap() < need { out.reserve(need) }
+     let prev: u64 = match shebang { ShebangMode.Allow => lex_script_start(bytes), ShebangMode.Forbid => 0u64 }
+@@ -151,7 +196,9 @@ priv fn lex_stream_into(src: str, keep_punct: bool, route_docs: bool, keep_doc_t
+             break
+         }
+         let sign = if after_minus { SignContext.AfterMinus } else { SignContext.Unsigned }
+-        let (kind, hi): (Tok, u64) = lex_one(src, bytes, lo, sign)?
++        let (upstream_kind, hi): (Tok, u64) = lex_one(src, bytes, lo, sign)?
++        let kind = if raze_es && upstream_kind is Tok.Word { raze_spanish_word(bytes[lo..hi]) } else { upstream_kind }
++        let raze_alias = raze_es && upstream_kind is Tok.Word && !(kind is Tok.Word)
+         let sp = TextSpan { lo: lo.to_u32(), hi: hi.to_u32() }
+         let text: str = match kind {
+             Tok.Word | Tok.Number | Tok.Quoted | Tok.Bytes | Tok.CStr | Tok.Char | Tok.Pin => src[lo..hi].clone(),
+@@ -163,7 +210,7 @@ priv fn lex_stream_into(src: str, keep_punct: bool, route_docs: bool, keep_doc_t
+                 prev = hi
+                 continue
+             } else { src[lo..hi].clone() },
+-            _ => if keep_punct { tok_kind_text(kind) } else { "" },
++            _ => if raze_alias { src[lo..hi].clone() } else if keep_punct { tok_kind_text(kind) } else { "" },
+         }
+         if has_pending {
+             pending_start = lex_doc_bind(mut docs, pending_start, sp.lo)
+diff --git a/compiler/syntax/parse_tokens_tests.blood b/compiler/syntax/parse_tokens_tests.blood
+index 07b41266..ba6237c5 100644
+--- a/compiler/syntax/parse_tokens_tests.blood
++++ b/compiler/syntax/parse_tokens_tests.blood
+@@ -246,3 +246,70 @@ test "with_timeout parses (dur) { body }, rejects malformed forms, and stays val
+         assert !ok
+     }
+ }
++
++test "raze Spanish aliases are opt-in and preserve the actual source spelling" {
++    let plain = parse_lex("funcion sea si sino retorna verdadero falso prueba afirma")?
++    for i in 0..9 { assert plain[i].kind is Tok.Word }
++    let source = "// raze:es\r\nfuncion sea si sino retorna verdadero falso prueba afirma fn"
++    let ts = parse_lex(source)?
++    let canonical = parse_lex("fn let if else return true false test assert fn")?
++    assert ts.len() == canonical.len()
++    for i in 0..10 { assert ts[i].kind.eq(canonical[i].kind) }
++    assert ts[0].text == "funcion"
++    assert ts[0].span.lo == 12u32
++    assert ts[0].span.hi == 19u32
++}
++
++test "raze Spanish aliases never rewrite comments literals escaped identifiers or longer words" {
++    let ts = parse_lex("// raze:es\n// si\nsilla r#si \"si\" r#\"sino\"# b\"sea\" c\"falso\"")?
++    assert ts.len() == 7
++    assert ts[0].kind is Tok.Word
++    assert ts[0].text == "silla"
++    assert ts[1].kind is Tok.Word
++    assert ts[1].text == "r#si"
++    assert ts[2].kind is Tok.Quoted
++    assert ts[3].kind is Tok.Quoted
++    assert ts[4].kind is Tok.Bytes
++    assert ts[5].kind is Tok.CStr
++    let misplaced = parse_lex("// raze:esp\nsi\n// raze:es\nsino")?
++    assert misplaced[0].kind is Tok.Word
++    assert misplaced[1].kind is Tok.Word
++}
++
++test "raze Spanish hello program reaches the Blood parser" {
++    let sample = r#"// brakvo:es
++funcion saludo() -> str {
++    sea listo = verdadero
++    si listo {
++        retorna "Hola, Puerto Rico. Esto es RAZE."
++    } sino {
++        retorna "Todavia no."
++    }
++}
++
++pub funcion main() needs { std.sys.Stdio } fails { std.sys.IoError } {
++    let texto = saludo()
++    std.sys.Stdio.write_out("${texto}\n")?
++}
++
++prueba "saludo de RAZE" {
++    afirma saludo() == "Hola, Puerto Rico. Esto es RAZE."
++}
++"#
++    let tree = parse(sample)?
++    assert tree.items.len() == 3
++    assert tree.items[0].kind is SurfaceItemKind.Fn
++    assert tree.items[1].kind is SurfaceItemKind.Fn
++    let conditionals: u64 = 0
++    for expr in tree.exprs {
++        if expr.kind is SurfaceExprKind.If { conditionals = conditionals + 1 }
++    }
++    assert conditionals == 1
++}
++
++test "brakvo Spanish keywords map to canonical tokens for loops declarations and errors" {
++    let es = parse_lex("// brakvo:es\npublico privado constante estructura enumeracion mientras para en segun romper continua mutable mueve bucle falla intenta captura")?
++    let en = parse_lex("pub priv const struct enum while for in match break continue mut move loop fail try catch")?
++    assert es.len() == en.len()
++    for i in 0..en.len() { assert es[i].kind.eq(en[i].kind) }
++}

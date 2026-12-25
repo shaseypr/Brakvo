@@ -1,0 +1,9 @@
+// brakvo:es
+@export("calcular")
+publico funcion calcular(base: u32, factor: u32) -> u32 {
+    retorna base * factor
+}
+
+publico funcion main() -> u8 {
+    retorna 42u8
+}

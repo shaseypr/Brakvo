@@ -1,0 +1,7 @@
+/cli/brakvo
+/cli/playground/index.html
+*.wasm
+*.zip
+*.bundle
+.env
+.blood/

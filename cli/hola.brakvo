@@ -1,0 +1,17 @@
+// brakvo:es
+privado funcion suma(hasta: u64) -> u64 {
+    sea total = 0u64
+    para numero en 0..hasta {
+        total = total + numero
+    }
+    retorna total
+}
+
+publico funcion main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    sea total = suma(5u64)
+    std.sys.Stdio.write_out("Hola, Puerto Rico. Esto es Brakvo. 0 + 1 + 2 + 3 + 4 = ${total}\n")?
+}
+
+prueba "suma con un bucle en espanol" {
+    afirma suma(5u64) == 10u64
+}

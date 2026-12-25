@@ -1,0 +1,26 @@
+// brakvo:es
+namespace brakvo_ejemplos;
+
+prueba "Brakvo package: SQLite in memory" {
+    provide { std.sys.Clock.Fixed, std.sys.MemFs } {
+        provide { sql.sqlite.Memory } {
+            sql.exec_script("CREATE TABLE saludos(valor TEXT NOT NULL)")?
+            sea _ = sql.exec("INSERT INTO saludos(valor) VALUES (?)", [sql.text("Hola, Brakvo")])?
+            afirma sql.scalar<str>("SELECT valor FROM saludos", [])? == "Hola, Brakvo"
+        }
+    }
+}
+
+prueba "Brakvo package: offline HTTP" {
+    provide { http.Client.Stub(.empty()) } {
+        http.ClientStubCtrl.on_get("/saludo", 200u16, "Hola, Brakvo")
+        sea respuesta = http.Client.execute(http.ClientRequest.get("/saludo"))?
+        afirma respuesta.status == 200u16
+        afirma respuesta.body.view_of().eq(std.bytes.of_str("Hola, Brakvo").view_of())
+    }
+}
+
+prueba "Brakvo package: headless UI surface" {
+    sea escena = ui.web.Surface.open<u8>(320.0, 240.0, verdadero)
+    afirma ui.web.Surface.focus_value(escena) is .None
+}

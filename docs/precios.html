@@ -45,15 +45,18 @@ footer{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-si
 footer nav{justify-content:center;margin-bottom:8px}
 @media(max-width:620px){.planes,.faq,.cloud-grid{grid-template-columns:1fr}}
 @media(max-width:700px){.planes{grid-template-columns:1fr}.cloud-grid{grid-template-columns:1fr}.faq{grid-template-columns:1fr}}
+.logo-nombre{display:inline-flex;align-items:center;gap:9px}.logo-brakvo{width:42px;height:42px;border-radius:10px;background:#fff;object-fit:contain;flex:none}.logo-brakvo.grande{width:56px;height:56px;border-radius:13px}
 </style>
 <meta name="theme-color" content="#0e1218">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
 <main>
   <header class="brand">
-    <a class="name" href="./">Brakvo</a>
+    <a class="name logo-nombre" href="./"><img class="logo-brakvo" src="icono.png" alt="Brakvo" width="42" height="42">Brakvo</a>
     <nav aria-label="Enlaces de Brakvo">
       <a href="./">Playground</a>
       <a href="aprende.html">Aprende gratis</a>

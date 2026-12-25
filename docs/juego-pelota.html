@@ -44,15 +44,18 @@ summary{cursor:pointer;font-weight:900;color:var(--accent)}
 details p{color:var(--muted)}pre{background:#010409;border:1px solid var(--line);border-radius:12px;padding:15px;overflow:auto;font:13px/1.6 var(--mono);max-height:520px}
 footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;text-align:center}
 @media(max-width:720px){.juego{grid-template-columns:1fr}.campo{height:300px}.botones{grid-template-columns:1fr}.botones button{min-height:56px}}
+.logo-nombre{display:inline-flex;align-items:center;gap:9px}.logo-brakvo{width:42px;height:42px;border-radius:10px;background:#fff;object-fit:contain;flex:none}.logo-brakvo.grande{width:56px;height:56px;border-radius:13px}
 </style>
 <meta name="theme-color" content="#0e1218">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
 <main>
   <header class="brand">
-    <a class="name" href="./">Brakvo</a>
+    <a class="name logo-nombre" href="./"><img class="logo-brakvo" src="icono.png" alt="Brakvo" width="42" height="42">Brakvo</a>
     <nav aria-label="Enlaces de Brakvo">
       <a href="./">Playground</a><a href="aprende.html">Aprende gratis</a><a href="juego-pelota.html" aria-current="page">⚾ Jugar pelota</a><a href="descargar.html">Descargar</a><a href="precios.html">Precios</a><a href="cloud.html">Cloud</a>
     </nav>

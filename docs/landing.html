@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brakvo — Un solo lenguaje para crear cualquier cosa. Hasta juegos 3D</title>
+<meta name="description" content="Brakvo: lenguaje súper seguro en español o inglés para crear apps, páginas y juegos 3D. Gratis para empezar, Cloud por uso, tienda 85/15.">
+<link rel="icon" href="icono-mini.webp"><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#070d1f;color:#eef3ff;line-height:1.45}
+main{max-width:880px;margin:0 auto;padding:12px 14px 28px}a{color:#37d5f2}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.back{background:#12204a;color:#fff;border:1px solid #2b447e;border-radius:999px;padding:7px 14px;font-size:15px;cursor:pointer}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;color:#fff;text-decoration:none}.brand img{width:34px;height:34px;border-radius:8px}
+nav{margin-left:auto;display:flex;gap:12px;flex-wrap:wrap}nav a{color:#bcd2ff;text-decoration:none;font-size:14px}
+.hero{text-align:center;padding:26px 6px 8px}.hero img{width:118px;height:118px;border-radius:20px}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.12;margin:10px 0 8px}h1 .gold{color:#f5c542}
+.sub{color:#bcd2ff;font-size:clamp(16px,3.4vw,19px);margin:0 auto 14px;max-width:620px}
+.badge{display:inline-block;background:#0d2b1d;border:1px solid #1f7a4d;color:#7dffa8;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700;margin-bottom:16px}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.btn{display:inline-block;background:#16a34a;color:#fff;text-decoration:none;font-weight:800;border-radius:12px;padding:13px 20px;font-size:16px}
+.btn.alt{background:#12204a;border:1px solid #2b447e}.btn:active{transform:scale(.98)}
+h2{font-size:22px;margin:26px 0 10px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.card{display:block;background:#0c1734;border:1px solid #1d3268;border-radius:14px;padding:14px;color:#dbe7ff;text-decoration:none}.card strong{display:block;color:#fff;margin:4px 0}.card span{font-size:14px;color:#a9bde8}.card .emo{font-size:26px}
+a.card:hover{border-color:#37d5f2}
+.codigo{background:#050a18;border:1px solid #1d3268;border-radius:14px;padding:14px;overflow-x:auto;font-family:ui-monospace,Consolas,monospace;font-size:14px;color:#9fe8ff;white-space:pre}
+.planes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.plan{background:#0c1734;border:1px solid #1d3268;border-radius:14px;padding:16px;text-align:center;display:flex;flex-direction:column;gap:8px}
+.plan.hot{border-color:#f5c542}.plan .precio{font-size:34px;font-weight:900;color:#f5c542}.plan span{font-size:14px;color:#a9bde8}.plan .btn{margin-top:auto}
+details{background:#0c1734;border:1px solid #1d3268;border-radius:12px;padding:12px 14px;margin:8px 0}summary{cursor:pointer;font-weight:700;color:#fff}details p{color:#a9bde8;font-size:14px;margin:8px 0 2px}
+.final{text-align:center;background:#0c1734;border:1px solid #1d3268;border-radius:16px;padding:22px 14px;margin-top:26px}
+footer{text-align:center;color:#7f93c4;font-size:13px;margin-top:22px}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><button type="button" class="back" onclick="if(history.length>1){history.back()}else{location.href='./'}">← Atrás</button>
+<a class="brand" href="./"><img src="icono-mini.webp" alt="Brakvo" width="34" height="34">Brakvo</a>
+<nav><a href="aprende.html">Aprende</a><a href="juegos.html">🎮 Juegos</a><a href="tienda.html">Tienda 85/15</a><a href="precios.html">Precios</a></nav></header>
+<section class="hero"><img src="logo-mini.webp" alt="Logo de Brakvo" width="118" height="118">
+<h1>Brakvo — Un solo lenguaje para crear <span class="gold">cualquier cosa</span>. Hasta juegos 3D.</h1>
+<p class="sub">En español o en inglés: Brakvo es multilingüe. Apps, páginas web, herramientas y juegos completos, súper seguro y gratis pa' empezar.</p>
+<div class="badge">⚡ Esta página fue generada por Brakvo en menos de 1 ms · su HTML pesa ~8.4 KB</div>
+<div class="cta"><a class="btn" href="./">▶ Probar gratis</a><a class="btn alt" href="aprende.html">Aprende en 10 minutos</a><a class="btn alt" href="descargar.html">⬇ Descargar</a></div></section>
+<h2>Así de simple se programa</h2><div class="codigo">usar "dinero"
+sea total = 150
+imprimir("Total: " + dinero.formatear(total))
+// Total: $150.00</div>
+<h2>Ya creado con Brakvo ✅</h2><div class="grid">
+<a class="card" href="plataformas.html"><span class="emo">🍄</span><strong>Plataformas: Rescate de Amanita</strong><span>El primer juego completo en Brakvo: 5 mundos, Princesa Amanita y APK Android.</span></a>
+
+<a class="card" href="lucha.html"><span class="emo">👊</span><strong>Lucha Suprema</strong><span>Pelea realista con magia, joystick, anunciador y remates propios.</span></a>
+
+<a class="card" href="juego-3d.html?plantilla=pelota&idioma=es"><span class="emo">⚾</span><strong>Pelota 3D</strong><span>Béisbol 3D con 15 jugadores, estadio completo y reglas reales.</span></a>
+
+<a class="card" href="consola.html"><span class="emo">🕹️</span><strong>Brakvo Consola</strong><span>Tu consola en TV, celular o PC: perfiles, control Bluetooth y tienda.</span></a>
+
+<a class="card" href="tienda.html"><span class="emo">🛒</span><strong>Tienda Brakvo 85/15</strong><span>Vende lo que crees y quédate con el 85% de la ganancia neta.</span></a>
+
+</div><h2>Por qué Brakvo</h2><div class="grid">
+<div class="card"><span class="emo">🛡️</span><strong>Súper seguro</strong><span>Sandbox por defecto: ningún programa toca tus archivos ni tu red sin tu permiso.</span></div>
+
+<div class="card"><span class="emo">⚡</span><strong>Rápido de verdad</strong><span>Compila a programa nativo. Medido: sumar hasta 1,000,000 en 2.7 ms.</span></div>
+
+<div class="card"><span class="emo">📚</span><strong>12 librerías gratis</strong><span>Dinero, fechas, estadística, JSON y más. Gratis hasta en lo que vendas.</span></div>
+
+<div class="card"><span class="emo">🌎</span><strong>Multilingüe</strong><span>Programa en español o en inglés: funcion/fn, si/if, imprimir/print.</span></div>
+
+<div class="card"><span class="emo">📱</span><strong>Corre en todo</strong><span>Navegador, celular, Windows, Mac, Linux y Android. Sin instalar pa' probar.</span></div>
+
+<div class="card"><span class="emo">💸</span><strong>Vende y cobra</strong><span>Tienda 85/15 y Cloud por uso. Tu código, tu dinero, sin regalías.</span></div>
+
+</div><h2>Precios claros</h2><div class="planes">
+<div class="plan"><strong>Gratis</strong><span class="precio">Gratis</span><span>Programa en español o inglés y vende tus propios programas.</span><a class="btn" href="./">Probar gratis</a></div>
+
+<div class="plan hot"><strong>Cloud Inicial</strong><span class="precio">$10.00</span><span>10,000 ejecuciones seguras para tus programas + manual PDF incluido.</span><a class="btn" href="precios.html">Pagar $10 con PayPal</a></div>
+
+<div class="plan"><strong>Cloud Crecimiento</strong><span class="precio">$50.00</span><span>100,000 ejecuciones + manual PDF incluido.</span><a class="btn" href="precios.html">Pagar $50 con PayPal</a></div>
+
+</div>
+<h2>Preguntas rápidas</h2>
+<details><summary>¿De verdad es gratis?</summary><p>Sí. El lenguaje, el editor, el curso y las 12 librerías son gratis, y puedes vender tus propios programas sin pagar regalías. Solo pagas si usas Brakvo Cloud o vendes en la tienda.</p></details>
+<details><summary>¿Qué puedo crear?</summary><p>Calculadoras, inventarios, páginas como esta, herramientas de negocio, juegos 2D y 3D, y programas compilados pa' Windows, Mac, Linux y Android.</p></details>
+<details><summary>¿Cómo cobro lo que creo?</summary><p>En la Tienda Brakvo te quedas con el 85% de la ganancia neta y pides tu pago cuando quieras, sin mínimo. Con Cloud cobras por ejecuciones de tus programas.</p></details>
+<section class="final"><h2 style="margin-top:0">Empieza hoy, gratis 🏰</h2><p class="sub">Crea tu primer programa en español en menos de 10 minutos.</p>
+<div class="cta"><a class="btn" href="./">▶ Probar gratis</a><a class="btn alt" href="https://wa.me/17879148153?text=Quiero%20crear%20con%20Brakvo">💬 WhatsApp 787 914 8153</a></div></section>
+<footer>Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.<br>© 2026 Israel Requena Arzuaga. Todos los derechos reservados.</footer>
+</main><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(function(){});</script></body>
+</html>

@@ -21,7 +21,7 @@ canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}canvas
 .panel{background:rgba(255,253,248,.94);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
 textarea{width:100%;min-height:300px;background:#17110b;color:#b7f7d4;border:1px solid var(--line);border-radius:12px;padding:12px;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace}
 .salida{background:#17110b;color:#f5f1e8;border:1px solid var(--line);border-radius:12px;padding:12px;white-space:pre-wrap}
-code{color:var(--teal)}footer{text-align:center;color:var(--muted);font-size:.9rem;margin-top:18px}
+code{color:var(--teal);overflow-wrap:anywhere}footer{text-align:center;color:var(--muted);font-size:.9rem;margin-top:18px}
 </style></head><body><main>
 <div class="brakvo-top"><button class="brakvo-back-top" onclick="if(history.length>1)history.back();else location.href='./'">← Atrás</button><a class="brakvo-home-logo" href="./" aria-label="Brakvo — página principal"><img src="logo-mini.webp" alt="Brakvo"></a></div>
 <h1>🧭 Brakvo Exploradora 3D</h1>
@@ -58,7 +58,7 @@ poner_pecho("bustier", "trepado_arriba")
 poner_top("turquesa_claro", "moldeado")
 poner_cintura_cadera("modelo", 0.72)
 poner_cadera("modelo", "curva_natural")
-poner_shorts("marron", "moldeado_cuerpo")
+poner_mini_falda("marron", "moldeada_cintura_cadera")
 poner_pretina("cintura", "pegada")
 poner_cinturon("hebilla_dorada", "curvo")
 poner_fundas("muslos", "correas")
@@ -87,7 +87,7 @@ imprimir("Exploradora 3D puro codigo Brakvo")</textarea>
 <div class="barra"><button class="oro" id="btn-ejecutar">▶ Ejecutar mi versión</button></div>
 <div class="salida" id="salida">Toca ▶ Ejecutar mi versión. La exploradora 3D se moldea por código en tu pantalla: malla, normales, luz y sombra sin modelos pesados.</div></section>
 <section class="panel"><h2>🧬 3D original, con poco recurso</h2>
-<p>Proporciones de referencia modelo atlética (canon ~8 cabezas, cintura/cadera ~0,72, piernas ~50% de la altura; sin copiar foto ni persona). Malla humana femenina por primitivas deformadas con normales suaves: cara, trenza desde la nuca sobre el hombro, top turquesa bustier, shorts moldeados a cintura y muslos, botas y pistolas agarradas. Idle súper humano: parpadeo irregular, mirada con micro-movimientos, respiración tranquila, balanceo de peso y micro-movimientos de dedos, trenza y cabeza.</p></section>
+<p>Proporciones de referencia modelo atlética (canon ~8 cabezas, cintura/cadera ~0,72, piernas ~50% de la altura; sin copiar foto ni persona). Malla humana femenina por primitivas deformadas con normales suaves: cara, trenza desde la nuca sobre el hombro, top turquesa bustier, mini falda moldeada a cintura, cadera y muslos, botas y pistolas agarradas. Idle súper humano: parpadeo irregular, mirada con micro-movimientos, respiración tranquila, balanceo de peso y micro-movimientos de dedos, trenza y cabeza.</p></section>
 <footer>Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.</footer>
 </main>
 <script src="stats.js" defer></script>
@@ -172,6 +172,7 @@ const G={
  torsoTop:torno([[.0,.150,.108],[.07,.162,.116],[.16,.198,.144],[.28,.232,.170],[.38,.224,.162],[.47,.178,.124],[.54,.140,.100]]),
  cintura:torno([[0,.158,.108],[.09,.132,.092],[.18,.142,.100],[.25,.172,.118]]),
  cadera:torno([[0,.205,.140],[.08,.262,.176],[.17,.278,.186],[.26,.238,.160],[.33,.174,.120]]),
+ falda:torno([[0,.302,.218],[.05,.297,.212],[.12,.288,.203],[.19,.272,.191],[.26,.236,.166],[.32,.198,.140],[.36,.174,.124]],28),
  suelo:cilindro(1,1,28)
 };
 function subir(g){if(!g.uv||g.uv.length<g.p.length/3*2)g.uv=new Array(g.p.length/3*2).fill(0);
@@ -256,10 +257,10 @@ const caraTex=(()=>{const cv=document.createElement('canvas');cv.width=1024;cv.h
  x.fillStyle='rgba(150,88,50,.16)';
  x.beginPath();x.ellipse(126,590,26,150,.10,0,7);x.fill();
  x.beginPath();x.ellipse(386,590,26,150,-.10,0,7);x.fill();
- x.fillStyle='rgba(255,226,195,.18)';
+ x.fillStyle='rgba(255,226,195,.08)';
  x.beginPath();x.ellipse(176,585,42,17,-.32,0,7);x.fill();
  x.beginPath();x.ellipse(336,585,42,17,.32,0,7);x.fill();
- x.fillStyle='rgba(214,120,92,.12)';
+ x.fillStyle='rgba(214,120,92,.06)';
  x.beginPath();x.ellipse(172,618,44,20,-.28,0,7);x.fill();
  x.beginPath();x.ellipse(340,618,44,20,.28,0,7);x.fill();
  /* poros finos solo en rostro */
@@ -280,7 +281,7 @@ const caraTex=(()=>{const cv=document.createElement('canvas');cv.width=1024;cv.h
  /* cejas hermosas: arco suave, base natural, cola fina (nada de líneas bravas) */
  [-1,1].forEach(s=>{
   const cx=256+s*62;
-  x.fillStyle='rgba(58,32,16,.92)';x.beginPath();
+  x.fillStyle='rgba(58,32,16,.84)';x.beginPath();
   x.moveTo(cx-s*48,458);
   x.quadraticCurveTo(cx-s*18,428,cx+s*22,430);
   x.quadraticCurveTo(cx+s*46,434,cx+s*54,448);
@@ -293,22 +294,22 @@ const caraTex=(()=>{const cv=document.createElement('canvas');cv.width=1024;cv.h
  /* ojos almendra grandes, mirada viva */
  [-1,1].forEach(s=>{
   const cx=256+s*62,cy=505;
-  x.fillStyle='rgba(165,95,62,.30)';x.beginPath();x.ellipse(cx,cy-24,48,24,0,0,7);x.fill();
+  x.fillStyle='rgba(165,95,62,.22)';x.beginPath();x.ellipse(cx,cy-24,48,24,0,0,7);x.fill();
   x.fillStyle='rgba(255,230,205,.35)';x.beginPath();x.ellipse(cx,cy-34,42,13,0,0,7);x.fill();
   x.fillStyle='#fffaf1';x.beginPath();
   x.moveTo(cx-44,cy);x.quadraticCurveTo(cx-18,cy-27,cx+8,cy-25);
   x.quadraticCurveTo(cx+36,cy-22,cx+46,cy-2);x.quadraticCurveTo(cx+24,cy+20,cx-6,cy+20);
   x.quadraticCurveTo(cx-34,cy+18,cx-44,cy);x.fill();
-  let iris=x.createRadialGradient(cx,cy,2,cx,cy,21);iris.addColorStop(0,'#a06a32');iris.addColorStop(.62,'#5d3418');iris.addColorStop(1,'#2c1608');
+  let iris=x.createRadialGradient(cx,cy,2,cx,cy,21);iris.addColorStop(0,'#b57e3e');iris.addColorStop(.62,'#6b3d1c');iris.addColorStop(1,'#2c1608');
   x.fillStyle=iris;x.beginPath();x.arc(cx,cy-1,20,0,7);x.fill();
   x.strokeStyle='rgba(30,15,5,.85)';x.lineWidth=3;x.beginPath();x.arc(cx,cy-1,20,0,7);x.stroke();
   x.fillStyle='#0d0502';x.beginPath();x.arc(cx,cy-1,9.5,0,7);x.fill();
   x.fillStyle='#fff';x.beginPath();x.arc(cx+7,cy-9,5.2,0,7);x.fill();
   x.fillStyle='rgba(255,255,255,.75)';x.beginPath();x.arc(cx-8,cy+7,2.8,0,7);x.fill();
-  x.strokeStyle='#201006';x.lineWidth=8;x.beginPath();
+  x.strokeStyle='#201006';x.lineWidth=6.5;x.beginPath();
   x.moveTo(cx-45,cy+1);x.quadraticCurveTo(cx-16,cy-30,cx+14,cy-27);x.quadraticCurveTo(cx+38,cy-24,cx+47,cy-3);x.stroke();
-  x.lineWidth=2.6;for(let i=0;i<9;i++){const u=i/8,lx=cx-40+u*84,ly=cy-18-Math.sin(u*Math.PI)*11;
-   x.beginPath();x.moveTo(lx,ly);x.lineTo(lx+(u-.5)*8,ly-8);x.stroke();}
+  x.lineWidth=2.6;for(let i=0;i<7;i++){const u=i/6,lx=cx-40+u*84,ly=cy-18-Math.sin(u*Math.PI)*11;
+   x.beginPath();x.moveTo(lx,ly);x.lineTo(lx+(u-.5)*6,ly-5);x.stroke();}
   x.strokeStyle='rgba(125,70,42,.55)';x.lineWidth=3;x.beginPath();
   x.moveTo(cx-38,cy+8);x.quadraticCurveTo(cx,cy+25,cx+40,cy+5);x.stroke();
   x.fillStyle='rgba(225,130,110,.55)';x.beginPath();x.ellipse(cx-s*43,cy+3,7,5,0,0,7);x.fill();
@@ -316,7 +317,7 @@ const caraTex=(()=>{const cv=document.createElement('canvas');cv.width=1024;cv.h
  /* nariz fina y suave */
  x.fillStyle='rgba(155,92,55,.16)';x.beginPath();x.ellipse(232,590,10,58,.06,0,7);x.fill();x.beginPath();x.ellipse(280,590,10,58,-.06,0,7);x.fill();
  x.beginPath();x.moveTo(274,532);x.quadraticCurveTo(280,596,286,632);x.stroke();
- x.fillStyle='rgba(255,232,205,.42)';x.beginPath();x.ellipse(256,585,10,62,0,0,7);x.fill();
+ x.fillStyle='rgba(255,232,205,.24)';x.beginPath();x.ellipse(256,585,8,62,0,0,7);x.fill();
  x.fillStyle='rgba(255,238,218,.65)';x.beginPath();x.ellipse(256,640,17,11,0,0,7);x.fill();
  x.strokeStyle='rgba(140,80,48,.40)';x.lineWidth=4;x.beginPath();
  x.moveTo(224,632);x.quadraticCurveTo(232,656,256,656);x.quadraticCurveTo(280,656,288,632);x.stroke();
@@ -325,7 +326,7 @@ const caraTex=(()=>{const cv=document.createElement('canvas');cv.width=1024;cv.h
  x.beginPath();x.ellipse(275,646,8,5,.25,0,7);x.fill();
  /* labios llenos hermosos, arco de Cupido y brillo húmedo */
  x.fillStyle='rgba(160,90,58,.25)';x.beginPath();x.ellipse(256,716,58,34,0,0,7);x.fill();
- let lg=x.createLinearGradient(0,682,0,752);lg.addColorStop(0,'#b84a42');lg.addColorStop(.52,'#cf6258');lg.addColorStop(1,'#a83e38');
+ let lg=x.createLinearGradient(0,682,0,752);lg.addColorStop(0,'#c05a52');lg.addColorStop(.52,'#d87368');lg.addColorStop(1,'#b04a44');
  x.fillStyle=lg;x.beginPath();
  x.moveTo(192,714);
  x.quadraticCurveTo(218,684,246,698);x.quadraticCurveTo(256,692,266,700);
@@ -335,6 +336,12 @@ const caraTex=(()=>{const cv=document.createElement('canvas');cv.width=1024;cv.h
  x.moveTo(194,714);x.quadraticCurveTo(256,728,318,714);x.stroke();
  x.fillStyle='rgba(255,205,190,.62)';x.beginPath();x.ellipse(256,736,30,8,0,0,7);x.fill();
  x.fillStyle='rgba(255,230,218,.55)';x.beginPath();x.ellipse(238,706,18,5,-.18,0,7);x.fill();
+ /* detalle fino mujer real: luz mentón, surco suave, lunar discreto, nacimiento pelo */
+ x.fillStyle='rgba(255,232,205,.15)';x.beginPath();x.ellipse(256,792,26,13,0,0,7);x.fill();
+ x.strokeStyle='rgba(150,90,55,.28)';x.lineWidth=3;x.beginPath();x.moveTo(256,664);x.lineTo(256,682);x.stroke();
+ x.fillStyle='rgba(90,50,30,.72)';x.beginPath();x.arc(330,662,3.4,0,7);x.fill();
+ x.strokeStyle='rgba(120,70,40,.35)';x.lineWidth=2.4;
+ x.beginPath();x.moveTo(168,300);x.quadraticCurveTo(256,252,344,300);x.stroke();
  const tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);
  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,cv);
@@ -434,13 +441,15 @@ function construir(t){
   cajaEn(tobillo[0],.020,tobillo[2]+.075,.108,.040,.30,C.cuero,.14);
   for(let i=0;i<4;i++)cajaEn(tobillo[0],.105+i*.038,tobillo[2]+.112-i*.010,.064,.010,.016,C.cuero,.12,RX(-.35));
  });
- parte('cadera',mul(T(raizX,1.045+raizY,0),S(.84,.82,.88)),C.shorts,.07,4);
- [-1,1].forEach(s=>bola(raizX+s*.105,1.13+raizY,-.118,.108,.128,.082,C.shorts,.07,'esferaSuave',null,4));
+ /* mini falda moldeada: pretina en cintura, abre sobre cadera y cae sobre muslos (tasteful) */
+ parte('falda',mul(T(raizX,.948+raizY,0),S(.97,1,.98)),C.shorts,.07,4);
+ parte('cilAbierto',mul(T(raizX,.952+raizY,0),S(.290,.030,.212)),C.shortsOsc,.07,4); /* ruedo */
+ for(let i=0;i<16;i++){const th=(i/15-.5)*Math.PI*1.55; /* pliegues suaves frente y lados */
+  const arriba=[raizX+Math.sin(th)*.168,1.285+raizY,Math.cos(th)*.121];
+  const abajo=[raizX+Math.sin(th)*.288,.962+raizY,Math.cos(th)*.210];
+  segmento(arriba,abajo,.0055,.0075,C.shortsOsc,.05,4);}
  piernas.forEach(L=>{
-  const a=[raizX+L.s*.100,1.15+raizY,0],b=[raizX+L.s*.110+L.p*.035*caminar,.925,.022+L.p*.06*caminar];
-  segmento(a,b,.154,.142,C.shorts,.07,4);
-  bola(b[0],b[1],b[2],.142,.038,.126,C.shortsOsc,.07,'esferaSuave',null,4);
-  const funda=[raizX+L.s*.248,.90,.012];
+  const funda=[raizX+L.s*.262,.885,.012];
   cajaEn(funda[0],funda[1],funda[2],.078,.245,.115,C.cuero,.18,RZ(L.s*.04));
   cajaEn(funda[0],funda[1]+.09,funda[2]+.06,.064,.045,.018,C.dorado,.5);
   parte('cilAbierto',mul(T(raizX+L.s*.118,.965,.018),S(.168,.030,.168)),C.cuero,.14,6);
@@ -466,9 +475,9 @@ function construir(t){
  });
  bola(raizX,1.438+raizY,.118,.008,.012,.006,[.55,.34,.24],.05,'esferaSuave');
  bola(cabX,cabY+.090,cabZ-.092,.150,.162,.134,C.pelo,.22,'esferaSuave',rotCab,5);
- bola(cabX,cabY+.150,cabZ-.070,.130,.062,.118,C.pelo,.24,'esferaSuave',rotCab,5);
- [-1,1].forEach(s=>{bola(cabX+s*.150,cabY-.045,cabZ-.090,.020,.128,.046,C.pelo,.20,'esferaSuave',RZ(s*.05),5);
-  segmento([cabX+s*.142,cabY+.035,cabZ-.045],[cabX+s*.150,cabY-.215,cabZ-.085],.021,.014,C.pelo,.20,5);});
+ bola(cabX,cabY+.138,cabZ-.088,.126,.046,.112,C.pelo,.24,'esferaSuave',rotCab,5);
+ [-1,1].forEach(s=>{bola(cabX+s*.148,cabY-.045,cabZ-.090,.015,.128,.040,C.pelo,.20,'esferaSuave',RZ(s*.05),5);
+  segmento([cabX+s*.142,cabY+.035,cabZ-.045],[cabX+s*.150,cabY-.215,cabZ-.085],.016,.011,C.pelo,.20,5);});
  bola(cabX,cabY-.085,cabZ-.112,.122,.178,.074,C.pelo,.20,'esferaSuave',null,5);
  const trenzaMicro=Math.sin(t*1.1)*.009+resp*.004;
  const ruta=[

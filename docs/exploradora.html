@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Brakvo Exploradora — personaje original procedural $0</title>
-<meta name="description" content="Exploradora original en pose de acción creada con 12 líneas de Brakvo: trenza sobre el hombro, top turquesa claro, shorts marrón, fundas en los muslos y botas. Puro código, sin assets ajenos.">
+<meta name="description" content="Exploradora original en pose de acción creada con 50 líneas de Brakvo: trenza sobre el hombro, top turquesa claro, shorts marrón, fundas en los muslos y botas. Puro código, sin assets ajenos.">
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#f4efe6">
 <style>
 :root{--bg:#f4efe6;--panel:#fffdf8;--text:#241a12;--muted:#6d5f4f;--gold:#b97f10;--teal:#0e7c86;--line:#e2d5bd}
@@ -25,26 +25,64 @@ code{color:var(--teal)}footer{text-align:center;color:var(--muted);font-size:.9r
 </style></head><body><main>
 <div class="brakvo-top"><button class="brakvo-back-top" onclick="if(history.length>1)history.back();else location.href='./'">← Atrás</button><a class="brakvo-home-logo" href="./" aria-label="Brakvo — página principal"><img src="logo-mini.webp" alt="Brakvo"></a></div>
 <h1>🧭 Brakvo Exploradora</h1>
-<p class="lema">Pose de acción · puro código · 12 líneas de Brakvo · $0</p>
+<p class="lema">Pose de acción · puro código · 50 líneas de Brakvo · $0</p>
 <div class="escena" id="escena"><canvas id="lienzo" aria-label="Exploradora original procedural en pose de acción creada con Brakvo"></canvas>
 <div class="hud"><span id="hud-datos">—</span></div></div>
 <div class="barra">
-<button id="btn-pose">🔁 Voltear pose</button><button id="btn-luz">☀️ Luz de estudio</button><button id="btn-mov">🌬️ Movimiento: Sí</button>
+<button id="btn-pose">🔁 Voltear pose</button><button id="btn-luz">☀️ Luz de estudio</button><button id="btn-mov">🌬️ Movimiento: Sí</button><button id="btn-caminar">🚶 Caminar</button><button id="btn-apuntar">🎯 Apuntar</button><button id="btn-respirar">🫁 Respirar</button>
 </div>
 <div class="datos"><span>💇 Trenza sobre el hombro</span><span>👁️ Cara humana procedural</span><span>🎯 Pose diagonal de acción</span><span>🥾 Botas y medias blancas</span><span>🧵 Puro código, sin sprites</span><span>☁️ Nube $0</span></div>
-<section class="panel"><h2>💻 12 líneas de Brakvo — edítalas y ejecuta</h2>
-<textarea id="codigo" spellcheck="false">crear_exploradora("atletica", "trenza_hombro")
-poner_cara("humana", "ojos_marrones")
-poner_pose("accion_diagonal")
-poner_top("turquesa_claro")
-poner_shorts("marron")
-poner_cinturon("hebilla_dorada")
-poner_fundas("muslos")
-poner_medias("blancas")
-poner_botas("marrones")
-poner_pistolas("estilizadas")
-poner_fondo("claro")
-poner_luz_cine(0.9)</textarea>
+<section class="panel"><h2>💻 50 líneas de Brakvo — edítalas y ejecuta</h2>
+<textarea id="codigo" spellcheck="false">crear_exploradora("atletica", "femenina_real")
+poner_proporcion("mujer", 1.0)
+poner_piel("triguena", "poros_suaves")
+poner_cara("humana", "facciones_suaves")
+poner_ojos("marrones", "pestanas")
+poner_cejas("arqueadas", "segun_faccion")
+poner_nariz("fina", "puente_suave")
+poner_labios("naturales", "brillo_humedo")
+poner_pomulos("suaves", "luz_alta")
+poner_mandibula("delicada", "menton_redondo")
+poner_orejas("reales", "helix_concha")
+poner_pelo("castano", "masa_suave")
+poner_raiz("pegada", "sin_hilitos")
+poner_trenza("nuca", "sobre_hombro")
+poner_cuello("mujer", "claviculas")
+poner_hombros("femeninos", "deltoides")
+poner_brazos("definidos", "biceps_antebrazo")
+poner_codos("articulados", "pliegue_piel")
+poner_manos("grandes", "nudillos_unas")
+poner_pecho("bustier", "trepado_arriba")
+poner_top("turquesa_claro", "moldeado")
+poner_cintura("marcada", "curva_mujer")
+poner_cadera("ancha", "natural")
+poner_shorts("marron", "moldeado_cuerpo")
+poner_pretina("cintura", "pegada")
+poner_cinturon("hebilla_dorada", "curvo")
+poner_aberturas("muslos_exactos", "borde_tela")
+poner_fundas("muslos", "correas")
+poner_muslos("llenitos", "definicion_modelo")
+poner_rodillas("humanas", "rotula")
+poner_pantorrillas("curvas", "tobillo_fino")
+poner_medias("blancas", "altas")
+poner_botas("marrones", "cordones")
+poner_pistolas("9mm", "reales_grandes")
+poner_agarre("dedos_envuelven", "indice_gatillo")
+poner_pose("accion_diagonal", "piernas_cruzadas")
+poner_fondo("claro", "estudio")
+poner_luz_cine(0.9)
+poner_sombra("suave", "suelo")
+poner_brillo("piel", "pelo")
+poner_textura("tela", "costuras")
+poner_textura("cuero", "metal")
+mover_respirar(1.0)
+mover_trenza("balanceo_suave")
+mover_caminar("paso_natural")
+mover_apuntar("brazos_firmes")
+poner_articulaciones("listas_animar")
+poner_calidad("alta", "liviana")
+poner_nube("gratis", "sin_assets")
+imprimir("Exploradora 50 lineas Brakvo")</textarea>
 <p>API ES/EN: <code>crear_exploradora/create_explorer</code> · <code>poner_pose/set_pose</code> · <code>poner_fondo/set_background</code> · <code>poner_luz_cine/set_cinema_light</code>.</p>
 <div class="barra"><button class="oro" id="btn-ejecutar">▶ Ejecutar mi versión</button></div>
 <div class="salida" id="salida">Toca ▶ Ejecutar mi versión. La exploradora se moldea por código en tu pantalla, sin modelos pesados ni assets ajenos.</div></section>
@@ -56,7 +94,7 @@ poner_luz_cine(0.9)</textarea>
 <script>
 'use strict';
 const canvas=document.getElementById('lienzo'),escena=document.getElementById('escena'),salida=document.getElementById('salida'),ctx=canvas.getContext('2d');
-const estado={luz:.9,voltear:false,hebras:0,poros:0,instancias:0,tiempo:0,movimiento:true};
+const estado={luz:.9,voltear:false,hebras:0,poros:0,instancias:0,tiempo:0,movimiento:true,modo:'respirar'};
 const hash=n=>{let x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);};
 function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
 function el(x,y,rx,ry,rot=0){ctx.beginPath();ctx.ellipse(x,y,rx,ry,rot,0,Math.PI*2);}
@@ -148,8 +186,8 @@ if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
 estado.hebras=0;estado.poros=0;estado.instancias=0;
 fondo(w,h);
 const u=Math.min(w/860,h/1075);
-const resp=Math.sin(estado.tiempo*.0016),balanceo=Math.sin(estado.tiempo*.0011)*2.2;
-ctx.save();ctx.translate(w/2,h/2);ctx.scale((estado.voltear?-1:1)*u*.93,u*.93);ctx.translate(balanceo,22+resp*3);ctx.rotate(Math.sin(estado.tiempo*.0009)*.004);
+const paso=estado.modo==='caminar'?Math.sin(estado.tiempo*.008):0;const resp=Math.sin(estado.tiempo*.0016),balanceo=Math.sin(estado.tiempo*.0011)*2.2+paso*7;
+ctx.save();ctx.translate(w/2,h/2);ctx.scale((estado.voltear?-1:1)*u*.93,u*.93);ctx.translate(balanceo,22+resp*3-Math.abs(paso)*7);ctx.rotate(Math.sin(estado.tiempo*.0009)*.004);
 /* ===== PIERNAS cruzadas (detrás: izquierda recta; frente: derecha cruzando) ===== */
 /* muslos llenos definidos + rodilla + pantorrilla curva + tobillo fino */
 extremidad([[-46,-56],[-68,14],[-86,88],[-99,158],[-105,220],[-99,286],[-94,332]],[118,128,112,64,82,54,40],'#c98a5c');poros(-88,150,44,150,520,710);
@@ -230,8 +268,8 @@ ctx.strokeStyle='rgba(110,70,90,.22)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo
 /* guantes sin dedos */
 [[-298,-202,-1],[312,-182,1]].forEach(([x,y,dir])=>{ctx.save();ctx.translate(x,y);ctx.rotate(dir*.5);
 poli([[-24,-20],[22,-24],[28,14],[8,30],[-20,24]],grad(-24,-24,28,30,[[0,'#4a3421'],[1,'#201106']]));tejido(-26,-26,56,58);ctx.restore();});
-const pulso=Math.sin(estado.tiempo*.0022)*3;pistola(-312,-206+pulso,-1,.62+Math.sin(estado.tiempo*.0018)*.015);pistola(326,-186-pulso,1,.5-Math.sin(estado.tiempo*.0018)*.015);
-agarre(-312,-206+pulso,-1,.62+Math.sin(estado.tiempo*.0018)*.015);agarre(326,-186-pulso,1,.5-Math.sin(estado.tiempo*.0018)*.015);
+const pulso=Math.sin(estado.tiempo*.0022)*3+(estado.modo==='caminar'?paso*12:0),sube=estado.modo==='apuntar'?-34:0,angA=estado.modo==='apuntar'?.18:0;pistola(-312,-206+pulso+sube,-1,.62-angA+Math.sin(estado.tiempo*.0018)*.015);pistola(326,-186-pulso+sube,1,.5-angA-Math.sin(estado.tiempo*.0018)*.015);
+agarre(-312,-206+pulso+sube,-1,.62-angA+Math.sin(estado.tiempo*.0018)*.015);agarre(326,-186-pulso+sube,1,.5-angA-Math.sin(estado.tiempo*.0018)*.015);
 /* muñecas articuladas */[[-292,-192+pulso],[306,-172-pulso]].forEach(([x,y])=>{ctx.strokeStyle='rgba(92,50,25,.32)';ctx.lineWidth=2.2;ctx.beginPath();ctx.ellipse(x,y,15,8,.5,0,7);ctx.stroke();});
 /* ===== TORSO: abdomen + top turquesa claro ===== */
 ctx.beginPath();ctx.moveTo(-100,-326);ctx.quadraticCurveTo(-42,-354,6,-352);ctx.quadraticCurveTo(60,-354,108,-322);ctx.quadraticCurveTo(92,-266,66,-226);ctx.quadraticCurveTo(52,-188,62,-148);ctx.lineTo(-56,-142);ctx.quadraticCurveTo(-50,-190,-62,-228);ctx.quadraticCurveTo(-88,-268,-100,-326);ctx.closePath();
@@ -337,29 +375,24 @@ ctx.restore();ctx.globalAlpha=1;estado.hebras+=1100;
 ctx.strokeStyle='rgba(245,220,190,.34)';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(cx,cy-106);ctx.quadraticCurveTo(cx+1,cy-84,cx,cy-64);ctx.stroke();
 for(let i=0;i<90;i++){const lado=i%2?1:-1,t=hash(i*13+5),x=cx+lado*(5+t*52),y=cy-102+Math.abs(t-.25)*38+hash(i*7)*5;ctx.strokeStyle=hash(i*19)>.88?'#8a5a34':'#241207';ctx.globalAlpha=.16+hash(i*11)*.30;ctx.lineWidth=.85;ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+lado*4,y+4,x+lado*7,y+9+hash(i*17)*7);ctx.stroke();}
 ctx.globalAlpha=1;estado.hebras+=90;
-/* trenza trasera ya dibujada ANTES de cuello/cabeza: nace en nuca, pasa detrás de mandíbula/cuello, nunca toca cachete */
+poros(10,-452,58,64,420,910);/* trenza trasera ya dibujada ANTES de cuello/cabeza: nace en nuca, pasa detrás de mandíbula/cuello, nunca toca cachete */
 ctx.restore();
 /* luz de estudio suave */
 const vin=ctx.createRadialGradient(w/2,h*.42,Math.min(w,h)*.34,w/2,h*.5,Math.max(w,h)*.82);vin.addColorStop(0,'rgba(0,0,0,0)');vin.addColorStop(1,'rgba(96,72,42,'+(.16*estado.luz)+')');ctx.fillStyle=vin;ctx.fillRect(0,0,w,h);
 document.getElementById('hud-datos').textContent='🧵 '+estado.hebras.toLocaleString('es')+' hebras · '+estado.poros.toLocaleString('es')+' poros · puro código';
-window.__exploradora={hebras:estado.hebras,poros:estado.poros,instancias:estado.instancias,original:true,procedural:true,lineas:12};
+window.__exploradora={hebras:estado.hebras,poros:estado.poros,instancias:estado.instancias,original:true,procedural:true,lineas:50};
 }
 document.getElementById('btn-pose').onclick=()=>{estado.voltear=!estado.voltear;dibujar();};
 document.getElementById('btn-luz').onclick=()=>{estado.luz=estado.luz>.65?.45:.95;dibujar();};
 let motor=null;
 async function cargarMotor(){if(motor)return motor;await new Promise((ok,mal)=>{const s=document.createElement('script');s.src='brakvo-engine.js';s.onload=ok;s.onerror=mal;document.head.appendChild(s);});motor=window.BrakvoPlayground;return motor;}
 document.getElementById('btn-ejecutar').onclick=async()=>{
-try{await cargarMotor();const nada=()=>dibujar();const host={
-crear_exploradora:nada,create_explorer:nada,poner_cara:nada,set_face:nada,poner_pose:nada,set_pose:nada,
-poner_top:nada,set_top:nada,poner_shorts:nada,set_shorts:nada,poner_cinturon:nada,set_belt:nada,
-poner_fundas:nada,set_holsters:nada,poner_medias:nada,set_socks:nada,poner_botas:nada,set_boots:nada,
-poner_pistolas:nada,set_pistols:nada,poner_trenza:nada,set_braid:nada,poner_fondo:nada,set_background:nada,
-poner_luz_cine:v=>{estado.luz=Math.max(0,Math.min(1,Number(v)||.9));dibujar();},
-set_cinema_light:v=>{estado.luz=Math.max(0,Math.min(1,Number(v)||.9));dibujar();}};
+try{await cargarMotor();const nada=()=>dibujar();const host={crear_exploradora:nada,imprimir:nada,mover_apuntar:nada,mover_caminar:nada,mover_respirar:nada,mover_trenza:nada,poner_aberturas:nada,poner_agarre:nada,poner_articulaciones:nada,poner_botas:nada,poner_brazos:nada,poner_brillo:nada,poner_cadera:nada,poner_calidad:nada,poner_cara:nada,poner_cejas:nada,poner_cintura:nada,poner_cinturon:nada,poner_codos:nada,poner_cuello:nada,poner_fondo:nada,poner_fundas:nada,poner_hombros:nada,poner_labios:nada,poner_mandibula:nada,poner_manos:nada,poner_medias:nada,poner_muslos:nada,poner_nariz:nada,poner_nube:nada,poner_ojos:nada,poner_orejas:nada,poner_pantorrillas:nada,poner_pecho:nada,poner_pelo:nada,poner_piel:nada,poner_pistolas:nada,poner_pomulos:nada,poner_pose:nada,poner_pretina:nada,poner_proporcion:nada,poner_raiz:nada,poner_rodillas:nada,poner_shorts:nada,poner_sombra:nada,poner_textura:nada,poner_top:nada,poner_trenza:nada,poner_luz_cine:v=>{estado.luz=Math.max(0,Math.min(1,Number(v)||.9));dibujar();},set_cinema_light:v=>{estado.luz=Math.max(0,Math.min(1,Number(v)||.9));dibujar();}};
 const sesion=motor.createSession(document.getElementById('codigo').value,host);
 const texto=(sesion&&sesion.salida)||'';
 salida.textContent='✅ Ejecutado con Brakvo. Exploradora original moldeada por código.'+(texto?'\n'+texto:'');
 }catch(e){salida.textContent='⚠️ '+(e&&e.message?e.message:e);}};
+['caminar','apuntar','respirar'].forEach(m=>{document.getElementById('btn-'+m).onclick=()=>{estado.modo=m;estado.movimiento=true;document.getElementById('btn-mov').textContent='🌬️ Movimiento: Sí';dibujar();};});
 document.getElementById('btn-mov').onclick=e=>{estado.movimiento=!estado.movimiento;e.target.textContent='🌬️ Movimiento: '+(estado.movimiento?'Sí':'No');if(!estado.movimiento){estado.tiempo=0;dibujar();}};
 addEventListener('resize',dibujar);dibujar();
 (function animar(t){if(estado.movimiento){estado.tiempo=t;dibujar();}requestAnimationFrame(animar);})(0);

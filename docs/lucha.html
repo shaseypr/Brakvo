@@ -43,7 +43,7 @@ h1{font-size:clamp(1.4rem,5.5vw,2rem);line-height:1.1;margin:12px 0 4px}
 #joystick.activo{border-color:var(--accent)}
 .botones-pelea{pointer-events:auto;display:grid;grid-template-columns:repeat(3,72px);gap:9px;align-items:end}
 .botones-pelea button{width:72px;height:72px;border-radius:50%;border:2px solid rgba(255,255,255,.5);background:rgba(34,16,58,.72);color:#fff;font-size:.78rem;font-weight:900;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 7px 18px rgba(0,0,0,.35);opacity:.94}
-.botones-pelea button .ico{display:block;font-size:1.35rem;line-height:1.05}
+.botones-pelea button .ico{display:block;font-size:1.45rem;line-height:1.05}
 .botones-pelea button.activo,.botones-pelea button:active{background:var(--accent);color:#2a1800;transform:scale(.94)}
 .botones-pelea button.remate{background:rgba(90,13,22,.78);border-color:#ff5a5a;color:#ffd7d7;grid-column:span 3;width:auto;height:52px;border-radius:999px;font-size:.95rem}
 .botones-pelea button.remate.listo{background:#ff2e4d;color:#fff;animation:pulsoRemate .55s ease-in-out infinite alternate}
@@ -76,12 +76,12 @@ kbd{background:#0d0418;border:1px solid var(--line);border-bottom-width:3px;bord
   <nav aria-label="Enlaces">
     <a href="./">Playground</a><a href="juegos.html">🎮 Juegos</a><a href="consola.html">🕹️ Consola</a><a href="plataformas.html">🏃 Plataformas</a><a href="aprende.html">Aprende</a><a href="tienda.html">🛒 Tienda 85/15</a>
   </nav>
-  <img id="logo-juego" src="lucha-logo.webp" alt="Brakvo Lucha Suprema — Kael y la Princesa Amanita, del mismo tamaño, frente a la fortaleza al atardecer" width="1600" height="900">
+  <img id="logo-juego" src="lucha-logo-mini.webp" alt="Brakvo Lucha Suprema — Kael y la Princesa Amanita, del mismo tamaño, frente a la fortaleza al atardecer" width="1600" height="900">
   <h1>👊 Brakvo Lucha Suprema</h1>
   <p class="sub" style="background:#f5b921;color:#231600;font-weight:900;border-radius:999px;padding:8px 14px;display:inline-block">🏆 El primer juego de pelea creado en Brakvo</p>
   <p class="sub">Pelea arcade <strong>1 contra 1</strong> programada <strong>en Brakvo</strong>: 4 luchadores originales realistas animados <strong>por poses</strong> — caminan, se eñangotan, barren, agarran, lanzan magia propia, gritan y se les arranca el brazo… y les vuelve. Arenas vivas con antorchas, brasas y cristales. <strong>Aviso:</strong> violencia de fantasía con sangre ajustable.</p>
-  <a id="descargar-apk" href="descargas/Brakvo-Lucha-1.3.apk" download>📱 Descargar APK Android 1.3 — pelear sin internet</a>
-  <p class="apk-datos" id="apk-datos">Versión 1.3 · selección limpia sin controles encima + joystick en pelea · 4.6 MB · Android 7.0+ · Si Android pregunta, permite instalar apps de esta fuente. En iPhone se juega aquí en la web, sin descargar.<br>SHA-256: ae5d80d86bb4dc4e1f0c8d3585a5cb11a3ae6b017d05d584191ac9ce76828466</p>
+  <a id="descargar-apk" href="descargas/Brakvo-Lucha-1.4.apk" download>📱 Descargar APK Android 1.4 — pelear sin internet</a>
+  <p class="apk-datos" id="apk-datos">Versión 1.4 · carga ligera: selección rápida, pelea por demanda, calidad auto · 3.5 MB · Android 7.0+ · Si Android pregunta, permite instalar apps de esta fuente. En iPhone se juega aquí en la web, sin descargar.<br>SHA-256: d8a7737d4c193984088150bf44d314d65924ed3749f4226d974e5f5d6408dcb3</p>
 
   <div class="hud" aria-live="polite">
     <span>🏆 Victorias <b id="hud-record">0</b></span>
@@ -95,6 +95,7 @@ kbd{background:#0d0418;border:1px solid var(--line);border-bottom-width:3px;bord
     </label>
     <button type="button" id="btn-sangre" aria-pressed="true">🩸 Sangre: Sí</button>
     <button type="button" id="btn-controles" aria-pressed="false">🕹️ Controles: Auto</button>
+    <button type="button" id="btn-calidad">⚙️ Calidad: Auto</button>
     <button type="button" id="btn-sonido" class="empuja">🔊 Sonido</button>
     <button type="button" id="btn-pausa">⏸️ Pausa</button>
     <button type="button" id="btn-seleccion">👥 Luchadores</button>
@@ -159,7 +160,6 @@ definir_remate("kael", "Sello de la Fortaleza")</pre></li>
   </footer>
 </main>
 
-<script src="brakvo-engine.js"></script>
 <script>
 'use strict';
 /* ============================================================
@@ -214,15 +214,15 @@ var CODIGO_ORIGINAL = [
 ].join('\n');
 
 var LUCHADORES = [
-  { id:'kael', nombre:'Kael', titulo:'El Puño de la Fortaleza', sprite:'lucha/kael.webp', poses:'lucha/kael-poses.webp', brazo:'lucha/brazo-kael.webp', color:'#b6f34a', voz:150 },
-  { id:'amanita', nombre:'Princesa Amanita', titulo:'Reina del Reino Hongo', sprite:'lucha/amanita.webp', poses:'lucha/amanita-poses.webp', brazo:'lucha/brazo-amanita.webp', color:'#ff9ecb', voz:330 },
-  { id:'guardian', nombre:'Guardián de Lava', titulo:'Terror de la Fortaleza Volcán', sprite:'lucha/guardian.webp', poses:'lucha/guardian-poses.webp', brazo:'lucha/brazo-guardian.webp', color:'#ff7a2f', voz:72 },
-  { id:'robot', nombre:'Robot Patrulla', titulo:'Acero que no se quita', sprite:'lucha/robot.webp', poses:'lucha/robot-poses.webp', brazo:'lucha/brazo-robot.webp', color:'#35d3ff', voz:520 }
+  { id:'kael', nombre:'Kael', titulo:'El Puño de la Fortaleza', sprite:'lucha/kael.webp', mini:'lucha/mini-kael.webp', poses:'lucha/kael-poses.webp', brazo:'lucha/brazo-kael.webp', color:'#b6f34a', voz:150 },
+  { id:'amanita', nombre:'Princesa Amanita', titulo:'Reina del Reino Hongo', sprite:'lucha/amanita.webp', mini:'lucha/mini-amanita.webp', poses:'lucha/amanita-poses.webp', brazo:'lucha/brazo-amanita.webp', color:'#ff9ecb', voz:330 },
+  { id:'guardian', nombre:'Guardián de Lava', titulo:'Terror de la Fortaleza Volcán', sprite:'lucha/guardian.webp', mini:'lucha/mini-guardian.webp', poses:'lucha/guardian-poses.webp', brazo:'lucha/brazo-guardian.webp', color:'#ff7a2f', voz:72 },
+  { id:'robot', nombre:'Robot Patrulla', titulo:'Acero que no se quita', sprite:'lucha/robot.webp', mini:'lucha/mini-robot.webp', poses:'lucha/robot-poses.webp', brazo:'lucha/brazo-robot.webp', color:'#35d3ff', voz:520 }
 ];
 var ARENAS = [
-  { id:'fortaleza', nombre:'Fortaleza al Atardecer', img:'lucha/arena-fortaleza.webp' },
-  { id:'cueva', nombre:'Cueva de Cristal', img:'lucha/arena-cueva.webp' },
-  { id:'volcan', nombre:'Fortaleza Volcán', img:'lucha/arena-volcan.webp' }
+  { id:'fortaleza', nombre:'Fortaleza al Atardecer', img:'lucha/arena-fortaleza.webp', mini:'lucha/mini-arena-fortaleza.webp' },
+  { id:'cueva', nombre:'Cueva de Cristal', img:'lucha/arena-cueva.webp', mini:'lucha/mini-arena-cueva.webp' },
+  { id:'volcan', nombre:'Fortaleza Volcán', img:'lucha/arena-volcan.webp', mini:'lucha/mini-arena-volcan.webp' }
 ];
 var POSES = { idle:0, caminar:1, agachado:2, salto:3, puno:4, patada:5, barrida:6, bloqueo:7, golpe:8, especial:9, caido:10, victoria:11 };
 var config = null;
@@ -290,19 +290,64 @@ function ejecutarCodigoBrakvo(fuente) {
 }
 
 /* ---------- carga de imágenes ---------- */
-var imagenes = {}, atlasPoses = {}, imagenesBrazo = {};
-LUCHADORES.forEach(function (l) {
-  var im = new Image(); im.src = l.sprite; imagenes[l.id] = im;
-  var at = new Image(); at.src = l.poses; atlasPoses[l.id] = at;
-  var br = new Image(); br.src = l.brazo; imagenesBrazo[l.id] = br;
-});
-ARENAS.forEach(function (a) { var im = new Image(); im.src = a.img; imagenes[a.id] = im; });
+var imagenes = {}, atlasPoses = {}, imagenesBrazo = {}, imagenesMini = {}, imagenesArenaMini = {};
+var promesasImagen = {};
+function cargarImagen(src) {
+  if (!promesasImagen[src]) promesasImagen[src] = new Promise(function (res) {
+    var im = new Image(); im.decoding = 'async';
+    im.onload = function () { res(im); }; im.onerror = function () { res(im); };
+    im.src = src;
+  });
+  return promesasImagen[src];
+}
+/* Selección ligera: solo miniaturas. Atlases/arenas/voces cargan al pelear. */
+LUCHADORES.forEach(function (l) { cargarImagen(l.mini).then(function (im) { imagenesMini[l.id] = im; }); });
+ARENAS.forEach(function (a) { cargarImagen(a.mini).then(function (im) { imagenesArenaMini[a.id] = im; }); });
+var cargandoPelea = false;
+function cargarAssetsPelea(alProgreso) {
+  var ids = [LUCHADORES[elegido].id];
+  var rid = LUCHADORES[rivalElegido === elegido ? (elegido + 1) % LUCHADORES.length : rivalElegido].id;
+  if (rid !== ids[0]) ids.push(rid);
+  var tareas = [];
+  ids.forEach(function (id) {
+    var l = baseDe(id);
+    tareas.push(cargarImagen(l.poses).then(function (im) { atlasPoses[id] = im; }));
+    tareas.push(cargarImagen(l.sprite).then(function (im) { imagenes[id] = im; }));
+    tareas.push(cargarImagen(l.brazo).then(function (im) { imagenesBrazo[id] = im; }));
+  });
+  var arena = ARENAS[arenaElegida];
+  tareas.push(cargarImagen(arena.img).then(function (im) { imagenes[arena.id] = im; }));
+  var hechas = 0;
+  tareas = tareas.map(function (t) { return t.then(function () { hechas++; if (alProgreso) alProgreso(hechas, tareas.length); }); });
+  return Promise.all(tareas);
+}
 
 /* ---------- estado ---------- */
 var lienzo = document.getElementById('lienzo');
 var ctx = lienzo.getContext('2d');
 var W = 1280, H = 720, SUELO = 648, ALTO_LUCHADOR = 452;
 var pantalla = 'seleccion';
+/* Calidad adaptativa: Auto baja resolucion/particulas si el telefono sufre. */
+var modoCalidad = 'auto', escalaRender = 1, factorParticulas = 1, factorSombra = 1;
+try { modoCalidad = localStorage.getItem('brakvo-lucha-calidad') || 'auto'; } catch (e) {}
+function aplicarCalidad(nivel) { /* 0 alta, 1 media, 2 ligera */
+  factorParticulas = [1, 0.65, 0.38][nivel]; factorSombra = [1, 0.55, 0][nivel];
+  var anchoCss = lienzo.clientWidth || 960;
+  var dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+  var objetivo = Math.min(1152, anchoCss * dpr) / 1280;
+  escalaRender = Math.max(0.55, objetivo * [1, 0.85, 0.68][nivel]);
+  lienzo.width = Math.round(1280 * escalaRender); lienzo.height = Math.round(720 * escalaRender);
+}
+var nivelCalidad = 0, acumFrame = 0, cuentaFrame = 0;
+function ajustarCalidadAuto(dtMs) {
+  if (modoCalidad !== 'auto' || pantalla !== 'pelea') return;
+  acumFrame += dtMs; cuentaFrame++;
+  if (cuentaFrame >= 90) {
+    var prom = acumFrame / cuentaFrame; acumFrame = 0; cuentaFrame = 0;
+    if (prom > 24 && nivelCalidad < 2) { nivelCalidad++; aplicarCalidad(nivelCalidad); }
+    else if (prom < 13 && nivelCalidad > 0) { nivelCalidad--; aplicarCalidad(nivelCalidad); }
+  }
+}
 var elegido = 0, arenaElegida = 0, rivalElegido = 1;
 var pausa = false, sonido = true, sangreActiva = true;
 var anuncio = '', anuncioT = 0, anuncioColor = '#ffcf4d';
@@ -424,16 +469,16 @@ var VOCES_ANUNCIADOR = {
 };
 var audiosVoz = {}, vocesDisparadas = [], vocesPrecargadas = false;
 var ultimoComboVoz = -99, cuentaRemateVoz = 0, preparatePendiente = false;
-function precargarVoces() {
-  if (vocesPrecargadas) return;
-  vocesPrecargadas = true;
-  Object.keys(VOCES_ANUNCIADOR).forEach(function (clave) {
-    try {
-      var a = new Audio(VOCES_ANUNCIADOR[clave][0]);
-      a.preload = 'auto';
-      audiosVoz[clave] = a;
-    } catch (e) {}
+function precargarVoces(claves) {
+  (claves || []).forEach(function (clave) {
+    if (!VOCES_ANUNCIADOR[clave] || audiosVoz[clave]) return;
+    try { var a = new Audio(); a.preload = 'auto'; a.src = VOCES_ANUNCIADOR[clave][0]; audiosVoz[clave] = a; } catch (e) {}
   });
+}
+function precargarRestoVoces() {
+  if (vocesPrecargadas) return; vocesPrecargadas = true;
+  var resto = Object.keys(VOCES_ANUNCIADOR);
+  (function siguiente() { if (!resto.length) return; precargarVoces([resto.shift()]); setTimeout(siguiente, 350); })();
 }
 function vozFallback(texto) {
   try {
@@ -451,7 +496,7 @@ function vozFallback(texto) {
 function anunciarVoz(clave) {
   if (!sonido || !config.vozAnunciador || !VOCES_ANUNCIADOR[clave]) return false;
   vocesDisparadas.push(clave);
-  precargarVoces();
+  precargarVoces([clave]);
   try {
     var a = audiosVoz[clave];
     if (!a) { vozFallback(VOCES_ANUNCIADOR[clave][1]); return true; }
@@ -469,15 +514,13 @@ function pararVoces() {
 }
 document.addEventListener('pointerdown', function desbloquearAudio() {
   try { asegurarAudio(); } catch (e) {}
-  precargarVoces();
 }, { once: true });
 document.addEventListener('keydown', function desbloquearAudioTecla() {
   try { asegurarAudio(); } catch (e) {}
-  precargarVoces();
 }, { once: true });
 
 /* ---------- efectos: sangre, magia, ambiente ---------- */
-function salpicarSangre(x, y, frente, cantidad, fuerza) {
+function salpicarSangre(x, y, frente, cantidad, fuerza) { cantidad = Math.max(3, Math.round(cantidad * factorParticulas));
   if (!sangreActiva || !config.sangre) {
     for (var j = 0; j < Math.round(cantidad / 2); j++) {
       particulas.push({ x:x, y:y, vx:frente*(120+Math.random()*280), vy:-160+Math.random()*260, t:0, vida:0.45, color:'#ffd94d', r:3+Math.random()*4, tipo:'chispa' });
@@ -494,7 +537,7 @@ function salpicarSangre(x, y, frente, cantidad, fuerza) {
   manchas.push({ x:x+frente*(30+Math.random()*90), y:SUELO+14+Math.random()*22, r:16+Math.random()*38, t:0, vida:7 });
   if (manchas.length > 26) manchas.shift();
 }
-function explosionMagia(x, y, color, cantidad, velocidad) {
+function explosionMagia(x, y, color, cantidad, velocidad) { cantidad = Math.max(3, Math.round((cantidad || 22) * factorParticulas));
   for (var i = 0; i < (cantidad || 22); i++) {
     var a = Math.random() * Math.PI * 2, v = (velocidad || 300) * (0.3 + Math.random());
     particulas.push({ x:x, y:y, vx:Math.cos(a)*v, vy:Math.sin(a)*v-60, t:0, vida:0.5+Math.random()*0.5, color:color, r:3+Math.random()*6, tipo:'magia' });
@@ -522,7 +565,7 @@ function registrarSecuencia(l, tipo) {
   l.secuencia.push(tipo); l.tSecuencia = 0.85;
   if (l.secuencia.length > 3) l.secuencia.shift();
   var s = l.secuencia.join('-');
-  if (s.indexOf('puno-puno') >= 0 || s.indexOf('puno-patada') >= 0) return 1.35;
+  if (s.indexOf('puno-puno') >= 0 || s.indexOf('puno-patada') >= 0) return 1.45;
   return 1;
 }
 function atacar(l, tipo, carga) {
@@ -747,14 +790,25 @@ function empezarRound() {
   estadoHud('Round ' + roundActual + ' · ' + jugador.nombre + ' vs ' + rival.nombre);
 }
 function empezarPelea() {
+  if (cargandoPelea) return;
   if (rivalElegido === elegido) rivalElegido = (elegido + 1) % LUCHADORES.length;
-  pantalla = 'pelea';
+  if (/[?&](prueba|escena)=/.test(location.search)) { cargarAssetsPelea(); precargarVoces(['preparate','round-uno','pelea']); pantalla = 'pelea'; roundActual = 1; ganadorMatch = null; jugador = nuevoLuchador(elegido, 330, true); rival = nuevoLuchador(rivalElegido, 950, false); preparatePendiente = true; empezarRound(); return; }
+  cargandoPelea = true;
+  mensaje('⏳ Cargando pelea… 0%');
+  precargarVoces(['preparate', 'round-uno', 'pelea']);
+  cargarAssetsPelea(function (hechas, total) {
+    mensaje('⏳ Cargando pelea… ' + Math.round(hechas / total * 100) + '%');
+  }).then(function () {
+    cargandoPelea = false;
+    pantalla = 'pelea';
   roundActual = 1; ganadorMatch = null;
   jugador = nuevoLuchador(elegido, 330, true);
   rival = nuevoLuchador(rivalElegido, 950, false);
   preparatePendiente = true;
   empezarRound();
   mensaje('🥊 ¡A pelear! J puño · K patada · L bloqueo · U especial · O magia · I agarre');
+  setTimeout(precargarRestoVoces, 2500);
+  });
 }
 function revancha() {
   if (pantalla !== 'pelea') { empezarPelea(); return; }
@@ -1168,9 +1222,9 @@ function dibujarPose(id, pose, x, y, alto, frente, opciones) {
   if (opciones.alpha !== undefined) ctx.globalAlpha = opciones.alpha;
   if (atlas && atlas.complete && atlas.naturalWidth) {
     var idx = POSES[pose] !== undefined ? POSES[pose] : 0;
-    ctx.drawImage(atlas, (idx % 4) * 512, Math.floor(idx / 4) * 512, 512, 512, -tam / 2, -tam, tam, tam);
+    var celda = atlas.naturalWidth / 4; ctx.drawImage(atlas, (idx % 4) * celda, Math.floor(idx / 4) * celda, celda, celda, -tam / 2, -tam, tam, tam);
   } else {
-    var img = imagenes[id];
+    var img = imagenes[id] || imagenesMini[id];
     if (img && img.complete && img.naturalWidth) {
       var ancho = alto * img.naturalWidth / img.naturalHeight;
       ctx.drawImage(img, -ancho / 2, -alto, ancho, alto);
@@ -1216,7 +1270,7 @@ function dibujarLuchador(l, tiempo) {
       ctx.fillStyle = '#c1121f';
       ctx.beginPath(); ctx.arc(hx, hy, 15, 0, Math.PI * 2); ctx.fill();
     }
-    ctx.strokeStyle = l.color; ctx.lineWidth = 4; ctx.shadowColor = l.color; ctx.shadowBlur = 18;
+    ctx.strokeStyle = l.color; ctx.lineWidth = 4; ctx.shadowColor = l.color; ctx.shadowBlur = 18 * factorSombra;
     ctx.beginPath(); ctx.arc(hx, hy, 30 + Math.sin(tiempo * 8) * 4, 0, Math.PI * 2); ctx.stroke();
     ctx.restore();
   }
@@ -1249,7 +1303,7 @@ function dibujarLuchador(l, tiempo) {
     var esPuno = l.ataque === 'puno' || l.ataque === 'uppercut';
     ctx.save();
     ctx.strokeStyle = l.color; ctx.lineWidth = esPuno ? 13 : 17; ctx.lineCap = 'round';
-    ctx.shadowColor = l.color; ctx.shadowBlur = 24;
+    ctx.shadowColor = l.color; ctx.shadowBlur = 24 * factorSombra;
     ctx.beginPath();
     var ax = l.x + l.frente * 78;
     var ay = l.ataque === 'barrida' ? l.y - 62 : esPuno ? l.y - 302 + bob : l.y - 190 + bob;
@@ -1262,7 +1316,7 @@ function dibujarLuchador(l, tiempo) {
   if (l.bloqueando) {
     ctx.save();
     ctx.strokeStyle = l.id === 'robot' ? '#35d3ff' : '#9be7ff'; ctx.lineWidth = 7;
-    ctx.shadowColor = '#35d3ff'; ctx.shadowBlur = 28;
+    ctx.shadowColor = '#35d3ff'; ctx.shadowBlur = 28 * factorSombra;
     ctx.beginPath();
     ctx.ellipse(l.x + l.frente * 96, l.y - 242 + bob, 56, 188, 0, 0, Math.PI * 2);
     ctx.stroke();
@@ -1303,10 +1357,10 @@ function dibujarEntorno(tiempo) {
     ctx.beginPath();
     ctx.moveTo(bx, 156);
     for (var i = 0; i <= 4; i++) {
-      ctx.lineTo(bx + (bi === 0 ? 1 : -1) * i * 26, 166 + Math.sin(tiempo * 5 + i * 1.3 + bi * 2) * 9 + i * 3);
+      ctx.lineTo(bx + (bi === 0 ? 1 : -1) * i * 26, 166 + Math.sin(tiempo * 5 + i * 1.4 + bi * 2) * 9 + i * 3);
     }
     for (var j = 4; j >= 0; j--) {
-      ctx.lineTo(bx + (bi === 0 ? 1 : -1) * j * 26, 232 + Math.sin(tiempo * 5 + j * 1.3 + bi * 2) * 9 + j * 3);
+      ctx.lineTo(bx + (bi === 0 ? 1 : -1) * j * 26, 232 + Math.sin(tiempo * 5 + j * 1.4 + bi * 2) * 9 + j * 3);
     }
     ctx.closePath(); ctx.fill();
     ctx.fillStyle = '#ffd23f'; ctx.font = '900 34px system-ui,sans-serif'; ctx.textAlign = 'center';
@@ -1356,7 +1410,7 @@ function dibujarEntorno(tiempo) {
   ctx.save();
   ctx.fillStyle = 'rgba(5,2,12,.55)';
   for (var m = 0; m < 26; m++) {
-    var mx = 24 + m * 50, my = H - 8 + Math.abs(Math.sin(tiempo * 4.2 + m * 1.31)) * -13;
+    var mx = 24 + m * 50, my = H - 8 + Math.abs(Math.sin(tiempo * 4.2 + m * 1.41)) * -13;
     ctx.beginPath(); ctx.arc(mx, my - 24, 13, 0, Math.PI * 2); ctx.fill();
     ctx.fillRect(mx - 15, my - 14, 30, 26);
     if (m % 4 === 0) {
@@ -1452,7 +1506,7 @@ function barraVida(x, y, w, l, invertida) {
   });
   ctx.fillStyle = '#fff'; ctx.font = '900 24px system-ui,sans-serif';
   ctx.textAlign = invertida ? 'right' : 'left';
-  ctx.shadowColor = 'rgba(0,0,0,.8)'; ctx.shadowBlur = 6;
+  ctx.shadowColor = 'rgba(0,0,0,.8)'; ctx.shadowBlur = 6 * factorSombra;
   ctx.fillText(l.nombre.toUpperCase() + (l.sinBrazo > 0 ? ' 🦾' : ''), invertida ? x + w : x, y - 14);
   for (var i = 0; i < config.roundsParaGanar; i++) {
     ctx.beginPath();
@@ -1487,7 +1541,7 @@ function dibujarPelea(tiempo) {
     ctx.save();
     ctx.translate(b.x, b.y);
     ctx.rotate(b.rot);
-    ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 14;
+    ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 14 * factorSombra;
     if (img && img.complete && img.naturalWidth) {
       var bw = 190, bh = bw * img.naturalHeight / img.naturalWidth;
       ctx.drawImage(img, -bw / 2, -bh / 2, bw, bh);
@@ -1495,7 +1549,7 @@ function dibujarPelea(tiempo) {
     ctx.restore();
     if (b.estado === 'vuelve') {
       ctx.save();
-      ctx.strokeStyle = baseDe(b.id).color; ctx.lineWidth = 4; ctx.shadowColor = baseDe(b.id).color; ctx.shadowBlur = 20;
+      ctx.strokeStyle = baseDe(b.id).color; ctx.lineWidth = 4; ctx.shadowColor = baseDe(b.id).color; ctx.shadowBlur = 20 * factorSombra;
       ctx.beginPath(); ctx.arc(b.x, b.y, 62 + Math.sin(tiempo * 10) * 8, 0, Math.PI * 2); ctx.stroke();
       ctx.restore();
     }
@@ -1510,7 +1564,7 @@ function dibujarPelea(tiempo) {
     ctx.beginPath(); ctx.ellipse(p.x, SUELO + 18, 74, 15, 0, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
     ctx.save();
-    ctx.shadowColor = p.color; ctx.shadowBlur = 36;
+    ctx.shadowColor = p.color; ctx.shadowBlur = 36 * factorSombra;
     if (p.tipo === 'misil') {
       ctx.translate(p.x, p.y);
       ctx.rotate(Math.atan2(p.vy, p.vx));
@@ -1541,7 +1595,7 @@ function dibujarPelea(tiempo) {
     if (r.t < 0) return;
     ctx.save();
     ctx.globalAlpha = Math.max(0, 1 - r.t / r.vida);
-    ctx.strokeStyle = r.color; ctx.shadowColor = r.color; ctx.shadowBlur = 26;
+    ctx.strokeStyle = r.color; ctx.shadowColor = r.color; ctx.shadowBlur = 26 * factorSombra;
     if (r.anillo) {
       ctx.lineWidth = 7;
       ctx.beginPath(); ctx.ellipse(r.x1, (r.y1 + r.y2) / 2, 86, 230, 0, 0, Math.PI * 2); ctx.stroke();
@@ -1565,7 +1619,7 @@ function dibujarPelea(tiempo) {
   textosFlotantes.forEach(function (p) {
     ctx.save(); ctx.globalAlpha = Math.max(0, 1 - p.t / 0.95);
     ctx.fillStyle = p.color; ctx.font = '900 32px system-ui,sans-serif'; ctx.textAlign = 'center';
-    ctx.shadowColor = 'rgba(0,0,0,.85)'; ctx.shadowBlur = 7;
+    ctx.shadowColor = 'rgba(0,0,0,.85)'; ctx.shadowBlur = 7 * factorSombra;
     ctx.fillText(p.texto, p.x, p.y); ctx.restore();
   });
   /* cinemática de remate */
@@ -1574,7 +1628,7 @@ function dibujarPelea(tiempo) {
     var pulso = 1 + Math.sin(tiempo * 6) * 0.05;
     ctx.save();
     ctx.strokeStyle = ganadorMatch.color; ctx.lineWidth = 8;
-    ctx.shadowColor = ganadorMatch.color; ctx.shadowBlur = 36;
+    ctx.shadowColor = ganadorMatch.color; ctx.shadowBlur = 36 * factorSombra;
     for (var i = 0; i < 3; i++) {
       ctx.beginPath();
       ctx.ellipse(perdedor.x, SUELO - 205, (128 + i * 34) * pulso, (228 + i * 28) * pulso, 0, 0, Math.PI * 2);
@@ -1604,7 +1658,7 @@ function dibujarPelea(tiempo) {
       ctx.save();
       ctx.fillStyle = l.color; ctx.font = '900 42px system-ui,sans-serif';
       ctx.textAlign = l.esJugador ? 'left' : 'right';
-      ctx.shadowColor = 'rgba(0,0,0,.9)'; ctx.shadowBlur = 9;
+      ctx.shadowColor = 'rgba(0,0,0,.9)'; ctx.shadowBlur = 9 * factorSombra;
       ctx.fillText('¡COMBO x' + l.combo + '!', l.esJugador ? 40 : W - 40, 190);
       ctx.restore();
     }
@@ -1629,7 +1683,7 @@ function dibujarPelea(tiempo) {
     ctx.translate(W / 2, 300); ctx.scale(escala, escala);
     ctx.font = '900 78px system-ui,sans-serif'; ctx.textAlign = 'center';
     ctx.lineWidth = 14; ctx.strokeStyle = 'rgba(5,2,12,.92)';
-    ctx.shadowColor = anuncioColor; ctx.shadowBlur = 34;
+    ctx.shadowColor = anuncioColor; ctx.shadowBlur = 34 * factorSombra;
     ctx.strokeText(anuncio, 0, 0);
     ctx.fillStyle = anuncioColor;
     ctx.fillText(anuncio, 0, 0);
@@ -1639,7 +1693,7 @@ function dibujarPelea(tiempo) {
     ctx.save();
     ctx.fillStyle = 'rgba(5,2,12,.55)'; ctx.fillRect(0, 0, W, H);
     ctx.fillStyle = '#ffcf4d'; ctx.font = '900 58px system-ui,sans-serif'; ctx.textAlign = 'center';
-    ctx.shadowColor = 'rgba(0,0,0,.9)'; ctx.shadowBlur = 12;
+    ctx.shadowColor = 'rgba(0,0,0,.9)'; ctx.shadowBlur = 12 * factorSombra;
     ctx.fillText('🏆 ' + ganadorMatch.nombre.toUpperCase() + ' GANA', W / 2, 240);
     ctx.fillStyle = '#fff'; ctx.font = '800 30px system-ui,sans-serif';
     ctx.fillText(remateHecho ? '💀 ' + statsDe(ganadorMatch.id).remateNombre : 'Victoria limpia, sin remate', W / 2, 292);
@@ -1658,17 +1712,17 @@ function dibujarPelea(tiempo) {
   }
 }
 function dibujarSeleccion(tiempo) {
-  var arena = imagenes[ARENAS[arenaElegida].id];
+  var arena = imagenes[ARENAS[arenaElegida].id] || imagenesArenaMini[ARENAS[arenaElegida].id];
   if (arena && arena.complete && arena.naturalWidth) ctx.drawImage(arena, 0, 0, W, H);
   ctx.fillStyle = 'rgba(7,3,15,.58)'; ctx.fillRect(0, 0, W, H);
   ctx.save();
   ctx.textAlign = 'center';
   ctx.font = '900 74px system-ui,sans-serif';
   ctx.lineWidth = 12; ctx.strokeStyle = 'rgba(5,2,12,.92)';
-  ctx.shadowColor = '#f5b921'; ctx.shadowBlur = 28;
+  ctx.shadowColor = '#f5b921'; ctx.shadowBlur = 28 * factorSombra;
   ctx.strokeText('BRAKVO LUCHA SUPREMA', W / 2, 88);
   ctx.fillStyle = '#fff'; ctx.fillText('BRAKVO LUCHA SUPREMA', W / 2, 88);
-  ctx.font = '800 28px system-ui,sans-serif'; ctx.fillStyle = '#ffcf4d'; ctx.shadowBlur = 8;
+  ctx.font = '800 28px system-ui,sans-serif'; ctx.fillStyle = '#ffcf4d'; ctx.shadowBlur = 8 * factorSombra;
   ctx.fillText('Elige tu luchador', W / 2, 132);
   ctx.restore();
   LUCHADORES.forEach(function (l, i) {
@@ -1683,7 +1737,7 @@ function dibujarSeleccion(tiempo) {
     var bob = sel ? Math.sin(tiempo * 4) * 7 : 0;
     dibujarPose(l.id, poseSel, x + w / 2, y + h - 58 + bob, 318, 1, {});
     ctx.fillStyle = '#fff'; ctx.font = '900 25px system-ui,sans-serif'; ctx.textAlign = 'center';
-    ctx.shadowColor = 'rgba(0,0,0,.9)'; ctx.shadowBlur = 7;
+    ctx.shadowColor = 'rgba(0,0,0,.9)'; ctx.shadowBlur = 7 * factorSombra;
     ctx.fillText(l.nombre.toUpperCase(), x + w / 2, y + h - 18);
     if (sel) {
       ctx.fillStyle = '#ffcf4d'; ctx.font = '900 24px system-ui,sans-serif';
@@ -1693,7 +1747,7 @@ function dibujarSeleccion(tiempo) {
   });
   ARENAS.forEach(function (a, i) {
     var x = 190 + i * 310, y = 560, w = 280, h = 86;
-    var img = imagenes[a.id];
+    var img = imagenes[a.id] || imagenesArenaMini[a.id];
     ctx.save();
     if (img && img.complete && img.naturalWidth) {
       ctx.beginPath(); redondeado(x, y, w, h, 14); ctx.clip();
@@ -1716,6 +1770,7 @@ function dibujarSeleccion(tiempo) {
   ctx.restore();
 }
 function dibujar(tiempo) {
+  ctx.setTransform(escalaRender, 0, 0, escalaRender, 0, 0);
   ctx.clearRect(0, 0, W, H);
   if (pantalla === 'seleccion') dibujarSeleccion(tiempo);
   else dibujarPelea(tiempo);
@@ -1766,7 +1821,7 @@ document.addEventListener('keydown', function (e) {
     if (e.code === 'ArrowLeft' || e.code === 'KeyA') elegido = (elegido + LUCHADORES.length - 1) % LUCHADORES.length;
     if (e.code === 'ArrowRight' || e.code === 'KeyD') elegido = (elegido + 1) % LUCHADORES.length;
     if (e.code === 'Enter') empezarPelea();
-    anunciarSeleccion();
+anunciarSeleccion();
   }
   if (e.code === 'Escape') alternarPausa();
 });
@@ -2006,7 +2061,20 @@ function leerGamepad() {
 /* ---------- editor Brakvo ---------- */
 var areaCodigo = document.getElementById('codigo');
 areaCodigo.value = CODIGO_ORIGINAL;
+var promesaEngine = null;
+function cargarEngine() {
+  if (window.BrakvoPlayground) return Promise.resolve();
+  if (!promesaEngine) promesaEngine = new Promise(function (res, rej) {
+    var sc = document.createElement('script'); sc.src = 'brakvo-engine.js';
+    sc.onload = res; sc.onerror = rej; document.head.appendChild(sc);
+  });
+  return promesaEngine;
+}
 document.getElementById('ejecutar').addEventListener('click', function () {
+  mensaje('⏳ Cargando el motor Brakvo…');
+  cargarEngine().then(function () { ejecutarVersion(); }).catch(function () { mensaje('❌ No cargó el motor Brakvo. Revisa tu internet.'); });
+});
+function ejecutarVersion() {
   var resultado = ejecutarCodigoBrakvo(areaCodigo.value);
   var error = document.getElementById('error'), salida = document.getElementById('salida');
   if (resultado.error) {
@@ -2020,12 +2088,11 @@ document.getElementById('ejecutar').addEventListener('click', function () {
   sangreActiva = config.sangre;
   pintarBotonSangre();
   aplicarVisibilidadControles();
-  precargarVoces();
   salida.style.display = 'block';
   salida.textContent = (resultado.salida || '✅ Tu versión está corriendo.') + '\n✅ Reglas aplicadas: elige luchador y pelea con tu versión.';
   irASeleccion();
   mensaje('✅ Tu versión de Brakvo Lucha Suprema está corriendo.');
-});
+}
 document.getElementById('restaurar').addEventListener('click', function () {
   areaCodigo.value = CODIGO_ORIGINAL;
   config = configBase();
@@ -2304,14 +2371,31 @@ if (params.get('prueba') === '1') {
 
 /* ---------- bucle ---------- */
 var ultimo = performance.now();
+var saltaFrame = false;
 function bucle(ahora) {
-  var dt = Math.min(0.05, (ahora - ultimo) / 1000);
+  var dtMs = ahora - ultimo;
+  var dt = Math.min(0.05, dtMs / 1000);
   ultimo = ahora;
+  ajustarCalidadAuto(dtMs);
+  saltaFrame = !saltaFrame;
+  if (pantalla === 'seleccion' && saltaFrame && !cargandoPelea) { requestAnimationFrame(bucle); return; }
   leerGamepad();
   actualizar(dt);
   dibujar(ahora / 1000);
   requestAnimationFrame(bucle);
 }
+aplicarCalidad(modoCalidad === 'alta' ? 0 : modoCalidad === 'ligera' ? 2 : 0);
+window.addEventListener('resize', function () { aplicarCalidad(modoCalidad === 'alta' ? 0 : modoCalidad === 'ligera' ? 2 : nivelCalidad); });
+(function () {
+  var btn = document.getElementById('btn-calidad');
+  function pintar() { btn.textContent = '⚙️ Calidad: ' + (modoCalidad === 'auto' ? 'Auto' : modoCalidad === 'alta' ? 'Alta' : 'Ligera'); }
+  pintar();
+  btn.addEventListener('click', function () {
+    modoCalidad = modoCalidad === 'auto' ? 'alta' : modoCalidad === 'alta' ? 'ligera' : 'auto';
+    try { localStorage.setItem('brakvo-lucha-calidad', modoCalidad); } catch (e) {}
+    nivelCalidad = modoCalidad === 'ligera' ? 2 : 0; aplicarCalidad(nivelCalidad); pintar();
+  });
+})();
 anunciarSeleccion();
 if (escena) { /* la escena de evidencia manda sobre el mensaje */ }
 requestAnimationFrame(bucle);

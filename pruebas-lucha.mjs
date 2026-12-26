@@ -17,7 +17,7 @@ check('sangre ajustable', html.includes('btn-sangre') && html.includes('sea sang
 check('brazo sale y vuelve', html.includes('arrancarBrazo') && html.includes('brazosVolando') && html.includes('Pegado otra vez'));
 check('gritos sintetizados', html.includes('function grito'));
 check('entorno vivo', html.includes('dibujarEntorno') && html.includes('ambiente'));
-check('apk 1.3', html.includes('Brakvo-Lucha-1.3.apk'));
+check('apk 1.4', html.includes('Brakvo-Lucha-1.4.apk'));
 check('controles solo en pelea', html.includes('controlesPermitidosPorEstado') && html.includes("pantalla === 'pelea'") && html.includes('controlesEl.hidden = !mostrar'));
 check('seleccion sin intercepcion', html.includes('controlesOcultosSeleccion') && html.includes('seleccionSinIntercepcion') && html.includes('pelearSinIntercepcion'));
 check('controles ocultos pausa creditos', html.includes('controlesOcultosPausa') && html.includes('controlesOcultosCreditos'));
@@ -40,5 +40,8 @@ for (const a of ['kael','amanita','guardian','robot','arena-fortaleza','arena-cu
 check('logo', existsSync('docs/lucha-logo.webp'));
 check('enlaces juegos', readFileSync('docs/juegos.html','utf8').includes('lucha.html'));
 check('enlaces consola', readFileSync('docs/consola.html','utf8').includes('lucha.html'));
+check('carga por demanda', html.includes('cargarAssetsPelea') && html.includes('mini-kael') && html.includes('Cargando pelea'));
+check('calidad auto', html.includes('btn-calidad') && html.includes('aplicarCalidad') && html.includes('factorParticulas'));
+check('engine diferido', html.includes('cargarEngine') && !html.includes('<script src="brakvo-engine.js">'));
 console.log(`lucha ${ok}/${total}`);
 if (ok !== total) process.exit(1);

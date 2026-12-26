@@ -228,7 +228,9 @@ grupo('ejemplos del motor y archivos ejemplos/09-11 corren', () => {
 
 grupo('página librerias.html: catálogo, ejemplos verificados y nav', () => {
   const html = readFileSync(new URL('./docs/librerias.html', import.meta.url), 'utf8');
-  assert.match(html, /icono\.png/);
+  assert.match(html, /logo-mini\.webp/);
+  assert.match(html, /brakvo-home-logo" href="\.\//);
+  assert.match(html, /brakvo-back-top/);
   assert.match(html, /Israel Requena Arzuaga, de Juncos, Puerto Rico/);
   assert.doesNotMatch(html, /\bIA\b/);
   assert.match(html, /id="buscar"/);

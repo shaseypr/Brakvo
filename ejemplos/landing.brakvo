@@ -1,7 +1,7 @@
 // brakvo:es
 // Landing ELEGANTE Y SIMPLE de Brakvo, GENERADA por este programa Brakvo.
 // Uso:  brakvo ejecutar ejemplos/landing.brakvo > docs/landing.html
-// Sin moneditas doradas con B pequeña: fuera. El logo oficial escudo se queda.
+// Sin moneditas doradas con B pequeña: fuera. Logo oficial siempre centrado arriba, clicable a home; ← Atrás solo en secciones.
 // Mismo contenido y argumentos; diseño sobrio navy/marfil/dorado.
 // La insignia del hero muestra ms de generación y peso real medidos aquí.
 usar "dinero", "texto", "fechas", "utilidades", "matematicas", "listas"
@@ -62,13 +62,12 @@ funcion css() {
   sea c = []
   c = agregar(c, "*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#16233f;line-height:1.55;background:#f7f4ec}")
   c = agregar(c, "main{max-width:920px;margin:0 auto;padding:14px 16px 40px;overflow:hidden}a{color:#8a6d1f}")
-  c = agregar(c, ".top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:6px 2px 14px;border-bottom:1px solid #ddd3ba}")
-  c = agregar(c, ".back{background:transparent;color:#16233f;border:1px solid #c9b98a;border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer;font-weight:600}.back:hover{background:#efe8d6}")
-  c = agregar(c, ".brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:20px;color:#16233f;text-decoration:none;letter-spacing:.2px}.brand img{width:32px;height:32px;border-radius:8px}")
-  c = agregar(c, "nav{margin-left:auto;display:flex;gap:16px;flex-wrap:wrap}nav a{color:#4a5875;text-decoration:none;font-size:14px;font-weight:600}nav a:hover{color:#8a6d1f}")
+  c = agregar(c, ".top{position:relative;display:flex;justify-content:center;align-items:center;min-height:76px;padding:8px 92px 14px;border-bottom:1px solid #ddd3ba}")
+  c = agregar(c, ".back{position:absolute;left:0;top:50%;transform:translateY(-50%);background:transparent;color:#16233f;border:1px solid #c9b98a;border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer;font-weight:700;white-space:nowrap}.back:hover{background:#efe8d6}")
+  c = agregar(c, ".brand{display:flex;justify-content:center;align-items:center;text-decoration:none;line-height:0}.brand img{width:auto;height:62px;max-width:150px;object-fit:contain;border-radius:14px}")
+  c = agregar(c, "nav{position:absolute;right:0;top:50%;transform:translateY(-50%);display:flex;gap:14px}nav a{color:#4a5875;text-decoration:none;font-size:14px;font-weight:600}nav a:hover{color:#8a6d1f}")
   c = agregar(c, ".hero{text-align:center;padding:38px 20px 32px;margin-top:22px;border-radius:20px;background:linear-gradient(165deg,#101d38,#0a1327 70%);color:#f4efe2;box-shadow:0 18px 44px rgba(16,29,56,.22)}")
   c = agregar(c, ".hero .regla{width:56px;height:2px;background:#c9a84c;margin:18px auto 22px;border-radius:2px}")
-  c = agregar(c, ".hero .logo{width:88px;height:88px;border-radius:22px;display:block;margin:0 auto;box-shadow:0 14px 34px rgba(0,0,0,.35);border:1px solid rgba(201,168,76,.4)}")
   c = agregar(c, ".hero .kicker{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#c9a84c;font-weight:700;margin:0 0 14px}")
   c = agregar(c, "h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(32px,6.6vw,52px);line-height:1.12;margin:0 0 16px;font-weight:700;letter-spacing:-.3px}")
   c = agregar(c, "h1 em{font-style:italic;color:#e6c877}")
@@ -93,7 +92,7 @@ funcion css() {
   c = agregar(c, ".final h2{margin-top:0;color:#f4efe2}.final h2:after{margin-left:auto;margin-right:auto}.final .sub{margin-bottom:24px}")
   c = agregar(c, "footer{text-align:center;color:#8a93a8;font-size:13px;margin-top:28px;line-height:1.7}")
   c = agregar(c, ".reveal{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}.reveal.visible{opacity:1;transform:none}")
-  c = agregar(c, "@media(max-width:560px){nav{display:none}.hero{padding:42px 16px 34px}}")
+  c = agregar(c, "@media(max-width:560px){nav{display:none}.top{padding:8px 78px 12px;min-height:68px}.brand img{height:54px}.back{padding:6px 10px;font-size:13px}.hero{padding:42px 16px 34px}}")
   c = agregar(c, "@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}")
   retorna texto.unir(c, "\n")
 }
@@ -105,9 +104,9 @@ funcion construir(ms, peso_kb, inicial_kb) {
   h = agregar(h, "<meta name=\"description\" content=\"Brakvo: lenguaje súper seguro en español o inglés para crear apps, páginas y juegos 3D. Gratis para empezar, Cloud por uso, tienda 85/15.\">")
   h = agregar(h, "<link rel=\"icon\" href=\"icono-mini.webp\"><style>\n" + css() + "\n</style>\n</head>\n<body>\n<main>")
   h = agregar(h, "<header class=\"top\"><button type=\"button\" class=\"back\" onclick=\"if(history.length>1){history.back()}else{location.href='./'}\">← Atrás</button>")
-  h = agregar(h, "<a class=\"brand\" href=\"./\"><img src=\"icono-mini.webp\" alt=\"Brakvo\" width=\"32\" height=\"32\">Brakvo</a>")
+  h = agregar(h, "<a class=\"brand\" href=\"./\" aria-label=\"Brakvo — página principal\"><img src=\"logo-mini.webp\" alt=\"Logo oficial de Brakvo\"></a>")
   h = agregar(h, "<nav><a href=\"aprende.html\">Aprende</a><a href=\"juegos.html\">Juegos</a><a href=\"tienda.html\">Tienda 85/15</a></nav></header>")
-  h = agregar(h, "<section class=\"hero\"><img class=\"logo\" src=\"logo-mini.webp\" alt=\"Logo oficial de Brakvo\" width=\"88\" height=\"88\"><div class=\"regla\"></div><p class=\"kicker\">Hecho en Juncos, Puerto Rico</p>")
+  h = agregar(h, "<section class=\"hero\"><div class=\"regla\" style=\"margin-top:0\"></div><p class=\"kicker\">Hecho en Juncos, Puerto Rico</p>")
   h = agregar(h, "<h1>Un solo lenguaje para crear <em>cualquier cosa</em>. Hasta juegos 3D.</h1>")
   h = agregar(h, "<p class=\"sub\">Apps, páginas y juegos completos. Súper seguro y gratis pa' empezar, desde tu celular.</p>")
   h = agregar(h, "<div class=\"badge\">Generada por Brakvo en ${ms} ms · HTML ~${peso_kb} KB · carga inicial ~${inicial_kb} KB</div>")

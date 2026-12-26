@@ -61,12 +61,22 @@ footer{margin-top:18px!important;padding:12px 0!important;font-size:.82rem!impor
 pre{padding:11px!important}
 @media(max-width:640px){main{width:calc(100% - 20px)!important}.tarjeta p{-webkit-line-clamp:2}}
 </style>
+<style id="brakvo-logo-centrado">
+.brakvo-top{position:relative;display:flex;justify-content:center;align-items:center;min-height:76px;max-width:920px;margin:0 auto 8px;padding:8px 92px;box-sizing:border-box}
+.brakvo-home-logo{display:flex;justify-content:center;align-items:center;text-decoration:none;line-height:0}
+.brakvo-home-logo img{width:auto!important;height:62px!important;max-width:150px;object-fit:contain;border-radius:14px!important;background:transparent!important}
+.brakvo-back-top{position:absolute;left:0;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.08);color:inherit;border:1px solid rgba(201,168,76,.65);border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.brakvo-back-top:hover{border-color:#c9a84c}
+header,.brand,.barra{justify-content:center!important;text-align:center!important}
+header nav,.brand nav,.barra .derecha{justify-content:center!important;margin-left:0!important;margin-right:0!important}
+@media(max-width:560px){.brakvo-top{padding:8px 78px;min-height:68px}.brakvo-home-logo img{height:54px!important}.brakvo-back-top{padding:6px 10px;font-size:13px}}
+</style>
 </head>
 <body>
 <main>
+<div class="brakvo-top"><button type="button" class="brakvo-back-top" data-brakvo-back onclick="if(history.length>1){history.back()}else{location.href='./'}" aria-label="Retroceder a la página anterior">← Atrás</button><a class="brakvo-home-logo" href="./" aria-label="Brakvo — página principal"><img src="logo-mini.webp" alt="Logo oficial de Brakvo"></a></div>
+
   <nav>
-    <button type="button" class="brakvo-back" data-brakvo-back onclick="if(history.length>1){history.back()}else{location.href='./'}" aria-label="Retroceder a la página anterior">← Atrás</button>
-    <a class="logo-nombre" href="index.html"><img class="logo-brakvo" src="icono.png" alt="Brakvo" width="42" height="42">Brakvo</a>
     <a href="index.html">Playground</a>
     <a href="aprende.html">Aprende gratis</a>
     <a href="precios.html">Precios</a>

@@ -169,11 +169,14 @@ ctx.fillStyle='rgba(92,50,25,.20)';el(22,2,11,40);ctx.fill();ctx.restore();});
 bota(-96,392,-1);bota(72,394,1);
 /* ===== SHORTS moldeados al cuerpo: cintura, cadera y muslos ===== */
 function formaShorts(){ctx.beginPath();
-ctx.moveTo(-102,-146);ctx.quadraticCurveTo(-52,-158,0,-156);ctx.quadraticCurveTo(56,-158,104,-148);
-ctx.bezierCurveTo(126,-128,136,-96,134,-58);ctx.quadraticCurveTo(133,-34,126,-16);
-ctx.quadraticCurveTo(88,2,48,14);ctx.quadraticCurveTo(28,8,12,-24);ctx.quadraticCurveTo(2,-46,-8,-24);
-ctx.quadraticCurveTo(-24,8,-46,16);ctx.quadraticCurveTo(-92,4,-128,-14);
-ctx.quadraticCurveTo(-136,-48,-132,-88);ctx.bezierCurveTo(-128,-118,-118,-136,-102,-146);ctx.closePath();}
+/* pretina pegada a su cintura estrecha; de ahí abre siguiendo la cadera */
+ctx.moveTo(-66,-152);ctx.quadraticCurveTo(0,-160,68,-154);
+ctx.bezierCurveTo(96,-148,120,-126,128,-92);ctx.bezierCurveTo(132,-64,126,-34,112,-6);
+/* abertura derecha: arco que abraza el muslo llenito tal cual está (centro 38, ancho 130) */
+ctx.quadraticCurveTo(62,42,10,24);ctx.quadraticCurveTo(0,-6,-2,-30);
+/* abertura izquierda: mismo arco sobre su muslo (centro -68, ancho 128) */
+ctx.quadraticCurveTo(-6,-4,-16,26);ctx.quadraticCurveTo(-76,44,-128,-16);
+ctx.bezierCurveTo(-136,-52,-132,-92,-118,-122);ctx.bezierCurveTo(-106,-142,-88,-150,-66,-152);ctx.closePath();}
 ctx.save();formaShorts();ctx.clip();
 ctx.fillStyle=grad(-130,-160,135,20,[[0,'#966f3e'],[.38,'#77522c'],[.72,'#5b3b1e'],[1,'#38220f']]);ctx.fillRect(-140,-162,280,184);tejido(-140,-162,280,184);
 /* volumen cadera/muslo: luz donde la tela abraza, sombra en entrepierna y lados */
@@ -196,12 +199,12 @@ ctx.restore();
 /* borde tela y sombra sobre piel en aberturas de muslo */
 ctx.strokeStyle='rgba(42,24,10,.65)';ctx.lineWidth=4;formaShorts();ctx.stroke();
 ctx.strokeStyle='rgba(60,32,14,.34)';ctx.lineWidth=9;ctx.lineCap='round';
-ctx.beginPath();ctx.moveTo(-124,-8);ctx.quadraticCurveTo(-86,10,-48,20);ctx.stroke();
-ctx.beginPath();ctx.moveTo(122,-10);ctx.quadraticCurveTo(86,6,50,18);ctx.stroke();
+ctx.beginPath();ctx.moveTo(-126,-10);ctx.quadraticCurveTo(-76,48,-18,30);ctx.stroke();
+ctx.beginPath();ctx.moveTo(110,0);ctx.quadraticCurveTo(62,48,12,28);ctx.stroke();
 ctx.strokeStyle='rgba(255,228,185,.62)';ctx.setLineDash([7,6]);ctx.lineWidth=2.4;
-ctx.beginPath();ctx.moveTo(-120,-20);ctx.quadraticCurveTo(-84,-2,-46,8);ctx.stroke();
-ctx.beginPath();ctx.moveTo(118,-22);ctx.quadraticCurveTo(84,-4,48,6);ctx.stroke();
-ctx.beginPath();ctx.moveTo(-104,-138);ctx.quadraticCurveTo(0,-150,104,-140);ctx.stroke();ctx.setLineDash([]);
+ctx.beginPath();ctx.moveTo(-122,-24);ctx.quadraticCurveTo(-76,32,-20,14);ctx.stroke();
+ctx.beginPath();ctx.moveTo(106,-14);ctx.quadraticCurveTo(62,32,14,12);ctx.stroke();
+ctx.beginPath();ctx.moveTo(-64,-146);ctx.quadraticCurveTo(0,-154,66,-148);ctx.stroke();ctx.setLineDash([]);
 /* fundas en muslos + correas */
 [[-118,62,-.14],[54,72,.16]].forEach(([x,y,r],i)=>{ctx.save();ctx.translate(x,y);ctx.rotate(r);
 poli([[-30,-58],[30,-58],[36,58],[14,78],[-16,78],[-36,58]],grad(-30,-58,36,78,[[0,'#3a3f46'],[1,'#171a1f']]));tejido(-36,-58,72,136);
@@ -255,11 +258,11 @@ ctx.beginPath();ctx.moveTo(78,-330);ctx.lineTo(66,-370);ctx.stroke();
 ctx.strokeStyle='rgba(0,48,44,.28)';ctx.lineWidth=2.4;for(let i=0;i<5;i++){ctx.beginPath();ctx.moveTo(-72+i*34,-238+resp*2);ctx.quadraticCurveTo(-62+i*34,-220,-70+i*34,-202);ctx.stroke();}
 ctx.strokeStyle='rgba(92,50,25,.22)';ctx.beginPath();ctx.moveTo(-42,-196);ctx.quadraticCurveTo(0,-188+resp*2,44,-198);ctx.stroke();
 /* ===== CINTURÓN curvo integrado a cintura/cadera + trabillas ===== */
-ctx.save();ctx.beginPath();ctx.moveTo(-106,-162);ctx.quadraticCurveTo(0,-174,108,-164);ctx.quadraticCurveTo(114,-140,110,-118);ctx.quadraticCurveTo(0,-128,-102,-116);ctx.quadraticCurveTo(-110,-140,-106,-162);ctx.closePath();ctx.clip();
+ctx.save();ctx.beginPath();ctx.moveTo(-70,-166);ctx.quadraticCurveTo(0,-156,72,-168);ctx.bezierCurveTo(96,-158,110,-144,114,-128);ctx.quadraticCurveTo(0,-112,-110,-124);ctx.bezierCurveTo(-108,-146,-92,-160,-70,-166);ctx.closePath();ctx.clip();
 ctx.fillStyle=grad(-108,-174,112,-112,[[0,'#45311d'],[.5,'#21150b'],[1,'#0f0904']]);ctx.fillRect(-112,-176,226,66);tejido(-112,-176,226,66);
 ctx.fillStyle='rgba(255,232,190,.16)';el(-48,-158,62,14,-.05);ctx.fill();el(56,-160,58,13,.05);ctx.fill();
-ctx.strokeStyle='rgba(255,228,185,.45)';ctx.setLineDash([6,5]);ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-104,-124);ctx.quadraticCurveTo(0,-134,108,-126);ctx.stroke();ctx.setLineDash([]);ctx.restore();
-[-82,-38,42,84].forEach(x=>{ctx.fillStyle=grad(x,-166,x+14,-112,[[0,'#8a6238'],[1,'#4a2f16']]);rr(x,-166,15,52,6);ctx.fill();ctx.strokeStyle='rgba(255,228,185,.5)';ctx.setLineDash([4,4]);ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(x+3,-162);ctx.lineTo(x+3,-118);ctx.moveTo(x+12,-162);ctx.lineTo(x+12,-118);ctx.stroke();ctx.setLineDash([]);});
+ctx.strokeStyle='rgba(255,228,185,.45)';ctx.setLineDash([6,5]);ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-106,-130);ctx.quadraticCurveTo(0,-118,110,-134);ctx.stroke();ctx.setLineDash([]);ctx.restore();
+[-88,-40,38,80].forEach(x=>{ctx.fillStyle=grad(x,-164,x+14,-116,[[0,'#8a6238'],[1,'#4a2f16']]);rr(x,-164,15,48,6);ctx.fill();ctx.strokeStyle='rgba(255,228,185,.5)';ctx.setLineDash([4,4]);ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(x+3,-160);ctx.lineTo(x+3,-120);ctx.moveTo(x+12,-160);ctx.lineTo(x+12,-120);ctx.stroke();ctx.setLineDash([]);});
 ctx.fillStyle=grad(-34,-166,34,-116,[[0,'#f2d284'],[.5,'#c9973a'],[1,'#8a5f14']]);rr(-34,-164,68,44,9);ctx.fill();
 ctx.fillStyle='#2a1a08';rr(-20,-154,40,24,6);ctx.fill();
 ctx.fillStyle='rgba(255,255,255,.5)';rr(-34,-164,68,9,5);ctx.fill();

@@ -138,6 +138,7 @@ export function crearStats({ json, limiteOk, sha256Hex }) {
 
     const porEvento = {};
     const ejecucionesPorPagina = {};
+    const ejecucionesPorOrigen = {};
     const sumar = (mapa, clave, f) => {
       const a = (mapa[clave] ||= { hoy: 0, siete: 0, total: 0 });
       a.hoy += f.hoy; a.siete += f.siete; a.total += f.total;
@@ -147,7 +148,7 @@ export function crearStats({ json, limiteOk, sha256Hex }) {
       // (histórico previo a la serie única): no se mezclan, se ignoran.
       if (f.evento === 'visita') continue;
       sumar(porEvento, f.evento, f);
-      if (f.evento === 'ejecucion') sumar(ejecucionesPorPagina, f.pagina, f);
+      if (f.evento === 'ejecucion') { sumar(ejecucionesPorPagina, f.pagina, f); sumar(ejecucionesPorOrigen, f.origen, f); }
     }
 
     // Visitas ÚNICAS por día: hoy = personas distintas de hoy; 7 días =
@@ -182,6 +183,17 @@ export function crearStats({ json, limiteOk, sha256Hex }) {
     for (const f of (await unicosConsulta('origen').all()).results || []) {
       visitasPorOrigen[f.origen] = { hoy: f.hoy || 0, siete: f.siete || 0, total: f.total || 0 };
     }
+
+    // Por sitio/canal: visitas únicas + ejecuciones atribuidas por origen
+    // de sesión (utm_source/ref o sitio que refiere). Ventas NO se atribuyen
+    // por canal: el pago PayPal no trae el canal y no se inventa.
+    const porCanal = {};
+    const canal = (nombre) => (porCanal[nombre] ||= {
+      visitas: { hoy: 0, siete: 0, total: 0 },
+      ejecuciones: { hoy: 0, siete: 0, total: 0 },
+    });
+    for (const [nombre, v] of Object.entries(visitasPorOrigen)) canal(nombre).visitas = v;
+    for (const [nombre, v] of Object.entries(ejecucionesPorOrigen)) canal(nombre).ejecuciones = v;
 
     // Cloud: demo de hoy + órdenes pagadas + ejecuciones pagadas consumidas
     // (emitidas en órdenes pagadas menos restantes de esas claves).
@@ -243,6 +255,8 @@ export function crearStats({ json, limiteOk, sha256Hex }) {
       visitas_por_pagina: visitasPorPagina,
       visitas_por_origen: visitasPorOrigen,
       ejecuciones_por_pagina: ejecucionesPorPagina,
+      ejecuciones_por_origen: ejecucionesPorOrigen,
+      por_canal: porCanal,
       cloud: {
         demo_hoy: demo ? demo.usadas : 0,
         ordenes_pagadas: cloudOrdenes.n,

@@ -209,12 +209,12 @@ CREATE TABLE IF NOT EXISTS stats_contadores (
 -- 24 horas (día UTC), aunque entre muchas veces y a varias páginas; al
 -- día siguiente vuelve a contar. Solo se guarda el hash SHA-256 del ID
 -- anónimo del navegador + fecha: nunca el ID, IP, fingerprint ni datos
--- personales. Una fila por persona/día/página; el total diario es
+-- personales. Una fila por persona/día/página/origen; el total diario es
 -- COUNT(DISTINCT huella) de ese día.
 CREATE TABLE IF NOT EXISTS stats_unicos (
   dia TEXT NOT NULL,
   huella TEXT NOT NULL,
   pagina TEXT NOT NULL,
   origen TEXT NOT NULL DEFAULT 'directo',
-  PRIMARY KEY (dia, huella, pagina)
+  PRIMARY KEY (dia, huella, pagina, origen)
 );

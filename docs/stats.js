@@ -21,13 +21,32 @@
     'gracias.html': 'gracias', 'en-vivo.html': 'en-vivo'
   };
   var archivo = location.pathname.split('/').pop() || '';
-  var pagina = MAPA[archivo];
+  // Cloudflare Pages sirve URLs limpias (/landing, sin .html) con 308:
+  // aceptar ambas formas o el beacon se apaga fuera del home.
+  var pagina = MAPA[archivo] || MAPA[archivo + '.html'];
   if (!pagina) return;
 
   var origen = 'directo';
   try {
     var q = new URLSearchParams(location.search);
     var utm = q.get('utm_source') || q.get('ref') || '';
+    if (!utm && document.referrer) {
+      // Enlaces publicados sin UTM (HN, Product Hunt, GitHub...):
+      // atribuir por el sitio que refiere, sin guardar la URL completa.
+      var refHost = '';
+      try { refHost = new URL(document.referrer).hostname; } catch (e2) {}
+      var REF = {
+        'news.ycombinator.com': 'hacker-news', 'www.producthunt.com': 'product-hunt',
+        'producthunt.com': 'product-hunt', 'facebook.com': 'facebook',
+        'www.facebook.com': 'facebook', 'm.facebook.com': 'facebook',
+        'tiralepr.com': 'tirale', 'github.com': 'github',
+        'brakvo.substack.com': 'substack', 'alternativeto.net': 'alternativeto',
+        'peerpush.com': 'peerpush', 'dev.to': 'dev', 'medium.com': 'medium',
+        'hashnode.com': 'hashnode'
+      };
+      if (REF[refHost]) utm = REF[refHost];
+      else if (refHost && refHost !== location.hostname) utm = refHost.replace(/^www\./, '');
+    }
     if (utm) sessionStorage.setItem('brakvo_origen', utm.slice(0, 64));
     origen = sessionStorage.getItem('brakvo_origen') || 'directo';
   } catch (e) { /* sin sessionStorage: directo */ }

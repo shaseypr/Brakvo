@@ -40,8 +40,18 @@ function tabla(titulo,mapa,nombres){
   return h+'</table>';
 }
 function fila(nombre,hoy,siete,total){return '<tr><td>'+nombre+'</td><td>'+hoy+'</td><td>'+siete+'</td><td><b>'+total+'</b></td></tr>'}
+var CANALES={directo:'🔗 Directo / sin marca',facebook:'📘 Facebook',tirale:'🇵🇷 TÍRALE PR',substack:'📰 Substack',prensa:'🗞️ Prensa / creadores',github:'🐙 GitHub','github-awesome':'🐙 GitHub (listas)','hacker-news':'🟧 Hacker News','product-hunt':'🐱 Product Hunt',alternativeto:'🔀 AlternativeTo',peerpush:'🚀 PeerPush',dev:'👩‍💻 DEV',medium:'✍️ Medium',hashnode:'#️⃣ Hashnode',instagram:'📸 Instagram',threads:'🧵 Threads',youtube:'▶️ YouTube',launchingnext:'🚀 LaunchingNext',f6s:'🏢 F6S',freecodecamp:'🎓 freeCodeCamp'};
+function tablaCanal(d){
+  var mapa=d.por_canal||{},claves=Object.keys(mapa).sort(function(a,b){return mapa[b].visitas.total-mapa[a].visitas.total||mapa[b].ejecuciones.total-mapa[a].ejecuciones.total});
+  var h='<h2>🌎 Por sitio / canal</h2><p class="nota">Visitas únicas y ejecuciones atribuidas al sitio donde se colocó el enlace (marca utm_source o sitio que refiere). Las ventas no se atribuyen por canal: PayPal no trae ese dato y no se inventa. Las visitas «directo» de antes del arreglo no se reasignan.</p>';
+  if(!claves.length)return h+'<p class="nota">Todavía nada.</p>';
+  h+='<table><tr><th>Sitio</th><th>Visitas hoy</th><th>7 días</th><th>Total</th><th>Ejecuciones total</th></tr>';
+  claves.forEach(function(k){var v=mapa[k];h+='<tr><td>'+esc(CANALES[k]||k)+'</td><td>'+v.visitas.hoy+'</td><td>'+v.visitas.siete+'</td><td><b>'+v.visitas.total+'</b></td><td>'+v.ejecuciones.total+'</td></tr>'});
+  return h+'</table>';
+}
 function pintar(d){
   var h='';
+  h+=tablaCanal(d);
   h+=tabla('Resumen por evento',d.por_evento,NOMBRES);
   h+=tabla('👀 Visitas únicas por página',d.visitas_por_pagina);
   h+=tabla('🌎 Visitas únicas por origen (comunidad)',d.visitas_por_origen);

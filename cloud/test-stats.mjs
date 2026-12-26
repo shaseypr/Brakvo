@@ -93,6 +93,12 @@ r = await evento({ evento: 'clic_apk', pagina: 'descargar' });
 assert.equal(r.status, 200);
 ok('visita única: mismo ID no duplica, otro ID suma, CORS refleja brakvo.pages.dev');
 
+// Misma persona, misma página, otro canal el mismo día: el total único
+// NO duplica, pero el desglose por canal sí refleja el canal nuevo.
+r = await evento({ evento: 'visita', pagina: 'landing', origen: 'substack', id: ID_A });
+assert.equal(r.status, 200);
+ok('misma persona por otro canal: canal nuevo se refleja sin duplicar total');
+
 // Origen no oficial: no se refleja CORS (y esa persona sí cuenta única)
 r = await evento({ evento: 'visita', pagina: 'juegos', origen: 'reddit', id: ID_C },
   { origin: 'https://ejemplo-malicioso.test' });
@@ -123,7 +129,7 @@ const filasStats = env.DB.sqlite.prepare('SELECT * FROM stats_contadores').all()
 assert.ok(filasStats.length >= 2);
 assert.ok(!JSON.stringify(filasStats).includes('203.0.113.9'));
 const filasUnicos = env.DB.sqlite.prepare('SELECT * FROM stats_unicos').all();
-assert.equal(filasUnicos.length, 4); // A landing+home, B landing, C juegos
+assert.equal(filasUnicos.length, 5); // A landing x2 canales+home, B landing, C juegos
 const unicosTexto = JSON.stringify(filasUnicos);
 assert.ok(!unicosTexto.includes('203.0.113.9'));
 assert.ok(!unicosTexto.includes(ID_A) && !unicosTexto.includes(ID_B));
@@ -154,6 +160,10 @@ assert.equal(j.visitas_por_pagina.home.total, 1); // A también vio home
 assert.equal(j.visitas_por_pagina.juegos.total, 1); // C
 assert.equal(j.visitas_por_origen['product-hunt'].total, 2); // A y B
 assert.equal(j.visitas_por_origen.reddit.total, 1); // C
+assert.equal(j.visitas_por_origen.substack.total, 1); // A también vino por Substack
+assert.equal(j.por_canal['product-hunt'].visitas.total, 2);
+assert.equal(j.por_canal['product-hunt'].ejecuciones.total, 1);
+assert.equal(j.ejecuciones_por_origen['product-hunt'].total, 1);
 assert.equal(j.visitas_por_origen.directo ?? undefined, undefined); // clic no es visita
 assert.equal(j.ejecuciones_por_pagina.home.total, 1);
 assert.equal(j.por_evento.clic_apk.total, 1);

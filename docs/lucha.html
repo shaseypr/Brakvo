@@ -30,6 +30,9 @@ h1{font-size:clamp(1.4rem,5.5vw,2rem);line-height:1.1;margin:12px 0 4px}
 .escenario{position:relative}
 #controles-tactiles{position:absolute;inset:auto 0 0 0;display:none;justify-content:space-between;align-items:flex-end;padding:0 14px 14px;pointer-events:none;z-index:5}
 #controles-tactiles.visible{display:flex}
+#controles-tactiles[hidden]{display:none!important;pointer-events:none!important}
+#controles-tactiles:not(.visible) #joystick,#controles-tactiles:not(.visible) .botones-pelea{pointer-events:none!important}
+#aviso-girar{display:none;text-align:center;font-weight:900;color:var(--accent);margin:8px 0 0}
 #joystick{pointer-events:auto;position:relative;width:138px;height:138px;border-radius:50%;border:2px solid rgba(255,255,255,.45);background:radial-gradient(circle,rgba(255,255,255,.10) 0 34%,rgba(10,4,24,.42) 35% 100%);box-shadow:0 8px 24px rgba(0,0,0,.35),inset 0 0 0 10px rgba(255,255,255,.05);touch-action:none;user-select:none;-webkit-user-select:none;opacity:.92}
 #joystick::before,#joystick::after{content:"";position:absolute;background:rgba(255,255,255,.22);left:50%;top:12px;width:2px;height:114px;transform:translateX(-50%)}
 #joystick::after{left:12px;top:50%;width:114px;height:2px;transform:translateY(-50%)}
@@ -47,6 +50,7 @@ h1{font-size:clamp(1.4rem,5.5vw,2rem);line-height:1.1;margin:12px 0 4px}
 @keyframes pulsoRemate{from{transform:scale(1)}to{transform:scale(1.05)}}
 @media (max-height:520px) and (orientation:landscape){#joystick{width:112px;height:112px}#palanca{width:50px;height:50px;margin:-25px 0 0 -25px}.botones-pelea{grid-template-columns:repeat(3,60px);gap:7px}.botones-pelea button{width:60px;height:60px;font-size:.68rem}.botones-pelea button.remate{height:44px}}
 @media (max-width:560px){#joystick{width:118px;height:118px}.botones-pelea{grid-template-columns:repeat(3,62px);gap:7px}.botones-pelea button{width:62px;height:62px;font-size:.7rem}}
+@media (max-width:700px) and (orientation:portrait){main{width:calc(100% - 8px)}.escenario{width:100vw;margin-left:calc(50% - 50vw)}#lienzo{border-left:0;border-right:0;border-radius:0}#aviso-girar.visible{display:block}#joystick{width:104px;height:104px}#palanca{width:50px;height:50px;margin:-25px 0 0 -25px}.botones-pelea{grid-template-columns:repeat(3,54px);gap:6px}.botones-pelea button{width:54px;height:54px;font-size:.62rem}.botones-pelea button.remate{height:42px}}
 .tarjeta{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
 .tarjeta h2{font-size:1.1rem;margin:0 0 8px}
 details.tarjeta>summary{cursor:pointer;font-weight:900;font-size:1.05rem;list-style:none}
@@ -76,8 +80,8 @@ kbd{background:#0d0418;border:1px solid var(--line);border-bottom-width:3px;bord
   <h1>👊 Brakvo Lucha Suprema</h1>
   <p class="sub" style="background:#f5b921;color:#231600;font-weight:900;border-radius:999px;padding:8px 14px;display:inline-block">🏆 El primer juego de pelea creado en Brakvo</p>
   <p class="sub">Pelea arcade <strong>1 contra 1</strong> programada <strong>en Brakvo</strong>: 4 luchadores originales realistas animados <strong>por poses</strong> — caminan, se eñangotan, barren, agarran, lanzan magia propia, gritan y se les arranca el brazo… y les vuelve. Arenas vivas con antorchas, brasas y cristales. <strong>Aviso:</strong> violencia de fantasía con sangre ajustable.</p>
-  <a id="descargar-apk" href="descargas/Brakvo-Lucha-1.2.apk" download>📱 Descargar APK Android 1.2 — pelear sin internet</a>
-  <p class="apk-datos" id="apk-datos">Versión 1.2 · anunciador arcade + joystick · 4.6 MB · Android 7.0+ · Si Android pregunta, permite instalar apps de esta fuente. En iPhone se juega aquí en la web, sin descargar.<br>SHA-256: 4bbae39fa3c2b4f2979b5cf300ece9f8ac7c9e393bfdfe8354557dba2e056960</p>
+  <a id="descargar-apk" href="descargas/Brakvo-Lucha-1.3.apk" download>📱 Descargar APK Android 1.3 — pelear sin internet</a>
+  <p class="apk-datos" id="apk-datos">Versión 1.3 · selección limpia sin controles encima + joystick en pelea · 4.6 MB · Android 7.0+ · Si Android pregunta, permite instalar apps de esta fuente. En iPhone se juega aquí en la web, sin descargar.<br>SHA-256: ae5d80d86bb4dc4e1f0c8d3585a5cb11a3ae6b017d05d584191ac9ce76828466</p>
 
   <div class="hud" aria-live="polite">
     <span>🏆 Victorias <b id="hud-record">0</b></span>
@@ -98,7 +102,7 @@ kbd{background:#0d0418;border:1px solid var(--line);border-bottom-width:3px;bord
 
   <div class="escenario" id="escenario">
   <canvas id="lienzo" width="1280" height="720" aria-label="Brakvo Lucha Suprema: toca un luchador para pelear"></canvas>
-  <div id="controles-tactiles" aria-label="Joystick y botones táctiles de pelea">
+  <div id="controles-tactiles" hidden aria-hidden="true" aria-label="Joystick y botones táctiles de pelea">
     <div id="joystick" role="application" aria-label="Joystick: izquierda y derecha caminar, doble empuje dash, arriba saltar, abajo eñangotarse">
       <span class="flecha f-arriba">▲</span><span class="flecha f-abajo">▼</span><span class="flecha f-izq">◀</span><span class="flecha f-der">▶</span>
       <div id="palanca"></div>
@@ -114,6 +118,7 @@ kbd{background:#0d0418;border:1px solid var(--line);border-bottom-width:3px;bord
     </div>
   </div>
   </div>
+  <p id="aviso-girar">📱 Escoge aquí en vertical. Al tocar ¡PELEAR!, gira el teléfono pa’ ver la pelea grande.</p>
   <p id="mensaje">Toca tu luchador y después el botón ¡PELEAR!</p>
 
 
@@ -701,6 +706,7 @@ function recibirDano(defensor, atacante, dano, tipo, sinRetrocesoExtra) {
 function terminarRound(ganador) {
   if (fase !== 'pelea') return;
   fase = 'fin-round'; tFase = 0;
+  aplicarVisibilidadControles();
   ganador.victorias++;
   var perdedor = ganador === jugador ? rival : jugador;
   if (perdedor.caido === 0) { perdedor.caido = 0.001; perdedor.tCaido = 0; }
@@ -727,6 +733,7 @@ function empezarRound() {
   proyectiles = []; particulas = []; textosFlotantes = []; zonas = []; brazosVolando = []; rayos = [];
   tiempoRestante = config.tiempoRound;
   fase = 'anuncio'; tFase = 0; remateActivo = false; remateHecho = false; cuentaRemateVoz = 0;
+  aplicarVisibilidadControles();
   var esUltimoRound = roundActual > 1 && jugador.victorias === config.roundsParaGanar - 1 && rival.victorias === config.roundsParaGanar - 1;
   decir(esUltimoRound ? '¡ÚLTIMO ROUND!' : 'ROUND ' + roundActual, '#ffffff', 1.05);
   sonar('anuncio');
@@ -759,6 +766,7 @@ function revancha() {
 function ejecutarRemate() {
   if (fase !== 'remate-espera' || !ganadorMatch) return false;
   fase = 'remate'; tFase = 0; remateActivo = true; remateHecho = true; tRemate = 0;
+  aplicarVisibilidadControles();
   var ganador = ganadorMatch, perdedor = ganador === jugador ? rival : jugador;
   var nombre = statsDe(ganador.id).remateNombre;
   decir(nombre.toUpperCase() + '!', '#ffcf4d', 2.6);
@@ -787,6 +795,7 @@ function ejecutarRemate() {
 }
 function irACreditos() {
   fase = 'creditos'; tFase = 0;
+  aplicarVisibilidadControles();
   if (ganadorMatch) { ganadorMatch.celebrando = true; anunciarVoz(ganadorMatch.id + '-gana'); grito(ganadorMatch, 'victoria'); sonar('victoria'); }
   estadoHud('🏆 ' + (ganadorMatch ? ganadorMatch.nombre : '') + ' gana la pelea');
   mensaje(ganadorMatch && ganadorMatch.esJugador
@@ -1036,7 +1045,7 @@ function actualizar(dtCrudo) {
   camara.zoom += (zoomMeta - camara.zoom) * Math.min(1, dtCrudo * 3);
   if (fase === 'anuncio') {
     if (tFase > 1.05 && anuncio !== '¡PELEA!') { decir('¡PELEA!', '#b6f34a', 0.65); anunciarVoz('pelea'); sonar('anuncio'); }
-    if (tFase > 1.55) { fase = 'pelea'; tFase = 0; }
+    if (tFase > 1.55) { fase = 'pelea'; tFase = 0; aplicarVisibilidadControles(); }
     actualizarLuchador(jugador, rival, dt);
     actualizarLuchador(rival, jugador, dt);
     return;
@@ -1046,6 +1055,7 @@ function actualizar(dtCrudo) {
     actualizarLuchador(rival, jugador, dt);
     if (ganadorMatch && tFase > 1.65) {
       fase = 'remate-espera'; tFase = 0;
+      aplicarVisibilidadControles();
       var perdedor = ganadorMatch === jugador ? rival : jugador;
       perdedor.caido = 0; perdedor.agachado = true; perdedor.mareo = 5; perdedor.vx = 0;
       ganadorMatch.celebrando = false;
@@ -1813,12 +1823,15 @@ lienzo.addEventListener('pointerdown', function (e) {
 });
 function irASeleccion() {
   pantalla = 'seleccion'; pausa = false; ganadorMatch = null; remateActivo = false;
+  document.getElementById('btn-pausa').textContent = '⏸️ Pausa';
+  aplicarVisibilidadControles();
   anunciarSeleccion();
 }
 function alternarPausa() {
   if (pantalla !== 'pelea') return;
   pausa = !pausa;
   document.getElementById('btn-pausa').textContent = pausa ? '▶ Seguir' : '⏸️ Pausa';
+  aplicarVisibilidadControles();
 }
 document.getElementById('btn-pausa').addEventListener('click', alternarPausa);
 document.getElementById('btn-seleccion').addEventListener('click', irASeleccion);
@@ -1853,18 +1866,34 @@ if (['auto','si','no'].indexOf(modoControles) < 0) modoControles = 'auto';
 var esTactil = false;
 try { esTactil = window.matchMedia && window.matchMedia('(pointer: coarse)').matches; } catch (e) {}
 if ('ontouchstart' in window) esTactil = true;
+function controlesPermitidosPorEstado() {
+  return pantalla === 'pelea' && !pausa &&
+    (fase === 'anuncio' || fase === 'pelea' || fase === 'remate-espera' || fase === 'remate');
+}
 function aplicarVisibilidadControles() {
-  var mostrar = config.joystick && (modoControles === 'si' || (modoControles === 'auto' && esTactil));
-  controlesEl.classList.toggle('visible', !!mostrar);
+  var quiereControles = config.joystick && (modoControles === 'si' || (modoControles === 'auto' && esTactil));
+  var mostrar = !!(quiereControles && controlesPermitidosPorEstado());
+  controlesEl.classList.toggle('visible', mostrar);
+  controlesEl.hidden = !mostrar;
+  controlesEl.setAttribute('aria-hidden', mostrar ? 'false' : 'true');
+  var aviso = document.getElementById('aviso-girar');
+  if (aviso) aviso.classList.toggle('visible', pantalla === 'seleccion');
+  if (!mostrar) {
+    if (typeof joy !== 'undefined' && joy && joy.id !== null && typeof soltarJoystick === 'function') soltarJoystick();
+    document.querySelectorAll('[data-tecla]').forEach(function (btn) {
+      btn.classList.remove('activo');
+      teclas[btn.getAttribute('data-tecla')] = false;
+    });
+  }
   btnControles.textContent = '🕹️ Controles: ' + (modoControles === 'si' ? 'Sí' : modoControles === 'no' ? 'No' : 'Auto');
   btnControles.setAttribute('aria-pressed', mostrar ? 'true' : 'false');
-  return !!mostrar;
+  return mostrar;
 }
 btnControles.addEventListener('click', function () {
   modoControles = modoControles === 'auto' ? 'si' : modoControles === 'si' ? 'no' : 'auto';
   try { localStorage.setItem('brakvo-lucha-controles', modoControles); } catch (e) {}
   aplicarVisibilidadControles();
-  mensaje(modoControles === 'no' ? '🕹️ Controles táctiles ocultos.' : '🕹️ Joystick y botones táctiles visibles.');
+  mensaje(modoControles === 'no' ? '🕹️ Controles táctiles ocultos.' : '🕹️ Joystick y botones aparecen solo al pelear, nunca en la selección.');
 });
 document.addEventListener('touchstart', function () {
   if (!esTactil) { esTactil = true; aplicarVisibilidadControles(); }
@@ -1935,6 +1964,7 @@ joystickEl.addEventListener('pointermove', function (e) {
   });
 });
 setInterval(function () {
+  aplicarVisibilidadControles();
   if (btnRemate) btnRemate.classList.toggle('listo', fase === 'remate-espera' && ganadorMatch && ganadorMatch.esJugador);
 }, 180);
 aplicarVisibilidadControles();
@@ -1944,7 +1974,9 @@ window.BrakvoLucha = {
   soltarJoystick: soltarJoystick,
   vocesDisparadas: vocesDisparadas,
   voces: VOCES_ANUNCIADOR,
-  estado: function () { return { fase: fase, pantalla: pantalla, teclas: teclas, joy: joy }; }
+  aplicarVisibilidadControles: aplicarVisibilidadControles,
+  controlesPermitidosPorEstado: controlesPermitidosPorEstado,
+  estado: function () { return { fase: fase, pantalla: pantalla, pausa: pausa, teclas: teclas, joy: joy, controlesVisibles: controlesEl.classList.contains('visible') && !controlesEl.hidden }; }
 };
 
 /* control Bluetooth/USB */
@@ -2066,7 +2098,7 @@ if (escena) {
     aplicarJoystick(0.88, -0.22);
     decir('¡PELEA!', '#b6f34a', 9);
     jugador.pose = 'caminar'; rival.pose = 'idle';
-    pausa = true;
+    pausa = false; aplicarVisibilidadControles();
   } else if (escena === 'espera-remate') {
     elegido = 0; rivalElegido = 1; arenaElegida = 0; prepararEscena();
     modoControles = 'si'; esTactil = true; aplicarVisibilidadControles();
@@ -2075,7 +2107,7 @@ if (escena) {
     ganadorMatch = jugador; fase = 'remate-espera'; tFase = 0;
     rival.agachado = true; rival.mareo = 5; rival.pose = 'agachado';
     decir('¡REMATE!', '#ff5a5a', 9);
-    pausa = true;
+    pausa = false; aplicarVisibilidadControles();
   } else if (escena === 'pelea' || escena === 'movil' || escena === 'entorno') {
     elegido = 0; rivalElegido = 1; arenaElegida = escena === 'entorno' ? 2 : 0; prepararEscena();
     jugador.combo = 3; jugador.tCombo = 9;
@@ -2094,6 +2126,50 @@ function pasoManual(segundos) {
 if (params.get('prueba') === '1') {
   var R = {};
   try {
+    /* selección limpia: ni con Controles=Sí pueden tapar escoger */
+    modoControles = 'si'; esTactil = true;
+    elegido = 0; rivalElegido = 1; arenaElegida = 0;
+    irASeleccion();
+    lienzo.scrollIntoView({ block: 'center' });
+    function puntoCanvas(x, y) {
+      var r = lienzo.getBoundingClientRect();
+      return { x: r.left + x * r.width / W, y: r.top + y * r.height / H };
+    }
+    function tocarCanvas(x, y) {
+      var p = puntoCanvas(x, y);
+      lienzo.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, clientX: p.x, clientY: p.y, pointerId: 99, pointerType: 'touch' }));
+    }
+    function sinIntercepcion(x, y) {
+      var p = puntoCanvas(x, y);
+      return document.elementFromPoint(p.x, p.y) === lienzo;
+    }
+    R.controlesOcultosSeleccion = pantalla === 'seleccion' && controlesEl.hidden &&
+      getComputedStyle(controlesEl).display === 'none' && !controlesEl.classList.contains('visible');
+    R.seleccionSinIntercepcion = true;
+    for (var si = 0; si < 4; si++) {
+      var sx = 52 + si * 306 + 139;
+      if (!sinIntercepcion(sx, 349)) R.seleccionSinIntercepcion = false;
+      tocarCanvas(sx, 349);
+      if (elegido !== si) R.seleccionSinIntercepcion = false;
+    }
+    for (var ai = 0; ai < 3; ai++) {
+      var ax = 190 + ai * 310 + 140;
+      if (!sinIntercepcion(ax, 603)) R.seleccionSinIntercepcion = false;
+      tocarCanvas(ax, 603);
+      if (arenaElegida !== ai) R.seleccionSinIntercepcion = false;
+    }
+    R.pelearSinIntercepcion = sinIntercepcion(W / 2, 683);
+    tocarCanvas(W / 2, 683);
+    R.controlesEnPelea = pantalla === 'pelea' && !controlesEl.hidden &&
+      getComputedStyle(controlesEl).display === 'flex' && controlesEl.classList.contains('visible');
+    alternarPausa();
+    R.controlesOcultosPausa = pausa && controlesEl.hidden && getComputedStyle(controlesEl).display === 'none';
+    alternarPausa();
+    R.controlesVuelvenAlSeguir = !pausa && !controlesEl.hidden && controlesEl.classList.contains('visible');
+    fase = 'creditos'; aplicarVisibilidadControles();
+    R.controlesOcultosCreditos = controlesEl.hidden && getComputedStyle(controlesEl).display === 'none';
+    irASeleccion();
+    R.controlesOcultosAlVolver = pantalla === 'seleccion' && controlesEl.hidden;
     elegido = 0; rivalElegido = 1; arenaElegida = 2;
     empezarPelea();
     R.seleccion = pantalla === 'pelea' && jugador.id === 'kael' && rival.id === 'amanita';
@@ -2104,12 +2180,13 @@ if (params.get('prueba') === '1') {
       rival.bloqueando = false; rival.agachado = false; rival.vx = 0; rival.tEstado = 0; rival.atrapado = 0; rival.caido = 0;
       jugador.vx = 0; jugador.tEstado = 0; jugador.atrapado = 0; jugador.caido = 0; jugador.ataque = null;
     }
+    calmar(); jugador.x = 330; rival.x = 950; jugador.vx = 0; rival.vx = 0;
     var x0 = jugador.x;
     teclas.derecha = true; pasoManual(0.5); teclas.derecha = false;
     R.caminar = jugador.x > x0 + 40 && jugador.pose !== undefined;
     jugador.agachado = true; jugador.pose = poseDe(jugador);
     R.agacharse = jugador.pose === 'agachado';
-    jugador.agachado = false;
+    jugador.agachado = false; calmar(); jugador.x = 330; rival.x = 950;
     teclas.salto = true; pasoManual(0.12); teclas.salto = false;
     R.salta = !jugador.enSuelo || jugador.y < SUELO;
     pasoManual(1.1); calmar();
@@ -2184,9 +2261,9 @@ if (params.get('prueba') === '1') {
     accionJugador('remate', true);
     R.remate = fase === 'remate' && remateHecho;
     pasoManual(3.6);
-    R.creditos = fase === 'creditos';
+    R.creditos = fase === 'creditos' && controlesEl.hidden;
     revancha();
-    R.revancha = roundActual === 1 && jugador.victorias === 0 && rival.victorias === 0;
+    R.revancha = roundActual === 1 && jugador.victorias === 0 && rival.victorias === 0 && !controlesEl.hidden;
     /* anunciador arcade: eventos de voz */
     vocesDisparadas.length = 0;
     ['preparate','round-uno','round-dos','ultimo-round','pelea','fuera-de-combate','remate','combo-brutal','excelente','kael-gana','amanita-gana','guardian-gana','robot-gana','tres','dos','uno'].forEach(function (clave) { anunciarVoz(clave); });

@@ -17,7 +17,10 @@ check('sangre ajustable', html.includes('btn-sangre') && html.includes('sea sang
 check('brazo sale y vuelve', html.includes('arrancarBrazo') && html.includes('brazosVolando') && html.includes('Pegado otra vez'));
 check('gritos sintetizados', html.includes('function grito'));
 check('entorno vivo', html.includes('dibujarEntorno') && html.includes('ambiente'));
-check('apk 1.2', html.includes('Brakvo-Lucha-1.2.apk'));
+check('apk 1.3', html.includes('Brakvo-Lucha-1.3.apk'));
+check('controles solo en pelea', html.includes('controlesPermitidosPorEstado') && html.includes("pantalla === 'pelea'") && html.includes('controlesEl.hidden = !mostrar'));
+check('seleccion sin intercepcion', html.includes('controlesOcultosSeleccion') && html.includes('seleccionSinIntercepcion') && html.includes('pelearSinIntercepcion'));
+check('controles ocultos pausa creditos', html.includes('controlesOcultosPausa') && html.includes('controlesOcultosCreditos'));
 check('anunciador arcade', html.includes('VOCES_ANUNCIADOR') && html.includes("anunciarVoz('pelea')") && html.includes("anunciarVoz('remate')") && html.includes('sea voz_anunciador = 1'));
 check('joystick tactil', html.includes('id="joystick"') && html.includes('aplicarJoystick') && html.includes('sea joystick = 1'));
 for (const v of ['preparate','round-uno','round-dos','ultimo-round','pelea','fuera-de-combate','remate','combo-brutal','excelente','kael-gana','amanita-gana','guardian-gana','robot-gana','tres','dos','uno']) {

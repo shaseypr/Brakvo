@@ -18,7 +18,7 @@
     'facil.html': 'facil', 'aprende.html': 'aprende', 'cloud.html': 'cloud',
     'comunidad.html': 'comunidad', 'juego-3d.html': 'juego-3d',
     'juego-pelota.html': 'juego-pelota', 'librerias.html': 'librerias',
-    'gracias.html': 'gracias', 'en-vivo.html': 'en-vivo'
+    'gracias.html': 'gracias', 'en-vivo.html': 'en-vivo', 'ultra.html': 'ultra'
   };
   var archivo = location.pathname.split('/').pop() || '';
   // Cloudflare Pages sirve URLs limpias (/landing, sin .html) con 308:

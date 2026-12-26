@@ -168,9 +168,9 @@ const G={
  pelo:esfera(20,14,(p,n)=>{p[1]*=1.04;p[2]-=.08;if(p[1]<.12&&p[2]>.25){p[2]=.25+(p[2]-.25)*.25;p[1]+=.18;}return[p,n];}),
  cil:cilindro(1,1,18),cilAbierto:cilindro(1,1,20,false),cilCono:cilindro(1,.72,18),cilConoInv:cilindro(.72,1,18),
  caja:caja(),
- torsoTop:torno([[.0,.138,.098],[.07,.148,.105],[.16,.178,.128],[.28,.205,.148],[.38,.198,.140],[.47,.162,.112],[.54,.128,.090]]),
+ torsoTop:torno([[.0,.150,.108],[.07,.162,.116],[.16,.198,.144],[.28,.232,.170],[.38,.224,.162],[.47,.178,.124],[.54,.140,.100]]),
  cintura:torno([[0,.158,.108],[.09,.132,.092],[.18,.142,.100],[.25,.172,.118]]),
- cadera:torno([[0,.188,.128],[.08,.238,.160],[.17,.252,.168],[.26,.218,.145],[.33,.162,.112]]),
+ cadera:torno([[0,.205,.140],[.08,.262,.176],[.17,.278,.186],[.26,.238,.160],[.33,.174,.120]]),
  suelo:cilindro(1,1,28)
 };
 function subir(g){if(!g.uv||g.uv.length<g.p.length/3*2)g.uv=new Array(g.p.length/3*2).fill(0);
@@ -375,13 +375,13 @@ function construir(t){
   const rodilla=[raizX+L.s*.108+L.p*.085*caminar,.66+raizY*.3,.025+L.p*.14*caminar];
   const tobillo=[raizX+L.s*.116-L.p*.045*caminar,.19,-L.p*.17*caminar];
   const muslo=[(cadera[0]+rodilla[0])/2,.93,(cadera[2]+rodilla[2])/2+.010];
-  segmento(cadera,muslo,.130,.124,C.piel,.05,2);
-  segmento(muslo,rodilla,.124,.080,C.piel,.05,2);
+  segmento(cadera,muslo,.148,.142,C.piel,.05,2);
+  segmento(muslo,rodilla,.142,.088,C.piel,.05,2);
   bola(rodilla[0],rodilla[1],rodilla[2]+.042,.048,.058,.032,C.pielClara,.05,'esferaSuave',null,2);
   const pant=[(rodilla[0]+tobillo[0])/2,.435,(rodilla[2]+tobillo[2])/2-.038];
-  segmento(rodilla,pant,.082,.102,C.piel,.05,2);
-  bola(pant[0],pant[1]+.045,pant[2]-.018,.074,.128,.070,C.piel,.05,'esferaSuave',null,2);
-  segmento(pant,tobillo,.094,.036,C.piel,.05,2);
+  segmento(rodilla,pant,.090,.118,C.piel,.05,2);
+  bola(pant[0],pant[1]+.045,pant[2]-.020,.086,.142,.082,C.piel,.05,'esferaSuave',null,2);
+  segmento(pant,tobillo,.108,.038,C.piel,.05,2);
   segmento([tobillo[0],.285,tobillo[2]],tobillo,.046,.040,C.media,.04);
   segmento([tobillo[0],.315,tobillo[2]],[tobillo[0],.105,tobillo[2]+.008],.057,.052,C.bota,.18,6);
   cajaEn(tobillo[0],.072,tobillo[2]+.058,.104,.115,.235,C.bota,.18);
@@ -389,15 +389,16 @@ function construir(t){
   cajaEn(tobillo[0],.020,tobillo[2]+.075,.108,.040,.30,C.cuero,.14);
   for(let i=0;i<4;i++)cajaEn(tobillo[0],.105+i*.038,tobillo[2]+.112-i*.010,.064,.010,.016,C.cuero,.12,RX(-.35));
  });
- parte('cadera',mul(T(raizX,1.045+raizY,0),S(.80,.82,.84)),C.shorts,.07,4);
+ parte('cadera',mul(T(raizX,1.045+raizY,0),S(.84,.82,.88)),C.shorts,.07,4);
+ [-1,1].forEach(s=>bola(raizX+s*.105,1.13+raizY,-.118,.108,.128,.082,C.shorts,.07,'esferaSuave',null,4));
  piernas.forEach(L=>{
   const a=[raizX+L.s*.100,1.15+raizY,0],b=[raizX+L.s*.110+L.p*.035*caminar,.925,.022+L.p*.06*caminar];
-  segmento(a,b,.142,.130,C.shorts,.07,4);
-  bola(b[0],b[1],b[2],.124,.036,.112,C.shortsOsc,.07,'esferaSuave',null,4);
+  segmento(a,b,.160,.148,C.shorts,.07,4);
+  bola(b[0],b[1],b[2],.142,.038,.126,C.shortsOsc,.07,'esferaSuave',null,4);
   const funda=[raizX+L.s*.248,.90,.012];
   cajaEn(funda[0],funda[1],funda[2],.078,.245,.115,C.cuero,.18,RZ(L.s*.04));
   cajaEn(funda[0],funda[1]+.09,funda[2]+.06,.064,.045,.018,C.dorado,.5);
-  parte('cilAbierto',mul(T(raizX+L.s*.118,.965,.018),S(.152,.028,.152)),C.cuero,.14,6);
+  parte('cilAbierto',mul(T(raizX+L.s*.118,.965,.018),S(.168,.030,.168)),C.cuero,.14,6);
  });
  parte('cil',mul(T(raizX,1.345+raizY,0),S(.158,.064,.118)),[.07,.06,.06],.22,0);
  cajaEn(raizX,1.345+raizY,.116,.086,.060,.022,C.dorado,.65);
@@ -407,7 +408,7 @@ function construir(t){
  const pechoEsc=1+resp*.014;
  parte('torsoTop',mul(T(raizX,1.445+raizY,0),S(pechoEsc*.82,.98,.90+resp*.022)),C.top,.10,3);
  [-1,1].forEach(s=>{
-  bola(raizX+s*.062,1.782+raizY+resp*.009,.138,.079,.116,.080,C.top,.10,'esferaSuave',null,3);
+  bola(raizX+s*.070,1.785+raizY+resp*.009,.150,.094,.132,.098,C.top,.10,'esferaSuave',null,3);
   
   
  });
@@ -417,7 +418,7 @@ function construir(t){
  
  const cabX=raizX+cabezaYaw*.05,cabY=2.215+raizY+Math.sin(t*.9)*.003,cabZ=0;
  const rotCab=mul(RY(cabezaYaw),mul(RX(cabezaPitch),RZ(cabezaTilt)));
- bola(cabX,cabY,cabZ,.132,.156,.131,C.piel,.05,'cabeza',rotCab,2);
+ bola(cabX,cabY,cabZ,.134,.158,.133,C.piel,.05,'cabeza',rotCab,2);
  const miradaX=Math.sin(t*.61)*.006,miradaY=Math.sin(t*.83+1)*.003;
  [-1,1].forEach(s=>{
   bola(cabX+s*.122,cabY-.012,cabZ-.012,.010,.027,.020,C.piel,.05,'esferaSuave',null,2);
@@ -438,13 +439,13 @@ function construir(t){
  bola(cabX,cabY-.018,cabZ+.128,.007,.034,.010,C.pielClara,.06,'esferaSuave',null,2);
  bola(cabX,cabY-.052,cabZ+.136,.016,.009,.010,C.pielClara,.06,'esferaSuave',null,2);
  
- bola(cabX,cabY-.088,cabZ+.122,.017,.006,.009,[.58,.30,.27],.24,'esferaSuave');
- bola(cabX,cabY-.099,cabZ+.120,.015,.008,.010,[.66,.36,.32],.28,'esferaSuave');
+ bola(cabX,cabY-.088,cabZ+.124,.020,.007,.010,[.58,.30,.27],.24,'esferaSuave');
+ bola(cabX,cabY-.100,cabZ+.122,.018,.010,.011,[.66,.36,.32],.28,'esferaSuave');
  bola(cabX,cabY-.098,cabZ+.131,.009,.003,.003,[.92,.62,.55],.45,'esferaSuave');
- bola(cabX,cabY+.062,cabZ-.058,.140,.152,.126,C.pelo,.22,'esferaSuave',rotCab,5);
- bola(cabX,cabY+.122,cabZ-.040,.128,.078,.120,C.pelo,.24,'esferaSuave',rotCab,5);
+ bola(cabX,cabY+.062,cabZ-.060,.150,.164,.136,C.pelo,.22,'esferaSuave',rotCab,5);
+ bola(cabX,cabY+.124,cabZ-.042,.138,.086,.130,C.pelo,.24,'esferaSuave',rotCab,5);
  [-1,1].forEach(s=>bola(cabX+s*.126,cabY-.018,cabZ-.080,.016,.088,.032,C.pelo,.20,'esferaSuave',RZ(s*.05),5));
- bola(cabX,cabY-.078,cabZ-.100,.112,.165,.070,C.pelo,.20,'esferaSuave',null,5);
+ bola(cabX,cabY-.078,cabZ-.104,.124,.180,.078,C.pelo,.20,'esferaSuave',null,5);
  const trenzaMicro=Math.sin(t*1.1)*.009+resp*.004;
  const ruta=[
   [cabX-.025,cabY-.175,-.158],[cabX-.125,cabY-.345,-.148],[raizX-.218,1.855+raizY,-.075],
@@ -452,23 +453,23 @@ function construir(t){
   [raizX-.168+trenzaMicro*1.4,1.305+raizY,.158],[raizX-.150+trenzaMicro*1.8,1.125+raizY,.148]];
  for(let i=0;i<ruta.length-1;i++){
   const a=ruta[i],b=ruta[i+1];
-  segmento(a,b,.033-i*.0014,.031-i*.0014,C.pelo,.20,5);
+  segmento(a,b,.038-i*.0014,.036-i*.0014,C.pelo,.20,5);
   for(let j=0;j<4;j++){const u=(j+.5)/4;
    const p=[a[0]+(b[0]-a[0])*u+((i+j)%2?.011:-.011),a[1]+(b[1]-a[1])*u,a[2]+(b[2]-a[2])*u+.009];
-   const r=.030-i*.0014;
+   const r=.035-i*.0014;
    bola(p[0],p[1],p[2],r,r*1.18,r,(i+j)%2?C.pelo:C.peloLuz,.30,'esferaSuave',RZ((i+j)%2?.35:-.35),5);}}
  bola(ruta[6][0],ruta[6][1]-.042,ruta[6][2],.027,.038,.027,C.top,.22,'esferaSuave',null,3);
  [-1,1].forEach(s=>{
   const hombro=[raizX+s*.172,1.925+raizY+resp2*.008+encoger,0];
-  bola(hombro[0],hombro[1],hombro[2],.060,.078,.060,C.piel,.06,'esferaSuave',null,2);
+  bola(hombro[0],hombro[1],hombro[2],.072,.090,.072,C.piel,.06,'esferaSuave',null,2);
   let codo,mano,dir;
   if(apuntar){codo=[raizX+s*.305,1.72,.19];mano=[raizX+s*.175,1.76,.57];dir=[s*.04,.02,1];}
   else if(caminar){const bal=Math.sin(t*5.2+(s>0?0:Math.PI));
    codo=[raizX+s*.345,1.60,bal*.085];mano=[raizX+s*.40,1.32,-bal*.14];dir=[s*.5,-.28,.78];}
   else{codo=[raizX+s*.268,1.640+resp*.006,.040];mano=[raizX+s*.330,1.330+resp*.008,.115];dir=[s*.42,-.62,.66];}
-  segmento(hombro,codo,.072,.054,C.piel,.06,2);
-  bola((hombro[0]+codo[0])/2,(hombro[1]+codo[1])/2+.008,(hombro[2]+codo[2])/2,.058,.092,.054,C.piel,.06,'esferaSuave',RZ(s*.48),2);
-  segmento(codo,mano,.056,.038,C.piel,.06,2);
+  segmento(hombro,codo,.084,.062,C.piel,.06,2);
+  bola((hombro[0]+codo[0])/2,(hombro[1]+codo[1])/2+.008,(hombro[2]+codo[2])/2,.070,.104,.066,C.piel,.06,'esferaSuave',RZ(s*.48),2);
+  segmento(codo,mano,.066,.044,C.piel,.06,2);
   bola(mano[0],mano[1],mano[2],.052,.061,.050,C.piel,.06,'esferaSuave',null,2);
   const micro=Math.sin(t*2.1+s*2)*.5+.5;
   pistola(mano,dir,s,micro);

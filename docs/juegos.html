@@ -184,5 +184,6 @@ document.getElementById('btn-es').addEventListener('click', function(){ aplicarI
 document.getElementById('btn-en').addEventListener('click', function(){ aplicarIdioma('en'); });
 if('serviceWorker' in navigator){var yaControlaba=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').then(function(r){if(r.update)r.update();}).catch(function(){});navigator.serviceWorker.addEventListener('controllerchange',function(){if(yaControlaba&&!sessionStorage.getItem('brakvo-sw-recargado')){sessionStorage.setItem('brakvo-sw-recargado','1');location.reload();}});}
 </script>
+<script src="stats.js" defer></script>
 </body>
 </html>

@@ -192,3 +192,15 @@ CREATE TABLE IF NOT EXISTS tienda_creadores (
   creado TEXT NOT NULL,
   actualizado TEXT NOT NULL
 );
+
+-- Estadísticas transparentes: SOLO contadores agregados por
+-- día/evento/página/origen (utm_source/ref). Sin IP, sin fingerprint,
+-- sin ubicación, sin código de usuarios, sin datos personales.
+CREATE TABLE IF NOT EXISTS stats_contadores (
+  dia TEXT NOT NULL,
+  evento TEXT NOT NULL,
+  pagina TEXT NOT NULL,
+  origen TEXT NOT NULL DEFAULT 'directo',
+  conteo INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (dia, evento, pagina, origen)
+);

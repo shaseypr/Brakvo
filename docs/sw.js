@@ -1,12 +1,12 @@
 /* Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.
    Service worker: la app funciona sin internet; precios/compra siempre frescos de la red. */
 'use strict';
-var CACHE = 'brakvo-v18-landing-brutal';
+var CACHE = 'brakvo-v19-estadisticas';
 var ESTATICOS = [
   '/', '/index.html', '/aprende.html', '/juego-pelota.html', '/descargar.html',
   '/facil.html', '/cloud.html', '/brakvo-engine.js', '/motor-juegos.js',
   '/juegos.html', '/juego-3d.html', '/plataformas.html', '/en-vivo.html', '/librerias.html', '/comunidad.html', '/manifest.webmanifest',
-  '/plataformas-logo.png', '/plataformas-icono.png', '/consola.html', '/lucha.html', '/lucha-logo-mini.webp', '/lucha/mini-kael.webp', '/lucha/mini-amanita.webp', '/lucha/mini-guardian.webp', '/lucha/mini-robot.webp', '/lucha/mini-arena-fortaleza.webp', '/lucha/mini-arena-cueva.webp', '/lucha/mini-arena-volcan.webp', '/landing.html', '/logo-mini.webp', '/icono-mini.webp', '/icono-192.png', '/icono-512.png', '/apple-touch-icon.png', '/icono.png', '/logo.png', '/favicon.ico'
+  '/plataformas-logo.png', '/plataformas-icono.png', '/consola.html', '/lucha.html', '/lucha-logo-mini.webp', '/lucha/mini-kael.webp', '/lucha/mini-amanita.webp', '/lucha/mini-guardian.webp', '/lucha/mini-robot.webp', '/lucha/mini-arena-fortaleza.webp', '/lucha/mini-arena-cueva.webp', '/lucha/mini-arena-volcan.webp', '/landing.html', '/stats.js', '/logo-mini.webp', '/icono-mini.webp', '/icono-192.png', '/icono-512.png', '/apple-touch-icon.png', '/icono.png', '/logo.png', '/favicon.ico'
 ];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ESTATICOS); }).then(function () { return self.skipWaiting(); }));

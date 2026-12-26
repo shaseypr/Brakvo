@@ -41,6 +41,7 @@
 
 import '../docs/brakvo-engine.js';
 import { crearTienda } from './tienda.mjs';
+import { crearStats } from './stats.mjs';
 
 const VERSION = '0.4.0-dev.1';
 const FRASE =
@@ -54,6 +55,8 @@ const MAX_SALIDA = 20000; // caracteres de salida devuelta
 const RITMO_POR_MINUTO = 60; // ejecuciones por clave/IP por minuto
 const ORDENES_POR_HORA_IP = 20; // órdenes nuevas por IP por hora (anti-spam)
 const ORDEN_VENCE_DIAS = 7; // orden pendiente sin pagar expira a los 7 días
+
+const stats = crearStats({ json, limiteOk, sha256Hex });
 
 const tienda = crearTienda({
   json, sha256Hex, igualSeguro, aleatorioHex, limiteOk, leerJson, config, log,
@@ -79,14 +82,20 @@ function config(env) {
   };
 }
 
-function json(datos, estado = 200) {
+function json(datos, estado = 200, origenCors) {
   return new Response(JSON.stringify(datos), {
     status: estado,
     headers: {
       'content-type': 'application/json; charset=utf-8',
-      'access-control-allow-origin': '*',
+      // Sin origenCors: API pública '*'. Con origenCors (stats/panel):
+      // solo se refleja el sitio oficial permitido, o nada si es otro.
+      ...(origenCors === undefined
+        ? { 'access-control-allow-origin': '*' }
+        : origenCors
+          ? { 'access-control-allow-origin': origenCors, vary: 'Origin' }
+          : { vary: 'Origin' }),
       'access-control-allow-methods': 'GET, POST, OPTIONS',
-      'access-control-allow-headers': 'content-type, x-brakvo-clave',
+      'access-control-allow-headers': 'content-type, x-brakvo-clave, x-brakvo-admin',
       'x-content-type-options': 'nosniff',
       'cache-control': 'no-store',
     },
@@ -925,6 +934,7 @@ async function admin(request, env, ruta) {
   const db = env.DB;
 
   if (ruta.startsWith('/admin/tienda/')) return await tienda.admin(request, env, ruta);
+  if (ruta === '/admin/estadisticas' && request.method === 'GET') return await stats.resumen(request, env);
 
   if (ruta === '/admin/stats' && request.method === 'GET') {
     const porEstado = await db
@@ -1053,7 +1063,10 @@ export default {
     const url = new URL(request.url);
     const ruta = url.pathname.replace(/\/+$/, '') || '/';
     try {
-      if (request.method === 'OPTIONS') return json({ ok: true });
+      if (request.method === 'OPTIONS') {
+        const origenStats = stats.cors(request);
+        return origenStats ? json({ ok: true }, 200, origenStats) : json({ ok: true });
+      }
       if (request.method === 'GET' && (ruta === '/' || ruta === '/salud')) {
         return json({
           ok: true,
@@ -1063,6 +1076,7 @@ export default {
           endpoints: {
             salud: 'GET /salud',
             ejecutar: 'POST /ejecutar con header X-Brakvo-Clave y { "codigo": "..." }',
+            estadisticas: 'POST /stats/evento { "evento": "visita", "pagina": "landing", "origen": "utm_source" } conteo anónimo agregado sin datos personales; panel privado en https://brakvo.pages.dev/estadisticas.html',
             comprar: 'POST /ordenes { "paquete": "cloud10"|"cloud100", "email": "opcional" } -> pago PayPal automático; recibo PDF y manual PDF incluido en la página al pagar',
             estado_orden: 'GET /ordenes/:id?token=... (entrega la clave una vez tras pago)',
             manual: 'GET /ordenes/:id/manual?token=TOKEN (manual PDF incluido, solo orden pagada)',
@@ -1074,6 +1088,7 @@ export default {
           sandbox: 'Sin archivos, sin red, sin shell, sin entorno. Límites de pasos/salida activos.',
         });
       }
+      if (request.method === 'POST' && ruta === '/stats/evento') return await stats.evento(request, env);
       if (request.method === 'POST' && ruta === '/ejecutar') return await ejecutar(request, env);
       if (request.method === 'POST' && ruta === '/ordenes') return await crearOrden(request, env);
       const mManual = ruta.match(/^\/ordenes\/(ord_[0-9a-f]{24})\/manual$/);

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Brakvo | Estadísticas</title>
+<link rel="icon" href="favicon.ico">
+<style>
+body{font-family:system-ui,sans-serif;background:#0b0e1a;color:#f2f4ff;margin:0;padding:16px;max-width:760px;margin-inline:auto}
+a{color:#f5b921}h1{font-size:1.4rem;margin:.4em 0}h2{font-size:1.05rem;margin:1.2em 0 .4em;color:#f5b921}
+table{width:100%;border-collapse:collapse;font-size:.92rem}td,th{padding:6px 8px;border-bottom:1px solid #2a3050;text-align:right}
+td:first-child,th:first-child{text-align:left}th{color:#aab}
+input,button{font-size:1rem;padding:10px;border-radius:10px;border:1px solid #2a3050}
+input{background:#141a30;color:#fff;width:min(420px,100%);box-sizing:border-box}
+button{background:#f5b921;color:#231600;font-weight:800;border:0;cursor:pointer}
+.nota{color:#aab;font-size:.85rem;line-height:1.45}.error{color:#ff8a8a}
+</style>
+</head>
+<body>
+<p><a href="landing.html">← Atrás</a></p>
+<h1>📊 Brakvo — Estadísticas</h1>
+<p class="nota">Conteo anónimo agregado: visitas y ejecuciones en la web, sin datos personales ni rastreo oculto. Programas offline no se cuentan: no se pueden saber sin rastreo oculto y no se hace.</p>
+<div id="acceso">
+  <p><input id="token" type="password" placeholder="Token admin de Brakvo Cloud" autocomplete="off"></p>
+  <p><button id="ver" type="button">Ver estadísticas</button></p>
+  <p class="nota">El token se guarda solo en esta pestaña (sessionStorage) de tu navegador. Nunca va en la página ni en el repo.</p>
+</div>
+<p id="estado" class="nota"></p>
+<div id="panel"></div>
+<script>
+(function(){
+'use strict';
+var API='https://brakvo-cloud.shaseytheproducer.workers.dev/admin/estadisticas';
+var estado=document.getElementById('estado'),panel=document.getElementById('panel');
+var NOMBRES={visita:'👀 Visitas',ejecucion:'▶️ Ejecuciones web',clic_probar:'🧪 Clics Probar',clic_descargar:'⬇️ Clics Descargar',clic_apk:'📱 Clics APK',clic_whatsapp:'💬 Clics WhatsApp',clic_tienda:'🛒 Clics Tienda'};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function tabla(titulo,mapa,nombres){
+  var claves=Object.keys(mapa||{}).sort(function(a,b){return mapa[b].total-mapa[a].total});
+  if(!claves.length)return '<h2>'+titulo+'</h2><p class="nota">Todavía nada.</p>';
+  var h='<h2>'+titulo+'</h2><table><tr><th></th><th>Hoy</th><th>7 días</th><th>Total</th></tr>';
+  claves.forEach(function(k){var v=mapa[k];h+='<tr><td>'+esc((nombres&&nombres[k])||k)+'</td><td>'+v.hoy+'</td><td>'+v.siete+'</td><td><b>'+v.total+'</b></td></tr>'});
+  return h+'</table>';
+}
+function fila(nombre,hoy,siete,total){return '<tr><td>'+nombre+'</td><td>'+hoy+'</td><td>'+siete+'</td><td><b>'+total+'</b></td></tr>'}
+function pintar(d){
+  var h='';
+  h+=tabla('Resumen por evento',d.por_evento,NOMBRES);
+  h+=tabla('👀 Visitas por página',d.visitas_por_pagina);
+  h+=tabla('🌎 Visitas por origen (comunidad)',d.visitas_por_origen);
+  h+=tabla('▶️ Ejecuciones web por página',d.ejecuciones_por_pagina);
+  h+='<h2>☁️ Brakvo Cloud</h2><table><tr><th></th><th>Hoy</th><th>7 días</th><th>Total</th></tr>'
+    +fila('Ejecuciones demo',d.cloud.demo_hoy,'—','—')
+    +fila('Órdenes pagadas','—','—',d.cloud.ordenes_pagadas)
+    +fila('Ingresos registrados','—','—','$'+d.cloud.ingresos_usd.toFixed(2))
+    +fila('Ejecuciones pagadas consumidas (aprox.)','—','—',d.cloud.ejecuciones_consumidas_aprox+' / '+d.cloud.ejecuciones_emitidas)
+    +fila('Claves activas / total','—','—',d.cloud.claves_activas+' / '+d.cloud.claves_total)
+    +'</table>';
+  h+='<h2>🛒 Tienda — ventas</h2><table><tr><th></th><th>Hoy</th><th>7 días</th><th>Total</th></tr>'
+    +fila('Ventas',d.tienda.ventas_hoy,d.tienda.ventas_7d,d.tienda.ventas_total)
+    +fila('Bruto','$'+d.tienda.bruto_hoy_usd.toFixed(2),'$'+d.tienda.bruto_7d_usd.toFixed(2),'$'+d.tienda.bruto_total_usd.toFixed(2))
+    +'</table>';
+  h+='<h2>🐙 GitHub</h2><p id="github">'+(d.github?('⭐ '+d.github.stars+' stars · 🍴 '+d.github.forks+' forks'):'Leyendo GitHub…')+' — <a href="https://github.com/shaseypr/Brakvo">shaseypr/Brakvo</a></p>';
+  h+='<p class="nota">'+esc(d.nota)+'</p>';
+  panel.innerHTML=h;
+  if(!d.github){
+    fetch('https://api.github.com/repos/shaseypr/Brakvo').then(function(r){return r.json()}).then(function(g){
+      var el=document.getElementById('github');
+      if(el&&typeof g.stargazers_count==='number')el.innerHTML='⭐ '+g.stargazers_count+' stars · 🍴 '+g.forks_count+' forks — <a href="https://github.com/shaseypr/Brakvo">shaseypr/Brakvo</a>';
+      else if(el)el.textContent='No se pudo leer GitHub ahora mismo.';
+    }).catch(function(){var el=document.getElementById('github');if(el)el.textContent='No se pudo leer GitHub ahora mismo.';});
+  }
+}
+function cargar(token){
+  estado.textContent='Cargando…';estado.className='nota';
+  fetch(API,{headers:{'x-brakvo-admin':token}}).then(function(r){
+    if(r.status===401)throw new Error('Token incorrecto.');
+    if(!r.ok)throw new Error('Error '+r.status);
+    return r.json();
+  }).then(function(d){
+    try{sessionStorage.setItem('brakvo_admin_token',token)}catch(e){}
+    estado.textContent='Actualizado · hoy '+d.dia+' (UTC) · 7 días desde '+d.desde_7d;
+    pintar(d);
+  }).catch(function(e){
+    estado.textContent=e.message;estado.className='error';
+  });
+}
+document.getElementById('ver').onclick=function(){
+  var t=document.getElementById('token').value.trim();
+  if(t)cargar(t);
+};
+try{
+  var guardado=sessionStorage.getItem('brakvo_admin_token');
+  if(guardado)cargar(guardado);
+}catch(e){}
+})();
+</script>
+</body>
+</html>

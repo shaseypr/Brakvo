@@ -1,0 +1,69 @@
+/* Brakvo — conteo anónimo agregado, transparente.
+   Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.
+   Solo manda: evento + página + origen de comunidad (utm_source/ref).
+   Sin IP guardada, sin fingerprint, sin ubicación, sin datos personales,
+   sin código de usuarios. Nada en el lenguaje ni en las librerías:
+   los programas offline no se cuentan. Beacon liviano, nunca bloquea. */
+(function () {
+  'use strict';
+  var API = 'https://brakvo-cloud.shaseytheproducer.workers.dev/stats/evento';
+  var MAPA = {
+    '': 'home', 'index.html': 'home', 'landing.html': 'landing',
+    'juegos.html': 'juegos', 'tienda.html': 'tienda', 'precios.html': 'precios',
+    'descargar.html': 'descargar', 'consola.html': 'consola',
+    'lucha.html': 'lucha', 'plataformas.html': 'plataformas',
+    'facil.html': 'facil', 'aprende.html': 'aprende', 'cloud.html': 'cloud',
+    'comunidad.html': 'comunidad', 'juego-3d.html': 'juego-3d',
+    'juego-pelota.html': 'juego-pelota', 'librerias.html': 'librerias',
+    'gracias.html': 'gracias', 'en-vivo.html': 'en-vivo'
+  };
+  var archivo = location.pathname.split('/').pop() || '';
+  var pagina = MAPA[archivo];
+  if (!pagina) return;
+
+  var origen = 'directo';
+  try {
+    var q = new URLSearchParams(location.search);
+    var utm = q.get('utm_source') || q.get('ref') || '';
+    if (utm) sessionStorage.setItem('brakvo_origen', utm.slice(0, 64));
+    origen = sessionStorage.getItem('brakvo_origen') || 'directo';
+  } catch (e) { /* sin sessionStorage: directo */ }
+
+  function enviar(evento) {
+    try {
+      var cuerpo = JSON.stringify({ evento: evento, pagina: pagina, origen: origen });
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(API, new Blob([cuerpo], { type: 'text/plain' }));
+      } else if (window.fetch) {
+        fetch(API, { method: 'POST', body: cuerpo, keepalive: true, headers: { 'content-type': 'text/plain' } }).catch(function () {});
+      }
+    } catch (e) { /* el conteo jamás rompe la página */ }
+  }
+  window.brakvoStats = enviar;
+
+  enviar('visita');
+  // Juegos que arrancan solos al abrir: eso ya es una ejecución/partida.
+  if (pagina === 'lucha' || pagina === 'plataformas' || pagina === 'juego-pelota') enviar('ejecucion');
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    // Ejecutar código en la web (playground/Fácil/curso/juegos).
+    if (t.closest('#run, #ejecutar, #btn-ejecutar')) { enviar('ejecucion'); return; }
+    var a = t.closest('a[href]');
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var texto = (a.textContent || '').trim();
+    if (a.dataset && a.dataset.stats) { enviar(a.dataset.stats); return; }
+    if (/wa\.me|api\.whatsapp\.com/.test(href)) enviar('clic_whatsapp');
+    else if (/\.apk(\?|$)/i.test(href)) enviar('clic_apk');
+    else if (/descargas\/|releases/.test(href)) enviar('clic_descargar');
+    else if (/tienda\.html/.test(href) && pagina !== 'tienda') enviar('clic_tienda');
+    else if (/probar/i.test(texto)) enviar('clic_probar');
+  }, true);
+
+  document.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' &&
+        (pagina === 'home' || pagina === 'facil' || pagina === 'aprende')) enviar('ejecucion');
+  }, true);
+})();

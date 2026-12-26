@@ -8,7 +8,7 @@ echo "== Generar contenido Tienda (packs desde archivos reales) =="
 node generar-tienda.mjs
 
 echo "== Tests locales =="
-node test.mjs >/dev/null && node test-tienda.mjs >/dev/null && echo "tests OK (cloud + tienda/payouts)"
+node test.mjs >/dev/null && node test-tienda.mjs >/dev/null && node test-stats.mjs >/dev/null && echo "tests OK (cloud + tienda/payouts + estadísticas)"
 
 echo "== Esquema D1 (idempotente, no borra datos) =="
 npx -y wrangler d1 execute brakvo-cloud --remote --file=esquema.sql

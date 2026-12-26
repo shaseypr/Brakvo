@@ -168,9 +168,9 @@ ctx.beginPath();ctx.moveTo(-58,-512);ctx.quadraticCurveTo(0,-548,62,-514);ctx.qu
 ctx.fillStyle=grad(-80,-540,80,-330,[[0,'#4a2c17'],[.55,'#2e1a0e'],[1,'#170c05']]);ctx.fill();
 hebras(-66,-500,58,-492,90,120,'#1c0f08',311,1.25);hebras(-52,-496,44,-488,46,104,'#8a5a34',337,1.05);
 /* tramo trasero: nace en la nuca y baja por detrás del hombro izquierdo */
-for(let i=0;i<6;i++){const t=i/5,x=-46-t*38+Math.sin(i*1.2)*7,y=-438+t*82,r=25-t*3;
+[[-30,-452],[-58,-444],[-82,-428],[-90,-402],[-92,-376],[-88,-356]].forEach(([x,y],i)=>{const r=23-i*.8;
 ctx.fillStyle=grad(x-r,y-r,x+r,y+r,[[0,'#6d4525'],[.55,'#3d2513'],[1,'#170c05']]);el(x,y,r,r*.8,i%2?.6:-.6);ctx.fill();
-hebras(x-r*.7,y-r*.4,x+r*.7,y-r*.15,18,18,'#2a170d',1200+i*19,1.15);estado.instancias++;}
+hebras(x-r*.7,y-r*.4,x+r*.7,y-r*.15,18,18,'#2a170d',1200+i*19,1.15);estado.instancias++;});
 /* ===== BRAZOS extendidos (detrás del torso) ===== */
 extremidad([[-78,-322],[-168,-292],[-238,-248],[-300,-196]],[66,54,42,32],'#d69c6e');poros(-190,-268,70,40,320,730);
 extremidad([[88,-318],[182,-284],[252,-236],[312,-180]],[66,54,42,32],'#c98a5c');poros(214,-256,70,40,320,740);
@@ -272,10 +272,7 @@ for(let i=0;i<260;i++){const lado=i%2?1:-1,t=hash(i*13+5),x=cx+lado*(4+t*58),y=c
 ctx.globalAlpha=1;estado.hebras+=260;
 for(let i=0;i<34;i++){const lado=i%2?1:-1,x=cx+lado*(48+hash(i*7)*18),y=cy-92+hash(i*11)*44;ctx.strokeStyle='#3d2513';ctx.globalAlpha=.28+hash(i*3)*.45;ctx.lineWidth=.9;ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+lado*14,y-8,x+lado*(20+hash(i*5)*18),y+2+hash(i*13)*12);ctx.stroke();}
 ctx.globalAlpha=1;estado.hebras+=34;
-/* conector visible: la trenza sale de la nuca, detrás de la mandíbula */
-[[-52,-438,24],[-66,-414,25],[-78,-388,25],[-86,-364,25]].forEach(([x,y,r],i)=>{
-ctx.fillStyle=grad(x-r,y-r,x+r,y+r,[[0,'#7a4c28'],[.55,'#462a15'],[1,'#1d1007']]);el(x,y,r,r*.8,i%2?.6:-.6);ctx.fill();
-hebras(x-r*.7,y-r*.4,x+r*.7,y-r*.15,20,19,i%2?'#8a5a34':'#2a170d',1500+i*23,1.15);estado.instancias++;});
+/* trenza trasera ya dibujada ANTES de cuello/cabeza: nace en nuca, pasa detrás de mandíbula/cuello, nunca toca cachete */
 ctx.restore();
 /* luz de estudio suave */
 const vin=ctx.createRadialGradient(w/2,h*.42,Math.min(w,h)*.34,w/2,h*.5,Math.max(w,h)*.82);vin.addColorStop(0,'rgba(0,0,0,0)');vin.addColorStop(1,'rgba(96,72,42,'+(.16*estado.luz)+')');ctx.fillStyle=vin;ctx.fillRect(0,0,w,h);

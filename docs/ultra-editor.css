@@ -1,0 +1,37 @@
+/* Brakvo Ultra — editor visual (móvil primero). Prefijo bu- pa' no chocar con ultra.html. */
+.bu-toggle{border:1px solid var(--line,#1d4d79);border-radius:11px;padding:11px 15px;font:inherit;font-weight:900;cursor:pointer;background:var(--gold,#f5b921);color:#231600;min-height:44px}
+.bu-panel{background:var(--panel,#0d2440);border:1px solid var(--line,#1d4d79);border-radius:16px;padding:14px;margin-top:12px;color:var(--text,#f2f7ff)}
+.bu-panel[hidden]{display:none}
+.bu-panel h2{margin:0 0 4px;font-size:1.12rem}
+.bu-ayuda{color:var(--muted,#b9d6ee);margin:4px 0 10px;font-size:.92rem}
+.bu-gpu{border:1px solid var(--line,#1d4d79);background:#04101f;border-radius:10px;padding:8px 11px;font-size:.9rem;font-weight:700;margin:0 0 10px}
+.bu-paleta{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.bu-pieza{flex:1 1 58px;min-height:52px;border:1px solid var(--line,#1d4d79);border-radius:12px;background:#04101f;color:inherit;font:inherit;font-weight:800;font-size:.85rem;cursor:grab;touch-action:none;padding:6px 2px}
+.bu-pieza .bu-icono{display:block;font-size:1.35rem;line-height:1.2}
+.bu-pieza.bu-armada{outline:3px solid var(--gold,#f5b921);background:rgba(245,185,33,.18)}
+.bu-pieza:active{cursor:grabbing}
+.bu-fantasma{position:fixed;z-index:60;pointer-events:none;font-size:1.8rem;transform:translate(-50%,-90%);filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}
+.bu-controles{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:620px){.bu-controles{grid-template-columns:1fr 1fr}}
+.bu-campo{display:block;font-weight:800;font-size:.95rem}
+.bu-campo output{float:right;color:var(--accent,#35d3ff);font-variant-numeric:tabular-nums}
+.bu-campo input[type=range]{width:100%;height:44px;accent-color:var(--gold,#f5b921);margin:0}
+.bu-campo select{width:100%;min-height:44px;border-radius:11px;border:1px solid var(--line,#1d4d79);background:#04101f;color:inherit;font:inherit;font-weight:700;padding:8px}
+.bu-botones{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.bu-botones button{flex:1 1 130px;min-height:48px;border:1px solid var(--line,#1d4d79);border-radius:11px;padding:11px 12px;font:inherit;font-weight:900;cursor:pointer;background:#123258;color:var(--text,#f2f7ff)}
+.bu-botones .bu-principal{background:var(--green,#22c55e);color:#04150a;border-color:transparent}
+.bu-botones .bu-oro{background:var(--gold,#f5b921);color:#231600;border-color:transparent}
+.bu-botones button:disabled{opacity:.45;cursor:default}
+.bu-enlace{width:100%;margin-top:10px;min-height:44px;border-radius:11px;border:1px solid var(--line,#1d4d79);background:#04101f;color:#9be7ff;font:13px ui-monospace,Menlo,Consolas,monospace;padding:10px}
+.bu-codigo{width:100%;margin-top:10px;min-height:76px;border-radius:12px;border:1px solid var(--line,#1d4d79);background:#04101f;color:#d9f6ff;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace;padding:11px;white-space:pre;overflow:auto}
+.bu-estado{color:#9be7ff;font-weight:700;margin:10px 0 0;min-height:1.4em}
+.bu-seleccion{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.bu-seleccion span{font-weight:800}
+.bu-seleccion button{min-height:44px;border:1px solid var(--line,#1d4d79);border-radius:999px;padding:8px 14px;font:inherit;font-weight:800;cursor:pointer;background:#04101f;color:inherit}
+/* Capa de marcadores sobre el lienzo: no bloquea el juego, solo los marcadores reciben toques. */
+.bu-capa{position:absolute;inset:0;pointer-events:none;z-index:5}
+.bu-capa.bu-colocando{pointer-events:auto;cursor:crosshair;background:rgba(245,185,33,.08)}
+.bu-marca{position:absolute;transform:translate(-50%,-85%);pointer-events:auto;border:2px solid rgba(255,255,255,.75);background:rgba(3,12,24,.66);border-radius:50%;display:grid;place-items:center;cursor:grab;touch-action:none;padding:0;line-height:1}
+.bu-marca.bu-activa{border-color:var(--gold,#f5b921);box-shadow:0 0 0 3px rgba(245,185,33,.45)}
+.bu-marca:focus-visible,.bu-pieza:focus-visible,.bu-botones button:focus-visible,.bu-toggle:focus-visible{outline:3px solid var(--accent,#35d3ff);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.bu-marca,.bu-pieza{transition:none}}

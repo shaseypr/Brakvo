@@ -18,7 +18,7 @@
     'facil.html': 'facil', 'aprende.html': 'aprende', 'cloud.html': 'cloud',
     'comunidad.html': 'comunidad', 'juego-3d.html': 'juego-3d',
     'juego-pelota.html': 'juego-pelota', 'librerias.html': 'librerias',
-    'gracias.html': 'gracias', 'en-vivo.html': 'en-vivo', 'ultra.html': 'ultra'
+    'gracias.html': 'gracias', 'en-vivo.html': 'en-vivo', 'ultra.html': 'ultra', 'zombies.html': 'zombies'
   };
   var archivo = location.pathname.split('/').pop() || '';
   // Cloudflare Pages sirve URLs limpias (/landing, sin .html) con 308:
@@ -81,7 +81,7 @@
 
   enviar('visita');
   // Juegos que arrancan solos al abrir: eso ya es una ejecución/partida.
-  if (pagina === 'lucha' || pagina === 'plataformas' || pagina === 'juego-pelota') enviar('ejecucion');
+  if (pagina === 'lucha' || pagina === 'zombies' || pagina === 'plataformas' || pagina === 'juego-pelota') enviar('ejecucion');
 
   document.addEventListener('click', function (e) {
     var t = e.target;

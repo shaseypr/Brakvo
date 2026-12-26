@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Brakvo Ultra — motor de juegos en la nube $0</title>
-<meta name="description" content="Brakvo Ultra: motor de juegos WebGL2 propio, materiales con brillo realista, sombras, niebla, partículas y calidad automática. Código y assets en la nube $0; tu dispositivo pone la GPU.">
+<meta name="description" content="Brakvo Ultra: motor de juegos WebGL2/WebGPU-detectado, texturas procedurales, mundo vivo, clima, día/noche, editor visual, sombras, niebla y calidad automática. Código y assets en la nube $0; tu dispositivo pone la GPU.">
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#081c34">
 <style>
 :root{--bg:#07182b;--panel:#0d2440;--text:#f2f7ff;--muted:#b9d6ee;--accent:#35d3ff;--gold:#f5b921;--green:#22c55e;--line:#1d4d79}
@@ -27,12 +27,15 @@ textarea{width:100%;min-height:190px;background:#04101f;color:#d9f6ff;border:1px
 .salida{background:#04101f;border-radius:10px;padding:10px 12px;min-height:44px;color:#9be7ff;white-space:pre-wrap}
 .datos{display:flex;gap:8px;flex-wrap:wrap}.datos span{background:#04101f;border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-weight:700;font-size:.9rem}
 footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:18px}
+.vineta{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 54%,rgba(0,0,0,.42) 100%);mix-blend-mode:multiply}
+#lienzo{filter:saturate(1.12) contrast(1.05)}
+.texstrip{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.texstrip figure{margin:0;text-align:center;color:var(--muted);font-size:.78rem}.texstrip canvas{width:64px;height:64px;border-radius:10px;border:1px solid var(--line)}
 </style></head><body><main>
 <div class="brakvo-top"><button type="button" class="brakvo-back-top" onclick="if(history.length>1){history.back()}else{location.href='./'}">← Atrás</button><a class="brakvo-home-logo" href="./" aria-label="Brakvo — página principal"><img src="logo-mini.webp" alt="Logo oficial de Brakvo"></a></div>
 <h1>🏎️ Brakvo Ultra</h1><p class="lema">Motor de juegos en la nube · $0 · en español o inglés</p>
 <div class="escena" id="escena">
-<canvas id="lienzo" aria-label="Juego Brakvo Ultra: carrito mini en el campo"></canvas>
-<div class="hud"><span id="hud-vel">0 km/h</span><span id="hud-monedas">🪙 0</span><span id="hud-fps">— FPS</span><span id="hud-calidad">Calidad Auto</span></div>
+<canvas id="lienzo" aria-label="Juego Brakvo Ultra: carrito mini en el campo"></canvas><div class="vineta"></div>
+<div class="hud"><span id="hud-vel">0 km/h</span><span id="hud-monedas">🪙 0</span><span id="hud-fps">— FPS</span><span id="hud-calidad">Calidad Auto</span><span id="hud-clima">🌤️ Despejado</span><span id="hud-gpu">GPU…</span></div>
 <div class="controles"><div class="grupo"><button id="btn-izq" aria-label="Izquierda">◀</button><button id="btn-der" aria-label="Derecha">▶</button></div>
 <div class="grupo"><button id="btn-salto" aria-label="Saltar">⬆</button><button id="btn-gas" aria-label="Acelerar">⚡</button></div></div>
 </div>
@@ -41,13 +44,15 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:18px}
 <button id="btn-camara">🎥 Cámara</button>
 <button id="btn-sonido">🔊 Sonido</button>
 <select id="sel-calidad" aria-label="Calidad"><option value="auto">Calidad Auto</option><option value="alta">Alta</option><option value="ligera">Ligera</option></select>
+<button id="btn-clima">🌦️ Clima</button><button id="btn-dia">🌗 Día/Noche</button><button id="btn-editor">🎨 Editor visual</button><button id="btn-zombies">🧟 Zombies</button>
 </div>
-<div class="datos"><span>🧊 WebGL2 propio</span><span>☀️ Sombras reales</span><span>✨ Materiales PBR</span><span>🌫️ Niebla + partículas</span><span>📱 Táctil · teclado · control</span><span>☁️ Nube $0</span></div>
+<div class="datos"><span>🧊 WebGL2 + WebGPU detectado</span><span>🎨 Texturas procedurales</span><span>🌍 Mundo vivo</span><span>🌦️ Clima + día/noche</span><span>💥 Destrucción simple</span><span>🎨 Editor visual</span><span>🧟 Zombies</span><span>☁️ Nube $0</span></div>
 <section class="panel"><h2>💻 Código Brakvo — edítalo y ejecuta</h2>
 <textarea id="codigo" spellcheck="false">// Con poco, mucho: 1 línea = escena completa
 escena_ultra("campo_atardecer")
 imprimir("¡Escena Ultra lista!")</textarea>
-<p>Presets: <code>campo_atardecer</code> · <code>campo_dia</code> · <code>bambu</code> · <code>noche_neon</code>. Cambia el nombre y ejecuta. API fina también: <code>crear_luz</code>, <code>crear_material</code>, <code>poner_velocidad</code> (ES/EN).</p>
+<p>Presets: <code>campo_atardecer</code> · <code>campo_dia</code> · <code>bambu</code> · <code>noche_neon</code> · <code>lluvia</code>. API fina ES/EN: <code>poner_clima("lluvia")</code>, <code>poner_hora(19)</code>, <code>crear_caja_destructible()</code>, <code>editor_ultra("...")</code>, <code>crear_horda_zombie(24)</code>.</p>
+<div class="texstrip" id="texstrip" aria-label="Texturas procedurales Brakvo"></div>
 <div class="barra"><button class="oro" id="btn-ejecutar">▶ Ejecutar mi versión</button></div>
 <div class="salida" id="salida">Toca ▶ Jugar. Flechas/WASD mueven, Espacio salta. En el celular usa los botones.</div></section>
 <section class="panel"><h2>☁️ Cómo es $0 en la nube, claro</h2>
@@ -212,7 +217,7 @@ gl.bindFramebuffer(gl.FRAMEBUFFER,null);}
 /* ---------- estado / calidad auto ---------- */
 const estado={jugando:false,dist:0,vel:0,velMax:24,lane:0,laneVel:0,y:0,vy:0,monedas:0,
 camara:0,sonido:false,luz:1.15,atardecer:1,ambiente:'granja',brilloMadera:.85,brilloCarro:.95,
-fps:0,calidad:'auto',nivel:1,tiempo:0,choque:0};
+fps:0,calidad:'auto',nivel:1,tiempo:0,choque:0,clima:'despejado',hora:17.6,editorObjetos:[],mundoListo:false};
 const NIVELES=[{dpr:.65,sombra:512,hierba:2,part:200,nombre:'Ligera'},
 {dpr:.9,sombra:1024,hierba:5,part:220,nombre:'Media'},
 {dpr:1.25,sombra:2048,hierba:9,part:420,nombre:'Alta'},
@@ -294,6 +299,14 @@ for(let i=0;i<7;i++){const mx=-70+i*24+Math.sin(estado.dist*.002+i)*4;
 for(let i=0;i<9;i++){const nx=-60+i*15+Math.sin(estado.tiempo*.03+i*2)*3,ny=24+hash(i*7)*10,nz=-120-hash(i)*60;
  pon('esf',nx,ny,nz,0,0,0,13,3.2,6,C.nube,1,0,.12);
  pon('esf',nx+4,ny+1.2,nz,0,0,0,8,2.8,5,C.nube,1,0,.12);}
+/* mundo vivo + editor: terreno/hierba/agua/clima/cajas/criaturas */
+if(window.__mundoUltra){try{window.__mundoUltra.dibujar(pon,{mundoZ:estado.dist,centroX:curva(estado.dist),planoX:curva(estado.dist),anchoPlano:8,radioX:27,profundidad:86});}catch(e){}}
+for(const o of estado.editorObjetos){const ox=curva(estado.dist+Math.abs(o.z))+o.x,oz=o.z,esc=o.esc||1;
+ if(o.tipo==='arbol'){pon('cil',ox,1.6*esc,oz,0,0,0,.5*esc,3.2*esc,.5*esc,C.tronco,.9);pon('esf',ox,4.2*esc,oz,0,o.rot||0,0,4*esc,3.4*esc,4*esc,C.hoja,.92);}
+ else if(o.tipo==='roca')pon('esf',ox,.7*esc,oz,0,o.rot||0,.2,2.2*esc,1.4*esc,1.8*esc,[.42,.44,.48],.95);
+ else if(o.tipo==='luz'){pon('cil',ox,1.4*esc,oz,0,0,0,.14,2.8*esc,.14,C.negro,.5,.5);pon('esf',ox,3*esc,oz,0,0,0,.65*esc,.65*esc,.65*esc,[1,.78,.38],.25,0,1.8);}
+ else if(o.tipo==='moneda')pon('cil',ox,1.1,oz,Math.PI/2,estado.tiempo*4,0,.9*esc,.14,.9*esc,C.oro,.25,.85,.4);
+ else if(o.tipo==='rampa')pon('caja',ox,.45*esc,oz,-.42,o.rot||0,0,2.6*esc,.25,3.4*esc,C.madera2,.8);}
 /* ---------- carrito mini detallado ---------- */
 const carX=curva(estado.dist)+estado.lane, carY=.62+estado.y;
 const inclinacion=clamp(-estado.laneVel*.06,-.3,.3), cabeceo=clamp(-estado.vy*.02,-.25,.35);
@@ -383,11 +396,11 @@ const PRESETS={
  campo_atardecer:{luz:1.15,atardecer:1,madera:.85,carro:.95,vel:24},
  campo_dia:{luz:1.3,atardecer:0,madera:.55,carro:.9,vel:26},
  bambu:{luz:1.05,atardecer:0,madera:.7,carro:.9,vel:22},
- noche_neon:{luz:.62,atardecer:1,madera:.95,carro:1,vel:30}};
+ noche_neon:{luz:.62,atardecer:1,madera:.95,carro:1,vel:30}, lluvia:{luz:.82,atardecer:0,madera:1,carro:1,vel:20}};
 const host={
  escena_ultra:nombre=>{const p=PRESETS[String(nombre)]||PRESETS.campo_atardecer;
    estado.luz=p.luz;estado.atardecer=p.atardecer;estado.brilloMadera=p.madera;
-   estado.brilloCarro=p.carro;estado.velMax=p.vel;estado.ambiente=String(nombre);
+   estado.brilloCarro=p.carro;estado.velMax=p.vel;estado.ambiente=String(nombre);if(nombre==='lluvia')host.poner_clima('lluvia',.9);else if(nombre==='noche_neon')host.poner_hora(21.5);else if(nombre==='campo_dia')host.poner_hora(11.5);
    salida.textContent='🌅 Preset aplicado: '+nombre;return nombre;},
  ultra_scene:n=>host.escena_ultra(n),
  crear_escena:n=>{salida.textContent='Escena creada: '+n;return n;},
@@ -403,6 +416,19 @@ const host={
  set_speed:v=>host.poner_velocidad(v),
  poner_ambiente:a=>{estado.ambiente=String(a);return a;},
  set_environment:a=>host.poner_ambiente(a),
+ poner_clima:(t,i)=>{estado.clima=String(t||'despejado');if(window.__mundoUltra)window.__mundoUltra.poner_clima(estado.clima,i==null?.85:i);
+   document.getElementById('hud-clima').textContent='🌦️ '+estado.clima;return estado.clima;},
+ set_weather:(t,i)=>host.poner_clima(t,i),
+ poner_hora:h=>{estado.hora=((Number(h)||17.6)%24+24)%24;if(window.__mundoUltra){window.__mundoUltra.poner_hora(estado.hora);
+   const c=window.__mundoUltra.cielo();estado.luz=c.luz;estado.atardecer=c.atardecer;}return estado.hora;},
+ set_time_of_day:h=>host.poner_hora(h),
+ crear_caja_destructible:()=>{if(window.__mundoUltra){const c=window.__mundoUltra.crear_caja(curva(estado.dist)+estado.lane,1,-18,1.7,2);
+   salida.textContent='💥 Caja destructible al frente: choca y se rompe en pedazos.';return 1;}return 0;},
+ create_destructible_crate:()=>host.crear_caja_destructible(),
+ editor_ultra:c=>{if(window.BrakvoUltraEditor&&window.__editorUltra){const e=BrakvoUltraEditor.aplicarCadena(String(c),window.__editorUltra.getEstado());
+   window.__editorUltra.setEstado(e);return 'editor';}salida.textContent='Abre 🎨 Editor visual primero.';return 0;},
+ crear_horda_zombie:n=>{location.href='zombies.html';return Number(n)||24;},
+ create_zombie_horde:n=>host.crear_horda_zombie(n),
  sumar_monedas:n=>{estado.monedas+=Number(n)||0;return estado.monedas;},
  add_coins:n=>host.sumar_monedas(n)};
 let motorCargado=false;
@@ -418,6 +444,42 @@ document.getElementById('btn-ejecutar').onclick=()=>{
  s.onload=()=>{motorCargado=true;correr();};
  s.onerror=()=>salida.textContent='No se pudo cargar brakvo-engine.js';
  document.head.appendChild(s);};
+/* ---------- módulos por pedazos: mundo/gráficos tras primer frame, editor al tocar ---------- */
+function cargarScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
+async function cargarMundo(){try{
+ await Promise.all([cargarScript('ultra-mundo.js'),cargarScript('ultra-graficos.js')]);
+ const mundo=BrakvoMundo.crearMundo({calidad:'baja',hora:estado.hora,velocidadDia:.015});
+ mundo.crear_criatura(11,-34,{tipo:'vaca'});mundo.crear_criatura(-12,-58,{tipo:'persona'});
+ mundo.crear_caja(curva(20)+2,1,-20,1.7,2);mundo.crear_caja(curva(44)-2,1,-44,1.7,2);
+ window.__mundoUltra=mundo;estado.mundoListo=true;
+ const strip=document.getElementById('texstrip');
+ for(const tipo of['madera','lodo','piedra','metal','hierba','agua']){
+   const fig=document.createElement('figure');const cv=BrakvoGraficos.generarTextura(tipo,{tam:96});
+   if(cv&&cv.tagName==='CANVAS')fig.appendChild(cv);
+   const cap=document.createElement('figcaption');cap.textContent=tipo;fig.appendChild(cap);strip.appendChild(fig);}
+ const post=BrakvoGraficos.parametrosPost('cine');
+ canvas.style.filter='saturate('+(post.saturacion||1.12)+') contrast('+(post.contraste||1.05)+')';
+}catch(e){console.warn('módulos ultra',e);}}
+if('requestIdleCallback' in window)requestIdleCallback(()=>cargarMundo(),{timeout:1800});else setTimeout(cargarMundo,700);
+(async()=>{const el=document.getElementById('hud-gpu');
+ try{if(navigator.gpu){const ad=await navigator.gpu.requestAdapter();el.textContent=ad?'⚡ WebGPU listo · WebGL2 activo':'🧊 WebGL2 activo';}
+ else el.textContent='🧊 WebGL2 activo';}catch(e){el.textContent='🧊 WebGL2 activo';}})();
+const CLIMAS=['despejado','lluvia','polvo','niebla'];let climaIdx=0;
+document.getElementById('btn-clima').onclick=()=>{climaIdx=(climaIdx+1)%CLIMAS.length;host.poner_clima(CLIMAS[climaIdx],.85);
+ salida.textContent='🌦️ Clima: '+CLIMAS[climaIdx];};
+document.getElementById('btn-dia').onclick=()=>{estado.hora=estado.hora>15?11.5:20.5;host.poner_hora(estado.hora);
+ salida.textContent='🌗 Hora: '+estado.hora.toFixed(1);};
+document.getElementById('btn-zombies').onclick=()=>location.href='zombies.html';
+document.getElementById('btn-editor').onclick=async()=>{
+ if(window.__editorUltra){window.__editorUltra.abrir();return;}
+ salida.textContent='🎨 Cargando editor visual…';
+ const css=document.createElement('link');css.rel='stylesheet';css.href='ultra-editor.css';document.head.appendChild(css);
+ window.__BRAKVO_EDITOR_MANUAL__=true;
+ await cargarScript('ultra-editor.js');
+ window.__editorUltra=BrakvoUltraEditor.montar({
+  onEstado:(e)=>{estado.luz=e.sol;estado.velMax=e.velocidad;host.escena_ultra(e.preset);},
+  onObjetos:(objs)=>{estado.editorObjetos=objs||[];}});
+ window.__editorUltra.abrir();};
 /* ---------- bucle ---------- */
 let ultimo=performance.now(),fpsAcum=0,fpsN=0,fpsTiempo=0,autoTiempo=0;
 const hudVel=document.getElementById('hud-vel'),hudMon=document.getElementById('hud-monedas'),
@@ -429,7 +491,7 @@ let dtReal=(ahora-ultimo)/1000;let dt=Math.min(.05,dtReal);ultimo=ahora;estado.f
 fpsAcum+=1/Math.max(dtReal,.001);fpsN++;fpsTiempo+=dtReal;autoTiempo+=dtReal;
 if(fpsTiempo>=.5){estado.fps=Math.round(fpsAcum/fpsN);fpsAcum=0;fpsN=0;fpsTiempo=0;
  hudFps.textContent=estado.fps+' FPS';}
-if(estado.calidad==='auto'&&autoTiempo>4&&estado.tiempo>5){autoTiempo=0;
+if(estado.calidad==='auto'&&autoTiempo>2&&estado.tiempo>3){autoTiempo=0;
  if(estado.fps>0&&estado.fps<42&&estado.nivel>0)estado.nivel--;
  else if(estado.fps>57&&estado.nivel<3)estado.nivel++;}
 /* física */
@@ -461,6 +523,8 @@ if(estado.jugando){
  if(osc&&estado.sonido)osc.frequency.value=55+estado.vel*4.5;
 }
 estado.choque=Math.max(0,estado.choque-dt*2);
+if(window.__mundoUltra){window.__mundoUltra.actualizar(dt,{mundoZ:estado.dist,centroX:curva(estado.dist),planoX:curva(estado.dist)});
+ if(estado.choque>.92)window.__mundoUltra.golpear(curva(estado.dist)+estado.lane,1,-2,2.2,2,estado.laneVel,1);}
 /* tamaño / DPR por calidad */
 const nivel=NIVELES[estado.nivel];
 const rect=escena.getBoundingClientRect();
@@ -510,7 +574,7 @@ hudMon.textContent='🪙 '+estado.monedas;
 hudCal.textContent='Calidad '+(estado.calidad==='auto'?'Auto · ':'')+nivel.nombre;
 window.__ultra={fps:estado.fps,dist:Math.round(estado.dist),monedas:estado.monedas,
 nivel:nivel.nombre,instancias:(listas.caja.length+listas.cil.length+listas.esf.length)/22,
-webgl2:true,jugando:estado.jugando,frameMs:Math.round(estado.frameMs||0)};
+webgl2:true,jugando:estado.jugando,frameMs:Math.round(estado.frameMs||0),mundo:estado.mundoListo,clima:estado.clima,hora:estado.hora,editorObjetos:estado.editorObjetos.length};
 }
 requestAnimationFrame(paso);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});

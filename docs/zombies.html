@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brakvo Zombies — supervivencia en la nube $0</title>
+<meta name="description" content="Brakvo Zombies: horda casi humana procedural, pueblo en niebla, oleadas, disparar y correr. Motor Brakvo Ultra en la nube $0, en español o inglés.">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#120d0d">
+<style>
+:root{--bg:#100b0b;--panel:#211414;--text:#fff4e8;--muted:#d8b9a3;--gold:#f5b921;--red:#e23b2e;--green:#7ac74f;--line:#5a2d22}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#160d0c,#050303);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(880px,calc(100% - 20px));margin:auto;padding:10px 0 28px}
+.brakvo-top{position:relative;display:flex;justify-content:center;align-items:center;min-height:70px;padding:6px 86px}
+.brakvo-home-logo{line-height:0}.brakvo-home-logo img{height:58px;max-width:150px;object-fit:contain;border-radius:14px}
+.brakvo-back-top{position:absolute;left:0;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.08);color:inherit;border:1px solid rgba(245,185,33,.65);border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+h1{text-align:center;margin:4px 0 2px;font-size:clamp(1.55rem,6vw,2.3rem)} .lema{text-align:center;color:var(--gold);font-weight:800;margin:0 0 10px}
+.escena{position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#3a2a24;aspect-ratio:4/5;max-height:78vh;margin:auto;width:min(100%,calc(78vh*.8))}
+@media(min-width:760px){.escena{aspect-ratio:16/10;width:100%}}
+canvas{width:100%;height:100%;display:block;touch-action:none}
+.vineta{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 52%,rgba(0,0,0,.55) 100%)}
+.mira{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:28px;color:rgba(255,255,255,.9);text-shadow:0 0 8px #000;pointer-events:none}
+.hud{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}
+.hud span{background:rgba(10,4,4,.74);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 11px;font-weight:900;font-size:.9rem}
+.controles{position:absolute;left:10px;right:10px;bottom:10px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.grupo{display:flex;gap:8px}.controles button{width:62px;height:62px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(10,4,4,.62);color:#fff;font-size:1.35rem;font-weight:900;touch-action:none}
+.controles button:active{background:rgba(226,59,46,.9)}
+.barra{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.barra button{border:1px solid var(--line);border-radius:11px;padding:11px 15px;font-weight:900;cursor:pointer;background:var(--panel);color:var(--text)}
+.barra .principal{background:var(--red);color:#fff}.barra .oro{background:var(--gold);color:#231600}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px}
+.panel h2{margin:0 0 8px;font-size:1.12rem}.panel p{color:var(--muted);margin:6px 0}
+textarea{width:100%;min-height:150px;background:#120707;color:#ffe9d6;border:1px solid var(--line);border-radius:12px;padding:12px;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace}
+.salida{background:#120707;border-radius:10px;padding:10px 12px;min-height:44px;color:#ffd28a;white-space:pre-wrap}
+.datos{display:flex;gap:8px;flex-wrap:wrap}.datos span{background:#120707;border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-weight:700;font-size:.9rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:18px}
+</style></head><body><main>
+<div class="brakvo-top"><button type="button" class="brakvo-back-top" onclick="if(history.length>1){history.back()}else{location.href='./'}">← Atrás</button><a class="brakvo-home-logo" href="./" aria-label="Brakvo — página principal"><img src="logo-mini.webp" alt="Logo oficial de Brakvo"></a></div>
+<h1>🧟 Brakvo Zombies</h1><p class="lema">Supervivencia postapocalíptica · motor Ultra · nube $0</p>
+<div class="escena" id="escena">
+<canvas id="lienzo" aria-label="Juego Brakvo Zombies: horda en pueblo con niebla"></canvas>
+<div class="vineta"></div><div class="mira">＋</div>
+<div class="hud"><span id="hud-salud">❤️ 100</span><span id="hud-municion">🔫 12/∞</span><span id="hud-oleada">🌊 Oleada 1</span><span id="hud-zombies">🧟 0</span><span id="hud-fps">— FPS</span></div>
+<div class="controles"><div class="grupo"><button id="btn-izq" aria-label="Izquierda">◀</button><button id="btn-der" aria-label="Derecha">▶</button></div>
+<div class="grupo"><button id="btn-correr" aria-label="Correr">🏃</button><button id="btn-disparar" aria-label="Disparar">🎯</button></div></div>
+</div>
+<div class="barra"><button class="principal" id="btn-jugar">▶ Jugar / Pausa</button><button id="btn-recargar">🔄 Recargar (R)</button><button id="btn-sonido">🔊 Sonido</button></div>
+<div class="datos"><span>🧍 Casi humanos procedurales</span><span>🧟 Horda instanciada</span><span>🌫️ Pueblo + niebla</span><span>📱 Táctil · teclado · control</span><span>☁️ Nube $0</span></div>
+<section class="panel"><h2>💻 Código Brakvo — edítalo y ejecuta</h2>
+<textarea id="codigo" spellcheck="false">// Con poco, mucho: una horda entera en 2 líneas
+crear_horda_zombie(24)
+poner_oleada(1)
+imprimir("¡Sobrevive la noche!")</textarea>
+<p>API ES/EN: <code>crear_horda_zombie(n)</code> · <code>create_zombie_horde(n)</code> · <code>poner_oleada(n)</code> · <code>poner_niebla(0.8)</code> · <code>dar_municion(n)</code>.</p>
+<div class="barra"><button class="oro" id="btn-ejecutar">▶ Ejecutar mi versión</button></div>
+<div class="salida" id="salida">Toca ▶ Jugar. Apunta con la mira del centro, clic/Espacio/🎯 dispara, A/D o ◀▶ te mueves, Shift/🏃 corres, R recarga.</div></section>
+<section class="panel"><h2>🧬 Tecnología casi humana, con poco recurso</h2>
+<p>Cada zombie se moldea por código: piel, pelo, ropa rota, brazos al frente, piernas tambaleantes y cabeza que se balancea. Sin modelos pesados ni assets ajenos: la horda se dibuja instanciada en tu GPU y la página vive en la nube gratis.</p></section>
+<footer>Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.</footer>
+</main>
+<script src="stats.js" defer></script>
+<script>
+'use strict';
+const canvas=document.getElementById('lienzo'),escena=document.getElementById('escena'),salida=document.getElementById('salida');
+const gl=canvas.getContext('webgl2',{antialias:true,powerPreference:'high-performance'});
+if(!gl){salida.textContent='Tu navegador no tiene WebGL2. Prueba Chrome/Edge/Safari reciente.';throw new Error('sin webgl2');}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
+const hash=n=>{let x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);};
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],norm=a=>{const l=Math.hypot(...a)||1;return a.map(v=>v/l);};
+const M={mul:(a,b)=>{const o=new Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+r]*b[c*4+k];o[c*4+r]=s;}return o;},
+persp:(f,a,n,fa)=>{const t=1/Math.tan(f/2);return[t/a,0,0,0,0,t,0,0,0,0,(fa+n)/(n-fa),-1,0,0,2*fa*n/(n-fa),0];},
+look:(e,c,u)=>{let z=norm(sub(e,c)),x=norm(cross(u,z)),y=cross(z,x);return[x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,e),-dot(y,e),-dot(z,e),1];},
+trs:(x,y,z,rx,ry,rz,sx,sy,sz)=>{const cx=Math.cos(rx),sx2=Math.sin(rx),cy=Math.cos(ry),sy2=Math.sin(ry),cz=Math.cos(rz),sz2=Math.sin(rz);
+let m=M.mul([cy,0,-sy2,0,0,1,0,0,sy2,0,cy,0,0,0,0,1],[1,0,0,0,0,cx,sx2,0,0,-sx2,cx,0,0,0,0,1]);
+m=M.mul(m,[cz,sz2,0,0,-sz2,cz,0,0,0,0,1,0,0,0,0,1]);
+m=M.mul(m,[sx,0,0,0,0,sy,0,0,0,0,sz,0,0,0,0,1]);m[12]=x;m[13]=y;m[14]=z;return m;}};
+function shader(t,s){const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(x));return x;}
+function programa(v,f){const p=gl.createProgram();gl.attachShader(p,shader(gl.VERTEX_SHADER,v));gl.attachShader(p,shader(gl.FRAGMENT_SHADER,f));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));return p;}
+const VS=`#version 300 es
+layout(location=0) in vec3 pos;layout(location=1) in vec3 nor;
+layout(location=2) in vec4 m0;layout(location=3) in vec4 m1;layout(location=4) in vec4 m2;layout(location=5) in vec4 m3;
+layout(location=6) in vec3 col;layout(location=7) in vec3 par;
+uniform mat4 vp;out vec3 vN;out vec3 vW;out vec3 vC;out vec3 vP;
+void main(){mat4 m=mat4(m0,m1,m2,m3);vec4 w=m*vec4(pos,1.);vW=w.xyz;vN=normalize(mat3(m)*nor);vC=col;vP=par;gl_Position=vp*w;}`;
+const FS=`#version 300 es
+precision highp float;in vec3 vN;in vec3 vW;in vec3 vC;in vec3 vP;
+uniform vec3 cam;uniform float niebla;uniform float tiempo;out vec4 frag;
+void main(){vec3 n=normalize(vN);vec3 v=normalize(cam-vW);vec3 l=normalize(vec3(-.45,.75,.35));
+float dif=max(dot(n,l),0.);vec3 h=normalize(l+v);float espec=pow(max(dot(n,h),0.),mix(8.,90.,1.-vP.x))*(1.-vP.x)*.55;
+vec3 ambiente=mix(vec3(.16,.11,.10),vec3(.34,.30,.34),n.y*.5+.5);
+vec3 col=vC*(ambiente+vec3(1.,.62,.42)*dif*.95)+espec*vec3(1.,.7,.5)+vC*vP.z;
+float d=length(cam-vW);float f=1.-exp(-d*niebla*.012);
+float banco=.5+.5*sin(vW.x*.16+tiempo*.25+vW.z*.11);
+col=mix(col,vec3(.48,.42,.44),clamp(f*(.75+.35*banco),0.,.82));
+col=col*(2.51*col+.03)/(col*(2.43*col+.59)+.14);
+frag=vec4(pow(clamp(col,0.,1.),vec3(.95)),1.);}`;
+const VS_C=`#version 300 es
+layout(location=0) in vec2 p;out vec2 v;void main(){v=p;gl_Position=vec4(p,.999,1.);}`;
+const FS_C=`#version 300 es
+precision highp float;in vec2 v;out vec4 f;
+void main(){float t=clamp(v.y*.5+.5,0.,1.);
+vec3 col=mix(vec3(.72,.34,.22),vec3(.16,.20,.38),smoothstep(.38,.9,t));
+float sol=pow(max(0.,1.-length(v-vec2(-.35,.35))*2.2),7.);col+=vec3(1.,.45,.2)*sol*.8;
+f=vec4(pow(col,vec3(.85)),1.);}`;
+const VS_P=`#version 300 es
+layout(location=0) in vec3 pos;layout(location=1) in float tam;uniform mat4 vp;out float a;
+void main(){vec4 c=vp*vec4(pos,1.);gl_Position=c;gl_PointSize=clamp(tam*70./max(1.,-c.z),1.,9.);a=clamp(1.+c.z/80.,0.,1.);}`;
+const FS_P=`#version 300 es
+precision highp float;in float a;out vec4 f;
+void main(){float d=length(gl_PointCoord-.5);f=vec4(.75,.68,.62,smoothstep(.5,.05,d)*.16*a);}`;
+const prog=programa(VS,FS),progC=programa(VS_C,FS_C),progP=programa(VS_P,FS_P);
+function geoCaja(){const p=[],n=[],idx=[],caras=[[0,0,1],[0,0,-1],[1,0,0],[-1,0,0],[0,1,0],[0,-1,0]];
+caras.forEach(c=>{const u=c[1]?[1,0,0]:(c[0]?[0,0,1]:[1,0,0]),v=cross(c,u),b=p.length/3;
+[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]].forEach(q=>{p.push(c[0]*.5+u[0]*q[0]+v[0]*q[1],c[1]*.5+u[1]*q[0]+v[1]*q[1],c[2]*.5+u[2]*q[0]+v[2]*q[1]);n.push(...c);});
+idx.push(b,b+1,b+2,b,b+2,b+3);});return{p,n,idx};}
+function geoCil(seg=10){const p=[],n=[],idx=[];
+for(let i=0;i<=seg;i++){const a=i/seg*Math.PI*2,c=Math.cos(a),s=Math.sin(a);p.push(c*.5,-.5,s*.5,c*.5,.5,s*.5);n.push(c,0,s,c,0,s);}
+for(let i=0;i<seg;i++){const b=i*2;idx.push(b,b+1,b+2,b+1,b+3,b+2);}
+let b=p.length/3;p.push(0,.5,0);n.push(0,1,0);
+for(let i=0;i<=seg;i++){const a=i/seg*Math.PI*2;p.push(Math.cos(a)*.5,.5,Math.sin(a)*.5);n.push(0,1,0);}
+for(let i=0;i<seg;i++)idx.push(b,b+1+i,b+2+i);return{p,n,idx};}
+function geoEsf(lat=9,lon=12){const p=[],n=[],idx=[];
+for(let i=0;i<=lat;i++){const th=i/lat*Math.PI,y=Math.cos(th),r=Math.sin(th);
+for(let j=0;j<=lon;j++){const ph=j/lon*Math.PI*2,x=r*Math.cos(ph),z=r*Math.sin(ph);p.push(x*.5,y*.5,z*.5);n.push(x,y,z);}}
+for(let i=0;i<lat;i++)for(let j=0;j<lon;j++){const a=i*(lon+1)+j,b=a+lon+1;idx.push(a,b,a+1,b,b+1,a+1);}return{p,n,idx};}
+function crearVAO(g){const vao=gl.createVertexArray();gl.bindVertexArray(vao);
+const buf=(loc,d,s)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(d),gl.STATIC_DRAW);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,s,gl.FLOAT,false,0,0);};
+buf(0,g.p,3);buf(1,g.n,3);
+const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(g.idx),gl.STATIC_DRAW);
+const inst=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,inst);
+for(let i=0;i<4;i++){gl.enableVertexAttribArray(2+i);gl.vertexAttribPointer(2+i,4,gl.FLOAT,false,88,i*16);gl.vertexAttribDivisor(2+i,1);}
+gl.enableVertexAttribArray(6);gl.vertexAttribPointer(6,3,gl.FLOAT,false,88,64);gl.vertexAttribDivisor(6,1);
+gl.enableVertexAttribArray(7);gl.vertexAttribPointer(7,3,gl.FLOAT,false,88,76);gl.vertexAttribDivisor(7,1);
+gl.bindVertexArray(null);return{vao,inst,count:g.idx.length};}
+const GEOS={caja:crearVAO(geoCaja()),cil:crearVAO(geoCil()),esf:crearVAO(geoEsf())};
+const vaoC=gl.createVertexArray();gl.bindVertexArray(vaoC);const bC=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bC);
+gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);gl.bindVertexArray(null);
+const MAXP=500,partDatos=new Float32Array(MAXP*4),vaoP=gl.createVertexArray();gl.bindVertexArray(vaoP);
+const bP=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bP);gl.bufferData(gl.ARRAY_BUFFER,partDatos.byteLength,gl.DYNAMIC_DRAW);
+gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,16,0);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,1,gl.FLOAT,false,16,12);gl.bindVertexArray(null);
+const particulas=[];for(let i=0;i<MAXP;i++)particulas.push({x:(hash(i*3)-.5)*30,y:hash(i*5)*5+.3,z:-hash(i*7)*90,t:1+hash(i*11)*3});
+const estado={jugando:false,tiempo:0,x:0,z:0,salud:100,municion:12,cargador:12,oleada:1,niebla:.75,fps:0,frameMs:0,disparo:0,sonido:false,derrotados:0};
+let zombies=[];
+const PIELES=[[.72,.62,.48],[.62,.58,.42],[.55,.50,.38],[.68,.55,.40],[.48,.46,.36]];
+const ROPAS=[[.25,.28,.32],[.38,.22,.18],[.20,.30,.24],[.42,.36,.26],[.30,.24,.38],[.48,.42,.34]];
+function crearHorda(n){n=clamp(Math.round(Number(n)||12),1,90);zombies=[];
+for(let i=0;i<n;i++){const h=hash(i*7.3+estado.oleada*31);
+zombies.push({x:(hash(i*3.1)-.5)*15,z:-15-hash(i*5.7)*38,vel:.85+hash(i*9)*.75+estado.oleada*.08,
+fase:hash(i*13)*6.28,escala:1.05+hash(i*17)*.25,piel:PIELES[i%PIELES.length],ropa:ROPAS[i%ROPAS.length],
+pantalon:ROPAS[(i+2)%ROPAS.length],pelo:[.12,.09,.07],salud:2+(i%5===0?2:0),vivo:true,caida:0,giro:(hash(i*19)-.5)*.5});}
+salida.textContent='🧟 Horda creada: '+n+' zombies. ¡Sobrevive!';return n;}
+crearHorda(14);
+let listas={caja:[],cil:[],esf:[]};
+function pon(geo,x,y,z,rx,ry,rz,sx,sy,sz,col,rough=.85,metal=0,emis=0){
+listas[geo].push(...M.trs(x,y,z,rx,ry,rz,sx,sy,sz),col[0],col[1],col[2],rough,metal,emis);}
+function zombieHumanoide(zb){
+const s=zb.escala,t=estado.tiempo,andar=zb.vivo?1:0;
+const fase=zb.fase+t*(2.1+zb.vel*.7),tamb=Math.sin(fase)*.16*andar;
+const caida=zb.vivo?0:clamp(zb.caida,0,1);
+const baseY=caida*-.55,rotX=caida*-1.35+andar*.14+Math.sin(fase*2)*.04;
+const x=zb.x+Math.sin(fase*.5)*.18*andar,z=zb.z,y=baseY;
+const parte=(geo,dx,dy,dz,rx,ry,rz,sx,sy,sz,col,rough,emis)=>{
+const yy=y+(dy*s)*(1-caida*.72)+caida*dz*.35,zz=z+dz*s-caida*dy*.55;
+pon(geo,x+dx*s,yy,zz,rx+rotX,ry+zb.giro,rz+tamb,sx*s,sy*s,sz*s,col,rough==null?.88:rough,0,emis||0);};
+/* piernas tambaleantes + zapatos */
+for(const lado of[-1,1]){const paso=Math.sin(fase+(lado>0?Math.PI:0))*.34*andar;
+parte('cil',lado*.17,.42,paso,-paso*1.4,0,lado*.06,.21,.82,.21,zb.pantalon);
+parte('caja',lado*.17,.06,paso+.1,0,0,0,.24,.12,.42,[.10,.09,.08]);}
+/* pelvis, torso ropa rota, mancha oscura */
+parte('caja',0,.92,0,0,0,tamb*.4,.56,.34,.34,zb.pantalon);
+parte('caja',0,1.34,.02,.10*andar,0,tamb,.66,.78,.38,zb.ropa);
+parte('caja',.14,1.28,.23,0,0,.3,.28,.42,.05,[.28,.08,.07]);
+parte('caja',-.2,1.52,.23,0,0,-.4,.2,.3,.05,[.20,.06,.06]);
+parte('caja',0,1.72,.05,0,0,0,.5,.16,.34,zb.ropa);
+/* brazos al frente que agarran */
+for(const lado of[-1,1]){const agarre=Math.sin(fase*1.3+lado)*.18*andar;
+parte('cil',lado*.43,1.42,-.34,1.25+agarre,0,lado*.28,.18,.78,.18,zb.ropa);
+parte('cil',lado*.52,1.34,-.78,1.45-agarre,0,lado*.12,.15,.62,.15,zb.piel);
+parte('esf',lado*.56,1.30,-1.08,0,0,0,.20,.16,.24,zb.piel);
+for(let d=0;d<3;d++)parte('cil',lado*.56+(d-1)*.07,1.24,-1.24,1.5,0,(d-1)*.25,.045,.22,.045,zb.piel);}
+/* cuello, cabeza casi humana, pelo, ojos, mandíbula */
+parte('cil',0,1.82,0,.15,0,tamb*.5,.22,.28,.22,zb.piel);
+const cabeceo=Math.sin(t*1.7+zb.fase)*.14*andar;
+parte('esf',0,2.08,-.03,cabeceo,Math.sin(t*.8+zb.fase)*.22,tamb*.8,.46,.54,.48,zb.piel,.72);
+parte('esf',0,2.30,.05,cabeceo,0,tamb*.8,.50,.28,.50,zb.pelo,.95);
+parte('caja',0,1.88,-.24,.25+cabeceo,0,0,.30,.14,.16,zb.piel,.75);
+for(const lado of[-1,1])parte('esf',lado*.12,2.12,-.25,0,0,0,.075,.075,.05,[.95,.85,.35],.3,.9);
+parte('caja',0,1.98,-.27,0,0,0,.16,.05,.04,[.25,.05,.05]);
+}
+function construir(){
+listas={caja:[],cil:[],esf:[]};
+const asfalto=[.16,.16,.17],acera=[.42,.40,.38],linea=[.85,.72,.25];
+pon('caja',0,-.25,-55,0,0,0,13,.5,130,asfalto,.92);
+for(const lado of[-1,1])pon('caja',lado*8.2,-.08,-55,0,0,0,3.4,.34,130,acera,.95);
+for(let z=4;z>-115;z-=6)pon('caja',0,.02,z,0,0,0,.28,.04,3,linea,.8);
+for(let i=0;i<14;i++){const lado=i%2?1:-1,z=-8-i*8.5,h=hash(i*7.7),alto=7+h*11;
+const pared=[[.45,.36,.30],[.38,.34,.36],[.50,.40,.32],[.34,.32,.30]][i%4];
+pon('caja',lado*(14+h*3),alto/2,z,0,0,0,9,alto,7.5,pared,.95);
+pon('caja',lado*(14+h*3),alto+.25,z,0,0,0,9.6,.5,8,[.22,.18,.16],.9);
+for(let f=0;f<Math.floor(alto/2.4);f++)for(let v=0;v<3;v++){
+const enc=hash(i*31+f*7+v)>.62;
+pon('caja',lado*9.45,1.6+f*2.4,z-2.2+v*2.2,0,0,0,.12,1.25,1.15,enc?[1,.72,.32]:[.10,.13,.16],.25,0,enc?.85:0);}}
+for(let i=0;i<8;i++){const lado=i%2?1:-1,z=-14-i*13;
+pon('cil',lado*6.7,2.6,z,0,0,0,.16,5.2,.16,[.18,.18,.20],.55,.6);
+pon('esf',lado*6.7,5.35,z,0,0,0,.55,.55,.55,[1,.75,.38],.3,0,1.5);
+pon('caja',lado*5.9,.55,z+3,0,hash(i)*.8,0,2.6,1.1,.35,[.48,.36,.24],.9);}
+for(let i=0;i<5;i++){const x=(i%2?3.4:-3.6),z=-20-i*19,col=[[.45,.16,.14],[.18,.28,.42],[.42,.42,.44],[.24,.36,.28],[.55,.42,.20]][i];
+pon('caja',x,.55,z,0,(hash(i*3)-.5)*.7,0,1.9,.75,4.2,col,.45,.35);
+pon('caja',x,1.12,z+.1,0,(hash(i*3)-.5)*.7,0,1.65,.62,2.1,[.12,.16,.20],.15,.5);
+for(const[wx,wz]of[[-.95,-1.35],[.95,-1.35],[-.95,1.35],[.95,1.35]])
+pon('cil',x+wx,.38,z+wz,0,0,Math.PI/2,.72,.3,.72,[.06,.06,.07],.92);}
+for(let i=0;i<10;i++){const lado=i%2?1:-1,x=lado*(10.5+hash(i*5)*3),z=-10-i*11;
+pon('cil',x,1.7,z,0,0,.06,.42,3.4,.42,[.25,.18,.12],.95);
+pon('esf',x,4.6,z,0,hash(i)*3,0,3.8,3.2,3.8,[.16,.28,.16],.95);}
+for(let i=0;i<6;i++)pon('cil',-55+i*22,8,-125,0,0,0,34,22,34,[.24,.26,.34],1);
+for(const zb of zombies)zombieHumanoide(zb);
+/* arma en primera persona */
+const bx=estado.x+.42,by=1.28+Math.sin(estado.tiempo*7)*.015-estado.disparo*.08,bz=estado.z-1.15;
+pon('caja',bx,by,bz,-.06-estado.disparo*.25,0,0,.16,.22,.95,[.08,.08,.09],.4,.7);
+pon('cil',bx,by+.08,bz-.62,Math.PI/2,0,0,.09,.55,.09,[.16,.16,.18],.3,.85);
+pon('caja',bx,by-.28,bz+.28,.35,0,0,.15,.5,.22,[.20,.13,.09],.7);
+if(estado.disparo>.55)pon('esf',bx,by+.08,bz-1.05,0,0,0,.55,.55,.55,[1,.72,.25],.2,0,2.2);
+}
+function dibujar(){for(const nombre of['caja','cil','esf']){const g=GEOS[nombre],d=listas[nombre];if(!d.length)continue;
+gl.bindVertexArray(g.vao);gl.bindBuffer(gl.ARRAY_BUFFER,g.inst);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(d),gl.DYNAMIC_DRAW);
+gl.drawElementsInstanced(gl.TRIANGLES,g.count,gl.UNSIGNED_SHORT,0,d.length/22);}gl.bindVertexArray(null);}
+let audio=null;function blip(f,d=.15,tipo='square'){if(!estado.sonido)return;
+if(!audio)audio=new(window.AudioContext||window.webkitAudioContext)();audio.resume();
+const o=audio.createOscillator(),g=audio.createGain();o.type=tipo;o.frequency.value=f;
+g.gain.setValueAtTime(.10,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d);
+o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+d);}
+function recargar(){if(estado.municion<estado.cargador){estado.municion=estado.cargador;salida.textContent='🔄 Recargado.';blip(420,.12);}}
+function disparar(){if(!estado.jugando)alternar();
+if(estado.municion<=0){salida.textContent='Sin munición: recarga con R.';blip(180,.1);return;}
+estado.municion--;estado.disparo=1;blip(95,.18,'sawtooth');
+let mejor=null,mejorScore=1e9;
+for(const zb of zombies){if(!zb.vivo)continue;const dx=zb.x-estado.x,dz=estado.z-zb.z;
+if(dz<2||dz>85)continue;const score=Math.abs(dx)+dz*.015;if(score<mejorScore){mejorScore=score;mejor=zb;}}
+if(mejor&&Math.abs(mejor.x-estado.x)<1.35){mejor.salud--;mejor.z-=1.2;
+if(mejor.salud<=0){mejor.vivo=false;estado.derrotados++;salida.textContent='🧟 Zombie derrotado. Quedan '+zombies.filter(z=>z.vivo).length+'.';blip(220,.25,'triangle');}
+else salida.textContent='🎯 Impacto. Ese zombie aguanta '+mejor.salud+' más.';}
+else salida.textContent='💨 Fallaste. Apunta la mira al centro del zombie.';
+if(estado.municion===0)setTimeout(recargar,650);}
+const teclas={},botones={};
+addEventListener('keydown',e=>{teclas[e.key.toLowerCase()]=true;
+if(e.key===' '){e.preventDefault();disparar();}if(e.key.toLowerCase()==='r')recargar();});
+addEventListener('keyup',e=>teclas[e.key.toLowerCase()]=false);
+canvas.addEventListener('pointerdown',()=>disparar());
+for(const[id,n]of[['btn-izq','izq'],['btn-der','der'],['btn-correr','correr']]){const b=document.getElementById(id);
+b.addEventListener('pointerdown',e=>{e.preventDefault();botones[n]=true;if(!estado.jugando)alternar();});
+for(const ev of['pointerup','pointerleave','pointercancel'])b.addEventListener(ev,()=>botones[n]=false);}
+document.getElementById('btn-disparar').addEventListener('pointerdown',e=>{e.preventDefault();disparar();});
+function alternar(){estado.jugando=!estado.jugando;
+document.getElementById('btn-jugar').textContent=estado.jugando?'⏸ Pausa':'▶ Jugar / Pausa';
+if(estado.jugando&&window.brakvoStats)brakvoStats('partida');}
+document.getElementById('btn-jugar').onclick=alternar;
+document.getElementById('btn-recargar').onclick=recargar;
+document.getElementById('btn-sonido').onclick=e=>{estado.sonido=!estado.sonido;e.target.textContent=estado.sonido?'🔇 Silencio':'🔊 Sonido';blip(660,.1,'sine');};
+const host={crear_horda_zombie:n=>crearHorda(n),create_zombie_horde:n=>crearHorda(n),
+poner_oleada:n=>{estado.oleada=clamp(Math.round(Number(n)||1),1,99);crearHorda(10+estado.oleada*4);return estado.oleada;},
+set_wave:n=>host.poner_oleada(n),
+poner_niebla:n=>{estado.niebla=clamp(Number(n)||.75,0,1.6);return estado.niebla;},
+set_fog:n=>host.poner_niebla(n),
+dar_municion:n=>{estado.cargador=clamp(Math.round(Number(n)||12),1,99);estado.municion=estado.cargador;return estado.municion;},
+give_ammo:n=>host.dar_municion(n)};
+let motor=false;
+document.getElementById('btn-ejecutar').onclick=()=>{
+const correr=()=>{try{const s=BrakvoPlayground.createSession(document.getElementById('codigo').value,host);
+salida.textContent='✅ Ejecutado con Brakvo. '+((s&&s.salida)||'Horda actualizada arriba ↑');
+if(window.brakvoStats)brakvoStats('ejecucion');}catch(e){salida.textContent='⚠️ '+String(e.message||e);}};
+if(motor)return correr();salida.textContent='Cargando motor Brakvo…';
+const s=document.createElement('script');s.src='brakvo-engine.js';
+s.onload=()=>{motor=true;correr();};s.onerror=()=>salida.textContent='No se pudo cargar brakvo-engine.js';
+document.head.appendChild(s);};
+const hud={s:document.getElementById('hud-salud'),m:document.getElementById('hud-municion'),o:document.getElementById('hud-oleada'),z:document.getElementById('hud-zombies'),f:document.getElementById('hud-fps')};
+const prueba=new URLSearchParams(location.search).has('prueba');if(prueba)estado.jugando=true;
+let ultimo=performance.now(),fpsA=0,fpsN=0,fpsT=0;
+function paso(ahora){requestAnimationFrame(paso);
+let dtR=(ahora-ultimo)/1000,dt=Math.min(.05,dtR);ultimo=ahora;estado.tiempo+=dt;
+estado.frameMs=estado.frameMs?estado.frameMs*.9+dtR*1000*.1:dtR*1000;
+fpsA+=1/Math.max(dtR,.001);fpsN++;fpsT+=dtR;
+if(fpsT>=.5){estado.fps=Math.round(fpsA/fpsN);fpsA=0;fpsN=0;fpsT=0;hud.f.textContent=estado.fps+' FPS';}
+const gp=navigator.getGamepads?navigator.getGamepads()[0]:null,eje=gp&&gp.axes?gp.axes[0]:0;
+const izq=teclas['a']||teclas['arrowleft']||botones.izq||eje<-.35;
+const der=teclas['d']||teclas['arrowright']||botones.der||eje>.35;
+const correr=teclas['shift']||botones.correr||(gp&&gp.buttons[5]&&gp.buttons[5].pressed);
+if(gp&&gp.buttons[7]&&gp.buttons[7].pressed&&!paso._gp){disparar();paso._gp=true;}
+if(gp&&!(gp.buttons[7]&&gp.buttons[7].pressed))paso._gp=false;
+if(estado.jugando){
+estado.x=clamp(estado.x+((der?1:0)-(izq?1:0))*dt*(correr?7.5:4.2),-5.4,5.4);
+let vivos=0;
+for(const zb of zombies){if(!zb.vivo){zb.caida=Math.min(1,zb.caida+dt*1.8);continue;}vivos++;
+zb.z+=zb.vel*dt*(correr?.72:1);zb.x+=clamp(estado.x-zb.x,-1,1)*dt*.35;
+if(zb.z>estado.z-2.2){estado.salud=Math.max(0,estado.salud-dt*16);zb.z=estado.z-2.2;
+if(Math.random()<dt*2)blip(130,.2,'sawtooth');}}
+if(vivos===0){estado.oleada++;estado.salud=Math.min(100,estado.salud+25);crearHorda(10+estado.oleada*4);
+salida.textContent='🌊 ¡Oleada '+estado.oleada+'! Más zombies vienen.';blip(520,.3,'triangle');}
+if(estado.salud<=0){estado.salud=100;estado.oleada=1;estado.x=0;crearHorda(14);
+salida.textContent='💀 Caíste… pero Brakvo te levanta. Oleada 1 otra vez.';}
+}
+estado.disparo=Math.max(0,estado.disparo-dt*7);
+const rect=escena.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,1.5);
+const w=Math.max(2,Math.round(rect.width*dpr)),h=Math.max(2,Math.round(rect.height*dpr));
+if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
+construir();
+const cam=[estado.x*.82,1.95,estado.z+6.4],centro=[estado.x*.92,1.45,estado.z-18];
+const vp=M.mul(M.persp(1.08,w/h,.1,240),M.look(cam,centro,[0,1,0]));
+gl.viewport(0,0,w,h);gl.clearColor(.30,.22,.24,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+gl.disable(gl.DEPTH_TEST);gl.useProgram(progC);gl.bindVertexArray(vaoC);gl.drawArrays(gl.TRIANGLES,0,3);gl.bindVertexArray(null);
+gl.enable(gl.DEPTH_TEST);gl.useProgram(prog);
+gl.uniformMatrix4fv(gl.getUniformLocation(prog,'vp'),false,vp);
+gl.uniform3fv(gl.getUniformLocation(prog,'cam'),cam);
+gl.uniform1f(gl.getUniformLocation(prog,'niebla'),estado.niebla);
+gl.uniform1f(gl.getUniformLocation(prog,'tiempo'),estado.tiempo);
+dibujar();
+for(let i=0;i<MAXP;i++){const p=particulas[i];p.x+=Math.sin(estado.tiempo*.4+i)*dt*.25;p.z+=dt*.7;
+if(p.z>6)p.z=-90;partDatos.set([p.x,p.y,p.z,p.t],i*4);}
+gl.bindVertexArray(vaoP);gl.bindBuffer(gl.ARRAY_BUFFER,bP);gl.bufferSubData(gl.ARRAY_BUFFER,0,partDatos);
+gl.useProgram(progP);gl.uniformMatrix4fv(gl.getUniformLocation(progP,'vp'),false,vp);
+gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
+gl.drawArrays(gl.POINTS,0,MAXP);gl.depthMask(true);gl.disable(gl.BLEND);gl.bindVertexArray(null);
+hud.s.textContent='❤️ '+Math.ceil(estado.salud);hud.m.textContent='🔫 '+estado.municion+'/'+estado.cargador;
+hud.o.textContent='🌊 Oleada '+estado.oleada;hud.z.textContent='🧟 '+zombies.filter(z=>z.vivo).length;
+window.__zombies={fps:estado.fps,frameMs:Math.round(estado.frameMs||0),vivos:zombies.filter(z=>z.vivo).length,
+oleada:estado.oleada,salud:Math.ceil(estado.salud),instancias:(listas.caja.length+listas.cil.length+listas.esf.length)/22,webgl2:true};
+}
+requestAnimationFrame(paso);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>

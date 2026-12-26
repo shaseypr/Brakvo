@@ -82,7 +82,7 @@ function config(env) {
   };
 }
 
-function json(datos, estado = 200, origenCors) {
+function json(datos, estado = 200, origenCors, cabecerasExtra) {
   return new Response(JSON.stringify(datos), {
     status: estado,
     headers: {
@@ -98,6 +98,7 @@ function json(datos, estado = 200, origenCors) {
       'access-control-allow-headers': 'content-type, x-brakvo-clave, x-brakvo-admin',
       'x-content-type-options': 'nosniff',
       'cache-control': 'no-store',
+      ...(cabecerasExtra || {}),
     },
   });
 }
@@ -1076,7 +1077,7 @@ export default {
           endpoints: {
             salud: 'GET /salud',
             ejecutar: 'POST /ejecutar con header X-Brakvo-Clave y { "codigo": "..." }',
-            estadisticas: 'POST /stats/evento { "evento": "visita", "pagina": "landing", "origen": "utm_source" } conteo anónimo agregado sin datos personales; panel privado en https://brakvo.pages.dev/estadisticas.html',
+            estadisticas: 'POST /stats/evento { "evento": "visita", "pagina": "landing", "origen": "utm_source" } conteo anónimo agregado sin datos personales; panel público de solo lectura en https://brakvo.pages.dev/estadisticas.html (GET /stats/resumen, solo totales agregados)',
             comprar: 'POST /ordenes { "paquete": "cloud10"|"cloud100", "email": "opcional" } -> pago PayPal automático; recibo PDF y manual PDF incluido en la página al pagar',
             estado_orden: 'GET /ordenes/:id?token=... (entrega la clave una vez tras pago)',
             manual: 'GET /ordenes/:id/manual?token=TOKEN (manual PDF incluido, solo orden pagada)',
@@ -1089,6 +1090,7 @@ export default {
         });
       }
       if (request.method === 'POST' && ruta === '/stats/evento') return await stats.evento(request, env);
+      if (request.method === 'GET' && ruta === '/stats/resumen') return await stats.resumenPublico(request, env);
       if (request.method === 'POST' && ruta === '/ejecutar') return await ejecutar(request, env);
       if (request.method === 'POST' && ruta === '/ordenes') return await crearOrden(request, env);
       const mManual = ruta.match(/^\/ordenes\/(ord_[0-9a-f]{24})\/manual$/);

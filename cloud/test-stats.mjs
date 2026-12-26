@@ -130,6 +130,21 @@ assert.equal(j.tienda.ventas_total, 0);
 assert.match(j.nota, /offline no se cuentan/);
 ok('resumen admin: 401 sin token, agregados hoy/7d/total + Cloud/Tienda/GitHub');
 
+// Resumen público sin token: solo agregados, sin secretos ni datos personales
+r = await worker.fetch(req('/stats/resumen', { headers: { origin: 'https://brakvo.pages.dev', 'cf-connecting-ip': '203.0.113.9' } }), env);
+assert.equal(r.status, 200);
+assert.equal(r.headers.get('access-control-allow-origin'), 'https://brakvo.pages.dev');
+assert.match(r.headers.get('cache-control'), /max-age=30/);
+j = await r.json();
+assert.equal(j.por_evento.visita.total, 3);
+assert.equal(j.cloud.ordenes_pagadas, 0);
+assert.equal(j.tienda.ventas_total, 0);
+const publicoTexto = JSON.stringify(j);
+assert.ok(!publicoTexto.includes('secreto-de-prueba'));
+assert.ok(!publicoTexto.includes('@gmail.com'));
+assert.ok(!publicoTexto.includes('203.0.113.9'));
+ok('resumen público /stats/resumen sin token: agregados, caché breve, sin secretos');
+
 // Preflight del panel (header admin) desde el sitio oficial
 r = await worker.fetch(req('/admin/estadisticas', {
   metodo: 'OPTIONS',

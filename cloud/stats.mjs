@@ -52,8 +52,9 @@ export function crearStats({ json, limiteOk, sha256Hex }) {
     const origen = request.headers.get('origin') || '';
     return ORIGENES_SITIO.has(origen) ? origen : null;
   }
-  const responder = (request, datos, estado = 200) =>
-    json(datos, estado, cors(request));
+  const responder = (request, datos, estado = 200, cabeceras) =>
+    json(datos, estado, cors(request), cabeceras);
+  let cachePublico = { hasta: 0, datos: null };
 
   async function evento(request, env) {
     const texto = await request.text();
@@ -87,8 +88,9 @@ export function crearStats({ json, limiteOk, sha256Hex }) {
     return responder(request, { ok: true });
   }
 
-  // Resumen para el panel (solo admin): hoy / últimos 7 días / total.
-  async function resumen(request, env) {
+  // Datos agregados del panel: hoy / últimos 7 días / total.
+  // Solo totales: nunca emails, órdenes individuales, claves ni IP.
+  async function datosResumen(env) {
     const db = env.DB;
     const hoy = new Date().toISOString().slice(0, 10);
     const hace7 = new Date(Date.now() - 6 * 86400000).toISOString().slice(0, 10);
@@ -171,7 +173,7 @@ export function crearStats({ json, limiteOk, sha256Hex }) {
       }
     } catch { /* sin GitHub esta vez */ }
 
-    return responder(request, {
+    return {
       ok: true,
       dia: hoy,
       desde_7d: hace7,
@@ -200,8 +202,29 @@ export function crearStats({ json, limiteOk, sha256Hex }) {
       },
       github,
       nota: 'Conteo anónimo agregado: sin IP guardada, sin fingerprint, sin ubicación, sin código de usuarios. Programas offline no se cuentan (no se pueden saber sin rastreo oculto y no se hace).',
+    };
+  }
+
+  // Resumen admin (protegido por token en worker.mjs): mismos agregados.
+  async function resumen(request, env) {
+    return responder(request, await datosResumen(env));
+  }
+
+  // Resumen público de solo lectura pa' que el panel abra sin token.
+  // Solo los agregados de arriba; caché breve + límite de ritmo.
+  async function resumenPublico(request, env) {
+    const ip = request.headers.get('cf-connecting-ip') || 'local';
+    const huella = (await sha256Hex('stats-resumen:' + ip)).slice(0, 16);
+    if (!(await limiteOk(env.DB, `stats-resumen:${huella}`, STATS_POR_MINUTO, 60))) {
+      return responder(request, { ok: false, error: 'Límite de ritmo: espera un minuto' }, 429);
+    }
+    if (!cachePublico.datos || Date.now() > cachePublico.hasta) {
+      cachePublico = { hasta: Date.now() + 30000, datos: await datosResumen(env) };
+    }
+    return responder(request, cachePublico.datos, 200, {
+      'cache-control': 'public, max-age=30',
     });
   }
 
-  return { evento, resumen, cors };
+  return { evento, resumen, resumenPublico, cors };
 }

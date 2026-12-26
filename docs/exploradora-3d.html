@@ -229,7 +229,7 @@ gl.bindFramebuffer(gl.FRAMEBUFFER,null);
 /* ---------- cara procedural pintada en canvas (sin assets) ---------- */
 const caraTex=(()=>{const cv=document.createElement('canvas');cv.width=1024;cv.height=1024;const x=cv.getContext('2d');
  /* Mapeo esfera: frente +Z = u .25 => centro cara x=256. v=0 coronilla, v=1 mentón/cuello. */
- const piel='#c98a5c',pielL='#dda87a',pielD='#96603a',pelo='#3d2110',peloL='#7a4a24';
+ const piel='#b97a4e',pielL='#c98a5c',pielD='#96603a',pelo='#3d2110',peloL='#7a4a24'; /* mismo color carne trigueño del cuerpo */
  let hg=x.createLinearGradient(0,0,0,1024);hg.addColorStop(0,'#54301a');hg.addColorStop(.55,pelo);hg.addColorStop(1,'#2a1608');
  x.fillStyle=hg;x.fillRect(0,0,1024,1024);
  let seed=1234567;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;};
@@ -237,7 +237,7 @@ const caraTex=(()=>{const cv=document.createElement('canvas');cv.width=1024;cv.h
  for(let i=0;i<900;i++){const px=rnd()*1024;x.strokeStyle=rnd()>.45?'rgba(160,98,50,.28)':'rgba(20,10,4,.34)';x.lineWidth=rnd()*2.2+.6;
   x.beginPath();x.moveTo(px,-10);x.bezierCurveTo(px+14,300,px-14,650,px+8,1034);x.stroke();}
  /* cuello bajo mentón */
- let ng=x.createLinearGradient(0,800,0,1024);ng.addColorStop(0,'#d99a6d');ng.addColorStop(1,'#b97a4e');
+ let ng=x.createLinearGradient(0,800,0,1024);ng.addColorStop(0,'#c98a5c');ng.addColorStop(1,'#b97a4e');
  x.fillStyle=ng;x.beginPath();x.moveTo(205,790);x.lineTo(307,790);x.lineTo(322,1024);x.lineTo(190,1024);x.closePath();x.fill();
  x.fillStyle='rgba(140,80,45,.28)';x.beginPath();x.ellipse(256,828,58,24,0,0,7);x.fill();
  /* rostro ovalado modelo: frente amplia, pómulos altos, mandíbula fina, mentón redondo */
@@ -251,7 +251,7 @@ const caraTex=(()=>{const cv=document.createElement('canvas');cv.width=1024;cv.h
  x.bezierCurveTo(114,640,97,540,100,430);
  x.bezierCurveTo(104,300,160,218,256,218);x.fill();
  /* luz y contorno suaves, sin parches */
- let luz=x.createRadialGradient(256,430,20,256,500,300);luz.addColorStop(0,'rgba(255,232,205,.55)');luz.addColorStop(1,'rgba(255,232,205,0)');
+ let luz=x.createRadialGradient(256,430,20,256,500,300);luz.addColorStop(0,'rgba(255,232,205,.26)');luz.addColorStop(1,'rgba(255,232,205,0)');
  x.fillStyle=luz;x.beginPath();x.ellipse(256,500,150,300,0,0,7);x.fill();
  x.fillStyle='rgba(150,88,50,.16)';
  x.beginPath();x.ellipse(126,590,26,150,.10,0,7);x.fill();
@@ -358,7 +358,7 @@ function texturaProcedural(tipo){const cv=document.createElement('canvas');cv.wi
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.REPEAT);return tx;}
 const texturas=[null,caraTex,texturaProcedural('piel'),texturaProcedural('top'),texturaProcedural('shorts'),texturaProcedural('pelo'),texturaProcedural('cuero')];
 /* ---------- colores ---------- */
-const C={piel:[.80,.53,.36],pielClara:[.90,.64,.46],pelo:[.30,.14,.07],peloLuz:[.48,.24,.12],
+const C={piel:[.725,.478,.306],pielClara:[.788,.541,.361],pelo:[.30,.14,.07],peloLuz:[.48,.24,.12], /* #b97a4e / #c98a5c: cara y cuerpo mismo color carne */
  top:[.55,.72,.64],topOsc:[.38,.55,.48],shorts:[.45,.30,.15],shortsOsc:[.32,.20,.10],
  cuero:[.25,.15,.08],bota:[.36,.20,.10],media:[.94,.92,.88],metal:[.16,.17,.19],
  dorado:[.85,.62,.16],labio:[.62,.25,.22],ojo:[.16,.08,.04],blanco:[.96,.95,.92],

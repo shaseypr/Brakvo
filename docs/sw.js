@@ -1,7 +1,7 @@
 /* Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.
    Service worker: la app funciona sin internet; precios/compra siempre frescos de la red. */
 'use strict';
-var CACHE = 'brakvo-v13-lucha-brutal';
+var CACHE = 'brakvo-v14-lucha-voces-joystick';
 var ESTATICOS = [
   '/', '/index.html', '/aprende.html', '/juego-pelota.html', '/descargar.html',
   '/facil.html', '/cloud.html', '/brakvo-engine.js', '/motor-juegos.js',
@@ -10,6 +10,7 @@ var ESTATICOS = [
   '/lucha/kael.webp', '/lucha/amanita.webp', '/lucha/guardian.webp', '/lucha/robot.webp',
   '/lucha/kael-poses.webp', '/lucha/amanita-poses.webp', '/lucha/guardian-poses.webp', '/lucha/robot-poses.webp',
   '/lucha/brazo-kael.webp', '/lucha/brazo-amanita.webp', '/lucha/brazo-guardian.webp', '/lucha/brazo-robot.webp',
+  '/lucha-voces/preparate.mp3', '/lucha-voces/round-uno.mp3', '/lucha-voces/round-dos.mp3', '/lucha-voces/ultimo-round.mp3', '/lucha-voces/pelea.mp3', '/lucha-voces/fuera-de-combate.mp3', '/lucha-voces/remate.mp3', '/lucha-voces/combo-brutal.mp3', '/lucha-voces/excelente.mp3', '/lucha-voces/kael-gana.mp3', '/lucha-voces/amanita-gana.mp3', '/lucha-voces/guardian-gana.mp3', '/lucha-voces/robot-gana.mp3', '/lucha-voces/tres.mp3', '/lucha-voces/dos.mp3', '/lucha-voces/uno.mp3',
   '/lucha/arena-fortaleza.webp', '/lucha/arena-cueva.webp', '/lucha/arena-volcan.webp', '/icono-192.png', '/icono-512.png', '/apple-touch-icon.png', '/icono.png', '/logo.png', '/favicon.ico'
 ];
 self.addEventListener('install', function (e) {

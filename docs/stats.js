@@ -1,6 +1,9 @@
 /* Brakvo — conteo anónimo agregado, transparente.
    Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.
-   Solo manda: evento + página + origen de comunidad (utm_source/ref).
+   Manda: evento + página + origen de comunidad (utm_source/ref). La visita
+   lleva además un ID anónimo aleatorio guardado en este navegador, solo
+   pa' contar visitas únicas por día: la misma persona cuenta una vez cada
+   24 horas. El servidor guarda solo el hash de ese ID con la fecha.
    Sin IP guardada, sin fingerprint, sin ubicación, sin datos personales,
    sin código de usuarios. Nada en el lenguaje ni en las librerías:
    los programas offline no se cuentan. Beacon liviano, nunca bloquea. */
@@ -29,9 +32,25 @@
     origen = sessionStorage.getItem('brakvo_origen') || 'directo';
   } catch (e) { /* sin sessionStorage: directo */ }
 
+  // ID anónimo aleatorio de este navegador (localStorage), solo pa'
+  // deduplicar la visita del día. No dice quién eres ni se cruza con nada.
+  var idAnonimo = '';
+  try {
+    idAnonimo = localStorage.getItem('brakvo_id_anonimo') || '';
+    if (!/^[A-Za-z0-9_-]{16,64}$/.test(idAnonimo)) {
+      idAnonimo = (window.crypto && crypto.randomUUID)
+        ? crypto.randomUUID()
+        : 'id-' + Date.now().toString(36) + '-' +
+          Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
+      localStorage.setItem('brakvo_id_anonimo', idAnonimo);
+    }
+  } catch (e) { idAnonimo = ''; /* sin localStorage: visita sin deduplicar */ }
+
   function enviar(evento) {
     try {
-      var cuerpo = JSON.stringify({ evento: evento, pagina: pagina, origen: origen });
+      var datos = { evento: evento, pagina: pagina, origen: origen };
+      if (evento === 'visita' && idAnonimo) datos.id = idAnonimo;
+      var cuerpo = JSON.stringify(datos);
       if (navigator.sendBeacon) {
         navigator.sendBeacon(API, new Blob([cuerpo], { type: 'text/plain' }));
       } else if (window.fetch) {

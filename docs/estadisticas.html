@@ -20,7 +20,8 @@ button{background:#f5b921;color:#231600;font-weight:800;border:0;cursor:pointer}
 <p><a href="landing.html">← Atrás</a></p>
 <h1>📊 Brakvo — Estadísticas</h1>
 <p class="nota">Panel público de solo lectura: cualquiera con el enlace ve estos totales agregados; no hay datos personales ni claves.</p>
-<p class="nota">Conteo anónimo agregado: visitas y ejecuciones en la web, sin datos personales ni rastreo oculto. Programas offline no se cuentan: no se pueden saber sin rastreo oculto y no se hace.</p>
+<p class="nota"><b>Visitas únicas por día: la misma persona cuenta una vez cada 24 horas</b>, aunque entre muchas veces; al día siguiente vuelve a contar. Serie única desde el 26 de diciembre de 2026: antes se contaban visitas totales y no se mezclan.</p>
+<p class="nota">Conteo anónimo agregado: visitas únicas y ejecuciones en la web, sin datos personales ni rastreo oculto. Programas offline no se cuentan: no se pueden saber sin rastreo oculto y no se hace.</p>
 <p><button id="actualizar" type="button">🔄 Actualizar</button></p>
 <p id="estado" class="nota"></p>
 <div id="panel"></div>
@@ -29,7 +30,7 @@ button{background:#f5b921;color:#231600;font-weight:800;border:0;cursor:pointer}
 'use strict';
 var API='https://brakvo-cloud.shaseytheproducer.workers.dev/stats/resumen';
 var estado=document.getElementById('estado'),panel=document.getElementById('panel');
-var NOMBRES={visita:'👀 Visitas',ejecucion:'▶️ Ejecuciones web',clic_probar:'🧪 Clics Probar',clic_descargar:'⬇️ Clics Descargar',clic_apk:'📱 Clics APK',clic_whatsapp:'💬 Clics WhatsApp',clic_tienda:'🛒 Clics Tienda'};
+var NOMBRES={visita:'👀 Visitas únicas',ejecucion:'▶️ Ejecuciones web',clic_probar:'🧪 Clics Probar',clic_descargar:'⬇️ Clics Descargar',clic_apk:'📱 Clics APK',clic_whatsapp:'💬 Clics WhatsApp',clic_tienda:'🛒 Clics Tienda'};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function tabla(titulo,mapa,nombres){
   var claves=Object.keys(mapa||{}).sort(function(a,b){return mapa[b].total-mapa[a].total});
@@ -42,8 +43,8 @@ function fila(nombre,hoy,siete,total){return '<tr><td>'+nombre+'</td><td>'+hoy+'
 function pintar(d){
   var h='';
   h+=tabla('Resumen por evento',d.por_evento,NOMBRES);
-  h+=tabla('👀 Visitas por página',d.visitas_por_pagina);
-  h+=tabla('🌎 Visitas por origen (comunidad)',d.visitas_por_origen);
+  h+=tabla('👀 Visitas únicas por página',d.visitas_por_pagina);
+  h+=tabla('🌎 Visitas únicas por origen (comunidad)',d.visitas_por_origen);
   h+=tabla('▶️ Ejecuciones web por página',d.ejecuciones_por_pagina);
   h+='<h2>☁️ Brakvo Cloud</h2><table><tr><th></th><th>Hoy</th><th>7 días</th><th>Total</th></tr>'
     +fila('Ejecuciones demo',d.cloud.demo_hoy,'—','—')

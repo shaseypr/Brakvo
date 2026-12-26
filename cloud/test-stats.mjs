@@ -4,7 +4,9 @@ import assert from 'node:assert';
 import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import worker from './worker.mjs';
-import { normalizarOrigen, STATS_POR_MINUTO } from './stats.mjs';
+import { normalizarOrigen, STATS_POR_MINUTO, STATS_UNICAS_DESDE } from './stats.mjs';
+import { createHash } from 'node:crypto';
+const sha256 = (t) => createHash('sha256').update(t).digest('hex');
 
 function dbReal() {
   const sqlite = new DatabaseSync(':memory:');
@@ -70,25 +72,42 @@ assert.equal(normalizarOrigen(''), 'directo');
 assert.equal(normalizarOrigen('a@b.com<script>'), 'a-b-com-script');
 ok('origen se normaliza a slug corto');
 
-// Evento válido cuenta (visita + ejecución, origen comunidad)
-let r = await evento({ evento: 'visita', pagina: 'landing', origen: 'product-hunt' },
+// Visitas ÚNICAS por día: mismo ID mismo día cuenta 1 aunque entre
+// varias veces y a varias páginas; otro ID suma otra persona.
+const ID_A = 'persona-a-1234567890';
+const ID_B = 'persona-b-1234567890';
+const ID_C = 'persona-c-1234567890';
+let r = await evento({ evento: 'visita', pagina: 'landing', origen: 'product-hunt', id: ID_A },
   { origin: 'https://brakvo.pages.dev' });
 assert.equal(r.status, 200);
 assert.equal(r.headers.get('access-control-allow-origin'), 'https://brakvo.pages.dev');
-r = await evento({ evento: 'visita', pagina: 'landing', origen: 'product-hunt' });
+r = await evento({ evento: 'visita', pagina: 'landing', origen: 'product-hunt', id: ID_A });
+assert.equal(r.status, 200);
+r = await evento({ evento: 'visita', pagina: 'home', origen: 'product-hunt', id: ID_A });
+assert.equal(r.status, 200);
+r = await evento({ evento: 'visita', pagina: 'landing', origen: 'product-hunt', id: ID_B });
 assert.equal(r.status, 200);
 r = await evento({ evento: 'ejecucion', pagina: 'home', origen: 'product-hunt' });
 assert.equal(r.status, 200);
 r = await evento({ evento: 'clic_apk', pagina: 'descargar' });
 assert.equal(r.status, 200);
-ok('evento válido cuenta y CORS refleja brakvo.pages.dev');
+ok('visita única: mismo ID no duplica, otro ID suma, CORS refleja brakvo.pages.dev');
 
-// Origen no oficial: no se refleja CORS
-r = await evento({ evento: 'visita', pagina: 'juegos', origen: 'reddit' },
+// Origen no oficial: no se refleja CORS (y esa persona sí cuenta única)
+r = await evento({ evento: 'visita', pagina: 'juegos', origen: 'reddit', id: ID_C },
   { origin: 'https://ejemplo-malicioso.test' });
 assert.equal(r.status, 200);
 assert.equal(r.headers.get('access-control-allow-origin'), null);
 ok('CORS no refleja orígenes ajenos');
+
+// Visita sin ID o con ID inválido: ok pero no cuenta única (no deduplica)
+r = await evento({ evento: 'visita', pagina: 'landing', origen: 'product-hunt' });
+assert.equal(r.status, 200);
+assert.equal((await r.json()).unica, false);
+r = await evento({ evento: 'visita', pagina: 'landing', origen: 'product-hunt', id: 'x' });
+assert.equal(r.status, 200);
+assert.equal((await r.json()).unica, false);
+ok('visita sin ID válido no cuenta única');
 
 // Inválidos rechazados: evento/página fuera de allowlist, JSON roto
 r = await evento({ evento: 'rastreo_oculto', pagina: 'landing' });
@@ -99,13 +118,21 @@ r = await worker.fetch(req('/stats/evento', { metodo: 'POST', headers: { 'conten
 assert.equal(r.status, 400);
 ok('evento/página inválidos rechazados (400)');
 
-// Sin IP guardada en ninguna tabla de stats/ritmo
+// Sin IP ni ID en claro guardados: únicos solo hash SHA-256 ID+fecha
 const filasStats = env.DB.sqlite.prepare('SELECT * FROM stats_contadores').all();
-assert.ok(filasStats.length >= 3);
+assert.ok(filasStats.length >= 2);
 assert.ok(!JSON.stringify(filasStats).includes('203.0.113.9'));
+const filasUnicos = env.DB.sqlite.prepare('SELECT * FROM stats_unicos').all();
+assert.equal(filasUnicos.length, 4); // A landing+home, B landing, C juegos
+const unicosTexto = JSON.stringify(filasUnicos);
+assert.ok(!unicosTexto.includes('203.0.113.9'));
+assert.ok(!unicosTexto.includes(ID_A) && !unicosTexto.includes(ID_B));
+const hoyUtc = new Date().toISOString().slice(0, 10);
+assert.ok(filasUnicos.every((f) => /^[0-9a-f]{64}$/.test(f.huella)));
+assert.ok(filasUnicos.some((f) => f.huella === sha256(`stats-unica:${hoyUtc}:${ID_A}`)));
 const ritmo = env.DB.sqlite.prepare('SELECT llave FROM ritmo').all();
 assert.ok(!JSON.stringify(ritmo).includes('203.0.113.9'));
-ok('ninguna IP guardada (solo hash temporal de ritmo)');
+ok('ninguna IP ni ID en claro (únicos = solo hash SHA-256 ID+fecha)');
 
 // Resumen sin token / token malo = 401; con token = agregados correctos
 r = await resumen(null);
@@ -116,10 +143,17 @@ r = await resumen('secreto-de-prueba', { origin: 'https://brakvo.pages.dev' });
 assert.equal(r.status, 200);
 assert.equal(r.headers.get('access-control-allow-origin'), 'https://brakvo.pages.dev');
 let j = await r.json();
+// Únicas hoy: A, B y C = 3 personas (A entró 3 veces y cuenta 1)
 assert.equal(j.por_evento.visita.hoy, 3);
+assert.equal(j.por_evento.visita.siete, 3);
 assert.equal(j.por_evento.visita.total, 3);
-assert.equal(j.visitas_por_pagina.landing.total, 2);
-assert.equal(j.visitas_por_origen['product-hunt'].total, 2);
+assert.deepEqual(j.visitas_unicas, { hoy: 3, siete: 3, total: 3 });
+assert.equal(j.visitas_unicas_desde, STATS_UNICAS_DESDE);
+assert.equal(j.visitas_por_pagina.landing.total, 2); // A y B
+assert.equal(j.visitas_por_pagina.home.total, 1); // A también vio home
+assert.equal(j.visitas_por_pagina.juegos.total, 1); // C
+assert.equal(j.visitas_por_origen['product-hunt'].total, 2); // A y B
+assert.equal(j.visitas_por_origen.reddit.total, 1); // C
 assert.equal(j.visitas_por_origen.directo ?? undefined, undefined); // clic no es visita
 assert.equal(j.ejecuciones_por_pagina.home.total, 1);
 assert.equal(j.por_evento.clic_apk.total, 1);
@@ -127,8 +161,9 @@ assert.equal(j.github.stars, 7);
 assert.equal(j.github.forks, 2);
 assert.equal(j.cloud.demo_hoy, 0);
 assert.equal(j.tienda.ventas_total, 0);
+assert.match(j.nota, /Visitas únicas por día: la misma persona cuenta una vez cada 24 horas/);
 assert.match(j.nota, /offline no se cuentan/);
-ok('resumen admin: 401 sin token, agregados hoy/7d/total + Cloud/Tienda/GitHub');
+ok('resumen admin: 401 sin token, únicas hoy/7d/total + página/origen + Cloud/Tienda/GitHub');
 
 // Resumen público sin token: solo agregados, sin secretos ni datos personales
 r = await worker.fetch(req('/stats/resumen', { headers: { origin: 'https://brakvo.pages.dev', 'cf-connecting-ip': '203.0.113.9' } }), env);
@@ -144,6 +179,22 @@ assert.ok(!publicoTexto.includes('secreto-de-prueba'));
 assert.ok(!publicoTexto.includes('@gmail.com'));
 assert.ok(!publicoTexto.includes('203.0.113.9'));
 ok('resumen público /stats/resumen sin token: agregados, caché breve, sin secretos');
+
+// Al día siguiente la misma persona cuenta otra vez: movemos las filas
+// de A a ayer (como si hubiera entrado ayer) y A entra hoy de nuevo.
+const ayerUtc = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+env.DB.sqlite
+  .prepare('UPDATE stats_unicos SET dia = ?, huella = ? WHERE huella = ?')
+  .run(ayerUtc, sha256(`stats-unica:${ayerUtc}:${ID_A}`), sha256(`stats-unica:${hoyUtc}:${ID_A}`));
+r = await evento({ evento: 'visita', pagina: 'landing', origen: 'product-hunt', id: ID_A });
+assert.equal(r.status, 200);
+r = await resumen('secreto-de-prueba');
+j = await r.json();
+assert.equal(j.visitas_unicas.hoy, 3); // A (otra vez) + B + C
+assert.equal(j.visitas_unicas.siete, 4); // ayer A + hoy A/B/C
+assert.equal(j.visitas_unicas.total, 4); // suma de únicos diarios
+assert.equal(j.visitas_por_pagina.landing.total, 3); // A ayer + A/B hoy
+ok('misma persona al día siguiente cuenta como visita única nueva');
 
 // Preflight del panel (header admin) desde el sitio oficial
 r = await worker.fetch(req('/admin/estadisticas', {

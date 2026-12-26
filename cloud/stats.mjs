@@ -2,11 +2,16 @@
 // Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.
 // © 2026 Israel Requena Arzuaga. Todos los derechos reservados.
 //
-// Qué se cuenta: SOLO contadores agregados por día/evento/página/origen
-// (utm_source/ref de comunidad) en la tabla stats_contadores.
-// Qué NO se guarda nunca: IP, fingerprint, ubicación, cookies de rastreo,
-// código de usuarios ni ningún dato personal. La IP solo se usa en memoria
-// para el límite de ritmo (hash truncado en la tabla ritmo, podado por cron).
+// Qué se cuenta: contadores agregados por día/evento/página/origen
+// (utm_source/ref de comunidad) en stats_contadores, y visitas ÚNICAS
+// por día en stats_unicos: la misma persona/navegador cuenta 1 vez cada
+// 24 horas (día UTC) aunque entre muchas veces y a varias páginas; al
+// día siguiente vuelve a contar como visita única nueva. El navegador
+// manda un ID anónimo aleatorio (localStorage) solo para deduplicar y el
+// servidor guarda únicamente su hash SHA-256 junto a la fecha.
+// Qué NO se guarda nunca: el ID en claro, IP, fingerprint, ubicación,
+// cookies de rastreo, código de usuarios ni ningún dato personal. La IP
+// solo se usa en memoria para el límite de ritmo (hash truncado temporal).
 // Nada de esto vive en el lenguaje ni en las librerías: los programas
 // offline no se cuentan y no se pueden saber sin rastreo oculto. No se hace.
 
@@ -32,6 +37,17 @@ const ORIGENES_SITIO = new Set([
 ]);
 
 export const STATS_POR_MINUTO = 60; // eventos por conexión por minuto
+
+// Serie de visitas únicas: cuenta desde este día. Las visitas anteriores
+// se contaban totales (cada entrada sumaba) y NO se mezclan con la serie
+// única, pa' no engañar: el panel lo dice claro.
+export const STATS_UNICAS_DESDE = '2026-12-26';
+
+// ID anónimo del navegador: aleatorio, sin datos personales. Formato
+// estricto; cualquier otra cosa se ignora y esa visita no deduplica.
+export function idAnonimoValido(valor) {
+  return typeof valor === 'string' && /^[A-Za-z0-9_-]{16,64}$/.test(valor);
+}
 
 // Origen de comunidad: slug corto y seguro (utm_source/ref). Sin datos
 // personales: cualquier cosa rara se reduce a [a-z0-9_-] o 'directo'.
@@ -78,6 +94,20 @@ export function crearStats({ json, limiteOk, sha256Hex }) {
       return responder(request, { ok: false, error: 'Límite de ritmo: espera un minuto' }, 429);
     }
     const dia = new Date().toISOString().slice(0, 10);
+    if (nombre === 'visita') {
+      // Visita única diaria: solo el hash del ID anónimo + fecha. Misma
+      // persona el mismo día = misma huella = no duplica el total aunque
+      // entre a varias páginas; mañana la huella cambia y cuenta otra vez.
+      if (!idAnonimoValido(datos.id)) return responder(request, { ok: true, unica: false });
+      const huellaUnica = await sha256Hex(`stats-unica:${dia}:${datos.id}`);
+      await env.DB
+        .prepare(
+          'INSERT OR IGNORE INTO stats_unicos (dia, huella, pagina, origen) VALUES (?, ?, ?, ?)',
+        )
+        .bind(dia, huellaUnica, pagina, origen)
+        .run();
+      return responder(request, { ok: true, unica: true });
+    }
     await env.DB
       .prepare(
         'INSERT INTO stats_contadores (dia, evento, pagina, origen, conteo) VALUES (?, ?, ?, ?, 1) ' +
@@ -107,20 +137,50 @@ export function crearStats({ json, limiteOk, sha256Hex }) {
       .all();
 
     const porEvento = {};
-    const visitasPorPagina = {};
-    const visitasPorOrigen = {};
     const ejecucionesPorPagina = {};
     const sumar = (mapa, clave, f) => {
       const a = (mapa[clave] ||= { hoy: 0, siete: 0, total: 0 });
       a.hoy += f.hoy; a.siete += f.siete; a.total += f.total;
     };
     for (const f of filas.results || []) {
+      // Las filas 'visita' viejas de stats_contadores eran visitas totales
+      // (histórico previo a la serie única): no se mezclan, se ignoran.
+      if (f.evento === 'visita') continue;
       sumar(porEvento, f.evento, f);
-      if (f.evento === 'visita') {
-        sumar(visitasPorPagina, f.pagina, f);
-        sumar(visitasPorOrigen, f.origen, f);
-      }
       if (f.evento === 'ejecucion') sumar(ejecucionesPorPagina, f.pagina, f);
+    }
+
+    // Visitas ÚNICAS por día: hoy = personas distintas de hoy; 7 días =
+    // suma de únicos de cada día; total = suma histórica de únicos diarios
+    // (la misma persona en días distintos cuenta una vez por día, normal).
+    // Desglose por página/origen también único diario: una persona que ve
+    // 3 páginas suma 1 en cada página pero 1 en el total del día.
+    const unicosConsulta = (grupo) =>
+      db
+        .prepare(
+          `SELECT ${grupo ? grupo + ', ' : ''}` +
+            'SUM(CASE WHEN dia = ? THEN n ELSE 0 END) AS hoy, ' +
+            'SUM(CASE WHEN dia >= ? THEN n ELSE 0 END) AS siete, ' +
+            'SUM(n) AS total FROM (' +
+            `SELECT dia${grupo ? ', ' + grupo : ''}, COUNT(DISTINCT huella) AS n ` +
+            `FROM stats_unicos GROUP BY dia${grupo ? ', ' + grupo : ''})` +
+            (grupo ? ` GROUP BY ${grupo}` : ''),
+        )
+        .bind(hoy, hace7);
+    const unicosTotal = await unicosConsulta(null).first();
+    const visitasUnicas = {
+      hoy: unicosTotal?.hoy || 0,
+      siete: unicosTotal?.siete || 0,
+      total: unicosTotal?.total || 0,
+    };
+    porEvento.visita = visitasUnicas;
+    const visitasPorPagina = {};
+    for (const f of (await unicosConsulta('pagina').all()).results || []) {
+      visitasPorPagina[f.pagina] = { hoy: f.hoy || 0, siete: f.siete || 0, total: f.total || 0 };
+    }
+    const visitasPorOrigen = {};
+    for (const f of (await unicosConsulta('origen').all()).results || []) {
+      visitasPorOrigen[f.origen] = { hoy: f.hoy || 0, siete: f.siete || 0, total: f.total || 0 };
     }
 
     // Cloud: demo de hoy + órdenes pagadas + ejecuciones pagadas consumidas
@@ -178,6 +238,8 @@ export function crearStats({ json, limiteOk, sha256Hex }) {
       dia: hoy,
       desde_7d: hace7,
       por_evento: porEvento,
+      visitas_unicas: visitasUnicas,
+      visitas_unicas_desde: STATS_UNICAS_DESDE,
       visitas_por_pagina: visitasPorPagina,
       visitas_por_origen: visitasPorOrigen,
       ejecuciones_por_pagina: ejecucionesPorPagina,
@@ -201,7 +263,7 @@ export function crearStats({ json, limiteOk, sha256Hex }) {
         bruto_total_usd: (ventas.total_bruto || 0) / 100,
       },
       github,
-      nota: 'Conteo anónimo agregado: sin IP guardada, sin fingerprint, sin ubicación, sin código de usuarios. Programas offline no se cuentan (no se pueden saber sin rastreo oculto y no se hace).',
+      nota: `Visitas únicas por día: la misma persona cuenta una vez cada 24 horas (serie única desde ${STATS_UNICAS_DESDE}; antes se contaban visitas totales y no se mezclan). Conteo anónimo agregado: sin IP guardada, sin fingerprint, sin ubicación, sin código de usuarios. Programas offline no se cuentan (no se pueden saber sin rastreo oculto y no se hace).`,
     };
   }
 

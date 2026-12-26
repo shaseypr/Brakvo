@@ -44,14 +44,10 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:18px}
 </div>
 <div class="datos"><span>🧊 WebGL2 propio</span><span>☀️ Sombras reales</span><span>✨ Materiales PBR</span><span>🌫️ Niebla + partículas</span><span>📱 Táctil · teclado · control</span><span>☁️ Nube $0</span></div>
 <section class="panel"><h2>💻 Código Brakvo — edítalo y ejecuta</h2>
-<textarea id="codigo" spellcheck="false">// Brakvo Ultra — crea tu escena en español
-crear_escena("campo")
-crear_luz(1.15, "atardecer")
-crear_material("madera_mojada", 0.85)
-crear_material("carro", 0.95)
-poner_velocidad(24)
-poner_ambiente("granja")
+<textarea id="codigo" spellcheck="false">// Con poco, mucho: 1 línea = escena completa
+escena_ultra("campo_atardecer")
 imprimir("¡Escena Ultra lista!")</textarea>
+<p>Presets: <code>campo_atardecer</code> · <code>campo_dia</code> · <code>bambu</code> · <code>noche_neon</code>. Cambia el nombre y ejecuta. API fina también: <code>crear_luz</code>, <code>crear_material</code>, <code>poner_velocidad</code> (ES/EN).</p>
 <div class="barra"><button class="oro" id="btn-ejecutar">▶ Ejecutar mi versión</button></div>
 <div class="salida" id="salida">Toca ▶ Jugar. Flechas/WASD mueven, Espacio salta. En el celular usa los botones.</div></section>
 <section class="panel"><h2>☁️ Cómo es $0 en la nube, claro</h2>
@@ -383,7 +379,17 @@ document.getElementById('btn-sonido').onclick=()=>sonido(!estado.sonido);
 document.getElementById('sel-calidad').onchange=e=>{estado.calidad=e.target.value;
 if(estado.calidad==='alta')estado.nivel=3;if(estado.calidad==='ligera')estado.nivel=0;};
 /* ---------- Brakvo editable ---------- */
+const PRESETS={
+ campo_atardecer:{luz:1.15,atardecer:1,madera:.85,carro:.95,vel:24},
+ campo_dia:{luz:1.3,atardecer:0,madera:.55,carro:.9,vel:26},
+ bambu:{luz:1.05,atardecer:0,madera:.7,carro:.9,vel:22},
+ noche_neon:{luz:.62,atardecer:1,madera:.95,carro:1,vel:30}};
 const host={
+ escena_ultra:nombre=>{const p=PRESETS[String(nombre)]||PRESETS.campo_atardecer;
+   estado.luz=p.luz;estado.atardecer=p.atardecer;estado.brilloMadera=p.madera;
+   estado.brilloCarro=p.carro;estado.velMax=p.vel;estado.ambiente=String(nombre);
+   salida.textContent='🌅 Preset aplicado: '+nombre;return nombre;},
+ ultra_scene:n=>host.escena_ultra(n),
  crear_escena:n=>{salida.textContent='Escena creada: '+n;return n;},
  create_scene:n=>host.crear_escena(n),
  crear_luz:(i,tipo)=>{estado.luz=clamp(Number(i)||1,.4,1.8);

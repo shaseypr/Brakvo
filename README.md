@@ -2,6 +2,10 @@
 
 # Brakvo
 
+Hoy ha nacido Brakvo, un nuevo lenguaje de programación. Soy Israel Requena Arzuaga, un puertorriqueño de Juncos, Puerto Rico, y lo creé para que la gente pueda empezar a programar en los celulares y en todos lados, en español y en inglés.
+
+**Pruébalo gratis:** https://brakvo.pages.dev/landing.html?utm_source=github · **Juegos:** https://brakvo.pages.dev/juegos.html?utm_source=github
+
 **Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.**
 
 Propietario/Dueño: Israel Requena Arzuaga.

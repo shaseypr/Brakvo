@@ -95,7 +95,7 @@ imprimir("Exploradora 3D puro codigo Brakvo")</textarea>
 'use strict';
 const canvas=document.getElementById('lienzo'),salida=document.getElementById('salida'),hud=document.getElementById('hud-datos');
 const gl=canvas.getContext('webgl',{antialias:true})||canvas.getContext('experimental-webgl');
-const estado={modo:'respirar',yaw:-.32,pitch:.08,dist:4.7,girar:false,tiempo:0,fps:0,frames:0,ultimoFps:performance.now(),parpadeos:0};
+const estado={modo:'respirar',yaw:.08,pitch:.02,dist:4.70,girar:false,tiempo:0,fps:0,frames:0,ultimoFps:performance.now(),parpadeos:0};
 if(!gl){salida.textContent='Tu navegador no activó WebGL. Prueba recargar o abrir en Chrome/Android.';throw new Error('sin webgl');}
 /* ---------- matemáticas ---------- */
 const I=()=>[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
@@ -114,22 +114,23 @@ function look(e,c,up){let z=[e[0]-c[0],e[1]-c[1],e[2]-c[2]];const zl=Math.hypot(
 const v3=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
 const norm=a=>{const l=Math.hypot(...a)||1;return a.map(v=>v/l);};
 /* ---------- geometría procedural con normales ---------- */
-function geo(){return{p:[],n:[],idx:[]};}
-function quad(g,a,b,c,d,na,nb,nc,nd){const s=g.p.length/3;g.p.push(...a,...b,...c,...d);g.n.push(...na,...nb,...nc,...nd);g.idx.push(s,s+1,s+2,s,s+2,s+3);}
+function geo(){return{p:[],n:[],uv:[],idx:[]};}
+function quad(g,a,b,c,d,na,nb,nc,nd){const s=g.p.length/3;g.p.push(...a,...b,...c,...d);g.n.push(...na,...nb,...nc,...nd);g.uv.push(0,0,1,0,1,1,0,1);g.idx.push(s,s+1,s+2,s,s+2,s+3);}
 function esfera(seg=20,an=14,deform=null){const g=geo();
  for(let j=0;j<=an;j++){const v=j/an,phi=v*Math.PI;
   for(let i=0;i<=seg;i++){const u=i/seg,th=u*Math.PI*2;
    let p=[Math.sin(phi)*Math.cos(th),Math.cos(phi),Math.sin(phi)*Math.sin(th)];
    let n=norm(p.slice());
    if(deform){const r=deform(p.slice(),n.slice(),u,v);p=r[0];n=norm(r[1]);}
-   g.p.push(...p);g.n.push(...n);}}
+   g.p.push(...p);g.n.push(...n);g.uv.push(u,v);}}
  for(let j=0;j<an;j++)for(let i=0;i<seg;i++){const a=j*(seg+1)+i,b=a+1,c=a+seg+1,d=c+1;g.idx.push(a,c,b,b,c,d);}
  return g;}
-function cilindro(r0,r1,seg=18){const g=geo();
+function cilindro(r0,r1,seg=18,tapas=true){const g=geo();
  for(let j=0;j<=1;j++){const y=j? .5:-.5,r=j?r1:r0;
   for(let i=0;i<=seg;i++){const th=i/seg*Math.PI*2,c=Math.cos(th),s=Math.sin(th);
    g.p.push(c*r,y,s*r);g.n.push(...norm([c,(r0-r1),s]));}}
  for(let i=0;i<seg;i++){const a=i,b=i+1,c=i+seg+1,d=c+1;g.idx.push(a,c,b,b,c,d);}
+ if(!tapas)return g;
  // tapas
  let s=g.p.length/3;g.p.push(0,.5,0);g.n.push(0,1,0);
  for(let i=0;i<=seg;i++){const th=i/seg*Math.PI*2;g.p.push(Math.cos(th)*r1,.5,Math.sin(th)*r1);g.n.push(0,1,0);}
@@ -157,22 +158,24 @@ const G={
  esfera:esfera(16,12),
  esferaSuave:esfera(12,9),
  cabeza:esfera(22,16,(p,n)=>{ // mandíbula delicada, mentón redondo, pómulos
-   const t=Math.max(0,-p[1]);p[0]*=1-.28*t*t;p[2]*=1-.16*t*t;
-   if(p[1]<-.75)p[1]=-.75+(p[1]+.75)*.55;
+   const t=Math.max(0,-p[1]);p[0]*=1-.20*t*t;p[2]*=1-.10*t*t;
+   if(p[1]<-.82)p[1]=-.82+(p[1]+.82)*.45;
    const pom=Math.exp(-Math.pow((p[1]+.08)*4,2))*Math.abs(p[0]);
    p[0]+=Math.sign(p[0])*pom*.035;return[p,n];}),
  pelo:esfera(20,14,(p,n)=>{p[1]*=1.04;p[2]-=.08;if(p[1]<.12&&p[2]>.25){p[2]=.25+(p[2]-.25)*.25;p[1]+=.18;}return[p,n];}),
- cil:cilindro(1,1,14),cilCono:cilindro(1,.72,14),cilConoInv:cilindro(.72,1,14),
+ cil:cilindro(1,1,18),cilAbierto:cilindro(1,1,20,false),cilCono:cilindro(1,.72,18),cilConoInv:cilindro(.72,1,18),
  caja:caja(),
- torsoTop:torno([[.0,.205,.145],[.10,.225,.155],[.22,.265,.185],[.34,.285,.20],[.44,.255,.175],[.52,.205,.14]]),
- cintura:torno([[0,.185,.13],[.12,.175,.122],[.24,.20,.14]]),
- cadera:torno([[0,.235,.16],[.12,.275,.185],[.24,.285,.19],[.34,.245,.165],[.40,.205,.14]]),
+ torsoTop:torno([[.0,.20,.14],[.08,.215,.15],[.18,.255,.175],[.30,.29,.20],[.40,.285,.195],[.48,.245,.165],[.54,.19,.13]]),
+ cintura:torno([[0,.20,.14],[.10,.175,.122],[.20,.185,.13],[.28,.215,.15]]),
+ cadera:torno([[0,.24,.165],[.10,.29,.195],[.22,.305,.205],[.32,.27,.185],[.40,.215,.15]]),
  suelo:cilindro(1,1,28)
 };
-function subir(g){const pb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,pb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(g.p),gl.STATIC_DRAW);
+function subir(g){if(!g.uv||g.uv.length<g.p.length/3*2)g.uv=new Array(g.p.length/3*2).fill(0);
+ const pb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,pb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(g.p),gl.STATIC_DRAW);
  const nb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,nb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(g.n),gl.STATIC_DRAW);
  const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(g.idx),gl.STATIC_DRAW);
- return{pb,nb,ib,count:g.idx.length,verts:g.p.length/3};}
+ const ub=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,ub);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(g.uv),gl.STATIC_DRAW);
+ return{pb,nb,ib,ub,count:g.idx.length,verts:g.p.length/3};}
 const M={};let totalVerts=0,totalTris=0;
 for(const k in G){M[k]=subir(G[k]);}
 /* ---------- shaders: luz cine + sombra real PCF ---------- */
@@ -180,17 +183,17 @@ function shader(tipo,src){const s=gl.createShader(tipo);gl.shaderSource(s,src);g
  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s;}
 function programa(vs,fs){const p=gl.createProgram();gl.attachShader(p,shader(gl.VERTEX_SHADER,vs));gl.attachShader(p,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(p);
  if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));return p;}
-const VS=`attribute vec3 pos;attribute vec3 nor;uniform mat4 mvp;uniform mat4 modelo;uniform mat4 luzMvp;
+const VS=`attribute vec3 pos;attribute vec3 nor;attribute vec2 uv;varying vec2 vUv;uniform mat4 mvp;uniform mat4 modelo;uniform mat4 luzMvp;
 varying vec3 vN;varying vec3 vW;varying vec4 vLuz;
 void main(){vec4 w=modelo*vec4(pos,1.0);vW=w.xyz;vec3 esc=vec3(length(modelo[0].xyz),length(modelo[1].xyz),length(modelo[2].xyz));vN=normalize(mat3(modelo[0].xyz,modelo[1].xyz,modelo[2].xyz)*(nor/(esc*esc)));
-vLuz=luzMvp*w;gl_Position=mvp*vec4(pos,1.0);}`;
-const FS=`precision mediump float;varying vec3 vN;varying vec3 vW;varying vec4 vLuz;
+vLuz=luzMvp*w;vUv=uv;gl_Position=mvp*vec4(pos,1.0);}`;
+const FS=`precision mediump float;varying vec3 vN;varying vec3 vW;varying vec4 vLuz;varying vec2 vUv;uniform sampler2D textura;uniform float usarTextura;
 uniform vec3 color;uniform vec3 ojo;uniform vec3 luzDir;uniform float brillo;uniform sampler2D sombra;uniform float usarSombra;
 float leerSombra(vec2 uv){return texture2D(sombra,uv).r;}
 void main(){vec3 N=normalize(vN);vec3 L=normalize(luzDir);vec3 V=normalize(ojo-vW);
 float dif=max(dot(N,L),0.0);float relleno=max(dot(N,normalize(vec3(-.6,.35,.7))),0.0)*.28;
-vec3 H=normalize(L+V);float esp=pow(max(dot(N,H),0.0),42.0)*brillo;
-float fres=pow(1.0-max(dot(N,V),0.0),3.0)*.16;
+vec3 H=normalize(L+V);float esp=pow(max(dot(N,H),0.0),28.0)*brillo*.55;
+float fres=pow(1.0-max(dot(N,V),0.0),3.0)*.03;
 float sh=1.0;
 if(usarSombra>.5){vec3 pr=vLuz.xyz/vLuz.w*.5+.5;
  if(pr.x>0.0&&pr.x<1.0&&pr.y>0.0&&pr.y<1.0){float bias=.006;float suma=0.0;
@@ -198,14 +201,15 @@ if(usarSombra>.5){vec3 pr=vLuz.xyz/vLuz.w*.5+.5;
    float d=leerSombra(pr.xy+vec2(float(x),float(y))/512.0);
    suma+=(pr.z-bias>d)?0.45:1.0;}
   sh=suma/9.0;}}
-vec3 c=color*(.34+dif*.78*sh+relleno)+vec3(1.0,.93,.82)*esp*sh+color*fres;
+vec3 base=mix(color,texture2D(textura,vUv).rgb*1.22,usarTextura);
+vec3 c=base*(.52+dif*.52*sh+relleno*.7)+vec3(1.0,.93,.82)*esp*sh+base*fres;
 c=c/(c+.72)*1.28; // ACES-ish suave
 gl_FragColor=vec4(pow(c,vec3(.92)),1.0);}`;
 const VS_S=`attribute vec3 pos;uniform mat4 mvp;varying float vZ;void main(){vec4 p=mvp*vec4(pos,1.0);vZ=p.z/p.w*.5+.5;gl_Position=p;}`;
 const FS_S=`precision mediump float;varying float vZ;void main(){gl_FragColor=vec4(vZ,vZ,vZ,1.0);}`;
 const prog=programa(VS,FS),progS=programa(VS_S,FS_S);
-const U={};['mvp','modelo','luzMvp','color','ojo','luzDir','brillo','sombra','usarSombra'].forEach(n=>U[n]=gl.getUniformLocation(prog,n));
-const aPos=gl.getAttribLocation(prog,'pos'),aNor=gl.getAttribLocation(prog,'nor');
+const U={};['mvp','modelo','luzMvp','color','ojo','luzDir','brillo','sombra','usarSombra','textura','usarTextura'].forEach(n=>U[n]=gl.getUniformLocation(prog,n));
+const aPos=gl.getAttribLocation(prog,'pos'),aNor=gl.getAttribLocation(prog,'nor'),aUv=gl.getAttribLocation(prog,'uv');
 const uS=gl.getUniformLocation(progS,'mvp'),aPosS=gl.getAttribLocation(progS,'pos');
 /* mapa de sombra 1024 */
 const sombraTex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,sombraTex);
@@ -218,22 +222,72 @@ const sombraDepth=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,so
 gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,512,512);
 gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,sombraDepth);
 gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+/* ---------- cara procedural pintada en canvas (sin assets) ---------- */
+const caraTex=(()=>{const cv=document.createElement('canvas');cv.width=512;cv.height=512;const x=cv.getContext('2d');
+ const piel='#d99e73',pielL='#eab086',pelo='#4a2a12',peloL='#6b4020';
+ x.fillStyle=pelo;x.fillRect(0,0,512,512);x.translate(256,0);
+ // nuca/cuello piel abajo
+ x.fillStyle=piel;x.fillRect(88,400,80,112);
+ // cara frente en u=.25 (x=128)
+ let g=x.createRadialGradient(128,250,20,128,265,150);g.addColorStop(0,pielL);g.addColorStop(1,piel);
+ x.fillStyle=g;x.beginPath();x.ellipse(128,268,94,124,0,0,7);x.fill();
+ // pelo: coronilla, raya al medio, laterales
+ x.fillStyle=pelo;x.beginPath();x.ellipse(128,168,92,62,0,Math.PI,0);x.fill();
+ x.beginPath();x.ellipse(40,275,24,125,.08,0,7);x.fill();
+ x.beginPath();x.ellipse(216,275,24,125,-.08,0,7);x.fill();
+
+ // mejillas
+ x.fillStyle='rgba(205,110,85,.28)';
+ x.beginPath();x.ellipse(74,300,26,15,-.3,0,7);x.fill();
+ x.beginPath();x.ellipse(182,300,26,15,.3,0,7);x.fill();
+ // cejas arqueadas
+ x.strokeStyle='#3a2010';x.lineCap='round';
+ [[64,102],[154,192]].forEach(par=>{x.lineWidth=7;x.beginPath();
+  x.moveTo(par[0],232);x.quadraticCurveTo((par[0]+par[1])/2,216,par[1],230);x.stroke();});
+ // ojos almendra grandes
+ [82,174].forEach(cx=>{
+  x.fillStyle='#fffaf2';x.beginPath();x.ellipse(cx,254,24,13,0,0,7);x.fill();
+  x.fillStyle='#5a3418';x.beginPath();x.arc(cx,254,11,0,7);x.fill();
+  x.fillStyle='#160b04';x.beginPath();x.arc(cx,254,5.5,0,7);x.fill();
+  x.fillStyle='#fff';x.beginPath();x.arc(cx+3.5,248,2.6,0,7);x.fill();
+  x.strokeStyle='#2a1608';x.lineWidth=4;x.beginPath();
+  x.ellipse(cx,250,22,12.5,0,Math.PI*1.08,Math.PI*1.94);x.stroke();
+  x.lineWidth=2.4;for(let i=-2;i<=2;i++){x.beginPath();
+   x.moveTo(cx+i*8,241-Math.abs(i));x.lineTo(cx+i*9.5,235-Math.abs(i)*1.4);x.stroke();}
+ });
+ // nariz suave
+ x.strokeStyle='rgba(150,90,55,.65)';x.lineWidth=3.4;x.beginPath();
+ x.moveTo(130,258);x.quadraticCurveTo(124,282,119,290);x.quadraticCurveTo(128,297,139,290);x.stroke();
+ x.fillStyle='rgba(120,65,40,.5)';
+ x.beginPath();x.ellipse(121,291,3.4,2.2,0,0,7);x.fill();
+ x.beginPath();x.ellipse(137,291,3.4,2.2,0,0,7);x.fill();
+ // labios naturales
+ x.fillStyle='#a84a3e';x.beginPath();
+ x.moveTo(98,332);x.quadraticCurveTo(114,318,128,327);x.quadraticCurveTo(142,318,158,332);
+ x.quadraticCurveTo(144,350,128,350);x.quadraticCurveTo(112,350,98,332);x.fill();
+ x.fillStyle='rgba(255,190,170,.55)';x.beginPath();x.ellipse(128,341,16,4.6,0,0,7);x.fill();
+ const tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,cv);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+ return tx;})();
 /* ---------- colores ---------- */
-const C={piel:[.83,.58,.40],pielClara:[.90,.66,.47],pelo:[.30,.16,.08],peloLuz:[.45,.25,.12],
+const C={piel:[.86,.62,.45],pielClara:[.92,.70,.52],pelo:[.30,.16,.08],peloLuz:[.45,.25,.12],
  top:[.16,.62,.62],topOsc:[.10,.45,.47],shorts:[.42,.28,.14],shortsOsc:[.32,.20,.10],
  cuero:[.25,.15,.08],bota:[.36,.20,.10],media:[.94,.92,.88],metal:[.16,.17,.19],
  dorado:[.85,.62,.16],labio:[.62,.25,.22],ojo:[.16,.08,.04],blanco:[.96,.95,.92],
- suelo:[.84,.78,.66],fondo:[.965,.945,.895]};
+ suelo:[.88,.83,.72],fondo:[.965,.945,.895]};
 /* ---------- construcción de la escena por frame ---------- */
 let partes=[];
-function parte(geo,mat,color,brillo=.12){partes.push({geo,mat,color,brillo,sombra:geo==='suelo'});}
-function bola(x,y,z,rx,ry,rz,color,brillo,geo='esfera',rot){let m=T(x,y,z);if(rot)m=mul(m,rot);m=mul(m,S(rx,ry,rz));parte(geo,m,color,brillo);}
+function parte(geo,mat,color,brillo=.12,tex=false){partes.push({geo,mat,color,brillo,tex,sombra:geo==='suelo'});}
+function bola(x,y,z,rx,ry,rz,color,brillo,geo='esfera',rot,tex=false){let m=T(x,y,z);if(rot)m=mul(m,rot);m=mul(m,S(rx,ry,rz));parte(geo,m,color,brillo,tex);}
 function segmento(a,b,r0,r1,color,brillo=.10){const d=v3(b,a),len=Math.hypot(...d),dir=norm(d);
- const eje=norm([dir[2],0,-dir[0]]);const ang=Math.acos(Math.max(-1,Math.min(1,dir[1])));
- let rot=I();
- if(Math.hypot(eje[0],eje[2])>.001){const c=Math.cos(ang),s=Math.sin(ang),x=eje[0],z=eje[2];
-  rot=[c+x*x*(1-c),z*s,x*z*(1-c),0,-z*s,c,z*x*(1-c),0,x*z*(1-c),-x*s,c+z*z*(1-c),0,0,0,0,1];}
- else if(dir[1]<0)rot=RX(Math.PI);
+ let ref=Math.abs(dir[1])>.92?[1,0,0]:[0,1,0];
+ let ex=norm([ref[1]*dir[2]-ref[2]*dir[1],ref[2]*dir[0]-ref[0]*dir[2],ref[0]*dir[1]-ref[1]*dir[0]]);
+ let ez=[ex[1]*dir[2]-ex[2]*dir[1],ex[2]*dir[0]-ex[0]*dir[2],ex[0]*dir[1]-ex[1]*dir[0]];
+ const rot=[ex[0],ex[1],ex[2],0,dir[0],dir[1],dir[2],0,ez[0],ez[1],ez[2],0,0,0,0,1];
  const mid=[(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2];
  const geo=r1<r0*.9?'cilCono':(r1>r0*1.1?'cilConoInv':'cil');
  parte(geo,mul(T(...mid),mul(rot,S(r0,len,r0))),color,brillo);
@@ -245,10 +299,10 @@ function pistola(mano,dir,signo,micro){
  const yaw=Math.atan2(d[0],d[2]);
  const base=mul(T(mano[0],mano[1],mano[2]),RY(yaw));
  const local=(x,y,z,sx,sy,sz,color,br)=>parte('caja',mul(base,mul(T(x,y,z),S(sx,sy,sz))),color,br);
- local(0,.035,.10,.055,.075,.30,C.metal,.55);            // corredera
+ local(0,.04,.11,.062,.082,.34,C.metal,.5);            // corredera
  local(0,.085,.235,.018,.03,.03,C.metal,.5);              // mira
- local(0,.01,.10,.045,.035,.27,[.10,.10,.11],.45);        // armazón
- local(0,-.075,-.015,.052,.17,.075,C.cuero,.25);          // empuñadura
+ local(0,.005,.11,.05,.04,.30,[.10,.10,.11],.4);        // armazón
+ local(0,-.085,-.015,.058,.19,.082,C.cuero,.25);          // empuñadura
  local(0,-.165,-.02,.058,.03,.085,C.metal,.4);            // cargador
  // dedos envolviendo empuñadura + índice al gatillo (micro-movimiento)
  for(let i=0;i<3;i++){const fy=-.035-i*.045+micro*.004;
@@ -282,94 +336,85 @@ function construir(t){
  const raizY=rebote,raizX=balanceo*(1-caminar*.5);
  const caderaY=1.02+raizY,pechoY=1.48+raizY+resp*.012;
  /* suelo estudio */
- parte('suelo',mul(T(0,-.035,0),S(1.9,.07,1.9)),C.suelo,.03);
+ parte('suelo',mul(T(0,-.035,0),S(1.45,.07,1.45)),C.suelo,.03);
  /* piernas: muslos llenitos, rodilla, pantorrilla curva, media, bota */
  const piernas=[{s:-1,p:paso},{s:1,p:paso2}];
  const pies=[];
  piernas.forEach(L=>{
-  const cadera=[raizX+L.s*.145,caderaY,0];
-  const rodilla=[raizX+L.s*.17+L.p*.10*caminar,.56+raizY*.4,.06+L.p*.16*caminar];
-  const tobillo=[raizX+L.s*.185-L.p*.06*caminar,.16,-.02-L.p*.20*caminar];
+  const cadera=[raizX+L.s*.135,.92+raizY,0];
+  const rodilla=[raizX+L.s*.155+L.p*.10*caminar,.57+raizY*.4,.05+L.p*.16*caminar];
+  const tobillo=[raizX+L.s*.165-L.p*.06*caminar,.17,-.01-L.p*.20*caminar];
   pies.push(tobillo);
-  segmento(cadera,rodilla,.125,.082,C.piel,.14);                    // muslo
-  bola(rodilla[0],rodilla[1],rodilla[2]+.045,.062,.07,.05,C.pielClara,.14,'esferaSuave'); // rótula
+  segmento(cadera,rodilla,.142,.092,C.piel,.06);                    // muslo
   const pant=[(rodilla[0]+tobillo[0])/2,.38,(rodilla[2]+tobillo[2])/2-.035];
-  segmento(rodilla,pant,.078,.088,C.piel,.14);                      // pantorrilla curva
-  segmento(pant,tobillo,.088,.042,C.piel,.14);
+  segmento(rodilla,pant,.090,.102,C.piel,.06);                      // pantorrilla curva
+  segmento(pant,tobillo,.102,.046,C.piel,.06);
   segmento([tobillo[0],.24,tobillo[2]],tobillo,.052,.046,C.media,.06); // media blanca
-  cajaEn(tobillo[0],.075,tobillo[2]+.07,.115,.15,.30,C.bota,.22);   // bota
+  cajaEn(tobillo[0],.085,tobillo[2]+.05,.125,.17,.27,C.bota,.22);   // bota
+  bola(tobillo[0],.07,tobillo[2]+.17,.062,.055,.07,C.bota,.22,'esferaSuave'); // punta redonda
   cajaEn(tobillo[0],.025,tobillo[2]+.09,.125,.05,.34,C.cuero,.18);  // suela
   for(let i=0;i<3;i++)cajaEn(tobillo[0],.10+i*.035,tobillo[2]+.145,.07,.012,.02,C.cuero,.15); // cordones
   /* funda en muslo + correa */
-  const funda=[raizX+L.s*.285,.82,.03];
+  const funda=[raizX+L.s*.275,.80,.02];
   cajaEn(funda[0],funda[1],funda[2],.09,.30,.13,C.cuero,.2,RZ(L.s*.06));
-  parte('cil',mul(T(raizX+L.s*.165,.90,.02),mul(RX(.12),S(.145,.035,.145))),C.cuero,.18);
+  parte('cilAbierto',mul(T(raizX+L.s*.155,.86,.02),S(.158,.04,.158)),C.cuero,.15); // correa funda
  });
  /* shorts moldeados: cadera + aberturas sobre muslos + pretina cintura */
- parte('cadera',mul(T(raizX,.86+raizY,0),S(1,1,1)),C.shorts,.10);
+ parte('cadera',mul(T(raizX,.84+raizY,0),S(1,1.05,1)),C.shorts,.08);
+ bola(raizX,.94+raizY,0,.275,.17,.19,C.shorts,.08,'esferaSuave'); // relleno cadera sin huecos
  piernas.forEach(L=>{
-  const a=[raizX+L.s*.15,.94+raizY,0],b=[raizX+L.s*.175+L.p*.05*caminar,.70,.045+L.p*.08*caminar];
-  segmento(a,b,.148,.130,C.shorts,.10);                             // abertura abraza muslo
-  segmento(b,[b[0],b[1]-.035,b[2]],.138,.138,C.shortsOsc,.10);       // borde tela
+  const a=[raizX+L.s*.14,.96+raizY,0],b=[raizX+L.s*.16+L.p*.05*caminar,.69,.04+L.p*.08*caminar];
+  parte('cilAbierto',mul(T((a[0]+b[0])/2,(a[1]+b[1])/2+.04,(a[2]+b[2])/2),S(.185,.36,.175)),C.shortsOsc,.08); // abertura abraza muslo
+  bola(raizX+L.s*.15,.88+raizY,.09,.16,.17,.10,C.shortsOsc,.08,'esferaSuave'); // panel frontal short
  });
- parte('cil',mul(T(raizX,1.245+raizY,0),S(.222,.075,.158)),C.cuero,.2); // cinturón pegado cintura
- cajaEn(raizX,1.245+raizY,.16,.11,.085,.025,C.dorado,.65);           // hebilla dorada
+ parte('cil',mul(T(raizX,1.235+raizY,0),S(.215,.07,.152)),C.cuero,.2); // cinturón pegado cintura
+ cajaEn(raizX,1.235+raizY,.155,.11,.08,.025,C.dorado,.65);           // hebilla dorada
  /* cintura piel + torso top bustier */
- parte('cintura',T(raizX,1.24+raizY,0),C.piel,.15);
+ parte('cintura',mul(T(raizX,1.22+raizY,0),S(.88,1,.9)),C.piel,.07);
  const pechoEsc=1+resp*.018;
- parte('torsoTop',mul(T(raizX,1.40+raizY,0),S(pechoEsc,1,1+resp*.03)),C.top,.18);
- // senos bustier trepados
- [-1,1].forEach(s=>bola(raizX+s*.105,1.72+raizY+resp*.01,.155,.105,.115,.095,C.top,.22));
-  parte('cil',mul(T(raizX,1.475+raizY,0),S(.235,.045,.168)),C.topOsc,.15); // borde bustier
+ parte('torsoTop',mul(T(raizX,1.34+raizY,0),S(pechoEsc*.84,1,.88+resp*.03)),C.top,.12);
+ bola(raizX,1.79+raizY,-.01,.19,.08,.12,C.piel,.08,'esferaSuave'); // pecho alto suave
+  // senos bustier trepados, integrados al top
+ [-1,1].forEach(s=>bola(raizX+s*.095,1.66+raizY+resp*.01,.125,.095,.11,.085,C.top,.12,'esferaSuave'));
+   parte('cil',mul(T(raizX,1.415+raizY,0),S(.19,.032,.14)),C.topOsc,.10); // borde bustier
  /* cuello, clavículas, cabeza */
- segmento([raizX,1.86+raizY,0],[raizX+cabezaYaw*.05,2.02+raizY,0],.062,.055,C.piel,.15);
- [-1,1].forEach(s=>segmento([raizX+s*.03,1.90+raizY,.10],[raizX+s*.19,1.88+raizY+resp2*.008,.06],.022,.018,C.pielClara,.15));
- const cabX=raizX+cabezaYaw*.06,cabY=2.17+raizY+Math.sin(t*.9)*.004,cabZ=0;
+  segmento([raizX,1.80+raizY,-.03],[raizX+cabezaYaw*.05,1.94+raizY,-.03],.055,.048,C.piel,.07);
+ const cabX=raizX+cabezaYaw*.06,cabY=2.15+raizY+Math.sin(t*.9)*.004,cabZ=0;
  const rotCab=mul(RY(cabezaYaw),RX(cabezaPitch));
- bola(cabX,cabY,cabZ,.165,.205,.175,C.piel,.20,'cabeza',rotCab);
+ bola(cabX,cabY,cabZ,.19,.215,.19,[1,1,1],.06,'cabeza',rotCab,true);
  // orejas
- [-1,1].forEach(s=>bola(cabX+s*.162,cabY-.01,cabZ,.028,.05,.04,C.piel,.15,'esferaSuave'));
- // ojos con parpadeo + mirada micro
- [-1,1].forEach(s=>{
-  const ex=cabX+s*.062+miradaX,ey=cabY+.025+miradaY,ez=cabZ+.158;
-  bola(ex,ey,ez,.034,.030*(1-parpadeo*.88),.020,C.blanco,.35,'esferaSuave');
-  bola(ex+miradaX*.6,ey,ez+.014,.016,.016*(1-parpadeo*.9),.010,C.ojo,.6,'esferaSuave');
-  bola(ex+miradaX*.6+.006,ey+.007,ez+.022,.005,.005,.004,C.blanco,.8,'esferaSuave');
-  // ceja arqueada
-  bola(cabX+s*.064,cabY+.082,cabZ+.155,.045,.011,.016,C.pelo,.1,'esferaSuave',RZ(s*-.18));
-  // pómulo luz
-  bola(cabX+s*.095,cabY-.045,cabZ+.125,.05,.035,.035,C.pielClara,.18,'esferaSuave');
- });
- bola(cabX,cabY-.035,cabZ+.175,.026,.055,.035,C.pielClara,.18,'esferaSuave'); // nariz
- bola(cabX,cabY-.115,cabZ+.150,.052,.020,.026,C.labio,.45,'esferaSuave');    // labios
- bola(cabX,cabY-.132,cabZ+.148,.040,.014,.022,[.55,.20,.18],.4,'esferaSuave');
+ [-1,1].forEach(s=>bola(cabX+s*.185,cabY-.02,cabZ-.01,.020,.04,.03,C.piel,.07,'esferaSuave'));
+ // cara pintada procedural: ojos/cejas/nariz/labios en textura; parpadeo por escala de párpados
+ [-1,1].forEach(s=>{const ex=cabX+s*.066,ey=cabY+.035,ez=cabZ+.184;
+  if(parpadeo>.03)bola(ex,ey+.012,ez,.038,.026*parpadeo,.012,C.piel,.05,'esferaSuave');});
  /* pelo masa suave + trenza nuca → sobre hombro (sin tocar cachete) */
- bola(cabX,cabY+.045,cabZ-.035,.178,.215,.185,C.pelo,.30,'pelo',rotCab);
- bola(cabX,cabY+.155,cabZ+.02,.150,.075,.13,C.pelo,.30,'esferaSuave',rotCab); // flequillo/raíz
+ bola(cabX,cabY-.06,cabZ-.13,.16,.20,.10,C.pelo,.16,'esferaSuave'); // masa nuca
  const trenzaMicro=Math.sin(t*1.1)*.012+resp*.006;
  const rutaTrenza=[
-  [cabX-.05,cabY-.10,-.16],[cabX-.16,cabY-.30,-.15],[cabX-.24,1.78+raizY,-.06],
-  [raizX-.27,1.66+raizY,.10],[raizX-.24+trenzaMicro,1.46+raizY,.20],
-  [raizX-.20+trenzaMicro*1.4,1.26+raizY,.215],[raizX-.17+trenzaMicro*1.8,1.08+raizY,.20]];
+  [cabX-.04,cabY-.12,-.17],[cabX-.15,cabY-.32,-.16],[cabX-.25,1.80+raizY,-.08],
+  [raizX-.30,1.68+raizY,.04],[raizX-.29+trenzaMicro,1.48+raizY,.12],
+  [raizX-.27+trenzaMicro*1.4,1.28+raizY,.14],[raizX-.25+trenzaMicro*1.8,1.10+raizY,.13]];
  for(let i=0;i<rutaTrenza.length-1;i++){
-  const a=rutaTrenza[i],b=rutaTrenza[i+1],pasos=4;
-  for(let j=0;j<pasos;j++){const u=j/pasos;
-   const p=[a[0]+(b[0]-a[0])*u+Math.sin(u*9+i)*.012,a[1]+(b[1]-a[1])*u,a[2]+(b[2]-a[2])*u];
-   const r=.052-(i*pasos+j)*.0012;
-   bola(p[0],p[1],p[2],r,r*1.12,r,(i+j)%2?C.pelo:C.peloLuz,.32,'esferaSuave');}}
+  const a=rutaTrenza[i],b=rutaTrenza[i+1];
+  segmento(a,b,.044-i*.002,.041-i*.002,C.pelo,.18);
+  const pasos=3;
+  for(let j=0;j<pasos;j++){const u=(j+.5)/pasos;
+   const p=[a[0]+(b[0]-a[0])*u+((i+j)%2?.018:-.018),a[1]+(b[1]-a[1])*u,a[2]+(b[2]-a[2])*u+.012];
+   const r=.040-i*.002;
+   bola(p[0],p[1],p[2],r,r*1.15,r,(i+j)%2?C.pelo:C.peloLuz,.30,'esferaSuave');}}
  bola(rutaTrenza[6][0],rutaTrenza[6][1]-.05,rutaTrenza[6][2],.035,.05,.035,C.top,.25,'esferaSuave'); // liga
  /* brazos + manos + pistolas agarradas */
  [-1,1].forEach(s=>{
-  const hombro=[raizX+s*.255,1.84+raizY+resp2*.01,0];
-  bola(hombro[0],hombro[1],hombro[2],.085,.09,.085,C.piel,.16,'esferaSuave'); // deltoides
+  const hombro=[raizX+s*.215,1.81+raizY+resp2*.01,0];
+  bola(hombro[0],hombro[1],hombro[2],.082,.09,.082,C.piel,.08,'esferaSuave'); // deltoides
   let codo,mano,dir;
   if(apuntar){codo=[raizX+s*.34,1.62,.22];mano=[raizX+s*.20,1.66,.62];dir=[s*.05,.02,1];}
   else if(caminar){const bal=Math.sin(t*5.2+(s>0?0:Math.PI));
    codo=[raizX+s*.40,1.48,bal*.10];mano=[raizX+s*.46,1.18,-bal*.16];dir=[s*.55,-.25,.75];}
-  else{codo=[raizX+s*.42,1.50+resp*.008,.05];mano=[raizX+s*.52,1.20+resp*.01,.16];dir=[s*.72,-.18,.62];}
-  segmento(hombro,codo,.068,.055,C.piel,.15);
-  segmento(codo,mano,.055,.042,C.piel,.15);
-  bola(mano[0],mano[1],mano[2],.055,.065,.055,C.piel,.15,'esferaSuave');
+  else{codo=[raizX+s*.40,1.52+resp*.008,.04];mano=[raizX+s*.50,1.22+resp*.01,.14];dir=[s*.78,-.22,.55];}
+  segmento(hombro,codo,.074,.058,C.piel,.07);
+  segmento(codo,mano,.058,.044,C.piel,.07);
+  bola(mano[0],mano[1],mano[2],.062,.072,.06,C.piel,.07,'esferaSuave');
   const micro=Math.sin(t*2.1+s*2)*.5+.5;
   pistola(mano,dir,s,micro);
  });
@@ -382,13 +427,14 @@ function dibujar(matVP,matLuz,ojo,sombra){
   const m=M[p.geo];
   gl.bindBuffer(gl.ARRAY_BUFFER,m.pb);gl.enableVertexAttribArray(aPos);gl.vertexAttribPointer(aPos,3,gl.FLOAT,false,0,0);
   gl.bindBuffer(gl.ARRAY_BUFFER,m.nb);gl.enableVertexAttribArray(aNor);gl.vertexAttribPointer(aNor,3,gl.FLOAT,false,0,0);
+  gl.bindBuffer(gl.ARRAY_BUFFER,m.ub);gl.enableVertexAttribArray(aUv);gl.vertexAttribPointer(aUv,2,gl.FLOAT,false,0,0);
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.ib);
   gl.uniformMatrix4fv(U.mvp,false,mul(matVP,p.mat));
   gl.uniformMatrix4fv(U.modelo,false,p.mat);
   gl.uniformMatrix4fv(U.luzMvp,false,matLuz);
   gl.uniform3fv(U.color,p.color);gl.uniform3fv(U.ojo,ojo);
   gl.uniform3fv(U.luzDir,norm([.55,.85,.65]));
-  gl.uniform1f(U.brillo,p.brillo);gl.uniform1f(U.usarSombra,(sombra&&p.sombra)?1:0);
+  gl.uniform1f(U.brillo,p.brillo);gl.uniform1f(U.usarSombra,(sombra&&p.sombra)?1:0);gl.uniform1f(U.usarTextura,p.tex?1:0);
   gl.drawElements(gl.TRIANGLES,m.count,gl.UNSIGNED_SHORT,0);
  });
 }
@@ -420,9 +466,10 @@ function frame(ahora){
  const ojo=[Math.sin(estado.yaw)*Math.cos(estado.pitch)*estado.dist,
             1.25+Math.sin(estado.pitch)*estado.dist,
             Math.cos(estado.yaw)*Math.cos(estado.pitch)*estado.dist];
- const vp=mul(persp(0.72,canvas.width/canvas.height,.1,30),look(ojo,[0,1.18,0],[0,1,0]));
+ const vp=mul(persp(0.66,canvas.width/canvas.height,.1,30),look(ojo,[0,1.16,0],[0,1,0]));
  gl.useProgram(prog);
  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,sombraTex);gl.uniform1i(U.sombra,0);
+ gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,caraTex);gl.uniform1i(U.textura,1);
  dibujar(vp,matLuz,ojo,true);
  estado.frames++;
  if(ahora-estado.ultimoFps>500){estado.fps=Math.round(estado.frames*1000/(ahora-estado.ultimoFps));

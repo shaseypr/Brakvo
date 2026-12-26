@@ -1,48 +1,50 @@
 // brakvo:es
-// Landing page de ventas de Brakvo, GENERADA por este programa Brakvo.
+// Landing BRUTAL de Brakvo, GENERADA por este programa Brakvo.
 // Uso:  brakvo ejecutar ejemplos/landing.brakvo > docs/landing.html
-// La página se mide a sí misma: la insignia del hero muestra los ms que
-// tardó Brakvo en generarla y su peso real en KB, calculado aquí mismo.
+// Colores, gradientes y animaciones CSS ligeras; miniaturas lazy;
+// la insignia del hero muestra ms de generación y peso real medidos aquí.
 usar "dinero", "texto", "fechas", "utilidades", "matematicas", "listas"
 
-// ---------- Datos de la página (edita aquí y regenera) ----------
+// ---------- Datos (edita aquí y regenera) ----------
 sea productos = [
-  {"emoji": "🍄", "nombre": "Plataformas: Rescate de Amanita", "desc": "El primer juego completo en Brakvo: 5 mundos, Princesa Amanita y APK Android.", "url": "plataformas.html"},
-  {"emoji": "👊", "nombre": "Lucha Suprema", "desc": "Pelea realista con magia, joystick, anunciador y remates propios.", "url": "lucha.html"},
-  {"emoji": "⚾", "nombre": "Pelota 3D", "desc": "Béisbol 3D con 15 jugadores, estadio completo y reglas reales.", "url": "juego-3d.html?plantilla=pelota&idioma=es"},
-  {"emoji": "🕹️", "nombre": "Brakvo Consola", "desc": "Tu consola en TV, celular o PC: perfiles, control Bluetooth y tienda.", "url": "consola.html"},
-  {"emoji": "🛒", "nombre": "Tienda Brakvo 85/15", "desc": "Vende lo que crees y quédate con el 85% de la ganancia neta.", "url": "tienda.html"}
+  {"emoji": "🍄", "nombre": "Plataformas: Rescate de Amanita", "desc": "El primer juego completo en Brakvo: 5 mundos, Princesa Amanita y APK Android.", "url": "plataformas.html", "img": "landing-mini/plataformas.webp", "color": "#ff7a59"},
+  {"emoji": "👊", "nombre": "Lucha Suprema", "desc": "Pelea realista con magia, joystick, anunciador, sangre y remates propios.", "url": "lucha.html", "img": "landing-mini/lucha.webp", "color": "#f5c542"},
+  {"emoji": "⚾", "nombre": "Pelota 3D", "desc": "Béisbol 3D con 15 jugadores, estadio completo y reglas reales.", "url": "juego-3d.html?plantilla=pelota&idioma=es", "img": "landing-mini/pelota.webp", "color": "#37d5f2"},
+  {"emoji": "🕹️", "nombre": "Brakvo Consola", "desc": "Tu consola en TV, celular o PC: perfiles, control Bluetooth y tienda.", "url": "consola.html", "img": "landing-mini/consola.webp", "color": "#b388ff"},
+  {"emoji": "🛒", "nombre": "Tienda Brakvo 85/15", "desc": "Vende lo que crees y quédate con el 85% de la ganancia neta.", "url": "tienda.html", "img": "landing-mini/tienda.webp", "color": "#2ee59d"}
 ]
 
 sea beneficios = [
-  {"emoji": "🛡️", "titulo": "Súper seguro", "desc": "Sandbox por defecto: ningún programa toca tus archivos ni tu red sin tu permiso."},
-  {"emoji": "⚡", "titulo": "Rápido de verdad", "desc": "Compila a programa nativo. Medido: sumar hasta 1,000,000 en 2.7 ms."},
-  {"emoji": "📚", "titulo": "12 librerías gratis", "desc": "Dinero, fechas, estadística, JSON y más. Gratis hasta en lo que vendas."},
-  {"emoji": "🌎", "titulo": "Multilingüe", "desc": "Programa en español o en inglés: funcion/fn, si/if, imprimir/print."},
-  {"emoji": "📱", "titulo": "Corre en todo", "desc": "Navegador, celular, Windows, Mac, Linux y Android. Sin instalar pa' probar."},
-  {"emoji": "💸", "titulo": "Vende y cobra", "desc": "Tienda 85/15 y Cloud por uso. Tu código, tu dinero, sin regalías."}
+  {"emoji": "🛡️", "titulo": "Súper seguro", "desc": "Sandbox por defecto: ningún programa toca tus archivos ni tu red sin tu permiso.", "color": "#37d5f2"},
+  {"emoji": "⚡", "titulo": "Rápido de verdad", "desc": "Compila a programa nativo. Medido: sumar hasta 1,000,000 en 2.7 ms.", "color": "#f5c542"},
+  {"emoji": "📚", "titulo": "12 librerías gratis", "desc": "Dinero, fechas, estadística, JSON y más. Gratis hasta en lo que vendas.", "color": "#ff7a59"},
+  {"emoji": "🌎", "titulo": "Multilingüe", "desc": "Programa en español o en inglés: funcion/fn, si/if, imprimir/print.", "color": "#2ee59d"},
+  {"emoji": "📱", "titulo": "Corre en todo", "desc": "Navegador, celular, Windows, Mac, Linux y Android. Sin instalar pa' probar.", "color": "#b388ff"},
+  {"emoji": "💸", "titulo": "Vende y cobra", "desc": "Tienda 85/15 y Cloud por uso. Tu código, tu dinero, sin regalías.", "color": "#ff5d8f"}
 ]
 
 sea planes = [
-  {"nombre": "Gratis", "precio": 0, "desc": "Programa en español o inglés y vende tus propios programas.", "boton": "Probar gratis", "url": "./", "destacado": falso},
+  {"nombre": "Gratis", "precio": 0, "desc": "Programa en español o inglés y vende tus propios programas.", "boton": "▶ Probar gratis", "url": "./", "destacado": falso},
   {"nombre": "Cloud Inicial", "precio": 10, "desc": "10,000 ejecuciones seguras para tus programas + manual PDF incluido.", "boton": "Pagar $10 con PayPal", "url": "precios.html", "destacado": verdadero},
   {"nombre": "Cloud Crecimiento", "precio": 50, "desc": "100,000 ejecuciones + manual PDF incluido.", "boton": "Pagar $50 con PayPal", "url": "precios.html", "destacado": falso}
 ]
 
+sea cinta = "🎮 Juegos 3D ✦ 🇵🇷 Español e inglés ✦ 🛡️ Súper seguro ✦ 🛒 Tienda 85/15 ✦ ☁️ Cloud por uso ✦ 🕹️ Consola propia ✦ 📚 12 librerías gratis ✦ ⚡ Compila nativo ✦ "
+
 // ---------- Piezas HTML ----------
 funcion tarjeta_producto(p) {
-  retorna "<a class=\"card\" href=\"" + p.url + "\"><span class=\"emo\">" + p.emoji + "</span><strong>" + p.nombre + "</strong><span>" + p.desc + "</span></a>\n"
+  retorna "<a class=\"card reveal\" style=\"--c:" + p.color + "\" href=\"" + p.url + "\"><img loading=\"lazy\" src=\"" + p.img + "\" alt=\"" + p.nombre + "\" width=\"440\" height=\"275\"><span class=\"emo\">" + p.emoji + "</span><strong>" + p.nombre + "</strong><span>" + p.desc + "</span><em>Entrar →</em></a>\n"
 }
 
 funcion tarjeta_beneficio(b) {
-  retorna "<div class=\"card\"><span class=\"emo\">" + b.emoji + "</span><strong>" + b.titulo + "</strong><span>" + b.desc + "</span></div>\n"
+  retorna "<div class=\"card ben reveal\" style=\"--c:" + b.color + "\"><span class=\"emo\">" + b.emoji + "</span><strong>" + b.titulo + "</strong><span>" + b.desc + "</span></div>\n"
 }
 
 funcion tarjeta_plan(p) {
   sea precio = "Gratis"
   si p.precio > 0 { precio = dinero.formatear(p.precio) }
-  sea clase = "plan"
-  si p.destacado { clase = "plan hot" }
+  sea clase = "plan reveal"
+  si p.destacado { clase = "plan hot reveal" }
   retorna "<div class=\"" + clase + "\"><strong>" + p.nombre + "</strong><span class=\"precio\">" + precio + "</span><span>" + p.desc + "</span><a class=\"btn\" href=\"" + p.url + "\">" + p.boton + "</a></div>\n"
 }
 
@@ -60,73 +62,118 @@ funcion kb_texto(bytes) {
 
 funcion css() {
   sea c = []
-  c = agregar(c, "*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#070d1f;color:#eef3ff;line-height:1.45}")
-  c = agregar(c, "main{max-width:880px;margin:0 auto;padding:12px 14px 28px}a{color:#37d5f2}")
-  c = agregar(c, ".top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.back{background:#12204a;color:#fff;border:1px solid #2b447e;border-radius:999px;padding:7px 14px;font-size:15px;cursor:pointer}")
-  c = agregar(c, ".brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;color:#fff;text-decoration:none}.brand img{width:34px;height:34px;border-radius:8px}")
-  c = agregar(c, "nav{margin-left:auto;display:flex;gap:12px;flex-wrap:wrap}nav a{color:#bcd2ff;text-decoration:none;font-size:14px}")
-  c = agregar(c, ".hero{text-align:center;padding:26px 6px 8px}.hero img{width:118px;height:118px;border-radius:20px}")
-  c = agregar(c, "h1{font-size:clamp(28px,6vw,44px);line-height:1.12;margin:10px 0 8px}h1 .gold{color:#f5c542}")
-  c = agregar(c, ".sub{color:#bcd2ff;font-size:clamp(16px,3.4vw,19px);margin:0 auto 14px;max-width:620px}")
-  c = agregar(c, ".badge{display:inline-block;background:#0d2b1d;border:1px solid #1f7a4d;color:#7dffa8;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700;margin-bottom:16px}")
-  c = agregar(c, ".cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.btn{display:inline-block;background:#16a34a;color:#fff;text-decoration:none;font-weight:800;border-radius:12px;padding:13px 20px;font-size:16px}")
-  c = agregar(c, ".btn.alt{background:#12204a;border:1px solid #2b447e}.btn:active{transform:scale(.98)}")
-  c = agregar(c, "h2{font-size:22px;margin:26px 0 10px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}")
-  c = agregar(c, ".card{display:block;background:#0c1734;border:1px solid #1d3268;border-radius:14px;padding:14px;color:#dbe7ff;text-decoration:none}.card strong{display:block;color:#fff;margin:4px 0}.card span{font-size:14px;color:#a9bde8}.card .emo{font-size:26px}")
-  c = agregar(c, "a.card:hover{border-color:#37d5f2}")
-  c = agregar(c, ".codigo{background:#050a18;border:1px solid #1d3268;border-radius:14px;padding:14px;overflow-x:auto;font-family:ui-monospace,Consolas,monospace;font-size:14px;color:#9fe8ff;white-space:pre}")
-  c = agregar(c, ".planes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.plan{background:#0c1734;border:1px solid #1d3268;border-radius:14px;padding:16px;text-align:center;display:flex;flex-direction:column;gap:8px}")
-  c = agregar(c, ".plan.hot{border-color:#f5c542}.plan .precio{font-size:34px;font-weight:900;color:#f5c542}.plan span{font-size:14px;color:#a9bde8}.plan .btn{margin-top:auto}")
-  c = agregar(c, "details{background:#0c1734;border:1px solid #1d3268;border-radius:12px;padding:12px 14px;margin:8px 0}summary{cursor:pointer;font-weight:700;color:#fff}details p{color:#a9bde8;font-size:14px;margin:8px 0 2px}")
-  c = agregar(c, ".final{text-align:center;background:#0c1734;border:1px solid #1d3268;border-radius:16px;padding:22px 14px;margin-top:26px}")
-  c = agregar(c, "footer{text-align:center;color:#7f93c4;font-size:13px;margin-top:22px}")
+  c = agregar(c, "*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#eef3ff;line-height:1.45;background:radial-gradient(900px 500px at 85% -5%,rgba(179,136,255,.28),transparent 60%),radial-gradient(800px 480px at -10% 22%,rgba(55,213,242,.20),transparent 60%),radial-gradient(700px 500px at 105% 65%,rgba(255,122,89,.16),transparent 60%),#060b1d}")
+  c = agregar(c, "main{max-width:920px;margin:0 auto;padding:12px 14px 34px;overflow:hidden}a{color:#37d5f2}")
+  c = agregar(c, ".top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;position:relative;z-index:3}.back{background:linear-gradient(135deg,#12204a,#1d3268);color:#fff;border:1px solid #37d5f2;border-radius:999px;padding:7px 15px;font-size:15px;cursor:pointer;font-weight:700}")
+  c = agregar(c, ".brand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:21px;color:#fff;text-decoration:none}.brand img{width:36px;height:36px;border-radius:9px;box-shadow:0 0 14px rgba(55,213,242,.55)}")
+  c = agregar(c, "nav{margin-left:auto;display:flex;gap:13px;flex-wrap:wrap}nav a{color:#bcd2ff;text-decoration:none;font-size:14px;font-weight:600}nav a:hover{color:#f5c542}")
+  c = agregar(c, ".hero{position:relative;text-align:center;padding:38px 16px 30px;margin-top:14px;border-radius:26px;overflow:hidden;border:1px solid rgba(55,213,242,.45);background:linear-gradient(160deg,rgba(18,32,74,.92),rgba(6,11,29,.94) 55%,rgba(58,16,64,.90));box-shadow:0 24px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.12)}")
+  c = agregar(c, ".hero:before{content:'';position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,rgba(55,213,242,.20),transparent 22%,rgba(245,197,66,.18),transparent 45%,rgba(255,93,143,.18),transparent 68%,rgba(46,229,157,.16),transparent);animation:girar 26s linear infinite}")
+  c = agregar(c, ".hero>*{position:relative;z-index:2}@keyframes girar{to{transform:rotate(360deg)}}")
+  c = agregar(c, ".estrellas{position:absolute;inset:0;z-index:1}.estrellas i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.75;animation:parpadeo 2.6s ease-in-out infinite alternate}")
+  c = agregar(c, "@keyframes parpadeo{from{opacity:.15;transform:scale(.7)}to{opacity:.95;transform:scale(1.35)}}")
+  c = agregar(c, ".logo-wrap{position:relative;width:150px;height:150px;margin:0 auto}.logo-wrap:before,.logo-wrap:after{content:'';position:absolute;inset:-13px;border-radius:50%;border:3px solid transparent;border-top-color:#f5c542;border-right-color:#37d5f2;animation:girar 7s linear infinite}")
+  c = agregar(c, ".logo-wrap:after{inset:-24px;border-top-color:#ff5d8f;border-right-color:#2ee59d;animation-duration:11s;animation-direction:reverse;opacity:.8}")
+  c = agregar(c, ".logo-wrap img{width:150px;height:150px;border-radius:28px;box-shadow:0 0 44px rgba(245,197,66,.5),0 18px 40px rgba(0,0,0,.55);animation:flotar 4s ease-in-out infinite alternate}")
+  c = agregar(c, "@keyframes flotar{from{transform:translateY(-4px)}to{transform:translateY(6px)}}")
+  c = agregar(c, ".moneda{position:absolute;z-index:2;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#5b3a00;background:radial-gradient(circle at 32% 28%,#ffe9a3,#f5c542 58%,#b97e0a);box-shadow:0 8px 20px rgba(0,0,0,.45),inset 0 -3px 7px rgba(120,70,0,.55);animation:flotar 3.4s ease-in-out infinite alternate}")
+  c = agregar(c, ".m1{top:34px;left:5%}.m2{top:120px;right:4%;width:36px;height:36px;animation-delay:.7s}.m3{bottom:96px;left:3%;width:32px;height:32px;animation-delay:1.2s}.m4{bottom:40px;right:7%;animation-delay:.4s}")
+  c = agregar(c, "h1{font-size:clamp(32px,7.4vw,56px);line-height:1.06;margin:22px 0 10px;font-weight:950;letter-spacing:-.5px;text-shadow:0 4px 26px rgba(0,0,0,.5)}")
+  c = agregar(c, ".grad{background:linear-gradient(92deg,#37d5f2,#2ee59d 34%,#f5c542 62%,#ff7a59 84%,#ff5d8f);-webkit-background-clip:text;background-clip:text;color:transparent}")
+  c = agregar(c, ".sub{color:#c9d9ff;font-size:clamp(16px,3.6vw,20px);margin:0 auto 16px;max-width:640px}")
+  c = agregar(c, ".badge{display:inline-block;background:linear-gradient(135deg,rgba(13,43,29,.95),rgba(9,60,44,.95));border:1px solid #2ee59d;color:#8dffa9;border-radius:999px;padding:7px 16px;font-size:14px;font-weight:800;margin-bottom:20px;box-shadow:0 0 22px rgba(46,229,157,.35)}")
+  c = agregar(c, ".cta{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.btn{display:inline-block;background:linear-gradient(135deg,#2ee59d,#16a34a);color:#04150b;text-decoration:none;font-weight:900;border-radius:14px;padding:15px 24px;font-size:17px;box-shadow:0 12px 28px rgba(22,163,74,.45);transition:transform .15s,box-shadow .15s}")
+  c = agregar(c, ".btn:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(22,163,74,.55)}.btn.alt{background:linear-gradient(135deg,#1d3268,#12204a);color:#fff;border:1px solid #37d5f2;box-shadow:0 10px 24px rgba(0,0,0,.4)}.btn:active{transform:scale(.97)}")
+  c = agregar(c, ".cinta{margin:20px -14px 0;overflow:hidden;border-block:1px solid rgba(245,197,66,.5);background:linear-gradient(90deg,rgba(245,197,66,.16),rgba(55,213,242,.14),rgba(255,93,143,.14));padding:9px 0;white-space:nowrap}")
+  c = agregar(c, ".cinta div{display:inline-block;font-weight:850;color:#ffe9a3;animation:deslizar 24s linear infinite}@keyframes deslizar{to{transform:translateX(-50%)}}")
+  c = agregar(c, "h2{font-size:clamp(23px,5vw,30px);margin:34px 0 12px;font-weight:900}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:13px}")
+  c = agregar(c, ".card{display:block;background:linear-gradient(165deg,rgba(18,32,74,.96),rgba(9,17,40,.96));border:1px solid var(--c,#1d3268);border-radius:18px;padding:14px;color:#dbe7ff;text-decoration:none;box-shadow:0 14px 32px rgba(0,0,0,.38);transition:transform .18s,box-shadow .18s;overflow:hidden}")
+  c = agregar(c, ".card img{width:calc(100% + 28px);max-width:none;margin:-14px -14px 10px;height:150px;object-fit:cover;display:block;border-bottom:3px solid var(--c)}")
+  c = agregar(c, "a.card:hover{transform:translateY(-4px);box-shadow:0 20px 42px rgba(0,0,0,.5),0 0 24px var(--c)}.card strong{display:block;color:#fff;margin:4px 0;font-size:17px}.card span{font-size:14px;color:#a9bde8}.card .emo{font-size:27px}.card em{display:block;margin-top:9px;color:var(--c);font-style:normal;font-weight:850}")
+  c = agregar(c, ".ben{border-top:4px solid var(--c)}.ben .emo{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:15px;background:color-mix(in srgb,var(--c) 22%,transparent);box-shadow:inset 0 0 0 1px var(--c)}")
+  c = agregar(c, ".codigo-wrap{position:relative}.codigo{background:linear-gradient(165deg,#050a18,#0a1230);border:1px solid #37d5f2;border-radius:18px;padding:18px;overflow-x:auto;font-family:ui-monospace,Consolas,monospace;font-size:15px;color:#dbe7ff;white-space:pre;box-shadow:0 16px 38px rgba(0,0,0,.45)}")
+  c = agregar(c, ".k{color:#ff5d8f;font-weight:700}.s{color:#8dffa9}.n{color:#f5c542}.f{color:#37d5f2}.cm{color:#7f93c4}")
+  c = agregar(c, ".copiar{position:absolute;top:10px;right:10px;background:#12204a;color:#fff;border:1px solid #37d5f2;border-radius:10px;padding:7px 13px;font-weight:800;cursor:pointer}.copiar:active{transform:scale(.96)}")
+  c = agregar(c, ".tabla{width:100%;border-collapse:collapse;background:rgba(9,17,40,.94);border:1px solid #1d3268;border-radius:16px;overflow:hidden;font-size:14px}.tabla th,.tabla td{padding:11px 12px;text-align:left;border-bottom:1px solid rgba(43,68,126,.55)}.tabla th{color:#ffe9a3;background:rgba(245,197,66,.10)}.tabla td:first-child{font-weight:750;color:#fff}.si{color:#2ee59d;font-weight:900}.no{color:#ff9db4}")
+  c = agregar(c, ".planes{display:grid;grid-template-columns:repeat(auto-fit,minmax(228px,1fr));gap:14px;align-items:stretch}.plan{background:linear-gradient(170deg,rgba(18,32,74,.97),rgba(9,17,40,.97));border:1px solid #2b447e;border-radius:20px;padding:20px 16px;text-align:center;display:flex;flex-direction:column;gap:9px;box-shadow:0 16px 36px rgba(0,0,0,.4)}")
+  c = agregar(c, ".plan.hot{border:2px solid #f5c542;background:linear-gradient(170deg,rgba(74,52,8,.95),rgba(24,20,44,.97));box-shadow:0 0 34px rgba(245,197,66,.38);transform:scale(1.02)}.plan .precio{font-size:40px;font-weight:950;color:#f5c542}.plan span{font-size:14px;color:#a9bde8}.plan .btn{margin-top:auto}")
+  c = agregar(c, "details{background:rgba(9,17,40,.94);border:1px solid #1d3268;border-radius:14px;padding:13px 15px;margin:9px 0}summary{cursor:pointer;font-weight:800;color:#fff}details p{color:#a9bde8;font-size:14px;margin:8px 0 2px}")
+  c = agregar(c, ".final{text-align:center;border-radius:24px;padding:34px 16px;margin-top:34px;border:1px solid rgba(245,197,66,.6);background:radial-gradient(520px 260px at 50% -10%,rgba(245,197,66,.32),transparent 65%),linear-gradient(160deg,#1d3268,#0a1230 60%,#3a1040);box-shadow:0 24px 54px rgba(0,0,0,.5)}")
+  c = agregar(c, ".final h2{margin-top:0;font-size:clamp(28px,6vw,40px)}footer{text-align:center;color:#7f93c4;font-size:13px;margin-top:24px}")
+  c = agregar(c, ".wa{position:fixed;right:14px;bottom:14px;z-index:9;background:linear-gradient(135deg,#2ee59d,#128c4b);color:#fff;text-decoration:none;font-weight:900;border-radius:999px;padding:13px 18px;box-shadow:0 14px 32px rgba(0,0,0,.5);animation:flotar 3s ease-in-out infinite alternate}")
+  c = agregar(c, ".reveal{opacity:0;transform:translateY(22px);transition:opacity .55s,transform .55s}.reveal.visible{opacity:1;transform:none}")
+  c = agregar(c, "@media(max-width:560px){.moneda{display:none}.m1{display:grid}.plan.hot{transform:none}nav{display:none}}")
+  c = agregar(c, "@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}")
   retorna texto.unir(c, "\n")
 }
 
-funcion construir(ms, peso_kb) {
+funcion estrellas() {
+  sea s = "<div class=\"estrellas\" aria-hidden=\"true\">"
+  sea posiciones = ["6%|12%","14%|72%","22%|30%","31%|86%","43%|10%","55%|78%","64%|24%","73%|64%","82%|16%","90%|44%","95%|82%","38%|52%"]
+  para p en posiciones {
+    sea partes = texto.dividir(p, "|")
+    s = s + "<i style=\"top:" + partes[0] + ";left:" + partes[1] + "\"></i>"
+  }
+  retorna s + "</div>"
+}
+
+funcion construir(ms, peso_kb, inicial_kb) {
   sea h = []
   h = agregar(h, "<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">")
   h = agregar(h, "<title>Brakvo — Un solo lenguaje para crear cualquier cosa. Hasta juegos 3D</title>")
   h = agregar(h, "<meta name=\"description\" content=\"Brakvo: lenguaje súper seguro en español o inglés para crear apps, páginas y juegos 3D. Gratis para empezar, Cloud por uso, tienda 85/15.\">")
   h = agregar(h, "<link rel=\"icon\" href=\"icono-mini.webp\"><style>\n" + css() + "\n</style>\n</head>\n<body>\n<main>")
   h = agregar(h, "<header class=\"top\"><button type=\"button\" class=\"back\" onclick=\"if(history.length>1){history.back()}else{location.href='./'}\">← Atrás</button>")
-  h = agregar(h, "<a class=\"brand\" href=\"./\"><img src=\"icono-mini.webp\" alt=\"Brakvo\" width=\"34\" height=\"34\">Brakvo</a>")
+  h = agregar(h, "<a class=\"brand\" href=\"./\"><img src=\"icono-mini.webp\" alt=\"Brakvo\" width=\"36\" height=\"36\">Brakvo</a>")
   h = agregar(h, "<nav><a href=\"aprende.html\">Aprende</a><a href=\"juegos.html\">🎮 Juegos</a><a href=\"tienda.html\">Tienda 85/15</a><a href=\"precios.html\">Precios</a></nav></header>")
-  h = agregar(h, "<section class=\"hero\"><img src=\"logo-mini.webp\" alt=\"Logo de Brakvo\" width=\"118\" height=\"118\">")
-  h = agregar(h, "<h1>Brakvo — Un solo lenguaje para crear <span class=\"gold\">cualquier cosa</span>. Hasta juegos 3D.</h1>")
+  h = agregar(h, "<section class=\"hero\">" + estrellas() + "<span class=\"moneda m1\">B</span><span class=\"moneda m2\">B</span><span class=\"moneda m3\">B</span><span class=\"moneda m4\">B</span>")
+  h = agregar(h, "<div class=\"logo-wrap\"><img src=\"logo-mini.webp\" alt=\"Logo de Brakvo\" width=\"150\" height=\"150\"></div>")
+  h = agregar(h, "<h1>Brakvo — Un solo lenguaje para crear <span class=\"grad\">cualquier cosa</span>. Hasta juegos 3D.</h1>")
   h = agregar(h, "<p class=\"sub\">En español o en inglés: Brakvo es multilingüe. Apps, páginas web, herramientas y juegos completos, súper seguro y gratis pa' empezar.</p>")
-  h = agregar(h, "<div class=\"badge\">⚡ Esta página fue generada por Brakvo en ${ms} ms · su HTML pesa ~${peso_kb} KB</div>")
+  h = agregar(h, "<div class=\"badge\">⚡ Generada por Brakvo en ${ms} ms · HTML ~${peso_kb} KB · carga inicial ~${inicial_kb} KB</div>")
   h = agregar(h, "<div class=\"cta\"><a class=\"btn\" href=\"./\">▶ Probar gratis</a><a class=\"btn alt\" href=\"aprende.html\">Aprende en 10 minutos</a><a class=\"btn alt\" href=\"descargar.html\">⬇ Descargar</a></div></section>")
-  h = agregar(h, "<h2>Así de simple se programa</h2><div class=\"codigo\">usar \"dinero\"\nsea total = 150\nimprimir(\"Total: \" + dinero.formatear(total))\n// Total: $150.00</div>")
+  h = agregar(h, "<div class=\"cinta\" aria-hidden=\"true\"><div>" + cinta + cinta + "</div></div>")
+  h = agregar(h, "<h2>Así de simple se programa 💻</h2><div class=\"codigo-wrap\"><button type=\"button\" class=\"copiar\" id=\"copiar\">📋 Copiar</button><pre class=\"codigo\" id=\"codigo\"><span class=\"k\">usar</span> <span class=\"s\">\"dinero\"</span>\n<span class=\"k\">sea</span> total = <span class=\"n\">150</span>\n<span class=\"f\">imprimir</span>(<span class=\"s\">\"Total: \"</span> + dinero.<span class=\"f\">formatear</span>(total))\n<span class=\"cm\">// Total: $150.00</span></pre></div>")
   h = agregar(h, "<h2>Ya creado con Brakvo ✅</h2><div class=\"grid\">")
   para p en productos { h = agregar(h, tarjeta_producto(p)) }
-  h = agregar(h, "</div><h2>Por qué Brakvo</h2><div class=\"grid\">")
+  h = agregar(h, "</div><h2>Por qué Brakvo 🔥</h2><div class=\"grid\">")
   para b en beneficios { h = agregar(h, tarjeta_beneficio(b)) }
-  h = agregar(h, "</div><h2>Precios claros</h2><div class=\"planes\">")
+  h = agregar(h, "</div><h2>Brakvo frente a los demás, sin mentir ⚖️</h2>")
+  h = agregar(h, "<table class=\"tabla\"><tr><th></th><th>Brakvo</th><th>La mayoría</th></tr>")
+  h = agregar(h, "<tr><td>Programar en español</td><td class=\"si\">✅ Nativo</td><td class=\"no\">Casi nunca</td></tr>")
+  h = agregar(h, "<tr><td>Seguro por defecto</td><td class=\"si\">✅ Sandbox</td><td>Depende de ti</td></tr>")
+  h = agregar(h, "<tr><td>Juegos 3D en el navegador</td><td class=\"si\">✅ Motor propio 29 KB</td><td>Librerías pesadas</td></tr>")
+  h = agregar(h, "<tr><td>Vender y cobrar</td><td class=\"si\">✅ Tienda 85/15 + Cloud</td><td>Lo montas aparte</td></tr>")
+  h = agregar(h, "<tr><td>Librerías y comunidad</td><td>Creciendo 🌱</td><td class=\"si\">✅ Gigantes hoy</td></tr></table>")
+  h = agregar(h, "<p style=\"color:#a9bde8;font-size:14px\">Claro y honesto: los lenguajes grandes tienen más librerías hoy. Brakvo junta español + juegos + seguridad + tienda en un solo sitio, y eso casi nadie lo hace.</p>")
+  h = agregar(h, "<h2>Precios claros 💰</h2><div class=\"planes\">")
   para p en planes { h = agregar(h, tarjeta_plan(p)) }
   h = agregar(h, "</div>")
   h = agregar(h, "<h2>Preguntas rápidas</h2>")
   h = agregar(h, "<details><summary>¿De verdad es gratis?</summary><p>Sí. El lenguaje, el editor, el curso y las 12 librerías son gratis, y puedes vender tus propios programas sin pagar regalías. Solo pagas si usas Brakvo Cloud o vendes en la tienda.</p></details>")
   h = agregar(h, "<details><summary>¿Qué puedo crear?</summary><p>Calculadoras, inventarios, páginas como esta, herramientas de negocio, juegos 2D y 3D, y programas compilados pa' Windows, Mac, Linux y Android.</p></details>")
   h = agregar(h, "<details><summary>¿Cómo cobro lo que creo?</summary><p>En la Tienda Brakvo te quedas con el 85% de la ganancia neta y pides tu pago cuando quieras, sin mínimo. Con Cloud cobras por ejecuciones de tus programas.</p></details>")
-  h = agregar(h, "<section class=\"final\"><h2 style=\"margin-top:0\">Empieza hoy, gratis 🏰</h2><p class=\"sub\">Crea tu primer programa en español en menos de 10 minutos.</p>")
+  h = agregar(h, "<section class=\"final reveal\"><h2>Empieza hoy, gratis 🏰</h2><p class=\"sub\">Crea tu primer programa en español en menos de 10 minutos.</p>")
   h = agregar(h, "<div class=\"cta\"><a class=\"btn\" href=\"./\">▶ Probar gratis</a><a class=\"btn alt\" href=\"https://wa.me/17879148153?text=Quiero%20crear%20con%20Brakvo\">💬 WhatsApp 787 914 8153</a></div></section>")
   h = agregar(h, "<footer>Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.<br>© 2026 Israel Requena Arzuaga. Todos los derechos reservados.</footer>")
-  h = agregar(h, "</main><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(function(){});</script></body>\n</html>")
+  h = agregar(h, "</main><a class=\"wa\" href=\"https://wa.me/17879148153?text=Quiero%20crear%20con%20Brakvo\">💬 WhatsApp</a>")
+  h = agregar(h, "<script>var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});document.getElementById('copiar').onclick=function(){var b=this;navigator.clipboard.writeText(document.getElementById('codigo').innerText).then(function(){b.textContent='✅ Copiado';setTimeout(function(){b.textContent='📋 Copiar'},1600)})};if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(function(){});</script></body>\n</html>")
   retorna texto.unir(h, "\n")
 }
 
 // ---------- Generar y medirse a sí mismo ----------
 sea inicio = ahora_ms()
-sea html = construir(0, "0.0")
+sea html = construir(0, "0.0", "0.0")
 sea ms = matematicas.piso(ahora_ms() - inicio)
 si ms < 0 { ms = ms + 60000 }
-sea peso = kb_texto(texto.largo(html))
-// Segunda pasada con los números reales; el peso se estabiliza porque
-// la insignia cambia de dígitos pero no de tamaño de forma apreciable.
 sea ms_texto = "${ms}"
 si ms < 1 { ms_texto = "menos de 1" }
-html = construir(ms_texto, peso)
-peso = kb_texto(texto.largo(html))
-html = construir(ms_texto, peso)
+sea peso = kb_texto(texto.largo(html) + 400)
+// Carga inicial = HTML + logo-mini (4.4 KB) + icono-mini (1.6 KB).
+// Las miniaturas de tarjetas son lazy: no cuentan en la carga inicial.
+sea inicial = kb_texto(texto.largo(html) + 6544)
+html = construir(ms_texto, peso, inicial)
+peso = kb_texto(texto.largo(html) + 400)
+inicial = kb_texto(texto.largo(html) + 6544)
+html = construir(ms_texto, peso, inicial)
 imprimir(html)

@@ -1,0 +1,64 @@
+name: Publicar Brakvo gratis (VSCode + npm + HF)
+# Cloud gratis: GitHub Actions. Publica solo si existen los secretos:
+# NPM_TOKEN (npm), VSCE_PAT (Marketplace), HF_TOKEN + variable HF_SPACE_ID (Hugging Face).
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    env:
+      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+      VSCE_PAT: ${{ secrets.VSCE_PAT }}
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      HF_SPACE_ID: ${{ vars.HF_SPACE_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          registry-url: https://registry.npmjs.org
+      - name: Empaquetar extension VSCode (.vsix)
+        working-directory: vscode-brakvo
+        run: npx --yes @vscode/vsce package --no-dependencies --allow-missing-repository --out ../brakvo.vsix
+      - name: Empaquetar npm
+        run: npm pack ./npm --pack-destination .
+      - name: Guardar artefactos gratis
+        uses: actions/upload-artifact@v4
+        with:
+          name: brakvo-publicacion
+          path: |
+            brakvo.vsix
+            brakvo-*.tgz
+      - name: Publicar en npm (publico y gratis)
+        if: ${{ env.NPM_TOKEN != '' }}
+        working-directory: npm
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --access public
+      - name: Publicar en VS Code Marketplace (gratis)
+        if: ${{ env.VSCE_PAT != '' }}
+        run: npx --yes @vscode/vsce publish --packagePath brakvo.vsix -p "$VSCE_PAT"
+      - name: Publicar Space en Hugging Face (gratis)
+        if: ${{ env.HF_TOKEN != '' && env.HF_SPACE_ID != '' }}
+        run: |
+          pip install --quiet huggingface_hub
+          python - <<'PY'
+          import os
+          from huggingface_hub import HfApi
+          api = HfApi(token=os.environ['HF_TOKEN'])
+          repo = os.environ['HF_SPACE_ID']
+          api.create_repo(repo, repo_type='space', space_sdk='static', exist_ok=True)
+          api.upload_folder(folder_path='huggingface', repo_id=repo, repo_type='space')
+          print('Space publicado:', repo)
+          PY
+      - name: Resumen de secretos faltantes
+        run: |
+          [ -z "$NPM_TOKEN" ] && echo '::warning::Falta secreto NPM_TOKEN: npm no publicado'
+          [ -z "$VSCE_PAT" ] && echo '::warning::Falta secreto VSCE_PAT: Marketplace no publicado'
+          [ -z "$HF_TOKEN" ] && echo '::warning::Falta secreto HF_TOKEN: HF no publicado'
+          [ -z "$HF_SPACE_ID" ] && echo '::warning::Falta variable HF_SPACE_ID (ej. usuario/brakvo)'
+          true

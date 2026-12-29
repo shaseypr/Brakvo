@@ -1,0 +1,14 @@
+{
+  "name": "brakvo",
+  "version": "0.4.0",
+  "description": "Brakvo: lenguaje de programacion en espanol e ingles que crea, no carga. Gratis y publico.",
+  "homepage": "https://brakvo.pages.dev",
+  "repository": { "type": "git", "url": "git+https://github.com/shaseypr/Brakvo.git" },
+  "license": "UNLICENSED",
+  "author": "Israel Requena Arzuaga",
+  "bin": { "brakvo": "bin/brakvo.js" },
+  "files": ["bin", "README.md"],
+  "engines": { "node": ">=18" },
+  "keywords": ["brakvo", "lenguaje", "espanol", "programming-language", "puerto-rico"],
+  "publishConfig": { "access": "public" }
+}

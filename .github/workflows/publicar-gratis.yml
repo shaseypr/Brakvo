@@ -1,12 +1,14 @@
 name: Publicar Brakvo gratis (VSCode + npm + HF)
-# Cloud gratis: GitHub Actions. Publica solo si existen los secretos:
-# NPM_TOKEN (npm), VSCE_PAT (Marketplace), HF_TOKEN + variable HF_SPACE_ID (Hugging Face).
+# Cloud gratis: GitHub Actions. Sin secretos publica en GitHub Packages (npm)
+# y en un Release publico. Con secretos publica tambien en npmjs, Marketplace y HF:
+# NPM_TOKEN, VSCE_PAT, HF_TOKEN + variable HF_SPACE_ID.
 on:
   workflow_dispatch:
   push:
     tags: ['v*']
 permissions:
-  contents: read
+  contents: write
+  packages: write
 jobs:
   publicar:
     runs-on: ubuntu-latest
@@ -33,7 +35,22 @@ jobs:
           path: |
             brakvo.vsix
             brakvo-*.tgz
-      - name: Publicar en npm (publico y gratis)
+      - name: Publicar en GitHub Packages (registro npm, gratis y publico)
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p /tmp/ghp && cp -r npm/. /tmp/ghp/
+          cd /tmp/ghp
+          node -e "const fs=require('fs');const p=JSON.parse(fs.readFileSync('package.json'));p.name='@shaseypr/brakvo';p.publishConfig={registry:'https://npm.pkg.github.com'};fs.writeFileSync('package.json',JSON.stringify(p,null,2))"
+          echo '//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}' > .npmrc
+          npm publish --registry=https://npm.pkg.github.com || echo '::warning::GitHub Packages ya tenia esta version o fallo'
+      - name: Publicar Release publico con vsix y tgz (gratis)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view publicacion-0.4.0 >/dev/null 2>&1 || gh release create publicacion-0.4.0 --title 'Brakvo 0.4.0 - VSCode + npm (gratis)' --notes 'Extension de VS Code (brakvo.vsix) y paquete npm (brakvo-0.4.0.tgz). Sitio: https://brakvo.pages.dev - npm: npx brakvo --version'
+          gh release upload publicacion-0.4.0 brakvo.vsix brakvo-0.4.0.tgz --clobber
+      - name: Publicar en npmjs (publico y gratis)
         if: ${{ env.NPM_TOKEN != '' }}
         working-directory: npm
         env:
@@ -57,7 +74,7 @@ jobs:
           PY
       - name: Resumen de secretos faltantes
         run: |
-          [ -z "$NPM_TOKEN" ] && echo '::warning::Falta secreto NPM_TOKEN: npm no publicado'
+          [ -z "$NPM_TOKEN" ] && echo '::warning::Falta secreto NPM_TOKEN: npmjs no publicado'
           [ -z "$VSCE_PAT" ] && echo '::warning::Falta secreto VSCE_PAT: Marketplace no publicado'
           [ -z "$HF_TOKEN" ] && echo '::warning::Falta secreto HF_TOKEN: HF no publicado'
           [ -z "$HF_SPACE_ID" ] && echo '::warning::Falta variable HF_SPACE_ID (ej. usuario/brakvo)'

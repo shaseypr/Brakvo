@@ -12,8 +12,8 @@ import (
 
 func TestLibreriasTanda3Paridad(t *testing.T) {
 	registerLibs()
-	if len(libDefs) != 975 {
-		t.Fatalf("catálogo: %d módulos, quiero 975", len(libDefs))
+	if len(libDefs) != 1075 {
+		t.Fatalf("catálogo: %d módulos, quiero 1075", len(libDefs))
 	}
 	casos := []struct{ es, en, codigoES, codigoEN, esperado string }{
 		{"expresiones", "regex", "imprimir(expresiones.extraer(\"[0-9]+\", \"hay 123\"))", "print(regex.extract(\"[0-9]+\", \"hay 123\"))", "123"},

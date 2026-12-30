@@ -1,0 +1,91 @@
+// brakvo:es
+// modulo: textura-nube-suave | soft-cloud-texture | funciones: valor=value,color=color,mosaico=tile,normal=normal
+// Textura por formula nube suave: valor(x,y) en 0..1, color(x,y) RGB entre [148, 178, 214] y [255, 255, 255], mosaico(x,y,tamano) repite cada tamano y normal(x,y) aproximada por gradiente [nx,ny,nz] unitaria.
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea g = x * 0.5
+    si g < 1 { g = 1 }
+    para i en 0..40 { g = (g + x / g) * 0.5 }
+    retorna g
+}
+funcion _seno(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = v
+    sea suma = v
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i) * (2 * i + 1))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _coseno(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = 1
+    sea suma = 1
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i - 1) * (2 * i))
+        suma = suma + termino
+    }
+    retorna suma
+}
+
+funcion _limitar(v) { retorna maximo(0, minimo(1, v)) }
+funcion _frac(v) {
+    sea f = v - entero(v)
+    si f < 0 { f = f + 1 }
+    retorna f
+}
+funcion _envolver(v, m) {
+    sea r = v - m * entero(v / m)
+    si r < 0 { r = r + m }
+    retorna r
+}
+funcion _ruido(x, y) {
+    retorna _frac(_seno(_envolver(x * 12.9898 + y * 78.233, 6.283185307179586)) * 43758.5453)
+}
+
+funcion valor(x, y) {
+    retorna _limitar(0.5 + 0.25 * _seno(x * 1.3 + y * 0.7) + 0.25 * _coseno(y * 1.7 - x * 0.6))
+}
+funcion color(x, y) {
+    sea v = valor(x, y)
+    sea bajo = [148, 178, 214]
+    sea alto = [255, 255, 255]
+    retorna [entero(bajo[0] + (alto[0] - bajo[0]) * v + 0.5), entero(bajo[1] + (alto[1] - bajo[1]) * v + 0.5), entero(bajo[2] + (alto[2] - bajo[2]) * v + 0.5)]
+}
+funcion mosaico(x, y, tamano) {
+    si tamano <= 0 { retorna 0 }
+    retorna valor(_envolver(x, tamano), _envolver(y, tamano))
+}
+funcion normal(x, y) {
+    sea e = 0.01
+    sea dx = (valor(x + e, y) - valor(x - e, y)) / (2 * e)
+    sea dy = (valor(x, y + e) - valor(x, y - e)) / (2 * e)
+    sea nx = -dx * 0.5
+    sea ny = -dy * 0.5
+    sea largo_n = _raiz(nx * nx + ny * ny + 1)
+    retorna [nx / largo_n, ny / largo_n, 1 / largo_n]
+}
+sea value = valor
+sea tile = mosaico
+
+prueba "textura-nube-suave" {
+    afirma valor(0, 0) >= 0 && valor(0, 0) <= 1
+    afirma valor(1.25, -0.5) >= 0 && valor(1.25, -0.5) <= 1
+    afirma valor(3.7, 2.9) >= 0 && valor(3.7, 2.9) <= 1
+    afirma largo(color(0.25, 0.75)) == 3
+    afirma color(0.25, 0.75)[0] >= 0 && color(0.25, 0.75)[0] <= 255
+    afirma color(0.25, 0.75)[2] >= 0 && color(0.25, 0.75)[2] <= 255
+    afirma absoluto(mosaico(1.25, 0.5, 1) - mosaico(0.25, 0.5, 1)) < 0.000000001
+    afirma mosaico(0.25, 0.5, 0) == 0
+    afirma largo(normal(0.25, 0.75)) == 3
+    afirma normal(0.25, 0.75)[2] > 0
+    afirma absoluto(_raiz(normal(0.25, 0.75)[0] * normal(0.25, 0.75)[0] + normal(0.25, 0.75)[1] * normal(0.25, 0.75)[1] + normal(0.25, 0.75)[2] * normal(0.25, 0.75)[2]) - 1) < 0.000001
+    afirma value(0.25, 0.75) == valor(0.25, 0.75)
+    afirma tile(0.25, 0.5, 1) == mosaico(0.25, 0.5, 1)
+}

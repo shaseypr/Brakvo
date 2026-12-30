@@ -1,0 +1,54 @@
+// brakvo:es
+// modulo: xp-sanador | healer-xp | funciones: para_nivel=for_level,total_hasta=total_until,nivel_con=level_for,progreso=progress
+// Curva de experiencia del sanador: para_nivel(n) = XP para subir de n a n+1 (base 85, exponente 1.6, tope nivel 100); total_hasta(n) = XP acumulada para llegar a n; nivel_con(xp) y progreso(xp) en 0..1 dentro del nivel actual.
+usar "matematicas"
+funcion _nivel(nivel) { retorna maximo(1, minimo(100, entero(nivel))) }
+funcion para_nivel(nivel) {
+    sea n = _nivel(nivel)
+    retorna entero(85 * matematicas.potencia(n, 1.6) + 0.5)
+}
+funcion total_hasta(nivel) {
+    sea n = _nivel(nivel)
+    sea total = 0
+    para i en 1..n { total = total + para_nivel(i) }
+    retorna total
+}
+funcion nivel_con(xp) {
+    si xp <= 0 { retorna 1 }
+    sea n = 1
+    mientras n < 100 && total_hasta(n + 1) <= xp { n = n + 1 }
+    retorna n
+}
+funcion progreso(xp) {
+    si xp <= 0 { retorna 0 }
+    sea n = nivel_con(xp)
+    si n >= 100 { retorna 1 }
+    retorna (xp - total_hasta(n)) / para_nivel(n)
+}
+
+sea for_level = para_nivel
+sea total_until = total_hasta
+sea level_for = nivel_con
+sea progress = progreso
+
+prueba "xp-sanador" {
+    afirma para_nivel(1) == 85
+    afirma para_nivel(2) > para_nivel(1)
+    afirma para_nivel(10) > para_nivel(9)
+    afirma para_nivel(0) == para_nivel(1)
+    afirma total_hasta(1) == 0
+    afirma total_hasta(2) == 85
+    afirma total_hasta(3) == 85 + para_nivel(2)
+    afirma nivel_con(0) == 1
+    afirma nivel_con(85 - 1) == 1
+    afirma nivel_con(85) == 2
+    afirma nivel_con(total_hasta(10)) == 10
+    afirma progreso(0) == 0
+    afirma progreso(85) == 0
+    afirma absoluto(progreso(85 + para_nivel(2) * 0.5) - 0.5) < 0.01
+    afirma progreso(total_hasta(100) + 999999) == 1
+    afirma for_level(1) == para_nivel(1)
+    afirma total_until(2) == total_hasta(2)
+    afirma level_for(85) == nivel_con(85)
+    afirma progress(0) == progreso(0)
+}

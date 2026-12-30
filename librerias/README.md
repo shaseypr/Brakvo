@@ -1,10 +1,10 @@
 # Librerías Brakvo — estado real
 
-**975 módulos implementados hoy**: 25 del editor (tanda-01) + 950 escritos
-en Brakvo puro (tanda-02 26–50, tanda-03 51–75, tanda-04 76–175, tanda-05 176–275, tanda-06 276–375, tanda-07 376–475, tanda-08 476–575, tanda-09 576–675, tanda-10 676–775, tanda-11 776–875, tanda-12 876–975). La meta anunciada
+**1,075 módulos implementados hoy**: 25 del editor (tanda-01) + 1,050 escritos
+en Brakvo puro (tanda-02 26–50, tanda-03 51–75, tanda-04 76–175, tanda-05 176–275, tanda-06 276–375, tanda-07 376–475, tanda-08 476–575, tanda-09 576–675, tanda-10 676–775, tanda-11 776–875, tanda-12 876–975, tanda-13 976–1075). La meta anunciada
 es **1,506**; el registro (`registro/catalogo.json`) tiene 1,514 entradas
 porque la tanda-01 añadió los 8 módulos reales que faltaban en el
-catálogo. **539 entradas están pendientes**: nada pendiente se presenta
+catálogo. **439 entradas están pendientes**: nada pendiente se presenta
 aquí como implementado.
 
 ## Archivos
@@ -66,13 +66,13 @@ node librerias/tanda-10/pruebas.mjs            # 100/100 ES+EN web
 node librerias/tanda-11/pruebas.mjs            # 100/100 ES+EN web
 node librerias/tanda-12/pruebas.mjs            # 100/100 ES+EN web
 brakvo probar librerias/tanda-02/conjuntos.brakvo
-node pruebas-librerias.mjs                     # catálogo 975 + motor
+node pruebas-librerias.mjs                     # catálogo 1075 + motor
 ```
 
 ## Regla de estado
 
 - Implementada = se importa con `usar "x"` / `use "x"` en web, CLI y
-  compilado, ES y EN, con prueba que corre. Hoy son exactamente 975.
+  compilado, ES y EN, con prueba que corre. Hoy son exactamente 1075.
 - `pendiente`: en el catálogo pero no en el lenguaje; `estado: "listo"`
   en `catalogo.json` no basta.
 - Al completar una tanda: prueba corriendo, regenerar lista/embebido y

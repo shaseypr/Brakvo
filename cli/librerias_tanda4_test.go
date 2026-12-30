@@ -12,8 +12,8 @@ import (
 
 func TestLibreriasTanda4Paridad(t *testing.T) {
 	registerLibs()
-	if len(libDefs) != 975 {
-		t.Fatalf("catálogo: %d módulos, quiero 975", len(libDefs))
+	if len(libDefs) != 1075 {
+		t.Fatalf("catálogo: %d módulos, quiero 1075", len(libDefs))
 	}
 	casos := []struct{ es, en, codigoES, codigoEN, esperado string }{
 		{"presupuestos", "budgets", "imprimir(presupuestos.alerta(100, 90))", "print(budgets.alert(100, 90))", "cuidado"},

@@ -1,0 +1,104 @@
+// brakvo:es
+// modulo: proyeccion-ojo-pez | fisheye-projection | funciones: proyectar=project,fov_horizontal=horizontal_fov,distancia_para_altura=distance_for_height,zoom=zoom_ratio
+// Proyeccion ojo de pez FOV 180 equidistante: proyectar(x,y,z,ancho,alto)=[px,py,escala], el borde del circulo (alto/2) es 90 grados del frente; fov_horizontal(aspecto) aproximado con tope 180, distancia_para_altura=0 y zoom(fov_nuevo)=180/fov_nuevo.
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea g = x * 0.5
+    si g < 1 { g = 1 }
+    para i en 0..40 { g = (g + x / g) * 0.5 }
+    retorna g
+}
+funcion _seno(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = v
+    sea suma = v
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i) * (2 * i + 1))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _coseno(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = 1
+    sea suma = 1
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i - 1) * (2 * i))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _tan(x) {
+    sea c = _coseno(x)
+    si absoluto(c) < 0.000000001 { retorna 1000000000 }
+    retorna _seno(x) / c
+}
+funcion _atan(x) {
+    si x > 1 { retorna 1.5707963267948966 - _atan(1 / x) }
+    si x < -1 { retorna -1.5707963267948966 - _atan(1 / x) }
+    sea v = x
+    para i en 0..2 { v = v / (1 + _raiz(1 + v * v)) }
+    sea v2 = v * v
+    retorna 4 * v * (1 - v2 / 3 + v2 * v2 / 5 - v2 * v2 * v2 / 7)
+}
+funcion _atan2(y, x) {
+    si x > 0 { retorna _atan(y / x) }
+    si x < 0 && y >= 0 { retorna _atan(y / x) + 3.141592653589793 }
+    si x < 0 { retorna _atan(y / x) - 3.141592653589793 }
+    si y > 0 { retorna 1.5707963267948966 }
+    si y < 0 { retorna -1.5707963267948966 }
+    retorna 0
+}
+funcion _grados(radianes) { retorna radianes * 180 / 3.141592653589793 }
+funcion _radianes(grados) { retorna grados * 3.141592653589793 / 180 }
+
+funcion proyectar(x, y, z, ancho, alto) {
+    si ancho <= 0 || alto <= 0 { retorna [] }
+    sea d = _raiz(x * x + y * y + z * z)
+    si d <= 0 { retorna [] }
+    sea rho = _raiz(x * x + y * y)
+    sea focal = alto / 3.141592653589793
+    si rho <= 0.000000001 {
+        si z > 0 { retorna [ancho / 2, alto / 2, focal / d] }
+        retorna [ancho / 2, alto / 2 - alto / 2, focal / d]
+    }
+    sea theta = _atan2(rho, z)
+    sea r = focal * theta
+    retorna [ancho / 2 + x / rho * r, alto / 2 - y / rho * r, focal / d]
+}
+funcion fov_horizontal(aspecto) {
+    si aspecto <= 0 { retorna 0 }
+    retorna minimo(180, 180 * aspecto)
+}
+funcion distancia_para_altura(altura) { retorna 0 }
+funcion zoom(fov_nuevo) {
+    si fov_nuevo <= 0 || fov_nuevo > 180 { retorna 0 }
+    retorna 180 / fov_nuevo
+}
+sea project = proyectar
+sea horizontal_fov = fov_horizontal
+sea distance_for_height = distancia_para_altura
+sea zoom_ratio = zoom
+
+prueba "proyeccion-ojo-pez" {
+    afirma absoluto(proyectar(0, 0, 5, 800, 600)[0] - 400) < 0.001
+    afirma absoluto(proyectar(0, 0, 5, 800, 600)[1] - 300) < 0.001
+    afirma absoluto(proyectar(5, 0, 0, 800, 600)[0] - 700) < 0.001
+    afirma absoluto(proyectar(5, 0, 0, 800, 600)[1] - 300) < 0.001
+    afirma absoluto(proyectar(0, 5, 0, 800, 600)[1] - 0) < 0.001
+    afirma proyectar(0, 0, 0, 800, 600) == []
+    afirma fov_horizontal(1) == 180
+    afirma fov_horizontal(0.5) == 90
+    afirma fov_horizontal(2) == 180
+    afirma distancia_para_altura(10) == 0
+    afirma zoom(90) == 2
+    afirma zoom(180) == 1
+    afirma project(0, 0, 5, 800, 600) == proyectar(0, 0, 5, 800, 600)
+    afirma horizontal_fov(1) == fov_horizontal(1)
+    afirma distance_for_height(2) == distancia_para_altura(2)
+}

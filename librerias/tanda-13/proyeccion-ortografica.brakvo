@@ -1,0 +1,87 @@
+// brakvo:es
+// modulo: proyeccion-ortografica | orthographic-projection | funciones: proyectar=project,fov_horizontal=horizontal_fov,distancia_para_altura=distance_for_height,zoom=zoom_ratio
+// Proyeccion ortografica FOV 0: proyectar(x,y,z,ancho,alto)=[px,py,1] con x,y en unidades donde 1 = media altura de pantalla y z sin efecto en tamano; fov_horizontal=0, distancia_para_altura=0 (cualquier distancia encuadra igual) y zoom=1.
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea g = x * 0.5
+    si g < 1 { g = 1 }
+    para i en 0..40 { g = (g + x / g) * 0.5 }
+    retorna g
+}
+funcion _seno(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = v
+    sea suma = v
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i) * (2 * i + 1))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _coseno(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = 1
+    sea suma = 1
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i - 1) * (2 * i))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _tan(x) {
+    sea c = _coseno(x)
+    si absoluto(c) < 0.000000001 { retorna 1000000000 }
+    retorna _seno(x) / c
+}
+funcion _atan(x) {
+    si x > 1 { retorna 1.5707963267948966 - _atan(1 / x) }
+    si x < -1 { retorna -1.5707963267948966 - _atan(1 / x) }
+    sea v = x
+    para i en 0..2 { v = v / (1 + _raiz(1 + v * v)) }
+    sea v2 = v * v
+    retorna 4 * v * (1 - v2 / 3 + v2 * v2 / 5 - v2 * v2 * v2 / 7)
+}
+funcion _atan2(y, x) {
+    si x > 0 { retorna _atan(y / x) }
+    si x < 0 && y >= 0 { retorna _atan(y / x) + 3.141592653589793 }
+    si x < 0 { retorna _atan(y / x) - 3.141592653589793 }
+    si y > 0 { retorna 1.5707963267948966 }
+    si y < 0 { retorna -1.5707963267948966 }
+    retorna 0
+}
+funcion _grados(radianes) { retorna radianes * 180 / 3.141592653589793 }
+funcion _radianes(grados) { retorna grados * 3.141592653589793 / 180 }
+
+funcion proyectar(x, y, z, ancho, alto) {
+    si ancho <= 0 || alto <= 0 { retorna [] }
+    retorna [ancho / 2 + x * alto / 2, alto / 2 - y * alto / 2, 1]
+}
+funcion fov_horizontal(aspecto) { retorna 0 }
+funcion distancia_para_altura(altura) { retorna 0 }
+funcion zoom(fov_nuevo) {
+    si fov_nuevo != 0 { retorna 0 }
+    retorna 1
+}
+sea project = proyectar
+sea horizontal_fov = fov_horizontal
+sea distance_for_height = distancia_para_altura
+sea zoom_ratio = zoom
+
+prueba "proyeccion-ortografica" {
+    afirma proyectar(0, 0, 5, 800, 600) == [400, 300, 1]
+    afirma proyectar(1, 1, 99, 800, 600) == [700, 0, 1]
+    afirma proyectar(1, 1, 1, 800, 600) == proyectar(1, 1, 99, 800, 600)
+    afirma proyectar(0, 0, 5, 0, 600) == []
+    afirma fov_horizontal(1.777) == 0
+    afirma distancia_para_altura(10) == 0
+    afirma zoom(0) == 1
+    afirma zoom(60) == 0
+    afirma project(0, 0, 5, 800, 600) == proyectar(0, 0, 5, 800, 600)
+    afirma horizontal_fov(1) == fov_horizontal(1)
+    afirma distance_for_height(2) == distancia_para_altura(2)
+}

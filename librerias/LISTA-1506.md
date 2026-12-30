@@ -1,15 +1,15 @@
 # Lista priorizada de librerías Brakvo (claim 1,506)
 
-> **Estado real: 975 implementadas** (25 del editor tanda-01 + 25 tanda-02 + 25 tanda-03  + 100 tanda-04 + 100 tanda-05 + 100 tanda-06 + 100 tanda-07  + 100 tanda-08 + 100 tanda-09 + 100 tanda-10 + 100 tanda-11 + 100 tanda-12 en Brakvo puro).
+> **Estado real: 1075 implementadas** (25 del editor tanda-01 + 25 tanda-02 + 25 tanda-03  + 100 tanda-04 + 100 tanda-05 + 100 tanda-06 + 100 tanda-07  + 100 tanda-08 + 100 tanda-09 + 100 tanda-10 + 100 tanda-11 + 100 tanda-12 + 100 tanda-13 en Brakvo puro).
 > Todo lo demás está **pendiente**, aunque `registro/catalogo.json` diga
 > `estado: "listo"` en sus 1,506 entradas: ese campo no prueba que el
 > módulo exista en el editor.
 
 - Catálogo (`registro/catalogo.json`): **1514** entradas.
-- Implementadas: **975** (tanda-01 editor 25 + tanda-02 Brakvo 25 + tanda-03 Brakvo 25 + tanda-04 Brakvo 100 + tanda-05 Brakvo 100 + tanda-06 Brakvo 100 + tanda-07 Brakvo 100 + tanda-08 Brakvo 100 + tanda-09 Brakvo 100 + tanda-10 Brakvo 100 + tanda-11 Brakvo 100 + tanda-12 Brakvo 100), todas en el catálogo.
-- Pendientes del catálogo: **539**.
+- Implementadas: **1075** (tanda-01 editor 25 + tanda-02 Brakvo 25 + tanda-03 Brakvo 25 + tanda-04 Brakvo 100 + tanda-05 Brakvo 100 + tanda-06 Brakvo 100 + tanda-07 Brakvo 100 + tanda-08 Brakvo 100 + tanda-09 Brakvo 100 + tanda-10 Brakvo 100 + tanda-11 Brakvo 100 + tanda-12 Brakvo 100 + tanda-13 Brakvo 100), todas en el catálogo.
+- Pendientes del catálogo: **439**.
 - Filas únicas en esta lista: **1514**
-  (975 + 539); la meta anunciada sigue siendo 1,506.
+  (1075 + 439); la meta anunciada sigue siendo 1,506.
 - Prioridad: primero la tanda-01 en orden del editor; después el resto
   del catálogo en su orden original, agrupado en tandas (25, 25, 25 y luego 100).
 - Regenerar: `node librerias/generar-lista.mjs` · Datos: `LISTA-1506.json`
@@ -992,106 +992,106 @@
 | 973 | `patron-cruces` | `crosses-pattern` | Gráficas matemáticas | Patron procedural de cruces: celda por formula, CSS de fondo, SVG y periodo. | implementada-tanda-12 | tanda-12 | 965 |
 | 974 | `patron-triangulos` | `triangles-pattern` | Gráficas matemáticas | Patron procedural de triangulos: celda por formula, CSS de fondo, SVG y periodo. | implementada-tanda-12 | tanda-12 | 966 |
 | 975 | `material-oro` | `gold-material` | Gráficas matemáticas | Material PBR oro: color #d4af37, rugosidad 0.25, metalicidad 1, Fresnel y brillo. | implementada-tanda-12 | tanda-12 | 967 |
-| 976 | `material-plata` | `silver-material` | Gráficas matemáticas | Material PBR plata: color #c0c0c0, rugosidad 0.18, metalicidad 1, Fresnel y brillo. | pendiente | tanda-13 | 968 |
-| 977 | `material-cobre` | `copper-material` | Gráficas matemáticas | Material PBR cobre: color #b87333, rugosidad 0.3, metalicidad 1, Fresnel y brillo. | pendiente | tanda-13 | 969 |
-| 978 | `material-bronce` | `bronze-material` | Gráficas matemáticas | Material PBR bronce: color #cd7f32, rugosidad 0.38, metalicidad 1, Fresnel y brillo. | pendiente | tanda-13 | 970 |
-| 979 | `material-cromo` | `chrome-material` | Gráficas matemáticas | Material PBR cromo: color #e8e8ec, rugosidad 0.08, metalicidad 1, Fresnel y brillo. | pendiente | tanda-13 | 971 |
-| 980 | `material-vidrio` | `glass-material` | Gráficas matemáticas | Material PBR vidrio: color #cfe8ef, rugosidad 0.05, metalicidad 0, Fresnel y brillo. | pendiente | tanda-13 | 972 |
-| 981 | `material-hielo` | `ice-material` | Gráficas matemáticas | Material PBR hielo: color #bfe3f2, rugosidad 0.15, metalicidad 0, Fresnel y brillo. | pendiente | tanda-13 | 973 |
-| 982 | `material-goma` | `rubber-material` | Gráficas matemáticas | Material PBR goma: color #232323, rugosidad 0.92, metalicidad 0, Fresnel y brillo. | pendiente | tanda-13 | 974 |
-| 983 | `material-cuero` | `leather-material` | Gráficas matemáticas | Material PBR cuero: color #7a4a2b, rugosidad 0.75, metalicidad 0, Fresnel y brillo. | pendiente | tanda-13 | 975 |
-| 984 | `material-ceramica` | `ceramic-material` | Gráficas matemáticas | Material PBR ceramica: color #f2ede4, rugosidad 0.35, metalicidad 0, Fresnel y brillo. | pendiente | tanda-13 | 976 |
-| 985 | `material-hormigon` | `concrete-material` | Gráficas matemáticas | Material PBR hormigon: color #9a9a96, rugosidad 0.95, metalicidad 0, Fresnel y brillo. | pendiente | tanda-13 | 977 |
-| 986 | `material-arena` | `sand-material` | Gráficas matemáticas | Material PBR arena: color #d9c08a, rugosidad 1, metalicidad 0, Fresnel y brillo. | pendiente | tanda-13 | 978 |
-| 987 | `material-obsidiana` | `obsidian-material` | Gráficas matemáticas | Material PBR obsidiana: color #14121c, rugosidad 0.12, metalicidad 0, Fresnel y brillo. | pendiente | tanda-13 | 979 |
-| 988 | `material-perla` | `pearl-material` | Gráficas matemáticas | Material PBR perla: color #f4ead8, rugosidad 0.28, metalicidad 0, Fresnel y brillo. | pendiente | tanda-13 | 980 |
-| 989 | `luz-amanecer` | `dawn-light` | Gráficas matemáticas | Luz de amanecer (#ffb37a): intensidad segun la hora, RGB, CSS y atenuacion por distancia. | pendiente | tanda-13 | 981 |
-| 990 | `luz-manana` | `morning-light` | Gráficas matemáticas | Luz de manana (#ffe9c4): intensidad segun la hora, RGB, CSS y atenuacion por distancia. | pendiente | tanda-13 | 982 |
-| 991 | `luz-mediodia` | `noon-light` | Gráficas matemáticas | Luz de mediodia (#ffffff): intensidad segun la hora, RGB, CSS y atenuacion por distancia. | pendiente | tanda-13 | 983 |
-| 992 | `luz-tarde` | `afternoon-light` | Gráficas matemáticas | Luz de tarde (#ffd9a0): intensidad segun la hora, RGB, CSS y atenuacion por distancia. | pendiente | tanda-13 | 984 |
-| 993 | `luz-atardecer` | `sunset-light` | Gráficas matemáticas | Luz de atardecer (#ff8a5c): intensidad segun la hora, RGB, CSS y atenuacion por distancia. | pendiente | tanda-13 | 985 |
-| 994 | `luz-crepusculo` | `twilight-light` | Gráficas matemáticas | Luz de crepusculo (#7a7fc9): intensidad segun la hora, RGB, CSS y atenuacion por distancia. | pendiente | tanda-13 | 986 |
-| 995 | `luz-noche` | `night-light` | Gráficas matemáticas | Luz de noche (#33406e): intensidad segun la hora, RGB, CSS y atenuacion por distancia. | pendiente | tanda-13 | 987 |
-| 996 | `luz-tormenta` | `storm-light` | Gráficas matemáticas | Luz de tormenta (#8fa3b8): intensidad segun la hora, RGB, CSS y atenuacion por distancia. | pendiente | tanda-13 | 988 |
-| 997 | `gradiente-amanecer` | `sunrise-gradient` | Gráficas matemáticas | Gradiente amanecer con 3 paradas: CSS, color en t, paradas y SVG. | pendiente | tanda-13 | 989 |
-| 998 | `gradiente-oceano` | `ocean-gradient` | Gráficas matemáticas | Gradiente oceano con 3 paradas: CSS, color en t, paradas y SVG. | pendiente | tanda-13 | 990 |
-| 999 | `gradiente-bosque` | `forest-gradient` | Gráficas matemáticas | Gradiente bosque con 3 paradas: CSS, color en t, paradas y SVG. | pendiente | tanda-13 | 991 |
-| 1000 | `gradiente-desierto` | `desert-gradient` | Gráficas matemáticas | Gradiente desierto con 3 paradas: CSS, color en t, paradas y SVG. | pendiente | tanda-13 | 992 |
-| 1001 | `gradiente-aurora` | `aurora-gradient` | Gráficas matemáticas | Gradiente aurora con 3 paradas: CSS, color en t, paradas y SVG. | pendiente | tanda-13 | 993 |
-| 1002 | `gradiente-lava` | `lava-gradient` | Gráficas matemáticas | Gradiente lava con 3 paradas: CSS, color en t, paradas y SVG. | pendiente | tanda-13 | 994 |
-| 1003 | `gradiente-hielo` | `ice-gradient` | Gráficas matemáticas | Gradiente hielo con 3 paradas: CSS, color en t, paradas y SVG. | pendiente | tanda-13 | 995 |
-| 1004 | `gradiente-atardecer-rosa` | `pink-sunset-gradient` | Gráficas matemáticas | Gradiente atardecer-rosa con 3 paradas: CSS, color en t, paradas y SVG. | pendiente | tanda-13 | 996 |
-| 1005 | `textura-vetas-marmol` | `marble-veins-texture` | Gráficas matemáticas | Textura por formula vetas-marmol: valor en (x,y), color, mosaico y normal aproximada. | pendiente | tanda-13 | 997 |
-| 1006 | `textura-anillos-madera` | `wood-rings-texture` | Gráficas matemáticas | Textura por formula anillos-madera: valor en (x,y), color, mosaico y normal aproximada. | pendiente | tanda-13 | 998 |
-| 1007 | `textura-grano-arena` | `sand-grain-texture` | Gráficas matemáticas | Textura por formula grano-arena: valor en (x,y), color, mosaico y normal aproximada. | pendiente | tanda-13 | 999 |
-| 1008 | `textura-nube-suave` | `soft-cloud-texture` | Gráficas matemáticas | Textura por formula nube-suave: valor en (x,y), color, mosaico y normal aproximada. | pendiente | tanda-13 | 1000 |
-| 1009 | `textura-lava-fluida` | `flowing-lava-texture` | Gráficas matemáticas | Textura por formula lava-fluida: valor en (x,y), color, mosaico y normal aproximada. | pendiente | tanda-13 | 1001 |
-| 1010 | `textura-cristal-hielo` | `ice-crystal-texture` | Gráficas matemáticas | Textura por formula cristal-hielo: valor en (x,y), color, mosaico y normal aproximada. | pendiente | tanda-13 | 1002 |
-| 1011 | `textura-tejido-tela` | `woven-fabric-texture` | Gráficas matemáticas | Textura por formula tejido-tela: valor en (x,y), color, mosaico y normal aproximada. | pendiente | tanda-13 | 1003 |
-| 1012 | `textura-piedra-rugosa` | `rough-stone-texture` | Gráficas matemáticas | Textura por formula piedra-rugosa: valor en (x,y), color, mosaico y normal aproximada. | pendiente | tanda-13 | 1004 |
-| 1013 | `proyeccion-perspectiva` | `perspective-projection` | Gráficas matemáticas | Proyeccion perspectiva (FOV 60): proyectar puntos 3D, FOV horizontal y distancia de encuadre. | pendiente | tanda-13 | 1005 |
-| 1014 | `proyeccion-ortografica` | `orthographic-projection` | Gráficas matemáticas | Proyeccion ortografica (FOV 0): proyectar puntos 3D, FOV horizontal y distancia de encuadre. | pendiente | tanda-13 | 1006 |
-| 1015 | `proyeccion-isometrica` | `isometric-projection` | Gráficas matemáticas | Proyeccion isometrica (FOV 0): proyectar puntos 3D, FOV horizontal y distancia de encuadre. | pendiente | tanda-13 | 1007 |
-| 1016 | `proyeccion-ojo-pez` | `fisheye-projection` | Gráficas matemáticas | Proyeccion ojo-pez (FOV 180): proyectar puntos 3D, FOV horizontal y distancia de encuadre. | pendiente | tanda-13 | 1008 |
-| 1017 | `proyeccion-panoramica` | `panoramic-projection` | Gráficas matemáticas | Proyeccion panoramica (FOV 120): proyectar puntos 3D, FOV horizontal y distancia de encuadre. | pendiente | tanda-13 | 1009 |
-| 1018 | `dado-d3` | `d3-die` | Juegos | Dado de 3 caras: probabilidad exacta, al menos k, media y varianza. | pendiente | tanda-13 | 1010 |
-| 1019 | `dado-d4` | `d4-die` | Juegos | Dado de 4 caras: probabilidad exacta, al menos k, media y varianza. | pendiente | tanda-13 | 1011 |
-| 1020 | `dado-d6` | `d6-die` | Juegos | Dado de 6 caras: probabilidad exacta, al menos k, media y varianza. | pendiente | tanda-13 | 1012 |
-| 1021 | `dado-d8` | `d8-die` | Juegos | Dado de 8 caras: probabilidad exacta, al menos k, media y varianza. | pendiente | tanda-13 | 1013 |
-| 1022 | `dado-d10` | `d10-die` | Juegos | Dado de 10 caras: probabilidad exacta, al menos k, media y varianza. | pendiente | tanda-13 | 1014 |
-| 1023 | `dado-d12` | `d12-die` | Juegos | Dado de 12 caras: probabilidad exacta, al menos k, media y varianza. | pendiente | tanda-13 | 1015 |
-| 1024 | `dado-d20` | `d20-die` | Juegos | Dado de 20 caras: probabilidad exacta, al menos k, media y varianza. | pendiente | tanda-13 | 1016 |
-| 1025 | `dado-d30` | `d30-die` | Juegos | Dado de 30 caras: probabilidad exacta, al menos k, media y varianza. | pendiente | tanda-13 | 1017 |
-| 1026 | `xp-guerrero` | `warrior-xp` | Juegos | Curva de experiencia del guerrero: XP por nivel (base 100, exponente 1.55), total y nivel segun XP. | pendiente | tanda-13 | 1018 |
-| 1027 | `xp-mago` | `mage-xp` | Juegos | Curva de experiencia del mago: XP por nivel (base 90, exponente 1.65), total y nivel segun XP. | pendiente | tanda-13 | 1019 |
-| 1028 | `xp-arquero` | `archer-xp` | Juegos | Curva de experiencia del arquero: XP por nivel (base 95, exponente 1.58), total y nivel segun XP. | pendiente | tanda-13 | 1020 |
-| 1029 | `xp-sanador` | `healer-xp` | Juegos | Curva de experiencia del sanador: XP por nivel (base 85, exponente 1.6), total y nivel segun XP. | pendiente | tanda-13 | 1021 |
-| 1030 | `xp-explorador` | `explorer-xp` | Juegos | Curva de experiencia del explorador: XP por nivel (base 80, exponente 1.5), total y nivel segun XP. | pendiente | tanda-13 | 1022 |
-| 1031 | `xp-alquimista` | `alchemist-xp` | Juegos | Curva de experiencia del alquimista: XP por nivel (base 88, exponente 1.62), total y nivel segun XP. | pendiente | tanda-13 | 1023 |
-| 1032 | `xp-bardo` | `bard-xp` | Juegos | Curva de experiencia del bardo: XP por nivel (base 82, exponente 1.52), total y nivel segun XP. | pendiente | tanda-13 | 1024 |
-| 1033 | `xp-guardian` | `guardian-xp` | Juegos | Curva de experiencia del guardian: XP por nivel (base 110, exponente 1.57), total y nivel segun XP. | pendiente | tanda-13 | 1025 |
-| 1034 | `xp-invocador` | `summoner-xp` | Juegos | Curva de experiencia del invocador: XP por nivel (base 92, exponente 1.66), total y nivel segun XP. | pendiente | tanda-13 | 1026 |
-| 1035 | `xp-artesano` | `crafter-xp` | Juegos | Curva de experiencia del artesano: XP por nivel (base 75, exponente 1.48), total y nivel segun XP. | pendiente | tanda-13 | 1027 |
-| 1036 | `enemigo-lobo-ceniza` | `ash-wolf-enemy` | Juegos | Enemigo original lobo-ceniza: estadisticas, vida, dano y recompensa escalando por nivel. | pendiente | tanda-13 | 1028 |
-| 1037 | `enemigo-golem-sal` | `salt-golem-enemy` | Juegos | Enemigo original golem-sal: estadisticas, vida, dano y recompensa escalando por nivel. | pendiente | tanda-13 | 1029 |
-| 1038 | `enemigo-sombra-rio` | `river-shadow-enemy` | Juegos | Enemigo original sombra-rio: estadisticas, vida, dano y recompensa escalando por nivel. | pendiente | tanda-13 | 1030 |
-| 1039 | `enemigo-arana-cristal` | `crystal-spider-enemy` | Juegos | Enemigo original arana-cristal: estadisticas, vida, dano y recompensa escalando por nivel. | pendiente | tanda-13 | 1031 |
-| 1040 | `enemigo-cuervo-hueso` | `bone-raven-enemy` | Juegos | Enemigo original cuervo-hueso: estadisticas, vida, dano y recompensa escalando por nivel. | pendiente | tanda-13 | 1032 |
-| 1041 | `enemigo-sapo-lava` | `lava-toad-enemy` | Juegos | Enemigo original sapo-lava: estadisticas, vida, dano y recompensa escalando por nivel. | pendiente | tanda-13 | 1033 |
-| 1042 | `enemigo-espectro-faro` | `lighthouse-wraith-enemy` | Juegos | Enemigo original espectro-faro: estadisticas, vida, dano y recompensa escalando por nivel. | pendiente | tanda-13 | 1034 |
-| 1043 | `enemigo-tortuga-coraza` | `shell-turtle-enemy` | Juegos | Enemigo original tortuga-coraza: estadisticas, vida, dano y recompensa escalando por nivel. | pendiente | tanda-13 | 1035 |
-| 1044 | `enemigo-murcielago-cueva` | `cave-bat-enemy` | Juegos | Enemigo original murcielago-cueva: estadisticas, vida, dano y recompensa escalando por nivel. | pendiente | tanda-13 | 1036 |
-| 1045 | `enemigo-serpiente-duna` | `dune-serpent-enemy` | Juegos | Enemigo original serpiente-duna: estadisticas, vida, dano y recompensa escalando por nivel. | pendiente | tanda-13 | 1037 |
-| 1046 | `enemigo-cangrejo-magma` | `magma-crab-enemy` | Juegos | Enemigo original cangrejo-magma: estadisticas, vida, dano y recompensa escalando por nivel. | pendiente | tanda-13 | 1038 |
-| 1047 | `enemigo-buho-vigia` | `watch-owl-enemy` | Juegos | Enemigo original buho-vigia: estadisticas, vida, dano y recompensa escalando por nivel. | pendiente | tanda-13 | 1039 |
-| 1048 | `jefe-reina-bruma` | `mist-queen-boss` | Juegos | Jefe original reina-bruma: estadisticas por nivel, fases segun vida restante y ataque especial. | pendiente | tanda-13 | 1040 |
-| 1049 | `jefe-rey-salitre` | `saltpeter-king-boss` | Juegos | Jefe original rey-salitre: estadisticas por nivel, fases segun vida restante y ataque especial. | pendiente | tanda-13 | 1041 |
-| 1050 | `jefe-corazon-volcan` | `volcano-heart-boss` | Juegos | Jefe original corazon-volcan: estadisticas por nivel, fases segun vida restante y ataque especial. | pendiente | tanda-13 | 1042 |
-| 1051 | `jefe-guardian-faro` | `lighthouse-keeper-boss` | Juegos | Jefe original guardian-faro: estadisticas por nivel, fases segun vida restante y ataque especial. | pendiente | tanda-13 | 1043 |
-| 1052 | `jefe-madre-raices` | `root-mother-boss` | Juegos | Jefe original madre-raices: estadisticas por nivel, fases segun vida restante y ataque especial. | pendiente | tanda-13 | 1044 |
-| 1053 | `jefe-espejo-vacio` | `void-mirror-boss` | Juegos | Jefe original espejo-vacio: estadisticas por nivel, fases segun vida restante y ataque especial. | pendiente | tanda-13 | 1045 |
-| 1054 | `arma-espada-corta` | `short-sword-weapon` | Juegos | Arma espada-corta: dano por nivel contra defensa, DPS, critico y dano esperado. | pendiente | tanda-13 | 1046 |
-| 1055 | `arma-espada-larga` | `long-sword-weapon` | Juegos | Arma espada-larga: dano por nivel contra defensa, DPS, critico y dano esperado. | pendiente | tanda-13 | 1047 |
-| 1056 | `arma-hacha-guerra` | `war-axe-weapon` | Juegos | Arma hacha-guerra: dano por nivel contra defensa, DPS, critico y dano esperado. | pendiente | tanda-13 | 1048 |
-| 1057 | `arma-lanza` | `spear-weapon` | Juegos | Arma lanza: dano por nivel contra defensa, DPS, critico y dano esperado. | pendiente | tanda-13 | 1049 |
-| 1058 | `arma-arco-largo` | `longbow-weapon` | Juegos | Arma arco-largo: dano por nivel contra defensa, DPS, critico y dano esperado. | pendiente | tanda-13 | 1050 |
-| 1059 | `arma-ballesta` | `crossbow-weapon` | Juegos | Arma ballesta: dano por nivel contra defensa, DPS, critico y dano esperado. | pendiente | tanda-13 | 1051 |
-| 1060 | `arma-daga` | `dagger-weapon` | Juegos | Arma daga: dano por nivel contra defensa, DPS, critico y dano esperado. | pendiente | tanda-13 | 1052 |
-| 1061 | `arma-maza` | `mace-weapon` | Juegos | Arma maza: dano por nivel contra defensa, DPS, critico y dano esperado. | pendiente | tanda-13 | 1053 |
-| 1062 | `arma-baston-arcano` | `arcane-staff-weapon` | Juegos | Arma baston-arcano: dano por nivel contra defensa, DPS, critico y dano esperado. | pendiente | tanda-13 | 1054 |
-| 1063 | `arma-cimitarra` | `scimitar-weapon` | Juegos | Arma cimitarra: dano por nivel contra defensa, DPS, critico y dano esperado. | pendiente | tanda-13 | 1055 |
-| 1064 | `armadura-tela` | `cloth-armor` | Juegos | Armadura de tela: defensa por nivel, reduccion de dano, dano recibido y peso. | pendiente | tanda-13 | 1056 |
-| 1065 | `armadura-cuero` | `leather-armor` | Juegos | Armadura de cuero: defensa por nivel, reduccion de dano, dano recibido y peso. | pendiente | tanda-13 | 1057 |
-| 1066 | `armadura-escamas` | `scale-armor` | Juegos | Armadura de escamas: defensa por nivel, reduccion de dano, dano recibido y peso. | pendiente | tanda-13 | 1058 |
-| 1067 | `armadura-malla` | `chainmail-armor` | Juegos | Armadura de malla: defensa por nivel, reduccion de dano, dano recibido y peso. | pendiente | tanda-13 | 1059 |
-| 1068 | `armadura-placas` | `plate-armor` | Juegos | Armadura de placas: defensa por nivel, reduccion de dano, dano recibido y peso. | pendiente | tanda-13 | 1060 |
-| 1069 | `armadura-obsidiana` | `obsidian-armor` | Juegos | Armadura de obsidiana: defensa por nivel, reduccion de dano, dano recibido y peso. | pendiente | tanda-13 | 1061 |
-| 1070 | `pocion-vida` | `health-potion` | Juegos | Pocion de vida: efecto y precio por nivel, duracion y cuando puede reusarse. | pendiente | tanda-13 | 1062 |
-| 1071 | `pocion-mana` | `mana-potion` | Juegos | Pocion de mana: efecto y precio por nivel, duracion y cuando puede reusarse. | pendiente | tanda-13 | 1063 |
-| 1072 | `pocion-velocidad` | `speed-potion` | Juegos | Pocion de velocidad: efecto y precio por nivel, duracion y cuando puede reusarse. | pendiente | tanda-13 | 1064 |
-| 1073 | `pocion-fuerza` | `strength-potion` | Juegos | Pocion de fuerza: efecto y precio por nivel, duracion y cuando puede reusarse. | pendiente | tanda-13 | 1065 |
-| 1074 | `pocion-escudo` | `shield-potion` | Juegos | Pocion de escudo: efecto y precio por nivel, duracion y cuando puede reusarse. | pendiente | tanda-13 | 1066 |
-| 1075 | `pocion-antidoto` | `antidote-potion` | Juegos | Pocion de antidoto: efecto y precio por nivel, duracion y cuando puede reusarse. | pendiente | tanda-13 | 1067 |
+| 976 | `material-plata` | `silver-material` | Gráficas matemáticas | Material PBR plata: color #c0c0c0, rugosidad 0.18, metalicidad 1, Fresnel y brillo. | implementada-tanda-13 | tanda-13 | 968 |
+| 977 | `material-cobre` | `copper-material` | Gráficas matemáticas | Material PBR cobre: color #b87333, rugosidad 0.3, metalicidad 1, Fresnel y brillo. | implementada-tanda-13 | tanda-13 | 969 |
+| 978 | `material-bronce` | `bronze-material` | Gráficas matemáticas | Material PBR bronce: color #cd7f32, rugosidad 0.38, metalicidad 1, Fresnel y brillo. | implementada-tanda-13 | tanda-13 | 970 |
+| 979 | `material-cromo` | `chrome-material` | Gráficas matemáticas | Material PBR cromo: color #e8e8ec, rugosidad 0.08, metalicidad 1, Fresnel y brillo. | implementada-tanda-13 | tanda-13 | 971 |
+| 980 | `material-vidrio` | `glass-material` | Gráficas matemáticas | Material PBR vidrio: color #cfe8ef, rugosidad 0.05, metalicidad 0, Fresnel y brillo. | implementada-tanda-13 | tanda-13 | 972 |
+| 981 | `material-hielo` | `ice-material` | Gráficas matemáticas | Material PBR hielo: color #bfe3f2, rugosidad 0.15, metalicidad 0, Fresnel y brillo. | implementada-tanda-13 | tanda-13 | 973 |
+| 982 | `material-goma` | `rubber-material` | Gráficas matemáticas | Material PBR goma: color #232323, rugosidad 0.92, metalicidad 0, Fresnel y brillo. | implementada-tanda-13 | tanda-13 | 974 |
+| 983 | `material-cuero` | `leather-material` | Gráficas matemáticas | Material PBR cuero: color #7a4a2b, rugosidad 0.75, metalicidad 0, Fresnel y brillo. | implementada-tanda-13 | tanda-13 | 975 |
+| 984 | `material-ceramica` | `ceramic-material` | Gráficas matemáticas | Material PBR ceramica: color #f2ede4, rugosidad 0.35, metalicidad 0, Fresnel y brillo. | implementada-tanda-13 | tanda-13 | 976 |
+| 985 | `material-hormigon` | `concrete-material` | Gráficas matemáticas | Material PBR hormigon: color #9a9a96, rugosidad 0.95, metalicidad 0, Fresnel y brillo. | implementada-tanda-13 | tanda-13 | 977 |
+| 986 | `material-arena` | `sand-material` | Gráficas matemáticas | Material PBR arena: color #d9c08a, rugosidad 1, metalicidad 0, Fresnel y brillo. | implementada-tanda-13 | tanda-13 | 978 |
+| 987 | `material-obsidiana` | `obsidian-material` | Gráficas matemáticas | Material PBR obsidiana: color #14121c, rugosidad 0.12, metalicidad 0, Fresnel y brillo. | implementada-tanda-13 | tanda-13 | 979 |
+| 988 | `material-perla` | `pearl-material` | Gráficas matemáticas | Material PBR perla: color #f4ead8, rugosidad 0.28, metalicidad 0, Fresnel y brillo. | implementada-tanda-13 | tanda-13 | 980 |
+| 989 | `luz-amanecer` | `dawn-light` | Gráficas matemáticas | Luz de amanecer (#ffb37a): intensidad segun la hora, RGB, CSS y atenuacion por distancia. | implementada-tanda-13 | tanda-13 | 981 |
+| 990 | `luz-manana` | `morning-light` | Gráficas matemáticas | Luz de manana (#ffe9c4): intensidad segun la hora, RGB, CSS y atenuacion por distancia. | implementada-tanda-13 | tanda-13 | 982 |
+| 991 | `luz-mediodia` | `noon-light` | Gráficas matemáticas | Luz de mediodia (#ffffff): intensidad segun la hora, RGB, CSS y atenuacion por distancia. | implementada-tanda-13 | tanda-13 | 983 |
+| 992 | `luz-tarde` | `afternoon-light` | Gráficas matemáticas | Luz de tarde (#ffd9a0): intensidad segun la hora, RGB, CSS y atenuacion por distancia. | implementada-tanda-13 | tanda-13 | 984 |
+| 993 | `luz-atardecer` | `sunset-light` | Gráficas matemáticas | Luz de atardecer (#ff8a5c): intensidad segun la hora, RGB, CSS y atenuacion por distancia. | implementada-tanda-13 | tanda-13 | 985 |
+| 994 | `luz-crepusculo` | `twilight-light` | Gráficas matemáticas | Luz de crepusculo (#7a7fc9): intensidad segun la hora, RGB, CSS y atenuacion por distancia. | implementada-tanda-13 | tanda-13 | 986 |
+| 995 | `luz-noche` | `night-light` | Gráficas matemáticas | Luz de noche (#33406e): intensidad segun la hora, RGB, CSS y atenuacion por distancia. | implementada-tanda-13 | tanda-13 | 987 |
+| 996 | `luz-tormenta` | `storm-light` | Gráficas matemáticas | Luz de tormenta (#8fa3b8): intensidad segun la hora, RGB, CSS y atenuacion por distancia. | implementada-tanda-13 | tanda-13 | 988 |
+| 997 | `gradiente-amanecer` | `sunrise-gradient` | Gráficas matemáticas | Gradiente amanecer con 3 paradas: CSS, color en t, paradas y SVG. | implementada-tanda-13 | tanda-13 | 989 |
+| 998 | `gradiente-oceano` | `ocean-gradient` | Gráficas matemáticas | Gradiente oceano con 3 paradas: CSS, color en t, paradas y SVG. | implementada-tanda-13 | tanda-13 | 990 |
+| 999 | `gradiente-bosque` | `forest-gradient` | Gráficas matemáticas | Gradiente bosque con 3 paradas: CSS, color en t, paradas y SVG. | implementada-tanda-13 | tanda-13 | 991 |
+| 1000 | `gradiente-desierto` | `desert-gradient` | Gráficas matemáticas | Gradiente desierto con 3 paradas: CSS, color en t, paradas y SVG. | implementada-tanda-13 | tanda-13 | 992 |
+| 1001 | `gradiente-aurora` | `aurora-gradient` | Gráficas matemáticas | Gradiente aurora con 3 paradas: CSS, color en t, paradas y SVG. | implementada-tanda-13 | tanda-13 | 993 |
+| 1002 | `gradiente-lava` | `lava-gradient` | Gráficas matemáticas | Gradiente lava con 3 paradas: CSS, color en t, paradas y SVG. | implementada-tanda-13 | tanda-13 | 994 |
+| 1003 | `gradiente-hielo` | `ice-gradient` | Gráficas matemáticas | Gradiente hielo con 3 paradas: CSS, color en t, paradas y SVG. | implementada-tanda-13 | tanda-13 | 995 |
+| 1004 | `gradiente-atardecer-rosa` | `pink-sunset-gradient` | Gráficas matemáticas | Gradiente atardecer-rosa con 3 paradas: CSS, color en t, paradas y SVG. | implementada-tanda-13 | tanda-13 | 996 |
+| 1005 | `textura-vetas-marmol` | `marble-veins-texture` | Gráficas matemáticas | Textura por formula vetas-marmol: valor en (x,y), color, mosaico y normal aproximada. | implementada-tanda-13 | tanda-13 | 997 |
+| 1006 | `textura-anillos-madera` | `wood-rings-texture` | Gráficas matemáticas | Textura por formula anillos-madera: valor en (x,y), color, mosaico y normal aproximada. | implementada-tanda-13 | tanda-13 | 998 |
+| 1007 | `textura-grano-arena` | `sand-grain-texture` | Gráficas matemáticas | Textura por formula grano-arena: valor en (x,y), color, mosaico y normal aproximada. | implementada-tanda-13 | tanda-13 | 999 |
+| 1008 | `textura-nube-suave` | `soft-cloud-texture` | Gráficas matemáticas | Textura por formula nube-suave: valor en (x,y), color, mosaico y normal aproximada. | implementada-tanda-13 | tanda-13 | 1000 |
+| 1009 | `textura-lava-fluida` | `flowing-lava-texture` | Gráficas matemáticas | Textura por formula lava-fluida: valor en (x,y), color, mosaico y normal aproximada. | implementada-tanda-13 | tanda-13 | 1001 |
+| 1010 | `textura-cristal-hielo` | `ice-crystal-texture` | Gráficas matemáticas | Textura por formula cristal-hielo: valor en (x,y), color, mosaico y normal aproximada. | implementada-tanda-13 | tanda-13 | 1002 |
+| 1011 | `textura-tejido-tela` | `woven-fabric-texture` | Gráficas matemáticas | Textura por formula tejido-tela: valor en (x,y), color, mosaico y normal aproximada. | implementada-tanda-13 | tanda-13 | 1003 |
+| 1012 | `textura-piedra-rugosa` | `rough-stone-texture` | Gráficas matemáticas | Textura por formula piedra-rugosa: valor en (x,y), color, mosaico y normal aproximada. | implementada-tanda-13 | tanda-13 | 1004 |
+| 1013 | `proyeccion-perspectiva` | `perspective-projection` | Gráficas matemáticas | Proyeccion perspectiva (FOV 60): proyectar puntos 3D, FOV horizontal y distancia de encuadre. | implementada-tanda-13 | tanda-13 | 1005 |
+| 1014 | `proyeccion-ortografica` | `orthographic-projection` | Gráficas matemáticas | Proyeccion ortografica (FOV 0): proyectar puntos 3D, FOV horizontal y distancia de encuadre. | implementada-tanda-13 | tanda-13 | 1006 |
+| 1015 | `proyeccion-isometrica` | `isometric-projection` | Gráficas matemáticas | Proyeccion isometrica (FOV 0): proyectar puntos 3D, FOV horizontal y distancia de encuadre. | implementada-tanda-13 | tanda-13 | 1007 |
+| 1016 | `proyeccion-ojo-pez` | `fisheye-projection` | Gráficas matemáticas | Proyeccion ojo-pez (FOV 180): proyectar puntos 3D, FOV horizontal y distancia de encuadre. | implementada-tanda-13 | tanda-13 | 1008 |
+| 1017 | `proyeccion-panoramica` | `panoramic-projection` | Gráficas matemáticas | Proyeccion panoramica (FOV 120): proyectar puntos 3D, FOV horizontal y distancia de encuadre. | implementada-tanda-13 | tanda-13 | 1009 |
+| 1018 | `dado-d3` | `d3-die` | Juegos | Dado de 3 caras: probabilidad exacta, al menos k, media y varianza. | implementada-tanda-13 | tanda-13 | 1010 |
+| 1019 | `dado-d4` | `d4-die` | Juegos | Dado de 4 caras: probabilidad exacta, al menos k, media y varianza. | implementada-tanda-13 | tanda-13 | 1011 |
+| 1020 | `dado-d6` | `d6-die` | Juegos | Dado de 6 caras: probabilidad exacta, al menos k, media y varianza. | implementada-tanda-13 | tanda-13 | 1012 |
+| 1021 | `dado-d8` | `d8-die` | Juegos | Dado de 8 caras: probabilidad exacta, al menos k, media y varianza. | implementada-tanda-13 | tanda-13 | 1013 |
+| 1022 | `dado-d10` | `d10-die` | Juegos | Dado de 10 caras: probabilidad exacta, al menos k, media y varianza. | implementada-tanda-13 | tanda-13 | 1014 |
+| 1023 | `dado-d12` | `d12-die` | Juegos | Dado de 12 caras: probabilidad exacta, al menos k, media y varianza. | implementada-tanda-13 | tanda-13 | 1015 |
+| 1024 | `dado-d20` | `d20-die` | Juegos | Dado de 20 caras: probabilidad exacta, al menos k, media y varianza. | implementada-tanda-13 | tanda-13 | 1016 |
+| 1025 | `dado-d30` | `d30-die` | Juegos | Dado de 30 caras: probabilidad exacta, al menos k, media y varianza. | implementada-tanda-13 | tanda-13 | 1017 |
+| 1026 | `xp-guerrero` | `warrior-xp` | Juegos | Curva de experiencia del guerrero: XP por nivel (base 100, exponente 1.55), total y nivel segun XP. | implementada-tanda-13 | tanda-13 | 1018 |
+| 1027 | `xp-mago` | `mage-xp` | Juegos | Curva de experiencia del mago: XP por nivel (base 90, exponente 1.65), total y nivel segun XP. | implementada-tanda-13 | tanda-13 | 1019 |
+| 1028 | `xp-arquero` | `archer-xp` | Juegos | Curva de experiencia del arquero: XP por nivel (base 95, exponente 1.58), total y nivel segun XP. | implementada-tanda-13 | tanda-13 | 1020 |
+| 1029 | `xp-sanador` | `healer-xp` | Juegos | Curva de experiencia del sanador: XP por nivel (base 85, exponente 1.6), total y nivel segun XP. | implementada-tanda-13 | tanda-13 | 1021 |
+| 1030 | `xp-explorador` | `explorer-xp` | Juegos | Curva de experiencia del explorador: XP por nivel (base 80, exponente 1.5), total y nivel segun XP. | implementada-tanda-13 | tanda-13 | 1022 |
+| 1031 | `xp-alquimista` | `alchemist-xp` | Juegos | Curva de experiencia del alquimista: XP por nivel (base 88, exponente 1.62), total y nivel segun XP. | implementada-tanda-13 | tanda-13 | 1023 |
+| 1032 | `xp-bardo` | `bard-xp` | Juegos | Curva de experiencia del bardo: XP por nivel (base 82, exponente 1.52), total y nivel segun XP. | implementada-tanda-13 | tanda-13 | 1024 |
+| 1033 | `xp-guardian` | `guardian-xp` | Juegos | Curva de experiencia del guardian: XP por nivel (base 110, exponente 1.57), total y nivel segun XP. | implementada-tanda-13 | tanda-13 | 1025 |
+| 1034 | `xp-invocador` | `summoner-xp` | Juegos | Curva de experiencia del invocador: XP por nivel (base 92, exponente 1.66), total y nivel segun XP. | implementada-tanda-13 | tanda-13 | 1026 |
+| 1035 | `xp-artesano` | `crafter-xp` | Juegos | Curva de experiencia del artesano: XP por nivel (base 75, exponente 1.48), total y nivel segun XP. | implementada-tanda-13 | tanda-13 | 1027 |
+| 1036 | `enemigo-lobo-ceniza` | `ash-wolf-enemy` | Juegos | Enemigo original lobo-ceniza: estadisticas, vida, dano y recompensa escalando por nivel. | implementada-tanda-13 | tanda-13 | 1028 |
+| 1037 | `enemigo-golem-sal` | `salt-golem-enemy` | Juegos | Enemigo original golem-sal: estadisticas, vida, dano y recompensa escalando por nivel. | implementada-tanda-13 | tanda-13 | 1029 |
+| 1038 | `enemigo-sombra-rio` | `river-shadow-enemy` | Juegos | Enemigo original sombra-rio: estadisticas, vida, dano y recompensa escalando por nivel. | implementada-tanda-13 | tanda-13 | 1030 |
+| 1039 | `enemigo-arana-cristal` | `crystal-spider-enemy` | Juegos | Enemigo original arana-cristal: estadisticas, vida, dano y recompensa escalando por nivel. | implementada-tanda-13 | tanda-13 | 1031 |
+| 1040 | `enemigo-cuervo-hueso` | `bone-raven-enemy` | Juegos | Enemigo original cuervo-hueso: estadisticas, vida, dano y recompensa escalando por nivel. | implementada-tanda-13 | tanda-13 | 1032 |
+| 1041 | `enemigo-sapo-lava` | `lava-toad-enemy` | Juegos | Enemigo original sapo-lava: estadisticas, vida, dano y recompensa escalando por nivel. | implementada-tanda-13 | tanda-13 | 1033 |
+| 1042 | `enemigo-espectro-faro` | `lighthouse-wraith-enemy` | Juegos | Enemigo original espectro-faro: estadisticas, vida, dano y recompensa escalando por nivel. | implementada-tanda-13 | tanda-13 | 1034 |
+| 1043 | `enemigo-tortuga-coraza` | `shell-turtle-enemy` | Juegos | Enemigo original tortuga-coraza: estadisticas, vida, dano y recompensa escalando por nivel. | implementada-tanda-13 | tanda-13 | 1035 |
+| 1044 | `enemigo-murcielago-cueva` | `cave-bat-enemy` | Juegos | Enemigo original murcielago-cueva: estadisticas, vida, dano y recompensa escalando por nivel. | implementada-tanda-13 | tanda-13 | 1036 |
+| 1045 | `enemigo-serpiente-duna` | `dune-serpent-enemy` | Juegos | Enemigo original serpiente-duna: estadisticas, vida, dano y recompensa escalando por nivel. | implementada-tanda-13 | tanda-13 | 1037 |
+| 1046 | `enemigo-cangrejo-magma` | `magma-crab-enemy` | Juegos | Enemigo original cangrejo-magma: estadisticas, vida, dano y recompensa escalando por nivel. | implementada-tanda-13 | tanda-13 | 1038 |
+| 1047 | `enemigo-buho-vigia` | `watch-owl-enemy` | Juegos | Enemigo original buho-vigia: estadisticas, vida, dano y recompensa escalando por nivel. | implementada-tanda-13 | tanda-13 | 1039 |
+| 1048 | `jefe-reina-bruma` | `mist-queen-boss` | Juegos | Jefe original reina-bruma: estadisticas por nivel, fases segun vida restante y ataque especial. | implementada-tanda-13 | tanda-13 | 1040 |
+| 1049 | `jefe-rey-salitre` | `saltpeter-king-boss` | Juegos | Jefe original rey-salitre: estadisticas por nivel, fases segun vida restante y ataque especial. | implementada-tanda-13 | tanda-13 | 1041 |
+| 1050 | `jefe-corazon-volcan` | `volcano-heart-boss` | Juegos | Jefe original corazon-volcan: estadisticas por nivel, fases segun vida restante y ataque especial. | implementada-tanda-13 | tanda-13 | 1042 |
+| 1051 | `jefe-guardian-faro` | `lighthouse-keeper-boss` | Juegos | Jefe original guardian-faro: estadisticas por nivel, fases segun vida restante y ataque especial. | implementada-tanda-13 | tanda-13 | 1043 |
+| 1052 | `jefe-madre-raices` | `root-mother-boss` | Juegos | Jefe original madre-raices: estadisticas por nivel, fases segun vida restante y ataque especial. | implementada-tanda-13 | tanda-13 | 1044 |
+| 1053 | `jefe-espejo-vacio` | `void-mirror-boss` | Juegos | Jefe original espejo-vacio: estadisticas por nivel, fases segun vida restante y ataque especial. | implementada-tanda-13 | tanda-13 | 1045 |
+| 1054 | `arma-espada-corta` | `short-sword-weapon` | Juegos | Arma espada-corta: dano por nivel contra defensa, DPS, critico y dano esperado. | implementada-tanda-13 | tanda-13 | 1046 |
+| 1055 | `arma-espada-larga` | `long-sword-weapon` | Juegos | Arma espada-larga: dano por nivel contra defensa, DPS, critico y dano esperado. | implementada-tanda-13 | tanda-13 | 1047 |
+| 1056 | `arma-hacha-guerra` | `war-axe-weapon` | Juegos | Arma hacha-guerra: dano por nivel contra defensa, DPS, critico y dano esperado. | implementada-tanda-13 | tanda-13 | 1048 |
+| 1057 | `arma-lanza` | `spear-weapon` | Juegos | Arma lanza: dano por nivel contra defensa, DPS, critico y dano esperado. | implementada-tanda-13 | tanda-13 | 1049 |
+| 1058 | `arma-arco-largo` | `longbow-weapon` | Juegos | Arma arco-largo: dano por nivel contra defensa, DPS, critico y dano esperado. | implementada-tanda-13 | tanda-13 | 1050 |
+| 1059 | `arma-ballesta` | `crossbow-weapon` | Juegos | Arma ballesta: dano por nivel contra defensa, DPS, critico y dano esperado. | implementada-tanda-13 | tanda-13 | 1051 |
+| 1060 | `arma-daga` | `dagger-weapon` | Juegos | Arma daga: dano por nivel contra defensa, DPS, critico y dano esperado. | implementada-tanda-13 | tanda-13 | 1052 |
+| 1061 | `arma-maza` | `mace-weapon` | Juegos | Arma maza: dano por nivel contra defensa, DPS, critico y dano esperado. | implementada-tanda-13 | tanda-13 | 1053 |
+| 1062 | `arma-baston-arcano` | `arcane-staff-weapon` | Juegos | Arma baston-arcano: dano por nivel contra defensa, DPS, critico y dano esperado. | implementada-tanda-13 | tanda-13 | 1054 |
+| 1063 | `arma-cimitarra` | `scimitar-weapon` | Juegos | Arma cimitarra: dano por nivel contra defensa, DPS, critico y dano esperado. | implementada-tanda-13 | tanda-13 | 1055 |
+| 1064 | `armadura-tela` | `cloth-armor` | Juegos | Armadura de tela: defensa por nivel, reduccion de dano, dano recibido y peso. | implementada-tanda-13 | tanda-13 | 1056 |
+| 1065 | `armadura-cuero` | `leather-armor` | Juegos | Armadura de cuero: defensa por nivel, reduccion de dano, dano recibido y peso. | implementada-tanda-13 | tanda-13 | 1057 |
+| 1066 | `armadura-escamas` | `scale-armor` | Juegos | Armadura de escamas: defensa por nivel, reduccion de dano, dano recibido y peso. | implementada-tanda-13 | tanda-13 | 1058 |
+| 1067 | `armadura-malla` | `chainmail-armor` | Juegos | Armadura de malla: defensa por nivel, reduccion de dano, dano recibido y peso. | implementada-tanda-13 | tanda-13 | 1059 |
+| 1068 | `armadura-placas` | `plate-armor` | Juegos | Armadura de placas: defensa por nivel, reduccion de dano, dano recibido y peso. | implementada-tanda-13 | tanda-13 | 1060 |
+| 1069 | `armadura-obsidiana` | `obsidian-armor` | Juegos | Armadura de obsidiana: defensa por nivel, reduccion de dano, dano recibido y peso. | implementada-tanda-13 | tanda-13 | 1061 |
+| 1070 | `pocion-vida` | `health-potion` | Juegos | Pocion de vida: efecto y precio por nivel, duracion y cuando puede reusarse. | implementada-tanda-13 | tanda-13 | 1062 |
+| 1071 | `pocion-mana` | `mana-potion` | Juegos | Pocion de mana: efecto y precio por nivel, duracion y cuando puede reusarse. | implementada-tanda-13 | tanda-13 | 1063 |
+| 1072 | `pocion-velocidad` | `speed-potion` | Juegos | Pocion de velocidad: efecto y precio por nivel, duracion y cuando puede reusarse. | implementada-tanda-13 | tanda-13 | 1064 |
+| 1073 | `pocion-fuerza` | `strength-potion` | Juegos | Pocion de fuerza: efecto y precio por nivel, duracion y cuando puede reusarse. | implementada-tanda-13 | tanda-13 | 1065 |
+| 1074 | `pocion-escudo` | `shield-potion` | Juegos | Pocion de escudo: efecto y precio por nivel, duracion y cuando puede reusarse. | implementada-tanda-13 | tanda-13 | 1066 |
+| 1075 | `pocion-antidoto` | `antidote-potion` | Juegos | Pocion de antidoto: efecto y precio por nivel, duracion y cuando puede reusarse. | implementada-tanda-13 | tanda-13 | 1067 |
 | 1076 | `hechizo-fuego` | `fire-spell` | Juegos | Hechizo de fuego: dano por nivel contra resistencia, costo de mana y DPS con efecto continuo. | pendiente | tanda-14 | 1068 |
 | 1077 | `hechizo-hielo` | `ice-spell` | Juegos | Hechizo de hielo: dano por nivel contra resistencia, costo de mana y DPS con efecto continuo. | pendiente | tanda-14 | 1069 |
 | 1078 | `hechizo-rayo` | `lightning-spell` | Juegos | Hechizo de rayo: dano por nivel contra resistencia, costo de mana y DPS con efecto continuo. | pendiente | tanda-14 | 1070 |

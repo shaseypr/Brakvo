@@ -5,8 +5,8 @@
  "generado": "2026-12-30",
  "meta": 1506,
  "total": 1514,
- "listos": 875,
- "en_camino": 639,
+ "listos": 975,
+ "en_camino": 539,
  "limite_shard": 500,
  "categorias": [
   {
@@ -21,7 +21,7 @@
    "es": "Gráficas matemáticas",
    "id": "graficas",
    "total": 193,
-   "listos": 68
+   "listos": 126
   },
   {
    "en": "Games",
@@ -42,7 +42,7 @@
    "es": "Negocios",
    "id": "negocios",
    "total": 189,
-   "listos": 122
+   "listos": 164
   },
   {
    "en": "Data",

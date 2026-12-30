@@ -1,0 +1,5235 @@
+# Ejemplos Brakvo verificados (corpus público pa' humanos e IA)
+
+**Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico. © 2026 Israel Requena Arzuaga. Todos los derechos reservados.**
+
+5208 ejemplos cortos en español e inglés, **ejecutados y
+verificados en el motor real** al generarlos (la salida de cada uno está en
+`indice.json`). Así aprenden las IA un lenguaje: ejemplos públicos,
+correctos y repetibles — sin spam, publicación oficial enlazada desde
+[llms.txt](https://brakvo.pages.dev/llms.txt) y el sitemap.
+
+- Índice máquina: https://brakvo.pages.dev/ejemplos/indice.json
+- Dataset instrucción→código (JSONL, ES/EN): https://brakvo.pages.dev/ejemplos/dataset.jsonl
+- Paquetes (775 módulos listos hoy; meta 1,506 en construcción; 1514 entradas catalogadas): https://brakvo.pages.dev/ejemplos/paquetes.json
+- Manual pa' IA: https://brakvo.pages.dev/llms.txt · Todo en uno: https://brakvo.pages.dev/llms-full.txt
+
+## Ejemplos
+
+- [hola.brakvo](https://brakvo.pages.dev/ejemplos/hola.brakvo) — Hola mundo en español / Hello world in Spanish
+- [hello-english.brakvo](https://brakvo.pages.dev/ejemplos/hello-english.brakvo) — Hola mundo en inglés / Hello world in English
+- [variables-condicional.brakvo](https://brakvo.pages.dev/ejemplos/variables-condicional.brakvo) — Variables y condicional / Variables and conditionals
+- [funcion-saludar.brakvo](https://brakvo.pages.dev/ejemplos/funcion-saludar.brakvo) — Función con valor por defecto / Function with default value
+- [fibonacci.brakvo](https://brakvo.pages.dev/ejemplos/fibonacci.brakvo) — Fibonacci recursivo / Recursive Fibonacci
+- [bucle-formula.brakvo](https://brakvo.pages.dev/ejemplos/bucle-formula.brakvo) — Bucle que se calcula como fórmula / Loop computed as a formula
+- [listas.brakvo](https://brakvo.pages.dev/ejemplos/listas.brakvo) — Listas: ordenar, sumar, filtrar / Lists: sort, sum, filter
+- [mapas.brakvo](https://brakvo.pages.dev/ejemplos/mapas.brakvo) — Mapas clave-valor / Key-value maps
+- [texto.brakvo](https://brakvo.pages.dev/ejemplos/texto.brakvo) — Texto: título, invertir, acentos / Text: title, reverse, accents
+- [json.brakvo](https://brakvo.pages.dev/ejemplos/json.brakvo) — JSON ida y vuelta / JSON round trip
+- [matematicas.brakvo](https://brakvo.pages.dev/ejemplos/matematicas.brakvo) — Matemáticas / Mathematics
+- [dinero-tienda.brakvo](https://brakvo.pages.dev/ejemplos/dinero-tienda.brakvo) — Dinero: formato, impuesto, descuento / Money: format, tax, discount
+- [total-carrito.brakvo](https://brakvo.pages.dev/ejemplos/total-carrito.brakvo) — Total de un carrito / Cart total
+- [estadistica.brakvo](https://brakvo.pages.dev/ejemplos/estadistica.brakvo) — Estadística básica / Basic statistics
+- [validacion.brakvo](https://brakvo.pages.dev/ejemplos/validacion.brakvo) — Validación de correo, teléfono y clave / Email, phone and password validation
+- [fechas.brakvo](https://brakvo.pages.dev/ejemplos/fechas.brakvo) — Fechas en español / Dates in Spanish
+- [aleatorio-semilla.brakvo](https://brakvo.pages.dev/ejemplos/aleatorio-semilla.brakvo) — Aleatorio reproducible con semilla / Seeded reproducible randomness
+- [colores.brakvo](https://brakvo.pages.dev/ejemplos/colores.brakvo) — Colores por números / Colors from numbers
+- [personaje-mundo.brakvo](https://brakvo.pages.dev/ejemplos/personaje-mundo.brakvo) — Personaje y mundo de una semilla / Character and world from one seed
+- [character-english.brakvo](https://brakvo.pages.dev/ejemplos/character-english.brakvo) — Personaje en inglés / Character in English
+- [enemigo-historia.brakvo](https://brakvo.pages.dev/ejemplos/enemigo-historia.brakvo) — Enemigo e historia de una semilla / Enemy and story from one seed
+- [persona-humana.brakvo](https://brakvo.pages.dev/ejemplos/persona-humana.brakvo) — Persona humana descrita en palabras / Human person described in words
+- [pagina-viva.brakvo](https://brakvo.pages.dev/ejemplos/pagina-viva.brakvo) — Página viva completa de una receta / Full living page from one recipe
+- [plataforma-viva.brakvo](https://brakvo.pages.dev/ejemplos/plataforma-viva.brakvo) — Plataforma social viva / Living social platform
+- [app-viva.brakvo](https://brakvo.pages.dev/ejemplos/app-viva.brakvo) — App viva completa / Full living app
+- [juego-vivo.brakvo](https://brakvo.pages.dev/ejemplos/juego-vivo.brakvo) — Juego vivo de una semilla / Living game from one seed
+- [assets-numeros.brakvo](https://brakvo.pages.dev/ejemplos/assets-numeros.brakvo) — Sprite que nace de números / Sprite born from numbers
+- [juegos3d.brakvo](https://brakvo.pages.dev/ejemplos/juegos3d.brakvo) — Juegos 3D: distancia y nivel / 3D games: distance and level
+- [voz-melodia.brakvo](https://brakvo.pages.dev/ejemplos/voz-melodia.brakvo) — Melodía y ritmo por fórmulas / Melody and rhythm from formulas
+- [pagos-reparto.brakvo](https://brakvo.pages.dev/ejemplos/pagos-reparto.brakvo) — Reparto de venta 85/15 / 85/15 sale split
+- [nube-plan.brakvo](https://brakvo.pages.dev/ejemplos/nube-plan.brakvo) — Plan de nube y ejecuciones / Cloud plan and executions
+- [comunidad-nivel.brakvo](https://brakvo.pages.dev/ejemplos/comunidad-nivel.brakvo) — Nivel e insignia de comunidad / Community level and badge
+- [apps-tema.brakvo](https://brakvo.pages.dev/ejemplos/apps-tema.brakvo) — Tema y botón de app / App theme and button
+- [utilidades-tipos.brakvo](https://brakvo.pages.dev/ejemplos/utilidades-tipos.brakvo) — Tipos y versión de librerías / Types and library version
+- [constantes-matematicas.brakvo](https://brakvo.pages.dev/ejemplos/constantes-matematicas.brakvo) — Constantes pi, e y tau / Constants pi, e and tau
+- [redondeo.brakvo](https://brakvo.pages.dev/ejemplos/redondeo.brakvo) — Redondear, piso, techo y absoluto / Round, floor, ceil and abs
+- [par-impar-limitar.brakvo](https://brakvo.pages.dev/ejemplos/par-impar-limitar.brakvo) — Par, impar, signo y limitar / Even, odd, sign and clamp
+- [porcentaje-potencia.brakvo](https://brakvo.pages.dev/ejemplos/porcentaje-potencia.brakvo) — Porcentaje, potencia, raíz y mcm / Percent, power, root and lcm
+- [grados-radianes.brakvo](https://brakvo.pages.dev/ejemplos/grados-radianes.brakvo) — Grados, radianes, seno y coseno / Degrees, radians, sine and cosine
+- [texto-mayusculas.brakvo](https://brakvo.pages.dev/ejemplos/texto-mayusculas.brakvo) — Mayúsculas, minúsculas y capitalizar / Upper, lower and capitalize
+- [texto-dividir-unir.brakvo](https://brakvo.pages.dev/ejemplos/texto-dividir-unir.brakvo) — Dividir y unir texto / Split and join text
+- [texto-contiene.brakvo](https://brakvo.pages.dev/ejemplos/texto-contiene.brakvo) — Contiene, empieza y termina / Contains, starts and ends
+- [texto-reemplazar.brakvo](https://brakvo.pages.dev/ejemplos/texto-reemplazar.brakvo) — Reemplazar, repetir y contar / Replace, repeat and count
+- [texto-rellenar.brakvo](https://brakvo.pages.dev/ejemplos/texto-rellenar.brakvo) — Rellenar, subtexto e índice / Pad, substring and index
+- [listas-mapear-reducir.brakvo](https://brakvo.pages.dev/ejemplos/listas-mapear-reducir.brakvo) — Mapear y reducir listas / Map and reduce lists
+- [listas-unicos-aplanar.brakvo](https://brakvo.pages.dev/ejemplos/listas-unicos-aplanar.brakvo) — Únicos y aplanar listas / Unique and flatten lists
+- [listas-trozos.brakvo](https://brakvo.pages.dev/ejemplos/listas-trozos.brakvo) — Trozos, tomar y saltar / Chunk, take and drop
+- [listas-rango.brakvo](https://brakvo.pages.dev/ejemplos/listas-rango.brakvo) — Rango, primero, último y largo / Range, first, last and length
+- [mapas-obtener-fusionar.brakvo](https://brakvo.pages.dev/ejemplos/mapas-obtener-fusionar.brakvo) — Obtener y fusionar mapas / Get and merge maps
+- [mapas-entradas-invertir.brakvo](https://brakvo.pages.dev/ejemplos/mapas-entradas-invertir.brakvo) — Entradas e invertir mapas / Map entries and invert
+- [fechas-sumar.brakvo](https://brakvo.pages.dev/ejemplos/fechas-sumar.brakvo) — Sumar días y meses, diferencia / Add days/months and diff
+- [fechas-partes.brakvo](https://brakvo.pages.dev/ejemplos/fechas-partes.brakvo) — Año, mes, día y fecha válida / Year, month, day and valid date
+- [json-valido.brakvo](https://brakvo.pages.dev/ejemplos/json-valido.brakvo) — JSON válido y codificar / Valid JSON and encode
+- [aleatorio-moneda-muestra.brakvo](https://brakvo.pages.dev/ejemplos/aleatorio-moneda-muestra.brakvo) — Moneda y muestra con semilla / Seeded coin and sample
+- [estadistica-moda-varianza.brakvo](https://brakvo.pages.dev/ejemplos/estadistica-moda-varianza.brakvo) — Moda, varianza y desviación / Mode, variance and stddev
+- [estadistica-percentil.brakvo](https://brakvo.pages.dev/ejemplos/estadistica-percentil.brakvo) — Percentil, frecuencias y resumen / Percentile, frequencies and summary
+- [dinero-propina.brakvo](https://brakvo.pages.dev/ejemplos/dinero-propina.brakvo) — Propina y dividir cuenta / Tip and split the bill
+- [dinero-centavos-cambio.brakvo](https://brakvo.pages.dev/ejemplos/dinero-centavos-cambio.brakvo) — Centavos y cambio / Cents and change
+- [validacion-url-fecha-zip.brakvo](https://brakvo.pages.dev/ejemplos/validacion-url-fecha-zip.brakvo) — Validar URL, fecha y código postal / Validate URL, date and zip
+- [validacion-tipos.brakvo](https://brakvo.pages.dev/ejemplos/validacion-tipos.brakvo) — Validar tipos / Validate types
+- [colores-mezclar.brakvo](https://brakvo.pages.dev/ejemplos/colores-mezclar.brakvo) — Mezclar, aclarar y oscurecer colores / Mix, lighten and darken colors
+- [colores-invertir-contraste.brakvo](https://brakvo.pages.dev/ejemplos/colores-invertir-contraste.brakvo) — Invertir y contraste de color / Invert and contrast color
+- [utilidades-defecto.brakvo](https://brakvo.pages.dev/ejemplos/utilidades-defecto.brakvo) — Rango, por defecto y a número / Range, default and to-number
+- [utilidades-modulos.brakvo](https://brakvo.pages.dev/ejemplos/utilidades-modulos.brakvo) — Listar los módulos / List the modules
+- [creacion-nombre-paleta.brakvo](https://brakvo.pages.dev/ejemplos/creacion-nombre-paleta.brakvo) — Nombre y paleta de una semilla / Name and palette from a seed
+- [creacion-melodia-nivel.brakvo](https://brakvo.pages.dev/ejemplos/creacion-melodia-nivel.brakvo) — Melodía y nivel de una semilla / Melody and level from a seed
+- [creacion-arte.brakvo](https://brakvo.pages.dev/ejemplos/creacion-arte.brakvo) — Arte por fórmulas / Art from formulas
+- [assets-malla.brakvo](https://brakvo.pages.dev/ejemplos/assets-malla.brakvo) — Malla 3D de una semilla / 3D mesh from a seed
+- [juegos3d-camara-salto-luz.brakvo](https://brakvo.pages.dev/ejemplos/juegos3d-camara-salto-luz.brakvo) — Cámara, salto y luz 3D / 3D camera, jump and light
+- [juegos3d-colision.brakvo](https://brakvo.pages.dev/ejemplos/juegos3d-colision.brakvo) — Colisión 3D / 3D collision
+- [apps-pantalla-boton.brakvo](https://brakvo.pages.dev/ejemplos/apps-pantalla-boton.brakvo) — Pantalla y botón de app / App screen and button
+- [apps-formulario-navegacion.brakvo](https://brakvo.pages.dev/ejemplos/apps-formulario-navegacion.brakvo) — Formulario y navegación de app / App form and navigation
+- [apps-lista.brakvo](https://brakvo.pages.dev/ejemplos/apps-lista.brakvo) — Lista de app / App list screen
+- [voz-duracion-tono.brakvo](https://brakvo.pages.dev/ejemplos/voz-duracion-tono.brakvo) — Duración de texto y tono de voz / Text duration and voice tone
+- [pagos-cuotas-descuento.brakvo](https://brakvo.pages.dev/ejemplos/pagos-cuotas-descuento.brakvo) — Cuotas y descuento / Installments and discount
+- [nube-huella-respaldo.brakvo](https://brakvo.pages.dev/ejemplos/nube-huella-respaldo.brakvo) — Huella y nombre de respaldo / Fingerprint and backup name
+- [comunidad-perfil-siguiente.brakvo](https://brakvo.pages.dev/ejemplos/comunidad-perfil-siguiente.brakvo) — Perfil y siguiente nivel / Profile and next level
+- [bucle-mientras.brakvo](https://brakvo.pages.dev/ejemplos/bucle-mientras.brakvo) — Bucle mientras / While loop
+- [cuenta-regresiva.brakvo](https://brakvo.pages.dev/ejemplos/cuenta-regresiva.brakvo) — Cuenta regresiva 10 a 1 / Countdown 10 to 1
+- [segun-cuando.brakvo](https://brakvo.pages.dev/ejemplos/segun-cuando.brakvo) — Según / cuando / Match / when
+- [estructura-persona.brakvo](https://brakvo.pages.dev/ejemplos/estructura-persona.brakvo) — Estructura con tipos / Typed structure
+- [intenta-captura.brakvo](https://brakvo.pages.dev/ejemplos/intenta-captura.brakvo) — Intenta y captura errores / Try and catch errors
+- [clausura-contador.brakvo](https://brakvo.pages.dev/ejemplos/clausura-contador.brakvo) — Clausura contador / Closure counter
+- [factorial-recursivo.brakvo](https://brakvo.pages.dev/ejemplos/factorial-recursivo.brakvo) — Factorial recursivo propio / Own recursive factorial
+- [es-primo.brakvo](https://brakvo.pages.dev/ejemplos/es-primo.brakvo) — Verificar si es primo / Check prime number
+- [palindromo.brakvo](https://brakvo.pages.dev/ejemplos/palindromo.brakvo) — Palíndromo / Palindrome
+- [temperatura-celsius-fahrenheit.brakvo](https://brakvo.pages.dev/ejemplos/temperatura-celsius-fahrenheit.brakvo) — Celsius a Fahrenheit / Celsius to Fahrenheit
+- [area-circulo.brakvo](https://brakvo.pages.dev/ejemplos/area-circulo.brakvo) — Área de un círculo / Area of a circle
+- [interes-simple.brakvo](https://brakvo.pages.dev/ejemplos/interes-simple.brakvo) — Interés simple / Simple interest
+- [promedio-notas.brakvo](https://brakvo.pages.dev/ejemplos/promedio-notas.brakvo) — Promedio de notas / Grade average
+- [mayor-de-lista.brakvo](https://brakvo.pages.dev/ejemplos/mayor-de-lista.brakvo) — Mayor de una lista a mano / Largest in a list by hand
+- [listas-invertir-indice.brakvo](https://brakvo.pages.dev/ejemplos/listas-invertir-indice.brakvo) — Invertir lista e índice / Reverse list and index
+- [inventario-stock.brakvo](https://brakvo.pages.dev/ejemplos/inventario-stock.brakvo) — Inventario con mapa / Inventory with a map
+- [juego-dado-gana.brakvo](https://brakvo.pages.dev/ejemplos/juego-dado-gana.brakvo) — Juego de dado: gana o pierde / Dice game: win or lose
+- [persona-humana-mujer.brakvo](https://brakvo.pages.dev/ejemplos/persona-humana-mujer.brakvo) — Persona humana: mujer descrita / Human person: described woman
+- [human-person-english.brakvo](https://brakvo.pages.dev/ejemplos/human-person-english.brakvo) — Persona humana en inglés / Human person in English
+- [pagina-viva-tropical.brakvo](https://brakvo.pages.dev/ejemplos/pagina-viva-tropical.brakvo) — Página viva tropical / Tropical living page
+- [plataforma-viva-rosa.brakvo](https://brakvo.pages.dev/ejemplos/plataforma-viva-rosa.brakvo) — Plataforma viva rosa / Pink living platform
+- [app-viva-oceano.brakvo](https://brakvo.pages.dev/ejemplos/app-viva-oceano.brakvo) — App viva océano / Ocean living app
+- [juego-vivo-semilla-42.brakvo](https://brakvo.pages.dev/ejemplos/juego-vivo-semilla-42.brakvo) — Juego vivo semilla 42 / Living game seed 42
+- [english-lists-math.brakvo](https://brakvo.pages.dev/ejemplos/english-lists-math.brakvo) — Listas y matemáticas en inglés / Lists and math in English
+- [suma-cuadrados-formula.brakvo](https://brakvo.pages.dev/ejemplos/suma-cuadrados-formula.brakvo) — Suma de cuadrados como fórmula / Sum of squares as formula
+- [suma-impares-formula.brakvo](https://brakvo.pages.dev/ejemplos/suma-impares-formula.brakvo) — Suma de impares como fórmula / Sum of odds as formula
+- [tabla-multiplicar.brakvo](https://brakvo.pages.dev/ejemplos/tabla-multiplicar.brakvo) — Tabla de multiplicar del 7 / Times table of 7
+- [fizzbuzz.brakvo](https://brakvo.pages.dev/ejemplos/fizzbuzz.brakvo) — FizzBuzz 1 a 15 / FizzBuzz 1 to 15
+- [saludar-nombres.brakvo](https://brakvo.pages.dev/ejemplos/saludar-nombres.brakvo) — Saludar una lista de nombres / Greet a list of names
+- [filtrar-aprobados.brakvo](https://brakvo.pages.dev/ejemplos/filtrar-aprobados.brakvo) — Filtrar aprobados / Filter passing grades
+- [precios-con-ivu.brakvo](https://brakvo.pages.dev/ejemplos/precios-con-ivu.brakvo) — Precios con IVU en lista / Prices with tax in a list
+- [gen-suma-rango-1.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-1.brakvo) — Suma de 1 a 10 / Sum 1 to 10
+- [gen-suma-cuadrados-1.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-1.brakvo) — Suma de cuadrados hasta 1 / Sum of squares up to 1
+- [gen-fibonacci-1.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-1.brakvo) — Fibonacci de 1 / Fibonacci of 1
+- [gen-factorial-1.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-1.brakvo) — Factorial de 1 / Factorial of 1
+- [gen-es-primo-1.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-1.brakvo) — ¿Es primo 2? / Is 2 prime?
+- [gen-tabla-1.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-1.brakvo) — Tabla del 9 / Times table of 9
+- [gen-promedio-notas-1.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-1.brakvo) — Promedio de notas 1 / Grade average 1
+- [gen-mayor-lista-1.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-1.brakvo) — Mayor de [1, 9, 18, 4] / Largest of [1, 9, 18, 4]
+- [gen-filtrar-1.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-1.brakvo) — Filtrar mayores que 9 / Filter over 9
+- [gen-mapear-1.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-1.brakvo) — Multiplicar lista por 4 / Multiply list by 4
+- [gen-ordenar-1.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-1.brakvo) — Ordenar y sumar [1, 9, 18, 4] / Sort and sum [1, 9, 18, 4]
+- [gen-texto-titulo-1.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-1.brakvo) — Título: Luis de Ponce / Title: Luis from Ponce
+- [gen-texto-contar-1.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-1.brakvo) — Contar letras en sol / Count letters in sol
+- [gen-dinero-propina-1.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-1.brakvo) — Propina de $18 / Tip on $18
+- [gen-dinero-descuento-1.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-1.brakvo) — Descuento en $18 / Discount on $18
+- [gen-pagos-ivu-1.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-1.brakvo) — IVU de $18 / Tax on $18
+- [gen-pagos-cuotas-1.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-1.brakvo) — Cuotas de $54 / Installments of $54
+- [gen-estadistica-1.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-1.brakvo) — Estadística de [1, 9, 18, 4] / Statistics of [1, 9, 18, 4]
+- [gen-colores-rgb-1.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-1.brakvo) — RGB 2,27,36 a hex / RGB 2,27,36 to hex
+- [gen-colores-hsl-1.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-1.brakvo) — HSL 3 a hex / HSL 3 to hex
+- [gen-fechas-1.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-1.brakvo) — Días de 2001-10 / Days in 2001-10
+- [gen-aleatorio-1.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-1.brakvo) — Aleatorio semilla 1 / Random seed 1
+- [gen-personaje-1.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-1.brakvo) — Personaje semilla 1 / Character seed 1
+- [gen-mundo-1.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-1.brakvo) — Mundo semilla 1 / World seed 1
+- [gen-enemigo-1.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-1.brakvo) — Enemigo semilla 1001 / Enemy seed 1001
+- [gen-nombre-paleta-1.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-1.brakvo) — Nombre y paleta semilla 1001 / Name and palette seed 1001
+- [gen-melodia-nivel-1.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-1.brakvo) — Melodía y nivel semilla 1001 / Melody and level seed 1001
+- [gen-assets-sprite-1.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-1.brakvo) — Sprite semilla 1001 / Sprite seed 1001
+- [gen-juegos3d-distancia-1.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-1.brakvo) — Distancia 3D 9,4,1 / 3D distance 9,4,1
+- [gen-juegos3d-nivel-1.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-1.brakvo) — Nivel 3D semilla 1 / 3D level seed 1
+- [gen-voz-1.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-1.brakvo) — Nota 41 y ritmo 81 / Note 41 and rhythm 81
+- [gen-comunidad-1.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-1.brakvo) — Nivel con 25 puntos / Level with 25 points
+- [gen-nube-1.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-1.brakvo) — Nube: quedan de 100 / Cloud: remaining of 100
+- [gen-validacion-1.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-1.brakvo) — Validar usuario 1 / Validate user 1
+- [gen-hipotenusa-1.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-1.brakvo) — Hipotenusa 9 y 4 / Hypotenuse 9 and 4
+- [gen-mcd-mcm-1.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-1.brakvo) — MCD y MCM de 54 y 32 / GCD and LCM of 54 and 32
+- [gen-porcentaje-1.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-1.brakvo) — 6% de 180 / 6% of 180
+- [gen-temperatura-1.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-1.brakvo) — -19°C a Fahrenheit / -19°C to Fahrenheit
+- [gen-area-1.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-1.brakvo) — Área radio 9 / Area radius 9
+- [gen-interes-1.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-1.brakvo) — Interés $180 al 6% / Interest $180 at 6%
+- [gen-inventario-1.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-1.brakvo) — Inventario Panadería Sol 1 / Inventory Panadería Sol 1
+- [gen-carrito-1.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-1.brakvo) — Carrito 1 / Cart 1
+- [gen-estructura-1.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-1.brakvo) — Luis de Ponce / Luis from Ponce
+- [gen-persona-humana-1.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-1.brakvo) — Persona hombre 55 años / Person hombre 55 years
+- [gen-pagina-viva-1.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-1.brakvo) — Página Panadería Sol oro / Page Panadería Sol oro
+- [gen-plataforma-viva-1.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-1.brakvo) — Plataforma Ponce oro / Platform Ponce oro
+- [gen-app-viva-1.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-1.brakvo) — App Panadería Sol oro / App Panadería Sol oro
+- [gen-juego-vivo-1.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-1.brakvo) — Juego vivo semilla 1001 / Living game seed 1001
+- [gen-json-1.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-1.brakvo) — JSON de Luis nivel 9 / JSON of Luis level 9
+- [gen-mapas-1.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-1.brakvo) — Mapa de Luis / Map of Luis
+- [gen-listas-unicos-1.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-1.brakvo) — Únicos y trozos 1 / Unique and chunks 1
+- [gen-suma-rango-2.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-2.brakvo) — Suma de 1 a 20 / Sum 1 to 20
+- [gen-suma-cuadrados-2.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-2.brakvo) — Suma de cuadrados hasta 2 / Sum of squares up to 2
+- [gen-fibonacci-2.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-2.brakvo) — Fibonacci de 2 / Fibonacci of 2
+- [gen-factorial-2.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-2.brakvo) — Factorial de 2 / Factorial of 2
+- [gen-es-primo-2.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-2.brakvo) — ¿Es primo 3? / Is 3 prime?
+- [gen-tabla-2.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-2.brakvo) — Tabla del 16 / Times table of 16
+- [gen-promedio-notas-2.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-2.brakvo) — Promedio de notas 2 / Grade average 2
+- [gen-mayor-lista-2.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-2.brakvo) — Mayor de [2, 16, 31, 7] / Largest of [2, 16, 31, 7]
+- [gen-filtrar-2.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-2.brakvo) — Filtrar mayores que 16 / Filter over 16
+- [gen-mapear-2.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-2.brakvo) — Multiplicar lista por 7 / Multiply list by 7
+- [gen-ordenar-2.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-2.brakvo) — Ordenar y sumar [2, 16, 31, 7] / Sort and sum [2, 16, 31, 7]
+- [gen-texto-titulo-2.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-2.brakvo) — Título: María de Bayamón / Title: María from Bayamón
+- [gen-texto-contar-2.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-2.brakvo) — Contar letras en número / Count letters in número
+- [gen-dinero-propina-2.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-2.brakvo) — Propina de $31 / Tip on $31
+- [gen-dinero-descuento-2.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-2.brakvo) — Descuento en $31 / Discount on $31
+- [gen-pagos-ivu-2.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-2.brakvo) — IVU de $31 / Tax on $31
+- [gen-pagos-cuotas-2.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-2.brakvo) — Cuotas de $93 / Installments of $93
+- [gen-estadistica-2.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-2.brakvo) — Estadística de [2, 16, 31, 7] / Statistics of [2, 16, 31, 7]
+- [gen-colores-rgb-2.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-2.brakvo) — RGB 4,48,62 a hex / RGB 4,48,62 to hex
+- [gen-colores-hsl-2.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-2.brakvo) — HSL 6 a hex / HSL 6 to hex
+- [gen-fechas-2.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-2.brakvo) — Días de 2002-5 / Days in 2002-5
+- [gen-aleatorio-2.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-2.brakvo) — Aleatorio semilla 2 / Random seed 2
+- [gen-personaje-2.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-2.brakvo) — Personaje semilla 2 / Character seed 2
+- [gen-mundo-2.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-2.brakvo) — Mundo semilla 2 / World seed 2
+- [gen-enemigo-2.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-2.brakvo) — Enemigo semilla 1002 / Enemy seed 1002
+- [gen-nombre-paleta-2.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-2.brakvo) — Nombre y paleta semilla 1002 / Name and palette seed 1002
+- [gen-melodia-nivel-2.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-2.brakvo) — Melodía y nivel semilla 1002 / Melody and level seed 1002
+- [gen-assets-sprite-2.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-2.brakvo) — Sprite semilla 1002 / Sprite seed 1002
+- [gen-juegos3d-distancia-2.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-2.brakvo) — Distancia 3D 16,7,2 / 3D distance 16,7,2
+- [gen-juegos3d-nivel-2.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-2.brakvo) — Nivel 3D semilla 2 / 3D level seed 2
+- [gen-voz-2.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-2.brakvo) — Nota 42 y ritmo 82 / Note 42 and rhythm 82
+- [gen-comunidad-2.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-2.brakvo) — Nivel con 50 puntos / Level with 50 points
+- [gen-nube-2.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-2.brakvo) — Nube: quedan de 200 / Cloud: remaining of 200
+- [gen-validacion-2.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-2.brakvo) — Validar usuario 2 / Validate user 2
+- [gen-hipotenusa-2.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-2.brakvo) — Hipotenusa 16 y 7 / Hypotenuse 16 and 7
+- [gen-mcd-mcm-2.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-2.brakvo) — MCD y MCM de 96 y 56 / GCD and LCM of 96 and 56
+- [gen-porcentaje-2.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-2.brakvo) — 7% de 310 / 7% of 310
+- [gen-temperatura-2.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-2.brakvo) — -18°C a Fahrenheit / -18°C to Fahrenheit
+- [gen-area-2.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-2.brakvo) — Área radio 16 / Area radius 16
+- [gen-interes-2.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-2.brakvo) — Interés $310 al 9% / Interest $310 at 9%
+- [gen-inventario-2.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-2.brakvo) — Inventario Estudio Arte 2 / Inventory Estudio Arte 2
+- [gen-carrito-2.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-2.brakvo) — Carrito 2 / Cart 2
+- [gen-estructura-2.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-2.brakvo) — María de Bayamón / María from Bayamón
+- [gen-persona-humana-2.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-2.brakvo) — Persona mujer 21 años / Person mujer 21 years
+- [gen-pagina-viva-2.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-2.brakvo) — Página Estudio Arte aurora / Page Estudio Arte aurora
+- [gen-plataforma-viva-2.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-2.brakvo) — Plataforma Bayamón aurora / Platform Bayamón aurora
+- [gen-app-viva-2.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-2.brakvo) — App Estudio Arte aurora / App Estudio Arte aurora
+- [gen-juego-vivo-2.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-2.brakvo) — Juego vivo semilla 1002 / Living game seed 1002
+- [gen-json-2.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-2.brakvo) — JSON de María nivel 16 / JSON of María level 16
+- [gen-mapas-2.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-2.brakvo) — Mapa de María / Map of María
+- [gen-listas-unicos-2.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-2.brakvo) — Únicos y trozos 2 / Unique and chunks 2
+- [gen-suma-rango-3.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-3.brakvo) — Suma de 1 a 30 / Sum 1 to 30
+- [gen-suma-cuadrados-3.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-3.brakvo) — Suma de cuadrados hasta 3 / Sum of squares up to 3
+- [gen-fibonacci-3.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-3.brakvo) — Fibonacci de 3 / Fibonacci of 3
+- [gen-factorial-3.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-3.brakvo) — Factorial de 3 / Factorial of 3
+- [gen-es-primo-3.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-3.brakvo) — ¿Es primo 4? / Is 4 prime?
+- [gen-tabla-3.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-3.brakvo) — Tabla del 23 / Times table of 23
+- [gen-promedio-notas-3.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-3.brakvo) — Promedio de notas 3 / Grade average 3
+- [gen-mayor-lista-3.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-3.brakvo) — Mayor de [3, 23, 44, 10] / Largest of [3, 23, 44, 10]
+- [gen-filtrar-3.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-3.brakvo) — Filtrar mayores que 23 / Filter over 23
+- [gen-mapear-3.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-3.brakvo) — Multiplicar lista por 10 / Multiply list by 10
+- [gen-ordenar-3.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-3.brakvo) — Ordenar y sumar [3, 23, 44, 10] / Sort and sum [3, 23, 44, 10]
+- [gen-texto-titulo-3.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-3.brakvo) — Título: José de Fajardo / Title: José from Fajardo
+- [gen-texto-contar-3.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-3.brakvo) — Contar letras en puerto / Count letters in puerto
+- [gen-dinero-propina-3.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-3.brakvo) — Propina de $44 / Tip on $44
+- [gen-dinero-descuento-3.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-3.brakvo) — Descuento en $44 / Discount on $44
+- [gen-pagos-ivu-3.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-3.brakvo) — IVU de $44 / Tax on $44
+- [gen-pagos-cuotas-3.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-3.brakvo) — Cuotas de $132 / Installments of $132
+- [gen-estadistica-3.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-3.brakvo) — Estadística de [3, 23, 44, 10] / Statistics of [3, 23, 44, 10]
+- [gen-colores-rgb-3.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-3.brakvo) — RGB 6,69,88 a hex / RGB 6,69,88 to hex
+- [gen-colores-hsl-3.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-3.brakvo) — HSL 9 a hex / HSL 9 to hex
+- [gen-fechas-3.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-3.brakvo) — Días de 2003-12 / Days in 2003-12
+- [gen-aleatorio-3.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-3.brakvo) — Aleatorio semilla 3 / Random seed 3
+- [gen-personaje-3.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-3.brakvo) — Personaje semilla 3 / Character seed 3
+- [gen-mundo-3.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-3.brakvo) — Mundo semilla 3 / World seed 3
+- [gen-enemigo-3.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-3.brakvo) — Enemigo semilla 1003 / Enemy seed 1003
+- [gen-nombre-paleta-3.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-3.brakvo) — Nombre y paleta semilla 1003 / Name and palette seed 1003
+- [gen-melodia-nivel-3.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-3.brakvo) — Melodía y nivel semilla 1003 / Melody and level seed 1003
+- [gen-assets-sprite-3.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-3.brakvo) — Sprite semilla 1003 / Sprite seed 1003
+- [gen-juegos3d-distancia-3.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-3.brakvo) — Distancia 3D 23,10,3 / 3D distance 23,10,3
+- [gen-juegos3d-nivel-3.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-3.brakvo) — Nivel 3D semilla 3 / 3D level seed 3
+- [gen-voz-3.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-3.brakvo) — Nota 43 y ritmo 83 / Note 43 and rhythm 83
+- [gen-comunidad-3.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-3.brakvo) — Nivel con 75 puntos / Level with 75 points
+- [gen-nube-3.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-3.brakvo) — Nube: quedan de 300 / Cloud: remaining of 300
+- [gen-validacion-3.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-3.brakvo) — Validar usuario 3 / Validate user 3
+- [gen-hipotenusa-3.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-3.brakvo) — Hipotenusa 23 y 10 / Hypotenuse 23 and 10
+- [gen-mcd-mcm-3.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-3.brakvo) — MCD y MCM de 138 y 80 / GCD and LCM of 138 and 80
+- [gen-porcentaje-3.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-3.brakvo) — 8% de 440 / 8% of 440
+- [gen-temperatura-3.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-3.brakvo) — -17°C a Fahrenheit / -17°C to Fahrenheit
+- [gen-area-3.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-3.brakvo) — Área radio 23 / Area radius 23
+- [gen-interes-3.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-3.brakvo) — Interés $440 al 12% / Interest $440 at 12%
+- [gen-inventario-3.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-3.brakvo) — Inventario Tacos Pepe 3 / Inventory Tacos Pepe 3
+- [gen-carrito-3.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-3.brakvo) — Carrito 3 / Cart 3
+- [gen-estructura-3.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-3.brakvo) — José de Fajardo / José from Fajardo
+- [gen-persona-humana-3.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-3.brakvo) — Persona hombre 58 años / Person hombre 58 years
+- [gen-pagina-viva-3.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-3.brakvo) — Página Tacos Pepe tropical / Page Tacos Pepe tropical
+- [gen-plataforma-viva-3.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-3.brakvo) — Plataforma Fajardo tropical / Platform Fajardo tropical
+- [gen-app-viva-3.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-3.brakvo) — App Tacos Pepe tropical / App Tacos Pepe tropical
+- [gen-juego-vivo-3.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-3.brakvo) — Juego vivo semilla 1003 / Living game seed 1003
+- [gen-json-3.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-3.brakvo) — JSON de José nivel 23 / JSON of José level 23
+- [gen-mapas-3.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-3.brakvo) — Mapa de José / Map of José
+- [gen-listas-unicos-3.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-3.brakvo) — Únicos y trozos 3 / Unique and chunks 3
+- [gen-suma-rango-4.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-4.brakvo) — Suma de 1 a 40 / Sum 1 to 40
+- [gen-suma-cuadrados-4.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-4.brakvo) — Suma de cuadrados hasta 4 / Sum of squares up to 4
+- [gen-fibonacci-4.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-4.brakvo) — Fibonacci de 4 / Fibonacci of 4
+- [gen-factorial-4.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-4.brakvo) — Factorial de 4 / Factorial of 4
+- [gen-es-primo-4.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-4.brakvo) — ¿Es primo 5? / Is 5 prime?
+- [gen-tabla-4.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-4.brakvo) — Tabla del 30 / Times table of 30
+- [gen-promedio-notas-4.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-4.brakvo) — Promedio de notas 4 / Grade average 4
+- [gen-mayor-lista-4.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-4.brakvo) — Mayor de [4, 30, 57, 13] / Largest of [4, 30, 57, 13]
+- [gen-filtrar-4.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-4.brakvo) — Filtrar mayores que 30 / Filter over 30
+- [gen-mapear-4.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-4.brakvo) — Multiplicar lista por 13 / Multiply list by 13
+- [gen-ordenar-4.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-4.brakvo) — Ordenar y sumar [4, 30, 57, 13] / Sort and sum [4, 30, 57, 13]
+- [gen-texto-titulo-4.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-4.brakvo) — Título: Carmen de Cayey / Title: Carmen from Cayey
+- [gen-texto-contar-4.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-4.brakvo) — Contar letras en luna / Count letters in luna
+- [gen-dinero-propina-4.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-4.brakvo) — Propina de $57 / Tip on $57
+- [gen-dinero-descuento-4.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-4.brakvo) — Descuento en $57 / Discount on $57
+- [gen-pagos-ivu-4.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-4.brakvo) — IVU de $57 / Tax on $57
+- [gen-pagos-cuotas-4.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-4.brakvo) — Cuotas de $171 / Installments of $171
+- [gen-estadistica-4.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-4.brakvo) — Estadística de [4, 30, 57, 13] / Statistics of [4, 30, 57, 13]
+- [gen-colores-rgb-4.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-4.brakvo) — RGB 8,90,114 a hex / RGB 8,90,114 to hex
+- [gen-colores-hsl-4.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-4.brakvo) — HSL 12 a hex / HSL 12 to hex
+- [gen-fechas-4.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-4.brakvo) — Días de 2004-7 / Days in 2004-7
+- [gen-aleatorio-4.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-4.brakvo) — Aleatorio semilla 4 / Random seed 4
+- [gen-personaje-4.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-4.brakvo) — Personaje semilla 4 / Character seed 4
+- [gen-mundo-4.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-4.brakvo) — Mundo semilla 4 / World seed 4
+- [gen-enemigo-4.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-4.brakvo) — Enemigo semilla 1004 / Enemy seed 1004
+- [gen-nombre-paleta-4.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-4.brakvo) — Nombre y paleta semilla 1004 / Name and palette seed 1004
+- [gen-melodia-nivel-4.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-4.brakvo) — Melodía y nivel semilla 1004 / Melody and level seed 1004
+- [gen-assets-sprite-4.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-4.brakvo) — Sprite semilla 1004 / Sprite seed 1004
+- [gen-juegos3d-distancia-4.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-4.brakvo) — Distancia 3D 30,13,4 / 3D distance 30,13,4
+- [gen-juegos3d-nivel-4.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-4.brakvo) — Nivel 3D semilla 4 / 3D level seed 4
+- [gen-voz-4.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-4.brakvo) — Nota 44 y ritmo 84 / Note 44 and rhythm 84
+- [gen-comunidad-4.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-4.brakvo) — Nivel con 100 puntos / Level with 100 points
+- [gen-nube-4.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-4.brakvo) — Nube: quedan de 400 / Cloud: remaining of 400
+- [gen-validacion-4.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-4.brakvo) — Validar usuario 4 / Validate user 4
+- [gen-hipotenusa-4.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-4.brakvo) — Hipotenusa 30 y 13 / Hypotenuse 30 and 13
+- [gen-mcd-mcm-4.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-4.brakvo) — MCD y MCM de 180 y 104 / GCD and LCM of 180 and 104
+- [gen-porcentaje-4.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-4.brakvo) — 9% de 570 / 9% of 570
+- [gen-temperatura-4.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-4.brakvo) — -16°C a Fahrenheit / -16°C to Fahrenheit
+- [gen-area-4.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-4.brakvo) — Área radio 30 / Area radius 30
+- [gen-interes-4.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-4.brakvo) — Interés $570 al 3% / Interest $570 at 3%
+- [gen-inventario-4.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-4.brakvo) — Inventario Taller Bravo 4 / Inventory Taller Bravo 4
+- [gen-carrito-4.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-4.brakvo) — Carrito 4 / Cart 4
+- [gen-estructura-4.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-4.brakvo) — Carmen de Cayey / Carmen from Cayey
+- [gen-persona-humana-4.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-4.brakvo) — Persona mujer 24 años / Person mujer 24 years
+- [gen-pagina-viva-4.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-4.brakvo) — Página Taller Bravo fuego / Page Taller Bravo fuego
+- [gen-plataforma-viva-4.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-4.brakvo) — Plataforma Cayey fuego / Platform Cayey fuego
+- [gen-app-viva-4.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-4.brakvo) — App Taller Bravo fuego / App Taller Bravo fuego
+- [gen-juego-vivo-4.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-4.brakvo) — Juego vivo semilla 1004 / Living game seed 1004
+- [gen-json-4.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-4.brakvo) — JSON de Carmen nivel 30 / JSON of Carmen level 30
+- [gen-mapas-4.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-4.brakvo) — Mapa de Carmen / Map of Carmen
+- [gen-listas-unicos-4.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-4.brakvo) — Únicos y trozos 4 / Unique and chunks 4
+- [gen-suma-rango-5.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-5.brakvo) — Suma de 1 a 50 / Sum 1 to 50
+- [gen-suma-cuadrados-5.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-5.brakvo) — Suma de cuadrados hasta 5 / Sum of squares up to 5
+- [gen-fibonacci-5.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-5.brakvo) — Fibonacci de 5 / Fibonacci of 5
+- [gen-factorial-5.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-5.brakvo) — Factorial de 5 / Factorial of 5
+- [gen-es-primo-5.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-5.brakvo) — ¿Es primo 6? / Is 6 prime?
+- [gen-tabla-5.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-5.brakvo) — Tabla del 37 / Times table of 37
+- [gen-promedio-notas-5.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-5.brakvo) — Promedio de notas 5 / Grade average 5
+- [gen-mayor-lista-5.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-5.brakvo) — Mayor de [5, 37, 70, 16] / Largest of [5, 37, 70, 16]
+- [gen-filtrar-5.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-5.brakvo) — Filtrar mayores que 37 / Filter over 37
+- [gen-mapear-5.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-5.brakvo) — Multiplicar lista por 16 / Multiply list by 16
+- [gen-ordenar-5.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-5.brakvo) — Ordenar y sumar [5, 37, 70, 16] / Sort and sum [5, 37, 70, 16]
+- [gen-texto-titulo-5.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-5.brakvo) — Título: Pedro de Hatillo / Title: Pedro from Hatillo
+- [gen-texto-contar-5.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-5.brakvo) — Contar letras en código / Count letters in código
+- [gen-dinero-propina-5.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-5.brakvo) — Propina de $70 / Tip on $70
+- [gen-dinero-descuento-5.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-5.brakvo) — Descuento en $70 / Discount on $70
+- [gen-pagos-ivu-5.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-5.brakvo) — IVU de $70 / Tax on $70
+- [gen-pagos-cuotas-5.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-5.brakvo) — Cuotas de $210 / Installments of $210
+- [gen-estadistica-5.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-5.brakvo) — Estadística de [5, 37, 70, 16] / Statistics of [5, 37, 70, 16]
+- [gen-colores-rgb-5.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-5.brakvo) — RGB 10,111,140 a hex / RGB 10,111,140 to hex
+- [gen-colores-hsl-5.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-5.brakvo) — HSL 15 a hex / HSL 15 to hex
+- [gen-fechas-5.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-5.brakvo) — Días de 2005-2 / Days in 2005-2
+- [gen-aleatorio-5.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-5.brakvo) — Aleatorio semilla 5 / Random seed 5
+- [gen-personaje-5.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-5.brakvo) — Personaje semilla 5 / Character seed 5
+- [gen-mundo-5.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-5.brakvo) — Mundo semilla 5 / World seed 5
+- [gen-enemigo-5.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-5.brakvo) — Enemigo semilla 1005 / Enemy seed 1005
+- [gen-nombre-paleta-5.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-5.brakvo) — Nombre y paleta semilla 1005 / Name and palette seed 1005
+- [gen-melodia-nivel-5.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-5.brakvo) — Melodía y nivel semilla 1005 / Melody and level seed 1005
+- [gen-assets-sprite-5.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-5.brakvo) — Sprite semilla 1005 / Sprite seed 1005
+- [gen-juegos3d-distancia-5.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-5.brakvo) — Distancia 3D 37,16,5 / 3D distance 37,16,5
+- [gen-juegos3d-nivel-5.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-5.brakvo) — Nivel 3D semilla 5 / 3D level seed 5
+- [gen-voz-5.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-5.brakvo) — Nota 45 y ritmo 85 / Note 45 and rhythm 85
+- [gen-comunidad-5.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-5.brakvo) — Nivel con 125 puntos / Level with 125 points
+- [gen-nube-5.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-5.brakvo) — Nube: quedan de 500 / Cloud: remaining of 500
+- [gen-validacion-5.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-5.brakvo) — Validar usuario 5 / Validate user 5
+- [gen-hipotenusa-5.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-5.brakvo) — Hipotenusa 37 y 16 / Hypotenuse 37 and 16
+- [gen-mcd-mcm-5.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-5.brakvo) — MCD y MCM de 222 y 128 / GCD and LCM of 222 and 128
+- [gen-porcentaje-5.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-5.brakvo) — 10% de 700 / 10% of 700
+- [gen-temperatura-5.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-5.brakvo) — -15°C a Fahrenheit / -15°C to Fahrenheit
+- [gen-area-5.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-5.brakvo) — Área radio 37 / Area radius 37
+- [gen-interes-5.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-5.brakvo) — Interés $700 al 6% / Interest $700 at 6%
+- [gen-inventario-5.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-5.brakvo) — Inventario Colmado Luna 5 / Inventory Colmado Luna 5
+- [gen-carrito-5.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-5.brakvo) — Carrito 5 / Cart 5
+- [gen-estructura-5.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-5.brakvo) — Pedro de Hatillo / Pedro from Hatillo
+- [gen-persona-humana-5.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-5.brakvo) — Persona hombre 61 años / Person hombre 61 years
+- [gen-pagina-viva-5.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-5.brakvo) — Página Colmado Luna oceano / Page Colmado Luna oceano
+- [gen-plataforma-viva-5.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-5.brakvo) — Plataforma Hatillo oceano / Platform Hatillo oceano
+- [gen-app-viva-5.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-5.brakvo) — App Colmado Luna oceano / App Colmado Luna oceano
+- [gen-juego-vivo-5.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-5.brakvo) — Juego vivo semilla 1005 / Living game seed 1005
+- [gen-json-5.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-5.brakvo) — JSON de Pedro nivel 37 / JSON of Pedro level 37
+- [gen-mapas-5.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-5.brakvo) — Mapa de Pedro / Map of Pedro
+- [gen-listas-unicos-5.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-5.brakvo) — Únicos y trozos 5 / Unique and chunks 5
+- [gen-suma-rango-6.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-6.brakvo) — Suma de 1 a 60 / Sum 1 to 60
+- [gen-suma-cuadrados-6.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-6.brakvo) — Suma de cuadrados hasta 6 / Sum of squares up to 6
+- [gen-fibonacci-6.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-6.brakvo) — Fibonacci de 6 / Fibonacci of 6
+- [gen-factorial-6.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-6.brakvo) — Factorial de 6 / Factorial of 6
+- [gen-es-primo-6.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-6.brakvo) — ¿Es primo 7? / Is 7 prime?
+- [gen-tabla-6.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-6.brakvo) — Tabla del 44 / Times table of 44
+- [gen-promedio-notas-6.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-6.brakvo) — Promedio de notas 6 / Grade average 6
+- [gen-mayor-lista-6.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-6.brakvo) — Mayor de [6, 44, 83, 19] / Largest of [6, 44, 83, 19]
+- [gen-filtrar-6.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-6.brakvo) — Filtrar mayores que 44 / Filter over 44
+- [gen-mapear-6.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-6.brakvo) — Multiplicar lista por 19 / Multiply list by 19
+- [gen-ordenar-6.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-6.brakvo) — Ordenar y sumar [6, 44, 83, 19] / Sort and sum [6, 44, 83, 19]
+- [gen-texto-titulo-6.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-6.brakvo) — Título: Lucía de San Germán / Title: Lucía from San Germán
+- [gen-texto-contar-6.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-6.brakvo) — Contar letras en rico / Count letters in rico
+- [gen-dinero-propina-6.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-6.brakvo) — Propina de $83 / Tip on $83
+- [gen-dinero-descuento-6.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-6.brakvo) — Descuento en $83 / Discount on $83
+- [gen-pagos-ivu-6.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-6.brakvo) — IVU de $83 / Tax on $83
+- [gen-pagos-cuotas-6.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-6.brakvo) — Cuotas de $249 / Installments of $249
+- [gen-estadistica-6.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-6.brakvo) — Estadística de [6, 44, 83, 19] / Statistics of [6, 44, 83, 19]
+- [gen-colores-rgb-6.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-6.brakvo) — RGB 12,132,166 a hex / RGB 12,132,166 to hex
+- [gen-colores-hsl-6.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-6.brakvo) — HSL 18 a hex / HSL 18 to hex
+- [gen-fechas-6.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-6.brakvo) — Días de 2006-9 / Days in 2006-9
+- [gen-aleatorio-6.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-6.brakvo) — Aleatorio semilla 6 / Random seed 6
+- [gen-personaje-6.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-6.brakvo) — Personaje semilla 6 / Character seed 6
+- [gen-mundo-6.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-6.brakvo) — Mundo semilla 6 / World seed 6
+- [gen-enemigo-6.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-6.brakvo) — Enemigo semilla 1006 / Enemy seed 1006
+- [gen-nombre-paleta-6.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-6.brakvo) — Nombre y paleta semilla 1006 / Name and palette seed 1006
+- [gen-melodia-nivel-6.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-6.brakvo) — Melodía y nivel semilla 1006 / Melody and level seed 1006
+- [gen-assets-sprite-6.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-6.brakvo) — Sprite semilla 1006 / Sprite seed 1006
+- [gen-juegos3d-distancia-6.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-6.brakvo) — Distancia 3D 44,19,6 / 3D distance 44,19,6
+- [gen-juegos3d-nivel-6.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-6.brakvo) — Nivel 3D semilla 6 / 3D level seed 6
+- [gen-voz-6.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-6.brakvo) — Nota 46 y ritmo 86 / Note 46 and rhythm 86
+- [gen-comunidad-6.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-6.brakvo) — Nivel con 150 puntos / Level with 150 points
+- [gen-nube-6.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-6.brakvo) — Nube: quedan de 600 / Cloud: remaining of 600
+- [gen-validacion-6.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-6.brakvo) — Validar usuario 6 / Validate user 6
+- [gen-hipotenusa-6.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-6.brakvo) — Hipotenusa 44 y 19 / Hypotenuse 44 and 19
+- [gen-mcd-mcm-6.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-6.brakvo) — MCD y MCM de 264 y 152 / GCD and LCM of 264 and 152
+- [gen-porcentaje-6.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-6.brakvo) — 11% de 830 / 11% of 830
+- [gen-temperatura-6.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-6.brakvo) — -14°C a Fahrenheit / -14°C to Fahrenheit
+- [gen-area-6.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-6.brakvo) — Área radio 44 / Area radius 44
+- [gen-interes-6.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-6.brakvo) — Interés $830 al 9% / Interest $830 at 9%
+- [gen-inventario-6.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-6.brakvo) — Inventario Flores Rosa 6 / Inventory Flores Rosa 6
+- [gen-carrito-6.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-6.brakvo) — Carrito 6 / Cart 6
+- [gen-estructura-6.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-6.brakvo) — Lucía de San Germán / Lucía from San Germán
+- [gen-persona-humana-6.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-6.brakvo) — Persona mujer 27 años / Person mujer 27 years
+- [gen-pagina-viva-6.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-6.brakvo) — Página Flores Rosa rosa / Page Flores Rosa rosa
+- [gen-plataforma-viva-6.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-6.brakvo) — Plataforma San Germán rosa / Platform San Germán rosa
+- [gen-app-viva-6.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-6.brakvo) — App Flores Rosa rosa / App Flores Rosa rosa
+- [gen-juego-vivo-6.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-6.brakvo) — Juego vivo semilla 1006 / Living game seed 1006
+- [gen-json-6.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-6.brakvo) — JSON de Lucía nivel 44 / JSON of Lucía level 44
+- [gen-mapas-6.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-6.brakvo) — Mapa de Lucía / Map of Lucía
+- [gen-listas-unicos-6.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-6.brakvo) — Únicos y trozos 6 / Unique and chunks 6
+- [gen-suma-rango-7.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-7.brakvo) — Suma de 1 a 70 / Sum 1 to 70
+- [gen-suma-cuadrados-7.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-7.brakvo) — Suma de cuadrados hasta 7 / Sum of squares up to 7
+- [gen-fibonacci-7.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-7.brakvo) — Fibonacci de 7 / Fibonacci of 7
+- [gen-factorial-7.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-7.brakvo) — Factorial de 7 / Factorial of 7
+- [gen-es-primo-7.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-7.brakvo) — ¿Es primo 8? / Is 8 prime?
+- [gen-tabla-7.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-7.brakvo) — Tabla del 51 / Times table of 51
+- [gen-promedio-notas-7.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-7.brakvo) — Promedio de notas 7 / Grade average 7
+- [gen-mayor-lista-7.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-7.brakvo) — Mayor de [7, 51, 6, 22] / Largest of [7, 51, 6, 22]
+- [gen-filtrar-7.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-7.brakvo) — Filtrar mayores que 51 / Filter over 51
+- [gen-mapear-7.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-7.brakvo) — Multiplicar lista por 22 / Multiply list by 22
+- [gen-ordenar-7.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-7.brakvo) — Ordenar y sumar [7, 51, 6, 22] / Sort and sum [7, 51, 6, 22]
+- [gen-texto-titulo-7.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-7.brakvo) — Título: Miguel de Humacao / Title: Miguel from Humacao
+- [gen-texto-contar-7.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-7.brakvo) — Contar letras en estrella / Count letters in estrella
+- [gen-dinero-propina-7.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-7.brakvo) — Propina de $6 / Tip on $6
+- [gen-dinero-descuento-7.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-7.brakvo) — Descuento en $6 / Discount on $6
+- [gen-pagos-ivu-7.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-7.brakvo) — IVU de $6 / Tax on $6
+- [gen-pagos-cuotas-7.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-7.brakvo) — Cuotas de $18 / Installments of $18
+- [gen-estadistica-7.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-7.brakvo) — Estadística de [7, 51, 6, 22] / Statistics of [7, 51, 6, 22]
+- [gen-colores-rgb-7.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-7.brakvo) — RGB 14,153,12 a hex / RGB 14,153,12 to hex
+- [gen-colores-hsl-7.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-7.brakvo) — HSL 21 a hex / HSL 21 to hex
+- [gen-fechas-7.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-7.brakvo) — Días de 2007-4 / Days in 2007-4
+- [gen-aleatorio-7.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-7.brakvo) — Aleatorio semilla 7 / Random seed 7
+- [gen-personaje-7.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-7.brakvo) — Personaje semilla 7 / Character seed 7
+- [gen-mundo-7.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-7.brakvo) — Mundo semilla 7 / World seed 7
+- [gen-enemigo-7.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-7.brakvo) — Enemigo semilla 1007 / Enemy seed 1007
+- [gen-nombre-paleta-7.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-7.brakvo) — Nombre y paleta semilla 1007 / Name and palette seed 1007
+- [gen-melodia-nivel-7.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-7.brakvo) — Melodía y nivel semilla 1007 / Melody and level seed 1007
+- [gen-assets-sprite-7.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-7.brakvo) — Sprite semilla 1007 / Sprite seed 1007
+- [gen-juegos3d-distancia-7.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-7.brakvo) — Distancia 3D 51,22,7 / 3D distance 51,22,7
+- [gen-juegos3d-nivel-7.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-7.brakvo) — Nivel 3D semilla 7 / 3D level seed 7
+- [gen-voz-7.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-7.brakvo) — Nota 47 y ritmo 87 / Note 47 and rhythm 87
+- [gen-comunidad-7.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-7.brakvo) — Nivel con 175 puntos / Level with 175 points
+- [gen-nube-7.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-7.brakvo) — Nube: quedan de 700 / Cloud: remaining of 700
+- [gen-validacion-7.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-7.brakvo) — Validar usuario 7 / Validate user 7
+- [gen-hipotenusa-7.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-7.brakvo) — Hipotenusa 51 y 22 / Hypotenuse 51 and 22
+- [gen-mcd-mcm-7.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-7.brakvo) — MCD y MCM de 306 y 176 / GCD and LCM of 306 and 176
+- [gen-porcentaje-7.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-7.brakvo) — 12% de 60 / 12% of 60
+- [gen-temperatura-7.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-7.brakvo) — -13°C a Fahrenheit / -13°C to Fahrenheit
+- [gen-area-7.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-7.brakvo) — Área radio 51 / Area radius 51
+- [gen-interes-7.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-7.brakvo) — Interés $60 al 12% / Interest $60 at 12%
+- [gen-inventario-7.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-7.brakvo) — Inventario Café Boricua 7 / Inventory Café Boricua 7
+- [gen-carrito-7.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-7.brakvo) — Carrito 7 / Cart 7
+- [gen-estructura-7.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-7.brakvo) — Miguel de Humacao / Miguel from Humacao
+- [gen-persona-humana-7.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-7.brakvo) — Persona hombre 64 años / Person hombre 64 years
+- [gen-pagina-viva-7.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-7.brakvo) — Página Café Boricua minimal / Page Café Boricua minimal
+- [gen-plataforma-viva-7.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-7.brakvo) — Plataforma Humacao minimal / Platform Humacao minimal
+- [gen-app-viva-7.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-7.brakvo) — App Café Boricua minimal / App Café Boricua minimal
+- [gen-juego-vivo-7.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-7.brakvo) — Juego vivo semilla 1007 / Living game seed 1007
+- [gen-json-7.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-7.brakvo) — JSON de Miguel nivel 51 / JSON of Miguel level 51
+- [gen-mapas-7.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-7.brakvo) — Mapa de Miguel / Map of Miguel
+- [gen-listas-unicos-7.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-7.brakvo) — Únicos y trozos 7 / Unique and chunks 7
+- [gen-suma-rango-8.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-8.brakvo) — Suma de 1 a 80 / Sum 1 to 80
+- [gen-suma-cuadrados-8.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-8.brakvo) — Suma de cuadrados hasta 8 / Sum of squares up to 8
+- [gen-fibonacci-8.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-8.brakvo) — Fibonacci de 8 / Fibonacci of 8
+- [gen-factorial-8.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-8.brakvo) — Factorial de 8 / Factorial of 8
+- [gen-es-primo-8.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-8.brakvo) — ¿Es primo 9? / Is 9 prime?
+- [gen-tabla-8.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-8.brakvo) — Tabla del 8 / Times table of 8
+- [gen-promedio-notas-8.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-8.brakvo) — Promedio de notas 8 / Grade average 8
+- [gen-mayor-lista-8.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-8.brakvo) — Mayor de [8, 8, 19, 25] / Largest of [8, 8, 19, 25]
+- [gen-filtrar-8.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-8.brakvo) — Filtrar mayores que 8 / Filter over 8
+- [gen-mapear-8.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-8.brakvo) — Multiplicar lista por 25 / Multiply list by 25
+- [gen-ordenar-8.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-8.brakvo) — Ordenar y sumar [8, 8, 19, 25] / Sort and sum [8, 8, 19, 25]
+- [gen-texto-titulo-8.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-8.brakvo) — Título: Rosa de Mayagüez / Title: Rosa from Mayagüez
+- [gen-texto-contar-8.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-8.brakvo) — Contar letras en revolución / Count letters in revolución
+- [gen-dinero-propina-8.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-8.brakvo) — Propina de $19 / Tip on $19
+- [gen-dinero-descuento-8.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-8.brakvo) — Descuento en $19 / Discount on $19
+- [gen-pagos-ivu-8.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-8.brakvo) — IVU de $19 / Tax on $19
+- [gen-pagos-cuotas-8.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-8.brakvo) — Cuotas de $57 / Installments of $57
+- [gen-estadistica-8.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-8.brakvo) — Estadística de [8, 8, 19, 25] / Statistics of [8, 8, 19, 25]
+- [gen-colores-rgb-8.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-8.brakvo) — RGB 16,24,38 a hex / RGB 16,24,38 to hex
+- [gen-colores-hsl-8.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-8.brakvo) — HSL 24 a hex / HSL 24 to hex
+- [gen-fechas-8.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-8.brakvo) — Días de 2008-9 / Days in 2008-9
+- [gen-aleatorio-8.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-8.brakvo) — Aleatorio semilla 8 / Random seed 8
+- [gen-personaje-8.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-8.brakvo) — Personaje semilla 8 / Character seed 8
+- [gen-mundo-8.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-8.brakvo) — Mundo semilla 8 / World seed 8
+- [gen-enemigo-8.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-8.brakvo) — Enemigo semilla 1008 / Enemy seed 1008
+- [gen-nombre-paleta-8.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-8.brakvo) — Nombre y paleta semilla 1008 / Name and palette seed 1008
+- [gen-melodia-nivel-8.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-8.brakvo) — Melodía y nivel semilla 1008 / Melody and level seed 1008
+- [gen-assets-sprite-8.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-8.brakvo) — Sprite semilla 1008 / Sprite seed 1008
+- [gen-juegos3d-distancia-8.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-8.brakvo) — Distancia 3D 8,25,8 / 3D distance 8,25,8
+- [gen-juegos3d-nivel-8.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-8.brakvo) — Nivel 3D semilla 8 / 3D level seed 8
+- [gen-voz-8.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-8.brakvo) — Nota 48 y ritmo 88 / Note 48 and rhythm 88
+- [gen-comunidad-8.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-8.brakvo) — Nivel con 200 puntos / Level with 200 points
+- [gen-nube-8.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-8.brakvo) — Nube: quedan de 800 / Cloud: remaining of 800
+- [gen-validacion-8.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-8.brakvo) — Validar usuario 8 / Validate user 8
+- [gen-hipotenusa-8.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-8.brakvo) — Hipotenusa 8 y 25 / Hypotenuse 8 and 25
+- [gen-mcd-mcm-8.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-8.brakvo) — MCD y MCM de 48 y 200 / GCD and LCM of 48 and 200
+- [gen-porcentaje-8.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-8.brakvo) — 13% de 190 / 13% of 190
+- [gen-temperatura-8.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-8.brakvo) — -12°C a Fahrenheit / -12°C to Fahrenheit
+- [gen-area-8.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-8.brakvo) — Área radio 8 / Area radius 8
+- [gen-interes-8.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-8.brakvo) — Interés $190 al 3% / Interest $190 at 3%
+- [gen-inventario-8.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-8.brakvo) — Inventario Barbería King 8 / Inventory Barbería King 8
+- [gen-carrito-8.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-8.brakvo) — Carrito 8 / Cart 8
+- [gen-estructura-8.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-8.brakvo) — Rosa de Mayagüez / Rosa from Mayagüez
+- [gen-persona-humana-8.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-8.brakvo) — Persona mujer 30 años / Person mujer 30 years
+- [gen-pagina-viva-8.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-8.brakvo) — Página Barbería King bosque / Page Barbería King bosque
+- [gen-plataforma-viva-8.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-8.brakvo) — Plataforma Mayagüez bosque / Platform Mayagüez bosque
+- [gen-app-viva-8.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-8.brakvo) — App Barbería King bosque / App Barbería King bosque
+- [gen-juego-vivo-8.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-8.brakvo) — Juego vivo semilla 1008 / Living game seed 1008
+- [gen-json-8.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-8.brakvo) — JSON de Rosa nivel 8 / JSON of Rosa level 8
+- [gen-mapas-8.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-8.brakvo) — Mapa de Rosa / Map of Rosa
+- [gen-listas-unicos-8.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-8.brakvo) — Únicos y trozos 8 / Unique and chunks 8
+- [gen-suma-rango-9.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-9.brakvo) — Suma de 1 a 90 / Sum 1 to 90
+- [gen-suma-cuadrados-9.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-9.brakvo) — Suma de cuadrados hasta 9 / Sum of squares up to 9
+- [gen-fibonacci-9.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-9.brakvo) — Fibonacci de 9 / Fibonacci of 9
+- [gen-factorial-9.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-9.brakvo) — Factorial de 9 / Factorial of 9
+- [gen-es-primo-9.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-9.brakvo) — ¿Es primo 10? / Is 10 prime?
+- [gen-tabla-9.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-9.brakvo) — Tabla del 15 / Times table of 15
+- [gen-promedio-notas-9.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-9.brakvo) — Promedio de notas 9 / Grade average 9
+- [gen-mayor-lista-9.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-9.brakvo) — Mayor de [9, 15, 32, 28] / Largest of [9, 15, 32, 28]
+- [gen-filtrar-9.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-9.brakvo) — Filtrar mayores que 15 / Filter over 15
+- [gen-mapear-9.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-9.brakvo) — Multiplicar lista por 28 / Multiply list by 28
+- [gen-ordenar-9.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-9.brakvo) — Ordenar y sumar [9, 15, 32, 28] / Sort and sum [9, 15, 32, 28]
+- [gen-texto-titulo-9.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-9.brakvo) — Título: Juan de Carolina / Title: Juan from Carolina
+- [gen-texto-contar-9.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-9.brakvo) — Contar letras en juncos / Count letters in juncos
+- [gen-dinero-propina-9.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-9.brakvo) — Propina de $32 / Tip on $32
+- [gen-dinero-descuento-9.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-9.brakvo) — Descuento en $32 / Discount on $32
+- [gen-pagos-ivu-9.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-9.brakvo) — IVU de $32 / Tax on $32
+- [gen-pagos-cuotas-9.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-9.brakvo) — Cuotas de $96 / Installments of $96
+- [gen-estadistica-9.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-9.brakvo) — Estadística de [9, 15, 32, 28] / Statistics of [9, 15, 32, 28]
+- [gen-colores-rgb-9.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-9.brakvo) — RGB 18,45,64 a hex / RGB 18,45,64 to hex
+- [gen-colores-hsl-9.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-9.brakvo) — HSL 27 a hex / HSL 27 to hex
+- [gen-fechas-9.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-9.brakvo) — Días de 2009-4 / Days in 2009-4
+- [gen-aleatorio-9.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-9.brakvo) — Aleatorio semilla 9 / Random seed 9
+- [gen-personaje-9.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-9.brakvo) — Personaje semilla 9 / Character seed 9
+- [gen-mundo-9.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-9.brakvo) — Mundo semilla 9 / World seed 9
+- [gen-enemigo-9.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-9.brakvo) — Enemigo semilla 1009 / Enemy seed 1009
+- [gen-nombre-paleta-9.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-9.brakvo) — Nombre y paleta semilla 1009 / Name and palette seed 1009
+- [gen-melodia-nivel-9.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-9.brakvo) — Melodía y nivel semilla 1009 / Melody and level seed 1009
+- [gen-assets-sprite-9.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-9.brakvo) — Sprite semilla 1009 / Sprite seed 1009
+- [gen-juegos3d-distancia-9.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-9.brakvo) — Distancia 3D 15,28,9 / 3D distance 15,28,9
+- [gen-juegos3d-nivel-9.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-9.brakvo) — Nivel 3D semilla 9 / 3D level seed 9
+- [gen-voz-9.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-9.brakvo) — Nota 49 y ritmo 89 / Note 49 and rhythm 89
+- [gen-comunidad-9.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-9.brakvo) — Nivel con 225 puntos / Level with 225 points
+- [gen-nube-9.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-9.brakvo) — Nube: quedan de 900 / Cloud: remaining of 900
+- [gen-validacion-9.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-9.brakvo) — Validar usuario 9 / Validate user 9
+- [gen-hipotenusa-9.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-9.brakvo) — Hipotenusa 15 y 28 / Hypotenuse 15 and 28
+- [gen-mcd-mcm-9.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-9.brakvo) — MCD y MCM de 90 y 224 / GCD and LCM of 90 and 224
+- [gen-porcentaje-9.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-9.brakvo) — 14% de 320 / 14% of 320
+- [gen-temperatura-9.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-9.brakvo) — -11°C a Fahrenheit / -11°C to Fahrenheit
+- [gen-area-9.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-9.brakvo) — Área radio 15 / Area radius 15
+- [gen-interes-9.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-9.brakvo) — Interés $320 al 6% / Interest $320 at 6%
+- [gen-inventario-9.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-9.brakvo) — Inventario Gym Fuerte 9 / Inventory Gym Fuerte 9
+- [gen-carrito-9.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-9.brakvo) — Carrito 9 / Cart 9
+- [gen-estructura-9.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-9.brakvo) — Juan de Carolina / Juan from Carolina
+- [gen-persona-humana-9.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-9.brakvo) — Persona hombre 67 años / Person hombre 67 years
+- [gen-pagina-viva-9.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-9.brakvo) — Página Gym Fuerte uva / Page Gym Fuerte uva
+- [gen-plataforma-viva-9.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-9.brakvo) — Plataforma Carolina uva / Platform Carolina uva
+- [gen-app-viva-9.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-9.brakvo) — App Gym Fuerte uva / App Gym Fuerte uva
+- [gen-juego-vivo-9.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-9.brakvo) — Juego vivo semilla 1009 / Living game seed 1009
+- [gen-json-9.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-9.brakvo) — JSON de Juan nivel 15 / JSON of Juan level 15
+- [gen-mapas-9.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-9.brakvo) — Mapa de Juan / Map of Juan
+- [gen-listas-unicos-9.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-9.brakvo) — Únicos y trozos 9 / Unique and chunks 9
+- [gen-suma-rango-10.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-10.brakvo) — Suma de 1 a 100 / Sum 1 to 100
+- [gen-suma-cuadrados-10.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-10.brakvo) — Suma de cuadrados hasta 10 / Sum of squares up to 10
+- [gen-fibonacci-10.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-10.brakvo) — Fibonacci de 10 / Fibonacci of 10
+- [gen-factorial-10.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-10.brakvo) — Factorial de 10 / Factorial of 10
+- [gen-es-primo-10.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-10.brakvo) — ¿Es primo 11? / Is 11 prime?
+- [gen-tabla-10.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-10.brakvo) — Tabla del 22 / Times table of 22
+- [gen-promedio-notas-10.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-10.brakvo) — Promedio de notas 10 / Grade average 10
+- [gen-mayor-lista-10.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-10.brakvo) — Mayor de [10, 22, 45, 31] / Largest of [10, 22, 45, 31]
+- [gen-filtrar-10.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-10.brakvo) — Filtrar mayores que 22 / Filter over 22
+- [gen-mapear-10.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-10.brakvo) — Multiplicar lista por 31 / Multiply list by 31
+- [gen-ordenar-10.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-10.brakvo) — Ordenar y sumar [10, 22, 45, 31] / Sort and sum [10, 22, 45, 31]
+- [gen-texto-titulo-10.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-10.brakvo) — Título: Elena de Aguadilla / Title: Elena from Aguadilla
+- [gen-texto-contar-10.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-10.brakvo) — Contar letras en café / Count letters in café
+- [gen-dinero-propina-10.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-10.brakvo) — Propina de $45 / Tip on $45
+- [gen-dinero-descuento-10.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-10.brakvo) — Descuento en $45 / Discount on $45
+- [gen-pagos-ivu-10.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-10.brakvo) — IVU de $45 / Tax on $45
+- [gen-pagos-cuotas-10.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-10.brakvo) — Cuotas de $135 / Installments of $135
+- [gen-estadistica-10.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-10.brakvo) — Estadística de [10, 22, 45, 31] / Statistics of [10, 22, 45, 31]
+- [gen-colores-rgb-10.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-10.brakvo) — RGB 20,66,90 a hex / RGB 20,66,90 to hex
+- [gen-colores-hsl-10.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-10.brakvo) — HSL 30 a hex / HSL 30 to hex
+- [gen-fechas-10.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-10.brakvo) — Días de 2010-11 / Days in 2010-11
+- [gen-aleatorio-10.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-10.brakvo) — Aleatorio semilla 10 / Random seed 10
+- [gen-personaje-10.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-10.brakvo) — Personaje semilla 10 / Character seed 10
+- [gen-mundo-10.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-10.brakvo) — Mundo semilla 10 / World seed 10
+- [gen-enemigo-10.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-10.brakvo) — Enemigo semilla 1010 / Enemy seed 1010
+- [gen-nombre-paleta-10.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-10.brakvo) — Nombre y paleta semilla 1010 / Name and palette seed 1010
+- [gen-melodia-nivel-10.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-10.brakvo) — Melodía y nivel semilla 1010 / Melody and level seed 1010
+- [gen-assets-sprite-10.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-10.brakvo) — Sprite semilla 1010 / Sprite seed 1010
+- [gen-juegos3d-distancia-10.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-10.brakvo) — Distancia 3D 22,31,10 / 3D distance 22,31,10
+- [gen-juegos3d-nivel-10.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-10.brakvo) — Nivel 3D semilla 10 / 3D level seed 10
+- [gen-voz-10.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-10.brakvo) — Nota 50 y ritmo 90 / Note 50 and rhythm 90
+- [gen-comunidad-10.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-10.brakvo) — Nivel con 250 puntos / Level with 250 points
+- [gen-nube-10.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-10.brakvo) — Nube: quedan de 1000 / Cloud: remaining of 1000
+- [gen-validacion-10.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-10.brakvo) — Validar usuario 10 / Validate user 10
+- [gen-hipotenusa-10.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-10.brakvo) — Hipotenusa 22 y 31 / Hypotenuse 22 and 31
+- [gen-mcd-mcm-10.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-10.brakvo) — MCD y MCM de 132 y 248 / GCD and LCM of 132 and 248
+- [gen-porcentaje-10.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-10.brakvo) — 15% de 450 / 15% of 450
+- [gen-temperatura-10.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-10.brakvo) — -10°C a Fahrenheit / -10°C to Fahrenheit
+- [gen-area-10.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-10.brakvo) — Área radio 22 / Area radius 22
+- [gen-interes-10.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-10.brakvo) — Interés $450 al 9% / Interest $450 at 9%
+- [gen-inventario-10.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-10.brakvo) — Inventario Mi Tienda 10 / Inventory Mi Tienda 10
+- [gen-carrito-10.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-10.brakvo) — Carrito 10 / Cart 10
+- [gen-estructura-10.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-10.brakvo) — Elena de Aguadilla / Elena from Aguadilla
+- [gen-persona-humana-10.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-10.brakvo) — Persona mujer 33 años / Person mujer 33 years
+- [gen-pagina-viva-10.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-10.brakvo) — Página Mi Tienda neon / Page Mi Tienda neon
+- [gen-plataforma-viva-10.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-10.brakvo) — Plataforma Aguadilla neon / Platform Aguadilla neon
+- [gen-app-viva-10.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-10.brakvo) — App Mi Tienda neon / App Mi Tienda neon
+- [gen-juego-vivo-10.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-10.brakvo) — Juego vivo semilla 1010 / Living game seed 1010
+- [gen-json-10.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-10.brakvo) — JSON de Elena nivel 22 / JSON of Elena level 22
+- [gen-mapas-10.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-10.brakvo) — Mapa de Elena / Map of Elena
+- [gen-listas-unicos-10.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-10.brakvo) — Únicos y trozos 10 / Unique and chunks 10
+- [gen-suma-rango-11.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-11.brakvo) — Suma de 1 a 110 / Sum 1 to 110
+- [gen-suma-cuadrados-11.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-11.brakvo) — Suma de cuadrados hasta 11 / Sum of squares up to 11
+- [gen-fibonacci-11.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-11.brakvo) — Fibonacci de 11 / Fibonacci of 11
+- [gen-factorial-11.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-11.brakvo) — Factorial de 11 / Factorial of 11
+- [gen-es-primo-11.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-11.brakvo) — ¿Es primo 12? / Is 12 prime?
+- [gen-tabla-11.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-11.brakvo) — Tabla del 29 / Times table of 29
+- [gen-promedio-notas-11.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-11.brakvo) — Promedio de notas 11 / Grade average 11
+- [gen-mayor-lista-11.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-11.brakvo) — Mayor de [11, 29, 58, 34] / Largest of [11, 29, 58, 34]
+- [gen-filtrar-11.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-11.brakvo) — Filtrar mayores que 29 / Filter over 29
+- [gen-mapear-11.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-11.brakvo) — Multiplicar lista por 34 / Multiply list by 34
+- [gen-ordenar-11.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-11.brakvo) — Ordenar y sumar [11, 29, 58, 34] / Sort and sum [11, 29, 58, 34]
+- [gen-texto-titulo-11.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-11.brakvo) — Título: Carlos de Yauco / Title: Carlos from Yauco
+- [gen-texto-contar-11.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-11.brakvo) — Contar letras en futuro / Count letters in futuro
+- [gen-dinero-propina-11.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-11.brakvo) — Propina de $58 / Tip on $58
+- [gen-dinero-descuento-11.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-11.brakvo) — Descuento en $58 / Discount on $58
+- [gen-pagos-ivu-11.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-11.brakvo) — IVU de $58 / Tax on $58
+- [gen-pagos-cuotas-11.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-11.brakvo) — Cuotas de $174 / Installments of $174
+- [gen-estadistica-11.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-11.brakvo) — Estadística de [11, 29, 58, 34] / Statistics of [11, 29, 58, 34]
+- [gen-colores-rgb-11.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-11.brakvo) — RGB 22,87,116 a hex / RGB 22,87,116 to hex
+- [gen-colores-hsl-11.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-11.brakvo) — HSL 33 a hex / HSL 33 to hex
+- [gen-fechas-11.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-11.brakvo) — Días de 2011-6 / Days in 2011-6
+- [gen-aleatorio-11.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-11.brakvo) — Aleatorio semilla 11 / Random seed 11
+- [gen-personaje-11.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-11.brakvo) — Personaje semilla 11 / Character seed 11
+- [gen-mundo-11.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-11.brakvo) — Mundo semilla 11 / World seed 11
+- [gen-enemigo-11.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-11.brakvo) — Enemigo semilla 1011 / Enemy seed 1011
+- [gen-nombre-paleta-11.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-11.brakvo) — Nombre y paleta semilla 1011 / Name and palette seed 1011
+- [gen-melodia-nivel-11.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-11.brakvo) — Melodía y nivel semilla 1011 / Melody and level seed 1011
+- [gen-assets-sprite-11.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-11.brakvo) — Sprite semilla 1011 / Sprite seed 1011
+- [gen-juegos3d-distancia-11.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-11.brakvo) — Distancia 3D 29,34,11 / 3D distance 29,34,11
+- [gen-juegos3d-nivel-11.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-11.brakvo) — Nivel 3D semilla 11 / 3D level seed 11
+- [gen-voz-11.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-11.brakvo) — Nota 51 y ritmo 91 / Note 51 and rhythm 91
+- [gen-comunidad-11.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-11.brakvo) — Nivel con 275 puntos / Level with 275 points
+- [gen-nube-11.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-11.brakvo) — Nube: quedan de 1100 / Cloud: remaining of 1100
+- [gen-validacion-11.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-11.brakvo) — Validar usuario 11 / Validate user 11
+- [gen-hipotenusa-11.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-11.brakvo) — Hipotenusa 29 y 34 / Hypotenuse 29 and 34
+- [gen-mcd-mcm-11.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-11.brakvo) — MCD y MCM de 174 y 272 / GCD and LCM of 174 and 272
+- [gen-porcentaje-11.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-11.brakvo) — 16% de 580 / 16% of 580
+- [gen-temperatura-11.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-11.brakvo) — -9°C a Fahrenheit / -9°C to Fahrenheit
+- [gen-area-11.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-11.brakvo) — Área radio 29 / Area radius 29
+- [gen-interes-11.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-11.brakvo) — Interés $580 al 12% / Interest $580 at 12%
+- [gen-inventario-11.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-11.brakvo) — Inventario Panadería Sol 11 / Inventory Panadería Sol 11
+- [gen-carrito-11.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-11.brakvo) — Carrito 11 / Cart 11
+- [gen-estructura-11.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-11.brakvo) — Carlos de Yauco / Carlos from Yauco
+- [gen-persona-humana-11.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-11.brakvo) — Persona hombre 70 años / Person hombre 70 years
+- [gen-pagina-viva-11.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-11.brakvo) — Página Panadería Sol oro / Page Panadería Sol oro
+- [gen-plataforma-viva-11.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-11.brakvo) — Plataforma Yauco oro / Platform Yauco oro
+- [gen-app-viva-11.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-11.brakvo) — App Panadería Sol oro / App Panadería Sol oro
+- [gen-juego-vivo-11.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-11.brakvo) — Juego vivo semilla 1011 / Living game seed 1011
+- [gen-json-11.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-11.brakvo) — JSON de Carlos nivel 29 / JSON of Carlos level 29
+- [gen-mapas-11.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-11.brakvo) — Mapa de Carlos / Map of Carlos
+- [gen-listas-unicos-11.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-11.brakvo) — Únicos y trozos 11 / Unique and chunks 11
+- [gen-suma-rango-12.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-12.brakvo) — Suma de 1 a 120 / Sum 1 to 120
+- [gen-suma-cuadrados-12.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-12.brakvo) — Suma de cuadrados hasta 12 / Sum of squares up to 12
+- [gen-fibonacci-12.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-12.brakvo) — Fibonacci de 12 / Fibonacci of 12
+- [gen-factorial-12.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-12.brakvo) — Factorial de 12 / Factorial of 12
+- [gen-es-primo-12.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-12.brakvo) — ¿Es primo 13? / Is 13 prime?
+- [gen-tabla-12.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-12.brakvo) — Tabla del 36 / Times table of 36
+- [gen-promedio-notas-12.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-12.brakvo) — Promedio de notas 12 / Grade average 12
+- [gen-mayor-lista-12.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-12.brakvo) — Mayor de [12, 36, 71, 37] / Largest of [12, 36, 71, 37]
+- [gen-filtrar-12.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-12.brakvo) — Filtrar mayores que 36 / Filter over 36
+- [gen-mapear-12.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-12.brakvo) — Multiplicar lista por 37 / Multiply list by 37
+- [gen-ordenar-12.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-12.brakvo) — Ordenar y sumar [12, 36, 71, 37] / Sort and sum [12, 36, 71, 37]
+- [gen-texto-titulo-12.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-12.brakvo) — Título: Sofía de Dorado / Title: Sofía from Dorado
+- [gen-texto-contar-12.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-12.brakvo) — Contar letras en playa / Count letters in playa
+- [gen-dinero-propina-12.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-12.brakvo) — Propina de $71 / Tip on $71
+- [gen-dinero-descuento-12.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-12.brakvo) — Descuento en $71 / Discount on $71
+- [gen-pagos-ivu-12.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-12.brakvo) — IVU de $71 / Tax on $71
+- [gen-pagos-cuotas-12.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-12.brakvo) — Cuotas de $213 / Installments of $213
+- [gen-estadistica-12.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-12.brakvo) — Estadística de [12, 36, 71, 37] / Statistics of [12, 36, 71, 37]
+- [gen-colores-rgb-12.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-12.brakvo) — RGB 24,108,142 a hex / RGB 24,108,142 to hex
+- [gen-colores-hsl-12.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-12.brakvo) — HSL 36 a hex / HSL 36 to hex
+- [gen-fechas-12.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-12.brakvo) — Días de 2012-1 / Days in 2012-1
+- [gen-aleatorio-12.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-12.brakvo) — Aleatorio semilla 12 / Random seed 12
+- [gen-personaje-12.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-12.brakvo) — Personaje semilla 12 / Character seed 12
+- [gen-mundo-12.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-12.brakvo) — Mundo semilla 12 / World seed 12
+- [gen-enemigo-12.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-12.brakvo) — Enemigo semilla 1012 / Enemy seed 1012
+- [gen-nombre-paleta-12.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-12.brakvo) — Nombre y paleta semilla 1012 / Name and palette seed 1012
+- [gen-melodia-nivel-12.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-12.brakvo) — Melodía y nivel semilla 1012 / Melody and level seed 1012
+- [gen-assets-sprite-12.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-12.brakvo) — Sprite semilla 1012 / Sprite seed 1012
+- [gen-juegos3d-distancia-12.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-12.brakvo) — Distancia 3D 36,37,12 / 3D distance 36,37,12
+- [gen-juegos3d-nivel-12.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-12.brakvo) — Nivel 3D semilla 12 / 3D level seed 12
+- [gen-voz-12.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-12.brakvo) — Nota 52 y ritmo 92 / Note 52 and rhythm 92
+- [gen-comunidad-12.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-12.brakvo) — Nivel con 300 puntos / Level with 300 points
+- [gen-nube-12.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-12.brakvo) — Nube: quedan de 1200 / Cloud: remaining of 1200
+- [gen-validacion-12.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-12.brakvo) — Validar usuario 12 / Validate user 12
+- [gen-hipotenusa-12.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-12.brakvo) — Hipotenusa 36 y 37 / Hypotenuse 36 and 37
+- [gen-mcd-mcm-12.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-12.brakvo) — MCD y MCM de 216 y 296 / GCD and LCM of 216 and 296
+- [gen-porcentaje-12.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-12.brakvo) — 17% de 710 / 17% of 710
+- [gen-temperatura-12.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-12.brakvo) — -8°C a Fahrenheit / -8°C to Fahrenheit
+- [gen-area-12.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-12.brakvo) — Área radio 36 / Area radius 36
+- [gen-interes-12.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-12.brakvo) — Interés $710 al 3% / Interest $710 at 3%
+- [gen-inventario-12.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-12.brakvo) — Inventario Estudio Arte 12 / Inventory Estudio Arte 12
+- [gen-carrito-12.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-12.brakvo) — Carrito 12 / Cart 12
+- [gen-estructura-12.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-12.brakvo) — Sofía de Dorado / Sofía from Dorado
+- [gen-persona-humana-12.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-12.brakvo) — Persona mujer 36 años / Person mujer 36 years
+- [gen-pagina-viva-12.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-12.brakvo) — Página Estudio Arte aurora / Page Estudio Arte aurora
+- [gen-plataforma-viva-12.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-12.brakvo) — Plataforma Dorado aurora / Platform Dorado aurora
+- [gen-app-viva-12.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-12.brakvo) — App Estudio Arte aurora / App Estudio Arte aurora
+- [gen-juego-vivo-12.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-12.brakvo) — Juego vivo semilla 1012 / Living game seed 1012
+- [gen-json-12.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-12.brakvo) — JSON de Sofía nivel 36 / JSON of Sofía level 36
+- [gen-mapas-12.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-12.brakvo) — Mapa de Sofía / Map of Sofía
+- [gen-listas-unicos-12.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-12.brakvo) — Únicos y trozos 12 / Unique and chunks 12
+- [gen-suma-rango-13.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-13.brakvo) — Suma de 1 a 130 / Sum 1 to 130
+- [gen-suma-cuadrados-13.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-13.brakvo) — Suma de cuadrados hasta 13 / Sum of squares up to 13
+- [gen-fibonacci-13.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-13.brakvo) — Fibonacci de 13 / Fibonacci of 13
+- [gen-factorial-13.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-13.brakvo) — Factorial de 13 / Factorial of 13
+- [gen-es-primo-13.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-13.brakvo) — ¿Es primo 14? / Is 14 prime?
+- [gen-tabla-13.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-13.brakvo) — Tabla del 43 / Times table of 43
+- [gen-promedio-notas-13.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-13.brakvo) — Promedio de notas 13 / Grade average 13
+- [gen-mayor-lista-13.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-13.brakvo) — Mayor de [13, 43, 84, 40] / Largest of [13, 43, 84, 40]
+- [gen-filtrar-13.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-13.brakvo) — Filtrar mayores que 43 / Filter over 43
+- [gen-mapear-13.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-13.brakvo) — Multiplicar lista por 40 / Multiply list by 40
+- [gen-ordenar-13.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-13.brakvo) — Ordenar y sumar [13, 43, 84, 40] / Sort and sum [13, 43, 84, 40]
+- [gen-texto-titulo-13.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-13.brakvo) — Título: Diego de Coamo / Title: Diego from Coamo
+- [gen-texto-contar-13.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-13.brakvo) — Contar letras en música / Count letters in música
+- [gen-dinero-propina-13.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-13.brakvo) — Propina de $84 / Tip on $84
+- [gen-dinero-descuento-13.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-13.brakvo) — Descuento en $84 / Discount on $84
+- [gen-pagos-ivu-13.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-13.brakvo) — IVU de $84 / Tax on $84
+- [gen-pagos-cuotas-13.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-13.brakvo) — Cuotas de $252 / Installments of $252
+- [gen-estadistica-13.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-13.brakvo) — Estadística de [13, 43, 84, 40] / Statistics of [13, 43, 84, 40]
+- [gen-colores-rgb-13.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-13.brakvo) — RGB 26,129,168 a hex / RGB 26,129,168 to hex
+- [gen-colores-hsl-13.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-13.brakvo) — HSL 39 a hex / HSL 39 to hex
+- [gen-fechas-13.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-13.brakvo) — Días de 2013-8 / Days in 2013-8
+- [gen-aleatorio-13.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-13.brakvo) — Aleatorio semilla 13 / Random seed 13
+- [gen-personaje-13.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-13.brakvo) — Personaje semilla 13 / Character seed 13
+- [gen-mundo-13.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-13.brakvo) — Mundo semilla 13 / World seed 13
+- [gen-enemigo-13.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-13.brakvo) — Enemigo semilla 1013 / Enemy seed 1013
+- [gen-nombre-paleta-13.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-13.brakvo) — Nombre y paleta semilla 1013 / Name and palette seed 1013
+- [gen-melodia-nivel-13.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-13.brakvo) — Melodía y nivel semilla 1013 / Melody and level seed 1013
+- [gen-assets-sprite-13.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-13.brakvo) — Sprite semilla 1013 / Sprite seed 1013
+- [gen-juegos3d-distancia-13.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-13.brakvo) — Distancia 3D 43,40,13 / 3D distance 43,40,13
+- [gen-juegos3d-nivel-13.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-13.brakvo) — Nivel 3D semilla 13 / 3D level seed 13
+- [gen-voz-13.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-13.brakvo) — Nota 53 y ritmo 93 / Note 53 and rhythm 93
+- [gen-comunidad-13.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-13.brakvo) — Nivel con 325 puntos / Level with 325 points
+- [gen-nube-13.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-13.brakvo) — Nube: quedan de 1300 / Cloud: remaining of 1300
+- [gen-validacion-13.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-13.brakvo) — Validar usuario 13 / Validate user 13
+- [gen-hipotenusa-13.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-13.brakvo) — Hipotenusa 43 y 40 / Hypotenuse 43 and 40
+- [gen-mcd-mcm-13.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-13.brakvo) — MCD y MCM de 258 y 320 / GCD and LCM of 258 and 320
+- [gen-porcentaje-13.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-13.brakvo) — 18% de 840 / 18% of 840
+- [gen-temperatura-13.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-13.brakvo) — -7°C a Fahrenheit / -7°C to Fahrenheit
+- [gen-area-13.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-13.brakvo) — Área radio 43 / Area radius 43
+- [gen-interes-13.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-13.brakvo) — Interés $840 al 6% / Interest $840 at 6%
+- [gen-inventario-13.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-13.brakvo) — Inventario Tacos Pepe 13 / Inventory Tacos Pepe 13
+- [gen-carrito-13.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-13.brakvo) — Carrito 13 / Cart 13
+- [gen-estructura-13.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-13.brakvo) — Diego de Coamo / Diego from Coamo
+- [gen-persona-humana-13.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-13.brakvo) — Persona hombre 73 años / Person hombre 73 years
+- [gen-pagina-viva-13.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-13.brakvo) — Página Tacos Pepe tropical / Page Tacos Pepe tropical
+- [gen-plataforma-viva-13.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-13.brakvo) — Plataforma Coamo tropical / Platform Coamo tropical
+- [gen-app-viva-13.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-13.brakvo) — App Tacos Pepe tropical / App Tacos Pepe tropical
+- [gen-juego-vivo-13.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-13.brakvo) — Juego vivo semilla 1013 / Living game seed 1013
+- [gen-json-13.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-13.brakvo) — JSON de Diego nivel 43 / JSON of Diego level 43
+- [gen-mapas-13.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-13.brakvo) — Mapa de Diego / Map of Diego
+- [gen-listas-unicos-13.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-13.brakvo) — Únicos y trozos 13 / Unique and chunks 13
+- [gen-suma-rango-14.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-14.brakvo) — Suma de 1 a 140 / Sum 1 to 140
+- [gen-suma-cuadrados-14.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-14.brakvo) — Suma de cuadrados hasta 14 / Sum of squares up to 14
+- [gen-fibonacci-14.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-14.brakvo) — Fibonacci de 14 / Fibonacci of 14
+- [gen-factorial-14.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-14.brakvo) — Factorial de 14 / Factorial of 14
+- [gen-es-primo-14.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-14.brakvo) — ¿Es primo 15? / Is 15 prime?
+- [gen-tabla-14.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-14.brakvo) — Tabla del 50 / Times table of 50
+- [gen-promedio-notas-14.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-14.brakvo) — Promedio de notas 14 / Grade average 14
+- [gen-mayor-lista-14.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-14.brakvo) — Mayor de [14, 50, 7, 3] / Largest of [14, 50, 7, 3]
+- [gen-filtrar-14.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-14.brakvo) — Filtrar mayores que 50 / Filter over 50
+- [gen-mapear-14.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-14.brakvo) — Multiplicar lista por 3 / Multiply list by 3
+- [gen-ordenar-14.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-14.brakvo) — Ordenar y sumar [14, 50, 7, 3] / Sort and sum [14, 50, 7, 3]
+- [gen-texto-titulo-14.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-14.brakvo) — Título: Valeria de Caguas / Title: Valeria from Caguas
+- [gen-texto-contar-14.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-14.brakvo) — Contar letras en isla / Count letters in isla
+- [gen-dinero-propina-14.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-14.brakvo) — Propina de $7 / Tip on $7
+- [gen-dinero-descuento-14.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-14.brakvo) — Descuento en $7 / Discount on $7
+- [gen-pagos-ivu-14.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-14.brakvo) — IVU de $7 / Tax on $7
+- [gen-pagos-cuotas-14.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-14.brakvo) — Cuotas de $21 / Installments of $21
+- [gen-estadistica-14.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-14.brakvo) — Estadística de [14, 50, 7, 3] / Statistics of [14, 50, 7, 3]
+- [gen-colores-rgb-14.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-14.brakvo) — RGB 28,150,14 a hex / RGB 28,150,14 to hex
+- [gen-colores-hsl-14.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-14.brakvo) — HSL 42 a hex / HSL 42 to hex
+- [gen-fechas-14.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-14.brakvo) — Días de 2014-3 / Days in 2014-3
+- [gen-aleatorio-14.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-14.brakvo) — Aleatorio semilla 14 / Random seed 14
+- [gen-personaje-14.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-14.brakvo) — Personaje semilla 14 / Character seed 14
+- [gen-mundo-14.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-14.brakvo) — Mundo semilla 14 / World seed 14
+- [gen-enemigo-14.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-14.brakvo) — Enemigo semilla 1014 / Enemy seed 1014
+- [gen-nombre-paleta-14.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-14.brakvo) — Nombre y paleta semilla 1014 / Name and palette seed 1014
+- [gen-melodia-nivel-14.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-14.brakvo) — Melodía y nivel semilla 1014 / Melody and level seed 1014
+- [gen-assets-sprite-14.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-14.brakvo) — Sprite semilla 1014 / Sprite seed 1014
+- [gen-juegos3d-distancia-14.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-14.brakvo) — Distancia 3D 50,3,14 / 3D distance 50,3,14
+- [gen-juegos3d-nivel-14.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-14.brakvo) — Nivel 3D semilla 14 / 3D level seed 14
+- [gen-voz-14.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-14.brakvo) — Nota 54 y ritmo 94 / Note 54 and rhythm 94
+- [gen-comunidad-14.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-14.brakvo) — Nivel con 350 puntos / Level with 350 points
+- [gen-nube-14.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-14.brakvo) — Nube: quedan de 1400 / Cloud: remaining of 1400
+- [gen-validacion-14.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-14.brakvo) — Validar usuario 14 / Validate user 14
+- [gen-hipotenusa-14.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-14.brakvo) — Hipotenusa 50 y 3 / Hypotenuse 50 and 3
+- [gen-mcd-mcm-14.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-14.brakvo) — MCD y MCM de 300 y 24 / GCD and LCM of 300 and 24
+- [gen-porcentaje-14.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-14.brakvo) — 19% de 70 / 19% of 70
+- [gen-temperatura-14.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-14.brakvo) — -6°C a Fahrenheit / -6°C to Fahrenheit
+- [gen-area-14.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-14.brakvo) — Área radio 50 / Area radius 50
+- [gen-interes-14.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-14.brakvo) — Interés $70 al 5% / Interest $70 at 5%
+- [gen-inventario-14.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-14.brakvo) — Inventario Taller Bravo 14 / Inventory Taller Bravo 14
+- [gen-carrito-14.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-14.brakvo) — Carrito 14 / Cart 14
+- [gen-estructura-14.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-14.brakvo) — Valeria de Caguas / Valeria from Caguas
+- [gen-persona-humana-14.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-14.brakvo) — Persona mujer 39 años / Person mujer 39 years
+- [gen-pagina-viva-14.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-14.brakvo) — Página Taller Bravo fuego / Page Taller Bravo fuego
+- [gen-plataforma-viva-14.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-14.brakvo) — Plataforma Caguas fuego / Platform Caguas fuego
+- [gen-app-viva-14.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-14.brakvo) — App Taller Bravo fuego / App Taller Bravo fuego
+- [gen-juego-vivo-14.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-14.brakvo) — Juego vivo semilla 1014 / Living game seed 1014
+- [gen-json-14.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-14.brakvo) — JSON de Valeria nivel 50 / JSON of Valeria level 50
+- [gen-mapas-14.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-14.brakvo) — Mapa de Valeria / Map of Valeria
+- [gen-listas-unicos-14.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-14.brakvo) — Únicos y trozos 14 / Unique and chunks 14
+- [gen-suma-rango-15.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-15.brakvo) — Suma de 1 a 150 / Sum 1 to 150
+- [gen-suma-cuadrados-15.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-15.brakvo) — Suma de cuadrados hasta 15 / Sum of squares up to 15
+- [gen-fibonacci-15.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-15.brakvo) — Fibonacci de 15 / Fibonacci of 15
+- [gen-factorial-15.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-15.brakvo) — Factorial de 0 / Factorial of 0
+- [gen-es-primo-15.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-15.brakvo) — ¿Es primo 16? / Is 16 prime?
+- [gen-tabla-15.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-15.brakvo) — Tabla del 7 / Times table of 7
+- [gen-promedio-notas-15.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-15.brakvo) — Promedio de notas 15 / Grade average 15
+- [gen-mayor-lista-15.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-15.brakvo) — Mayor de [15, 7, 20, 6] / Largest of [15, 7, 20, 6]
+- [gen-filtrar-15.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-15.brakvo) — Filtrar mayores que 7 / Filter over 7
+- [gen-mapear-15.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-15.brakvo) — Multiplicar lista por 6 / Multiply list by 6
+- [gen-ordenar-15.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-15.brakvo) — Ordenar y sumar [15, 7, 20, 6] / Sort and sum [15, 7, 20, 6]
+- [gen-texto-titulo-15.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-15.brakvo) — Título: Andrés de Arecibo / Title: Andrés from Arecibo
+- [gen-texto-contar-15.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-15.brakvo) — Contar letras en montaña / Count letters in montaña
+- [gen-dinero-propina-15.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-15.brakvo) — Propina de $20 / Tip on $20
+- [gen-dinero-descuento-15.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-15.brakvo) — Descuento en $20 / Discount on $20
+- [gen-pagos-ivu-15.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-15.brakvo) — IVU de $20 / Tax on $20
+- [gen-pagos-cuotas-15.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-15.brakvo) — Cuotas de $60 / Installments of $60
+- [gen-estadistica-15.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-15.brakvo) — Estadística de [15, 7, 20, 6] / Statistics of [15, 7, 20, 6]
+- [gen-colores-rgb-15.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-15.brakvo) — RGB 30,21,40 a hex / RGB 30,21,40 to hex
+- [gen-colores-hsl-15.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-15.brakvo) — HSL 45 a hex / HSL 45 to hex
+- [gen-fechas-15.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-15.brakvo) — Días de 2015-8 / Days in 2015-8
+- [gen-aleatorio-15.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-15.brakvo) — Aleatorio semilla 15 / Random seed 15
+- [gen-personaje-15.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-15.brakvo) — Personaje semilla 15 / Character seed 15
+- [gen-mundo-15.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-15.brakvo) — Mundo semilla 15 / World seed 15
+- [gen-enemigo-15.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-15.brakvo) — Enemigo semilla 1015 / Enemy seed 1015
+- [gen-nombre-paleta-15.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-15.brakvo) — Nombre y paleta semilla 1015 / Name and palette seed 1015
+- [gen-melodia-nivel-15.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-15.brakvo) — Melodía y nivel semilla 1015 / Melody and level seed 1015
+- [gen-assets-sprite-15.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-15.brakvo) — Sprite semilla 1015 / Sprite seed 1015
+- [gen-juegos3d-distancia-15.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-15.brakvo) — Distancia 3D 7,6,15 / 3D distance 7,6,15
+- [gen-juegos3d-nivel-15.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-15.brakvo) — Nivel 3D semilla 15 / 3D level seed 15
+- [gen-voz-15.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-15.brakvo) — Nota 55 y ritmo 95 / Note 55 and rhythm 95
+- [gen-comunidad-15.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-15.brakvo) — Nivel con 375 puntos / Level with 375 points
+- [gen-nube-15.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-15.brakvo) — Nube: quedan de 1500 / Cloud: remaining of 1500
+- [gen-validacion-15.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-15.brakvo) — Validar usuario 15 / Validate user 15
+- [gen-hipotenusa-15.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-15.brakvo) — Hipotenusa 7 y 6 / Hypotenuse 7 and 6
+- [gen-mcd-mcm-15.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-15.brakvo) — MCD y MCM de 42 y 48 / GCD and LCM of 42 and 48
+- [gen-porcentaje-15.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-15.brakvo) — 20% de 200 / 20% of 200
+- [gen-temperatura-15.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-15.brakvo) — -5°C a Fahrenheit / -5°C to Fahrenheit
+- [gen-area-15.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-15.brakvo) — Área radio 7 / Area radius 7
+- [gen-interes-15.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-15.brakvo) — Interés $200 al 8% / Interest $200 at 8%
+- [gen-inventario-15.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-15.brakvo) — Inventario Colmado Luna 15 / Inventory Colmado Luna 15
+- [gen-carrito-15.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-15.brakvo) — Carrito 15 / Cart 15
+- [gen-estructura-15.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-15.brakvo) — Andrés de Arecibo / Andrés from Arecibo
+- [gen-persona-humana-15.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-15.brakvo) — Persona hombre 76 años / Person hombre 76 years
+- [gen-pagina-viva-15.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-15.brakvo) — Página Colmado Luna oceano / Page Colmado Luna oceano
+- [gen-plataforma-viva-15.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-15.brakvo) — Plataforma Arecibo oceano / Platform Arecibo oceano
+- [gen-app-viva-15.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-15.brakvo) — App Colmado Luna oceano / App Colmado Luna oceano
+- [gen-juego-vivo-15.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-15.brakvo) — Juego vivo semilla 1015 / Living game seed 1015
+- [gen-json-15.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-15.brakvo) — JSON de Andrés nivel 7 / JSON of Andrés level 7
+- [gen-mapas-15.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-15.brakvo) — Mapa de Andrés / Map of Andrés
+- [gen-listas-unicos-15.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-15.brakvo) — Únicos y trozos 15 / Unique and chunks 15
+- [gen-suma-rango-16.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-16.brakvo) — Suma de 1 a 160 / Sum 1 to 160
+- [gen-suma-cuadrados-16.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-16.brakvo) — Suma de cuadrados hasta 16 / Sum of squares up to 16
+- [gen-fibonacci-16.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-16.brakvo) — Fibonacci de 16 / Fibonacci of 16
+- [gen-factorial-16.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-16.brakvo) — Factorial de 1 / Factorial of 1
+- [gen-es-primo-16.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-16.brakvo) — ¿Es primo 17? / Is 17 prime?
+- [gen-tabla-16.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-16.brakvo) — Tabla del 14 / Times table of 14
+- [gen-promedio-notas-16.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-16.brakvo) — Promedio de notas 16 / Grade average 16
+- [gen-mayor-lista-16.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-16.brakvo) — Mayor de [16, 14, 33, 9] / Largest of [16, 14, 33, 9]
+- [gen-filtrar-16.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-16.brakvo) — Filtrar mayores que 14 / Filter over 14
+- [gen-mapear-16.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-16.brakvo) — Multiplicar lista por 9 / Multiply list by 9
+- [gen-ordenar-16.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-16.brakvo) — Ordenar y sumar [16, 14, 33, 9] / Sort and sum [16, 14, 33, 9]
+- [gen-texto-titulo-16.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-16.brakvo) — Título: Isabel de Guaynabo / Title: Isabel from Guaynabo
+- [gen-texto-contar-16.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-16.brakvo) — Contar letras en juego / Count letters in juego
+- [gen-dinero-propina-16.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-16.brakvo) — Propina de $33 / Tip on $33
+- [gen-dinero-descuento-16.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-16.brakvo) — Descuento en $33 / Discount on $33
+- [gen-pagos-ivu-16.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-16.brakvo) — IVU de $33 / Tax on $33
+- [gen-pagos-cuotas-16.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-16.brakvo) — Cuotas de $99 / Installments of $99
+- [gen-estadistica-16.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-16.brakvo) — Estadística de [16, 14, 33, 9] / Statistics of [16, 14, 33, 9]
+- [gen-colores-rgb-16.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-16.brakvo) — RGB 32,42,66 a hex / RGB 32,42,66 to hex
+- [gen-colores-hsl-16.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-16.brakvo) — HSL 48 a hex / HSL 48 to hex
+- [gen-fechas-16.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-16.brakvo) — Días de 2016-3 / Days in 2016-3
+- [gen-aleatorio-16.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-16.brakvo) — Aleatorio semilla 16 / Random seed 16
+- [gen-personaje-16.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-16.brakvo) — Personaje semilla 16 / Character seed 16
+- [gen-mundo-16.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-16.brakvo) — Mundo semilla 16 / World seed 16
+- [gen-enemigo-16.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-16.brakvo) — Enemigo semilla 1016 / Enemy seed 1016
+- [gen-nombre-paleta-16.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-16.brakvo) — Nombre y paleta semilla 1016 / Name and palette seed 1016
+- [gen-melodia-nivel-16.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-16.brakvo) — Melodía y nivel semilla 1016 / Melody and level seed 1016
+- [gen-assets-sprite-16.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-16.brakvo) — Sprite semilla 1016 / Sprite seed 1016
+- [gen-juegos3d-distancia-16.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-16.brakvo) — Distancia 3D 14,9,16 / 3D distance 14,9,16
+- [gen-juegos3d-nivel-16.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-16.brakvo) — Nivel 3D semilla 16 / 3D level seed 16
+- [gen-voz-16.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-16.brakvo) — Nota 56 y ritmo 96 / Note 56 and rhythm 96
+- [gen-comunidad-16.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-16.brakvo) — Nivel con 400 puntos / Level with 400 points
+- [gen-nube-16.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-16.brakvo) — Nube: quedan de 1600 / Cloud: remaining of 1600
+- [gen-validacion-16.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-16.brakvo) — Validar usuario 16 / Validate user 16
+- [gen-hipotenusa-16.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-16.brakvo) — Hipotenusa 14 y 9 / Hypotenuse 14 and 9
+- [gen-mcd-mcm-16.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-16.brakvo) — MCD y MCM de 84 y 72 / GCD and LCM of 84 and 72
+- [gen-porcentaje-16.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-16.brakvo) — 21% de 330 / 21% of 330
+- [gen-temperatura-16.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-16.brakvo) — -4°C a Fahrenheit / -4°C to Fahrenheit
+- [gen-area-16.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-16.brakvo) — Área radio 14 / Area radius 14
+- [gen-interes-16.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-16.brakvo) — Interés $330 al 11% / Interest $330 at 11%
+- [gen-inventario-16.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-16.brakvo) — Inventario Flores Rosa 16 / Inventory Flores Rosa 16
+- [gen-carrito-16.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-16.brakvo) — Carrito 16 / Cart 16
+- [gen-estructura-16.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-16.brakvo) — Isabel de Guaynabo / Isabel from Guaynabo
+- [gen-persona-humana-16.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-16.brakvo) — Persona mujer 42 años / Person mujer 42 years
+- [gen-pagina-viva-16.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-16.brakvo) — Página Flores Rosa rosa / Page Flores Rosa rosa
+- [gen-plataforma-viva-16.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-16.brakvo) — Plataforma Guaynabo rosa / Platform Guaynabo rosa
+- [gen-app-viva-16.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-16.brakvo) — App Flores Rosa rosa / App Flores Rosa rosa
+- [gen-juego-vivo-16.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-16.brakvo) — Juego vivo semilla 1016 / Living game seed 1016
+- [gen-json-16.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-16.brakvo) — JSON de Isabel nivel 14 / JSON of Isabel level 14
+- [gen-mapas-16.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-16.brakvo) — Mapa de Isabel / Map of Isabel
+- [gen-listas-unicos-16.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-16.brakvo) — Únicos y trozos 16 / Unique and chunks 16
+- [gen-suma-rango-17.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-17.brakvo) — Suma de 1 a 170 / Sum 1 to 170
+- [gen-suma-cuadrados-17.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-17.brakvo) — Suma de cuadrados hasta 17 / Sum of squares up to 17
+- [gen-fibonacci-17.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-17.brakvo) — Fibonacci de 17 / Fibonacci of 17
+- [gen-factorial-17.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-17.brakvo) — Factorial de 2 / Factorial of 2
+- [gen-es-primo-17.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-17.brakvo) — ¿Es primo 18? / Is 18 prime?
+- [gen-tabla-17.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-17.brakvo) — Tabla del 21 / Times table of 21
+- [gen-promedio-notas-17.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-17.brakvo) — Promedio de notas 17 / Grade average 17
+- [gen-mayor-lista-17.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-17.brakvo) — Mayor de [17, 21, 46, 12] / Largest of [17, 21, 46, 12]
+- [gen-filtrar-17.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-17.brakvo) — Filtrar mayores que 21 / Filter over 21
+- [gen-mapear-17.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-17.brakvo) — Multiplicar lista por 12 / Multiply list by 12
+- [gen-ordenar-17.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-17.brakvo) — Ordenar y sumar [17, 21, 46, 12] / Sort and sum [17, 21, 46, 12]
+- [gen-texto-titulo-17.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-17.brakvo) — Título: Fernando de Manatí / Title: Fernando from Manatí
+- [gen-texto-contar-17.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-17.brakvo) — Contar letras en corazón / Count letters in corazón
+- [gen-dinero-propina-17.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-17.brakvo) — Propina de $46 / Tip on $46
+- [gen-dinero-descuento-17.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-17.brakvo) — Descuento en $46 / Discount on $46
+- [gen-pagos-ivu-17.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-17.brakvo) — IVU de $46 / Tax on $46
+- [gen-pagos-cuotas-17.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-17.brakvo) — Cuotas de $138 / Installments of $138
+- [gen-estadistica-17.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-17.brakvo) — Estadística de [17, 21, 46, 12] / Statistics of [17, 21, 46, 12]
+- [gen-colores-rgb-17.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-17.brakvo) — RGB 34,63,92 a hex / RGB 34,63,92 to hex
+- [gen-colores-hsl-17.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-17.brakvo) — HSL 51 a hex / HSL 51 to hex
+- [gen-fechas-17.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-17.brakvo) — Días de 2017-10 / Days in 2017-10
+- [gen-aleatorio-17.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-17.brakvo) — Aleatorio semilla 17 / Random seed 17
+- [gen-personaje-17.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-17.brakvo) — Personaje semilla 17 / Character seed 17
+- [gen-mundo-17.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-17.brakvo) — Mundo semilla 17 / World seed 17
+- [gen-enemigo-17.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-17.brakvo) — Enemigo semilla 1017 / Enemy seed 1017
+- [gen-nombre-paleta-17.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-17.brakvo) — Nombre y paleta semilla 1017 / Name and palette seed 1017
+- [gen-melodia-nivel-17.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-17.brakvo) — Melodía y nivel semilla 1017 / Melody and level seed 1017
+- [gen-assets-sprite-17.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-17.brakvo) — Sprite semilla 1017 / Sprite seed 1017
+- [gen-juegos3d-distancia-17.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-17.brakvo) — Distancia 3D 21,12,17 / 3D distance 21,12,17
+- [gen-juegos3d-nivel-17.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-17.brakvo) — Nivel 3D semilla 17 / 3D level seed 17
+- [gen-voz-17.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-17.brakvo) — Nota 57 y ritmo 97 / Note 57 and rhythm 97
+- [gen-comunidad-17.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-17.brakvo) — Nivel con 425 puntos / Level with 425 points
+- [gen-nube-17.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-17.brakvo) — Nube: quedan de 1700 / Cloud: remaining of 1700
+- [gen-validacion-17.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-17.brakvo) — Validar usuario 17 / Validate user 17
+- [gen-hipotenusa-17.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-17.brakvo) — Hipotenusa 21 y 12 / Hypotenuse 21 and 12
+- [gen-mcd-mcm-17.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-17.brakvo) — MCD y MCM de 126 y 96 / GCD and LCM of 126 and 96
+- [gen-porcentaje-17.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-17.brakvo) — 22% de 460 / 22% of 460
+- [gen-temperatura-17.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-17.brakvo) — -3°C a Fahrenheit / -3°C to Fahrenheit
+- [gen-area-17.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-17.brakvo) — Área radio 21 / Area radius 21
+- [gen-interes-17.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-17.brakvo) — Interés $460 al 2% / Interest $460 at 2%
+- [gen-inventario-17.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-17.brakvo) — Inventario Café Boricua 17 / Inventory Café Boricua 17
+- [gen-carrito-17.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-17.brakvo) — Carrito 17 / Cart 17
+- [gen-estructura-17.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-17.brakvo) — Fernando de Manatí / Fernando from Manatí
+- [gen-persona-humana-17.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-17.brakvo) — Persona hombre 79 años / Person hombre 79 years
+- [gen-pagina-viva-17.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-17.brakvo) — Página Café Boricua minimal / Page Café Boricua minimal
+- [gen-plataforma-viva-17.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-17.brakvo) — Plataforma Manatí minimal / Platform Manatí minimal
+- [gen-app-viva-17.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-17.brakvo) — App Café Boricua minimal / App Café Boricua minimal
+- [gen-juego-vivo-17.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-17.brakvo) — Juego vivo semilla 1017 / Living game seed 1017
+- [gen-json-17.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-17.brakvo) — JSON de Fernando nivel 21 / JSON of Fernando level 21
+- [gen-mapas-17.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-17.brakvo) — Mapa de Fernando / Map of Fernando
+- [gen-listas-unicos-17.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-17.brakvo) — Únicos y trozos 17 / Unique and chunks 17
+- [gen-suma-rango-18.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-18.brakvo) — Suma de 1 a 180 / Sum 1 to 180
+- [gen-suma-cuadrados-18.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-18.brakvo) — Suma de cuadrados hasta 18 / Sum of squares up to 18
+- [gen-fibonacci-18.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-18.brakvo) — Fibonacci de 18 / Fibonacci of 18
+- [gen-factorial-18.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-18.brakvo) — Factorial de 3 / Factorial of 3
+- [gen-es-primo-18.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-18.brakvo) — ¿Es primo 19? / Is 19 prime?
+- [gen-tabla-18.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-18.brakvo) — Tabla del 28 / Times table of 28
+- [gen-promedio-notas-18.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-18.brakvo) — Promedio de notas 18 / Grade average 18
+- [gen-mayor-lista-18.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-18.brakvo) — Mayor de [18, 28, 59, 15] / Largest of [18, 28, 59, 15]
+- [gen-filtrar-18.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-18.brakvo) — Filtrar mayores que 28 / Filter over 28
+- [gen-mapear-18.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-18.brakvo) — Multiplicar lista por 15 / Multiply list by 15
+- [gen-ordenar-18.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-18.brakvo) — Ordenar y sumar [18, 28, 59, 15] / Sort and sum [18, 28, 59, 15]
+- [gen-texto-titulo-18.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-18.brakvo) — Título: Paola de Vega Baja / Title: Paola from Vega Baja
+- [gen-texto-contar-18.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-18.brakvo) — Contar letras en río / Count letters in río
+- [gen-dinero-propina-18.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-18.brakvo) — Propina de $59 / Tip on $59
+- [gen-dinero-descuento-18.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-18.brakvo) — Descuento en $59 / Discount on $59
+- [gen-pagos-ivu-18.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-18.brakvo) — IVU de $59 / Tax on $59
+- [gen-pagos-cuotas-18.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-18.brakvo) — Cuotas de $177 / Installments of $177
+- [gen-estadistica-18.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-18.brakvo) — Estadística de [18, 28, 59, 15] / Statistics of [18, 28, 59, 15]
+- [gen-colores-rgb-18.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-18.brakvo) — RGB 36,84,118 a hex / RGB 36,84,118 to hex
+- [gen-colores-hsl-18.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-18.brakvo) — HSL 54 a hex / HSL 54 to hex
+- [gen-fechas-18.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-18.brakvo) — Días de 2018-5 / Days in 2018-5
+- [gen-aleatorio-18.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-18.brakvo) — Aleatorio semilla 18 / Random seed 18
+- [gen-personaje-18.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-18.brakvo) — Personaje semilla 18 / Character seed 18
+- [gen-mundo-18.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-18.brakvo) — Mundo semilla 18 / World seed 18
+- [gen-enemigo-18.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-18.brakvo) — Enemigo semilla 1018 / Enemy seed 1018
+- [gen-nombre-paleta-18.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-18.brakvo) — Nombre y paleta semilla 1018 / Name and palette seed 1018
+- [gen-melodia-nivel-18.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-18.brakvo) — Melodía y nivel semilla 1018 / Melody and level seed 1018
+- [gen-assets-sprite-18.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-18.brakvo) — Sprite semilla 1018 / Sprite seed 1018
+- [gen-juegos3d-distancia-18.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-18.brakvo) — Distancia 3D 28,15,18 / 3D distance 28,15,18
+- [gen-juegos3d-nivel-18.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-18.brakvo) — Nivel 3D semilla 18 / 3D level seed 18
+- [gen-voz-18.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-18.brakvo) — Nota 58 y ritmo 98 / Note 58 and rhythm 98
+- [gen-comunidad-18.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-18.brakvo) — Nivel con 450 puntos / Level with 450 points
+- [gen-nube-18.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-18.brakvo) — Nube: quedan de 1800 / Cloud: remaining of 1800
+- [gen-validacion-18.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-18.brakvo) — Validar usuario 18 / Validate user 18
+- [gen-hipotenusa-18.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-18.brakvo) — Hipotenusa 28 y 15 / Hypotenuse 28 and 15
+- [gen-mcd-mcm-18.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-18.brakvo) — MCD y MCM de 168 y 120 / GCD and LCM of 168 and 120
+- [gen-porcentaje-18.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-18.brakvo) — 23% de 590 / 23% of 590
+- [gen-temperatura-18.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-18.brakvo) — -2°C a Fahrenheit / -2°C to Fahrenheit
+- [gen-area-18.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-18.brakvo) — Área radio 28 / Area radius 28
+- [gen-interes-18.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-18.brakvo) — Interés $590 al 5% / Interest $590 at 5%
+- [gen-inventario-18.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-18.brakvo) — Inventario Barbería King 18 / Inventory Barbería King 18
+- [gen-carrito-18.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-18.brakvo) — Carrito 18 / Cart 18
+- [gen-estructura-18.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-18.brakvo) — Paola de Vega Baja / Paola from Vega Baja
+- [gen-persona-humana-18.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-18.brakvo) — Persona mujer 45 años / Person mujer 45 years
+- [gen-pagina-viva-18.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-18.brakvo) — Página Barbería King bosque / Page Barbería King bosque
+- [gen-plataforma-viva-18.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-18.brakvo) — Plataforma Vega Baja bosque / Platform Vega Baja bosque
+- [gen-app-viva-18.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-18.brakvo) — App Barbería King bosque / App Barbería King bosque
+- [gen-juego-vivo-18.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-18.brakvo) — Juego vivo semilla 1018 / Living game seed 1018
+- [gen-json-18.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-18.brakvo) — JSON de Paola nivel 28 / JSON of Paola level 28
+- [gen-mapas-18.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-18.brakvo) — Mapa de Paola / Map of Paola
+- [gen-listas-unicos-18.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-18.brakvo) — Únicos y trozos 18 / Unique and chunks 18
+- [gen-suma-rango-19.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-19.brakvo) — Suma de 1 a 190 / Sum 1 to 190
+- [gen-suma-cuadrados-19.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-19.brakvo) — Suma de cuadrados hasta 19 / Sum of squares up to 19
+- [gen-fibonacci-19.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-19.brakvo) — Fibonacci de 19 / Fibonacci of 19
+- [gen-factorial-19.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-19.brakvo) — Factorial de 4 / Factorial of 4
+- [gen-es-primo-19.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-19.brakvo) — ¿Es primo 20? / Is 20 prime?
+- [gen-tabla-19.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-19.brakvo) — Tabla del 35 / Times table of 35
+- [gen-promedio-notas-19.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-19.brakvo) — Promedio de notas 19 / Grade average 19
+- [gen-mayor-lista-19.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-19.brakvo) — Mayor de [19, 35, 72, 18] / Largest of [19, 35, 72, 18]
+- [gen-filtrar-19.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-19.brakvo) — Filtrar mayores que 35 / Filter over 35
+- [gen-mapear-19.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-19.brakvo) — Multiplicar lista por 18 / Multiply list by 18
+- [gen-ordenar-19.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-19.brakvo) — Ordenar y sumar [19, 35, 72, 18] / Sort and sum [19, 35, 72, 18]
+- [gen-texto-titulo-19.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-19.brakvo) — Título: Raúl de Aibonito / Title: Raúl from Aibonito
+- [gen-texto-contar-19.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-19.brakvo) — Contar letras en mundo / Count letters in mundo
+- [gen-dinero-propina-19.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-19.brakvo) — Propina de $72 / Tip on $72
+- [gen-dinero-descuento-19.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-19.brakvo) — Descuento en $72 / Discount on $72
+- [gen-pagos-ivu-19.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-19.brakvo) — IVU de $72 / Tax on $72
+- [gen-pagos-cuotas-19.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-19.brakvo) — Cuotas de $216 / Installments of $216
+- [gen-estadistica-19.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-19.brakvo) — Estadística de [19, 35, 72, 18] / Statistics of [19, 35, 72, 18]
+- [gen-colores-rgb-19.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-19.brakvo) — RGB 38,105,144 a hex / RGB 38,105,144 to hex
+- [gen-colores-hsl-19.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-19.brakvo) — HSL 57 a hex / HSL 57 to hex
+- [gen-fechas-19.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-19.brakvo) — Días de 2019-12 / Days in 2019-12
+- [gen-aleatorio-19.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-19.brakvo) — Aleatorio semilla 19 / Random seed 19
+- [gen-personaje-19.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-19.brakvo) — Personaje semilla 19 / Character seed 19
+- [gen-mundo-19.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-19.brakvo) — Mundo semilla 19 / World seed 19
+- [gen-enemigo-19.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-19.brakvo) — Enemigo semilla 1019 / Enemy seed 1019
+- [gen-nombre-paleta-19.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-19.brakvo) — Nombre y paleta semilla 1019 / Name and palette seed 1019
+- [gen-melodia-nivel-19.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-19.brakvo) — Melodía y nivel semilla 1019 / Melody and level seed 1019
+- [gen-assets-sprite-19.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-19.brakvo) — Sprite semilla 1019 / Sprite seed 1019
+- [gen-juegos3d-distancia-19.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-19.brakvo) — Distancia 3D 35,18,19 / 3D distance 35,18,19
+- [gen-juegos3d-nivel-19.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-19.brakvo) — Nivel 3D semilla 19 / 3D level seed 19
+- [gen-voz-19.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-19.brakvo) — Nota 59 y ritmo 99 / Note 59 and rhythm 99
+- [gen-comunidad-19.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-19.brakvo) — Nivel con 475 puntos / Level with 475 points
+- [gen-nube-19.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-19.brakvo) — Nube: quedan de 1900 / Cloud: remaining of 1900
+- [gen-validacion-19.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-19.brakvo) — Validar usuario 19 / Validate user 19
+- [gen-hipotenusa-19.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-19.brakvo) — Hipotenusa 35 y 18 / Hypotenuse 35 and 18
+- [gen-mcd-mcm-19.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-19.brakvo) — MCD y MCM de 210 y 144 / GCD and LCM of 210 and 144
+- [gen-porcentaje-19.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-19.brakvo) — 24% de 720 / 24% of 720
+- [gen-temperatura-19.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-19.brakvo) — -1°C a Fahrenheit / -1°C to Fahrenheit
+- [gen-area-19.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-19.brakvo) — Área radio 35 / Area radius 35
+- [gen-interes-19.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-19.brakvo) — Interés $720 al 8% / Interest $720 at 8%
+- [gen-inventario-19.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-19.brakvo) — Inventario Gym Fuerte 19 / Inventory Gym Fuerte 19
+- [gen-carrito-19.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-19.brakvo) — Carrito 19 / Cart 19
+- [gen-estructura-19.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-19.brakvo) — Raúl de Aibonito / Raúl from Aibonito
+- [gen-persona-humana-19.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-19.brakvo) — Persona hombre 82 años / Person hombre 82 years
+- [gen-pagina-viva-19.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-19.brakvo) — Página Gym Fuerte uva / Page Gym Fuerte uva
+- [gen-plataforma-viva-19.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-19.brakvo) — Plataforma Aibonito uva / Platform Aibonito uva
+- [gen-app-viva-19.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-19.brakvo) — App Gym Fuerte uva / App Gym Fuerte uva
+- [gen-juego-vivo-19.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-19.brakvo) — Juego vivo semilla 1019 / Living game seed 1019
+- [gen-json-19.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-19.brakvo) — JSON de Raúl nivel 35 / JSON of Raúl level 35
+- [gen-mapas-19.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-19.brakvo) — Mapa de Raúl / Map of Raúl
+- [gen-listas-unicos-19.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-19.brakvo) — Únicos y trozos 19 / Unique and chunks 19
+- [gen-suma-rango-20.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-20.brakvo) — Suma de 1 a 200 / Sum 1 to 200
+- [gen-suma-cuadrados-20.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-20.brakvo) — Suma de cuadrados hasta 20 / Sum of squares up to 20
+- [gen-fibonacci-20.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-20.brakvo) — Fibonacci de 20 / Fibonacci of 20
+- [gen-factorial-20.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-20.brakvo) — Factorial de 5 / Factorial of 5
+- [gen-es-primo-20.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-20.brakvo) — ¿Es primo 21? / Is 21 prime?
+- [gen-tabla-20.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-20.brakvo) — Tabla del 42 / Times table of 42
+- [gen-promedio-notas-20.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-20.brakvo) — Promedio de notas 20 / Grade average 20
+- [gen-mayor-lista-20.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-20.brakvo) — Mayor de [20, 42, 85, 21] / Largest of [20, 42, 85, 21]
+- [gen-filtrar-20.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-20.brakvo) — Filtrar mayores que 42 / Filter over 42
+- [gen-mapear-20.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-20.brakvo) — Multiplicar lista por 21 / Multiply list by 21
+- [gen-ordenar-20.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-20.brakvo) — Ordenar y sumar [20, 42, 85, 21] / Sort and sum [20, 42, 85, 21]
+- [gen-texto-titulo-20.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-20.brakvo) — Título: Ana de Juncos / Title: Ana from Juncos
+- [gen-texto-contar-20.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-20.brakvo) — Contar letras en brakvo / Count letters in brakvo
+- [gen-dinero-propina-20.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-20.brakvo) — Propina de $85 / Tip on $85
+- [gen-dinero-descuento-20.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-20.brakvo) — Descuento en $85 / Discount on $85
+- [gen-pagos-ivu-20.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-20.brakvo) — IVU de $85 / Tax on $85
+- [gen-pagos-cuotas-20.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-20.brakvo) — Cuotas de $255 / Installments of $255
+- [gen-estadistica-20.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-20.brakvo) — Estadística de [20, 42, 85, 21] / Statistics of [20, 42, 85, 21]
+- [gen-colores-rgb-20.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-20.brakvo) — RGB 40,126,170 a hex / RGB 40,126,170 to hex
+- [gen-colores-hsl-20.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-20.brakvo) — HSL 60 a hex / HSL 60 to hex
+- [gen-fechas-20.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-20.brakvo) — Días de 2020-7 / Days in 2020-7
+- [gen-aleatorio-20.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-20.brakvo) — Aleatorio semilla 20 / Random seed 20
+- [gen-personaje-20.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-20.brakvo) — Personaje semilla 20 / Character seed 20
+- [gen-mundo-20.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-20.brakvo) — Mundo semilla 20 / World seed 20
+- [gen-enemigo-20.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-20.brakvo) — Enemigo semilla 1020 / Enemy seed 1020
+- [gen-nombre-paleta-20.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-20.brakvo) — Nombre y paleta semilla 1020 / Name and palette seed 1020
+- [gen-melodia-nivel-20.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-20.brakvo) — Melodía y nivel semilla 1020 / Melody and level seed 1020
+- [gen-assets-sprite-20.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-20.brakvo) — Sprite semilla 1020 / Sprite seed 1020
+- [gen-juegos3d-distancia-20.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-20.brakvo) — Distancia 3D 42,21,0 / 3D distance 42,21,0
+- [gen-juegos3d-nivel-20.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-20.brakvo) — Nivel 3D semilla 20 / 3D level seed 20
+- [gen-voz-20.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-20.brakvo) — Nota 60 y ritmo 100 / Note 60 and rhythm 100
+- [gen-comunidad-20.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-20.brakvo) — Nivel con 500 puntos / Level with 500 points
+- [gen-nube-20.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-20.brakvo) — Nube: quedan de 2000 / Cloud: remaining of 2000
+- [gen-validacion-20.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-20.brakvo) — Validar usuario 20 / Validate user 20
+- [gen-hipotenusa-20.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-20.brakvo) — Hipotenusa 42 y 21 / Hypotenuse 42 and 21
+- [gen-mcd-mcm-20.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-20.brakvo) — MCD y MCM de 252 y 168 / GCD and LCM of 252 and 168
+- [gen-porcentaje-20.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-20.brakvo) — 25% de 850 / 25% of 850
+- [gen-temperatura-20.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-20.brakvo) — 0°C a Fahrenheit / 0°C to Fahrenheit
+- [gen-area-20.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-20.brakvo) — Área radio 42 / Area radius 42
+- [gen-interes-20.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-20.brakvo) — Interés $850 al 11% / Interest $850 at 11%
+- [gen-inventario-20.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-20.brakvo) — Inventario Mi Tienda 20 / Inventory Mi Tienda 20
+- [gen-carrito-20.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-20.brakvo) — Carrito 20 / Cart 20
+- [gen-estructura-20.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-20.brakvo) — Ana de Juncos / Ana from Juncos
+- [gen-persona-humana-20.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-20.brakvo) — Persona mujer 48 años / Person mujer 48 years
+- [gen-pagina-viva-20.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-20.brakvo) — Página Mi Tienda neon / Page Mi Tienda neon
+- [gen-plataforma-viva-20.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-20.brakvo) — Plataforma Juncos neon / Platform Juncos neon
+- [gen-app-viva-20.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-20.brakvo) — App Mi Tienda neon / App Mi Tienda neon
+- [gen-juego-vivo-20.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-20.brakvo) — Juego vivo semilla 1020 / Living game seed 1020
+- [gen-json-20.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-20.brakvo) — JSON de Ana nivel 42 / JSON of Ana level 42
+- [gen-mapas-20.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-20.brakvo) — Mapa de Ana / Map of Ana
+- [gen-listas-unicos-20.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-20.brakvo) — Únicos y trozos 20 / Unique and chunks 20
+- [gen-suma-rango-21.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-21.brakvo) — Suma de 1 a 210 / Sum 1 to 210
+- [gen-suma-cuadrados-21.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-21.brakvo) — Suma de cuadrados hasta 21 / Sum of squares up to 21
+- [gen-fibonacci-21.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-21.brakvo) — Fibonacci de 21 / Fibonacci of 21
+- [gen-factorial-21.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-21.brakvo) — Factorial de 6 / Factorial of 6
+- [gen-es-primo-21.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-21.brakvo) — ¿Es primo 22? / Is 22 prime?
+- [gen-tabla-21.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-21.brakvo) — Tabla del 49 / Times table of 49
+- [gen-promedio-notas-21.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-21.brakvo) — Promedio de notas 21 / Grade average 21
+- [gen-mayor-lista-21.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-21.brakvo) — Mayor de [21, 49, 8, 24] / Largest of [21, 49, 8, 24]
+- [gen-filtrar-21.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-21.brakvo) — Filtrar mayores que 49 / Filter over 49
+- [gen-mapear-21.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-21.brakvo) — Multiplicar lista por 24 / Multiply list by 24
+- [gen-ordenar-21.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-21.brakvo) — Ordenar y sumar [21, 49, 8, 24] / Sort and sum [21, 49, 8, 24]
+- [gen-texto-titulo-21.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-21.brakvo) — Título: Luis de Ponce / Title: Luis from Ponce
+- [gen-texto-contar-21.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-21.brakvo) — Contar letras en sol / Count letters in sol
+- [gen-dinero-propina-21.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-21.brakvo) — Propina de $8 / Tip on $8
+- [gen-dinero-descuento-21.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-21.brakvo) — Descuento en $8 / Discount on $8
+- [gen-pagos-ivu-21.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-21.brakvo) — IVU de $8 / Tax on $8
+- [gen-pagos-cuotas-21.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-21.brakvo) — Cuotas de $24 / Installments of $24
+- [gen-estadistica-21.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-21.brakvo) — Estadística de [21, 49, 8, 24] / Statistics of [21, 49, 8, 24]
+- [gen-colores-rgb-21.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-21.brakvo) — RGB 42,147,16 a hex / RGB 42,147,16 to hex
+- [gen-colores-hsl-21.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-21.brakvo) — HSL 63 a hex / HSL 63 to hex
+- [gen-fechas-21.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-21.brakvo) — Días de 2021-2 / Days in 2021-2
+- [gen-aleatorio-21.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-21.brakvo) — Aleatorio semilla 21 / Random seed 21
+- [gen-personaje-21.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-21.brakvo) — Personaje semilla 21 / Character seed 21
+- [gen-mundo-21.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-21.brakvo) — Mundo semilla 21 / World seed 21
+- [gen-enemigo-21.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-21.brakvo) — Enemigo semilla 1021 / Enemy seed 1021
+- [gen-nombre-paleta-21.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-21.brakvo) — Nombre y paleta semilla 1021 / Name and palette seed 1021
+- [gen-melodia-nivel-21.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-21.brakvo) — Melodía y nivel semilla 1021 / Melody and level seed 1021
+- [gen-assets-sprite-21.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-21.brakvo) — Sprite semilla 1021 / Sprite seed 1021
+- [gen-juegos3d-distancia-21.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-21.brakvo) — Distancia 3D 49,24,1 / 3D distance 49,24,1
+- [gen-juegos3d-nivel-21.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-21.brakvo) — Nivel 3D semilla 21 / 3D level seed 21
+- [gen-voz-21.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-21.brakvo) — Nota 61 y ritmo 101 / Note 61 and rhythm 101
+- [gen-comunidad-21.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-21.brakvo) — Nivel con 525 puntos / Level with 525 points
+- [gen-nube-21.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-21.brakvo) — Nube: quedan de 2100 / Cloud: remaining of 2100
+- [gen-validacion-21.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-21.brakvo) — Validar usuario 21 / Validate user 21
+- [gen-hipotenusa-21.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-21.brakvo) — Hipotenusa 49 y 24 / Hypotenuse 49 and 24
+- [gen-mcd-mcm-21.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-21.brakvo) — MCD y MCM de 294 y 192 / GCD and LCM of 294 and 192
+- [gen-porcentaje-21.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-21.brakvo) — 26% de 80 / 26% of 80
+- [gen-temperatura-21.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-21.brakvo) — 1°C a Fahrenheit / 1°C to Fahrenheit
+- [gen-area-21.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-21.brakvo) — Área radio 49 / Area radius 49
+- [gen-interes-21.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-21.brakvo) — Interés $80 al 2% / Interest $80 at 2%
+- [gen-inventario-21.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-21.brakvo) — Inventario Panadería Sol 21 / Inventory Panadería Sol 21
+- [gen-carrito-21.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-21.brakvo) — Carrito 21 / Cart 21
+- [gen-estructura-21.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-21.brakvo) — Luis de Ponce / Luis from Ponce
+- [gen-persona-humana-21.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-21.brakvo) — Persona hombre 85 años / Person hombre 85 years
+- [gen-pagina-viva-21.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-21.brakvo) — Página Panadería Sol oro / Page Panadería Sol oro
+- [gen-plataforma-viva-21.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-21.brakvo) — Plataforma Ponce oro / Platform Ponce oro
+- [gen-app-viva-21.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-21.brakvo) — App Panadería Sol oro / App Panadería Sol oro
+- [gen-juego-vivo-21.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-21.brakvo) — Juego vivo semilla 1021 / Living game seed 1021
+- [gen-json-21.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-21.brakvo) — JSON de Luis nivel 49 / JSON of Luis level 49
+- [gen-mapas-21.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-21.brakvo) — Mapa de Luis / Map of Luis
+- [gen-listas-unicos-21.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-21.brakvo) — Únicos y trozos 21 / Unique and chunks 21
+- [gen-suma-rango-22.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-22.brakvo) — Suma de 1 a 220 / Sum 1 to 220
+- [gen-suma-cuadrados-22.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-22.brakvo) — Suma de cuadrados hasta 22 / Sum of squares up to 22
+- [gen-fibonacci-22.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-22.brakvo) — Fibonacci de 22 / Fibonacci of 22
+- [gen-factorial-22.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-22.brakvo) — Factorial de 7 / Factorial of 7
+- [gen-es-primo-22.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-22.brakvo) — ¿Es primo 23? / Is 23 prime?
+- [gen-tabla-22.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-22.brakvo) — Tabla del 6 / Times table of 6
+- [gen-promedio-notas-22.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-22.brakvo) — Promedio de notas 22 / Grade average 22
+- [gen-mayor-lista-22.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-22.brakvo) — Mayor de [22, 6, 21, 27] / Largest of [22, 6, 21, 27]
+- [gen-filtrar-22.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-22.brakvo) — Filtrar mayores que 6 / Filter over 6
+- [gen-mapear-22.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-22.brakvo) — Multiplicar lista por 27 / Multiply list by 27
+- [gen-ordenar-22.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-22.brakvo) — Ordenar y sumar [22, 6, 21, 27] / Sort and sum [22, 6, 21, 27]
+- [gen-texto-titulo-22.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-22.brakvo) — Título: María de Bayamón / Title: María from Bayamón
+- [gen-texto-contar-22.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-22.brakvo) — Contar letras en número / Count letters in número
+- [gen-dinero-propina-22.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-22.brakvo) — Propina de $21 / Tip on $21
+- [gen-dinero-descuento-22.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-22.brakvo) — Descuento en $21 / Discount on $21
+- [gen-pagos-ivu-22.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-22.brakvo) — IVU de $21 / Tax on $21
+- [gen-pagos-cuotas-22.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-22.brakvo) — Cuotas de $63 / Installments of $63
+- [gen-estadistica-22.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-22.brakvo) — Estadística de [22, 6, 21, 27] / Statistics of [22, 6, 21, 27]
+- [gen-colores-rgb-22.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-22.brakvo) — RGB 44,18,42 a hex / RGB 44,18,42 to hex
+- [gen-colores-hsl-22.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-22.brakvo) — HSL 66 a hex / HSL 66 to hex
+- [gen-fechas-22.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-22.brakvo) — Días de 2022-7 / Days in 2022-7
+- [gen-aleatorio-22.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-22.brakvo) — Aleatorio semilla 22 / Random seed 22
+- [gen-personaje-22.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-22.brakvo) — Personaje semilla 22 / Character seed 22
+- [gen-mundo-22.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-22.brakvo) — Mundo semilla 22 / World seed 22
+- [gen-enemigo-22.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-22.brakvo) — Enemigo semilla 1022 / Enemy seed 1022
+- [gen-nombre-paleta-22.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-22.brakvo) — Nombre y paleta semilla 1022 / Name and palette seed 1022
+- [gen-melodia-nivel-22.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-22.brakvo) — Melodía y nivel semilla 1022 / Melody and level seed 1022
+- [gen-assets-sprite-22.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-22.brakvo) — Sprite semilla 1022 / Sprite seed 1022
+- [gen-juegos3d-distancia-22.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-22.brakvo) — Distancia 3D 6,27,2 / 3D distance 6,27,2
+- [gen-juegos3d-nivel-22.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-22.brakvo) — Nivel 3D semilla 22 / 3D level seed 22
+- [gen-voz-22.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-22.brakvo) — Nota 62 y ritmo 102 / Note 62 and rhythm 102
+- [gen-comunidad-22.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-22.brakvo) — Nivel con 550 puntos / Level with 550 points
+- [gen-nube-22.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-22.brakvo) — Nube: quedan de 2200 / Cloud: remaining of 2200
+- [gen-validacion-22.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-22.brakvo) — Validar usuario 22 / Validate user 22
+- [gen-hipotenusa-22.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-22.brakvo) — Hipotenusa 6 y 27 / Hypotenuse 6 and 27
+- [gen-mcd-mcm-22.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-22.brakvo) — MCD y MCM de 36 y 216 / GCD and LCM of 36 and 216
+- [gen-porcentaje-22.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-22.brakvo) — 27% de 210 / 27% of 210
+- [gen-temperatura-22.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-22.brakvo) — 2°C a Fahrenheit / 2°C to Fahrenheit
+- [gen-area-22.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-22.brakvo) — Área radio 6 / Area radius 6
+- [gen-interes-22.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-22.brakvo) — Interés $210 al 5% / Interest $210 at 5%
+- [gen-inventario-22.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-22.brakvo) — Inventario Estudio Arte 22 / Inventory Estudio Arte 22
+- [gen-carrito-22.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-22.brakvo) — Carrito 22 / Cart 22
+- [gen-estructura-22.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-22.brakvo) — María de Bayamón / María from Bayamón
+- [gen-persona-humana-22.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-22.brakvo) — Persona mujer 51 años / Person mujer 51 years
+- [gen-pagina-viva-22.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-22.brakvo) — Página Estudio Arte aurora / Page Estudio Arte aurora
+- [gen-plataforma-viva-22.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-22.brakvo) — Plataforma Bayamón aurora / Platform Bayamón aurora
+- [gen-app-viva-22.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-22.brakvo) — App Estudio Arte aurora / App Estudio Arte aurora
+- [gen-juego-vivo-22.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-22.brakvo) — Juego vivo semilla 1022 / Living game seed 1022
+- [gen-json-22.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-22.brakvo) — JSON de María nivel 6 / JSON of María level 6
+- [gen-mapas-22.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-22.brakvo) — Mapa de María / Map of María
+- [gen-listas-unicos-22.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-22.brakvo) — Únicos y trozos 22 / Unique and chunks 22
+- [gen-suma-rango-23.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-23.brakvo) — Suma de 1 a 230 / Sum 1 to 230
+- [gen-suma-cuadrados-23.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-23.brakvo) — Suma de cuadrados hasta 23 / Sum of squares up to 23
+- [gen-fibonacci-23.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-23.brakvo) — Fibonacci de 23 / Fibonacci of 23
+- [gen-factorial-23.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-23.brakvo) — Factorial de 8 / Factorial of 8
+- [gen-es-primo-23.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-23.brakvo) — ¿Es primo 24? / Is 24 prime?
+- [gen-tabla-23.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-23.brakvo) — Tabla del 13 / Times table of 13
+- [gen-promedio-notas-23.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-23.brakvo) — Promedio de notas 23 / Grade average 23
+- [gen-mayor-lista-23.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-23.brakvo) — Mayor de [23, 13, 34, 30] / Largest of [23, 13, 34, 30]
+- [gen-filtrar-23.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-23.brakvo) — Filtrar mayores que 13 / Filter over 13
+- [gen-mapear-23.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-23.brakvo) — Multiplicar lista por 30 / Multiply list by 30
+- [gen-ordenar-23.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-23.brakvo) — Ordenar y sumar [23, 13, 34, 30] / Sort and sum [23, 13, 34, 30]
+- [gen-texto-titulo-23.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-23.brakvo) — Título: José de Fajardo / Title: José from Fajardo
+- [gen-texto-contar-23.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-23.brakvo) — Contar letras en puerto / Count letters in puerto
+- [gen-dinero-propina-23.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-23.brakvo) — Propina de $34 / Tip on $34
+- [gen-dinero-descuento-23.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-23.brakvo) — Descuento en $34 / Discount on $34
+- [gen-pagos-ivu-23.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-23.brakvo) — IVU de $34 / Tax on $34
+- [gen-pagos-cuotas-23.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-23.brakvo) — Cuotas de $102 / Installments of $102
+- [gen-estadistica-23.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-23.brakvo) — Estadística de [23, 13, 34, 30] / Statistics of [23, 13, 34, 30]
+- [gen-colores-rgb-23.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-23.brakvo) — RGB 46,39,68 a hex / RGB 46,39,68 to hex
+- [gen-colores-hsl-23.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-23.brakvo) — HSL 69 a hex / HSL 69 to hex
+- [gen-fechas-23.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-23.brakvo) — Días de 2023-2 / Days in 2023-2
+- [gen-aleatorio-23.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-23.brakvo) — Aleatorio semilla 23 / Random seed 23
+- [gen-personaje-23.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-23.brakvo) — Personaje semilla 23 / Character seed 23
+- [gen-mundo-23.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-23.brakvo) — Mundo semilla 23 / World seed 23
+- [gen-enemigo-23.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-23.brakvo) — Enemigo semilla 1023 / Enemy seed 1023
+- [gen-nombre-paleta-23.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-23.brakvo) — Nombre y paleta semilla 1023 / Name and palette seed 1023
+- [gen-melodia-nivel-23.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-23.brakvo) — Melodía y nivel semilla 1023 / Melody and level seed 1023
+- [gen-assets-sprite-23.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-23.brakvo) — Sprite semilla 1023 / Sprite seed 1023
+- [gen-juegos3d-distancia-23.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-23.brakvo) — Distancia 3D 13,30,3 / 3D distance 13,30,3
+- [gen-juegos3d-nivel-23.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-23.brakvo) — Nivel 3D semilla 23 / 3D level seed 23
+- [gen-voz-23.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-23.brakvo) — Nota 63 y ritmo 103 / Note 63 and rhythm 103
+- [gen-comunidad-23.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-23.brakvo) — Nivel con 575 puntos / Level with 575 points
+- [gen-nube-23.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-23.brakvo) — Nube: quedan de 2300 / Cloud: remaining of 2300
+- [gen-validacion-23.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-23.brakvo) — Validar usuario 23 / Validate user 23
+- [gen-hipotenusa-23.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-23.brakvo) — Hipotenusa 13 y 30 / Hypotenuse 13 and 30
+- [gen-mcd-mcm-23.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-23.brakvo) — MCD y MCM de 78 y 240 / GCD and LCM of 78 and 240
+- [gen-porcentaje-23.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-23.brakvo) — 28% de 340 / 28% of 340
+- [gen-temperatura-23.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-23.brakvo) — 3°C a Fahrenheit / 3°C to Fahrenheit
+- [gen-area-23.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-23.brakvo) — Área radio 13 / Area radius 13
+- [gen-interes-23.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-23.brakvo) — Interés $340 al 8% / Interest $340 at 8%
+- [gen-inventario-23.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-23.brakvo) — Inventario Tacos Pepe 23 / Inventory Tacos Pepe 23
+- [gen-carrito-23.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-23.brakvo) — Carrito 23 / Cart 23
+- [gen-estructura-23.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-23.brakvo) — José de Fajardo / José from Fajardo
+- [gen-persona-humana-23.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-23.brakvo) — Persona hombre 88 años / Person hombre 88 years
+- [gen-pagina-viva-23.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-23.brakvo) — Página Tacos Pepe tropical / Page Tacos Pepe tropical
+- [gen-plataforma-viva-23.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-23.brakvo) — Plataforma Fajardo tropical / Platform Fajardo tropical
+- [gen-app-viva-23.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-23.brakvo) — App Tacos Pepe tropical / App Tacos Pepe tropical
+- [gen-juego-vivo-23.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-23.brakvo) — Juego vivo semilla 1023 / Living game seed 1023
+- [gen-json-23.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-23.brakvo) — JSON de José nivel 13 / JSON of José level 13
+- [gen-mapas-23.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-23.brakvo) — Mapa de José / Map of José
+- [gen-listas-unicos-23.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-23.brakvo) — Únicos y trozos 23 / Unique and chunks 23
+- [gen-suma-rango-24.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-24.brakvo) — Suma de 1 a 240 / Sum 1 to 240
+- [gen-suma-cuadrados-24.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-24.brakvo) — Suma de cuadrados hasta 24 / Sum of squares up to 24
+- [gen-fibonacci-24.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-24.brakvo) — Fibonacci de 24 / Fibonacci of 24
+- [gen-factorial-24.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-24.brakvo) — Factorial de 9 / Factorial of 9
+- [gen-es-primo-24.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-24.brakvo) — ¿Es primo 25? / Is 25 prime?
+- [gen-tabla-24.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-24.brakvo) — Tabla del 20 / Times table of 20
+- [gen-promedio-notas-24.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-24.brakvo) — Promedio de notas 24 / Grade average 24
+- [gen-mayor-lista-24.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-24.brakvo) — Mayor de [24, 20, 47, 33] / Largest of [24, 20, 47, 33]
+- [gen-filtrar-24.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-24.brakvo) — Filtrar mayores que 20 / Filter over 20
+- [gen-mapear-24.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-24.brakvo) — Multiplicar lista por 33 / Multiply list by 33
+- [gen-ordenar-24.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-24.brakvo) — Ordenar y sumar [24, 20, 47, 33] / Sort and sum [24, 20, 47, 33]
+- [gen-texto-titulo-24.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-24.brakvo) — Título: Carmen de Cayey / Title: Carmen from Cayey
+- [gen-texto-contar-24.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-24.brakvo) — Contar letras en luna / Count letters in luna
+- [gen-dinero-propina-24.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-24.brakvo) — Propina de $47 / Tip on $47
+- [gen-dinero-descuento-24.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-24.brakvo) — Descuento en $47 / Discount on $47
+- [gen-pagos-ivu-24.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-24.brakvo) — IVU de $47 / Tax on $47
+- [gen-pagos-cuotas-24.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-24.brakvo) — Cuotas de $141 / Installments of $141
+- [gen-estadistica-24.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-24.brakvo) — Estadística de [24, 20, 47, 33] / Statistics of [24, 20, 47, 33]
+- [gen-colores-rgb-24.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-24.brakvo) — RGB 48,60,94 a hex / RGB 48,60,94 to hex
+- [gen-colores-hsl-24.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-24.brakvo) — HSL 72 a hex / HSL 72 to hex
+- [gen-fechas-24.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-24.brakvo) — Días de 2024-9 / Days in 2024-9
+- [gen-aleatorio-24.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-24.brakvo) — Aleatorio semilla 24 / Random seed 24
+- [gen-personaje-24.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-24.brakvo) — Personaje semilla 24 / Character seed 24
+- [gen-mundo-24.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-24.brakvo) — Mundo semilla 24 / World seed 24
+- [gen-enemigo-24.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-24.brakvo) — Enemigo semilla 1024 / Enemy seed 1024
+- [gen-nombre-paleta-24.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-24.brakvo) — Nombre y paleta semilla 1024 / Name and palette seed 1024
+- [gen-melodia-nivel-24.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-24.brakvo) — Melodía y nivel semilla 1024 / Melody and level seed 1024
+- [gen-assets-sprite-24.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-24.brakvo) — Sprite semilla 1024 / Sprite seed 1024
+- [gen-juegos3d-distancia-24.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-24.brakvo) — Distancia 3D 20,33,4 / 3D distance 20,33,4
+- [gen-juegos3d-nivel-24.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-24.brakvo) — Nivel 3D semilla 24 / 3D level seed 24
+- [gen-voz-24.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-24.brakvo) — Nota 64 y ritmo 104 / Note 64 and rhythm 104
+- [gen-comunidad-24.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-24.brakvo) — Nivel con 600 puntos / Level with 600 points
+- [gen-nube-24.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-24.brakvo) — Nube: quedan de 2400 / Cloud: remaining of 2400
+- [gen-validacion-24.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-24.brakvo) — Validar usuario 24 / Validate user 24
+- [gen-hipotenusa-24.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-24.brakvo) — Hipotenusa 20 y 33 / Hypotenuse 20 and 33
+- [gen-mcd-mcm-24.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-24.brakvo) — MCD y MCM de 120 y 264 / GCD and LCM of 120 and 264
+- [gen-porcentaje-24.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-24.brakvo) — 29% de 470 / 29% of 470
+- [gen-temperatura-24.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-24.brakvo) — 4°C a Fahrenheit / 4°C to Fahrenheit
+- [gen-area-24.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-24.brakvo) — Área radio 20 / Area radius 20
+- [gen-interes-24.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-24.brakvo) — Interés $470 al 11% / Interest $470 at 11%
+- [gen-inventario-24.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-24.brakvo) — Inventario Taller Bravo 24 / Inventory Taller Bravo 24
+- [gen-carrito-24.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-24.brakvo) — Carrito 24 / Cart 24
+- [gen-estructura-24.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-24.brakvo) — Carmen de Cayey / Carmen from Cayey
+- [gen-persona-humana-24.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-24.brakvo) — Persona mujer 54 años / Person mujer 54 years
+- [gen-pagina-viva-24.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-24.brakvo) — Página Taller Bravo fuego / Page Taller Bravo fuego
+- [gen-plataforma-viva-24.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-24.brakvo) — Plataforma Cayey fuego / Platform Cayey fuego
+- [gen-app-viva-24.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-24.brakvo) — App Taller Bravo fuego / App Taller Bravo fuego
+- [gen-juego-vivo-24.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-24.brakvo) — Juego vivo semilla 1024 / Living game seed 1024
+- [gen-json-24.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-24.brakvo) — JSON de Carmen nivel 20 / JSON of Carmen level 20
+- [gen-mapas-24.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-24.brakvo) — Mapa de Carmen / Map of Carmen
+- [gen-listas-unicos-24.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-24.brakvo) — Únicos y trozos 24 / Unique and chunks 24
+- [gen-suma-rango-25.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-25.brakvo) — Suma de 1 a 250 / Sum 1 to 250
+- [gen-suma-cuadrados-25.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-25.brakvo) — Suma de cuadrados hasta 25 / Sum of squares up to 25
+- [gen-fibonacci-25.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-25.brakvo) — Fibonacci de 0 / Fibonacci of 0
+- [gen-factorial-25.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-25.brakvo) — Factorial de 10 / Factorial of 10
+- [gen-es-primo-25.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-25.brakvo) — ¿Es primo 26? / Is 26 prime?
+- [gen-tabla-25.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-25.brakvo) — Tabla del 27 / Times table of 27
+- [gen-promedio-notas-25.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-25.brakvo) — Promedio de notas 25 / Grade average 25
+- [gen-mayor-lista-25.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-25.brakvo) — Mayor de [25, 27, 60, 36] / Largest of [25, 27, 60, 36]
+- [gen-filtrar-25.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-25.brakvo) — Filtrar mayores que 27 / Filter over 27
+- [gen-mapear-25.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-25.brakvo) — Multiplicar lista por 36 / Multiply list by 36
+- [gen-ordenar-25.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-25.brakvo) — Ordenar y sumar [25, 27, 60, 36] / Sort and sum [25, 27, 60, 36]
+- [gen-texto-titulo-25.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-25.brakvo) — Título: Pedro de Hatillo / Title: Pedro from Hatillo
+- [gen-texto-contar-25.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-25.brakvo) — Contar letras en código / Count letters in código
+- [gen-dinero-propina-25.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-25.brakvo) — Propina de $60 / Tip on $60
+- [gen-dinero-descuento-25.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-25.brakvo) — Descuento en $60 / Discount on $60
+- [gen-pagos-ivu-25.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-25.brakvo) — IVU de $60 / Tax on $60
+- [gen-pagos-cuotas-25.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-25.brakvo) — Cuotas de $180 / Installments of $180
+- [gen-estadistica-25.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-25.brakvo) — Estadística de [25, 27, 60, 36] / Statistics of [25, 27, 60, 36]
+- [gen-colores-rgb-25.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-25.brakvo) — RGB 50,81,120 a hex / RGB 50,81,120 to hex
+- [gen-colores-hsl-25.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-25.brakvo) — HSL 75 a hex / HSL 75 to hex
+- [gen-fechas-25.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-25.brakvo) — Días de 2025-4 / Days in 2025-4
+- [gen-aleatorio-25.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-25.brakvo) — Aleatorio semilla 25 / Random seed 25
+- [gen-personaje-25.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-25.brakvo) — Personaje semilla 25 / Character seed 25
+- [gen-mundo-25.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-25.brakvo) — Mundo semilla 25 / World seed 25
+- [gen-enemigo-25.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-25.brakvo) — Enemigo semilla 1025 / Enemy seed 1025
+- [gen-nombre-paleta-25.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-25.brakvo) — Nombre y paleta semilla 1025 / Name and palette seed 1025
+- [gen-melodia-nivel-25.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-25.brakvo) — Melodía y nivel semilla 1025 / Melody and level seed 1025
+- [gen-assets-sprite-25.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-25.brakvo) — Sprite semilla 1025 / Sprite seed 1025
+- [gen-juegos3d-distancia-25.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-25.brakvo) — Distancia 3D 27,36,5 / 3D distance 27,36,5
+- [gen-juegos3d-nivel-25.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-25.brakvo) — Nivel 3D semilla 25 / 3D level seed 25
+- [gen-voz-25.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-25.brakvo) — Nota 65 y ritmo 105 / Note 65 and rhythm 105
+- [gen-comunidad-25.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-25.brakvo) — Nivel con 625 puntos / Level with 625 points
+- [gen-nube-25.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-25.brakvo) — Nube: quedan de 2500 / Cloud: remaining of 2500
+- [gen-validacion-25.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-25.brakvo) — Validar usuario 25 / Validate user 25
+- [gen-hipotenusa-25.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-25.brakvo) — Hipotenusa 27 y 36 / Hypotenuse 27 and 36
+- [gen-mcd-mcm-25.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-25.brakvo) — MCD y MCM de 162 y 288 / GCD and LCM of 162 and 288
+- [gen-porcentaje-25.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-25.brakvo) — 30% de 600 / 30% of 600
+- [gen-temperatura-25.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-25.brakvo) — 5°C a Fahrenheit / 5°C to Fahrenheit
+- [gen-area-25.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-25.brakvo) — Área radio 27 / Area radius 27
+- [gen-interes-25.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-25.brakvo) — Interés $600 al 2% / Interest $600 at 2%
+- [gen-inventario-25.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-25.brakvo) — Inventario Colmado Luna 25 / Inventory Colmado Luna 25
+- [gen-carrito-25.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-25.brakvo) — Carrito 25 / Cart 25
+- [gen-estructura-25.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-25.brakvo) — Pedro de Hatillo / Pedro from Hatillo
+- [gen-persona-humana-25.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-25.brakvo) — Persona hombre 20 años / Person hombre 20 years
+- [gen-pagina-viva-25.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-25.brakvo) — Página Colmado Luna oceano / Page Colmado Luna oceano
+- [gen-plataforma-viva-25.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-25.brakvo) — Plataforma Hatillo oceano / Platform Hatillo oceano
+- [gen-app-viva-25.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-25.brakvo) — App Colmado Luna oceano / App Colmado Luna oceano
+- [gen-juego-vivo-25.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-25.brakvo) — Juego vivo semilla 1025 / Living game seed 1025
+- [gen-json-25.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-25.brakvo) — JSON de Pedro nivel 27 / JSON of Pedro level 27
+- [gen-mapas-25.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-25.brakvo) — Mapa de Pedro / Map of Pedro
+- [gen-listas-unicos-25.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-25.brakvo) — Únicos y trozos 25 / Unique and chunks 25
+- [gen-suma-rango-26.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-26.brakvo) — Suma de 1 a 260 / Sum 1 to 260
+- [gen-suma-cuadrados-26.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-26.brakvo) — Suma de cuadrados hasta 26 / Sum of squares up to 26
+- [gen-fibonacci-26.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-26.brakvo) — Fibonacci de 1 / Fibonacci of 1
+- [gen-factorial-26.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-26.brakvo) — Factorial de 11 / Factorial of 11
+- [gen-es-primo-26.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-26.brakvo) — ¿Es primo 27? / Is 27 prime?
+- [gen-tabla-26.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-26.brakvo) — Tabla del 34 / Times table of 34
+- [gen-promedio-notas-26.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-26.brakvo) — Promedio de notas 26 / Grade average 26
+- [gen-mayor-lista-26.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-26.brakvo) — Mayor de [26, 34, 73, 39] / Largest of [26, 34, 73, 39]
+- [gen-filtrar-26.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-26.brakvo) — Filtrar mayores que 34 / Filter over 34
+- [gen-mapear-26.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-26.brakvo) — Multiplicar lista por 39 / Multiply list by 39
+- [gen-ordenar-26.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-26.brakvo) — Ordenar y sumar [26, 34, 73, 39] / Sort and sum [26, 34, 73, 39]
+- [gen-texto-titulo-26.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-26.brakvo) — Título: Lucía de San Germán / Title: Lucía from San Germán
+- [gen-texto-contar-26.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-26.brakvo) — Contar letras en rico / Count letters in rico
+- [gen-dinero-propina-26.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-26.brakvo) — Propina de $73 / Tip on $73
+- [gen-dinero-descuento-26.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-26.brakvo) — Descuento en $73 / Discount on $73
+- [gen-pagos-ivu-26.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-26.brakvo) — IVU de $73 / Tax on $73
+- [gen-pagos-cuotas-26.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-26.brakvo) — Cuotas de $219 / Installments of $219
+- [gen-estadistica-26.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-26.brakvo) — Estadística de [26, 34, 73, 39] / Statistics of [26, 34, 73, 39]
+- [gen-colores-rgb-26.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-26.brakvo) — RGB 52,102,146 a hex / RGB 52,102,146 to hex
+- [gen-colores-hsl-26.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-26.brakvo) — HSL 78 a hex / HSL 78 to hex
+- [gen-fechas-26.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-26.brakvo) — Días de 2026-11 / Days in 2026-11
+- [gen-aleatorio-26.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-26.brakvo) — Aleatorio semilla 26 / Random seed 26
+- [gen-personaje-26.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-26.brakvo) — Personaje semilla 26 / Character seed 26
+- [gen-mundo-26.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-26.brakvo) — Mundo semilla 26 / World seed 26
+- [gen-enemigo-26.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-26.brakvo) — Enemigo semilla 1026 / Enemy seed 1026
+- [gen-nombre-paleta-26.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-26.brakvo) — Nombre y paleta semilla 1026 / Name and palette seed 1026
+- [gen-melodia-nivel-26.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-26.brakvo) — Melodía y nivel semilla 1026 / Melody and level seed 1026
+- [gen-assets-sprite-26.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-26.brakvo) — Sprite semilla 1026 / Sprite seed 1026
+- [gen-juegos3d-distancia-26.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-26.brakvo) — Distancia 3D 34,39,6 / 3D distance 34,39,6
+- [gen-juegos3d-nivel-26.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-26.brakvo) — Nivel 3D semilla 26 / 3D level seed 26
+- [gen-voz-26.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-26.brakvo) — Nota 66 y ritmo 106 / Note 66 and rhythm 106
+- [gen-comunidad-26.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-26.brakvo) — Nivel con 650 puntos / Level with 650 points
+- [gen-nube-26.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-26.brakvo) — Nube: quedan de 2600 / Cloud: remaining of 2600
+- [gen-validacion-26.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-26.brakvo) — Validar usuario 26 / Validate user 26
+- [gen-hipotenusa-26.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-26.brakvo) — Hipotenusa 34 y 39 / Hypotenuse 34 and 39
+- [gen-mcd-mcm-26.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-26.brakvo) — MCD y MCM de 204 y 312 / GCD and LCM of 204 and 312
+- [gen-porcentaje-26.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-26.brakvo) — 31% de 730 / 31% of 730
+- [gen-temperatura-26.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-26.brakvo) — 6°C a Fahrenheit / 6°C to Fahrenheit
+- [gen-area-26.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-26.brakvo) — Área radio 34 / Area radius 34
+- [gen-interes-26.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-26.brakvo) — Interés $730 al 5% / Interest $730 at 5%
+- [gen-inventario-26.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-26.brakvo) — Inventario Flores Rosa 26 / Inventory Flores Rosa 26
+- [gen-carrito-26.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-26.brakvo) — Carrito 26 / Cart 26
+- [gen-estructura-26.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-26.brakvo) — Lucía de San Germán / Lucía from San Germán
+- [gen-persona-humana-26.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-26.brakvo) — Persona mujer 57 años / Person mujer 57 years
+- [gen-pagina-viva-26.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-26.brakvo) — Página Flores Rosa rosa / Page Flores Rosa rosa
+- [gen-plataforma-viva-26.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-26.brakvo) — Plataforma San Germán rosa / Platform San Germán rosa
+- [gen-app-viva-26.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-26.brakvo) — App Flores Rosa rosa / App Flores Rosa rosa
+- [gen-juego-vivo-26.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-26.brakvo) — Juego vivo semilla 1026 / Living game seed 1026
+- [gen-json-26.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-26.brakvo) — JSON de Lucía nivel 34 / JSON of Lucía level 34
+- [gen-mapas-26.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-26.brakvo) — Mapa de Lucía / Map of Lucía
+- [gen-listas-unicos-26.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-26.brakvo) — Únicos y trozos 26 / Unique and chunks 26
+- [gen-suma-rango-27.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-27.brakvo) — Suma de 1 a 270 / Sum 1 to 270
+- [gen-suma-cuadrados-27.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-27.brakvo) — Suma de cuadrados hasta 27 / Sum of squares up to 27
+- [gen-fibonacci-27.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-27.brakvo) — Fibonacci de 2 / Fibonacci of 2
+- [gen-factorial-27.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-27.brakvo) — Factorial de 12 / Factorial of 12
+- [gen-es-primo-27.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-27.brakvo) — ¿Es primo 28? / Is 28 prime?
+- [gen-tabla-27.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-27.brakvo) — Tabla del 41 / Times table of 41
+- [gen-promedio-notas-27.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-27.brakvo) — Promedio de notas 27 / Grade average 27
+- [gen-mayor-lista-27.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-27.brakvo) — Mayor de [27, 41, 86, 2] / Largest of [27, 41, 86, 2]
+- [gen-filtrar-27.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-27.brakvo) — Filtrar mayores que 41 / Filter over 41
+- [gen-mapear-27.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-27.brakvo) — Multiplicar lista por 2 / Multiply list by 2
+- [gen-ordenar-27.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-27.brakvo) — Ordenar y sumar [27, 41, 86, 2] / Sort and sum [27, 41, 86, 2]
+- [gen-texto-titulo-27.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-27.brakvo) — Título: Miguel de Humacao / Title: Miguel from Humacao
+- [gen-texto-contar-27.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-27.brakvo) — Contar letras en estrella / Count letters in estrella
+- [gen-dinero-propina-27.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-27.brakvo) — Propina de $86 / Tip on $86
+- [gen-dinero-descuento-27.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-27.brakvo) — Descuento en $86 / Discount on $86
+- [gen-pagos-ivu-27.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-27.brakvo) — IVU de $86 / Tax on $86
+- [gen-pagos-cuotas-27.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-27.brakvo) — Cuotas de $258 / Installments of $258
+- [gen-estadistica-27.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-27.brakvo) — Estadística de [27, 41, 86, 2] / Statistics of [27, 41, 86, 2]
+- [gen-colores-rgb-27.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-27.brakvo) — RGB 54,123,172 a hex / RGB 54,123,172 to hex
+- [gen-colores-hsl-27.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-27.brakvo) — HSL 81 a hex / HSL 81 to hex
+- [gen-fechas-27.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-27.brakvo) — Días de 2027-6 / Days in 2027-6
+- [gen-aleatorio-27.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-27.brakvo) — Aleatorio semilla 27 / Random seed 27
+- [gen-personaje-27.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-27.brakvo) — Personaje semilla 27 / Character seed 27
+- [gen-mundo-27.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-27.brakvo) — Mundo semilla 27 / World seed 27
+- [gen-enemigo-27.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-27.brakvo) — Enemigo semilla 1027 / Enemy seed 1027
+- [gen-nombre-paleta-27.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-27.brakvo) — Nombre y paleta semilla 1027 / Name and palette seed 1027
+- [gen-melodia-nivel-27.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-27.brakvo) — Melodía y nivel semilla 1027 / Melody and level seed 1027
+- [gen-assets-sprite-27.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-27.brakvo) — Sprite semilla 1027 / Sprite seed 1027
+- [gen-juegos3d-distancia-27.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-27.brakvo) — Distancia 3D 41,2,7 / 3D distance 41,2,7
+- [gen-juegos3d-nivel-27.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-27.brakvo) — Nivel 3D semilla 27 / 3D level seed 27
+- [gen-voz-27.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-27.brakvo) — Nota 67 y ritmo 107 / Note 67 and rhythm 107
+- [gen-comunidad-27.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-27.brakvo) — Nivel con 675 puntos / Level with 675 points
+- [gen-nube-27.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-27.brakvo) — Nube: quedan de 2700 / Cloud: remaining of 2700
+- [gen-validacion-27.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-27.brakvo) — Validar usuario 27 / Validate user 27
+- [gen-hipotenusa-27.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-27.brakvo) — Hipotenusa 41 y 2 / Hypotenuse 41 and 2
+- [gen-mcd-mcm-27.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-27.brakvo) — MCD y MCM de 246 y 16 / GCD and LCM of 246 and 16
+- [gen-porcentaje-27.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-27.brakvo) — 32% de 860 / 32% of 860
+- [gen-temperatura-27.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-27.brakvo) — 7°C a Fahrenheit / 7°C to Fahrenheit
+- [gen-area-27.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-27.brakvo) — Área radio 41 / Area radius 41
+- [gen-interes-27.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-27.brakvo) — Interés $860 al 4% / Interest $860 at 4%
+- [gen-inventario-27.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-27.brakvo) — Inventario Café Boricua 27 / Inventory Café Boricua 27
+- [gen-carrito-27.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-27.brakvo) — Carrito 27 / Cart 27
+- [gen-estructura-27.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-27.brakvo) — Miguel de Humacao / Miguel from Humacao
+- [gen-persona-humana-27.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-27.brakvo) — Persona hombre 23 años / Person hombre 23 years
+- [gen-pagina-viva-27.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-27.brakvo) — Página Café Boricua minimal / Page Café Boricua minimal
+- [gen-plataforma-viva-27.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-27.brakvo) — Plataforma Humacao minimal / Platform Humacao minimal
+- [gen-app-viva-27.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-27.brakvo) — App Café Boricua minimal / App Café Boricua minimal
+- [gen-juego-vivo-27.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-27.brakvo) — Juego vivo semilla 1027 / Living game seed 1027
+- [gen-json-27.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-27.brakvo) — JSON de Miguel nivel 41 / JSON of Miguel level 41
+- [gen-mapas-27.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-27.brakvo) — Mapa de Miguel / Map of Miguel
+- [gen-listas-unicos-27.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-27.brakvo) — Únicos y trozos 27 / Unique and chunks 27
+- [gen-suma-rango-28.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-28.brakvo) — Suma de 1 a 280 / Sum 1 to 280
+- [gen-suma-cuadrados-28.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-28.brakvo) — Suma de cuadrados hasta 28 / Sum of squares up to 28
+- [gen-fibonacci-28.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-28.brakvo) — Fibonacci de 3 / Fibonacci of 3
+- [gen-factorial-28.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-28.brakvo) — Factorial de 13 / Factorial of 13
+- [gen-es-primo-28.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-28.brakvo) — ¿Es primo 29? / Is 29 prime?
+- [gen-tabla-28.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-28.brakvo) — Tabla del 48 / Times table of 48
+- [gen-promedio-notas-28.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-28.brakvo) — Promedio de notas 28 / Grade average 28
+- [gen-mayor-lista-28.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-28.brakvo) — Mayor de [28, 48, 9, 5] / Largest of [28, 48, 9, 5]
+- [gen-filtrar-28.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-28.brakvo) — Filtrar mayores que 48 / Filter over 48
+- [gen-mapear-28.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-28.brakvo) — Multiplicar lista por 5 / Multiply list by 5
+- [gen-ordenar-28.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-28.brakvo) — Ordenar y sumar [28, 48, 9, 5] / Sort and sum [28, 48, 9, 5]
+- [gen-texto-titulo-28.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-28.brakvo) — Título: Rosa de Mayagüez / Title: Rosa from Mayagüez
+- [gen-texto-contar-28.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-28.brakvo) — Contar letras en revolución / Count letters in revolución
+- [gen-dinero-propina-28.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-28.brakvo) — Propina de $9 / Tip on $9
+- [gen-dinero-descuento-28.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-28.brakvo) — Descuento en $9 / Discount on $9
+- [gen-pagos-ivu-28.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-28.brakvo) — IVU de $9 / Tax on $9
+- [gen-pagos-cuotas-28.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-28.brakvo) — Cuotas de $27 / Installments of $27
+- [gen-estadistica-28.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-28.brakvo) — Estadística de [28, 48, 9, 5] / Statistics of [28, 48, 9, 5]
+- [gen-colores-rgb-28.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-28.brakvo) — RGB 56,144,18 a hex / RGB 56,144,18 to hex
+- [gen-colores-hsl-28.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-28.brakvo) — HSL 84 a hex / HSL 84 to hex
+- [gen-fechas-28.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-28.brakvo) — Días de 2028-1 / Days in 2028-1
+- [gen-aleatorio-28.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-28.brakvo) — Aleatorio semilla 28 / Random seed 28
+- [gen-personaje-28.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-28.brakvo) — Personaje semilla 28 / Character seed 28
+- [gen-mundo-28.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-28.brakvo) — Mundo semilla 28 / World seed 28
+- [gen-enemigo-28.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-28.brakvo) — Enemigo semilla 1028 / Enemy seed 1028
+- [gen-nombre-paleta-28.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-28.brakvo) — Nombre y paleta semilla 1028 / Name and palette seed 1028
+- [gen-melodia-nivel-28.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-28.brakvo) — Melodía y nivel semilla 1028 / Melody and level seed 1028
+- [gen-assets-sprite-28.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-28.brakvo) — Sprite semilla 1028 / Sprite seed 1028
+- [gen-juegos3d-distancia-28.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-28.brakvo) — Distancia 3D 48,5,8 / 3D distance 48,5,8
+- [gen-juegos3d-nivel-28.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-28.brakvo) — Nivel 3D semilla 28 / 3D level seed 28
+- [gen-voz-28.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-28.brakvo) — Nota 68 y ritmo 108 / Note 68 and rhythm 108
+- [gen-comunidad-28.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-28.brakvo) — Nivel con 700 puntos / Level with 700 points
+- [gen-nube-28.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-28.brakvo) — Nube: quedan de 2800 / Cloud: remaining of 2800
+- [gen-validacion-28.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-28.brakvo) — Validar usuario 28 / Validate user 28
+- [gen-hipotenusa-28.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-28.brakvo) — Hipotenusa 48 y 5 / Hypotenuse 48 and 5
+- [gen-mcd-mcm-28.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-28.brakvo) — MCD y MCM de 288 y 40 / GCD and LCM of 288 and 40
+- [gen-porcentaje-28.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-28.brakvo) — 33% de 90 / 33% of 90
+- [gen-temperatura-28.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-28.brakvo) — 8°C a Fahrenheit / 8°C to Fahrenheit
+- [gen-area-28.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-28.brakvo) — Área radio 48 / Area radius 48
+- [gen-interes-28.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-28.brakvo) — Interés $90 al 7% / Interest $90 at 7%
+- [gen-inventario-28.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-28.brakvo) — Inventario Barbería King 28 / Inventory Barbería King 28
+- [gen-carrito-28.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-28.brakvo) — Carrito 28 / Cart 28
+- [gen-estructura-28.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-28.brakvo) — Rosa de Mayagüez / Rosa from Mayagüez
+- [gen-persona-humana-28.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-28.brakvo) — Persona mujer 60 años / Person mujer 60 years
+- [gen-pagina-viva-28.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-28.brakvo) — Página Barbería King bosque / Page Barbería King bosque
+- [gen-plataforma-viva-28.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-28.brakvo) — Plataforma Mayagüez bosque / Platform Mayagüez bosque
+- [gen-app-viva-28.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-28.brakvo) — App Barbería King bosque / App Barbería King bosque
+- [gen-juego-vivo-28.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-28.brakvo) — Juego vivo semilla 1028 / Living game seed 1028
+- [gen-json-28.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-28.brakvo) — JSON de Rosa nivel 48 / JSON of Rosa level 48
+- [gen-mapas-28.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-28.brakvo) — Mapa de Rosa / Map of Rosa
+- [gen-listas-unicos-28.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-28.brakvo) — Únicos y trozos 28 / Unique and chunks 28
+- [gen-suma-rango-29.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-29.brakvo) — Suma de 1 a 290 / Sum 1 to 290
+- [gen-suma-cuadrados-29.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-29.brakvo) — Suma de cuadrados hasta 29 / Sum of squares up to 29
+- [gen-fibonacci-29.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-29.brakvo) — Fibonacci de 4 / Fibonacci of 4
+- [gen-factorial-29.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-29.brakvo) — Factorial de 14 / Factorial of 14
+- [gen-es-primo-29.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-29.brakvo) — ¿Es primo 30? / Is 30 prime?
+- [gen-tabla-29.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-29.brakvo) — Tabla del 5 / Times table of 5
+- [gen-promedio-notas-29.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-29.brakvo) — Promedio de notas 29 / Grade average 29
+- [gen-mayor-lista-29.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-29.brakvo) — Mayor de [29, 5, 22, 8] / Largest of [29, 5, 22, 8]
+- [gen-filtrar-29.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-29.brakvo) — Filtrar mayores que 5 / Filter over 5
+- [gen-mapear-29.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-29.brakvo) — Multiplicar lista por 8 / Multiply list by 8
+- [gen-ordenar-29.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-29.brakvo) — Ordenar y sumar [29, 5, 22, 8] / Sort and sum [29, 5, 22, 8]
+- [gen-texto-titulo-29.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-29.brakvo) — Título: Juan de Carolina / Title: Juan from Carolina
+- [gen-texto-contar-29.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-29.brakvo) — Contar letras en juncos / Count letters in juncos
+- [gen-dinero-propina-29.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-29.brakvo) — Propina de $22 / Tip on $22
+- [gen-dinero-descuento-29.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-29.brakvo) — Descuento en $22 / Discount on $22
+- [gen-pagos-ivu-29.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-29.brakvo) — IVU de $22 / Tax on $22
+- [gen-pagos-cuotas-29.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-29.brakvo) — Cuotas de $66 / Installments of $66
+- [gen-estadistica-29.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-29.brakvo) — Estadística de [29, 5, 22, 8] / Statistics of [29, 5, 22, 8]
+- [gen-colores-rgb-29.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-29.brakvo) — RGB 58,15,44 a hex / RGB 58,15,44 to hex
+- [gen-colores-hsl-29.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-29.brakvo) — HSL 87 a hex / HSL 87 to hex
+- [gen-fechas-29.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-29.brakvo) — Días de 2029-6 / Days in 2029-6
+- [gen-aleatorio-29.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-29.brakvo) — Aleatorio semilla 29 / Random seed 29
+- [gen-personaje-29.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-29.brakvo) — Personaje semilla 29 / Character seed 29
+- [gen-mundo-29.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-29.brakvo) — Mundo semilla 29 / World seed 29
+- [gen-enemigo-29.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-29.brakvo) — Enemigo semilla 1029 / Enemy seed 1029
+- [gen-nombre-paleta-29.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-29.brakvo) — Nombre y paleta semilla 1029 / Name and palette seed 1029
+- [gen-melodia-nivel-29.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-29.brakvo) — Melodía y nivel semilla 1029 / Melody and level seed 1029
+- [gen-assets-sprite-29.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-29.brakvo) — Sprite semilla 1029 / Sprite seed 1029
+- [gen-juegos3d-distancia-29.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-29.brakvo) — Distancia 3D 5,8,9 / 3D distance 5,8,9
+- [gen-juegos3d-nivel-29.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-29.brakvo) — Nivel 3D semilla 29 / 3D level seed 29
+- [gen-voz-29.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-29.brakvo) — Nota 69 y ritmo 109 / Note 69 and rhythm 109
+- [gen-comunidad-29.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-29.brakvo) — Nivel con 725 puntos / Level with 725 points
+- [gen-nube-29.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-29.brakvo) — Nube: quedan de 2900 / Cloud: remaining of 2900
+- [gen-validacion-29.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-29.brakvo) — Validar usuario 29 / Validate user 29
+- [gen-hipotenusa-29.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-29.brakvo) — Hipotenusa 5 y 8 / Hypotenuse 5 and 8
+- [gen-mcd-mcm-29.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-29.brakvo) — MCD y MCM de 30 y 64 / GCD and LCM of 30 and 64
+- [gen-porcentaje-29.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-29.brakvo) — 34% de 220 / 34% of 220
+- [gen-temperatura-29.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-29.brakvo) — 9°C a Fahrenheit / 9°C to Fahrenheit
+- [gen-area-29.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-29.brakvo) — Área radio 5 / Area radius 5
+- [gen-interes-29.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-29.brakvo) — Interés $220 al 10% / Interest $220 at 10%
+- [gen-inventario-29.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-29.brakvo) — Inventario Gym Fuerte 29 / Inventory Gym Fuerte 29
+- [gen-carrito-29.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-29.brakvo) — Carrito 29 / Cart 29
+- [gen-estructura-29.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-29.brakvo) — Juan de Carolina / Juan from Carolina
+- [gen-persona-humana-29.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-29.brakvo) — Persona hombre 26 años / Person hombre 26 years
+- [gen-pagina-viva-29.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-29.brakvo) — Página Gym Fuerte uva / Page Gym Fuerte uva
+- [gen-plataforma-viva-29.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-29.brakvo) — Plataforma Carolina uva / Platform Carolina uva
+- [gen-app-viva-29.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-29.brakvo) — App Gym Fuerte uva / App Gym Fuerte uva
+- [gen-juego-vivo-29.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-29.brakvo) — Juego vivo semilla 1029 / Living game seed 1029
+- [gen-json-29.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-29.brakvo) — JSON de Juan nivel 5 / JSON of Juan level 5
+- [gen-mapas-29.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-29.brakvo) — Mapa de Juan / Map of Juan
+- [gen-listas-unicos-29.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-29.brakvo) — Únicos y trozos 29 / Unique and chunks 29
+- [gen-suma-rango-30.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-30.brakvo) — Suma de 1 a 300 / Sum 1 to 300
+- [gen-suma-cuadrados-30.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-30.brakvo) — Suma de cuadrados hasta 30 / Sum of squares up to 30
+- [gen-fibonacci-30.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-30.brakvo) — Fibonacci de 5 / Fibonacci of 5
+- [gen-factorial-30.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-30.brakvo) — Factorial de 0 / Factorial of 0
+- [gen-es-primo-30.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-30.brakvo) — ¿Es primo 31? / Is 31 prime?
+- [gen-tabla-30.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-30.brakvo) — Tabla del 12 / Times table of 12
+- [gen-promedio-notas-30.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-30.brakvo) — Promedio de notas 30 / Grade average 30
+- [gen-mayor-lista-30.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-30.brakvo) — Mayor de [30, 12, 35, 11] / Largest of [30, 12, 35, 11]
+- [gen-filtrar-30.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-30.brakvo) — Filtrar mayores que 12 / Filter over 12
+- [gen-mapear-30.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-30.brakvo) — Multiplicar lista por 11 / Multiply list by 11
+- [gen-ordenar-30.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-30.brakvo) — Ordenar y sumar [30, 12, 35, 11] / Sort and sum [30, 12, 35, 11]
+- [gen-texto-titulo-30.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-30.brakvo) — Título: Elena de Aguadilla / Title: Elena from Aguadilla
+- [gen-texto-contar-30.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-30.brakvo) — Contar letras en café / Count letters in café
+- [gen-dinero-propina-30.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-30.brakvo) — Propina de $35 / Tip on $35
+- [gen-dinero-descuento-30.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-30.brakvo) — Descuento en $35 / Discount on $35
+- [gen-pagos-ivu-30.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-30.brakvo) — IVU de $35 / Tax on $35
+- [gen-pagos-cuotas-30.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-30.brakvo) — Cuotas de $105 / Installments of $105
+- [gen-estadistica-30.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-30.brakvo) — Estadística de [30, 12, 35, 11] / Statistics of [30, 12, 35, 11]
+- [gen-colores-rgb-30.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-30.brakvo) — RGB 60,36,70 a hex / RGB 60,36,70 to hex
+- [gen-colores-hsl-30.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-30.brakvo) — HSL 90 a hex / HSL 90 to hex
+- [gen-fechas-30.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-30.brakvo) — Días de 2030-1 / Days in 2030-1
+- [gen-aleatorio-30.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-30.brakvo) — Aleatorio semilla 30 / Random seed 30
+- [gen-personaje-30.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-30.brakvo) — Personaje semilla 30 / Character seed 30
+- [gen-mundo-30.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-30.brakvo) — Mundo semilla 30 / World seed 30
+- [gen-enemigo-30.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-30.brakvo) — Enemigo semilla 1030 / Enemy seed 1030
+- [gen-nombre-paleta-30.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-30.brakvo) — Nombre y paleta semilla 1030 / Name and palette seed 1030
+- [gen-melodia-nivel-30.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-30.brakvo) — Melodía y nivel semilla 1030 / Melody and level seed 1030
+- [gen-assets-sprite-30.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-30.brakvo) — Sprite semilla 1030 / Sprite seed 1030
+- [gen-juegos3d-distancia-30.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-30.brakvo) — Distancia 3D 12,11,10 / 3D distance 12,11,10
+- [gen-juegos3d-nivel-30.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-30.brakvo) — Nivel 3D semilla 30 / 3D level seed 30
+- [gen-voz-30.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-30.brakvo) — Nota 70 y ritmo 110 / Note 70 and rhythm 110
+- [gen-comunidad-30.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-30.brakvo) — Nivel con 750 puntos / Level with 750 points
+- [gen-nube-30.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-30.brakvo) — Nube: quedan de 3000 / Cloud: remaining of 3000
+- [gen-validacion-30.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-30.brakvo) — Validar usuario 30 / Validate user 30
+- [gen-hipotenusa-30.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-30.brakvo) — Hipotenusa 12 y 11 / Hypotenuse 12 and 11
+- [gen-mcd-mcm-30.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-30.brakvo) — MCD y MCM de 72 y 88 / GCD and LCM of 72 and 88
+- [gen-porcentaje-30.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-30.brakvo) — 35% de 350 / 35% of 350
+- [gen-temperatura-30.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-30.brakvo) — 10°C a Fahrenheit / 10°C to Fahrenheit
+- [gen-area-30.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-30.brakvo) — Área radio 12 / Area radius 12
+- [gen-interes-30.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-30.brakvo) — Interés $350 al 13% / Interest $350 at 13%
+- [gen-inventario-30.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-30.brakvo) — Inventario Mi Tienda 30 / Inventory Mi Tienda 30
+- [gen-carrito-30.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-30.brakvo) — Carrito 30 / Cart 30
+- [gen-estructura-30.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-30.brakvo) — Elena de Aguadilla / Elena from Aguadilla
+- [gen-persona-humana-30.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-30.brakvo) — Persona mujer 63 años / Person mujer 63 years
+- [gen-pagina-viva-30.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-30.brakvo) — Página Mi Tienda neon / Page Mi Tienda neon
+- [gen-plataforma-viva-30.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-30.brakvo) — Plataforma Aguadilla neon / Platform Aguadilla neon
+- [gen-app-viva-30.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-30.brakvo) — App Mi Tienda neon / App Mi Tienda neon
+- [gen-juego-vivo-30.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-30.brakvo) — Juego vivo semilla 1030 / Living game seed 1030
+- [gen-json-30.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-30.brakvo) — JSON de Elena nivel 12 / JSON of Elena level 12
+- [gen-mapas-30.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-30.brakvo) — Mapa de Elena / Map of Elena
+- [gen-listas-unicos-30.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-30.brakvo) — Únicos y trozos 30 / Unique and chunks 30
+- [gen-suma-rango-31.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-31.brakvo) — Suma de 1 a 310 / Sum 1 to 310
+- [gen-suma-cuadrados-31.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-31.brakvo) — Suma de cuadrados hasta 31 / Sum of squares up to 31
+- [gen-fibonacci-31.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-31.brakvo) — Fibonacci de 6 / Fibonacci of 6
+- [gen-factorial-31.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-31.brakvo) — Factorial de 1 / Factorial of 1
+- [gen-es-primo-31.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-31.brakvo) — ¿Es primo 32? / Is 32 prime?
+- [gen-tabla-31.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-31.brakvo) — Tabla del 19 / Times table of 19
+- [gen-promedio-notas-31.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-31.brakvo) — Promedio de notas 31 / Grade average 31
+- [gen-mayor-lista-31.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-31.brakvo) — Mayor de [31, 19, 48, 14] / Largest of [31, 19, 48, 14]
+- [gen-filtrar-31.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-31.brakvo) — Filtrar mayores que 19 / Filter over 19
+- [gen-mapear-31.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-31.brakvo) — Multiplicar lista por 14 / Multiply list by 14
+- [gen-ordenar-31.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-31.brakvo) — Ordenar y sumar [31, 19, 48, 14] / Sort and sum [31, 19, 48, 14]
+- [gen-texto-titulo-31.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-31.brakvo) — Título: Carlos de Yauco / Title: Carlos from Yauco
+- [gen-texto-contar-31.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-31.brakvo) — Contar letras en futuro / Count letters in futuro
+- [gen-dinero-propina-31.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-31.brakvo) — Propina de $48 / Tip on $48
+- [gen-dinero-descuento-31.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-31.brakvo) — Descuento en $48 / Discount on $48
+- [gen-pagos-ivu-31.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-31.brakvo) — IVU de $48 / Tax on $48
+- [gen-pagos-cuotas-31.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-31.brakvo) — Cuotas de $144 / Installments of $144
+- [gen-estadistica-31.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-31.brakvo) — Estadística de [31, 19, 48, 14] / Statistics of [31, 19, 48, 14]
+- [gen-colores-rgb-31.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-31.brakvo) — RGB 62,57,96 a hex / RGB 62,57,96 to hex
+- [gen-colores-hsl-31.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-31.brakvo) — HSL 93 a hex / HSL 93 to hex
+- [gen-fechas-31.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-31.brakvo) — Días de 2031-8 / Days in 2031-8
+- [gen-aleatorio-31.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-31.brakvo) — Aleatorio semilla 31 / Random seed 31
+- [gen-personaje-31.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-31.brakvo) — Personaje semilla 31 / Character seed 31
+- [gen-mundo-31.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-31.brakvo) — Mundo semilla 31 / World seed 31
+- [gen-enemigo-31.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-31.brakvo) — Enemigo semilla 1031 / Enemy seed 1031
+- [gen-nombre-paleta-31.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-31.brakvo) — Nombre y paleta semilla 1031 / Name and palette seed 1031
+- [gen-melodia-nivel-31.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-31.brakvo) — Melodía y nivel semilla 1031 / Melody and level seed 1031
+- [gen-assets-sprite-31.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-31.brakvo) — Sprite semilla 1031 / Sprite seed 1031
+- [gen-juegos3d-distancia-31.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-31.brakvo) — Distancia 3D 19,14,11 / 3D distance 19,14,11
+- [gen-juegos3d-nivel-31.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-31.brakvo) — Nivel 3D semilla 31 / 3D level seed 31
+- [gen-voz-31.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-31.brakvo) — Nota 71 y ritmo 111 / Note 71 and rhythm 111
+- [gen-comunidad-31.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-31.brakvo) — Nivel con 775 puntos / Level with 775 points
+- [gen-nube-31.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-31.brakvo) — Nube: quedan de 3100 / Cloud: remaining of 3100
+- [gen-validacion-31.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-31.brakvo) — Validar usuario 31 / Validate user 31
+- [gen-hipotenusa-31.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-31.brakvo) — Hipotenusa 19 y 14 / Hypotenuse 19 and 14
+- [gen-mcd-mcm-31.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-31.brakvo) — MCD y MCM de 114 y 112 / GCD and LCM of 114 and 112
+- [gen-porcentaje-31.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-31.brakvo) — 36% de 480 / 36% of 480
+- [gen-temperatura-31.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-31.brakvo) — 11°C a Fahrenheit / 11°C to Fahrenheit
+- [gen-area-31.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-31.brakvo) — Área radio 19 / Area radius 19
+- [gen-interes-31.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-31.brakvo) — Interés $480 al 4% / Interest $480 at 4%
+- [gen-inventario-31.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-31.brakvo) — Inventario Panadería Sol 31 / Inventory Panadería Sol 31
+- [gen-carrito-31.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-31.brakvo) — Carrito 31 / Cart 31
+- [gen-estructura-31.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-31.brakvo) — Carlos de Yauco / Carlos from Yauco
+- [gen-persona-humana-31.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-31.brakvo) — Persona hombre 29 años / Person hombre 29 years
+- [gen-pagina-viva-31.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-31.brakvo) — Página Panadería Sol oro / Page Panadería Sol oro
+- [gen-plataforma-viva-31.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-31.brakvo) — Plataforma Yauco oro / Platform Yauco oro
+- [gen-app-viva-31.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-31.brakvo) — App Panadería Sol oro / App Panadería Sol oro
+- [gen-juego-vivo-31.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-31.brakvo) — Juego vivo semilla 1031 / Living game seed 1031
+- [gen-json-31.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-31.brakvo) — JSON de Carlos nivel 19 / JSON of Carlos level 19
+- [gen-mapas-31.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-31.brakvo) — Mapa de Carlos / Map of Carlos
+- [gen-listas-unicos-31.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-31.brakvo) — Únicos y trozos 31 / Unique and chunks 31
+- [gen-suma-rango-32.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-32.brakvo) — Suma de 1 a 320 / Sum 1 to 320
+- [gen-suma-cuadrados-32.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-32.brakvo) — Suma de cuadrados hasta 32 / Sum of squares up to 32
+- [gen-fibonacci-32.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-32.brakvo) — Fibonacci de 7 / Fibonacci of 7
+- [gen-factorial-32.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-32.brakvo) — Factorial de 2 / Factorial of 2
+- [gen-es-primo-32.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-32.brakvo) — ¿Es primo 33? / Is 33 prime?
+- [gen-tabla-32.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-32.brakvo) — Tabla del 26 / Times table of 26
+- [gen-promedio-notas-32.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-32.brakvo) — Promedio de notas 32 / Grade average 32
+- [gen-mayor-lista-32.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-32.brakvo) — Mayor de [32, 26, 61, 17] / Largest of [32, 26, 61, 17]
+- [gen-filtrar-32.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-32.brakvo) — Filtrar mayores que 26 / Filter over 26
+- [gen-mapear-32.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-32.brakvo) — Multiplicar lista por 17 / Multiply list by 17
+- [gen-ordenar-32.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-32.brakvo) — Ordenar y sumar [32, 26, 61, 17] / Sort and sum [32, 26, 61, 17]
+- [gen-texto-titulo-32.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-32.brakvo) — Título: Sofía de Dorado / Title: Sofía from Dorado
+- [gen-texto-contar-32.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-32.brakvo) — Contar letras en playa / Count letters in playa
+- [gen-dinero-propina-32.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-32.brakvo) — Propina de $61 / Tip on $61
+- [gen-dinero-descuento-32.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-32.brakvo) — Descuento en $61 / Discount on $61
+- [gen-pagos-ivu-32.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-32.brakvo) — IVU de $61 / Tax on $61
+- [gen-pagos-cuotas-32.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-32.brakvo) — Cuotas de $183 / Installments of $183
+- [gen-estadistica-32.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-32.brakvo) — Estadística de [32, 26, 61, 17] / Statistics of [32, 26, 61, 17]
+- [gen-colores-rgb-32.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-32.brakvo) — RGB 64,78,122 a hex / RGB 64,78,122 to hex
+- [gen-colores-hsl-32.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-32.brakvo) — HSL 96 a hex / HSL 96 to hex
+- [gen-fechas-32.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-32.brakvo) — Días de 2032-3 / Days in 2032-3
+- [gen-aleatorio-32.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-32.brakvo) — Aleatorio semilla 32 / Random seed 32
+- [gen-personaje-32.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-32.brakvo) — Personaje semilla 32 / Character seed 32
+- [gen-mundo-32.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-32.brakvo) — Mundo semilla 32 / World seed 32
+- [gen-enemigo-32.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-32.brakvo) — Enemigo semilla 1032 / Enemy seed 1032
+- [gen-nombre-paleta-32.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-32.brakvo) — Nombre y paleta semilla 1032 / Name and palette seed 1032
+- [gen-melodia-nivel-32.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-32.brakvo) — Melodía y nivel semilla 1032 / Melody and level seed 1032
+- [gen-assets-sprite-32.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-32.brakvo) — Sprite semilla 1032 / Sprite seed 1032
+- [gen-juegos3d-distancia-32.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-32.brakvo) — Distancia 3D 26,17,12 / 3D distance 26,17,12
+- [gen-juegos3d-nivel-32.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-32.brakvo) — Nivel 3D semilla 32 / 3D level seed 32
+- [gen-voz-32.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-32.brakvo) — Nota 72 y ritmo 112 / Note 72 and rhythm 112
+- [gen-comunidad-32.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-32.brakvo) — Nivel con 800 puntos / Level with 800 points
+- [gen-nube-32.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-32.brakvo) — Nube: quedan de 3200 / Cloud: remaining of 3200
+- [gen-validacion-32.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-32.brakvo) — Validar usuario 32 / Validate user 32
+- [gen-hipotenusa-32.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-32.brakvo) — Hipotenusa 26 y 17 / Hypotenuse 26 and 17
+- [gen-mcd-mcm-32.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-32.brakvo) — MCD y MCM de 156 y 136 / GCD and LCM of 156 and 136
+- [gen-porcentaje-32.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-32.brakvo) — 37% de 610 / 37% of 610
+- [gen-temperatura-32.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-32.brakvo) — 12°C a Fahrenheit / 12°C to Fahrenheit
+- [gen-area-32.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-32.brakvo) — Área radio 26 / Area radius 26
+- [gen-interes-32.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-32.brakvo) — Interés $610 al 7% / Interest $610 at 7%
+- [gen-inventario-32.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-32.brakvo) — Inventario Estudio Arte 32 / Inventory Estudio Arte 32
+- [gen-carrito-32.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-32.brakvo) — Carrito 32 / Cart 32
+- [gen-estructura-32.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-32.brakvo) — Sofía de Dorado / Sofía from Dorado
+- [gen-persona-humana-32.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-32.brakvo) — Persona mujer 66 años / Person mujer 66 years
+- [gen-pagina-viva-32.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-32.brakvo) — Página Estudio Arte aurora / Page Estudio Arte aurora
+- [gen-plataforma-viva-32.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-32.brakvo) — Plataforma Dorado aurora / Platform Dorado aurora
+- [gen-app-viva-32.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-32.brakvo) — App Estudio Arte aurora / App Estudio Arte aurora
+- [gen-juego-vivo-32.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-32.brakvo) — Juego vivo semilla 1032 / Living game seed 1032
+- [gen-json-32.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-32.brakvo) — JSON de Sofía nivel 26 / JSON of Sofía level 26
+- [gen-mapas-32.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-32.brakvo) — Mapa de Sofía / Map of Sofía
+- [gen-listas-unicos-32.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-32.brakvo) — Únicos y trozos 32 / Unique and chunks 32
+- [gen-suma-rango-33.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-33.brakvo) — Suma de 1 a 330 / Sum 1 to 330
+- [gen-suma-cuadrados-33.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-33.brakvo) — Suma de cuadrados hasta 33 / Sum of squares up to 33
+- [gen-fibonacci-33.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-33.brakvo) — Fibonacci de 8 / Fibonacci of 8
+- [gen-factorial-33.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-33.brakvo) — Factorial de 3 / Factorial of 3
+- [gen-es-primo-33.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-33.brakvo) — ¿Es primo 34? / Is 34 prime?
+- [gen-tabla-33.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-33.brakvo) — Tabla del 33 / Times table of 33
+- [gen-promedio-notas-33.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-33.brakvo) — Promedio de notas 33 / Grade average 33
+- [gen-mayor-lista-33.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-33.brakvo) — Mayor de [33, 33, 74, 20] / Largest of [33, 33, 74, 20]
+- [gen-filtrar-33.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-33.brakvo) — Filtrar mayores que 33 / Filter over 33
+- [gen-mapear-33.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-33.brakvo) — Multiplicar lista por 20 / Multiply list by 20
+- [gen-ordenar-33.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-33.brakvo) — Ordenar y sumar [33, 33, 74, 20] / Sort and sum [33, 33, 74, 20]
+- [gen-texto-titulo-33.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-33.brakvo) — Título: Diego de Coamo / Title: Diego from Coamo
+- [gen-texto-contar-33.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-33.brakvo) — Contar letras en música / Count letters in música
+- [gen-dinero-propina-33.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-33.brakvo) — Propina de $74 / Tip on $74
+- [gen-dinero-descuento-33.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-33.brakvo) — Descuento en $74 / Discount on $74
+- [gen-pagos-ivu-33.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-33.brakvo) — IVU de $74 / Tax on $74
+- [gen-pagos-cuotas-33.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-33.brakvo) — Cuotas de $222 / Installments of $222
+- [gen-estadistica-33.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-33.brakvo) — Estadística de [33, 33, 74, 20] / Statistics of [33, 33, 74, 20]
+- [gen-colores-rgb-33.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-33.brakvo) — RGB 66,99,148 a hex / RGB 66,99,148 to hex
+- [gen-colores-hsl-33.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-33.brakvo) — HSL 99 a hex / HSL 99 to hex
+- [gen-fechas-33.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-33.brakvo) — Días de 2033-10 / Days in 2033-10
+- [gen-aleatorio-33.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-33.brakvo) — Aleatorio semilla 33 / Random seed 33
+- [gen-personaje-33.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-33.brakvo) — Personaje semilla 33 / Character seed 33
+- [gen-mundo-33.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-33.brakvo) — Mundo semilla 33 / World seed 33
+- [gen-enemigo-33.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-33.brakvo) — Enemigo semilla 1033 / Enemy seed 1033
+- [gen-nombre-paleta-33.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-33.brakvo) — Nombre y paleta semilla 1033 / Name and palette seed 1033
+- [gen-melodia-nivel-33.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-33.brakvo) — Melodía y nivel semilla 1033 / Melody and level seed 1033
+- [gen-assets-sprite-33.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-33.brakvo) — Sprite semilla 1033 / Sprite seed 1033
+- [gen-juegos3d-distancia-33.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-33.brakvo) — Distancia 3D 33,20,13 / 3D distance 33,20,13
+- [gen-juegos3d-nivel-33.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-33.brakvo) — Nivel 3D semilla 33 / 3D level seed 33
+- [gen-voz-33.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-33.brakvo) — Nota 73 y ritmo 113 / Note 73 and rhythm 113
+- [gen-comunidad-33.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-33.brakvo) — Nivel con 825 puntos / Level with 825 points
+- [gen-nube-33.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-33.brakvo) — Nube: quedan de 3300 / Cloud: remaining of 3300
+- [gen-validacion-33.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-33.brakvo) — Validar usuario 33 / Validate user 33
+- [gen-hipotenusa-33.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-33.brakvo) — Hipotenusa 33 y 20 / Hypotenuse 33 and 20
+- [gen-mcd-mcm-33.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-33.brakvo) — MCD y MCM de 198 y 160 / GCD and LCM of 198 and 160
+- [gen-porcentaje-33.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-33.brakvo) — 38% de 740 / 38% of 740
+- [gen-temperatura-33.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-33.brakvo) — 13°C a Fahrenheit / 13°C to Fahrenheit
+- [gen-area-33.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-33.brakvo) — Área radio 33 / Area radius 33
+- [gen-interes-33.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-33.brakvo) — Interés $740 al 10% / Interest $740 at 10%
+- [gen-inventario-33.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-33.brakvo) — Inventario Tacos Pepe 33 / Inventory Tacos Pepe 33
+- [gen-carrito-33.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-33.brakvo) — Carrito 33 / Cart 33
+- [gen-estructura-33.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-33.brakvo) — Diego de Coamo / Diego from Coamo
+- [gen-persona-humana-33.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-33.brakvo) — Persona hombre 32 años / Person hombre 32 years
+- [gen-pagina-viva-33.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-33.brakvo) — Página Tacos Pepe tropical / Page Tacos Pepe tropical
+- [gen-plataforma-viva-33.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-33.brakvo) — Plataforma Coamo tropical / Platform Coamo tropical
+- [gen-app-viva-33.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-33.brakvo) — App Tacos Pepe tropical / App Tacos Pepe tropical
+- [gen-juego-vivo-33.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-33.brakvo) — Juego vivo semilla 1033 / Living game seed 1033
+- [gen-json-33.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-33.brakvo) — JSON de Diego nivel 33 / JSON of Diego level 33
+- [gen-mapas-33.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-33.brakvo) — Mapa de Diego / Map of Diego
+- [gen-listas-unicos-33.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-33.brakvo) — Únicos y trozos 33 / Unique and chunks 33
+- [gen-suma-rango-34.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-34.brakvo) — Suma de 1 a 340 / Sum 1 to 340
+- [gen-suma-cuadrados-34.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-34.brakvo) — Suma de cuadrados hasta 34 / Sum of squares up to 34
+- [gen-fibonacci-34.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-34.brakvo) — Fibonacci de 9 / Fibonacci of 9
+- [gen-factorial-34.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-34.brakvo) — Factorial de 4 / Factorial of 4
+- [gen-es-primo-34.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-34.brakvo) — ¿Es primo 35? / Is 35 prime?
+- [gen-tabla-34.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-34.brakvo) — Tabla del 40 / Times table of 40
+- [gen-promedio-notas-34.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-34.brakvo) — Promedio de notas 34 / Grade average 34
+- [gen-mayor-lista-34.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-34.brakvo) — Mayor de [34, 40, 87, 23] / Largest of [34, 40, 87, 23]
+- [gen-filtrar-34.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-34.brakvo) — Filtrar mayores que 40 / Filter over 40
+- [gen-mapear-34.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-34.brakvo) — Multiplicar lista por 23 / Multiply list by 23
+- [gen-ordenar-34.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-34.brakvo) — Ordenar y sumar [34, 40, 87, 23] / Sort and sum [34, 40, 87, 23]
+- [gen-texto-titulo-34.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-34.brakvo) — Título: Valeria de Caguas / Title: Valeria from Caguas
+- [gen-texto-contar-34.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-34.brakvo) — Contar letras en isla / Count letters in isla
+- [gen-dinero-propina-34.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-34.brakvo) — Propina de $87 / Tip on $87
+- [gen-dinero-descuento-34.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-34.brakvo) — Descuento en $87 / Discount on $87
+- [gen-pagos-ivu-34.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-34.brakvo) — IVU de $87 / Tax on $87
+- [gen-pagos-cuotas-34.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-34.brakvo) — Cuotas de $261 / Installments of $261
+- [gen-estadistica-34.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-34.brakvo) — Estadística de [34, 40, 87, 23] / Statistics of [34, 40, 87, 23]
+- [gen-colores-rgb-34.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-34.brakvo) — RGB 68,120,174 a hex / RGB 68,120,174 to hex
+- [gen-colores-hsl-34.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-34.brakvo) — HSL 102 a hex / HSL 102 to hex
+- [gen-fechas-34.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-34.brakvo) — Días de 2034-5 / Days in 2034-5
+- [gen-aleatorio-34.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-34.brakvo) — Aleatorio semilla 34 / Random seed 34
+- [gen-personaje-34.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-34.brakvo) — Personaje semilla 34 / Character seed 34
+- [gen-mundo-34.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-34.brakvo) — Mundo semilla 34 / World seed 34
+- [gen-enemigo-34.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-34.brakvo) — Enemigo semilla 1034 / Enemy seed 1034
+- [gen-nombre-paleta-34.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-34.brakvo) — Nombre y paleta semilla 1034 / Name and palette seed 1034
+- [gen-melodia-nivel-34.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-34.brakvo) — Melodía y nivel semilla 1034 / Melody and level seed 1034
+- [gen-assets-sprite-34.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-34.brakvo) — Sprite semilla 1034 / Sprite seed 1034
+- [gen-juegos3d-distancia-34.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-34.brakvo) — Distancia 3D 40,23,14 / 3D distance 40,23,14
+- [gen-juegos3d-nivel-34.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-34.brakvo) — Nivel 3D semilla 34 / 3D level seed 34
+- [gen-voz-34.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-34.brakvo) — Nota 74 y ritmo 114 / Note 74 and rhythm 114
+- [gen-comunidad-34.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-34.brakvo) — Nivel con 850 puntos / Level with 850 points
+- [gen-nube-34.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-34.brakvo) — Nube: quedan de 3400 / Cloud: remaining of 3400
+- [gen-validacion-34.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-34.brakvo) — Validar usuario 34 / Validate user 34
+- [gen-hipotenusa-34.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-34.brakvo) — Hipotenusa 40 y 23 / Hypotenuse 40 and 23
+- [gen-mcd-mcm-34.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-34.brakvo) — MCD y MCM de 240 y 184 / GCD and LCM of 240 and 184
+- [gen-porcentaje-34.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-34.brakvo) — 39% de 870 / 39% of 870
+- [gen-temperatura-34.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-34.brakvo) — 14°C a Fahrenheit / 14°C to Fahrenheit
+- [gen-area-34.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-34.brakvo) — Área radio 40 / Area radius 40
+- [gen-interes-34.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-34.brakvo) — Interés $870 al 13% / Interest $870 at 13%
+- [gen-inventario-34.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-34.brakvo) — Inventario Taller Bravo 34 / Inventory Taller Bravo 34
+- [gen-carrito-34.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-34.brakvo) — Carrito 34 / Cart 34
+- [gen-estructura-34.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-34.brakvo) — Valeria de Caguas / Valeria from Caguas
+- [gen-persona-humana-34.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-34.brakvo) — Persona mujer 69 años / Person mujer 69 years
+- [gen-pagina-viva-34.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-34.brakvo) — Página Taller Bravo fuego / Page Taller Bravo fuego
+- [gen-plataforma-viva-34.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-34.brakvo) — Plataforma Caguas fuego / Platform Caguas fuego
+- [gen-app-viva-34.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-34.brakvo) — App Taller Bravo fuego / App Taller Bravo fuego
+- [gen-juego-vivo-34.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-34.brakvo) — Juego vivo semilla 1034 / Living game seed 1034
+- [gen-json-34.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-34.brakvo) — JSON de Valeria nivel 40 / JSON of Valeria level 40
+- [gen-mapas-34.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-34.brakvo) — Mapa de Valeria / Map of Valeria
+- [gen-listas-unicos-34.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-34.brakvo) — Únicos y trozos 34 / Unique and chunks 34
+- [gen-suma-rango-35.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-35.brakvo) — Suma de 1 a 350 / Sum 1 to 350
+- [gen-suma-cuadrados-35.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-35.brakvo) — Suma de cuadrados hasta 35 / Sum of squares up to 35
+- [gen-fibonacci-35.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-35.brakvo) — Fibonacci de 10 / Fibonacci of 10
+- [gen-factorial-35.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-35.brakvo) — Factorial de 5 / Factorial of 5
+- [gen-es-primo-35.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-35.brakvo) — ¿Es primo 36? / Is 36 prime?
+- [gen-tabla-35.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-35.brakvo) — Tabla del 47 / Times table of 47
+- [gen-promedio-notas-35.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-35.brakvo) — Promedio de notas 35 / Grade average 35
+- [gen-mayor-lista-35.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-35.brakvo) — Mayor de [35, 47, 10, 26] / Largest of [35, 47, 10, 26]
+- [gen-filtrar-35.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-35.brakvo) — Filtrar mayores que 47 / Filter over 47
+- [gen-mapear-35.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-35.brakvo) — Multiplicar lista por 26 / Multiply list by 26
+- [gen-ordenar-35.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-35.brakvo) — Ordenar y sumar [35, 47, 10, 26] / Sort and sum [35, 47, 10, 26]
+- [gen-texto-titulo-35.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-35.brakvo) — Título: Andrés de Arecibo / Title: Andrés from Arecibo
+- [gen-texto-contar-35.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-35.brakvo) — Contar letras en montaña / Count letters in montaña
+- [gen-dinero-propina-35.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-35.brakvo) — Propina de $10 / Tip on $10
+- [gen-dinero-descuento-35.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-35.brakvo) — Descuento en $10 / Discount on $10
+- [gen-pagos-ivu-35.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-35.brakvo) — IVU de $10 / Tax on $10
+- [gen-pagos-cuotas-35.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-35.brakvo) — Cuotas de $30 / Installments of $30
+- [gen-estadistica-35.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-35.brakvo) — Estadística de [35, 47, 10, 26] / Statistics of [35, 47, 10, 26]
+- [gen-colores-rgb-35.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-35.brakvo) — RGB 70,141,20 a hex / RGB 70,141,20 to hex
+- [gen-colores-hsl-35.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-35.brakvo) — HSL 105 a hex / HSL 105 to hex
+- [gen-fechas-35.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-35.brakvo) — Días de 2035-12 / Days in 2035-12
+- [gen-aleatorio-35.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-35.brakvo) — Aleatorio semilla 35 / Random seed 35
+- [gen-personaje-35.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-35.brakvo) — Personaje semilla 35 / Character seed 35
+- [gen-mundo-35.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-35.brakvo) — Mundo semilla 35 / World seed 35
+- [gen-enemigo-35.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-35.brakvo) — Enemigo semilla 1035 / Enemy seed 1035
+- [gen-nombre-paleta-35.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-35.brakvo) — Nombre y paleta semilla 1035 / Name and palette seed 1035
+- [gen-melodia-nivel-35.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-35.brakvo) — Melodía y nivel semilla 1035 / Melody and level seed 1035
+- [gen-assets-sprite-35.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-35.brakvo) — Sprite semilla 1035 / Sprite seed 1035
+- [gen-juegos3d-distancia-35.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-35.brakvo) — Distancia 3D 47,26,15 / 3D distance 47,26,15
+- [gen-juegos3d-nivel-35.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-35.brakvo) — Nivel 3D semilla 35 / 3D level seed 35
+- [gen-voz-35.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-35.brakvo) — Nota 75 y ritmo 115 / Note 75 and rhythm 115
+- [gen-comunidad-35.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-35.brakvo) — Nivel con 875 puntos / Level with 875 points
+- [gen-nube-35.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-35.brakvo) — Nube: quedan de 3500 / Cloud: remaining of 3500
+- [gen-validacion-35.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-35.brakvo) — Validar usuario 35 / Validate user 35
+- [gen-hipotenusa-35.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-35.brakvo) — Hipotenusa 47 y 26 / Hypotenuse 47 and 26
+- [gen-mcd-mcm-35.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-35.brakvo) — MCD y MCM de 282 y 208 / GCD and LCM of 282 and 208
+- [gen-porcentaje-35.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-35.brakvo) — 40% de 100 / 40% of 100
+- [gen-temperatura-35.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-35.brakvo) — 15°C a Fahrenheit / 15°C to Fahrenheit
+- [gen-area-35.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-35.brakvo) — Área radio 47 / Area radius 47
+- [gen-interes-35.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-35.brakvo) — Interés $100 al 4% / Interest $100 at 4%
+- [gen-inventario-35.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-35.brakvo) — Inventario Colmado Luna 35 / Inventory Colmado Luna 35
+- [gen-carrito-35.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-35.brakvo) — Carrito 35 / Cart 35
+- [gen-estructura-35.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-35.brakvo) — Andrés de Arecibo / Andrés from Arecibo
+- [gen-persona-humana-35.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-35.brakvo) — Persona hombre 35 años / Person hombre 35 years
+- [gen-pagina-viva-35.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-35.brakvo) — Página Colmado Luna oceano / Page Colmado Luna oceano
+- [gen-plataforma-viva-35.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-35.brakvo) — Plataforma Arecibo oceano / Platform Arecibo oceano
+- [gen-app-viva-35.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-35.brakvo) — App Colmado Luna oceano / App Colmado Luna oceano
+- [gen-juego-vivo-35.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-35.brakvo) — Juego vivo semilla 1035 / Living game seed 1035
+- [gen-json-35.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-35.brakvo) — JSON de Andrés nivel 47 / JSON of Andrés level 47
+- [gen-mapas-35.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-35.brakvo) — Mapa de Andrés / Map of Andrés
+- [gen-listas-unicos-35.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-35.brakvo) — Únicos y trozos 35 / Unique and chunks 35
+- [gen-suma-rango-36.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-36.brakvo) — Suma de 1 a 360 / Sum 1 to 360
+- [gen-suma-cuadrados-36.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-36.brakvo) — Suma de cuadrados hasta 36 / Sum of squares up to 36
+- [gen-fibonacci-36.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-36.brakvo) — Fibonacci de 11 / Fibonacci of 11
+- [gen-factorial-36.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-36.brakvo) — Factorial de 6 / Factorial of 6
+- [gen-es-primo-36.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-36.brakvo) — ¿Es primo 37? / Is 37 prime?
+- [gen-tabla-36.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-36.brakvo) — Tabla del 4 / Times table of 4
+- [gen-promedio-notas-36.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-36.brakvo) — Promedio de notas 36 / Grade average 36
+- [gen-mayor-lista-36.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-36.brakvo) — Mayor de [36, 4, 23, 29] / Largest of [36, 4, 23, 29]
+- [gen-filtrar-36.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-36.brakvo) — Filtrar mayores que 4 / Filter over 4
+- [gen-mapear-36.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-36.brakvo) — Multiplicar lista por 29 / Multiply list by 29
+- [gen-ordenar-36.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-36.brakvo) — Ordenar y sumar [36, 4, 23, 29] / Sort and sum [36, 4, 23, 29]
+- [gen-texto-titulo-36.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-36.brakvo) — Título: Isabel de Guaynabo / Title: Isabel from Guaynabo
+- [gen-texto-contar-36.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-36.brakvo) — Contar letras en juego / Count letters in juego
+- [gen-dinero-propina-36.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-36.brakvo) — Propina de $23 / Tip on $23
+- [gen-dinero-descuento-36.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-36.brakvo) — Descuento en $23 / Discount on $23
+- [gen-pagos-ivu-36.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-36.brakvo) — IVU de $23 / Tax on $23
+- [gen-pagos-cuotas-36.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-36.brakvo) — Cuotas de $69 / Installments of $69
+- [gen-estadistica-36.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-36.brakvo) — Estadística de [36, 4, 23, 29] / Statistics of [36, 4, 23, 29]
+- [gen-colores-rgb-36.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-36.brakvo) — RGB 72,12,46 a hex / RGB 72,12,46 to hex
+- [gen-colores-hsl-36.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-36.brakvo) — HSL 108 a hex / HSL 108 to hex
+- [gen-fechas-36.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-36.brakvo) — Días de 2036-5 / Days in 2036-5
+- [gen-aleatorio-36.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-36.brakvo) — Aleatorio semilla 36 / Random seed 36
+- [gen-personaje-36.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-36.brakvo) — Personaje semilla 36 / Character seed 36
+- [gen-mundo-36.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-36.brakvo) — Mundo semilla 36 / World seed 36
+- [gen-enemigo-36.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-36.brakvo) — Enemigo semilla 1036 / Enemy seed 1036
+- [gen-nombre-paleta-36.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-36.brakvo) — Nombre y paleta semilla 1036 / Name and palette seed 1036
+- [gen-melodia-nivel-36.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-36.brakvo) — Melodía y nivel semilla 1036 / Melody and level seed 1036
+- [gen-assets-sprite-36.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-36.brakvo) — Sprite semilla 1036 / Sprite seed 1036
+- [gen-juegos3d-distancia-36.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-36.brakvo) — Distancia 3D 4,29,16 / 3D distance 4,29,16
+- [gen-juegos3d-nivel-36.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-36.brakvo) — Nivel 3D semilla 36 / 3D level seed 36
+- [gen-voz-36.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-36.brakvo) — Nota 76 y ritmo 116 / Note 76 and rhythm 116
+- [gen-comunidad-36.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-36.brakvo) — Nivel con 900 puntos / Level with 900 points
+- [gen-nube-36.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-36.brakvo) — Nube: quedan de 3600 / Cloud: remaining of 3600
+- [gen-validacion-36.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-36.brakvo) — Validar usuario 36 / Validate user 36
+- [gen-hipotenusa-36.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-36.brakvo) — Hipotenusa 4 y 29 / Hypotenuse 4 and 29
+- [gen-mcd-mcm-36.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-36.brakvo) — MCD y MCM de 24 y 232 / GCD and LCM of 24 and 232
+- [gen-porcentaje-36.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-36.brakvo) — 41% de 230 / 41% of 230
+- [gen-temperatura-36.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-36.brakvo) — 16°C a Fahrenheit / 16°C to Fahrenheit
+- [gen-area-36.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-36.brakvo) — Área radio 4 / Area radius 4
+- [gen-interes-36.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-36.brakvo) — Interés $230 al 7% / Interest $230 at 7%
+- [gen-inventario-36.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-36.brakvo) — Inventario Flores Rosa 36 / Inventory Flores Rosa 36
+- [gen-carrito-36.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-36.brakvo) — Carrito 36 / Cart 36
+- [gen-estructura-36.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-36.brakvo) — Isabel de Guaynabo / Isabel from Guaynabo
+- [gen-persona-humana-36.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-36.brakvo) — Persona mujer 72 años / Person mujer 72 years
+- [gen-pagina-viva-36.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-36.brakvo) — Página Flores Rosa rosa / Page Flores Rosa rosa
+- [gen-plataforma-viva-36.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-36.brakvo) — Plataforma Guaynabo rosa / Platform Guaynabo rosa
+- [gen-app-viva-36.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-36.brakvo) — App Flores Rosa rosa / App Flores Rosa rosa
+- [gen-juego-vivo-36.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-36.brakvo) — Juego vivo semilla 1036 / Living game seed 1036
+- [gen-json-36.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-36.brakvo) — JSON de Isabel nivel 4 / JSON of Isabel level 4
+- [gen-mapas-36.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-36.brakvo) — Mapa de Isabel / Map of Isabel
+- [gen-listas-unicos-36.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-36.brakvo) — Únicos y trozos 36 / Unique and chunks 36
+- [gen-suma-rango-37.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-37.brakvo) — Suma de 1 a 370 / Sum 1 to 370
+- [gen-suma-cuadrados-37.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-37.brakvo) — Suma de cuadrados hasta 37 / Sum of squares up to 37
+- [gen-fibonacci-37.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-37.brakvo) — Fibonacci de 12 / Fibonacci of 12
+- [gen-factorial-37.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-37.brakvo) — Factorial de 7 / Factorial of 7
+- [gen-es-primo-37.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-37.brakvo) — ¿Es primo 38? / Is 38 prime?
+- [gen-tabla-37.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-37.brakvo) — Tabla del 11 / Times table of 11
+- [gen-promedio-notas-37.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-37.brakvo) — Promedio de notas 37 / Grade average 37
+- [gen-mayor-lista-37.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-37.brakvo) — Mayor de [37, 11, 36, 32] / Largest of [37, 11, 36, 32]
+- [gen-filtrar-37.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-37.brakvo) — Filtrar mayores que 11 / Filter over 11
+- [gen-mapear-37.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-37.brakvo) — Multiplicar lista por 32 / Multiply list by 32
+- [gen-ordenar-37.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-37.brakvo) — Ordenar y sumar [37, 11, 36, 32] / Sort and sum [37, 11, 36, 32]
+- [gen-texto-titulo-37.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-37.brakvo) — Título: Fernando de Manatí / Title: Fernando from Manatí
+- [gen-texto-contar-37.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-37.brakvo) — Contar letras en corazón / Count letters in corazón
+- [gen-dinero-propina-37.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-37.brakvo) — Propina de $36 / Tip on $36
+- [gen-dinero-descuento-37.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-37.brakvo) — Descuento en $36 / Discount on $36
+- [gen-pagos-ivu-37.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-37.brakvo) — IVU de $36 / Tax on $36
+- [gen-pagos-cuotas-37.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-37.brakvo) — Cuotas de $108 / Installments of $108
+- [gen-estadistica-37.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-37.brakvo) — Estadística de [37, 11, 36, 32] / Statistics of [37, 11, 36, 32]
+- [gen-colores-rgb-37.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-37.brakvo) — RGB 74,33,72 a hex / RGB 74,33,72 to hex
+- [gen-colores-hsl-37.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-37.brakvo) — HSL 111 a hex / HSL 111 to hex
+- [gen-fechas-37.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-37.brakvo) — Días de 2037-12 / Days in 2037-12
+- [gen-aleatorio-37.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-37.brakvo) — Aleatorio semilla 37 / Random seed 37
+- [gen-personaje-37.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-37.brakvo) — Personaje semilla 37 / Character seed 37
+- [gen-mundo-37.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-37.brakvo) — Mundo semilla 37 / World seed 37
+- [gen-enemigo-37.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-37.brakvo) — Enemigo semilla 1037 / Enemy seed 1037
+- [gen-nombre-paleta-37.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-37.brakvo) — Nombre y paleta semilla 1037 / Name and palette seed 1037
+- [gen-melodia-nivel-37.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-37.brakvo) — Melodía y nivel semilla 1037 / Melody and level seed 1037
+- [gen-assets-sprite-37.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-37.brakvo) — Sprite semilla 1037 / Sprite seed 1037
+- [gen-juegos3d-distancia-37.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-37.brakvo) — Distancia 3D 11,32,17 / 3D distance 11,32,17
+- [gen-juegos3d-nivel-37.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-37.brakvo) — Nivel 3D semilla 37 / 3D level seed 37
+- [gen-voz-37.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-37.brakvo) — Nota 77 y ritmo 117 / Note 77 and rhythm 117
+- [gen-comunidad-37.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-37.brakvo) — Nivel con 925 puntos / Level with 925 points
+- [gen-nube-37.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-37.brakvo) — Nube: quedan de 3700 / Cloud: remaining of 3700
+- [gen-validacion-37.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-37.brakvo) — Validar usuario 37 / Validate user 37
+- [gen-hipotenusa-37.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-37.brakvo) — Hipotenusa 11 y 32 / Hypotenuse 11 and 32
+- [gen-mcd-mcm-37.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-37.brakvo) — MCD y MCM de 66 y 256 / GCD and LCM of 66 and 256
+- [gen-porcentaje-37.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-37.brakvo) — 42% de 360 / 42% of 360
+- [gen-temperatura-37.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-37.brakvo) — 17°C a Fahrenheit / 17°C to Fahrenheit
+- [gen-area-37.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-37.brakvo) — Área radio 11 / Area radius 11
+- [gen-interes-37.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-37.brakvo) — Interés $360 al 10% / Interest $360 at 10%
+- [gen-inventario-37.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-37.brakvo) — Inventario Café Boricua 37 / Inventory Café Boricua 37
+- [gen-carrito-37.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-37.brakvo) — Carrito 37 / Cart 37
+- [gen-estructura-37.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-37.brakvo) — Fernando de Manatí / Fernando from Manatí
+- [gen-persona-humana-37.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-37.brakvo) — Persona hombre 38 años / Person hombre 38 years
+- [gen-pagina-viva-37.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-37.brakvo) — Página Café Boricua minimal / Page Café Boricua minimal
+- [gen-plataforma-viva-37.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-37.brakvo) — Plataforma Manatí minimal / Platform Manatí minimal
+- [gen-app-viva-37.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-37.brakvo) — App Café Boricua minimal / App Café Boricua minimal
+- [gen-juego-vivo-37.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-37.brakvo) — Juego vivo semilla 1037 / Living game seed 1037
+- [gen-json-37.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-37.brakvo) — JSON de Fernando nivel 11 / JSON of Fernando level 11
+- [gen-mapas-37.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-37.brakvo) — Mapa de Fernando / Map of Fernando
+- [gen-listas-unicos-37.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-37.brakvo) — Únicos y trozos 37 / Unique and chunks 37
+- [gen-suma-rango-38.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-38.brakvo) — Suma de 1 a 380 / Sum 1 to 380
+- [gen-suma-cuadrados-38.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-38.brakvo) — Suma de cuadrados hasta 38 / Sum of squares up to 38
+- [gen-fibonacci-38.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-38.brakvo) — Fibonacci de 13 / Fibonacci of 13
+- [gen-factorial-38.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-38.brakvo) — Factorial de 8 / Factorial of 8
+- [gen-es-primo-38.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-38.brakvo) — ¿Es primo 39? / Is 39 prime?
+- [gen-tabla-38.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-38.brakvo) — Tabla del 18 / Times table of 18
+- [gen-promedio-notas-38.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-38.brakvo) — Promedio de notas 38 / Grade average 38
+- [gen-mayor-lista-38.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-38.brakvo) — Mayor de [38, 18, 49, 35] / Largest of [38, 18, 49, 35]
+- [gen-filtrar-38.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-38.brakvo) — Filtrar mayores que 18 / Filter over 18
+- [gen-mapear-38.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-38.brakvo) — Multiplicar lista por 35 / Multiply list by 35
+- [gen-ordenar-38.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-38.brakvo) — Ordenar y sumar [38, 18, 49, 35] / Sort and sum [38, 18, 49, 35]
+- [gen-texto-titulo-38.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-38.brakvo) — Título: Paola de Vega Baja / Title: Paola from Vega Baja
+- [gen-texto-contar-38.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-38.brakvo) — Contar letras en río / Count letters in río
+- [gen-dinero-propina-38.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-38.brakvo) — Propina de $49 / Tip on $49
+- [gen-dinero-descuento-38.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-38.brakvo) — Descuento en $49 / Discount on $49
+- [gen-pagos-ivu-38.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-38.brakvo) — IVU de $49 / Tax on $49
+- [gen-pagos-cuotas-38.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-38.brakvo) — Cuotas de $147 / Installments of $147
+- [gen-estadistica-38.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-38.brakvo) — Estadística de [38, 18, 49, 35] / Statistics of [38, 18, 49, 35]
+- [gen-colores-rgb-38.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-38.brakvo) — RGB 76,54,98 a hex / RGB 76,54,98 to hex
+- [gen-colores-hsl-38.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-38.brakvo) — HSL 114 a hex / HSL 114 to hex
+- [gen-fechas-38.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-38.brakvo) — Días de 2038-7 / Days in 2038-7
+- [gen-aleatorio-38.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-38.brakvo) — Aleatorio semilla 38 / Random seed 38
+- [gen-personaje-38.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-38.brakvo) — Personaje semilla 38 / Character seed 38
+- [gen-mundo-38.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-38.brakvo) — Mundo semilla 38 / World seed 38
+- [gen-enemigo-38.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-38.brakvo) — Enemigo semilla 1038 / Enemy seed 1038
+- [gen-nombre-paleta-38.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-38.brakvo) — Nombre y paleta semilla 1038 / Name and palette seed 1038
+- [gen-melodia-nivel-38.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-38.brakvo) — Melodía y nivel semilla 1038 / Melody and level seed 1038
+- [gen-assets-sprite-38.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-38.brakvo) — Sprite semilla 1038 / Sprite seed 1038
+- [gen-juegos3d-distancia-38.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-38.brakvo) — Distancia 3D 18,35,18 / 3D distance 18,35,18
+- [gen-juegos3d-nivel-38.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-38.brakvo) — Nivel 3D semilla 38 / 3D level seed 38
+- [gen-voz-38.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-38.brakvo) — Nota 78 y ritmo 118 / Note 78 and rhythm 118
+- [gen-comunidad-38.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-38.brakvo) — Nivel con 950 puntos / Level with 950 points
+- [gen-nube-38.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-38.brakvo) — Nube: quedan de 3800 / Cloud: remaining of 3800
+- [gen-validacion-38.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-38.brakvo) — Validar usuario 38 / Validate user 38
+- [gen-hipotenusa-38.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-38.brakvo) — Hipotenusa 18 y 35 / Hypotenuse 18 and 35
+- [gen-mcd-mcm-38.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-38.brakvo) — MCD y MCM de 108 y 280 / GCD and LCM of 108 and 280
+- [gen-porcentaje-38.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-38.brakvo) — 43% de 490 / 43% of 490
+- [gen-temperatura-38.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-38.brakvo) — 18°C a Fahrenheit / 18°C to Fahrenheit
+- [gen-area-38.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-38.brakvo) — Área radio 18 / Area radius 18
+- [gen-interes-38.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-38.brakvo) — Interés $490 al 13% / Interest $490 at 13%
+- [gen-inventario-38.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-38.brakvo) — Inventario Barbería King 38 / Inventory Barbería King 38
+- [gen-carrito-38.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-38.brakvo) — Carrito 38 / Cart 38
+- [gen-estructura-38.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-38.brakvo) — Paola de Vega Baja / Paola from Vega Baja
+- [gen-persona-humana-38.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-38.brakvo) — Persona mujer 75 años / Person mujer 75 years
+- [gen-pagina-viva-38.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-38.brakvo) — Página Barbería King bosque / Page Barbería King bosque
+- [gen-plataforma-viva-38.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-38.brakvo) — Plataforma Vega Baja bosque / Platform Vega Baja bosque
+- [gen-app-viva-38.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-38.brakvo) — App Barbería King bosque / App Barbería King bosque
+- [gen-juego-vivo-38.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-38.brakvo) — Juego vivo semilla 1038 / Living game seed 1038
+- [gen-json-38.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-38.brakvo) — JSON de Paola nivel 18 / JSON of Paola level 18
+- [gen-mapas-38.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-38.brakvo) — Mapa de Paola / Map of Paola
+- [gen-listas-unicos-38.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-38.brakvo) — Únicos y trozos 38 / Unique and chunks 38
+- [gen-suma-rango-39.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-39.brakvo) — Suma de 1 a 390 / Sum 1 to 390
+- [gen-suma-cuadrados-39.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-39.brakvo) — Suma de cuadrados hasta 39 / Sum of squares up to 39
+- [gen-fibonacci-39.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-39.brakvo) — Fibonacci de 14 / Fibonacci of 14
+- [gen-factorial-39.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-39.brakvo) — Factorial de 9 / Factorial of 9
+- [gen-es-primo-39.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-39.brakvo) — ¿Es primo 40? / Is 40 prime?
+- [gen-tabla-39.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-39.brakvo) — Tabla del 25 / Times table of 25
+- [gen-promedio-notas-39.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-39.brakvo) — Promedio de notas 39 / Grade average 39
+- [gen-mayor-lista-39.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-39.brakvo) — Mayor de [39, 25, 62, 38] / Largest of [39, 25, 62, 38]
+- [gen-filtrar-39.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-39.brakvo) — Filtrar mayores que 25 / Filter over 25
+- [gen-mapear-39.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-39.brakvo) — Multiplicar lista por 38 / Multiply list by 38
+- [gen-ordenar-39.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-39.brakvo) — Ordenar y sumar [39, 25, 62, 38] / Sort and sum [39, 25, 62, 38]
+- [gen-texto-titulo-39.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-39.brakvo) — Título: Raúl de Aibonito / Title: Raúl from Aibonito
+- [gen-texto-contar-39.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-39.brakvo) — Contar letras en mundo / Count letters in mundo
+- [gen-dinero-propina-39.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-39.brakvo) — Propina de $62 / Tip on $62
+- [gen-dinero-descuento-39.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-39.brakvo) — Descuento en $62 / Discount on $62
+- [gen-pagos-ivu-39.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-39.brakvo) — IVU de $62 / Tax on $62
+- [gen-pagos-cuotas-39.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-39.brakvo) — Cuotas de $186 / Installments of $186
+- [gen-estadistica-39.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-39.brakvo) — Estadística de [39, 25, 62, 38] / Statistics of [39, 25, 62, 38]
+- [gen-colores-rgb-39.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-39.brakvo) — RGB 78,75,124 a hex / RGB 78,75,124 to hex
+- [gen-colores-hsl-39.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-39.brakvo) — HSL 117 a hex / HSL 117 to hex
+- [gen-fechas-39.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-39.brakvo) — Días de 2039-2 / Days in 2039-2
+- [gen-aleatorio-39.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-39.brakvo) — Aleatorio semilla 39 / Random seed 39
+- [gen-personaje-39.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-39.brakvo) — Personaje semilla 39 / Character seed 39
+- [gen-mundo-39.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-39.brakvo) — Mundo semilla 39 / World seed 39
+- [gen-enemigo-39.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-39.brakvo) — Enemigo semilla 1039 / Enemy seed 1039
+- [gen-nombre-paleta-39.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-39.brakvo) — Nombre y paleta semilla 1039 / Name and palette seed 1039
+- [gen-melodia-nivel-39.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-39.brakvo) — Melodía y nivel semilla 1039 / Melody and level seed 1039
+- [gen-assets-sprite-39.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-39.brakvo) — Sprite semilla 1039 / Sprite seed 1039
+- [gen-juegos3d-distancia-39.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-39.brakvo) — Distancia 3D 25,38,19 / 3D distance 25,38,19
+- [gen-juegos3d-nivel-39.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-39.brakvo) — Nivel 3D semilla 39 / 3D level seed 39
+- [gen-voz-39.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-39.brakvo) — Nota 79 y ritmo 119 / Note 79 and rhythm 119
+- [gen-comunidad-39.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-39.brakvo) — Nivel con 975 puntos / Level with 975 points
+- [gen-nube-39.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-39.brakvo) — Nube: quedan de 3900 / Cloud: remaining of 3900
+- [gen-validacion-39.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-39.brakvo) — Validar usuario 39 / Validate user 39
+- [gen-hipotenusa-39.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-39.brakvo) — Hipotenusa 25 y 38 / Hypotenuse 25 and 38
+- [gen-mcd-mcm-39.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-39.brakvo) — MCD y MCM de 150 y 304 / GCD and LCM of 150 and 304
+- [gen-porcentaje-39.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-39.brakvo) — 44% de 620 / 44% of 620
+- [gen-temperatura-39.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-39.brakvo) — 19°C a Fahrenheit / 19°C to Fahrenheit
+- [gen-area-39.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-39.brakvo) — Área radio 25 / Area radius 25
+- [gen-interes-39.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-39.brakvo) — Interés $620 al 4% / Interest $620 at 4%
+- [gen-inventario-39.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-39.brakvo) — Inventario Gym Fuerte 39 / Inventory Gym Fuerte 39
+- [gen-carrito-39.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-39.brakvo) — Carrito 39 / Cart 39
+- [gen-estructura-39.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-39.brakvo) — Raúl de Aibonito / Raúl from Aibonito
+- [gen-persona-humana-39.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-39.brakvo) — Persona hombre 41 años / Person hombre 41 years
+- [gen-pagina-viva-39.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-39.brakvo) — Página Gym Fuerte uva / Page Gym Fuerte uva
+- [gen-plataforma-viva-39.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-39.brakvo) — Plataforma Aibonito uva / Platform Aibonito uva
+- [gen-app-viva-39.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-39.brakvo) — App Gym Fuerte uva / App Gym Fuerte uva
+- [gen-juego-vivo-39.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-39.brakvo) — Juego vivo semilla 1039 / Living game seed 1039
+- [gen-json-39.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-39.brakvo) — JSON de Raúl nivel 25 / JSON of Raúl level 25
+- [gen-mapas-39.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-39.brakvo) — Mapa de Raúl / Map of Raúl
+- [gen-listas-unicos-39.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-39.brakvo) — Únicos y trozos 39 / Unique and chunks 39
+- [gen-suma-rango-40.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-40.brakvo) — Suma de 1 a 400 / Sum 1 to 400
+- [gen-suma-cuadrados-40.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-40.brakvo) — Suma de cuadrados hasta 40 / Sum of squares up to 40
+- [gen-fibonacci-40.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-40.brakvo) — Fibonacci de 15 / Fibonacci of 15
+- [gen-factorial-40.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-40.brakvo) — Factorial de 10 / Factorial of 10
+- [gen-es-primo-40.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-40.brakvo) — ¿Es primo 41? / Is 41 prime?
+- [gen-tabla-40.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-40.brakvo) — Tabla del 32 / Times table of 32
+- [gen-promedio-notas-40.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-40.brakvo) — Promedio de notas 40 / Grade average 40
+- [gen-mayor-lista-40.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-40.brakvo) — Mayor de [40, 32, 75, 1] / Largest of [40, 32, 75, 1]
+- [gen-filtrar-40.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-40.brakvo) — Filtrar mayores que 32 / Filter over 32
+- [gen-mapear-40.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-40.brakvo) — Multiplicar lista por 1 / Multiply list by 1
+- [gen-ordenar-40.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-40.brakvo) — Ordenar y sumar [40, 32, 75, 1] / Sort and sum [40, 32, 75, 1]
+- [gen-texto-titulo-40.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-40.brakvo) — Título: Ana de Juncos / Title: Ana from Juncos
+- [gen-texto-contar-40.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-40.brakvo) — Contar letras en brakvo / Count letters in brakvo
+- [gen-dinero-propina-40.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-40.brakvo) — Propina de $75 / Tip on $75
+- [gen-dinero-descuento-40.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-40.brakvo) — Descuento en $75 / Discount on $75
+- [gen-pagos-ivu-40.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-40.brakvo) — IVU de $75 / Tax on $75
+- [gen-pagos-cuotas-40.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-40.brakvo) — Cuotas de $225 / Installments of $225
+- [gen-estadistica-40.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-40.brakvo) — Estadística de [40, 32, 75, 1] / Statistics of [40, 32, 75, 1]
+- [gen-colores-rgb-40.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-40.brakvo) — RGB 80,96,150 a hex / RGB 80,96,150 to hex
+- [gen-colores-hsl-40.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-40.brakvo) — HSL 120 a hex / HSL 120 to hex
+- [gen-fechas-40.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-40.brakvo) — Días de 2040-9 / Days in 2040-9
+- [gen-aleatorio-40.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-40.brakvo) — Aleatorio semilla 40 / Random seed 40
+- [gen-personaje-40.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-40.brakvo) — Personaje semilla 40 / Character seed 40
+- [gen-mundo-40.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-40.brakvo) — Mundo semilla 40 / World seed 40
+- [gen-enemigo-40.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-40.brakvo) — Enemigo semilla 1040 / Enemy seed 1040
+- [gen-nombre-paleta-40.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-40.brakvo) — Nombre y paleta semilla 1040 / Name and palette seed 1040
+- [gen-melodia-nivel-40.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-40.brakvo) — Melodía y nivel semilla 1040 / Melody and level seed 1040
+- [gen-assets-sprite-40.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-40.brakvo) — Sprite semilla 1040 / Sprite seed 1040
+- [gen-juegos3d-distancia-40.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-40.brakvo) — Distancia 3D 32,1,0 / 3D distance 32,1,0
+- [gen-juegos3d-nivel-40.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-40.brakvo) — Nivel 3D semilla 40 / 3D level seed 40
+- [gen-voz-40.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-40.brakvo) — Nota 40 y ritmo 120 / Note 40 and rhythm 120
+- [gen-comunidad-40.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-40.brakvo) — Nivel con 1000 puntos / Level with 1000 points
+- [gen-nube-40.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-40.brakvo) — Nube: quedan de 4000 / Cloud: remaining of 4000
+- [gen-validacion-40.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-40.brakvo) — Validar usuario 40 / Validate user 40
+- [gen-hipotenusa-40.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-40.brakvo) — Hipotenusa 32 y 1 / Hypotenuse 32 and 1
+- [gen-mcd-mcm-40.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-40.brakvo) — MCD y MCM de 192 y 8 / GCD and LCM of 192 and 8
+- [gen-porcentaje-40.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-40.brakvo) — 45% de 750 / 45% of 750
+- [gen-temperatura-40.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-40.brakvo) — 20°C a Fahrenheit / 20°C to Fahrenheit
+- [gen-area-40.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-40.brakvo) — Área radio 32 / Area radius 32
+- [gen-interes-40.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-40.brakvo) — Interés $750 al 3% / Interest $750 at 3%
+- [gen-inventario-40.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-40.brakvo) — Inventario Mi Tienda 40 / Inventory Mi Tienda 40
+- [gen-carrito-40.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-40.brakvo) — Carrito 40 / Cart 40
+- [gen-estructura-40.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-40.brakvo) — Ana de Juncos / Ana from Juncos
+- [gen-persona-humana-40.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-40.brakvo) — Persona mujer 78 años / Person mujer 78 years
+- [gen-pagina-viva-40.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-40.brakvo) — Página Mi Tienda neon / Page Mi Tienda neon
+- [gen-plataforma-viva-40.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-40.brakvo) — Plataforma Juncos neon / Platform Juncos neon
+- [gen-app-viva-40.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-40.brakvo) — App Mi Tienda neon / App Mi Tienda neon
+- [gen-juego-vivo-40.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-40.brakvo) — Juego vivo semilla 1040 / Living game seed 1040
+- [gen-json-40.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-40.brakvo) — JSON de Ana nivel 32 / JSON of Ana level 32
+- [gen-mapas-40.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-40.brakvo) — Mapa de Ana / Map of Ana
+- [gen-listas-unicos-40.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-40.brakvo) — Únicos y trozos 40 / Unique and chunks 40
+- [gen-suma-rango-41.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-41.brakvo) — Suma de 1 a 410 / Sum 1 to 410
+- [gen-suma-cuadrados-41.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-41.brakvo) — Suma de cuadrados hasta 41 / Sum of squares up to 41
+- [gen-fibonacci-41.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-41.brakvo) — Fibonacci de 16 / Fibonacci of 16
+- [gen-factorial-41.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-41.brakvo) — Factorial de 11 / Factorial of 11
+- [gen-es-primo-41.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-41.brakvo) — ¿Es primo 42? / Is 42 prime?
+- [gen-tabla-41.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-41.brakvo) — Tabla del 39 / Times table of 39
+- [gen-promedio-notas-41.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-41.brakvo) — Promedio de notas 41 / Grade average 41
+- [gen-mayor-lista-41.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-41.brakvo) — Mayor de [41, 39, 88, 4] / Largest of [41, 39, 88, 4]
+- [gen-filtrar-41.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-41.brakvo) — Filtrar mayores que 39 / Filter over 39
+- [gen-mapear-41.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-41.brakvo) — Multiplicar lista por 4 / Multiply list by 4
+- [gen-ordenar-41.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-41.brakvo) — Ordenar y sumar [41, 39, 88, 4] / Sort and sum [41, 39, 88, 4]
+- [gen-texto-titulo-41.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-41.brakvo) — Título: Luis de Ponce / Title: Luis from Ponce
+- [gen-texto-contar-41.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-41.brakvo) — Contar letras en sol / Count letters in sol
+- [gen-dinero-propina-41.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-41.brakvo) — Propina de $88 / Tip on $88
+- [gen-dinero-descuento-41.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-41.brakvo) — Descuento en $88 / Discount on $88
+- [gen-pagos-ivu-41.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-41.brakvo) — IVU de $88 / Tax on $88
+- [gen-pagos-cuotas-41.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-41.brakvo) — Cuotas de $264 / Installments of $264
+- [gen-estadistica-41.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-41.brakvo) — Estadística de [41, 39, 88, 4] / Statistics of [41, 39, 88, 4]
+- [gen-colores-rgb-41.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-41.brakvo) — RGB 82,117,176 a hex / RGB 82,117,176 to hex
+- [gen-colores-hsl-41.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-41.brakvo) — HSL 123 a hex / HSL 123 to hex
+- [gen-fechas-41.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-41.brakvo) — Días de 2041-4 / Days in 2041-4
+- [gen-aleatorio-41.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-41.brakvo) — Aleatorio semilla 41 / Random seed 41
+- [gen-personaje-41.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-41.brakvo) — Personaje semilla 41 / Character seed 41
+- [gen-mundo-41.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-41.brakvo) — Mundo semilla 41 / World seed 41
+- [gen-enemigo-41.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-41.brakvo) — Enemigo semilla 1041 / Enemy seed 1041
+- [gen-nombre-paleta-41.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-41.brakvo) — Nombre y paleta semilla 1041 / Name and palette seed 1041
+- [gen-melodia-nivel-41.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-41.brakvo) — Melodía y nivel semilla 1041 / Melody and level seed 1041
+- [gen-assets-sprite-41.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-41.brakvo) — Sprite semilla 1041 / Sprite seed 1041
+- [gen-juegos3d-distancia-41.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-41.brakvo) — Distancia 3D 39,4,1 / 3D distance 39,4,1
+- [gen-juegos3d-nivel-41.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-41.brakvo) — Nivel 3D semilla 41 / 3D level seed 41
+- [gen-voz-41.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-41.brakvo) — Nota 41 y ritmo 121 / Note 41 and rhythm 121
+- [gen-comunidad-41.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-41.brakvo) — Nivel con 1025 puntos / Level with 1025 points
+- [gen-nube-41.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-41.brakvo) — Nube: quedan de 4100 / Cloud: remaining of 4100
+- [gen-validacion-41.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-41.brakvo) — Validar usuario 41 / Validate user 41
+- [gen-hipotenusa-41.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-41.brakvo) — Hipotenusa 39 y 4 / Hypotenuse 39 and 4
+- [gen-mcd-mcm-41.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-41.brakvo) — MCD y MCM de 234 y 32 / GCD and LCM of 234 and 32
+- [gen-porcentaje-41.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-41.brakvo) — 46% de 880 / 46% of 880
+- [gen-temperatura-41.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-41.brakvo) — 21°C a Fahrenheit / 21°C to Fahrenheit
+- [gen-area-41.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-41.brakvo) — Área radio 39 / Area radius 39
+- [gen-interes-41.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-41.brakvo) — Interés $880 al 6% / Interest $880 at 6%
+- [gen-inventario-41.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-41.brakvo) — Inventario Panadería Sol 41 / Inventory Panadería Sol 41
+- [gen-carrito-41.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-41.brakvo) — Carrito 41 / Cart 41
+- [gen-estructura-41.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-41.brakvo) — Luis de Ponce / Luis from Ponce
+- [gen-persona-humana-41.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-41.brakvo) — Persona hombre 44 años / Person hombre 44 years
+- [gen-pagina-viva-41.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-41.brakvo) — Página Panadería Sol oro / Page Panadería Sol oro
+- [gen-plataforma-viva-41.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-41.brakvo) — Plataforma Ponce oro / Platform Ponce oro
+- [gen-app-viva-41.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-41.brakvo) — App Panadería Sol oro / App Panadería Sol oro
+- [gen-juego-vivo-41.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-41.brakvo) — Juego vivo semilla 1041 / Living game seed 1041
+- [gen-json-41.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-41.brakvo) — JSON de Luis nivel 39 / JSON of Luis level 39
+- [gen-mapas-41.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-41.brakvo) — Mapa de Luis / Map of Luis
+- [gen-listas-unicos-41.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-41.brakvo) — Únicos y trozos 41 / Unique and chunks 41
+- [gen-suma-rango-42.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-42.brakvo) — Suma de 1 a 420 / Sum 1 to 420
+- [gen-suma-cuadrados-42.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-42.brakvo) — Suma de cuadrados hasta 42 / Sum of squares up to 42
+- [gen-fibonacci-42.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-42.brakvo) — Fibonacci de 17 / Fibonacci of 17
+- [gen-factorial-42.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-42.brakvo) — Factorial de 12 / Factorial of 12
+- [gen-es-primo-42.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-42.brakvo) — ¿Es primo 43? / Is 43 prime?
+- [gen-tabla-42.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-42.brakvo) — Tabla del 46 / Times table of 46
+- [gen-promedio-notas-42.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-42.brakvo) — Promedio de notas 42 / Grade average 42
+- [gen-mayor-lista-42.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-42.brakvo) — Mayor de [42, 46, 11, 7] / Largest of [42, 46, 11, 7]
+- [gen-filtrar-42.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-42.brakvo) — Filtrar mayores que 46 / Filter over 46
+- [gen-mapear-42.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-42.brakvo) — Multiplicar lista por 7 / Multiply list by 7
+- [gen-ordenar-42.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-42.brakvo) — Ordenar y sumar [42, 46, 11, 7] / Sort and sum [42, 46, 11, 7]
+- [gen-texto-titulo-42.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-42.brakvo) — Título: María de Bayamón / Title: María from Bayamón
+- [gen-texto-contar-42.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-42.brakvo) — Contar letras en número / Count letters in número
+- [gen-dinero-propina-42.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-42.brakvo) — Propina de $11 / Tip on $11
+- [gen-dinero-descuento-42.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-42.brakvo) — Descuento en $11 / Discount on $11
+- [gen-pagos-ivu-42.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-42.brakvo) — IVU de $11 / Tax on $11
+- [gen-pagos-cuotas-42.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-42.brakvo) — Cuotas de $33 / Installments of $33
+- [gen-estadistica-42.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-42.brakvo) — Estadística de [42, 46, 11, 7] / Statistics of [42, 46, 11, 7]
+- [gen-colores-rgb-42.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-42.brakvo) — RGB 84,138,22 a hex / RGB 84,138,22 to hex
+- [gen-colores-hsl-42.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-42.brakvo) — HSL 126 a hex / HSL 126 to hex
+- [gen-fechas-42.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-42.brakvo) — Días de 2042-11 / Days in 2042-11
+- [gen-aleatorio-42.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-42.brakvo) — Aleatorio semilla 42 / Random seed 42
+- [gen-personaje-42.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-42.brakvo) — Personaje semilla 42 / Character seed 42
+- [gen-mundo-42.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-42.brakvo) — Mundo semilla 42 / World seed 42
+- [gen-enemigo-42.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-42.brakvo) — Enemigo semilla 1042 / Enemy seed 1042
+- [gen-nombre-paleta-42.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-42.brakvo) — Nombre y paleta semilla 1042 / Name and palette seed 1042
+- [gen-melodia-nivel-42.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-42.brakvo) — Melodía y nivel semilla 1042 / Melody and level seed 1042
+- [gen-assets-sprite-42.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-42.brakvo) — Sprite semilla 1042 / Sprite seed 1042
+- [gen-juegos3d-distancia-42.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-42.brakvo) — Distancia 3D 46,7,2 / 3D distance 46,7,2
+- [gen-juegos3d-nivel-42.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-42.brakvo) — Nivel 3D semilla 42 / 3D level seed 42
+- [gen-voz-42.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-42.brakvo) — Nota 42 y ritmo 122 / Note 42 and rhythm 122
+- [gen-comunidad-42.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-42.brakvo) — Nivel con 1050 puntos / Level with 1050 points
+- [gen-nube-42.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-42.brakvo) — Nube: quedan de 4200 / Cloud: remaining of 4200
+- [gen-validacion-42.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-42.brakvo) — Validar usuario 42 / Validate user 42
+- [gen-hipotenusa-42.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-42.brakvo) — Hipotenusa 46 y 7 / Hypotenuse 46 and 7
+- [gen-mcd-mcm-42.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-42.brakvo) — MCD y MCM de 276 y 56 / GCD and LCM of 276 and 56
+- [gen-porcentaje-42.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-42.brakvo) — 47% de 110 / 47% of 110
+- [gen-temperatura-42.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-42.brakvo) — 22°C a Fahrenheit / 22°C to Fahrenheit
+- [gen-area-42.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-42.brakvo) — Área radio 46 / Area radius 46
+- [gen-interes-42.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-42.brakvo) — Interés $110 al 9% / Interest $110 at 9%
+- [gen-inventario-42.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-42.brakvo) — Inventario Estudio Arte 42 / Inventory Estudio Arte 42
+- [gen-carrito-42.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-42.brakvo) — Carrito 42 / Cart 42
+- [gen-estructura-42.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-42.brakvo) — María de Bayamón / María from Bayamón
+- [gen-persona-humana-42.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-42.brakvo) — Persona mujer 81 años / Person mujer 81 years
+- [gen-pagina-viva-42.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-42.brakvo) — Página Estudio Arte aurora / Page Estudio Arte aurora
+- [gen-plataforma-viva-42.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-42.brakvo) — Plataforma Bayamón aurora / Platform Bayamón aurora
+- [gen-app-viva-42.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-42.brakvo) — App Estudio Arte aurora / App Estudio Arte aurora
+- [gen-juego-vivo-42.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-42.brakvo) — Juego vivo semilla 1042 / Living game seed 1042
+- [gen-json-42.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-42.brakvo) — JSON de María nivel 46 / JSON of María level 46
+- [gen-mapas-42.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-42.brakvo) — Mapa de María / Map of María
+- [gen-listas-unicos-42.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-42.brakvo) — Únicos y trozos 42 / Unique and chunks 42
+- [gen-suma-rango-43.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-43.brakvo) — Suma de 1 a 430 / Sum 1 to 430
+- [gen-suma-cuadrados-43.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-43.brakvo) — Suma de cuadrados hasta 43 / Sum of squares up to 43
+- [gen-fibonacci-43.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-43.brakvo) — Fibonacci de 18 / Fibonacci of 18
+- [gen-factorial-43.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-43.brakvo) — Factorial de 13 / Factorial of 13
+- [gen-es-primo-43.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-43.brakvo) — ¿Es primo 44? / Is 44 prime?
+- [gen-tabla-43.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-43.brakvo) — Tabla del 3 / Times table of 3
+- [gen-promedio-notas-43.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-43.brakvo) — Promedio de notas 43 / Grade average 43
+- [gen-mayor-lista-43.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-43.brakvo) — Mayor de [43, 3, 24, 10] / Largest of [43, 3, 24, 10]
+- [gen-filtrar-43.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-43.brakvo) — Filtrar mayores que 3 / Filter over 3
+- [gen-mapear-43.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-43.brakvo) — Multiplicar lista por 10 / Multiply list by 10
+- [gen-ordenar-43.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-43.brakvo) — Ordenar y sumar [43, 3, 24, 10] / Sort and sum [43, 3, 24, 10]
+- [gen-texto-titulo-43.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-43.brakvo) — Título: José de Fajardo / Title: José from Fajardo
+- [gen-texto-contar-43.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-43.brakvo) — Contar letras en puerto / Count letters in puerto
+- [gen-dinero-propina-43.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-43.brakvo) — Propina de $24 / Tip on $24
+- [gen-dinero-descuento-43.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-43.brakvo) — Descuento en $24 / Discount on $24
+- [gen-pagos-ivu-43.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-43.brakvo) — IVU de $24 / Tax on $24
+- [gen-pagos-cuotas-43.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-43.brakvo) — Cuotas de $72 / Installments of $72
+- [gen-estadistica-43.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-43.brakvo) — Estadística de [43, 3, 24, 10] / Statistics of [43, 3, 24, 10]
+- [gen-colores-rgb-43.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-43.brakvo) — RGB 86,9,48 a hex / RGB 86,9,48 to hex
+- [gen-colores-hsl-43.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-43.brakvo) — HSL 129 a hex / HSL 129 to hex
+- [gen-fechas-43.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-43.brakvo) — Días de 2043-4 / Days in 2043-4
+- [gen-aleatorio-43.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-43.brakvo) — Aleatorio semilla 43 / Random seed 43
+- [gen-personaje-43.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-43.brakvo) — Personaje semilla 43 / Character seed 43
+- [gen-mundo-43.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-43.brakvo) — Mundo semilla 43 / World seed 43
+- [gen-enemigo-43.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-43.brakvo) — Enemigo semilla 1043 / Enemy seed 1043
+- [gen-nombre-paleta-43.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-43.brakvo) — Nombre y paleta semilla 1043 / Name and palette seed 1043
+- [gen-melodia-nivel-43.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-43.brakvo) — Melodía y nivel semilla 1043 / Melody and level seed 1043
+- [gen-assets-sprite-43.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-43.brakvo) — Sprite semilla 1043 / Sprite seed 1043
+- [gen-juegos3d-distancia-43.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-43.brakvo) — Distancia 3D 3,10,3 / 3D distance 3,10,3
+- [gen-juegos3d-nivel-43.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-43.brakvo) — Nivel 3D semilla 43 / 3D level seed 43
+- [gen-voz-43.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-43.brakvo) — Nota 43 y ritmo 123 / Note 43 and rhythm 123
+- [gen-comunidad-43.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-43.brakvo) — Nivel con 1075 puntos / Level with 1075 points
+- [gen-nube-43.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-43.brakvo) — Nube: quedan de 4300 / Cloud: remaining of 4300
+- [gen-validacion-43.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-43.brakvo) — Validar usuario 43 / Validate user 43
+- [gen-hipotenusa-43.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-43.brakvo) — Hipotenusa 3 y 10 / Hypotenuse 3 and 10
+- [gen-mcd-mcm-43.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-43.brakvo) — MCD y MCM de 18 y 80 / GCD and LCM of 18 and 80
+- [gen-porcentaje-43.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-43.brakvo) — 48% de 240 / 48% of 240
+- [gen-temperatura-43.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-43.brakvo) — 23°C a Fahrenheit / 23°C to Fahrenheit
+- [gen-area-43.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-43.brakvo) — Área radio 3 / Area radius 3
+- [gen-interes-43.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-43.brakvo) — Interés $240 al 12% / Interest $240 at 12%
+- [gen-inventario-43.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-43.brakvo) — Inventario Tacos Pepe 43 / Inventory Tacos Pepe 43
+- [gen-carrito-43.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-43.brakvo) — Carrito 43 / Cart 43
+- [gen-estructura-43.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-43.brakvo) — José de Fajardo / José from Fajardo
+- [gen-persona-humana-43.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-43.brakvo) — Persona hombre 47 años / Person hombre 47 years
+- [gen-pagina-viva-43.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-43.brakvo) — Página Tacos Pepe tropical / Page Tacos Pepe tropical
+- [gen-plataforma-viva-43.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-43.brakvo) — Plataforma Fajardo tropical / Platform Fajardo tropical
+- [gen-app-viva-43.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-43.brakvo) — App Tacos Pepe tropical / App Tacos Pepe tropical
+- [gen-juego-vivo-43.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-43.brakvo) — Juego vivo semilla 1043 / Living game seed 1043
+- [gen-json-43.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-43.brakvo) — JSON de José nivel 3 / JSON of José level 3
+- [gen-mapas-43.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-43.brakvo) — Mapa de José / Map of José
+- [gen-listas-unicos-43.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-43.brakvo) — Únicos y trozos 43 / Unique and chunks 43
+- [gen-suma-rango-44.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-44.brakvo) — Suma de 1 a 440 / Sum 1 to 440
+- [gen-suma-cuadrados-44.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-44.brakvo) — Suma de cuadrados hasta 44 / Sum of squares up to 44
+- [gen-fibonacci-44.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-44.brakvo) — Fibonacci de 19 / Fibonacci of 19
+- [gen-factorial-44.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-44.brakvo) — Factorial de 14 / Factorial of 14
+- [gen-es-primo-44.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-44.brakvo) — ¿Es primo 45? / Is 45 prime?
+- [gen-tabla-44.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-44.brakvo) — Tabla del 10 / Times table of 10
+- [gen-promedio-notas-44.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-44.brakvo) — Promedio de notas 44 / Grade average 44
+- [gen-mayor-lista-44.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-44.brakvo) — Mayor de [44, 10, 37, 13] / Largest of [44, 10, 37, 13]
+- [gen-filtrar-44.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-44.brakvo) — Filtrar mayores que 10 / Filter over 10
+- [gen-mapear-44.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-44.brakvo) — Multiplicar lista por 13 / Multiply list by 13
+- [gen-ordenar-44.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-44.brakvo) — Ordenar y sumar [44, 10, 37, 13] / Sort and sum [44, 10, 37, 13]
+- [gen-texto-titulo-44.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-44.brakvo) — Título: Carmen de Cayey / Title: Carmen from Cayey
+- [gen-texto-contar-44.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-44.brakvo) — Contar letras en luna / Count letters in luna
+- [gen-dinero-propina-44.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-44.brakvo) — Propina de $37 / Tip on $37
+- [gen-dinero-descuento-44.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-44.brakvo) — Descuento en $37 / Discount on $37
+- [gen-pagos-ivu-44.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-44.brakvo) — IVU de $37 / Tax on $37
+- [gen-pagos-cuotas-44.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-44.brakvo) — Cuotas de $111 / Installments of $111
+- [gen-estadistica-44.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-44.brakvo) — Estadística de [44, 10, 37, 13] / Statistics of [44, 10, 37, 13]
+- [gen-colores-rgb-44.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-44.brakvo) — RGB 88,30,74 a hex / RGB 88,30,74 to hex
+- [gen-colores-hsl-44.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-44.brakvo) — HSL 132 a hex / HSL 132 to hex
+- [gen-fechas-44.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-44.brakvo) — Días de 2044-11 / Days in 2044-11
+- [gen-aleatorio-44.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-44.brakvo) — Aleatorio semilla 44 / Random seed 44
+- [gen-personaje-44.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-44.brakvo) — Personaje semilla 44 / Character seed 44
+- [gen-mundo-44.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-44.brakvo) — Mundo semilla 44 / World seed 44
+- [gen-enemigo-44.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-44.brakvo) — Enemigo semilla 1044 / Enemy seed 1044
+- [gen-nombre-paleta-44.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-44.brakvo) — Nombre y paleta semilla 1044 / Name and palette seed 1044
+- [gen-melodia-nivel-44.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-44.brakvo) — Melodía y nivel semilla 1044 / Melody and level seed 1044
+- [gen-assets-sprite-44.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-44.brakvo) — Sprite semilla 1044 / Sprite seed 1044
+- [gen-juegos3d-distancia-44.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-44.brakvo) — Distancia 3D 10,13,4 / 3D distance 10,13,4
+- [gen-juegos3d-nivel-44.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-44.brakvo) — Nivel 3D semilla 44 / 3D level seed 44
+- [gen-voz-44.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-44.brakvo) — Nota 44 y ritmo 124 / Note 44 and rhythm 124
+- [gen-comunidad-44.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-44.brakvo) — Nivel con 1100 puntos / Level with 1100 points
+- [gen-nube-44.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-44.brakvo) — Nube: quedan de 4400 / Cloud: remaining of 4400
+- [gen-validacion-44.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-44.brakvo) — Validar usuario 44 / Validate user 44
+- [gen-hipotenusa-44.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-44.brakvo) — Hipotenusa 10 y 13 / Hypotenuse 10 and 13
+- [gen-mcd-mcm-44.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-44.brakvo) — MCD y MCM de 60 y 104 / GCD and LCM of 60 and 104
+- [gen-porcentaje-44.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-44.brakvo) — 49% de 370 / 49% of 370
+- [gen-temperatura-44.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-44.brakvo) — 24°C a Fahrenheit / 24°C to Fahrenheit
+- [gen-area-44.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-44.brakvo) — Área radio 10 / Area radius 10
+- [gen-interes-44.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-44.brakvo) — Interés $370 al 3% / Interest $370 at 3%
+- [gen-inventario-44.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-44.brakvo) — Inventario Taller Bravo 44 / Inventory Taller Bravo 44
+- [gen-carrito-44.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-44.brakvo) — Carrito 44 / Cart 44
+- [gen-estructura-44.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-44.brakvo) — Carmen de Cayey / Carmen from Cayey
+- [gen-persona-humana-44.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-44.brakvo) — Persona mujer 84 años / Person mujer 84 years
+- [gen-pagina-viva-44.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-44.brakvo) — Página Taller Bravo fuego / Page Taller Bravo fuego
+- [gen-plataforma-viva-44.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-44.brakvo) — Plataforma Cayey fuego / Platform Cayey fuego
+- [gen-app-viva-44.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-44.brakvo) — App Taller Bravo fuego / App Taller Bravo fuego
+- [gen-juego-vivo-44.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-44.brakvo) — Juego vivo semilla 1044 / Living game seed 1044
+- [gen-json-44.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-44.brakvo) — JSON de Carmen nivel 10 / JSON of Carmen level 10
+- [gen-mapas-44.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-44.brakvo) — Mapa de Carmen / Map of Carmen
+- [gen-listas-unicos-44.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-44.brakvo) — Únicos y trozos 44 / Unique and chunks 44
+- [gen-suma-rango-45.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-45.brakvo) — Suma de 1 a 450 / Sum 1 to 450
+- [gen-suma-cuadrados-45.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-45.brakvo) — Suma de cuadrados hasta 45 / Sum of squares up to 45
+- [gen-fibonacci-45.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-45.brakvo) — Fibonacci de 20 / Fibonacci of 20
+- [gen-factorial-45.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-45.brakvo) — Factorial de 0 / Factorial of 0
+- [gen-es-primo-45.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-45.brakvo) — ¿Es primo 46? / Is 46 prime?
+- [gen-tabla-45.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-45.brakvo) — Tabla del 17 / Times table of 17
+- [gen-promedio-notas-45.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-45.brakvo) — Promedio de notas 45 / Grade average 45
+- [gen-mayor-lista-45.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-45.brakvo) — Mayor de [45, 17, 50, 16] / Largest of [45, 17, 50, 16]
+- [gen-filtrar-45.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-45.brakvo) — Filtrar mayores que 17 / Filter over 17
+- [gen-mapear-45.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-45.brakvo) — Multiplicar lista por 16 / Multiply list by 16
+- [gen-ordenar-45.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-45.brakvo) — Ordenar y sumar [45, 17, 50, 16] / Sort and sum [45, 17, 50, 16]
+- [gen-texto-titulo-45.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-45.brakvo) — Título: Pedro de Hatillo / Title: Pedro from Hatillo
+- [gen-texto-contar-45.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-45.brakvo) — Contar letras en código / Count letters in código
+- [gen-dinero-propina-45.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-45.brakvo) — Propina de $50 / Tip on $50
+- [gen-dinero-descuento-45.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-45.brakvo) — Descuento en $50 / Discount on $50
+- [gen-pagos-ivu-45.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-45.brakvo) — IVU de $50 / Tax on $50
+- [gen-pagos-cuotas-45.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-45.brakvo) — Cuotas de $150 / Installments of $150
+- [gen-estadistica-45.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-45.brakvo) — Estadística de [45, 17, 50, 16] / Statistics of [45, 17, 50, 16]
+- [gen-colores-rgb-45.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-45.brakvo) — RGB 90,51,100 a hex / RGB 90,51,100 to hex
+- [gen-colores-hsl-45.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-45.brakvo) — HSL 135 a hex / HSL 135 to hex
+- [gen-fechas-45.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-45.brakvo) — Días de 2045-6 / Days in 2045-6
+- [gen-aleatorio-45.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-45.brakvo) — Aleatorio semilla 45 / Random seed 45
+- [gen-personaje-45.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-45.brakvo) — Personaje semilla 45 / Character seed 45
+- [gen-mundo-45.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-45.brakvo) — Mundo semilla 45 / World seed 45
+- [gen-enemigo-45.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-45.brakvo) — Enemigo semilla 1045 / Enemy seed 1045
+- [gen-nombre-paleta-45.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-45.brakvo) — Nombre y paleta semilla 1045 / Name and palette seed 1045
+- [gen-melodia-nivel-45.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-45.brakvo) — Melodía y nivel semilla 1045 / Melody and level seed 1045
+- [gen-assets-sprite-45.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-45.brakvo) — Sprite semilla 1045 / Sprite seed 1045
+- [gen-juegos3d-distancia-45.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-45.brakvo) — Distancia 3D 17,16,5 / 3D distance 17,16,5
+- [gen-juegos3d-nivel-45.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-45.brakvo) — Nivel 3D semilla 45 / 3D level seed 45
+- [gen-voz-45.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-45.brakvo) — Nota 45 y ritmo 125 / Note 45 and rhythm 125
+- [gen-comunidad-45.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-45.brakvo) — Nivel con 1125 puntos / Level with 1125 points
+- [gen-nube-45.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-45.brakvo) — Nube: quedan de 4500 / Cloud: remaining of 4500
+- [gen-validacion-45.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-45.brakvo) — Validar usuario 45 / Validate user 45
+- [gen-hipotenusa-45.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-45.brakvo) — Hipotenusa 17 y 16 / Hypotenuse 17 and 16
+- [gen-mcd-mcm-45.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-45.brakvo) — MCD y MCM de 102 y 128 / GCD and LCM of 102 and 128
+- [gen-porcentaje-45.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-45.brakvo) — 50% de 500 / 50% of 500
+- [gen-temperatura-45.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-45.brakvo) — 25°C a Fahrenheit / 25°C to Fahrenheit
+- [gen-area-45.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-45.brakvo) — Área radio 17 / Area radius 17
+- [gen-interes-45.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-45.brakvo) — Interés $500 al 6% / Interest $500 at 6%
+- [gen-inventario-45.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-45.brakvo) — Inventario Colmado Luna 45 / Inventory Colmado Luna 45
+- [gen-carrito-45.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-45.brakvo) — Carrito 45 / Cart 45
+- [gen-estructura-45.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-45.brakvo) — Pedro de Hatillo / Pedro from Hatillo
+- [gen-persona-humana-45.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-45.brakvo) — Persona hombre 50 años / Person hombre 50 years
+- [gen-pagina-viva-45.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-45.brakvo) — Página Colmado Luna oceano / Page Colmado Luna oceano
+- [gen-plataforma-viva-45.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-45.brakvo) — Plataforma Hatillo oceano / Platform Hatillo oceano
+- [gen-app-viva-45.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-45.brakvo) — App Colmado Luna oceano / App Colmado Luna oceano
+- [gen-juego-vivo-45.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-45.brakvo) — Juego vivo semilla 1045 / Living game seed 1045
+- [gen-json-45.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-45.brakvo) — JSON de Pedro nivel 17 / JSON of Pedro level 17
+- [gen-mapas-45.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-45.brakvo) — Mapa de Pedro / Map of Pedro
+- [gen-listas-unicos-45.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-45.brakvo) — Únicos y trozos 45 / Unique and chunks 45
+- [gen-suma-rango-46.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-46.brakvo) — Suma de 1 a 460 / Sum 1 to 460
+- [gen-suma-cuadrados-46.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-46.brakvo) — Suma de cuadrados hasta 46 / Sum of squares up to 46
+- [gen-fibonacci-46.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-46.brakvo) — Fibonacci de 21 / Fibonacci of 21
+- [gen-factorial-46.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-46.brakvo) — Factorial de 1 / Factorial of 1
+- [gen-es-primo-46.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-46.brakvo) — ¿Es primo 47? / Is 47 prime?
+- [gen-tabla-46.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-46.brakvo) — Tabla del 24 / Times table of 24
+- [gen-promedio-notas-46.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-46.brakvo) — Promedio de notas 46 / Grade average 46
+- [gen-mayor-lista-46.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-46.brakvo) — Mayor de [46, 24, 63, 19] / Largest of [46, 24, 63, 19]
+- [gen-filtrar-46.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-46.brakvo) — Filtrar mayores que 24 / Filter over 24
+- [gen-mapear-46.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-46.brakvo) — Multiplicar lista por 19 / Multiply list by 19
+- [gen-ordenar-46.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-46.brakvo) — Ordenar y sumar [46, 24, 63, 19] / Sort and sum [46, 24, 63, 19]
+- [gen-texto-titulo-46.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-46.brakvo) — Título: Lucía de San Germán / Title: Lucía from San Germán
+- [gen-texto-contar-46.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-46.brakvo) — Contar letras en rico / Count letters in rico
+- [gen-dinero-propina-46.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-46.brakvo) — Propina de $63 / Tip on $63
+- [gen-dinero-descuento-46.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-46.brakvo) — Descuento en $63 / Discount on $63
+- [gen-pagos-ivu-46.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-46.brakvo) — IVU de $63 / Tax on $63
+- [gen-pagos-cuotas-46.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-46.brakvo) — Cuotas de $189 / Installments of $189
+- [gen-estadistica-46.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-46.brakvo) — Estadística de [46, 24, 63, 19] / Statistics of [46, 24, 63, 19]
+- [gen-colores-rgb-46.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-46.brakvo) — RGB 92,72,126 a hex / RGB 92,72,126 to hex
+- [gen-colores-hsl-46.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-46.brakvo) — HSL 138 a hex / HSL 138 to hex
+- [gen-fechas-46.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-46.brakvo) — Días de 2046-1 / Days in 2046-1
+- [gen-aleatorio-46.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-46.brakvo) — Aleatorio semilla 46 / Random seed 46
+- [gen-personaje-46.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-46.brakvo) — Personaje semilla 46 / Character seed 46
+- [gen-mundo-46.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-46.brakvo) — Mundo semilla 46 / World seed 46
+- [gen-enemigo-46.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-46.brakvo) — Enemigo semilla 1046 / Enemy seed 1046
+- [gen-nombre-paleta-46.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-46.brakvo) — Nombre y paleta semilla 1046 / Name and palette seed 1046
+- [gen-melodia-nivel-46.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-46.brakvo) — Melodía y nivel semilla 1046 / Melody and level seed 1046
+- [gen-assets-sprite-46.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-46.brakvo) — Sprite semilla 1046 / Sprite seed 1046
+- [gen-juegos3d-distancia-46.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-46.brakvo) — Distancia 3D 24,19,6 / 3D distance 24,19,6
+- [gen-juegos3d-nivel-46.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-46.brakvo) — Nivel 3D semilla 46 / 3D level seed 46
+- [gen-voz-46.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-46.brakvo) — Nota 46 y ritmo 126 / Note 46 and rhythm 126
+- [gen-comunidad-46.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-46.brakvo) — Nivel con 1150 puntos / Level with 1150 points
+- [gen-nube-46.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-46.brakvo) — Nube: quedan de 4600 / Cloud: remaining of 4600
+- [gen-validacion-46.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-46.brakvo) — Validar usuario 46 / Validate user 46
+- [gen-hipotenusa-46.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-46.brakvo) — Hipotenusa 24 y 19 / Hypotenuse 24 and 19
+- [gen-mcd-mcm-46.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-46.brakvo) — MCD y MCM de 144 y 152 / GCD and LCM of 144 and 152
+- [gen-porcentaje-46.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-46.brakvo) — 51% de 630 / 51% of 630
+- [gen-temperatura-46.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-46.brakvo) — 26°C a Fahrenheit / 26°C to Fahrenheit
+- [gen-area-46.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-46.brakvo) — Área radio 24 / Area radius 24
+- [gen-interes-46.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-46.brakvo) — Interés $630 al 9% / Interest $630 at 9%
+- [gen-inventario-46.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-46.brakvo) — Inventario Flores Rosa 46 / Inventory Flores Rosa 46
+- [gen-carrito-46.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-46.brakvo) — Carrito 46 / Cart 46
+- [gen-estructura-46.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-46.brakvo) — Lucía de San Germán / Lucía from San Germán
+- [gen-persona-humana-46.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-46.brakvo) — Persona mujer 87 años / Person mujer 87 years
+- [gen-pagina-viva-46.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-46.brakvo) — Página Flores Rosa rosa / Page Flores Rosa rosa
+- [gen-plataforma-viva-46.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-46.brakvo) — Plataforma San Germán rosa / Platform San Germán rosa
+- [gen-app-viva-46.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-46.brakvo) — App Flores Rosa rosa / App Flores Rosa rosa
+- [gen-juego-vivo-46.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-46.brakvo) — Juego vivo semilla 1046 / Living game seed 1046
+- [gen-json-46.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-46.brakvo) — JSON de Lucía nivel 24 / JSON of Lucía level 24
+- [gen-mapas-46.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-46.brakvo) — Mapa de Lucía / Map of Lucía
+- [gen-listas-unicos-46.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-46.brakvo) — Únicos y trozos 46 / Unique and chunks 46
+- [gen-suma-rango-47.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-47.brakvo) — Suma de 1 a 470 / Sum 1 to 470
+- [gen-suma-cuadrados-47.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-47.brakvo) — Suma de cuadrados hasta 47 / Sum of squares up to 47
+- [gen-fibonacci-47.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-47.brakvo) — Fibonacci de 22 / Fibonacci of 22
+- [gen-factorial-47.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-47.brakvo) — Factorial de 2 / Factorial of 2
+- [gen-es-primo-47.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-47.brakvo) — ¿Es primo 48? / Is 48 prime?
+- [gen-tabla-47.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-47.brakvo) — Tabla del 31 / Times table of 31
+- [gen-promedio-notas-47.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-47.brakvo) — Promedio de notas 47 / Grade average 47
+- [gen-mayor-lista-47.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-47.brakvo) — Mayor de [47, 31, 76, 22] / Largest of [47, 31, 76, 22]
+- [gen-filtrar-47.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-47.brakvo) — Filtrar mayores que 31 / Filter over 31
+- [gen-mapear-47.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-47.brakvo) — Multiplicar lista por 22 / Multiply list by 22
+- [gen-ordenar-47.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-47.brakvo) — Ordenar y sumar [47, 31, 76, 22] / Sort and sum [47, 31, 76, 22]
+- [gen-texto-titulo-47.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-47.brakvo) — Título: Miguel de Humacao / Title: Miguel from Humacao
+- [gen-texto-contar-47.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-47.brakvo) — Contar letras en estrella / Count letters in estrella
+- [gen-dinero-propina-47.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-47.brakvo) — Propina de $76 / Tip on $76
+- [gen-dinero-descuento-47.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-47.brakvo) — Descuento en $76 / Discount on $76
+- [gen-pagos-ivu-47.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-47.brakvo) — IVU de $76 / Tax on $76
+- [gen-pagos-cuotas-47.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-47.brakvo) — Cuotas de $228 / Installments of $228
+- [gen-estadistica-47.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-47.brakvo) — Estadística de [47, 31, 76, 22] / Statistics of [47, 31, 76, 22]
+- [gen-colores-rgb-47.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-47.brakvo) — RGB 94,93,152 a hex / RGB 94,93,152 to hex
+- [gen-colores-hsl-47.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-47.brakvo) — HSL 141 a hex / HSL 141 to hex
+- [gen-fechas-47.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-47.brakvo) — Días de 2047-8 / Days in 2047-8
+- [gen-aleatorio-47.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-47.brakvo) — Aleatorio semilla 47 / Random seed 47
+- [gen-personaje-47.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-47.brakvo) — Personaje semilla 47 / Character seed 47
+- [gen-mundo-47.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-47.brakvo) — Mundo semilla 47 / World seed 47
+- [gen-enemigo-47.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-47.brakvo) — Enemigo semilla 1047 / Enemy seed 1047
+- [gen-nombre-paleta-47.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-47.brakvo) — Nombre y paleta semilla 1047 / Name and palette seed 1047
+- [gen-melodia-nivel-47.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-47.brakvo) — Melodía y nivel semilla 1047 / Melody and level seed 1047
+- [gen-assets-sprite-47.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-47.brakvo) — Sprite semilla 1047 / Sprite seed 1047
+- [gen-juegos3d-distancia-47.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-47.brakvo) — Distancia 3D 31,22,7 / 3D distance 31,22,7
+- [gen-juegos3d-nivel-47.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-47.brakvo) — Nivel 3D semilla 47 / 3D level seed 47
+- [gen-voz-47.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-47.brakvo) — Nota 47 y ritmo 127 / Note 47 and rhythm 127
+- [gen-comunidad-47.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-47.brakvo) — Nivel con 1175 puntos / Level with 1175 points
+- [gen-nube-47.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-47.brakvo) — Nube: quedan de 4700 / Cloud: remaining of 4700
+- [gen-validacion-47.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-47.brakvo) — Validar usuario 47 / Validate user 47
+- [gen-hipotenusa-47.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-47.brakvo) — Hipotenusa 31 y 22 / Hypotenuse 31 and 22
+- [gen-mcd-mcm-47.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-47.brakvo) — MCD y MCM de 186 y 176 / GCD and LCM of 186 and 176
+- [gen-porcentaje-47.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-47.brakvo) — 52% de 760 / 52% of 760
+- [gen-temperatura-47.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-47.brakvo) — 27°C a Fahrenheit / 27°C to Fahrenheit
+- [gen-area-47.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-47.brakvo) — Área radio 31 / Area radius 31
+- [gen-interes-47.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-47.brakvo) — Interés $760 al 12% / Interest $760 at 12%
+- [gen-inventario-47.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-47.brakvo) — Inventario Café Boricua 47 / Inventory Café Boricua 47
+- [gen-carrito-47.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-47.brakvo) — Carrito 47 / Cart 47
+- [gen-estructura-47.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-47.brakvo) — Miguel de Humacao / Miguel from Humacao
+- [gen-persona-humana-47.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-47.brakvo) — Persona hombre 53 años / Person hombre 53 years
+- [gen-pagina-viva-47.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-47.brakvo) — Página Café Boricua minimal / Page Café Boricua minimal
+- [gen-plataforma-viva-47.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-47.brakvo) — Plataforma Humacao minimal / Platform Humacao minimal
+- [gen-app-viva-47.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-47.brakvo) — App Café Boricua minimal / App Café Boricua minimal
+- [gen-juego-vivo-47.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-47.brakvo) — Juego vivo semilla 1047 / Living game seed 1047
+- [gen-json-47.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-47.brakvo) — JSON de Miguel nivel 31 / JSON of Miguel level 31
+- [gen-mapas-47.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-47.brakvo) — Mapa de Miguel / Map of Miguel
+- [gen-listas-unicos-47.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-47.brakvo) — Únicos y trozos 47 / Unique and chunks 47
+- [gen-suma-rango-48.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-48.brakvo) — Suma de 1 a 480 / Sum 1 to 480
+- [gen-suma-cuadrados-48.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-48.brakvo) — Suma de cuadrados hasta 48 / Sum of squares up to 48
+- [gen-fibonacci-48.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-48.brakvo) — Fibonacci de 23 / Fibonacci of 23
+- [gen-factorial-48.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-48.brakvo) — Factorial de 3 / Factorial of 3
+- [gen-es-primo-48.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-48.brakvo) — ¿Es primo 49? / Is 49 prime?
+- [gen-tabla-48.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-48.brakvo) — Tabla del 38 / Times table of 38
+- [gen-promedio-notas-48.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-48.brakvo) — Promedio de notas 48 / Grade average 48
+- [gen-mayor-lista-48.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-48.brakvo) — Mayor de [48, 38, 89, 25] / Largest of [48, 38, 89, 25]
+- [gen-filtrar-48.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-48.brakvo) — Filtrar mayores que 38 / Filter over 38
+- [gen-mapear-48.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-48.brakvo) — Multiplicar lista por 25 / Multiply list by 25
+- [gen-ordenar-48.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-48.brakvo) — Ordenar y sumar [48, 38, 89, 25] / Sort and sum [48, 38, 89, 25]
+- [gen-texto-titulo-48.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-48.brakvo) — Título: Rosa de Mayagüez / Title: Rosa from Mayagüez
+- [gen-texto-contar-48.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-48.brakvo) — Contar letras en revolución / Count letters in revolución
+- [gen-dinero-propina-48.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-48.brakvo) — Propina de $89 / Tip on $89
+- [gen-dinero-descuento-48.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-48.brakvo) — Descuento en $89 / Discount on $89
+- [gen-pagos-ivu-48.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-48.brakvo) — IVU de $89 / Tax on $89
+- [gen-pagos-cuotas-48.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-48.brakvo) — Cuotas de $267 / Installments of $267
+- [gen-estadistica-48.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-48.brakvo) — Estadística de [48, 38, 89, 25] / Statistics of [48, 38, 89, 25]
+- [gen-colores-rgb-48.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-48.brakvo) — RGB 96,114,178 a hex / RGB 96,114,178 to hex
+- [gen-colores-hsl-48.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-48.brakvo) — HSL 144 a hex / HSL 144 to hex
+- [gen-fechas-48.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-48.brakvo) — Días de 2048-3 / Days in 2048-3
+- [gen-aleatorio-48.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-48.brakvo) — Aleatorio semilla 48 / Random seed 48
+- [gen-personaje-48.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-48.brakvo) — Personaje semilla 48 / Character seed 48
+- [gen-mundo-48.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-48.brakvo) — Mundo semilla 48 / World seed 48
+- [gen-enemigo-48.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-48.brakvo) — Enemigo semilla 1048 / Enemy seed 1048
+- [gen-nombre-paleta-48.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-48.brakvo) — Nombre y paleta semilla 1048 / Name and palette seed 1048
+- [gen-melodia-nivel-48.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-48.brakvo) — Melodía y nivel semilla 1048 / Melody and level seed 1048
+- [gen-assets-sprite-48.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-48.brakvo) — Sprite semilla 1048 / Sprite seed 1048
+- [gen-juegos3d-distancia-48.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-48.brakvo) — Distancia 3D 38,25,8 / 3D distance 38,25,8
+- [gen-juegos3d-nivel-48.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-48.brakvo) — Nivel 3D semilla 48 / 3D level seed 48
+- [gen-voz-48.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-48.brakvo) — Nota 48 y ritmo 128 / Note 48 and rhythm 128
+- [gen-comunidad-48.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-48.brakvo) — Nivel con 1200 puntos / Level with 1200 points
+- [gen-nube-48.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-48.brakvo) — Nube: quedan de 4800 / Cloud: remaining of 4800
+- [gen-validacion-48.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-48.brakvo) — Validar usuario 48 / Validate user 48
+- [gen-hipotenusa-48.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-48.brakvo) — Hipotenusa 38 y 25 / Hypotenuse 38 and 25
+- [gen-mcd-mcm-48.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-48.brakvo) — MCD y MCM de 228 y 200 / GCD and LCM of 228 and 200
+- [gen-porcentaje-48.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-48.brakvo) — 53% de 890 / 53% of 890
+- [gen-temperatura-48.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-48.brakvo) — 28°C a Fahrenheit / 28°C to Fahrenheit
+- [gen-area-48.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-48.brakvo) — Área radio 38 / Area radius 38
+- [gen-interes-48.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-48.brakvo) — Interés $890 al 3% / Interest $890 at 3%
+- [gen-inventario-48.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-48.brakvo) — Inventario Barbería King 48 / Inventory Barbería King 48
+- [gen-carrito-48.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-48.brakvo) — Carrito 48 / Cart 48
+- [gen-estructura-48.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-48.brakvo) — Rosa de Mayagüez / Rosa from Mayagüez
+- [gen-persona-humana-48.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-48.brakvo) — Persona mujer 19 años / Person mujer 19 years
+- [gen-pagina-viva-48.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-48.brakvo) — Página Barbería King bosque / Page Barbería King bosque
+- [gen-plataforma-viva-48.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-48.brakvo) — Plataforma Mayagüez bosque / Platform Mayagüez bosque
+- [gen-app-viva-48.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-48.brakvo) — App Barbería King bosque / App Barbería King bosque
+- [gen-juego-vivo-48.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-48.brakvo) — Juego vivo semilla 1048 / Living game seed 1048
+- [gen-json-48.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-48.brakvo) — JSON de Rosa nivel 38 / JSON of Rosa level 38
+- [gen-mapas-48.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-48.brakvo) — Mapa de Rosa / Map of Rosa
+- [gen-listas-unicos-48.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-48.brakvo) — Únicos y trozos 48 / Unique and chunks 48
+- [gen-suma-rango-49.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-49.brakvo) — Suma de 1 a 490 / Sum 1 to 490
+- [gen-suma-cuadrados-49.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-49.brakvo) — Suma de cuadrados hasta 49 / Sum of squares up to 49
+- [gen-fibonacci-49.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-49.brakvo) — Fibonacci de 24 / Fibonacci of 24
+- [gen-factorial-49.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-49.brakvo) — Factorial de 4 / Factorial of 4
+- [gen-es-primo-49.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-49.brakvo) — ¿Es primo 50? / Is 50 prime?
+- [gen-tabla-49.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-49.brakvo) — Tabla del 45 / Times table of 45
+- [gen-promedio-notas-49.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-49.brakvo) — Promedio de notas 49 / Grade average 49
+- [gen-mayor-lista-49.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-49.brakvo) — Mayor de [49, 45, 12, 28] / Largest of [49, 45, 12, 28]
+- [gen-filtrar-49.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-49.brakvo) — Filtrar mayores que 45 / Filter over 45
+- [gen-mapear-49.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-49.brakvo) — Multiplicar lista por 28 / Multiply list by 28
+- [gen-ordenar-49.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-49.brakvo) — Ordenar y sumar [49, 45, 12, 28] / Sort and sum [49, 45, 12, 28]
+- [gen-texto-titulo-49.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-49.brakvo) — Título: Juan de Carolina / Title: Juan from Carolina
+- [gen-texto-contar-49.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-49.brakvo) — Contar letras en juncos / Count letters in juncos
+- [gen-dinero-propina-49.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-49.brakvo) — Propina de $12 / Tip on $12
+- [gen-dinero-descuento-49.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-49.brakvo) — Descuento en $12 / Discount on $12
+- [gen-pagos-ivu-49.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-49.brakvo) — IVU de $12 / Tax on $12
+- [gen-pagos-cuotas-49.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-49.brakvo) — Cuotas de $36 / Installments of $36
+- [gen-estadistica-49.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-49.brakvo) — Estadística de [49, 45, 12, 28] / Statistics of [49, 45, 12, 28]
+- [gen-colores-rgb-49.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-49.brakvo) — RGB 98,135,24 a hex / RGB 98,135,24 to hex
+- [gen-colores-hsl-49.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-49.brakvo) — HSL 147 a hex / HSL 147 to hex
+- [gen-fechas-49.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-49.brakvo) — Días de 2049-10 / Days in 2049-10
+- [gen-aleatorio-49.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-49.brakvo) — Aleatorio semilla 49 / Random seed 49
+- [gen-personaje-49.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-49.brakvo) — Personaje semilla 49 / Character seed 49
+- [gen-mundo-49.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-49.brakvo) — Mundo semilla 49 / World seed 49
+- [gen-enemigo-49.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-49.brakvo) — Enemigo semilla 1049 / Enemy seed 1049
+- [gen-nombre-paleta-49.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-49.brakvo) — Nombre y paleta semilla 1049 / Name and palette seed 1049
+- [gen-melodia-nivel-49.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-49.brakvo) — Melodía y nivel semilla 1049 / Melody and level seed 1049
+- [gen-assets-sprite-49.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-49.brakvo) — Sprite semilla 1049 / Sprite seed 1049
+- [gen-juegos3d-distancia-49.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-49.brakvo) — Distancia 3D 45,28,9 / 3D distance 45,28,9
+- [gen-juegos3d-nivel-49.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-49.brakvo) — Nivel 3D semilla 49 / 3D level seed 49
+- [gen-voz-49.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-49.brakvo) — Nota 49 y ritmo 129 / Note 49 and rhythm 129
+- [gen-comunidad-49.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-49.brakvo) — Nivel con 1225 puntos / Level with 1225 points
+- [gen-nube-49.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-49.brakvo) — Nube: quedan de 4900 / Cloud: remaining of 4900
+- [gen-validacion-49.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-49.brakvo) — Validar usuario 49 / Validate user 49
+- [gen-hipotenusa-49.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-49.brakvo) — Hipotenusa 45 y 28 / Hypotenuse 45 and 28
+- [gen-mcd-mcm-49.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-49.brakvo) — MCD y MCM de 270 y 224 / GCD and LCM of 270 and 224
+- [gen-porcentaje-49.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-49.brakvo) — 54% de 120 / 54% of 120
+- [gen-temperatura-49.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-49.brakvo) — 29°C a Fahrenheit / 29°C to Fahrenheit
+- [gen-area-49.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-49.brakvo) — Área radio 45 / Area radius 45
+- [gen-interes-49.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-49.brakvo) — Interés $120 al 6% / Interest $120 at 6%
+- [gen-inventario-49.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-49.brakvo) — Inventario Gym Fuerte 49 / Inventory Gym Fuerte 49
+- [gen-carrito-49.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-49.brakvo) — Carrito 49 / Cart 49
+- [gen-estructura-49.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-49.brakvo) — Juan de Carolina / Juan from Carolina
+- [gen-persona-humana-49.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-49.brakvo) — Persona hombre 56 años / Person hombre 56 years
+- [gen-pagina-viva-49.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-49.brakvo) — Página Gym Fuerte uva / Page Gym Fuerte uva
+- [gen-plataforma-viva-49.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-49.brakvo) — Plataforma Carolina uva / Platform Carolina uva
+- [gen-app-viva-49.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-49.brakvo) — App Gym Fuerte uva / App Gym Fuerte uva
+- [gen-juego-vivo-49.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-49.brakvo) — Juego vivo semilla 1049 / Living game seed 1049
+- [gen-json-49.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-49.brakvo) — JSON de Juan nivel 45 / JSON of Juan level 45
+- [gen-mapas-49.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-49.brakvo) — Mapa de Juan / Map of Juan
+- [gen-listas-unicos-49.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-49.brakvo) — Únicos y trozos 49 / Unique and chunks 49
+- [gen-suma-rango-50.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-50.brakvo) — Suma de 1 a 500 / Sum 1 to 500
+- [gen-suma-cuadrados-50.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-50.brakvo) — Suma de cuadrados hasta 50 / Sum of squares up to 50
+- [gen-fibonacci-50.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-50.brakvo) — Fibonacci de 0 / Fibonacci of 0
+- [gen-factorial-50.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-50.brakvo) — Factorial de 5 / Factorial of 5
+- [gen-es-primo-50.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-50.brakvo) — ¿Es primo 51? / Is 51 prime?
+- [gen-tabla-50.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-50.brakvo) — Tabla del 2 / Times table of 2
+- [gen-promedio-notas-50.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-50.brakvo) — Promedio de notas 50 / Grade average 50
+- [gen-mayor-lista-50.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-50.brakvo) — Mayor de [50, 2, 25, 31] / Largest of [50, 2, 25, 31]
+- [gen-filtrar-50.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-50.brakvo) — Filtrar mayores que 2 / Filter over 2
+- [gen-mapear-50.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-50.brakvo) — Multiplicar lista por 31 / Multiply list by 31
+- [gen-ordenar-50.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-50.brakvo) — Ordenar y sumar [50, 2, 25, 31] / Sort and sum [50, 2, 25, 31]
+- [gen-texto-titulo-50.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-50.brakvo) — Título: Elena de Aguadilla / Title: Elena from Aguadilla
+- [gen-texto-contar-50.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-50.brakvo) — Contar letras en café / Count letters in café
+- [gen-dinero-propina-50.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-50.brakvo) — Propina de $25 / Tip on $25
+- [gen-dinero-descuento-50.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-50.brakvo) — Descuento en $25 / Discount on $25
+- [gen-pagos-ivu-50.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-50.brakvo) — IVU de $25 / Tax on $25
+- [gen-pagos-cuotas-50.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-50.brakvo) — Cuotas de $75 / Installments of $75
+- [gen-estadistica-50.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-50.brakvo) — Estadística de [50, 2, 25, 31] / Statistics of [50, 2, 25, 31]
+- [gen-colores-rgb-50.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-50.brakvo) — RGB 100,6,50 a hex / RGB 100,6,50 to hex
+- [gen-colores-hsl-50.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-50.brakvo) — HSL 150 a hex / HSL 150 to hex
+- [gen-fechas-50.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-50.brakvo) — Días de 2050-3 / Days in 2050-3
+- [gen-aleatorio-50.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-50.brakvo) — Aleatorio semilla 50 / Random seed 50
+- [gen-personaje-50.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-50.brakvo) — Personaje semilla 50 / Character seed 50
+- [gen-mundo-50.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-50.brakvo) — Mundo semilla 50 / World seed 50
+- [gen-enemigo-50.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-50.brakvo) — Enemigo semilla 1050 / Enemy seed 1050
+- [gen-nombre-paleta-50.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-50.brakvo) — Nombre y paleta semilla 1050 / Name and palette seed 1050
+- [gen-melodia-nivel-50.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-50.brakvo) — Melodía y nivel semilla 1050 / Melody and level seed 1050
+- [gen-assets-sprite-50.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-50.brakvo) — Sprite semilla 1050 / Sprite seed 1050
+- [gen-juegos3d-distancia-50.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-50.brakvo) — Distancia 3D 2,31,10 / 3D distance 2,31,10
+- [gen-juegos3d-nivel-50.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-50.brakvo) — Nivel 3D semilla 50 / 3D level seed 50
+- [gen-voz-50.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-50.brakvo) — Nota 50 y ritmo 130 / Note 50 and rhythm 130
+- [gen-comunidad-50.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-50.brakvo) — Nivel con 1250 puntos / Level with 1250 points
+- [gen-nube-50.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-50.brakvo) — Nube: quedan de 5000 / Cloud: remaining of 5000
+- [gen-validacion-50.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-50.brakvo) — Validar usuario 50 / Validate user 50
+- [gen-hipotenusa-50.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-50.brakvo) — Hipotenusa 2 y 31 / Hypotenuse 2 and 31
+- [gen-mcd-mcm-50.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-50.brakvo) — MCD y MCM de 12 y 248 / GCD and LCM of 12 and 248
+- [gen-porcentaje-50.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-50.brakvo) — 55% de 250 / 55% of 250
+- [gen-temperatura-50.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-50.brakvo) — 30°C a Fahrenheit / 30°C to Fahrenheit
+- [gen-area-50.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-50.brakvo) — Área radio 2 / Area radius 2
+- [gen-interes-50.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-50.brakvo) — Interés $250 al 9% / Interest $250 at 9%
+- [gen-inventario-50.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-50.brakvo) — Inventario Mi Tienda 50 / Inventory Mi Tienda 50
+- [gen-carrito-50.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-50.brakvo) — Carrito 50 / Cart 50
+- [gen-estructura-50.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-50.brakvo) — Elena de Aguadilla / Elena from Aguadilla
+- [gen-persona-humana-50.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-50.brakvo) — Persona mujer 22 años / Person mujer 22 years
+- [gen-pagina-viva-50.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-50.brakvo) — Página Mi Tienda neon / Page Mi Tienda neon
+- [gen-plataforma-viva-50.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-50.brakvo) — Plataforma Aguadilla neon / Platform Aguadilla neon
+- [gen-app-viva-50.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-50.brakvo) — App Mi Tienda neon / App Mi Tienda neon
+- [gen-juego-vivo-50.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-50.brakvo) — Juego vivo semilla 1050 / Living game seed 1050
+- [gen-json-50.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-50.brakvo) — JSON de Elena nivel 2 / JSON of Elena level 2
+- [gen-mapas-50.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-50.brakvo) — Mapa de Elena / Map of Elena
+- [gen-listas-unicos-50.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-50.brakvo) — Únicos y trozos 50 / Unique and chunks 50
+- [gen-suma-rango-51.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-51.brakvo) — Suma de 1 a 510 / Sum 1 to 510
+- [gen-suma-cuadrados-51.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-51.brakvo) — Suma de cuadrados hasta 51 / Sum of squares up to 51
+- [gen-fibonacci-51.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-51.brakvo) — Fibonacci de 1 / Fibonacci of 1
+- [gen-factorial-51.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-51.brakvo) — Factorial de 6 / Factorial of 6
+- [gen-es-primo-51.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-51.brakvo) — ¿Es primo 52? / Is 52 prime?
+- [gen-tabla-51.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-51.brakvo) — Tabla del 9 / Times table of 9
+- [gen-promedio-notas-51.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-51.brakvo) — Promedio de notas 51 / Grade average 51
+- [gen-mayor-lista-51.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-51.brakvo) — Mayor de [51, 9, 38, 34] / Largest of [51, 9, 38, 34]
+- [gen-filtrar-51.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-51.brakvo) — Filtrar mayores que 9 / Filter over 9
+- [gen-mapear-51.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-51.brakvo) — Multiplicar lista por 34 / Multiply list by 34
+- [gen-ordenar-51.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-51.brakvo) — Ordenar y sumar [51, 9, 38, 34] / Sort and sum [51, 9, 38, 34]
+- [gen-texto-titulo-51.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-51.brakvo) — Título: Carlos de Yauco / Title: Carlos from Yauco
+- [gen-texto-contar-51.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-51.brakvo) — Contar letras en futuro / Count letters in futuro
+- [gen-dinero-propina-51.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-51.brakvo) — Propina de $38 / Tip on $38
+- [gen-dinero-descuento-51.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-51.brakvo) — Descuento en $38 / Discount on $38
+- [gen-pagos-ivu-51.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-51.brakvo) — IVU de $38 / Tax on $38
+- [gen-pagos-cuotas-51.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-51.brakvo) — Cuotas de $114 / Installments of $114
+- [gen-estadistica-51.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-51.brakvo) — Estadística de [51, 9, 38, 34] / Statistics of [51, 9, 38, 34]
+- [gen-colores-rgb-51.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-51.brakvo) — RGB 102,27,76 a hex / RGB 102,27,76 to hex
+- [gen-colores-hsl-51.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-51.brakvo) — HSL 153 a hex / HSL 153 to hex
+- [gen-fechas-51.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-51.brakvo) — Días de 2051-10 / Days in 2051-10
+- [gen-aleatorio-51.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-51.brakvo) — Aleatorio semilla 51 / Random seed 51
+- [gen-personaje-51.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-51.brakvo) — Personaje semilla 51 / Character seed 51
+- [gen-mundo-51.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-51.brakvo) — Mundo semilla 51 / World seed 51
+- [gen-enemigo-51.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-51.brakvo) — Enemigo semilla 1051 / Enemy seed 1051
+- [gen-nombre-paleta-51.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-51.brakvo) — Nombre y paleta semilla 1051 / Name and palette seed 1051
+- [gen-melodia-nivel-51.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-51.brakvo) — Melodía y nivel semilla 1051 / Melody and level seed 1051
+- [gen-assets-sprite-51.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-51.brakvo) — Sprite semilla 1051 / Sprite seed 1051
+- [gen-juegos3d-distancia-51.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-51.brakvo) — Distancia 3D 9,34,11 / 3D distance 9,34,11
+- [gen-juegos3d-nivel-51.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-51.brakvo) — Nivel 3D semilla 51 / 3D level seed 51
+- [gen-voz-51.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-51.brakvo) — Nota 51 y ritmo 131 / Note 51 and rhythm 131
+- [gen-comunidad-51.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-51.brakvo) — Nivel con 1275 puntos / Level with 1275 points
+- [gen-nube-51.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-51.brakvo) — Nube: quedan de 5100 / Cloud: remaining of 5100
+- [gen-validacion-51.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-51.brakvo) — Validar usuario 51 / Validate user 51
+- [gen-hipotenusa-51.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-51.brakvo) — Hipotenusa 9 y 34 / Hypotenuse 9 and 34
+- [gen-mcd-mcm-51.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-51.brakvo) — MCD y MCM de 54 y 272 / GCD and LCM of 54 and 272
+- [gen-porcentaje-51.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-51.brakvo) — 56% de 380 / 56% of 380
+- [gen-temperatura-51.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-51.brakvo) — 31°C a Fahrenheit / 31°C to Fahrenheit
+- [gen-area-51.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-51.brakvo) — Área radio 9 / Area radius 9
+- [gen-interes-51.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-51.brakvo) — Interés $380 al 12% / Interest $380 at 12%
+- [gen-inventario-51.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-51.brakvo) — Inventario Panadería Sol 51 / Inventory Panadería Sol 51
+- [gen-carrito-51.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-51.brakvo) — Carrito 51 / Cart 51
+- [gen-estructura-51.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-51.brakvo) — Carlos de Yauco / Carlos from Yauco
+- [gen-persona-humana-51.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-51.brakvo) — Persona hombre 59 años / Person hombre 59 years
+- [gen-pagina-viva-51.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-51.brakvo) — Página Panadería Sol oro / Page Panadería Sol oro
+- [gen-plataforma-viva-51.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-51.brakvo) — Plataforma Yauco oro / Platform Yauco oro
+- [gen-app-viva-51.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-51.brakvo) — App Panadería Sol oro / App Panadería Sol oro
+- [gen-juego-vivo-51.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-51.brakvo) — Juego vivo semilla 1051 / Living game seed 1051
+- [gen-json-51.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-51.brakvo) — JSON de Carlos nivel 9 / JSON of Carlos level 9
+- [gen-mapas-51.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-51.brakvo) — Mapa de Carlos / Map of Carlos
+- [gen-listas-unicos-51.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-51.brakvo) — Únicos y trozos 51 / Unique and chunks 51
+- [gen-suma-rango-52.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-52.brakvo) — Suma de 1 a 520 / Sum 1 to 520
+- [gen-suma-cuadrados-52.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-52.brakvo) — Suma de cuadrados hasta 52 / Sum of squares up to 52
+- [gen-fibonacci-52.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-52.brakvo) — Fibonacci de 2 / Fibonacci of 2
+- [gen-factorial-52.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-52.brakvo) — Factorial de 7 / Factorial of 7
+- [gen-es-primo-52.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-52.brakvo) — ¿Es primo 53? / Is 53 prime?
+- [gen-tabla-52.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-52.brakvo) — Tabla del 16 / Times table of 16
+- [gen-promedio-notas-52.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-52.brakvo) — Promedio de notas 52 / Grade average 52
+- [gen-mayor-lista-52.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-52.brakvo) — Mayor de [52, 16, 51, 37] / Largest of [52, 16, 51, 37]
+- [gen-filtrar-52.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-52.brakvo) — Filtrar mayores que 16 / Filter over 16
+- [gen-mapear-52.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-52.brakvo) — Multiplicar lista por 37 / Multiply list by 37
+- [gen-ordenar-52.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-52.brakvo) — Ordenar y sumar [52, 16, 51, 37] / Sort and sum [52, 16, 51, 37]
+- [gen-texto-titulo-52.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-52.brakvo) — Título: Sofía de Dorado / Title: Sofía from Dorado
+- [gen-texto-contar-52.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-52.brakvo) — Contar letras en playa / Count letters in playa
+- [gen-dinero-propina-52.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-52.brakvo) — Propina de $51 / Tip on $51
+- [gen-dinero-descuento-52.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-52.brakvo) — Descuento en $51 / Discount on $51
+- [gen-pagos-ivu-52.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-52.brakvo) — IVU de $51 / Tax on $51
+- [gen-pagos-cuotas-52.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-52.brakvo) — Cuotas de $153 / Installments of $153
+- [gen-estadistica-52.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-52.brakvo) — Estadística de [52, 16, 51, 37] / Statistics of [52, 16, 51, 37]
+- [gen-colores-rgb-52.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-52.brakvo) — RGB 104,48,102 a hex / RGB 104,48,102 to hex
+- [gen-colores-hsl-52.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-52.brakvo) — HSL 156 a hex / HSL 156 to hex
+- [gen-fechas-52.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-52.brakvo) — Días de 2052-5 / Days in 2052-5
+- [gen-aleatorio-52.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-52.brakvo) — Aleatorio semilla 52 / Random seed 52
+- [gen-personaje-52.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-52.brakvo) — Personaje semilla 52 / Character seed 52
+- [gen-mundo-52.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-52.brakvo) — Mundo semilla 52 / World seed 52
+- [gen-enemigo-52.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-52.brakvo) — Enemigo semilla 1052 / Enemy seed 1052
+- [gen-nombre-paleta-52.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-52.brakvo) — Nombre y paleta semilla 1052 / Name and palette seed 1052
+- [gen-melodia-nivel-52.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-52.brakvo) — Melodía y nivel semilla 1052 / Melody and level seed 1052
+- [gen-assets-sprite-52.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-52.brakvo) — Sprite semilla 1052 / Sprite seed 1052
+- [gen-juegos3d-distancia-52.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-52.brakvo) — Distancia 3D 16,37,12 / 3D distance 16,37,12
+- [gen-juegos3d-nivel-52.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-52.brakvo) — Nivel 3D semilla 52 / 3D level seed 52
+- [gen-voz-52.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-52.brakvo) — Nota 52 y ritmo 132 / Note 52 and rhythm 132
+- [gen-comunidad-52.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-52.brakvo) — Nivel con 1300 puntos / Level with 1300 points
+- [gen-nube-52.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-52.brakvo) — Nube: quedan de 5200 / Cloud: remaining of 5200
+- [gen-validacion-52.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-52.brakvo) — Validar usuario 52 / Validate user 52
+- [gen-hipotenusa-52.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-52.brakvo) — Hipotenusa 16 y 37 / Hypotenuse 16 and 37
+- [gen-mcd-mcm-52.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-52.brakvo) — MCD y MCM de 96 y 296 / GCD and LCM of 96 and 296
+- [gen-porcentaje-52.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-52.brakvo) — 57% de 510 / 57% of 510
+- [gen-temperatura-52.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-52.brakvo) — 32°C a Fahrenheit / 32°C to Fahrenheit
+- [gen-area-52.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-52.brakvo) — Área radio 16 / Area radius 16
+- [gen-interes-52.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-52.brakvo) — Interés $510 al 3% / Interest $510 at 3%
+- [gen-inventario-52.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-52.brakvo) — Inventario Estudio Arte 52 / Inventory Estudio Arte 52
+- [gen-carrito-52.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-52.brakvo) — Carrito 52 / Cart 52
+- [gen-estructura-52.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-52.brakvo) — Sofía de Dorado / Sofía from Dorado
+- [gen-persona-humana-52.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-52.brakvo) — Persona mujer 25 años / Person mujer 25 years
+- [gen-pagina-viva-52.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-52.brakvo) — Página Estudio Arte aurora / Page Estudio Arte aurora
+- [gen-plataforma-viva-52.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-52.brakvo) — Plataforma Dorado aurora / Platform Dorado aurora
+- [gen-app-viva-52.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-52.brakvo) — App Estudio Arte aurora / App Estudio Arte aurora
+- [gen-juego-vivo-52.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-52.brakvo) — Juego vivo semilla 1052 / Living game seed 1052
+- [gen-json-52.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-52.brakvo) — JSON de Sofía nivel 16 / JSON of Sofía level 16
+- [gen-mapas-52.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-52.brakvo) — Mapa de Sofía / Map of Sofía
+- [gen-listas-unicos-52.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-52.brakvo) — Únicos y trozos 52 / Unique and chunks 52
+- [gen-suma-rango-53.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-53.brakvo) — Suma de 1 a 530 / Sum 1 to 530
+- [gen-suma-cuadrados-53.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-53.brakvo) — Suma de cuadrados hasta 53 / Sum of squares up to 53
+- [gen-fibonacci-53.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-53.brakvo) — Fibonacci de 3 / Fibonacci of 3
+- [gen-factorial-53.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-53.brakvo) — Factorial de 8 / Factorial of 8
+- [gen-es-primo-53.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-53.brakvo) — ¿Es primo 54? / Is 54 prime?
+- [gen-tabla-53.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-53.brakvo) — Tabla del 23 / Times table of 23
+- [gen-promedio-notas-53.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-53.brakvo) — Promedio de notas 53 / Grade average 53
+- [gen-mayor-lista-53.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-53.brakvo) — Mayor de [53, 23, 64, 40] / Largest of [53, 23, 64, 40]
+- [gen-filtrar-53.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-53.brakvo) — Filtrar mayores que 23 / Filter over 23
+- [gen-mapear-53.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-53.brakvo) — Multiplicar lista por 40 / Multiply list by 40
+- [gen-ordenar-53.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-53.brakvo) — Ordenar y sumar [53, 23, 64, 40] / Sort and sum [53, 23, 64, 40]
+- [gen-texto-titulo-53.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-53.brakvo) — Título: Diego de Coamo / Title: Diego from Coamo
+- [gen-texto-contar-53.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-53.brakvo) — Contar letras en música / Count letters in música
+- [gen-dinero-propina-53.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-53.brakvo) — Propina de $64 / Tip on $64
+- [gen-dinero-descuento-53.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-53.brakvo) — Descuento en $64 / Discount on $64
+- [gen-pagos-ivu-53.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-53.brakvo) — IVU de $64 / Tax on $64
+- [gen-pagos-cuotas-53.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-53.brakvo) — Cuotas de $192 / Installments of $192
+- [gen-estadistica-53.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-53.brakvo) — Estadística de [53, 23, 64, 40] / Statistics of [53, 23, 64, 40]
+- [gen-colores-rgb-53.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-53.brakvo) — RGB 106,69,128 a hex / RGB 106,69,128 to hex
+- [gen-colores-hsl-53.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-53.brakvo) — HSL 159 a hex / HSL 159 to hex
+- [gen-fechas-53.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-53.brakvo) — Días de 2053-12 / Days in 2053-12
+- [gen-aleatorio-53.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-53.brakvo) — Aleatorio semilla 53 / Random seed 53
+- [gen-personaje-53.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-53.brakvo) — Personaje semilla 53 / Character seed 53
+- [gen-mundo-53.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-53.brakvo) — Mundo semilla 53 / World seed 53
+- [gen-enemigo-53.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-53.brakvo) — Enemigo semilla 1053 / Enemy seed 1053
+- [gen-nombre-paleta-53.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-53.brakvo) — Nombre y paleta semilla 1053 / Name and palette seed 1053
+- [gen-melodia-nivel-53.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-53.brakvo) — Melodía y nivel semilla 1053 / Melody and level seed 1053
+- [gen-assets-sprite-53.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-53.brakvo) — Sprite semilla 1053 / Sprite seed 1053
+- [gen-juegos3d-distancia-53.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-53.brakvo) — Distancia 3D 23,40,13 / 3D distance 23,40,13
+- [gen-juegos3d-nivel-53.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-53.brakvo) — Nivel 3D semilla 53 / 3D level seed 53
+- [gen-voz-53.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-53.brakvo) — Nota 53 y ritmo 133 / Note 53 and rhythm 133
+- [gen-comunidad-53.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-53.brakvo) — Nivel con 1325 puntos / Level with 1325 points
+- [gen-nube-53.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-53.brakvo) — Nube: quedan de 5300 / Cloud: remaining of 5300
+- [gen-validacion-53.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-53.brakvo) — Validar usuario 53 / Validate user 53
+- [gen-hipotenusa-53.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-53.brakvo) — Hipotenusa 23 y 40 / Hypotenuse 23 and 40
+- [gen-mcd-mcm-53.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-53.brakvo) — MCD y MCM de 138 y 320 / GCD and LCM of 138 and 320
+- [gen-porcentaje-53.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-53.brakvo) — 58% de 640 / 58% of 640
+- [gen-temperatura-53.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-53.brakvo) — 33°C a Fahrenheit / 33°C to Fahrenheit
+- [gen-area-53.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-53.brakvo) — Área radio 23 / Area radius 23
+- [gen-interes-53.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-53.brakvo) — Interés $640 al 6% / Interest $640 at 6%
+- [gen-inventario-53.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-53.brakvo) — Inventario Tacos Pepe 53 / Inventory Tacos Pepe 53
+- [gen-carrito-53.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-53.brakvo) — Carrito 53 / Cart 53
+- [gen-estructura-53.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-53.brakvo) — Diego de Coamo / Diego from Coamo
+- [gen-persona-humana-53.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-53.brakvo) — Persona hombre 62 años / Person hombre 62 years
+- [gen-pagina-viva-53.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-53.brakvo) — Página Tacos Pepe tropical / Page Tacos Pepe tropical
+- [gen-plataforma-viva-53.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-53.brakvo) — Plataforma Coamo tropical / Platform Coamo tropical
+- [gen-app-viva-53.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-53.brakvo) — App Tacos Pepe tropical / App Tacos Pepe tropical
+- [gen-juego-vivo-53.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-53.brakvo) — Juego vivo semilla 1053 / Living game seed 1053
+- [gen-json-53.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-53.brakvo) — JSON de Diego nivel 23 / JSON of Diego level 23
+- [gen-mapas-53.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-53.brakvo) — Mapa de Diego / Map of Diego
+- [gen-listas-unicos-53.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-53.brakvo) — Únicos y trozos 53 / Unique and chunks 53
+- [gen-suma-rango-54.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-54.brakvo) — Suma de 1 a 540 / Sum 1 to 540
+- [gen-suma-cuadrados-54.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-54.brakvo) — Suma de cuadrados hasta 54 / Sum of squares up to 54
+- [gen-fibonacci-54.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-54.brakvo) — Fibonacci de 4 / Fibonacci of 4
+- [gen-factorial-54.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-54.brakvo) — Factorial de 9 / Factorial of 9
+- [gen-es-primo-54.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-54.brakvo) — ¿Es primo 55? / Is 55 prime?
+- [gen-tabla-54.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-54.brakvo) — Tabla del 30 / Times table of 30
+- [gen-promedio-notas-54.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-54.brakvo) — Promedio de notas 54 / Grade average 54
+- [gen-mayor-lista-54.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-54.brakvo) — Mayor de [54, 30, 77, 3] / Largest of [54, 30, 77, 3]
+- [gen-filtrar-54.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-54.brakvo) — Filtrar mayores que 30 / Filter over 30
+- [gen-mapear-54.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-54.brakvo) — Multiplicar lista por 3 / Multiply list by 3
+- [gen-ordenar-54.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-54.brakvo) — Ordenar y sumar [54, 30, 77, 3] / Sort and sum [54, 30, 77, 3]
+- [gen-texto-titulo-54.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-54.brakvo) — Título: Valeria de Caguas / Title: Valeria from Caguas
+- [gen-texto-contar-54.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-54.brakvo) — Contar letras en isla / Count letters in isla
+- [gen-dinero-propina-54.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-54.brakvo) — Propina de $77 / Tip on $77
+- [gen-dinero-descuento-54.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-54.brakvo) — Descuento en $77 / Discount on $77
+- [gen-pagos-ivu-54.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-54.brakvo) — IVU de $77 / Tax on $77
+- [gen-pagos-cuotas-54.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-54.brakvo) — Cuotas de $231 / Installments of $231
+- [gen-estadistica-54.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-54.brakvo) — Estadística de [54, 30, 77, 3] / Statistics of [54, 30, 77, 3]
+- [gen-colores-rgb-54.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-54.brakvo) — RGB 108,90,154 a hex / RGB 108,90,154 to hex
+- [gen-colores-hsl-54.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-54.brakvo) — HSL 162 a hex / HSL 162 to hex
+- [gen-fechas-54.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-54.brakvo) — Días de 2054-7 / Days in 2054-7
+- [gen-aleatorio-54.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-54.brakvo) — Aleatorio semilla 54 / Random seed 54
+- [gen-personaje-54.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-54.brakvo) — Personaje semilla 54 / Character seed 54
+- [gen-mundo-54.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-54.brakvo) — Mundo semilla 54 / World seed 54
+- [gen-enemigo-54.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-54.brakvo) — Enemigo semilla 1054 / Enemy seed 1054
+- [gen-nombre-paleta-54.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-54.brakvo) — Nombre y paleta semilla 1054 / Name and palette seed 1054
+- [gen-melodia-nivel-54.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-54.brakvo) — Melodía y nivel semilla 1054 / Melody and level seed 1054
+- [gen-assets-sprite-54.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-54.brakvo) — Sprite semilla 1054 / Sprite seed 1054
+- [gen-juegos3d-distancia-54.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-54.brakvo) — Distancia 3D 30,3,14 / 3D distance 30,3,14
+- [gen-juegos3d-nivel-54.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-54.brakvo) — Nivel 3D semilla 54 / 3D level seed 54
+- [gen-voz-54.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-54.brakvo) — Nota 54 y ritmo 134 / Note 54 and rhythm 134
+- [gen-comunidad-54.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-54.brakvo) — Nivel con 1350 puntos / Level with 1350 points
+- [gen-nube-54.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-54.brakvo) — Nube: quedan de 5400 / Cloud: remaining of 5400
+- [gen-validacion-54.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-54.brakvo) — Validar usuario 54 / Validate user 54
+- [gen-hipotenusa-54.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-54.brakvo) — Hipotenusa 30 y 3 / Hypotenuse 30 and 3
+- [gen-mcd-mcm-54.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-54.brakvo) — MCD y MCM de 180 y 24 / GCD and LCM of 180 and 24
+- [gen-porcentaje-54.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-54.brakvo) — 59% de 770 / 59% of 770
+- [gen-temperatura-54.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-54.brakvo) — 34°C a Fahrenheit / 34°C to Fahrenheit
+- [gen-area-54.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-54.brakvo) — Área radio 30 / Area radius 30
+- [gen-interes-54.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-54.brakvo) — Interés $770 al 5% / Interest $770 at 5%
+- [gen-inventario-54.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-54.brakvo) — Inventario Taller Bravo 54 / Inventory Taller Bravo 54
+- [gen-carrito-54.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-54.brakvo) — Carrito 54 / Cart 54
+- [gen-estructura-54.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-54.brakvo) — Valeria de Caguas / Valeria from Caguas
+- [gen-persona-humana-54.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-54.brakvo) — Persona mujer 28 años / Person mujer 28 years
+- [gen-pagina-viva-54.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-54.brakvo) — Página Taller Bravo fuego / Page Taller Bravo fuego
+- [gen-plataforma-viva-54.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-54.brakvo) — Plataforma Caguas fuego / Platform Caguas fuego
+- [gen-app-viva-54.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-54.brakvo) — App Taller Bravo fuego / App Taller Bravo fuego
+- [gen-juego-vivo-54.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-54.brakvo) — Juego vivo semilla 1054 / Living game seed 1054
+- [gen-json-54.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-54.brakvo) — JSON de Valeria nivel 30 / JSON of Valeria level 30
+- [gen-mapas-54.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-54.brakvo) — Mapa de Valeria / Map of Valeria
+- [gen-listas-unicos-54.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-54.brakvo) — Únicos y trozos 54 / Unique and chunks 54
+- [gen-suma-rango-55.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-55.brakvo) — Suma de 1 a 550 / Sum 1 to 550
+- [gen-suma-cuadrados-55.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-55.brakvo) — Suma de cuadrados hasta 55 / Sum of squares up to 55
+- [gen-fibonacci-55.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-55.brakvo) — Fibonacci de 5 / Fibonacci of 5
+- [gen-factorial-55.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-55.brakvo) — Factorial de 10 / Factorial of 10
+- [gen-es-primo-55.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-55.brakvo) — ¿Es primo 56? / Is 56 prime?
+- [gen-tabla-55.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-55.brakvo) — Tabla del 37 / Times table of 37
+- [gen-promedio-notas-55.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-55.brakvo) — Promedio de notas 55 / Grade average 55
+- [gen-mayor-lista-55.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-55.brakvo) — Mayor de [55, 37, 90, 6] / Largest of [55, 37, 90, 6]
+- [gen-filtrar-55.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-55.brakvo) — Filtrar mayores que 37 / Filter over 37
+- [gen-mapear-55.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-55.brakvo) — Multiplicar lista por 6 / Multiply list by 6
+- [gen-ordenar-55.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-55.brakvo) — Ordenar y sumar [55, 37, 90, 6] / Sort and sum [55, 37, 90, 6]
+- [gen-texto-titulo-55.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-55.brakvo) — Título: Andrés de Arecibo / Title: Andrés from Arecibo
+- [gen-texto-contar-55.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-55.brakvo) — Contar letras en montaña / Count letters in montaña
+- [gen-dinero-propina-55.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-55.brakvo) — Propina de $90 / Tip on $90
+- [gen-dinero-descuento-55.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-55.brakvo) — Descuento en $90 / Discount on $90
+- [gen-pagos-ivu-55.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-55.brakvo) — IVU de $90 / Tax on $90
+- [gen-pagos-cuotas-55.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-55.brakvo) — Cuotas de $270 / Installments of $270
+- [gen-estadistica-55.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-55.brakvo) — Estadística de [55, 37, 90, 6] / Statistics of [55, 37, 90, 6]
+- [gen-colores-rgb-55.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-55.brakvo) — RGB 110,111,180 a hex / RGB 110,111,180 to hex
+- [gen-colores-hsl-55.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-55.brakvo) — HSL 165 a hex / HSL 165 to hex
+- [gen-fechas-55.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-55.brakvo) — Días de 2055-2 / Days in 2055-2
+- [gen-aleatorio-55.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-55.brakvo) — Aleatorio semilla 55 / Random seed 55
+- [gen-personaje-55.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-55.brakvo) — Personaje semilla 55 / Character seed 55
+- [gen-mundo-55.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-55.brakvo) — Mundo semilla 55 / World seed 55
+- [gen-enemigo-55.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-55.brakvo) — Enemigo semilla 1055 / Enemy seed 1055
+- [gen-nombre-paleta-55.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-55.brakvo) — Nombre y paleta semilla 1055 / Name and palette seed 1055
+- [gen-melodia-nivel-55.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-55.brakvo) — Melodía y nivel semilla 1055 / Melody and level seed 1055
+- [gen-assets-sprite-55.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-55.brakvo) — Sprite semilla 1055 / Sprite seed 1055
+- [gen-juegos3d-distancia-55.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-55.brakvo) — Distancia 3D 37,6,15 / 3D distance 37,6,15
+- [gen-juegos3d-nivel-55.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-55.brakvo) — Nivel 3D semilla 55 / 3D level seed 55
+- [gen-voz-55.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-55.brakvo) — Nota 55 y ritmo 135 / Note 55 and rhythm 135
+- [gen-comunidad-55.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-55.brakvo) — Nivel con 1375 puntos / Level with 1375 points
+- [gen-nube-55.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-55.brakvo) — Nube: quedan de 5500 / Cloud: remaining of 5500
+- [gen-validacion-55.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-55.brakvo) — Validar usuario 55 / Validate user 55
+- [gen-hipotenusa-55.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-55.brakvo) — Hipotenusa 37 y 6 / Hypotenuse 37 and 6
+- [gen-mcd-mcm-55.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-55.brakvo) — MCD y MCM de 222 y 48 / GCD and LCM of 222 and 48
+- [gen-porcentaje-55.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-55.brakvo) — 60% de 900 / 60% of 900
+- [gen-temperatura-55.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-55.brakvo) — 35°C a Fahrenheit / 35°C to Fahrenheit
+- [gen-area-55.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-55.brakvo) — Área radio 37 / Area radius 37
+- [gen-interes-55.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-55.brakvo) — Interés $900 al 8% / Interest $900 at 8%
+- [gen-inventario-55.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-55.brakvo) — Inventario Colmado Luna 55 / Inventory Colmado Luna 55
+- [gen-carrito-55.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-55.brakvo) — Carrito 55 / Cart 55
+- [gen-estructura-55.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-55.brakvo) — Andrés de Arecibo / Andrés from Arecibo
+- [gen-persona-humana-55.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-55.brakvo) — Persona hombre 65 años / Person hombre 65 years
+- [gen-pagina-viva-55.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-55.brakvo) — Página Colmado Luna oceano / Page Colmado Luna oceano
+- [gen-plataforma-viva-55.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-55.brakvo) — Plataforma Arecibo oceano / Platform Arecibo oceano
+- [gen-app-viva-55.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-55.brakvo) — App Colmado Luna oceano / App Colmado Luna oceano
+- [gen-juego-vivo-55.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-55.brakvo) — Juego vivo semilla 1055 / Living game seed 1055
+- [gen-json-55.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-55.brakvo) — JSON de Andrés nivel 37 / JSON of Andrés level 37
+- [gen-mapas-55.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-55.brakvo) — Mapa de Andrés / Map of Andrés
+- [gen-listas-unicos-55.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-55.brakvo) — Únicos y trozos 55 / Unique and chunks 55
+- [gen-suma-rango-56.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-56.brakvo) — Suma de 1 a 560 / Sum 1 to 560
+- [gen-suma-cuadrados-56.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-56.brakvo) — Suma de cuadrados hasta 56 / Sum of squares up to 56
+- [gen-fibonacci-56.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-56.brakvo) — Fibonacci de 6 / Fibonacci of 6
+- [gen-factorial-56.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-56.brakvo) — Factorial de 11 / Factorial of 11
+- [gen-es-primo-56.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-56.brakvo) — ¿Es primo 57? / Is 57 prime?
+- [gen-tabla-56.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-56.brakvo) — Tabla del 44 / Times table of 44
+- [gen-promedio-notas-56.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-56.brakvo) — Promedio de notas 56 / Grade average 56
+- [gen-mayor-lista-56.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-56.brakvo) — Mayor de [56, 44, 13, 9] / Largest of [56, 44, 13, 9]
+- [gen-filtrar-56.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-56.brakvo) — Filtrar mayores que 44 / Filter over 44
+- [gen-mapear-56.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-56.brakvo) — Multiplicar lista por 9 / Multiply list by 9
+- [gen-ordenar-56.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-56.brakvo) — Ordenar y sumar [56, 44, 13, 9] / Sort and sum [56, 44, 13, 9]
+- [gen-texto-titulo-56.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-56.brakvo) — Título: Isabel de Guaynabo / Title: Isabel from Guaynabo
+- [gen-texto-contar-56.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-56.brakvo) — Contar letras en juego / Count letters in juego
+- [gen-dinero-propina-56.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-56.brakvo) — Propina de $13 / Tip on $13
+- [gen-dinero-descuento-56.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-56.brakvo) — Descuento en $13 / Discount on $13
+- [gen-pagos-ivu-56.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-56.brakvo) — IVU de $13 / Tax on $13
+- [gen-pagos-cuotas-56.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-56.brakvo) — Cuotas de $39 / Installments of $39
+- [gen-estadistica-56.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-56.brakvo) — Estadística de [56, 44, 13, 9] / Statistics of [56, 44, 13, 9]
+- [gen-colores-rgb-56.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-56.brakvo) — RGB 112,132,26 a hex / RGB 112,132,26 to hex
+- [gen-colores-hsl-56.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-56.brakvo) — HSL 168 a hex / HSL 168 to hex
+- [gen-fechas-56.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-56.brakvo) — Días de 2056-9 / Days in 2056-9
+- [gen-aleatorio-56.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-56.brakvo) — Aleatorio semilla 56 / Random seed 56
+- [gen-personaje-56.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-56.brakvo) — Personaje semilla 56 / Character seed 56
+- [gen-mundo-56.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-56.brakvo) — Mundo semilla 56 / World seed 56
+- [gen-enemigo-56.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-56.brakvo) — Enemigo semilla 1056 / Enemy seed 1056
+- [gen-nombre-paleta-56.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-56.brakvo) — Nombre y paleta semilla 1056 / Name and palette seed 1056
+- [gen-melodia-nivel-56.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-56.brakvo) — Melodía y nivel semilla 1056 / Melody and level seed 1056
+- [gen-assets-sprite-56.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-56.brakvo) — Sprite semilla 1056 / Sprite seed 1056
+- [gen-juegos3d-distancia-56.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-56.brakvo) — Distancia 3D 44,9,16 / 3D distance 44,9,16
+- [gen-juegos3d-nivel-56.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-56.brakvo) — Nivel 3D semilla 56 / 3D level seed 56
+- [gen-voz-56.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-56.brakvo) — Nota 56 y ritmo 136 / Note 56 and rhythm 136
+- [gen-comunidad-56.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-56.brakvo) — Nivel con 1400 puntos / Level with 1400 points
+- [gen-nube-56.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-56.brakvo) — Nube: quedan de 5600 / Cloud: remaining of 5600
+- [gen-validacion-56.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-56.brakvo) — Validar usuario 56 / Validate user 56
+- [gen-hipotenusa-56.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-56.brakvo) — Hipotenusa 44 y 9 / Hypotenuse 44 and 9
+- [gen-mcd-mcm-56.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-56.brakvo) — MCD y MCM de 264 y 72 / GCD and LCM of 264 and 72
+- [gen-porcentaje-56.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-56.brakvo) — 61% de 130 / 61% of 130
+- [gen-temperatura-56.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-56.brakvo) — 36°C a Fahrenheit / 36°C to Fahrenheit
+- [gen-area-56.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-56.brakvo) — Área radio 44 / Area radius 44
+- [gen-interes-56.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-56.brakvo) — Interés $130 al 11% / Interest $130 at 11%
+- [gen-inventario-56.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-56.brakvo) — Inventario Flores Rosa 56 / Inventory Flores Rosa 56
+- [gen-carrito-56.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-56.brakvo) — Carrito 56 / Cart 56
+- [gen-estructura-56.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-56.brakvo) — Isabel de Guaynabo / Isabel from Guaynabo
+- [gen-persona-humana-56.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-56.brakvo) — Persona mujer 31 años / Person mujer 31 years
+- [gen-pagina-viva-56.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-56.brakvo) — Página Flores Rosa rosa / Page Flores Rosa rosa
+- [gen-plataforma-viva-56.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-56.brakvo) — Plataforma Guaynabo rosa / Platform Guaynabo rosa
+- [gen-app-viva-56.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-56.brakvo) — App Flores Rosa rosa / App Flores Rosa rosa
+- [gen-juego-vivo-56.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-56.brakvo) — Juego vivo semilla 1056 / Living game seed 1056
+- [gen-json-56.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-56.brakvo) — JSON de Isabel nivel 44 / JSON of Isabel level 44
+- [gen-mapas-56.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-56.brakvo) — Mapa de Isabel / Map of Isabel
+- [gen-listas-unicos-56.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-56.brakvo) — Únicos y trozos 56 / Unique and chunks 56
+- [gen-suma-rango-57.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-57.brakvo) — Suma de 1 a 570 / Sum 1 to 570
+- [gen-suma-cuadrados-57.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-57.brakvo) — Suma de cuadrados hasta 57 / Sum of squares up to 57
+- [gen-fibonacci-57.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-57.brakvo) — Fibonacci de 7 / Fibonacci of 7
+- [gen-factorial-57.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-57.brakvo) — Factorial de 12 / Factorial of 12
+- [gen-es-primo-57.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-57.brakvo) — ¿Es primo 58? / Is 58 prime?
+- [gen-tabla-57.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-57.brakvo) — Tabla del 51 / Times table of 51
+- [gen-promedio-notas-57.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-57.brakvo) — Promedio de notas 57 / Grade average 57
+- [gen-mayor-lista-57.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-57.brakvo) — Mayor de [57, 51, 26, 12] / Largest of [57, 51, 26, 12]
+- [gen-filtrar-57.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-57.brakvo) — Filtrar mayores que 51 / Filter over 51
+- [gen-mapear-57.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-57.brakvo) — Multiplicar lista por 12 / Multiply list by 12
+- [gen-ordenar-57.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-57.brakvo) — Ordenar y sumar [57, 51, 26, 12] / Sort and sum [57, 51, 26, 12]
+- [gen-texto-titulo-57.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-57.brakvo) — Título: Fernando de Manatí / Title: Fernando from Manatí
+- [gen-texto-contar-57.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-57.brakvo) — Contar letras en corazón / Count letters in corazón
+- [gen-dinero-propina-57.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-57.brakvo) — Propina de $26 / Tip on $26
+- [gen-dinero-descuento-57.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-57.brakvo) — Descuento en $26 / Discount on $26
+- [gen-pagos-ivu-57.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-57.brakvo) — IVU de $26 / Tax on $26
+- [gen-pagos-cuotas-57.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-57.brakvo) — Cuotas de $78 / Installments of $78
+- [gen-estadistica-57.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-57.brakvo) — Estadística de [57, 51, 26, 12] / Statistics of [57, 51, 26, 12]
+- [gen-colores-rgb-57.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-57.brakvo) — RGB 114,153,52 a hex / RGB 114,153,52 to hex
+- [gen-colores-hsl-57.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-57.brakvo) — HSL 171 a hex / HSL 171 to hex
+- [gen-fechas-57.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-57.brakvo) — Días de 2057-4 / Days in 2057-4
+- [gen-aleatorio-57.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-57.brakvo) — Aleatorio semilla 57 / Random seed 57
+- [gen-personaje-57.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-57.brakvo) — Personaje semilla 57 / Character seed 57
+- [gen-mundo-57.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-57.brakvo) — Mundo semilla 57 / World seed 57
+- [gen-enemigo-57.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-57.brakvo) — Enemigo semilla 1057 / Enemy seed 1057
+- [gen-nombre-paleta-57.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-57.brakvo) — Nombre y paleta semilla 1057 / Name and palette seed 1057
+- [gen-melodia-nivel-57.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-57.brakvo) — Melodía y nivel semilla 1057 / Melody and level seed 1057
+- [gen-assets-sprite-57.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-57.brakvo) — Sprite semilla 1057 / Sprite seed 1057
+- [gen-juegos3d-distancia-57.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-57.brakvo) — Distancia 3D 51,12,17 / 3D distance 51,12,17
+- [gen-juegos3d-nivel-57.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-57.brakvo) — Nivel 3D semilla 57 / 3D level seed 57
+- [gen-voz-57.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-57.brakvo) — Nota 57 y ritmo 137 / Note 57 and rhythm 137
+- [gen-comunidad-57.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-57.brakvo) — Nivel con 1425 puntos / Level with 1425 points
+- [gen-nube-57.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-57.brakvo) — Nube: quedan de 5700 / Cloud: remaining of 5700
+- [gen-validacion-57.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-57.brakvo) — Validar usuario 57 / Validate user 57
+- [gen-hipotenusa-57.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-57.brakvo) — Hipotenusa 51 y 12 / Hypotenuse 51 and 12
+- [gen-mcd-mcm-57.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-57.brakvo) — MCD y MCM de 306 y 96 / GCD and LCM of 306 and 96
+- [gen-porcentaje-57.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-57.brakvo) — 62% de 260 / 62% of 260
+- [gen-temperatura-57.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-57.brakvo) — 37°C a Fahrenheit / 37°C to Fahrenheit
+- [gen-area-57.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-57.brakvo) — Área radio 51 / Area radius 51
+- [gen-interes-57.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-57.brakvo) — Interés $260 al 2% / Interest $260 at 2%
+- [gen-inventario-57.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-57.brakvo) — Inventario Café Boricua 57 / Inventory Café Boricua 57
+- [gen-carrito-57.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-57.brakvo) — Carrito 57 / Cart 57
+- [gen-estructura-57.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-57.brakvo) — Fernando de Manatí / Fernando from Manatí
+- [gen-persona-humana-57.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-57.brakvo) — Persona hombre 68 años / Person hombre 68 years
+- [gen-pagina-viva-57.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-57.brakvo) — Página Café Boricua minimal / Page Café Boricua minimal
+- [gen-plataforma-viva-57.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-57.brakvo) — Plataforma Manatí minimal / Platform Manatí minimal
+- [gen-app-viva-57.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-57.brakvo) — App Café Boricua minimal / App Café Boricua minimal
+- [gen-juego-vivo-57.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-57.brakvo) — Juego vivo semilla 1057 / Living game seed 1057
+- [gen-json-57.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-57.brakvo) — JSON de Fernando nivel 51 / JSON of Fernando level 51
+- [gen-mapas-57.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-57.brakvo) — Mapa de Fernando / Map of Fernando
+- [gen-listas-unicos-57.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-57.brakvo) — Únicos y trozos 57 / Unique and chunks 57
+- [gen-suma-rango-58.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-58.brakvo) — Suma de 1 a 580 / Sum 1 to 580
+- [gen-suma-cuadrados-58.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-58.brakvo) — Suma de cuadrados hasta 58 / Sum of squares up to 58
+- [gen-fibonacci-58.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-58.brakvo) — Fibonacci de 8 / Fibonacci of 8
+- [gen-factorial-58.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-58.brakvo) — Factorial de 13 / Factorial of 13
+- [gen-es-primo-58.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-58.brakvo) — ¿Es primo 59? / Is 59 prime?
+- [gen-tabla-58.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-58.brakvo) — Tabla del 8 / Times table of 8
+- [gen-promedio-notas-58.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-58.brakvo) — Promedio de notas 58 / Grade average 58
+- [gen-mayor-lista-58.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-58.brakvo) — Mayor de [58, 8, 39, 15] / Largest of [58, 8, 39, 15]
+- [gen-filtrar-58.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-58.brakvo) — Filtrar mayores que 8 / Filter over 8
+- [gen-mapear-58.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-58.brakvo) — Multiplicar lista por 15 / Multiply list by 15
+- [gen-ordenar-58.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-58.brakvo) — Ordenar y sumar [58, 8, 39, 15] / Sort and sum [58, 8, 39, 15]
+- [gen-texto-titulo-58.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-58.brakvo) — Título: Paola de Vega Baja / Title: Paola from Vega Baja
+- [gen-texto-contar-58.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-58.brakvo) — Contar letras en río / Count letters in río
+- [gen-dinero-propina-58.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-58.brakvo) — Propina de $39 / Tip on $39
+- [gen-dinero-descuento-58.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-58.brakvo) — Descuento en $39 / Discount on $39
+- [gen-pagos-ivu-58.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-58.brakvo) — IVU de $39 / Tax on $39
+- [gen-pagos-cuotas-58.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-58.brakvo) — Cuotas de $117 / Installments of $117
+- [gen-estadistica-58.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-58.brakvo) — Estadística de [58, 8, 39, 15] / Statistics of [58, 8, 39, 15]
+- [gen-colores-rgb-58.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-58.brakvo) — RGB 116,24,78 a hex / RGB 116,24,78 to hex
+- [gen-colores-hsl-58.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-58.brakvo) — HSL 174 a hex / HSL 174 to hex
+- [gen-fechas-58.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-58.brakvo) — Días de 2058-9 / Days in 2058-9
+- [gen-aleatorio-58.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-58.brakvo) — Aleatorio semilla 58 / Random seed 58
+- [gen-personaje-58.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-58.brakvo) — Personaje semilla 58 / Character seed 58
+- [gen-mundo-58.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-58.brakvo) — Mundo semilla 58 / World seed 58
+- [gen-enemigo-58.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-58.brakvo) — Enemigo semilla 1058 / Enemy seed 1058
+- [gen-nombre-paleta-58.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-58.brakvo) — Nombre y paleta semilla 1058 / Name and palette seed 1058
+- [gen-melodia-nivel-58.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-58.brakvo) — Melodía y nivel semilla 1058 / Melody and level seed 1058
+- [gen-assets-sprite-58.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-58.brakvo) — Sprite semilla 1058 / Sprite seed 1058
+- [gen-juegos3d-distancia-58.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-58.brakvo) — Distancia 3D 8,15,18 / 3D distance 8,15,18
+- [gen-juegos3d-nivel-58.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-58.brakvo) — Nivel 3D semilla 58 / 3D level seed 58
+- [gen-voz-58.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-58.brakvo) — Nota 58 y ritmo 138 / Note 58 and rhythm 138
+- [gen-comunidad-58.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-58.brakvo) — Nivel con 1450 puntos / Level with 1450 points
+- [gen-nube-58.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-58.brakvo) — Nube: quedan de 5800 / Cloud: remaining of 5800
+- [gen-validacion-58.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-58.brakvo) — Validar usuario 58 / Validate user 58
+- [gen-hipotenusa-58.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-58.brakvo) — Hipotenusa 8 y 15 / Hypotenuse 8 and 15
+- [gen-mcd-mcm-58.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-58.brakvo) — MCD y MCM de 48 y 120 / GCD and LCM of 48 and 120
+- [gen-porcentaje-58.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-58.brakvo) — 63% de 390 / 63% of 390
+- [gen-temperatura-58.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-58.brakvo) — 38°C a Fahrenheit / 38°C to Fahrenheit
+- [gen-area-58.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-58.brakvo) — Área radio 8 / Area radius 8
+- [gen-interes-58.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-58.brakvo) — Interés $390 al 5% / Interest $390 at 5%
+- [gen-inventario-58.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-58.brakvo) — Inventario Barbería King 58 / Inventory Barbería King 58
+- [gen-carrito-58.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-58.brakvo) — Carrito 58 / Cart 58
+- [gen-estructura-58.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-58.brakvo) — Paola de Vega Baja / Paola from Vega Baja
+- [gen-persona-humana-58.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-58.brakvo) — Persona mujer 34 años / Person mujer 34 years
+- [gen-pagina-viva-58.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-58.brakvo) — Página Barbería King bosque / Page Barbería King bosque
+- [gen-plataforma-viva-58.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-58.brakvo) — Plataforma Vega Baja bosque / Platform Vega Baja bosque
+- [gen-app-viva-58.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-58.brakvo) — App Barbería King bosque / App Barbería King bosque
+- [gen-juego-vivo-58.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-58.brakvo) — Juego vivo semilla 1058 / Living game seed 1058
+- [gen-json-58.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-58.brakvo) — JSON de Paola nivel 8 / JSON of Paola level 8
+- [gen-mapas-58.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-58.brakvo) — Mapa de Paola / Map of Paola
+- [gen-listas-unicos-58.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-58.brakvo) — Únicos y trozos 58 / Unique and chunks 58
+- [gen-suma-rango-59.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-59.brakvo) — Suma de 1 a 590 / Sum 1 to 590
+- [gen-suma-cuadrados-59.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-59.brakvo) — Suma de cuadrados hasta 59 / Sum of squares up to 59
+- [gen-fibonacci-59.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-59.brakvo) — Fibonacci de 9 / Fibonacci of 9
+- [gen-factorial-59.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-59.brakvo) — Factorial de 14 / Factorial of 14
+- [gen-es-primo-59.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-59.brakvo) — ¿Es primo 60? / Is 60 prime?
+- [gen-tabla-59.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-59.brakvo) — Tabla del 15 / Times table of 15
+- [gen-promedio-notas-59.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-59.brakvo) — Promedio de notas 59 / Grade average 59
+- [gen-mayor-lista-59.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-59.brakvo) — Mayor de [59, 15, 52, 18] / Largest of [59, 15, 52, 18]
+- [gen-filtrar-59.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-59.brakvo) — Filtrar mayores que 15 / Filter over 15
+- [gen-mapear-59.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-59.brakvo) — Multiplicar lista por 18 / Multiply list by 18
+- [gen-ordenar-59.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-59.brakvo) — Ordenar y sumar [59, 15, 52, 18] / Sort and sum [59, 15, 52, 18]
+- [gen-texto-titulo-59.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-59.brakvo) — Título: Raúl de Aibonito / Title: Raúl from Aibonito
+- [gen-texto-contar-59.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-59.brakvo) — Contar letras en mundo / Count letters in mundo
+- [gen-dinero-propina-59.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-59.brakvo) — Propina de $52 / Tip on $52
+- [gen-dinero-descuento-59.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-59.brakvo) — Descuento en $52 / Discount on $52
+- [gen-pagos-ivu-59.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-59.brakvo) — IVU de $52 / Tax on $52
+- [gen-pagos-cuotas-59.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-59.brakvo) — Cuotas de $156 / Installments of $156
+- [gen-estadistica-59.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-59.brakvo) — Estadística de [59, 15, 52, 18] / Statistics of [59, 15, 52, 18]
+- [gen-colores-rgb-59.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-59.brakvo) — RGB 118,45,104 a hex / RGB 118,45,104 to hex
+- [gen-colores-hsl-59.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-59.brakvo) — HSL 177 a hex / HSL 177 to hex
+- [gen-fechas-59.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-59.brakvo) — Días de 2059-4 / Days in 2059-4
+- [gen-aleatorio-59.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-59.brakvo) — Aleatorio semilla 59 / Random seed 59
+- [gen-personaje-59.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-59.brakvo) — Personaje semilla 59 / Character seed 59
+- [gen-mundo-59.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-59.brakvo) — Mundo semilla 59 / World seed 59
+- [gen-enemigo-59.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-59.brakvo) — Enemigo semilla 1059 / Enemy seed 1059
+- [gen-nombre-paleta-59.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-59.brakvo) — Nombre y paleta semilla 1059 / Name and palette seed 1059
+- [gen-melodia-nivel-59.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-59.brakvo) — Melodía y nivel semilla 1059 / Melody and level seed 1059
+- [gen-assets-sprite-59.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-59.brakvo) — Sprite semilla 1059 / Sprite seed 1059
+- [gen-juegos3d-distancia-59.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-59.brakvo) — Distancia 3D 15,18,19 / 3D distance 15,18,19
+- [gen-juegos3d-nivel-59.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-59.brakvo) — Nivel 3D semilla 59 / 3D level seed 59
+- [gen-voz-59.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-59.brakvo) — Nota 59 y ritmo 139 / Note 59 and rhythm 139
+- [gen-comunidad-59.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-59.brakvo) — Nivel con 1475 puntos / Level with 1475 points
+- [gen-nube-59.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-59.brakvo) — Nube: quedan de 5900 / Cloud: remaining of 5900
+- [gen-validacion-59.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-59.brakvo) — Validar usuario 59 / Validate user 59
+- [gen-hipotenusa-59.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-59.brakvo) — Hipotenusa 15 y 18 / Hypotenuse 15 and 18
+- [gen-mcd-mcm-59.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-59.brakvo) — MCD y MCM de 90 y 144 / GCD and LCM of 90 and 144
+- [gen-porcentaje-59.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-59.brakvo) — 64% de 520 / 64% of 520
+- [gen-temperatura-59.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-59.brakvo) — 39°C a Fahrenheit / 39°C to Fahrenheit
+- [gen-area-59.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-59.brakvo) — Área radio 15 / Area radius 15
+- [gen-interes-59.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-59.brakvo) — Interés $520 al 8% / Interest $520 at 8%
+- [gen-inventario-59.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-59.brakvo) — Inventario Gym Fuerte 59 / Inventory Gym Fuerte 59
+- [gen-carrito-59.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-59.brakvo) — Carrito 59 / Cart 59
+- [gen-estructura-59.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-59.brakvo) — Raúl de Aibonito / Raúl from Aibonito
+- [gen-persona-humana-59.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-59.brakvo) — Persona hombre 71 años / Person hombre 71 years
+- [gen-pagina-viva-59.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-59.brakvo) — Página Gym Fuerte uva / Page Gym Fuerte uva
+- [gen-plataforma-viva-59.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-59.brakvo) — Plataforma Aibonito uva / Platform Aibonito uva
+- [gen-app-viva-59.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-59.brakvo) — App Gym Fuerte uva / App Gym Fuerte uva
+- [gen-juego-vivo-59.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-59.brakvo) — Juego vivo semilla 1059 / Living game seed 1059
+- [gen-json-59.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-59.brakvo) — JSON de Raúl nivel 15 / JSON of Raúl level 15
+- [gen-mapas-59.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-59.brakvo) — Mapa de Raúl / Map of Raúl
+- [gen-listas-unicos-59.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-59.brakvo) — Únicos y trozos 59 / Unique and chunks 59
+- [gen-suma-rango-60.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-60.brakvo) — Suma de 1 a 600 / Sum 1 to 600
+- [gen-suma-cuadrados-60.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-60.brakvo) — Suma de cuadrados hasta 60 / Sum of squares up to 60
+- [gen-fibonacci-60.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-60.brakvo) — Fibonacci de 10 / Fibonacci of 10
+- [gen-factorial-60.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-60.brakvo) — Factorial de 0 / Factorial of 0
+- [gen-es-primo-60.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-60.brakvo) — ¿Es primo 61? / Is 61 prime?
+- [gen-tabla-60.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-60.brakvo) — Tabla del 22 / Times table of 22
+- [gen-promedio-notas-60.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-60.brakvo) — Promedio de notas 60 / Grade average 60
+- [gen-mayor-lista-60.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-60.brakvo) — Mayor de [60, 22, 65, 21] / Largest of [60, 22, 65, 21]
+- [gen-filtrar-60.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-60.brakvo) — Filtrar mayores que 22 / Filter over 22
+- [gen-mapear-60.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-60.brakvo) — Multiplicar lista por 21 / Multiply list by 21
+- [gen-ordenar-60.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-60.brakvo) — Ordenar y sumar [60, 22, 65, 21] / Sort and sum [60, 22, 65, 21]
+- [gen-texto-titulo-60.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-60.brakvo) — Título: Ana de Juncos / Title: Ana from Juncos
+- [gen-texto-contar-60.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-60.brakvo) — Contar letras en brakvo / Count letters in brakvo
+- [gen-dinero-propina-60.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-60.brakvo) — Propina de $65 / Tip on $65
+- [gen-dinero-descuento-60.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-60.brakvo) — Descuento en $65 / Discount on $65
+- [gen-pagos-ivu-60.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-60.brakvo) — IVU de $65 / Tax on $65
+- [gen-pagos-cuotas-60.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-60.brakvo) — Cuotas de $195 / Installments of $195
+- [gen-estadistica-60.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-60.brakvo) — Estadística de [60, 22, 65, 21] / Statistics of [60, 22, 65, 21]
+- [gen-colores-rgb-60.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-60.brakvo) — RGB 120,66,130 a hex / RGB 120,66,130 to hex
+- [gen-colores-hsl-60.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-60.brakvo) — HSL 180 a hex / HSL 180 to hex
+- [gen-fechas-60.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-60.brakvo) — Días de 2060-11 / Days in 2060-11
+- [gen-aleatorio-60.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-60.brakvo) — Aleatorio semilla 60 / Random seed 60
+- [gen-personaje-60.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-60.brakvo) — Personaje semilla 60 / Character seed 60
+- [gen-mundo-60.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-60.brakvo) — Mundo semilla 60 / World seed 60
+- [gen-enemigo-60.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-60.brakvo) — Enemigo semilla 1060 / Enemy seed 1060
+- [gen-nombre-paleta-60.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-60.brakvo) — Nombre y paleta semilla 1060 / Name and palette seed 1060
+- [gen-melodia-nivel-60.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-60.brakvo) — Melodía y nivel semilla 1060 / Melody and level seed 1060
+- [gen-assets-sprite-60.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-60.brakvo) — Sprite semilla 1060 / Sprite seed 1060
+- [gen-juegos3d-distancia-60.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-60.brakvo) — Distancia 3D 22,21,0 / 3D distance 22,21,0
+- [gen-juegos3d-nivel-60.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-60.brakvo) — Nivel 3D semilla 60 / 3D level seed 60
+- [gen-voz-60.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-60.brakvo) — Nota 60 y ritmo 140 / Note 60 and rhythm 140
+- [gen-comunidad-60.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-60.brakvo) — Nivel con 1500 puntos / Level with 1500 points
+- [gen-nube-60.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-60.brakvo) — Nube: quedan de 6000 / Cloud: remaining of 6000
+- [gen-validacion-60.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-60.brakvo) — Validar usuario 60 / Validate user 60
+- [gen-hipotenusa-60.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-60.brakvo) — Hipotenusa 22 y 21 / Hypotenuse 22 and 21
+- [gen-mcd-mcm-60.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-60.brakvo) — MCD y MCM de 132 y 168 / GCD and LCM of 132 and 168
+- [gen-porcentaje-60.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-60.brakvo) — 65% de 650 / 65% of 650
+- [gen-temperatura-60.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-60.brakvo) — 40°C a Fahrenheit / 40°C to Fahrenheit
+- [gen-area-60.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-60.brakvo) — Área radio 22 / Area radius 22
+- [gen-interes-60.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-60.brakvo) — Interés $650 al 11% / Interest $650 at 11%
+- [gen-inventario-60.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-60.brakvo) — Inventario Mi Tienda 60 / Inventory Mi Tienda 60
+- [gen-carrito-60.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-60.brakvo) — Carrito 60 / Cart 60
+- [gen-estructura-60.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-60.brakvo) — Ana de Juncos / Ana from Juncos
+- [gen-persona-humana-60.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-60.brakvo) — Persona mujer 37 años / Person mujer 37 years
+- [gen-pagina-viva-60.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-60.brakvo) — Página Mi Tienda neon / Page Mi Tienda neon
+- [gen-plataforma-viva-60.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-60.brakvo) — Plataforma Juncos neon / Platform Juncos neon
+- [gen-app-viva-60.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-60.brakvo) — App Mi Tienda neon / App Mi Tienda neon
+- [gen-juego-vivo-60.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-60.brakvo) — Juego vivo semilla 1060 / Living game seed 1060
+- [gen-json-60.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-60.brakvo) — JSON de Ana nivel 22 / JSON of Ana level 22
+- [gen-mapas-60.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-60.brakvo) — Mapa de Ana / Map of Ana
+- [gen-listas-unicos-60.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-60.brakvo) — Únicos y trozos 60 / Unique and chunks 60
+- [gen-suma-rango-61.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-61.brakvo) — Suma de 1 a 610 / Sum 1 to 610
+- [gen-suma-cuadrados-61.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-61.brakvo) — Suma de cuadrados hasta 61 / Sum of squares up to 61
+- [gen-fibonacci-61.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-61.brakvo) — Fibonacci de 11 / Fibonacci of 11
+- [gen-factorial-61.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-61.brakvo) — Factorial de 1 / Factorial of 1
+- [gen-es-primo-61.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-61.brakvo) — ¿Es primo 62? / Is 62 prime?
+- [gen-tabla-61.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-61.brakvo) — Tabla del 29 / Times table of 29
+- [gen-promedio-notas-61.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-61.brakvo) — Promedio de notas 61 / Grade average 61
+- [gen-mayor-lista-61.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-61.brakvo) — Mayor de [61, 29, 78, 24] / Largest of [61, 29, 78, 24]
+- [gen-filtrar-61.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-61.brakvo) — Filtrar mayores que 29 / Filter over 29
+- [gen-mapear-61.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-61.brakvo) — Multiplicar lista por 24 / Multiply list by 24
+- [gen-ordenar-61.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-61.brakvo) — Ordenar y sumar [61, 29, 78, 24] / Sort and sum [61, 29, 78, 24]
+- [gen-texto-titulo-61.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-61.brakvo) — Título: Luis de Ponce / Title: Luis from Ponce
+- [gen-texto-contar-61.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-61.brakvo) — Contar letras en sol / Count letters in sol
+- [gen-dinero-propina-61.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-61.brakvo) — Propina de $78 / Tip on $78
+- [gen-dinero-descuento-61.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-61.brakvo) — Descuento en $78 / Discount on $78
+- [gen-pagos-ivu-61.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-61.brakvo) — IVU de $78 / Tax on $78
+- [gen-pagos-cuotas-61.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-61.brakvo) — Cuotas de $234 / Installments of $234
+- [gen-estadistica-61.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-61.brakvo) — Estadística de [61, 29, 78, 24] / Statistics of [61, 29, 78, 24]
+- [gen-colores-rgb-61.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-61.brakvo) — RGB 122,87,156 a hex / RGB 122,87,156 to hex
+- [gen-colores-hsl-61.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-61.brakvo) — HSL 183 a hex / HSL 183 to hex
+- [gen-fechas-61.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-61.brakvo) — Días de 2061-6 / Days in 2061-6
+- [gen-aleatorio-61.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-61.brakvo) — Aleatorio semilla 61 / Random seed 61
+- [gen-personaje-61.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-61.brakvo) — Personaje semilla 61 / Character seed 61
+- [gen-mundo-61.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-61.brakvo) — Mundo semilla 61 / World seed 61
+- [gen-enemigo-61.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-61.brakvo) — Enemigo semilla 1061 / Enemy seed 1061
+- [gen-nombre-paleta-61.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-61.brakvo) — Nombre y paleta semilla 1061 / Name and palette seed 1061
+- [gen-melodia-nivel-61.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-61.brakvo) — Melodía y nivel semilla 1061 / Melody and level seed 1061
+- [gen-assets-sprite-61.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-61.brakvo) — Sprite semilla 1061 / Sprite seed 1061
+- [gen-juegos3d-distancia-61.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-61.brakvo) — Distancia 3D 29,24,1 / 3D distance 29,24,1
+- [gen-juegos3d-nivel-61.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-61.brakvo) — Nivel 3D semilla 61 / 3D level seed 61
+- [gen-voz-61.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-61.brakvo) — Nota 61 y ritmo 141 / Note 61 and rhythm 141
+- [gen-comunidad-61.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-61.brakvo) — Nivel con 1525 puntos / Level with 1525 points
+- [gen-nube-61.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-61.brakvo) — Nube: quedan de 6100 / Cloud: remaining of 6100
+- [gen-validacion-61.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-61.brakvo) — Validar usuario 61 / Validate user 61
+- [gen-hipotenusa-61.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-61.brakvo) — Hipotenusa 29 y 24 / Hypotenuse 29 and 24
+- [gen-mcd-mcm-61.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-61.brakvo) — MCD y MCM de 174 y 192 / GCD and LCM of 174 and 192
+- [gen-porcentaje-61.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-61.brakvo) — 66% de 780 / 66% of 780
+- [gen-temperatura-61.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-61.brakvo) — 41°C a Fahrenheit / 41°C to Fahrenheit
+- [gen-area-61.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-61.brakvo) — Área radio 29 / Area radius 29
+- [gen-interes-61.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-61.brakvo) — Interés $780 al 2% / Interest $780 at 2%
+- [gen-inventario-61.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-61.brakvo) — Inventario Panadería Sol 61 / Inventory Panadería Sol 61
+- [gen-carrito-61.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-61.brakvo) — Carrito 61 / Cart 61
+- [gen-estructura-61.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-61.brakvo) — Luis de Ponce / Luis from Ponce
+- [gen-persona-humana-61.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-61.brakvo) — Persona hombre 74 años / Person hombre 74 years
+- [gen-pagina-viva-61.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-61.brakvo) — Página Panadería Sol oro / Page Panadería Sol oro
+- [gen-plataforma-viva-61.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-61.brakvo) — Plataforma Ponce oro / Platform Ponce oro
+- [gen-app-viva-61.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-61.brakvo) — App Panadería Sol oro / App Panadería Sol oro
+- [gen-juego-vivo-61.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-61.brakvo) — Juego vivo semilla 1061 / Living game seed 1061
+- [gen-json-61.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-61.brakvo) — JSON de Luis nivel 29 / JSON of Luis level 29
+- [gen-mapas-61.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-61.brakvo) — Mapa de Luis / Map of Luis
+- [gen-listas-unicos-61.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-61.brakvo) — Únicos y trozos 61 / Unique and chunks 61
+- [gen-suma-rango-62.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-62.brakvo) — Suma de 1 a 620 / Sum 1 to 620
+- [gen-suma-cuadrados-62.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-62.brakvo) — Suma de cuadrados hasta 62 / Sum of squares up to 62
+- [gen-fibonacci-62.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-62.brakvo) — Fibonacci de 12 / Fibonacci of 12
+- [gen-factorial-62.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-62.brakvo) — Factorial de 2 / Factorial of 2
+- [gen-es-primo-62.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-62.brakvo) — ¿Es primo 63? / Is 63 prime?
+- [gen-tabla-62.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-62.brakvo) — Tabla del 36 / Times table of 36
+- [gen-promedio-notas-62.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-62.brakvo) — Promedio de notas 62 / Grade average 62
+- [gen-mayor-lista-62.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-62.brakvo) — Mayor de [62, 36, 91, 27] / Largest of [62, 36, 91, 27]
+- [gen-filtrar-62.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-62.brakvo) — Filtrar mayores que 36 / Filter over 36
+- [gen-mapear-62.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-62.brakvo) — Multiplicar lista por 27 / Multiply list by 27
+- [gen-ordenar-62.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-62.brakvo) — Ordenar y sumar [62, 36, 91, 27] / Sort and sum [62, 36, 91, 27]
+- [gen-texto-titulo-62.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-62.brakvo) — Título: María de Bayamón / Title: María from Bayamón
+- [gen-texto-contar-62.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-62.brakvo) — Contar letras en número / Count letters in número
+- [gen-dinero-propina-62.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-62.brakvo) — Propina de $91 / Tip on $91
+- [gen-dinero-descuento-62.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-62.brakvo) — Descuento en $91 / Discount on $91
+- [gen-pagos-ivu-62.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-62.brakvo) — IVU de $91 / Tax on $91
+- [gen-pagos-cuotas-62.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-62.brakvo) — Cuotas de $273 / Installments of $273
+- [gen-estadistica-62.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-62.brakvo) — Estadística de [62, 36, 91, 27] / Statistics of [62, 36, 91, 27]
+- [gen-colores-rgb-62.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-62.brakvo) — RGB 124,108,182 a hex / RGB 124,108,182 to hex
+- [gen-colores-hsl-62.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-62.brakvo) — HSL 186 a hex / HSL 186 to hex
+- [gen-fechas-62.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-62.brakvo) — Días de 2062-1 / Days in 2062-1
+- [gen-aleatorio-62.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-62.brakvo) — Aleatorio semilla 62 / Random seed 62
+- [gen-personaje-62.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-62.brakvo) — Personaje semilla 62 / Character seed 62
+- [gen-mundo-62.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-62.brakvo) — Mundo semilla 62 / World seed 62
+- [gen-enemigo-62.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-62.brakvo) — Enemigo semilla 1062 / Enemy seed 1062
+- [gen-nombre-paleta-62.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-62.brakvo) — Nombre y paleta semilla 1062 / Name and palette seed 1062
+- [gen-melodia-nivel-62.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-62.brakvo) — Melodía y nivel semilla 1062 / Melody and level seed 1062
+- [gen-assets-sprite-62.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-62.brakvo) — Sprite semilla 1062 / Sprite seed 1062
+- [gen-juegos3d-distancia-62.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-62.brakvo) — Distancia 3D 36,27,2 / 3D distance 36,27,2
+- [gen-juegos3d-nivel-62.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-62.brakvo) — Nivel 3D semilla 62 / 3D level seed 62
+- [gen-voz-62.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-62.brakvo) — Nota 62 y ritmo 142 / Note 62 and rhythm 142
+- [gen-comunidad-62.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-62.brakvo) — Nivel con 1550 puntos / Level with 1550 points
+- [gen-nube-62.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-62.brakvo) — Nube: quedan de 6200 / Cloud: remaining of 6200
+- [gen-validacion-62.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-62.brakvo) — Validar usuario 62 / Validate user 62
+- [gen-hipotenusa-62.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-62.brakvo) — Hipotenusa 36 y 27 / Hypotenuse 36 and 27
+- [gen-mcd-mcm-62.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-62.brakvo) — MCD y MCM de 216 y 216 / GCD and LCM of 216 and 216
+- [gen-porcentaje-62.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-62.brakvo) — 67% de 910 / 67% of 910
+- [gen-temperatura-62.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-62.brakvo) — 42°C a Fahrenheit / 42°C to Fahrenheit
+- [gen-area-62.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-62.brakvo) — Área radio 36 / Area radius 36
+- [gen-interes-62.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-62.brakvo) — Interés $910 al 5% / Interest $910 at 5%
+- [gen-inventario-62.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-62.brakvo) — Inventario Estudio Arte 62 / Inventory Estudio Arte 62
+- [gen-carrito-62.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-62.brakvo) — Carrito 62 / Cart 62
+- [gen-estructura-62.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-62.brakvo) — María de Bayamón / María from Bayamón
+- [gen-persona-humana-62.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-62.brakvo) — Persona mujer 40 años / Person mujer 40 years
+- [gen-pagina-viva-62.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-62.brakvo) — Página Estudio Arte aurora / Page Estudio Arte aurora
+- [gen-plataforma-viva-62.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-62.brakvo) — Plataforma Bayamón aurora / Platform Bayamón aurora
+- [gen-app-viva-62.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-62.brakvo) — App Estudio Arte aurora / App Estudio Arte aurora
+- [gen-juego-vivo-62.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-62.brakvo) — Juego vivo semilla 1062 / Living game seed 1062
+- [gen-json-62.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-62.brakvo) — JSON de María nivel 36 / JSON of María level 36
+- [gen-mapas-62.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-62.brakvo) — Mapa de María / Map of María
+- [gen-listas-unicos-62.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-62.brakvo) — Únicos y trozos 62 / Unique and chunks 62
+- [gen-suma-rango-63.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-63.brakvo) — Suma de 1 a 630 / Sum 1 to 630
+- [gen-suma-cuadrados-63.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-63.brakvo) — Suma de cuadrados hasta 63 / Sum of squares up to 63
+- [gen-fibonacci-63.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-63.brakvo) — Fibonacci de 13 / Fibonacci of 13
+- [gen-factorial-63.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-63.brakvo) — Factorial de 3 / Factorial of 3
+- [gen-es-primo-63.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-63.brakvo) — ¿Es primo 64? / Is 64 prime?
+- [gen-tabla-63.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-63.brakvo) — Tabla del 43 / Times table of 43
+- [gen-promedio-notas-63.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-63.brakvo) — Promedio de notas 63 / Grade average 63
+- [gen-mayor-lista-63.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-63.brakvo) — Mayor de [63, 43, 14, 30] / Largest of [63, 43, 14, 30]
+- [gen-filtrar-63.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-63.brakvo) — Filtrar mayores que 43 / Filter over 43
+- [gen-mapear-63.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-63.brakvo) — Multiplicar lista por 30 / Multiply list by 30
+- [gen-ordenar-63.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-63.brakvo) — Ordenar y sumar [63, 43, 14, 30] / Sort and sum [63, 43, 14, 30]
+- [gen-texto-titulo-63.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-63.brakvo) — Título: José de Fajardo / Title: José from Fajardo
+- [gen-texto-contar-63.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-63.brakvo) — Contar letras en puerto / Count letters in puerto
+- [gen-dinero-propina-63.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-63.brakvo) — Propina de $14 / Tip on $14
+- [gen-dinero-descuento-63.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-63.brakvo) — Descuento en $14 / Discount on $14
+- [gen-pagos-ivu-63.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-63.brakvo) — IVU de $14 / Tax on $14
+- [gen-pagos-cuotas-63.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-63.brakvo) — Cuotas de $42 / Installments of $42
+- [gen-estadistica-63.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-63.brakvo) — Estadística de [63, 43, 14, 30] / Statistics of [63, 43, 14, 30]
+- [gen-colores-rgb-63.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-63.brakvo) — RGB 126,129,28 a hex / RGB 126,129,28 to hex
+- [gen-colores-hsl-63.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-63.brakvo) — HSL 189 a hex / HSL 189 to hex
+- [gen-fechas-63.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-63.brakvo) — Días de 2063-8 / Days in 2063-8
+- [gen-aleatorio-63.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-63.brakvo) — Aleatorio semilla 63 / Random seed 63
+- [gen-personaje-63.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-63.brakvo) — Personaje semilla 63 / Character seed 63
+- [gen-mundo-63.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-63.brakvo) — Mundo semilla 63 / World seed 63
+- [gen-enemigo-63.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-63.brakvo) — Enemigo semilla 1063 / Enemy seed 1063
+- [gen-nombre-paleta-63.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-63.brakvo) — Nombre y paleta semilla 1063 / Name and palette seed 1063
+- [gen-melodia-nivel-63.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-63.brakvo) — Melodía y nivel semilla 1063 / Melody and level seed 1063
+- [gen-assets-sprite-63.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-63.brakvo) — Sprite semilla 1063 / Sprite seed 1063
+- [gen-juegos3d-distancia-63.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-63.brakvo) — Distancia 3D 43,30,3 / 3D distance 43,30,3
+- [gen-juegos3d-nivel-63.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-63.brakvo) — Nivel 3D semilla 63 / 3D level seed 63
+- [gen-voz-63.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-63.brakvo) — Nota 63 y ritmo 143 / Note 63 and rhythm 143
+- [gen-comunidad-63.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-63.brakvo) — Nivel con 1575 puntos / Level with 1575 points
+- [gen-nube-63.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-63.brakvo) — Nube: quedan de 6300 / Cloud: remaining of 6300
+- [gen-validacion-63.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-63.brakvo) — Validar usuario 63 / Validate user 63
+- [gen-hipotenusa-63.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-63.brakvo) — Hipotenusa 43 y 30 / Hypotenuse 43 and 30
+- [gen-mcd-mcm-63.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-63.brakvo) — MCD y MCM de 258 y 240 / GCD and LCM of 258 and 240
+- [gen-porcentaje-63.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-63.brakvo) — 68% de 140 / 68% of 140
+- [gen-temperatura-63.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-63.brakvo) — 43°C a Fahrenheit / 43°C to Fahrenheit
+- [gen-area-63.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-63.brakvo) — Área radio 43 / Area radius 43
+- [gen-interes-63.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-63.brakvo) — Interés $140 al 8% / Interest $140 at 8%
+- [gen-inventario-63.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-63.brakvo) — Inventario Tacos Pepe 63 / Inventory Tacos Pepe 63
+- [gen-carrito-63.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-63.brakvo) — Carrito 63 / Cart 63
+- [gen-estructura-63.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-63.brakvo) — José de Fajardo / José from Fajardo
+- [gen-persona-humana-63.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-63.brakvo) — Persona hombre 77 años / Person hombre 77 years
+- [gen-pagina-viva-63.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-63.brakvo) — Página Tacos Pepe tropical / Page Tacos Pepe tropical
+- [gen-plataforma-viva-63.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-63.brakvo) — Plataforma Fajardo tropical / Platform Fajardo tropical
+- [gen-app-viva-63.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-63.brakvo) — App Tacos Pepe tropical / App Tacos Pepe tropical
+- [gen-juego-vivo-63.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-63.brakvo) — Juego vivo semilla 1063 / Living game seed 1063
+- [gen-json-63.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-63.brakvo) — JSON de José nivel 43 / JSON of José level 43
+- [gen-mapas-63.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-63.brakvo) — Mapa de José / Map of José
+- [gen-listas-unicos-63.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-63.brakvo) — Únicos y trozos 63 / Unique and chunks 63
+- [gen-suma-rango-64.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-64.brakvo) — Suma de 1 a 640 / Sum 1 to 640
+- [gen-suma-cuadrados-64.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-64.brakvo) — Suma de cuadrados hasta 64 / Sum of squares up to 64
+- [gen-fibonacci-64.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-64.brakvo) — Fibonacci de 14 / Fibonacci of 14
+- [gen-factorial-64.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-64.brakvo) — Factorial de 4 / Factorial of 4
+- [gen-es-primo-64.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-64.brakvo) — ¿Es primo 65? / Is 65 prime?
+- [gen-tabla-64.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-64.brakvo) — Tabla del 50 / Times table of 50
+- [gen-promedio-notas-64.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-64.brakvo) — Promedio de notas 64 / Grade average 64
+- [gen-mayor-lista-64.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-64.brakvo) — Mayor de [64, 50, 27, 33] / Largest of [64, 50, 27, 33]
+- [gen-filtrar-64.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-64.brakvo) — Filtrar mayores que 50 / Filter over 50
+- [gen-mapear-64.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-64.brakvo) — Multiplicar lista por 33 / Multiply list by 33
+- [gen-ordenar-64.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-64.brakvo) — Ordenar y sumar [64, 50, 27, 33] / Sort and sum [64, 50, 27, 33]
+- [gen-texto-titulo-64.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-64.brakvo) — Título: Carmen de Cayey / Title: Carmen from Cayey
+- [gen-texto-contar-64.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-64.brakvo) — Contar letras en luna / Count letters in luna
+- [gen-dinero-propina-64.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-64.brakvo) — Propina de $27 / Tip on $27
+- [gen-dinero-descuento-64.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-64.brakvo) — Descuento en $27 / Discount on $27
+- [gen-pagos-ivu-64.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-64.brakvo) — IVU de $27 / Tax on $27
+- [gen-pagos-cuotas-64.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-64.brakvo) — Cuotas de $81 / Installments of $81
+- [gen-estadistica-64.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-64.brakvo) — Estadística de [64, 50, 27, 33] / Statistics of [64, 50, 27, 33]
+- [gen-colores-rgb-64.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-64.brakvo) — RGB 128,150,54 a hex / RGB 128,150,54 to hex
+- [gen-colores-hsl-64.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-64.brakvo) — HSL 192 a hex / HSL 192 to hex
+- [gen-fechas-64.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-64.brakvo) — Días de 2064-3 / Days in 2064-3
+- [gen-aleatorio-64.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-64.brakvo) — Aleatorio semilla 64 / Random seed 64
+- [gen-personaje-64.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-64.brakvo) — Personaje semilla 64 / Character seed 64
+- [gen-mundo-64.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-64.brakvo) — Mundo semilla 64 / World seed 64
+- [gen-enemigo-64.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-64.brakvo) — Enemigo semilla 1064 / Enemy seed 1064
+- [gen-nombre-paleta-64.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-64.brakvo) — Nombre y paleta semilla 1064 / Name and palette seed 1064
+- [gen-melodia-nivel-64.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-64.brakvo) — Melodía y nivel semilla 1064 / Melody and level seed 1064
+- [gen-assets-sprite-64.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-64.brakvo) — Sprite semilla 1064 / Sprite seed 1064
+- [gen-juegos3d-distancia-64.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-64.brakvo) — Distancia 3D 50,33,4 / 3D distance 50,33,4
+- [gen-juegos3d-nivel-64.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-64.brakvo) — Nivel 3D semilla 64 / 3D level seed 64
+- [gen-voz-64.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-64.brakvo) — Nota 64 y ritmo 144 / Note 64 and rhythm 144
+- [gen-comunidad-64.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-64.brakvo) — Nivel con 1600 puntos / Level with 1600 points
+- [gen-nube-64.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-64.brakvo) — Nube: quedan de 6400 / Cloud: remaining of 6400
+- [gen-validacion-64.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-64.brakvo) — Validar usuario 64 / Validate user 64
+- [gen-hipotenusa-64.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-64.brakvo) — Hipotenusa 50 y 33 / Hypotenuse 50 and 33
+- [gen-mcd-mcm-64.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-64.brakvo) — MCD y MCM de 300 y 264 / GCD and LCM of 300 and 264
+- [gen-porcentaje-64.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-64.brakvo) — 69% de 270 / 69% of 270
+- [gen-temperatura-64.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-64.brakvo) — 44°C a Fahrenheit / 44°C to Fahrenheit
+- [gen-area-64.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-64.brakvo) — Área radio 50 / Area radius 50
+- [gen-interes-64.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-64.brakvo) — Interés $270 al 11% / Interest $270 at 11%
+- [gen-inventario-64.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-64.brakvo) — Inventario Taller Bravo 64 / Inventory Taller Bravo 64
+- [gen-carrito-64.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-64.brakvo) — Carrito 64 / Cart 64
+- [gen-estructura-64.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-64.brakvo) — Carmen de Cayey / Carmen from Cayey
+- [gen-persona-humana-64.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-64.brakvo) — Persona mujer 43 años / Person mujer 43 years
+- [gen-pagina-viva-64.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-64.brakvo) — Página Taller Bravo fuego / Page Taller Bravo fuego
+- [gen-plataforma-viva-64.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-64.brakvo) — Plataforma Cayey fuego / Platform Cayey fuego
+- [gen-app-viva-64.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-64.brakvo) — App Taller Bravo fuego / App Taller Bravo fuego
+- [gen-juego-vivo-64.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-64.brakvo) — Juego vivo semilla 1064 / Living game seed 1064
+- [gen-json-64.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-64.brakvo) — JSON de Carmen nivel 50 / JSON of Carmen level 50
+- [gen-mapas-64.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-64.brakvo) — Mapa de Carmen / Map of Carmen
+- [gen-listas-unicos-64.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-64.brakvo) — Únicos y trozos 64 / Unique and chunks 64
+- [gen-suma-rango-65.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-65.brakvo) — Suma de 1 a 650 / Sum 1 to 650
+- [gen-suma-cuadrados-65.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-65.brakvo) — Suma de cuadrados hasta 65 / Sum of squares up to 65
+- [gen-fibonacci-65.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-65.brakvo) — Fibonacci de 15 / Fibonacci of 15
+- [gen-factorial-65.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-65.brakvo) — Factorial de 5 / Factorial of 5
+- [gen-es-primo-65.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-65.brakvo) — ¿Es primo 66? / Is 66 prime?
+- [gen-tabla-65.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-65.brakvo) — Tabla del 7 / Times table of 7
+- [gen-promedio-notas-65.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-65.brakvo) — Promedio de notas 65 / Grade average 65
+- [gen-mayor-lista-65.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-65.brakvo) — Mayor de [65, 7, 40, 36] / Largest of [65, 7, 40, 36]
+- [gen-filtrar-65.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-65.brakvo) — Filtrar mayores que 7 / Filter over 7
+- [gen-mapear-65.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-65.brakvo) — Multiplicar lista por 36 / Multiply list by 36
+- [gen-ordenar-65.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-65.brakvo) — Ordenar y sumar [65, 7, 40, 36] / Sort and sum [65, 7, 40, 36]
+- [gen-texto-titulo-65.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-65.brakvo) — Título: Pedro de Hatillo / Title: Pedro from Hatillo
+- [gen-texto-contar-65.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-65.brakvo) — Contar letras en código / Count letters in código
+- [gen-dinero-propina-65.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-65.brakvo) — Propina de $40 / Tip on $40
+- [gen-dinero-descuento-65.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-65.brakvo) — Descuento en $40 / Discount on $40
+- [gen-pagos-ivu-65.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-65.brakvo) — IVU de $40 / Tax on $40
+- [gen-pagos-cuotas-65.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-65.brakvo) — Cuotas de $120 / Installments of $120
+- [gen-estadistica-65.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-65.brakvo) — Estadística de [65, 7, 40, 36] / Statistics of [65, 7, 40, 36]
+- [gen-colores-rgb-65.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-65.brakvo) — RGB 130,21,80 a hex / RGB 130,21,80 to hex
+- [gen-colores-hsl-65.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-65.brakvo) — HSL 195 a hex / HSL 195 to hex
+- [gen-fechas-65.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-65.brakvo) — Días de 2065-8 / Days in 2065-8
+- [gen-aleatorio-65.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-65.brakvo) — Aleatorio semilla 65 / Random seed 65
+- [gen-personaje-65.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-65.brakvo) — Personaje semilla 65 / Character seed 65
+- [gen-mundo-65.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-65.brakvo) — Mundo semilla 65 / World seed 65
+- [gen-enemigo-65.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-65.brakvo) — Enemigo semilla 1065 / Enemy seed 1065
+- [gen-nombre-paleta-65.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-65.brakvo) — Nombre y paleta semilla 1065 / Name and palette seed 1065
+- [gen-melodia-nivel-65.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-65.brakvo) — Melodía y nivel semilla 1065 / Melody and level seed 1065
+- [gen-assets-sprite-65.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-65.brakvo) — Sprite semilla 1065 / Sprite seed 1065
+- [gen-juegos3d-distancia-65.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-65.brakvo) — Distancia 3D 7,36,5 / 3D distance 7,36,5
+- [gen-juegos3d-nivel-65.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-65.brakvo) — Nivel 3D semilla 65 / 3D level seed 65
+- [gen-voz-65.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-65.brakvo) — Nota 65 y ritmo 145 / Note 65 and rhythm 145
+- [gen-comunidad-65.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-65.brakvo) — Nivel con 1625 puntos / Level with 1625 points
+- [gen-nube-65.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-65.brakvo) — Nube: quedan de 6500 / Cloud: remaining of 6500
+- [gen-validacion-65.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-65.brakvo) — Validar usuario 65 / Validate user 65
+- [gen-hipotenusa-65.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-65.brakvo) — Hipotenusa 7 y 36 / Hypotenuse 7 and 36
+- [gen-mcd-mcm-65.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-65.brakvo) — MCD y MCM de 42 y 288 / GCD and LCM of 42 and 288
+- [gen-porcentaje-65.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-65.brakvo) — 70% de 400 / 70% of 400
+- [gen-temperatura-65.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-65.brakvo) — 45°C a Fahrenheit / 45°C to Fahrenheit
+- [gen-area-65.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-65.brakvo) — Área radio 7 / Area radius 7
+- [gen-interes-65.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-65.brakvo) — Interés $400 al 2% / Interest $400 at 2%
+- [gen-inventario-65.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-65.brakvo) — Inventario Colmado Luna 65 / Inventory Colmado Luna 65
+- [gen-carrito-65.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-65.brakvo) — Carrito 65 / Cart 65
+- [gen-estructura-65.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-65.brakvo) — Pedro de Hatillo / Pedro from Hatillo
+- [gen-persona-humana-65.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-65.brakvo) — Persona hombre 80 años / Person hombre 80 years
+- [gen-pagina-viva-65.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-65.brakvo) — Página Colmado Luna oceano / Page Colmado Luna oceano
+- [gen-plataforma-viva-65.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-65.brakvo) — Plataforma Hatillo oceano / Platform Hatillo oceano
+- [gen-app-viva-65.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-65.brakvo) — App Colmado Luna oceano / App Colmado Luna oceano
+- [gen-juego-vivo-65.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-65.brakvo) — Juego vivo semilla 1065 / Living game seed 1065
+- [gen-json-65.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-65.brakvo) — JSON de Pedro nivel 7 / JSON of Pedro level 7
+- [gen-mapas-65.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-65.brakvo) — Mapa de Pedro / Map of Pedro
+- [gen-listas-unicos-65.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-65.brakvo) — Únicos y trozos 65 / Unique and chunks 65
+- [gen-suma-rango-66.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-66.brakvo) — Suma de 1 a 660 / Sum 1 to 660
+- [gen-suma-cuadrados-66.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-66.brakvo) — Suma de cuadrados hasta 66 / Sum of squares up to 66
+- [gen-fibonacci-66.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-66.brakvo) — Fibonacci de 16 / Fibonacci of 16
+- [gen-factorial-66.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-66.brakvo) — Factorial de 6 / Factorial of 6
+- [gen-es-primo-66.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-66.brakvo) — ¿Es primo 67? / Is 67 prime?
+- [gen-tabla-66.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-66.brakvo) — Tabla del 14 / Times table of 14
+- [gen-promedio-notas-66.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-66.brakvo) — Promedio de notas 66 / Grade average 66
+- [gen-mayor-lista-66.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-66.brakvo) — Mayor de [66, 14, 53, 39] / Largest of [66, 14, 53, 39]
+- [gen-filtrar-66.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-66.brakvo) — Filtrar mayores que 14 / Filter over 14
+- [gen-mapear-66.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-66.brakvo) — Multiplicar lista por 39 / Multiply list by 39
+- [gen-ordenar-66.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-66.brakvo) — Ordenar y sumar [66, 14, 53, 39] / Sort and sum [66, 14, 53, 39]
+- [gen-texto-titulo-66.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-66.brakvo) — Título: Lucía de San Germán / Title: Lucía from San Germán
+- [gen-texto-contar-66.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-66.brakvo) — Contar letras en rico / Count letters in rico
+- [gen-dinero-propina-66.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-66.brakvo) — Propina de $53 / Tip on $53
+- [gen-dinero-descuento-66.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-66.brakvo) — Descuento en $53 / Discount on $53
+- [gen-pagos-ivu-66.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-66.brakvo) — IVU de $53 / Tax on $53
+- [gen-pagos-cuotas-66.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-66.brakvo) — Cuotas de $159 / Installments of $159
+- [gen-estadistica-66.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-66.brakvo) — Estadística de [66, 14, 53, 39] / Statistics of [66, 14, 53, 39]
+- [gen-colores-rgb-66.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-66.brakvo) — RGB 132,42,106 a hex / RGB 132,42,106 to hex
+- [gen-colores-hsl-66.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-66.brakvo) — HSL 198 a hex / HSL 198 to hex
+- [gen-fechas-66.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-66.brakvo) — Días de 2066-3 / Days in 2066-3
+- [gen-aleatorio-66.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-66.brakvo) — Aleatorio semilla 66 / Random seed 66
+- [gen-personaje-66.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-66.brakvo) — Personaje semilla 66 / Character seed 66
+- [gen-mundo-66.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-66.brakvo) — Mundo semilla 66 / World seed 66
+- [gen-enemigo-66.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-66.brakvo) — Enemigo semilla 1066 / Enemy seed 1066
+- [gen-nombre-paleta-66.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-66.brakvo) — Nombre y paleta semilla 1066 / Name and palette seed 1066
+- [gen-melodia-nivel-66.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-66.brakvo) — Melodía y nivel semilla 1066 / Melody and level seed 1066
+- [gen-assets-sprite-66.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-66.brakvo) — Sprite semilla 1066 / Sprite seed 1066
+- [gen-juegos3d-distancia-66.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-66.brakvo) — Distancia 3D 14,39,6 / 3D distance 14,39,6
+- [gen-juegos3d-nivel-66.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-66.brakvo) — Nivel 3D semilla 66 / 3D level seed 66
+- [gen-voz-66.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-66.brakvo) — Nota 66 y ritmo 146 / Note 66 and rhythm 146
+- [gen-comunidad-66.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-66.brakvo) — Nivel con 1650 puntos / Level with 1650 points
+- [gen-nube-66.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-66.brakvo) — Nube: quedan de 6600 / Cloud: remaining of 6600
+- [gen-validacion-66.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-66.brakvo) — Validar usuario 66 / Validate user 66
+- [gen-hipotenusa-66.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-66.brakvo) — Hipotenusa 14 y 39 / Hypotenuse 14 and 39
+- [gen-mcd-mcm-66.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-66.brakvo) — MCD y MCM de 84 y 312 / GCD and LCM of 84 and 312
+- [gen-porcentaje-66.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-66.brakvo) — 71% de 530 / 71% of 530
+- [gen-temperatura-66.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-66.brakvo) — 46°C a Fahrenheit / 46°C to Fahrenheit
+- [gen-area-66.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-66.brakvo) — Área radio 14 / Area radius 14
+- [gen-interes-66.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-66.brakvo) — Interés $530 al 5% / Interest $530 at 5%
+- [gen-inventario-66.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-66.brakvo) — Inventario Flores Rosa 66 / Inventory Flores Rosa 66
+- [gen-carrito-66.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-66.brakvo) — Carrito 66 / Cart 66
+- [gen-estructura-66.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-66.brakvo) — Lucía de San Germán / Lucía from San Germán
+- [gen-persona-humana-66.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-66.brakvo) — Persona mujer 46 años / Person mujer 46 years
+- [gen-pagina-viva-66.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-66.brakvo) — Página Flores Rosa rosa / Page Flores Rosa rosa
+- [gen-plataforma-viva-66.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-66.brakvo) — Plataforma San Germán rosa / Platform San Germán rosa
+- [gen-app-viva-66.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-66.brakvo) — App Flores Rosa rosa / App Flores Rosa rosa
+- [gen-juego-vivo-66.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-66.brakvo) — Juego vivo semilla 1066 / Living game seed 1066
+- [gen-json-66.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-66.brakvo) — JSON de Lucía nivel 14 / JSON of Lucía level 14
+- [gen-mapas-66.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-66.brakvo) — Mapa de Lucía / Map of Lucía
+- [gen-listas-unicos-66.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-66.brakvo) — Únicos y trozos 66 / Unique and chunks 66
+- [gen-suma-rango-67.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-67.brakvo) — Suma de 1 a 670 / Sum 1 to 670
+- [gen-suma-cuadrados-67.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-67.brakvo) — Suma de cuadrados hasta 67 / Sum of squares up to 67
+- [gen-fibonacci-67.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-67.brakvo) — Fibonacci de 17 / Fibonacci of 17
+- [gen-factorial-67.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-67.brakvo) — Factorial de 7 / Factorial of 7
+- [gen-es-primo-67.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-67.brakvo) — ¿Es primo 68? / Is 68 prime?
+- [gen-tabla-67.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-67.brakvo) — Tabla del 21 / Times table of 21
+- [gen-promedio-notas-67.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-67.brakvo) — Promedio de notas 67 / Grade average 67
+- [gen-mayor-lista-67.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-67.brakvo) — Mayor de [67, 21, 66, 2] / Largest of [67, 21, 66, 2]
+- [gen-filtrar-67.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-67.brakvo) — Filtrar mayores que 21 / Filter over 21
+- [gen-mapear-67.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-67.brakvo) — Multiplicar lista por 2 / Multiply list by 2
+- [gen-ordenar-67.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-67.brakvo) — Ordenar y sumar [67, 21, 66, 2] / Sort and sum [67, 21, 66, 2]
+- [gen-texto-titulo-67.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-67.brakvo) — Título: Miguel de Humacao / Title: Miguel from Humacao
+- [gen-texto-contar-67.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-67.brakvo) — Contar letras en estrella / Count letters in estrella
+- [gen-dinero-propina-67.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-67.brakvo) — Propina de $66 / Tip on $66
+- [gen-dinero-descuento-67.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-67.brakvo) — Descuento en $66 / Discount on $66
+- [gen-pagos-ivu-67.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-67.brakvo) — IVU de $66 / Tax on $66
+- [gen-pagos-cuotas-67.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-67.brakvo) — Cuotas de $198 / Installments of $198
+- [gen-estadistica-67.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-67.brakvo) — Estadística de [67, 21, 66, 2] / Statistics of [67, 21, 66, 2]
+- [gen-colores-rgb-67.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-67.brakvo) — RGB 134,63,132 a hex / RGB 134,63,132 to hex
+- [gen-colores-hsl-67.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-67.brakvo) — HSL 201 a hex / HSL 201 to hex
+- [gen-fechas-67.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-67.brakvo) — Días de 2067-10 / Days in 2067-10
+- [gen-aleatorio-67.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-67.brakvo) — Aleatorio semilla 67 / Random seed 67
+- [gen-personaje-67.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-67.brakvo) — Personaje semilla 67 / Character seed 67
+- [gen-mundo-67.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-67.brakvo) — Mundo semilla 67 / World seed 67
+- [gen-enemigo-67.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-67.brakvo) — Enemigo semilla 1067 / Enemy seed 1067
+- [gen-nombre-paleta-67.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-67.brakvo) — Nombre y paleta semilla 1067 / Name and palette seed 1067
+- [gen-melodia-nivel-67.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-67.brakvo) — Melodía y nivel semilla 1067 / Melody and level seed 1067
+- [gen-assets-sprite-67.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-67.brakvo) — Sprite semilla 1067 / Sprite seed 1067
+- [gen-juegos3d-distancia-67.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-67.brakvo) — Distancia 3D 21,2,7 / 3D distance 21,2,7
+- [gen-juegos3d-nivel-67.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-67.brakvo) — Nivel 3D semilla 67 / 3D level seed 67
+- [gen-voz-67.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-67.brakvo) — Nota 67 y ritmo 147 / Note 67 and rhythm 147
+- [gen-comunidad-67.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-67.brakvo) — Nivel con 1675 puntos / Level with 1675 points
+- [gen-nube-67.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-67.brakvo) — Nube: quedan de 6700 / Cloud: remaining of 6700
+- [gen-validacion-67.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-67.brakvo) — Validar usuario 67 / Validate user 67
+- [gen-hipotenusa-67.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-67.brakvo) — Hipotenusa 21 y 2 / Hypotenuse 21 and 2
+- [gen-mcd-mcm-67.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-67.brakvo) — MCD y MCM de 126 y 16 / GCD and LCM of 126 and 16
+- [gen-porcentaje-67.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-67.brakvo) — 72% de 660 / 72% of 660
+- [gen-temperatura-67.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-67.brakvo) — 47°C a Fahrenheit / 47°C to Fahrenheit
+- [gen-area-67.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-67.brakvo) — Área radio 21 / Area radius 21
+- [gen-interes-67.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-67.brakvo) — Interés $660 al 4% / Interest $660 at 4%
+- [gen-inventario-67.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-67.brakvo) — Inventario Café Boricua 67 / Inventory Café Boricua 67
+- [gen-carrito-67.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-67.brakvo) — Carrito 67 / Cart 67
+- [gen-estructura-67.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-67.brakvo) — Miguel de Humacao / Miguel from Humacao
+- [gen-persona-humana-67.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-67.brakvo) — Persona hombre 83 años / Person hombre 83 years
+- [gen-pagina-viva-67.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-67.brakvo) — Página Café Boricua minimal / Page Café Boricua minimal
+- [gen-plataforma-viva-67.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-67.brakvo) — Plataforma Humacao minimal / Platform Humacao minimal
+- [gen-app-viva-67.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-67.brakvo) — App Café Boricua minimal / App Café Boricua minimal
+- [gen-juego-vivo-67.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-67.brakvo) — Juego vivo semilla 1067 / Living game seed 1067
+- [gen-json-67.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-67.brakvo) — JSON de Miguel nivel 21 / JSON of Miguel level 21
+- [gen-mapas-67.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-67.brakvo) — Mapa de Miguel / Map of Miguel
+- [gen-listas-unicos-67.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-67.brakvo) — Únicos y trozos 67 / Unique and chunks 67
+- [gen-suma-rango-68.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-68.brakvo) — Suma de 1 a 680 / Sum 1 to 680
+- [gen-suma-cuadrados-68.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-68.brakvo) — Suma de cuadrados hasta 68 / Sum of squares up to 68
+- [gen-fibonacci-68.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-68.brakvo) — Fibonacci de 18 / Fibonacci of 18
+- [gen-factorial-68.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-68.brakvo) — Factorial de 8 / Factorial of 8
+- [gen-es-primo-68.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-68.brakvo) — ¿Es primo 69? / Is 69 prime?
+- [gen-tabla-68.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-68.brakvo) — Tabla del 28 / Times table of 28
+- [gen-promedio-notas-68.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-68.brakvo) — Promedio de notas 68 / Grade average 68
+- [gen-mayor-lista-68.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-68.brakvo) — Mayor de [68, 28, 79, 5] / Largest of [68, 28, 79, 5]
+- [gen-filtrar-68.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-68.brakvo) — Filtrar mayores que 28 / Filter over 28
+- [gen-mapear-68.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-68.brakvo) — Multiplicar lista por 5 / Multiply list by 5
+- [gen-ordenar-68.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-68.brakvo) — Ordenar y sumar [68, 28, 79, 5] / Sort and sum [68, 28, 79, 5]
+- [gen-texto-titulo-68.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-68.brakvo) — Título: Rosa de Mayagüez / Title: Rosa from Mayagüez
+- [gen-texto-contar-68.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-68.brakvo) — Contar letras en revolución / Count letters in revolución
+- [gen-dinero-propina-68.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-68.brakvo) — Propina de $79 / Tip on $79
+- [gen-dinero-descuento-68.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-68.brakvo) — Descuento en $79 / Discount on $79
+- [gen-pagos-ivu-68.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-68.brakvo) — IVU de $79 / Tax on $79
+- [gen-pagos-cuotas-68.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-68.brakvo) — Cuotas de $237 / Installments of $237
+- [gen-estadistica-68.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-68.brakvo) — Estadística de [68, 28, 79, 5] / Statistics of [68, 28, 79, 5]
+- [gen-colores-rgb-68.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-68.brakvo) — RGB 136,84,158 a hex / RGB 136,84,158 to hex
+- [gen-colores-hsl-68.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-68.brakvo) — HSL 204 a hex / HSL 204 to hex
+- [gen-fechas-68.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-68.brakvo) — Días de 2068-5 / Days in 2068-5
+- [gen-aleatorio-68.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-68.brakvo) — Aleatorio semilla 68 / Random seed 68
+- [gen-personaje-68.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-68.brakvo) — Personaje semilla 68 / Character seed 68
+- [gen-mundo-68.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-68.brakvo) — Mundo semilla 68 / World seed 68
+- [gen-enemigo-68.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-68.brakvo) — Enemigo semilla 1068 / Enemy seed 1068
+- [gen-nombre-paleta-68.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-68.brakvo) — Nombre y paleta semilla 1068 / Name and palette seed 1068
+- [gen-melodia-nivel-68.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-68.brakvo) — Melodía y nivel semilla 1068 / Melody and level seed 1068
+- [gen-assets-sprite-68.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-68.brakvo) — Sprite semilla 1068 / Sprite seed 1068
+- [gen-juegos3d-distancia-68.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-68.brakvo) — Distancia 3D 28,5,8 / 3D distance 28,5,8
+- [gen-juegos3d-nivel-68.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-68.brakvo) — Nivel 3D semilla 68 / 3D level seed 68
+- [gen-voz-68.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-68.brakvo) — Nota 68 y ritmo 148 / Note 68 and rhythm 148
+- [gen-comunidad-68.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-68.brakvo) — Nivel con 1700 puntos / Level with 1700 points
+- [gen-nube-68.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-68.brakvo) — Nube: quedan de 6800 / Cloud: remaining of 6800
+- [gen-validacion-68.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-68.brakvo) — Validar usuario 68 / Validate user 68
+- [gen-hipotenusa-68.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-68.brakvo) — Hipotenusa 28 y 5 / Hypotenuse 28 and 5
+- [gen-mcd-mcm-68.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-68.brakvo) — MCD y MCM de 168 y 40 / GCD and LCM of 168 and 40
+- [gen-porcentaje-68.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-68.brakvo) — 73% de 790 / 73% of 790
+- [gen-temperatura-68.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-68.brakvo) — 48°C a Fahrenheit / 48°C to Fahrenheit
+- [gen-area-68.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-68.brakvo) — Área radio 28 / Area radius 28
+- [gen-interes-68.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-68.brakvo) — Interés $790 al 7% / Interest $790 at 7%
+- [gen-inventario-68.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-68.brakvo) — Inventario Barbería King 68 / Inventory Barbería King 68
+- [gen-carrito-68.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-68.brakvo) — Carrito 68 / Cart 68
+- [gen-estructura-68.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-68.brakvo) — Rosa de Mayagüez / Rosa from Mayagüez
+- [gen-persona-humana-68.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-68.brakvo) — Persona mujer 49 años / Person mujer 49 years
+- [gen-pagina-viva-68.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-68.brakvo) — Página Barbería King bosque / Page Barbería King bosque
+- [gen-plataforma-viva-68.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-68.brakvo) — Plataforma Mayagüez bosque / Platform Mayagüez bosque
+- [gen-app-viva-68.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-68.brakvo) — App Barbería King bosque / App Barbería King bosque
+- [gen-juego-vivo-68.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-68.brakvo) — Juego vivo semilla 1068 / Living game seed 1068
+- [gen-json-68.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-68.brakvo) — JSON de Rosa nivel 28 / JSON of Rosa level 28
+- [gen-mapas-68.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-68.brakvo) — Mapa de Rosa / Map of Rosa
+- [gen-listas-unicos-68.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-68.brakvo) — Únicos y trozos 68 / Unique and chunks 68
+- [gen-suma-rango-69.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-69.brakvo) — Suma de 1 a 690 / Sum 1 to 690
+- [gen-suma-cuadrados-69.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-69.brakvo) — Suma de cuadrados hasta 69 / Sum of squares up to 69
+- [gen-fibonacci-69.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-69.brakvo) — Fibonacci de 19 / Fibonacci of 19
+- [gen-factorial-69.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-69.brakvo) — Factorial de 9 / Factorial of 9
+- [gen-es-primo-69.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-69.brakvo) — ¿Es primo 70? / Is 70 prime?
+- [gen-tabla-69.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-69.brakvo) — Tabla del 35 / Times table of 35
+- [gen-promedio-notas-69.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-69.brakvo) — Promedio de notas 69 / Grade average 69
+- [gen-mayor-lista-69.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-69.brakvo) — Mayor de [69, 35, 92, 8] / Largest of [69, 35, 92, 8]
+- [gen-filtrar-69.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-69.brakvo) — Filtrar mayores que 35 / Filter over 35
+- [gen-mapear-69.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-69.brakvo) — Multiplicar lista por 8 / Multiply list by 8
+- [gen-ordenar-69.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-69.brakvo) — Ordenar y sumar [69, 35, 92, 8] / Sort and sum [69, 35, 92, 8]
+- [gen-texto-titulo-69.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-69.brakvo) — Título: Juan de Carolina / Title: Juan from Carolina
+- [gen-texto-contar-69.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-69.brakvo) — Contar letras en juncos / Count letters in juncos
+- [gen-dinero-propina-69.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-69.brakvo) — Propina de $92 / Tip on $92
+- [gen-dinero-descuento-69.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-69.brakvo) — Descuento en $92 / Discount on $92
+- [gen-pagos-ivu-69.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-69.brakvo) — IVU de $92 / Tax on $92
+- [gen-pagos-cuotas-69.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-69.brakvo) — Cuotas de $276 / Installments of $276
+- [gen-estadistica-69.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-69.brakvo) — Estadística de [69, 35, 92, 8] / Statistics of [69, 35, 92, 8]
+- [gen-colores-rgb-69.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-69.brakvo) — RGB 138,105,184 a hex / RGB 138,105,184 to hex
+- [gen-colores-hsl-69.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-69.brakvo) — HSL 207 a hex / HSL 207 to hex
+- [gen-fechas-69.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-69.brakvo) — Días de 2069-12 / Days in 2069-12
+- [gen-aleatorio-69.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-69.brakvo) — Aleatorio semilla 69 / Random seed 69
+- [gen-personaje-69.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-69.brakvo) — Personaje semilla 69 / Character seed 69
+- [gen-mundo-69.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-69.brakvo) — Mundo semilla 69 / World seed 69
+- [gen-enemigo-69.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-69.brakvo) — Enemigo semilla 1069 / Enemy seed 1069
+- [gen-nombre-paleta-69.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-69.brakvo) — Nombre y paleta semilla 1069 / Name and palette seed 1069
+- [gen-melodia-nivel-69.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-69.brakvo) — Melodía y nivel semilla 1069 / Melody and level seed 1069
+- [gen-assets-sprite-69.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-69.brakvo) — Sprite semilla 1069 / Sprite seed 1069
+- [gen-juegos3d-distancia-69.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-69.brakvo) — Distancia 3D 35,8,9 / 3D distance 35,8,9
+- [gen-juegos3d-nivel-69.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-69.brakvo) — Nivel 3D semilla 69 / 3D level seed 69
+- [gen-voz-69.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-69.brakvo) — Nota 69 y ritmo 149 / Note 69 and rhythm 149
+- [gen-comunidad-69.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-69.brakvo) — Nivel con 1725 puntos / Level with 1725 points
+- [gen-nube-69.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-69.brakvo) — Nube: quedan de 6900 / Cloud: remaining of 6900
+- [gen-validacion-69.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-69.brakvo) — Validar usuario 69 / Validate user 69
+- [gen-hipotenusa-69.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-69.brakvo) — Hipotenusa 35 y 8 / Hypotenuse 35 and 8
+- [gen-mcd-mcm-69.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-69.brakvo) — MCD y MCM de 210 y 64 / GCD and LCM of 210 and 64
+- [gen-porcentaje-69.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-69.brakvo) — 74% de 920 / 74% of 920
+- [gen-temperatura-69.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-69.brakvo) — 49°C a Fahrenheit / 49°C to Fahrenheit
+- [gen-area-69.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-69.brakvo) — Área radio 35 / Area radius 35
+- [gen-interes-69.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-69.brakvo) — Interés $920 al 10% / Interest $920 at 10%
+- [gen-inventario-69.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-69.brakvo) — Inventario Gym Fuerte 69 / Inventory Gym Fuerte 69
+- [gen-carrito-69.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-69.brakvo) — Carrito 69 / Cart 69
+- [gen-estructura-69.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-69.brakvo) — Juan de Carolina / Juan from Carolina
+- [gen-persona-humana-69.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-69.brakvo) — Persona hombre 86 años / Person hombre 86 years
+- [gen-pagina-viva-69.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-69.brakvo) — Página Gym Fuerte uva / Page Gym Fuerte uva
+- [gen-plataforma-viva-69.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-69.brakvo) — Plataforma Carolina uva / Platform Carolina uva
+- [gen-app-viva-69.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-69.brakvo) — App Gym Fuerte uva / App Gym Fuerte uva
+- [gen-juego-vivo-69.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-69.brakvo) — Juego vivo semilla 1069 / Living game seed 1069
+- [gen-json-69.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-69.brakvo) — JSON de Juan nivel 35 / JSON of Juan level 35
+- [gen-mapas-69.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-69.brakvo) — Mapa de Juan / Map of Juan
+- [gen-listas-unicos-69.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-69.brakvo) — Únicos y trozos 69 / Unique and chunks 69
+- [gen-suma-rango-70.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-70.brakvo) — Suma de 1 a 700 / Sum 1 to 700
+- [gen-suma-cuadrados-70.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-70.brakvo) — Suma de cuadrados hasta 70 / Sum of squares up to 70
+- [gen-fibonacci-70.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-70.brakvo) — Fibonacci de 20 / Fibonacci of 20
+- [gen-factorial-70.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-70.brakvo) — Factorial de 10 / Factorial of 10
+- [gen-es-primo-70.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-70.brakvo) — ¿Es primo 71? / Is 71 prime?
+- [gen-tabla-70.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-70.brakvo) — Tabla del 42 / Times table of 42
+- [gen-promedio-notas-70.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-70.brakvo) — Promedio de notas 70 / Grade average 70
+- [gen-mayor-lista-70.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-70.brakvo) — Mayor de [70, 42, 15, 11] / Largest of [70, 42, 15, 11]
+- [gen-filtrar-70.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-70.brakvo) — Filtrar mayores que 42 / Filter over 42
+- [gen-mapear-70.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-70.brakvo) — Multiplicar lista por 11 / Multiply list by 11
+- [gen-ordenar-70.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-70.brakvo) — Ordenar y sumar [70, 42, 15, 11] / Sort and sum [70, 42, 15, 11]
+- [gen-texto-titulo-70.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-70.brakvo) — Título: Elena de Aguadilla / Title: Elena from Aguadilla
+- [gen-texto-contar-70.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-70.brakvo) — Contar letras en café / Count letters in café
+- [gen-dinero-propina-70.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-70.brakvo) — Propina de $15 / Tip on $15
+- [gen-dinero-descuento-70.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-70.brakvo) — Descuento en $15 / Discount on $15
+- [gen-pagos-ivu-70.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-70.brakvo) — IVU de $15 / Tax on $15
+- [gen-pagos-cuotas-70.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-70.brakvo) — Cuotas de $45 / Installments of $45
+- [gen-estadistica-70.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-70.brakvo) — Estadística de [70, 42, 15, 11] / Statistics of [70, 42, 15, 11]
+- [gen-colores-rgb-70.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-70.brakvo) — RGB 140,126,30 a hex / RGB 140,126,30 to hex
+- [gen-colores-hsl-70.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-70.brakvo) — HSL 210 a hex / HSL 210 to hex
+- [gen-fechas-70.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-70.brakvo) — Días de 2070-7 / Days in 2070-7
+- [gen-aleatorio-70.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-70.brakvo) — Aleatorio semilla 70 / Random seed 70
+- [gen-personaje-70.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-70.brakvo) — Personaje semilla 70 / Character seed 70
+- [gen-mundo-70.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-70.brakvo) — Mundo semilla 70 / World seed 70
+- [gen-enemigo-70.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-70.brakvo) — Enemigo semilla 1070 / Enemy seed 1070
+- [gen-nombre-paleta-70.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-70.brakvo) — Nombre y paleta semilla 1070 / Name and palette seed 1070
+- [gen-melodia-nivel-70.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-70.brakvo) — Melodía y nivel semilla 1070 / Melody and level seed 1070
+- [gen-assets-sprite-70.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-70.brakvo) — Sprite semilla 1070 / Sprite seed 1070
+- [gen-juegos3d-distancia-70.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-70.brakvo) — Distancia 3D 42,11,10 / 3D distance 42,11,10
+- [gen-juegos3d-nivel-70.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-70.brakvo) — Nivel 3D semilla 70 / 3D level seed 70
+- [gen-voz-70.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-70.brakvo) — Nota 70 y ritmo 150 / Note 70 and rhythm 150
+- [gen-comunidad-70.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-70.brakvo) — Nivel con 1750 puntos / Level with 1750 points
+- [gen-nube-70.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-70.brakvo) — Nube: quedan de 7000 / Cloud: remaining of 7000
+- [gen-validacion-70.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-70.brakvo) — Validar usuario 70 / Validate user 70
+- [gen-hipotenusa-70.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-70.brakvo) — Hipotenusa 42 y 11 / Hypotenuse 42 and 11
+- [gen-mcd-mcm-70.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-70.brakvo) — MCD y MCM de 252 y 88 / GCD and LCM of 252 and 88
+- [gen-porcentaje-70.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-70.brakvo) — 75% de 150 / 75% of 150
+- [gen-temperatura-70.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-70.brakvo) — 50°C a Fahrenheit / 50°C to Fahrenheit
+- [gen-area-70.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-70.brakvo) — Área radio 42 / Area radius 42
+- [gen-interes-70.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-70.brakvo) — Interés $150 al 13% / Interest $150 at 13%
+- [gen-inventario-70.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-70.brakvo) — Inventario Mi Tienda 70 / Inventory Mi Tienda 70
+- [gen-carrito-70.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-70.brakvo) — Carrito 70 / Cart 70
+- [gen-estructura-70.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-70.brakvo) — Elena de Aguadilla / Elena from Aguadilla
+- [gen-persona-humana-70.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-70.brakvo) — Persona mujer 52 años / Person mujer 52 years
+- [gen-pagina-viva-70.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-70.brakvo) — Página Mi Tienda neon / Page Mi Tienda neon
+- [gen-plataforma-viva-70.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-70.brakvo) — Plataforma Aguadilla neon / Platform Aguadilla neon
+- [gen-app-viva-70.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-70.brakvo) — App Mi Tienda neon / App Mi Tienda neon
+- [gen-juego-vivo-70.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-70.brakvo) — Juego vivo semilla 1070 / Living game seed 1070
+- [gen-json-70.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-70.brakvo) — JSON de Elena nivel 42 / JSON of Elena level 42
+- [gen-mapas-70.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-70.brakvo) — Mapa de Elena / Map of Elena
+- [gen-listas-unicos-70.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-70.brakvo) — Únicos y trozos 70 / Unique and chunks 70
+- [gen-suma-rango-71.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-71.brakvo) — Suma de 1 a 710 / Sum 1 to 710
+- [gen-suma-cuadrados-71.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-71.brakvo) — Suma de cuadrados hasta 71 / Sum of squares up to 71
+- [gen-fibonacci-71.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-71.brakvo) — Fibonacci de 21 / Fibonacci of 21
+- [gen-factorial-71.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-71.brakvo) — Factorial de 11 / Factorial of 11
+- [gen-es-primo-71.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-71.brakvo) — ¿Es primo 72? / Is 72 prime?
+- [gen-tabla-71.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-71.brakvo) — Tabla del 49 / Times table of 49
+- [gen-promedio-notas-71.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-71.brakvo) — Promedio de notas 71 / Grade average 71
+- [gen-mayor-lista-71.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-71.brakvo) — Mayor de [71, 49, 28, 14] / Largest of [71, 49, 28, 14]
+- [gen-filtrar-71.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-71.brakvo) — Filtrar mayores que 49 / Filter over 49
+- [gen-mapear-71.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-71.brakvo) — Multiplicar lista por 14 / Multiply list by 14
+- [gen-ordenar-71.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-71.brakvo) — Ordenar y sumar [71, 49, 28, 14] / Sort and sum [71, 49, 28, 14]
+- [gen-texto-titulo-71.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-71.brakvo) — Título: Carlos de Yauco / Title: Carlos from Yauco
+- [gen-texto-contar-71.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-71.brakvo) — Contar letras en futuro / Count letters in futuro
+- [gen-dinero-propina-71.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-71.brakvo) — Propina de $28 / Tip on $28
+- [gen-dinero-descuento-71.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-71.brakvo) — Descuento en $28 / Discount on $28
+- [gen-pagos-ivu-71.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-71.brakvo) — IVU de $28 / Tax on $28
+- [gen-pagos-cuotas-71.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-71.brakvo) — Cuotas de $84 / Installments of $84
+- [gen-estadistica-71.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-71.brakvo) — Estadística de [71, 49, 28, 14] / Statistics of [71, 49, 28, 14]
+- [gen-colores-rgb-71.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-71.brakvo) — RGB 142,147,56 a hex / RGB 142,147,56 to hex
+- [gen-colores-hsl-71.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-71.brakvo) — HSL 213 a hex / HSL 213 to hex
+- [gen-fechas-71.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-71.brakvo) — Días de 2071-2 / Days in 2071-2
+- [gen-aleatorio-71.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-71.brakvo) — Aleatorio semilla 71 / Random seed 71
+- [gen-personaje-71.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-71.brakvo) — Personaje semilla 71 / Character seed 71
+- [gen-mundo-71.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-71.brakvo) — Mundo semilla 71 / World seed 71
+- [gen-enemigo-71.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-71.brakvo) — Enemigo semilla 1071 / Enemy seed 1071
+- [gen-nombre-paleta-71.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-71.brakvo) — Nombre y paleta semilla 1071 / Name and palette seed 1071
+- [gen-melodia-nivel-71.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-71.brakvo) — Melodía y nivel semilla 1071 / Melody and level seed 1071
+- [gen-assets-sprite-71.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-71.brakvo) — Sprite semilla 1071 / Sprite seed 1071
+- [gen-juegos3d-distancia-71.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-71.brakvo) — Distancia 3D 49,14,11 / 3D distance 49,14,11
+- [gen-juegos3d-nivel-71.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-71.brakvo) — Nivel 3D semilla 71 / 3D level seed 71
+- [gen-voz-71.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-71.brakvo) — Nota 71 y ritmo 151 / Note 71 and rhythm 151
+- [gen-comunidad-71.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-71.brakvo) — Nivel con 1775 puntos / Level with 1775 points
+- [gen-nube-71.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-71.brakvo) — Nube: quedan de 7100 / Cloud: remaining of 7100
+- [gen-validacion-71.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-71.brakvo) — Validar usuario 71 / Validate user 71
+- [gen-hipotenusa-71.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-71.brakvo) — Hipotenusa 49 y 14 / Hypotenuse 49 and 14
+- [gen-mcd-mcm-71.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-71.brakvo) — MCD y MCM de 294 y 112 / GCD and LCM of 294 and 112
+- [gen-porcentaje-71.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-71.brakvo) — 76% de 280 / 76% of 280
+- [gen-temperatura-71.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-71.brakvo) — 51°C a Fahrenheit / 51°C to Fahrenheit
+- [gen-area-71.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-71.brakvo) — Área radio 49 / Area radius 49
+- [gen-interes-71.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-71.brakvo) — Interés $280 al 4% / Interest $280 at 4%
+- [gen-inventario-71.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-71.brakvo) — Inventario Panadería Sol 71 / Inventory Panadería Sol 71
+- [gen-carrito-71.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-71.brakvo) — Carrito 71 / Cart 71
+- [gen-estructura-71.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-71.brakvo) — Carlos de Yauco / Carlos from Yauco
+- [gen-persona-humana-71.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-71.brakvo) — Persona hombre 18 años / Person hombre 18 years
+- [gen-pagina-viva-71.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-71.brakvo) — Página Panadería Sol oro / Page Panadería Sol oro
+- [gen-plataforma-viva-71.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-71.brakvo) — Plataforma Yauco oro / Platform Yauco oro
+- [gen-app-viva-71.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-71.brakvo) — App Panadería Sol oro / App Panadería Sol oro
+- [gen-juego-vivo-71.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-71.brakvo) — Juego vivo semilla 1071 / Living game seed 1071
+- [gen-json-71.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-71.brakvo) — JSON de Carlos nivel 49 / JSON of Carlos level 49
+- [gen-mapas-71.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-71.brakvo) — Mapa de Carlos / Map of Carlos
+- [gen-listas-unicos-71.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-71.brakvo) — Únicos y trozos 71 / Unique and chunks 71
+- [gen-suma-rango-72.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-72.brakvo) — Suma de 1 a 720 / Sum 1 to 720
+- [gen-suma-cuadrados-72.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-72.brakvo) — Suma de cuadrados hasta 72 / Sum of squares up to 72
+- [gen-fibonacci-72.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-72.brakvo) — Fibonacci de 22 / Fibonacci of 22
+- [gen-factorial-72.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-72.brakvo) — Factorial de 12 / Factorial of 12
+- [gen-es-primo-72.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-72.brakvo) — ¿Es primo 73? / Is 73 prime?
+- [gen-tabla-72.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-72.brakvo) — Tabla del 6 / Times table of 6
+- [gen-promedio-notas-72.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-72.brakvo) — Promedio de notas 72 / Grade average 72
+- [gen-mayor-lista-72.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-72.brakvo) — Mayor de [72, 6, 41, 17] / Largest of [72, 6, 41, 17]
+- [gen-filtrar-72.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-72.brakvo) — Filtrar mayores que 6 / Filter over 6
+- [gen-mapear-72.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-72.brakvo) — Multiplicar lista por 17 / Multiply list by 17
+- [gen-ordenar-72.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-72.brakvo) — Ordenar y sumar [72, 6, 41, 17] / Sort and sum [72, 6, 41, 17]
+- [gen-texto-titulo-72.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-72.brakvo) — Título: Sofía de Dorado / Title: Sofía from Dorado
+- [gen-texto-contar-72.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-72.brakvo) — Contar letras en playa / Count letters in playa
+- [gen-dinero-propina-72.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-72.brakvo) — Propina de $41 / Tip on $41
+- [gen-dinero-descuento-72.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-72.brakvo) — Descuento en $41 / Discount on $41
+- [gen-pagos-ivu-72.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-72.brakvo) — IVU de $41 / Tax on $41
+- [gen-pagos-cuotas-72.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-72.brakvo) — Cuotas de $123 / Installments of $123
+- [gen-estadistica-72.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-72.brakvo) — Estadística de [72, 6, 41, 17] / Statistics of [72, 6, 41, 17]
+- [gen-colores-rgb-72.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-72.brakvo) — RGB 144,18,82 a hex / RGB 144,18,82 to hex
+- [gen-colores-hsl-72.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-72.brakvo) — HSL 216 a hex / HSL 216 to hex
+- [gen-fechas-72.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-72.brakvo) — Días de 2072-7 / Days in 2072-7
+- [gen-aleatorio-72.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-72.brakvo) — Aleatorio semilla 72 / Random seed 72
+- [gen-personaje-72.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-72.brakvo) — Personaje semilla 72 / Character seed 72
+- [gen-mundo-72.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-72.brakvo) — Mundo semilla 72 / World seed 72
+- [gen-enemigo-72.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-72.brakvo) — Enemigo semilla 1072 / Enemy seed 1072
+- [gen-nombre-paleta-72.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-72.brakvo) — Nombre y paleta semilla 1072 / Name and palette seed 1072
+- [gen-melodia-nivel-72.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-72.brakvo) — Melodía y nivel semilla 1072 / Melody and level seed 1072
+- [gen-assets-sprite-72.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-72.brakvo) — Sprite semilla 1072 / Sprite seed 1072
+- [gen-juegos3d-distancia-72.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-72.brakvo) — Distancia 3D 6,17,12 / 3D distance 6,17,12
+- [gen-juegos3d-nivel-72.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-72.brakvo) — Nivel 3D semilla 72 / 3D level seed 72
+- [gen-voz-72.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-72.brakvo) — Nota 72 y ritmo 152 / Note 72 and rhythm 152
+- [gen-comunidad-72.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-72.brakvo) — Nivel con 1800 puntos / Level with 1800 points
+- [gen-nube-72.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-72.brakvo) — Nube: quedan de 7200 / Cloud: remaining of 7200
+- [gen-validacion-72.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-72.brakvo) — Validar usuario 72 / Validate user 72
+- [gen-hipotenusa-72.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-72.brakvo) — Hipotenusa 6 y 17 / Hypotenuse 6 and 17
+- [gen-mcd-mcm-72.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-72.brakvo) — MCD y MCM de 36 y 136 / GCD and LCM of 36 and 136
+- [gen-porcentaje-72.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-72.brakvo) — 77% de 410 / 77% of 410
+- [gen-temperatura-72.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-72.brakvo) — 52°C a Fahrenheit / 52°C to Fahrenheit
+- [gen-area-72.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-72.brakvo) — Área radio 6 / Area radius 6
+- [gen-interes-72.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-72.brakvo) — Interés $410 al 7% / Interest $410 at 7%
+- [gen-inventario-72.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-72.brakvo) — Inventario Estudio Arte 72 / Inventory Estudio Arte 72
+- [gen-carrito-72.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-72.brakvo) — Carrito 72 / Cart 72
+- [gen-estructura-72.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-72.brakvo) — Sofía de Dorado / Sofía from Dorado
+- [gen-persona-humana-72.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-72.brakvo) — Persona mujer 55 años / Person mujer 55 years
+- [gen-pagina-viva-72.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-72.brakvo) — Página Estudio Arte aurora / Page Estudio Arte aurora
+- [gen-plataforma-viva-72.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-72.brakvo) — Plataforma Dorado aurora / Platform Dorado aurora
+- [gen-app-viva-72.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-72.brakvo) — App Estudio Arte aurora / App Estudio Arte aurora
+- [gen-juego-vivo-72.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-72.brakvo) — Juego vivo semilla 1072 / Living game seed 1072
+- [gen-json-72.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-72.brakvo) — JSON de Sofía nivel 6 / JSON of Sofía level 6
+- [gen-mapas-72.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-72.brakvo) — Mapa de Sofía / Map of Sofía
+- [gen-listas-unicos-72.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-72.brakvo) — Únicos y trozos 72 / Unique and chunks 72
+- [gen-suma-rango-73.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-73.brakvo) — Suma de 1 a 730 / Sum 1 to 730
+- [gen-suma-cuadrados-73.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-73.brakvo) — Suma de cuadrados hasta 73 / Sum of squares up to 73
+- [gen-fibonacci-73.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-73.brakvo) — Fibonacci de 23 / Fibonacci of 23
+- [gen-factorial-73.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-73.brakvo) — Factorial de 13 / Factorial of 13
+- [gen-es-primo-73.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-73.brakvo) — ¿Es primo 74? / Is 74 prime?
+- [gen-tabla-73.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-73.brakvo) — Tabla del 13 / Times table of 13
+- [gen-promedio-notas-73.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-73.brakvo) — Promedio de notas 73 / Grade average 73
+- [gen-mayor-lista-73.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-73.brakvo) — Mayor de [73, 13, 54, 20] / Largest of [73, 13, 54, 20]
+- [gen-filtrar-73.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-73.brakvo) — Filtrar mayores que 13 / Filter over 13
+- [gen-mapear-73.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-73.brakvo) — Multiplicar lista por 20 / Multiply list by 20
+- [gen-ordenar-73.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-73.brakvo) — Ordenar y sumar [73, 13, 54, 20] / Sort and sum [73, 13, 54, 20]
+- [gen-texto-titulo-73.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-73.brakvo) — Título: Diego de Coamo / Title: Diego from Coamo
+- [gen-texto-contar-73.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-73.brakvo) — Contar letras en música / Count letters in música
+- [gen-dinero-propina-73.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-73.brakvo) — Propina de $54 / Tip on $54
+- [gen-dinero-descuento-73.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-73.brakvo) — Descuento en $54 / Discount on $54
+- [gen-pagos-ivu-73.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-73.brakvo) — IVU de $54 / Tax on $54
+- [gen-pagos-cuotas-73.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-73.brakvo) — Cuotas de $162 / Installments of $162
+- [gen-estadistica-73.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-73.brakvo) — Estadística de [73, 13, 54, 20] / Statistics of [73, 13, 54, 20]
+- [gen-colores-rgb-73.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-73.brakvo) — RGB 146,39,108 a hex / RGB 146,39,108 to hex
+- [gen-colores-hsl-73.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-73.brakvo) — HSL 219 a hex / HSL 219 to hex
+- [gen-fechas-73.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-73.brakvo) — Días de 2073-2 / Days in 2073-2
+- [gen-aleatorio-73.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-73.brakvo) — Aleatorio semilla 73 / Random seed 73
+- [gen-personaje-73.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-73.brakvo) — Personaje semilla 73 / Character seed 73
+- [gen-mundo-73.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-73.brakvo) — Mundo semilla 73 / World seed 73
+- [gen-enemigo-73.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-73.brakvo) — Enemigo semilla 1073 / Enemy seed 1073
+- [gen-nombre-paleta-73.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-73.brakvo) — Nombre y paleta semilla 1073 / Name and palette seed 1073
+- [gen-melodia-nivel-73.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-73.brakvo) — Melodía y nivel semilla 1073 / Melody and level seed 1073
+- [gen-assets-sprite-73.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-73.brakvo) — Sprite semilla 1073 / Sprite seed 1073
+- [gen-juegos3d-distancia-73.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-73.brakvo) — Distancia 3D 13,20,13 / 3D distance 13,20,13
+- [gen-juegos3d-nivel-73.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-73.brakvo) — Nivel 3D semilla 73 / 3D level seed 73
+- [gen-voz-73.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-73.brakvo) — Nota 73 y ritmo 153 / Note 73 and rhythm 153
+- [gen-comunidad-73.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-73.brakvo) — Nivel con 1825 puntos / Level with 1825 points
+- [gen-nube-73.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-73.brakvo) — Nube: quedan de 7300 / Cloud: remaining of 7300
+- [gen-validacion-73.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-73.brakvo) — Validar usuario 73 / Validate user 73
+- [gen-hipotenusa-73.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-73.brakvo) — Hipotenusa 13 y 20 / Hypotenuse 13 and 20
+- [gen-mcd-mcm-73.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-73.brakvo) — MCD y MCM de 78 y 160 / GCD and LCM of 78 and 160
+- [gen-porcentaje-73.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-73.brakvo) — 78% de 540 / 78% of 540
+- [gen-temperatura-73.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-73.brakvo) — 53°C a Fahrenheit / 53°C to Fahrenheit
+- [gen-area-73.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-73.brakvo) — Área radio 13 / Area radius 13
+- [gen-interes-73.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-73.brakvo) — Interés $540 al 10% / Interest $540 at 10%
+- [gen-inventario-73.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-73.brakvo) — Inventario Tacos Pepe 73 / Inventory Tacos Pepe 73
+- [gen-carrito-73.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-73.brakvo) — Carrito 73 / Cart 73
+- [gen-estructura-73.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-73.brakvo) — Diego de Coamo / Diego from Coamo
+- [gen-persona-humana-73.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-73.brakvo) — Persona hombre 21 años / Person hombre 21 years
+- [gen-pagina-viva-73.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-73.brakvo) — Página Tacos Pepe tropical / Page Tacos Pepe tropical
+- [gen-plataforma-viva-73.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-73.brakvo) — Plataforma Coamo tropical / Platform Coamo tropical
+- [gen-app-viva-73.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-73.brakvo) — App Tacos Pepe tropical / App Tacos Pepe tropical
+- [gen-juego-vivo-73.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-73.brakvo) — Juego vivo semilla 1073 / Living game seed 1073
+- [gen-json-73.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-73.brakvo) — JSON de Diego nivel 13 / JSON of Diego level 13
+- [gen-mapas-73.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-73.brakvo) — Mapa de Diego / Map of Diego
+- [gen-listas-unicos-73.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-73.brakvo) — Únicos y trozos 73 / Unique and chunks 73
+- [gen-suma-rango-74.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-74.brakvo) — Suma de 1 a 740 / Sum 1 to 740
+- [gen-suma-cuadrados-74.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-74.brakvo) — Suma de cuadrados hasta 74 / Sum of squares up to 74
+- [gen-fibonacci-74.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-74.brakvo) — Fibonacci de 24 / Fibonacci of 24
+- [gen-factorial-74.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-74.brakvo) — Factorial de 14 / Factorial of 14
+- [gen-es-primo-74.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-74.brakvo) — ¿Es primo 75? / Is 75 prime?
+- [gen-tabla-74.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-74.brakvo) — Tabla del 20 / Times table of 20
+- [gen-promedio-notas-74.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-74.brakvo) — Promedio de notas 74 / Grade average 74
+- [gen-mayor-lista-74.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-74.brakvo) — Mayor de [74, 20, 67, 23] / Largest of [74, 20, 67, 23]
+- [gen-filtrar-74.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-74.brakvo) — Filtrar mayores que 20 / Filter over 20
+- [gen-mapear-74.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-74.brakvo) — Multiplicar lista por 23 / Multiply list by 23
+- [gen-ordenar-74.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-74.brakvo) — Ordenar y sumar [74, 20, 67, 23] / Sort and sum [74, 20, 67, 23]
+- [gen-texto-titulo-74.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-74.brakvo) — Título: Valeria de Caguas / Title: Valeria from Caguas
+- [gen-texto-contar-74.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-74.brakvo) — Contar letras en isla / Count letters in isla
+- [gen-dinero-propina-74.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-74.brakvo) — Propina de $67 / Tip on $67
+- [gen-dinero-descuento-74.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-74.brakvo) — Descuento en $67 / Discount on $67
+- [gen-pagos-ivu-74.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-74.brakvo) — IVU de $67 / Tax on $67
+- [gen-pagos-cuotas-74.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-74.brakvo) — Cuotas de $201 / Installments of $201
+- [gen-estadistica-74.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-74.brakvo) — Estadística de [74, 20, 67, 23] / Statistics of [74, 20, 67, 23]
+- [gen-colores-rgb-74.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-74.brakvo) — RGB 148,60,134 a hex / RGB 148,60,134 to hex
+- [gen-colores-hsl-74.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-74.brakvo) — HSL 222 a hex / HSL 222 to hex
+- [gen-fechas-74.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-74.brakvo) — Días de 2074-9 / Days in 2074-9
+- [gen-aleatorio-74.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-74.brakvo) — Aleatorio semilla 74 / Random seed 74
+- [gen-personaje-74.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-74.brakvo) — Personaje semilla 74 / Character seed 74
+- [gen-mundo-74.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-74.brakvo) — Mundo semilla 74 / World seed 74
+- [gen-enemigo-74.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-74.brakvo) — Enemigo semilla 1074 / Enemy seed 1074
+- [gen-nombre-paleta-74.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-74.brakvo) — Nombre y paleta semilla 1074 / Name and palette seed 1074
+- [gen-melodia-nivel-74.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-74.brakvo) — Melodía y nivel semilla 1074 / Melody and level seed 1074
+- [gen-assets-sprite-74.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-74.brakvo) — Sprite semilla 1074 / Sprite seed 1074
+- [gen-juegos3d-distancia-74.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-74.brakvo) — Distancia 3D 20,23,14 / 3D distance 20,23,14
+- [gen-juegos3d-nivel-74.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-74.brakvo) — Nivel 3D semilla 74 / 3D level seed 74
+- [gen-voz-74.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-74.brakvo) — Nota 74 y ritmo 154 / Note 74 and rhythm 154
+- [gen-comunidad-74.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-74.brakvo) — Nivel con 1850 puntos / Level with 1850 points
+- [gen-nube-74.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-74.brakvo) — Nube: quedan de 7400 / Cloud: remaining of 7400
+- [gen-validacion-74.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-74.brakvo) — Validar usuario 74 / Validate user 74
+- [gen-hipotenusa-74.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-74.brakvo) — Hipotenusa 20 y 23 / Hypotenuse 20 and 23
+- [gen-mcd-mcm-74.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-74.brakvo) — MCD y MCM de 120 y 184 / GCD and LCM of 120 and 184
+- [gen-porcentaje-74.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-74.brakvo) — 79% de 670 / 79% of 670
+- [gen-temperatura-74.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-74.brakvo) — 54°C a Fahrenheit / 54°C to Fahrenheit
+- [gen-area-74.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-74.brakvo) — Área radio 20 / Area radius 20
+- [gen-interes-74.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-74.brakvo) — Interés $670 al 13% / Interest $670 at 13%
+- [gen-inventario-74.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-74.brakvo) — Inventario Taller Bravo 74 / Inventory Taller Bravo 74
+- [gen-carrito-74.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-74.brakvo) — Carrito 74 / Cart 74
+- [gen-estructura-74.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-74.brakvo) — Valeria de Caguas / Valeria from Caguas
+- [gen-persona-humana-74.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-74.brakvo) — Persona mujer 58 años / Person mujer 58 years
+- [gen-pagina-viva-74.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-74.brakvo) — Página Taller Bravo fuego / Page Taller Bravo fuego
+- [gen-plataforma-viva-74.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-74.brakvo) — Plataforma Caguas fuego / Platform Caguas fuego
+- [gen-app-viva-74.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-74.brakvo) — App Taller Bravo fuego / App Taller Bravo fuego
+- [gen-juego-vivo-74.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-74.brakvo) — Juego vivo semilla 1074 / Living game seed 1074
+- [gen-json-74.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-74.brakvo) — JSON de Valeria nivel 20 / JSON of Valeria level 20
+- [gen-mapas-74.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-74.brakvo) — Mapa de Valeria / Map of Valeria
+- [gen-listas-unicos-74.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-74.brakvo) — Únicos y trozos 74 / Unique and chunks 74
+- [gen-suma-rango-75.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-75.brakvo) — Suma de 1 a 750 / Sum 1 to 750
+- [gen-suma-cuadrados-75.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-75.brakvo) — Suma de cuadrados hasta 75 / Sum of squares up to 75
+- [gen-fibonacci-75.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-75.brakvo) — Fibonacci de 0 / Fibonacci of 0
+- [gen-factorial-75.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-75.brakvo) — Factorial de 0 / Factorial of 0
+- [gen-es-primo-75.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-75.brakvo) — ¿Es primo 76? / Is 76 prime?
+- [gen-tabla-75.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-75.brakvo) — Tabla del 27 / Times table of 27
+- [gen-promedio-notas-75.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-75.brakvo) — Promedio de notas 75 / Grade average 75
+- [gen-mayor-lista-75.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-75.brakvo) — Mayor de [75, 27, 80, 26] / Largest of [75, 27, 80, 26]
+- [gen-filtrar-75.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-75.brakvo) — Filtrar mayores que 27 / Filter over 27
+- [gen-mapear-75.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-75.brakvo) — Multiplicar lista por 26 / Multiply list by 26
+- [gen-ordenar-75.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-75.brakvo) — Ordenar y sumar [75, 27, 80, 26] / Sort and sum [75, 27, 80, 26]
+- [gen-texto-titulo-75.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-75.brakvo) — Título: Andrés de Arecibo / Title: Andrés from Arecibo
+- [gen-texto-contar-75.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-75.brakvo) — Contar letras en montaña / Count letters in montaña
+- [gen-dinero-propina-75.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-75.brakvo) — Propina de $80 / Tip on $80
+- [gen-dinero-descuento-75.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-75.brakvo) — Descuento en $80 / Discount on $80
+- [gen-pagos-ivu-75.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-75.brakvo) — IVU de $80 / Tax on $80
+- [gen-pagos-cuotas-75.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-75.brakvo) — Cuotas de $240 / Installments of $240
+- [gen-estadistica-75.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-75.brakvo) — Estadística de [75, 27, 80, 26] / Statistics of [75, 27, 80, 26]
+- [gen-colores-rgb-75.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-75.brakvo) — RGB 150,81,160 a hex / RGB 150,81,160 to hex
+- [gen-colores-hsl-75.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-75.brakvo) — HSL 225 a hex / HSL 225 to hex
+- [gen-fechas-75.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-75.brakvo) — Días de 2075-4 / Days in 2075-4
+- [gen-aleatorio-75.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-75.brakvo) — Aleatorio semilla 75 / Random seed 75
+- [gen-personaje-75.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-75.brakvo) — Personaje semilla 75 / Character seed 75
+- [gen-mundo-75.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-75.brakvo) — Mundo semilla 75 / World seed 75
+- [gen-enemigo-75.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-75.brakvo) — Enemigo semilla 1075 / Enemy seed 1075
+- [gen-nombre-paleta-75.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-75.brakvo) — Nombre y paleta semilla 1075 / Name and palette seed 1075
+- [gen-melodia-nivel-75.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-75.brakvo) — Melodía y nivel semilla 1075 / Melody and level seed 1075
+- [gen-assets-sprite-75.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-75.brakvo) — Sprite semilla 1075 / Sprite seed 1075
+- [gen-juegos3d-distancia-75.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-75.brakvo) — Distancia 3D 27,26,15 / 3D distance 27,26,15
+- [gen-juegos3d-nivel-75.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-75.brakvo) — Nivel 3D semilla 75 / 3D level seed 75
+- [gen-voz-75.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-75.brakvo) — Nota 75 y ritmo 155 / Note 75 and rhythm 155
+- [gen-comunidad-75.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-75.brakvo) — Nivel con 1875 puntos / Level with 1875 points
+- [gen-nube-75.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-75.brakvo) — Nube: quedan de 7500 / Cloud: remaining of 7500
+- [gen-validacion-75.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-75.brakvo) — Validar usuario 75 / Validate user 75
+- [gen-hipotenusa-75.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-75.brakvo) — Hipotenusa 27 y 26 / Hypotenuse 27 and 26
+- [gen-mcd-mcm-75.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-75.brakvo) — MCD y MCM de 162 y 208 / GCD and LCM of 162 and 208
+- [gen-porcentaje-75.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-75.brakvo) — 80% de 800 / 80% of 800
+- [gen-temperatura-75.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-75.brakvo) — 55°C a Fahrenheit / 55°C to Fahrenheit
+- [gen-area-75.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-75.brakvo) — Área radio 27 / Area radius 27
+- [gen-interes-75.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-75.brakvo) — Interés $800 al 4% / Interest $800 at 4%
+- [gen-inventario-75.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-75.brakvo) — Inventario Colmado Luna 75 / Inventory Colmado Luna 75
+- [gen-carrito-75.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-75.brakvo) — Carrito 75 / Cart 75
+- [gen-estructura-75.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-75.brakvo) — Andrés de Arecibo / Andrés from Arecibo
+- [gen-persona-humana-75.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-75.brakvo) — Persona hombre 24 años / Person hombre 24 years
+- [gen-pagina-viva-75.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-75.brakvo) — Página Colmado Luna oceano / Page Colmado Luna oceano
+- [gen-plataforma-viva-75.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-75.brakvo) — Plataforma Arecibo oceano / Platform Arecibo oceano
+- [gen-app-viva-75.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-75.brakvo) — App Colmado Luna oceano / App Colmado Luna oceano
+- [gen-juego-vivo-75.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-75.brakvo) — Juego vivo semilla 1075 / Living game seed 1075
+- [gen-json-75.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-75.brakvo) — JSON de Andrés nivel 27 / JSON of Andrés level 27
+- [gen-mapas-75.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-75.brakvo) — Mapa de Andrés / Map of Andrés
+- [gen-listas-unicos-75.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-75.brakvo) — Únicos y trozos 75 / Unique and chunks 75
+- [gen-suma-rango-76.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-76.brakvo) — Suma de 1 a 760 / Sum 1 to 760
+- [gen-suma-cuadrados-76.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-76.brakvo) — Suma de cuadrados hasta 76 / Sum of squares up to 76
+- [gen-fibonacci-76.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-76.brakvo) — Fibonacci de 1 / Fibonacci of 1
+- [gen-factorial-76.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-76.brakvo) — Factorial de 1 / Factorial of 1
+- [gen-es-primo-76.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-76.brakvo) — ¿Es primo 77? / Is 77 prime?
+- [gen-tabla-76.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-76.brakvo) — Tabla del 34 / Times table of 34
+- [gen-promedio-notas-76.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-76.brakvo) — Promedio de notas 76 / Grade average 76
+- [gen-mayor-lista-76.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-76.brakvo) — Mayor de [76, 34, 93, 29] / Largest of [76, 34, 93, 29]
+- [gen-filtrar-76.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-76.brakvo) — Filtrar mayores que 34 / Filter over 34
+- [gen-mapear-76.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-76.brakvo) — Multiplicar lista por 29 / Multiply list by 29
+- [gen-ordenar-76.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-76.brakvo) — Ordenar y sumar [76, 34, 93, 29] / Sort and sum [76, 34, 93, 29]
+- [gen-texto-titulo-76.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-76.brakvo) — Título: Isabel de Guaynabo / Title: Isabel from Guaynabo
+- [gen-texto-contar-76.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-76.brakvo) — Contar letras en juego / Count letters in juego
+- [gen-dinero-propina-76.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-76.brakvo) — Propina de $93 / Tip on $93
+- [gen-dinero-descuento-76.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-76.brakvo) — Descuento en $93 / Discount on $93
+- [gen-pagos-ivu-76.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-76.brakvo) — IVU de $93 / Tax on $93
+- [gen-pagos-cuotas-76.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-76.brakvo) — Cuotas de $279 / Installments of $279
+- [gen-estadistica-76.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-76.brakvo) — Estadística de [76, 34, 93, 29] / Statistics of [76, 34, 93, 29]
+- [gen-colores-rgb-76.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-76.brakvo) — RGB 152,102,186 a hex / RGB 152,102,186 to hex
+- [gen-colores-hsl-76.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-76.brakvo) — HSL 228 a hex / HSL 228 to hex
+- [gen-fechas-76.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-76.brakvo) — Días de 2076-11 / Days in 2076-11
+- [gen-aleatorio-76.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-76.brakvo) — Aleatorio semilla 76 / Random seed 76
+- [gen-personaje-76.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-76.brakvo) — Personaje semilla 76 / Character seed 76
+- [gen-mundo-76.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-76.brakvo) — Mundo semilla 76 / World seed 76
+- [gen-enemigo-76.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-76.brakvo) — Enemigo semilla 1076 / Enemy seed 1076
+- [gen-nombre-paleta-76.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-76.brakvo) — Nombre y paleta semilla 1076 / Name and palette seed 1076
+- [gen-melodia-nivel-76.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-76.brakvo) — Melodía y nivel semilla 1076 / Melody and level seed 1076
+- [gen-assets-sprite-76.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-76.brakvo) — Sprite semilla 1076 / Sprite seed 1076
+- [gen-juegos3d-distancia-76.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-76.brakvo) — Distancia 3D 34,29,16 / 3D distance 34,29,16
+- [gen-juegos3d-nivel-76.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-76.brakvo) — Nivel 3D semilla 76 / 3D level seed 76
+- [gen-voz-76.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-76.brakvo) — Nota 76 y ritmo 156 / Note 76 and rhythm 156
+- [gen-comunidad-76.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-76.brakvo) — Nivel con 1900 puntos / Level with 1900 points
+- [gen-nube-76.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-76.brakvo) — Nube: quedan de 7600 / Cloud: remaining of 7600
+- [gen-validacion-76.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-76.brakvo) — Validar usuario 76 / Validate user 76
+- [gen-hipotenusa-76.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-76.brakvo) — Hipotenusa 34 y 29 / Hypotenuse 34 and 29
+- [gen-mcd-mcm-76.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-76.brakvo) — MCD y MCM de 204 y 232 / GCD and LCM of 204 and 232
+- [gen-porcentaje-76.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-76.brakvo) — 81% de 930 / 81% of 930
+- [gen-temperatura-76.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-76.brakvo) — 56°C a Fahrenheit / 56°C to Fahrenheit
+- [gen-area-76.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-76.brakvo) — Área radio 34 / Area radius 34
+- [gen-interes-76.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-76.brakvo) — Interés $930 al 7% / Interest $930 at 7%
+- [gen-inventario-76.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-76.brakvo) — Inventario Flores Rosa 76 / Inventory Flores Rosa 76
+- [gen-carrito-76.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-76.brakvo) — Carrito 76 / Cart 76
+- [gen-estructura-76.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-76.brakvo) — Isabel de Guaynabo / Isabel from Guaynabo
+- [gen-persona-humana-76.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-76.brakvo) — Persona mujer 61 años / Person mujer 61 years
+- [gen-pagina-viva-76.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-76.brakvo) — Página Flores Rosa rosa / Page Flores Rosa rosa
+- [gen-plataforma-viva-76.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-76.brakvo) — Plataforma Guaynabo rosa / Platform Guaynabo rosa
+- [gen-app-viva-76.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-76.brakvo) — App Flores Rosa rosa / App Flores Rosa rosa
+- [gen-juego-vivo-76.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-76.brakvo) — Juego vivo semilla 1076 / Living game seed 1076
+- [gen-json-76.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-76.brakvo) — JSON de Isabel nivel 34 / JSON of Isabel level 34
+- [gen-mapas-76.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-76.brakvo) — Mapa de Isabel / Map of Isabel
+- [gen-listas-unicos-76.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-76.brakvo) — Únicos y trozos 76 / Unique and chunks 76
+- [gen-suma-rango-77.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-77.brakvo) — Suma de 1 a 770 / Sum 1 to 770
+- [gen-suma-cuadrados-77.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-77.brakvo) — Suma de cuadrados hasta 77 / Sum of squares up to 77
+- [gen-fibonacci-77.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-77.brakvo) — Fibonacci de 2 / Fibonacci of 2
+- [gen-factorial-77.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-77.brakvo) — Factorial de 2 / Factorial of 2
+- [gen-es-primo-77.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-77.brakvo) — ¿Es primo 78? / Is 78 prime?
+- [gen-tabla-77.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-77.brakvo) — Tabla del 41 / Times table of 41
+- [gen-promedio-notas-77.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-77.brakvo) — Promedio de notas 77 / Grade average 77
+- [gen-mayor-lista-77.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-77.brakvo) — Mayor de [77, 41, 16, 32] / Largest of [77, 41, 16, 32]
+- [gen-filtrar-77.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-77.brakvo) — Filtrar mayores que 41 / Filter over 41
+- [gen-mapear-77.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-77.brakvo) — Multiplicar lista por 32 / Multiply list by 32
+- [gen-ordenar-77.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-77.brakvo) — Ordenar y sumar [77, 41, 16, 32] / Sort and sum [77, 41, 16, 32]
+- [gen-texto-titulo-77.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-77.brakvo) — Título: Fernando de Manatí / Title: Fernando from Manatí
+- [gen-texto-contar-77.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-77.brakvo) — Contar letras en corazón / Count letters in corazón
+- [gen-dinero-propina-77.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-77.brakvo) — Propina de $16 / Tip on $16
+- [gen-dinero-descuento-77.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-77.brakvo) — Descuento en $16 / Discount on $16
+- [gen-pagos-ivu-77.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-77.brakvo) — IVU de $16 / Tax on $16
+- [gen-pagos-cuotas-77.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-77.brakvo) — Cuotas de $48 / Installments of $48
+- [gen-estadistica-77.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-77.brakvo) — Estadística de [77, 41, 16, 32] / Statistics of [77, 41, 16, 32]
+- [gen-colores-rgb-77.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-77.brakvo) — RGB 154,123,32 a hex / RGB 154,123,32 to hex
+- [gen-colores-hsl-77.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-77.brakvo) — HSL 231 a hex / HSL 231 to hex
+- [gen-fechas-77.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-77.brakvo) — Días de 2077-6 / Days in 2077-6
+- [gen-aleatorio-77.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-77.brakvo) — Aleatorio semilla 77 / Random seed 77
+- [gen-personaje-77.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-77.brakvo) — Personaje semilla 77 / Character seed 77
+- [gen-mundo-77.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-77.brakvo) — Mundo semilla 77 / World seed 77
+- [gen-enemigo-77.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-77.brakvo) — Enemigo semilla 1077 / Enemy seed 1077
+- [gen-nombre-paleta-77.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-77.brakvo) — Nombre y paleta semilla 1077 / Name and palette seed 1077
+- [gen-melodia-nivel-77.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-77.brakvo) — Melodía y nivel semilla 1077 / Melody and level seed 1077
+- [gen-assets-sprite-77.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-77.brakvo) — Sprite semilla 1077 / Sprite seed 1077
+- [gen-juegos3d-distancia-77.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-77.brakvo) — Distancia 3D 41,32,17 / 3D distance 41,32,17
+- [gen-juegos3d-nivel-77.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-77.brakvo) — Nivel 3D semilla 77 / 3D level seed 77
+- [gen-voz-77.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-77.brakvo) — Nota 77 y ritmo 157 / Note 77 and rhythm 157
+- [gen-comunidad-77.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-77.brakvo) — Nivel con 1925 puntos / Level with 1925 points
+- [gen-nube-77.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-77.brakvo) — Nube: quedan de 7700 / Cloud: remaining of 7700
+- [gen-validacion-77.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-77.brakvo) — Validar usuario 77 / Validate user 77
+- [gen-hipotenusa-77.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-77.brakvo) — Hipotenusa 41 y 32 / Hypotenuse 41 and 32
+- [gen-mcd-mcm-77.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-77.brakvo) — MCD y MCM de 246 y 256 / GCD and LCM of 246 and 256
+- [gen-porcentaje-77.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-77.brakvo) — 82% de 160 / 82% of 160
+- [gen-temperatura-77.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-77.brakvo) — 57°C a Fahrenheit / 57°C to Fahrenheit
+- [gen-area-77.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-77.brakvo) — Área radio 41 / Area radius 41
+- [gen-interes-77.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-77.brakvo) — Interés $160 al 10% / Interest $160 at 10%
+- [gen-inventario-77.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-77.brakvo) — Inventario Café Boricua 77 / Inventory Café Boricua 77
+- [gen-carrito-77.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-77.brakvo) — Carrito 77 / Cart 77
+- [gen-estructura-77.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-77.brakvo) — Fernando de Manatí / Fernando from Manatí
+- [gen-persona-humana-77.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-77.brakvo) — Persona hombre 27 años / Person hombre 27 years
+- [gen-pagina-viva-77.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-77.brakvo) — Página Café Boricua minimal / Page Café Boricua minimal
+- [gen-plataforma-viva-77.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-77.brakvo) — Plataforma Manatí minimal / Platform Manatí minimal
+- [gen-app-viva-77.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-77.brakvo) — App Café Boricua minimal / App Café Boricua minimal
+- [gen-juego-vivo-77.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-77.brakvo) — Juego vivo semilla 1077 / Living game seed 1077
+- [gen-json-77.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-77.brakvo) — JSON de Fernando nivel 41 / JSON of Fernando level 41
+- [gen-mapas-77.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-77.brakvo) — Mapa de Fernando / Map of Fernando
+- [gen-listas-unicos-77.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-77.brakvo) — Únicos y trozos 77 / Unique and chunks 77
+- [gen-suma-rango-78.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-78.brakvo) — Suma de 1 a 780 / Sum 1 to 780
+- [gen-suma-cuadrados-78.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-78.brakvo) — Suma de cuadrados hasta 78 / Sum of squares up to 78
+- [gen-fibonacci-78.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-78.brakvo) — Fibonacci de 3 / Fibonacci of 3
+- [gen-factorial-78.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-78.brakvo) — Factorial de 3 / Factorial of 3
+- [gen-es-primo-78.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-78.brakvo) — ¿Es primo 79? / Is 79 prime?
+- [gen-tabla-78.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-78.brakvo) — Tabla del 48 / Times table of 48
+- [gen-promedio-notas-78.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-78.brakvo) — Promedio de notas 78 / Grade average 78
+- [gen-mayor-lista-78.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-78.brakvo) — Mayor de [78, 48, 29, 35] / Largest of [78, 48, 29, 35]
+- [gen-filtrar-78.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-78.brakvo) — Filtrar mayores que 48 / Filter over 48
+- [gen-mapear-78.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-78.brakvo) — Multiplicar lista por 35 / Multiply list by 35
+- [gen-ordenar-78.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-78.brakvo) — Ordenar y sumar [78, 48, 29, 35] / Sort and sum [78, 48, 29, 35]
+- [gen-texto-titulo-78.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-78.brakvo) — Título: Paola de Vega Baja / Title: Paola from Vega Baja
+- [gen-texto-contar-78.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-78.brakvo) — Contar letras en río / Count letters in río
+- [gen-dinero-propina-78.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-78.brakvo) — Propina de $29 / Tip on $29
+- [gen-dinero-descuento-78.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-78.brakvo) — Descuento en $29 / Discount on $29
+- [gen-pagos-ivu-78.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-78.brakvo) — IVU de $29 / Tax on $29
+- [gen-pagos-cuotas-78.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-78.brakvo) — Cuotas de $87 / Installments of $87
+- [gen-estadistica-78.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-78.brakvo) — Estadística de [78, 48, 29, 35] / Statistics of [78, 48, 29, 35]
+- [gen-colores-rgb-78.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-78.brakvo) — RGB 156,144,58 a hex / RGB 156,144,58 to hex
+- [gen-colores-hsl-78.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-78.brakvo) — HSL 234 a hex / HSL 234 to hex
+- [gen-fechas-78.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-78.brakvo) — Días de 2078-1 / Days in 2078-1
+- [gen-aleatorio-78.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-78.brakvo) — Aleatorio semilla 78 / Random seed 78
+- [gen-personaje-78.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-78.brakvo) — Personaje semilla 78 / Character seed 78
+- [gen-mundo-78.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-78.brakvo) — Mundo semilla 78 / World seed 78
+- [gen-enemigo-78.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-78.brakvo) — Enemigo semilla 1078 / Enemy seed 1078
+- [gen-nombre-paleta-78.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-78.brakvo) — Nombre y paleta semilla 1078 / Name and palette seed 1078
+- [gen-melodia-nivel-78.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-78.brakvo) — Melodía y nivel semilla 1078 / Melody and level seed 1078
+- [gen-assets-sprite-78.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-78.brakvo) — Sprite semilla 1078 / Sprite seed 1078
+- [gen-juegos3d-distancia-78.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-78.brakvo) — Distancia 3D 48,35,18 / 3D distance 48,35,18
+- [gen-juegos3d-nivel-78.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-78.brakvo) — Nivel 3D semilla 78 / 3D level seed 78
+- [gen-voz-78.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-78.brakvo) — Nota 78 y ritmo 158 / Note 78 and rhythm 158
+- [gen-comunidad-78.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-78.brakvo) — Nivel con 1950 puntos / Level with 1950 points
+- [gen-nube-78.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-78.brakvo) — Nube: quedan de 7800 / Cloud: remaining of 7800
+- [gen-validacion-78.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-78.brakvo) — Validar usuario 78 / Validate user 78
+- [gen-hipotenusa-78.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-78.brakvo) — Hipotenusa 48 y 35 / Hypotenuse 48 and 35
+- [gen-mcd-mcm-78.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-78.brakvo) — MCD y MCM de 288 y 280 / GCD and LCM of 288 and 280
+- [gen-porcentaje-78.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-78.brakvo) — 83% de 290 / 83% of 290
+- [gen-temperatura-78.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-78.brakvo) — 58°C a Fahrenheit / 58°C to Fahrenheit
+- [gen-area-78.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-78.brakvo) — Área radio 48 / Area radius 48
+- [gen-interes-78.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-78.brakvo) — Interés $290 al 13% / Interest $290 at 13%
+- [gen-inventario-78.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-78.brakvo) — Inventario Barbería King 78 / Inventory Barbería King 78
+- [gen-carrito-78.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-78.brakvo) — Carrito 78 / Cart 78
+- [gen-estructura-78.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-78.brakvo) — Paola de Vega Baja / Paola from Vega Baja
+- [gen-persona-humana-78.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-78.brakvo) — Persona mujer 64 años / Person mujer 64 years
+- [gen-pagina-viva-78.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-78.brakvo) — Página Barbería King bosque / Page Barbería King bosque
+- [gen-plataforma-viva-78.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-78.brakvo) — Plataforma Vega Baja bosque / Platform Vega Baja bosque
+- [gen-app-viva-78.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-78.brakvo) — App Barbería King bosque / App Barbería King bosque
+- [gen-juego-vivo-78.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-78.brakvo) — Juego vivo semilla 1078 / Living game seed 1078
+- [gen-json-78.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-78.brakvo) — JSON de Paola nivel 48 / JSON of Paola level 48
+- [gen-mapas-78.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-78.brakvo) — Mapa de Paola / Map of Paola
+- [gen-listas-unicos-78.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-78.brakvo) — Únicos y trozos 78 / Unique and chunks 78
+- [gen-suma-rango-79.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-79.brakvo) — Suma de 1 a 790 / Sum 1 to 790
+- [gen-suma-cuadrados-79.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-79.brakvo) — Suma de cuadrados hasta 79 / Sum of squares up to 79
+- [gen-fibonacci-79.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-79.brakvo) — Fibonacci de 4 / Fibonacci of 4
+- [gen-factorial-79.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-79.brakvo) — Factorial de 4 / Factorial of 4
+- [gen-es-primo-79.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-79.brakvo) — ¿Es primo 80? / Is 80 prime?
+- [gen-tabla-79.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-79.brakvo) — Tabla del 5 / Times table of 5
+- [gen-promedio-notas-79.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-79.brakvo) — Promedio de notas 79 / Grade average 79
+- [gen-mayor-lista-79.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-79.brakvo) — Mayor de [79, 5, 42, 38] / Largest of [79, 5, 42, 38]
+- [gen-filtrar-79.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-79.brakvo) — Filtrar mayores que 5 / Filter over 5
+- [gen-mapear-79.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-79.brakvo) — Multiplicar lista por 38 / Multiply list by 38
+- [gen-ordenar-79.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-79.brakvo) — Ordenar y sumar [79, 5, 42, 38] / Sort and sum [79, 5, 42, 38]
+- [gen-texto-titulo-79.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-79.brakvo) — Título: Raúl de Aibonito / Title: Raúl from Aibonito
+- [gen-texto-contar-79.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-79.brakvo) — Contar letras en mundo / Count letters in mundo
+- [gen-dinero-propina-79.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-79.brakvo) — Propina de $42 / Tip on $42
+- [gen-dinero-descuento-79.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-79.brakvo) — Descuento en $42 / Discount on $42
+- [gen-pagos-ivu-79.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-79.brakvo) — IVU de $42 / Tax on $42
+- [gen-pagos-cuotas-79.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-79.brakvo) — Cuotas de $126 / Installments of $126
+- [gen-estadistica-79.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-79.brakvo) — Estadística de [79, 5, 42, 38] / Statistics of [79, 5, 42, 38]
+- [gen-colores-rgb-79.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-79.brakvo) — RGB 158,15,84 a hex / RGB 158,15,84 to hex
+- [gen-colores-hsl-79.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-79.brakvo) — HSL 237 a hex / HSL 237 to hex
+- [gen-fechas-79.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-79.brakvo) — Días de 2079-6 / Days in 2079-6
+- [gen-aleatorio-79.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-79.brakvo) — Aleatorio semilla 79 / Random seed 79
+- [gen-personaje-79.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-79.brakvo) — Personaje semilla 79 / Character seed 79
+- [gen-mundo-79.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-79.brakvo) — Mundo semilla 79 / World seed 79
+- [gen-enemigo-79.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-79.brakvo) — Enemigo semilla 1079 / Enemy seed 1079
+- [gen-nombre-paleta-79.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-79.brakvo) — Nombre y paleta semilla 1079 / Name and palette seed 1079
+- [gen-melodia-nivel-79.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-79.brakvo) — Melodía y nivel semilla 1079 / Melody and level seed 1079
+- [gen-assets-sprite-79.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-79.brakvo) — Sprite semilla 1079 / Sprite seed 1079
+- [gen-juegos3d-distancia-79.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-79.brakvo) — Distancia 3D 5,38,19 / 3D distance 5,38,19
+- [gen-juegos3d-nivel-79.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-79.brakvo) — Nivel 3D semilla 79 / 3D level seed 79
+- [gen-voz-79.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-79.brakvo) — Nota 79 y ritmo 159 / Note 79 and rhythm 159
+- [gen-comunidad-79.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-79.brakvo) — Nivel con 1975 puntos / Level with 1975 points
+- [gen-nube-79.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-79.brakvo) — Nube: quedan de 7900 / Cloud: remaining of 7900
+- [gen-validacion-79.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-79.brakvo) — Validar usuario 79 / Validate user 79
+- [gen-hipotenusa-79.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-79.brakvo) — Hipotenusa 5 y 38 / Hypotenuse 5 and 38
+- [gen-mcd-mcm-79.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-79.brakvo) — MCD y MCM de 30 y 304 / GCD and LCM of 30 and 304
+- [gen-porcentaje-79.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-79.brakvo) — 84% de 420 / 84% of 420
+- [gen-temperatura-79.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-79.brakvo) — 59°C a Fahrenheit / 59°C to Fahrenheit
+- [gen-area-79.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-79.brakvo) — Área radio 5 / Area radius 5
+- [gen-interes-79.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-79.brakvo) — Interés $420 al 4% / Interest $420 at 4%
+- [gen-inventario-79.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-79.brakvo) — Inventario Gym Fuerte 79 / Inventory Gym Fuerte 79
+- [gen-carrito-79.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-79.brakvo) — Carrito 79 / Cart 79
+- [gen-estructura-79.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-79.brakvo) — Raúl de Aibonito / Raúl from Aibonito
+- [gen-persona-humana-79.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-79.brakvo) — Persona hombre 30 años / Person hombre 30 years
+- [gen-pagina-viva-79.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-79.brakvo) — Página Gym Fuerte uva / Page Gym Fuerte uva
+- [gen-plataforma-viva-79.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-79.brakvo) — Plataforma Aibonito uva / Platform Aibonito uva
+- [gen-app-viva-79.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-79.brakvo) — App Gym Fuerte uva / App Gym Fuerte uva
+- [gen-juego-vivo-79.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-79.brakvo) — Juego vivo semilla 1079 / Living game seed 1079
+- [gen-json-79.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-79.brakvo) — JSON de Raúl nivel 5 / JSON of Raúl level 5
+- [gen-mapas-79.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-79.brakvo) — Mapa de Raúl / Map of Raúl
+- [gen-listas-unicos-79.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-79.brakvo) — Únicos y trozos 79 / Unique and chunks 79
+- [gen-suma-rango-80.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-80.brakvo) — Suma de 1 a 800 / Sum 1 to 800
+- [gen-suma-cuadrados-80.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-80.brakvo) — Suma de cuadrados hasta 80 / Sum of squares up to 80
+- [gen-fibonacci-80.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-80.brakvo) — Fibonacci de 5 / Fibonacci of 5
+- [gen-factorial-80.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-80.brakvo) — Factorial de 5 / Factorial of 5
+- [gen-es-primo-80.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-80.brakvo) — ¿Es primo 81? / Is 81 prime?
+- [gen-tabla-80.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-80.brakvo) — Tabla del 12 / Times table of 12
+- [gen-promedio-notas-80.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-80.brakvo) — Promedio de notas 80 / Grade average 80
+- [gen-mayor-lista-80.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-80.brakvo) — Mayor de [80, 12, 55, 1] / Largest of [80, 12, 55, 1]
+- [gen-filtrar-80.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-80.brakvo) — Filtrar mayores que 12 / Filter over 12
+- [gen-mapear-80.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-80.brakvo) — Multiplicar lista por 1 / Multiply list by 1
+- [gen-ordenar-80.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-80.brakvo) — Ordenar y sumar [80, 12, 55, 1] / Sort and sum [80, 12, 55, 1]
+- [gen-texto-titulo-80.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-80.brakvo) — Título: Ana de Juncos / Title: Ana from Juncos
+- [gen-texto-contar-80.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-80.brakvo) — Contar letras en brakvo / Count letters in brakvo
+- [gen-dinero-propina-80.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-80.brakvo) — Propina de $55 / Tip on $55
+- [gen-dinero-descuento-80.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-80.brakvo) — Descuento en $55 / Discount on $55
+- [gen-pagos-ivu-80.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-80.brakvo) — IVU de $55 / Tax on $55
+- [gen-pagos-cuotas-80.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-80.brakvo) — Cuotas de $165 / Installments of $165
+- [gen-estadistica-80.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-80.brakvo) — Estadística de [80, 12, 55, 1] / Statistics of [80, 12, 55, 1]
+- [gen-colores-rgb-80.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-80.brakvo) — RGB 160,36,110 a hex / RGB 160,36,110 to hex
+- [gen-colores-hsl-80.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-80.brakvo) — HSL 240 a hex / HSL 240 to hex
+- [gen-fechas-80.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-80.brakvo) — Días de 2080-1 / Days in 2080-1
+- [gen-aleatorio-80.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-80.brakvo) — Aleatorio semilla 80 / Random seed 80
+- [gen-personaje-80.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-80.brakvo) — Personaje semilla 80 / Character seed 80
+- [gen-mundo-80.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-80.brakvo) — Mundo semilla 80 / World seed 80
+- [gen-enemigo-80.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-80.brakvo) — Enemigo semilla 1080 / Enemy seed 1080
+- [gen-nombre-paleta-80.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-80.brakvo) — Nombre y paleta semilla 1080 / Name and palette seed 1080
+- [gen-melodia-nivel-80.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-80.brakvo) — Melodía y nivel semilla 1080 / Melody and level seed 1080
+- [gen-assets-sprite-80.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-80.brakvo) — Sprite semilla 1080 / Sprite seed 1080
+- [gen-juegos3d-distancia-80.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-80.brakvo) — Distancia 3D 12,1,0 / 3D distance 12,1,0
+- [gen-juegos3d-nivel-80.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-80.brakvo) — Nivel 3D semilla 80 / 3D level seed 80
+- [gen-voz-80.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-80.brakvo) — Nota 40 y ritmo 160 / Note 40 and rhythm 160
+- [gen-comunidad-80.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-80.brakvo) — Nivel con 2000 puntos / Level with 2000 points
+- [gen-nube-80.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-80.brakvo) — Nube: quedan de 8000 / Cloud: remaining of 8000
+- [gen-validacion-80.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-80.brakvo) — Validar usuario 80 / Validate user 80
+- [gen-hipotenusa-80.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-80.brakvo) — Hipotenusa 12 y 1 / Hypotenuse 12 and 1
+- [gen-mcd-mcm-80.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-80.brakvo) — MCD y MCM de 72 y 8 / GCD and LCM of 72 and 8
+- [gen-porcentaje-80.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-80.brakvo) — 85% de 550 / 85% of 550
+- [gen-temperatura-80.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-80.brakvo) — 60°C a Fahrenheit / 60°C to Fahrenheit
+- [gen-area-80.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-80.brakvo) — Área radio 12 / Area radius 12
+- [gen-interes-80.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-80.brakvo) — Interés $550 al 3% / Interest $550 at 3%
+- [gen-inventario-80.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-80.brakvo) — Inventario Mi Tienda 80 / Inventory Mi Tienda 80
+- [gen-carrito-80.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-80.brakvo) — Carrito 80 / Cart 80
+- [gen-estructura-80.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-80.brakvo) — Ana de Juncos / Ana from Juncos
+- [gen-persona-humana-80.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-80.brakvo) — Persona mujer 67 años / Person mujer 67 years
+- [gen-pagina-viva-80.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-80.brakvo) — Página Mi Tienda neon / Page Mi Tienda neon
+- [gen-plataforma-viva-80.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-80.brakvo) — Plataforma Juncos neon / Platform Juncos neon
+- [gen-app-viva-80.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-80.brakvo) — App Mi Tienda neon / App Mi Tienda neon
+- [gen-juego-vivo-80.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-80.brakvo) — Juego vivo semilla 1080 / Living game seed 1080
+- [gen-json-80.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-80.brakvo) — JSON de Ana nivel 12 / JSON of Ana level 12
+- [gen-mapas-80.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-80.brakvo) — Mapa de Ana / Map of Ana
+- [gen-listas-unicos-80.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-80.brakvo) — Únicos y trozos 80 / Unique and chunks 80
+- [gen-suma-rango-81.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-81.brakvo) — Suma de 1 a 810 / Sum 1 to 810
+- [gen-suma-cuadrados-81.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-81.brakvo) — Suma de cuadrados hasta 81 / Sum of squares up to 81
+- [gen-fibonacci-81.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-81.brakvo) — Fibonacci de 6 / Fibonacci of 6
+- [gen-factorial-81.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-81.brakvo) — Factorial de 6 / Factorial of 6
+- [gen-es-primo-81.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-81.brakvo) — ¿Es primo 82? / Is 82 prime?
+- [gen-tabla-81.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-81.brakvo) — Tabla del 19 / Times table of 19
+- [gen-promedio-notas-81.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-81.brakvo) — Promedio de notas 81 / Grade average 81
+- [gen-mayor-lista-81.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-81.brakvo) — Mayor de [81, 19, 68, 4] / Largest of [81, 19, 68, 4]
+- [gen-filtrar-81.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-81.brakvo) — Filtrar mayores que 19 / Filter over 19
+- [gen-mapear-81.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-81.brakvo) — Multiplicar lista por 4 / Multiply list by 4
+- [gen-ordenar-81.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-81.brakvo) — Ordenar y sumar [81, 19, 68, 4] / Sort and sum [81, 19, 68, 4]
+- [gen-texto-titulo-81.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-81.brakvo) — Título: Luis de Ponce / Title: Luis from Ponce
+- [gen-texto-contar-81.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-81.brakvo) — Contar letras en sol / Count letters in sol
+- [gen-dinero-propina-81.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-81.brakvo) — Propina de $68 / Tip on $68
+- [gen-dinero-descuento-81.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-81.brakvo) — Descuento en $68 / Discount on $68
+- [gen-pagos-ivu-81.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-81.brakvo) — IVU de $68 / Tax on $68
+- [gen-pagos-cuotas-81.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-81.brakvo) — Cuotas de $204 / Installments of $204
+- [gen-estadistica-81.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-81.brakvo) — Estadística de [81, 19, 68, 4] / Statistics of [81, 19, 68, 4]
+- [gen-colores-rgb-81.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-81.brakvo) — RGB 162,57,136 a hex / RGB 162,57,136 to hex
+- [gen-colores-hsl-81.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-81.brakvo) — HSL 243 a hex / HSL 243 to hex
+- [gen-fechas-81.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-81.brakvo) — Días de 2081-8 / Days in 2081-8
+- [gen-aleatorio-81.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-81.brakvo) — Aleatorio semilla 81 / Random seed 81
+- [gen-personaje-81.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-81.brakvo) — Personaje semilla 81 / Character seed 81
+- [gen-mundo-81.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-81.brakvo) — Mundo semilla 81 / World seed 81
+- [gen-enemigo-81.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-81.brakvo) — Enemigo semilla 1081 / Enemy seed 1081
+- [gen-nombre-paleta-81.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-81.brakvo) — Nombre y paleta semilla 1081 / Name and palette seed 1081
+- [gen-melodia-nivel-81.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-81.brakvo) — Melodía y nivel semilla 1081 / Melody and level seed 1081
+- [gen-assets-sprite-81.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-81.brakvo) — Sprite semilla 1081 / Sprite seed 1081
+- [gen-juegos3d-distancia-81.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-81.brakvo) — Distancia 3D 19,4,1 / 3D distance 19,4,1
+- [gen-juegos3d-nivel-81.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-81.brakvo) — Nivel 3D semilla 81 / 3D level seed 81
+- [gen-voz-81.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-81.brakvo) — Nota 41 y ritmo 161 / Note 41 and rhythm 161
+- [gen-comunidad-81.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-81.brakvo) — Nivel con 2025 puntos / Level with 2025 points
+- [gen-nube-81.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-81.brakvo) — Nube: quedan de 8100 / Cloud: remaining of 8100
+- [gen-validacion-81.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-81.brakvo) — Validar usuario 81 / Validate user 81
+- [gen-hipotenusa-81.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-81.brakvo) — Hipotenusa 19 y 4 / Hypotenuse 19 and 4
+- [gen-mcd-mcm-81.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-81.brakvo) — MCD y MCM de 114 y 32 / GCD and LCM of 114 and 32
+- [gen-porcentaje-81.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-81.brakvo) — 86% de 680 / 86% of 680
+- [gen-temperatura-81.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-81.brakvo) — 61°C a Fahrenheit / 61°C to Fahrenheit
+- [gen-area-81.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-81.brakvo) — Área radio 19 / Area radius 19
+- [gen-interes-81.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-81.brakvo) — Interés $680 al 6% / Interest $680 at 6%
+- [gen-inventario-81.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-81.brakvo) — Inventario Panadería Sol 81 / Inventory Panadería Sol 81
+- [gen-carrito-81.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-81.brakvo) — Carrito 81 / Cart 81
+- [gen-estructura-81.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-81.brakvo) — Luis de Ponce / Luis from Ponce
+- [gen-persona-humana-81.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-81.brakvo) — Persona hombre 33 años / Person hombre 33 years
+- [gen-pagina-viva-81.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-81.brakvo) — Página Panadería Sol oro / Page Panadería Sol oro
+- [gen-plataforma-viva-81.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-81.brakvo) — Plataforma Ponce oro / Platform Ponce oro
+- [gen-app-viva-81.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-81.brakvo) — App Panadería Sol oro / App Panadería Sol oro
+- [gen-juego-vivo-81.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-81.brakvo) — Juego vivo semilla 1081 / Living game seed 1081
+- [gen-json-81.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-81.brakvo) — JSON de Luis nivel 19 / JSON of Luis level 19
+- [gen-mapas-81.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-81.brakvo) — Mapa de Luis / Map of Luis
+- [gen-listas-unicos-81.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-81.brakvo) — Únicos y trozos 81 / Unique and chunks 81
+- [gen-suma-rango-82.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-82.brakvo) — Suma de 1 a 820 / Sum 1 to 820
+- [gen-suma-cuadrados-82.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-82.brakvo) — Suma de cuadrados hasta 82 / Sum of squares up to 82
+- [gen-fibonacci-82.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-82.brakvo) — Fibonacci de 7 / Fibonacci of 7
+- [gen-factorial-82.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-82.brakvo) — Factorial de 7 / Factorial of 7
+- [gen-es-primo-82.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-82.brakvo) — ¿Es primo 83? / Is 83 prime?
+- [gen-tabla-82.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-82.brakvo) — Tabla del 26 / Times table of 26
+- [gen-promedio-notas-82.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-82.brakvo) — Promedio de notas 82 / Grade average 82
+- [gen-mayor-lista-82.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-82.brakvo) — Mayor de [82, 26, 81, 7] / Largest of [82, 26, 81, 7]
+- [gen-filtrar-82.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-82.brakvo) — Filtrar mayores que 26 / Filter over 26
+- [gen-mapear-82.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-82.brakvo) — Multiplicar lista por 7 / Multiply list by 7
+- [gen-ordenar-82.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-82.brakvo) — Ordenar y sumar [82, 26, 81, 7] / Sort and sum [82, 26, 81, 7]
+- [gen-texto-titulo-82.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-82.brakvo) — Título: María de Bayamón / Title: María from Bayamón
+- [gen-texto-contar-82.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-82.brakvo) — Contar letras en número / Count letters in número
+- [gen-dinero-propina-82.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-82.brakvo) — Propina de $81 / Tip on $81
+- [gen-dinero-descuento-82.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-82.brakvo) — Descuento en $81 / Discount on $81
+- [gen-pagos-ivu-82.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-82.brakvo) — IVU de $81 / Tax on $81
+- [gen-pagos-cuotas-82.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-82.brakvo) — Cuotas de $243 / Installments of $243
+- [gen-estadistica-82.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-82.brakvo) — Estadística de [82, 26, 81, 7] / Statistics of [82, 26, 81, 7]
+- [gen-colores-rgb-82.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-82.brakvo) — RGB 164,78,162 a hex / RGB 164,78,162 to hex
+- [gen-colores-hsl-82.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-82.brakvo) — HSL 246 a hex / HSL 246 to hex
+- [gen-fechas-82.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-82.brakvo) — Días de 2082-3 / Days in 2082-3
+- [gen-aleatorio-82.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-82.brakvo) — Aleatorio semilla 82 / Random seed 82
+- [gen-personaje-82.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-82.brakvo) — Personaje semilla 82 / Character seed 82
+- [gen-mundo-82.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-82.brakvo) — Mundo semilla 82 / World seed 82
+- [gen-enemigo-82.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-82.brakvo) — Enemigo semilla 1082 / Enemy seed 1082
+- [gen-nombre-paleta-82.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-82.brakvo) — Nombre y paleta semilla 1082 / Name and palette seed 1082
+- [gen-melodia-nivel-82.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-82.brakvo) — Melodía y nivel semilla 1082 / Melody and level seed 1082
+- [gen-assets-sprite-82.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-82.brakvo) — Sprite semilla 1082 / Sprite seed 1082
+- [gen-juegos3d-distancia-82.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-82.brakvo) — Distancia 3D 26,7,2 / 3D distance 26,7,2
+- [gen-juegos3d-nivel-82.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-82.brakvo) — Nivel 3D semilla 82 / 3D level seed 82
+- [gen-voz-82.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-82.brakvo) — Nota 42 y ritmo 162 / Note 42 and rhythm 162
+- [gen-comunidad-82.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-82.brakvo) — Nivel con 2050 puntos / Level with 2050 points
+- [gen-nube-82.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-82.brakvo) — Nube: quedan de 8200 / Cloud: remaining of 8200
+- [gen-validacion-82.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-82.brakvo) — Validar usuario 82 / Validate user 82
+- [gen-hipotenusa-82.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-82.brakvo) — Hipotenusa 26 y 7 / Hypotenuse 26 and 7
+- [gen-mcd-mcm-82.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-82.brakvo) — MCD y MCM de 156 y 56 / GCD and LCM of 156 and 56
+- [gen-porcentaje-82.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-82.brakvo) — 87% de 810 / 87% of 810
+- [gen-temperatura-82.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-82.brakvo) — 62°C a Fahrenheit / 62°C to Fahrenheit
+- [gen-area-82.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-82.brakvo) — Área radio 26 / Area radius 26
+- [gen-interes-82.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-82.brakvo) — Interés $810 al 9% / Interest $810 at 9%
+- [gen-inventario-82.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-82.brakvo) — Inventario Estudio Arte 82 / Inventory Estudio Arte 82
+- [gen-carrito-82.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-82.brakvo) — Carrito 82 / Cart 82
+- [gen-estructura-82.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-82.brakvo) — María de Bayamón / María from Bayamón
+- [gen-persona-humana-82.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-82.brakvo) — Persona mujer 70 años / Person mujer 70 years
+- [gen-pagina-viva-82.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-82.brakvo) — Página Estudio Arte aurora / Page Estudio Arte aurora
+- [gen-plataforma-viva-82.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-82.brakvo) — Plataforma Bayamón aurora / Platform Bayamón aurora
+- [gen-app-viva-82.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-82.brakvo) — App Estudio Arte aurora / App Estudio Arte aurora
+- [gen-juego-vivo-82.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-82.brakvo) — Juego vivo semilla 1082 / Living game seed 1082
+- [gen-json-82.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-82.brakvo) — JSON de María nivel 26 / JSON of María level 26
+- [gen-mapas-82.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-82.brakvo) — Mapa de María / Map of María
+- [gen-listas-unicos-82.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-82.brakvo) — Únicos y trozos 82 / Unique and chunks 82
+- [gen-suma-rango-83.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-83.brakvo) — Suma de 1 a 830 / Sum 1 to 830
+- [gen-suma-cuadrados-83.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-83.brakvo) — Suma de cuadrados hasta 83 / Sum of squares up to 83
+- [gen-fibonacci-83.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-83.brakvo) — Fibonacci de 8 / Fibonacci of 8
+- [gen-factorial-83.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-83.brakvo) — Factorial de 8 / Factorial of 8
+- [gen-es-primo-83.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-83.brakvo) — ¿Es primo 84? / Is 84 prime?
+- [gen-tabla-83.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-83.brakvo) — Tabla del 33 / Times table of 33
+- [gen-promedio-notas-83.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-83.brakvo) — Promedio de notas 83 / Grade average 83
+- [gen-mayor-lista-83.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-83.brakvo) — Mayor de [83, 33, 94, 10] / Largest of [83, 33, 94, 10]
+- [gen-filtrar-83.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-83.brakvo) — Filtrar mayores que 33 / Filter over 33
+- [gen-mapear-83.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-83.brakvo) — Multiplicar lista por 10 / Multiply list by 10
+- [gen-ordenar-83.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-83.brakvo) — Ordenar y sumar [83, 33, 94, 10] / Sort and sum [83, 33, 94, 10]
+- [gen-texto-titulo-83.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-83.brakvo) — Título: José de Fajardo / Title: José from Fajardo
+- [gen-texto-contar-83.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-83.brakvo) — Contar letras en puerto / Count letters in puerto
+- [gen-dinero-propina-83.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-83.brakvo) — Propina de $94 / Tip on $94
+- [gen-dinero-descuento-83.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-83.brakvo) — Descuento en $94 / Discount on $94
+- [gen-pagos-ivu-83.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-83.brakvo) — IVU de $94 / Tax on $94
+- [gen-pagos-cuotas-83.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-83.brakvo) — Cuotas de $282 / Installments of $282
+- [gen-estadistica-83.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-83.brakvo) — Estadística de [83, 33, 94, 10] / Statistics of [83, 33, 94, 10]
+- [gen-colores-rgb-83.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-83.brakvo) — RGB 166,99,188 a hex / RGB 166,99,188 to hex
+- [gen-colores-hsl-83.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-83.brakvo) — HSL 249 a hex / HSL 249 to hex
+- [gen-fechas-83.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-83.brakvo) — Días de 2083-10 / Days in 2083-10
+- [gen-aleatorio-83.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-83.brakvo) — Aleatorio semilla 83 / Random seed 83
+- [gen-personaje-83.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-83.brakvo) — Personaje semilla 83 / Character seed 83
+- [gen-mundo-83.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-83.brakvo) — Mundo semilla 83 / World seed 83
+- [gen-enemigo-83.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-83.brakvo) — Enemigo semilla 1083 / Enemy seed 1083
+- [gen-nombre-paleta-83.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-83.brakvo) — Nombre y paleta semilla 1083 / Name and palette seed 1083
+- [gen-melodia-nivel-83.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-83.brakvo) — Melodía y nivel semilla 1083 / Melody and level seed 1083
+- [gen-assets-sprite-83.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-83.brakvo) — Sprite semilla 1083 / Sprite seed 1083
+- [gen-juegos3d-distancia-83.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-83.brakvo) — Distancia 3D 33,10,3 / 3D distance 33,10,3
+- [gen-juegos3d-nivel-83.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-83.brakvo) — Nivel 3D semilla 83 / 3D level seed 83
+- [gen-voz-83.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-83.brakvo) — Nota 43 y ritmo 163 / Note 43 and rhythm 163
+- [gen-comunidad-83.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-83.brakvo) — Nivel con 2075 puntos / Level with 2075 points
+- [gen-nube-83.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-83.brakvo) — Nube: quedan de 8300 / Cloud: remaining of 8300
+- [gen-validacion-83.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-83.brakvo) — Validar usuario 83 / Validate user 83
+- [gen-hipotenusa-83.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-83.brakvo) — Hipotenusa 33 y 10 / Hypotenuse 33 and 10
+- [gen-mcd-mcm-83.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-83.brakvo) — MCD y MCM de 198 y 80 / GCD and LCM of 198 and 80
+- [gen-porcentaje-83.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-83.brakvo) — 88% de 940 / 88% of 940
+- [gen-temperatura-83.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-83.brakvo) — 63°C a Fahrenheit / 63°C to Fahrenheit
+- [gen-area-83.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-83.brakvo) — Área radio 33 / Area radius 33
+- [gen-interes-83.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-83.brakvo) — Interés $940 al 12% / Interest $940 at 12%
+- [gen-inventario-83.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-83.brakvo) — Inventario Tacos Pepe 83 / Inventory Tacos Pepe 83
+- [gen-carrito-83.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-83.brakvo) — Carrito 83 / Cart 83
+- [gen-estructura-83.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-83.brakvo) — José de Fajardo / José from Fajardo
+- [gen-persona-humana-83.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-83.brakvo) — Persona hombre 36 años / Person hombre 36 years
+- [gen-pagina-viva-83.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-83.brakvo) — Página Tacos Pepe tropical / Page Tacos Pepe tropical
+- [gen-plataforma-viva-83.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-83.brakvo) — Plataforma Fajardo tropical / Platform Fajardo tropical
+- [gen-app-viva-83.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-83.brakvo) — App Tacos Pepe tropical / App Tacos Pepe tropical
+- [gen-juego-vivo-83.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-83.brakvo) — Juego vivo semilla 1083 / Living game seed 1083
+- [gen-json-83.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-83.brakvo) — JSON de José nivel 33 / JSON of José level 33
+- [gen-mapas-83.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-83.brakvo) — Mapa de José / Map of José
+- [gen-listas-unicos-83.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-83.brakvo) — Únicos y trozos 83 / Unique and chunks 83
+- [gen-suma-rango-84.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-84.brakvo) — Suma de 1 a 840 / Sum 1 to 840
+- [gen-suma-cuadrados-84.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-84.brakvo) — Suma de cuadrados hasta 84 / Sum of squares up to 84
+- [gen-fibonacci-84.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-84.brakvo) — Fibonacci de 9 / Fibonacci of 9
+- [gen-factorial-84.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-84.brakvo) — Factorial de 9 / Factorial of 9
+- [gen-es-primo-84.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-84.brakvo) — ¿Es primo 85? / Is 85 prime?
+- [gen-tabla-84.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-84.brakvo) — Tabla del 40 / Times table of 40
+- [gen-promedio-notas-84.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-84.brakvo) — Promedio de notas 84 / Grade average 84
+- [gen-mayor-lista-84.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-84.brakvo) — Mayor de [84, 40, 17, 13] / Largest of [84, 40, 17, 13]
+- [gen-filtrar-84.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-84.brakvo) — Filtrar mayores que 40 / Filter over 40
+- [gen-mapear-84.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-84.brakvo) — Multiplicar lista por 13 / Multiply list by 13
+- [gen-ordenar-84.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-84.brakvo) — Ordenar y sumar [84, 40, 17, 13] / Sort and sum [84, 40, 17, 13]
+- [gen-texto-titulo-84.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-84.brakvo) — Título: Carmen de Cayey / Title: Carmen from Cayey
+- [gen-texto-contar-84.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-84.brakvo) — Contar letras en luna / Count letters in luna
+- [gen-dinero-propina-84.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-84.brakvo) — Propina de $17 / Tip on $17
+- [gen-dinero-descuento-84.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-84.brakvo) — Descuento en $17 / Discount on $17
+- [gen-pagos-ivu-84.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-84.brakvo) — IVU de $17 / Tax on $17
+- [gen-pagos-cuotas-84.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-84.brakvo) — Cuotas de $51 / Installments of $51
+- [gen-estadistica-84.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-84.brakvo) — Estadística de [84, 40, 17, 13] / Statistics of [84, 40, 17, 13]
+- [gen-colores-rgb-84.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-84.brakvo) — RGB 168,120,34 a hex / RGB 168,120,34 to hex
+- [gen-colores-hsl-84.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-84.brakvo) — HSL 252 a hex / HSL 252 to hex
+- [gen-fechas-84.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-84.brakvo) — Días de 2084-5 / Days in 2084-5
+- [gen-aleatorio-84.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-84.brakvo) — Aleatorio semilla 84 / Random seed 84
+- [gen-personaje-84.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-84.brakvo) — Personaje semilla 84 / Character seed 84
+- [gen-mundo-84.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-84.brakvo) — Mundo semilla 84 / World seed 84
+- [gen-enemigo-84.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-84.brakvo) — Enemigo semilla 1084 / Enemy seed 1084
+- [gen-nombre-paleta-84.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-84.brakvo) — Nombre y paleta semilla 1084 / Name and palette seed 1084
+- [gen-melodia-nivel-84.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-84.brakvo) — Melodía y nivel semilla 1084 / Melody and level seed 1084
+- [gen-assets-sprite-84.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-84.brakvo) — Sprite semilla 1084 / Sprite seed 1084
+- [gen-juegos3d-distancia-84.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-84.brakvo) — Distancia 3D 40,13,4 / 3D distance 40,13,4
+- [gen-juegos3d-nivel-84.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-84.brakvo) — Nivel 3D semilla 84 / 3D level seed 84
+- [gen-voz-84.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-84.brakvo) — Nota 44 y ritmo 164 / Note 44 and rhythm 164
+- [gen-comunidad-84.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-84.brakvo) — Nivel con 2100 puntos / Level with 2100 points
+- [gen-nube-84.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-84.brakvo) — Nube: quedan de 8400 / Cloud: remaining of 8400
+- [gen-validacion-84.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-84.brakvo) — Validar usuario 84 / Validate user 84
+- [gen-hipotenusa-84.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-84.brakvo) — Hipotenusa 40 y 13 / Hypotenuse 40 and 13
+- [gen-mcd-mcm-84.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-84.brakvo) — MCD y MCM de 240 y 104 / GCD and LCM of 240 and 104
+- [gen-porcentaje-84.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-84.brakvo) — 89% de 170 / 89% of 170
+- [gen-temperatura-84.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-84.brakvo) — 64°C a Fahrenheit / 64°C to Fahrenheit
+- [gen-area-84.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-84.brakvo) — Área radio 40 / Area radius 40
+- [gen-interes-84.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-84.brakvo) — Interés $170 al 3% / Interest $170 at 3%
+- [gen-inventario-84.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-84.brakvo) — Inventario Taller Bravo 84 / Inventory Taller Bravo 84
+- [gen-carrito-84.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-84.brakvo) — Carrito 84 / Cart 84
+- [gen-estructura-84.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-84.brakvo) — Carmen de Cayey / Carmen from Cayey
+- [gen-persona-humana-84.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-84.brakvo) — Persona mujer 73 años / Person mujer 73 years
+- [gen-pagina-viva-84.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-84.brakvo) — Página Taller Bravo fuego / Page Taller Bravo fuego
+- [gen-plataforma-viva-84.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-84.brakvo) — Plataforma Cayey fuego / Platform Cayey fuego
+- [gen-app-viva-84.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-84.brakvo) — App Taller Bravo fuego / App Taller Bravo fuego
+- [gen-juego-vivo-84.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-84.brakvo) — Juego vivo semilla 1084 / Living game seed 1084
+- [gen-json-84.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-84.brakvo) — JSON de Carmen nivel 40 / JSON of Carmen level 40
+- [gen-mapas-84.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-84.brakvo) — Mapa de Carmen / Map of Carmen
+- [gen-listas-unicos-84.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-84.brakvo) — Únicos y trozos 84 / Unique and chunks 84
+- [gen-suma-rango-85.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-85.brakvo) — Suma de 1 a 850 / Sum 1 to 850
+- [gen-suma-cuadrados-85.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-85.brakvo) — Suma de cuadrados hasta 85 / Sum of squares up to 85
+- [gen-fibonacci-85.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-85.brakvo) — Fibonacci de 10 / Fibonacci of 10
+- [gen-factorial-85.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-85.brakvo) — Factorial de 10 / Factorial of 10
+- [gen-es-primo-85.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-85.brakvo) — ¿Es primo 86? / Is 86 prime?
+- [gen-tabla-85.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-85.brakvo) — Tabla del 47 / Times table of 47
+- [gen-promedio-notas-85.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-85.brakvo) — Promedio de notas 85 / Grade average 85
+- [gen-mayor-lista-85.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-85.brakvo) — Mayor de [85, 47, 30, 16] / Largest of [85, 47, 30, 16]
+- [gen-filtrar-85.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-85.brakvo) — Filtrar mayores que 47 / Filter over 47
+- [gen-mapear-85.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-85.brakvo) — Multiplicar lista por 16 / Multiply list by 16
+- [gen-ordenar-85.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-85.brakvo) — Ordenar y sumar [85, 47, 30, 16] / Sort and sum [85, 47, 30, 16]
+- [gen-texto-titulo-85.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-85.brakvo) — Título: Pedro de Hatillo / Title: Pedro from Hatillo
+- [gen-texto-contar-85.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-85.brakvo) — Contar letras en código / Count letters in código
+- [gen-dinero-propina-85.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-85.brakvo) — Propina de $30 / Tip on $30
+- [gen-dinero-descuento-85.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-85.brakvo) — Descuento en $30 / Discount on $30
+- [gen-pagos-ivu-85.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-85.brakvo) — IVU de $30 / Tax on $30
+- [gen-pagos-cuotas-85.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-85.brakvo) — Cuotas de $90 / Installments of $90
+- [gen-estadistica-85.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-85.brakvo) — Estadística de [85, 47, 30, 16] / Statistics of [85, 47, 30, 16]
+- [gen-colores-rgb-85.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-85.brakvo) — RGB 170,141,60 a hex / RGB 170,141,60 to hex
+- [gen-colores-hsl-85.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-85.brakvo) — HSL 255 a hex / HSL 255 to hex
+- [gen-fechas-85.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-85.brakvo) — Días de 2085-12 / Days in 2085-12
+- [gen-aleatorio-85.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-85.brakvo) — Aleatorio semilla 85 / Random seed 85
+- [gen-personaje-85.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-85.brakvo) — Personaje semilla 85 / Character seed 85
+- [gen-mundo-85.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-85.brakvo) — Mundo semilla 85 / World seed 85
+- [gen-enemigo-85.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-85.brakvo) — Enemigo semilla 1085 / Enemy seed 1085
+- [gen-nombre-paleta-85.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-85.brakvo) — Nombre y paleta semilla 1085 / Name and palette seed 1085
+- [gen-melodia-nivel-85.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-85.brakvo) — Melodía y nivel semilla 1085 / Melody and level seed 1085
+- [gen-assets-sprite-85.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-85.brakvo) — Sprite semilla 1085 / Sprite seed 1085
+- [gen-juegos3d-distancia-85.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-85.brakvo) — Distancia 3D 47,16,5 / 3D distance 47,16,5
+- [gen-juegos3d-nivel-85.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-85.brakvo) — Nivel 3D semilla 85 / 3D level seed 85
+- [gen-voz-85.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-85.brakvo) — Nota 45 y ritmo 165 / Note 45 and rhythm 165
+- [gen-comunidad-85.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-85.brakvo) — Nivel con 2125 puntos / Level with 2125 points
+- [gen-nube-85.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-85.brakvo) — Nube: quedan de 8500 / Cloud: remaining of 8500
+- [gen-validacion-85.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-85.brakvo) — Validar usuario 85 / Validate user 85
+- [gen-hipotenusa-85.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-85.brakvo) — Hipotenusa 47 y 16 / Hypotenuse 47 and 16
+- [gen-mcd-mcm-85.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-85.brakvo) — MCD y MCM de 282 y 128 / GCD and LCM of 282 and 128
+- [gen-porcentaje-85.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-85.brakvo) — 90% de 300 / 90% of 300
+- [gen-temperatura-85.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-85.brakvo) — 65°C a Fahrenheit / 65°C to Fahrenheit
+- [gen-area-85.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-85.brakvo) — Área radio 47 / Area radius 47
+- [gen-interes-85.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-85.brakvo) — Interés $300 al 6% / Interest $300 at 6%
+- [gen-inventario-85.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-85.brakvo) — Inventario Colmado Luna 85 / Inventory Colmado Luna 85
+- [gen-carrito-85.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-85.brakvo) — Carrito 85 / Cart 85
+- [gen-estructura-85.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-85.brakvo) — Pedro de Hatillo / Pedro from Hatillo
+- [gen-persona-humana-85.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-85.brakvo) — Persona hombre 39 años / Person hombre 39 years
+- [gen-pagina-viva-85.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-85.brakvo) — Página Colmado Luna oceano / Page Colmado Luna oceano
+- [gen-plataforma-viva-85.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-85.brakvo) — Plataforma Hatillo oceano / Platform Hatillo oceano
+- [gen-app-viva-85.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-85.brakvo) — App Colmado Luna oceano / App Colmado Luna oceano
+- [gen-juego-vivo-85.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-85.brakvo) — Juego vivo semilla 1085 / Living game seed 1085
+- [gen-json-85.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-85.brakvo) — JSON de Pedro nivel 47 / JSON of Pedro level 47
+- [gen-mapas-85.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-85.brakvo) — Mapa de Pedro / Map of Pedro
+- [gen-listas-unicos-85.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-85.brakvo) — Únicos y trozos 85 / Unique and chunks 85
+- [gen-suma-rango-86.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-86.brakvo) — Suma de 1 a 860 / Sum 1 to 860
+- [gen-suma-cuadrados-86.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-86.brakvo) — Suma de cuadrados hasta 86 / Sum of squares up to 86
+- [gen-fibonacci-86.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-86.brakvo) — Fibonacci de 11 / Fibonacci of 11
+- [gen-factorial-86.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-86.brakvo) — Factorial de 11 / Factorial of 11
+- [gen-es-primo-86.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-86.brakvo) — ¿Es primo 87? / Is 87 prime?
+- [gen-tabla-86.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-86.brakvo) — Tabla del 4 / Times table of 4
+- [gen-promedio-notas-86.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-86.brakvo) — Promedio de notas 86 / Grade average 86
+- [gen-mayor-lista-86.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-86.brakvo) — Mayor de [86, 4, 43, 19] / Largest of [86, 4, 43, 19]
+- [gen-filtrar-86.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-86.brakvo) — Filtrar mayores que 4 / Filter over 4
+- [gen-mapear-86.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-86.brakvo) — Multiplicar lista por 19 / Multiply list by 19
+- [gen-ordenar-86.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-86.brakvo) — Ordenar y sumar [86, 4, 43, 19] / Sort and sum [86, 4, 43, 19]
+- [gen-texto-titulo-86.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-86.brakvo) — Título: Lucía de San Germán / Title: Lucía from San Germán
+- [gen-texto-contar-86.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-86.brakvo) — Contar letras en rico / Count letters in rico
+- [gen-dinero-propina-86.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-86.brakvo) — Propina de $43 / Tip on $43
+- [gen-dinero-descuento-86.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-86.brakvo) — Descuento en $43 / Discount on $43
+- [gen-pagos-ivu-86.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-86.brakvo) — IVU de $43 / Tax on $43
+- [gen-pagos-cuotas-86.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-86.brakvo) — Cuotas de $129 / Installments of $129
+- [gen-estadistica-86.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-86.brakvo) — Estadística de [86, 4, 43, 19] / Statistics of [86, 4, 43, 19]
+- [gen-colores-rgb-86.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-86.brakvo) — RGB 172,12,86 a hex / RGB 172,12,86 to hex
+- [gen-colores-hsl-86.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-86.brakvo) — HSL 258 a hex / HSL 258 to hex
+- [gen-fechas-86.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-86.brakvo) — Días de 2086-5 / Days in 2086-5
+- [gen-aleatorio-86.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-86.brakvo) — Aleatorio semilla 86 / Random seed 86
+- [gen-personaje-86.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-86.brakvo) — Personaje semilla 86 / Character seed 86
+- [gen-mundo-86.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-86.brakvo) — Mundo semilla 86 / World seed 86
+- [gen-enemigo-86.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-86.brakvo) — Enemigo semilla 1086 / Enemy seed 1086
+- [gen-nombre-paleta-86.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-86.brakvo) — Nombre y paleta semilla 1086 / Name and palette seed 1086
+- [gen-melodia-nivel-86.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-86.brakvo) — Melodía y nivel semilla 1086 / Melody and level seed 1086
+- [gen-assets-sprite-86.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-86.brakvo) — Sprite semilla 1086 / Sprite seed 1086
+- [gen-juegos3d-distancia-86.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-86.brakvo) — Distancia 3D 4,19,6 / 3D distance 4,19,6
+- [gen-juegos3d-nivel-86.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-86.brakvo) — Nivel 3D semilla 86 / 3D level seed 86
+- [gen-voz-86.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-86.brakvo) — Nota 46 y ritmo 166 / Note 46 and rhythm 166
+- [gen-comunidad-86.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-86.brakvo) — Nivel con 2150 puntos / Level with 2150 points
+- [gen-nube-86.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-86.brakvo) — Nube: quedan de 8600 / Cloud: remaining of 8600
+- [gen-validacion-86.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-86.brakvo) — Validar usuario 86 / Validate user 86
+- [gen-hipotenusa-86.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-86.brakvo) — Hipotenusa 4 y 19 / Hypotenuse 4 and 19
+- [gen-mcd-mcm-86.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-86.brakvo) — MCD y MCM de 24 y 152 / GCD and LCM of 24 and 152
+- [gen-porcentaje-86.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-86.brakvo) — 91% de 430 / 91% of 430
+- [gen-temperatura-86.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-86.brakvo) — 66°C a Fahrenheit / 66°C to Fahrenheit
+- [gen-area-86.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-86.brakvo) — Área radio 4 / Area radius 4
+- [gen-interes-86.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-86.brakvo) — Interés $430 al 9% / Interest $430 at 9%
+- [gen-inventario-86.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-86.brakvo) — Inventario Flores Rosa 86 / Inventory Flores Rosa 86
+- [gen-carrito-86.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-86.brakvo) — Carrito 86 / Cart 86
+- [gen-estructura-86.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-86.brakvo) — Lucía de San Germán / Lucía from San Germán
+- [gen-persona-humana-86.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-86.brakvo) — Persona mujer 76 años / Person mujer 76 years
+- [gen-pagina-viva-86.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-86.brakvo) — Página Flores Rosa rosa / Page Flores Rosa rosa
+- [gen-plataforma-viva-86.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-86.brakvo) — Plataforma San Germán rosa / Platform San Germán rosa
+- [gen-app-viva-86.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-86.brakvo) — App Flores Rosa rosa / App Flores Rosa rosa
+- [gen-juego-vivo-86.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-86.brakvo) — Juego vivo semilla 1086 / Living game seed 1086
+- [gen-json-86.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-86.brakvo) — JSON de Lucía nivel 4 / JSON of Lucía level 4
+- [gen-mapas-86.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-86.brakvo) — Mapa de Lucía / Map of Lucía
+- [gen-listas-unicos-86.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-86.brakvo) — Únicos y trozos 86 / Unique and chunks 86
+- [gen-suma-rango-87.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-87.brakvo) — Suma de 1 a 870 / Sum 1 to 870
+- [gen-suma-cuadrados-87.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-87.brakvo) — Suma de cuadrados hasta 87 / Sum of squares up to 87
+- [gen-fibonacci-87.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-87.brakvo) — Fibonacci de 12 / Fibonacci of 12
+- [gen-factorial-87.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-87.brakvo) — Factorial de 12 / Factorial of 12
+- [gen-es-primo-87.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-87.brakvo) — ¿Es primo 88? / Is 88 prime?
+- [gen-tabla-87.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-87.brakvo) — Tabla del 11 / Times table of 11
+- [gen-promedio-notas-87.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-87.brakvo) — Promedio de notas 87 / Grade average 87
+- [gen-mayor-lista-87.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-87.brakvo) — Mayor de [87, 11, 56, 22] / Largest of [87, 11, 56, 22]
+- [gen-filtrar-87.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-87.brakvo) — Filtrar mayores que 11 / Filter over 11
+- [gen-mapear-87.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-87.brakvo) — Multiplicar lista por 22 / Multiply list by 22
+- [gen-ordenar-87.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-87.brakvo) — Ordenar y sumar [87, 11, 56, 22] / Sort and sum [87, 11, 56, 22]
+- [gen-texto-titulo-87.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-87.brakvo) — Título: Miguel de Humacao / Title: Miguel from Humacao
+- [gen-texto-contar-87.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-87.brakvo) — Contar letras en estrella / Count letters in estrella
+- [gen-dinero-propina-87.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-87.brakvo) — Propina de $56 / Tip on $56
+- [gen-dinero-descuento-87.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-87.brakvo) — Descuento en $56 / Discount on $56
+- [gen-pagos-ivu-87.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-87.brakvo) — IVU de $56 / Tax on $56
+- [gen-pagos-cuotas-87.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-87.brakvo) — Cuotas de $168 / Installments of $168
+- [gen-estadistica-87.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-87.brakvo) — Estadística de [87, 11, 56, 22] / Statistics of [87, 11, 56, 22]
+- [gen-colores-rgb-87.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-87.brakvo) — RGB 174,33,112 a hex / RGB 174,33,112 to hex
+- [gen-colores-hsl-87.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-87.brakvo) — HSL 261 a hex / HSL 261 to hex
+- [gen-fechas-87.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-87.brakvo) — Días de 2087-12 / Days in 2087-12
+- [gen-aleatorio-87.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-87.brakvo) — Aleatorio semilla 87 / Random seed 87
+- [gen-personaje-87.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-87.brakvo) — Personaje semilla 87 / Character seed 87
+- [gen-mundo-87.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-87.brakvo) — Mundo semilla 87 / World seed 87
+- [gen-enemigo-87.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-87.brakvo) — Enemigo semilla 1087 / Enemy seed 1087
+- [gen-nombre-paleta-87.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-87.brakvo) — Nombre y paleta semilla 1087 / Name and palette seed 1087
+- [gen-melodia-nivel-87.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-87.brakvo) — Melodía y nivel semilla 1087 / Melody and level seed 1087
+- [gen-assets-sprite-87.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-87.brakvo) — Sprite semilla 1087 / Sprite seed 1087
+- [gen-juegos3d-distancia-87.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-87.brakvo) — Distancia 3D 11,22,7 / 3D distance 11,22,7
+- [gen-juegos3d-nivel-87.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-87.brakvo) — Nivel 3D semilla 87 / 3D level seed 87
+- [gen-voz-87.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-87.brakvo) — Nota 47 y ritmo 167 / Note 47 and rhythm 167
+- [gen-comunidad-87.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-87.brakvo) — Nivel con 2175 puntos / Level with 2175 points
+- [gen-nube-87.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-87.brakvo) — Nube: quedan de 8700 / Cloud: remaining of 8700
+- [gen-validacion-87.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-87.brakvo) — Validar usuario 87 / Validate user 87
+- [gen-hipotenusa-87.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-87.brakvo) — Hipotenusa 11 y 22 / Hypotenuse 11 and 22
+- [gen-mcd-mcm-87.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-87.brakvo) — MCD y MCM de 66 y 176 / GCD and LCM of 66 and 176
+- [gen-porcentaje-87.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-87.brakvo) — 92% de 560 / 92% of 560
+- [gen-temperatura-87.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-87.brakvo) — 67°C a Fahrenheit / 67°C to Fahrenheit
+- [gen-area-87.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-87.brakvo) — Área radio 11 / Area radius 11
+- [gen-interes-87.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-87.brakvo) — Interés $560 al 12% / Interest $560 at 12%
+- [gen-inventario-87.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-87.brakvo) — Inventario Café Boricua 87 / Inventory Café Boricua 87
+- [gen-carrito-87.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-87.brakvo) — Carrito 87 / Cart 87
+- [gen-estructura-87.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-87.brakvo) — Miguel de Humacao / Miguel from Humacao
+- [gen-persona-humana-87.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-87.brakvo) — Persona hombre 42 años / Person hombre 42 years
+- [gen-pagina-viva-87.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-87.brakvo) — Página Café Boricua minimal / Page Café Boricua minimal
+- [gen-plataforma-viva-87.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-87.brakvo) — Plataforma Humacao minimal / Platform Humacao minimal
+- [gen-app-viva-87.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-87.brakvo) — App Café Boricua minimal / App Café Boricua minimal
+- [gen-juego-vivo-87.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-87.brakvo) — Juego vivo semilla 1087 / Living game seed 1087
+- [gen-json-87.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-87.brakvo) — JSON de Miguel nivel 11 / JSON of Miguel level 11
+- [gen-mapas-87.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-87.brakvo) — Mapa de Miguel / Map of Miguel
+- [gen-listas-unicos-87.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-87.brakvo) — Únicos y trozos 87 / Unique and chunks 87
+- [gen-suma-rango-88.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-88.brakvo) — Suma de 1 a 880 / Sum 1 to 880
+- [gen-suma-cuadrados-88.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-88.brakvo) — Suma de cuadrados hasta 88 / Sum of squares up to 88
+- [gen-fibonacci-88.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-88.brakvo) — Fibonacci de 13 / Fibonacci of 13
+- [gen-factorial-88.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-88.brakvo) — Factorial de 13 / Factorial of 13
+- [gen-es-primo-88.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-88.brakvo) — ¿Es primo 89? / Is 89 prime?
+- [gen-tabla-88.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-88.brakvo) — Tabla del 18 / Times table of 18
+- [gen-promedio-notas-88.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-88.brakvo) — Promedio de notas 88 / Grade average 88
+- [gen-mayor-lista-88.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-88.brakvo) — Mayor de [88, 18, 69, 25] / Largest of [88, 18, 69, 25]
+- [gen-filtrar-88.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-88.brakvo) — Filtrar mayores que 18 / Filter over 18
+- [gen-mapear-88.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-88.brakvo) — Multiplicar lista por 25 / Multiply list by 25
+- [gen-ordenar-88.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-88.brakvo) — Ordenar y sumar [88, 18, 69, 25] / Sort and sum [88, 18, 69, 25]
+- [gen-texto-titulo-88.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-88.brakvo) — Título: Rosa de Mayagüez / Title: Rosa from Mayagüez
+- [gen-texto-contar-88.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-88.brakvo) — Contar letras en revolución / Count letters in revolución
+- [gen-dinero-propina-88.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-88.brakvo) — Propina de $69 / Tip on $69
+- [gen-dinero-descuento-88.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-88.brakvo) — Descuento en $69 / Discount on $69
+- [gen-pagos-ivu-88.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-88.brakvo) — IVU de $69 / Tax on $69
+- [gen-pagos-cuotas-88.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-88.brakvo) — Cuotas de $207 / Installments of $207
+- [gen-estadistica-88.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-88.brakvo) — Estadística de [88, 18, 69, 25] / Statistics of [88, 18, 69, 25]
+- [gen-colores-rgb-88.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-88.brakvo) — RGB 176,54,138 a hex / RGB 176,54,138 to hex
+- [gen-colores-hsl-88.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-88.brakvo) — HSL 264 a hex / HSL 264 to hex
+- [gen-fechas-88.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-88.brakvo) — Días de 2088-7 / Days in 2088-7
+- [gen-aleatorio-88.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-88.brakvo) — Aleatorio semilla 88 / Random seed 88
+- [gen-personaje-88.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-88.brakvo) — Personaje semilla 88 / Character seed 88
+- [gen-mundo-88.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-88.brakvo) — Mundo semilla 88 / World seed 88
+- [gen-enemigo-88.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-88.brakvo) — Enemigo semilla 1088 / Enemy seed 1088
+- [gen-nombre-paleta-88.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-88.brakvo) — Nombre y paleta semilla 1088 / Name and palette seed 1088
+- [gen-melodia-nivel-88.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-88.brakvo) — Melodía y nivel semilla 1088 / Melody and level seed 1088
+- [gen-assets-sprite-88.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-88.brakvo) — Sprite semilla 1088 / Sprite seed 1088
+- [gen-juegos3d-distancia-88.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-88.brakvo) — Distancia 3D 18,25,8 / 3D distance 18,25,8
+- [gen-juegos3d-nivel-88.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-88.brakvo) — Nivel 3D semilla 88 / 3D level seed 88
+- [gen-voz-88.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-88.brakvo) — Nota 48 y ritmo 168 / Note 48 and rhythm 168
+- [gen-comunidad-88.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-88.brakvo) — Nivel con 2200 puntos / Level with 2200 points
+- [gen-nube-88.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-88.brakvo) — Nube: quedan de 8800 / Cloud: remaining of 8800
+- [gen-validacion-88.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-88.brakvo) — Validar usuario 88 / Validate user 88
+- [gen-hipotenusa-88.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-88.brakvo) — Hipotenusa 18 y 25 / Hypotenuse 18 and 25
+- [gen-mcd-mcm-88.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-88.brakvo) — MCD y MCM de 108 y 200 / GCD and LCM of 108 and 200
+- [gen-porcentaje-88.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-88.brakvo) — 93% de 690 / 93% of 690
+- [gen-temperatura-88.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-88.brakvo) — 68°C a Fahrenheit / 68°C to Fahrenheit
+- [gen-area-88.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-88.brakvo) — Área radio 18 / Area radius 18
+- [gen-interes-88.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-88.brakvo) — Interés $690 al 3% / Interest $690 at 3%
+- [gen-inventario-88.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-88.brakvo) — Inventario Barbería King 88 / Inventory Barbería King 88
+- [gen-carrito-88.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-88.brakvo) — Carrito 88 / Cart 88
+- [gen-estructura-88.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-88.brakvo) — Rosa de Mayagüez / Rosa from Mayagüez
+- [gen-persona-humana-88.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-88.brakvo) — Persona mujer 79 años / Person mujer 79 years
+- [gen-pagina-viva-88.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-88.brakvo) — Página Barbería King bosque / Page Barbería King bosque
+- [gen-plataforma-viva-88.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-88.brakvo) — Plataforma Mayagüez bosque / Platform Mayagüez bosque
+- [gen-app-viva-88.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-88.brakvo) — App Barbería King bosque / App Barbería King bosque
+- [gen-juego-vivo-88.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-88.brakvo) — Juego vivo semilla 1088 / Living game seed 1088
+- [gen-json-88.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-88.brakvo) — JSON de Rosa nivel 18 / JSON of Rosa level 18
+- [gen-mapas-88.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-88.brakvo) — Mapa de Rosa / Map of Rosa
+- [gen-listas-unicos-88.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-88.brakvo) — Únicos y trozos 88 / Unique and chunks 88
+- [gen-suma-rango-89.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-89.brakvo) — Suma de 1 a 890 / Sum 1 to 890
+- [gen-suma-cuadrados-89.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-89.brakvo) — Suma de cuadrados hasta 89 / Sum of squares up to 89
+- [gen-fibonacci-89.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-89.brakvo) — Fibonacci de 14 / Fibonacci of 14
+- [gen-factorial-89.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-89.brakvo) — Factorial de 14 / Factorial of 14
+- [gen-es-primo-89.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-89.brakvo) — ¿Es primo 90? / Is 90 prime?
+- [gen-tabla-89.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-89.brakvo) — Tabla del 25 / Times table of 25
+- [gen-promedio-notas-89.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-89.brakvo) — Promedio de notas 89 / Grade average 89
+- [gen-mayor-lista-89.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-89.brakvo) — Mayor de [89, 25, 82, 28] / Largest of [89, 25, 82, 28]
+- [gen-filtrar-89.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-89.brakvo) — Filtrar mayores que 25 / Filter over 25
+- [gen-mapear-89.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-89.brakvo) — Multiplicar lista por 28 / Multiply list by 28
+- [gen-ordenar-89.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-89.brakvo) — Ordenar y sumar [89, 25, 82, 28] / Sort and sum [89, 25, 82, 28]
+- [gen-texto-titulo-89.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-89.brakvo) — Título: Juan de Carolina / Title: Juan from Carolina
+- [gen-texto-contar-89.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-89.brakvo) — Contar letras en juncos / Count letters in juncos
+- [gen-dinero-propina-89.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-89.brakvo) — Propina de $82 / Tip on $82
+- [gen-dinero-descuento-89.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-89.brakvo) — Descuento en $82 / Discount on $82
+- [gen-pagos-ivu-89.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-89.brakvo) — IVU de $82 / Tax on $82
+- [gen-pagos-cuotas-89.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-89.brakvo) — Cuotas de $246 / Installments of $246
+- [gen-estadistica-89.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-89.brakvo) — Estadística de [89, 25, 82, 28] / Statistics of [89, 25, 82, 28]
+- [gen-colores-rgb-89.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-89.brakvo) — RGB 178,75,164 a hex / RGB 178,75,164 to hex
+- [gen-colores-hsl-89.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-89.brakvo) — HSL 267 a hex / HSL 267 to hex
+- [gen-fechas-89.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-89.brakvo) — Días de 2089-2 / Days in 2089-2
+- [gen-aleatorio-89.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-89.brakvo) — Aleatorio semilla 89 / Random seed 89
+- [gen-personaje-89.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-89.brakvo) — Personaje semilla 89 / Character seed 89
+- [gen-mundo-89.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-89.brakvo) — Mundo semilla 89 / World seed 89
+- [gen-enemigo-89.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-89.brakvo) — Enemigo semilla 1089 / Enemy seed 1089
+- [gen-nombre-paleta-89.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-89.brakvo) — Nombre y paleta semilla 1089 / Name and palette seed 1089
+- [gen-melodia-nivel-89.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-89.brakvo) — Melodía y nivel semilla 1089 / Melody and level seed 1089
+- [gen-assets-sprite-89.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-89.brakvo) — Sprite semilla 1089 / Sprite seed 1089
+- [gen-juegos3d-distancia-89.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-89.brakvo) — Distancia 3D 25,28,9 / 3D distance 25,28,9
+- [gen-juegos3d-nivel-89.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-89.brakvo) — Nivel 3D semilla 89 / 3D level seed 89
+- [gen-voz-89.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-89.brakvo) — Nota 49 y ritmo 169 / Note 49 and rhythm 169
+- [gen-comunidad-89.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-89.brakvo) — Nivel con 2225 puntos / Level with 2225 points
+- [gen-nube-89.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-89.brakvo) — Nube: quedan de 8900 / Cloud: remaining of 8900
+- [gen-validacion-89.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-89.brakvo) — Validar usuario 89 / Validate user 89
+- [gen-hipotenusa-89.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-89.brakvo) — Hipotenusa 25 y 28 / Hypotenuse 25 and 28
+- [gen-mcd-mcm-89.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-89.brakvo) — MCD y MCM de 150 y 224 / GCD and LCM of 150 and 224
+- [gen-porcentaje-89.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-89.brakvo) — 94% de 820 / 94% of 820
+- [gen-temperatura-89.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-89.brakvo) — 69°C a Fahrenheit / 69°C to Fahrenheit
+- [gen-area-89.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-89.brakvo) — Área radio 25 / Area radius 25
+- [gen-interes-89.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-89.brakvo) — Interés $820 al 6% / Interest $820 at 6%
+- [gen-inventario-89.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-89.brakvo) — Inventario Gym Fuerte 89 / Inventory Gym Fuerte 89
+- [gen-carrito-89.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-89.brakvo) — Carrito 89 / Cart 89
+- [gen-estructura-89.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-89.brakvo) — Juan de Carolina / Juan from Carolina
+- [gen-persona-humana-89.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-89.brakvo) — Persona hombre 45 años / Person hombre 45 years
+- [gen-pagina-viva-89.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-89.brakvo) — Página Gym Fuerte uva / Page Gym Fuerte uva
+- [gen-plataforma-viva-89.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-89.brakvo) — Plataforma Carolina uva / Platform Carolina uva
+- [gen-app-viva-89.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-89.brakvo) — App Gym Fuerte uva / App Gym Fuerte uva
+- [gen-juego-vivo-89.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-89.brakvo) — Juego vivo semilla 1089 / Living game seed 1089
+- [gen-json-89.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-89.brakvo) — JSON de Juan nivel 25 / JSON of Juan level 25
+- [gen-mapas-89.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-89.brakvo) — Mapa de Juan / Map of Juan
+- [gen-listas-unicos-89.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-89.brakvo) — Únicos y trozos 89 / Unique and chunks 89
+- [gen-suma-rango-90.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-90.brakvo) — Suma de 1 a 900 / Sum 1 to 900
+- [gen-suma-cuadrados-90.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-90.brakvo) — Suma de cuadrados hasta 90 / Sum of squares up to 90
+- [gen-fibonacci-90.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-90.brakvo) — Fibonacci de 15 / Fibonacci of 15
+- [gen-factorial-90.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-90.brakvo) — Factorial de 0 / Factorial of 0
+- [gen-es-primo-90.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-90.brakvo) — ¿Es primo 91? / Is 91 prime?
+- [gen-tabla-90.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-90.brakvo) — Tabla del 32 / Times table of 32
+- [gen-promedio-notas-90.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-90.brakvo) — Promedio de notas 90 / Grade average 90
+- [gen-mayor-lista-90.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-90.brakvo) — Mayor de [90, 32, 5, 31] / Largest of [90, 32, 5, 31]
+- [gen-filtrar-90.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-90.brakvo) — Filtrar mayores que 32 / Filter over 32
+- [gen-mapear-90.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-90.brakvo) — Multiplicar lista por 31 / Multiply list by 31
+- [gen-ordenar-90.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-90.brakvo) — Ordenar y sumar [90, 32, 5, 31] / Sort and sum [90, 32, 5, 31]
+- [gen-texto-titulo-90.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-90.brakvo) — Título: Elena de Aguadilla / Title: Elena from Aguadilla
+- [gen-texto-contar-90.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-90.brakvo) — Contar letras en café / Count letters in café
+- [gen-dinero-propina-90.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-90.brakvo) — Propina de $5 / Tip on $5
+- [gen-dinero-descuento-90.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-90.brakvo) — Descuento en $5 / Discount on $5
+- [gen-pagos-ivu-90.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-90.brakvo) — IVU de $5 / Tax on $5
+- [gen-pagos-cuotas-90.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-90.brakvo) — Cuotas de $15 / Installments of $15
+- [gen-estadistica-90.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-90.brakvo) — Estadística de [90, 32, 5, 31] / Statistics of [90, 32, 5, 31]
+- [gen-colores-rgb-90.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-90.brakvo) — RGB 180,96,10 a hex / RGB 180,96,10 to hex
+- [gen-colores-hsl-90.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-90.brakvo) — HSL 270 a hex / HSL 270 to hex
+- [gen-fechas-90.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-90.brakvo) — Días de 2090-9 / Days in 2090-9
+- [gen-aleatorio-90.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-90.brakvo) — Aleatorio semilla 90 / Random seed 90
+- [gen-personaje-90.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-90.brakvo) — Personaje semilla 90 / Character seed 90
+- [gen-mundo-90.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-90.brakvo) — Mundo semilla 90 / World seed 90
+- [gen-enemigo-90.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-90.brakvo) — Enemigo semilla 1090 / Enemy seed 1090
+- [gen-nombre-paleta-90.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-90.brakvo) — Nombre y paleta semilla 1090 / Name and palette seed 1090
+- [gen-melodia-nivel-90.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-90.brakvo) — Melodía y nivel semilla 1090 / Melody and level seed 1090
+- [gen-assets-sprite-90.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-90.brakvo) — Sprite semilla 1090 / Sprite seed 1090
+- [gen-juegos3d-distancia-90.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-90.brakvo) — Distancia 3D 32,31,10 / 3D distance 32,31,10
+- [gen-juegos3d-nivel-90.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-90.brakvo) — Nivel 3D semilla 90 / 3D level seed 90
+- [gen-voz-90.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-90.brakvo) — Nota 50 y ritmo 170 / Note 50 and rhythm 170
+- [gen-comunidad-90.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-90.brakvo) — Nivel con 2250 puntos / Level with 2250 points
+- [gen-nube-90.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-90.brakvo) — Nube: quedan de 9000 / Cloud: remaining of 9000
+- [gen-validacion-90.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-90.brakvo) — Validar usuario 90 / Validate user 90
+- [gen-hipotenusa-90.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-90.brakvo) — Hipotenusa 32 y 31 / Hypotenuse 32 and 31
+- [gen-mcd-mcm-90.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-90.brakvo) — MCD y MCM de 192 y 248 / GCD and LCM of 192 and 248
+- [gen-porcentaje-90.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-90.brakvo) — 5% de 50 / 5% of 50
+- [gen-temperatura-90.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-90.brakvo) — 70°C a Fahrenheit / 70°C to Fahrenheit
+- [gen-area-90.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-90.brakvo) — Área radio 32 / Area radius 32
+- [gen-interes-90.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-90.brakvo) — Interés $50 al 9% / Interest $50 at 9%
+- [gen-inventario-90.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-90.brakvo) — Inventario Mi Tienda 90 / Inventory Mi Tienda 90
+- [gen-carrito-90.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-90.brakvo) — Carrito 90 / Cart 90
+- [gen-estructura-90.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-90.brakvo) — Elena de Aguadilla / Elena from Aguadilla
+- [gen-persona-humana-90.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-90.brakvo) — Persona mujer 82 años / Person mujer 82 years
+- [gen-pagina-viva-90.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-90.brakvo) — Página Mi Tienda neon / Page Mi Tienda neon
+- [gen-plataforma-viva-90.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-90.brakvo) — Plataforma Aguadilla neon / Platform Aguadilla neon
+- [gen-app-viva-90.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-90.brakvo) — App Mi Tienda neon / App Mi Tienda neon
+- [gen-juego-vivo-90.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-90.brakvo) — Juego vivo semilla 1090 / Living game seed 1090
+- [gen-json-90.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-90.brakvo) — JSON de Elena nivel 32 / JSON of Elena level 32
+- [gen-mapas-90.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-90.brakvo) — Mapa de Elena / Map of Elena
+- [gen-listas-unicos-90.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-90.brakvo) — Únicos y trozos 90 / Unique and chunks 90
+- [gen-suma-rango-91.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-91.brakvo) — Suma de 1 a 910 / Sum 1 to 910
+- [gen-suma-cuadrados-91.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-91.brakvo) — Suma de cuadrados hasta 91 / Sum of squares up to 91
+- [gen-fibonacci-91.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-91.brakvo) — Fibonacci de 16 / Fibonacci of 16
+- [gen-factorial-91.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-91.brakvo) — Factorial de 1 / Factorial of 1
+- [gen-es-primo-91.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-91.brakvo) — ¿Es primo 92? / Is 92 prime?
+- [gen-tabla-91.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-91.brakvo) — Tabla del 39 / Times table of 39
+- [gen-promedio-notas-91.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-91.brakvo) — Promedio de notas 91 / Grade average 91
+- [gen-mayor-lista-91.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-91.brakvo) — Mayor de [91, 39, 18, 34] / Largest of [91, 39, 18, 34]
+- [gen-filtrar-91.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-91.brakvo) — Filtrar mayores que 39 / Filter over 39
+- [gen-mapear-91.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-91.brakvo) — Multiplicar lista por 34 / Multiply list by 34
+- [gen-ordenar-91.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-91.brakvo) — Ordenar y sumar [91, 39, 18, 34] / Sort and sum [91, 39, 18, 34]
+- [gen-texto-titulo-91.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-91.brakvo) — Título: Carlos de Yauco / Title: Carlos from Yauco
+- [gen-texto-contar-91.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-91.brakvo) — Contar letras en futuro / Count letters in futuro
+- [gen-dinero-propina-91.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-91.brakvo) — Propina de $18 / Tip on $18
+- [gen-dinero-descuento-91.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-91.brakvo) — Descuento en $18 / Discount on $18
+- [gen-pagos-ivu-91.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-91.brakvo) — IVU de $18 / Tax on $18
+- [gen-pagos-cuotas-91.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-91.brakvo) — Cuotas de $54 / Installments of $54
+- [gen-estadistica-91.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-91.brakvo) — Estadística de [91, 39, 18, 34] / Statistics of [91, 39, 18, 34]
+- [gen-colores-rgb-91.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-91.brakvo) — RGB 182,117,36 a hex / RGB 182,117,36 to hex
+- [gen-colores-hsl-91.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-91.brakvo) — HSL 273 a hex / HSL 273 to hex
+- [gen-fechas-91.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-91.brakvo) — Días de 2091-4 / Days in 2091-4
+- [gen-aleatorio-91.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-91.brakvo) — Aleatorio semilla 91 / Random seed 91
+- [gen-personaje-91.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-91.brakvo) — Personaje semilla 91 / Character seed 91
+- [gen-mundo-91.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-91.brakvo) — Mundo semilla 91 / World seed 91
+- [gen-enemigo-91.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-91.brakvo) — Enemigo semilla 1091 / Enemy seed 1091
+- [gen-nombre-paleta-91.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-91.brakvo) — Nombre y paleta semilla 1091 / Name and palette seed 1091
+- [gen-melodia-nivel-91.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-91.brakvo) — Melodía y nivel semilla 1091 / Melody and level seed 1091
+- [gen-assets-sprite-91.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-91.brakvo) — Sprite semilla 1091 / Sprite seed 1091
+- [gen-juegos3d-distancia-91.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-91.brakvo) — Distancia 3D 39,34,11 / 3D distance 39,34,11
+- [gen-juegos3d-nivel-91.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-91.brakvo) — Nivel 3D semilla 91 / 3D level seed 91
+- [gen-voz-91.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-91.brakvo) — Nota 51 y ritmo 171 / Note 51 and rhythm 171
+- [gen-comunidad-91.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-91.brakvo) — Nivel con 2275 puntos / Level with 2275 points
+- [gen-nube-91.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-91.brakvo) — Nube: quedan de 9100 / Cloud: remaining of 9100
+- [gen-validacion-91.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-91.brakvo) — Validar usuario 91 / Validate user 91
+- [gen-hipotenusa-91.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-91.brakvo) — Hipotenusa 39 y 34 / Hypotenuse 39 and 34
+- [gen-mcd-mcm-91.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-91.brakvo) — MCD y MCM de 234 y 272 / GCD and LCM of 234 and 272
+- [gen-porcentaje-91.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-91.brakvo) — 6% de 180 / 6% of 180
+- [gen-temperatura-91.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-91.brakvo) — 71°C a Fahrenheit / 71°C to Fahrenheit
+- [gen-area-91.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-91.brakvo) — Área radio 39 / Area radius 39
+- [gen-interes-91.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-91.brakvo) — Interés $180 al 12% / Interest $180 at 12%
+- [gen-inventario-91.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-91.brakvo) — Inventario Panadería Sol 91 / Inventory Panadería Sol 91
+- [gen-carrito-91.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-91.brakvo) — Carrito 91 / Cart 91
+- [gen-estructura-91.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-91.brakvo) — Carlos de Yauco / Carlos from Yauco
+- [gen-persona-humana-91.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-91.brakvo) — Persona hombre 48 años / Person hombre 48 years
+- [gen-pagina-viva-91.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-91.brakvo) — Página Panadería Sol oro / Page Panadería Sol oro
+- [gen-plataforma-viva-91.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-91.brakvo) — Plataforma Yauco oro / Platform Yauco oro
+- [gen-app-viva-91.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-91.brakvo) — App Panadería Sol oro / App Panadería Sol oro
+- [gen-juego-vivo-91.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-91.brakvo) — Juego vivo semilla 1091 / Living game seed 1091
+- [gen-json-91.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-91.brakvo) — JSON de Carlos nivel 39 / JSON of Carlos level 39
+- [gen-mapas-91.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-91.brakvo) — Mapa de Carlos / Map of Carlos
+- [gen-listas-unicos-91.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-91.brakvo) — Únicos y trozos 91 / Unique and chunks 91
+- [gen-suma-rango-92.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-92.brakvo) — Suma de 1 a 920 / Sum 1 to 920
+- [gen-suma-cuadrados-92.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-92.brakvo) — Suma de cuadrados hasta 92 / Sum of squares up to 92
+- [gen-fibonacci-92.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-92.brakvo) — Fibonacci de 17 / Fibonacci of 17
+- [gen-factorial-92.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-92.brakvo) — Factorial de 2 / Factorial of 2
+- [gen-es-primo-92.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-92.brakvo) — ¿Es primo 93? / Is 93 prime?
+- [gen-tabla-92.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-92.brakvo) — Tabla del 46 / Times table of 46
+- [gen-promedio-notas-92.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-92.brakvo) — Promedio de notas 92 / Grade average 92
+- [gen-mayor-lista-92.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-92.brakvo) — Mayor de [92, 46, 31, 37] / Largest of [92, 46, 31, 37]
+- [gen-filtrar-92.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-92.brakvo) — Filtrar mayores que 46 / Filter over 46
+- [gen-mapear-92.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-92.brakvo) — Multiplicar lista por 37 / Multiply list by 37
+- [gen-ordenar-92.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-92.brakvo) — Ordenar y sumar [92, 46, 31, 37] / Sort and sum [92, 46, 31, 37]
+- [gen-texto-titulo-92.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-92.brakvo) — Título: Sofía de Dorado / Title: Sofía from Dorado
+- [gen-texto-contar-92.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-92.brakvo) — Contar letras en playa / Count letters in playa
+- [gen-dinero-propina-92.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-92.brakvo) — Propina de $31 / Tip on $31
+- [gen-dinero-descuento-92.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-92.brakvo) — Descuento en $31 / Discount on $31
+- [gen-pagos-ivu-92.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-92.brakvo) — IVU de $31 / Tax on $31
+- [gen-pagos-cuotas-92.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-92.brakvo) — Cuotas de $93 / Installments of $93
+- [gen-estadistica-92.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-92.brakvo) — Estadística de [92, 46, 31, 37] / Statistics of [92, 46, 31, 37]
+- [gen-colores-rgb-92.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-92.brakvo) — RGB 184,138,62 a hex / RGB 184,138,62 to hex
+- [gen-colores-hsl-92.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-92.brakvo) — HSL 276 a hex / HSL 276 to hex
+- [gen-fechas-92.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-92.brakvo) — Días de 2092-11 / Days in 2092-11
+- [gen-aleatorio-92.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-92.brakvo) — Aleatorio semilla 92 / Random seed 92
+- [gen-personaje-92.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-92.brakvo) — Personaje semilla 92 / Character seed 92
+- [gen-mundo-92.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-92.brakvo) — Mundo semilla 92 / World seed 92
+- [gen-enemigo-92.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-92.brakvo) — Enemigo semilla 1092 / Enemy seed 1092
+- [gen-nombre-paleta-92.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-92.brakvo) — Nombre y paleta semilla 1092 / Name and palette seed 1092
+- [gen-melodia-nivel-92.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-92.brakvo) — Melodía y nivel semilla 1092 / Melody and level seed 1092
+- [gen-assets-sprite-92.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-92.brakvo) — Sprite semilla 1092 / Sprite seed 1092
+- [gen-juegos3d-distancia-92.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-92.brakvo) — Distancia 3D 46,37,12 / 3D distance 46,37,12
+- [gen-juegos3d-nivel-92.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-92.brakvo) — Nivel 3D semilla 92 / 3D level seed 92
+- [gen-voz-92.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-92.brakvo) — Nota 52 y ritmo 172 / Note 52 and rhythm 172
+- [gen-comunidad-92.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-92.brakvo) — Nivel con 2300 puntos / Level with 2300 points
+- [gen-nube-92.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-92.brakvo) — Nube: quedan de 9200 / Cloud: remaining of 9200
+- [gen-validacion-92.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-92.brakvo) — Validar usuario 92 / Validate user 92
+- [gen-hipotenusa-92.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-92.brakvo) — Hipotenusa 46 y 37 / Hypotenuse 46 and 37
+- [gen-mcd-mcm-92.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-92.brakvo) — MCD y MCM de 276 y 296 / GCD and LCM of 276 and 296
+- [gen-porcentaje-92.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-92.brakvo) — 7% de 310 / 7% of 310
+- [gen-temperatura-92.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-92.brakvo) — 72°C a Fahrenheit / 72°C to Fahrenheit
+- [gen-area-92.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-92.brakvo) — Área radio 46 / Area radius 46
+- [gen-interes-92.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-92.brakvo) — Interés $310 al 3% / Interest $310 at 3%
+- [gen-inventario-92.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-92.brakvo) — Inventario Estudio Arte 92 / Inventory Estudio Arte 92
+- [gen-carrito-92.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-92.brakvo) — Carrito 92 / Cart 92
+- [gen-estructura-92.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-92.brakvo) — Sofía de Dorado / Sofía from Dorado
+- [gen-persona-humana-92.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-92.brakvo) — Persona mujer 85 años / Person mujer 85 years
+- [gen-pagina-viva-92.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-92.brakvo) — Página Estudio Arte aurora / Page Estudio Arte aurora
+- [gen-plataforma-viva-92.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-92.brakvo) — Plataforma Dorado aurora / Platform Dorado aurora
+- [gen-app-viva-92.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-92.brakvo) — App Estudio Arte aurora / App Estudio Arte aurora
+- [gen-juego-vivo-92.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-92.brakvo) — Juego vivo semilla 1092 / Living game seed 1092
+- [gen-json-92.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-92.brakvo) — JSON de Sofía nivel 46 / JSON of Sofía level 46
+- [gen-mapas-92.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-92.brakvo) — Mapa de Sofía / Map of Sofía
+- [gen-listas-unicos-92.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-92.brakvo) — Únicos y trozos 92 / Unique and chunks 92
+- [gen-suma-rango-93.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-93.brakvo) — Suma de 1 a 930 / Sum 1 to 930
+- [gen-suma-cuadrados-93.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-93.brakvo) — Suma de cuadrados hasta 93 / Sum of squares up to 93
+- [gen-fibonacci-93.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-93.brakvo) — Fibonacci de 18 / Fibonacci of 18
+- [gen-factorial-93.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-93.brakvo) — Factorial de 3 / Factorial of 3
+- [gen-es-primo-93.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-93.brakvo) — ¿Es primo 94? / Is 94 prime?
+- [gen-tabla-93.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-93.brakvo) — Tabla del 3 / Times table of 3
+- [gen-promedio-notas-93.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-93.brakvo) — Promedio de notas 93 / Grade average 93
+- [gen-mayor-lista-93.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-93.brakvo) — Mayor de [93, 3, 44, 40] / Largest of [93, 3, 44, 40]
+- [gen-filtrar-93.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-93.brakvo) — Filtrar mayores que 3 / Filter over 3
+- [gen-mapear-93.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-93.brakvo) — Multiplicar lista por 40 / Multiply list by 40
+- [gen-ordenar-93.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-93.brakvo) — Ordenar y sumar [93, 3, 44, 40] / Sort and sum [93, 3, 44, 40]
+- [gen-texto-titulo-93.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-93.brakvo) — Título: Diego de Coamo / Title: Diego from Coamo
+- [gen-texto-contar-93.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-93.brakvo) — Contar letras en música / Count letters in música
+- [gen-dinero-propina-93.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-93.brakvo) — Propina de $44 / Tip on $44
+- [gen-dinero-descuento-93.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-93.brakvo) — Descuento en $44 / Discount on $44
+- [gen-pagos-ivu-93.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-93.brakvo) — IVU de $44 / Tax on $44
+- [gen-pagos-cuotas-93.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-93.brakvo) — Cuotas de $132 / Installments of $132
+- [gen-estadistica-93.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-93.brakvo) — Estadística de [93, 3, 44, 40] / Statistics of [93, 3, 44, 40]
+- [gen-colores-rgb-93.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-93.brakvo) — RGB 186,9,88 a hex / RGB 186,9,88 to hex
+- [gen-colores-hsl-93.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-93.brakvo) — HSL 279 a hex / HSL 279 to hex
+- [gen-fechas-93.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-93.brakvo) — Días de 2093-4 / Days in 2093-4
+- [gen-aleatorio-93.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-93.brakvo) — Aleatorio semilla 93 / Random seed 93
+- [gen-personaje-93.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-93.brakvo) — Personaje semilla 93 / Character seed 93
+- [gen-mundo-93.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-93.brakvo) — Mundo semilla 93 / World seed 93
+- [gen-enemigo-93.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-93.brakvo) — Enemigo semilla 1093 / Enemy seed 1093
+- [gen-nombre-paleta-93.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-93.brakvo) — Nombre y paleta semilla 1093 / Name and palette seed 1093
+- [gen-melodia-nivel-93.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-93.brakvo) — Melodía y nivel semilla 1093 / Melody and level seed 1093
+- [gen-assets-sprite-93.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-93.brakvo) — Sprite semilla 1093 / Sprite seed 1093
+- [gen-juegos3d-distancia-93.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-93.brakvo) — Distancia 3D 3,40,13 / 3D distance 3,40,13
+- [gen-juegos3d-nivel-93.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-93.brakvo) — Nivel 3D semilla 93 / 3D level seed 93
+- [gen-voz-93.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-93.brakvo) — Nota 53 y ritmo 173 / Note 53 and rhythm 173
+- [gen-comunidad-93.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-93.brakvo) — Nivel con 2325 puntos / Level with 2325 points
+- [gen-nube-93.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-93.brakvo) — Nube: quedan de 9300 / Cloud: remaining of 9300
+- [gen-validacion-93.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-93.brakvo) — Validar usuario 93 / Validate user 93
+- [gen-hipotenusa-93.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-93.brakvo) — Hipotenusa 3 y 40 / Hypotenuse 3 and 40
+- [gen-mcd-mcm-93.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-93.brakvo) — MCD y MCM de 18 y 320 / GCD and LCM of 18 and 320
+- [gen-porcentaje-93.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-93.brakvo) — 8% de 440 / 8% of 440
+- [gen-temperatura-93.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-93.brakvo) — 73°C a Fahrenheit / 73°C to Fahrenheit
+- [gen-area-93.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-93.brakvo) — Área radio 3 / Area radius 3
+- [gen-interes-93.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-93.brakvo) — Interés $440 al 6% / Interest $440 at 6%
+- [gen-inventario-93.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-93.brakvo) — Inventario Tacos Pepe 93 / Inventory Tacos Pepe 93
+- [gen-carrito-93.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-93.brakvo) — Carrito 93 / Cart 93
+- [gen-estructura-93.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-93.brakvo) — Diego de Coamo / Diego from Coamo
+- [gen-persona-humana-93.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-93.brakvo) — Persona hombre 51 años / Person hombre 51 years
+- [gen-pagina-viva-93.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-93.brakvo) — Página Tacos Pepe tropical / Page Tacos Pepe tropical
+- [gen-plataforma-viva-93.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-93.brakvo) — Plataforma Coamo tropical / Platform Coamo tropical
+- [gen-app-viva-93.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-93.brakvo) — App Tacos Pepe tropical / App Tacos Pepe tropical
+- [gen-juego-vivo-93.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-93.brakvo) — Juego vivo semilla 1093 / Living game seed 1093
+- [gen-json-93.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-93.brakvo) — JSON de Diego nivel 3 / JSON of Diego level 3
+- [gen-mapas-93.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-93.brakvo) — Mapa de Diego / Map of Diego
+- [gen-listas-unicos-93.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-93.brakvo) — Únicos y trozos 93 / Unique and chunks 93
+- [gen-suma-rango-94.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-94.brakvo) — Suma de 1 a 940 / Sum 1 to 940
+- [gen-suma-cuadrados-94.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-94.brakvo) — Suma de cuadrados hasta 94 / Sum of squares up to 94
+- [gen-fibonacci-94.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-94.brakvo) — Fibonacci de 19 / Fibonacci of 19
+- [gen-factorial-94.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-94.brakvo) — Factorial de 4 / Factorial of 4
+- [gen-es-primo-94.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-94.brakvo) — ¿Es primo 95? / Is 95 prime?
+- [gen-tabla-94.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-94.brakvo) — Tabla del 10 / Times table of 10
+- [gen-promedio-notas-94.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-94.brakvo) — Promedio de notas 94 / Grade average 94
+- [gen-mayor-lista-94.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-94.brakvo) — Mayor de [94, 10, 57, 3] / Largest of [94, 10, 57, 3]
+- [gen-filtrar-94.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-94.brakvo) — Filtrar mayores que 10 / Filter over 10
+- [gen-mapear-94.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-94.brakvo) — Multiplicar lista por 3 / Multiply list by 3
+- [gen-ordenar-94.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-94.brakvo) — Ordenar y sumar [94, 10, 57, 3] / Sort and sum [94, 10, 57, 3]
+- [gen-texto-titulo-94.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-94.brakvo) — Título: Valeria de Caguas / Title: Valeria from Caguas
+- [gen-texto-contar-94.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-94.brakvo) — Contar letras en isla / Count letters in isla
+- [gen-dinero-propina-94.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-94.brakvo) — Propina de $57 / Tip on $57
+- [gen-dinero-descuento-94.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-94.brakvo) — Descuento en $57 / Discount on $57
+- [gen-pagos-ivu-94.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-94.brakvo) — IVU de $57 / Tax on $57
+- [gen-pagos-cuotas-94.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-94.brakvo) — Cuotas de $171 / Installments of $171
+- [gen-estadistica-94.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-94.brakvo) — Estadística de [94, 10, 57, 3] / Statistics of [94, 10, 57, 3]
+- [gen-colores-rgb-94.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-94.brakvo) — RGB 188,30,114 a hex / RGB 188,30,114 to hex
+- [gen-colores-hsl-94.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-94.brakvo) — HSL 282 a hex / HSL 282 to hex
+- [gen-fechas-94.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-94.brakvo) — Días de 2094-11 / Days in 2094-11
+- [gen-aleatorio-94.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-94.brakvo) — Aleatorio semilla 94 / Random seed 94
+- [gen-personaje-94.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-94.brakvo) — Personaje semilla 94 / Character seed 94
+- [gen-mundo-94.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-94.brakvo) — Mundo semilla 94 / World seed 94
+- [gen-enemigo-94.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-94.brakvo) — Enemigo semilla 1094 / Enemy seed 1094
+- [gen-nombre-paleta-94.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-94.brakvo) — Nombre y paleta semilla 1094 / Name and palette seed 1094
+- [gen-melodia-nivel-94.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-94.brakvo) — Melodía y nivel semilla 1094 / Melody and level seed 1094
+- [gen-assets-sprite-94.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-94.brakvo) — Sprite semilla 1094 / Sprite seed 1094
+- [gen-juegos3d-distancia-94.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-94.brakvo) — Distancia 3D 10,3,14 / 3D distance 10,3,14
+- [gen-juegos3d-nivel-94.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-94.brakvo) — Nivel 3D semilla 94 / 3D level seed 94
+- [gen-voz-94.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-94.brakvo) — Nota 54 y ritmo 174 / Note 54 and rhythm 174
+- [gen-comunidad-94.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-94.brakvo) — Nivel con 2350 puntos / Level with 2350 points
+- [gen-nube-94.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-94.brakvo) — Nube: quedan de 9400 / Cloud: remaining of 9400
+- [gen-validacion-94.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-94.brakvo) — Validar usuario 94 / Validate user 94
+- [gen-hipotenusa-94.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-94.brakvo) — Hipotenusa 10 y 3 / Hypotenuse 10 and 3
+- [gen-mcd-mcm-94.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-94.brakvo) — MCD y MCM de 60 y 24 / GCD and LCM of 60 and 24
+- [gen-porcentaje-94.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-94.brakvo) — 9% de 570 / 9% of 570
+- [gen-temperatura-94.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-94.brakvo) — 74°C a Fahrenheit / 74°C to Fahrenheit
+- [gen-area-94.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-94.brakvo) — Área radio 10 / Area radius 10
+- [gen-interes-94.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-94.brakvo) — Interés $570 al 5% / Interest $570 at 5%
+- [gen-inventario-94.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-94.brakvo) — Inventario Taller Bravo 94 / Inventory Taller Bravo 94
+- [gen-carrito-94.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-94.brakvo) — Carrito 94 / Cart 94
+- [gen-estructura-94.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-94.brakvo) — Valeria de Caguas / Valeria from Caguas
+- [gen-persona-humana-94.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-94.brakvo) — Persona mujer 88 años / Person mujer 88 years
+- [gen-pagina-viva-94.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-94.brakvo) — Página Taller Bravo fuego / Page Taller Bravo fuego
+- [gen-plataforma-viva-94.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-94.brakvo) — Plataforma Caguas fuego / Platform Caguas fuego
+- [gen-app-viva-94.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-94.brakvo) — App Taller Bravo fuego / App Taller Bravo fuego
+- [gen-juego-vivo-94.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-94.brakvo) — Juego vivo semilla 1094 / Living game seed 1094
+- [gen-json-94.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-94.brakvo) — JSON de Valeria nivel 10 / JSON of Valeria level 10
+- [gen-mapas-94.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-94.brakvo) — Mapa de Valeria / Map of Valeria
+- [gen-listas-unicos-94.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-94.brakvo) — Únicos y trozos 94 / Unique and chunks 94
+- [gen-suma-rango-95.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-95.brakvo) — Suma de 1 a 950 / Sum 1 to 950
+- [gen-suma-cuadrados-95.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-95.brakvo) — Suma de cuadrados hasta 95 / Sum of squares up to 95
+- [gen-fibonacci-95.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-95.brakvo) — Fibonacci de 20 / Fibonacci of 20
+- [gen-factorial-95.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-95.brakvo) — Factorial de 5 / Factorial of 5
+- [gen-es-primo-95.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-95.brakvo) — ¿Es primo 96? / Is 96 prime?
+- [gen-tabla-95.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-95.brakvo) — Tabla del 17 / Times table of 17
+- [gen-promedio-notas-95.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-95.brakvo) — Promedio de notas 95 / Grade average 95
+- [gen-mayor-lista-95.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-95.brakvo) — Mayor de [95, 17, 70, 6] / Largest of [95, 17, 70, 6]
+- [gen-filtrar-95.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-95.brakvo) — Filtrar mayores que 17 / Filter over 17
+- [gen-mapear-95.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-95.brakvo) — Multiplicar lista por 6 / Multiply list by 6
+- [gen-ordenar-95.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-95.brakvo) — Ordenar y sumar [95, 17, 70, 6] / Sort and sum [95, 17, 70, 6]
+- [gen-texto-titulo-95.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-95.brakvo) — Título: Andrés de Arecibo / Title: Andrés from Arecibo
+- [gen-texto-contar-95.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-95.brakvo) — Contar letras en montaña / Count letters in montaña
+- [gen-dinero-propina-95.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-95.brakvo) — Propina de $70 / Tip on $70
+- [gen-dinero-descuento-95.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-95.brakvo) — Descuento en $70 / Discount on $70
+- [gen-pagos-ivu-95.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-95.brakvo) — IVU de $70 / Tax on $70
+- [gen-pagos-cuotas-95.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-95.brakvo) — Cuotas de $210 / Installments of $210
+- [gen-estadistica-95.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-95.brakvo) — Estadística de [95, 17, 70, 6] / Statistics of [95, 17, 70, 6]
+- [gen-colores-rgb-95.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-95.brakvo) — RGB 190,51,140 a hex / RGB 190,51,140 to hex
+- [gen-colores-hsl-95.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-95.brakvo) — HSL 285 a hex / HSL 285 to hex
+- [gen-fechas-95.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-95.brakvo) — Días de 2095-6 / Days in 2095-6
+- [gen-aleatorio-95.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-95.brakvo) — Aleatorio semilla 95 / Random seed 95
+- [gen-personaje-95.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-95.brakvo) — Personaje semilla 95 / Character seed 95
+- [gen-mundo-95.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-95.brakvo) — Mundo semilla 95 / World seed 95
+- [gen-enemigo-95.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-95.brakvo) — Enemigo semilla 1095 / Enemy seed 1095
+- [gen-nombre-paleta-95.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-95.brakvo) — Nombre y paleta semilla 1095 / Name and palette seed 1095
+- [gen-melodia-nivel-95.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-95.brakvo) — Melodía y nivel semilla 1095 / Melody and level seed 1095
+- [gen-assets-sprite-95.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-95.brakvo) — Sprite semilla 1095 / Sprite seed 1095
+- [gen-juegos3d-distancia-95.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-95.brakvo) — Distancia 3D 17,6,15 / 3D distance 17,6,15
+- [gen-juegos3d-nivel-95.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-95.brakvo) — Nivel 3D semilla 95 / 3D level seed 95
+- [gen-voz-95.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-95.brakvo) — Nota 55 y ritmo 175 / Note 55 and rhythm 175
+- [gen-comunidad-95.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-95.brakvo) — Nivel con 2375 puntos / Level with 2375 points
+- [gen-nube-95.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-95.brakvo) — Nube: quedan de 9500 / Cloud: remaining of 9500
+- [gen-validacion-95.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-95.brakvo) — Validar usuario 95 / Validate user 95
+- [gen-hipotenusa-95.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-95.brakvo) — Hipotenusa 17 y 6 / Hypotenuse 17 and 6
+- [gen-mcd-mcm-95.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-95.brakvo) — MCD y MCM de 102 y 48 / GCD and LCM of 102 and 48
+- [gen-porcentaje-95.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-95.brakvo) — 10% de 700 / 10% of 700
+- [gen-temperatura-95.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-95.brakvo) — 75°C a Fahrenheit / 75°C to Fahrenheit
+- [gen-area-95.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-95.brakvo) — Área radio 17 / Area radius 17
+- [gen-interes-95.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-95.brakvo) — Interés $700 al 8% / Interest $700 at 8%
+- [gen-inventario-95.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-95.brakvo) — Inventario Colmado Luna 95 / Inventory Colmado Luna 95
+- [gen-carrito-95.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-95.brakvo) — Carrito 95 / Cart 95
+- [gen-estructura-95.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-95.brakvo) — Andrés de Arecibo / Andrés from Arecibo
+- [gen-persona-humana-95.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-95.brakvo) — Persona hombre 54 años / Person hombre 54 years
+- [gen-pagina-viva-95.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-95.brakvo) — Página Colmado Luna oceano / Page Colmado Luna oceano
+- [gen-plataforma-viva-95.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-95.brakvo) — Plataforma Arecibo oceano / Platform Arecibo oceano
+- [gen-app-viva-95.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-95.brakvo) — App Colmado Luna oceano / App Colmado Luna oceano
+- [gen-juego-vivo-95.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-95.brakvo) — Juego vivo semilla 1095 / Living game seed 1095
+- [gen-json-95.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-95.brakvo) — JSON de Andrés nivel 17 / JSON of Andrés level 17
+- [gen-mapas-95.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-95.brakvo) — Mapa de Andrés / Map of Andrés
+- [gen-listas-unicos-95.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-95.brakvo) — Únicos y trozos 95 / Unique and chunks 95
+- [gen-suma-rango-96.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-96.brakvo) — Suma de 1 a 960 / Sum 1 to 960
+- [gen-suma-cuadrados-96.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-96.brakvo) — Suma de cuadrados hasta 96 / Sum of squares up to 96
+- [gen-fibonacci-96.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-96.brakvo) — Fibonacci de 21 / Fibonacci of 21
+- [gen-factorial-96.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-96.brakvo) — Factorial de 6 / Factorial of 6
+- [gen-es-primo-96.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-96.brakvo) — ¿Es primo 97? / Is 97 prime?
+- [gen-tabla-96.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-96.brakvo) — Tabla del 24 / Times table of 24
+- [gen-promedio-notas-96.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-96.brakvo) — Promedio de notas 96 / Grade average 96
+- [gen-mayor-lista-96.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-96.brakvo) — Mayor de [96, 24, 83, 9] / Largest of [96, 24, 83, 9]
+- [gen-filtrar-96.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-96.brakvo) — Filtrar mayores que 24 / Filter over 24
+- [gen-mapear-96.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-96.brakvo) — Multiplicar lista por 9 / Multiply list by 9
+- [gen-ordenar-96.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-96.brakvo) — Ordenar y sumar [96, 24, 83, 9] / Sort and sum [96, 24, 83, 9]
+- [gen-texto-titulo-96.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-96.brakvo) — Título: Isabel de Guaynabo / Title: Isabel from Guaynabo
+- [gen-texto-contar-96.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-96.brakvo) — Contar letras en juego / Count letters in juego
+- [gen-dinero-propina-96.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-96.brakvo) — Propina de $83 / Tip on $83
+- [gen-dinero-descuento-96.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-96.brakvo) — Descuento en $83 / Discount on $83
+- [gen-pagos-ivu-96.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-96.brakvo) — IVU de $83 / Tax on $83
+- [gen-pagos-cuotas-96.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-96.brakvo) — Cuotas de $249 / Installments of $249
+- [gen-estadistica-96.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-96.brakvo) — Estadística de [96, 24, 83, 9] / Statistics of [96, 24, 83, 9]
+- [gen-colores-rgb-96.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-96.brakvo) — RGB 192,72,166 a hex / RGB 192,72,166 to hex
+- [gen-colores-hsl-96.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-96.brakvo) — HSL 288 a hex / HSL 288 to hex
+- [gen-fechas-96.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-96.brakvo) — Días de 2096-1 / Days in 2096-1
+- [gen-aleatorio-96.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-96.brakvo) — Aleatorio semilla 96 / Random seed 96
+- [gen-personaje-96.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-96.brakvo) — Personaje semilla 96 / Character seed 96
+- [gen-mundo-96.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-96.brakvo) — Mundo semilla 96 / World seed 96
+- [gen-enemigo-96.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-96.brakvo) — Enemigo semilla 1096 / Enemy seed 1096
+- [gen-nombre-paleta-96.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-96.brakvo) — Nombre y paleta semilla 1096 / Name and palette seed 1096
+- [gen-melodia-nivel-96.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-96.brakvo) — Melodía y nivel semilla 1096 / Melody and level seed 1096
+- [gen-assets-sprite-96.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-96.brakvo) — Sprite semilla 1096 / Sprite seed 1096
+- [gen-juegos3d-distancia-96.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-96.brakvo) — Distancia 3D 24,9,16 / 3D distance 24,9,16
+- [gen-juegos3d-nivel-96.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-96.brakvo) — Nivel 3D semilla 96 / 3D level seed 96
+- [gen-voz-96.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-96.brakvo) — Nota 56 y ritmo 176 / Note 56 and rhythm 176
+- [gen-comunidad-96.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-96.brakvo) — Nivel con 2400 puntos / Level with 2400 points
+- [gen-nube-96.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-96.brakvo) — Nube: quedan de 9600 / Cloud: remaining of 9600
+- [gen-validacion-96.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-96.brakvo) — Validar usuario 96 / Validate user 96
+- [gen-hipotenusa-96.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-96.brakvo) — Hipotenusa 24 y 9 / Hypotenuse 24 and 9
+- [gen-mcd-mcm-96.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-96.brakvo) — MCD y MCM de 144 y 72 / GCD and LCM of 144 and 72
+- [gen-porcentaje-96.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-96.brakvo) — 11% de 830 / 11% of 830
+- [gen-temperatura-96.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-96.brakvo) — 76°C a Fahrenheit / 76°C to Fahrenheit
+- [gen-area-96.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-96.brakvo) — Área radio 24 / Area radius 24
+- [gen-interes-96.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-96.brakvo) — Interés $830 al 11% / Interest $830 at 11%
+- [gen-inventario-96.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-96.brakvo) — Inventario Flores Rosa 96 / Inventory Flores Rosa 96
+- [gen-carrito-96.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-96.brakvo) — Carrito 96 / Cart 96
+- [gen-estructura-96.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-96.brakvo) — Isabel de Guaynabo / Isabel from Guaynabo
+- [gen-persona-humana-96.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-96.brakvo) — Persona mujer 20 años / Person mujer 20 years
+- [gen-pagina-viva-96.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-96.brakvo) — Página Flores Rosa rosa / Page Flores Rosa rosa
+- [gen-plataforma-viva-96.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-96.brakvo) — Plataforma Guaynabo rosa / Platform Guaynabo rosa
+- [gen-app-viva-96.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-96.brakvo) — App Flores Rosa rosa / App Flores Rosa rosa
+- [gen-juego-vivo-96.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-96.brakvo) — Juego vivo semilla 1096 / Living game seed 1096
+- [gen-json-96.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-96.brakvo) — JSON de Isabel nivel 24 / JSON of Isabel level 24
+- [gen-mapas-96.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-96.brakvo) — Mapa de Isabel / Map of Isabel
+- [gen-listas-unicos-96.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-96.brakvo) — Únicos y trozos 96 / Unique and chunks 96
+- [gen-suma-rango-97.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-97.brakvo) — Suma de 1 a 970 / Sum 1 to 970
+- [gen-suma-cuadrados-97.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-97.brakvo) — Suma de cuadrados hasta 97 / Sum of squares up to 97
+- [gen-fibonacci-97.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-97.brakvo) — Fibonacci de 22 / Fibonacci of 22
+- [gen-factorial-97.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-97.brakvo) — Factorial de 7 / Factorial of 7
+- [gen-es-primo-97.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-97.brakvo) — ¿Es primo 98? / Is 98 prime?
+- [gen-tabla-97.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-97.brakvo) — Tabla del 31 / Times table of 31
+- [gen-promedio-notas-97.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-97.brakvo) — Promedio de notas 97 / Grade average 97
+- [gen-mayor-lista-97.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-97.brakvo) — Mayor de [97, 31, 6, 12] / Largest of [97, 31, 6, 12]
+- [gen-filtrar-97.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-97.brakvo) — Filtrar mayores que 31 / Filter over 31
+- [gen-mapear-97.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-97.brakvo) — Multiplicar lista por 12 / Multiply list by 12
+- [gen-ordenar-97.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-97.brakvo) — Ordenar y sumar [97, 31, 6, 12] / Sort and sum [97, 31, 6, 12]
+- [gen-texto-titulo-97.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-97.brakvo) — Título: Fernando de Manatí / Title: Fernando from Manatí
+- [gen-texto-contar-97.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-97.brakvo) — Contar letras en corazón / Count letters in corazón
+- [gen-dinero-propina-97.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-97.brakvo) — Propina de $6 / Tip on $6
+- [gen-dinero-descuento-97.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-97.brakvo) — Descuento en $6 / Discount on $6
+- [gen-pagos-ivu-97.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-97.brakvo) — IVU de $6 / Tax on $6
+- [gen-pagos-cuotas-97.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-97.brakvo) — Cuotas de $18 / Installments of $18
+- [gen-estadistica-97.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-97.brakvo) — Estadística de [97, 31, 6, 12] / Statistics of [97, 31, 6, 12]
+- [gen-colores-rgb-97.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-97.brakvo) — RGB 194,93,12 a hex / RGB 194,93,12 to hex
+- [gen-colores-hsl-97.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-97.brakvo) — HSL 291 a hex / HSL 291 to hex
+- [gen-fechas-97.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-97.brakvo) — Días de 2097-8 / Days in 2097-8
+- [gen-aleatorio-97.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-97.brakvo) — Aleatorio semilla 97 / Random seed 97
+- [gen-personaje-97.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-97.brakvo) — Personaje semilla 97 / Character seed 97
+- [gen-mundo-97.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-97.brakvo) — Mundo semilla 97 / World seed 97
+- [gen-enemigo-97.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-97.brakvo) — Enemigo semilla 1097 / Enemy seed 1097
+- [gen-nombre-paleta-97.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-97.brakvo) — Nombre y paleta semilla 1097 / Name and palette seed 1097
+- [gen-melodia-nivel-97.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-97.brakvo) — Melodía y nivel semilla 1097 / Melody and level seed 1097
+- [gen-assets-sprite-97.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-97.brakvo) — Sprite semilla 1097 / Sprite seed 1097
+- [gen-juegos3d-distancia-97.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-97.brakvo) — Distancia 3D 31,12,17 / 3D distance 31,12,17
+- [gen-juegos3d-nivel-97.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-97.brakvo) — Nivel 3D semilla 97 / 3D level seed 97
+- [gen-voz-97.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-97.brakvo) — Nota 57 y ritmo 177 / Note 57 and rhythm 177
+- [gen-comunidad-97.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-97.brakvo) — Nivel con 2425 puntos / Level with 2425 points
+- [gen-nube-97.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-97.brakvo) — Nube: quedan de 9700 / Cloud: remaining of 9700
+- [gen-validacion-97.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-97.brakvo) — Validar usuario 97 / Validate user 97
+- [gen-hipotenusa-97.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-97.brakvo) — Hipotenusa 31 y 12 / Hypotenuse 31 and 12
+- [gen-mcd-mcm-97.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-97.brakvo) — MCD y MCM de 186 y 96 / GCD and LCM of 186 and 96
+- [gen-porcentaje-97.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-97.brakvo) — 12% de 60 / 12% of 60
+- [gen-temperatura-97.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-97.brakvo) — 77°C a Fahrenheit / 77°C to Fahrenheit
+- [gen-area-97.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-97.brakvo) — Área radio 31 / Area radius 31
+- [gen-interes-97.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-97.brakvo) — Interés $60 al 2% / Interest $60 at 2%
+- [gen-inventario-97.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-97.brakvo) — Inventario Café Boricua 97 / Inventory Café Boricua 97
+- [gen-carrito-97.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-97.brakvo) — Carrito 97 / Cart 97
+- [gen-estructura-97.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-97.brakvo) — Fernando de Manatí / Fernando from Manatí
+- [gen-persona-humana-97.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-97.brakvo) — Persona hombre 57 años / Person hombre 57 years
+- [gen-pagina-viva-97.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-97.brakvo) — Página Café Boricua minimal / Page Café Boricua minimal
+- [gen-plataforma-viva-97.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-97.brakvo) — Plataforma Manatí minimal / Platform Manatí minimal
+- [gen-app-viva-97.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-97.brakvo) — App Café Boricua minimal / App Café Boricua minimal
+- [gen-juego-vivo-97.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-97.brakvo) — Juego vivo semilla 1097 / Living game seed 1097
+- [gen-json-97.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-97.brakvo) — JSON de Fernando nivel 31 / JSON of Fernando level 31
+- [gen-mapas-97.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-97.brakvo) — Mapa de Fernando / Map of Fernando
+- [gen-listas-unicos-97.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-97.brakvo) — Únicos y trozos 97 / Unique and chunks 97
+- [gen-suma-rango-98.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-98.brakvo) — Suma de 1 a 980 / Sum 1 to 980
+- [gen-suma-cuadrados-98.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-98.brakvo) — Suma de cuadrados hasta 98 / Sum of squares up to 98
+- [gen-fibonacci-98.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-98.brakvo) — Fibonacci de 23 / Fibonacci of 23
+- [gen-factorial-98.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-98.brakvo) — Factorial de 8 / Factorial of 8
+- [gen-es-primo-98.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-98.brakvo) — ¿Es primo 99? / Is 99 prime?
+- [gen-tabla-98.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-98.brakvo) — Tabla del 38 / Times table of 38
+- [gen-promedio-notas-98.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-98.brakvo) — Promedio de notas 98 / Grade average 98
+- [gen-mayor-lista-98.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-98.brakvo) — Mayor de [98, 38, 19, 15] / Largest of [98, 38, 19, 15]
+- [gen-filtrar-98.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-98.brakvo) — Filtrar mayores que 38 / Filter over 38
+- [gen-mapear-98.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-98.brakvo) — Multiplicar lista por 15 / Multiply list by 15
+- [gen-ordenar-98.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-98.brakvo) — Ordenar y sumar [98, 38, 19, 15] / Sort and sum [98, 38, 19, 15]
+- [gen-texto-titulo-98.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-98.brakvo) — Título: Paola de Vega Baja / Title: Paola from Vega Baja
+- [gen-texto-contar-98.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-98.brakvo) — Contar letras en río / Count letters in río
+- [gen-dinero-propina-98.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-98.brakvo) — Propina de $19 / Tip on $19
+- [gen-dinero-descuento-98.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-98.brakvo) — Descuento en $19 / Discount on $19
+- [gen-pagos-ivu-98.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-98.brakvo) — IVU de $19 / Tax on $19
+- [gen-pagos-cuotas-98.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-98.brakvo) — Cuotas de $57 / Installments of $57
+- [gen-estadistica-98.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-98.brakvo) — Estadística de [98, 38, 19, 15] / Statistics of [98, 38, 19, 15]
+- [gen-colores-rgb-98.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-98.brakvo) — RGB 196,114,38 a hex / RGB 196,114,38 to hex
+- [gen-colores-hsl-98.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-98.brakvo) — HSL 294 a hex / HSL 294 to hex
+- [gen-fechas-98.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-98.brakvo) — Días de 2098-3 / Days in 2098-3
+- [gen-aleatorio-98.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-98.brakvo) — Aleatorio semilla 98 / Random seed 98
+- [gen-personaje-98.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-98.brakvo) — Personaje semilla 98 / Character seed 98
+- [gen-mundo-98.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-98.brakvo) — Mundo semilla 98 / World seed 98
+- [gen-enemigo-98.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-98.brakvo) — Enemigo semilla 1098 / Enemy seed 1098
+- [gen-nombre-paleta-98.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-98.brakvo) — Nombre y paleta semilla 1098 / Name and palette seed 1098
+- [gen-melodia-nivel-98.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-98.brakvo) — Melodía y nivel semilla 1098 / Melody and level seed 1098
+- [gen-assets-sprite-98.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-98.brakvo) — Sprite semilla 1098 / Sprite seed 1098
+- [gen-juegos3d-distancia-98.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-98.brakvo) — Distancia 3D 38,15,18 / 3D distance 38,15,18
+- [gen-juegos3d-nivel-98.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-98.brakvo) — Nivel 3D semilla 98 / 3D level seed 98
+- [gen-voz-98.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-98.brakvo) — Nota 58 y ritmo 178 / Note 58 and rhythm 178
+- [gen-comunidad-98.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-98.brakvo) — Nivel con 2450 puntos / Level with 2450 points
+- [gen-nube-98.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-98.brakvo) — Nube: quedan de 9800 / Cloud: remaining of 9800
+- [gen-validacion-98.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-98.brakvo) — Validar usuario 98 / Validate user 98
+- [gen-hipotenusa-98.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-98.brakvo) — Hipotenusa 38 y 15 / Hypotenuse 38 and 15
+- [gen-mcd-mcm-98.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-98.brakvo) — MCD y MCM de 228 y 120 / GCD and LCM of 228 and 120
+- [gen-porcentaje-98.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-98.brakvo) — 13% de 190 / 13% of 190
+- [gen-temperatura-98.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-98.brakvo) — 78°C a Fahrenheit / 78°C to Fahrenheit
+- [gen-area-98.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-98.brakvo) — Área radio 38 / Area radius 38
+- [gen-interes-98.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-98.brakvo) — Interés $190 al 5% / Interest $190 at 5%
+- [gen-inventario-98.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-98.brakvo) — Inventario Barbería King 98 / Inventory Barbería King 98
+- [gen-carrito-98.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-98.brakvo) — Carrito 98 / Cart 98
+- [gen-estructura-98.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-98.brakvo) — Paola de Vega Baja / Paola from Vega Baja
+- [gen-persona-humana-98.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-98.brakvo) — Persona mujer 23 años / Person mujer 23 years
+- [gen-pagina-viva-98.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-98.brakvo) — Página Barbería King bosque / Page Barbería King bosque
+- [gen-plataforma-viva-98.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-98.brakvo) — Plataforma Vega Baja bosque / Platform Vega Baja bosque
+- [gen-app-viva-98.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-98.brakvo) — App Barbería King bosque / App Barbería King bosque
+- [gen-juego-vivo-98.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-98.brakvo) — Juego vivo semilla 1098 / Living game seed 1098
+- [gen-json-98.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-98.brakvo) — JSON de Paola nivel 38 / JSON of Paola level 38
+- [gen-mapas-98.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-98.brakvo) — Mapa de Paola / Map of Paola
+- [gen-listas-unicos-98.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-98.brakvo) — Únicos y trozos 98 / Unique and chunks 98
+- [gen-suma-rango-99.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-99.brakvo) — Suma de 1 a 990 / Sum 1 to 990
+- [gen-suma-cuadrados-99.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-99.brakvo) — Suma de cuadrados hasta 99 / Sum of squares up to 99
+- [gen-fibonacci-99.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-99.brakvo) — Fibonacci de 24 / Fibonacci of 24
+- [gen-factorial-99.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-99.brakvo) — Factorial de 9 / Factorial of 9
+- [gen-es-primo-99.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-99.brakvo) — ¿Es primo 100? / Is 100 prime?
+- [gen-tabla-99.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-99.brakvo) — Tabla del 45 / Times table of 45
+- [gen-promedio-notas-99.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-99.brakvo) — Promedio de notas 99 / Grade average 99
+- [gen-mayor-lista-99.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-99.brakvo) — Mayor de [99, 45, 32, 18] / Largest of [99, 45, 32, 18]
+- [gen-filtrar-99.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-99.brakvo) — Filtrar mayores que 45 / Filter over 45
+- [gen-mapear-99.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-99.brakvo) — Multiplicar lista por 18 / Multiply list by 18
+- [gen-ordenar-99.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-99.brakvo) — Ordenar y sumar [99, 45, 32, 18] / Sort and sum [99, 45, 32, 18]
+- [gen-texto-titulo-99.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-99.brakvo) — Título: Raúl de Aibonito / Title: Raúl from Aibonito
+- [gen-texto-contar-99.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-99.brakvo) — Contar letras en mundo / Count letters in mundo
+- [gen-dinero-propina-99.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-99.brakvo) — Propina de $32 / Tip on $32
+- [gen-dinero-descuento-99.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-99.brakvo) — Descuento en $32 / Discount on $32
+- [gen-pagos-ivu-99.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-99.brakvo) — IVU de $32 / Tax on $32
+- [gen-pagos-cuotas-99.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-99.brakvo) — Cuotas de $96 / Installments of $96
+- [gen-estadistica-99.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-99.brakvo) — Estadística de [99, 45, 32, 18] / Statistics of [99, 45, 32, 18]
+- [gen-colores-rgb-99.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-99.brakvo) — RGB 198,135,64 a hex / RGB 198,135,64 to hex
+- [gen-colores-hsl-99.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-99.brakvo) — HSL 297 a hex / HSL 297 to hex
+- [gen-fechas-99.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-99.brakvo) — Días de 2099-10 / Days in 2099-10
+- [gen-aleatorio-99.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-99.brakvo) — Aleatorio semilla 99 / Random seed 99
+- [gen-personaje-99.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-99.brakvo) — Personaje semilla 99 / Character seed 99
+- [gen-mundo-99.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-99.brakvo) — Mundo semilla 99 / World seed 99
+- [gen-enemigo-99.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-99.brakvo) — Enemigo semilla 1099 / Enemy seed 1099
+- [gen-nombre-paleta-99.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-99.brakvo) — Nombre y paleta semilla 1099 / Name and palette seed 1099
+- [gen-melodia-nivel-99.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-99.brakvo) — Melodía y nivel semilla 1099 / Melody and level seed 1099
+- [gen-assets-sprite-99.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-99.brakvo) — Sprite semilla 1099 / Sprite seed 1099
+- [gen-juegos3d-distancia-99.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-99.brakvo) — Distancia 3D 45,18,19 / 3D distance 45,18,19
+- [gen-juegos3d-nivel-99.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-99.brakvo) — Nivel 3D semilla 99 / 3D level seed 99
+- [gen-voz-99.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-99.brakvo) — Nota 59 y ritmo 179 / Note 59 and rhythm 179
+- [gen-comunidad-99.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-99.brakvo) — Nivel con 2475 puntos / Level with 2475 points
+- [gen-nube-99.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-99.brakvo) — Nube: quedan de 9900 / Cloud: remaining of 9900
+- [gen-validacion-99.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-99.brakvo) — Validar usuario 99 / Validate user 99
+- [gen-hipotenusa-99.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-99.brakvo) — Hipotenusa 45 y 18 / Hypotenuse 45 and 18
+- [gen-mcd-mcm-99.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-99.brakvo) — MCD y MCM de 270 y 144 / GCD and LCM of 270 and 144
+- [gen-porcentaje-99.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-99.brakvo) — 14% de 320 / 14% of 320
+- [gen-temperatura-99.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-99.brakvo) — 79°C a Fahrenheit / 79°C to Fahrenheit
+- [gen-area-99.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-99.brakvo) — Área radio 45 / Area radius 45
+- [gen-interes-99.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-99.brakvo) — Interés $320 al 8% / Interest $320 at 8%
+- [gen-inventario-99.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-99.brakvo) — Inventario Gym Fuerte 99 / Inventory Gym Fuerte 99
+- [gen-carrito-99.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-99.brakvo) — Carrito 99 / Cart 99
+- [gen-estructura-99.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-99.brakvo) — Raúl de Aibonito / Raúl from Aibonito
+- [gen-persona-humana-99.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-99.brakvo) — Persona hombre 60 años / Person hombre 60 years
+- [gen-pagina-viva-99.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-99.brakvo) — Página Gym Fuerte uva / Page Gym Fuerte uva
+- [gen-plataforma-viva-99.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-99.brakvo) — Plataforma Aibonito uva / Platform Aibonito uva
+- [gen-app-viva-99.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-99.brakvo) — App Gym Fuerte uva / App Gym Fuerte uva
+- [gen-juego-vivo-99.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-99.brakvo) — Juego vivo semilla 1099 / Living game seed 1099
+- [gen-json-99.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-99.brakvo) — JSON de Raúl nivel 45 / JSON of Raúl level 45
+- [gen-mapas-99.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-99.brakvo) — Mapa de Raúl / Map of Raúl
+- [gen-listas-unicos-99.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-99.brakvo) — Únicos y trozos 99 / Unique and chunks 99
+- [gen-suma-rango-100.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-rango-100.brakvo) — Suma de 1 a 1000 / Sum 1 to 1000
+- [gen-suma-cuadrados-100.brakvo](https://brakvo.pages.dev/ejemplos/gen-suma-cuadrados-100.brakvo) — Suma de cuadrados hasta 100 / Sum of squares up to 100
+- [gen-fibonacci-100.brakvo](https://brakvo.pages.dev/ejemplos/gen-fibonacci-100.brakvo) — Fibonacci de 0 / Fibonacci of 0
+- [gen-factorial-100.brakvo](https://brakvo.pages.dev/ejemplos/gen-factorial-100.brakvo) — Factorial de 10 / Factorial of 10
+- [gen-es-primo-100.brakvo](https://brakvo.pages.dev/ejemplos/gen-es-primo-100.brakvo) — ¿Es primo 101? / Is 101 prime?
+- [gen-tabla-100.brakvo](https://brakvo.pages.dev/ejemplos/gen-tabla-100.brakvo) — Tabla del 2 / Times table of 2
+- [gen-promedio-notas-100.brakvo](https://brakvo.pages.dev/ejemplos/gen-promedio-notas-100.brakvo) — Promedio de notas 100 / Grade average 100
+- [gen-mayor-lista-100.brakvo](https://brakvo.pages.dev/ejemplos/gen-mayor-lista-100.brakvo) — Mayor de [100, 2, 45, 21] / Largest of [100, 2, 45, 21]
+- [gen-filtrar-100.brakvo](https://brakvo.pages.dev/ejemplos/gen-filtrar-100.brakvo) — Filtrar mayores que 2 / Filter over 2
+- [gen-mapear-100.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapear-100.brakvo) — Multiplicar lista por 21 / Multiply list by 21
+- [gen-ordenar-100.brakvo](https://brakvo.pages.dev/ejemplos/gen-ordenar-100.brakvo) — Ordenar y sumar [100, 2, 45, 21] / Sort and sum [100, 2, 45, 21]
+- [gen-texto-titulo-100.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-titulo-100.brakvo) — Título: Ana de Juncos / Title: Ana from Juncos
+- [gen-texto-contar-100.brakvo](https://brakvo.pages.dev/ejemplos/gen-texto-contar-100.brakvo) — Contar letras en brakvo / Count letters in brakvo
+- [gen-dinero-propina-100.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-propina-100.brakvo) — Propina de $45 / Tip on $45
+- [gen-dinero-descuento-100.brakvo](https://brakvo.pages.dev/ejemplos/gen-dinero-descuento-100.brakvo) — Descuento en $45 / Discount on $45
+- [gen-pagos-ivu-100.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-ivu-100.brakvo) — IVU de $45 / Tax on $45
+- [gen-pagos-cuotas-100.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagos-cuotas-100.brakvo) — Cuotas de $135 / Installments of $135
+- [gen-estadistica-100.brakvo](https://brakvo.pages.dev/ejemplos/gen-estadistica-100.brakvo) — Estadística de [100, 2, 45, 21] / Statistics of [100, 2, 45, 21]
+- [gen-colores-rgb-100.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-rgb-100.brakvo) — RGB 200,6,90 a hex / RGB 200,6,90 to hex
+- [gen-colores-hsl-100.brakvo](https://brakvo.pages.dev/ejemplos/gen-colores-hsl-100.brakvo) — HSL 300 a hex / HSL 300 to hex
+- [gen-fechas-100.brakvo](https://brakvo.pages.dev/ejemplos/gen-fechas-100.brakvo) — Días de 2100-3 / Days in 2100-3
+- [gen-aleatorio-100.brakvo](https://brakvo.pages.dev/ejemplos/gen-aleatorio-100.brakvo) — Aleatorio semilla 100 / Random seed 100
+- [gen-personaje-100.brakvo](https://brakvo.pages.dev/ejemplos/gen-personaje-100.brakvo) — Personaje semilla 100 / Character seed 100
+- [gen-mundo-100.brakvo](https://brakvo.pages.dev/ejemplos/gen-mundo-100.brakvo) — Mundo semilla 100 / World seed 100
+- [gen-enemigo-100.brakvo](https://brakvo.pages.dev/ejemplos/gen-enemigo-100.brakvo) — Enemigo semilla 1100 / Enemy seed 1100
+- [gen-nombre-paleta-100.brakvo](https://brakvo.pages.dev/ejemplos/gen-nombre-paleta-100.brakvo) — Nombre y paleta semilla 1100 / Name and palette seed 1100
+- [gen-melodia-nivel-100.brakvo](https://brakvo.pages.dev/ejemplos/gen-melodia-nivel-100.brakvo) — Melodía y nivel semilla 1100 / Melody and level seed 1100
+- [gen-assets-sprite-100.brakvo](https://brakvo.pages.dev/ejemplos/gen-assets-sprite-100.brakvo) — Sprite semilla 1100 / Sprite seed 1100
+- [gen-juegos3d-distancia-100.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-distancia-100.brakvo) — Distancia 3D 2,21,0 / 3D distance 2,21,0
+- [gen-juegos3d-nivel-100.brakvo](https://brakvo.pages.dev/ejemplos/gen-juegos3d-nivel-100.brakvo) — Nivel 3D semilla 100 / 3D level seed 100
+- [gen-voz-100.brakvo](https://brakvo.pages.dev/ejemplos/gen-voz-100.brakvo) — Nota 60 y ritmo 180 / Note 60 and rhythm 180
+- [gen-comunidad-100.brakvo](https://brakvo.pages.dev/ejemplos/gen-comunidad-100.brakvo) — Nivel con 2500 puntos / Level with 2500 points
+- [gen-nube-100.brakvo](https://brakvo.pages.dev/ejemplos/gen-nube-100.brakvo) — Nube: quedan de 10000 / Cloud: remaining of 10000
+- [gen-validacion-100.brakvo](https://brakvo.pages.dev/ejemplos/gen-validacion-100.brakvo) — Validar usuario 100 / Validate user 100
+- [gen-hipotenusa-100.brakvo](https://brakvo.pages.dev/ejemplos/gen-hipotenusa-100.brakvo) — Hipotenusa 2 y 21 / Hypotenuse 2 and 21
+- [gen-mcd-mcm-100.brakvo](https://brakvo.pages.dev/ejemplos/gen-mcd-mcm-100.brakvo) — MCD y MCM de 12 y 168 / GCD and LCM of 12 and 168
+- [gen-porcentaje-100.brakvo](https://brakvo.pages.dev/ejemplos/gen-porcentaje-100.brakvo) — 15% de 450 / 15% of 450
+- [gen-temperatura-100.brakvo](https://brakvo.pages.dev/ejemplos/gen-temperatura-100.brakvo) — 80°C a Fahrenheit / 80°C to Fahrenheit
+- [gen-area-100.brakvo](https://brakvo.pages.dev/ejemplos/gen-area-100.brakvo) — Área radio 2 / Area radius 2
+- [gen-interes-100.brakvo](https://brakvo.pages.dev/ejemplos/gen-interes-100.brakvo) — Interés $450 al 11% / Interest $450 at 11%
+- [gen-inventario-100.brakvo](https://brakvo.pages.dev/ejemplos/gen-inventario-100.brakvo) — Inventario Mi Tienda 100 / Inventory Mi Tienda 100
+- [gen-carrito-100.brakvo](https://brakvo.pages.dev/ejemplos/gen-carrito-100.brakvo) — Carrito 100 / Cart 100
+- [gen-estructura-100.brakvo](https://brakvo.pages.dev/ejemplos/gen-estructura-100.brakvo) — Ana de Juncos / Ana from Juncos
+- [gen-persona-humana-100.brakvo](https://brakvo.pages.dev/ejemplos/gen-persona-humana-100.brakvo) — Persona mujer 26 años / Person mujer 26 years
+- [gen-pagina-viva-100.brakvo](https://brakvo.pages.dev/ejemplos/gen-pagina-viva-100.brakvo) — Página Mi Tienda neon / Page Mi Tienda neon
+- [gen-plataforma-viva-100.brakvo](https://brakvo.pages.dev/ejemplos/gen-plataforma-viva-100.brakvo) — Plataforma Juncos neon / Platform Juncos neon
+- [gen-app-viva-100.brakvo](https://brakvo.pages.dev/ejemplos/gen-app-viva-100.brakvo) — App Mi Tienda neon / App Mi Tienda neon
+- [gen-juego-vivo-100.brakvo](https://brakvo.pages.dev/ejemplos/gen-juego-vivo-100.brakvo) — Juego vivo semilla 1100 / Living game seed 1100
+- [gen-json-100.brakvo](https://brakvo.pages.dev/ejemplos/gen-json-100.brakvo) — JSON de Ana nivel 2 / JSON of Ana level 2
+- [gen-mapas-100.brakvo](https://brakvo.pages.dev/ejemplos/gen-mapas-100.brakvo) — Mapa de Ana / Map of Ana
+- [gen-listas-unicos-100.brakvo](https://brakvo.pages.dev/ejemplos/gen-listas-unicos-100.brakvo) — Únicos y trozos 100 / Unique and chunks 100
+
+## Verificar y correr
+
+```text
+brakvo verificar hola.brakvo
+brakvo ejecutar hola.brakvo
+```
+
+Regenerar el corpus (ejecuta cada ejemplo; si uno falla, para):
+`node generar-ejemplos-ia.mjs`

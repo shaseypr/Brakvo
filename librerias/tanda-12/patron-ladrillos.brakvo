@@ -1,0 +1,109 @@
+// brakvo:es
+// modulo: patron-ladrillos | bricks-pattern | funciones: celda=cell,css=css,svg=svg,periodo=period
+// Ladrillos: periodo 2*tamano x tamano, dos filas desfasadas media pieza; CSS con SVG codificado. celda(tamano,color,fondo)=SVG interno de una celda; periodo(tamano)=[ancho,alto]; svg=3x3 celdas.
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea g = x / 2
+    si g < 1 { g = 1 }
+    para i en 0..40 { g = (g + x / g) / 2 }
+    retorna g
+}
+funcion _seno(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = v
+    sea suma = v
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i) * (2 * i + 1))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _coseno(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = 1
+    sea suma = 1
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i - 1) * (2 * i))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _fmt(v) {
+    sea r = entero(absoluto(v) * 100 + 0.5)
+    sea ent = entero(r / 100)
+    sea dec = r - ent * 100
+    sea signo = ""
+    si v < 0 && r > 0 { signo = "-" }
+    sea ds = "" + dec
+    si dec < 10 { ds = "0" + ds }
+    retorna signo + ent + "." + ds
+}
+funcion _contiene(s, sub) {
+    si largo(sub) == 0 { retorna verdadero }
+    para i en 0..largo(s) - largo(sub) + 1 {
+        sea igual = verdadero
+        para j en 0..largo(sub) { si s[i + j] != sub[j] { igual = falso } }
+        si igual { retorna verdadero }
+    }
+    retorna falso
+}
+
+funcion _codificar(s) {
+    sea salida = ""
+    para i en 0..largo(s) {
+        si s[i] == "#" { salida = salida + "%23" }
+        sino si s[i] == "<" { salida = salida + "%3C" }
+        sino si s[i] == ">" { salida = salida + "%3E" }
+        sino si s[i] == "\"" { salida = salida + "'" }
+        sino si s[i] == " " { salida = salida + "%20" }
+        sino { salida = salida + s[i] }
+    }
+    retorna salida
+}
+funcion _css_svg(tamano, color, fondo) {
+    sea p = periodo(tamano)
+    sea doc = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"" + _fmt(p[0]) + "\" height=\"" + _fmt(p[1]) + "\"><rect width=\"" + _fmt(p[0]) + "\" height=\"" + _fmt(p[1]) + "\" fill=\"" + fondo + "\"/>" + celda(tamano, color, fondo) + "</svg>"
+    retorna "background-color: " + fondo + "; background-image: url(\"data:image/svg+xml," + _codificar(doc) + "\"); background-size: " + _fmt(p[0]) + "px " + _fmt(p[1]) + "px;"
+}
+
+funcion periodo(tamano) {
+    si tamano <= 0 { retorna [0, 0] }
+    retorna [2 * tamano, tamano]
+}
+
+funcion celda(tamano, color, fondo) {
+    si tamano <= 0 { retorna "" }
+    retorna "<rect x=\"1\" y=\"1\" width=\"" + _fmt(tamano - 2) + "\" height=\"" + _fmt(tamano / 2 - 2) + "\" fill=\"" + color + "\"/><rect x=\"" + _fmt(tamano + 1) + "\" y=\"1\" width=\"" + _fmt(tamano - 2) + "\" height=\"" + _fmt(tamano / 2 - 2) + "\" fill=\"" + color + "\"/><rect x=\"" + _fmt(tamano / 2 + 1) + "\" y=\"" + _fmt(tamano / 2 + 1) + "\" width=\"" + _fmt(tamano - 2) + "\" height=\"" + _fmt(tamano / 2 - 2) + "\" fill=\"" + color + "\"/><rect x=\"" + _fmt(3 * tamano / 2 + 1) + "\" y=\"" + _fmt(tamano / 2 + 1) + "\" width=\"" + _fmt(tamano / 2 - 2) + "\" height=\"" + _fmt(tamano / 2 - 2) + "\" fill=\"" + color + "\"/><rect x=\"1\" y=\"" + _fmt(tamano / 2 + 1) + "\" width=\"" + _fmt(tamano / 2 - 2) + "\" height=\"" + _fmt(tamano / 2 - 2) + "\" fill=\"" + color + "\"/>"
+}
+
+funcion css(tamano, color, fondo) {
+    si tamano <= 0 { retorna "" }
+    retorna _css_svg(tamano, color, fondo)
+}
+
+funcion svg(tamano, color, fondo) {
+    si tamano <= 0 { retorna "" }
+    sea p = periodo(tamano)
+    sea s = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"" + _fmt(3 * p[0]) + "\" height=\"" + _fmt(3 * p[1]) + "\" viewBox=\"0 0 " + _fmt(3 * p[0]) + " " + _fmt(3 * p[1]) + "\"><defs><pattern id=\"patron\" width=\"" + _fmt(p[0]) + "\" height=\"" + _fmt(p[1]) + "\" patternUnits=\"userSpaceOnUse\"><rect width=\"" + _fmt(p[0]) + "\" height=\"" + _fmt(p[1]) + "\" fill=\"" + fondo + "\"/>" + celda(tamano, color, fondo) + "</pattern></defs><rect width=\"" + _fmt(3 * p[0]) + "\" height=\"" + _fmt(3 * p[1]) + "\" fill=\"url(#patron)\"/></svg>"
+    retorna s
+}
+sea cell = celda
+sea period = periodo
+
+prueba "patron-ladrillos" {
+    afirma periodo(24) == [48, 24]
+    afirma periodo(0) == [0, 0]
+    afirma _contiene(celda(24, "#d4af37", "#111111"), "#d4af37")
+    afirma celda(0, "#d4af37", "#111111") == ""
+    afirma _contiene(css(24, "#d4af37", "#111111"), "background")
+    afirma _contiene(css(24, "#d4af37", "#111111"), "24.00px")
+    afirma _contiene(svg(24, "#d4af37", "#111111"), "<pattern")
+    afirma _contiene(svg(24, "#d4af37", "#111111"), "url(#patron)")
+    afirma period(24) == periodo(24)
+    afirma cell(24, "#d4af37", "#111111") == celda(24, "#d4af37", "#111111")
+}

@@ -1,15 +1,15 @@
 # Lista priorizada de librerías Brakvo (claim 1,506)
 
-> **Estado real: 875 implementadas** (25 del editor tanda-01 + 25 tanda-02 + 25 tanda-03  + 100 tanda-04 + 100 tanda-05 + 100 tanda-06 + 100 tanda-07  + 100 tanda-08 + 100 tanda-09 + 100 tanda-10 + 100 tanda-11 en Brakvo puro).
+> **Estado real: 975 implementadas** (25 del editor tanda-01 + 25 tanda-02 + 25 tanda-03  + 100 tanda-04 + 100 tanda-05 + 100 tanda-06 + 100 tanda-07  + 100 tanda-08 + 100 tanda-09 + 100 tanda-10 + 100 tanda-11 + 100 tanda-12 en Brakvo puro).
 > Todo lo demás está **pendiente**, aunque `registro/catalogo.json` diga
 > `estado: "listo"` en sus 1,506 entradas: ese campo no prueba que el
 > módulo exista en el editor.
 
 - Catálogo (`registro/catalogo.json`): **1514** entradas.
-- Implementadas: **875** (tanda-01 editor 25 + tanda-02 Brakvo 25 + tanda-03 Brakvo 25 + tanda-04 Brakvo 100 + tanda-05 Brakvo 100 + tanda-06 Brakvo 100 + tanda-07 Brakvo 100 + tanda-08 Brakvo 100 + tanda-09 Brakvo 100 + tanda-10 Brakvo 100 + tanda-11 Brakvo 100), todas en el catálogo.
-- Pendientes del catálogo: **639**.
+- Implementadas: **975** (tanda-01 editor 25 + tanda-02 Brakvo 25 + tanda-03 Brakvo 25 + tanda-04 Brakvo 100 + tanda-05 Brakvo 100 + tanda-06 Brakvo 100 + tanda-07 Brakvo 100 + tanda-08 Brakvo 100 + tanda-09 Brakvo 100 + tanda-10 Brakvo 100 + tanda-11 Brakvo 100 + tanda-12 Brakvo 100), todas en el catálogo.
+- Pendientes del catálogo: **539**.
 - Filas únicas en esta lista: **1514**
-  (875 + 639); la meta anunciada sigue siendo 1,506.
+  (975 + 539); la meta anunciada sigue siendo 1,506.
 - Prioridad: primero la tanda-01 en orden del editor; después el resto
   del catálogo en su orden original, agrupado en tandas (25, 25, 25 y luego 100).
 - Regenerar: `node librerias/generar-lista.mjs` · Datos: `LISTA-1506.json`
@@ -892,106 +892,106 @@
 | 873 | `prestamo-48-meses` | `48-month-loan` | Negocios | Préstamo a 48 meses: pago mensual, total pagado e intereses con la tasa que pases. | implementada-tanda-11 | tanda-11 | 865 |
 | 874 | `prestamo-60-meses` | `60-month-loan` | Negocios | Préstamo a 60 meses: pago mensual, total pagado e intereses con la tasa que pases. | implementada-tanda-11 | tanda-11 | 866 |
 | 875 | `prestamo-72-meses` | `72-month-loan` | Negocios | Préstamo a 72 meses: pago mensual, total pagado e intereses con la tasa que pases. | implementada-tanda-11 | tanda-11 | 867 |
-| 876 | `ahorro-6-meses` | `6-month-savings` | Negocios | Ahorro a 6 meses: depósito mensual para una meta y valor futuro con la tasa que pases. | pendiente | tanda-12 | 868 |
-| 877 | `ahorro-12-meses` | `12-month-savings` | Negocios | Ahorro a 12 meses: depósito mensual para una meta y valor futuro con la tasa que pases. | pendiente | tanda-12 | 869 |
-| 878 | `ahorro-24-meses` | `24-month-savings` | Negocios | Ahorro a 24 meses: depósito mensual para una meta y valor futuro con la tasa que pases. | pendiente | tanda-12 | 870 |
-| 879 | `ahorro-36-meses` | `36-month-savings` | Negocios | Ahorro a 36 meses: depósito mensual para una meta y valor futuro con la tasa que pases. | pendiente | tanda-12 | 871 |
-| 880 | `ahorro-60-meses` | `60-month-savings` | Negocios | Ahorro a 60 meses: depósito mensual para una meta y valor futuro con la tasa que pases. | pendiente | tanda-12 | 872 |
-| 881 | `fondo-emergencia` | `emergency-fund` | Negocios | Fondo de emergencia: meta según meses de gastos y depósito mensual para llegar. | pendiente | tanda-12 | 873 |
-| 882 | `presupuesto-alquiler` | `rent-budget` | Negocios | Presupuesto de alquiler: asignación de ejemplo 15% del ingreso, uso y restante. | pendiente | tanda-12 | 874 |
-| 883 | `presupuesto-nomina` | `payroll-budget` | Negocios | Presupuesto de nómina: asignación de ejemplo 30% del ingreso, uso y restante. | pendiente | tanda-12 | 875 |
-| 884 | `presupuesto-mercadeo` | `marketing-budget` | Negocios | Presupuesto de mercadeo: asignación de ejemplo 8% del ingreso, uso y restante. | pendiente | tanda-12 | 876 |
-| 885 | `presupuesto-inventario` | `inventory-budget` | Negocios | Presupuesto de inventario: asignación de ejemplo 25% del ingreso, uso y restante. | pendiente | tanda-12 | 877 |
-| 886 | `presupuesto-servicios` | `utilities-budget` | Negocios | Presupuesto de servicios (luz, agua, internet): asignación de ejemplo 5% del ingreso, uso y restante. | pendiente | tanda-12 | 878 |
-| 887 | `presupuesto-transporte` | `transport-budget` | Negocios | Presupuesto de transporte: asignación de ejemplo 4% del ingreso, uso y restante. | pendiente | tanda-12 | 879 |
-| 888 | `presupuesto-seguros` | `insurance-budget` | Negocios | Presupuesto de seguros: asignación de ejemplo 3% del ingreso, uso y restante. | pendiente | tanda-12 | 880 |
-| 889 | `presupuesto-equipo` | `equipment-budget` | Negocios | Presupuesto de equipo: asignación de ejemplo 5% del ingreso, uso y restante. | pendiente | tanda-12 | 881 |
-| 890 | `presupuesto-capacitacion` | `training-budget` | Negocios | Presupuesto de capacitación: asignación de ejemplo 2% del ingreso, uso y restante. | pendiente | tanda-12 | 882 |
-| 891 | `presupuesto-impuestos` | `tax-reserve-budget` | Negocios | Presupuesto de reserva para impuestos (porcentaje de ejemplo, no una tasa oficial): asignación de ejemplo 10% del ingreso, uso y restante. | pendiente | tanda-12 | 883 |
-| 892 | `presupuesto-mantenimiento` | `maintenance-budget` | Negocios | Presupuesto de mantenimiento: asignación de ejemplo 3% del ingreso, uso y restante. | pendiente | tanda-12 | 884 |
-| 893 | `presupuesto-eventos` | `events-budget` | Negocios | Presupuesto de eventos: asignación de ejemplo 2% del ingreso, uso y restante. | pendiente | tanda-12 | 885 |
-| 894 | `inventario-perecedero` | `perishable-inventory` | Negocios | Inventario perecedero: punto de reorden, valor, cobertura y merma esperada de ejemplo 8%. | pendiente | tanda-12 | 886 |
-| 895 | `inventario-congelado` | `frozen-inventory` | Negocios | Inventario congelado: punto de reorden, valor, cobertura y merma esperada de ejemplo 3%. | pendiente | tanda-12 | 887 |
-| 896 | `inventario-seco` | `dry-goods-inventory` | Negocios | Inventario seco: punto de reorden, valor, cobertura y merma esperada de ejemplo 2%. | pendiente | tanda-12 | 888 |
-| 897 | `inventario-ropa` | `apparel-inventory` | Negocios | Inventario ropa: punto de reorden, valor, cobertura y merma esperada de ejemplo 1%. | pendiente | tanda-12 | 889 |
-| 898 | `inventario-electronica` | `electronics-inventory` | Negocios | Inventario electrónica: punto de reorden, valor, cobertura y merma esperada de ejemplo 1%. | pendiente | tanda-12 | 890 |
-| 899 | `inventario-herramientas` | `tools-inventory` | Negocios | Inventario herramientas: punto de reorden, valor, cobertura y merma esperada de ejemplo 1%. | pendiente | tanda-12 | 891 |
-| 900 | `inventario-limpieza` | `cleaning-supplies-inventory` | Negocios | Inventario limpieza: punto de reorden, valor, cobertura y merma esperada de ejemplo 2%. | pendiente | tanda-12 | 892 |
-| 901 | `inventario-oficina` | `office-supplies-inventory` | Negocios | Inventario oficina: punto de reorden, valor, cobertura y merma esperada de ejemplo 2%. | pendiente | tanda-12 | 893 |
-| 902 | `inventario-bebidas` | `beverages-inventory` | Negocios | Inventario bebidas: punto de reorden, valor, cobertura y merma esperada de ejemplo 4%. | pendiente | tanda-12 | 894 |
-| 903 | `inventario-cosmeticos` | `cosmetics-inventory` | Negocios | Inventario cosméticos: punto de reorden, valor, cobertura y merma esperada de ejemplo 3%. | pendiente | tanda-12 | 895 |
-| 904 | `inventario-repuestos` | `spare-parts-inventory` | Negocios | Inventario repuestos: punto de reorden, valor, cobertura y merma esperada de ejemplo 1%. | pendiente | tanda-12 | 896 |
-| 905 | `inventario-mascotas` | `pet-supplies-inventory` | Negocios | Inventario mascotas: punto de reorden, valor, cobertura y merma esperada de ejemplo 3%. | pendiente | tanda-12 | 897 |
-| 906 | `nomina-semanal` | `weekly-payroll` | Negocios | Nómina semanal: pago por periodo desde salario anual, horas y bruto del periodo. | pendiente | tanda-12 | 898 |
-| 907 | `nomina-quincenal` | `biweekly-payroll` | Negocios | Nómina quincenal: pago por periodo desde salario anual, horas y bruto del periodo. | pendiente | tanda-12 | 899 |
-| 908 | `nomina-mensual` | `monthly-payroll` | Negocios | Nómina mensual: pago por periodo desde salario anual, horas y bruto del periodo. | pendiente | tanda-12 | 900 |
-| 909 | `horas-extra` | `overtime-pay` | Negocios | Horas extra: pago con multiplicador que pasas (ejemplo 1.5) y total semanal. | pendiente | tanda-12 | 901 |
-| 910 | `precio-99` | `charm-pricing-99` | Negocios | Precio psicológico terminado en .99: ajustar, ahorro percibido y siguiente nivel. | pendiente | tanda-12 | 902 |
-| 911 | `precio-redondo` | `round-pricing` | Negocios | Precio redondo sin centavos: ajustar al dólar entero y diferencia. | pendiente | tanda-12 | 903 |
-| 912 | `precio-ancla` | `anchor-pricing` | Negocios | Precio ancla: mostrar precio tachado mayor y porcentaje de descuento percibido. | pendiente | tanda-12 | 904 |
-| 913 | `precio-premium` | `premium-pricing` | Negocios | Precio premium: recargo porcentual sobre el precio base y margen resultante. | pendiente | tanda-12 | 905 |
-| 914 | `embudo-correo` | `email-funnel` | Negocios | Embudo de correo: conversión por etapa, clientes e ingreso (tasa de ejemplo 25%). | pendiente | tanda-12 | 906 |
-| 915 | `embudo-redes` | `social-funnel` | Negocios | Embudo de redes sociales: conversión por etapa, clientes e ingreso (tasa de ejemplo 5%). | pendiente | tanda-12 | 907 |
-| 916 | `embudo-tienda` | `store-funnel` | Negocios | Embudo de tienda: conversión por etapa, clientes e ingreso (tasa de ejemplo 30%). | pendiente | tanda-12 | 908 |
-| 917 | `embudo-llamadas` | `call-funnel` | Negocios | Embudo de llamadas: conversión por etapa, clientes e ingreso (tasa de ejemplo 20%). | pendiente | tanda-12 | 909 |
-| 918 | `paleta-tono-rojo` | `red-tone-palette` | Gráficas matemáticas | Paleta HSL analoga centrada en el tono rojo (0 grados): colores, CSS y hex. | pendiente | tanda-12 | 910 |
-| 919 | `paleta-tono-naranja` | `orange-tone-palette` | Gráficas matemáticas | Paleta HSL analoga centrada en el tono naranja (30 grados): colores, CSS y hex. | pendiente | tanda-12 | 911 |
-| 920 | `paleta-tono-amarillo` | `yellow-tone-palette` | Gráficas matemáticas | Paleta HSL analoga centrada en el tono amarillo (55 grados): colores, CSS y hex. | pendiente | tanda-12 | 912 |
-| 921 | `paleta-tono-lima` | `lime-tone-palette` | Gráficas matemáticas | Paleta HSL analoga centrada en el tono lima (90 grados): colores, CSS y hex. | pendiente | tanda-12 | 913 |
-| 922 | `paleta-tono-verde` | `green-tone-palette` | Gráficas matemáticas | Paleta HSL analoga centrada en el tono verde (140 grados): colores, CSS y hex. | pendiente | tanda-12 | 914 |
-| 923 | `paleta-tono-turquesa` | `turquoise-tone-palette` | Gráficas matemáticas | Paleta HSL analoga centrada en el tono turquesa (175 grados): colores, CSS y hex. | pendiente | tanda-12 | 915 |
-| 924 | `paleta-tono-cian` | `cyan-tone-palette` | Gráficas matemáticas | Paleta HSL analoga centrada en el tono cian (195 grados): colores, CSS y hex. | pendiente | tanda-12 | 916 |
-| 925 | `paleta-tono-azul` | `blue-tone-palette` | Gráficas matemáticas | Paleta HSL analoga centrada en el tono azul (220 grados): colores, CSS y hex. | pendiente | tanda-12 | 917 |
-| 926 | `paleta-tono-violeta` | `violet-tone-palette` | Gráficas matemáticas | Paleta HSL analoga centrada en el tono violeta (265 grados): colores, CSS y hex. | pendiente | tanda-12 | 918 |
-| 927 | `paleta-tono-magenta` | `magenta-tone-palette` | Gráficas matemáticas | Paleta HSL analoga centrada en el tono magenta (315 grados): colores, CSS y hex. | pendiente | tanda-12 | 919 |
-| 928 | `paleta-complementaria` | `complementary-palette` | Gráficas matemáticas | Armonia de color complementaria por desplazamientos HSL [0, 180] desde cualquier tono base. | pendiente | tanda-12 | 920 |
-| 929 | `paleta-analoga` | `analogous-palette` | Gráficas matemáticas | Armonia de color analoga por desplazamientos HSL [-30, 0, 30] desde cualquier tono base. | pendiente | tanda-12 | 921 |
-| 930 | `paleta-triadica` | `triadic-palette` | Gráficas matemáticas | Armonia de color triadica por desplazamientos HSL [0, 120, 240] desde cualquier tono base. | pendiente | tanda-12 | 922 |
-| 931 | `paleta-tetradica` | `tetradic-palette` | Gráficas matemáticas | Armonia de color tetradica por desplazamientos HSL [0, 60, 180, 240] desde cualquier tono base. | pendiente | tanda-12 | 923 |
-| 932 | `paleta-dividida` | `split-complementary-palette` | Gráficas matemáticas | Armonia de color dividida por desplazamientos HSL [0, 150, 210] desde cualquier tono base. | pendiente | tanda-12 | 924 |
-| 933 | `paleta-monocromatica` | `monochromatic-palette` | Gráficas matemáticas | Armonia de color monocromatica por desplazamientos HSL [0, 0, 0, 0] desde cualquier tono base. | pendiente | tanda-12 | 925 |
-| 934 | `paleta-cuadrada` | `square-harmony-palette` | Gráficas matemáticas | Armonia de color cuadrada por desplazamientos HSL [0, 90, 180, 270] desde cualquier tono base. | pendiente | tanda-12 | 926 |
-| 935 | `paleta-doble-complementaria` | `double-complementary-palette` | Gráficas matemáticas | Armonia de color doble-complementaria por desplazamientos HSL [0, 30, 180, 210] desde cualquier tono base. | pendiente | tanda-12 | 927 |
-| 936 | `suavizado-cuadratica-entrada` | `easing-quad-in` | Gráficas matemáticas | Curva de suavizado cuadratica-entrada: aplicar en 0..1, puntos de muestreo e inversa numerica. | pendiente | tanda-12 | 928 |
-| 937 | `suavizado-cuadratica-salida` | `easing-quad-out` | Gráficas matemáticas | Curva de suavizado cuadratica-salida: aplicar en 0..1, puntos de muestreo e inversa numerica. | pendiente | tanda-12 | 929 |
-| 938 | `suavizado-cuadratica-ambas` | `easing-quad-in-out` | Gráficas matemáticas | Curva de suavizado cuadratica-ambas: aplicar en 0..1, puntos de muestreo e inversa numerica. | pendiente | tanda-12 | 930 |
-| 939 | `suavizado-cubica-entrada` | `easing-cubic-in` | Gráficas matemáticas | Curva de suavizado cubica-entrada: aplicar en 0..1, puntos de muestreo e inversa numerica. | pendiente | tanda-12 | 931 |
-| 940 | `suavizado-cubica-salida` | `easing-cubic-out` | Gráficas matemáticas | Curva de suavizado cubica-salida: aplicar en 0..1, puntos de muestreo e inversa numerica. | pendiente | tanda-12 | 932 |
-| 941 | `suavizado-cubica-ambas` | `easing-cubic-in-out` | Gráficas matemáticas | Curva de suavizado cubica-ambas: aplicar en 0..1, puntos de muestreo e inversa numerica. | pendiente | tanda-12 | 933 |
-| 942 | `efecto-seno-entrada` | `easing-sine-in` | Gráficas matemáticas | Curva de suavizado seno-entrada: aplicar en 0..1, puntos de muestreo e inversa numerica. | pendiente | tanda-12 | 934 |
-| 943 | `efecto-seno-salida` | `easing-sine-out` | Gráficas matemáticas | Curva de suavizado seno-salida: aplicar en 0..1, puntos de muestreo e inversa numerica. | pendiente | tanda-12 | 935 |
-| 944 | `suavizado-seno-ambas` | `easing-sine-in-out` | Gráficas matemáticas | Curva de suavizado seno-ambas: aplicar en 0..1, puntos de muestreo e inversa numerica. | pendiente | tanda-12 | 936 |
-| 945 | `suavizado-exponencial-entrada` | `easing-expo-in` | Gráficas matemáticas | Curva de suavizado exponencial-entrada: aplicar en 0..1, puntos de muestreo e inversa numerica. | pendiente | tanda-12 | 937 |
-| 946 | `efecto-exponencial-salida` | `easing-expo-out` | Gráficas matemáticas | Curva de suavizado exponencial-salida: aplicar en 0..1, puntos de muestreo e inversa numerica. | pendiente | tanda-12 | 938 |
-| 947 | `efecto-circular-salida` | `easing-circ-out` | Gráficas matemáticas | Curva de suavizado circular-salida: aplicar en 0..1, puntos de muestreo e inversa numerica. | pendiente | tanda-12 | 939 |
-| 948 | `efecto-retroceso-salida` | `easing-back-out` | Gráficas matemáticas | Curva de suavizado retroceso-salida: aplicar en 0..1, puntos de muestreo e inversa numerica. | pendiente | tanda-12 | 940 |
-| 949 | `efecto-rebote-salida` | `easing-bounce-out` | Gráficas matemáticas | Curva de suavizado rebote-salida: aplicar en 0..1, puntos de muestreo e inversa numerica. | pendiente | tanda-12 | 941 |
-| 950 | `suavizado-elastica-salida` | `easing-elastic-out` | Gráficas matemáticas | Curva de suavizado elastica-salida: aplicar en 0..1, puntos de muestreo e inversa numerica. | pendiente | tanda-12 | 942 |
-| 951 | `forma-estrella` | `star-shape` | Gráficas matemáticas | Forma SVG estrella por parametros: ruta, puntos, caja envolvente, SVG y perimetro. | pendiente | tanda-12 | 943 |
-| 952 | `forma-corazon` | `heart-shape` | Gráficas matemáticas | Forma SVG corazon por parametros: ruta, puntos, caja envolvente, SVG y perimetro. | pendiente | tanda-12 | 944 |
-| 953 | `forma-poligono-regular` | `regular-polygon-shape` | Gráficas matemáticas | Forma SVG poligono-regular por parametros: ruta, puntos, caja envolvente, SVG y perimetro. | pendiente | tanda-12 | 945 |
-| 954 | `forma-engranaje` | `gear-shape` | Gráficas matemáticas | Forma SVG engranaje por parametros: ruta, puntos, caja envolvente, SVG y perimetro. | pendiente | tanda-12 | 946 |
-| 955 | `forma-flecha` | `arrow-shape` | Gráficas matemáticas | Forma SVG flecha por parametros: ruta, puntos, caja envolvente, SVG y perimetro. | pendiente | tanda-12 | 947 |
-| 956 | `forma-rayo` | `lightning-bolt-shape` | Gráficas matemáticas | Forma SVG rayo por parametros: ruta, puntos, caja envolvente, SVG y perimetro. | pendiente | tanda-12 | 948 |
-| 957 | `forma-gota` | `droplet-shape` | Gráficas matemáticas | Forma SVG gota por parametros: ruta, puntos, caja envolvente, SVG y perimetro. | pendiente | tanda-12 | 949 |
-| 958 | `forma-luna-creciente` | `crescent-moon-shape` | Gráficas matemáticas | Forma SVG luna-creciente por parametros: ruta, puntos, caja envolvente, SVG y perimetro. | pendiente | tanda-12 | 950 |
-| 959 | `forma-flor` | `flower-shape` | Gráficas matemáticas | Forma SVG flor por parametros: ruta, puntos, caja envolvente, SVG y perimetro. | pendiente | tanda-12 | 951 |
-| 960 | `forma-hoja` | `leaf-shape` | Gráficas matemáticas | Forma SVG hoja por parametros: ruta, puntos, caja envolvente, SVG y perimetro. | pendiente | tanda-12 | 952 |
-| 961 | `forma-escudo` | `shield-shape` | Gráficas matemáticas | Forma SVG escudo por parametros: ruta, puntos, caja envolvente, SVG y perimetro. | pendiente | tanda-12 | 953 |
-| 962 | `forma-corona` | `crown-shape` | Gráficas matemáticas | Forma SVG corona por parametros: ruta, puntos, caja envolvente, SVG y perimetro. | pendiente | tanda-12 | 954 |
-| 963 | `forma-diamante` | `diamond-shape` | Gráficas matemáticas | Forma SVG diamante por parametros: ruta, puntos, caja envolvente, SVG y perimetro. | pendiente | tanda-12 | 955 |
-| 964 | `forma-espiral` | `spiral-shape` | Gráficas matemáticas | Forma SVG espiral por parametros: ruta, puntos, caja envolvente, SVG y perimetro. | pendiente | tanda-12 | 956 |
-| 965 | `patron-puntos` | `dots-pattern` | Gráficas matemáticas | Patron procedural de puntos: celda por formula, CSS de fondo, SVG y periodo. | pendiente | tanda-12 | 957 |
-| 966 | `patron-rayas` | `stripes-pattern` | Gráficas matemáticas | Patron procedural de rayas: celda por formula, CSS de fondo, SVG y periodo. | pendiente | tanda-12 | 958 |
-| 967 | `patron-cuadricula` | `grid-pattern` | Gráficas matemáticas | Patron procedural de cuadricula: celda por formula, CSS de fondo, SVG y periodo. | pendiente | tanda-12 | 959 |
-| 968 | `patron-rombos` | `diamonds-pattern` | Gráficas matemáticas | Patron procedural de rombos: celda por formula, CSS de fondo, SVG y periodo. | pendiente | tanda-12 | 960 |
-| 969 | `patron-hexagonos` | `hexagons-pattern` | Gráficas matemáticas | Patron procedural de hexagonos: celda por formula, CSS de fondo, SVG y periodo. | pendiente | tanda-12 | 961 |
-| 970 | `patron-ladrillos` | `bricks-pattern` | Gráficas matemáticas | Patron procedural de ladrillos: celda por formula, CSS de fondo, SVG y periodo. | pendiente | tanda-12 | 962 |
-| 971 | `patron-chevron` | `chevron-pattern` | Gráficas matemáticas | Patron procedural de chevron: celda por formula, CSS de fondo, SVG y periodo. | pendiente | tanda-12 | 963 |
-| 972 | `patron-ondas` | `waves-pattern` | Gráficas matemáticas | Patron procedural de ondas: celda por formula, CSS de fondo, SVG y periodo. | pendiente | tanda-12 | 964 |
-| 973 | `patron-cruces` | `crosses-pattern` | Gráficas matemáticas | Patron procedural de cruces: celda por formula, CSS de fondo, SVG y periodo. | pendiente | tanda-12 | 965 |
-| 974 | `patron-triangulos` | `triangles-pattern` | Gráficas matemáticas | Patron procedural de triangulos: celda por formula, CSS de fondo, SVG y periodo. | pendiente | tanda-12 | 966 |
-| 975 | `material-oro` | `gold-material` | Gráficas matemáticas | Material PBR oro: color #d4af37, rugosidad 0.25, metalicidad 1, Fresnel y brillo. | pendiente | tanda-12 | 967 |
+| 876 | `ahorro-6-meses` | `6-month-savings` | Negocios | Ahorro a 6 meses: depósito mensual para una meta y valor futuro con la tasa que pases. | implementada-tanda-12 | tanda-12 | 868 |
+| 877 | `ahorro-12-meses` | `12-month-savings` | Negocios | Ahorro a 12 meses: depósito mensual para una meta y valor futuro con la tasa que pases. | implementada-tanda-12 | tanda-12 | 869 |
+| 878 | `ahorro-24-meses` | `24-month-savings` | Negocios | Ahorro a 24 meses: depósito mensual para una meta y valor futuro con la tasa que pases. | implementada-tanda-12 | tanda-12 | 870 |
+| 879 | `ahorro-36-meses` | `36-month-savings` | Negocios | Ahorro a 36 meses: depósito mensual para una meta y valor futuro con la tasa que pases. | implementada-tanda-12 | tanda-12 | 871 |
+| 880 | `ahorro-60-meses` | `60-month-savings` | Negocios | Ahorro a 60 meses: depósito mensual para una meta y valor futuro con la tasa que pases. | implementada-tanda-12 | tanda-12 | 872 |
+| 881 | `fondo-emergencia` | `emergency-fund` | Negocios | Fondo de emergencia: meta según meses de gastos y depósito mensual para llegar. | implementada-tanda-12 | tanda-12 | 873 |
+| 882 | `presupuesto-alquiler` | `rent-budget` | Negocios | Presupuesto de alquiler: asignación de ejemplo 15% del ingreso, uso y restante. | implementada-tanda-12 | tanda-12 | 874 |
+| 883 | `presupuesto-nomina` | `payroll-budget` | Negocios | Presupuesto de nómina: asignación de ejemplo 30% del ingreso, uso y restante. | implementada-tanda-12 | tanda-12 | 875 |
+| 884 | `presupuesto-mercadeo` | `marketing-budget` | Negocios | Presupuesto de mercadeo: asignación de ejemplo 8% del ingreso, uso y restante. | implementada-tanda-12 | tanda-12 | 876 |
+| 885 | `presupuesto-inventario` | `inventory-budget` | Negocios | Presupuesto de inventario: asignación de ejemplo 25% del ingreso, uso y restante. | implementada-tanda-12 | tanda-12 | 877 |
+| 886 | `presupuesto-servicios` | `utilities-budget` | Negocios | Presupuesto de servicios (luz, agua, internet): asignación de ejemplo 5% del ingreso, uso y restante. | implementada-tanda-12 | tanda-12 | 878 |
+| 887 | `presupuesto-transporte` | `transport-budget` | Negocios | Presupuesto de transporte: asignación de ejemplo 4% del ingreso, uso y restante. | implementada-tanda-12 | tanda-12 | 879 |
+| 888 | `presupuesto-seguros` | `insurance-budget` | Negocios | Presupuesto de seguros: asignación de ejemplo 3% del ingreso, uso y restante. | implementada-tanda-12 | tanda-12 | 880 |
+| 889 | `presupuesto-equipo` | `equipment-budget` | Negocios | Presupuesto de equipo: asignación de ejemplo 5% del ingreso, uso y restante. | implementada-tanda-12 | tanda-12 | 881 |
+| 890 | `presupuesto-capacitacion` | `training-budget` | Negocios | Presupuesto de capacitación: asignación de ejemplo 2% del ingreso, uso y restante. | implementada-tanda-12 | tanda-12 | 882 |
+| 891 | `presupuesto-impuestos` | `tax-reserve-budget` | Negocios | Presupuesto de reserva para impuestos (porcentaje de ejemplo, no una tasa oficial): asignación de ejemplo 10% del ingreso, uso y restante. | implementada-tanda-12 | tanda-12 | 883 |
+| 892 | `presupuesto-mantenimiento` | `maintenance-budget` | Negocios | Presupuesto de mantenimiento: asignación de ejemplo 3% del ingreso, uso y restante. | implementada-tanda-12 | tanda-12 | 884 |
+| 893 | `presupuesto-eventos` | `events-budget` | Negocios | Presupuesto de eventos: asignación de ejemplo 2% del ingreso, uso y restante. | implementada-tanda-12 | tanda-12 | 885 |
+| 894 | `inventario-perecedero` | `perishable-inventory` | Negocios | Inventario perecedero: punto de reorden, valor, cobertura y merma esperada de ejemplo 8%. | implementada-tanda-12 | tanda-12 | 886 |
+| 895 | `inventario-congelado` | `frozen-inventory` | Negocios | Inventario congelado: punto de reorden, valor, cobertura y merma esperada de ejemplo 3%. | implementada-tanda-12 | tanda-12 | 887 |
+| 896 | `inventario-seco` | `dry-goods-inventory` | Negocios | Inventario seco: punto de reorden, valor, cobertura y merma esperada de ejemplo 2%. | implementada-tanda-12 | tanda-12 | 888 |
+| 897 | `inventario-ropa` | `apparel-inventory` | Negocios | Inventario ropa: punto de reorden, valor, cobertura y merma esperada de ejemplo 1%. | implementada-tanda-12 | tanda-12 | 889 |
+| 898 | `inventario-electronica` | `electronics-inventory` | Negocios | Inventario electrónica: punto de reorden, valor, cobertura y merma esperada de ejemplo 1%. | implementada-tanda-12 | tanda-12 | 890 |
+| 899 | `inventario-herramientas` | `tools-inventory` | Negocios | Inventario herramientas: punto de reorden, valor, cobertura y merma esperada de ejemplo 1%. | implementada-tanda-12 | tanda-12 | 891 |
+| 900 | `inventario-limpieza` | `cleaning-supplies-inventory` | Negocios | Inventario limpieza: punto de reorden, valor, cobertura y merma esperada de ejemplo 2%. | implementada-tanda-12 | tanda-12 | 892 |
+| 901 | `inventario-oficina` | `office-supplies-inventory` | Negocios | Inventario oficina: punto de reorden, valor, cobertura y merma esperada de ejemplo 2%. | implementada-tanda-12 | tanda-12 | 893 |
+| 902 | `inventario-bebidas` | `beverages-inventory` | Negocios | Inventario bebidas: punto de reorden, valor, cobertura y merma esperada de ejemplo 4%. | implementada-tanda-12 | tanda-12 | 894 |
+| 903 | `inventario-cosmeticos` | `cosmetics-inventory` | Negocios | Inventario cosméticos: punto de reorden, valor, cobertura y merma esperada de ejemplo 3%. | implementada-tanda-12 | tanda-12 | 895 |
+| 904 | `inventario-repuestos` | `spare-parts-inventory` | Negocios | Inventario repuestos: punto de reorden, valor, cobertura y merma esperada de ejemplo 1%. | implementada-tanda-12 | tanda-12 | 896 |
+| 905 | `inventario-mascotas` | `pet-supplies-inventory` | Negocios | Inventario mascotas: punto de reorden, valor, cobertura y merma esperada de ejemplo 3%. | implementada-tanda-12 | tanda-12 | 897 |
+| 906 | `nomina-semanal` | `weekly-payroll` | Negocios | Nómina semanal: pago por periodo desde salario anual, horas y bruto del periodo. | implementada-tanda-12 | tanda-12 | 898 |
+| 907 | `nomina-quincenal` | `biweekly-payroll` | Negocios | Nómina quincenal: pago por periodo desde salario anual, horas y bruto del periodo. | implementada-tanda-12 | tanda-12 | 899 |
+| 908 | `nomina-mensual` | `monthly-payroll` | Negocios | Nómina mensual: pago por periodo desde salario anual, horas y bruto del periodo. | implementada-tanda-12 | tanda-12 | 900 |
+| 909 | `horas-extra` | `overtime-pay` | Negocios | Horas extra: pago con multiplicador que pasas (ejemplo 1.5) y total semanal. | implementada-tanda-12 | tanda-12 | 901 |
+| 910 | `precio-99` | `charm-pricing-99` | Negocios | Precio psicológico terminado en .99: ajustar, ahorro percibido y siguiente nivel. | implementada-tanda-12 | tanda-12 | 902 |
+| 911 | `precio-redondo` | `round-pricing` | Negocios | Precio redondo sin centavos: ajustar al dólar entero y diferencia. | implementada-tanda-12 | tanda-12 | 903 |
+| 912 | `precio-ancla` | `anchor-pricing` | Negocios | Precio ancla: mostrar precio tachado mayor y porcentaje de descuento percibido. | implementada-tanda-12 | tanda-12 | 904 |
+| 913 | `precio-premium` | `premium-pricing` | Negocios | Precio premium: recargo porcentual sobre el precio base y margen resultante. | implementada-tanda-12 | tanda-12 | 905 |
+| 914 | `embudo-correo` | `email-funnel` | Negocios | Embudo de correo: conversión por etapa, clientes e ingreso (tasa de ejemplo 25%). | implementada-tanda-12 | tanda-12 | 906 |
+| 915 | `embudo-redes` | `social-funnel` | Negocios | Embudo de redes sociales: conversión por etapa, clientes e ingreso (tasa de ejemplo 5%). | implementada-tanda-12 | tanda-12 | 907 |
+| 916 | `embudo-tienda` | `store-funnel` | Negocios | Embudo de tienda: conversión por etapa, clientes e ingreso (tasa de ejemplo 30%). | implementada-tanda-12 | tanda-12 | 908 |
+| 917 | `embudo-llamadas` | `call-funnel` | Negocios | Embudo de llamadas: conversión por etapa, clientes e ingreso (tasa de ejemplo 20%). | implementada-tanda-12 | tanda-12 | 909 |
+| 918 | `paleta-tono-rojo` | `red-tone-palette` | Gráficas matemáticas | Paleta HSL analoga centrada en el tono rojo (0 grados): colores, CSS y hex. | implementada-tanda-12 | tanda-12 | 910 |
+| 919 | `paleta-tono-naranja` | `orange-tone-palette` | Gráficas matemáticas | Paleta HSL analoga centrada en el tono naranja (30 grados): colores, CSS y hex. | implementada-tanda-12 | tanda-12 | 911 |
+| 920 | `paleta-tono-amarillo` | `yellow-tone-palette` | Gráficas matemáticas | Paleta HSL analoga centrada en el tono amarillo (55 grados): colores, CSS y hex. | implementada-tanda-12 | tanda-12 | 912 |
+| 921 | `paleta-tono-lima` | `lime-tone-palette` | Gráficas matemáticas | Paleta HSL analoga centrada en el tono lima (90 grados): colores, CSS y hex. | implementada-tanda-12 | tanda-12 | 913 |
+| 922 | `paleta-tono-verde` | `green-tone-palette` | Gráficas matemáticas | Paleta HSL analoga centrada en el tono verde (140 grados): colores, CSS y hex. | implementada-tanda-12 | tanda-12 | 914 |
+| 923 | `paleta-tono-turquesa` | `turquoise-tone-palette` | Gráficas matemáticas | Paleta HSL analoga centrada en el tono turquesa (175 grados): colores, CSS y hex. | implementada-tanda-12 | tanda-12 | 915 |
+| 924 | `paleta-tono-cian` | `cyan-tone-palette` | Gráficas matemáticas | Paleta HSL analoga centrada en el tono cian (195 grados): colores, CSS y hex. | implementada-tanda-12 | tanda-12 | 916 |
+| 925 | `paleta-tono-azul` | `blue-tone-palette` | Gráficas matemáticas | Paleta HSL analoga centrada en el tono azul (220 grados): colores, CSS y hex. | implementada-tanda-12 | tanda-12 | 917 |
+| 926 | `paleta-tono-violeta` | `violet-tone-palette` | Gráficas matemáticas | Paleta HSL analoga centrada en el tono violeta (265 grados): colores, CSS y hex. | implementada-tanda-12 | tanda-12 | 918 |
+| 927 | `paleta-tono-magenta` | `magenta-tone-palette` | Gráficas matemáticas | Paleta HSL analoga centrada en el tono magenta (315 grados): colores, CSS y hex. | implementada-tanda-12 | tanda-12 | 919 |
+| 928 | `paleta-complementaria` | `complementary-palette` | Gráficas matemáticas | Armonia de color complementaria por desplazamientos HSL [0, 180] desde cualquier tono base. | implementada-tanda-12 | tanda-12 | 920 |
+| 929 | `paleta-analoga` | `analogous-palette` | Gráficas matemáticas | Armonia de color analoga por desplazamientos HSL [-30, 0, 30] desde cualquier tono base. | implementada-tanda-12 | tanda-12 | 921 |
+| 930 | `paleta-triadica` | `triadic-palette` | Gráficas matemáticas | Armonia de color triadica por desplazamientos HSL [0, 120, 240] desde cualquier tono base. | implementada-tanda-12 | tanda-12 | 922 |
+| 931 | `paleta-tetradica` | `tetradic-palette` | Gráficas matemáticas | Armonia de color tetradica por desplazamientos HSL [0, 60, 180, 240] desde cualquier tono base. | implementada-tanda-12 | tanda-12 | 923 |
+| 932 | `paleta-dividida` | `split-complementary-palette` | Gráficas matemáticas | Armonia de color dividida por desplazamientos HSL [0, 150, 210] desde cualquier tono base. | implementada-tanda-12 | tanda-12 | 924 |
+| 933 | `paleta-monocromatica` | `monochromatic-palette` | Gráficas matemáticas | Armonia de color monocromatica por desplazamientos HSL [0, 0, 0, 0] desde cualquier tono base. | implementada-tanda-12 | tanda-12 | 925 |
+| 934 | `paleta-cuadrada` | `square-harmony-palette` | Gráficas matemáticas | Armonia de color cuadrada por desplazamientos HSL [0, 90, 180, 270] desde cualquier tono base. | implementada-tanda-12 | tanda-12 | 926 |
+| 935 | `paleta-doble-complementaria` | `double-complementary-palette` | Gráficas matemáticas | Armonia de color doble-complementaria por desplazamientos HSL [0, 30, 180, 210] desde cualquier tono base. | implementada-tanda-12 | tanda-12 | 927 |
+| 936 | `suavizado-cuadratica-entrada` | `easing-quad-in` | Gráficas matemáticas | Curva de suavizado cuadratica-entrada: aplicar en 0..1, puntos de muestreo e inversa numerica. | implementada-tanda-12 | tanda-12 | 928 |
+| 937 | `suavizado-cuadratica-salida` | `easing-quad-out` | Gráficas matemáticas | Curva de suavizado cuadratica-salida: aplicar en 0..1, puntos de muestreo e inversa numerica. | implementada-tanda-12 | tanda-12 | 929 |
+| 938 | `suavizado-cuadratica-ambas` | `easing-quad-in-out` | Gráficas matemáticas | Curva de suavizado cuadratica-ambas: aplicar en 0..1, puntos de muestreo e inversa numerica. | implementada-tanda-12 | tanda-12 | 930 |
+| 939 | `suavizado-cubica-entrada` | `easing-cubic-in` | Gráficas matemáticas | Curva de suavizado cubica-entrada: aplicar en 0..1, puntos de muestreo e inversa numerica. | implementada-tanda-12 | tanda-12 | 931 |
+| 940 | `suavizado-cubica-salida` | `easing-cubic-out` | Gráficas matemáticas | Curva de suavizado cubica-salida: aplicar en 0..1, puntos de muestreo e inversa numerica. | implementada-tanda-12 | tanda-12 | 932 |
+| 941 | `suavizado-cubica-ambas` | `easing-cubic-in-out` | Gráficas matemáticas | Curva de suavizado cubica-ambas: aplicar en 0..1, puntos de muestreo e inversa numerica. | implementada-tanda-12 | tanda-12 | 933 |
+| 942 | `efecto-seno-entrada` | `easing-sine-in` | Gráficas matemáticas | Curva de suavizado seno-entrada: aplicar en 0..1, puntos de muestreo e inversa numerica. | implementada-tanda-12 | tanda-12 | 934 |
+| 943 | `efecto-seno-salida` | `easing-sine-out` | Gráficas matemáticas | Curva de suavizado seno-salida: aplicar en 0..1, puntos de muestreo e inversa numerica. | implementada-tanda-12 | tanda-12 | 935 |
+| 944 | `suavizado-seno-ambas` | `easing-sine-in-out` | Gráficas matemáticas | Curva de suavizado seno-ambas: aplicar en 0..1, puntos de muestreo e inversa numerica. | implementada-tanda-12 | tanda-12 | 936 |
+| 945 | `suavizado-exponencial-entrada` | `easing-expo-in` | Gráficas matemáticas | Curva de suavizado exponencial-entrada: aplicar en 0..1, puntos de muestreo e inversa numerica. | implementada-tanda-12 | tanda-12 | 937 |
+| 946 | `efecto-exponencial-salida` | `easing-expo-out` | Gráficas matemáticas | Curva de suavizado exponencial-salida: aplicar en 0..1, puntos de muestreo e inversa numerica. | implementada-tanda-12 | tanda-12 | 938 |
+| 947 | `efecto-circular-salida` | `easing-circ-out` | Gráficas matemáticas | Curva de suavizado circular-salida: aplicar en 0..1, puntos de muestreo e inversa numerica. | implementada-tanda-12 | tanda-12 | 939 |
+| 948 | `efecto-retroceso-salida` | `easing-back-out` | Gráficas matemáticas | Curva de suavizado retroceso-salida: aplicar en 0..1, puntos de muestreo e inversa numerica. | implementada-tanda-12 | tanda-12 | 940 |
+| 949 | `efecto-rebote-salida` | `easing-bounce-out` | Gráficas matemáticas | Curva de suavizado rebote-salida: aplicar en 0..1, puntos de muestreo e inversa numerica. | implementada-tanda-12 | tanda-12 | 941 |
+| 950 | `suavizado-elastica-salida` | `easing-elastic-out` | Gráficas matemáticas | Curva de suavizado elastica-salida: aplicar en 0..1, puntos de muestreo e inversa numerica. | implementada-tanda-12 | tanda-12 | 942 |
+| 951 | `forma-estrella` | `star-shape` | Gráficas matemáticas | Forma SVG estrella por parametros: ruta, puntos, caja envolvente, SVG y perimetro. | implementada-tanda-12 | tanda-12 | 943 |
+| 952 | `forma-corazon` | `heart-shape` | Gráficas matemáticas | Forma SVG corazon por parametros: ruta, puntos, caja envolvente, SVG y perimetro. | implementada-tanda-12 | tanda-12 | 944 |
+| 953 | `forma-poligono-regular` | `regular-polygon-shape` | Gráficas matemáticas | Forma SVG poligono-regular por parametros: ruta, puntos, caja envolvente, SVG y perimetro. | implementada-tanda-12 | tanda-12 | 945 |
+| 954 | `forma-engranaje` | `gear-shape` | Gráficas matemáticas | Forma SVG engranaje por parametros: ruta, puntos, caja envolvente, SVG y perimetro. | implementada-tanda-12 | tanda-12 | 946 |
+| 955 | `forma-flecha` | `arrow-shape` | Gráficas matemáticas | Forma SVG flecha por parametros: ruta, puntos, caja envolvente, SVG y perimetro. | implementada-tanda-12 | tanda-12 | 947 |
+| 956 | `forma-rayo` | `lightning-bolt-shape` | Gráficas matemáticas | Forma SVG rayo por parametros: ruta, puntos, caja envolvente, SVG y perimetro. | implementada-tanda-12 | tanda-12 | 948 |
+| 957 | `forma-gota` | `droplet-shape` | Gráficas matemáticas | Forma SVG gota por parametros: ruta, puntos, caja envolvente, SVG y perimetro. | implementada-tanda-12 | tanda-12 | 949 |
+| 958 | `forma-luna-creciente` | `crescent-moon-shape` | Gráficas matemáticas | Forma SVG luna-creciente por parametros: ruta, puntos, caja envolvente, SVG y perimetro. | implementada-tanda-12 | tanda-12 | 950 |
+| 959 | `forma-flor` | `flower-shape` | Gráficas matemáticas | Forma SVG flor por parametros: ruta, puntos, caja envolvente, SVG y perimetro. | implementada-tanda-12 | tanda-12 | 951 |
+| 960 | `forma-hoja` | `leaf-shape` | Gráficas matemáticas | Forma SVG hoja por parametros: ruta, puntos, caja envolvente, SVG y perimetro. | implementada-tanda-12 | tanda-12 | 952 |
+| 961 | `forma-escudo` | `shield-shape` | Gráficas matemáticas | Forma SVG escudo por parametros: ruta, puntos, caja envolvente, SVG y perimetro. | implementada-tanda-12 | tanda-12 | 953 |
+| 962 | `forma-corona` | `crown-shape` | Gráficas matemáticas | Forma SVG corona por parametros: ruta, puntos, caja envolvente, SVG y perimetro. | implementada-tanda-12 | tanda-12 | 954 |
+| 963 | `forma-diamante` | `diamond-shape` | Gráficas matemáticas | Forma SVG diamante por parametros: ruta, puntos, caja envolvente, SVG y perimetro. | implementada-tanda-12 | tanda-12 | 955 |
+| 964 | `forma-espiral` | `spiral-shape` | Gráficas matemáticas | Forma SVG espiral por parametros: ruta, puntos, caja envolvente, SVG y perimetro. | implementada-tanda-12 | tanda-12 | 956 |
+| 965 | `patron-puntos` | `dots-pattern` | Gráficas matemáticas | Patron procedural de puntos: celda por formula, CSS de fondo, SVG y periodo. | implementada-tanda-12 | tanda-12 | 957 |
+| 966 | `patron-rayas` | `stripes-pattern` | Gráficas matemáticas | Patron procedural de rayas: celda por formula, CSS de fondo, SVG y periodo. | implementada-tanda-12 | tanda-12 | 958 |
+| 967 | `patron-cuadricula` | `grid-pattern` | Gráficas matemáticas | Patron procedural de cuadricula: celda por formula, CSS de fondo, SVG y periodo. | implementada-tanda-12 | tanda-12 | 959 |
+| 968 | `patron-rombos` | `diamonds-pattern` | Gráficas matemáticas | Patron procedural de rombos: celda por formula, CSS de fondo, SVG y periodo. | implementada-tanda-12 | tanda-12 | 960 |
+| 969 | `patron-hexagonos` | `hexagons-pattern` | Gráficas matemáticas | Patron procedural de hexagonos: celda por formula, CSS de fondo, SVG y periodo. | implementada-tanda-12 | tanda-12 | 961 |
+| 970 | `patron-ladrillos` | `bricks-pattern` | Gráficas matemáticas | Patron procedural de ladrillos: celda por formula, CSS de fondo, SVG y periodo. | implementada-tanda-12 | tanda-12 | 962 |
+| 971 | `patron-chevron` | `chevron-pattern` | Gráficas matemáticas | Patron procedural de chevron: celda por formula, CSS de fondo, SVG y periodo. | implementada-tanda-12 | tanda-12 | 963 |
+| 972 | `patron-ondas` | `waves-pattern` | Gráficas matemáticas | Patron procedural de ondas: celda por formula, CSS de fondo, SVG y periodo. | implementada-tanda-12 | tanda-12 | 964 |
+| 973 | `patron-cruces` | `crosses-pattern` | Gráficas matemáticas | Patron procedural de cruces: celda por formula, CSS de fondo, SVG y periodo. | implementada-tanda-12 | tanda-12 | 965 |
+| 974 | `patron-triangulos` | `triangles-pattern` | Gráficas matemáticas | Patron procedural de triangulos: celda por formula, CSS de fondo, SVG y periodo. | implementada-tanda-12 | tanda-12 | 966 |
+| 975 | `material-oro` | `gold-material` | Gráficas matemáticas | Material PBR oro: color #d4af37, rugosidad 0.25, metalicidad 1, Fresnel y brillo. | implementada-tanda-12 | tanda-12 | 967 |
 | 976 | `material-plata` | `silver-material` | Gráficas matemáticas | Material PBR plata: color #c0c0c0, rugosidad 0.18, metalicidad 1, Fresnel y brillo. | pendiente | tanda-13 | 968 |
 | 977 | `material-cobre` | `copper-material` | Gráficas matemáticas | Material PBR cobre: color #b87333, rugosidad 0.3, metalicidad 1, Fresnel y brillo. | pendiente | tanda-13 | 969 |
 | 978 | `material-bronce` | `bronze-material` | Gráficas matemáticas | Material PBR bronce: color #cd7f32, rugosidad 0.38, metalicidad 1, Fresnel y brillo. | pendiente | tanda-13 | 970 |

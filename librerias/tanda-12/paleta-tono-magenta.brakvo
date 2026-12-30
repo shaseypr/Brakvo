@@ -1,0 +1,67 @@
+// brakvo:es
+// modulo: paleta-tono-magenta | magenta-tone-palette | funciones: colores=colors,color=color,css=css,hex=hex,tono=base_hue
+// Paleta HSL analoga centrada en el tono magenta (315 grados), saturacion 70% y luz 50%: desplazamientos -30,-15,0,15,30.
+
+funcion _mod360(h) { sea x = h
+    mientras x >= 360 { x = x - 360 }
+    mientras x < 0 { x = x + 360 }
+    retorna x }
+funcion _canal(v) { retorna entero(maximo(0, minimo(255, v * 255 + 0.5))) }
+funcion _rgb(h, s, l) {
+    sea tono = _mod360(h)
+    sea sat = maximo(0, minimo(1, s))
+    sea luz = maximo(0, minimo(1, l))
+    sea c = (1 - absoluto(2 * luz - 1)) * sat
+    sea sector = tono / 60
+    sea x = c * (1 - absoluto(sector - 2 * entero(sector / 2) - 1))
+    sea m = luz - c / 2
+    sea r = 0
+    sea g = 0
+    sea b = 0
+    si sector < 1 { r = c; g = x }
+    sino si sector < 2 { r = x; g = c }
+    sino si sector < 3 { g = c; b = x }
+    sino si sector < 4 { g = x; b = c }
+    sino si sector < 5 { r = x; b = c }
+    sino { r = c; b = x }
+    retorna [_canal(r + m), _canal(g + m), _canal(b + m)]
+}
+funcion _hex_canal(v) {
+    sea d = "0123456789abcdef"
+    sea n = entero(maximo(0, minimo(255, v)))
+    sea alto = entero(n / 16)
+    retorna d[alto] + d[n - alto * 16]
+}
+funcion _hex(c) { retorna "#" + _hex_canal(c[0]) + _hex_canal(c[1]) + _hex_canal(c[2]) }
+funcion _css_hsl(h, s, l) {
+    retorna "hsl(" + entero(_mod360(h) + 0.5) + ", " + entero(maximo(0, minimo(1, s)) * 100 + 0.5) + "%, " + entero(maximo(0, minimo(1, l)) * 100 + 0.5) + "%)"
+}
+
+funcion tono() { retorna 315 }
+funcion _desplazamientos() { retorna [-30, -15, 0, 15, 30] }
+funcion _indice(i) { retorna entero(maximo(0, minimo(4, i))) }
+funcion colores() {
+    sea salida = []
+    para d en _desplazamientos() { salida = agregar(salida, _rgb(315 + d, 0.7, 0.5)) }
+    retorna salida
+}
+funcion color(i) { retorna colores()[_indice(i)] }
+funcion css(i) { retorna _css_hsl(315 + _desplazamientos()[_indice(i)], 0.7, 0.5) }
+funcion hex(i) { retorna _hex(color(i)) }
+
+sea colors = colores
+sea base_hue = tono
+
+prueba "paleta-tono-magenta" {
+    afirma tono() == 315
+    afirma base_hue() == 315
+    afirma largo(colores()) == 5
+    afirma largo(colors()) == 5
+    afirma color(2) == [217, 38, 172]
+    afirma color(0) == [172, 38, 217]
+    afirma color(-5) == color(0)
+    afirma color(99) == color(4)
+    afirma css(2) == "hsl(315, 70%, 50%)"
+    afirma hex(2) == "#d926ac"
+    afirma largo(hex(0)) == 7
+}

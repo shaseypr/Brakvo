@@ -1,0 +1,37 @@
+// brakvo:es
+// modulo: precio-ancla | anchor-pricing | funciones: ajustar=adjust,diferencia=difference,descuento_percibido_pct=perceived_discount_percent,siguiente_nivel=next_tier
+// Precio ancla: mostrar precio tachado mayor y porcentaje de descuento percibido.
+usar "matematicas"
+funcion _r(v) { retorna matematicas.redondear(v, 2) }
+funcion ajustar(precio, descuento_pct) {
+    si precio <= 0 || descuento_pct < 0 || descuento_pct >= 100 { retorna 0 }
+    retorna _r(precio / (1 - descuento_pct / 100))
+}
+funcion diferencia(precio, descuento_pct) {
+    si ajustar(precio, descuento_pct) == 0 { retorna 0 }
+    retorna _r(ajustar(precio, descuento_pct) - precio)
+}
+funcion descuento_percibido_pct(precio, descuento_pct) {
+    sea ancla = ajustar(precio, descuento_pct)
+    si ancla <= 0 { retorna 0 }
+    retorna _r((ancla - precio) / ancla * 100)
+}
+funcion siguiente_nivel(precio, descuento_pct) {
+    sea nivel = minimo(90, descuento_pct + 10)
+    retorna ajustar(precio, nivel)
+}
+
+sea adjust = ajustar
+sea difference = diferencia
+sea perceived_discount_percent = descuento_percibido_pct
+sea next_tier = siguiente_nivel
+
+prueba "precio-ancla" {
+    afirma ajustar(80, 20) == 100
+    afirma ajustar(50, 50) == 100
+    afirma ajustar(80, 100) == 0
+    afirma diferencia(80, 20) == 20
+    afirma descuento_percibido_pct(80, 20) == 20
+    afirma siguiente_nivel(70, 20) == 100
+    afirma adjust(80, 20) == ajustar(80, 20)
+}

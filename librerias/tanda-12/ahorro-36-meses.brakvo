@@ -1,0 +1,44 @@
+// brakvo:es
+// modulo: ahorro-36-meses | 36-month-savings | funciones: deposito_mensual=monthly_deposit,valor_futuro=future_value,total_depositado=total_deposited,intereses_ganados=interest_earned,meses=months
+// Ahorro a 36 meses: depósito mensual para una meta y valor futuro con la tasa que pases.
+usar "matematicas"
+funcion _r(v) { retorna matematicas.redondear(v, 2) }
+funcion meses() { retorna 36 }
+funcion deposito_mensual(meta, interes_anual) {
+    si meta <= 0 { retorna 0 }
+    si interes_anual == 0 { retorna _r(meta / 36) }
+    sea r = interes_anual / 100 / 12
+    sea factor = matematicas.potencia(1 + r, 36)
+    retorna _r(meta * r / (factor - 1))
+}
+funcion valor_futuro(deposito, interes_anual) {
+    si deposito <= 0 { retorna 0 }
+    si interes_anual == 0 { retorna _r(deposito * 36) }
+    sea r = interes_anual / 100 / 12
+    sea factor = matematicas.potencia(1 + r, 36)
+    retorna _r(deposito * (factor - 1) / r)
+}
+funcion total_depositado(deposito) {
+    si deposito <= 0 { retorna 0 }
+    retorna _r(deposito * 36)
+}
+funcion intereses_ganados(deposito, interes_anual) { retorna _r(valor_futuro(deposito, interes_anual) - total_depositado(deposito)) }
+
+sea monthly_deposit = deposito_mensual
+sea future_value = valor_futuro
+sea total_deposited = total_depositado
+sea interest_earned = intereses_ganados
+sea months = meses
+
+prueba "ahorro-36-meses" {
+    afirma meses() == 36
+    afirma deposito_mensual(3600, 0) == 100
+    afirma valor_futuro(100, 0) == 3600
+    afirma total_depositado(100) == 3600
+    afirma intereses_ganados(100, 0) == 0
+    afirma deposito_mensual(3600, 12) < 100
+    afirma valor_futuro(100, 12) > 3600
+    afirma intereses_ganados(100, 12) > 0
+    afirma deposito_mensual(0, 12) == 0
+    afirma months() == meses()
+}

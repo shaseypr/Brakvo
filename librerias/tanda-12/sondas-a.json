@@ -1,0 +1,102 @@
+{
+ "ahorro-6-meses": [
+  "imprimir(ahorro_6_meses.deposito_mensual(600, 0))",
+  "print(month_savings_6.monthly_deposit(600, 0))"
+ ],
+ "ahorro-12-meses": [
+  "imprimir(ahorro_12_meses.deposito_mensual(1200, 0))",
+  "print(month_savings_12.monthly_deposit(1200, 0))"
+ ],
+ "ahorro-24-meses": [
+  "imprimir(ahorro_24_meses.deposito_mensual(2400, 0))",
+  "print(month_savings_24.monthly_deposit(2400, 0))"
+ ],
+ "ahorro-36-meses": [
+  "imprimir(ahorro_36_meses.deposito_mensual(3600, 0))",
+  "print(month_savings_36.monthly_deposit(3600, 0))"
+ ],
+ "ahorro-60-meses": [
+  "imprimir(ahorro_60_meses.deposito_mensual(6000, 0))",
+  "print(month_savings_60.monthly_deposit(6000, 0))"
+ ],
+ "fondo-emergencia": [
+  "imprimir(fondo_emergencia.meta(1000, 3))",
+  "print(emergency_fund.goal(1000, 3))"
+ ],
+ "presupuesto-alquiler": [
+  "imprimir(presupuesto_alquiler.asignacion(1000))",
+  "print(rent_budget.allocation(1000))"
+ ],
+ "presupuesto-nomina": [
+  "imprimir(presupuesto_nomina.asignacion(1000))",
+  "print(payroll_budget.allocation(1000))"
+ ],
+ "presupuesto-mercadeo": [
+  "imprimir(presupuesto_mercadeo.asignacion(1000))",
+  "print(marketing_budget.allocation(1000))"
+ ],
+ "presupuesto-inventario": [
+  "imprimir(presupuesto_inventario.asignacion(1000))",
+  "print(inventory_budget.allocation(1000))"
+ ],
+ "presupuesto-servicios": [
+  "imprimir(presupuesto_servicios.asignacion(1000))",
+  "print(utilities_budget.allocation(1000))"
+ ],
+ "presupuesto-transporte": [
+  "imprimir(presupuesto_transporte.asignacion(1000))",
+  "print(transport_budget.allocation(1000))"
+ ],
+ "presupuesto-seguros": [
+  "imprimir(presupuesto_seguros.asignacion(1000))",
+  "print(insurance_budget.allocation(1000))"
+ ],
+ "presupuesto-equipo": [
+  "imprimir(presupuesto_equipo.asignacion(1000))",
+  "print(equipment_budget.allocation(1000))"
+ ],
+ "presupuesto-capacitacion": [
+  "imprimir(presupuesto_capacitacion.asignacion(1000))",
+  "print(training_budget.allocation(1000))"
+ ],
+ "presupuesto-impuestos": [
+  "imprimir(presupuesto_impuestos.asignacion(1000))",
+  "print(tax_reserve_budget.allocation(1000))"
+ ],
+ "presupuesto-mantenimiento": [
+  "imprimir(presupuesto_mantenimiento.asignacion(1000))",
+  "print(maintenance_budget.allocation(1000))"
+ ],
+ "presupuesto-eventos": [
+  "imprimir(presupuesto_eventos.asignacion(1000))",
+  "print(events_budget.allocation(1000))"
+ ],
+ "inventario-perecedero": [
+  "imprimir(inventario_perecedero.valor(10, 5))",
+  "print(perishable_inventory.stock_value(10, 5))"
+ ],
+ "inventario-congelado": [
+  "imprimir(inventario_congelado.valor(10, 5))",
+  "print(frozen_inventory.stock_value(10, 5))"
+ ],
+ "inventario-seco": [
+  "imprimir(inventario_seco.valor(10, 5))",
+  "print(dry_goods_inventory.stock_value(10, 5))"
+ ],
+ "inventario-ropa": [
+  "imprimir(inventario_ropa.valor(10, 5))",
+  "print(apparel_inventory.stock_value(10, 5))"
+ ],
+ "inventario-electronica": [
+  "imprimir(inventario_electronica.valor(10, 5))",
+  "print(electronics_inventory.stock_value(10, 5))"
+ ],
+ "inventario-herramientas": [
+  "imprimir(inventario_herramientas.valor(10, 5))",
+  "print(tools_inventory.stock_value(10, 5))"
+ ],
+ "inventario-limpieza": [
+  "imprimir(inventario_limpieza.valor(10, 5))",
+  "print(cleaning_supplies_inventory.stock_value(10, 5))"
+ ]
+}

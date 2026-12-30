@@ -1,0 +1,80 @@
+// brakvo:es
+// modulo: efecto-rebote-salida | easing-bounce-out | funciones: aplicar=apply,puntos=points,inversa=inverse,css=css,nombre=name
+// Curva de suavizado rebote-salida: aplicar en 0..1, puntos de muestreo e inversa numerica (principal, el menor t que alcanza el valor).
+funcion _limitar(x) {
+    si x < 0 { retorna 0 }
+    si x > 1 { retorna 1 }
+    retorna x
+}
+
+funcion aplicar(t) {
+    sea x = _limitar(t)
+    si x < 0.36363636363636365 { retorna 7.5625 * x * x }
+    si x < 0.7272727272727273 { sea u = x - 0.5454545454545454
+        retorna 7.5625 * u * u + 0.75 }
+    si x < 0.9090909090909091 { sea u = x - 0.8181818181818182
+        retorna 7.5625 * u * u + 0.9375 }
+    sea u = x - 0.9545454545454546
+    retorna 7.5625 * u * u + 0.984375
+}
+funcion puntos(n) {
+    si n <= 0 { retorna [] }
+    si n == 1 { retorna [aplicar(0)] }
+    sea salida = []
+    para i en 0..n { salida = agregar(salida, aplicar(i * 1.0 / (n - 1))) }
+    retorna salida
+}
+funcion inversa(entrada) {
+    sea valor = _limitar(entrada)
+    si valor <= 0 { retorna 0 }
+    sea prev_t = 0.0
+    sea prev_v = aplicar(0)
+    para i en 1..401 {
+        sea t = i * 1.0 / 400
+        sea v = aplicar(t)
+        si prev_v < valor && v >= valor {
+            sea bajo = prev_t
+            sea alto = t
+            para j en 0..50 {
+                sea medio = (bajo + alto) / 2.0
+                si aplicar(medio) < valor { bajo = medio } sino { alto = medio }
+            }
+            retorna (bajo + alto) / 2.0
+        }
+        prev_t = t
+        prev_v = v
+    }
+    retorna 1
+}
+// Aproximacion cubic-bezier de la curva para CSS.
+funcion css() { retorna "cubic-bezier(0.25, 1, 0.5, 1)" }
+funcion nombre() { retorna "rebote-salida" }
+
+sea apply = aplicar
+sea points = puntos
+sea inverse = inversa
+sea name = nombre
+
+prueba "efecto-rebote-salida" {
+    afirma absoluto(aplicar(0)) < 0.000001
+    afirma absoluto(aplicar(1) - 1) < 0.000001
+    afirma absoluto(aplicar(0.5) - (0.7656250000)) < 0.0001
+    afirma absoluto(aplicar(0.25) - (0.4726562500)) < 0.0001
+    afirma absoluto(aplicar(-1)) < 0.000001
+    afirma absoluto(aplicar(2) - 1) < 0.000001
+    afirma puntos(0) == []
+    afirma largo(puntos(5)) == 5
+    afirma absoluto(puntos(5)[0]) < 0.000001
+    afirma absoluto(puntos(5)[4] - 1) < 0.000001
+    afirma absoluto(puntos(3)[1] - aplicar(0.5)) < 0.000001
+    afirma absoluto(inversa(0)) < 0.000001
+    afirma absoluto(aplicar(inversa(0.5)) - 0.5) < 0.001
+    afirma inversa(0.5) > 0
+    afirma inversa(0.5) < 1
+    afirma css() == "cubic-bezier(0.25, 1, 0.5, 1)"
+    afirma nombre() == "rebote-salida"
+    afirma name() == nombre()
+    afirma absoluto(apply(0.5) - aplicar(0.5)) < 0.000001
+    afirma largo(points(4)) == 4
+    afirma absoluto(inverse(0.5) - inversa(0.5)) < 0.000001
+}

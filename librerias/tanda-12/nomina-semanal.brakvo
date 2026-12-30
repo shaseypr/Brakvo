@@ -1,0 +1,36 @@
+// brakvo:es
+// modulo: nomina-semanal | weekly-payroll | funciones: pago_periodo=period_pay,anual_desde_periodo=annual_from_period,periodos_ano=periods_per_year,horas_periodo=hours_per_period,bruto_periodo=period_gross
+// Nómina semanal: pago por periodo desde salario anual, horas y bruto del periodo.
+usar "matematicas"
+funcion _r(v) { retorna matematicas.redondear(v, 2) }
+funcion periodos_ano() { retorna 52 }
+funcion pago_periodo(salario_anual) {
+    si salario_anual <= 0 { retorna 0 }
+    retorna _r(salario_anual / periodos_ano())
+}
+funcion anual_desde_periodo(pago) {
+    si pago <= 0 { retorna 0 }
+    retorna _r(pago * periodos_ano())
+}
+funcion horas_periodo() { retorna 40 }
+funcion bruto_periodo(tarifa_hora, horas) {
+    si tarifa_hora <= 0 || horas <= 0 { retorna 0 }
+    retorna _r(tarifa_hora * horas)
+}
+
+sea period_pay = pago_periodo
+sea annual_from_period = anual_desde_periodo
+sea periods_per_year = periodos_ano
+sea hours_per_period = horas_periodo
+sea period_gross = bruto_periodo
+
+prueba "nomina-semanal" {
+    afirma periodos_ano() == 52
+    afirma pago_periodo(52000) == 1000
+    afirma anual_desde_periodo(1000) == 52000
+    afirma horas_periodo() == 40
+    afirma bruto_periodo(20, 10) == 200
+    afirma pago_periodo(0) == 0
+    afirma bruto_periodo(20, 0) == 0
+    afirma period_pay(52000) == pago_periodo(52000)
+}

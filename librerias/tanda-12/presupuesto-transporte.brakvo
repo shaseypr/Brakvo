@@ -1,0 +1,36 @@
+// brakvo:es
+// modulo: presupuesto-transporte | transport-budget | funciones: asignacion=allocation,porcentaje_ejemplo=example_percent,restante=remaining,uso_pct=usage_percent,dentro=within_budget
+// Presupuesto de transporte: asignación de ejemplo 4% del ingreso, uso y restante.
+usar "matematicas"
+funcion _r(v) { retorna matematicas.redondear(v, 2) }
+funcion porcentaje_ejemplo() { retorna 4 }
+funcion asignacion(ingreso) {
+    si ingreso <= 0 { retorna 0 }
+    retorna _r(ingreso * 4 / 100)
+}
+funcion restante(ingreso, gastado) { retorna _r(asignacion(ingreso) - gastado) }
+funcion uso_pct(ingreso, gastado) {
+    sea a = asignacion(ingreso)
+    si a <= 0 { retorna 0 }
+    retorna _r(gastado / a * 100)
+}
+funcion dentro(ingreso, gastado) { retorna gastado <= asignacion(ingreso) }
+
+sea allocation = asignacion
+sea example_percent = porcentaje_ejemplo
+sea remaining = restante
+sea usage_percent = uso_pct
+sea within_budget = dentro
+
+prueba "presupuesto-transporte" {
+    afirma porcentaje_ejemplo() == 4
+    afirma asignacion(1000) == 40
+    afirma asignacion(2000) == 80
+    afirma restante(1000, 20) == 20
+    afirma uso_pct(1000, 20) == 50
+    afirma uso_pct(1000, 40) == 100
+    afirma dentro(1000, 40)
+    afirma !dentro(1000, 41)
+    afirma asignacion(0) == 0
+    afirma example_percent() == porcentaje_ejemplo()
+}

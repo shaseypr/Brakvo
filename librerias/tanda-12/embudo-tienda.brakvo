@@ -1,0 +1,36 @@
+// brakvo:es
+// modulo: embudo-tienda | store-funnel | funciones: conversion=conversion,clientes=customers,ingreso=revenue,tasa_total_pct=total_rate_percent,tasa_ejemplo=example_rate
+// Embudo de tienda: conversión por etapa, clientes e ingreso (tasa de ejemplo 30%).
+usar "matematicas"
+funcion _r(v) { retorna matematicas.redondear(v, 2) }
+funcion tasa_ejemplo() { retorna 30 }
+funcion conversion(entraron, convirtieron) {
+    si entraron <= 0 { retorna 0 }
+    retorna _r(convirtieron / entraron * 100)
+}
+funcion clientes(entraron) {
+    si entraron <= 0 { retorna 0 }
+    retorna matematicas.piso(entraron * tasa_ejemplo() / 100)
+}
+funcion ingreso(entraron, precio) {
+    si precio <= 0 { retorna 0 }
+    retorna _r(clientes(entraron) * precio)
+}
+funcion tasa_total_pct(entraron, clientes_finales) {
+    retorna conversion(entraron, clientes_finales)
+}
+
+sea customers = clientes
+sea revenue = ingreso
+sea total_rate_percent = tasa_total_pct
+sea example_rate = tasa_ejemplo
+
+prueba "embudo-tienda" {
+    afirma tasa_ejemplo() == 30
+    afirma conversion(1000, 250) == 25
+    afirma conversion(0, 250) == 0
+    afirma clientes(1000) == 300
+    afirma ingreso(1000, 20) == 6000
+    afirma tasa_total_pct(1000, 100) == 10
+    afirma example_rate() == tasa_ejemplo()
+}

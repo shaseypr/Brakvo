@@ -1,0 +1,36 @@
+// brakvo:es
+// modulo: presupuesto-alquiler | rent-budget | funciones: asignacion=allocation,porcentaje_ejemplo=example_percent,restante=remaining,uso_pct=usage_percent,dentro=within_budget
+// Presupuesto de alquiler: asignación de ejemplo 15% del ingreso, uso y restante.
+usar "matematicas"
+funcion _r(v) { retorna matematicas.redondear(v, 2) }
+funcion porcentaje_ejemplo() { retorna 15 }
+funcion asignacion(ingreso) {
+    si ingreso <= 0 { retorna 0 }
+    retorna _r(ingreso * 15 / 100)
+}
+funcion restante(ingreso, gastado) { retorna _r(asignacion(ingreso) - gastado) }
+funcion uso_pct(ingreso, gastado) {
+    sea a = asignacion(ingreso)
+    si a <= 0 { retorna 0 }
+    retorna _r(gastado / a * 100)
+}
+funcion dentro(ingreso, gastado) { retorna gastado <= asignacion(ingreso) }
+
+sea allocation = asignacion
+sea example_percent = porcentaje_ejemplo
+sea remaining = restante
+sea usage_percent = uso_pct
+sea within_budget = dentro
+
+prueba "presupuesto-alquiler" {
+    afirma porcentaje_ejemplo() == 15
+    afirma asignacion(1000) == 150
+    afirma asignacion(2000) == 300
+    afirma restante(1000, 75) == 75
+    afirma uso_pct(1000, 75) == 50
+    afirma uso_pct(1000, 150) == 100
+    afirma dentro(1000, 150)
+    afirma !dentro(1000, 151)
+    afirma asignacion(0) == 0
+    afirma example_percent() == porcentaje_ejemplo()
+}

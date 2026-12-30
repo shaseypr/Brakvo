@@ -1,0 +1,39 @@
+// brakvo:es
+// modulo: fondo-emergencia | emergency-fund | funciones: meta=goal,deposito_mensual=monthly_deposit,meses_cubiertos=months_covered,falta=remaining
+// Fondo de emergencia: meta según meses de gastos y depósito mensual para llegar.
+usar "matematicas"
+funcion _r(v) { retorna matematicas.redondear(v, 2) }
+funcion meta(gasto_mensual, meses_deseados) {
+    si gasto_mensual <= 0 || meses_deseados <= 0 { retorna 0 }
+    retorna _r(gasto_mensual * meses_deseados)
+}
+funcion deposito_mensual(meta_total, meses_para_ahorrar) {
+    si meta_total <= 0 || meses_para_ahorrar <= 0 { retorna 0 }
+    retorna _r(meta_total / meses_para_ahorrar)
+}
+funcion meses_cubiertos(ahorrado, gasto_mensual) {
+    si ahorrado <= 0 || gasto_mensual <= 0 { retorna 0 }
+    retorna _r(ahorrado / gasto_mensual)
+}
+funcion falta(meta_total, ahorrado) {
+    si meta_total - ahorrado <= 0 { retorna 0 }
+    retorna _r(meta_total - ahorrado)
+}
+
+sea goal = meta
+sea monthly_deposit = deposito_mensual
+sea months_covered = meses_cubiertos
+sea remaining = falta
+
+prueba "fondo-emergencia" {
+    afirma meta(1000, 3) == 3000
+    afirma meta(1500, 6) == 9000
+    afirma deposito_mensual(3000, 12) == 250
+    afirma meses_cubiertos(3000, 1000) == 3
+    afirma meses_cubiertos(1500, 1000) == 1.5
+    afirma falta(3000, 1000) == 2000
+    afirma falta(3000, 3000) == 0
+    afirma falta(3000, 4000) == 0
+    afirma meta(0, 3) == 0
+    afirma goal(1000, 3) == meta(1000, 3)
+}

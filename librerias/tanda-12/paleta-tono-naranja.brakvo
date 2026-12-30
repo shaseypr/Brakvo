@@ -1,0 +1,64 @@
+// brakvo:es
+// modulo: paleta-tono-naranja | orange-tone-palette | funciones: colores=colors,color=color,css=css,hex=hex,tono=base_hue
+// Paleta HSL analoga centrada en el tono naranja (30 grados): colores, CSS y hex.
+usar "matematicas"
+funcion _mod360(x) {
+    sea v = x
+    mientras v >= 360 { v = v - 360 }
+    mientras v < 0 { v = v + 360 }
+    retorna v
+}
+funcion _canal(v) { retorna entero(maximo(0, minimo(255, v * 255 + 0.5))) }
+funcion _hsl_rgb(tono_h, s, l) {
+    sea sat = maximo(0, minimo(1, s))
+    sea luz = maximo(0, minimo(1, l))
+    sea c = (1 - absoluto(2 * luz - 1)) * sat
+    sea sector = _mod360(tono_h) / 60
+    sea x = c * (1 - absoluto(sector - 2 * entero(sector / 2) - 1))
+    sea m = luz - c / 2
+    sea r = 0
+    sea g = 0
+    sea b = 0
+    si sector < 1 { r = c; g = x }
+    sino si sector < 2 { r = x; g = c }
+    sino si sector < 3 { g = c; b = x }
+    sino si sector < 4 { g = x; b = c }
+    sino si sector < 5 { r = x; b = c }
+    sino { r = c; b = x }
+    retorna [_canal(r + m), _canal(g + m), _canal(b + m)]
+}
+funcion _hex2(valor) {
+    sea digitos = "0123456789ABCDEF"
+    sea v = minimo(255, maximo(0, valor))
+    sea alto = matematicas.piso(v / 16)
+    retorna digitos[alto] + digitos[v - alto * 16]
+}
+funcion tono() { retorna 30 }
+funcion color(s, l) { retorna _hsl_rgb(tono(), s, l) }
+funcion colores(s, l) {
+    retorna [_hsl_rgb(tono() - 30, s, l), _hsl_rgb(tono() - 15, s, l), color(s, l), _hsl_rgb(tono() + 15, s, l), _hsl_rgb(tono() + 30, s, l)]
+}
+funcion hex(s, l) {
+    sea rgb = color(s, l)
+    retorna "#" + _hex2(rgb[0]) + _hex2(rgb[1]) + _hex2(rgb[2])
+}
+funcion css(s, l) {
+    sea sat = matematicas.redondear(maximo(0, minimo(1, s)) * 100, 0)
+    sea luz = matematicas.redondear(maximo(0, minimo(1, l)) * 100, 0)
+    retorna "hsl(" + texto(tono()) + ", " + texto(sat) + "%, " + texto(luz) + "%)"
+}
+
+sea colors = colores
+sea base_hue = tono
+
+prueba "paleta-tono-naranja" {
+    afirma tono() == 30
+    afirma color(1,0.5)==[255,128,0]
+    afirma largo(colores(1, 0.5)) == 5
+    afirma colores(1, 0.5)[2] == color(1, 0.5)
+    afirma hex(1, 0.5) == "#FF8000"
+    afirma css(1, 0.5) == "hsl(30, 100%, 50%)"
+    afirma color(0, 0.5) == [128,128,128]
+    afirma base_hue() == tono()
+    afirma colors(1, 0.5)[2] == color(1, 0.5)
+}

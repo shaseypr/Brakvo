@@ -1,0 +1,37 @@
+// brakvo:es
+// modulo: precio-99 | charm-pricing-99 | funciones: ajustar=adjust,diferencia=difference,descuento_percibido_pct=perceived_discount_percent,siguiente_nivel=next_tier
+// Precio psicológico terminado en .99: ajustar, ahorro percibido y siguiente nivel.
+usar "matematicas"
+funcion _r(v) { retorna matematicas.redondear(v, 2) }
+funcion ajustar(precio) {
+    si precio <= 0 { retorna 0 }
+    retorna _r(matematicas.techo(precio) - 0.01)
+}
+funcion diferencia(precio) {
+    si precio <= 0 { retorna 0 }
+    retorna _r(precio - ajustar(precio))
+}
+funcion descuento_percibido_pct(precio) {
+    si precio <= 0 { retorna 0 }
+    retorna _r((matematicas.techo(precio) - ajustar(precio)) / matematicas.techo(precio) * 100)
+}
+funcion siguiente_nivel(precio) {
+    si precio <= 0 { retorna 0.99 }
+    retorna _r(matematicas.piso(precio) + 1.99)
+}
+
+sea adjust = ajustar
+sea difference = diferencia
+sea perceived_discount_percent = descuento_percibido_pct
+sea next_tier = siguiente_nivel
+
+prueba "precio-99" {
+    afirma ajustar(20) == 19.99
+    afirma ajustar(20.5) == 20.99
+    afirma ajustar(0) == 0
+    afirma diferencia(20) == 0.01
+    afirma diferencia(20.5) == -0.49
+    afirma descuento_percibido_pct(20) == 0.05
+    afirma siguiente_nivel(19.99) == 20.99
+    afirma adjust(20) == ajustar(20)
+}

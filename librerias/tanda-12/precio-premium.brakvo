@@ -1,0 +1,36 @@
+// brakvo:es
+// modulo: precio-premium | premium-pricing | funciones: ajustar=adjust,diferencia=difference,descuento_percibido_pct=perceived_discount_percent,siguiente_nivel=next_tier
+// Precio premium: recargo porcentual sobre el precio base y margen resultante.
+usar "matematicas"
+funcion _r(v) { retorna matematicas.redondear(v, 2) }
+funcion ajustar(precio_base, recargo_pct) {
+    si precio_base <= 0 || recargo_pct < 0 { retorna 0 }
+    retorna _r(precio_base * (1 + recargo_pct / 100))
+}
+funcion diferencia(precio_base, recargo_pct) {
+    si ajustar(precio_base, recargo_pct) == 0 { retorna 0 }
+    retorna _r(ajustar(precio_base, recargo_pct) - precio_base)
+}
+funcion descuento_percibido_pct(precio_base, recargo_pct) {
+    sea premium = ajustar(precio_base, recargo_pct)
+    si premium <= 0 { retorna 0 }
+    retorna _r((premium - precio_base) / premium * 100)
+}
+funcion siguiente_nivel(precio_base, recargo_pct) {
+    retorna ajustar(precio_base, recargo_pct + 10)
+}
+
+sea adjust = ajustar
+sea difference = diferencia
+sea perceived_discount_percent = descuento_percibido_pct
+sea next_tier = siguiente_nivel
+
+prueba "precio-premium" {
+    afirma ajustar(100, 25) == 125
+    afirma ajustar(80, 50) == 120
+    afirma ajustar(0, 25) == 0
+    afirma diferencia(100, 25) == 25
+    afirma descuento_percibido_pct(100, 25) == 20
+    afirma siguiente_nivel(100, 25) == 135
+    afirma adjust(100, 25) == ajustar(100, 25)
+}

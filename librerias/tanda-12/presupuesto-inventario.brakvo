@@ -1,0 +1,36 @@
+// brakvo:es
+// modulo: presupuesto-inventario | inventory-budget | funciones: asignacion=allocation,porcentaje_ejemplo=example_percent,restante=remaining,uso_pct=usage_percent,dentro=within_budget
+// Presupuesto de inventario: asignación de ejemplo 25% del ingreso, uso y restante.
+usar "matematicas"
+funcion _r(v) { retorna matematicas.redondear(v, 2) }
+funcion porcentaje_ejemplo() { retorna 25 }
+funcion asignacion(ingreso) {
+    si ingreso <= 0 { retorna 0 }
+    retorna _r(ingreso * 25 / 100)
+}
+funcion restante(ingreso, gastado) { retorna _r(asignacion(ingreso) - gastado) }
+funcion uso_pct(ingreso, gastado) {
+    sea a = asignacion(ingreso)
+    si a <= 0 { retorna 0 }
+    retorna _r(gastado / a * 100)
+}
+funcion dentro(ingreso, gastado) { retorna gastado <= asignacion(ingreso) }
+
+sea allocation = asignacion
+sea example_percent = porcentaje_ejemplo
+sea remaining = restante
+sea usage_percent = uso_pct
+sea within_budget = dentro
+
+prueba "presupuesto-inventario" {
+    afirma porcentaje_ejemplo() == 25
+    afirma asignacion(1000) == 250
+    afirma asignacion(2000) == 500
+    afirma restante(1000, 125) == 125
+    afirma uso_pct(1000, 125) == 50
+    afirma uso_pct(1000, 250) == 100
+    afirma dentro(1000, 250)
+    afirma !dentro(1000, 251)
+    afirma asignacion(0) == 0
+    afirma example_percent() == porcentaje_ejemplo()
+}

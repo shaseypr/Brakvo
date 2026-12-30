@@ -1,0 +1,135 @@
+// brakvo:es
+// modulo: forma-flor | flower-shape | funciones: ruta=path,puntos=points,caja=bounds,svg=svg,perimetro=perimeter
+// Flor polar r=tamano*(0.25+0.75*|cos(n*t/2)|) con n petalos, 12 muestras por petalo. puntos(cx,cy,tamano,n)=lista [x,y]; caja=[x0,y0,x1,y1]; svg(cx,cy,tamano,n,relleno).
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea g = x / 2
+    si g < 1 { g = 1 }
+    para i en 0..40 { g = (g + x / g) / 2 }
+    retorna g
+}
+funcion _seno(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = v
+    sea suma = v
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i) * (2 * i + 1))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _coseno(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = 1
+    sea suma = 1
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i - 1) * (2 * i))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _fmt(v) {
+    sea r = entero(absoluto(v) * 100 + 0.5)
+    sea ent = entero(r / 100)
+    sea dec = r - ent * 100
+    sea signo = ""
+    si v < 0 && r > 0 { signo = "-" }
+    sea ds = "" + dec
+    si dec < 10 { ds = "0" + ds }
+    retorna signo + ent + "." + ds
+}
+funcion _contiene(s, sub) {
+    si largo(sub) == 0 { retorna verdadero }
+    para i en 0..largo(s) - largo(sub) + 1 {
+        sea igual = verdadero
+        para j en 0..largo(sub) { si s[i + j] != sub[j] { igual = falso } }
+        si igual { retorna verdadero }
+    }
+    retorna falso
+}
+
+funcion _cerrar() { retorna verdadero }
+
+// n = petalos (>=3)
+funcion _crudo(cx, cy, tamano, n) {
+    sea petalos = maximo(3, entero(n))
+    sea seg = petalos * 12
+    sea pts = []
+    para i en 0..seg {
+        sea t = i * 6.283185307179586 / seg
+        sea radio = tamano * (0.25 + 0.75 * absoluto(_coseno(petalos * t / 2)))
+        agregar(pts, [cx + radio * _coseno(t), cy + radio * _seno(t)])
+    }
+    retorna pts
+}
+
+funcion puntos(cx, cy, tamano, n) {
+    si tamano <= 0 { retorna [] }
+    retorna _crudo(cx, cy, tamano, n)
+}
+funcion ruta(cx, cy, tamano, n) {
+    sea pts = puntos(cx, cy, tamano, n)
+    si largo(pts) == 0 { retorna "" }
+    sea s = "M" + _fmt(pts[0][0]) + " " + _fmt(pts[0][1])
+    para i en 1..largo(pts) { s = s + " L" + _fmt(pts[i][0]) + " " + _fmt(pts[i][1]) }
+    si _cerrar() { s = s + " Z" }
+    retorna s
+}
+funcion caja(cx, cy, tamano, n) {
+    sea pts = puntos(cx, cy, tamano, n)
+    si largo(pts) == 0 { retorna [] }
+    sea x0 = pts[0][0]
+    sea y0 = pts[0][1]
+    sea x1 = pts[0][0]
+    sea y1 = pts[0][1]
+    para p en pts {
+        x0 = minimo(x0, p[0])
+        y0 = minimo(y0, p[1])
+        x1 = maximo(x1, p[0])
+        y1 = maximo(y1, p[1])
+    }
+    retorna [x0, y0, x1, y1]
+}
+funcion perimetro(cx, cy, tamano, n) {
+    sea pts = puntos(cx, cy, tamano, n)
+    si largo(pts) < 2 { retorna 0 }
+    sea total = 0
+    sea limite = largo(pts)
+    si _cerrar() { limite = largo(pts) + 1 }
+    para i en 1..limite {
+        sea a = pts[i - 1]
+        sea b = pts[i - entero(i / largo(pts)) * largo(pts)]
+        sea dx = b[0] - a[0]
+        sea dy = b[1] - a[1]
+        total = total + _raiz(dx * dx + dy * dy)
+    }
+    retorna total
+}
+funcion svg(cx, cy, tamano, n, relleno) {
+    sea c = caja(cx, cy, tamano, n)
+    si largo(c) == 0 { retorna "" }
+    retorna "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"" + _fmt(c[0]) + " " + _fmt(c[1]) + " " + _fmt(c[2] - c[0]) + " " + _fmt(c[3] - c[1]) + "\"><path d=\"" + ruta(cx, cy, tamano, n) + "\" fill=\"" + relleno + "\"/></svg>"
+}
+sea path = ruta
+sea points = puntos
+sea bounds = caja
+sea perimeter = perimetro
+
+prueba "forma-flor" {
+    afirma largo(puntos(0, 0, 10, 6)) == 72
+    afirma ruta(0, 0, 10, 6)[0] == "M"
+    afirma largo(caja(0, 0, 10, 6)) == 4
+    afirma perimetro(0, 0, 10, 6) > 0
+    afirma _contiene(svg(0, 0, 10, 6, "#d4af37"), "<svg")
+    afirma _contiene(svg(0, 0, 10, 6, "#d4af37"), "#d4af37")
+    afirma largo(points(0, 0, 10, 6)) == 72
+    afirma absoluto(perimeter(0, 0, 10, 6) - perimetro(0, 0, 10, 6)) < 0.000001
+    afirma puntos(0, 0, 0, 6) == []
+    afirma ruta(0, 0, 0, 6) == ""
+    afirma absoluto(puntos(0, 0, 10, 6)[0][0] - 10) < 0.001
+}

@@ -1,0 +1,71 @@
+// brakvo:es
+// modulo: paleta-triadica | triadic-palette | funciones: generar=generate,css=css,hexes=hexes,desplazamientos=offsets
+// Armonia triadica por desplazamientos HSL [0, 120, 240] desde cualquier tono base h, con saturacion s y luz l (0..1).
+
+funcion _mod360(h) { sea x = h
+    mientras x >= 360 { x = x - 360 }
+    mientras x < 0 { x = x + 360 }
+    retorna x }
+funcion _canal(v) { retorna entero(maximo(0, minimo(255, v * 255 + 0.5))) }
+funcion _rgb(h, s, l) {
+    sea tono = _mod360(h)
+    sea sat = maximo(0, minimo(1, s))
+    sea luz = maximo(0, minimo(1, l))
+    sea c = (1 - absoluto(2 * luz - 1)) * sat
+    sea sector = tono / 60
+    sea x = c * (1 - absoluto(sector - 2 * entero(sector / 2) - 1))
+    sea m = luz - c / 2
+    sea r = 0
+    sea g = 0
+    sea b = 0
+    si sector < 1 { r = c; g = x }
+    sino si sector < 2 { r = x; g = c }
+    sino si sector < 3 { g = c; b = x }
+    sino si sector < 4 { g = x; b = c }
+    sino si sector < 5 { r = x; b = c }
+    sino { r = c; b = x }
+    retorna [_canal(r + m), _canal(g + m), _canal(b + m)]
+}
+funcion _hex_canal(v) {
+    sea d = "0123456789abcdef"
+    sea n = entero(maximo(0, minimo(255, v)))
+    sea alto = entero(n / 16)
+    retorna d[alto] + d[n - alto * 16]
+}
+funcion _hex(c) { retorna "#" + _hex_canal(c[0]) + _hex_canal(c[1]) + _hex_canal(c[2]) }
+funcion _css_hsl(h, s, l) {
+    retorna "hsl(" + entero(_mod360(h) + 0.5) + ", " + entero(maximo(0, minimo(1, s)) * 100 + 0.5) + "%, " + entero(maximo(0, minimo(1, l)) * 100 + 0.5) + "%)"
+}
+
+funcion desplazamientos() { retorna [0, 120, 240] }
+funcion generar(h, s, l) {
+    sea salida = []
+    para d en desplazamientos() { salida = agregar(salida, _rgb(h + d, s, l)) }
+    retorna salida
+}
+funcion css(h, s, l) {
+    sea salida = []
+    para d en desplazamientos() { salida = agregar(salida, _css_hsl(h + d, s, l)) }
+    retorna salida
+}
+funcion hexes(h, s, l) {
+    sea salida = []
+    para c en generar(h, s, l) { salida = agregar(salida, _hex(c)) }
+    retorna salida
+}
+
+sea generate = generar
+sea offsets = desplazamientos
+
+prueba "paleta-triadica" {
+    afirma desplazamientos() == [0, 120, 240]
+    afirma offsets() == desplazamientos()
+    afirma largo(generar(0, 1, 0.5)) == 3
+    afirma largo(generate(200, 0.7, 0.5)) == 3
+    afirma generar(0, 1, 0.5)[0] == [255, 0, 0]
+    afirma generar(0, 1, 0.5)[1] == [0, 255, 0]
+    afirma css(0, 1, 0.5)[0] == "hsl(0, 100%, 50%)"
+    afirma hexes(0, 1, 0.5)[0] == "#ff0000"
+    afirma largo(hexes(0, 1, 0.5)) == 3
+    afirma largo(css(0, 1, 0.5)) == 3
+}

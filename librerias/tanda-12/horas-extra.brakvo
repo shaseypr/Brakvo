@@ -1,0 +1,36 @@
+// brakvo:es
+// modulo: horas-extra | overtime-pay | funciones: pago=pay,tarifa_extra=overtime_rate,total_semanal=weekly_total,extra_sobre_regular=extra_over_regular
+// Horas extra: pago con multiplicador que pasas (ejemplo 1.5) y total semanal.
+usar "matematicas"
+funcion _r(v) { retorna matematicas.redondear(v, 2) }
+funcion tarifa_extra(tarifa, multiplicador) {
+    si tarifa <= 0 || multiplicador <= 0 { retorna 0 }
+    retorna _r(tarifa * multiplicador)
+}
+funcion pago(tarifa, horas_extra, multiplicador) {
+    si horas_extra <= 0 { retorna 0 }
+    retorna _r(tarifa_extra(tarifa, multiplicador) * horas_extra)
+}
+funcion total_semanal(tarifa, horas_regulares, horas_extra, multiplicador) {
+    si tarifa <= 0 || horas_regulares < 0 { retorna 0 }
+    retorna _r(tarifa * horas_regulares + pago(tarifa, horas_extra, multiplicador))
+}
+funcion extra_sobre_regular(tarifa, horas_extra, multiplicador) {
+    si tarifa <= 0 || horas_extra <= 0 { retorna 0 }
+    retorna _r(pago(tarifa, horas_extra, multiplicador) - tarifa * horas_extra)
+}
+
+sea pay = pago
+sea overtime_rate = tarifa_extra
+sea weekly_total = total_semanal
+sea extra_over_regular = extra_sobre_regular
+
+prueba "horas-extra" {
+    afirma tarifa_extra(20, 1.5) == 30
+    afirma pago(20, 5, 1.5) == 150
+    afirma pago(20, 5, 2) == 200
+    afirma total_semanal(20, 40, 5, 1.5) == 950
+    afirma extra_sobre_regular(20, 5, 1.5) == 50
+    afirma pago(20, 0, 1.5) == 0
+    afirma pay(20, 5, 1.5) == pago(20, 5, 1.5)
+}

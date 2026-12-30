@@ -1,0 +1,38 @@
+// brakvo:es
+// modulo: precio-redondo | round-pricing | funciones: ajustar=adjust,diferencia=difference,descuento_percibido_pct=perceived_discount_percent,siguiente_nivel=next_tier
+// Precio redondo sin centavos: ajustar al dólar entero y diferencia.
+usar "matematicas"
+funcion _r(v) { retorna matematicas.redondear(v, 2) }
+funcion ajustar(precio) {
+    si precio <= 0 { retorna 0 }
+    retorna matematicas.redondear(precio, 0)
+}
+funcion diferencia(precio) {
+    si precio <= 0 { retorna 0 }
+    retorna _r(ajustar(precio) - precio)
+}
+funcion descuento_percibido_pct(precio) {
+    si precio <= 0 || ajustar(precio) >= precio { retorna 0 }
+    retorna _r((precio - ajustar(precio)) / precio * 100)
+}
+funcion siguiente_nivel(precio) {
+    si precio <= 0 { retorna 1 }
+    retorna ajustar(precio) + 1
+}
+
+sea adjust = ajustar
+sea difference = diferencia
+sea perceived_discount_percent = descuento_percibido_pct
+sea next_tier = siguiente_nivel
+
+prueba "precio-redondo" {
+    afirma ajustar(19.6) == 20
+    afirma ajustar(19.4) == 19
+    afirma ajustar(0) == 0
+    afirma diferencia(19.6) == 0.4
+    afirma diferencia(19.4) == -0.4
+    afirma descuento_percibido_pct(20.4) == 1.96
+    afirma descuento_percibido_pct(19.6) == 0
+    afirma siguiente_nivel(19.6) == 21
+    afirma adjust(19.6) == ajustar(19.6)
+}

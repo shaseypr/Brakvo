@@ -1,0 +1,44 @@
+// brakvo:es
+// modulo: inventario-bebidas | beverages-inventory | funciones: punto_reorden=reorder_point,cantidad_pedido=order_quantity,valor=stock_value,merma_esperada=expected_shrinkage,dias_cobertura=days_of_cover
+// Inventario bebidas: punto de reorden, valor, cobertura y merma esperada de ejemplo 4%.
+usar "matematicas"
+funcion _r(v) { retorna matematicas.redondear(v, 2) }
+funcion punto_reorden(uso_diario, dias_entrega, seguridad) {
+    si uso_diario <= 0 || dias_entrega < 0 { retorna 0 }
+    retorna _r(uso_diario * dias_entrega + seguridad)
+}
+funcion cantidad_pedido(actual, objetivo) {
+    si objetivo - actual <= 0 { retorna 0 }
+    retorna _r(objetivo - actual)
+}
+funcion valor(unidades, costo_unitario) {
+    si unidades <= 0 || costo_unitario <= 0 { retorna 0 }
+    retorna _r(unidades * costo_unitario)
+}
+funcion merma_esperada(unidades) {
+    si unidades <= 0 { retorna 0 }
+    retorna _r(unidades * 4 / 100)
+}
+funcion dias_cobertura(unidades, uso_diario) {
+    si unidades <= 0 || uso_diario <= 0 { retorna 0 }
+    retorna _r(unidades / uso_diario)
+}
+
+sea reorder_point = punto_reorden
+sea order_quantity = cantidad_pedido
+sea stock_value = valor
+sea expected_shrinkage = merma_esperada
+sea days_of_cover = dias_cobertura
+
+prueba "inventario-bebidas" {
+    afirma punto_reorden(10, 3, 5) == 35
+    afirma punto_reorden(10, 0, 5) == 5
+    afirma cantidad_pedido(20, 50) == 30
+    afirma cantidad_pedido(50, 50) == 0
+    afirma valor(10, 5) == 50
+    afirma merma_esperada(100) == 4
+    afirma dias_cobertura(100, 10) == 10
+    afirma dias_cobertura(100, 0) == 0
+    afirma valor(0, 5) == 0
+    afirma stock_value(10, 5) == valor(10, 5)
+}

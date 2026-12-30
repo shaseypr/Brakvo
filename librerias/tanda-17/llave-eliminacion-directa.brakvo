@@ -1,0 +1,37 @@
+// brakvo:es
+// modulo: llave-eliminacion-directa | single-elimination-bracket | funciones: rondas=rounds, partidos_totales=total_matches, partidos_ronda=matches_in_round, exenciones=byes
+// Eliminacion directa: rondas = veces que hay que partir el cuadro a la mitad hasta 1 campeon (techo de log2). partidos_totales = equipos-1. partidos_ronda = equipos_en_ronda/2. exenciones = siguiente potencia de 2 menos equipos (pasan sin jugar la primera ronda).
+funcion _potencia2_para(equipos) {
+    sea p = 1
+    mientras p < equipos { p = p * 2 }
+    retorna p
+}
+funcion rondas(equipos) {
+    sea p = 1
+    sea r = 0
+    mientras p < equipos { p = p * 2 r = r + 1 }
+    retorna r
+}
+funcion partidos_totales(equipos) { retorna maximo(0, equipos - 1) }
+funcion partidos_ronda(equipos_en_ronda) { retorna entero(equipos_en_ronda / 2) }
+funcion exenciones(equipos) { retorna _potencia2_para(equipos) - equipos }
+sea rounds = rondas
+sea total_matches = partidos_totales
+sea matches_in_round = partidos_ronda
+sea byes = exenciones
+prueba "llave-eliminacion-directa" {
+    afirma rondas(8) == 3
+    afirma rondas(16) == 4
+    afirma rondas(6) == 3
+    afirma rondas(2) == 1
+    afirma partidos_totales(8) == 7
+    afirma partidos_totales(6) == 5
+    afirma partidos_ronda(8) == 4
+    afirma partidos_ronda(2) == 1
+    afirma exenciones(8) == 0
+    afirma exenciones(6) == 2
+    afirma exenciones(12) == 4
+    afirma rounds(8) == 3
+    afirma total_matches(8) == 7
+    afirma byes(6) == 2
+}

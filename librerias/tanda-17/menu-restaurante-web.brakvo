@@ -1,0 +1,44 @@
+// brakvo:es
+// modulo: menu-restaurante-web | restaurant-menu-web | funciones: precio_formato=price_format, con_ivu=with_tax, plato_html=dish_html, total_con_ivu=total_with_tax
+// Menu de restaurante para la web con IVU de Puerto Rico (11.5%): precio_formato(precio) a "$12.50"; con_ivu(precio) suma el 11.5%; plato_html(nombre, precio, descripcion) tarjeta del plato con precio ya con IVU; total_con_ivu(precios) suma la orden completa con IVU incluido.
+funcion _centavos(v) {
+    sea escalado = v * 100
+    si escalado >= 0 { retorna entero(escalado + 0.5) / 100 }
+    retorna entero(escalado - 0.5) / 100
+}
+funcion _dos(n) { si n < 10 { retorna "0" + texto(n) } retorna texto(n) }
+funcion precio_formato(precio) {
+    sea redondeado = _centavos(precio)
+    sea dolares = entero(redondeado)
+    sea centavos = entero(_centavos(redondeado - dolares) * 100)
+    retorna "$" + texto(dolares) + "." + _dos(centavos)
+}
+funcion con_ivu(precio) {
+    retorna _centavos(precio * 1.115)
+}
+funcion plato_html(nombre, precio, descripcion) {
+    retorna "<div class=\"plato\"><h3>" + nombre + "</h3><p>" + descripcion + "</p><span class=\"precio\">" + precio_formato(con_ivu(precio)) + "</span></div>"
+}
+funcion total_con_ivu(precios) {
+    sea suma = 0
+    para i en 0..largo(precios) { suma = suma + precios[i] }
+    retorna con_ivu(suma)
+}
+sea price_format = precio_formato
+sea with_tax = con_ivu
+sea dish_html = plato_html
+sea total_with_tax = total_con_ivu
+prueba "menu-restaurante-web" {
+    afirma precio_formato(12.5) == "$12.50"
+    afirma precio_formato(9) == "$9.00"
+    afirma precio_formato(9.999) == "$10.00"
+    afirma absoluto(con_ivu(10) - 11.15) < 0.001
+    afirma absoluto(con_ivu(20) - 22.30) < 0.001
+    afirma plato_html("Mofongo", 15, "Con camarones") == "<div class=\"plato\"><h3>Mofongo</h3><p>Con camarones</p><span class=\"precio\">$16.73</span></div>"
+    afirma absoluto(total_con_ivu([10, 10, 5]) - 27.88) < 0.001
+    afirma total_con_ivu([]) == 0
+    afirma price_format(3.25) == "$3.25"
+    afirma absoluto(with_tax(100) - 111.50) < 0.001
+    afirma absoluto(total_with_tax([20]) - 22.30) < 0.001
+    afirma dish_html("Sopa", 8, "Del dia") == "<div class=\"plato\"><h3>Sopa</h3><p>Del dia</p><span class=\"precio\">$8.92</span></div>"
+}

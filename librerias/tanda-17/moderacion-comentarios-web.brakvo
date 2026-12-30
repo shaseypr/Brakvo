@@ -1,0 +1,77 @@
+// brakvo:es
+// modulo: moderacion-comentarios-web | web-comment-moderation | funciones: enlaces_en=link_count, mayusculas_pct=caps_percent, riesgo=risk_score, decision=decision
+// Moderacion de comentarios web: enlaces_en(texto) cuenta enlaces (http o www.); mayusculas_pct(texto) porcentaje de letras en mayuscula (gritar); riesgo(texto) 0-100 sumando enlaces, gritos y palabras de spam; decision(texto) "publicar" si riesgo < 30, "revisar" si < 70, si no "rechazar".
+funcion _contiene(texto_base, parte) {
+    si largo(parte) == 0 { retorna verdadero }
+    para i en 0..(largo(texto_base) - largo(parte) + 1) {
+        sea igual = verdadero
+        para j en 0..largo(parte) {
+            si texto_base[i + j] != parte[j] { igual = falso }
+        }
+        si igual { retorna verdadero }
+    }
+    retorna falso
+}
+funcion _contar(texto_base, parte) {
+    sea c = 0
+    sea i = 0
+    mientras i + largo(parte) <= largo(texto_base) {
+        sea igual = verdadero
+        para j en 0..largo(parte) {
+            si texto_base[i + j] != parte[j] { igual = falso }
+        }
+        si igual { c = c + 1
+            i = i + largo(parte) } sino { i = i + 1 }
+    }
+    retorna c
+}
+funcion enlaces_en(texto_base) {
+    retorna _contar(texto_base, "http") + _contar(texto_base, "www.")
+}
+funcion mayusculas_pct(texto_base) {
+    sea letras = 0
+    sea mayus = 0
+    para i en 0..largo(texto_base) {
+        sea c = texto_base[i]
+        si c >= "A" && c <= "Z" { letras = letras + 1
+            mayus = mayus + 1 }
+        si c >= "a" && c <= "z" { letras = letras + 1 }
+    }
+    si letras == 0 { retorna 0 }
+    retorna mayus * 100.0 / letras
+}
+funcion riesgo(texto_base) {
+    sea puntos = enlaces_en(texto_base) * 25
+    si mayusculas_pct(texto_base) > 70 && largo(texto_base) > 10 { puntos = puntos + 30 }
+    sea spam = ["gratis", "gana dinero", "casino", "haz clic", "premio"]
+    para i en 0..largo(spam) {
+        si _contiene(texto_base, spam[i]) { puntos = puntos + 20 }
+    }
+    si puntos > 100 { retorna 100 }
+    retorna puntos
+}
+funcion decision(texto_base) {
+    sea r = riesgo(texto_base)
+    si r < 30 { retorna "publicar" }
+    si r < 70 { retorna "revisar" }
+    retorna "rechazar"
+}
+sea link_count = enlaces_en
+sea caps_percent = mayusculas_pct
+sea risk_score = riesgo
+prueba "moderacion-comentarios-web" {
+    afirma enlaces_en("mira http://a.com y www.b.com") == 2
+    afirma enlaces_en("sin enlaces aqui") == 0
+    afirma absoluto(mayusculas_pct("Hola") - 25.0) < 0.001
+    afirma mayusculas_pct("123") == 0
+    afirma riesgo("Muy buen servicio, gracias") == 0
+    afirma riesgo("visita http://spam.com") == 25
+    afirma riesgo("gana dinero gratis en el casino http://x.com http://y.com") == 100
+    afirma decision("Muy buen servicio, gracias") == "publicar"
+    afirma decision("visita http://spam.com y http://otro.com") == "revisar"
+    afirma decision("gana dinero gratis http://x.com http://y.com http://z.com") == "rechazar"
+    afirma link_count("www.a.com www.b.com") == 2
+    afirma absoluto(caps_percent("ABCd") - 75.0) < 0.001
+    afirma risk_score("texto normal") == 0
+    afirma decision("texto normal") == "publicar"
+}

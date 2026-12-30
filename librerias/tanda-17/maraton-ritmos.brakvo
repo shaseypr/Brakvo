@@ -1,0 +1,29 @@
+// brakvo:es
+// modulo: maraton-ritmos | marathon-pacing | funciones: ritmo_por_km=pace_per_km, parcial_km=split_minutes, geles_necesarios=gels_needed, ritmo_milla=pace_per_mile
+// Maraton (42.195 km): ritmo_por_km = segundos totales/42.195. parcial_km = minutos acumulados al pasar un km a ritmo parejo. geles_necesarios redondea hacia arriba minutos totales/cada cuantos minutos se toma un gel. ritmo_milla pasa el ritmo por km a ritmo por milla (x1.60934).
+funcion ritmo_por_km(horas, minutos) { retorna (horas * 3600 + minutos * 60) / 42.195 }
+funcion parcial_km(horas, minutos, km) { retorna (horas * 60 + minutos) / 42.195 * km }
+funcion _techo(x) { sea e = entero(x) si x > e { retorna e + 1 } retorna e }
+funcion geles_necesarios(minutos_totales, cada_minutos) {
+    si cada_minutos <= 0 { retorna 0 }
+    retorna _techo(minutos_totales / cada_minutos)
+}
+funcion ritmo_milla(segundos_km) { retorna segundos_km * 1.60934 }
+sea pace_per_km = ritmo_por_km
+sea split_minutes = parcial_km
+sea gels_needed = geles_necesarios
+sea pace_per_mile = ritmo_milla
+prueba "maraton-ritmos" {
+    afirma absoluto(ritmo_por_km(3, 30) - 298.6136) < 0.001
+    afirma absoluto(parcial_km(3, 30, 21.0975) - 105) < 0.001
+    afirma absoluto(parcial_km(4, 0, 42.195) - 240) < 0.001
+    afirma geles_necesarios(210, 30) == 7
+    afirma geles_necesarios(200, 30) == 7
+    afirma geles_necesarios(180, 45) == 4
+    afirma geles_necesarios(180, 0) == 0
+    afirma absoluto(ritmo_milla(300) - 482.802) < 0.001
+    afirma ritmo_milla(0) == 0
+    afirma absoluto(pace_per_km(3, 30) - 298.6136) < 0.001
+    afirma gels_needed(210, 30) == 7
+    afirma absoluto(pace_per_mile(300) - 482.802) < 0.001
+}

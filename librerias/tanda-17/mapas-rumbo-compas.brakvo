@@ -1,0 +1,45 @@
+// brakvo:es
+// modulo: mapas-rumbo-compas | compass-bearings | funciones: normalizar_grados=normalize_degrees, punto_cardinal=cardinal_point, opuesto=opposite_bearing, diferencia_grados=bearing_difference
+// Rumbos de brujula en grados (0 norte, 90 este, 180 sur, 270 oeste). normalizar deja cualquier grado en 0..360; punto_cardinal da el de 8 puntos mas cercano; opuesto suma 180; diferencia es el giro mas corto entre dos rumbos (0..180).
+funcion normalizar_grados(grados) {
+    sea g = grados
+    mientras g < 0 { g = g + 360 }
+    mientras g >= 360 { g = g - 360 }
+    retorna g
+}
+funcion punto_cardinal(grados) {
+    sea puntos = ["N", "NE", "E", "SE", "S", "SO", "O", "NO"]
+    sea indice = entero((normalizar_grados(grados) + 22.5) / 45) % 8
+    retorna puntos[indice]
+}
+funcion opuesto(grados) {
+    retorna normalizar_grados(grados + 180)
+}
+funcion diferencia_grados(a, b) {
+    sea d = normalizar_grados(a - b)
+    si d > 180 { retorna 360 - d }
+    retorna d
+}
+sea normalize_degrees = normalizar_grados
+sea cardinal_point = punto_cardinal
+sea opposite_bearing = opuesto
+sea bearing_difference = diferencia_grados
+prueba "mapas-rumbo-compas" {
+    afirma normalizar_grados(450) == 90
+    afirma normalizar_grados(-90) == 270
+    afirma normalizar_grados(360) == 0
+    afirma punto_cardinal(0) == "N"
+    afirma punto_cardinal(45) == "NE"
+    afirma punto_cardinal(90) == "E"
+    afirma punto_cardinal(180) == "S"
+    afirma punto_cardinal(270) == "O"
+    afirma punto_cardinal(22) == "N"
+    afirma punto_cardinal(23) == "NE"
+    afirma opuesto(0) == 180
+    afirma opuesto(270) == 90
+    afirma diferencia_grados(350, 10) == 20
+    afirma diferencia_grados(0, 180) == 180
+    afirma cardinal_point(135) == "SE"
+    afirma opposite_bearing(45) == 225
+    afirma bearing_difference(10, 350) == 20
+}

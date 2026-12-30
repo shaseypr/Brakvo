@@ -1,0 +1,31 @@
+// brakvo:es
+// modulo: liga-calendario-partidos | league-fixture-rounds | funciones: jornadas=matchdays, partidos_por_jornada=matches_per_matchday, partidos_totales=total_matches, puntos=points
+// Liga todos contra todos: con equipos pares cada vuelta tiene equipos-1 jornadas; con impares, equipos jornadas (uno descansa). partidos_por_jornada = equipos/2 entero. partidos_totales = jornadas x por jornada. puntos = 3 por victoria + 1 por empate.
+funcion jornadas(equipos, vueltas) {
+    si equipos % 2 == 0 { retorna (equipos - 1) * vueltas }
+    retorna equipos * vueltas
+}
+funcion partidos_por_jornada(equipos) { retorna entero(equipos / 2) }
+funcion partidos_totales(equipos, vueltas) {
+    retorna jornadas(equipos, vueltas) * partidos_por_jornada(equipos)
+}
+funcion puntos(victorias, empates) { retorna victorias * 3 + empates }
+sea matchdays = jornadas
+sea matches_per_matchday = partidos_por_jornada
+sea total_matches = partidos_totales
+sea points = puntos
+prueba "liga-calendario-partidos" {
+    afirma jornadas(10, 2) == 18
+    afirma jornadas(10, 1) == 9
+    afirma jornadas(9, 1) == 9
+    afirma jornadas(9, 2) == 18
+    afirma partidos_por_jornada(10) == 5
+    afirma partidos_por_jornada(9) == 4
+    afirma partidos_totales(10, 2) == 90
+    afirma partidos_totales(9, 1) == 36
+    afirma puntos(3, 2) == 11
+    afirma puntos(0, 0) == 0
+    afirma matchdays(10, 2) == 18
+    afirma total_matches(10, 2) == 90
+    afirma points(3, 2) == 11
+}

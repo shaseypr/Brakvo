@@ -1,0 +1,36 @@
+// brakvo:es
+// modulo: kayak-remada | kayak-paddling | funciones: velocidad_kmh=speed_kmh, tiempo_min=minutes_for, paladas_totales=total_strokes, distancia_por_palada_m=meters_per_stroke
+// Kayak: velocidad = km/(minutos/60); tiempo = km/velocidad*60. paladas_totales = minutos x paladas por minuto. distancia_por_palada_m = km*1000/paladas (avance por palada).
+funcion velocidad_kmh(km, minutos) {
+    si minutos <= 0 { retorna 0 }
+    retorna km / (minutos / 60)
+}
+funcion tiempo_min(km, kmh) {
+    si kmh <= 0 { retorna 0 }
+    retorna km / kmh * 60
+}
+funcion paladas_totales(minutos, paladas_por_minuto) {
+    retorna minutos * paladas_por_minuto
+}
+funcion distancia_por_palada_m(km, paladas) {
+    si paladas <= 0 { retorna 0 }
+    retorna km * 1000 / paladas
+}
+sea speed_kmh = velocidad_kmh
+sea minutes_for = tiempo_min
+sea total_strokes = paladas_totales
+sea meters_per_stroke = distancia_por_palada_m
+prueba "kayak-remada" {
+    afirma velocidad_kmh(6, 60) == 6
+    afirma velocidad_kmh(3, 30) == 6
+    afirma velocidad_kmh(3, 0) == 0
+    afirma tiempo_min(12, 6) == 120
+    afirma tiempo_min(5, 5) == 60
+    afirma paladas_totales(60, 50) == 3000
+    afirma paladas_totales(30, 40) == 1200
+    afirma distancia_por_palada_m(6, 3000) == 2
+    afirma distancia_por_palada_m(3, 2000) == 1.5
+    afirma speed_kmh(6, 60) == 6
+    afirma total_strokes(60, 50) == 3000
+    afirma meters_per_stroke(6, 3000) == 2
+}

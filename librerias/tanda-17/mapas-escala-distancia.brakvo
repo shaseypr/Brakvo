@@ -1,0 +1,30 @@
+// brakvo:es
+// modulo: mapas-escala-distancia | map-scale-distance | funciones: distancia_real_km=real_distance_km, distancia_mapa_cm=map_distance_cm, escala_para=scale_for, texto_escala=scale_text
+// Escala de mapa 1:N: 1 cm en el papel son N cm reales (N/100000 km). distancia_real_km convierte cm medidos a km; distancia_mapa_cm hace lo inverso; escala_para halla el N que hace caber una distancia real en unos cm dados.
+funcion distancia_real_km(cm_mapa, escala) {
+    retorna cm_mapa * escala / 100000
+}
+funcion distancia_mapa_cm(km_reales, escala) {
+    retorna km_reales * 100000 / escala
+}
+funcion escala_para(cm_mapa, km_reales) {
+    retorna km_reales * 100000 / cm_mapa
+}
+funcion texto_escala(escala) {
+    retorna "1:" + texto(entero(escala))
+}
+sea real_distance_km = distancia_real_km
+sea map_distance_cm = distancia_mapa_cm
+sea scale_for = escala_para
+sea scale_text = texto_escala
+prueba "mapas-escala-distancia" {
+    afirma absoluto(distancia_real_km(4, 50000) - 2) < 0.001
+    afirma absoluto(distancia_real_km(1, 100000) - 1) < 0.001
+    afirma absoluto(distancia_mapa_cm(2, 50000) - 4) < 0.001
+    afirma absoluto(distancia_mapa_cm(10, 25000) - 40) < 0.001
+    afirma absoluto(escala_para(4, 2) - 50000) < 0.001
+    afirma absoluto(escala_para(10, 5) - 50000) < 0.001
+    afirma texto_escala(50000) == "1:50000"
+    afirma absoluto(real_distance_km(2.5, 20000) - 0.5) < 0.001
+    afirma scale_text(10000) == "1:10000"
+}

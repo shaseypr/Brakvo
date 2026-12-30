@@ -1,0 +1,34 @@
+// brakvo:es
+// modulo: despliegue-canario | canary-deployment | funciones: pasos=steps, trafico_en_paso=traffic_at_step, pasos_total=total_steps, riesgo=risk_level, duracion_estimada=estimated_minutes
+// Despliegue canario: la version nueva recibe 1% del trafico y sube por pasos observando errores; riesgo bajo.
+funcion pasos() { retorna [1, 5, 25, 50, 100] }
+funcion pasos_total() { retorna largo(pasos()) }
+funcion trafico_en_paso(paso) {
+    sea i = maximo(0, minimo(pasos_total() - 1, entero(paso)))
+    retorna pasos()[i]
+}
+funcion riesgo() { retorna "bajo" }
+funcion duracion_estimada(minutos_por_paso) { retorna pasos_total() * maximo(1, minutos_por_paso) + 0 }
+
+sea steps = pasos
+sea traffic_at_step = trafico_en_paso
+sea total_steps = pasos_total
+sea risk_level = riesgo
+sea estimated_minutes = duracion_estimada
+
+prueba "despliegue-canario" {
+    afirma pasos() == [1, 5, 25, 50, 100]
+    afirma pasos_total() == 5
+    afirma trafico_en_paso(0) == 1
+    afirma trafico_en_paso(4) == 100
+    afirma trafico_en_paso(999) == 100
+    afirma trafico_en_paso(-1) == 1
+    afirma riesgo() == "bajo"
+    afirma duracion_estimada(10) == 50
+    afirma duracion_estimada(0) == 5
+    afirma steps() == pasos()
+    afirma traffic_at_step(0) == trafico_en_paso(0)
+    afirma total_steps() == pasos_total()
+    afirma risk_level() == riesgo()
+    afirma estimated_minutes(10) == duracion_estimada(10)
+}

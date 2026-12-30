@@ -1,0 +1,34 @@
+// brakvo:es
+// modulo: ejercicios-divisiones | division-exercises | funciones: generar=generate,verificar=check,tipo=type,ejemplo=example
+// Generador determinista de ejercicios de divisiones exactas con semilla: División exacta: dividendo = divisor x cociente, sin residuo. generar(semilla) devuelve pregunta, respuesta y operandos; verificar(semilla, respuesta) comprueba.
+
+funcion _s(semilla) { retorna entero(absoluto(semilla)) }
+funcion generar(semilla) {
+    sea b = (_s(semilla) * 37 + 11) % 11 + 2
+    sea q = (_s(semilla) * 53 + 7) % 11 + 2
+    sea a = b * q
+    retorna {"pregunta": texto(a) + " / " + texto(b) + " = ?", "respuesta": q, "operandos": [a, b]}
+}
+funcion verificar(semilla, respuesta) { retorna generar(semilla)["respuesta"] == respuesta }
+funcion tipo() { retorna "divisiones exactas" }
+funcion ejemplo() { retorna generar(7) }
+
+sea generate = generar
+sea check = verificar
+sea type = tipo
+sea example = ejemplo
+
+prueba "ejercicios-divisiones" {
+    afirma tipo() == "divisiones exactas"
+    afirma generar(5) == generar(5)
+    afirma generar(-5) == generar(5)
+    afirma ejemplo() == generar(7)
+    afirma largo(generar(5)["pregunta"]) > 5
+    afirma generar(5)["operandos"][0] == generar(5)["operandos"][1] * generar(5)["respuesta"]
+    afirma generar(5)["operandos"][0] % generar(5)["operandos"][1] == 0
+    afirma verificar(5, generar(5)["respuesta"])
+    afirma verificar(5, generar(5)["respuesta"] + 1) == falso
+    afirma verificar(9, generar(9)["respuesta"])
+    afirma generate(5) == generar(5) && check(5, generar(5)["respuesta"])
+    afirma type() == tipo() && example() == ejemplo()
+}

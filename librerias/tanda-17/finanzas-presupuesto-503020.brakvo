@@ -1,0 +1,30 @@
+// brakvo:es
+// modulo: finanzas-presupuesto-503020 | budget-50-30-20 | funciones: necesidades=needs_amount, gustos=wants_amount, ahorro=savings_amount, evaluar=evaluate_budget
+// Presupuesto 50/30/20: del ingreso, 50% necesidades (renta, comida, biles), 30% gustos y 20% ahorro/deudas. necesidades(ingreso), gustos(ingreso) y ahorro(ingreso) dan cada monto; evaluar(ingreso, gasto_necesidades, gasto_gustos, ahorro_real) dice que parte ajustar primero o "en regla".
+funcion necesidades(ingreso) { retorna ingreso * 0.50 }
+funcion gustos(ingreso) { retorna ingreso * 0.30 }
+funcion ahorro(ingreso) { retorna ingreso * 0.20 }
+funcion evaluar(ingreso, gasto_necesidades, gasto_gustos, ahorro_real) {
+    si gasto_necesidades > necesidades(ingreso) { retorna "necesidades altas" }
+    si gasto_gustos > gustos(ingreso) { retorna "gustos altos" }
+    si ahorro_real < ahorro(ingreso) { retorna "ahorro bajo" }
+    retorna "en regla"
+}
+sea needs_amount = necesidades
+sea wants_amount = gustos
+sea savings_amount = ahorro
+sea evaluate_budget = evaluar
+prueba "finanzas-presupuesto-503020" {
+    afirma absoluto(necesidades(2000) - 1000) < 0.001
+    afirma absoluto(gustos(2000) - 600) < 0.001
+    afirma absoluto(ahorro(2000) - 400) < 0.001
+    afirma absoluto(necesidades(1500) + gustos(1500) + ahorro(1500) - 1500) < 0.001
+    afirma evaluar(2000, 900, 500, 400) == "en regla"
+    afirma evaluar(2000, 1200, 400, 400) == "necesidades altas"
+    afirma evaluar(2000, 900, 700, 400) == "gustos altos"
+    afirma evaluar(2000, 900, 500, 200) == "ahorro bajo"
+    afirma absoluto(needs_amount(1000) - 500) < 0.001
+    afirma absoluto(wants_amount(1000) - 300) < 0.001
+    afirma absoluto(savings_amount(1000) - 200) < 0.001
+    afirma evaluate_budget(1000, 500, 300, 200) == "en regla"
+}

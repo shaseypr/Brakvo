@@ -1,0 +1,54 @@
+// brakvo:es
+// modulo: finanzas-tarjeta-pago-minimo | card-minimum-payment | funciones: pago_minimo=minimum_payment, interes_mensual=monthly_interest, meses_para_saldar=months_to_payoff, total_intereses=total_interest
+// Tarjeta de credito: pago_minimo(balance, pct_minimo, minimo_fijo) el mayor entre el % del balance y el minimo fijo, sin pasar del balance; interes_mensual(balance, apr_pct) interes de un mes; meses_para_saldar(balance, apr_pct, pago) meses pagando fijo (-1 si el pago no cubre ni el interes); total_intereses igual pero suma de intereses pagados.
+funcion pago_minimo(balance, pct_minimo, minimo_fijo) {
+    sea calculado = balance * pct_minimo / 100
+    si minimo_fijo > calculado { calculado = minimo_fijo }
+    si calculado > balance { retorna balance }
+    retorna calculado
+}
+funcion interes_mensual(balance, apr_pct) {
+    retorna balance * apr_pct / 100 / 12
+}
+funcion meses_para_saldar(balance, apr_pct, pago) {
+    si pago <= interes_mensual(balance, apr_pct) { retorna -1 }
+    sea restante = balance
+    sea meses = 0
+    mientras restante > 0 && meses < 600 {
+        restante = restante + interes_mensual(restante, apr_pct) - pago
+        meses = meses + 1
+    }
+    retorna meses
+}
+funcion total_intereses(balance, apr_pct, pago) {
+    si pago <= interes_mensual(balance, apr_pct) { retorna -1 }
+    sea restante = balance
+    sea suma = 0
+    sea meses = 0
+    mientras restante > 0 && meses < 600 {
+        sea interes = interes_mensual(restante, apr_pct)
+        suma = suma + interes
+        restante = restante + interes - pago
+        meses = meses + 1
+    }
+    retorna suma
+}
+sea minimum_payment = pago_minimo
+sea monthly_interest = interes_mensual
+sea months_to_payoff = meses_para_saldar
+sea total_interest = total_intereses
+prueba "finanzas-tarjeta-pago-minimo" {
+    afirma absoluto(pago_minimo(1000, 2, 25) - 25) < 0.001
+    afirma absoluto(pago_minimo(2000, 3, 25) - 60) < 0.001
+    afirma absoluto(pago_minimo(20, 2, 25) - 20) < 0.001
+    afirma absoluto(interes_mensual(1000, 24) - 20) < 0.001
+    afirma meses_para_saldar(1000, 0, 100) == 10
+    afirma meses_para_saldar(500, 12, 100) == 6
+    afirma meses_para_saldar(1000, 24, 20) == -1
+    afirma absoluto(total_intereses(500, 12, 100) - 15.56) < 0.01
+    afirma total_intereses(1000, 0, 100) == 0
+    afirma absoluto(minimum_payment(500, 2, 25) - 25) < 0.001
+    afirma absoluto(monthly_interest(500, 12) - 5) < 0.001
+    afirma months_to_payoff(300, 0, 100) == 3
+    afirma absoluto(total_interest(100, 12, 100) - 1.01) < 0.001
+}

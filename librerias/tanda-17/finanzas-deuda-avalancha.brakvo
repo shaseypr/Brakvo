@@ -1,0 +1,46 @@
+// brakvo:es
+// modulo: finanzas-deuda-avalancha | debt-avalanche | funciones: indices_por_tasa=indices_by_rate, interes_mensual=monthly_interest, ahorro_interes=interest_saved, tasa_promedio_ponderada=weighted_average_rate
+// Metodo avalancha: se ataca primero la deuda de mayor tasa de interes, que es la que mas cuesta. indices_por_tasa devuelve los indices (0-based) ordenados de mayor a menor tasa.
+funcion indices_por_tasa(tasas) {
+    sea idx = []
+    para i en 0..largo(tasas) { idx = agregar(idx, i) }
+    para i en 0..largo(idx) {
+        para j en 0..largo(idx) - 1 {
+            si tasas[idx[j]] < tasas[idx[j + 1]] {
+                sea tmp = idx[j]
+                idx[j] = idx[j + 1]
+                idx[j + 1] = tmp
+            }
+        }
+    }
+    retorna idx
+}
+funcion interes_mensual(saldo, tasa_anual_pct) { retorna saldo * tasa_anual_pct / 100.0 / 12.0 }
+funcion ahorro_interes(saldo, tasa_alta_pct, tasa_baja_pct, meses) {
+    retorna (interes_mensual(saldo, tasa_alta_pct) - interes_mensual(saldo, tasa_baja_pct)) * meses
+}
+funcion tasa_promedio_ponderada(saldos, tasas) {
+    sea suma = 0.0
+    sea total = 0.0
+    para i en 0..largo(saldos) {
+        suma = suma + saldos[i] * tasas[i]
+        total = total + saldos[i]
+    }
+    si total <= 0 { retorna 0 }
+    retorna suma / total
+}
+sea indices_by_rate = indices_por_tasa
+sea monthly_interest = interes_mensual
+sea interest_saved = ahorro_interes
+sea weighted_average_rate = tasa_promedio_ponderada
+prueba "finanzas-deuda-avalancha" {
+    afirma indices_por_tasa([10, 25, 15])[0] == 1
+    afirma indices_por_tasa([10, 25, 15])[2] == 0
+    afirma interes_mensual(1200, 12) == 12
+    afirma interes_mensual(1000, 24) == 20
+    afirma ahorro_interes(1000, 24, 12, 10) == 100
+    afirma tasa_promedio_ponderada([1000, 1000], [10, 20]) == 15
+    afirma tasa_promedio_ponderada([3000, 1000], [10, 20]) == 12.5
+    afirma indices_by_rate([5, 30])[0] == 1
+    afirma monthly_interest(1200, 12) == 12
+}

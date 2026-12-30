@@ -1,0 +1,54 @@
+// brakvo:es
+// modulo: finanzas-deuda-bola-nieve | debt-snowball | funciones: orden_bola_nieve=snowball_order, total_deuda=total_debt, meses_para_saldar=months_to_pay_off, pago_liberado=freed_payment
+// Metodo bola de nieve: se paga primero la deuda de menor saldo para ganar impulso; al saldarla, su pago minimo se suma al ataque de la siguiente (pago_liberado suma los minimos de las ya saldadas, en el orden dado).
+funcion orden_bola_nieve(saldos) {
+    sea r = []
+    para i en 0..largo(saldos) { r = agregar(r, saldos[i]) }
+    para i en 0..largo(r) {
+        para j en 0..largo(r) - 1 {
+            si r[j] > r[j + 1] {
+                sea tmp = r[j]
+                r[j] = r[j + 1]
+                r[j + 1] = tmp
+            }
+        }
+    }
+    retorna r
+}
+funcion total_deuda(saldos) {
+    sea total = 0.0
+    para i en 0..largo(saldos) { total = total + saldos[i] }
+    retorna total
+}
+funcion _techo(v) {
+    si v == entero(v) { retorna entero(v) }
+    si v > 0 { retorna entero(v) + 1 }
+    retorna entero(v)
+}
+funcion meses_para_saldar(saldo, pago_mensual) {
+    si saldo <= 0 { retorna 0 }
+    si pago_mensual <= 0 { retorna -1 }
+    retorna _techo(saldo / pago_mensual)
+}
+funcion pago_liberado(minimos_en_orden, saldadas) {
+    sea total = 0.0
+    sea n = minimo(saldadas, largo(minimos_en_orden))
+    para i en 0..n { total = total + minimos_en_orden[i] }
+    retorna total
+}
+sea snowball_order = orden_bola_nieve
+sea total_debt = total_deuda
+sea months_to_pay_off = meses_para_saldar
+sea freed_payment = pago_liberado
+prueba "finanzas-deuda-bola-nieve" {
+    afirma orden_bola_nieve([900, 200, 500])[0] == 200
+    afirma orden_bola_nieve([900, 200, 500])[2] == 900
+    afirma total_deuda([900, 200, 500]) == 1600
+    afirma meses_para_saldar(500, 100) == 5
+    afirma meses_para_saldar(550, 100) == 6
+    afirma meses_para_saldar(0, 100) == 0
+    afirma pago_liberado([25, 40, 60], 2) == 65
+    afirma pago_liberado([25, 40], 0) == 0
+    afirma snowball_order([300, 100])[0] == 100
+    afirma total_debt([100, 200]) == 300
+}

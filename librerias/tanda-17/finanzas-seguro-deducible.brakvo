@@ -1,0 +1,31 @@
+// brakvo:es
+// modulo: finanzas-seguro-deducible | insurance-deductible | funciones: paga_asegurado=insured_pays, paga_aseguradora=insurer_pays, conviene_reclamar=worth_claiming, ahorro_prima=premium_savings
+// Seguro con deducible: el asegurado paga hasta el deducible, la aseguradora paga el resto hasta el limite de la poliza. Reclamar conviene si lo que paga la aseguradora supera el aumento de prima acumulado.
+funcion paga_asegurado(dano, deducible) { retorna minimo(dano, deducible) }
+funcion paga_aseguradora(dano, deducible, limite) {
+    sea resto = dano - deducible
+    si resto <= 0 { retorna 0 }
+    retorna minimo(resto, limite)
+}
+funcion conviene_reclamar(dano, deducible, aumento_prima_anual, anos) {
+    retorna dano - deducible > aumento_prima_anual * anos
+}
+funcion ahorro_prima(prima_alta_mensual, prima_baja_mensual, meses) {
+    retorna (prima_alta_mensual - prima_baja_mensual) * meses
+}
+sea insured_pays = paga_asegurado
+sea insurer_pays = paga_aseguradora
+sea worth_claiming = conviene_reclamar
+sea premium_savings = ahorro_prima
+prueba "finanzas-seguro-deducible" {
+    afirma paga_asegurado(3000, 500) == 500
+    afirma paga_asegurado(300, 500) == 300
+    afirma paga_aseguradora(3000, 500, 10000) == 2500
+    afirma paga_aseguradora(300, 500, 10000) == 0
+    afirma paga_aseguradora(50000, 1000, 20000) == 20000
+    afirma conviene_reclamar(3000, 500, 200, 3)
+    afirma conviene_reclamar(800, 500, 200, 3) == falso
+    afirma ahorro_prima(120, 90, 12) == 360
+    afirma insurer_pays(3000, 500, 10000) == 2500
+    afirma worth_claiming(3000, 500, 200, 3)
+}

@@ -1,0 +1,40 @@
+// brakvo:es
+// modulo: finanzas-interes-compuesto | compound-interest | funciones: monto_final=future_value, interes_ganado=interest_earned, con_aportes=with_contributions, regla_72=rule_of_72
+// Interes compuesto: monto_final(principal, tasa_anual_pct, anos) crecimiento capitalizando cada ano; interes_ganado igual pero solo la ganancia; con_aportes(principal, aporte_mensual, tasa_anual_pct, anos) suma aporte cada mes capitalizando mensual; regla_72(tasa_pct) anos aproximados para duplicar el dinero.
+funcion monto_final(principal, tasa_anual_pct, anos) {
+    sea balance = principal
+    para i en 0..entero(anos) {
+        balance = balance * (1 + tasa_anual_pct / 100)
+    }
+    retorna balance
+}
+funcion interes_ganado(principal, tasa_anual_pct, anos) {
+    retorna monto_final(principal, tasa_anual_pct, anos) - principal
+}
+funcion con_aportes(principal, aporte_mensual, tasa_anual_pct, anos) {
+    sea balance = principal
+    sea tasa_mensual = tasa_anual_pct / 100 / 12
+    para i en 0..(entero(anos) * 12) {
+        balance = balance * (1 + tasa_mensual) + aporte_mensual
+    }
+    retorna balance
+}
+funcion regla_72(tasa_pct) { retorna 72 / tasa_pct }
+sea future_value = monto_final
+sea interest_earned = interes_ganado
+sea with_contributions = con_aportes
+sea rule_of_72 = regla_72
+prueba "finanzas-interes-compuesto" {
+    afirma absoluto(monto_final(1000, 10, 2) - 1210) < 0.001
+    afirma absoluto(monto_final(1000, 0, 5) - 1000) < 0.001
+    afirma absoluto(monto_final(500, 5, 1) - 525) < 0.001
+    afirma absoluto(interes_ganado(1000, 10, 2) - 210) < 0.001
+    afirma absoluto(con_aportes(0, 100, 12, 1) - 1268.25) < 0.01
+    afirma absoluto(con_aportes(0, 100, 0, 1) - 1200) < 0.001
+    afirma absoluto(regla_72(8) - 9) < 0.001
+    afirma absoluto(regla_72(6) - 12) < 0.001
+    afirma absoluto(future_value(2000, 10, 1) - 2200) < 0.001
+    afirma absoluto(interest_earned(2000, 10, 1) - 200) < 0.001
+    afirma absoluto(with_contributions(1000, 0, 12, 1) - 1126.83) < 0.01
+    afirma absoluto(rule_of_72(12) - 6) < 0.001
+}

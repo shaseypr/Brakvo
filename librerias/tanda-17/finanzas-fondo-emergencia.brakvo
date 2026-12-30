@@ -1,0 +1,40 @@
+// brakvo:es
+// modulo: finanzas-fondo-emergencia | emergency-fund-planner | funciones: meta=fund_goal, meses_para_meta=months_to_goal, aporte_necesario=monthly_needed, meses_cubiertos=months_covered, nivel=fund_level
+// Fondo de emergencia: meta(gasto_mensual, meses) cuanto juntar (tipico 3-6 meses de gastos); meses_para_meta(meta, aporte) meses ahorrando ese aporte; aporte_necesario(meta, meses) aporte mensual para llegar a tiempo; meses_cubiertos(fondo, gasto_mensual) meses que aguantas sin ingreso; nivel(meses) "critico", "basico", "solido" o "completo".
+funcion _techo(v) { si v == entero(v) { retorna entero(v) } si v > 0 { retorna entero(v) + 1 } retorna entero(v) }
+funcion meta(gasto_mensual, meses) { retorna gasto_mensual * meses }
+funcion meses_para_meta(meta_monto, aporte_mensual) {
+    si aporte_mensual <= 0 { retorna -1 }
+    retorna _techo(meta_monto / aporte_mensual)
+}
+funcion aporte_necesario(meta_monto, meses) { retorna meta_monto / meses }
+funcion meses_cubiertos(fondo, gasto_mensual) { retorna fondo / gasto_mensual }
+funcion nivel(meses) {
+    si meses < 1 { retorna "critico" }
+    si meses < 3 { retorna "basico" }
+    si meses < 6 { retorna "solido" }
+    retorna "completo"
+}
+sea fund_goal = meta
+sea months_to_goal = meses_para_meta
+sea monthly_needed = aporte_necesario
+sea months_covered = meses_cubiertos
+sea fund_level = nivel
+prueba "finanzas-fondo-emergencia" {
+    afirma meta(1500, 6) == 9000
+    afirma meta(1200, 3) == 3600
+    afirma meses_para_meta(9000, 300) == 30
+    afirma meses_para_meta(1000, 300) == 4
+    afirma meses_para_meta(1000, 0) == -1
+    afirma absoluto(aporte_necesario(9000, 12) - 750) < 0.001
+    afirma absoluto(meses_cubiertos(4500, 1500) - 3) < 0.001
+    afirma nivel(0.5) == "critico"
+    afirma nivel(2) == "basico"
+    afirma nivel(3) == "solido"
+    afirma nivel(6) == "completo"
+    afirma fund_goal(1000, 3) == 3000
+    afirma months_to_goal(3000, 250) == 12
+    afirma absoluto(monthly_needed(6000, 10) - 600) < 0.001
+    afirma absoluto(months_covered(2000, 1000) - 2) < 0.001
+    afirma fund_level(12) == "completo"
+}

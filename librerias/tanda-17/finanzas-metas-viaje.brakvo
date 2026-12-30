@@ -1,0 +1,42 @@
+// brakvo:es
+// modulo: finanzas-metas-viaje | travel-savings-goal | funciones: falta=amount_left, ahorro_mensual_necesario=monthly_saving_needed, meses_para_meta=months_to_goal, progreso_pct=progress_percent
+// Meta de ahorro para un viaje: cuanto falta, cuanto guardar al mes segun el plazo, en cuantos meses se llega con un aporte fijo y el progreso en porciento (tope 100).
+funcion falta(meta, ahorrado) {
+    si ahorrado >= meta { retorna 0 }
+    retorna meta - ahorrado
+}
+funcion ahorro_mensual_necesario(meta, ahorrado, meses) {
+    si meses <= 0 { retorna falta(meta, ahorrado) }
+    retorna falta(meta, ahorrado) / meses
+}
+funcion _techo(v) {
+    si v == entero(v) { retorna entero(v) }
+    si v > 0 { retorna entero(v) + 1 }
+    retorna entero(v)
+}
+funcion meses_para_meta(meta, ahorrado, aporte_mensual) {
+    si falta(meta, ahorrado) == 0 { retorna 0 }
+    si aporte_mensual <= 0 { retorna -1 }
+    retorna _techo(falta(meta, ahorrado) / aporte_mensual)
+}
+funcion progreso_pct(meta, ahorrado) {
+    si meta <= 0 { retorna 100 }
+    retorna minimo(100.0, ahorrado * 100.0 / meta)
+}
+sea amount_left = falta
+sea monthly_saving_needed = ahorro_mensual_necesario
+sea months_to_goal = meses_para_meta
+sea progress_percent = progreso_pct
+prueba "finanzas-metas-viaje" {
+    afirma falta(2000, 500) == 1500
+    afirma falta(2000, 2500) == 0
+    afirma ahorro_mensual_necesario(2000, 500, 10) == 150
+    afirma ahorro_mensual_necesario(2000, 500, 0) == 1500
+    afirma meses_para_meta(2000, 500, 200) == 8
+    afirma meses_para_meta(2000, 2000, 200) == 0
+    afirma meses_para_meta(2000, 500, 0) == -1
+    afirma progreso_pct(2000, 500) == 25
+    afirma progreso_pct(2000, 3000) == 100
+    afirma monthly_saving_needed(2000, 500, 10) == 150
+    afirma months_to_goal(2000, 500, 200) == 8
+}

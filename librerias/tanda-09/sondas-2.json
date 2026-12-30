@@ -1,0 +1,102 @@
+{
+ "solido-toro": [
+  "imprimir(entero(solido_toro.volumen(3, 1) * 1000000 + 0.5) / 1000000.0)",
+  "print(int(torus_solid.volume(3, 1) * 1000000 + 0.5) / 1000000.0)"
+ ],
+ "conversion-millas-kilometros": [
+  "imprimir(entero(conversion_millas_kilometros.convertir(10) * 1000000 + 0.5) / 1000000.0)",
+  "print(int(miles_to_kilometers.convert(10) * 1000000 + 0.5) / 1000000.0)"
+ ],
+ "conversion-pies-metros": [
+  "imprimir(entero(conversion_pies_metros.convertir(10) * 1000000 + 0.5) / 1000000.0)",
+  "print(int(feet_to_meters.convert(10) * 1000000 + 0.5) / 1000000.0)"
+ ],
+ "conversion-pulgadas-centimetros": [
+  "imprimir(entero(conversion_pulgadas_centimetros.convertir(10) * 1000000 + 0.5) / 1000000.0)",
+  "print(int(inches_to_centimeters.convert(10) * 1000000 + 0.5) / 1000000.0)"
+ ],
+ "conversion-libras-kilogramos": [
+  "imprimir(entero(conversion_libras_kilogramos.convertir(10) * 1000000 + 0.5) / 1000000.0)",
+  "print(int(pounds_to_kilograms.convert(10) * 1000000 + 0.5) / 1000000.0)"
+ ],
+ "conversion-galones-litros": [
+  "imprimir(entero(conversion_galones_litros.convertir(10) * 1000000 + 0.5) / 1000000.0)",
+  "print(int(gallons_to_liters.convert(10) * 1000000 + 0.5) / 1000000.0)"
+ ],
+ "conversion-fahrenheit-celsius": [
+  "imprimir(entero(conversion_fahrenheit_celsius.convertir(98.6) * 1000000 + 0.5) / 1000000.0)",
+  "print(int(fahrenheit_to_celsius.convert(98.6) * 1000000 + 0.5) / 1000000.0)"
+ ],
+ "distribucion-normal": [
+  "imprimir(entero(distribucion_normal.acumulada(1, 0, 1) * 1000000 + 0.5) / 1000000.0)",
+  "print(int(normal_distribution.cdf(1, 0, 1) * 1000000 + 0.5) / 1000000.0)"
+ ],
+ "distribucion-exponencial": [
+  "imprimir(entero(distribucion_exponencial.acumulada(0.5, 2) * 1000000 + 0.5) / 1000000.0)",
+  "print(int(exponential_distribution.cdf(0.5, 2) * 1000000 + 0.5) / 1000000.0)"
+ ],
+ "distribucion-poisson": [
+  "imprimir(entero(distribucion_poisson.densidad(2, 2) * 1000000 + 0.5) / 1000000.0)",
+  "print(int(poisson_distribution.pdf(2, 2) * 1000000 + 0.5) / 1000000.0)"
+ ],
+ "distribucion-uniforme": [
+  "imprimir(entero(distribucion_uniforme.acumulada(3, 2, 6) * 1000000 + 0.5) / 1000000.0)",
+  "print(int(uniform_distribution.cdf(3, 2, 6) * 1000000 + 0.5) / 1000000.0)"
+ ],
+ "distribucion-laplace": [
+  "imprimir(entero(distribucion_laplace.acumulada(1, 0, 1) * 1000000 + 0.5) / 1000000.0)",
+  "print(int(laplace_distribution.cdf(1, 0, 1) * 1000000 + 0.5) / 1000000.0)"
+ ],
+ "distribucion-logistica": [
+  "imprimir(entero(distribucion_logistica.acumulada(1, 0, 1) * 1000000 + 0.5) / 1000000.0)",
+  "print(int(logistic_distribution.cdf(1, 0, 1) * 1000000 + 0.5) / 1000000.0)"
+ ],
+ "distribucion-cauchy": [
+  "imprimir(entero(distribucion_cauchy.acumulada(1, 0, 1) * 1000000 + 0.5) / 1000000.0)",
+  "print(int(cauchy_distribution.cdf(1, 0, 1) * 1000000 + 0.5) / 1000000.0)"
+ ],
+ "distribucion-weibull": [
+  "imprimir(entero(distribucion_weibull.media(2, 1) * 1000000 + 0.5) / 1000000.0)",
+  "print(int(weibull_distribution.mean(2, 1) * 1000000 + 0.5) / 1000000.0)"
+ ],
+ "distribucion-gamma": [
+  "imprimir(entero(distribucion_gamma.acumulada(1, 2, 1) * 1000000 + 0.5) / 1000000.0)",
+  "print(int(gamma_distribution.cdf(1, 2, 1) * 1000000 + 0.5) / 1000000.0)"
+ ],
+ "distribucion-beta": [
+  "imprimir(entero(distribucion_beta.acumulada(0.25, 2, 2) * 1000000 + 0.5) / 1000000.0)",
+  "print(int(beta_distribution.cdf(0.25, 2, 2) * 1000000 + 0.5) / 1000000.0)"
+ ],
+ "distribucion-geometrica": [
+  "imprimir(entero(distribucion_geometrica.acumulada(3, 0.5) * 1000000 + 0.5) / 1000000.0)",
+  "print(int(geometric_distribution.cdf(3, 0.5) * 1000000 + 0.5) / 1000000.0)"
+ ],
+ "distribucion-pareto": [
+  "imprimir(entero(distribucion_pareto.acumulada(2, 1, 3) * 1000000 + 0.5) / 1000000.0)",
+  "print(int(pareto_distribution.cdf(2, 1, 3) * 1000000 + 0.5) / 1000000.0)"
+ ],
+ "cifrado-cesar-1": [
+  "imprimir(cifrado_cesar_1.cifrar(\"Hola PR\"))",
+  "print(caesar_cipher_1.encrypt(\"Hola PR\"))"
+ ],
+ "cifrado-cesar-2": [
+  "imprimir(cifrado_cesar_2.cifrar(\"Hola PR\"))",
+  "print(caesar_cipher_2.encrypt(\"Hola PR\"))"
+ ],
+ "cifrado-cesar-3": [
+  "imprimir(cifrado_cesar_3.cifrar(\"Hola PR\"))",
+  "print(caesar_cipher_3.encrypt(\"Hola PR\"))"
+ ],
+ "cifrado-cesar-4": [
+  "imprimir(cifrado_cesar_4.cifrar(\"Hola PR\"))",
+  "print(caesar_cipher_4.encrypt(\"Hola PR\"))"
+ ],
+ "cifrado-cesar-5": [
+  "imprimir(cifrado_cesar_5.cifrar(\"Hola PR\"))",
+  "print(caesar_cipher_5.encrypt(\"Hola PR\"))"
+ ],
+ "cifrado-cesar-6": [
+  "imprimir(cifrado_cesar_6.cifrar(\"Hola PR\"))",
+  "print(caesar_cipher_6.encrypt(\"Hola PR\"))"
+ ]
+}

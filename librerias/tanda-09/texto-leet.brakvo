@@ -1,0 +1,61 @@
+// brakvo:es
+// modulo: texto-leet | leet-text | funciones: codificar=encode,decodificar=decode,es_valido=is_valid
+// Texto leet 1337 con sustituciones de un caracter: codificar, decodificar y validar. Entrada ASCII.
+
+
+funcion _indice(alfabeto, c) {
+    para i en 0..largo(alfabeto) { si alfabeto[i] == c { retorna i } }
+    retorna -1
+}
+
+// Sustituciones leet de un caracter: a4 b8 e3 g6 i1 l| o0 s5 t7 z2.
+funcion codificar(texto_entrada) {
+    sea letras = "abegilostz"
+    sea simbolos = "48361|0572"
+    sea salida = ""
+    para c en texto_entrada {
+        sea i = _indice(letras, c)
+        si i < 0 { i = _indice("ABEGILOSTZ", c) }
+        si i >= 0 { salida = salida + simbolos[i] } sino { salida = salida + c }
+    }
+    retorna salida
+}
+
+// Inverso de codificar; digitos originales tambien se convierten a letras.
+funcion decodificar(texto_entrada) {
+    sea letras = "abegilostz"
+    sea simbolos = "48361|0572"
+    sea salida = ""
+    para c en texto_entrada {
+        sea i = _indice(simbolos, c)
+        si i >= 0 { salida = salida + letras[i] } sino { salida = salida + c }
+    }
+    retorna salida
+}
+
+funcion es_valido(texto_entrada) {
+    sea imprimibles = " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"
+    para c en texto_entrada {
+        si _indice(imprimibles, c) < 0 { retorna falso }
+    }
+    retorna verdadero
+}
+
+sea encode = codificar
+sea decode = decodificar
+sea is_valid = es_valido
+
+prueba "texto-leet" {
+    afirma codificar("leet") == "|337"
+    afirma codificar("Hola") == "H0|4"
+    afirma codificar("Brakvo") == "8r4kv0"
+    afirma decodificar("|337") == "leet"
+    afirma decodificar("H0|4") == "Hola"
+    afirma decodificar(codificar("Puerto Rico")) == "Puerto Rico"
+    afirma codificar("") == ""
+    afirma es_valido("H0|4")
+    afirma es_valido("")
+    afirma encode("leet") == "|337"
+    afirma decode("|337") == "leet"
+    afirma is_valid("abc")
+}

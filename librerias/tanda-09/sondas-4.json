@@ -1,0 +1,102 @@
+{
+ "caso-camel": [
+  "imprimir(caso_camel.convertir(\"hola mundo cruel\"))",
+  "print(camel_case.convert(\"hola mundo cruel\"))"
+ ],
+ "caso-pascal": [
+  "imprimir(caso_pascal.convertir(\"hola mundo cruel\"))",
+  "print(pascal_case.convert(\"hola mundo cruel\"))"
+ ],
+ "caso-kebab": [
+  "imprimir(caso_kebab.convertir(\"hola mundo cruel\"))",
+  "print(kebab_case.convert(\"hola mundo cruel\"))"
+ ],
+ "caso-serpiente": [
+  "imprimir(caso_serpiente.convertir(\"hola mundo cruel\"))",
+  "print(snake_case.convert(\"hola mundo cruel\"))"
+ ],
+ "caso-constante": [
+  "imprimir(caso_constante.convertir(\"hola mundo cruel\"))",
+  "print(constant_case.convert(\"hola mundo cruel\"))"
+ ],
+ "caso-titulo": [
+  "imprimir(caso_titulo.convertir(\"hola mundo cruel\"))",
+  "print(title_case.convert(\"hola mundo cruel\"))"
+ ],
+ "caso-oracion": [
+  "imprimir(caso_oracion.convertir(\"hola mundo cruel\"))",
+  "print(sentence_case.convert(\"hola mundo cruel\"))"
+ ],
+ "caso-alternado": [
+  "imprimir(caso_alternado.convertir(\"hola mundo cruel\"))",
+  "print(alternating_case.convert(\"hola mundo cruel\"))"
+ ],
+ "caso-invertido": [
+  "imprimir(caso_invertido.convertir(\"hola mundo cruel\"))",
+  "print(swap_case.convert(\"hola mundo cruel\"))"
+ ],
+ "caso-tren": [
+  "imprimir(caso_tren.convertir(\"hola mundo cruel\"))",
+  "print(train_case.convert(\"hola mundo cruel\"))"
+ ],
+ "caso-punto": [
+  "imprimir(caso_punto.convertir(\"hola mundo cruel\"))",
+  "print(dot_case.convert(\"hola mundo cruel\"))"
+ ],
+ "caso-ruta": [
+  "imprimir(caso_ruta.convertir(\"hola mundo cruel\"))",
+  "print(path_case.convert(\"hola mundo cruel\"))"
+ ],
+ "validador-isbn-10": [
+  "imprimir(validador_isbn_10.formatear(\"0306406152\"))",
+  "print(isbn_10_validator.format(\"0306406152\"))"
+ ],
+ "validador-isbn-13": [
+  "imprimir(validador_isbn_13.formatear(\"9780306406157\"))",
+  "print(isbn_13_validator.format(\"9780306406157\"))"
+ ],
+ "validador-issn": [
+  "imprimir(validador_issn.formatear(\"03785955\"))",
+  "print(issn_validator.format(\"03785955\"))"
+ ],
+ "validador-imei": [
+  "imprimir(validador_imei.formatear(\"490154203237518\"))",
+  "print(imei_validator.format(\"490154203237518\"))"
+ ],
+ "validador-mac": [
+  "imprimir(validador_mac.formatear(\"aa-bb-cc-dd-ee-ff\"))",
+  "print(mac_address_validator.format(\"aa-bb-cc-dd-ee-ff\"))"
+ ],
+ "validador-uuid": [
+  "imprimir(validador_uuid.formatear(\"550E8400E29B41D4A716446655440000\"))",
+  "print(uuid_validator.format(\"550E8400E29B41D4A716446655440000\"))"
+ ],
+ "validador-ipv4": [
+  "imprimir(validador_ipv4.formatear(\"192.168.001.1\"))",
+  "print(ipv4_validator.format(\"192.168.001.1\"))"
+ ],
+ "validador-ipv6": [
+  "imprimir(validador_ipv6.formatear(\"2001:0db8:0000:0000:0000:ff00:0042:8329\"))",
+  "print(ipv6_validator.format(\"2001:0db8:0000:0000:0000:ff00:0042:8329\"))"
+ ],
+ "validador-iban": [
+  "imprimir(validador_iban.formatear(\"gb29nwbk60161331926819\"))",
+  "print(iban_validator.format(\"gb29nwbk60161331926819\"))"
+ ],
+ "validador-vin": [
+  "imprimir(validador_vin.formatear(\"1hgcm82633a004352\"))",
+  "print(vin_validator.format(\"1hgcm82633a004352\"))"
+ ],
+ "validador-isin": [
+  "imprimir(validador_isin.formatear(\"us0378331005\"))",
+  "print(isin_validator.format(\"us0378331005\"))"
+ ],
+ "validador-ean-8": [
+  "imprimir(validador_ean_8.formatear(\"96385074\"))",
+  "print(ean_8_validator.format(\"96385074\"))"
+ ],
+ "validador-doi": [
+  "imprimir(validador_doi.formatear(\"10.1000/182\"))",
+  "print(doi_validator.format(\"10.1000/182\"))"
+ ]
+}

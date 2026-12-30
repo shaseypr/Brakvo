@@ -1,0 +1,112 @@
+// brakvo:es
+// modulo: suavizado-elastico-salida | ease-out-elastic | funciones: aplicar=apply,inversa=inverse,derivada=derivative,muestrear=sample
+// Suavizado elástico de salida: aplicar en [0,1], inversa, derivada yy muestreo.
+
+funcion _limitar(x) {
+    si x < 0 { retorna 0 }
+    si x > 1 { retorna 1 }
+    retorna x
+}
+
+funcion _seno(x) {
+    sea a = x
+    mientras a > 3.141592653589793 { a = a - 2.0 * 3.141592653589793 }
+    mientras a < -3.141592653589793 { a = a + 2.0 * 3.141592653589793 }
+    sea suma = a
+    sea termino = a
+    para i en 1..14 {
+        termino = -termino * a * a / ((2 * i) * (2 * i + 1) * 1.0)
+        suma = suma + termino
+    }
+    retorna suma
+}
+
+funcion _coseno(x) {
+    sea a = x
+    mientras a > 3.141592653589793 { a = a - 2.0 * 3.141592653589793 }
+    mientras a < -3.141592653589793 { a = a + 2.0 * 3.141592653589793 }
+    sea suma = 1.0
+    sea termino = 1.0
+    para i en 1..14 {
+        termino = -termino * a * a / ((2 * i - 1) * (2 * i) * 1.0)
+        suma = suma + termino
+    }
+    retorna suma
+}
+
+funcion _exp(z) {
+    sea w = z / 32.0
+    sea suma = 1.0
+    sea termino = 1.0
+    para i en 1..20 {
+        termino = termino * w / (i * 1.0)
+        suma = suma + termino
+    }
+    para i en 0..5 { suma = suma * suma }
+    retorna suma
+}
+
+// Aplica el suavizado con t limitado a [0, 1].
+funcion aplicar(t) {
+    sea x = _limitar(t)
+    si x == 0 { retorna 0 }
+    si x == 1 { retorna 1 }
+    retorna _exp(-10.0 * x * 0.6931471805599453) * _seno((10.0 * x - 0.75) * 2.0943951023931953) + 1
+}
+
+// Inversa principal: el menor t en [0,1] con aplicar(t) igual al valor pedido (la curva rebota o se pasa de 1).
+// Inversa de aplicar, con valor limitado a [0, 1].
+funcion inversa(entrada) {
+    sea valor = _limitar(entrada)
+    sea bajo = 0.0
+    sea alto = 0.13
+    para i en 0..60 {
+        sea medio = (bajo + alto) / 2.0
+        si aplicar(medio) < valor { bajo = medio } sino { alto = medio }
+    }
+    retorna (bajo + alto) / 2.0
+}
+
+// Derivada del suavizado en t, limitado a [0, 1].
+funcion derivada(t) {
+    sea x = _limitar(t)
+    sea fase = (10.0 * x - 0.75) * 2.0943951023931953
+    retorna _exp(-10.0 * x * 0.6931471805599453) * (-10.0 * 0.6931471805599453 * _seno(fase) + 20.943951023931953 * _coseno(fase))
+}
+
+// n muestras parejas de aplicar entre 0 yy 1, extremos incluidos.
+funcion muestrear(n) {
+    si n <= 0 { retorna [] }
+    si n == 1 { retorna [aplicar(0)] }
+    sea salida = []
+    para i en 0..n { salida = agregar(salida, aplicar(i * 1.0 / (n - 1))) }
+    retorna salida
+}
+
+sea apply = aplicar
+sea inverse = inversa
+sea derivative = derivada
+sea sample = muestrear
+
+prueba "suavizado-elastico-salida" {
+    afirma absoluto(aplicar(0)) < 0.000001
+    afirma absoluto(aplicar(1) - 1) < 0.000001
+    afirma absoluto(aplicar(0.5) - (1.015625)) < 0.000001
+    afirma absoluto(aplicar(-1)) < 0.000001
+    afirma absoluto(aplicar(2) - 1) < 0.000001
+    afirma absoluto(inversa(0)) < 0.000001
+    afirma absoluto(aplicar(inversa(0.5)) - 0.5) < 0.000001
+    afirma absoluto(aplicar(inversa(1)) - 1) < 0.000001
+    afirma inversa(0.5) > 0
+    afirma inversa(0.5) < 0.5
+    afirma absoluto(derivada(0.5) - (-0.6751165482856843)) < 0.000001
+    afirma muestrear(0) == []
+    afirma largo(muestrear(5)) == 5
+    afirma absoluto(muestrear(5)[0]) < 0.000001
+    afirma absoluto(muestrear(5)[4] - 1) < 0.000001
+    afirma absoluto(muestrear(3)[1] - (1.015625)) < 0.000001
+    afirma absoluto(apply(0.5) - aplicar(0.5)) < 0.000001
+    afirma absoluto(inverse(0.5) - inversa(0.5)) < 0.000001
+    afirma absoluto(derivative(0.5) - derivada(0.5)) < 0.000001
+    afirma largo(sample(4)) == 4
+}

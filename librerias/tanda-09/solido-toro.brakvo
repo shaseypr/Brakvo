@@ -1,0 +1,37 @@
+// brakvo:es
+// modulo: solido-toro | torus-solid | funciones: volumen=volume,superficie=surface_area,circunferencia_mayor=major_circumference
+// Geometría de toro (radio mayor R, radio menor r): volumen, superficie y circunferencia mayor.
+
+// Toro: radio_mayor R (centro del tubo) y radio_menor r (radio del tubo).
+funcion volumen(radio_mayor, radio_menor) {
+    si radio_mayor <= 0 || radio_menor <= 0 { retorna 0 }
+    retorna 2.0 * 3.141592653589793 * 3.141592653589793 * radio_mayor * radio_menor * radio_menor
+}
+
+funcion superficie(radio_mayor, radio_menor) {
+    si radio_mayor <= 0 || radio_menor <= 0 { retorna 0 }
+    retorna 4.0 * 3.141592653589793 * 3.141592653589793 * radio_mayor * radio_menor
+}
+
+funcion circunferencia_mayor(radio_mayor, radio_menor) {
+    si radio_mayor <= 0 { retorna 0 }
+    retorna 2.0 * 3.141592653589793 * radio_mayor
+}
+
+sea volume = volumen
+sea surface_area = superficie
+sea major_circumference = circunferencia_mayor
+
+prueba "solido-toro" {
+    afirma absoluto(volumen(3, 1) - 59.21762640653615) < 0.000001
+    afirma absoluto(volumen(1, 1) - 19.739208802178716) < 0.000001
+    afirma absoluto(superficie(3, 1) - 118.4352528130723) < 0.000001
+    afirma absoluto(superficie(2, 0.5) - 39.47841760435743) < 0.000001
+    afirma absoluto(circunferencia_mayor(3, 1) - 18.84955592153876) < 0.000001
+    afirma absoluto(circunferencia_mayor(1, 0.25) - 6.283185307179586) < 0.000001
+    afirma volumen(0, 1) == 0
+    afirma superficie(3, 0) == 0
+    afirma absoluto(volume(3, 1) - volumen(3, 1)) < 0.000000000001
+    afirma absoluto(surface_area(3, 1) - superficie(3, 1)) < 0.000000000001
+    afirma absoluto(major_circumference(3, 1) - circunferencia_mayor(3, 1)) < 0.000000000001
+}

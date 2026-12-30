@@ -1,0 +1,89 @@
+// brakvo:es
+// modulo: suavizado-exponencial-salida | ease-out-expo | funciones: aplicar=apply,inversa=inverse,derivada=derivative,muestrear=sample
+// Suavizado exponencial de salida: aplicar en [0,1], inversa, derivada yy muestreo.
+
+funcion _limitar(x) {
+    si x < 0 { retorna 0 }
+    si x > 1 { retorna 1 }
+    retorna x
+}
+
+funcion _exp(z) {
+    sea w = z / 32.0
+    sea suma = 1.0
+    sea termino = 1.0
+    para i en 1..20 {
+        termino = termino * w / (i * 1.0)
+        suma = suma + termino
+    }
+    para i en 0..5 { suma = suma * suma }
+    retorna suma
+}
+
+funcion _ln(v) {
+    si v <= 0 { retorna -20.0 }
+    sea bajo = -20.0
+    sea alto = 0.0
+    para i en 0..60 {
+        sea medio = (bajo + alto) / 2.0
+        si _exp(medio) < v { bajo = medio } sino { alto = medio }
+    }
+    retorna (bajo + alto) / 2.0
+}
+
+// Aplica el suavizado con t limitado a [0, 1].
+funcion aplicar(t) {
+    sea x = _limitar(t)
+    si x >= 1 { retorna 1 }
+    retorna 1 - _exp(-10.0 * x * 0.6931471805599453)
+}
+
+// Inversa de aplicar, con valor limitado a [0, 1].
+funcion inversa(entrada) {
+    sea valor = _limitar(entrada)
+    si valor >= 1 { retorna 1 }
+    retorna -_ln(1 - valor) / (10.0 * 0.6931471805599453)
+}
+
+// Derivada del suavizado en t, limitado a [0, 1].
+funcion derivada(t) {
+    sea x = _limitar(t)
+    si x >= 1 { retorna 0 }
+    retorna 10.0 * 0.6931471805599453 * _exp(-10.0 * x * 0.6931471805599453)
+}
+
+// n muestras parejas de aplicar entre 0 yy 1, extremos incluidos.
+funcion muestrear(n) {
+    si n <= 0 { retorna [] }
+    si n == 1 { retorna [aplicar(0)] }
+    sea salida = []
+    para i en 0..n { salida = agregar(salida, aplicar(i * 1.0 / (n - 1))) }
+    retorna salida
+}
+
+sea apply = aplicar
+sea inverse = inversa
+sea derivative = derivada
+sea sample = muestrear
+
+prueba "suavizado-exponencial-salida" {
+    afirma absoluto(aplicar(0)) < 0.000001
+    afirma absoluto(aplicar(1) - 1) < 0.000001
+    afirma absoluto(aplicar(0.5) - (0.96875)) < 0.000001
+    afirma absoluto(aplicar(-1)) < 0.000001
+    afirma absoluto(aplicar(2) - 1) < 0.000001
+    afirma absoluto(inversa(0)) < 0.000001
+    afirma absoluto(inversa(1) - 1) < 0.000001
+    afirma absoluto(inversa(aplicar(0.3)) - 0.3) < 0.000001
+    afirma absoluto(inversa(aplicar(0.8)) - 0.8) < 0.000001
+    afirma absoluto(derivada(0.5) - (0.2166084939249829)) < 0.000001
+    afirma muestrear(0) == []
+    afirma largo(muestrear(5)) == 5
+    afirma absoluto(muestrear(5)[0]) < 0.000001
+    afirma absoluto(muestrear(5)[4] - 1) < 0.000001
+    afirma absoluto(muestrear(3)[1] - (0.96875)) < 0.000001
+    afirma absoluto(apply(0.5) - aplicar(0.5)) < 0.000001
+    afirma absoluto(inverse(0.5) - inversa(0.5)) < 0.000001
+    afirma absoluto(derivative(0.5) - derivada(0.5)) < 0.000001
+    afirma largo(sample(4)) == 4
+}

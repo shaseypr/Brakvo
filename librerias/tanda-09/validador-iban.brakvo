@@ -1,0 +1,132 @@
+// brakvo:es
+// modulo: validador-iban | iban-validator | funciones: es_valido=is_valid,limpiar=clean,formatear=format
+// Validador de IBAN: largo por pais y verificador modulo 97, limpiar y formatear.
+
+funcion _posicion(c, lista) {
+    para i en 0..largo(lista) { si lista[i] == c { retorna i } }
+    retorna -1
+}
+
+funcion _valor_digito(c) { retorna _posicion(c, "0123456789") }
+funcion _es_digito(c) { retorna _valor_digito(c) >= 0 }
+funcion _todos_digitos(s) {
+    si largo(s) == 0 { retorna falso }
+    para i en 0..largo(s) { si !_es_digito(s[i]) { retorna falso } }
+    retorna verdadero
+}
+
+funcion _es_mayus(c) { retorna _posicion(c, "ABCDEFGHIJKLMNOPQRSTUVWXYZ") >= 0 }
+funcion _es_minus(c) { retorna _posicion(c, "abcdefghijklmnopqrstuvwxyz") >= 0 }
+funcion _es_letra(c) { retorna _es_mayus(c) || _es_minus(c) }
+funcion _a_mayus(c) {
+    sea mayusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    sea minusculas = "abcdefghijklmnopqrstuvwxyz"
+    sea p = _posicion(c, minusculas)
+    si p >= 0 { retorna mayusculas[p] }
+    retorna c
+}
+funcion _a_minus(c) {
+    sea mayusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    sea minusculas = "abcdefghijklmnopqrstuvwxyz"
+    sea p = _posicion(c, mayusculas)
+    si p >= 0 { retorna minusculas[p] }
+    retorna c
+}
+funcion _mayusculas(s) {
+    sea salida = ""
+    para i en 0..largo(s) { salida = salida + _a_mayus(s[i]) }
+    retorna salida
+}
+funcion _minusculas(s) {
+    sea salida = ""
+    para i en 0..largo(s) { salida = salida + _a_minus(s[i]) }
+    retorna salida
+}
+
+funcion _solo_permitidos(s, permitidos) {
+    para i en 0..largo(s) { si _posicion(s[i], permitidos) < 0 { retorna falso } }
+    retorna verdadero
+}
+funcion _quedarse_con(s, permitidos) {
+    sea salida = ""
+    para i en 0..largo(s) {
+        si _posicion(s[i], permitidos) >= 0 { salida = salida + s[i] }
+    }
+    retorna salida
+}
+
+funcion _trozo(s, desde, hasta) {
+    sea salida = ""
+    para i en desde..hasta { salida = salida + s[i] }
+    retorna salida
+}
+funcion _desde(s, desde) { retorna _trozo(s, desde, largo(s)) }
+
+// Quita espacios y pasa a mayuscula.
+funcion limpiar(s) {
+    sea salida = ""
+    para i en 0..largo(s) {
+        si s[i] != " " { salida = salida + _a_mayus(s[i]) }
+    }
+    retorna salida
+}
+funcion _largo_pais(pais) {
+    sea paises = ["AD", "AE", "AL", "AT", "AZ", "BA", "BE", "BG", "BH", "BR", "BY", "CH", "CR", "CY", "CZ", "DE", "DK", "DO", "EE", "EG", "ES", "FI", "FO", "FR", "GB", "GE", "GI", "GL", "GR", "GT", "HR", "HU", "IE", "IL", "IQ", "IS", "IT", "JO", "KW", "KZ", "LB", "LC", "LI", "LT", "LU", "LV", "MC", "MD", "ME", "MK", "MR", "MT", "MU", "NL", "NO", "PK", "PL", "PS", "PT", "QA", "RO", "RS", "SA", "SE", "SI", "SK", "SM", "TN", "TR", "UA", "VG", "XK"]
+    sea largos = [24, 23, 28, 20, 28, 20, 16, 22, 22, 29, 28, 21, 22, 28, 24, 22, 18, 28, 20, 29, 24, 18, 18, 27, 22, 22, 23, 18, 27, 28, 21, 28, 22, 23, 23, 26, 27, 30, 30, 20, 28, 32, 21, 20, 20, 21, 27, 24, 22, 19, 27, 31, 30, 18, 15, 24, 28, 29, 25, 29, 24, 22, 24, 24, 19, 24, 27, 24, 26, 29, 24, 20]
+    para i en 0..largo(paises) { si paises[i] == pais { retorna largos[i] } }
+    retorna -1
+}
+funcion es_valido(s) {
+    si !_solo_permitidos(s, "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ ") { retorna falso }
+    sea t = limpiar(s)
+    si largo(t) < 15 || largo(t) > 34 { retorna falso }
+    si !_es_mayus(t[0]) || !_es_mayus(t[1]) { retorna falso }
+    si !_es_digito(t[2]) || !_es_digito(t[3]) { retorna falso }
+    si _largo_pais(_trozo(t, 0, 2)) != largo(t) { retorna falso }
+    sea reordenado = _desde(t, 4) + _trozo(t, 0, 4)
+    sea resto = 0
+    para i en 0..largo(reordenado) {
+        sea c = reordenado[i]
+        si _es_digito(c) {
+            resto = (resto * 10 + _valor_digito(c)) % 97
+        } sino {
+            resto = (resto * 100 + 10 + _posicion(c, "ABCDEFGHIJKLMNOPQRSTUVWXYZ")) % 97
+        }
+    }
+    retorna resto == 1
+}
+// Grupos de cuatro; si no es valido retorna el texto limpio.
+funcion formatear(s) {
+    sea t = limpiar(s)
+    si !es_valido(s) { retorna t }
+    sea salida = ""
+    sea i = 0
+    mientras i < largo(t) {
+        si i > 0 { salida = salida + " " }
+        sea fin = i + 4
+        si fin > largo(t) { fin = largo(t) }
+        salida = salida + _trozo(t, i, fin)
+        i = fin
+    }
+    retorna salida
+}
+
+sea is_valid = es_valido
+sea clean = limpiar
+sea format = formatear
+
+prueba "validador-iban" {
+    afirma es_valido("GB29 NWBK 6016 1331 9268 19")
+    afirma es_valido("DE89370400440532013000")
+    afirma es_valido("ES9121000418450200051332")
+    afirma !es_valido("GB29 NWBK 6016 1331 9268 18")
+    afirma !es_valido("DE8937040044053201300")
+    afirma !es_valido("XX89370400440532013000")
+    afirma !es_valido("")
+    afirma limpiar("gb29 nwbk 6016 1331 9268 19") == "GB29NWBK60161331926819"
+    afirma formatear("gb29nwbk60161331926819") == "GB29 NWBK 6016 1331 9268 19"
+    afirma formatear("DE89370400440532013001") == "DE89370400440532013001"
+    afirma is_valid("ES91 2100 0418 4502 0005 1332")
+    afirma clean("ES91 2100 0418 4502 0005 1332") == "ES9121000418450200051332"
+    afirma format("DE89370400440532013000") == "DE89 3704 0044 0532 0130 00"
+}

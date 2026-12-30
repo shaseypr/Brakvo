@@ -1,0 +1,76 @@
+// brakvo:es
+// modulo: validador-imei | imei-validator | funciones: es_valido=is_valid,limpiar=clean,formatear=format
+// Validador de IMEI: 15 digitos con verificador Luhn, limpiar y formatear.
+
+funcion _posicion(c, lista) {
+    para i en 0..largo(lista) { si lista[i] == c { retorna i } }
+    retorna -1
+}
+
+funcion _valor_digito(c) { retorna _posicion(c, "0123456789") }
+funcion _es_digito(c) { retorna _valor_digito(c) >= 0 }
+funcion _todos_digitos(s) {
+    si largo(s) == 0 { retorna falso }
+    para i en 0..largo(s) { si !_es_digito(s[i]) { retorna falso } }
+    retorna verdadero
+}
+
+funcion _solo_permitidos(s, permitidos) {
+    para i en 0..largo(s) { si _posicion(s[i], permitidos) < 0 { retorna falso } }
+    retorna verdadero
+}
+funcion _quedarse_con(s, permitidos) {
+    sea salida = ""
+    para i en 0..largo(s) {
+        si _posicion(s[i], permitidos) >= 0 { salida = salida + s[i] }
+    }
+    retorna salida
+}
+
+funcion _trozo(s, desde, hasta) {
+    sea salida = ""
+    para i en desde..hasta { salida = salida + s[i] }
+    retorna salida
+}
+funcion _desde(s, desde) { retorna _trozo(s, desde, largo(s)) }
+
+funcion limpiar(s) { retorna _quedarse_con(s, "0123456789") }
+funcion es_valido(s) {
+    si !_solo_permitidos(s, "0123456789- ") { retorna falso }
+    sea t = limpiar(s)
+    si largo(t) != 15 { retorna falso }
+    sea suma = 0
+    para i en 0..15 {
+        sea d = _valor_digito(t[14 - i])
+        si i % 2 == 1 {
+            d = d * 2
+            si d > 9 { d = d - 9 }
+        }
+        suma = suma + d
+    }
+    retorna suma % 10 == 0
+}
+// Agrupa 2-6-6-1; si no es valido retorna el texto limpio.
+funcion formatear(s) {
+    sea t = limpiar(s)
+    si !es_valido(s) { retorna t }
+    retorna _trozo(t, 0, 2) + "-" + _trozo(t, 2, 8) + "-" + _trozo(t, 8, 14) + "-" + _trozo(t, 14, 15)
+}
+
+sea is_valid = es_valido
+sea clean = limpiar
+sea format = formatear
+
+prueba "validador-imei" {
+    afirma es_valido("490154203237518")
+    afirma es_valido("49-015420-323751-8")
+    afirma !es_valido("490154203237519")
+    afirma !es_valido("49015420323751")
+    afirma !es_valido("49015420323751a")
+    afirma limpiar("49-015420-323751-8") == "490154203237518"
+    afirma formatear("490154203237518") == "49-015420-323751-8"
+    afirma formatear("490154203237519") == "490154203237519"
+    afirma is_valid("490154203237518")
+    afirma clean("490154203237518") == "490154203237518"
+    afirma format("490154203237518") == "49-015420-323751-8"
+}

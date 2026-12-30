@@ -1,0 +1,102 @@
+// brakvo:es
+// modulo: suavizado-seno-entrada | ease-in-sine | funciones: aplicar=apply,inversa=inverse,derivada=derivative,muestrear=sample
+// Suavizado seno de entrada: aplicar en [0,1], inversa, derivada yy muestreo.
+
+funcion _limitar(x) {
+    si x < 0 { retorna 0 }
+    si x > 1 { retorna 1 }
+    retorna x
+}
+
+funcion _seno(x) {
+    sea a = x
+    mientras a > 3.141592653589793 { a = a - 2.0 * 3.141592653589793 }
+    mientras a < -3.141592653589793 { a = a + 2.0 * 3.141592653589793 }
+    sea suma = a
+    sea termino = a
+    para i en 1..14 {
+        termino = -termino * a * a / ((2 * i) * (2 * i + 1) * 1.0)
+        suma = suma + termino
+    }
+    retorna suma
+}
+
+funcion _coseno(x) {
+    sea a = x
+    mientras a > 3.141592653589793 { a = a - 2.0 * 3.141592653589793 }
+    mientras a < -3.141592653589793 { a = a + 2.0 * 3.141592653589793 }
+    sea suma = 1.0
+    sea termino = 1.0
+    para i en 1..14 {
+        termino = -termino * a * a / ((2 * i - 1) * (2 * i) * 1.0)
+        suma = suma + termino
+    }
+    retorna suma
+}
+
+funcion _arcocoseno(x) {
+    sea v = x
+    si v < -1 { v = -1.0 }
+    si v > 1 { v = 1.0 }
+    sea bajo = 0.0
+    sea alto = 3.141592653589793
+    para i en 0..60 {
+        sea medio = (bajo + alto) / 2.0
+        si _coseno(medio) > v { bajo = medio } sino { alto = medio }
+    }
+    retorna (bajo + alto) / 2.0
+}
+
+// Aplica el suavizado con t limitado a [0, 1].
+funcion aplicar(t) {
+    sea x = _limitar(t)
+    retorna 1 - _coseno(x * 3.141592653589793 / 2.0)
+}
+
+// Inversa de aplicar, con valor limitado a [0, 1].
+funcion inversa(entrada) {
+    sea valor = _limitar(entrada)
+    retorna (2.0 / 3.141592653589793) * _arcocoseno(1 - valor)
+}
+
+// Derivada del suavizado en t, limitado a [0, 1].
+funcion derivada(t) {
+    sea x = _limitar(t)
+    retorna (3.141592653589793 / 2.0) * _seno(x * 3.141592653589793 / 2.0)
+}
+
+// n muestras parejas de aplicar entre 0 yy 1, extremos incluidos.
+funcion muestrear(n) {
+    si n <= 0 { retorna [] }
+    si n == 1 { retorna [aplicar(0)] }
+    sea salida = []
+    para i en 0..n { salida = agregar(salida, aplicar(i * 1.0 / (n - 1))) }
+    retorna salida
+}
+
+sea apply = aplicar
+sea inverse = inversa
+sea derivative = derivada
+sea sample = muestrear
+
+prueba "suavizado-seno-entrada" {
+    afirma absoluto(aplicar(0)) < 0.000001
+    afirma absoluto(aplicar(1) - 1) < 0.000001
+    afirma absoluto(aplicar(0.5) - (0.2928932188134524)) < 0.000001
+    afirma absoluto(aplicar(-1)) < 0.000001
+    afirma absoluto(aplicar(2) - 1) < 0.000001
+    afirma absoluto(inversa(0)) < 0.000001
+    afirma absoluto(inversa(1) - 1) < 0.000001
+    afirma absoluto(inversa(aplicar(0.3)) - 0.3) < 0.000001
+    afirma absoluto(inversa(aplicar(0.8)) - 0.8) < 0.000001
+    afirma absoluto(derivada(0.5) - (1.1107207345395915)) < 0.000001
+    afirma muestrear(0) == []
+    afirma largo(muestrear(5)) == 5
+    afirma absoluto(muestrear(5)[0]) < 0.000001
+    afirma absoluto(muestrear(5)[4] - 1) < 0.000001
+    afirma absoluto(muestrear(3)[1] - (0.2928932188134524)) < 0.000001
+    afirma absoluto(apply(0.5) - aplicar(0.5)) < 0.000001
+    afirma absoluto(inverse(0.5) - inversa(0.5)) < 0.000001
+    afirma absoluto(derivative(0.5) - derivada(0.5)) < 0.000001
+    afirma largo(sample(4)) == 4
+}

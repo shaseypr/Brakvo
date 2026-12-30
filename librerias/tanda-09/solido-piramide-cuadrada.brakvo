@@ -1,0 +1,42 @@
+// brakvo:es
+// modulo: solido-piramide-cuadrada | square-pyramid-solid | funciones: volumen=volume,superficie=surface_area,apotema=slant_height
+// Geometría de pirámide cuadrada (lado, altura): volumen, superficie yy medida extra.
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea r = x * 1.0
+    para i en 0..60 { r = (r + x / r) / 2.0 }
+    retorna r
+}
+
+// Volumen un tercio de base por altura.
+funcion volumen(lado, altura) {
+    si lado <= 0 || altura <= 0 { retorna 0 }
+    retorna lado * lado * altura / 3.0
+}
+
+// Superficie base mas cuatro caras triangulares.
+funcion superficie(lado, altura) {
+    si lado <= 0 || altura <= 0 { retorna 0 }
+    retorna lado * lado + 2.0 * lado * apotema(lado, altura)
+}
+
+// Apotema de la cara por Pitagoras.
+funcion apotema(lado, altura) {
+    si lado <= 0 || altura <= 0 { retorna 0 }
+    sea mitad = lado / 2.0
+    retorna _raiz(mitad * mitad + altura * altura)
+}
+
+sea volume = volumen
+sea surface_area = superficie
+sea slant_height = apotema
+
+prueba "solido-piramide-cuadrada" {
+    afirma volumen(6, 4) == 48
+    afirma superficie(6, 4) == 96
+    afirma apotema(6, 4) == 5
+    afirma volumen(0, 4) == 0
+    afirma apotema(6, -4) == 0
+    afirma absoluto(volume(6, 4) - volumen(6, 4)) < 0.000001
+}

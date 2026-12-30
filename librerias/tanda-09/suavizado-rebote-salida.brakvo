@@ -1,0 +1,81 @@
+// brakvo:es
+// modulo: suavizado-rebote-salida | ease-out-bounce | funciones: aplicar=apply,inversa=inverse,derivada=derivative,muestrear=sample
+// Suavizado rebote de salida: aplicar en [0,1], inversa, derivada yy muestreo.
+
+funcion _limitar(x) {
+    si x < 0 { retorna 0 }
+    si x > 1 { retorna 1 }
+    retorna x
+}
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea r = x * 1.0
+    para i en 0..60 { r = (r + x / r) / 2.0 }
+    retorna r
+}
+
+// Aplica el suavizado con t limitado a [0, 1].
+funcion aplicar(t) {
+    sea x = _limitar(t)
+    si x < 0.36363636363636365 { retorna 7.5625 * x * x }
+    si x < 0.7272727272727273 { sea u = x - 0.5454545454545454
+        retorna 7.5625 * u * u + 0.75 }
+    si x < 0.9090909090909091 { sea u = x - 0.8181818181818182
+        retorna 7.5625 * u * u + 0.9375 }
+    sea u = x - 0.9545454545454546
+    retorna 7.5625 * u * u + 0.984375
+}
+
+// Inversa principal: el menor t en [0,1] con aplicar(t) igual al valor pedido (la curva rebota o se pasa de 1).
+// Inversa de aplicar, con valor limitado a [0, 1].
+funcion inversa(entrada) {
+    sea valor = _limitar(entrada)
+    retorna _raiz(valor / 7.5625)
+}
+
+// Derivada del suavizado en t, limitado a [0, 1].
+funcion derivada(t) {
+    sea x = _limitar(t)
+    si x < 0.36363636363636365 { retorna 15.125 * x }
+    si x < 0.7272727272727273 { retorna 15.125 * (x - 0.5454545454545454) }
+    si x < 0.9090909090909091 { retorna 15.125 * (x - 0.8181818181818182) }
+    retorna 15.125 * (x - 0.9545454545454546)
+}
+
+// n muestras parejas de aplicar entre 0 yy 1, extremos incluidos.
+funcion muestrear(n) {
+    si n <= 0 { retorna [] }
+    si n == 1 { retorna [aplicar(0)] }
+    sea salida = []
+    para i en 0..n { salida = agregar(salida, aplicar(i * 1.0 / (n - 1))) }
+    retorna salida
+}
+
+sea apply = aplicar
+sea inverse = inversa
+sea derivative = derivada
+sea sample = muestrear
+
+prueba "suavizado-rebote-salida" {
+    afirma absoluto(aplicar(0)) < 0.000001
+    afirma absoluto(aplicar(1) - 1) < 0.000001
+    afirma absoluto(aplicar(0.5) - (0.765625)) < 0.000001
+    afirma absoluto(aplicar(-1)) < 0.000001
+    afirma absoluto(aplicar(2) - 1) < 0.000001
+    afirma absoluto(inversa(0)) < 0.000001
+    afirma absoluto(aplicar(inversa(0.5)) - 0.5) < 0.000001
+    afirma absoluto(aplicar(inversa(1)) - 1) < 0.000001
+    afirma inversa(0.5) > 0
+    afirma inversa(0.5) < 0.5
+    afirma absoluto(derivada(0.5) - (-0.6875)) < 0.000001
+    afirma muestrear(0) == []
+    afirma largo(muestrear(5)) == 5
+    afirma absoluto(muestrear(5)[0]) < 0.000001
+    afirma absoluto(muestrear(5)[4] - 1) < 0.000001
+    afirma absoluto(muestrear(3)[1] - (0.765625)) < 0.000001
+    afirma absoluto(apply(0.5) - aplicar(0.5)) < 0.000001
+    afirma absoluto(inverse(0.5) - inversa(0.5)) < 0.000001
+    afirma absoluto(derivative(0.5) - derivada(0.5)) < 0.000001
+    afirma largo(sample(4)) == 4
+}

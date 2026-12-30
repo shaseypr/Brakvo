@@ -1,0 +1,72 @@
+// brakvo:es
+// modulo: validador-ean-8 | ean-8-validator | funciones: es_valido=is_valid,limpiar=clean,formatear=format
+// Validador de EAN-8: 8 digitos con verificador modulo 10, limpiar y formatear.
+
+funcion _posicion(c, lista) {
+    para i en 0..largo(lista) { si lista[i] == c { retorna i } }
+    retorna -1
+}
+
+funcion _valor_digito(c) { retorna _posicion(c, "0123456789") }
+funcion _es_digito(c) { retorna _valor_digito(c) >= 0 }
+funcion _todos_digitos(s) {
+    si largo(s) == 0 { retorna falso }
+    para i en 0..largo(s) { si !_es_digito(s[i]) { retorna falso } }
+    retorna verdadero
+}
+
+funcion _solo_permitidos(s, permitidos) {
+    para i en 0..largo(s) { si _posicion(s[i], permitidos) < 0 { retorna falso } }
+    retorna verdadero
+}
+funcion _quedarse_con(s, permitidos) {
+    sea salida = ""
+    para i en 0..largo(s) {
+        si _posicion(s[i], permitidos) >= 0 { salida = salida + s[i] }
+    }
+    retorna salida
+}
+
+funcion _trozo(s, desde, hasta) {
+    sea salida = ""
+    para i en desde..hasta { salida = salida + s[i] }
+    retorna salida
+}
+funcion _desde(s, desde) { retorna _trozo(s, desde, largo(s)) }
+
+funcion limpiar(s) { retorna _quedarse_con(s, "0123456789") }
+funcion es_valido(s) {
+    si !_solo_permitidos(s, "0123456789- ") { retorna falso }
+    sea t = limpiar(s)
+    si largo(t) != 8 { retorna falso }
+    sea suma = 0
+    para i en 0..8 {
+        sea peso = 1
+        si i % 2 == 0 { peso = 3 }
+        suma = suma + peso * _valor_digito(t[i])
+    }
+    retorna suma % 10 == 0
+}
+funcion formatear(s) {
+    sea t = limpiar(s)
+    si !es_valido(s) { retorna t }
+    retorna _trozo(t, 0, 4) + "-" + _trozo(t, 4, 8)
+}
+
+sea is_valid = es_valido
+sea clean = limpiar
+sea format = formatear
+
+prueba "validador-ean-8" {
+    afirma es_valido("96385074")
+    afirma es_valido("9638-5074")
+    afirma !es_valido("96385075")
+    afirma !es_valido("9638507")
+    afirma !es_valido("9638507a")
+    afirma limpiar("9638-5074") == "96385074"
+    afirma formatear("96385074") == "9638-5074"
+    afirma formatear("96385075") == "96385075"
+    afirma is_valid("96385074")
+    afirma clean("9638 5074") == "96385074"
+    afirma format("96385074") == "9638-5074"
+}

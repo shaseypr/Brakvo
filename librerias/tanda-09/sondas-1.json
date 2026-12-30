@@ -1,0 +1,102 @@
+{
+ "suavizado-cubico-salida": [
+  "imprimir(entero(suavizado_cubico_salida.aplicar(0.5) * 1000000 + 0.5) / 1000000.0)",
+  "print(int(ease_out_cubic.apply(0.5) * 1000000 + 0.5) / 1000000.0)"
+ ],
+ "suavizado-cubico-ambos": [
+  "imprimir(entero(suavizado_cubico_ambos.aplicar(0.5) * 1000000 + 0.5) / 1000000.0)",
+  "print(int(ease_in_out_cubic.apply(0.5) * 1000000 + 0.5) / 1000000.0)"
+ ],
+ "suavizado-seno-entrada": [
+  "imprimir(entero(suavizado_seno_entrada.aplicar(0.5) * 1000000 + 0.5) / 1000000.0)",
+  "print(int(ease_in_sine.apply(0.5) * 1000000 + 0.5) / 1000000.0)"
+ ],
+ "suavizado-seno-salida": [
+  "imprimir(entero(suavizado_seno_salida.aplicar(0.5) * 1000000 + 0.5) / 1000000.0)",
+  "print(int(ease_out_sine.apply(0.5) * 1000000 + 0.5) / 1000000.0)"
+ ],
+ "suavizado-seno-ambos": [
+  "imprimir(entero(suavizado_seno_ambos.aplicar(0.5) * 1000000 + 0.5) / 1000000.0)",
+  "print(int(ease_in_out_sine.apply(0.5) * 1000000 + 0.5) / 1000000.0)"
+ ],
+ "suavizado-exponencial-salida": [
+  "imprimir(entero(suavizado_exponencial_salida.aplicar(0.5) * 1000000 + 0.5) / 1000000.0)",
+  "print(int(ease_out_expo.apply(0.5) * 1000000 + 0.5) / 1000000.0)"
+ ],
+ "suavizado-circular-salida": [
+  "imprimir(entero(suavizado_circular_salida.aplicar(0.5) * 1000000 + 0.5) / 1000000.0)",
+  "print(int(ease_out_circ.apply(0.5) * 1000000 + 0.5) / 1000000.0)"
+ ],
+ "suavizado-rebote-salida": [
+  "imprimir(entero(suavizado_rebote_salida.aplicar(0.5) * 1000000 + 0.5) / 1000000.0)",
+  "print(int(ease_out_bounce.apply(0.5) * 1000000 + 0.5) / 1000000.0)"
+ ],
+ "suavizado-elastico-salida": [
+  "imprimir(entero(suavizado_elastico_salida.aplicar(0.5) * 1000000 + 0.5) / 1000000.0)",
+  "print(int(ease_out_elastic.apply(0.5) * 1000000 + 0.5) / 1000000.0)"
+ ],
+ "suavizado-retroceso-salida": [
+  "imprimir(entero(suavizado_retroceso_salida.aplicar(0.5) * 1000000 + 0.5) / 1000000.0)",
+  "print(int(ease_out_back.apply(0.5) * 1000000 + 0.5) / 1000000.0)"
+ ],
+ "figura-circulo": [
+  "imprimir(entero(figura_circulo.area(1) * 1000000 + 0.5) / 1000000.0)",
+  "print(int(circle_figure.area(1) * 1000000 + 0.5) / 1000000.0)"
+ ],
+ "figura-elipse": [
+  "imprimir(entero(figura_elipse.area(5, 3) * 1000000 + 0.5) / 1000000.0)",
+  "print(int(ellipse_figure.area(5, 3) * 1000000 + 0.5) / 1000000.0)"
+ ],
+ "figura-triangulo-equilatero": [
+  "imprimir(entero(figura_triangulo_equilatero.area(2) * 1000000 + 0.5) / 1000000.0)",
+  "print(int(equilateral_triangle_figure.area(2) * 1000000 + 0.5) / 1000000.0)"
+ ],
+ "figura-rectangulo": [
+  "imprimir(entero(figura_rectangulo.diagonal(3, 4) * 1000000 + 0.5) / 1000000.0)",
+  "print(int(rectangle_figure.diagonal(3, 4) * 1000000 + 0.5) / 1000000.0)"
+ ],
+ "figura-rombo": [
+  "imprimir(entero(figura_rombo.area(6, 8) * 1000000 + 0.5) / 1000000.0)",
+  "print(int(rhombus_figure.area(6, 8) * 1000000 + 0.5) / 1000000.0)"
+ ],
+ "figura-trapecio": [
+  "imprimir(entero(figura_trapecio.area(10, 6, 4) * 1000000 + 0.5) / 1000000.0)",
+  "print(int(trapezoid_figure.area(10, 6, 4) * 1000000 + 0.5) / 1000000.0)"
+ ],
+ "figura-pentagono-regular": [
+  "imprimir(entero(figura_pentagono_regular.area(1) * 1000000 + 0.5) / 1000000.0)",
+  "print(int(regular_pentagon_figure.area(1) * 1000000 + 0.5) / 1000000.0)"
+ ],
+ "figura-hexagono-regular": [
+  "imprimir(entero(figura_hexagono_regular.area(2) * 1000000 + 0.5) / 1000000.0)",
+  "print(int(regular_hexagon_figure.area(2) * 1000000 + 0.5) / 1000000.0)"
+ ],
+ "figura-octagono-regular": [
+  "imprimir(entero(figura_octagono_regular.area(1) * 1000000 + 0.5) / 1000000.0)",
+  "print(int(regular_octagon_figure.area(1) * 1000000 + 0.5) / 1000000.0)"
+ ],
+ "figura-sector-circular": [
+  "imprimir(entero(figura_sector_circular.area(2, 90) * 1000000 + 0.5) / 1000000.0)",
+  "print(int(circular_sector_figure.area(2, 90) * 1000000 + 0.5) / 1000000.0)"
+ ],
+ "solido-esfera": [
+  "imprimir(entero(solido_esfera.volumen(3) * 1000000 + 0.5) / 1000000.0)",
+  "print(int(sphere_solid.volume(3) * 1000000 + 0.5) / 1000000.0)"
+ ],
+ "solido-cilindro": [
+  "imprimir(entero(solido_cilindro.volumen(2, 5) * 1000000 + 0.5) / 1000000.0)",
+  "print(int(cylinder_solid.volume(2, 5) * 1000000 + 0.5) / 1000000.0)"
+ ],
+ "solido-cono": [
+  "imprimir(entero(solido_cono.volumen(3, 4) * 1000000 + 0.5) / 1000000.0)",
+  "print(int(cone_solid.volume(3, 4) * 1000000 + 0.5) / 1000000.0)"
+ ],
+ "solido-cubo": [
+  "imprimir(entero(solido_cubo.volumen(2) * 1000000 + 0.5) / 1000000.0)",
+  "print(int(cube_solid.volume(2) * 1000000 + 0.5) / 1000000.0)"
+ ],
+ "solido-piramide-cuadrada": [
+  "imprimir(entero(solido_piramide_cuadrada.volumen(6, 4) * 1000000 + 0.5) / 1000000.0)",
+  "print(int(square_pyramid_solid.volume(6, 4) * 1000000 + 0.5) / 1000000.0)"
+ ]
+}

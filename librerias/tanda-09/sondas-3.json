@@ -1,0 +1,102 @@
+{
+ "cifrado-cesar-7": [
+  "imprimir(cifrado_cesar_7.cifrar(\"Hola\"))",
+  "print(caesar_cipher_7.encrypt(\"Hola\"))"
+ ],
+ "cifrado-cesar-8": [
+  "imprimir(cifrado_cesar_8.cifrar(\"Hola\"))",
+  "print(caesar_cipher_8.encrypt(\"Hola\"))"
+ ],
+ "cifrado-cesar-9": [
+  "imprimir(cifrado_cesar_9.cifrar(\"Hola\"))",
+  "print(caesar_cipher_9.encrypt(\"Hola\"))"
+ ],
+ "cifrado-cesar-10": [
+  "imprimir(cifrado_cesar_10.cifrar(\"Hola\"))",
+  "print(caesar_cipher_10.encrypt(\"Hola\"))"
+ ],
+ "cifrado-cesar-11": [
+  "imprimir(cifrado_cesar_11.cifrar(\"Hola\"))",
+  "print(caesar_cipher_11.encrypt(\"Hola\"))"
+ ],
+ "cifrado-cesar-12": [
+  "imprimir(cifrado_cesar_12.cifrar(\"Hola\"))",
+  "print(caesar_cipher_12.encrypt(\"Hola\"))"
+ ],
+ "cifrado-cesar-13": [
+  "imprimir(cifrado_cesar_13.cifrar(\"Hola\"))",
+  "print(caesar_cipher_13.encrypt(\"Hola\"))"
+ ],
+ "codificacion-base32": [
+  "imprimir(codificacion_base32.codificar(\"Hola\"))",
+  "print(base32_encoding.encode(\"Hola\"))"
+ ],
+ "codificacion-base58": [
+  "imprimir(codificacion_base58.codificar(\"Hola\"))",
+  "print(base58_encoding.encode(\"Hola\"))"
+ ],
+ "codificacion-base62": [
+  "imprimir(codificacion_base62.codificar(\"Hola\"))",
+  "print(base62_encoding.encode(\"Hola\"))"
+ ],
+ "codificacion-base64": [
+  "imprimir(codificacion_base64.codificar(\"Hola\"))",
+  "print(base64_encoding.encode(\"Hola\"))"
+ ],
+ "codificacion-base85": [
+  "imprimir(codificacion_base85.codificar(\"Hola\"))",
+  "print(base85_encoding.encode(\"Hola\"))"
+ ],
+ "codificacion-base45": [
+  "imprimir(codificacion_base45.codificar(\"Hola\"))",
+  "print(base45_encoding.encode(\"Hola\"))"
+ ],
+ "codigo-morse": [
+  "imprimir(codigo_morse.codificar(\"SOS\"))",
+  "print(morse_code.encode(\"SOS\"))"
+ ],
+ "texto-binario": [
+  "imprimir(texto_binario.codificar(\"Hola\"))",
+  "print(binary_text.encode(\"Hola\"))"
+ ],
+ "texto-hexadecimal": [
+  "imprimir(texto_hexadecimal.codificar(\"Hola\"))",
+  "print(hex_text.encode(\"Hola\"))"
+ ],
+ "texto-octal": [
+  "imprimir(texto_octal.codificar(\"Hola\"))",
+  "print(octal_text.encode(\"Hola\"))"
+ ],
+ "codificacion-url": [
+  "imprimir(codificacion_url.codificar(\"hola mundo\"))",
+  "print(url_encoding.encode(\"hola mundo\"))"
+ ],
+ "entidades-html": [
+  "imprimir(entidades_html.codificar(\"<b>Hola</b>\"))",
+  "print(html_entities.encode(\"<b>Hola</b>\"))"
+ ],
+ "cifrado-rot47": [
+  "imprimir(cifrado_rot47.codificar(\"Hola\"))",
+  "print(rot47_cipher.encode(\"Hola\"))"
+ ],
+ "cifrado-atbash": [
+  "imprimir(cifrado_atbash.codificar(\"Hola\"))",
+  "print(atbash_cipher.encode(\"Hola\"))"
+ ],
+ "texto-braille": [
+  "imprimir(texto_braille.codificar(\"hola\"))",
+  "print(braille_text.encode(\"hola\"))"
+ ],
+ "texto-leet": [
+  "imprimir(texto_leet.codificar(\"leet\"))",
+  "print(leet_text.encode(\"leet\"))"
+ ],
+ "cifrado-vigenere": [
+  "imprimir(cifrado_vigenere.codificar(\"HOLA\", \"CLAVE\"))",
+  "print(vigenere_cipher.encode(\"HOLA\", \"CLAVE\"))"
+ ],
+ "cifrado-afin": [
+  "imprimir(cifrado_afin.codificar(\"HOLA\", 5, 8))",
+  "print(affine_cipher.encode(\"HOLA\", 5, 8))"
+ ]
+}

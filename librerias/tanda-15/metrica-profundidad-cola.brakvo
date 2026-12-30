@@ -1,0 +1,36 @@
+// brakvo:es
+// modulo: metrica-profundidad-cola | queue-depth-metric | funciones: umbrales=thresholds, nivel=level, es_critico=is_critical, margen_al_critico=margin_to_critical
+// Metrica de profundidad de cola: aviso desde 100 mensajes, critico desde 1000 mensajes.
+funcion _r2(v) { si v < 0 { retorna entero(v * 100 - 0.5) / 100.0 } retorna entero(v * 100 + 0.5) / 100.0 }
+funcion umbrales() { retorna {"aviso": 100, "critico": 1000, "unidad": "mensajes"} }
+funcion nivel(valor) {
+    si valor >= 1000 { retorna "critico" }
+    si valor >= 100 { retorna "aviso" }
+    retorna "ok"
+}
+funcion es_critico(valor) { retorna valor >= 1000 }
+funcion margen_al_critico(valor) { retorna _r2(1000 - valor) }
+
+sea thresholds = umbrales
+sea level = nivel
+sea is_critical = es_critico
+sea margin_to_critical = margen_al_critico
+
+prueba "metrica-profundidad-cola" {
+    afirma umbrales()["aviso"] == 100
+    afirma umbrales()["critico"] == 1000
+    afirma umbrales()["unidad"] == "mensajes"
+    afirma nivel(50) == "ok"
+    afirma nivel(100) == "aviso"
+    afirma nivel(1000) == "critico"
+    afirma nivel(1000 + 1) == "critico"
+    afirma es_critico(1000) == verdadero
+    afirma es_critico(100) == falso
+    afirma margen_al_critico(100) == 900
+    afirma margen_al_critico(1000) == 0
+    afirma margen_al_critico(1000 + 10) == -10
+    afirma thresholds()["critico"] == 1000
+    afirma level(100) == nivel(100)
+    afirma is_critical(1000) == es_critico(1000)
+    afirma margin_to_critical(100) == margen_al_critico(100)
+}

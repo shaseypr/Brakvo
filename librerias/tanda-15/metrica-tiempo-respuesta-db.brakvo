@@ -1,0 +1,36 @@
+// brakvo:es
+// modulo: metrica-tiempo-respuesta-db | db-response-time-metric | funciones: umbrales=thresholds, nivel=level, es_critico=is_critical, margen_al_critico=margin_to_critical
+// Metrica de tiempo de respuesta de la base de datos en ms: aviso desde 100 ms, critico desde 500 ms.
+funcion _r2(v) { si v < 0 { retorna entero(v * 100 - 0.5) / 100.0 } retorna entero(v * 100 + 0.5) / 100.0 }
+funcion umbrales() { retorna {"aviso": 100, "critico": 500, "unidad": "ms"} }
+funcion nivel(valor) {
+    si valor >= 500 { retorna "critico" }
+    si valor >= 100 { retorna "aviso" }
+    retorna "ok"
+}
+funcion es_critico(valor) { retorna valor >= 500 }
+funcion margen_al_critico(valor) { retorna _r2(500 - valor) }
+
+sea thresholds = umbrales
+sea level = nivel
+sea is_critical = es_critico
+sea margin_to_critical = margen_al_critico
+
+prueba "metrica-tiempo-respuesta-db" {
+    afirma umbrales()["aviso"] == 100
+    afirma umbrales()["critico"] == 500
+    afirma umbrales()["unidad"] == "ms"
+    afirma nivel(50) == "ok"
+    afirma nivel(100) == "aviso"
+    afirma nivel(500) == "critico"
+    afirma nivel(500 + 1) == "critico"
+    afirma es_critico(500) == verdadero
+    afirma es_critico(100) == falso
+    afirma margen_al_critico(100) == 400
+    afirma margen_al_critico(500) == 0
+    afirma margen_al_critico(500 + 10) == -10
+    afirma thresholds()["critico"] == 500
+    afirma level(100) == nivel(100)
+    afirma is_critical(500) == es_critico(500)
+    afirma margin_to_critical(100) == margen_al_critico(100)
+}

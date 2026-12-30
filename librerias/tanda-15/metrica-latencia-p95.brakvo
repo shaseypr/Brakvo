@@ -1,0 +1,36 @@
+// brakvo:es
+// modulo: metrica-latencia-p95 | p95-latency-metric | funciones: umbrales=thresholds, nivel=level, es_critico=is_critical, margen_al_critico=margin_to_critical
+// Metrica de latencia p95 en ms: aviso desde 300 ms, critico desde 800 ms.
+funcion _r2(v) { si v < 0 { retorna entero(v * 100 - 0.5) / 100.0 } retorna entero(v * 100 + 0.5) / 100.0 }
+funcion umbrales() { retorna {"aviso": 300, "critico": 800, "unidad": "ms"} }
+funcion nivel(valor) {
+    si valor >= 800 { retorna "critico" }
+    si valor >= 300 { retorna "aviso" }
+    retorna "ok"
+}
+funcion es_critico(valor) { retorna valor >= 800 }
+funcion margen_al_critico(valor) { retorna _r2(800 - valor) }
+
+sea thresholds = umbrales
+sea level = nivel
+sea is_critical = es_critico
+sea margin_to_critical = margen_al_critico
+
+prueba "metrica-latencia-p95" {
+    afirma umbrales()["aviso"] == 300
+    afirma umbrales()["critico"] == 800
+    afirma umbrales()["unidad"] == "ms"
+    afirma nivel(150) == "ok"
+    afirma nivel(300) == "aviso"
+    afirma nivel(800) == "critico"
+    afirma nivel(800 + 1) == "critico"
+    afirma es_critico(800) == verdadero
+    afirma es_critico(300) == falso
+    afirma margen_al_critico(300) == 500
+    afirma margen_al_critico(800) == 0
+    afirma margen_al_critico(800 + 10) == -10
+    afirma thresholds()["critico"] == 800
+    afirma level(300) == nivel(300)
+    afirma is_critical(800) == es_critico(800)
+    afirma margin_to_critical(300) == margen_al_critico(300)
+}

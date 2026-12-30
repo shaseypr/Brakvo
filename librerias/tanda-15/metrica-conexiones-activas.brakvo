@@ -1,0 +1,36 @@
+// brakvo:es
+// modulo: metrica-conexiones-activas | active-connections-metric | funciones: umbrales=thresholds, nivel=level, es_critico=is_critical, margen_al_critico=margin_to_critical
+// Metrica de conexiones activas: aviso desde 800 conexiones, critico desde 1000 conexiones.
+funcion _r2(v) { si v < 0 { retorna entero(v * 100 - 0.5) / 100.0 } retorna entero(v * 100 + 0.5) / 100.0 }
+funcion umbrales() { retorna {"aviso": 800, "critico": 1000, "unidad": "conexiones"} }
+funcion nivel(valor) {
+    si valor >= 1000 { retorna "critico" }
+    si valor >= 800 { retorna "aviso" }
+    retorna "ok"
+}
+funcion es_critico(valor) { retorna valor >= 1000 }
+funcion margen_al_critico(valor) { retorna _r2(1000 - valor) }
+
+sea thresholds = umbrales
+sea level = nivel
+sea is_critical = es_critico
+sea margin_to_critical = margen_al_critico
+
+prueba "metrica-conexiones-activas" {
+    afirma umbrales()["aviso"] == 800
+    afirma umbrales()["critico"] == 1000
+    afirma umbrales()["unidad"] == "conexiones"
+    afirma nivel(400) == "ok"
+    afirma nivel(800) == "aviso"
+    afirma nivel(1000) == "critico"
+    afirma nivel(1000 + 1) == "critico"
+    afirma es_critico(1000) == verdadero
+    afirma es_critico(800) == falso
+    afirma margen_al_critico(800) == 200
+    afirma margen_al_critico(1000) == 0
+    afirma margen_al_critico(1000 + 10) == -10
+    afirma thresholds()["critico"] == 1000
+    afirma level(800) == nivel(800)
+    afirma is_critical(1000) == es_critico(1000)
+    afirma margin_to_critical(800) == margen_al_critico(800)
+}

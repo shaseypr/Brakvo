@@ -1,0 +1,36 @@
+// brakvo:es
+// modulo: metrica-tasa-errores | error-rate-metric | funciones: umbrales=thresholds, nivel=level, es_critico=is_critical, margen_al_critico=margin_to_critical
+// Metrica de tasa de errores en %: aviso desde 1 %, critico desde 5 %.
+funcion _r2(v) { si v < 0 { retorna entero(v * 100 - 0.5) / 100.0 } retorna entero(v * 100 + 0.5) / 100.0 }
+funcion umbrales() { retorna {"aviso": 1, "critico": 5, "unidad": "%"} }
+funcion nivel(valor) {
+    si valor >= 5 { retorna "critico" }
+    si valor >= 1 { retorna "aviso" }
+    retorna "ok"
+}
+funcion es_critico(valor) { retorna valor >= 5 }
+funcion margen_al_critico(valor) { retorna _r2(5 - valor) }
+
+sea thresholds = umbrales
+sea level = nivel
+sea is_critical = es_critico
+sea margin_to_critical = margen_al_critico
+
+prueba "metrica-tasa-errores" {
+    afirma umbrales()["aviso"] == 1
+    afirma umbrales()["critico"] == 5
+    afirma umbrales()["unidad"] == "%"
+    afirma nivel(0.5) == "ok"
+    afirma nivel(1) == "aviso"
+    afirma nivel(5) == "critico"
+    afirma nivel(5 + 1) == "critico"
+    afirma es_critico(5) == verdadero
+    afirma es_critico(1) == falso
+    afirma margen_al_critico(1) == 4
+    afirma margen_al_critico(5) == 0
+    afirma margen_al_critico(5 + 10) == -10
+    afirma thresholds()["critico"] == 5
+    afirma level(1) == nivel(1)
+    afirma is_critical(5) == es_critico(5)
+    afirma margin_to_critical(1) == margen_al_critico(1)
+}

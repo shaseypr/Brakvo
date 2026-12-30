@@ -1,0 +1,36 @@
+// brakvo:es
+// modulo: metrica-saturacion-hilos | thread-saturation-metric | funciones: umbrales=thresholds, nivel=level, es_critico=is_critical, margen_al_critico=margin_to_critical
+// Metrica de saturacion de hilos en %: aviso desde 70 %, critico desde 90 %.
+funcion _r2(v) { si v < 0 { retorna entero(v * 100 - 0.5) / 100.0 } retorna entero(v * 100 + 0.5) / 100.0 }
+funcion umbrales() { retorna {"aviso": 70, "critico": 90, "unidad": "%"} }
+funcion nivel(valor) {
+    si valor >= 90 { retorna "critico" }
+    si valor >= 70 { retorna "aviso" }
+    retorna "ok"
+}
+funcion es_critico(valor) { retorna valor >= 90 }
+funcion margen_al_critico(valor) { retorna _r2(90 - valor) }
+
+sea thresholds = umbrales
+sea level = nivel
+sea is_critical = es_critico
+sea margin_to_critical = margen_al_critico
+
+prueba "metrica-saturacion-hilos" {
+    afirma umbrales()["aviso"] == 70
+    afirma umbrales()["critico"] == 90
+    afirma umbrales()["unidad"] == "%"
+    afirma nivel(35) == "ok"
+    afirma nivel(70) == "aviso"
+    afirma nivel(90) == "critico"
+    afirma nivel(90 + 1) == "critico"
+    afirma es_critico(90) == verdadero
+    afirma es_critico(70) == falso
+    afirma margen_al_critico(70) == 20
+    afirma margen_al_critico(90) == 0
+    afirma margen_al_critico(90 + 10) == -10
+    afirma thresholds()["critico"] == 90
+    afirma level(70) == nivel(70)
+    afirma is_critical(90) == es_critico(90)
+    afirma margin_to_critical(70) == margen_al_critico(70)
+}

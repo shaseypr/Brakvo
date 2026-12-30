@@ -1,0 +1,65 @@
+// brakvo:es
+// modulo: cola-publicacion-suscripcion | pub-sub-queue | funciones: encolar=enqueue, desencolar=dequeue, ordenar=order, capacidad_recomendada=recommended_capacity
+// Cola publicacion-suscripcion pura: cada mensaje se guarda como "tema|mensaje"; encolar(cola, tema, mensaje) agrega al final, desencolar(cola, tema) saca el primer mensaje de ese tema (los de otros temas quedan en "resto", en orden), ordenar(cola) ordena por tema y luego mensaje, capacidad_recomendada(suscriptores, mensajes_por_segundo) = techo(suscriptores x mensajes/s x 60s de bufer x 1.25 de margen).
+funcion _techo(v) { si v == entero(v) { retorna entero(v) } retorna entero(v) + 1 }
+funcion _tema_de(entrada) {
+    sea r = ""
+    para i en 0..largo(entrada) {
+        si entrada[i] == "|" { retorna r }
+        r = r + entrada[i]
+    }
+    retorna r
+}
+funcion _mensaje_de(entrada) {
+    sea r = ""
+    sea dentro = falso
+    para i en 0..largo(entrada) {
+        si dentro { r = r + entrada[i] }
+        si entrada[i] == "|" { dentro = verdadero }
+    }
+    retorna r
+}
+funcion encolar(cola, tema, mensaje) { retorna agregar(cola, tema + "|" + mensaje) }
+funcion desencolar(cola, tema) {
+    sea resto = []
+    sea encontrado = ""
+    sea listo = falso
+    para i en 0..largo(cola) {
+        si listo == falso && _tema_de(cola[i]) == tema {
+            encontrado = _mensaje_de(cola[i])
+            listo = verdadero
+        } sino { resto = agregar(resto, cola[i]) }
+    }
+    retorna {"mensaje": encontrado, "resto": resto}
+}
+funcion ordenar(cola) {
+    sea r = []
+    para i en 0..largo(cola) { r = agregar(r, cola[i]) }
+    para i en 0..largo(r) {
+        para j en 0..(largo(r) - 1) {
+            si r[j] > r[j + 1] { sea tmp = r[j]; r[j] = r[j + 1]; r[j + 1] = tmp }
+        }
+    }
+    retorna r
+}
+funcion capacidad_recomendada(suscriptores, mensajes_por_segundo) {
+    retorna _techo(maximo(0, suscriptores) * maximo(0, mensajes_por_segundo) * 60 * 1.25)
+}
+sea enqueue = encolar
+sea dequeue = desencolar
+sea order = ordenar
+sea recommended_capacity = capacidad_recomendada
+prueba "cola-publicacion-suscripcion" {
+    afirma largo(encolar([], "noticias", "hola")) == 1
+    afirma desencolar(encolar(encolar([], "noticias", "a"), "deportes", "gol"), "deportes")["mensaje"] == "gol"
+    afirma desencolar(["noticias|a", "deportes|gol", "noticias|b"], "noticias")["mensaje"] == "a"
+    afirma desencolar(["noticias|a", "deportes|gol", "noticias|b"], "noticias")["resto"] == ["deportes|gol", "noticias|b"]
+    afirma desencolar(["noticias|a"], "clima")["mensaje"] == ""
+    afirma ordenar(["deportes|gol", "clima|sol", "deportes|final"]) == ["clima|sol", "deportes|final", "deportes|gol"]
+    afirma capacidad_recomendada(10, 2) == 1500
+    afirma capacidad_recomendada(0, 5) == 0
+    afirma enqueue([], "clima", "sol")[0] == "clima|sol"
+    afirma dequeue(["clima|sol", "clima|lluvia"], "clima")["mensaje"] == "sol"
+    afirma order(["b|2", "a|1"]) == ["a|1", "b|2"]
+    afirma recommended_capacity(10, 2) == capacidad_recomendada(10, 2)
+}

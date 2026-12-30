@@ -1,0 +1,45 @@
+// brakvo:es
+// modulo: chequeo-salud | health-check | funciones: evaluar=evaluate, fallando=failing, puntaje=score
+// Dependencias como mapa nombre -> verdadero/falso. Puntaje = % sanas; evaluar: 100 saludable, parcial degradado, 0 caido, mapa vacio sin_datos; fallando lista los nombres en falso.
+funcion _sanas(deps) {
+    sea n = 0
+    sea ks = claves(deps)
+    para i en 0..largo(ks) { si deps[ks[i]] { n = n + 1 } }
+    retorna n
+}
+funcion puntaje(deps) {
+    sea total = largo(claves(deps))
+    si total == 0 { retorna 0 }
+    retorna entero(_sanas(deps) / total * 100.0 + 0.5)
+}
+funcion evaluar(deps) {
+    si largo(claves(deps)) == 0 { retorna "sin_datos" }
+    si puntaje(deps) == 100 { retorna "saludable" }
+    si puntaje(deps) == 0 { retorna "caido" }
+    retorna "degradado"
+}
+funcion fallando(deps) {
+    sea r = []
+    sea ks = claves(deps)
+    para i en 0..largo(ks) {
+        si deps[ks[i]] == falso { r = agregar(r, ks[i]) }
+    }
+    retorna r
+}
+sea evaluate = evaluar
+sea failing = fallando
+sea score = puntaje
+prueba "chequeo-salud" {
+    afirma puntaje({"bd": verdadero, "cache": verdadero}) == 100
+    afirma puntaje({"bd": verdadero, "cache": falso}) == 50
+    afirma puntaje({"bd": falso}) == 0
+    afirma puntaje({}) == 0
+    afirma evaluar({"bd": verdadero}) == "saludable"
+    afirma evaluar({"bd": verdadero, "cache": falso}) == "degradado"
+    afirma evaluar({"bd": falso}) == "caido"
+    afirma evaluar({}) == "sin_datos"
+    afirma fallando({"bd": falso, "cache": verdadero}) == ["bd"]
+    afirma largo(fallando({"bd": verdadero})) == 0
+    afirma score({"bd": verdadero, "cache": falso}) == 50
+    afirma evaluate({"bd": verdadero}) == "saludable"
+}

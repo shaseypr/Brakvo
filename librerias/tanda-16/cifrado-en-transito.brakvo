@@ -1,0 +1,39 @@
+// brakvo:es
+// modulo: cifrado-en-transito | encryption-in-transit | funciones: es_seguro=is_secure_url, version_tls_minima=min_tls_version, puerto_seguro=secure_port, protocolos=protocols
+// Cifrado en transito: es_seguro(url) si empieza con https:// o wss://; version_tls_minima() = "TLS 1.2" (TLS 1.0/1.1 estan obsoletos); puerto_seguro(protocolo): https/wss 443, ftps 990, imaps 993, pop3s 995, smtps 465, otro 0; protocolos() lista los protocolos cifrados conocidos.
+funcion _empieza_con(texto_entrada, prefijo) {
+    si largo(prefijo) > largo(texto_entrada) { retorna falso }
+    para i en 0..largo(prefijo) {
+        si texto_entrada[i] != prefijo[i] { retorna falso }
+    }
+    retorna verdadero
+}
+funcion es_seguro(url) { retorna _empieza_con(url, "https://") || _empieza_con(url, "wss://") }
+funcion version_tls_minima() { retorna "TLS 1.2" }
+funcion puerto_seguro(protocolo) {
+    si protocolo == "https" || protocolo == "wss" { retorna 443 }
+    si protocolo == "ftps" { retorna 990 }
+    si protocolo == "imaps" { retorna 993 }
+    si protocolo == "pop3s" { retorna 995 }
+    si protocolo == "smtps" { retorna 465 }
+    retorna 0
+}
+funcion protocolos() { retorna ["https", "wss", "ftps", "imaps", "pop3s", "smtps"] }
+sea is_secure_url = es_seguro
+sea min_tls_version = version_tls_minima
+sea secure_port = puerto_seguro
+sea protocols = protocolos
+prueba "cifrado-en-transito" {
+    afirma es_seguro("https://ejemplo.com")
+    afirma es_seguro("wss://ejemplo.com/socket")
+    afirma es_seguro("http://ejemplo.com") == falso
+    afirma es_seguro("ws://ejemplo.com") == falso
+    afirma version_tls_minima() == "TLS 1.2"
+    afirma puerto_seguro("https") == 443
+    afirma puerto_seguro("imaps") == 993
+    afirma puerto_seguro("smtps") == 465
+    afirma puerto_seguro("http") == 0
+    afirma largo(protocolos()) == 6
+    afirma is_secure_url("https://ejemplo.com") && min_tls_version() == "TLS 1.2"
+    afirma secure_port("https") == 443 && largo(protocols()) == 6
+}

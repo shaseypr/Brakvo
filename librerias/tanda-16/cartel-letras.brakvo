@@ -1,0 +1,28 @@
+// brakvo:es
+// modulo: cartel-letras | sign-lettering | funciones: altura_cm=height_cm, distancia_max_m=max_distance_m, altura_pulg=height_inches, lineas_caben=lines_that_fit
+// Regla practica de rotulacion: 2.5 cm de altura de letra por cada 3 m de distancia de lectura (equivale a 1 pulgada por cada 10 pies). altura_cm = distancia * 2.5/3; distancia_max_m es la vuelta. lineas_caben deja media altura de letra de espacio entre lineas.
+funcion altura_cm(distancia_m) { retorna distancia_m * 2.5 / 3 }
+funcion distancia_max_m(altura_letra_cm) { retorna altura_letra_cm * 3 / 2.5 }
+funcion altura_pulg(distancia_m) { retorna altura_cm(distancia_m) / 2.54 }
+funcion lineas_caben(alto_cartel_cm, altura_letra_cm) {
+    si altura_letra_cm <= 0 { retorna 0 }
+    retorna entero((alto_cartel_cm + 0.5 * altura_letra_cm) / (1.5 * altura_letra_cm))
+}
+sea height_cm = altura_cm
+sea max_distance_m = distancia_max_m
+sea height_inches = altura_pulg
+sea lines_that_fit = lineas_caben
+prueba "cartel-letras" {
+    afirma absoluto(altura_cm(3) - 2.5) < 0.001
+    afirma absoluto(altura_cm(30) - 25) < 0.001
+    afirma absoluto(altura_cm(0) - 0) < 0.001
+    afirma absoluto(distancia_max_m(2.5) - 3) < 0.001
+    afirma absoluto(distancia_max_m(25) - 30) < 0.001
+    afirma absoluto(distancia_max_m(altura_cm(12)) - 12) < 0.001
+    afirma absoluto(altura_pulg(30) - 9.8425) < 0.001
+    afirma lineas_caben(100, 10) == 7
+    afirma lineas_caben(10, 10) == 1
+    afirma lineas_caben(100, 0) == 0
+    afirma absoluto(height_cm(6) - 5) < 0.001
+    afirma lines_that_fit(55, 10) == 4
+}

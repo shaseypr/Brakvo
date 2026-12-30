@@ -1,0 +1,38 @@
+// brakvo:es
+// modulo: color-imprenta-cmyk | print-cmyk | funciones: rgb_a_cmyk=rgb_to_cmyk, cmyk_a_rgb=cmyk_to_rgb, tinta_total=total_ink, excede_limite=exceeds_limit
+// RGB (0-255) a CMYK en %: K = 1 - max(R,G,B)/255; C = (1-R/255-K)/(1-K) y asi M, Y (negro puro da K=100). Vuelta: R = 255*(1-C)*(1-K). tinta_total suma los 4 %; en imprenta se suele limitar a 300% total.
+funcion _redondea(v) { retorna entero(v + 0.5) }
+funcion rgb_a_cmyk(r, g, b) {
+    sea rr = r / 255
+    sea gg = g / 255
+    sea bb = b / 255
+    sea k = 1 - maximo(rr, maximo(gg, bb))
+    si k >= 1 { retorna [0, 0, 0, 100] }
+    retorna [(1 - rr - k) / (1 - k) * 100, (1 - gg - k) / (1 - k) * 100, (1 - bb - k) / (1 - k) * 100, k * 100]
+}
+funcion cmyk_a_rgb(c, m, y2, k) {
+    retorna [_redondea(255 * (1 - c / 100) * (1 - k / 100)),
+             _redondea(255 * (1 - m / 100) * (1 - k / 100)),
+             _redondea(255 * (1 - y2 / 100) * (1 - k / 100))]
+}
+funcion tinta_total(c, m, y2, k) { retorna c + m + y2 + k }
+funcion excede_limite(c, m, y2, k) { retorna tinta_total(c, m, y2, k) > 300 }
+sea rgb_to_cmyk = rgb_a_cmyk
+sea cmyk_to_rgb = cmyk_a_rgb
+sea total_ink = tinta_total
+sea exceeds_limit = excede_limite
+prueba "color-imprenta-cmyk" {
+    afirma rgb_a_cmyk(255, 255, 255) == [0, 0, 0, 0]
+    afirma rgb_a_cmyk(0, 0, 0) == [0, 0, 0, 100]
+    afirma rgb_a_cmyk(255, 0, 0) == [0, 100, 100, 0]
+    afirma rgb_a_cmyk(0, 255, 255) == [100, 0, 0, 0]
+    afirma cmyk_a_rgb(0, 100, 100, 0) == [255, 0, 0]
+    afirma cmyk_a_rgb(0, 0, 0, 100) == [0, 0, 0]
+    afirma cmyk_a_rgb(100, 0, 0, 0) == [0, 255, 255]
+    afirma tinta_total(100, 100, 100, 100) == 400
+    afirma tinta_total(0, 100, 100, 0) == 200
+    afirma excede_limite(100, 100, 100, 50)
+    afirma excede_limite(0, 100, 100, 0) == falso
+    afirma rgb_to_cmyk(255, 0, 0) == [0, 100, 100, 0]
+    afirma total_ink(50, 50, 50, 50) == 200
+}

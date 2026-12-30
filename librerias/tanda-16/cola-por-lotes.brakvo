@@ -1,0 +1,46 @@
+// brakvo:es
+// modulo: cola-por-lotes | batch-queue | funciones: encolar=enqueue, desencolar=dequeue, ordenar=order, capacidad_recomendada=recommended_capacity
+// Cola por lotes pura: encolar(cola, mensaje) agrega al final; desencolar(cola, tamano_lote) saca los primeros tamano_lote mensajes como "lote" y deja el "resto"; ordenar(cola, tamano_lote) agrupa toda la cola en lotes consecutivos de ese tamano (el ultimo puede ser menor); capacidad_recomendada(tamano_lote, lotes_en_espera) = techo(tamano x lotes x 1.2 de margen).
+funcion _techo(v) { si v == entero(v) { retorna entero(v) } retorna entero(v) + 1 }
+funcion encolar(cola, mensaje) { retorna agregar(cola, mensaje) }
+funcion desencolar(cola, tamano_lote) {
+    sea n = minimo(maximo(0, tamano_lote), largo(cola))
+    sea lote = []
+    sea resto = []
+    para i en 0..largo(cola) {
+        si i < n { lote = agregar(lote, cola[i]) } sino { resto = agregar(resto, cola[i]) }
+    }
+    retorna {"lote": lote, "resto": resto}
+}
+funcion ordenar(cola, tamano_lote) {
+    sea t = maximo(1, tamano_lote)
+    sea lotes = []
+    sea actual = []
+    para i en 0..largo(cola) {
+        actual = agregar(actual, cola[i])
+        si largo(actual) == t { lotes = agregar(lotes, actual); actual = [] }
+    }
+    si largo(actual) > 0 { lotes = agregar(lotes, actual) }
+    retorna lotes
+}
+funcion capacidad_recomendada(tamano_lote, lotes_en_espera) {
+    retorna _techo(maximo(0, tamano_lote) * maximo(0, lotes_en_espera) * 1.2)
+}
+sea enqueue = encolar
+sea dequeue = desencolar
+sea order = ordenar
+sea recommended_capacity = capacidad_recomendada
+prueba "cola-por-lotes" {
+    afirma largo(encolar([], "a")) == 1
+    afirma desencolar(["a", "b", "c", "d"], 2)["lote"] == ["a", "b"]
+    afirma desencolar(["a", "b", "c", "d"], 2)["resto"] == ["c", "d"]
+    afirma desencolar(["a"], 5)["lote"] == ["a"]
+    afirma desencolar([], 3)["lote"] == []
+    afirma ordenar(["a", "b", "c", "d", "e"], 2) == [["a", "b"], ["c", "d"], ["e"]]
+    afirma ordenar([], 2) == []
+    afirma capacidad_recomendada(10, 5) == 60
+    afirma enqueue([], "x")[0] == "x"
+    afirma dequeue(["x", "y", "z"], 2)["lote"] == ["x", "y"]
+    afirma order(["a", "b", "c"], 3) == [["a", "b", "c"]]
+    afirma recommended_capacity(10, 5) == capacidad_recomendada(10, 5)
+}

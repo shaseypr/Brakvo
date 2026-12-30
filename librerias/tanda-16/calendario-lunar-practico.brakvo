@@ -1,0 +1,63 @@
+// brakvo:es
+// modulo: calendario-lunar-practico | practical-lunar-calendar | funciones: edad_dias=age_days, iluminacion=illumination, fase=phase, dias_para_llena=days_to_full
+// Edad lunar practica: ciclo sinodico 29.53058867 dias desde la luna nueva conocida 2000-01-06; edad_dias recibe dias transcurridos desde esa fecha. Iluminacion = (1-cos(2*pi*edad/ciclo))/2; llena a los 14.765294335 dias.
+
+funcion _seno(x) {
+    mientras x > 3.141592653589793 { x = x - 6.283185307179586 }
+    mientras x < -3.141592653589793 { x = x + 6.283185307179586 }
+    sea t = x
+    sea s = x
+    para i en 1..10 { t = -t * x * x / ((2 * i) * (2 * i + 1)) s = s + t }
+    retorna s
+}
+funcion _coseno(x) {
+    mientras x > 3.141592653589793 { x = x - 6.283185307179586 }
+    mientras x < -3.141592653589793 { x = x + 6.283185307179586 }
+    sea t = 1.0
+    sea s = 1.0
+    para i en 1..10 { t = -t * x * x / ((2 * i - 1) * (2 * i)) s = s + t }
+    retorna s
+}
+
+funcion _mod_pos(a, n) {
+    sea r = a - entero(a / n) * n
+    si r < 0 { r = r + n }
+    si r >= n { r = r - n }
+    retorna r
+}
+
+funcion edad_dias(dias_desde_2000_01_06) { retorna _mod_pos(dias_desde_2000_01_06, 29.53058867) }
+funcion iluminacion(edad) { retorna (1 - _coseno(6.283185307179586 * _mod_pos(edad, 29.53058867) / 29.53058867)) / 2.0 }
+funcion fase(edad) {
+    sea e = _mod_pos(edad, 29.53058867)
+    si e < 1.84566 { retorna "nueva" }
+    si e < 5.53699 { retorna "creciente iluminada" }
+    si e < 9.22831 { retorna "cuarto creciente" }
+    si e < 12.91963 { retorna "gibosa creciente" }
+    si e < 16.61096 { retorna "llena" }
+    si e < 20.30228 { retorna "gibosa menguante" }
+    si e < 23.99361 { retorna "cuarto menguante" }
+    si e < 27.68493 { retorna "menguante iluminada" }
+    retorna "nueva"
+}
+funcion dias_para_llena(edad) { retorna _mod_pos(14.765294335 - edad, 29.53058867) }
+sea age_days = edad_dias
+sea illumination = iluminacion
+sea phase = fase
+sea days_to_full = dias_para_llena
+prueba "calendario-lunar-practico" {
+    afirma absoluto(edad_dias(0) - 0) < 0.0001
+    afirma absoluto(edad_dias(29.53058867) - 0) < 0.0001
+    afirma absoluto(edad_dias(30) - 0.46941133) < 0.0001
+    afirma absoluto(iluminacion(0) - 0) < 0.0001
+    afirma absoluto(iluminacion(14.765294335) - 1) < 0.0001
+    afirma absoluto(iluminacion(7.3826471675) - 0.5) < 0.001
+    afirma fase(0) == "nueva"
+    afirma fase(7.38) == "cuarto creciente"
+    afirma fase(14.77) == "llena"
+    afirma fase(22.15) == "cuarto menguante"
+    afirma absoluto(dias_para_llena(0) - 14.765294335) < 0.0001
+    afirma absoluto(dias_para_llena(14.765294335) - 0) < 0.0001
+    afirma phase(14.77) == "llena"
+    afirma absoluto(illumination(14.765294335) - 1) < 0.0001
+}

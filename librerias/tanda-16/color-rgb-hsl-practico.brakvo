@@ -1,0 +1,61 @@
+// brakvo:es
+// modulo: color-rgb-hsl-practico | practical-rgb-hsl | funciones: rgb_a_hex=rgb_to_hex, hex_a_rgb=hex_to_rgb, rgb_a_hsl=rgb_to_hsl, gris=gray
+// Color practico: RGB 0-255 a hex #RRGGBB y vuelta; RGB a HSL devuelve [tono grados, saturacion %, luminosidad %] redondeados; gris por luminancia 0.299R+0.587G+0.114B.
+funcion _limita(v) { retorna entero(maximo(0, minimo(255, v))) }
+funcion _hex2(v) {
+    sea digitos = "0123456789ABCDEF"
+    sea n = _limita(v)
+    retorna digitos[entero(n / 16)] + digitos[n % 16]
+}
+funcion rgb_a_hex(r, g, b) { retorna "#" + _hex2(r) + _hex2(g) + _hex2(b) }
+funcion _valor_hex(c) {
+    sea digitos = "0123456789ABCDEF"
+    sea minus = "0123456789abcdef"
+    para i en 0..16 { si c == digitos[i] || c == minus[i] { retorna i } }
+    retorna 0
+}
+funcion hex_a_rgb(hex) {
+    sea ini = 0
+    si largo(hex) > 0 && hex[0] == "#" { ini = 1 }
+    sea r = _valor_hex(hex[ini]) * 16 + _valor_hex(hex[ini + 1])
+    sea g = _valor_hex(hex[ini + 2]) * 16 + _valor_hex(hex[ini + 3])
+    sea b = _valor_hex(hex[ini + 4]) * 16 + _valor_hex(hex[ini + 5])
+    retorna [r, g, b]
+}
+funcion rgb_a_hsl(r, g, b) {
+    sea rn = _limita(r) / 255.0
+    sea gn = _limita(g) / 255.0
+    sea bn = _limita(b) / 255.0
+    sea mx = maximo(rn, maximo(gn, bn))
+    sea mn = minimo(rn, minimo(gn, bn))
+    sea l = (mx + mn) / 2.0
+    si mx == mn { retorna [0, 0, entero(l * 100 + 0.5)] }
+    sea d = mx - mn
+    sea s = d / (1 - absoluto(2 * l - 1))
+    sea h = 0.0
+    si mx == rn { h = 60 * (((gn - bn) / d) % 6) }
+    si mx == gn { h = 60 * ((bn - rn) / d + 2) }
+    si mx == bn { h = 60 * ((rn - gn) / d + 4) }
+    si h < 0 { h = h + 360 }
+    retorna [entero(h + 0.5), entero(s * 100 + 0.5), entero(l * 100 + 0.5)]
+}
+funcion gris(r, g, b) { retorna entero(0.299 * _limita(r) + 0.587 * _limita(g) + 0.114 * _limita(b) + 0.5) }
+sea rgb_to_hex = rgb_a_hex
+sea hex_to_rgb = hex_a_rgb
+sea rgb_to_hsl = rgb_a_hsl
+sea gray = gris
+prueba "color-rgb-hsl-practico" {
+    afirma rgb_a_hex(255, 0, 0) == "#FF0000"
+    afirma rgb_a_hex(0, 128, 255) == "#0080FF"
+    afirma rgb_a_hex(0, 0, 0) == "#000000"
+    afirma hex_a_rgb("#FF8000") == [255, 128, 0]
+    afirma hex_a_rgb("00ff00") == [0, 255, 0]
+    afirma hex_a_rgb(rgb_a_hex(12, 34, 56)) == [12, 34, 56]
+    afirma rgb_a_hsl(255, 0, 0) == [0, 100, 50]
+    afirma rgb_a_hsl(0, 255, 0) == [120, 100, 50]
+    afirma rgb_a_hsl(128, 128, 128) == [0, 0, 50]
+    afirma gris(255, 255, 255) == 255
+    afirma gris(255, 0, 0) == 76
+    afirma rgb_to_hex(255, 0, 0) == "#FF0000"
+    afirma gray(0, 0, 0) == 0
+}

@@ -1,0 +1,56 @@
+// brakvo:es
+// modulo: astro-fase-lunar-datos | moon-phase-data | funciones: edad_desde_nueva=age_since_new, nombre_fase=phase_name, iluminacion_pct=illumination_percent, es_creciente=is_waxing, dias_para_llena=days_to_full
+// Datos de la fase lunar segun la edad en dias desde la luna nueva: ciclo sinodico de 29.53058867 dias, llena a los 14.77 dias aprox. Iluminacion = (1 - cos(2*pi*edad/ciclo)) / 2 en porciento.
+funcion _coseno(x) {
+    mientras x > 3.141592653589793 { x = x - 6.283185307179586 }
+    mientras x < -3.141592653589793 { x = x + 6.283185307179586 }
+    sea t = 1.0
+    sea s = 1.0
+    para i en 1..10 { t = t * (0.0 - x * x) / ((2 * i - 1) * (2 * i)) s = s + t }
+    retorna s
+}
+funcion _mod_pos(a, n) {
+    sea r = a - entero(a / n) * n
+    si r < 0 { r = r + n }
+    si r >= n { r = r - n }
+    retorna r
+}
+funcion edad_desde_nueva(dias) { retorna _mod_pos(dias, 29.53058867) }
+funcion nombre_fase(edad) {
+    sea e = edad_desde_nueva(edad)
+    si e < 1.85 { retorna "nueva" }
+    si e < 5.54 { retorna "creciente iluminada" }
+    si e < 9.23 { retorna "cuarto creciente" }
+    si e < 12.92 { retorna "gibosa creciente" }
+    si e < 16.61 { retorna "llena" }
+    si e < 20.3 { retorna "gibosa menguante" }
+    si e < 23.99 { retorna "cuarto menguante" }
+    si e < 27.68 { retorna "menguante iluminada" }
+    retorna "nueva"
+}
+funcion iluminacion_pct(edad) {
+    sea e = edad_desde_nueva(edad)
+    retorna (1.0 - _coseno(6.283185307179586 * e / 29.53058867)) / 2.0 * 100.0
+}
+funcion es_creciente(edad) { retorna edad_desde_nueva(edad) < 14.765294335 }
+funcion dias_para_llena(edad) { retorna _mod_pos(14.765294335 - edad, 29.53058867) }
+sea age_since_new = edad_desde_nueva
+sea phase_name = nombre_fase
+sea illumination_percent = iluminacion_pct
+sea is_waxing = es_creciente
+sea days_to_full = dias_para_llena
+prueba "astro-fase-lunar-datos" {
+    afirma absoluto(edad_desde_nueva(30) - 0.46941133) < 0.001
+    afirma nombre_fase(0) == "nueva"
+    afirma nombre_fase(7.38) == "cuarto creciente"
+    afirma nombre_fase(14.77) == "llena"
+    afirma nombre_fase(22.15) == "cuarto menguante"
+    afirma absoluto(iluminacion_pct(0)) < 0.01
+    afirma absoluto(iluminacion_pct(14.765294335) - 100) < 0.01
+    afirma absoluto(iluminacion_pct(7.3826471675) - 50) < 0.1
+    afirma es_creciente(5)
+    afirma es_creciente(20) == falso
+    afirma absoluto(dias_para_llena(0) - 14.765294335) < 0.001
+    afirma phase_name(14.77) == "llena"
+    afirma is_waxing(5)
+}

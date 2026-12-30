@@ -1,0 +1,69 @@
+// brakvo:es
+// modulo: astro-planetas-datos | planet-data | funciones: distancia_ua=distance_au, periodo_anos=orbital_period_years, diametro_km=diameter_km, lunas=moons, planetas=planets
+// Datos aproximados de los 8 planetas: distancia media al Sol en unidades astronomicas (1 UA = distancia Tierra-Sol), periodo orbital en anos terrestres, diametro en km y lunas conocidas (el conteo de lunas cambia con nuevos descubrimientos; valores aprox. recientes).
+funcion distancia_ua(nombre) {
+    si nombre == "mercurio" { retorna 0.387 }
+    si nombre == "venus" { retorna 0.723 }
+    si nombre == "tierra" { retorna 1.0 }
+    si nombre == "marte" { retorna 1.524 }
+    si nombre == "jupiter" { retorna 5.203 }
+    si nombre == "saturno" { retorna 9.537 }
+    si nombre == "urano" { retorna 19.19 }
+    si nombre == "neptuno" { retorna 30.07 }
+    retorna 0
+}
+funcion periodo_anos(nombre) {
+    si nombre == "mercurio" { retorna 0.241 }
+    si nombre == "venus" { retorna 0.615 }
+    si nombre == "tierra" { retorna 1.0 }
+    si nombre == "marte" { retorna 1.881 }
+    si nombre == "jupiter" { retorna 11.86 }
+    si nombre == "saturno" { retorna 29.45 }
+    si nombre == "urano" { retorna 84.02 }
+    si nombre == "neptuno" { retorna 164.8 }
+    retorna 0
+}
+funcion diametro_km(nombre) {
+    si nombre == "mercurio" { retorna 4879 }
+    si nombre == "venus" { retorna 12104 }
+    si nombre == "tierra" { retorna 12742 }
+    si nombre == "marte" { retorna 6779 }
+    si nombre == "jupiter" { retorna 139820 }
+    si nombre == "saturno" { retorna 116460 }
+    si nombre == "urano" { retorna 50724 }
+    si nombre == "neptuno" { retorna 49244 }
+    retorna 0
+}
+funcion lunas(nombre) {
+    si nombre == "mercurio" { retorna 0 }
+    si nombre == "venus" { retorna 0 }
+    si nombre == "tierra" { retorna 1 }
+    si nombre == "marte" { retorna 2 }
+    si nombre == "jupiter" { retorna 95 }
+    si nombre == "saturno" { retorna 146 }
+    si nombre == "urano" { retorna 28 }
+    si nombre == "neptuno" { retorna 16 }
+    retorna 0
+}
+funcion planetas() {
+    retorna ["mercurio", "venus", "tierra", "marte", "jupiter", "saturno", "urano", "neptuno"]
+}
+sea distance_au = distancia_ua
+sea orbital_period_years = periodo_anos
+sea diameter_km = diametro_km
+sea moons = lunas
+sea planets = planetas
+prueba "astro-planetas-datos" {
+    afirma largo(planetas()) == 8
+    afirma distancia_ua("tierra") == 1.0
+    afirma distancia_ua("neptuno") > distancia_ua("jupiter")
+    afirma periodo_anos("marte") > 1.8
+    afirma periodo_anos("mercurio") < 0.3
+    afirma diametro_km("jupiter") > diametro_km("tierra")
+    afirma lunas("tierra") == 1
+    afirma lunas("marte") == 2
+    afirma lunas("venus") == 0
+    afirma distancia_ua("pluton") == 0
+    afirma distance_au("tierra") == 1.0
+    afirma moons("saturno") > moons("jupiter")
+}

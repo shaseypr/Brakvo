@@ -1,0 +1,64 @@
+// brakvo:es
+// modulo: calendario-evento-web | web-event-calendar | funciones: fecha_ics=ics_datetime, ics_evento=ics_text, enlace_google=google_calendar_link, duracion_minutos=duration_minutes
+// Boton "anadir al calendario": fecha_ics(ano, mes, dia, hora, minuto) formato "20261230T190000"; ics_evento(titulo, inicio_ics, fin_ics, lugar) archivo .ics completo; enlace_google(titulo, inicio_ics, fin_ics, lugar) enlace de Google Calendar; duracion_minutos(inicio, fin) minutos entre horas decimales, cruzando medianoche si fin es menor.
+funcion _dos(n) { si n < 10 { retorna "0" + texto(n) } retorna texto(n) }
+funcion fecha_ics(ano, mes, dia, hora, minuto) {
+    retorna texto(ano) + _dos(mes) + _dos(dia) + "T" + _dos(hora) + _dos(minuto) + "00"
+}
+funcion ics_evento(titulo, inicio_ics, fin_ics, lugar) {
+    sea lineas = "BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nSUMMARY:" + titulo + "\nDTSTART:" + inicio_ics + "\nDTEND:" + fin_ics
+    si largo(lugar) > 0 { lineas = lineas + "\nLOCATION:" + lugar }
+    retorna lineas + "\nEND:VEVENT\nEND:VCALENDAR"
+}
+funcion _codificar(texto_base) {
+    sea resultado = ""
+    para i en 0..largo(texto_base) {
+        sea c = texto_base[i]
+        si (c >= "a" && c <= "z") || (c >= "A" && c <= "Z") || (c >= "0" && c <= "9") || c == "-" || c == "_" || c == "." || c == "~" {
+            resultado = resultado + c
+        } sino si c == " " { resultado = resultado + "%20" }
+        sino si c == "&" { resultado = resultado + "%26" }
+        sino si c == "?" { resultado = resultado + "%3F" }
+        sino si c == "=" { resultado = resultado + "%3D" }
+        sino si c == "#" { resultado = resultado + "%23" }
+        sino si c == "+" { resultado = resultado + "%2B" }
+        sino si c == "/" { resultado = resultado + "%2F" }
+        sino si c == ":" { resultado = resultado + "%3A" }
+        sino si c == "@" { resultado = resultado + "%40" }
+        sino si c == "," { resultado = resultado + "%2C" }
+        sino si c == "á" { resultado = resultado + "%C3%A1" }
+        sino si c == "é" { resultado = resultado + "%C3%A9" }
+        sino si c == "í" { resultado = resultado + "%C3%AD" }
+        sino si c == "ó" { resultado = resultado + "%C3%B3" }
+        sino si c == "ú" { resultado = resultado + "%C3%BA" }
+        sino si c == "ñ" { resultado = resultado + "%C3%B1" }
+        sino { resultado = resultado + c }
+    }
+    retorna resultado
+}
+funcion enlace_google(titulo, inicio_ics, fin_ics, lugar) {
+    sea url = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + _codificar(titulo) + "&dates=" + inicio_ics + "/" + fin_ics
+    si largo(lugar) > 0 { url = url + "&location=" + _codificar(lugar) }
+    retorna url
+}
+funcion duracion_minutos(hora_inicio, hora_fin) {
+    sea minutos = (hora_fin - hora_inicio) * 60
+    si minutos < 0 { minutos = minutos + 1440 }
+    retorna minutos
+}
+sea ics_datetime = fecha_ics
+sea ics_text = ics_evento
+sea google_calendar_link = enlace_google
+sea duration_minutes = duracion_minutos
+prueba "calendario-evento-web" {
+    afirma fecha_ics(2026, 12, 30, 19, 0) == "20261230T190000"
+    afirma fecha_ics(2027, 1, 5, 9, 30) == "20270105T093000"
+    afirma ics_evento("Cita", "20261230T190000", "20261230T200000", "Juncos") == "BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nSUMMARY:Cita\nDTSTART:20261230T190000\nDTEND:20261230T200000\nLOCATION:Juncos\nEND:VEVENT\nEND:VCALENDAR"
+    afirma enlace_google("Taller de ventas", "20261230T190000", "20261230T210000", "Juncos, PR") == "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Taller%20de%20ventas&dates=20261230T190000/20261230T210000&location=Juncos%2C%20PR"
+    afirma absoluto(duracion_minutos(19, 21.5) - 150) < 0.001
+    afirma absoluto(duracion_minutos(22, 1) - 180) < 0.001
+    afirma ics_datetime(2026, 6, 15, 8, 5) == "20260615T080500"
+    afirma ics_text("Cita", "20261230T190000", "20261230T200000", "") == "BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nSUMMARY:Cita\nDTSTART:20261230T190000\nDTEND:20261230T200000\nEND:VEVENT\nEND:VCALENDAR"
+    afirma google_calendar_link("Cita", "20261230T190000", "20261230T200000", "") == "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Cita&dates=20261230T190000/20261230T200000"
+    afirma absoluto(duration_minutes(9, 17) - 480) < 0.001
+}

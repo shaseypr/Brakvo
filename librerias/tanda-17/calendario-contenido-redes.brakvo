@@ -1,0 +1,34 @@
+// brakvo:es
+// modulo: calendario-contenido-redes | social-content-calendar | funciones: publicaciones_mes=posts_per_month, horas_mes=hours_per_month, dias_entre=days_between, porcentaje_video=video_percent
+// Calendario de contenido: publicaciones_mes = por semana x 52/12. horas_mes = publicaciones x minutos de produccion / 60. dias_entre = 7/publicaciones por semana. porcentaje_video = videos/total*100.
+funcion publicaciones_mes(por_semana) { retorna por_semana * 52 / 12 }
+funcion horas_mes(publicaciones, minutos_por_publicacion) {
+    retorna publicaciones * minutos_por_publicacion / 60
+}
+funcion dias_entre(por_semana) {
+    si por_semana <= 0 { retorna 0 }
+    retorna 7 / por_semana
+}
+funcion porcentaje_video(videos, total) {
+    si total <= 0 { retorna 0 }
+    retorna videos / total * 100
+}
+sea posts_per_month = publicaciones_mes
+sea hours_per_month = horas_mes
+sea days_between = dias_entre
+sea video_percent = porcentaje_video
+prueba "calendario-contenido-redes" {
+    afirma publicaciones_mes(3) == 13
+    afirma publicaciones_mes(6) == 26
+    afirma publicaciones_mes(0) == 0
+    afirma horas_mes(20, 30) == 10
+    afirma horas_mes(13, 60) == 13
+    afirma dias_entre(7) == 1
+    afirma dias_entre(3.5) == 2
+    afirma dias_entre(0) == 0
+    afirma porcentaje_video(5, 20) == 25
+    afirma porcentaje_video(0, 0) == 0
+    afirma posts_per_month(3) == 13
+    afirma hours_per_month(20, 30) == 10
+    afirma video_percent(5, 20) == 25
+}

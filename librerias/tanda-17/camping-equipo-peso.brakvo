@@ -1,0 +1,42 @@
+// brakvo:es
+// modulo: camping-equipo-peso | camping-gear-weight | funciones: peso_total_kg=total_weight_kg, porcentaje_peso_corporal=body_weight_percent, categoria_peso=weight_category, comida_por_dia=food_per_day
+// Camping: peso_total_kg suma la lista de pesos del equipo. porcentaje_peso_corporal = mochila/persona*100 (meta clasica: menos de 20%). categoria_peso: menos de 7 kg ultraligero, menos de 10 ligero, menos de 15 normal, si no pesado. comida_por_dia reparte la comida entre los dias.
+funcion peso_total_kg(pesos) {
+    sea total = 0
+    sea i = 0
+    mientras i < largo(pesos) { total = total + pesos[i] i = i + 1 }
+    retorna total
+}
+funcion porcentaje_peso_corporal(peso_mochila, peso_persona) {
+    si peso_persona <= 0 { retorna 0 }
+    retorna peso_mochila / peso_persona * 100
+}
+funcion categoria_peso(peso_kg) {
+    si peso_kg < 7 { retorna "ultraligero" }
+    si peso_kg < 10 { retorna "ligero" }
+    si peso_kg < 15 { retorna "normal" }
+    retorna "pesado"
+}
+funcion comida_por_dia(comida_kg, dias) {
+    si dias <= 0 { retorna 0 }
+    retorna comida_kg / dias
+}
+sea total_weight_kg = peso_total_kg
+sea body_weight_percent = porcentaje_peso_corporal
+sea weight_category = categoria_peso
+sea food_per_day = comida_por_dia
+prueba "camping-equipo-peso" {
+    afirma peso_total_kg([2, 1.5, 0.5]) == 4
+    afirma peso_total_kg([]) == 0
+    afirma porcentaje_peso_corporal(8, 80) == 10
+    afirma porcentaje_peso_corporal(16, 80) == 20
+    afirma categoria_peso(5) == "ultraligero"
+    afirma categoria_peso(8) == "ligero"
+    afirma categoria_peso(12) == "normal"
+    afirma categoria_peso(20) == "pesado"
+    afirma comida_por_dia(3, 2) == 1.5
+    afirma comida_por_dia(3, 0) == 0
+    afirma total_weight_kg([2, 1.5, 0.5]) == 4
+    afirma weight_category(5) == "ultraligero"
+    afirma food_per_day(3, 2) == 1.5
+}

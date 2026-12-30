@@ -1,0 +1,67 @@
+// brakvo:es
+// modulo: boletin-correo-asuntos | email-newsletter-subjects | funciones: largo_ideal=ideal_length, tiene_gancho=has_hook, puntaje=score, variantes=variants
+// Asuntos de boletin por correo: largo_ideal(asunto) si mide 30-50 caracteres (se ve completo en el celular); tiene_gancho(asunto) si trae pregunta, numero o exclamacion; puntaje(asunto) 0-100 segun largo, gancho y exceso de mayusculas; variantes(asunto) devuelve 3 versiones para probar.
+funcion largo_ideal(asunto) {
+    retorna largo(asunto) >= 30 && largo(asunto) <= 50
+}
+funcion _contiene(texto_base, parte) {
+    si largo(parte) == 0 { retorna verdadero }
+    para i en 0..(largo(texto_base) - largo(parte) + 1) {
+        sea igual = verdadero
+        para j en 0..largo(parte) {
+            si texto_base[i + j] != parte[j] { igual = falso }
+        }
+        si igual { retorna verdadero }
+    }
+    retorna falso
+}
+funcion tiene_gancho(asunto) {
+    si _contiene(asunto, "?") { retorna verdadero }
+    si _contiene(asunto, "!") { retorna verdadero }
+    para i en 0..largo(asunto) {
+        si asunto[i] >= "0" && asunto[i] <= "9" { retorna verdadero }
+    }
+    retorna falso
+}
+funcion _mayusculas_pct(asunto) {
+    sea letras = 0
+    sea mayus = 0
+    para i en 0..largo(asunto) {
+        sea c = asunto[i]
+        si c >= "A" && c <= "Z" { letras = letras + 1
+            mayus = mayus + 1 }
+        si c >= "a" && c <= "z" { letras = letras + 1 }
+    }
+    si letras == 0 { retorna 0 }
+    retorna mayus * 100.0 / letras
+}
+funcion puntaje(asunto) {
+    sea puntos = 0
+    si largo_ideal(asunto) { puntos = puntos + 50 } sino si largo(asunto) >= 15 && largo(asunto) <= 70 { puntos = puntos + 30 } sino si largo(asunto) > 0 { puntos = puntos + 10 }
+    si tiene_gancho(asunto) { puntos = puntos + 30 }
+    si _mayusculas_pct(asunto) <= 30 { puntos = puntos + 20 }
+    retorna puntos
+}
+funcion variantes(asunto) {
+    retorna [asunto, asunto + "?", "Nuevo: " + asunto]
+}
+sea ideal_length = largo_ideal
+sea has_hook = tiene_gancho
+sea score = puntaje
+sea variants = variantes
+prueba "boletin-correo-asuntos" {
+    afirma largo_ideal("5 ideas para vender mas esta semana")
+    afirma largo_ideal("Hola") == falso
+    afirma tiene_gancho("Ya viste la oferta de hoy?")
+    afirma tiene_gancho("3 errores que cuestan clientes")
+    afirma tiene_gancho("Boletin semanal de la tienda") == falso
+    afirma puntaje("5 ideas para vender mas esta semana!") == 100
+    afirma puntaje("HOLA") == 10
+    afirma puntaje("") == 20
+    afirma largo(variantes("Oferta de hoy")) == 3
+    afirma variantes("Oferta de hoy")[1] == "Oferta de hoy?"
+    afirma ideal_length("5 ideas para vender mas esta semana")
+    afirma has_hook("Aprovecha hoy!")
+    afirma score("5 ideas para vender mas esta semana!") == 100
+    afirma variants("Hola")[2] == "Nuevo: Hola"
+}

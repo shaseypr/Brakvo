@@ -1,0 +1,40 @@
+// brakvo:es
+// modulo: boxeo-cronometro-asaltos | boxing-round-timer | funciones: duracion_total_min=total_minutes, asalto_actual=current_round, fase=phase, segundos_restantes=seconds_left_in_round
+// Cronometro de boxeo: duracion total = asaltos*minutos + descansos entre asaltos (uno menos que los asaltos). El ciclo es asalto+descanso; asalto_actual = segundos/ciclo + 1 (entero). fase dice si toca "asaltando" o "descanso". segundos_restantes cuenta lo que falta del asalto (0 en descanso).
+funcion duracion_total_min(asaltos, minutos_asalto, segundos_descanso) {
+    retorna (asaltos * minutos_asalto * 60 + (asaltos - 1) * segundos_descanso) / 60
+}
+funcion asalto_actual(segundos, minutos_asalto, segundos_descanso) {
+    sea ciclo = minutos_asalto * 60 + segundos_descanso
+    retorna entero(segundos / ciclo) + 1
+}
+funcion fase(segundos, minutos_asalto, segundos_descanso) {
+    sea ciclo = minutos_asalto * 60 + segundos_descanso
+    si segundos % ciclo < minutos_asalto * 60 { retorna "asaltando" }
+    retorna "descanso"
+}
+funcion segundos_restantes(segundos, minutos_asalto, segundos_descanso) {
+    sea ciclo = minutos_asalto * 60 + segundos_descanso
+    retorna maximo(0, minutos_asalto * 60 - segundos % ciclo)
+}
+sea total_minutes = duracion_total_min
+sea current_round = asalto_actual
+sea phase = fase
+sea seconds_left_in_round = segundos_restantes
+prueba "boxeo-cronometro-asaltos" {
+    afirma duracion_total_min(12, 3, 60) == 47
+    afirma duracion_total_min(3, 3, 60) == 11
+    afirma duracion_total_min(1, 3, 60) == 3
+    afirma asalto_actual(0, 3, 60) == 1
+    afirma asalto_actual(239, 3, 60) == 1
+    afirma asalto_actual(240, 3, 60) == 2
+    afirma fase(100, 3, 60) == "asaltando"
+    afirma fase(200, 3, 60) == "descanso"
+    afirma fase(240, 3, 60) == "asaltando"
+    afirma segundos_restantes(0, 3, 60) == 180
+    afirma segundos_restantes(60, 3, 60) == 120
+    afirma segundos_restantes(200, 3, 60) == 0
+    afirma total_minutes(12, 3, 60) == 47
+    afirma current_round(240, 3, 60) == 2
+    afirma phase(200, 3, 60) == "descanso"
+}

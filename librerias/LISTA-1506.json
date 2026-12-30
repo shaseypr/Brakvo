@@ -22,12 +22,13 @@
   "implementadas_tanda14": 100,
   "implementadas_tanda15": 100,
   "implementadas_tanda16": 100,
-  "implementadas_total": 1375,
+  "implementadas_tanda17": 100,
+  "implementadas_total": 1475,
   "solape_editor_en_catalogo": 25,
   "editor_fuera_de_catalogo": [],
-  "pendientes_del_catalogo": 139,
+  "pendientes_del_catalogo": 39,
   "total_entradas_unicas": 1514,
-  "nota": "La meta anunciada es 1,506; el registro (registro/catalogo.json) tiene 1,514 entradas porque la tanda-01 añadió los 8 módulos reales del editor que faltaban en el catálogo. 1375 implementadas (25 tanda-01 + 25 tanda-02 + 25 tanda-03 + 100 tanda-04 + 100 tanda-05 + 100 tanda-06 + 100 tanda-07 + 100 tanda-08 + 100 tanda-09 + 100 tanda-10 + 100 tanda-11 + 100 tanda-12 + 100 tanda-13 + 100 tanda-14 + 100 tanda-15 + 100 tanda-16 en Brakvo puro) + 139 pendientes. Ninguna pendiente se marca implementada."
+  "nota": "La meta anunciada es 1,506; el registro (registro/catalogo.json) tiene 1,514 entradas porque la tanda-01 añadió los 8 módulos reales del editor que faltaban en el catálogo. 1475 implementadas (25 tanda-01 + 25 tanda-02 + 25 tanda-03 + 100 tanda-04 + 100 tanda-05 + 100 tanda-06 + 100 tanda-07 + 100 tanda-08 + 100 tanda-09 + 100 tanda-10 + 100 tanda-11 + 100 tanda-12 + 100 tanda-13 + 100 tanda-14 + 100 tanda-15 + 100 tanda-16 + 100 tanda-17 en Brakvo puro) + 39 pendientes. Ninguna pendiente se marca implementada."
  },
  "lista": [
   {
@@ -28478,7 +28479,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1268,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/cola-publicacion-suscripcion.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -28500,7 +28501,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1269,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/cola-por-lotes.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -28523,7 +28524,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1270,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/limite-por-minuto.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -28546,7 +28547,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1271,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/limite-por-hora.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -28569,7 +28570,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1272,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/limite-por-dia.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -28592,7 +28593,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1273,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/limite-ventana-deslizante.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -28615,7 +28616,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1274,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/limite-cubeta-tokens.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -28638,7 +28639,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1275,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/limite-cubeta-fugas.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -28660,7 +28661,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1276,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/region-norte-nube.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -28682,7 +28683,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1277,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/region-sur-nube.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -28704,7 +28705,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1278,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/region-este-nube.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -28726,7 +28727,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1279,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/region-oeste-nube.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -28748,7 +28749,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1280,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/region-central-nube.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -28770,7 +28771,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1281,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/multirregion.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -28792,7 +28793,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1282,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/cabeceras-seguridad.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -28814,7 +28815,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1283,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/politica-contrasenas.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -28836,7 +28837,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1284,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/expiracion-tokens.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -28858,7 +28859,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1285,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/rotacion-claves.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -28880,7 +28881,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1286,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/cifrado-en-transito.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -28902,7 +28903,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1287,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/lista-permitidos-ip.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -28924,7 +28925,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1288,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/presupuesto-mensual-nube.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -28946,7 +28947,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1289,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/alerta-gasto-50-porciento.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -28968,7 +28969,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1290,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/alerta-gasto-80-porciento.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -28990,7 +28991,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1291,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/alerta-gasto-100-porciento.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -29012,7 +29013,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1292,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/pronostico-gasto-nube.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -29034,7 +29035,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1293,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/alerta-anomalia-costo.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -29055,7 +29056,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1294,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/reintento-exponencial.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -29076,7 +29077,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1295,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/reintento-lineal.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -29097,7 +29098,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1296,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/reintento-fijo.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -29118,7 +29119,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1297,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/reintento-con-variacion.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -29139,7 +29140,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1298,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/cortocircuito.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -29160,7 +29161,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1299,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/tiempo-espera-servicio.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -29181,7 +29182,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1300,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/chequeo-salud.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -29202,7 +29203,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1301,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/sonda-listo.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -29223,7 +29224,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1302,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/sonda-vivo.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -29244,7 +29245,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1303,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/drenaje-conexiones.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -29265,7 +29266,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1304,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/apagado-ordenado.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -29286,7 +29287,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1305,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/versionado-api-url.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -29307,7 +29308,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1306,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/versionado-api-cabecera.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -29328,7 +29329,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1307,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/deprecacion-api.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -29351,7 +29352,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1308,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/medidas-cocina.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -29374,7 +29375,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1309,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/medidas-hogar.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -29396,7 +29397,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1310,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/temperatura-cotidiana.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -29418,7 +29419,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1311,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/tiempo-cocina.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -29441,7 +29442,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1312,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/porcentajes-cotidianos.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -29463,7 +29464,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1313,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/proporciones-receta.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -29485,7 +29486,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1314,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/velocidad-viaje.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -29507,7 +29508,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1315,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/consumo-gasolina.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -29530,7 +29531,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1316,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/distancias-mapa.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -29552,7 +29553,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1317,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/coordenadas-gps.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -29574,7 +29575,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1318,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/reloj-24h.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -29596,7 +29597,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1319,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/calendario-lunar-practico.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -29618,7 +29619,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1320,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/amanecer-atardecer.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -29640,7 +29641,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1321,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/indice-calor.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -29662,7 +29663,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1322,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/sensacion-frio.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -29684,7 +29685,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1323,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/punto-rocio.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -29706,7 +29707,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1324,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/lluvia-medidas.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -29728,7 +29729,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1325,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/viento-escala.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -29750,7 +29751,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1326,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/presion-atmosferica.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -29772,7 +29773,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1327,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/mareas-practicas.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -29794,7 +29795,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1328,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/fases-sueno.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -29816,7 +29817,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1329,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/hidratacion-diaria.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -29838,7 +29839,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1330,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/pasos-actividad.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -29860,7 +29861,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1331,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/ritmo-corredor.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -29882,7 +29883,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1332,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/energia-hogar.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -29904,7 +29905,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1333,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/foto-exposicion.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -29926,7 +29927,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1334,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/foto-distancia-focal.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -29948,7 +29949,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1335,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/foto-profundidad-campo.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -29970,7 +29971,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1336,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/foto-resolucion-impresion.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -29992,7 +29993,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1337,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/video-tasa-bits.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -30014,7 +30015,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1338,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/video-resoluciones.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -30036,7 +30037,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1339,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/pantalla-aspecto.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -30058,7 +30059,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1340,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/color-rgb-hsl-practico.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -30080,7 +30081,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1341,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/texto-sobre-fondo.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -30102,7 +30103,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1342,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/paleta-foto-temperatura.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -30124,7 +30125,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1343,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/impresion-papel.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -30147,7 +30148,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1344,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/foto-tamanos-redes.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -30169,7 +30170,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1345,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/miniatura-video.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -30191,7 +30192,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1346,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/audio-niveles-db.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -30213,7 +30214,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1347,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/audio-frecuencias-notas.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -30235,7 +30236,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1348,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/audio-muestreo.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -30257,7 +30258,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1349,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/luz-lumenes-hogar.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -30279,7 +30280,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1350,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/sombra-solar.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -30301,7 +30302,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1351,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/cartel-letras.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -30323,7 +30324,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1352,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/foto-encuadre-tercios.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -30345,7 +30346,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1353,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/video-cuadros-segundo.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -30367,7 +30368,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1354,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/imagen-peso-archivo.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -30389,7 +30390,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1355,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/color-imprenta-cmyk.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -30411,7 +30412,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1356,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/pantalla-ppi.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -30433,7 +30434,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1357,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/foto-regla-sunny16.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -30456,7 +30457,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1358,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/beisbol-estadisticas.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -30478,7 +30479,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1359,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/baloncesto-tiros.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -30500,7 +30501,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1360,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/futbol-puntos-liga.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -30522,7 +30523,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1361,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/voleibol-marcador.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -30545,7 +30546,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1362,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/tenis-marcador.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -30567,7 +30568,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1363,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/golf-handicap-practico.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -30589,7 +30590,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1364,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/boliche-puntuacion.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -30612,7 +30613,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1365,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/domino-parejas-pr.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -30634,7 +30635,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1366,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/baraja-espanola-puntos.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -30656,7 +30657,7 @@
    "estado_real": "implementada-tanda-16",
    "en_catalogo": true,
    "posicion_catalogo": 1367,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-16/ajedrez-reloj.brakvo + librerias/tanda-16/pruebas.mjs"
   },
   {
@@ -30670,16 +30671,16 @@
    "para_que_es": "Plan 5K: parciales por kilómetro y ritmo meta.",
    "para_que_en": "5K plan: per-kilometer splits and goal pace.",
    "funciones": [
-    "ritmo_min_km/pace_min_km",
-    "parciales/splits",
-    "velocidad_kmh/speed_kmh",
-    "calorias_aprox/approx_calories"
+    "ritmo_meta/goal_pace",
+    "tiempo_parcial/split_time",
+    "km_semana/weekly_km",
+    "velocidad_kmh/speed_kmh"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1368,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/carrera-5k-plan.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1377,
@@ -30692,16 +30693,16 @@
    "para_que_es": "Maratón: ritmo por milla y parciales de mitad.",
    "para_que_en": "Marathon: per-mile pace and half splits.",
    "funciones": [
-    "ritmo_milla/pace_per_mile",
-    "ritmo_km/pace_per_km",
-    "mitad/half_split",
-    "parcial_10k/split_10k"
+    "ritmo_por_km/pace_per_km",
+    "parcial_km/split_minutes",
+    "geles_necesarios/gels_needed",
+    "ritmo_milla/pace_per_mile"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1369,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/maraton-ritmos.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1378,
@@ -30714,16 +30715,16 @@
    "para_que_es": "Ciclismo: desarrollo, cadencia y velocidad.",
    "para_que_en": "Cycling: gear development, cadence and speed.",
    "funciones": [
-    "desarrollo_m/development_m",
     "velocidad_kmh/speed_kmh",
-    "cadencia_para/cadence_for",
-    "relacion/ratio"
+    "tiempo_min/minutes_for",
+    "metros_por_pedalada/meters_per_pedal_stroke",
+    "velocidad_cadencia/speed_from_cadence"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1370,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/ciclismo-velocidad.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1379,
@@ -30736,16 +30737,16 @@
    "para_que_es": "Natación: ritmo por 100 metros y vueltas de piscina.",
    "para_que_en": "Swimming: pace per 100 meters and pool laps.",
    "funciones": [
-    "ritmo_100m/pace_100m_min",
-    "vueltas/laps",
-    "tiempo_para/time_for",
-    "brazadas_por_largo/strokes_per_length"
+    "ritmo_100m/pace_100m",
+    "tiempo_total/total_seconds",
+    "brazadas_por_minuto/strokes_per_minute",
+    "distancia_por_brazada/distance_per_stroke"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1371,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/natacion-ritmo.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1380,
@@ -30758,16 +30759,16 @@
    "para_que_es": "Boxeo: asaltos, descansos y tiempo total de combate.",
    "para_que_en": "Boxing: rounds, rests and total bout time.",
    "funciones": [
-    "total_minutos/total_minutes",
-    "descansos/rests",
-    "tiempo_pelea/fight_minutes",
-    "asalto_en/round_at"
+    "duracion_total_min/total_minutes",
+    "asalto_actual/current_round",
+    "fase/phase",
+    "segundos_restantes/seconds_left_in_round"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1372,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/boxeo-cronometro-asaltos.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1381,
@@ -30780,16 +30781,16 @@
    "para_que_es": "Cinturones de artes marciales: orden general de colores.",
    "para_que_en": "Martial arts belts: general color order.",
    "funciones": [
-    "orden/order",
-    "nivel/level",
-    "siguiente/next",
+    "orden_cinturon/belt_rank",
+    "siguiente_cinturon/next_belt",
+    "meses_minimos/minimum_months",
     "es_avanzado/is_advanced"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1373,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/artes-marciales-cinturones.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1382,
@@ -30802,16 +30803,17 @@
    "para_que_es": "Pesca: línea, peso y largo en medidas comunes.",
    "para_que_en": "Fishing: line, weight and length in common measures.",
    "funciones": [
-    "libras_a_kg/pounds_to_kg",
-    "kg_a_libras/kg_to_pounds",
     "pulgadas_a_cm/inches_to_cm",
-    "linea_recomendada/recommended_line_lb"
+    "cm_a_pulgadas/cm_to_inches",
+    "libras_a_kg/pounds_to_kg",
+    "peso_estimado_kg/estimated_weight_kg",
+    "es_legal/is_legal_size"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1374,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/pesca-medidas.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1383,
@@ -30824,16 +30826,16 @@
    "para_que_es": "Senderismo: tiempo de ruta con la regla de Naismith.",
    "para_que_en": "Hiking: route time with Naismith rule.",
    "funciones": [
-    "horas/hours",
-    "minutos/minutes",
+    "tiempo_horas/hours_needed",
+    "ritmo_min_km/pace_min_km",
     "agua_litros/water_liters",
     "dificultad/difficulty"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1375,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/senderismo-ruta.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1384,
@@ -30846,16 +30848,16 @@
    "para_que_es": "Camping: peso de mochila y porcentaje del peso corporal.",
    "para_que_en": "Camping: backpack weight and percent of body weight.",
    "funciones": [
-    "peso_total/total_weight",
-    "porcentaje_corporal/body_percent",
-    "es_ligero/is_light",
-    "faltan_kg/kg_to_cut"
+    "peso_total_kg/total_weight_kg",
+    "porcentaje_peso_corporal/body_weight_percent",
+    "categoria_peso/weight_category",
+    "comida_por_dia/food_per_day"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1376,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/camping-equipo-peso.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1385,
@@ -30868,16 +30870,16 @@
    "para_que_es": "Kayak: velocidad, tiempo de ruta y distancia.",
    "para_que_en": "Kayak: speed, route time and distance.",
    "funciones": [
-    "tiempo_horas/time_hours",
-    "distancia/distance",
-    "nudos_a_kmh/knots_to_kmh",
-    "calorias_aprox/approx_calories"
+    "velocidad_kmh/speed_kmh",
+    "tiempo_min/minutes_for",
+    "paladas_totales/total_strokes",
+    "distancia_por_palada_m/meters_per_stroke"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1377,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/kayak-remada.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1386,
@@ -30890,16 +30892,16 @@
    "para_que_es": "Surf práctico: altura de ola y energía aproximada.",
    "para_que_en": "Practical surf: wave height and approximate energy.",
    "funciones": [
-    "pies_a_metros/feet_to_meters",
-    "metros_a_pies/meters_to_feet",
+    "altura_pies/height_feet",
+    "calidad_periodo/period_quality",
     "energia_relativa/relative_energy",
-    "nivel/level"
+    "tabla_recomendada/recommended_board"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1378,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/surf-olas-practico.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1387,
@@ -30912,16 +30914,16 @@
    "para_que_es": "Patineta: promedio de jueces y mejor ronda.",
    "para_que_en": "Skateboarding: judges average and best run.",
    "funciones": [
-    "promedio_jueces/judges_average",
-    "mejor_ronda/best_run",
-    "total/total",
-    "descarta_extremos/trimmed_average"
+    "puntos_truco/trick_points",
+    "total_ronda/run_total",
+    "promedio_truco/trick_average",
+    "nivel_puntos/points_level"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1379,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/patineta-trucos-puntos.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1388,
@@ -30935,15 +30937,15 @@
    "para_que_en": "RPG level curve: experience per level and cumulative.",
    "funciones": [
     "xp_para_nivel/xp_for_level",
-    "xp_acumulada/cumulative_xp",
-    "nivel_con_xp/level_with_xp",
-    "falta_para_siguiente/missing_for_next"
+    "xp_siguiente/xp_to_next",
+    "nivel_desde_xp/level_from_xp",
+    "progreso_porcentaje/progress_percent"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1380,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/curva-niveles-rpg.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1389,
@@ -30957,15 +30959,15 @@
    "para_que_en": "Single elimination: rounds, matches and byes.",
    "funciones": [
     "rondas/rounds",
-    "partidos/matches",
-    "tamano_llave/bracket_size",
-    "byes/byes"
+    "partidos_totales/total_matches",
+    "partidos_ronda/matches_in_round",
+    "exenciones/byes"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1381,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/llave-eliminacion-directa.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1390,
@@ -30978,16 +30980,16 @@
    "para_que_es": "Liga todos contra todos: rondas y partidos totales.",
    "para_que_en": "Round robin league: rounds and total matches.",
    "funciones": [
-    "rondas/rounds",
-    "partidos_por_ronda/matches_per_round",
+    "jornadas/matchdays",
+    "partidos_por_jornada/matches_per_matchday",
     "partidos_totales/total_matches",
-    "ida_y_vuelta/double_round_matches"
+    "puntos/points"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1382,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/liga-calendario-partidos.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1391,
@@ -31000,16 +31002,16 @@
    "para_que_es": "Calendario de contenido: publicaciones por semana y mes.",
    "para_que_en": "Content calendar: posts per week and month.",
    "funciones": [
-    "por_mes/per_month",
-    "por_ano/per_year",
-    "intervalo_dias/interval_days",
-    "fechas/dates"
+    "publicaciones_mes/posts_per_month",
+    "horas_mes/hours_per_month",
+    "dias_entre/days_between",
+    "porcentaje_video/video_percent"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1383,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/calendario-contenido-redes.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1392,
@@ -31022,17 +31024,16 @@
    "para_que_es": "Texto para redes: caracteres, palabras y hashtags.",
    "para_que_en": "Social text: characters, words and hashtags.",
    "funciones": [
-    "caracteres/characters",
-    "palabras/words",
-    "hashtags/hashtags",
+    "limite_plataforma/platform_limit",
     "cabe/fits",
-    "restan/remaining"
+    "restantes/characters_left",
+    "porcentaje_usado/percent_used"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1384,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/texto-redes-limites.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1393,
@@ -31045,16 +31046,16 @@
    "para_que_es": "Hashtags limpios desde frases y listas.",
    "para_que_en": "Clean hashtags from phrases and lists.",
    "funciones": [
-    "desde_frase/from_phrase",
-    "limpiar/clean",
-    "lista/list",
-    "sin_repetir/unique"
+    "es_valido/is_valid",
+    "cantidad_recomendada/recommended_count",
+    "caracteres_totales/total_characters",
+    "promedio_largo/average_length"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1385,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/hashtags-utiles.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1394,
@@ -31067,16 +31068,16 @@
    "para_que_es": "Códigos cortos para enlaces propios desde un número.",
    "para_que_en": "Short codes for your own links from a number.",
    "funciones": [
-    "codigo/code",
-    "numero/number",
-    "largo/length_for",
-    "es_valido/is_valid"
+    "codigo_de_numero/code_from_number",
+    "numero_de_codigo/number_from_code",
+    "combinaciones/combinations",
+    "largo_para_enlaces/length_for_links"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1386,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/enlaces-codigo-corto.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1395,
@@ -31089,16 +31090,16 @@
    "para_que_es": "Formulario de solicitud de servicio: campos y resumen.",
    "para_que_en": "Service request form: fields and summary.",
    "funciones": [
-    "campos/fields",
-    "faltantes/missing",
-    "completo/is_complete",
-    "resumen/summary"
+    "es_valido/is_valid",
+    "prioridad/priority",
+    "tiempo_respuesta_horas/response_hours",
+    "campos_completos/filled_fields"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1387,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/formulario-solicitud-servicio.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1396,
@@ -31111,17 +31112,17 @@
    "para_que_es": "Lectura web accesible: fuente, interlineado y ancho de línea.",
    "para_que_en": "Accessible web reading: font, line height and line width.",
    "funciones": [
-    "interlineado_px/line_height_px",
-    "ancho_linea_ch/line_width_ch",
-    "fuente_minima/minimum_font_px",
-    "rem_a_px/rem_to_px",
-    "px_a_rem/px_to_rem"
+    "escala_texto/scale_text",
+    "cumple_minimo/meets_minimum",
+    "interlineado/line_height",
+    "ancho_linea_caracteres/line_width_characters",
+    "es_ancho_comodo/is_comfortable_width"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1388,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/accesibilidad-lectura-web.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1397,
@@ -31134,16 +31135,16 @@
    "para_que_es": "Navegación por teclado: orden de foco y atajos claros.",
    "para_que_en": "Keyboard navigation: focus order and clear shortcuts.",
    "funciones": [
-    "siguiente_foco/next_focus",
-    "anterior_foco/previous_focus",
-    "es_tecla_activacion/is_activation_key",
-    "orden_valido/valid_order"
+    "tiempo_teclado_seg/keyboard_seconds",
+    "es_alcanzable/is_reachable",
+    "saltos_necesarios/jumps_needed",
+    "porcentaje_alcanzable/reachable_percent"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1389,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/accesibilidad-teclado.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1398,
@@ -31156,16 +31157,16 @@
    "para_que_es": "Contraste de botones web y texto grande accesible.",
    "para_que_en": "Web button contrast and accessible large text.",
    "funciones": [
-    "ratio/ratio",
+    "luminancia/luminance",
+    "relacion_contraste/contrast_ratio",
     "cumple_aa/meets_aa",
-    "cumple_aaa/meets_aaa",
     "nivel/level"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1390,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/contraste-botones-web.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1399,
@@ -31178,16 +31179,16 @@
    "para_que_es": "Texto alternativo de imágenes: largo y plantilla útil.",
    "para_que_en": "Image alt text: length and useful template.",
    "funciones": [
-    "largo_ok/length_ok",
-    "plantilla/template",
-    "es_decorativa/is_decorative",
-    "empieza_bien/starts_well"
+    "es_valido/is_valid",
+    "puntaje/score",
+    "necesita_alt/needs_alt",
+    "porcentaje_con_alt/percent_with_alt"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1391,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/imagenes-alt-texto.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1400,
@@ -31200,16 +31201,17 @@
    "para_que_es": "Subtítulos: caracteres por segundo y duración de línea.",
    "para_que_en": "Subtitles: characters per second and line duration.",
    "funciones": [
-    "cps/chars_per_second",
-    "segundos_para/seconds_for",
+    "caracteres_por_segundo/characters_per_second",
     "es_legible/is_readable",
-    "lineas/lines"
+    "duracion_minima/minimum_duration",
+    "lineas_necesarias/lines_needed",
+    "formato_tiempo/format_time"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1392,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/video-subtitulos-tiempos.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1401,
@@ -31222,16 +31224,16 @@
    "para_que_es": "Podcast web: duración, tamaño y marcas de capítulo.",
    "para_que_en": "Web podcast: duration, size and chapter marks.",
    "funciones": [
-    "tamano_mb/size_mb",
-    "minutos_en_mb/minutes_in_mb",
-    "marca_capitulo/chapter_mark",
-    "capitulos/chapters"
+    "reproductor_html/player_html",
+    "tiempo_formato/time_format",
+    "enlace_minuto/timestamp_link",
+    "minutos_a_velocidad/playback_minutes"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1393,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/audio-podcast-web.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1402,
@@ -31244,16 +31246,16 @@
    "para_que_es": "Boletín por correo: asunto, preencabezado y largo ideal.",
    "para_que_en": "Email newsletter: subject, preheader and ideal length.",
    "funciones": [
-    "largo_asunto/subject_length",
-    "asunto_ideal/ideal_subject",
-    "preencabezado/preheader",
-    "palabras_asunto/subject_words"
+    "largo_ideal/ideal_length",
+    "tiene_gancho/has_hook",
+    "puntaje/score",
+    "variantes/variants"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1394,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/boletin-correo-asuntos.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1403,
@@ -31266,16 +31268,16 @@
    "para_que_es": "Página de aterrizaje: secciones clave y orden sugerido.",
    "para_que_en": "Landing page: key sections and suggested order.",
    "funciones": [
-    "secciones/sections",
-    "faltantes/missing",
-    "completa/is_complete",
-    "posicion/position"
+    "secciones_recomendadas/recommended_sections",
+    "puntaje_pagina/page_score",
+    "faltan/missing_sections",
+    "orden_valido/valid_order"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1395,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/pagina-aterrizaje-secciones.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1404,
@@ -31288,16 +31290,16 @@
    "para_que_es": "Moderación de comentarios con lista propia de palabras.",
    "para_que_en": "Comment moderation with your own word list.",
    "funciones": [
-    "contiene/contains_word",
-    "ocultar/hide_words",
-    "enlaces/links",
-    "mayusculas_pct/caps_percent"
+    "enlaces_en/link_count",
+    "mayusculas_pct/caps_percent",
+    "riesgo/risk_score",
+    "decision/decision"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1396,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/moderacion-comentarios-web.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1405,
@@ -31310,16 +31312,17 @@
    "para_que_es": "Reservas de mesa: cupo por turno y mesas necesarias.",
    "para_que_en": "Table reservations: seats per seating and tables needed.",
    "funciones": [
-    "cupo_turno/seats_per_seating",
-    "mesas_para/tables_for",
-    "quedan/seats_left",
-    "turnos/seatings"
+    "mesas_necesarias/tables_needed",
+    "quedan_libres/tables_left",
+    "deposito/deposit_amount",
+    "horario_valido/valid_time",
+    "confirmacion/confirmation_text"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1397,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/reservas-mesa-web.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1406,
@@ -31332,16 +31335,16 @@
    "para_que_es": "Menú de restaurante web: precios, categorías y etiquetas.",
    "para_que_en": "Restaurant menu web: prices, categories and tags.",
    "funciones": [
-    "precio_texto/price_text",
-    "por_categoria/by_category",
-    "precio_promedio/average_price",
-    "con_etiqueta/with_tag"
+    "precio_formato/price_format",
+    "con_ivu/with_tax",
+    "plato_html/dish_html",
+    "total_con_ivu/total_with_tax"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1398,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/menu-restaurante-web.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1407,
@@ -31354,16 +31357,16 @@
    "para_que_es": "Catálogo web: buscar, filtrar por precio y ordenar.",
    "para_que_en": "Web catalog: search, filter by price and sort.",
    "funciones": [
-    "buscar/search",
-    "hasta_precio/up_to_price",
-    "ordenar_precio/sort_by_price",
-    "en_oferta/on_sale"
+    "precio_final/final_price",
+    "etiqueta_descuento/discount_label",
+    "estado_stock/stock_status",
+    "tarjeta_html/card_html"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1399,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/catalogo-productos-web.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1408,
@@ -31378,14 +31381,14 @@
    "funciones": [
     "promedio/average",
     "distribucion/distribution",
-    "positivas_pct/positive_percent",
-    "total/total"
+    "porcentaje_positivas/positive_percent",
+    "estrellas_texto/stars_text"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1400,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/opiniones-clientes-web.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1409,
@@ -31398,16 +31401,15 @@
    "para_que_es": "Preguntas frecuentes: buscar respuesta por palabras clave.",
    "para_que_en": "FAQ: find an answer by keywords.",
    "funciones": [
-    "buscar/search",
-    "mejor/best",
-    "categorias/categories",
-    "contar/count"
+    "ancla/anchor",
+    "faq_html/faq_html",
+    "buscar/search_faqs"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1401,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/preguntas-frecuentes-web.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1410,
@@ -31420,16 +31422,16 @@
    "para_que_es": "Enlace de mapa desde una dirección escrita.",
    "para_que_en": "Map link from a written address.",
    "funciones": [
-    "enlace/link",
-    "enlace_coordenadas/coordinate_link",
-    "direccion_corta/short_address",
-    "tiene_zip/has_zip"
+    "codificar/url_encode",
+    "enlace_mapa/maps_link",
+    "enlace_ruta/directions_link",
+    "enlace_coordenadas/coordinates_link"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1402,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/enlace-direccion-mapa.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1411,
@@ -31442,16 +31444,16 @@
    "para_que_es": "Enlace de mensaje para comercio con teléfono de PR.",
    "para_que_en": "Message link for a shop with a PR phone number.",
    "funciones": [
-    "telefono_limpio/clean_phone",
-    "enlace/link",
-    "es_pr/is_pr_number",
-    "formato/format"
+    "solo_digitos/digits_only",
+    "enlace_whatsapp/whatsapp_link",
+    "enlace_sms/sms_link",
+    "enlace_correo/mailto_link"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1403,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/enlace-mensaje-comercio.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1412,
@@ -31464,16 +31466,17 @@
    "para_que_es": "Contenido para códigos QR: texto, wifi y contacto.",
    "para_que_en": "QR code content: text, wifi and contact.",
    "funciones": [
-    "texto/text",
-    "wifi/wifi",
-    "telefono/phone",
-    "correo/email"
+    "qr_wifi/wifi_qr",
+    "qr_enlace/url_qr",
+    "qr_correo/email_qr",
+    "qr_telefono/phone_qr",
+    "cabe_en_qr/fits_qr"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1404,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/qr-contenido-practico.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1413,
@@ -31486,16 +31489,16 @@
    "para_que_es": "Tarjeta de contacto vCard en texto listo para guardar.",
    "para_que_en": "Contact vCard as text ready to save.",
    "funciones": [
-    "crear/create",
-    "lineas/lines",
-    "es_vcard/is_vcard",
-    "campo/field"
+    "vcard/make_vcard",
+    "nombre_archivo/file_name",
+    "telefono_formato/phone_format",
+    "correo_valido/valid_email"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1405,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/vcard-contacto.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1414,
@@ -31508,16 +31511,16 @@
    "para_que_es": "Evento de calendario en formato ICS desde la web.",
    "para_que_en": "Calendar event in ICS format from the web.",
    "funciones": [
-    "crear_ics/create_ics",
-    "duracion_min/duration_minutes",
-    "es_ics/is_ics",
-    "titulo/title_of"
+    "fecha_ics/ics_datetime",
+    "ics_evento/ics_text",
+    "enlace_google/google_calendar_link",
+    "duracion_minutos/duration_minutes"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1406,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/calendario-evento-web.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1415,
@@ -31530,16 +31533,16 @@
    "para_que_es": "Encuesta rápida web: porcentajes y opción ganadora.",
    "para_que_en": "Quick web poll: percentages and winning option.",
    "funciones": [
-    "porcentajes/percentages",
-    "ganadora/winner_index",
-    "total/total",
-    "margen/margin"
+    "total_votos/total_votes",
+    "porcentaje/option_percent",
+    "ganador/winner_index",
+    "barra_html/bar_html"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1407,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/encuesta-rapida-web.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1416,
@@ -31552,16 +31555,16 @@
    "para_que_es": "Presupuesto 50/30/20: necesidades, gustos y ahorro.",
    "para_que_en": "50/30/20 budget: needs, wants and savings.",
    "funciones": [
-    "reparto/split",
-    "ahorro_anual/yearly_savings",
-    "pct_real/actual_percent",
-    "sobra/leftover"
+    "necesidades/needs_amount",
+    "gustos/wants_amount",
+    "ahorro/savings_amount",
+    "evaluar/evaluate_budget"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1408,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/finanzas-presupuesto-503020.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1417,
@@ -31574,16 +31577,17 @@
    "para_que_es": "Fondo de emergencia: meta por meses de gastos.",
    "para_que_en": "Emergency fund: goal by months of expenses.",
    "funciones": [
-    "meta/goal",
-    "ahorro_mensual/monthly_saving",
+    "meta/fund_goal",
+    "meses_para_meta/months_to_goal",
+    "aporte_necesario/monthly_needed",
     "meses_cubiertos/months_covered",
-    "progreso_pct/progress_percent"
+    "nivel/fund_level"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1409,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/finanzas-fondo-emergencia.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1418,
@@ -31596,16 +31600,16 @@
    "para_que_es": "Interés compuesto con aportación mensual.",
    "para_que_en": "Compound interest with monthly contribution.",
    "funciones": [
-    "valor_futuro/future_value",
-    "aportado/contributed",
+    "monto_final/future_value",
     "interes_ganado/interest_earned",
+    "con_aportes/with_contributions",
     "regla_72/rule_of_72"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1410,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/finanzas-interes-compuesto.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1419,
@@ -31618,16 +31622,16 @@
    "para_que_es": "Tarjeta: meses para saldar pagando una cantidad fija.",
    "para_que_en": "Card: months to pay off with a fixed payment.",
    "funciones": [
-    "meses/months",
-    "interes_total/total_interest",
-    "pago_minimo_aprox/approx_minimum",
-    "utilizacion/utilization"
+    "pago_minimo/minimum_payment",
+    "interes_mensual/monthly_interest",
+    "meses_para_saldar/months_to_payoff",
+    "total_intereses/total_interest"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1411,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/finanzas-tarjeta-pago-minimo.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1420,
@@ -31640,16 +31644,16 @@
    "para_que_es": "Uso de crédito: porcentaje y pago para bajarlo.",
    "para_que_en": "Credit use: percent and payment to lower it.",
    "funciones": [
-    "porcentaje/percent",
-    "pago_para_meta/payment_to_target",
-    "nivel/level",
-    "limite_para/limit_for"
+    "utilizacion/utilization_percent",
+    "utilizacion_total/overall_utilization",
+    "nivel/utilization_level",
+    "pago_para_bajar/payment_to_reach"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1412,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/finanzas-credito-utilizacion.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1421,
@@ -31662,17 +31666,17 @@
    "para_que_es": "IVU de Puerto Rico: añadir, separar y total con impuesto.",
    "para_que_en": "Puerto Rico sales tax: add, separate and total with tax.",
    "funciones": [
-    "tasa/rate",
+    "tasa/tax_rate",
     "ivu/tax_amount",
-    "total/total",
-    "precio_sin_ivu/price_without_tax",
-    "ivu_incluido/tax_included"
+    "total_con_ivu/total_with_tax",
+    "precio_sin_ivu/price_before_tax",
+    "desglose/tax_breakdown"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1413,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/comercio-ivu-pr.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1422,
@@ -31685,16 +31689,17 @@
    "para_que_es": "Registro de pagos móviles en PR: teléfono y referencia.",
    "para_que_en": "PR mobile payment records: phone and reference.",
    "funciones": [
-    "telefono_valido/valid_phone",
-    "referencia/reference",
-    "monto_texto/amount_text",
-    "resumen/summary"
+    "registro/make_record",
+    "total_registros/records_total",
+    "total_por_persona/total_by_person",
+    "conteo/record_count",
+    "promedio_pago/average_payment"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1414,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/pago-movil-pr-registro.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1423,
@@ -31707,16 +31712,16 @@
    "para_que_es": "Precio de venta local desde costo y margen deseado.",
    "para_que_en": "Local selling price from cost and desired margin.",
    "funciones": [
-    "precio/price",
-    "con_ivu/with_tax",
+    "precio_con_margen/price_with_margin",
+    "margen/margin_percent",
     "ganancia/profit",
-    "margen_real/actual_margin"
+    "precio_sugerido/suggested_price"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1415,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/comercio-precio-venta-local.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1424,
@@ -31730,15 +31735,16 @@
    "para_que_en": "Inventory: reorder point and days of stock.",
    "funciones": [
     "punto_reorden/reorder_point",
-    "dias_existencia/days_of_stock",
-    "pedir/order_quantity",
-    "necesita_pedir/needs_order"
+    "stock_seguridad/safety_stock",
+    "debe_reordenar/should_reorder",
+    "cantidad_pedido/order_quantity",
+    "dias_de_stock/days_of_stock"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1416,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/comercio-inventario-reorden.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1425,
@@ -31751,16 +31757,18 @@
    "para_que_es": "Horas de empleados por semana y horas extra.",
    "para_que_en": "Employee hours per week and overtime.",
    "funciones": [
-    "horas_semana/week_hours",
+    "horas_turno/shift_hours",
+    "horas_con_descanso/hours_with_break",
+    "pago_turno/shift_pay",
     "horas_extra/overtime_hours",
-    "horas_regulares/regular_hours",
-    "promedio_dia/daily_average"
+    "pago_semanal/weekly_pay",
+    "formato_horas/hours_format"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1417,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/comercio-turnos-empleados-horas.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1426,
@@ -31773,16 +31781,16 @@
    "para_que_es": "Pago de horas extra a tiempo y medio.",
    "para_que_en": "Overtime pay at time and a half.",
    "funciones": [
-    "pago_total/total_pay",
+    "horas_extra/overtime_hours",
     "tarifa_extra/overtime_rate",
-    "solo_extra/overtime_only",
-    "bruto_semanal/weekly_gross"
+    "pago_semana/weekly_pay",
+    "costo_extra_equipo/team_overtime_cost"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1418,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/comercio-nomina-horas-extra.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1427,
@@ -31795,16 +31803,16 @@
    "para_que_es": "Cuenta de grupo: dividir total, propina e IVU.",
    "para_que_en": "Group bill: split total, tip and tax.",
    "funciones": [
+    "monto_propina/tip_amount",
+    "total_con_cargos/total_with_charges",
     "por_persona/per_person",
-    "total/total",
-    "propina/tip",
-    "ivu/tax"
+    "reparto_igual/equal_split"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1419,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/cuenta-grupo-restaurante.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1428,
@@ -31817,16 +31825,16 @@
    "para_que_es": "Alquiler contra compra: costo simple en varios años.",
    "para_que_en": "Rent versus buy: simple cost over several years.",
    "funciones": [
-    "costo_alquiler/rent_cost",
-    "costo_compra_simple/simple_buy_cost",
-    "diferencia/difference",
-    "anos_equilibrio/break_even_years"
+    "pago_mensual_hipoteca/mortgage_monthly_payment",
+    "inicial_necesario/down_payment_needed",
+    "total_intereses/total_interest",
+    "costo_alquiler_anos/rent_cost_years"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1420,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/finanzas-alquiler-vs-comprar.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1429,
@@ -31839,16 +31847,16 @@
    "para_que_es": "Costo del auto por milla: gasolina y mantenimiento.",
    "para_que_en": "Car cost per mile: fuel and maintenance.",
    "funciones": [
-    "gasolina_por_milla/fuel_per_mile",
-    "total_por_milla/total_per_mile",
+    "costo_por_milla/cost_per_mile",
+    "costo_gasolina_milla/fuel_cost_per_mile",
     "costo_viaje/trip_cost",
-    "costo_anual/yearly_cost"
+    "costo_anual/annual_cost"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1421,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/finanzas-auto-costo-milla.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1430,
@@ -31861,16 +31869,16 @@
    "para_que_es": "Seguro: deducible, pago de la aseguradora y conveniencia.",
    "para_que_en": "Insurance: deductible, insurer payment and worth filing.",
    "funciones": [
+    "paga_asegurado/insured_pays",
     "paga_aseguradora/insurer_pays",
-    "pagas_tu/you_pay",
-    "conviene_reclamar/worth_filing",
-    "ahorro_prima/premium_saving"
+    "conviene_reclamar/worth_claiming",
+    "ahorro_prima/premium_savings"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1422,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/finanzas-seguro-deducible.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1431,
@@ -31883,16 +31891,16 @@
    "para_que_es": "Recordatorios de citas: cuándo avisar y texto listo.",
    "para_que_en": "Appointment reminders: when to notify and ready text.",
    "funciones": [
-    "avisar_en/notify_at",
-    "texto/text",
-    "horas_para/hours_until",
-    "es_hoy/is_today"
+    "falta_minutos/minutes_until",
+    "cuando_recordar/remind_at",
+    "texto_recordatorio/reminder_text",
+    "pendientes_en_ventana/pending_in_window"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1423,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/comercio-citas-recordatorio.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1432,
@@ -31905,16 +31913,17 @@
    "para_que_es": "Lista de espera: posición y tiempo estimado.",
    "para_que_en": "Waitlist: position and estimated time.",
    "funciones": [
-    "tiempo_estimado_min/estimated_wait_minutes",
     "posicion/position_of",
-    "siguiente/next_up",
-    "quedan/remaining"
+    "siguiente/next_in_line",
+    "espera_estimada_min/estimated_wait_minutes",
+    "agregar_si_no_esta/add_if_absent",
+    "quitar/remove_name"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1424,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/comercio-lista-espera.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1433,
@@ -31927,16 +31936,16 @@
    "para_que_es": "Entregas locales: tarifa por distancia y envío gratis.",
    "para_que_en": "Local deliveries: fee by distance and free shipping.",
    "funciones": [
-    "tarifa/fee",
-    "gratis_desde/free_from",
-    "total_con_entrega/total_with_delivery",
-    "zona/zone"
+    "cargo_entrega/delivery_fee",
+    "tiempo_estimado_min/estimated_minutes",
+    "entrega_gratis_desde/free_delivery_from",
+    "total_con_entrega/total_with_delivery"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1425,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/comercio-entrega-zonas-pr.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1434,
@@ -31949,16 +31958,16 @@
    "para_que_es": "Horario semanal del negocio: abierto ahora y horas totales.",
    "para_que_en": "Shop weekly hours: open now and total hours.",
    "funciones": [
-    "abierto/open_now",
+    "horas_dia/day_hours",
     "horas_semana/week_hours",
-    "dias_abierto/open_days",
-    "cierra_en/closes_at"
+    "abierto_en/is_open_at",
+    "dias_abiertos/open_days"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1426,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/horario-negocio-semana.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1435,
@@ -31971,16 +31980,16 @@
    "para_que_es": "Meta de viaje: ahorro semanal y diario.",
    "para_que_en": "Travel goal: weekly and daily saving.",
    "funciones": [
-    "semanal/weekly",
-    "diario/daily",
-    "semanas_para/weeks_needed",
+    "falta/amount_left",
+    "ahorro_mensual_necesario/monthly_saving_needed",
+    "meses_para_meta/months_to_goal",
     "progreso_pct/progress_percent"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1427,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/finanzas-metas-viaje.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1436,
@@ -31993,16 +32002,16 @@
    "para_que_es": "Deudas bola de nieve: orden por balance menor.",
    "para_que_en": "Snowball debts: order by smallest balance.",
    "funciones": [
-    "orden/order",
-    "total/total",
-    "pago_minimo_total/total_minimum",
-    "primera/first"
+    "orden_bola_nieve/snowball_order",
+    "total_deuda/total_debt",
+    "meses_para_saldar/months_to_pay_off",
+    "pago_liberado/freed_payment"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1428,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/finanzas-deuda-bola-nieve.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1437,
@@ -32015,16 +32024,16 @@
    "para_que_es": "Deudas avalancha: orden por interés mayor.",
    "para_que_en": "Avalanche debts: order by highest interest.",
    "funciones": [
-    "orden/order",
-    "interes_anual_aprox/approx_yearly_interest",
-    "tasa_promedio/average_rate",
-    "primera/first"
+    "indices_por_tasa/indices_by_rate",
+    "interes_mensual/monthly_interest",
+    "ahorro_interes/interest_saved",
+    "tasa_promedio_ponderada/weighted_average_rate"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1429,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/finanzas-deuda-avalancha.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1438,
@@ -32037,16 +32046,16 @@
    "para_que_es": "Descuento por volumen con niveles de cantidad.",
    "para_que_en": "Volume discount with quantity tiers.",
    "funciones": [
-    "pct/pct_off",
+    "pct_descuento/discount_percent",
     "precio_unitario/unit_price",
-    "total/total",
+    "total/total_price",
     "ahorro/savings"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1430,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/comercio-descuento-volumen.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1439,
@@ -32059,16 +32068,16 @@
    "para_que_es": "Costo de receta para vender: por porción y precio sugerido.",
    "para_que_en": "Recipe cost for selling: per serving and suggested price.",
    "funciones": [
-    "costo_total/total_cost",
-    "por_porcion/per_serving",
-    "precio_sugerido/suggested_price",
-    "ganancia_porcion/profit_per_serving"
+    "costo_ingredientes/ingredients_cost",
+    "costo_porcion/cost_per_serving",
+    "precio_venta/sale_price",
+    "margen_real/actual_margin_percent"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1431,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/comercio-costo-receta-venta.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1440,
@@ -32081,16 +32090,16 @@
    "para_que_es": "Feria artesanal: cuota de mesa y ventas para cubrirla.",
    "para_que_en": "Craft fair: booth fee and sales to cover it.",
    "funciones": [
-    "ventas_para_cubrir/sales_to_cover",
-    "ganancia/profit",
-    "margen_pct/margin_percent",
-    "ticket_promedio/average_ticket"
+    "ganancia_neta/net_profit",
+    "ventas_para_equilibrio/break_even_sales",
+    "ticket_promedio/average_ticket",
+    "margen_sobre_ventas/margin_on_sales_percent"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1432,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/comercio-feria-artesanal.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1441,
@@ -32103,16 +32112,16 @@
    "para_que_es": "Coordenadas aproximadas de municipios de Puerto Rico.",
    "para_que_en": "Approximate coordinates of Puerto Rico municipalities.",
    "funciones": [
-    "buscar/lookup",
-    "existe/has",
-    "contar/count",
-    "nombres/names"
+    "coordenadas/coordinates",
+    "latitud/latitude",
+    "longitud/longitude",
+    "municipios/municipalities"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1433,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/municipios-pr-coordenadas.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1442,
@@ -32125,16 +32134,16 @@
    "para_que_es": "Distancia en línea recta entre municipios de PR.",
    "para_que_en": "Straight-line distance between PR municipalities.",
    "funciones": [
-    "km/km",
-    "millas/miles",
-    "horas_manejo_aprox/approx_drive_hours",
-    "mas_cercano/nearest_of"
+    "km_entre_municipios/km_between_towns",
+    "millas_entre_municipios/miles_between_towns",
+    "minutos_manejo_aprox/approx_drive_minutes",
+    "mas_cercano/nearest_town"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1434,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/municipios-pr-distancias.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1443,
@@ -32147,16 +32156,16 @@
    "para_que_es": "Playas conocidas de PR: municipio y coordenadas aprox.",
    "para_que_en": "Well-known PR beaches: municipality and approx coordinates.",
    "funciones": [
-    "buscar/lookup",
-    "municipio/municipality",
-    "contar/count",
-    "distancia_km/distance_km"
+    "coordenadas_playa/beach_coordinates",
+    "municipio_playa/beach_town",
+    "playas/beaches",
+    "conocida_para_surf/known_for_surf"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1435,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/playas-pr-datos.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1444,
@@ -32169,16 +32178,17 @@
    "para_que_es": "Picos altos de PR con altura aproximada en metros.",
    "para_que_en": "Tall PR peaks with approximate height in meters.",
    "funciones": [
-    "altura_m/height_m",
+    "altura_m/height_meters",
     "altura_pies/height_feet",
-    "mas_alto/tallest",
-    "sobre_mil/above_1000m"
+    "montanas/mountains",
+    "mas_alta/highest",
+    "diferencia_altura/height_difference"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1436,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/montanas-pr-datos.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1445,
@@ -32191,16 +32201,17 @@
    "para_que_es": "Escala Saffir-Simpson por viento sostenido en mph.",
    "para_que_en": "Saffir-Simpson scale by sustained wind in mph.",
    "funciones": [
-    "categoria/category",
-    "es_huracan/is_hurricane",
-    "es_mayor/is_major",
-    "kmh/kmh"
+    "categoria_numero/category_number",
+    "nombre_categoria/category_name",
+    "mph_a_kmh/mph_to_kmh",
+    "kmh_a_mph/kmh_to_mph",
+    "es_mayor/is_major"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1437,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/clima-escala-huracan.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1446,
@@ -32213,17 +32224,17 @@
    "para_que_es": "Lluvia acumulada: totales, promedios y días de lluvia.",
    "para_que_en": "Rainfall totals: sums, averages and rainy days.",
    "funciones": [
-    "total/total",
-    "promedio/average",
-    "dias_lluvia/rainy_days",
-    "maximo/maximum",
-    "pct_del_mes/month_percent"
+    "total_pulgadas/total_inches",
+    "promedio_diario/daily_average",
+    "dia_mas_lluvioso/wettest_day",
+    "dias_con_lluvia/rainy_days",
+    "pulgadas_a_mm/inches_to_mm"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1438,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/clima-lluvia-acumulada.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1447,
@@ -32236,16 +32247,17 @@
    "para_que_es": "Datos de la Luna: ciclo, iluminación y próxima fase.",
    "para_que_en": "Moon data: cycle, illumination and next phase.",
    "funciones": [
-    "ciclo_dias/cycle_days",
+    "edad_desde_nueva/age_since_new",
+    "nombre_fase/phase_name",
     "iluminacion_pct/illumination_percent",
-    "nombre/phase_name",
-    "cuarto/quarter"
+    "es_creciente/is_waxing",
+    "dias_para_llena/days_to_full"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1439,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/astro-fase-lunar-datos.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1448,
@@ -32258,16 +32270,17 @@
    "para_que_es": "Planetas: periodo orbital en años y distancia en UA.",
    "para_que_en": "Planets: orbital period in years and distance in AU.",
    "funciones": [
-    "periodo_anos/period_years",
     "distancia_ua/distance_au",
-    "orden/order",
-    "es_gaseoso/is_gas_giant"
+    "periodo_anos/orbital_period_years",
+    "diametro_km/diameter_km",
+    "lunas/moons",
+    "planetas/planets"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1440,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/astro-planetas-datos.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1449,
@@ -32280,16 +32293,16 @@
    "para_que_es": "Constelación destacada del hemisferio norte por mes.",
    "para_que_en": "Notable northern hemisphere constellation by month.",
    "funciones": [
-    "del_mes/for_month",
-    "es_visible_noche/is_night_visible",
-    "contar/count",
-    "lista/list"
+    "signo_del_mes/zodiac_sign_of_month",
+    "visibles_en_mes/visible_in_month",
+    "mes_de_signo/month_of_sign",
+    "es_mes_valido/is_valid_month"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1441,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/astro-constelaciones-mes.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1450,
@@ -32302,16 +32315,17 @@
    "para_que_es": "Eclipses: tipos, ciclo de Saros y seguridad para mirar.",
    "para_que_en": "Eclipses: types, Saros cycle and viewing safety.",
    "funciones": [
-    "tipos_solares/solar_types",
-    "tipos_lunares/lunar_types",
-    "saros_anos/saros_years",
-    "mirar_seguro/safe_viewing"
+    "tipo_eclipse/eclipse_type",
+    "cobertura_pct/coverage_percent",
+    "es_anular/is_annular",
+    "es_total/is_total",
+    "siguiente_saros/next_saros_year"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1442,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/astro-eclipses-conceptos.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1451,
@@ -32324,16 +32338,16 @@
    "para_que_es": "Rumbo de brújula: grados a punto cardinal de 16 vientos.",
    "para_que_en": "Compass bearing: degrees to 16-wind cardinal point.",
    "funciones": [
-    "punto/point",
-    "grados_de/degrees_of",
-    "opuesto/opposite",
-    "es_cardinal/is_cardinal"
+    "normalizar_grados/normalize_degrees",
+    "punto_cardinal/cardinal_point",
+    "opuesto/opposite_bearing",
+    "diferencia_grados/bearing_difference"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1443,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/mapas-rumbo-compas.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1452,
@@ -32346,16 +32360,16 @@
    "para_que_es": "Escala de mapa: distancia real desde centímetros.",
    "para_que_en": "Map scale: real distance from centimeters.",
    "funciones": [
-    "km_reales/real_km",
-    "cm_en_mapa/map_cm",
-    "metros_reales/real_meters",
-    "escala_texto/scale_text"
+    "distancia_real_km/real_distance_km",
+    "distancia_mapa_cm/map_distance_cm",
+    "escala_para/scale_for",
+    "texto_escala/scale_text"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1444,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/mapas-escala-distancia.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1453,
@@ -32368,16 +32382,16 @@
    "para_que_es": "Lista de documentos genéricos: progreso y faltantes.",
    "para_que_en": "Generic document checklist: progress and missing items.",
    "funciones": [
-    "faltantes/missing",
-    "progreso_pct/progress_percent",
-    "completa/is_complete",
-    "siguiente/next"
+    "porcentaje_listo/percent_ready",
+    "faltantes/missing_documents",
+    "completo/is_complete",
+    "resumen/summary"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1445,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/documentos-lista-verificacion.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1454,
@@ -32390,16 +32404,16 @@
    "para_que_es": "Vencimientos de documentos: días restantes y estado.",
    "para_que_en": "Document expirations: days left and status.",
    "funciones": [
-    "dias_restantes/days_left",
-    "estado/status",
-    "renovar_antes/renew_by",
-    "meses_restantes/months_left"
+    "dias_restantes/days_remaining",
+    "estado/expiry_status",
+    "renovar_antes_de/renew_by_day",
+    "urge/needs_renewal"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1446,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/documentos-vencimientos.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1455,
@@ -32412,16 +32426,16 @@
    "para_que_es": "Despensa: caducidad, faltantes y lista de compra.",
    "para_que_en": "Pantry: expiration, missing items and shopping list.",
    "funciones": [
+    "vencidos/expired_items",
     "por_vencer/expiring_soon",
-    "vencidos/expired",
-    "faltantes/missing",
-    "contar/count"
+    "mas_urgente/most_urgent",
+    "estado_producto/item_status"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1447,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/hogar-despensa-caducidad.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1456,
@@ -32434,16 +32448,16 @@
    "para_que_es": "Lista de compra: agrupar por pasillo y total estimado.",
    "para_que_en": "Grocery list: group by aisle and estimated total.",
    "funciones": [
-    "total_estimado/estimated_total",
-    "por_pasillo/by_aisle",
-    "pasillos/aisles",
-    "articulos/items"
+    "total_articulos/total_items",
+    "costo_total/total_cost",
+    "faltan_por_comprar/remaining_to_buy",
+    "presupuesto_alcanza/fits_budget"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1448,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/hogar-lista-compra.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1457,
@@ -32456,16 +32470,16 @@
    "para_que_es": "Agua en el hogar: galones por uso y costo mensual.",
    "para_que_en": "Home water: gallons per use and monthly cost.",
    "funciones": [
-    "ducha_galones/shower_gallons",
-    "inodoro_galones/toilet_gallons",
-    "lavadora_galones/washer_gallons",
-    "costo_mensual/monthly_cost"
+    "litros_por_dia/liters_per_day",
+    "costo_mensual/monthly_cost",
+    "ahorro_ducha/shower_savings",
+    "litros_a_galones/liters_to_gallons"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1449,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/hogar-consumo-agua.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1458,
@@ -32478,16 +32492,16 @@
    "para_que_es": "Calendario de limpieza por frecuencia de cada tarea.",
    "para_que_en": "Cleaning schedule by task frequency.",
    "funciones": [
-    "proxima/next_date",
     "toca_hoy/due_today",
-    "veces_mes/times_per_month",
-    "atrasada_dias/overdue_days"
+    "proxima_limpieza/next_cleaning_day",
+    "dias_atraso/days_overdue",
+    "tarea_del_dia/task_for_weekday"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1450,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/hogar-limpieza-calendario.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1459,
@@ -32500,16 +32514,16 @@
    "para_que_es": "Riego de plantas: frecuencia guía y próximo riego.",
    "para_que_en": "Plant watering: guide frequency and next watering.",
    "funciones": [
-    "cada_dias/every_days",
-    "proximo/next_watering",
-    "veces_mes/times_per_month",
-    "necesita_agua/needs_water"
+    "toca_regar/needs_watering",
+    "litros_por_semana/liters_per_week",
+    "proximo_riego/next_watering_day",
+    "intervalo_ajustado/heat_adjusted_interval"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1451,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/hogar-plantas-riego.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1460,
@@ -32522,16 +32536,16 @@
    "para_que_es": "Edad de mascotas en años humanos aproximados, educativo.",
    "para_que_en": "Pet age in approximate human years, educational.",
    "funciones": [
-    "perro/dog_years",
-    "gato/cat_years",
-    "etapa_perro/dog_stage",
-    "meses_a_anos/months_to_years"
+    "edad_humana_perro/dog_human_years",
+    "edad_humana_gato/cat_human_years",
+    "etapa_perro/dog_life_stage",
+    "etapa_gato/cat_life_stage"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1452,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/hogar-mascotas-edad.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1461,
@@ -32544,16 +32558,16 @@
    "para_que_es": "Comida de mascotas: gramos guía por peso, educativo.",
    "para_que_en": "Pet food: guide grams by weight, educational.",
    "funciones": [
-    "perro_gramos_dia/dog_grams_day",
-    "gato_gramos_dia/cat_grams_day",
-    "por_comida/per_meal",
-    "dias_por_bolsa/days_per_bag"
+    "gramos_diarios/daily_grams",
+    "gramos_por_comida/grams_per_meal",
+    "dias_por_bolsa/days_per_bag",
+    "costo_diario/daily_cost"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1453,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/hogar-mascotas-comida.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1462,
@@ -32566,16 +32580,17 @@
    "para_que_es": "Equipaje: libras, kilos y exceso sobre el límite común.",
    "para_que_en": "Luggage: pounds, kilos and excess over common limit.",
    "funciones": [
-    "libras_a_kg/pounds_to_kg",
     "kg_a_libras/kg_to_pounds",
-    "exceso_libras/excess_pounds",
-    "cabe_en_limite/within_limit"
+    "libras_a_kg/pounds_to_kg",
+    "exceso_kg/excess_kg",
+    "cabe_en_limite/within_limit",
+    "cargo_exceso/excess_fee"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1454,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/viajes-equipaje-peso.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1463,
@@ -32588,16 +32603,16 @@
    "para_que_es": "Diferencia horaria entre ciudades con offsets fijos guía.",
    "para_que_en": "Time difference between cities with guide fixed offsets.",
    "funciones": [
-    "offset/offset",
-    "diferencia/difference_hours",
-    "hora_en/hour_in",
-    "misma_hora/same_time"
+    "diferencia_horas/hour_difference",
+    "hora_en_destino/hour_at_destination",
+    "mismo_dia/same_day",
+    "dia_relativo/day_offset"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1455,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/ciudades-diferencia-horaria.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1464,
@@ -32610,16 +32625,16 @@
    "para_que_es": "Presupuesto de viaje por día y por categoría.",
    "para_que_en": "Travel budget per day and by category.",
    "funciones": [
-    "por_dia/per_day",
-    "reparto/split",
-    "queda/remaining",
-    "ritmo_diario/daily_pace"
+    "presupuesto_por_dia/budget_per_day",
+    "gasto_promedio_diario/average_daily_spend",
+    "restante_por_dia/remaining_per_day",
+    "estado_presupuesto/budget_status"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1456,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/viajes-presupuesto-diario.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1465,
@@ -32632,16 +32647,16 @@
    "para_que_es": "Códigos de área 787 y 939 de Puerto Rico.",
    "para_que_en": "Puerto Rico 787 and 939 area codes.",
    "funciones": [
-    "es_pr/is_pr",
-    "area/area_code",
-    "formato/format",
-    "codigos/codes"
+    "es_codigo_pr/is_pr_area_code",
+    "descripcion_codigo/area_code_description",
+    "codigos_pr/pr_area_codes",
+    "formatear_numero/format_number"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1457,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/datos-telefonos-pr-area.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1466,
@@ -32655,15 +32670,16 @@
    "para_que_en": "Educational body mass index, no diagnosis.",
    "funciones": [
     "imc/bmi",
-    "categoria/category",
+    "rango_educativo/educational_range",
     "peso_para_imc/weight_for_bmi",
-    "nota/note"
+    "libras_a_kg/pounds_to_kg",
+    "pulgadas_a_metros/inches_to_meters"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1458,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/salud-imc-educativo.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1467,
@@ -32676,16 +32692,16 @@
    "para_que_es": "Zonas de frecuencia cardíaca por edad, educativo.",
    "para_que_en": "Heart rate zones by age, educational.",
    "funciones": [
-    "maxima/maximum",
-    "zona/zone",
-    "porcentaje/percent_of_max",
-    "reposo_tipico/typical_resting"
+    "frecuencia_maxima_estimada/estimated_max_heart_rate",
+    "rango_zona/zone_range",
+    "porcentaje_maximo/percent_of_max",
+    "zona_para_pulso/zone_for_pulse"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1459,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/salud-frecuencia-cardiaca-zonas.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1468,
@@ -32698,16 +32714,16 @@
    "para_que_es": "Calorías de mantenimiento con Mifflin-St Jeor, educativo.",
    "para_que_en": "Maintenance calories with Mifflin-St Jeor, educational.",
    "funciones": [
-    "basal/basal",
-    "mantenimiento/maintenance",
-    "factor_actividad/activity_factor",
-    "nota/note"
+    "metabolismo_basal_hombre/bmr_male",
+    "metabolismo_basal_mujer/bmr_female",
+    "mantenimiento/maintenance_calories",
+    "factor_actividad/activity_factor"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1460,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/salud-calorias-mantenimiento.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1469,
@@ -32720,16 +32736,16 @@
    "para_que_es": "Proteína diaria guía por peso y actividad, educativo.",
    "para_que_en": "Daily protein guide by weight and activity, educational.",
    "funciones": [
-    "gramos/grams",
-    "por_comida/per_meal",
-    "calorias/calories",
-    "pct_calorias/percent_of_calories"
+    "proteina_gramos/protein_grams",
+    "proteina_por_comida/protein_per_meal",
+    "gramos_por_kg_objetivo/grams_per_kg_for_goal",
+    "calorias_proteina/protein_calories"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1461,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/salud-proteina-diaria.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1470,
@@ -32742,16 +32758,16 @@
    "para_que_es": "Repetición máxima estimada con la fórmula de Epley.",
    "para_que_en": "Estimated one-rep max with the Epley formula.",
    "funciones": [
-    "maxima/maximum",
-    "peso_para_pct/weight_for_percent",
-    "reps_estimadas/estimated_reps",
-    "tabla_pcts/percent_table"
+    "una_repeticion_maxima/one_rep_max",
+    "peso_para_reps/weight_for_reps",
+    "porcentaje_maximo/percent_of_max",
+    "reps_estimadas/estimated_reps"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1462,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/fitness-repeticion-maxima.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1471,
@@ -32764,16 +32780,16 @@
    "para_que_es": "Volumen de entrenamiento: series, repeticiones y tonelaje.",
    "para_que_en": "Training volume: sets, reps and tonnage.",
    "funciones": [
-    "volumen/volume",
+    "volumen_serie/set_volume",
+    "volumen_ejercicio/exercise_volume",
     "repeticiones_totales/total_reps",
-    "tonelaje_kg/tonnage_kg",
-    "progreso_pct/progress_percent"
+    "toneladas_semanales/weekly_tons"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1463,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/fitness-volumen-entrenamiento.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1472,
@@ -32786,16 +32802,16 @@
    "para_que_es": "Progreso de flexiones: plan semanal de incremento.",
    "para_que_en": "Pushup progress: weekly increase plan.",
    "funciones": [
-    "plan_semanal/weekly_plan",
-    "meta_en/meta_in_weeks",
-    "total_semana/week_total",
-    "nivel/level"
+    "total_semanal/weekly_total",
+    "meta_siguiente/next_goal",
+    "porcentaje_meta/percent_of_goal",
+    "semanas_para_meta/weeks_to_goal"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1464,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/fitness-flexiones-progreso.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1473,
@@ -32808,16 +32824,16 @@
    "para_que_es": "Estiramientos: tiempo total de rutina por lados.",
    "para_que_en": "Stretching: total routine time by sides.",
    "funciones": [
-    "total_minutos/total_minutes",
-    "por_lado/per_side_seconds",
-    "rutina_segundos/routine_seconds",
-    "recomendado_seg/recommended_seconds"
+    "tiempo_total_seg/total_seconds",
+    "minutos_totales/total_minutes",
+    "tiempo_semanal_min/weekly_minutes",
+    "respiraciones/respirations_needed"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1465,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/fitness-estiramientos-tiempos.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1474,
@@ -32830,16 +32846,16 @@
    "para_que_es": "Horno: gas mark, Celsius y Fahrenheit en tabla guía.",
    "para_que_en": "Oven: gas mark, Celsius and Fahrenheit guide table.",
    "funciones": [
-    "gas_a_c/gas_to_c",
-    "c_a_f/c_to_f",
-    "nombre/name",
-    "tabla/table"
+    "fahrenheit_a_celsius/fahrenheit_to_celsius",
+    "celsius_a_fahrenheit/celsius_to_fahrenheit",
+    "gas_mark_a_celsius/gas_mark_to_celsius",
+    "descripcion_horno/oven_description"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1466,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/cocina-temperaturas-horno.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1475,
@@ -32852,16 +32868,16 @@
    "para_que_es": "Tiempos guía de cocción de alimentos comunes.",
    "para_que_en": "Guide cooking times for common foods.",
    "funciones": [
-    "minutos/minutes",
-    "existe/has",
-    "contar/count",
-    "total_menu/menu_total_minutes"
+    "minutos_guia_por_kg/guide_minutes_per_kg",
+    "tiempo_total_min/total_cooking_minutes",
+    "minutos_a_texto/minutes_to_text",
+    "kg_necesarios/kg_needed"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-17",
    "en_catalogo": true,
    "posicion_catalogo": 1467,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-17/cocina-tiempos-coccion.brakvo + librerias/tanda-17/pruebas.mjs"
   },
   {
    "prioridad": 1476,

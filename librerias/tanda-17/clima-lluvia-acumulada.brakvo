@@ -1,0 +1,46 @@
+// brakvo:es
+// modulo: clima-lluvia-acumulada | rainfall-totals | funciones: total_pulgadas=total_inches, promedio_diario=daily_average, dia_mas_lluvioso=wettest_day, dias_con_lluvia=rainy_days, pulgadas_a_mm=inches_to_mm
+// Lluvia acumulada de una lista de pulgadas por dia: total, promedio, el dia mas lluvioso (1-based, 0 si lista vacia), dias que llegan a un umbral y conversion a milimetros (1 pulgada = 25.4 mm).
+funcion total_pulgadas(diarias) {
+    sea total = 0.0
+    para i en 0..largo(diarias) { total = total + diarias[i] }
+    retorna total
+}
+funcion promedio_diario(diarias) {
+    si largo(diarias) == 0 { retorna 0 }
+    retorna total_pulgadas(diarias) / largo(diarias)
+}
+funcion dia_mas_lluvioso(diarias) {
+    si largo(diarias) == 0 { retorna 0 }
+    sea mejor = 0
+    para i en 0..largo(diarias) {
+        si diarias[i] > diarias[mejor] { mejor = i }
+    }
+    retorna mejor + 1
+}
+funcion dias_con_lluvia(diarias, umbral_pulgadas) {
+    sea n = 0
+    para i en 0..largo(diarias) {
+        si diarias[i] >= umbral_pulgadas { n = n + 1 }
+    }
+    retorna n
+}
+funcion pulgadas_a_mm(pulgadas) { retorna pulgadas * 25.4 }
+sea total_inches = total_pulgadas
+sea daily_average = promedio_diario
+sea wettest_day = dia_mas_lluvioso
+sea rainy_days = dias_con_lluvia
+sea inches_to_mm = pulgadas_a_mm
+prueba "clima-lluvia-acumulada" {
+    afirma total_pulgadas([0.5, 1.0, 0.25]) == 1.75
+    afirma total_pulgadas([]) == 0
+    afirma promedio_diario([1, 2, 3]) == 2
+    afirma promedio_diario([]) == 0
+    afirma dia_mas_lluvioso([0.1, 2.5, 0.3]) == 2
+    afirma dia_mas_lluvioso([]) == 0
+    afirma dias_con_lluvia([0, 0.5, 1.2, 0.05], 0.5) == 2
+    afirma pulgadas_a_mm(1) == 25.4
+    afirma pulgadas_a_mm(2) == 50.8
+    afirma total_inches([1, 1]) == 2
+    afirma wettest_day([0.1, 2.5]) == 2
+}

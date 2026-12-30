@@ -1,0 +1,35 @@
+// brakvo:es
+// modulo: carrera-5k-plan | 5k-race-plan | funciones: ritmo_meta=goal_pace, tiempo_parcial=split_time, km_semana=weekly_km, velocidad_kmh=speed_kmh
+// Plan 5K: ritmo_meta = segundos por km para la meta en minutos (meta*60/5). tiempo_parcial = minutos al pasar por un km dado a ritmo parejo. km_semana sube el volumen 10% semanal desde la base (semana 1 = base). velocidad_kmh = 300/minutos de meta.
+funcion ritmo_meta(minutos_meta) { retorna minutos_meta * 60 / 5 }
+funcion tiempo_parcial(minutos_meta, km) { retorna minutos_meta / 5 * km }
+funcion km_semana(semana, km_base) {
+    sea total = km_base
+    sea s = 1
+    mientras s < semana { total = total * 1.1 s = s + 1 }
+    retorna total
+}
+funcion velocidad_kmh(minutos_meta) {
+    si minutos_meta <= 0 { retorna 0 }
+    retorna 300 / minutos_meta
+}
+sea goal_pace = ritmo_meta
+sea split_time = tiempo_parcial
+sea weekly_km = km_semana
+sea speed_kmh = velocidad_kmh
+prueba "carrera-5k-plan" {
+    afirma ritmo_meta(25) == 300
+    afirma ritmo_meta(20) == 240
+    afirma tiempo_parcial(25, 2.5) == 12.5
+    afirma tiempo_parcial(30, 5) == 30
+    afirma km_semana(1, 10) == 10
+    afirma absoluto(km_semana(3, 10) - 12.1) < 0.001
+    afirma absoluto(km_semana(2, 20) - 22) < 0.001
+    afirma velocidad_kmh(30) == 10
+    afirma velocidad_kmh(25) == 12
+    afirma velocidad_kmh(0) == 0
+    afirma goal_pace(25) == 300
+    afirma split_time(25, 1) == 5
+    afirma absoluto(weekly_km(3, 10) - 12.1) < 0.001
+    afirma speed_kmh(20) == 15
+}

@@ -1,0 +1,37 @@
+// brakvo:es
+// modulo: cocina-tiempos-coccion | cooking-times-guide | funciones: minutos_guia_por_kg=guide_minutes_per_kg, tiempo_total_min=total_cooking_minutes, minutos_a_texto=minutes_to_text, kg_necesarios=kg_needed
+// Tiempos de coccion orientativos al horno en minutos por kg (pollo_entero 45, cerdo 50, res 40, pescado 25): guia general, el punto seguro se confirma con termometro de cocina. tiempo_total_min suma el reposo; kg_necesarios segun gramos por persona.
+funcion minutos_guia_por_kg(alimento) {
+    si alimento == "pollo_entero" { retorna 45 }
+    si alimento == "cerdo" { retorna 50 }
+    si alimento == "res" { retorna 40 }
+    si alimento == "pescado" { retorna 25 }
+    retorna 0
+}
+funcion tiempo_total_min(minutos_por_kg, kg, reposo_min) {
+    retorna minutos_por_kg * kg + reposo_min
+}
+funcion minutos_a_texto(minutos) {
+    sea total = entero(minutos)
+    retorna texto(entero(total / 60)) + "h " + texto(total % 60) + "min"
+}
+funcion kg_necesarios(personas, gramos_por_persona) {
+    retorna personas * gramos_por_persona / 1000
+}
+sea guide_minutes_per_kg = minutos_guia_por_kg
+sea total_cooking_minutes = tiempo_total_min
+sea minutes_to_text = minutos_a_texto
+sea kg_needed = kg_necesarios
+prueba "cocina-tiempos-coccion" {
+    afirma minutos_guia_por_kg("pollo_entero") == 45
+    afirma minutos_guia_por_kg("pescado") == 25
+    afirma minutos_guia_por_kg("tofu") == 0
+    afirma tiempo_total_min(45, 2, 10) == 100
+    afirma tiempo_total_min(50, 1.5, 15) == 90
+    afirma minutos_a_texto(90) == "1h 30min"
+    afirma minutos_a_texto(45) == "0h 45min"
+    afirma absoluto(kg_necesarios(4, 250) - 1) < 0.001
+    afirma guide_minutes_per_kg("res") == 40
+    afirma minutes_to_text(125) == "2h 5min"
+    afirma absoluto(kg_needed(6, 200) - 1.2) < 0.001
+}

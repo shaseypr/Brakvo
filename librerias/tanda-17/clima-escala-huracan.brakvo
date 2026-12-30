@@ -1,0 +1,41 @@
+// brakvo:es
+// modulo: clima-escala-huracan | hurricane-scale | funciones: categoria_numero=category_number, nombre_categoria=category_name, mph_a_kmh=mph_to_kmh, kmh_a_mph=kmh_to_mph, es_mayor=is_major
+// Escala Saffir-Simpson por viento sostenido en mph: menos de 39 depresion tropical, 39-73 tormenta tropical, 74-95 categoria 1, 96-110 cat 2, 111-129 cat 3, 130-156 cat 4, 157+ cat 5. Mayor = categoria 3 o mas (111+ mph).
+funcion categoria_numero(viento_mph) {
+    si viento_mph >= 157 { retorna 5 }
+    si viento_mph >= 130 { retorna 4 }
+    si viento_mph >= 111 { retorna 3 }
+    si viento_mph >= 96 { retorna 2 }
+    si viento_mph >= 74 { retorna 1 }
+    retorna 0
+}
+funcion nombre_categoria(viento_mph) {
+    si viento_mph < 39 { retorna "depresion tropical" }
+    si viento_mph < 74 { retorna "tormenta tropical" }
+    retorna "huracan categoria " + texto(categoria_numero(viento_mph))
+}
+funcion mph_a_kmh(mph) { retorna mph * 1.609344 }
+funcion kmh_a_mph(kmh) { retorna kmh / 1.609344 }
+funcion es_mayor(viento_mph) { retorna viento_mph >= 111 }
+sea category_number = categoria_numero
+sea category_name = nombre_categoria
+sea mph_to_kmh = mph_a_kmh
+sea kmh_to_mph = kmh_a_mph
+sea is_major = es_mayor
+prueba "clima-escala-huracan" {
+    afirma categoria_numero(30) == 0
+    afirma categoria_numero(74) == 1
+    afirma categoria_numero(100) == 2
+    afirma categoria_numero(115) == 3
+    afirma categoria_numero(140) == 4
+    afirma categoria_numero(160) == 5
+    afirma nombre_categoria(30) == "depresion tropical"
+    afirma nombre_categoria(50) == "tormenta tropical"
+    afirma nombre_categoria(115) == "huracan categoria 3"
+    afirma absoluto(mph_a_kmh(100) - 160.9344) < 0.001
+    afirma absoluto(kmh_a_mph(160.9344) - 100) < 0.001
+    afirma es_mayor(115)
+    afirma es_mayor(90) == falso
+    afirma category_number(160) == 5
+    afirma is_major(111)
+}

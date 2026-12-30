@@ -1,0 +1,36 @@
+// brakvo:es
+// modulo: ciclismo-velocidad | cycling-speed | funciones: velocidad_kmh=speed_kmh, tiempo_min=minutes_for, metros_por_pedalada=meters_per_pedal_stroke, velocidad_cadencia=speed_from_cadence
+// Ciclismo: velocidad = km/(minutos/60); tiempo = km/velocidad*60. metros_por_pedalada = (plato/pinon)*circunferencia de la rueda en metros. velocidad_cadencia pasa cadencia (rpm) y metros por pedalada a km/h: rpm*metros*60/1000.
+funcion velocidad_kmh(km, minutos) {
+    si minutos <= 0 { retorna 0 }
+    retorna km / (minutos / 60)
+}
+funcion tiempo_min(km, kmh) {
+    si kmh <= 0 { retorna 0 }
+    retorna km / kmh * 60
+}
+funcion metros_por_pedalada(plato, pinon, circunferencia_m) {
+    si pinon <= 0 { retorna 0 }
+    retorna plato / pinon * circunferencia_m
+}
+funcion velocidad_cadencia(cadencia_rpm, metros_pedalada) {
+    retorna cadencia_rpm * metros_pedalada * 60 / 1000
+}
+sea speed_kmh = velocidad_kmh
+sea minutes_for = tiempo_min
+sea meters_per_pedal_stroke = metros_por_pedalada
+sea speed_from_cadence = velocidad_cadencia
+prueba "ciclismo-velocidad" {
+    afirma velocidad_kmh(30, 60) == 30
+    afirma velocidad_kmh(10, 30) == 20
+    afirma velocidad_kmh(10, 0) == 0
+    afirma tiempo_min(30, 30) == 60
+    afirma tiempo_min(45, 30) == 90
+    afirma absoluto(metros_por_pedalada(52, 13, 2.1) - 8.4) < 0.001
+    afirma absoluto(metros_por_pedalada(34, 34, 2.1) - 2.1) < 0.001
+    afirma absoluto(velocidad_cadencia(80, 8.4) - 40.32) < 0.001
+    afirma velocidad_cadencia(0, 8.4) == 0
+    afirma speed_kmh(30, 60) == 30
+    afirma minutes_for(30, 30) == 60
+    afirma absoluto(speed_from_cadence(80, 8.4) - 40.32) < 0.001
+}

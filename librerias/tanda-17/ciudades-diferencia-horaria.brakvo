@@ -1,0 +1,43 @@
+// brakvo:es
+// modulo: ciudades-diferencia-horaria | city-time-differences | funciones: diferencia_horas=hour_difference, hora_en_destino=hour_at_destination, mismo_dia=same_day, dia_relativo=day_offset
+// Diferencia horaria con desfases UTC en horas (Puerto Rico -4, Madrid +1 en invierno, etc.). diferencia_horas va de origen a destino; hora_en_destino pasa una hora 0..24 al destino; dia_relativo dice si alla es ayer (-1), hoy (0) o manana (1). Ojo con el horario de verano de cada ciudad.
+funcion diferencia_horas(desfase_origen, desfase_destino) {
+    retorna desfase_destino - desfase_origen
+}
+funcion _hora_cruda(hora, desfase_origen, desfase_destino) {
+    retorna hora + diferencia_horas(desfase_origen, desfase_destino)
+}
+funcion hora_en_destino(hora, desfase_origen, desfase_destino) {
+    sea h = _hora_cruda(hora, desfase_origen, desfase_destino)
+    mientras h < 0 { h = h + 24 }
+    mientras h >= 24 { h = h - 24 }
+    retorna h
+}
+funcion mismo_dia(hora, desfase_origen, desfase_destino) {
+    sea h = _hora_cruda(hora, desfase_origen, desfase_destino)
+    retorna h >= 0 && h < 24
+}
+funcion dia_relativo(hora, desfase_origen, desfase_destino) {
+    sea h = _hora_cruda(hora, desfase_origen, desfase_destino)
+    si h < 0 { retorna -1 }
+    si h >= 24 { retorna 1 }
+    retorna 0
+}
+sea hour_difference = diferencia_horas
+sea hour_at_destination = hora_en_destino
+sea same_day = mismo_dia
+sea day_offset = dia_relativo
+prueba "ciudades-diferencia-horaria" {
+    afirma diferencia_horas(-4, 1) == 5
+    afirma diferencia_horas(-4, -8) == -4
+    afirma hora_en_destino(10, -4, 1) == 15
+    afirma hora_en_destino(20, -4, 1) == 1
+    afirma hora_en_destino(2, -4, -8) == 22
+    afirma mismo_dia(10, -4, 1)
+    afirma mismo_dia(20, -4, 1) == falso
+    afirma dia_relativo(20, -4, 1) == 1
+    afirma dia_relativo(2, -4, -8) == -1
+    afirma dia_relativo(10, -4, 1) == 0
+    afirma hour_at_destination(12, -4, 0) == 16
+    afirma day_offset(23, -4, 2) == 1
+}

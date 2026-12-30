@@ -1,0 +1,54 @@
+// brakvo:es
+// modulo: catalogo-productos-web | web-product-catalog | funciones: precio_final=final_price, etiqueta_descuento=discount_label, estado_stock=stock_status, tarjeta_html=card_html
+// Catalogo de productos web: precio_final(precio, descuento_pct) aplica el descuento; etiqueta_descuento(pct) "-20%" o vacio si no hay; estado_stock(stock) "agotado", "ultimas unidades" (5 o menos) o "disponible"; tarjeta_html(nombre, precio, descuento_pct) tarjeta lista con precio final y etiqueta.
+funcion _centavos(v) {
+    sea escalado = v * 100
+    si escalado >= 0 { retorna entero(escalado + 0.5) / 100 }
+    retorna entero(escalado - 0.5) / 100
+}
+funcion _dos(n) { si n < 10 { retorna "0" + texto(n) } retorna texto(n) }
+funcion _precio_texto(precio) {
+    sea redondeado = _centavos(precio)
+    sea dolares = entero(redondeado)
+    sea centavos = entero(_centavos(redondeado - dolares) * 100)
+    retorna "$" + texto(dolares) + "." + _dos(centavos)
+}
+funcion precio_final(precio, descuento_pct) {
+    retorna _centavos(precio * (1 - descuento_pct / 100))
+}
+funcion etiqueta_descuento(descuento_pct) {
+    si descuento_pct <= 0 { retorna "" }
+    retorna "-" + texto(entero(descuento_pct)) + "%"
+}
+funcion estado_stock(stock) {
+    si stock <= 0 { retorna "agotado" }
+    si stock <= 5 { retorna "ultimas unidades" }
+    retorna "disponible"
+}
+funcion tarjeta_html(nombre, precio, descuento_pct) {
+    sea etiqueta = etiqueta_descuento(descuento_pct)
+    sea insignia = ""
+    si etiqueta != "" { insignia = "<span class=\"descuento\">" + etiqueta + "</span>" }
+    retorna "<div class=\"producto\"><h3>" + nombre + "</h3>" + insignia + "<span class=\"precio\">" + _precio_texto(precio_final(precio, descuento_pct)) + "</span></div>"
+}
+sea final_price = precio_final
+sea discount_label = etiqueta_descuento
+sea stock_status = estado_stock
+sea card_html = tarjeta_html
+prueba "catalogo-productos-web" {
+    afirma absoluto(precio_final(50, 20) - 40) < 0.001
+    afirma absoluto(precio_final(19.99, 10) - 17.99) < 0.001
+    afirma absoluto(precio_final(30, 0) - 30) < 0.001
+    afirma etiqueta_descuento(20) == "-20%"
+    afirma etiqueta_descuento(0) == ""
+    afirma estado_stock(0) == "agotado"
+    afirma estado_stock(3) == "ultimas unidades"
+    afirma estado_stock(5) == "ultimas unidades"
+    afirma estado_stock(20) == "disponible"
+    afirma tarjeta_html("Gorra", 25, 20) == "<div class=\"producto\"><h3>Gorra</h3><span class=\"descuento\">-20%</span><span class=\"precio\">$20.00</span></div>"
+    afirma tarjeta_html("Camisa", 30, 0) == "<div class=\"producto\"><h3>Camisa</h3><span class=\"precio\">$30.00</span></div>"
+    afirma absoluto(final_price(100, 15) - 85) < 0.001
+    afirma discount_label(50) == "-50%"
+    afirma stock_status(1) == "ultimas unidades"
+    afirma card_html("Taza", 10, 50) == "<div class=\"producto\"><h3>Taza</h3><span class=\"descuento\">-50%</span><span class=\"precio\">$5.00</span></div>"
+}

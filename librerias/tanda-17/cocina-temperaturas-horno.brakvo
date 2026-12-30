@@ -1,0 +1,39 @@
+// brakvo:es
+// modulo: cocina-temperaturas-horno | oven-temperatures | funciones: fahrenheit_a_celsius=fahrenheit_to_celsius, celsius_a_fahrenheit=celsius_to_fahrenheit, gas_mark_a_celsius=gas_mark_to_celsius, descripcion_horno=oven_description
+// Temperaturas de horno: conversion Fahrenheit/Celsius, marca de gas (gas mark) a Celsius con la tabla comun (1=140 ... 9=240), y descripcion segun Celsius: suave <150, moderado <180, caliente <220, muy_caliente el resto.
+funcion fahrenheit_a_celsius(fahrenheit) {
+    retorna (fahrenheit - 32) * 5 / 9
+}
+funcion celsius_a_fahrenheit(celsius) {
+    retorna celsius * 9 / 5 + 32
+}
+funcion gas_mark_a_celsius(marca) {
+    sea tabla = [140, 150, 165, 180, 190, 200, 220, 230, 240]
+    si marca < 1 || marca > 9 { retorna 0 }
+    retorna tabla[entero(marca) - 1]
+}
+funcion descripcion_horno(celsius) {
+    si celsius < 150 { retorna "suave" }
+    si celsius < 180 { retorna "moderado" }
+    si celsius < 220 { retorna "caliente" }
+    retorna "muy_caliente"
+}
+sea fahrenheit_to_celsius = fahrenheit_a_celsius
+sea celsius_to_fahrenheit = celsius_a_fahrenheit
+sea gas_mark_to_celsius = gas_mark_a_celsius
+sea oven_description = descripcion_horno
+prueba "cocina-temperaturas-horno" {
+    afirma absoluto(fahrenheit_a_celsius(350) - 176.6667) < 0.001
+    afirma absoluto(fahrenheit_a_celsius(212) - 100) < 0.001
+    afirma absoluto(celsius_a_fahrenheit(180) - 356) < 0.001
+    afirma absoluto(celsius_a_fahrenheit(200) - 392) < 0.001
+    afirma gas_mark_a_celsius(4) == 180
+    afirma gas_mark_a_celsius(1) == 140
+    afirma gas_mark_a_celsius(12) == 0
+    afirma descripcion_horno(140) == "suave"
+    afirma descripcion_horno(170) == "moderado"
+    afirma descripcion_horno(200) == "caliente"
+    afirma descripcion_horno(250) == "muy_caliente"
+    afirma absoluto(fahrenheit_to_celsius(32) - 0) < 0.001
+    afirma oven_description(180) == "caliente"
+}

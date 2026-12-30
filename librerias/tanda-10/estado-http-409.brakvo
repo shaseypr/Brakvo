@@ -28,9 +28,6 @@ sea is_redirect = es_redireccion
 sea class_code = clase_codigo
 sea message_en = mensaje_en
 
-sea message = mensaje
-sea description = descripcion
-
 prueba "estado-http-409" {
     afirma codigo() == 409
     afirma code() == 409

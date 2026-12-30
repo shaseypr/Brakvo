@@ -1,0 +1,38 @@
+// brakvo:es
+// modulo: planeta-mercurio | planet-mercury | funciones: datos=data,gravedad=gravity,peso_en=weight_on,edad_en=age_on
+// Datos reales de Mercurio (NASA): distancia media al Sol 57.9 millones de km (0.387 UA), radio 2439.7 km, 0 lunas conocidas, periodo orbital 88 dias, rotacion 58.6 dias, gravedad 3.7 m/s2. peso_en convierte kg terrestres; edad_en convierte anos terrestres a anos del planeta.
+
+funcion datos() {
+    retorna {"nombre": "Mercurio", "distancia_km": 57900000, "distancia_ua": 0.387, "radio_km": 2439.7, "lunas": 0, "periodo_dias": 88, "rotacion_dias": 58.6, "gravedad": 3.7}
+}
+funcion gravedad() {
+    retorna 3.7
+}
+funcion peso_en(peso_tierra_kg) {
+    retorna peso_tierra_kg * 3.7 / 9.81
+}
+funcion edad_en(anos_tierra) {
+    retorna anos_tierra * 365.25 / 88
+}
+sea data = datos
+sea gravity = gravedad
+sea weight_on = peso_en
+sea age_on = edad_en
+
+prueba "planeta-mercurio" {
+    afirma datos()["nombre"] == "Mercurio"
+    afirma datos()["distancia_km"] == 57900000
+    afirma datos()["distancia_ua"] == 0.387
+    afirma datos()["radio_km"] == 2439.7
+    afirma datos()["lunas"] == 0
+    afirma datos()["periodo_dias"] == 88
+    afirma datos()["rotacion_dias"] == 58.6
+    afirma gravedad() == 3.7
+    afirma absoluto(peso_en(70) - 26.401630988786952) < 0.000001
+    afirma absoluto(edad_en(10) - 41.50568181818182) < 0.000001
+    afirma peso_en(0) == 0
+    afirma data()["lunas"] == 0
+    afirma gravity() == gravedad()
+    afirma weight_on(70) == peso_en(70)
+    afirma age_on(10) == edad_en(10)
+}

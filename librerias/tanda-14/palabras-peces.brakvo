@@ -1,0 +1,77 @@
+// brakvo:es
+// modulo: palabras-peces | fish-words | funciones: palabras=words, traducir=translate, al_espanol=to_spanish, quiz=quiz, es_correcta=is_correct
+// Vocabulario espanol-ingles de peces: 10 palabras reales, traduccion en ambos sentidos y quiz reproducible con semilla.
+
+funcion palabras() {
+    retorna [
+        ["tiburon", "shark"],
+        ["atun", "tuna"],
+        ["salmon", "salmon"],
+        ["trucha", "trout"],
+        ["sardina", "sardine"],
+        ["bacalao", "cod"],
+        ["pez payaso", "clownfish"],
+        ["anguila", "eel"],
+        ["raya", "ray"],
+        ["caballito de mar", "seahorse"]
+    ]
+}
+
+funcion traducir(palabra) {
+    para par en palabras() {
+        si par[0] == palabra { retorna par[1] }
+    }
+    retorna ""
+}
+
+funcion al_espanol(word) {
+    para par en palabras() {
+        si par[1] == word { retorna par[0] }
+    }
+    retorna ""
+}
+
+funcion quiz(semilla) {
+    sea datos = palabras()
+    sea i = ((entero(semilla) % 10) + 10) % 10
+    sea opciones = [datos[i][1], datos[(i + 1) % 10][1], datos[(i + 2) % 10][1]]
+    sea giro = ((entero(semilla) % 3) + 3) % 3
+    si giro == 1 { opciones = [opciones[1], opciones[2], opciones[0]] }
+    si giro == 2 { opciones = [opciones[2], opciones[0], opciones[1]] }
+    retorna {"pregunta": datos[i][0], "respuesta": datos[i][1], "opciones": opciones}
+}
+
+funcion es_correcta(palabra, respuesta) {
+    retorna traducir(palabra) != "" && traducir(palabra) == respuesta
+}
+
+sea words = palabras
+sea translate = traducir
+sea to_spanish = al_espanol
+sea is_correct = es_correcta
+
+prueba "palabras-peces" {
+    afirma largo(palabras()) == 10
+    afirma palabras()[0] == ["tiburon", "shark"]
+    afirma palabras()[9] == ["caballito de mar", "seahorse"]
+    afirma traducir("tiburon") == "shark"
+    afirma traducir("sardina") == "sardine"
+    afirma traducir("caballito de mar") == "seahorse"
+    afirma traducir("xyz") == ""
+    afirma al_espanol("shark") == "tiburon"
+    afirma al_espanol("seahorse") == "caballito de mar"
+    afirma al_espanol("xyz") == ""
+    afirma quiz(0)["pregunta"] == "tiburon"
+    afirma quiz(0)["respuesta"] == "shark"
+    afirma quiz(13) == quiz(13)
+    afirma quiz(13)["pregunta"] == "trucha"
+    afirma quiz(13)["respuesta"] == traducir(quiz(13)["pregunta"])
+    afirma largo(quiz(13)["opciones"]) == 3
+    afirma quiz(13)["opciones"][0] == quiz(13)["respuesta"] || quiz(13)["opciones"][1] == quiz(13)["respuesta"] || quiz(13)["opciones"][2] == quiz(13)["respuesta"]
+    afirma es_correcta("tiburon", "shark") == verdadero
+    afirma es_correcta("tiburon", "tuna") == falso
+    afirma largo(words()) == 10
+    afirma translate("atun") == "tuna"
+    afirma to_spanish("tuna") == "atun"
+    afirma is_correct("atun", "tuna") == verdadero
+}

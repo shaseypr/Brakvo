@@ -1,0 +1,46 @@
+// brakvo:es
+// modulo: municipios-oeste-pr | west-pr-municipalities | funciones: lista=list,cantidad=count,existe=exists,quiz=quiz
+// Municipios reales de la region oeste de Puerto Rico: lista, busqueda por nombre y quiz determinista con semilla (distractores de otras regiones).
+
+funcion _indice(semilla, n) {
+    sea s = entero(absoluto(semilla))
+    retorna (s * 37 + 11) % n
+}
+funcion lista() {
+    retorna ["Mayagüez", "Aguadilla", "Aguada", "Rincón", "Añasco", "Moca", "San Sebastián", "Hormigueros", "Cabo Rojo", "Lajas"]
+}
+funcion cantidad() {
+    retorna largo(lista())
+}
+funcion existe(nombre) {
+    para m en lista() { si m == nombre { retorna verdadero } }
+    retorna falso
+}
+funcion quiz(semilla) {
+    sea d = lista()
+    sea i = _indice(semilla, largo(d))
+    sea pos = entero(absoluto(semilla)) % 3
+    sea opciones = ["San Juan", "Fajardo", d[(i + 4) % largo(d)]]
+    opciones[pos] = d[i]
+    retorna {"pregunta": "¿Cuál de estos municipios pertenece a la región oeste de Puerto Rico?", "respuesta": d[i], "opciones": opciones}
+}
+sea list = lista
+sea count = cantidad
+sea exists = existe
+
+prueba "municipios-oeste-pr" {
+    afirma cantidad() == 10
+    afirma lista()[0] == "Mayagüez"
+    afirma lista()[9] == "Lajas"
+    afirma existe("Mayagüez")
+    afirma existe("Moca")
+    afirma existe("San Juan") == falso
+    afirma existe("Narnia") == falso
+    afirma quiz(5)["respuesta"] == "San Sebastián"
+    afirma quiz(5)["opciones"][2] == "San Sebastián"
+    afirma existe(quiz(5)["respuesta"])
+    afirma quiz(5) == quiz(5)
+    afirma list() == lista()
+    afirma count() == 10
+    afirma exists("Aguada")
+}

@@ -1,0 +1,54 @@
+// brakvo:es
+// modulo: palabras-transporte | transportation-words | funciones: palabras=words, traducir=translate, al_espanol=to_spanish, quiz=quiz, verificar=check
+// Vocabulario español-inglés de transporte: 10 palabras reales, traducción en ambas direcciones y quiz determinista con semilla.
+
+funcion palabras() {
+    retorna [["carro", "car"], ["autobús", "bus"], ["tren", "train"], ["avión", "airplane"], ["barco", "boat"], ["bicicleta", "bicycle"], ["motocicleta", "motorcycle"], ["camión", "truck"], ["helicóptero", "helicopter"], ["metro", "subway"]]
+}
+funcion traducir(palabra) {
+    sea lista = palabras()
+    para i en 0..largo(lista) {
+        si lista[i][0] == palabra { retorna lista[i][1] }
+    }
+    retorna ""
+}
+funcion al_espanol(word) {
+    sea lista = palabras()
+    para i en 0..largo(lista) {
+        si lista[i][1] == word { retorna lista[i][0] }
+    }
+    retorna ""
+}
+funcion quiz(semilla) {
+    sea lista = palabras()
+    sea i = ((entero(semilla) * 7 + 3) % 10 + 10) % 10
+    retorna {"pregunta": lista[i][0], "respuesta": lista[i][1], "opciones": [lista[i][1], lista[(i + 3) % 10][1], lista[(i + 6) % 10][1]]}
+}
+funcion verificar(semilla, respuesta) {
+    retorna quiz(semilla)["respuesta"] == respuesta
+}
+sea words = palabras
+sea translate = traducir
+sea to_spanish = al_espanol
+sea check = verificar
+
+prueba "palabras-transporte" {
+    afirma largo(palabras()) == 10
+    afirma palabras()[0] == ["carro", "car"]
+    afirma palabras()[9] == ["metro", "subway"]
+    afirma traducir("carro") == "car"
+    afirma traducir("barco") == "boat"
+    afirma traducir("metro") == "subway"
+    afirma traducir("xyz-no-existe") == ""
+    afirma al_espanol("car") == "carro"
+    afirma al_espanol("subway") == "metro"
+    afirma al_espanol("xyz-not-real") == ""
+    afirma quiz(5)["pregunta"] == quiz(5)["pregunta"] && quiz(5)["respuesta"] == traducir(quiz(5)["pregunta"])
+    afirma largo(quiz(5)["opciones"]) == 3 && quiz(5)["opciones"][0] == quiz(5)["respuesta"]
+    afirma quiz(5)["opciones"][1] != quiz(5)["respuesta"] && quiz(5)["opciones"][2] != quiz(5)["respuesta"] && quiz(5)["opciones"][1] != quiz(5)["opciones"][2]
+    afirma verificar(5, quiz(5)["respuesta"])
+    afirma verificar(5, "xyz-no-existe") == falso
+    afirma quiz(-3)["respuesta"] == traducir(quiz(-3)["pregunta"])
+    afirma largo(words()) == 10 && translate("autobús") == "bus"
+    afirma to_spanish("bus") == "autobús" && check(5, quiz(5)["respuesta"])
+}

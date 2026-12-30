@@ -1,0 +1,77 @@
+// brakvo:es
+// modulo: palabras-comidas | foods-words | funciones: palabras=words, traducir=translate, al_espanol=to_spanish, quiz=quiz, es_correcta=is_correct
+// Vocabulario espanol-ingles de comidas: 10 palabras reales, traduccion en ambos sentidos y quiz reproducible con semilla.
+
+funcion palabras() {
+    retorna [
+        ["pan", "bread"],
+        ["arroz", "rice"],
+        ["pasta", "pasta"],
+        ["pizza", "pizza"],
+        ["sopa", "soup"],
+        ["ensalada", "salad"],
+        ["queso", "cheese"],
+        ["huevo", "egg"],
+        ["pollo", "chicken"],
+        ["pescado", "fish"]
+    ]
+}
+
+funcion traducir(palabra) {
+    para par en palabras() {
+        si par[0] == palabra { retorna par[1] }
+    }
+    retorna ""
+}
+
+funcion al_espanol(word) {
+    para par en palabras() {
+        si par[1] == word { retorna par[0] }
+    }
+    retorna ""
+}
+
+funcion quiz(semilla) {
+    sea datos = palabras()
+    sea i = ((entero(semilla) % 10) + 10) % 10
+    sea opciones = [datos[i][1], datos[(i + 1) % 10][1], datos[(i + 2) % 10][1]]
+    sea giro = ((entero(semilla) % 3) + 3) % 3
+    si giro == 1 { opciones = [opciones[1], opciones[2], opciones[0]] }
+    si giro == 2 { opciones = [opciones[2], opciones[0], opciones[1]] }
+    retorna {"pregunta": datos[i][0], "respuesta": datos[i][1], "opciones": opciones}
+}
+
+funcion es_correcta(palabra, respuesta) {
+    retorna traducir(palabra) != "" && traducir(palabra) == respuesta
+}
+
+sea words = palabras
+sea translate = traducir
+sea to_spanish = al_espanol
+sea is_correct = es_correcta
+
+prueba "palabras-comidas" {
+    afirma largo(palabras()) == 10
+    afirma palabras()[0] == ["pan", "bread"]
+    afirma palabras()[9] == ["pescado", "fish"]
+    afirma traducir("pan") == "bread"
+    afirma traducir("sopa") == "soup"
+    afirma traducir("pescado") == "fish"
+    afirma traducir("xyz") == ""
+    afirma al_espanol("bread") == "pan"
+    afirma al_espanol("fish") == "pescado"
+    afirma al_espanol("xyz") == ""
+    afirma quiz(0)["pregunta"] == "pan"
+    afirma quiz(0)["respuesta"] == "bread"
+    afirma quiz(13) == quiz(13)
+    afirma quiz(13)["pregunta"] == "pizza"
+    afirma quiz(13)["respuesta"] == traducir(quiz(13)["pregunta"])
+    afirma largo(quiz(13)["opciones"]) == 3
+    afirma quiz(13)["opciones"][0] == quiz(13)["respuesta"] || quiz(13)["opciones"][1] == quiz(13)["respuesta"] || quiz(13)["opciones"][2] == quiz(13)["respuesta"]
+    afirma es_correcta("pan", "bread") == verdadero
+    afirma es_correcta("pan", "rice") == falso
+    afirma largo(words()) == 10
+    afirma translate("arroz") == "rice"
+    afirma to_spanish("rice") == "arroz"
+    afirma is_correct("arroz", "rice") == verdadero
+}

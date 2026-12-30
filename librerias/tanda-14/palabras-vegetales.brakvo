@@ -1,0 +1,77 @@
+// brakvo:es
+// modulo: palabras-vegetales | vegetables-words | funciones: palabras=words, traducir=translate, al_espanol=to_spanish, quiz=quiz, es_correcta=is_correct
+// Vocabulario espanol-ingles de vegetales: 10 palabras reales, traduccion en ambos sentidos y quiz reproducible con semilla.
+
+funcion palabras() {
+    retorna [
+        ["zanahoria", "carrot"],
+        ["papa", "potato"],
+        ["cebolla", "onion"],
+        ["tomate", "tomato"],
+        ["lechuga", "lettuce"],
+        ["pepino", "cucumber"],
+        ["brocoli", "broccoli"],
+        ["espinaca", "spinach"],
+        ["calabaza", "pumpkin"],
+        ["maiz", "corn"]
+    ]
+}
+
+funcion traducir(palabra) {
+    para par en palabras() {
+        si par[0] == palabra { retorna par[1] }
+    }
+    retorna ""
+}
+
+funcion al_espanol(word) {
+    para par en palabras() {
+        si par[1] == word { retorna par[0] }
+    }
+    retorna ""
+}
+
+funcion quiz(semilla) {
+    sea datos = palabras()
+    sea i = ((entero(semilla) % 10) + 10) % 10
+    sea opciones = [datos[i][1], datos[(i + 1) % 10][1], datos[(i + 2) % 10][1]]
+    sea giro = ((entero(semilla) % 3) + 3) % 3
+    si giro == 1 { opciones = [opciones[1], opciones[2], opciones[0]] }
+    si giro == 2 { opciones = [opciones[2], opciones[0], opciones[1]] }
+    retorna {"pregunta": datos[i][0], "respuesta": datos[i][1], "opciones": opciones}
+}
+
+funcion es_correcta(palabra, respuesta) {
+    retorna traducir(palabra) != "" && traducir(palabra) == respuesta
+}
+
+sea words = palabras
+sea translate = traducir
+sea to_spanish = al_espanol
+sea is_correct = es_correcta
+
+prueba "palabras-vegetales" {
+    afirma largo(palabras()) == 10
+    afirma palabras()[0] == ["zanahoria", "carrot"]
+    afirma palabras()[9] == ["maiz", "corn"]
+    afirma traducir("zanahoria") == "carrot"
+    afirma traducir("lechuga") == "lettuce"
+    afirma traducir("maiz") == "corn"
+    afirma traducir("xyz") == ""
+    afirma al_espanol("carrot") == "zanahoria"
+    afirma al_espanol("corn") == "maiz"
+    afirma al_espanol("xyz") == ""
+    afirma quiz(0)["pregunta"] == "zanahoria"
+    afirma quiz(0)["respuesta"] == "carrot"
+    afirma quiz(13) == quiz(13)
+    afirma quiz(13)["pregunta"] == "tomate"
+    afirma quiz(13)["respuesta"] == traducir(quiz(13)["pregunta"])
+    afirma largo(quiz(13)["opciones"]) == 3
+    afirma quiz(13)["opciones"][0] == quiz(13)["respuesta"] || quiz(13)["opciones"][1] == quiz(13)["respuesta"] || quiz(13)["opciones"][2] == quiz(13)["respuesta"]
+    afirma es_correcta("zanahoria", "carrot") == verdadero
+    afirma es_correcta("zanahoria", "potato") == falso
+    afirma largo(words()) == 10
+    afirma translate("papa") == "potato"
+    afirma to_spanish("potato") == "papa"
+    afirma is_correct("papa", "potato") == verdadero
+}

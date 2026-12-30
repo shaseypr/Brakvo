@@ -1,0 +1,38 @@
+// brakvo:es
+// modulo: planeta-jupiter | planet-jupiter | funciones: datos=data,gravedad=gravity,peso_en=weight_on,edad_en=age_on
+// Datos reales de Júpiter (NASA): distancia media al Sol 778.5 millones de km (5.203 UA), radio 69911 km, 95 lunas conocidas, periodo orbital 4333 dias, rotacion 0.41 dias, gravedad 24.79 m/s2. peso_en convierte kg terrestres; edad_en convierte anos terrestres a anos del planeta.
+
+funcion datos() {
+    retorna {"nombre": "Júpiter", "distancia_km": 778500000, "distancia_ua": 5.203, "radio_km": 69911, "lunas": 95, "periodo_dias": 4333, "rotacion_dias": 0.41, "gravedad": 24.79}
+}
+funcion gravedad() {
+    retorna 24.79
+}
+funcion peso_en(peso_tierra_kg) {
+    retorna peso_tierra_kg * 24.79 / 9.81
+}
+funcion edad_en(anos_tierra) {
+    retorna anos_tierra * 365.25 / 4333
+}
+sea data = datos
+sea gravity = gravedad
+sea weight_on = peso_en
+sea age_on = edad_en
+
+prueba "planeta-jupiter" {
+    afirma datos()["nombre"] == "Júpiter"
+    afirma datos()["distancia_km"] == 778500000
+    afirma datos()["distancia_ua"] == 5.203
+    afirma datos()["radio_km"] == 69911
+    afirma datos()["lunas"] == 95
+    afirma datos()["periodo_dias"] == 4333
+    afirma datos()["rotacion_dias"] == 0.41
+    afirma gravedad() == 24.79
+    afirma absoluto(peso_en(70) - 176.89092762487257) < 0.000001
+    afirma absoluto(edad_en(10) - 0.8429494576505885) < 0.000001
+    afirma peso_en(0) == 0
+    afirma data()["lunas"] == 95
+    afirma gravity() == gravedad()
+    afirma weight_on(70) == peso_en(70)
+    afirma age_on(10) == edad_en(10)
+}

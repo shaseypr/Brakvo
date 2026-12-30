@@ -1,0 +1,77 @@
+// brakvo:es
+// modulo: palabras-animales-salvajes | wild-animals-words | funciones: palabras=words, traducir=translate, al_espanol=to_spanish, quiz=quiz, es_correcta=is_correct
+// Vocabulario espanol-ingles de animales salvajes: 10 palabras reales, traduccion en ambos sentidos y quiz reproducible con semilla.
+
+funcion palabras() {
+    retorna [
+        ["leon", "lion"],
+        ["tigre", "tiger"],
+        ["elefante", "elephant"],
+        ["jirafa", "giraffe"],
+        ["cebra", "zebra"],
+        ["mono", "monkey"],
+        ["oso", "bear"],
+        ["lobo", "wolf"],
+        ["zorro", "fox"],
+        ["hipopotamo", "hippopotamus"]
+    ]
+}
+
+funcion traducir(palabra) {
+    para par en palabras() {
+        si par[0] == palabra { retorna par[1] }
+    }
+    retorna ""
+}
+
+funcion al_espanol(word) {
+    para par en palabras() {
+        si par[1] == word { retorna par[0] }
+    }
+    retorna ""
+}
+
+funcion quiz(semilla) {
+    sea datos = palabras()
+    sea i = ((entero(semilla) % 10) + 10) % 10
+    sea opciones = [datos[i][1], datos[(i + 1) % 10][1], datos[(i + 2) % 10][1]]
+    sea giro = ((entero(semilla) % 3) + 3) % 3
+    si giro == 1 { opciones = [opciones[1], opciones[2], opciones[0]] }
+    si giro == 2 { opciones = [opciones[2], opciones[0], opciones[1]] }
+    retorna {"pregunta": datos[i][0], "respuesta": datos[i][1], "opciones": opciones}
+}
+
+funcion es_correcta(palabra, respuesta) {
+    retorna traducir(palabra) != "" && traducir(palabra) == respuesta
+}
+
+sea words = palabras
+sea translate = traducir
+sea to_spanish = al_espanol
+sea is_correct = es_correcta
+
+prueba "palabras-animales-salvajes" {
+    afirma largo(palabras()) == 10
+    afirma palabras()[0] == ["leon", "lion"]
+    afirma palabras()[9] == ["hipopotamo", "hippopotamus"]
+    afirma traducir("leon") == "lion"
+    afirma traducir("cebra") == "zebra"
+    afirma traducir("hipopotamo") == "hippopotamus"
+    afirma traducir("xyz") == ""
+    afirma al_espanol("lion") == "leon"
+    afirma al_espanol("hippopotamus") == "hipopotamo"
+    afirma al_espanol("xyz") == ""
+    afirma quiz(0)["pregunta"] == "leon"
+    afirma quiz(0)["respuesta"] == "lion"
+    afirma quiz(13) == quiz(13)
+    afirma quiz(13)["pregunta"] == "jirafa"
+    afirma quiz(13)["respuesta"] == traducir(quiz(13)["pregunta"])
+    afirma largo(quiz(13)["opciones"]) == 3
+    afirma quiz(13)["opciones"][0] == quiz(13)["respuesta"] || quiz(13)["opciones"][1] == quiz(13)["respuesta"] || quiz(13)["opciones"][2] == quiz(13)["respuesta"]
+    afirma es_correcta("leon", "lion") == verdadero
+    afirma es_correcta("leon", "tiger") == falso
+    afirma largo(words()) == 10
+    afirma translate("tigre") == "tiger"
+    afirma to_spanish("tiger") == "tigre"
+    afirma is_correct("tigre", "tiger") == verdadero
+}

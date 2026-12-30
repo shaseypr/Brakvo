@@ -1,0 +1,32 @@
+// brakvo:es
+// modulo: sla-99-99 | sla-99-99-percent | funciones: disponibilidad=availability,inactividad_mes=downtime_month_minutes,inactividad_anio=downtime_year_minutes,cumple=meets,presupuesto_error=error_budget_minutes
+// Nivel SLA 99.99%: inactividad permitida = minutos del periodo x (1 - 99.99/100), mes de 30 días (43200 min) y año de 365 días (525600 min); cumple(minutos_mes) y presupuesto_error(minutos_usados) en minutos.
+
+funcion _r3(v) { retorna entero(v * 1000 + 0.5) / 1000.0 }
+funcion disponibilidad() { retorna 99.99 }
+funcion inactividad_mes() { retorna _r3(43200 * (1 - disponibilidad() / 100.0)) }
+funcion inactividad_anio() { retorna _r3(525600 * (1 - disponibilidad() / 100.0)) }
+funcion cumple(minutos_inactividad_mes) { retorna minutos_inactividad_mes <= inactividad_mes() }
+funcion presupuesto_error(minutos_usados) { retorna _r3(maximo(0, inactividad_mes() - maximo(0, minutos_usados))) }
+
+sea availability = disponibilidad
+sea downtime_month_minutes = inactividad_mes
+sea downtime_year_minutes = inactividad_anio
+sea meets = cumple
+sea error_budget_minutes = presupuesto_error
+
+prueba "sla-99-99" {
+    afirma disponibilidad() == 99.99
+    afirma absoluto(inactividad_mes() - 4.320) < 0.001
+    afirma absoluto(inactividad_anio() - 52.560) < 0.001
+    afirma inactividad_anio() > inactividad_mes()
+    afirma cumple(0) && cumple(inactividad_mes())
+    afirma cumple(inactividad_mes() + 1) == falso
+    afirma absoluto(presupuesto_error(0) - inactividad_mes()) < 0.001
+    afirma presupuesto_error(inactividad_mes()) == 0
+    afirma presupuesto_error(inactividad_mes() + 100) == 0
+    afirma absoluto(presupuesto_error(inactividad_mes() / 2) - inactividad_mes() / 2) < 0.001
+    afirma availability() == disponibilidad()
+    afirma downtime_month_minutes() == inactividad_mes() && downtime_year_minutes() == inactividad_anio()
+    afirma meets(0) && error_budget_minutes(0) == presupuesto_error(0)
+}

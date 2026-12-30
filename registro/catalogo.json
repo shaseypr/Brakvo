@@ -14125,7 +14125,7 @@
    "descEs": "Ahorro a 6 meses: depósito mensual para una meta y valor futuro con la tasa que pases.",
    "en": "6-month-savings",
    "es": "ahorro-6-meses",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "deposito_mensual/monthly_deposit",
     "valor_futuro/future_value",
@@ -14142,7 +14142,7 @@
    "descEs": "Ahorro a 12 meses: depósito mensual para una meta y valor futuro con la tasa que pases.",
    "en": "12-month-savings",
    "es": "ahorro-12-meses",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "deposito_mensual/monthly_deposit",
     "valor_futuro/future_value",
@@ -14159,7 +14159,7 @@
    "descEs": "Ahorro a 24 meses: depósito mensual para una meta y valor futuro con la tasa que pases.",
    "en": "24-month-savings",
    "es": "ahorro-24-meses",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "deposito_mensual/monthly_deposit",
     "valor_futuro/future_value",
@@ -14176,7 +14176,7 @@
    "descEs": "Ahorro a 36 meses: depósito mensual para una meta y valor futuro con la tasa que pases.",
    "en": "36-month-savings",
    "es": "ahorro-36-meses",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "deposito_mensual/monthly_deposit",
     "valor_futuro/future_value",
@@ -14193,7 +14193,7 @@
    "descEs": "Ahorro a 60 meses: depósito mensual para una meta y valor futuro con la tasa que pases.",
    "en": "60-month-savings",
    "es": "ahorro-60-meses",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "deposito_mensual/monthly_deposit",
     "valor_futuro/future_value",
@@ -14210,7 +14210,7 @@
    "descEs": "Fondo de emergencia: meta según meses de gastos y depósito mensual para llegar.",
    "en": "emergency-fund",
    "es": "fondo-emergencia",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "meta/goal",
     "deposito_mensual/monthly_deposit",
@@ -14226,7 +14226,7 @@
    "descEs": "Presupuesto de alquiler: asignación de ejemplo 15% del ingreso, uso y restante.",
    "en": "rent-budget",
    "es": "presupuesto-alquiler",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "asignacion/allocation",
     "porcentaje_ejemplo/example_percent",
@@ -14243,7 +14243,7 @@
    "descEs": "Presupuesto de nómina: asignación de ejemplo 30% del ingreso, uso y restante.",
    "en": "payroll-budget",
    "es": "presupuesto-nomina",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "asignacion/allocation",
     "porcentaje_ejemplo/example_percent",
@@ -14260,7 +14260,7 @@
    "descEs": "Presupuesto de mercadeo: asignación de ejemplo 8% del ingreso, uso y restante.",
    "en": "marketing-budget",
    "es": "presupuesto-mercadeo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "asignacion/allocation",
     "porcentaje_ejemplo/example_percent",
@@ -14277,7 +14277,7 @@
    "descEs": "Presupuesto de inventario: asignación de ejemplo 25% del ingreso, uso y restante.",
    "en": "inventory-budget",
    "es": "presupuesto-inventario",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "asignacion/allocation",
     "porcentaje_ejemplo/example_percent",
@@ -14294,7 +14294,7 @@
    "descEs": "Presupuesto de servicios (luz, agua, internet): asignación de ejemplo 5% del ingreso, uso y restante.",
    "en": "utilities-budget",
    "es": "presupuesto-servicios",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "asignacion/allocation",
     "porcentaje_ejemplo/example_percent",
@@ -14311,7 +14311,7 @@
    "descEs": "Presupuesto de transporte: asignación de ejemplo 4% del ingreso, uso y restante.",
    "en": "transport-budget",
    "es": "presupuesto-transporte",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "asignacion/allocation",
     "porcentaje_ejemplo/example_percent",
@@ -14328,7 +14328,7 @@
    "descEs": "Presupuesto de seguros: asignación de ejemplo 3% del ingreso, uso y restante.",
    "en": "insurance-budget",
    "es": "presupuesto-seguros",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "asignacion/allocation",
     "porcentaje_ejemplo/example_percent",
@@ -14345,7 +14345,7 @@
    "descEs": "Presupuesto de equipo: asignación de ejemplo 5% del ingreso, uso y restante.",
    "en": "equipment-budget",
    "es": "presupuesto-equipo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "asignacion/allocation",
     "porcentaje_ejemplo/example_percent",
@@ -14362,7 +14362,7 @@
    "descEs": "Presupuesto de capacitación: asignación de ejemplo 2% del ingreso, uso y restante.",
    "en": "training-budget",
    "es": "presupuesto-capacitacion",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "asignacion/allocation",
     "porcentaje_ejemplo/example_percent",
@@ -14379,7 +14379,7 @@
    "descEs": "Presupuesto de reserva para impuestos (porcentaje de ejemplo, no una tasa oficial): asignación de ejemplo 10% del ingreso, uso y restante.",
    "en": "tax-reserve-budget",
    "es": "presupuesto-impuestos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "asignacion/allocation",
     "porcentaje_ejemplo/example_percent",
@@ -14396,7 +14396,7 @@
    "descEs": "Presupuesto de mantenimiento: asignación de ejemplo 3% del ingreso, uso y restante.",
    "en": "maintenance-budget",
    "es": "presupuesto-mantenimiento",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "asignacion/allocation",
     "porcentaje_ejemplo/example_percent",
@@ -14413,7 +14413,7 @@
    "descEs": "Presupuesto de eventos: asignación de ejemplo 2% del ingreso, uso y restante.",
    "en": "events-budget",
    "es": "presupuesto-eventos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "asignacion/allocation",
     "porcentaje_ejemplo/example_percent",
@@ -14430,7 +14430,7 @@
    "descEs": "Inventario perecedero: punto de reorden, valor, cobertura y merma esperada de ejemplo 8%.",
    "en": "perishable-inventory",
    "es": "inventario-perecedero",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "punto_reorden/reorder_point",
     "cantidad_pedido/order_quantity",
@@ -14447,7 +14447,7 @@
    "descEs": "Inventario congelado: punto de reorden, valor, cobertura y merma esperada de ejemplo 3%.",
    "en": "frozen-inventory",
    "es": "inventario-congelado",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "punto_reorden/reorder_point",
     "cantidad_pedido/order_quantity",
@@ -14464,7 +14464,7 @@
    "descEs": "Inventario seco: punto de reorden, valor, cobertura y merma esperada de ejemplo 2%.",
    "en": "dry-goods-inventory",
    "es": "inventario-seco",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "punto_reorden/reorder_point",
     "cantidad_pedido/order_quantity",
@@ -14481,7 +14481,7 @@
    "descEs": "Inventario ropa: punto de reorden, valor, cobertura y merma esperada de ejemplo 1%.",
    "en": "apparel-inventory",
    "es": "inventario-ropa",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "punto_reorden/reorder_point",
     "cantidad_pedido/order_quantity",
@@ -14498,7 +14498,7 @@
    "descEs": "Inventario electrónica: punto de reorden, valor, cobertura y merma esperada de ejemplo 1%.",
    "en": "electronics-inventory",
    "es": "inventario-electronica",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "punto_reorden/reorder_point",
     "cantidad_pedido/order_quantity",
@@ -14515,7 +14515,7 @@
    "descEs": "Inventario herramientas: punto de reorden, valor, cobertura y merma esperada de ejemplo 1%.",
    "en": "tools-inventory",
    "es": "inventario-herramientas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "punto_reorden/reorder_point",
     "cantidad_pedido/order_quantity",
@@ -14532,7 +14532,7 @@
    "descEs": "Inventario limpieza: punto de reorden, valor, cobertura y merma esperada de ejemplo 2%.",
    "en": "cleaning-supplies-inventory",
    "es": "inventario-limpieza",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "punto_reorden/reorder_point",
     "cantidad_pedido/order_quantity",
@@ -14549,7 +14549,7 @@
    "descEs": "Inventario oficina: punto de reorden, valor, cobertura y merma esperada de ejemplo 2%.",
    "en": "office-supplies-inventory",
    "es": "inventario-oficina",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "punto_reorden/reorder_point",
     "cantidad_pedido/order_quantity",
@@ -14566,7 +14566,7 @@
    "descEs": "Inventario bebidas: punto de reorden, valor, cobertura y merma esperada de ejemplo 4%.",
    "en": "beverages-inventory",
    "es": "inventario-bebidas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "punto_reorden/reorder_point",
     "cantidad_pedido/order_quantity",
@@ -14583,7 +14583,7 @@
    "descEs": "Inventario cosméticos: punto de reorden, valor, cobertura y merma esperada de ejemplo 3%.",
    "en": "cosmetics-inventory",
    "es": "inventario-cosmeticos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "punto_reorden/reorder_point",
     "cantidad_pedido/order_quantity",
@@ -14600,7 +14600,7 @@
    "descEs": "Inventario repuestos: punto de reorden, valor, cobertura y merma esperada de ejemplo 1%.",
    "en": "spare-parts-inventory",
    "es": "inventario-repuestos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "punto_reorden/reorder_point",
     "cantidad_pedido/order_quantity",
@@ -14617,7 +14617,7 @@
    "descEs": "Inventario mascotas: punto de reorden, valor, cobertura y merma esperada de ejemplo 3%.",
    "en": "pet-supplies-inventory",
    "es": "inventario-mascotas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "punto_reorden/reorder_point",
     "cantidad_pedido/order_quantity",
@@ -14634,7 +14634,7 @@
    "descEs": "Nómina semanal: pago por periodo desde salario anual, horas y bruto del periodo.",
    "en": "weekly-payroll",
    "es": "nomina-semanal",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "pago_periodo/period_pay",
     "anual_desde_periodo/annual_from_period",
@@ -14651,7 +14651,7 @@
    "descEs": "Nómina quincenal: pago por periodo desde salario anual, horas y bruto del periodo.",
    "en": "biweekly-payroll",
    "es": "nomina-quincenal",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "pago_periodo/period_pay",
     "anual_desde_periodo/annual_from_period",
@@ -14668,7 +14668,7 @@
    "descEs": "Nómina mensual: pago por periodo desde salario anual, horas y bruto del periodo.",
    "en": "monthly-payroll",
    "es": "nomina-mensual",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "pago_periodo/period_pay",
     "anual_desde_periodo/annual_from_period",
@@ -14685,7 +14685,7 @@
    "descEs": "Horas extra: pago con multiplicador que pasas (ejemplo 1.5) y total semanal.",
    "en": "overtime-pay",
    "es": "horas-extra",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "pago/pay",
     "tarifa_extra/overtime_rate",
@@ -14701,7 +14701,7 @@
    "descEs": "Precio psicológico terminado en .99: ajustar, ahorro percibido y siguiente nivel.",
    "en": "charm-pricing-99",
    "es": "precio-99",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "ajustar/adjust",
     "diferencia/difference",
@@ -14717,7 +14717,7 @@
    "descEs": "Precio redondo sin centavos: ajustar al dólar entero y diferencia.",
    "en": "round-pricing",
    "es": "precio-redondo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "ajustar/adjust",
     "diferencia/difference",
@@ -14733,7 +14733,7 @@
    "descEs": "Precio ancla: mostrar precio tachado mayor y porcentaje de descuento percibido.",
    "en": "anchor-pricing",
    "es": "precio-ancla",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "ajustar/adjust",
     "diferencia/difference",
@@ -14749,7 +14749,7 @@
    "descEs": "Precio premium: recargo porcentual sobre el precio base y margen resultante.",
    "en": "premium-pricing",
    "es": "precio-premium",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "ajustar/adjust",
     "diferencia/difference",
@@ -14765,7 +14765,7 @@
    "descEs": "Embudo de correo: conversión por etapa, clientes e ingreso (tasa de ejemplo 25%).",
    "en": "email-funnel",
    "es": "embudo-correo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "conversion/conversion",
     "clientes/customers",
@@ -14782,7 +14782,7 @@
    "descEs": "Embudo de redes sociales: conversión por etapa, clientes e ingreso (tasa de ejemplo 5%).",
    "en": "social-funnel",
    "es": "embudo-redes",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "conversion/conversion",
     "clientes/customers",
@@ -14799,7 +14799,7 @@
    "descEs": "Embudo de tienda: conversión por etapa, clientes e ingreso (tasa de ejemplo 30%).",
    "en": "store-funnel",
    "es": "embudo-tienda",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "conversion/conversion",
     "clientes/customers",
@@ -14816,7 +14816,7 @@
    "descEs": "Embudo de llamadas: conversión por etapa, clientes e ingreso (tasa de ejemplo 20%).",
    "en": "call-funnel",
    "es": "embudo-llamadas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "conversion/conversion",
     "clientes/customers",
@@ -14833,7 +14833,7 @@
    "descEs": "Paleta HSL analoga centrada en el tono rojo (0 grados): colores, CSS y hex.",
    "en": "red-tone-palette",
    "es": "paleta-tono-rojo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "colores/colors",
     "color/color",
@@ -14850,7 +14850,7 @@
    "descEs": "Paleta HSL analoga centrada en el tono naranja (30 grados): colores, CSS y hex.",
    "en": "orange-tone-palette",
    "es": "paleta-tono-naranja",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "colores/colors",
     "color/color",
@@ -14867,7 +14867,7 @@
    "descEs": "Paleta HSL analoga centrada en el tono amarillo (55 grados): colores, CSS y hex.",
    "en": "yellow-tone-palette",
    "es": "paleta-tono-amarillo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "colores/colors",
     "color/color",
@@ -14884,7 +14884,7 @@
    "descEs": "Paleta HSL analoga centrada en el tono lima (90 grados): colores, CSS y hex.",
    "en": "lime-tone-palette",
    "es": "paleta-tono-lima",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "colores/colors",
     "color/color",
@@ -14901,7 +14901,7 @@
    "descEs": "Paleta HSL analoga centrada en el tono verde (140 grados): colores, CSS y hex.",
    "en": "green-tone-palette",
    "es": "paleta-tono-verde",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "colores/colors",
     "color/color",
@@ -14918,7 +14918,7 @@
    "descEs": "Paleta HSL analoga centrada en el tono turquesa (175 grados): colores, CSS y hex.",
    "en": "turquoise-tone-palette",
    "es": "paleta-tono-turquesa",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "colores/colors",
     "color/color",
@@ -14935,7 +14935,7 @@
    "descEs": "Paleta HSL analoga centrada en el tono cian (195 grados): colores, CSS y hex.",
    "en": "cyan-tone-palette",
    "es": "paleta-tono-cian",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "colores/colors",
     "color/color",
@@ -14952,7 +14952,7 @@
    "descEs": "Paleta HSL analoga centrada en el tono azul (220 grados): colores, CSS y hex.",
    "en": "blue-tone-palette",
    "es": "paleta-tono-azul",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "colores/colors",
     "color/color",
@@ -14969,7 +14969,7 @@
    "descEs": "Paleta HSL analoga centrada en el tono violeta (265 grados): colores, CSS y hex.",
    "en": "violet-tone-palette",
    "es": "paleta-tono-violeta",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "colores/colors",
     "color/color",
@@ -14986,7 +14986,7 @@
    "descEs": "Paleta HSL analoga centrada en el tono magenta (315 grados): colores, CSS y hex.",
    "en": "magenta-tone-palette",
    "es": "paleta-tono-magenta",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "colores/colors",
     "color/color",
@@ -15003,7 +15003,7 @@
    "descEs": "Armonia de color complementaria por desplazamientos HSL [0, 180] desde cualquier tono base.",
    "en": "complementary-palette",
    "es": "paleta-complementaria",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "generar/generate",
     "css/css",
@@ -15019,7 +15019,7 @@
    "descEs": "Armonia de color analoga por desplazamientos HSL [-30, 0, 30] desde cualquier tono base.",
    "en": "analogous-palette",
    "es": "paleta-analoga",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "generar/generate",
     "css/css",
@@ -15035,7 +15035,7 @@
    "descEs": "Armonia de color triadica por desplazamientos HSL [0, 120, 240] desde cualquier tono base.",
    "en": "triadic-palette",
    "es": "paleta-triadica",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "generar/generate",
     "css/css",
@@ -15051,7 +15051,7 @@
    "descEs": "Armonia de color tetradica por desplazamientos HSL [0, 60, 180, 240] desde cualquier tono base.",
    "en": "tetradic-palette",
    "es": "paleta-tetradica",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "generar/generate",
     "css/css",
@@ -15067,7 +15067,7 @@
    "descEs": "Armonia de color dividida por desplazamientos HSL [0, 150, 210] desde cualquier tono base.",
    "en": "split-complementary-palette",
    "es": "paleta-dividida",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "generar/generate",
     "css/css",
@@ -15083,7 +15083,7 @@
    "descEs": "Armonia de color monocromatica por desplazamientos HSL [0, 0, 0, 0] desde cualquier tono base.",
    "en": "monochromatic-palette",
    "es": "paleta-monocromatica",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "generar/generate",
     "css/css",
@@ -15099,7 +15099,7 @@
    "descEs": "Armonia de color cuadrada por desplazamientos HSL [0, 90, 180, 270] desde cualquier tono base.",
    "en": "square-harmony-palette",
    "es": "paleta-cuadrada",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "generar/generate",
     "css/css",
@@ -15115,7 +15115,7 @@
    "descEs": "Armonia de color doble-complementaria por desplazamientos HSL [0, 30, 180, 210] desde cualquier tono base.",
    "en": "double-complementary-palette",
    "es": "paleta-doble-complementaria",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "generar/generate",
     "css/css",
@@ -15131,7 +15131,7 @@
    "descEs": "Curva de suavizado cuadratica-entrada: aplicar en 0..1, puntos de muestreo e inversa numerica.",
    "en": "easing-quad-in",
    "es": "suavizado-cuadratica-entrada",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "aplicar/apply",
     "puntos/points",
@@ -15148,7 +15148,7 @@
    "descEs": "Curva de suavizado cuadratica-salida: aplicar en 0..1, puntos de muestreo e inversa numerica.",
    "en": "easing-quad-out",
    "es": "suavizado-cuadratica-salida",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "aplicar/apply",
     "puntos/points",
@@ -15165,7 +15165,7 @@
    "descEs": "Curva de suavizado cuadratica-ambas: aplicar en 0..1, puntos de muestreo e inversa numerica.",
    "en": "easing-quad-in-out",
    "es": "suavizado-cuadratica-ambas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "aplicar/apply",
     "puntos/points",
@@ -15182,7 +15182,7 @@
    "descEs": "Curva de suavizado cubica-entrada: aplicar en 0..1, puntos de muestreo e inversa numerica.",
    "en": "easing-cubic-in",
    "es": "suavizado-cubica-entrada",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "aplicar/apply",
     "puntos/points",
@@ -15199,7 +15199,7 @@
    "descEs": "Curva de suavizado cubica-salida: aplicar en 0..1, puntos de muestreo e inversa numerica.",
    "en": "easing-cubic-out",
    "es": "suavizado-cubica-salida",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "aplicar/apply",
     "puntos/points",
@@ -15216,7 +15216,7 @@
    "descEs": "Curva de suavizado cubica-ambas: aplicar en 0..1, puntos de muestreo e inversa numerica.",
    "en": "easing-cubic-in-out",
    "es": "suavizado-cubica-ambas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "aplicar/apply",
     "puntos/points",
@@ -15233,7 +15233,7 @@
    "descEs": "Curva de suavizado seno-entrada: aplicar en 0..1, puntos de muestreo e inversa numerica.",
    "en": "easing-sine-in",
    "es": "efecto-seno-entrada",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "aplicar/apply",
     "puntos/points",
@@ -15250,7 +15250,7 @@
    "descEs": "Curva de suavizado seno-salida: aplicar en 0..1, puntos de muestreo e inversa numerica.",
    "en": "easing-sine-out",
    "es": "efecto-seno-salida",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "aplicar/apply",
     "puntos/points",
@@ -15267,7 +15267,7 @@
    "descEs": "Curva de suavizado seno-ambas: aplicar en 0..1, puntos de muestreo e inversa numerica.",
    "en": "easing-sine-in-out",
    "es": "suavizado-seno-ambas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "aplicar/apply",
     "puntos/points",
@@ -15284,7 +15284,7 @@
    "descEs": "Curva de suavizado exponencial-entrada: aplicar en 0..1, puntos de muestreo e inversa numerica.",
    "en": "easing-expo-in",
    "es": "suavizado-exponencial-entrada",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "aplicar/apply",
     "puntos/points",
@@ -15301,7 +15301,7 @@
    "descEs": "Curva de suavizado exponencial-salida: aplicar en 0..1, puntos de muestreo e inversa numerica.",
    "en": "easing-expo-out",
    "es": "efecto-exponencial-salida",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "aplicar/apply",
     "puntos/points",
@@ -15318,7 +15318,7 @@
    "descEs": "Curva de suavizado circular-salida: aplicar en 0..1, puntos de muestreo e inversa numerica.",
    "en": "easing-circ-out",
    "es": "efecto-circular-salida",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "aplicar/apply",
     "puntos/points",
@@ -15335,7 +15335,7 @@
    "descEs": "Curva de suavizado retroceso-salida: aplicar en 0..1, puntos de muestreo e inversa numerica.",
    "en": "easing-back-out",
    "es": "efecto-retroceso-salida",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "aplicar/apply",
     "puntos/points",
@@ -15352,7 +15352,7 @@
    "descEs": "Curva de suavizado rebote-salida: aplicar en 0..1, puntos de muestreo e inversa numerica.",
    "en": "easing-bounce-out",
    "es": "efecto-rebote-salida",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "aplicar/apply",
     "puntos/points",
@@ -15369,7 +15369,7 @@
    "descEs": "Curva de suavizado elastica-salida: aplicar en 0..1, puntos de muestreo e inversa numerica.",
    "en": "easing-elastic-out",
    "es": "suavizado-elastica-salida",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "aplicar/apply",
     "puntos/points",
@@ -15386,7 +15386,7 @@
    "descEs": "Forma SVG estrella por parametros: ruta, puntos, caja envolvente, SVG y perimetro.",
    "en": "star-shape",
    "es": "forma-estrella",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "ruta/path",
     "puntos/points",
@@ -15403,7 +15403,7 @@
    "descEs": "Forma SVG corazon por parametros: ruta, puntos, caja envolvente, SVG y perimetro.",
    "en": "heart-shape",
    "es": "forma-corazon",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "ruta/path",
     "puntos/points",
@@ -15420,7 +15420,7 @@
    "descEs": "Forma SVG poligono-regular por parametros: ruta, puntos, caja envolvente, SVG y perimetro.",
    "en": "regular-polygon-shape",
    "es": "forma-poligono-regular",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "ruta/path",
     "puntos/points",
@@ -15437,7 +15437,7 @@
    "descEs": "Forma SVG engranaje por parametros: ruta, puntos, caja envolvente, SVG y perimetro.",
    "en": "gear-shape",
    "es": "forma-engranaje",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "ruta/path",
     "puntos/points",
@@ -15454,7 +15454,7 @@
    "descEs": "Forma SVG flecha por parametros: ruta, puntos, caja envolvente, SVG y perimetro.",
    "en": "arrow-shape",
    "es": "forma-flecha",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "ruta/path",
     "puntos/points",
@@ -15471,7 +15471,7 @@
    "descEs": "Forma SVG rayo por parametros: ruta, puntos, caja envolvente, SVG y perimetro.",
    "en": "lightning-bolt-shape",
    "es": "forma-rayo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "ruta/path",
     "puntos/points",
@@ -15488,7 +15488,7 @@
    "descEs": "Forma SVG gota por parametros: ruta, puntos, caja envolvente, SVG y perimetro.",
    "en": "droplet-shape",
    "es": "forma-gota",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "ruta/path",
     "puntos/points",
@@ -15505,7 +15505,7 @@
    "descEs": "Forma SVG luna-creciente por parametros: ruta, puntos, caja envolvente, SVG y perimetro.",
    "en": "crescent-moon-shape",
    "es": "forma-luna-creciente",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "ruta/path",
     "puntos/points",
@@ -15522,7 +15522,7 @@
    "descEs": "Forma SVG flor por parametros: ruta, puntos, caja envolvente, SVG y perimetro.",
    "en": "flower-shape",
    "es": "forma-flor",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "ruta/path",
     "puntos/points",
@@ -15539,7 +15539,7 @@
    "descEs": "Forma SVG hoja por parametros: ruta, puntos, caja envolvente, SVG y perimetro.",
    "en": "leaf-shape",
    "es": "forma-hoja",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "ruta/path",
     "puntos/points",
@@ -15556,7 +15556,7 @@
    "descEs": "Forma SVG escudo por parametros: ruta, puntos, caja envolvente, SVG y perimetro.",
    "en": "shield-shape",
    "es": "forma-escudo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "ruta/path",
     "puntos/points",
@@ -15573,7 +15573,7 @@
    "descEs": "Forma SVG corona por parametros: ruta, puntos, caja envolvente, SVG y perimetro.",
    "en": "crown-shape",
    "es": "forma-corona",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "ruta/path",
     "puntos/points",
@@ -15590,7 +15590,7 @@
    "descEs": "Forma SVG diamante por parametros: ruta, puntos, caja envolvente, SVG y perimetro.",
    "en": "diamond-shape",
    "es": "forma-diamante",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "ruta/path",
     "puntos/points",
@@ -15607,7 +15607,7 @@
    "descEs": "Forma SVG espiral por parametros: ruta, puntos, caja envolvente, SVG y perimetro.",
    "en": "spiral-shape",
    "es": "forma-espiral",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "ruta/path",
     "puntos/points",
@@ -15624,7 +15624,7 @@
    "descEs": "Patron procedural de puntos: celda por formula, CSS de fondo, SVG y periodo.",
    "en": "dots-pattern",
    "es": "patron-puntos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "celda/cell",
     "css/css",
@@ -15640,7 +15640,7 @@
    "descEs": "Patron procedural de rayas: celda por formula, CSS de fondo, SVG y periodo.",
    "en": "stripes-pattern",
    "es": "patron-rayas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "celda/cell",
     "css/css",
@@ -15656,7 +15656,7 @@
    "descEs": "Patron procedural de cuadricula: celda por formula, CSS de fondo, SVG y periodo.",
    "en": "grid-pattern",
    "es": "patron-cuadricula",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "celda/cell",
     "css/css",
@@ -15672,7 +15672,7 @@
    "descEs": "Patron procedural de rombos: celda por formula, CSS de fondo, SVG y periodo.",
    "en": "diamonds-pattern",
    "es": "patron-rombos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "celda/cell",
     "css/css",
@@ -15688,7 +15688,7 @@
    "descEs": "Patron procedural de hexagonos: celda por formula, CSS de fondo, SVG y periodo.",
    "en": "hexagons-pattern",
    "es": "patron-hexagonos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "celda/cell",
     "css/css",
@@ -15704,7 +15704,7 @@
    "descEs": "Patron procedural de ladrillos: celda por formula, CSS de fondo, SVG y periodo.",
    "en": "bricks-pattern",
    "es": "patron-ladrillos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "celda/cell",
     "css/css",
@@ -15720,7 +15720,7 @@
    "descEs": "Patron procedural de chevron: celda por formula, CSS de fondo, SVG y periodo.",
    "en": "chevron-pattern",
    "es": "patron-chevron",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "celda/cell",
     "css/css",
@@ -15736,7 +15736,7 @@
    "descEs": "Patron procedural de ondas: celda por formula, CSS de fondo, SVG y periodo.",
    "en": "waves-pattern",
    "es": "patron-ondas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "celda/cell",
     "css/css",
@@ -15752,7 +15752,7 @@
    "descEs": "Patron procedural de cruces: celda por formula, CSS de fondo, SVG y periodo.",
    "en": "crosses-pattern",
    "es": "patron-cruces",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "celda/cell",
     "css/css",
@@ -15768,7 +15768,7 @@
    "descEs": "Patron procedural de triangulos: celda por formula, CSS de fondo, SVG y periodo.",
    "en": "triangles-pattern",
    "es": "patron-triangulos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "celda/cell",
     "css/css",
@@ -15784,7 +15784,7 @@
    "descEs": "Material PBR oro: color #d4af37, rugosidad 0.25, metalicidad 1, Fresnel y brillo.",
    "en": "gold-material",
    "es": "material-oro",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "propiedades/properties",
     "css/css",

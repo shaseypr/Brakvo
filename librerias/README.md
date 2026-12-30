@@ -1,6 +1,6 @@
 # Librerías Brakvo — estado real
 
-**775 módulos implementados hoy**: 25 del editor (tanda-01) + 750 escritos
+**875 módulos implementados hoy**: 25 del editor (tanda-01) + 750 escritos
 en Brakvo puro (tanda-02 26–50, tanda-03 51–75, tanda-04 76–175, tanda-05 176–275, tanda-06 276–375, tanda-07 376–475, tanda-08 476–575, tanda-09 576–675, tanda-10 676–775). La meta anunciada
 es **1,506**; el registro (`registro/catalogo.json`) tiene 1,514 entradas
 porque la tanda-01 añadió los 8 módulos reales que faltaban en el

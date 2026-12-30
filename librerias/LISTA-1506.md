@@ -1,15 +1,15 @@
 # Lista priorizada de librerías Brakvo (claim 1,506)
 
-> **Estado real: 775 implementadas** (25 del editor tanda-01 + 25 tanda-02 + 25 tanda-03  + 100 tanda-04 + 100 tanda-05 + 100 tanda-06 + 100 tanda-07  + 100 tanda-08 + 100 tanda-09 + 100 tanda-10 en Brakvo puro).
+> **Estado real: 875 implementadas** (25 del editor tanda-01 + 25 tanda-02 + 25 tanda-03  + 100 tanda-04 + 100 tanda-05 + 100 tanda-06 + 100 tanda-07  + 100 tanda-08 + 100 tanda-09 + 100 tanda-10 + 100 tanda-11 en Brakvo puro).
 > Todo lo demás está **pendiente**, aunque `registro/catalogo.json` diga
 > `estado: "listo"` en sus 1,506 entradas: ese campo no prueba que el
 > módulo exista en el editor.
 
 - Catálogo (`registro/catalogo.json`): **1514** entradas.
-- Implementadas: **775** (tanda-01 editor 25 + tanda-02 Brakvo 25 + tanda-03 Brakvo 25 + tanda-04 Brakvo 100 + tanda-05 Brakvo 100 + tanda-06 Brakvo 100 + tanda-07 Brakvo 100 + tanda-08 Brakvo 100 + tanda-09 Brakvo 100 + tanda-10 Brakvo 100), todas en el catálogo.
-- Pendientes del catálogo: **739**.
+- Implementadas: **875** (tanda-01 editor 25 + tanda-02 Brakvo 25 + tanda-03 Brakvo 25 + tanda-04 Brakvo 100 + tanda-05 Brakvo 100 + tanda-06 Brakvo 100 + tanda-07 Brakvo 100 + tanda-08 Brakvo 100 + tanda-09 Brakvo 100 + tanda-10 Brakvo 100 + tanda-11 Brakvo 100), todas en el catálogo.
+- Pendientes del catálogo: **639**.
 - Filas únicas en esta lista: **1514**
-  (775 + 739); la meta anunciada sigue siendo 1,506.
+  (875 + 639); la meta anunciada sigue siendo 1,506.
 - Prioridad: primero la tanda-01 en orden del editor; después el resto
   del catálogo en su orden original, agrupado en tandas (25, 25, 25 y luego 100).
 - Regenerar: `node librerias/generar-lista.mjs` · Datos: `LISTA-1506.json`
@@ -792,106 +792,106 @@
 | 773 | `tipo-mime-texto` | `mime-type-texto` | Web y apps | Tipo MIME text/plain: extensiones, categoría y si es binario. | implementada-tanda-10 | tanda-10 | 765 |
 | 774 | `tipo-mime-csv` | `mime-type-csv` | Web y apps | Tipo MIME text/csv: extensiones, categoría y si es binario. | implementada-tanda-10 | tanda-10 | 766 |
 | 775 | `tipo-mime-xml` | `mime-type-xml` | Web y apps | Tipo MIME application/xml: extensiones, categoría y si es binario. | implementada-tanda-10 | tanda-10 | 767 |
-| 776 | `tipo-mime-mp4` | `mime-type-mp4` | Web y apps | Tipo MIME video/mp4: extensiones, categoría y si es binario. | pendiente | tanda-11 | 768 |
-| 777 | `tipo-mime-mp3` | `mime-type-mp3` | Web y apps | Tipo MIME audio/mpeg: extensiones, categoría y si es binario. | pendiente | tanda-11 | 769 |
-| 778 | `tipo-mime-zip` | `mime-type-zip` | Web y apps | Tipo MIME application/zip: extensiones, categoría y si es binario. | pendiente | tanda-11 | 770 |
-| 779 | `cabecera-content-type` | `header-content-type` | Web y apps | Cabecera HTTP Content-Type: construir, parsear y validar sin saltos de línea. | pendiente | tanda-11 | 771 |
-| 780 | `cabecera-cache-control` | `header-cache-control` | Web y apps | Cabecera HTTP Cache-Control: construir, parsear y validar sin saltos de línea. | pendiente | tanda-11 | 772 |
-| 781 | `cabecera-accept` | `header-accept` | Web y apps | Cabecera HTTP Accept: construir, parsear y validar sin saltos de línea. | pendiente | tanda-11 | 773 |
-| 782 | `cabecera-authorization` | `header-authorization` | Web y apps | Cabecera HTTP Authorization: construir, parsear y validar sin saltos de línea. | pendiente | tanda-11 | 774 |
-| 783 | `cabecera-user-agent` | `header-user-agent` | Web y apps | Cabecera HTTP User-Agent: construir, parsear y validar sin saltos de línea. | pendiente | tanda-11 | 775 |
-| 784 | `cabecera-referer` | `header-referer` | Web y apps | Cabecera HTTP Referer: construir, parsear y validar sin saltos de línea. | pendiente | tanda-11 | 776 |
-| 785 | `cabecera-host` | `header-host` | Web y apps | Cabecera HTTP Host: construir, parsear y validar sin saltos de línea. | pendiente | tanda-11 | 777 |
-| 786 | `cabecera-origin` | `header-origin` | Web y apps | Cabecera HTTP Origin: construir, parsear y validar sin saltos de línea. | pendiente | tanda-11 | 778 |
-| 787 | `cabecera-content-length` | `header-content-length` | Web y apps | Cabecera HTTP Content-Length: construir, parsear y validar sin saltos de línea. | pendiente | tanda-11 | 779 |
-| 788 | `cabecera-etag` | `header-etag` | Web y apps | Cabecera HTTP ETag: construir, parsear y validar sin saltos de línea. | pendiente | tanda-11 | 780 |
-| 789 | `cabecera-location` | `header-location` | Web y apps | Cabecera HTTP Location: construir, parsear y validar sin saltos de línea. | pendiente | tanda-11 | 781 |
-| 790 | `cabecera-set-cookie` | `header-set-cookie` | Web y apps | Cabecera HTTP Set-Cookie: construir, parsear y validar sin saltos de línea. | pendiente | tanda-11 | 782 |
-| 791 | `cabecera-accept-language` | `header-accept-language` | Web y apps | Cabecera HTTP Accept-Language: construir, parsear y validar sin saltos de línea. | pendiente | tanda-11 | 783 |
-| 792 | `cabecera-if-none-match` | `header-if-none-match` | Web y apps | Cabecera HTTP If-None-Match: construir, parsear y validar sin saltos de línea. | pendiente | tanda-11 | 784 |
-| 793 | `metodo-http-get` | `http-method-get` | Web y apps | Método HTTP GET: seguridad, idempotencia, cuerpo y descripción. | pendiente | tanda-11 | 785 |
-| 794 | `metodo-http-post` | `http-method-post` | Web y apps | Método HTTP POST: seguridad, idempotencia, cuerpo y descripción. | pendiente | tanda-11 | 786 |
-| 795 | `metodo-http-put` | `http-method-put` | Web y apps | Método HTTP PUT: seguridad, idempotencia, cuerpo y descripción. | pendiente | tanda-11 | 787 |
-| 796 | `metodo-http-patch` | `http-method-patch` | Web y apps | Método HTTP PATCH: seguridad, idempotencia, cuerpo y descripción. | pendiente | tanda-11 | 788 |
-| 797 | `metodo-http-delete` | `http-method-delete` | Web y apps | Método HTTP DELETE: seguridad, idempotencia, cuerpo y descripción. | pendiente | tanda-11 | 789 |
-| 798 | `metodo-http-head` | `http-method-head` | Web y apps | Método HTTP HEAD: seguridad, idempotencia, cuerpo y descripción. | pendiente | tanda-11 | 790 |
-| 799 | `metodo-http-options` | `http-method-options` | Web y apps | Método HTTP OPTIONS: seguridad, idempotencia, cuerpo y descripción. | pendiente | tanda-11 | 791 |
-| 800 | `metodo-http-trace` | `http-method-trace` | Web y apps | Método HTTP TRACE: seguridad, idempotencia, cuerpo y descripción. | pendiente | tanda-11 | 792 |
-| 801 | `propiedad-css-color` | `css-property-color` | Web y apps | Propiedad CSS color: generar declaración, con selector, herencia y valores comunes. | pendiente | tanda-11 | 793 |
-| 802 | `propiedad-css-fondo` | `css-property-fondo` | Web y apps | Propiedad CSS background-color: generar declaración, con selector, herencia y valores comunes. | pendiente | tanda-11 | 794 |
-| 803 | `propiedad-css-margen` | `css-property-margen` | Web y apps | Propiedad CSS margin: generar declaración, con selector, herencia y valores comunes. | pendiente | tanda-11 | 795 |
-| 804 | `propiedad-css-relleno` | `css-property-relleno` | Web y apps | Propiedad CSS padding: generar declaración, con selector, herencia y valores comunes. | pendiente | tanda-11 | 796 |
-| 805 | `propiedad-css-ancho` | `css-property-ancho` | Web y apps | Propiedad CSS width: generar declaración, con selector, herencia y valores comunes. | pendiente | tanda-11 | 797 |
-| 806 | `propiedad-css-alto` | `css-property-alto` | Web y apps | Propiedad CSS height: generar declaración, con selector, herencia y valores comunes. | pendiente | tanda-11 | 798 |
-| 807 | `propiedad-css-fuente` | `css-property-fuente` | Web y apps | Propiedad CSS font-family: generar declaración, con selector, herencia y valores comunes. | pendiente | tanda-11 | 799 |
-| 808 | `propiedad-css-tamano-fuente` | `css-property-tamano-fuente` | Web y apps | Propiedad CSS font-size: generar declaración, con selector, herencia y valores comunes. | pendiente | tanda-11 | 800 |
-| 809 | `propiedad-css-borde-redondeado` | `css-property-borde-redondeado` | Web y apps | Propiedad CSS border-radius: generar declaración, con selector, herencia y valores comunes. | pendiente | tanda-11 | 801 |
-| 810 | `propiedad-css-opacidad` | `css-property-opacidad` | Web y apps | Propiedad CSS opacity: generar declaración, con selector, herencia y valores comunes. | pendiente | tanda-11 | 802 |
-| 811 | `aria-etiqueta` | `aria-label-attr` | Web y apps | Atributo aria-label: construir con escapado, validar y tipo de valor. | pendiente | tanda-11 | 803 |
-| 812 | `aria-etiquetado-por` | `aria-labelledby-attr` | Web y apps | Atributo aria-labelledby: construir con escapado, validar y tipo de valor. | pendiente | tanda-11 | 804 |
-| 813 | `aria-descrito-por` | `aria-describedby-attr` | Web y apps | Atributo aria-describedby: construir con escapado, validar y tipo de valor. | pendiente | tanda-11 | 805 |
-| 814 | `aria-oculto` | `aria-hidden-attr` | Web y apps | Atributo aria-hidden: construir con escapado, validar y tipo de valor. | pendiente | tanda-11 | 806 |
-| 815 | `aria-expandido` | `aria-expanded-attr` | Web y apps | Atributo aria-expanded: construir con escapado, validar y tipo de valor. | pendiente | tanda-11 | 807 |
-| 816 | `aria-marcado` | `aria-checked-attr` | Web y apps | Atributo aria-checked: construir con escapado, validar y tipo de valor. | pendiente | tanda-11 | 808 |
-| 817 | `aria-seleccionado` | `aria-selected-attr` | Web y apps | Atributo aria-selected: construir con escapado, validar y tipo de valor. | pendiente | tanda-11 | 809 |
-| 818 | `aria-deshabilitado` | `aria-disabled-attr` | Web y apps | Atributo aria-disabled: construir con escapado, validar y tipo de valor. | pendiente | tanda-11 | 810 |
-| 819 | `panaderia` | `bakery` | Negocios | Cuentas de panadería: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 55%). | pendiente | tanda-11 | 811 |
-| 820 | `restaurante` | `restaurant` | Negocios | Cuentas de restaurante: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 65%). | pendiente | tanda-11 | 812 |
-| 821 | `cafeteria` | `coffee-shop` | Negocios | Cuentas de cafetería: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 70%). | pendiente | tanda-11 | 813 |
-| 822 | `barberia` | `barbershop` | Negocios | Cuentas de barbería: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 60%). | pendiente | tanda-11 | 814 |
-| 823 | `salon-belleza` | `beauty-salon` | Negocios | Cuentas de salón de belleza: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 60%). | pendiente | tanda-11 | 815 |
-| 824 | `taller-mecanico` | `auto-shop` | Negocios | Cuentas de taller mecánico: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 50%). | pendiente | tanda-11 | 816 |
-| 825 | `lavanderia` | `laundromat` | Negocios | Cuentas de lavandería: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 45%). | pendiente | tanda-11 | 817 |
-| 826 | `farmacia` | `pharmacy` | Negocios | Cuentas de farmacia: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 30%). | pendiente | tanda-11 | 818 |
-| 827 | `ferreteria` | `hardware-store` | Negocios | Cuentas de ferretería: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 40%). | pendiente | tanda-11 | 819 |
-| 828 | `colmado` | `grocery-store` | Negocios | Cuentas de colmado: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 25%). | pendiente | tanda-11 | 820 |
-| 829 | `tienda-ropa` | `clothing-store` | Negocios | Cuentas de tienda de ropa: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 55%). | pendiente | tanda-11 | 821 |
-| 830 | `joyeria` | `jewelry-store` | Negocios | Cuentas de joyería: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 50%). | pendiente | tanda-11 | 822 |
-| 831 | `floreria` | `flower-shop` | Negocios | Cuentas de florería: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 60%). | pendiente | tanda-11 | 823 |
-| 832 | `gimnasio` | `gym` | Negocios | Cuentas de gimnasio: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 65%). | pendiente | tanda-11 | 824 |
-| 833 | `hotel-pequeno` | `small-hotel` | Negocios | Cuentas de hotel pequeño: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 60%). | pendiente | tanda-11 | 825 |
-| 834 | `servicio-limpieza` | `cleaning-service` | Negocios | Cuentas de servicio de limpieza: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 55%). | pendiente | tanda-11 | 826 |
-| 835 | `plomeria` | `plumbing` | Negocios | Cuentas de plomería: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 55%). | pendiente | tanda-11 | 827 |
-| 836 | `electricista` | `electrician-service` | Negocios | Cuentas de electricista: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 55%). | pendiente | tanda-11 | 828 |
-| 837 | `jardineria` | `landscaping` | Negocios | Cuentas de jardinería: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 50%). | pendiente | tanda-11 | 829 |
-| 838 | `fotografia` | `photography` | Negocios | Cuentas de fotografía: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 65%). | pendiente | tanda-11 | 830 |
-| 839 | `diseno-web` | `web-design` | Negocios | Cuentas de diseño web: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 70%). | pendiente | tanda-11 | 831 |
-| 840 | `food-truck` | `food-truck-business` | Negocios | Cuentas de food truck: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 60%). | pendiente | tanda-11 | 832 |
-| 841 | `reposteria` | `pastry-shop` | Negocios | Cuentas de repostería: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 60%). | pendiente | tanda-11 | 833 |
-| 842 | `veterinaria` | `veterinary-clinic` | Negocios | Cuentas de veterinaria: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 55%). | pendiente | tanda-11 | 834 |
-| 843 | `costo-receta` | `recipe-cost` | Negocios | Costo de receta por ingredientes y porción, con precio sugerido por margen. | pendiente | tanda-11 | 835 |
-| 844 | `rendimiento-cocina` | `kitchen-yield` | Negocios | Rendimiento de cocina: peso neto, merma y costo efectivo tras limpiar. | pendiente | tanda-11 | 836 |
-| 845 | `ocupacion-hotelera` | `hotel-occupancy` | Negocios | Ocupación hotelera: porcentaje, habitaciones libres y noches vendidas. | pendiente | tanda-11 | 837 |
-| 846 | `ingreso-por-habitacion` | `revpar` | Negocios | RevPAR e ingreso por habitación disponible según tarifa y ocupación. | pendiente | tanda-11 | 838 |
-| 847 | `costo-adquisicion-cliente` | `customer-acquisition-cost` | Negocios | Costo de adquirir un cliente (CAC), recuperación y razón LTV/CAC. | pendiente | tanda-11 | 839 |
-| 848 | `valor-vida-cliente` | `customer-lifetime-value` | Negocios | Valor de vida del cliente (LTV) por ticket, frecuencia y años. | pendiente | tanda-11 | 840 |
-| 849 | `rotacion-inventario` | `inventory-turnover` | Negocios | Rotación de inventario y costo de ventas desde inventario inicial y final. | pendiente | tanda-11 | 841 |
-| 850 | `dias-inventario` | `days-of-inventory` | Negocios | Días de inventario en mano según costo de ventas anual. | pendiente | tanda-11 | 842 |
-| 851 | `costo-envio-peso` | `shipping-by-weight` | Negocios | Costo de envío por peso: base más precio por libra y manejo. | pendiente | tanda-11 | 843 |
-| 852 | `comision-tarjeta` | `card-processing-fee` | Negocios | Comisión de tarjeta con porcentaje y fijo que tú pasas: neto y precio para neto. | pendiente | tanda-11 | 844 |
-| 853 | `descuento-volumen` | `volume-discount` | Negocios | Descuento por volumen con escalones [cantidad, porcentaje] que tú defines. | pendiente | tanda-11 | 845 |
-| 854 | `precio-mayorista` | `wholesale-price` | Negocios | Precio mayorista desde detalle y margen de la tienda. | pendiente | tanda-11 | 846 |
-| 855 | `alquiler-comercial` | `commercial-rent` | Negocios | Alquiler comercial por pies cuadrados y su peso sobre ventas. | pendiente | tanda-11 | 847 |
-| 856 | `costo-empleado` | `employee-cost` | Negocios | Costo total de empleado: salario más cargas en porcentaje que tú pasas. | pendiente | tanda-11 | 848 |
-| 857 | `hora-facturable` | `billable-hour` | Negocios | Tarifa por hora facturable para llegar a una meta mensual con gastos. | pendiente | tanda-11 | 849 |
-| 858 | `comision-fija-por-venta` | `flat-sale-commission` | Negocios | Comisión fija de ejemplo $25 por venta: calcular, total y cuántas ventas para una meta. | pendiente | tanda-11 | 850 |
-| 859 | `comision-escalonada` | `tiered-commission` | Negocios | Comisión escalonada de ejemplo: 5% hasta $5,000, 8% hasta $10,000 y 12% después. | pendiente | tanda-11 | 851 |
-| 860 | `comision-doble-nivel` | `two-tier-commission` | Negocios | Comisión doble nivel de ejemplo: 10% directo y 3% del equipo. | pendiente | tanda-11 | 852 |
-| 861 | `oferta-2x1` | `bogo-offer` | Negocios | Oferta 2x1: cuánto paga el cliente y cuánto ahorra según unidades. | pendiente | tanda-11 | 853 |
-| 862 | `segunda-mitad-precio` | `second-half-price` | Negocios | Segunda unidad a mitad de precio: total y ahorro por pares. | pendiente | tanda-11 | 854 |
-| 863 | `descuento-cantidad` | `quantity-discount` | Negocios | Descuento por cantidad de ejemplo: 10% desde 5 y 15% desde 10 unidades. | pendiente | tanda-11 | 855 |
-| 864 | `descuento-pronto-pago` | `early-payment-discount` | Negocios | Descuento por pronto pago de ejemplo 2/10: pagar 2% menos si paga en 10 días. | pendiente | tanda-11 | 856 |
-| 865 | `recargo-tardio` | `late-fee` | Negocios | Recargo tardío de ejemplo: 5% del balance con tope de $25 que tú defines. | pendiente | tanda-11 | 857 |
-| 866 | `precio-paquete` | `bundle-price` | Negocios | Precio de paquete con 15% de ejemplo menos que comprar por separado. | pendiente | tanda-11 | 858 |
-| 867 | `suscripcion-anual` | `annual-subscription` | Negocios | Suscripción anual con 20% de ejemplo menos que 12 meses sueltos. | pendiente | tanda-11 | 859 |
-| 868 | `prueba-gratis` | `free-trial` | Negocios | Prueba gratis de ejemplo de 14 días: días restantes y conversión a pago. | pendiente | tanda-11 | 860 |
-| 869 | `pago-referido` | `referral-payout` | Negocios | Pago por referido de ejemplo: $10 por referido que paga, con tope mensual opcional. | pendiente | tanda-11 | 861 |
-| 870 | `prestamo-12-meses` | `12-month-loan` | Negocios | Préstamo a 12 meses: pago mensual, total pagado e intereses con la tasa que pases. | pendiente | tanda-11 | 862 |
-| 871 | `prestamo-24-meses` | `24-month-loan` | Negocios | Préstamo a 24 meses: pago mensual, total pagado e intereses con la tasa que pases. | pendiente | tanda-11 | 863 |
-| 872 | `prestamo-36-meses` | `36-month-loan` | Negocios | Préstamo a 36 meses: pago mensual, total pagado e intereses con la tasa que pases. | pendiente | tanda-11 | 864 |
-| 873 | `prestamo-48-meses` | `48-month-loan` | Negocios | Préstamo a 48 meses: pago mensual, total pagado e intereses con la tasa que pases. | pendiente | tanda-11 | 865 |
-| 874 | `prestamo-60-meses` | `60-month-loan` | Negocios | Préstamo a 60 meses: pago mensual, total pagado e intereses con la tasa que pases. | pendiente | tanda-11 | 866 |
-| 875 | `prestamo-72-meses` | `72-month-loan` | Negocios | Préstamo a 72 meses: pago mensual, total pagado e intereses con la tasa que pases. | pendiente | tanda-11 | 867 |
+| 776 | `tipo-mime-mp4` | `mime-type-mp4` | Web y apps | Tipo MIME video/mp4: extensiones, categoría y si es binario. | implementada-tanda-11 | tanda-11 | 768 |
+| 777 | `tipo-mime-mp3` | `mime-type-mp3` | Web y apps | Tipo MIME audio/mpeg: extensiones, categoría y si es binario. | implementada-tanda-11 | tanda-11 | 769 |
+| 778 | `tipo-mime-zip` | `mime-type-zip` | Web y apps | Tipo MIME application/zip: extensiones, categoría y si es binario. | implementada-tanda-11 | tanda-11 | 770 |
+| 779 | `cabecera-content-type` | `header-content-type` | Web y apps | Cabecera HTTP Content-Type: construir, parsear y validar sin saltos de línea. | implementada-tanda-11 | tanda-11 | 771 |
+| 780 | `cabecera-cache-control` | `header-cache-control` | Web y apps | Cabecera HTTP Cache-Control: construir, parsear y validar sin saltos de línea. | implementada-tanda-11 | tanda-11 | 772 |
+| 781 | `cabecera-accept` | `header-accept` | Web y apps | Cabecera HTTP Accept: construir, parsear y validar sin saltos de línea. | implementada-tanda-11 | tanda-11 | 773 |
+| 782 | `cabecera-authorization` | `header-authorization` | Web y apps | Cabecera HTTP Authorization: construir, parsear y validar sin saltos de línea. | implementada-tanda-11 | tanda-11 | 774 |
+| 783 | `cabecera-user-agent` | `header-user-agent` | Web y apps | Cabecera HTTP User-Agent: construir, parsear y validar sin saltos de línea. | implementada-tanda-11 | tanda-11 | 775 |
+| 784 | `cabecera-referer` | `header-referer` | Web y apps | Cabecera HTTP Referer: construir, parsear y validar sin saltos de línea. | implementada-tanda-11 | tanda-11 | 776 |
+| 785 | `cabecera-host` | `header-host` | Web y apps | Cabecera HTTP Host: construir, parsear y validar sin saltos de línea. | implementada-tanda-11 | tanda-11 | 777 |
+| 786 | `cabecera-origin` | `header-origin` | Web y apps | Cabecera HTTP Origin: construir, parsear y validar sin saltos de línea. | implementada-tanda-11 | tanda-11 | 778 |
+| 787 | `cabecera-content-length` | `header-content-length` | Web y apps | Cabecera HTTP Content-Length: construir, parsear y validar sin saltos de línea. | implementada-tanda-11 | tanda-11 | 779 |
+| 788 | `cabecera-etag` | `header-etag` | Web y apps | Cabecera HTTP ETag: construir, parsear y validar sin saltos de línea. | implementada-tanda-11 | tanda-11 | 780 |
+| 789 | `cabecera-location` | `header-location` | Web y apps | Cabecera HTTP Location: construir, parsear y validar sin saltos de línea. | implementada-tanda-11 | tanda-11 | 781 |
+| 790 | `cabecera-set-cookie` | `header-set-cookie` | Web y apps | Cabecera HTTP Set-Cookie: construir, parsear y validar sin saltos de línea. | implementada-tanda-11 | tanda-11 | 782 |
+| 791 | `cabecera-accept-language` | `header-accept-language` | Web y apps | Cabecera HTTP Accept-Language: construir, parsear y validar sin saltos de línea. | implementada-tanda-11 | tanda-11 | 783 |
+| 792 | `cabecera-if-none-match` | `header-if-none-match` | Web y apps | Cabecera HTTP If-None-Match: construir, parsear y validar sin saltos de línea. | implementada-tanda-11 | tanda-11 | 784 |
+| 793 | `metodo-http-get` | `http-method-get` | Web y apps | Método HTTP GET: seguridad, idempotencia, cuerpo y descripción. | implementada-tanda-11 | tanda-11 | 785 |
+| 794 | `metodo-http-post` | `http-method-post` | Web y apps | Método HTTP POST: seguridad, idempotencia, cuerpo y descripción. | implementada-tanda-11 | tanda-11 | 786 |
+| 795 | `metodo-http-put` | `http-method-put` | Web y apps | Método HTTP PUT: seguridad, idempotencia, cuerpo y descripción. | implementada-tanda-11 | tanda-11 | 787 |
+| 796 | `metodo-http-patch` | `http-method-patch` | Web y apps | Método HTTP PATCH: seguridad, idempotencia, cuerpo y descripción. | implementada-tanda-11 | tanda-11 | 788 |
+| 797 | `metodo-http-delete` | `http-method-delete` | Web y apps | Método HTTP DELETE: seguridad, idempotencia, cuerpo y descripción. | implementada-tanda-11 | tanda-11 | 789 |
+| 798 | `metodo-http-head` | `http-method-head` | Web y apps | Método HTTP HEAD: seguridad, idempotencia, cuerpo y descripción. | implementada-tanda-11 | tanda-11 | 790 |
+| 799 | `metodo-http-options` | `http-method-options` | Web y apps | Método HTTP OPTIONS: seguridad, idempotencia, cuerpo y descripción. | implementada-tanda-11 | tanda-11 | 791 |
+| 800 | `metodo-http-trace` | `http-method-trace` | Web y apps | Método HTTP TRACE: seguridad, idempotencia, cuerpo y descripción. | implementada-tanda-11 | tanda-11 | 792 |
+| 801 | `propiedad-css-color` | `css-property-color` | Web y apps | Propiedad CSS color: generar declaración, con selector, herencia y valores comunes. | implementada-tanda-11 | tanda-11 | 793 |
+| 802 | `propiedad-css-fondo` | `css-property-fondo` | Web y apps | Propiedad CSS background-color: generar declaración, con selector, herencia y valores comunes. | implementada-tanda-11 | tanda-11 | 794 |
+| 803 | `propiedad-css-margen` | `css-property-margen` | Web y apps | Propiedad CSS margin: generar declaración, con selector, herencia y valores comunes. | implementada-tanda-11 | tanda-11 | 795 |
+| 804 | `propiedad-css-relleno` | `css-property-relleno` | Web y apps | Propiedad CSS padding: generar declaración, con selector, herencia y valores comunes. | implementada-tanda-11 | tanda-11 | 796 |
+| 805 | `propiedad-css-ancho` | `css-property-ancho` | Web y apps | Propiedad CSS width: generar declaración, con selector, herencia y valores comunes. | implementada-tanda-11 | tanda-11 | 797 |
+| 806 | `propiedad-css-alto` | `css-property-alto` | Web y apps | Propiedad CSS height: generar declaración, con selector, herencia y valores comunes. | implementada-tanda-11 | tanda-11 | 798 |
+| 807 | `propiedad-css-fuente` | `css-property-fuente` | Web y apps | Propiedad CSS font-family: generar declaración, con selector, herencia y valores comunes. | implementada-tanda-11 | tanda-11 | 799 |
+| 808 | `propiedad-css-tamano-fuente` | `css-property-tamano-fuente` | Web y apps | Propiedad CSS font-size: generar declaración, con selector, herencia y valores comunes. | implementada-tanda-11 | tanda-11 | 800 |
+| 809 | `propiedad-css-borde-redondeado` | `css-property-borde-redondeado` | Web y apps | Propiedad CSS border-radius: generar declaración, con selector, herencia y valores comunes. | implementada-tanda-11 | tanda-11 | 801 |
+| 810 | `propiedad-css-opacidad` | `css-property-opacidad` | Web y apps | Propiedad CSS opacity: generar declaración, con selector, herencia y valores comunes. | implementada-tanda-11 | tanda-11 | 802 |
+| 811 | `aria-etiqueta` | `aria-label-attr` | Web y apps | Atributo aria-label: construir con escapado, validar y tipo de valor. | implementada-tanda-11 | tanda-11 | 803 |
+| 812 | `aria-etiquetado-por` | `aria-labelledby-attr` | Web y apps | Atributo aria-labelledby: construir con escapado, validar y tipo de valor. | implementada-tanda-11 | tanda-11 | 804 |
+| 813 | `aria-descrito-por` | `aria-describedby-attr` | Web y apps | Atributo aria-describedby: construir con escapado, validar y tipo de valor. | implementada-tanda-11 | tanda-11 | 805 |
+| 814 | `aria-oculto` | `aria-hidden-attr` | Web y apps | Atributo aria-hidden: construir con escapado, validar y tipo de valor. | implementada-tanda-11 | tanda-11 | 806 |
+| 815 | `aria-expandido` | `aria-expanded-attr` | Web y apps | Atributo aria-expanded: construir con escapado, validar y tipo de valor. | implementada-tanda-11 | tanda-11 | 807 |
+| 816 | `aria-marcado` | `aria-checked-attr` | Web y apps | Atributo aria-checked: construir con escapado, validar y tipo de valor. | implementada-tanda-11 | tanda-11 | 808 |
+| 817 | `aria-seleccionado` | `aria-selected-attr` | Web y apps | Atributo aria-selected: construir con escapado, validar y tipo de valor. | implementada-tanda-11 | tanda-11 | 809 |
+| 818 | `aria-deshabilitado` | `aria-disabled-attr` | Web y apps | Atributo aria-disabled: construir con escapado, validar y tipo de valor. | implementada-tanda-11 | tanda-11 | 810 |
+| 819 | `panaderia` | `bakery` | Negocios | Cuentas de panadería: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 55%). | implementada-tanda-11 | tanda-11 | 811 |
+| 820 | `restaurante` | `restaurant` | Negocios | Cuentas de restaurante: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 65%). | implementada-tanda-11 | tanda-11 | 812 |
+| 821 | `cafeteria` | `coffee-shop` | Negocios | Cuentas de cafetería: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 70%). | implementada-tanda-11 | tanda-11 | 813 |
+| 822 | `barberia` | `barbershop` | Negocios | Cuentas de barbería: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 60%). | implementada-tanda-11 | tanda-11 | 814 |
+| 823 | `salon-belleza` | `beauty-salon` | Negocios | Cuentas de salón de belleza: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 60%). | implementada-tanda-11 | tanda-11 | 815 |
+| 824 | `taller-mecanico` | `auto-shop` | Negocios | Cuentas de taller mecánico: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 50%). | implementada-tanda-11 | tanda-11 | 816 |
+| 825 | `lavanderia` | `laundromat` | Negocios | Cuentas de lavandería: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 45%). | implementada-tanda-11 | tanda-11 | 817 |
+| 826 | `farmacia` | `pharmacy` | Negocios | Cuentas de farmacia: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 30%). | implementada-tanda-11 | tanda-11 | 818 |
+| 827 | `ferreteria` | `hardware-store` | Negocios | Cuentas de ferretería: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 40%). | implementada-tanda-11 | tanda-11 | 819 |
+| 828 | `colmado` | `grocery-store` | Negocios | Cuentas de colmado: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 25%). | implementada-tanda-11 | tanda-11 | 820 |
+| 829 | `tienda-ropa` | `clothing-store` | Negocios | Cuentas de tienda de ropa: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 55%). | implementada-tanda-11 | tanda-11 | 821 |
+| 830 | `joyeria` | `jewelry-store` | Negocios | Cuentas de joyería: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 50%). | implementada-tanda-11 | tanda-11 | 822 |
+| 831 | `floreria` | `flower-shop` | Negocios | Cuentas de florería: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 60%). | implementada-tanda-11 | tanda-11 | 823 |
+| 832 | `gimnasio` | `gym` | Negocios | Cuentas de gimnasio: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 65%). | implementada-tanda-11 | tanda-11 | 824 |
+| 833 | `hotel-pequeno` | `small-hotel` | Negocios | Cuentas de hotel pequeño: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 60%). | implementada-tanda-11 | tanda-11 | 825 |
+| 834 | `servicio-limpieza` | `cleaning-service` | Negocios | Cuentas de servicio de limpieza: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 55%). | implementada-tanda-11 | tanda-11 | 826 |
+| 835 | `plomeria` | `plumbing` | Negocios | Cuentas de plomería: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 55%). | implementada-tanda-11 | tanda-11 | 827 |
+| 836 | `electricista` | `electrician-service` | Negocios | Cuentas de electricista: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 55%). | implementada-tanda-11 | tanda-11 | 828 |
+| 837 | `jardineria` | `landscaping` | Negocios | Cuentas de jardinería: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 50%). | implementada-tanda-11 | tanda-11 | 829 |
+| 838 | `fotografia` | `photography` | Negocios | Cuentas de fotografía: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 65%). | implementada-tanda-11 | tanda-11 | 830 |
+| 839 | `diseno-web` | `web-design` | Negocios | Cuentas de diseño web: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 70%). | implementada-tanda-11 | tanda-11 | 831 |
+| 840 | `food-truck` | `food-truck-business` | Negocios | Cuentas de food truck: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 60%). | implementada-tanda-11 | tanda-11 | 832 |
+| 841 | `reposteria` | `pastry-shop` | Negocios | Cuentas de repostería: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 60%). | implementada-tanda-11 | tanda-11 | 833 |
+| 842 | `veterinaria` | `veterinary-clinic` | Negocios | Cuentas de veterinaria: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 55%). | implementada-tanda-11 | tanda-11 | 834 |
+| 843 | `costo-receta` | `recipe-cost` | Negocios | Costo de receta por ingredientes y porción, con precio sugerido por margen. | implementada-tanda-11 | tanda-11 | 835 |
+| 844 | `rendimiento-cocina` | `kitchen-yield` | Negocios | Rendimiento de cocina: peso neto, merma y costo efectivo tras limpiar. | implementada-tanda-11 | tanda-11 | 836 |
+| 845 | `ocupacion-hotelera` | `hotel-occupancy` | Negocios | Ocupación hotelera: porcentaje, habitaciones libres y noches vendidas. | implementada-tanda-11 | tanda-11 | 837 |
+| 846 | `ingreso-por-habitacion` | `revpar` | Negocios | RevPAR e ingreso por habitación disponible según tarifa y ocupación. | implementada-tanda-11 | tanda-11 | 838 |
+| 847 | `costo-adquisicion-cliente` | `customer-acquisition-cost` | Negocios | Costo de adquirir un cliente (CAC), recuperación y razón LTV/CAC. | implementada-tanda-11 | tanda-11 | 839 |
+| 848 | `valor-vida-cliente` | `customer-lifetime-value` | Negocios | Valor de vida del cliente (LTV) por ticket, frecuencia y años. | implementada-tanda-11 | tanda-11 | 840 |
+| 849 | `rotacion-inventario` | `inventory-turnover` | Negocios | Rotación de inventario y costo de ventas desde inventario inicial y final. | implementada-tanda-11 | tanda-11 | 841 |
+| 850 | `dias-inventario` | `days-of-inventory` | Negocios | Días de inventario en mano según costo de ventas anual. | implementada-tanda-11 | tanda-11 | 842 |
+| 851 | `costo-envio-peso` | `shipping-by-weight` | Negocios | Costo de envío por peso: base más precio por libra y manejo. | implementada-tanda-11 | tanda-11 | 843 |
+| 852 | `comision-tarjeta` | `card-processing-fee` | Negocios | Comisión de tarjeta con porcentaje y fijo que tú pasas: neto y precio para neto. | implementada-tanda-11 | tanda-11 | 844 |
+| 853 | `descuento-volumen` | `volume-discount` | Negocios | Descuento por volumen con escalones [cantidad, porcentaje] que tú defines. | implementada-tanda-11 | tanda-11 | 845 |
+| 854 | `precio-mayorista` | `wholesale-price` | Negocios | Precio mayorista desde detalle y margen de la tienda. | implementada-tanda-11 | tanda-11 | 846 |
+| 855 | `alquiler-comercial` | `commercial-rent` | Negocios | Alquiler comercial por pies cuadrados y su peso sobre ventas. | implementada-tanda-11 | tanda-11 | 847 |
+| 856 | `costo-empleado` | `employee-cost` | Negocios | Costo total de empleado: salario más cargas en porcentaje que tú pasas. | implementada-tanda-11 | tanda-11 | 848 |
+| 857 | `hora-facturable` | `billable-hour` | Negocios | Tarifa por hora facturable para llegar a una meta mensual con gastos. | implementada-tanda-11 | tanda-11 | 849 |
+| 858 | `comision-fija-por-venta` | `flat-sale-commission` | Negocios | Comisión fija de ejemplo $25 por venta: calcular, total y cuántas ventas para una meta. | implementada-tanda-11 | tanda-11 | 850 |
+| 859 | `comision-escalonada` | `tiered-commission` | Negocios | Comisión escalonada de ejemplo: 5% hasta $5,000, 8% hasta $10,000 y 12% después. | implementada-tanda-11 | tanda-11 | 851 |
+| 860 | `comision-doble-nivel` | `two-tier-commission` | Negocios | Comisión doble nivel de ejemplo: 10% directo y 3% del equipo. | implementada-tanda-11 | tanda-11 | 852 |
+| 861 | `oferta-2x1` | `bogo-offer` | Negocios | Oferta 2x1: cuánto paga el cliente y cuánto ahorra según unidades. | implementada-tanda-11 | tanda-11 | 853 |
+| 862 | `segunda-mitad-precio` | `second-half-price` | Negocios | Segunda unidad a mitad de precio: total y ahorro por pares. | implementada-tanda-11 | tanda-11 | 854 |
+| 863 | `descuento-cantidad` | `quantity-discount` | Negocios | Descuento por cantidad de ejemplo: 10% desde 5 y 15% desde 10 unidades. | implementada-tanda-11 | tanda-11 | 855 |
+| 864 | `descuento-pronto-pago` | `early-payment-discount` | Negocios | Descuento por pronto pago de ejemplo 2/10: pagar 2% menos si paga en 10 días. | implementada-tanda-11 | tanda-11 | 856 |
+| 865 | `recargo-tardio` | `late-fee` | Negocios | Recargo tardío de ejemplo: 5% del balance con tope de $25 que tú defines. | implementada-tanda-11 | tanda-11 | 857 |
+| 866 | `precio-paquete` | `bundle-price` | Negocios | Precio de paquete con 15% de ejemplo menos que comprar por separado. | implementada-tanda-11 | tanda-11 | 858 |
+| 867 | `suscripcion-anual` | `annual-subscription` | Negocios | Suscripción anual con 20% de ejemplo menos que 12 meses sueltos. | implementada-tanda-11 | tanda-11 | 859 |
+| 868 | `prueba-gratis` | `free-trial` | Negocios | Prueba gratis de ejemplo de 14 días: días restantes y conversión a pago. | implementada-tanda-11 | tanda-11 | 860 |
+| 869 | `pago-referido` | `referral-payout` | Negocios | Pago por referido de ejemplo: $10 por referido que paga, con tope mensual opcional. | implementada-tanda-11 | tanda-11 | 861 |
+| 870 | `prestamo-12-meses` | `12-month-loan` | Negocios | Préstamo a 12 meses: pago mensual, total pagado e intereses con la tasa que pases. | implementada-tanda-11 | tanda-11 | 862 |
+| 871 | `prestamo-24-meses` | `24-month-loan` | Negocios | Préstamo a 24 meses: pago mensual, total pagado e intereses con la tasa que pases. | implementada-tanda-11 | tanda-11 | 863 |
+| 872 | `prestamo-36-meses` | `36-month-loan` | Negocios | Préstamo a 36 meses: pago mensual, total pagado e intereses con la tasa que pases. | implementada-tanda-11 | tanda-11 | 864 |
+| 873 | `prestamo-48-meses` | `48-month-loan` | Negocios | Préstamo a 48 meses: pago mensual, total pagado e intereses con la tasa que pases. | implementada-tanda-11 | tanda-11 | 865 |
+| 874 | `prestamo-60-meses` | `60-month-loan` | Negocios | Préstamo a 60 meses: pago mensual, total pagado e intereses con la tasa que pases. | implementada-tanda-11 | tanda-11 | 866 |
+| 875 | `prestamo-72-meses` | `72-month-loan` | Negocios | Préstamo a 72 meses: pago mensual, total pagado e intereses con la tasa que pases. | implementada-tanda-11 | tanda-11 | 867 |
 | 876 | `ahorro-6-meses` | `6-month-savings` | Negocios | Ahorro a 6 meses: depósito mensual para una meta y valor futuro con la tasa que pases. | pendiente | tanda-12 | 868 |
 | 877 | `ahorro-12-meses` | `12-month-savings` | Negocios | Ahorro a 12 meses: depósito mensual para una meta y valor futuro con la tasa que pases. | pendiente | tanda-12 | 869 |
 | 878 | `ahorro-24-meses` | `24-month-savings` | Negocios | Ahorro a 24 meses: depósito mensual para una meta y valor futuro con la tasa que pases. | pendiente | tanda-12 | 870 |

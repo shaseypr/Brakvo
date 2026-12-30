@@ -1,0 +1,54 @@
+// brakvo:es
+// modulo: permisos | permissions | funciones: combinar=combine,quitar=remove,resumen=summary
+// Permisos: combinar sin duplicados, quitar y resumir. "*" = todo.
+
+funcion _esta(lista, valor) {
+    para x en lista { si x == valor { retorna verdadero } }
+    retorna falso
+}
+
+funcion combinar(a, b) {
+    si _esta(a, "*") || _esta(b, "*") { retorna ["*"] }
+    sea salida = []
+    para p en a { si !_esta(salida, p) { salida = agregar(salida, p) } }
+    para p en b { si !_esta(salida, p) { salida = agregar(salida, p) } }
+    retorna salida
+}
+
+funcion quitar(permisos, a_quitar) {
+    si _esta(a_quitar, "*") { retorna [] }
+    si _esta(permisos, "*") { retorna ["*"] }
+    sea salida = []
+    para p en permisos { si !_esta(a_quitar, p) { salida = agregar(salida, p) } }
+    retorna salida
+}
+
+funcion resumen(permisos) {
+    si largo(permisos) == 0 { retorna "sin permisos" }
+    si _esta(permisos, "*") { retorna "todos los permisos (*)" }
+    sea salida = texto(largo(permisos)) + " permisos: "
+    sea primero = verdadero
+    para p en permisos {
+        si !primero { salida = salida + ", " }
+        salida = salida + p
+        primero = falso
+    }
+    retorna salida
+}
+
+sea combine = combinar
+sea remove = quitar
+sea summary = resumen
+
+prueba "permisos" {
+    afirma combinar(["leer"], ["escribir", "leer"]) == ["leer", "escribir"]
+    afirma combinar(["leer"], ["*"]) == ["*"]
+    afirma combinar([], []) == []
+    afirma quitar(["leer", "escribir", "borrar"], ["borrar"]) == ["leer", "escribir"]
+    afirma quitar(["*"], ["borrar"]) == ["*"]
+    afirma quitar(["leer"], ["*"]) == []
+    afirma resumen([]) == "sin permisos"
+    afirma resumen(["*"]) == "todos los permisos (*)"
+    afirma resumen(["leer", "escribir"]) == "2 permisos: leer, escribir"
+    afirma combine(["a"], ["b"]) == ["a", "b"]
+}

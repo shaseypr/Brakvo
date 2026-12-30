@@ -1,0 +1,46 @@
+// brakvo:es
+// modulo: numeros-cubicos | cube-numbers | funciones: termino=term,lista=list,suma=sum,promedio=average
+// Números cúbicos n*n*n desde n=0: 0, 1, 8, 27, 64, 125... termino(n) con n desde 0; lista/suma/promedio toman los primeros cantidad términos.
+
+funcion termino(n) {
+    si n < 0 { retorna 0 }
+    retorna n * n * n
+}
+
+funcion lista(cantidad) {
+    sea salida = []
+    para i en 0..cantidad { salida = agregar(salida, termino(i)) }
+    retorna salida
+}
+
+funcion suma(cantidad) {
+    sea total = 0
+    para x en lista(cantidad) { total = total + x }
+    retorna total
+}
+
+funcion promedio(cantidad) {
+    si cantidad <= 0 { retorna 0 }
+    retorna suma(cantidad) * 1.0 / cantidad
+}
+
+sea term = termino
+sea list = lista
+sea sum = suma
+sea average = promedio
+
+prueba "numeros-cubicos" {
+    afirma lista(7) == [0, 1, 8, 27, 64, 125, 216]
+    afirma termino(0) == 0
+    afirma termino(6) == 216
+    afirma termino(-1) == 0
+    afirma lista(0) == []
+    afirma suma(7) == 441
+    afirma suma(0) == 0
+    afirma absoluto(promedio(7) - 63.0) < 0.000000001
+    afirma promedio(0) == 0
+    afirma term(6) == 216
+    afirma list(3) == [0, 1, 8]
+    afirma sum(7) == 441
+    afirma absoluto(average(7) - promedio(7)) < 0.000000001
+}

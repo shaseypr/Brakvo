@@ -1,0 +1,66 @@
+// brakvo:es
+// modulo: interop | interop | funciones: crear_sitio=create_site,exportar_go=export_go,exportar_python=export_python
+// Interop: genera sitio HTML y codigo Go/Python como texto desde Brakvo, sin puentes ni ejecucion externa.
+
+funcion _escapar(s) {
+    sea salida = ""
+    para c en texto(s) {
+        si c == "&" { salida = salida + "&amp;" }
+        sino si c == "<" { salida = salida + "&lt;" }
+        sino si c == ">" { salida = salida + "&gt;" }
+        sino { salida = salida + c }
+    }
+    retorna salida
+}
+
+funcion _escapar_codigo(s) {
+    sea salida = ""
+    para c en texto(s) {
+        si c == "\\" { salida = salida + "\\\\" }
+        sino si c == "\"" { salida = salida + "\\\"" }
+        sino si c == "\n" { salida = salida + "\\n" }
+        sino { salida = salida + c }
+    }
+    retorna salida
+}
+
+funcion _mayuscula_inicial(nombre) {
+    si largo(nombre) == 0 { retorna nombre }
+    sea salida = ""
+    para i en 0..largo(nombre) {
+        sea c = nombre[i]
+        si i == 0 {
+            sea minusculas = "abcdefghijklmnopqrstuvwxyz"
+            sea mayusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+            para j en 0..26 { si c == minusculas[j] { c = mayusculas[j] } }
+        }
+        salida = salida + c
+    }
+    retorna salida
+}
+
+funcion crear_sitio(titulo, contenido) {
+    retorna "<!DOCTYPE html>\n<html lang=\"es\">\n<head><meta charset=\"utf-8\"><title>" + _escapar(titulo) + "</title></head>\n<body>\n<h1>" + _escapar(titulo) + "</h1>\n<p>" + _escapar(contenido) + "</p>\n</body>\n</html>"
+}
+
+funcion exportar_go(nombre, valor) {
+    retorna "package main\n\nfunc " + _mayuscula_inicial(nombre) + "() string {\n\treturn \"" + _escapar_codigo(valor) + "\"\n}"
+}
+
+funcion exportar_python(nombre, valor) {
+    retorna "def " + nombre + "():\n    return \"" + _escapar_codigo(valor) + "\""
+}
+
+sea create_site = crear_sitio
+sea export_go = exportar_go
+sea export_python = exportar_python
+
+prueba "interop" {
+    sea sitio = crear_sitio("Hola", "Mundo")
+    afirma largo(sitio) > 50
+    afirma exportar_go("saludo", "Hola") == "package main\n\nfunc Saludo() string {\n\treturn \"Hola\"\n}"
+    afirma exportar_python("saludo", "Hola") == "def saludo():\n    return \"Hola\""
+    afirma exportar_python("cita", "dijo \"si\"") == "def cita():\n    return \"dijo \\\"si\\\"\""
+    afirma export_go("nombre", "Brakvo") == exportar_go("nombre", "Brakvo")
+    afirma export_python("x", "y") == "def x():\n    return \"y\""
+}

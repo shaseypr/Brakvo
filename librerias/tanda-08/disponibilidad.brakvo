@@ -1,0 +1,46 @@
+// brakvo:es
+// modulo: disponibilidad | availability | funciones: porcentaje=uptime_percent,minutos_caida=downtime_minutes,cumple_sla=meets_sla,nueves=nines
+// Disponibilidad: porcentaje activo, minutos de caida, SLA y nueves.
+
+funcion porcentaje(minutos_activo, minutos_total) {
+    si minutos_total <= 0 { retorna 0 }
+    retorna minutos_activo * 100.0 / minutos_total
+}
+
+funcion minutos_caida(minutos_activo, minutos_total) {
+    si minutos_activo >= minutos_total { retorna 0 }
+    retorna minutos_total - minutos_activo
+}
+
+funcion cumple_sla(porcentaje_activo, objetivo) {
+    retorna porcentaje_activo >= objetivo
+}
+
+funcion nueves(porcentaje_activo) {
+    si porcentaje_activo >= 99.999 { retorna 5 }
+    si porcentaje_activo >= 99.99 { retorna 4 }
+    si porcentaje_activo >= 99.9 { retorna 3 }
+    si porcentaje_activo >= 99 { retorna 2 }
+    si porcentaje_activo >= 90 { retorna 1 }
+    retorna 0
+}
+
+sea uptime_percent = porcentaje
+sea downtime_minutes = minutos_caida
+sea meets_sla = cumple_sla
+sea nines = nueves
+
+prueba "disponibilidad" {
+    afirma porcentaje(99, 100) == 99
+    afirma porcentaje(50, 0) == 0
+    afirma minutos_caida(990, 1000) == 10
+    afirma minutos_caida(1000, 1000) == 0
+    afirma cumple_sla(99.95, 99.9)
+    afirma !cumple_sla(99.5, 99.9)
+    afirma nueves(99.95) == 3
+    afirma nueves(99.995) == 4
+    afirma nueves(95) == 1
+    afirma nueves(50) == 0
+    afirma uptime_percent(1, 2) == 50
+    afirma nines(99.999) == 5
+}

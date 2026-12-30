@@ -1,0 +1,59 @@
+// brakvo:es
+// modulo: errores-nube | cloud-errors | funciones: clasificar=classify,reintentable=is_retryable,mensaje=message_for
+// Errores HTTP en nube: clasificar, si se puede reintentar y mensaje.
+
+funcion clasificar(codigo) {
+    si codigo >= 200 && codigo < 300 { retorna "ok" }
+    si codigo >= 300 && codigo < 400 { retorna "redireccion" }
+    si codigo >= 400 && codigo < 500 { retorna "cliente" }
+    si codigo >= 500 && codigo < 600 { retorna "servidor" }
+    retorna "desconocido"
+}
+
+funcion reintentable(codigo) {
+    para c en [408, 425, 429, 500, 502, 503, 504] {
+        si codigo == c { retorna verdadero }
+    }
+    retorna falso
+}
+
+funcion mensaje(codigo) {
+    si codigo == 200 { retorna "OK" }
+    si codigo == 201 { retorna "Creado" }
+    si codigo == 400 { retorna "Peticion incorrecta" }
+    si codigo == 401 { retorna "No autorizado" }
+    si codigo == 403 { retorna "Prohibido" }
+    si codigo == 404 { retorna "No encontrado" }
+    si codigo == 408 { retorna "Tiempo de espera agotado" }
+    si codigo == 429 { retorna "Demasiadas peticiones" }
+    si codigo == 500 { retorna "Error interno del servidor" }
+    si codigo == 502 { retorna "Puerta de enlace incorrecta" }
+    si codigo == 503 { retorna "Servicio no disponible" }
+    sea clase = clasificar(codigo)
+    si clase == "ok" { retorna "Respuesta correcta" }
+    si clase == "redireccion" { retorna "Redireccion" }
+    si clase == "cliente" { retorna "Error del cliente" }
+    si clase == "servidor" { retorna "Error del servidor" }
+    retorna "Codigo desconocido"
+}
+
+sea classify = clasificar
+sea is_retryable = reintentable
+sea message_for = mensaje
+
+prueba "errores-nube" {
+    afirma clasificar(200) == "ok"
+    afirma clasificar(301) == "redireccion"
+    afirma clasificar(404) == "cliente"
+    afirma clasificar(503) == "servidor"
+    afirma clasificar(99) == "desconocido"
+    afirma reintentable(503)
+    afirma reintentable(429)
+    afirma !reintentable(404)
+    afirma !reintentable(200)
+    afirma mensaje(404) == "No encontrado"
+    afirma mensaje(503) == "Servicio no disponible"
+    afirma mensaje(418) == "Error del cliente"
+    afirma mensaje(777) == "Codigo desconocido"
+    afirma message_for(401) == "No autorizado"
+}

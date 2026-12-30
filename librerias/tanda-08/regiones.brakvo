@@ -1,0 +1,49 @@
+// brakvo:es
+// modulo: regiones | regions | funciones: lista=list_regions,codigo_valido=is_valid_code,mas_cercana=nearest
+// Regiones: codigos disponibles, validacion y la mas cercana por coordenadas.
+
+funcion _tabla() {
+    retorna [["us-east", 38, -77], ["us-west", 37, -122], ["sa-east", -23, -46], ["eu-west", 53, -6], ["ap-south", 19, 72]]
+}
+
+funcion lista() {
+    sea salida = []
+    para r en _tabla() { salida = agregar(salida, r[0]) }
+    retorna salida
+}
+
+funcion codigo_valido(codigo) {
+    para c en lista() { si c == codigo { retorna verdadero } }
+    retorna falso
+}
+
+funcion mas_cercana(latitud, longitud) {
+    sea mejor = ""
+    sea mejor_distancia = 0 - 1
+    para r en _tabla() {
+        sea dlat = latitud - r[1]
+        sea dlon = longitud - r[2]
+        sea distancia = dlat * dlat + dlon * dlon
+        si mejor_distancia < 0 || distancia < mejor_distancia {
+            mejor_distancia = distancia
+            mejor = r[0]
+        }
+    }
+    retorna mejor
+}
+
+sea list_regions = lista
+sea is_valid_code = codigo_valido
+sea nearest = mas_cercana
+
+prueba "regiones" {
+    afirma largo(lista()) == 5
+    afirma lista()[0] == "us-east"
+    afirma codigo_valido("eu-west")
+    afirma !codigo_valido("xx-norte")
+    afirma mas_cercana(18, -66) == "us-east"
+    afirma mas_cercana(-20, -45) == "sa-east"
+    afirma mas_cercana(50, 0) == "eu-west"
+    afirma nearest(20, 70) == "ap-south"
+    afirma is_valid_code("us-west")
+}

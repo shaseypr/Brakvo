@@ -1,0 +1,65 @@
+// brakvo:es
+// modulo: latencias | latency-tools | funciones: promedio_ms=average_ms,p95=p95,clasificar=classify,ida_vuelta_ms=round_trip_ms
+// Latencias: promedio, percentil 95, clasificacion e ida y vuelta en ms.
+
+funcion _ordenar(numeros) {
+    sea salida = []
+    para n en numeros { salida = agregar(salida, n) }
+    sea total = largo(salida)
+    para i en 0..total {
+        para j en 0..(total - i - 1) {
+            si salida[j] > salida[j + 1] {
+                sea temporal = salida[j]
+                salida[j] = salida[j + 1]
+                salida[j + 1] = temporal
+            }
+        }
+    }
+    retorna salida
+}
+
+funcion promedio_ms(muestras) {
+    si largo(muestras) == 0 { retorna 0 }
+    sea suma = 0
+    para m en muestras { suma = suma + m }
+    retorna suma * 1.0 / largo(muestras)
+}
+
+funcion p95(muestras) {
+    si largo(muestras) == 0 { retorna 0 }
+    sea ordenadas = _ordenar(muestras)
+    sea indice = entero((largo(ordenadas) * 95 + 99) / 100) - 1
+    si indice < 0 { indice = 0 }
+    si indice >= largo(ordenadas) { indice = largo(ordenadas) - 1 }
+    retorna ordenadas[indice]
+}
+
+funcion clasificar(ms) {
+    si ms < 50 { retorna "excelente" }
+    si ms < 150 { retorna "buena" }
+    si ms < 400 { retorna "regular" }
+    retorna "lenta"
+}
+
+funcion ida_vuelta_ms(ms_un_sentido) {
+    retorna ms_un_sentido * 2
+}
+
+sea average_ms = promedio_ms
+sea classify = clasificar
+sea round_trip_ms = ida_vuelta_ms
+
+prueba "latencias" {
+    afirma promedio_ms([10, 20, 30]) == 20
+    afirma promedio_ms([]) == 0
+    afirma p95([10, 20, 30, 40, 50, 60, 70, 80, 90, 100]) == 100
+    afirma p95([5]) == 5
+    afirma p95([]) == 0
+    afirma clasificar(20) == "excelente"
+    afirma clasificar(100) == "buena"
+    afirma clasificar(300) == "regular"
+    afirma clasificar(900) == "lenta"
+    afirma ida_vuelta_ms(35) == 70
+    afirma average_ms([100, 200]) == 150
+    afirma classify(10) == "excelente"
+}

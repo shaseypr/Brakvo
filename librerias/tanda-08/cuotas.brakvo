@@ -1,0 +1,41 @@
+// brakvo:es
+// modulo: cuotas | quotas | funciones: restante=remaining,uso_percent=usage_percent,excedida=is_exceeded,renueva_en_dias=renews_in_days
+// Cuotas: restante, uso %, si esta excedida y dias para renovar (ciclo de 30).
+
+funcion restante(limite, usado) {
+    si usado >= limite { retorna 0 }
+    retorna limite - usado
+}
+
+funcion uso_percent(usado, limite) {
+    si limite <= 0 { retorna 0 }
+    retorna usado * 100.0 / limite
+}
+
+funcion excedida(usado, limite) {
+    retorna usado > limite
+}
+
+funcion renueva_en_dias(dia_actual, dia_renovacion) {
+    si dia_renovacion >= dia_actual { retorna dia_renovacion - dia_actual }
+    retorna dia_renovacion + 30 - dia_actual
+}
+
+sea remaining = restante
+sea usage_percent = uso_percent
+sea is_exceeded = excedida
+sea renews_in_days = renueva_en_dias
+
+prueba "cuotas" {
+    afirma restante(1000, 250) == 750
+    afirma restante(100, 150) == 0
+    afirma uso_percent(50, 200) == 25
+    afirma uso_percent(50, 0) == 0
+    afirma excedida(101, 100)
+    afirma !excedida(100, 100)
+    afirma renueva_en_dias(10, 15) == 5
+    afirma renueva_en_dias(28, 3) == 5
+    afirma renueva_en_dias(15, 15) == 0
+    afirma remaining(10, 4) == 6
+    afirma renews_in_days(1, 30) == 29
+}

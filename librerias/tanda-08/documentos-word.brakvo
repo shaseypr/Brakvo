@@ -1,0 +1,89 @@
+// brakvo:es
+// modulo: documentos-word | word-documents | funciones: crear_documento=create_document,documento_a_word=document_to_word,leer_word=read_word,modificar_documento=modify_document
+// Documentos Word: estructura Brakvo y XML word/document.xml como texto (la parte interna de un .docx; no genera el binario .docx).
+
+funcion _escapar(s) {
+    sea salida = ""
+    para c en texto(s) {
+        si c == "&" { salida = salida + "&amp;" }
+        sino si c == "<" { salida = salida + "&lt;" }
+        sino si c == ">" { salida = salida + "&gt;" }
+        sino { salida = salida + c }
+    }
+    retorna salida
+}
+
+funcion _parte(s, desde, hasta) {
+    sea salida = ""
+    para i en desde..hasta { salida = salida + s[i] }
+    retorna salida
+}
+
+funcion _coincide(s, pos, patron) {
+    si pos + largo(patron) > largo(s) { retorna falso }
+    para i en 0..largo(patron) { si s[pos + i] != patron[i] { retorna falso } }
+    retorna verdadero
+}
+
+funcion _extraer(s, abre, cierra) {
+    sea salida = []
+    sea i = 0
+    mientras i < largo(s) {
+        si _coincide(s, i, abre) {
+            sea inicio = i + largo(abre)
+            sea fin = inicio
+            mientras fin < largo(s) && !_coincide(s, fin, cierra) { fin = fin + 1 }
+            si fin < largo(s) { salida = agregar(salida, _parte(s, inicio, fin)) }
+            i = fin + largo(cierra)
+        } sino {
+            i = i + 1
+        }
+    }
+    retorna salida
+}
+
+funcion crear_documento(titulo, parrafos) {
+    sea bloques = [{"tipo": "titulo", "texto": titulo}]
+    para p en parrafos { bloques = agregar(bloques, {"tipo": "parrafo", "texto": p}) }
+    retorna {"tipo": "documento", "titulo": titulo, "bloques": bloques}
+}
+
+funcion documento_a_word(documento) {
+    sea salida = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body>"
+    para bloque en documento["bloques"] {
+        salida = salida + "<w:p><w:r><w:t>" + _escapar(bloque["texto"]) + "</w:t></w:r></w:p>"
+    }
+    retorna salida + "</w:body></w:document>"
+}
+
+funcion leer_word(xml) {
+    retorna _extraer(xml, "<w:t>", "</w:t>")
+}
+
+funcion modificar_documento(documento, titulo_nuevo) {
+    sea bloques = [{"tipo": "titulo", "texto": titulo_nuevo}]
+    para i en 1..largo(documento["bloques"]) { bloques = agregar(bloques, documento["bloques"][i]) }
+    retorna {"tipo": "documento", "titulo": titulo_nuevo, "bloques": bloques}
+}
+
+sea create_document = crear_documento
+sea document_to_word = documento_a_word
+sea read_word = leer_word
+sea modify_document = modificar_documento
+
+prueba "documentos-word" {
+    sea doc = crear_documento("Mi Titulo", ["Primero", "Segundo"])
+    afirma doc["titulo"] == "Mi Titulo"
+    afirma largo(doc["bloques"]) == 3
+    afirma doc["bloques"][1]["texto"] == "Primero"
+    sea xml = documento_a_word(doc)
+    afirma leer_word(xml) == ["Mi Titulo", "Primero", "Segundo"]
+    afirma leer_word("<w:t>Solo</w:t>") == ["Solo"]
+    afirma leer_word("sin xml") == []
+    sea cambiado = modificar_documento(doc, "Otro")
+    afirma cambiado["titulo"] == "Otro"
+    afirma cambiado["bloques"][0]["texto"] == "Otro"
+    afirma cambiado["bloques"][2]["texto"] == "Segundo"
+    afirma doc["titulo"] == "Mi Titulo"
+    afirma read_word(document_to_word(doc)) == ["Mi Titulo", "Primero", "Segundo"]
+}

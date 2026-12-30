@@ -1,0 +1,43 @@
+// brakvo:es
+// modulo: presupuestos-nube | cloud-budgets | funciones: restante=remaining,uso_percent=usage_percent,estado=status,proyeccion=projection
+// Presupuestos nube: restante, uso %, estado y proyeccion de gasto al cierre.
+
+funcion restante(presupuesto, gastado) {
+    retorna presupuesto - gastado
+}
+
+funcion uso_percent(gastado, presupuesto) {
+    si presupuesto <= 0 { retorna 0 }
+    retorna gastado * 100.0 / presupuesto
+}
+
+funcion estado(gastado, presupuesto) {
+    sea uso = uso_percent(gastado, presupuesto)
+    si uso >= 100 { retorna "excedido" }
+    si uso >= 80 { retorna "alerta" }
+    retorna "bien"
+}
+
+funcion proyeccion(gastado, dias_transcurridos, dias_total) {
+    si dias_transcurridos <= 0 { retorna gastado }
+    retorna gastado * 1.0 * dias_total / dias_transcurridos
+}
+
+sea remaining = restante
+sea usage_percent = uso_percent
+sea status = estado
+sea projection = proyeccion
+
+prueba "presupuestos-nube" {
+    afirma restante(100, 30) == 70
+    afirma restante(100, 130) == 0 - 30
+    afirma uso_percent(25, 100) == 25
+    afirma uso_percent(10, 0) == 0
+    afirma estado(50, 100) == "bien"
+    afirma estado(85, 100) == "alerta"
+    afirma estado(100, 100) == "excedido"
+    afirma proyeccion(60, 10, 30) == 180
+    afirma proyeccion(60, 0, 30) == 60
+    afirma remaining(200, 50) == 150
+    afirma status(90, 100) == "alerta"
+}

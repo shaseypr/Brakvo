@@ -1,0 +1,50 @@
+// brakvo:es
+// modulo: migraciones-nube | cloud-migrations | funciones: orden=order,pendientes=pending,siguiente=next
+// Migraciones: orden por nombre con prefijo numerico, pendientes y siguiente.
+
+funcion orden(migraciones) {
+    sea salida = []
+    para m en migraciones { salida = agregar(salida, m) }
+    sea n = largo(salida)
+    para i en 0..n {
+        para j en 0..(n - 1) {
+            si salida[j] > salida[j + 1] {
+                sea temporal = salida[j]
+                salida[j] = salida[j + 1]
+                salida[j + 1] = temporal
+            }
+        }
+    }
+    retorna salida
+}
+
+funcion pendientes(todas, aplicadas) {
+    sea salida = []
+    para m en orden(todas) {
+        sea ya = falso
+        para a en aplicadas { si a == m { ya = verdadero } }
+        si !ya { salida = agregar(salida, m) }
+    }
+    retorna salida
+}
+
+funcion siguiente(todas, aplicadas) {
+    sea faltan = pendientes(todas, aplicadas)
+    si largo(faltan) == 0 { retorna "" }
+    retorna faltan[0]
+}
+
+sea order = orden
+sea pending = pendientes
+sea next = siguiente
+
+prueba "migraciones-nube" {
+    sea todas = ["003_pagos", "001_usuarios", "002_productos"]
+    afirma orden(todas) == ["001_usuarios", "002_productos", "003_pagos"]
+    afirma todas[0] == "003_pagos"
+    afirma pendientes(todas, ["001_usuarios"]) == ["002_productos", "003_pagos"]
+    afirma pendientes(todas, todas) == []
+    afirma siguiente(todas, ["001_usuarios", "002_productos"]) == "003_pagos"
+    afirma siguiente(todas, todas) == ""
+    afirma next(todas, []) == "001_usuarios"
+}

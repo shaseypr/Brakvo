@@ -1,0 +1,149 @@
+// brakvo:es
+// modulo: cron-util | cron-tools | funciones: valida=is_valid,descripcion=describe,cada_minutos=every_minutes,hora=next_hour
+// Expresiones cron de 5 campos: validar, describir, periodo y hora.
+
+funcion _campos(expresion) {
+    sea salida = []
+    sea actual = ""
+    para c en expresion {
+        si c == " " {
+            si largo(actual) > 0 { salida = agregar(salida, actual); actual = "" }
+        } sino {
+            actual = actual + c
+        }
+    }
+    si largo(actual) > 0 { salida = agregar(salida, actual) }
+    retorna salida
+}
+
+funcion _es_numero(texto_entrada) {
+    si largo(texto_entrada) == 0 { retorna falso }
+    para c en texto_entrada {
+        sea digito = falso
+        para d en "0123456789" { si c == d { digito = verdadero } }
+        si !digito { retorna falso }
+    }
+    retorna verdadero
+}
+
+funcion _parte_valida(parte, minimo_valor, maximo_valor) {
+    si parte == "*" { retorna verdadero }
+    si largo(parte) > 2 && parte[0] == "*" && parte[1] == "/" {
+        sea paso = ""
+        para i en 2..largo(parte) { paso = paso + parte[i] }
+        retorna _es_numero(paso) && entero(paso) > 0
+    }
+    sea guion = -1
+    para i en 0..largo(parte) { si parte[i] == "-" { guion = i } }
+    si guion > 0 {
+        sea desde = ""
+        sea hasta = ""
+        para i en 0..guion { desde = desde + parte[i] }
+        para i en (guion + 1)..largo(parte) { hasta = hasta + parte[i] }
+        si !_es_numero(desde) || !_es_numero(hasta) { retorna falso }
+        retorna entero(desde) >= minimo_valor && entero(hasta) <= maximo_valor && entero(desde) <= entero(hasta)
+    }
+    si !_es_numero(parte) { retorna falso }
+    retorna entero(parte) >= minimo_valor && entero(parte) <= maximo_valor
+}
+
+funcion _campo_valido(campo, minimo_valor, maximo_valor) {
+    sea parte = ""
+    sea partes = []
+    para c en campo {
+        si c == "," { partes = agregar(partes, parte); parte = "" } sino { parte = parte + c }
+    }
+    partes = agregar(partes, parte)
+    para p en partes {
+        si !_parte_valida(p, minimo_valor, maximo_valor) { retorna falso }
+    }
+    retorna verdadero
+}
+
+funcion valida(expresion) {
+    sea campos = _campos(expresion)
+    si largo(campos) != 5 { retorna falso }
+    sea rangos = [[0, 59], [0, 23], [1, 31], [1, 12], [0, 6]]
+    para i en 0..5 {
+        si !_campo_valido(campos[i], rangos[i][0], rangos[i][1]) { retorna falso }
+    }
+    retorna verdadero
+}
+
+funcion _dos(n) {
+    si n < 10 { retorna "0" + texto(n) }
+    retorna texto(n)
+}
+
+funcion descripcion(expresion) {
+    si !valida(expresion) { retorna "expresion cron invalida" }
+    sea campos = _campos(expresion)
+    si expresion == "* * * * *" { retorna "cada minuto" }
+    si largo(campos[0]) > 2 && campos[0][0] == "*" && campos[1] == "*" {
+        sea paso = ""
+        para i en 2..largo(campos[0]) { paso = paso + campos[0][i] }
+        retorna "cada " + paso + " minutos"
+    }
+    si campos[0] == "0" && campos[1] == "*" { retorna "cada hora en punto" }
+    si _es_numero(campos[0]) && _es_numero(campos[1]) && campos[2] == "*" && campos[4] == "*" {
+        retorna "cada dia a las " + campos[1] + ":" + _dos(entero(campos[0]))
+    }
+    si _es_numero(campos[0]) && _es_numero(campos[1]) && campos[4] != "*" {
+        sea dias = ["domingo", "lunes", "martes", "miercoles", "jueves", "viernes", "sabado"]
+        si _es_numero(campos[4]) {
+            retorna "cada " + dias[entero(campos[4])] + " a las " + campos[1] + ":" + _dos(entero(campos[0]))
+        }
+    }
+    retorna "programado: " + expresion
+}
+
+funcion cada_minutos(expresion) {
+    si !valida(expresion) { retorna 0 }
+    sea campos = _campos(expresion)
+    si campos[0] == "*" && campos[1] == "*" { retorna 1 }
+    si largo(campos[0]) > 2 && campos[0][0] == "*" && campos[1] == "*" {
+        sea paso = ""
+        para i en 2..largo(campos[0]) { paso = paso + campos[0][i] }
+        retorna entero(paso)
+    }
+    si campos[1] == "*" { retorna 60 }
+    retorna 0
+}
+
+funcion hora(expresion) {
+    si !valida(expresion) { retorna -1 }
+    sea campos = _campos(expresion)
+    si _es_numero(campos[1]) { retorna entero(campos[1]) }
+    retorna -1
+}
+
+sea is_valid = valida
+sea describe = descripcion
+sea every_minutes = cada_minutos
+sea next_hour = hora
+
+prueba "cron-util" {
+    afirma valida("* * * * *")
+    afirma valida("*/15 * * * *")
+    afirma valida("0 9 * * 1")
+    afirma valida("30 8 1,15 * *")
+    afirma valida("0 9-17 * * 1-5")
+    afirma !valida("60 * * * *")
+    afirma !valida("0 24 * * *")
+    afirma !valida("* * * *")
+    afirma !valida("a b c d e")
+    afirma !valida("*/0 * * * *")
+    afirma descripcion("* * * * *") == "cada minuto"
+    afirma descripcion("*/15 * * * *") == "cada 15 minutos"
+    afirma descripcion("0 * * * *") == "cada hora en punto"
+    afirma descripcion("30 9 * * *") == "cada dia a las 9:30"
+    afirma descripcion("0 9 * * 1") == "cada lunes a las 9:00"
+    afirma descripcion("mal") == "expresion cron invalida"
+    afirma cada_minutos("*/15 * * * *") == 15
+    afirma cada_minutos("* * * * *") == 1
+    afirma cada_minutos("0 * * * *") == 60
+    afirma cada_minutos("0 9 * * *") == 0
+    afirma hora("30 9 * * *") == 9
+    afirma hora("* * * * *") == -1
+    afirma is_valid("0 0 1 1 *")
+}

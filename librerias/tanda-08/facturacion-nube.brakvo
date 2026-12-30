@@ -1,0 +1,78 @@
+// brakvo:es
+// modulo: facturacion-nube | cloud-billing | funciones: total=total,con_impuesto=with_tax,prorrateo=prorate,vencimiento=due_date
+// Facturacion en nube: totales, impuesto, prorrateo y vencimiento.
+// Lineas como pares [cantidad, precio]; fechas "AAAA-MM-DD".
+
+funcion _redondear2(x) {
+    retorna entero(x * 100 + 0.5) / 100.0
+}
+
+funcion total(lineas) {
+    sea suma = 0
+    para linea en lineas { suma = suma + linea[0] * linea[1] }
+    retorna _redondear2(suma)
+}
+
+funcion con_impuesto(monto, impuesto_percent) {
+    retorna _redondear2(monto * (100 + impuesto_percent) / 100.0)
+}
+
+funcion prorrateo(monto_mensual, dias_usados, dias_mes) {
+    si dias_mes <= 0 { retorna 0 }
+    sea dias = dias_usados
+    si dias < 0 { dias = 0 }
+    si dias > dias_mes { dias = dias_mes }
+    retorna _redondear2(monto_mensual * dias / (1.0 * dias_mes))
+}
+
+funcion _dias_mes(anio, mes) {
+    si mes == 2 {
+        si (anio % 4 == 0 && anio % 100 != 0) || anio % 400 == 0 { retorna 29 }
+        retorna 28
+    }
+    para m en [4, 6, 9, 11] { si mes == m { retorna 30 } }
+    retorna 31
+}
+
+funcion _dos(n) {
+    si n < 10 { retorna "0" + texto(n) }
+    retorna texto(n)
+}
+
+funcion vencimiento(fecha, dias) {
+    sea anio = entero(fecha[0] + fecha[1] + fecha[2] + fecha[3])
+    sea mes = entero(fecha[5] + fecha[6])
+    sea dia = entero(fecha[8] + fecha[9]) + dias
+    mientras dia > _dias_mes(anio, mes) {
+        dia = dia - _dias_mes(anio, mes)
+        mes = mes + 1
+        si mes > 12 { mes = 1; anio = anio + 1 }
+    }
+    mientras dia < 1 {
+        mes = mes - 1
+        si mes < 1 { mes = 12; anio = anio - 1 }
+        dia = dia + _dias_mes(anio, mes)
+    }
+    retorna texto(anio) + "-" + _dos(mes) + "-" + _dos(dia)
+}
+
+sea total = total
+sea with_tax = con_impuesto
+sea prorate = prorrateo
+sea due_date = vencimiento
+
+prueba "facturacion-nube" {
+    afirma total([[2, 10], [1, 5.5]]) == 25.5
+    afirma total([]) == 0
+    afirma total([[3, 9.99]]) == 29.97
+    afirma con_impuesto(100, 11.5) == 111.5
+    afirma con_impuesto(50, 0) == 50
+    afirma prorrateo(30, 15, 30) == 15
+    afirma prorrateo(31, 10, 31) == 10
+    afirma prorrateo(30, 45, 30) == 30
+    afirma vencimiento("2026-12-30", 15) == "2027-01-14"
+    afirma vencimiento("2026-01-15", 30) == "2026-02-14"
+    afirma vencimiento("2024-02-28", 1) == "2024-02-29"
+    afirma vencimiento("2026-03-01", -1) == "2026-02-28"
+    afirma due_date("2026-12-01", 0) == "2026-12-01"
+}

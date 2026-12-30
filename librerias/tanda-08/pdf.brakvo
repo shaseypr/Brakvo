@@ -1,0 +1,93 @@
+// brakvo:es
+// modulo: pdf | pdf-files | funciones: documento_a_pdf=document_to_pdf,leer_pdf=read_pdf,paginas=page_count
+// PDF: genera un PDF minimo real como texto (objetos, xref y trailer) y lee su texto.
+
+funcion _escapar_pdf(s) {
+    sea salida = ""
+    para c en texto(s) {
+        si c == "\\" { salida = salida + "\\\\" }
+        sino si c == "(" { salida = salida + "\\(" }
+        sino si c == ")" { salida = salida + "\\)" }
+        sino { salida = salida + c }
+    }
+    retorna salida
+}
+
+funcion _rellenar10(n) {
+    sea s = texto(n)
+    mientras largo(s) < 10 { s = "0" + s }
+    retorna s
+}
+
+funcion documento_a_pdf(titulo, lineas) {
+    sea contenido = "BT /F1 18 Tf 72 720 Td (" + _escapar_pdf(titulo) + ") Tj /F1 12 Tf"
+    para linea en lineas {
+        contenido = contenido + " 0 -24 Td (" + _escapar_pdf(linea) + ") Tj"
+    }
+    contenido = contenido + " ET"
+    sea objetos = [
+        "<< /Type /Catalog /Pages 2 0 R >>",
+        "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+        "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>",
+        "<< /Length " + texto(largo(contenido)) + " >>\nstream\n" + contenido + "\nendstream",
+        "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"
+    ]
+    sea salida = "%PDF-1.4\n"
+    sea desplazamientos = []
+    para i en 0..largo(objetos) {
+        desplazamientos = agregar(desplazamientos, largo(salida))
+        salida = salida + texto(i + 1) + " 0 obj\n" + objetos[i] + "\nendobj\n"
+    }
+    sea inicio_xref = largo(salida)
+    salida = salida + "xref\n0 6\n0000000000 65535 f \n"
+    para d en desplazamientos { salida = salida + _rellenar10(d) + " 00000 n \n" }
+    salida = salida + "trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n" + texto(inicio_xref) + "\n%%EOF"
+    retorna salida
+}
+
+funcion leer_pdf(pdf) {
+    sea salida = []
+    sea i = 0
+    mientras i < largo(pdf) {
+        si pdf[i] == "(" {
+            sea texto_leido = ""
+            i = i + 1
+            mientras i < largo(pdf) && pdf[i] != ")" {
+                si pdf[i] == "\\" && i + 1 < largo(pdf) { i = i + 1 }
+                texto_leido = texto_leido + pdf[i]
+                i = i + 1
+            }
+            salida = agregar(salida, texto_leido)
+        }
+        i = i + 1
+    }
+    retorna salida
+}
+
+funcion paginas(lineas, por_pagina) {
+    si por_pagina <= 0 { retorna 0 }
+    sea n = largo(lineas)
+    si n == 0 { retorna 0 }
+    sea total = 0
+    sea resto = n
+    mientras resto > 0 { total = total + 1
+        resto = resto - por_pagina }
+    retorna total
+}
+
+sea document_to_pdf = documento_a_pdf
+sea read_pdf = leer_pdf
+sea page_count = paginas
+
+prueba "pdf" {
+    sea doc = documento_a_pdf("Titulo", ["Primera linea", "Segunda (con parentesis)"])
+    sea inicio = ""
+    para i en 0..8 { inicio = inicio + doc[i] }
+    afirma inicio == "%PDF-1.4"
+    afirma leer_pdf(doc) == ["Titulo", "Primera linea", "Segunda (con parentesis)"]
+    afirma leer_pdf(documento_a_pdf("Solo", [])) == ["Solo"]
+    afirma leer_pdf("sin pdf") == []
+    afirma read_pdf(document_to_pdf("T", ["L"])) == ["T", "L"]
+    afirma paginas([1, 2, 3, 4, 5], 2) == 3
+    afirma page_count([], 10) == 0
+}

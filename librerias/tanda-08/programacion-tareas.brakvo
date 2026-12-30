@@ -1,0 +1,51 @@
+// brakvo:es
+// modulo: programacion-tareas | task-scheduling | funciones: en_minutos=in_minutes,repetir=repeat_times,choca=conflicts,siguiente=next_run
+// Programar tareas: minutos del dia, repeticiones, choques y siguiente corrida.
+// Las horas se cuentan en minutos desde el inicio (ej. 540 = 9:00).
+
+funcion en_minutos(horas, minutos) {
+    retorna horas * 60 + minutos
+}
+
+funcion repetir(inicio_min, cada_min, veces) {
+    sea salida = []
+    si cada_min <= 0 || veces <= 0 { retorna salida }
+    para i en 0..veces { salida = agregar(salida, inicio_min + i * cada_min) }
+    retorna salida
+}
+
+funcion choca(a_inicio, a_duracion, b_inicio, b_duracion) {
+    retorna a_inicio < b_inicio + b_duracion && b_inicio < a_inicio + a_duracion
+}
+
+funcion siguiente(inicio_min, cada_min, ahora_min) {
+    si cada_min <= 0 {
+        si inicio_min > ahora_min { retorna inicio_min }
+        retorna -1
+    }
+    sea corrida = inicio_min
+    mientras corrida <= ahora_min { corrida = corrida + cada_min }
+    retorna corrida
+}
+
+sea in_minutes = en_minutos
+sea repeat_times = repetir
+sea conflicts = choca
+sea next_run = siguiente
+
+prueba "programacion-tareas" {
+    afirma en_minutos(9, 30) == 570
+    afirma en_minutos(0, 45) == 45
+    afirma repetir(540, 60, 3) == [540, 600, 660]
+    afirma repetir(540, 0, 3) == []
+    afirma choca(540, 60, 570, 60)
+    afirma !choca(540, 60, 600, 60)
+    afirma !choca(540, 30, 600, 30)
+    afirma choca(540, 120, 600, 10)
+    afirma siguiente(540, 60, 500) == 540
+    afirma siguiente(540, 60, 540) == 600
+    afirma siguiente(540, 60, 605) == 660
+    afirma siguiente(540, 0, 600) == -1
+    afirma siguiente(540, 0, 500) == 540
+    afirma next_run(0, 1440, 100) == 1440
+}

@@ -1,0 +1,79 @@
+// brakvo:es
+// modulo: presentaciones | presentations | funciones: crear_presentacion=create_presentation,presentacion_a_powerpoint=presentation_to_powerpoint,leer_powerpoint=read_powerpoint
+// Presentaciones: estructura Brakvo y XML de diapositivas como texto (no genera el binario .pptx).
+
+funcion _escapar(s) {
+    sea salida = ""
+    para c en texto(s) {
+        si c == "&" { salida = salida + "&amp;" }
+        sino si c == "<" { salida = salida + "&lt;" }
+        sino si c == ">" { salida = salida + "&gt;" }
+        sino { salida = salida + c }
+    }
+    retorna salida
+}
+
+funcion _parte(s, desde, hasta) {
+    sea salida = ""
+    para i en desde..hasta { salida = salida + s[i] }
+    retorna salida
+}
+
+funcion _coincide(s, pos, patron) {
+    si pos + largo(patron) > largo(s) { retorna falso }
+    para i en 0..largo(patron) { si s[pos + i] != patron[i] { retorna falso } }
+    retorna verdadero
+}
+
+funcion _extraer(s, abre, cierra) {
+    sea salida = []
+    sea i = 0
+    mientras i < largo(s) {
+        si _coincide(s, i, abre) {
+            sea inicio = i + largo(abre)
+            sea fin = inicio
+            mientras fin < largo(s) && !_coincide(s, fin, cierra) { fin = fin + 1 }
+            si fin < largo(s) { salida = agregar(salida, _parte(s, inicio, fin)) }
+            i = fin + largo(cierra)
+        } sino {
+            i = i + 1
+        }
+    }
+    retorna salida
+}
+
+funcion crear_presentacion(titulo, diapositivas) {
+    sea lista_diapositivas = [{"titulo": titulo, "puntos": []}]
+    para d en diapositivas { lista_diapositivas = agregar(lista_diapositivas, d) }
+    retorna {"tipo": "presentacion", "titulo": titulo, "diapositivas": lista_diapositivas, "pie": "Brakvo"}
+}
+
+funcion presentacion_a_powerpoint(presentacion) {
+    sea salida = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<p:presentation xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\">"
+    para d en presentacion["diapositivas"] {
+        salida = salida + "<p:sld><a:t>" + _escapar(d["titulo"]) + "</a:t>"
+        para punto en d["puntos"] { salida = salida + "<a:t>" + _escapar(punto) + "</a:t>" }
+        salida = salida + "</p:sld>"
+    }
+    retorna salida + "</p:presentation>"
+}
+
+funcion leer_powerpoint(xml) {
+    retorna _extraer(xml, "<a:t>", "</a:t>")
+}
+
+sea create_presentation = crear_presentacion
+sea presentation_to_powerpoint = presentacion_a_powerpoint
+sea read_powerpoint = leer_powerpoint
+
+prueba "presentaciones" {
+    sea pres = crear_presentacion("Brakvo", [{"titulo": "Que es", "puntos": ["Rapido", "Seguro"]}])
+    afirma pres["titulo"] == "Brakvo"
+    afirma largo(pres["diapositivas"]) == 2
+    afirma pres["pie"] == "Brakvo"
+    sea xml = presentacion_a_powerpoint(pres)
+    afirma leer_powerpoint(xml) == ["Brakvo", "Que es", "Rapido", "Seguro"]
+    afirma leer_powerpoint("nada") == []
+    afirma read_powerpoint(presentation_to_powerpoint(pres)) == ["Brakvo", "Que es", "Rapido", "Seguro"]
+    afirma create_presentation("T", [])["diapositivas"][0]["titulo"] == "T"
+}

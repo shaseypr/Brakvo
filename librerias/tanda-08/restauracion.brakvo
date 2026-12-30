@@ -1,0 +1,59 @@
+// brakvo:es
+// modulo: restauracion | restore-tools | funciones: plan=plan_steps,tiempo_estimado_min=estimated_minutes,punto_valido=is_valid_point
+// Restauracion: plan de pasos, tiempo estimado y punto valido.
+
+funcion _minusculas(texto_entrada) {
+    sea salida = ""
+    para c en texto_entrada {
+        sea i = 0
+        sea convertido = c
+        para m en "ABCDEFGHIJKLMNOPQRSTUVWXYZ" {
+            si c == m { convertido = "abcdefghijklmnopqrstuvwxyz"[i] }
+            i = i + 1
+        }
+        salida = salida + convertido
+    }
+    retorna salida
+}
+
+funcion plan(tipo) {
+    sea t = _minusculas(tipo)
+    si t == "completa" {
+        retorna ["detener servicio", "restaurar datos", "verificar integridad", "arrancar servicio"]
+    }
+    si t == "parcial" { retorna ["restaurar datos", "verificar integridad"] }
+    si t == "prueba" { retorna ["restaurar en entorno de prueba", "verificar integridad"] }
+    retorna []
+}
+
+funcion tiempo_estimado_min(mb, mb_por_min) {
+    si mb_por_min <= 0 { retorna -1 }
+    si mb <= 0 { retorna 0 }
+    sea minutos = entero(mb / mb_por_min)
+    si minutos * mb_por_min < mb { minutos = minutos + 1 }
+    si minutos < 1 { minutos = 1 }
+    retorna minutos
+}
+
+funcion punto_valido(edad_horas, max_horas, verificado) {
+    retorna verificado && edad_horas >= 0 && edad_horas <= max_horas
+}
+
+sea plan_steps = plan
+sea estimated_minutes = tiempo_estimado_min
+sea is_valid_point = punto_valido
+
+prueba "restauracion" {
+    afirma largo(plan("completa")) == 4
+    afirma plan("completa")[0] == "detener servicio"
+    afirma plan("parcial") == ["restaurar datos", "verificar integridad"]
+    afirma plan("inventado") == []
+    afirma tiempo_estimado_min(500, 100) == 5
+    afirma tiempo_estimado_min(501, 100) == 6
+    afirma tiempo_estimado_min(0, 100) == 0
+    afirma tiempo_estimado_min(500, 0) == -1
+    afirma punto_valido(10, 24, verdadero)
+    afirma !punto_valido(25, 24, verdadero)
+    afirma !punto_valido(10, 24, falso)
+    afirma estimated_minutes(120, 60) == 2
+}

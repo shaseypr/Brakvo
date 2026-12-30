@@ -1,0 +1,61 @@
+// brakvo:es
+// modulo: estilo-matematico | math-style | funciones: paleta=palette,escala=scale,utilidades=utilities,animacion=animation
+// Estilo matematico: paleta aurea, escala phi, utilidades CSS y animacion como texto.
+
+funcion _phi() {
+    retorna 1.6180339887
+}
+
+funcion _redondear2(v) {
+    retorna entero(v * 100 + 0.5) * 1.0 / 100
+}
+
+funcion paleta(tono_base) {
+    sea salida = []
+    para i en 0..5 {
+        sea tono = entero(tono_base + i * 137.508) % 360
+        salida = agregar(salida, "hsl(" + texto(tono) + ", 70%, 50%)")
+    }
+    retorna salida
+}
+
+funcion escala(base, pasos) {
+    sea salida = []
+    sea valor = base * 1.0
+    para i en 0..pasos {
+        salida = agregar(salida, _redondear2(valor))
+        valor = valor * _phi()
+    }
+    retorna salida
+}
+
+funcion utilidades(prefijo) {
+    sea salida = ""
+    para i en 1..5 {
+        si largo(salida) > 0 { salida = salida + "\n" }
+        salida = salida + "." + prefijo + "-m" + texto(i) + " { margin: " + texto(i * 4) + "px; }"
+    }
+    retorna salida
+}
+
+funcion animacion(nombre, duracion_ms) {
+    retorna "@keyframes " + nombre + " { from { opacity: 0; } to { opacity: 1; } }\n." + nombre + " { animation: " + nombre + " " + texto(duracion_ms) + "ms ease; }"
+}
+
+sea palette = paleta
+sea scale = escala
+sea utilities = utilidades
+sea animation = animacion
+
+prueba "estilo-matematico" {
+    afirma largo(paleta(0)) == 5
+    afirma paleta(0)[0] == "hsl(0, 70%, 50%)"
+    afirma paleta(0)[1] == "hsl(137, 70%, 50%)"
+    afirma escala(10, 3) == [10.0, 16.18, 26.18]
+    afirma escala(16, 1) == [16.0]
+    afirma escala(10, 0) == []
+    afirma utilidades("bk") == ".bk-m1 { margin: 4px; }\n.bk-m2 { margin: 8px; }\n.bk-m3 { margin: 12px; }\n.bk-m4 { margin: 16px; }"
+    afirma animacion("aparecer", 300) == "@keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }\n.aparecer { animation: aparecer 300ms ease; }"
+    afirma palette(10)[0] == "hsl(10, 70%, 50%)"
+    afirma scale(10, 2) == [10.0, 16.18]
+}

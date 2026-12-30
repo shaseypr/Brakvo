@@ -1,0 +1,148 @@
+// brakvo:es
+// modulo: hojas-excel | excel-sheets | funciones: tabla_a_excel=table_to_excel,tabla_a_csv=table_to_csv,leer_csv=read_csv,leer_excel=read_excel
+// Hojas Excel: SpreadsheetML XML como texto (no el binario .xlsx) y CSV ida y vuelta con comillas.
+
+funcion _escapar(s) {
+    sea salida = ""
+    para c en texto(s) {
+        si c == "&" { salida = salida + "&amp;" }
+        sino si c == "<" { salida = salida + "&lt;" }
+        sino si c == ">" { salida = salida + "&gt;" }
+        sino { salida = salida + c }
+    }
+    retorna salida
+}
+
+funcion _parte(s, desde, hasta) {
+    sea salida = ""
+    para i en desde..hasta { salida = salida + s[i] }
+    retorna salida
+}
+
+funcion _coincide(s, pos, patron) {
+    si pos + largo(patron) > largo(s) { retorna falso }
+    para i en 0..largo(patron) { si s[pos + i] != patron[i] { retorna falso } }
+    retorna verdadero
+}
+
+funcion _extraer(s, abre, cierra) {
+    sea salida = []
+    sea i = 0
+    mientras i < largo(s) {
+        si _coincide(s, i, abre) {
+            sea inicio = i + largo(abre)
+            sea fin = inicio
+            mientras fin < largo(s) && !_coincide(s, fin, cierra) { fin = fin + 1 }
+            si fin < largo(s) { salida = agregar(salida, _parte(s, inicio, fin)) }
+            i = fin + largo(cierra)
+        } sino {
+            i = i + 1
+        }
+    }
+    retorna salida
+}
+
+funcion _celda_csv(valor) {
+    sea s = texto(valor)
+    sea necesita = falso
+    para c en s { si c == "," || c == "\"" || c == "\n" { necesita = verdadero } }
+    si !necesita { retorna s }
+    sea salida = "\""
+    para c en s {
+        si c == "\"" { salida = salida + "\"\"" } sino { salida = salida + c }
+    }
+    retorna salida + "\""
+}
+
+funcion tabla_a_csv(filas) {
+    sea salida = ""
+    para fila en filas {
+        si largo(salida) > 0 { salida = salida + "\n" }
+        sea primero = verdadero
+        para celda en fila {
+            si !primero { salida = salida + "," }
+            salida = salida + _celda_csv(celda)
+            primero = falso
+        }
+    }
+    retorna salida
+}
+
+funcion leer_csv(texto_csv) {
+    sea filas = []
+    sea fila = []
+    sea celda = ""
+    sea en_comillas = falso
+    sea i = 0
+    mientras i < largo(texto_csv) {
+        sea c = texto_csv[i]
+        si en_comillas {
+            si c == "\"" {
+                si i + 1 < largo(texto_csv) && texto_csv[i + 1] == "\"" {
+                    celda = celda + "\""
+                    i = i + 1
+                } sino {
+                    en_comillas = falso
+                }
+            } sino {
+                celda = celda + c
+            }
+        } sino si c == "\"" && largo(celda) == 0 {
+            en_comillas = verdadero
+        } sino si c == "," {
+            fila = agregar(fila, celda)
+            celda = ""
+        } sino si c == "\n" {
+            fila = agregar(fila, celda)
+            celda = ""
+            filas = agregar(filas, fila)
+            fila = []
+        } sino si c != "\r" {
+            celda = celda + c
+        }
+        i = i + 1
+    }
+    si largo(celda) > 0 || largo(fila) > 0 {
+        fila = agregar(fila, celda)
+        filas = agregar(filas, fila)
+    }
+    retorna filas
+}
+
+funcion tabla_a_excel(filas) {
+    sea salida = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Workbook xmlns:ss=\"urn:schemas-microsoft-com:office:spreadsheet\"><Worksheet ss:Name=\"Hoja1\"><Table>"
+    para fila en filas {
+        salida = salida + "<Row>"
+        para celda en fila {
+            salida = salida + "<Cell><Data ss:Type=\"String\">" + _escapar(celda) + "</Data></Cell>"
+        }
+        salida = salida + "</Row>"
+    }
+    retorna salida + "</Table></Worksheet></Workbook>"
+}
+
+funcion leer_excel(xml) {
+    sea crudas = _extraer(xml, "<Data ss:Type=\"String\">", "</Data>")
+    sea salida = []
+    para c en crudas { salida = agregar(salida, c) }
+    retorna salida
+}
+
+sea table_to_excel = tabla_a_excel
+sea table_to_csv = tabla_a_csv
+sea read_csv = leer_csv
+sea read_excel = leer_excel
+
+prueba "hojas-excel" {
+    afirma tabla_a_csv([["nombre", "edad"], ["Ana", 30]]) == "nombre,edad\nAna,30"
+    afirma tabla_a_csv([["a,b", "dijo \"si\""]]) == "\"a,b\",\"dijo \"\"si\"\"\""
+    afirma leer_csv("nombre,edad\nAna,30") == [["nombre", "edad"], ["Ana", "30"]]
+    afirma leer_csv("\"a,b\",\"dijo \"\"si\"\"\"") == [["a,b", "dijo \"si\""]]
+    afirma leer_csv("") == []
+    afirma leer_csv(tabla_a_csv([["x", "y"], ["1", "2"]])) == [["x", "y"], ["1", "2"]]
+    sea xml = tabla_a_excel([["nombre", "edad"], ["Ana", 30]])
+    afirma leer_excel(xml) == ["nombre", "edad", "Ana", "30"]
+    afirma leer_excel("nada") == []
+    afirma read_csv("a,b") == [["a", "b"]]
+    afirma read_excel(table_to_excel([["z"]])) == ["z"]
+}

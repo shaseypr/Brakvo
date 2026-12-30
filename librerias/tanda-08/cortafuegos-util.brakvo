@@ -1,0 +1,53 @@
+// brakvo:es
+// modulo: cortafuegos-util | firewall-tools | funciones: regla=rule,permitir=allow,puerto_abierto=is_port_open,resumen=summary
+// Cortafuegos: crear reglas, decidir si se permite, puerto abierto y resumen.
+
+funcion regla(puerto, accion, origen) {
+    retorna {"puerto": puerto, "accion": accion, "origen": origen}
+}
+
+funcion permitir(reglas, puerto, origen) {
+    para r en reglas {
+        si r["puerto"] == puerto && (r["origen"] == "*" || r["origen"] == origen) {
+            retorna r["accion"] == "permitir"
+        }
+    }
+    retorna falso
+}
+
+funcion puerto_abierto(reglas, puerto) {
+    para r en reglas {
+        si r["puerto"] == puerto && r["accion"] == "permitir" { retorna verdadero }
+    }
+    retorna falso
+}
+
+funcion resumen(reglas) {
+    sea permitidas = 0
+    sea denegadas = 0
+    para r en reglas {
+        si r["accion"] == "permitir" { permitidas = permitidas + 1 } sino { denegadas = denegadas + 1 }
+    }
+    retorna {"total": largo(reglas), "permitidas": permitidas, "denegadas": denegadas}
+}
+
+sea rule = regla
+sea allow = permitir
+sea is_port_open = puerto_abierto
+sea summary = resumen
+
+prueba "cortafuegos-util" {
+    sea reglas = [regla(443, "permitir", "*"), regla(22, "denegar", "*"), regla(8080, "permitir", "192.168.1.5")]
+    afirma permitir(reglas, 443, "8.8.8.8")
+    afirma !permitir(reglas, 22, "8.8.8.8")
+    afirma permitir(reglas, 8080, "192.168.1.5")
+    afirma !permitir(reglas, 8080, "8.8.8.8")
+    afirma !permitir(reglas, 25, "*")
+    afirma puerto_abierto(reglas, 443)
+    afirma !puerto_abierto(reglas, 22)
+    afirma resumen(reglas)["total"] == 3
+    afirma resumen(reglas)["permitidas"] == 2
+    afirma resumen(reglas)["denegadas"] == 1
+    afirma allow(reglas, 443, "*")
+    afirma is_port_open(reglas, 8080)
+}

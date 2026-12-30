@@ -1,0 +1,78 @@
+// brakvo:es
+// modulo: metricas | metrics | funciones: promedio=average,percentil=percentile,maximo=max_of,minimo=min_of,tasa_por_seg=rate_per_sec
+// Metricas: promedio, percentil, extremos y tasa por segundo.
+
+funcion _ordenar(valores) {
+    sea salida = []
+    para v en valores { salida = agregar(salida, v) }
+    sea n = largo(salida)
+    para i en 0..n {
+        para j en 0..(n - 1) {
+            si salida[j] > salida[j + 1] {
+                sea temporal = salida[j]
+                salida[j] = salida[j + 1]
+                salida[j + 1] = temporal
+            }
+        }
+    }
+    retorna salida
+}
+
+funcion promedio(valores) {
+    si largo(valores) == 0 { retorna 0 }
+    sea suma = 0
+    para v en valores { suma = suma + v }
+    retorna suma * 1.0 / largo(valores)
+}
+
+funcion percentil(valores, p) {
+    si largo(valores) == 0 { retorna 0 }
+    sea ordenados = _ordenar(valores)
+    sea rango = entero(p * largo(ordenados) / 100.0 + 0.999999)
+    si rango < 1 { rango = 1 }
+    si rango > largo(ordenados) { rango = largo(ordenados) }
+    retorna ordenados[rango - 1]
+}
+
+funcion maximo(valores) {
+    si largo(valores) == 0 { retorna 0 }
+    sea mayor = valores[0]
+    para v en valores { si v > mayor { mayor = v } }
+    retorna mayor
+}
+
+funcion minimo(valores) {
+    si largo(valores) == 0 { retorna 0 }
+    sea menor = valores[0]
+    para v en valores { si v < menor { menor = v } }
+    retorna menor
+}
+
+funcion tasa_por_seg(eventos, segundos) {
+    si segundos <= 0 { retorna 0 }
+    retorna entero(eventos * 100.0 / segundos + 0.5) / 100.0
+}
+
+sea average = promedio
+sea percentile = percentil
+sea max_of = maximo
+sea min_of = minimo
+sea rate_per_sec = tasa_por_seg
+
+prueba "metricas" {
+    afirma promedio([10, 20, 30]) == 20
+    afirma promedio([1, 2]) == 1.5
+    afirma promedio([]) == 0
+    afirma percentil([10, 20, 30, 40, 50, 60, 70, 80, 90, 100], 50) == 50
+    afirma percentil([10, 20, 30, 40, 50, 60, 70, 80, 90, 100], 95) == 100
+    afirma percentil([5, 1, 3], 100) == 5
+    afirma percentil([5, 1, 3], 0) == 1
+    afirma percentil([], 95) == 0
+    afirma maximo([3, 9, 4]) == 9
+    afirma minimo([3, 9, 4]) == 3
+    afirma maximo([]) == 0
+    afirma tasa_por_seg(600, 60) == 10
+    afirma tasa_por_seg(100, 30) == 3.33
+    afirma tasa_por_seg(100, 0) == 0
+    afirma average([2, 4]) == 3
+}

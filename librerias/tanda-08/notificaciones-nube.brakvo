@@ -1,0 +1,74 @@
+// brakvo:es
+// modulo: notificaciones-nube | cloud-notifications | funciones: crear=create,canal_valido=is_valid_channel,resumen=summary,prioridad=priority_for
+// Notificaciones en nube: crear, canales validos, resumen y prioridad.
+
+funcion _minusculas(texto_entrada) {
+    sea salida = ""
+    para c en texto_entrada {
+        sea i = 0
+        sea convertido = c
+        para m en "ABCDEFGHIJKLMNOPQRSTUVWXYZ" {
+            si c == m { convertido = "abcdefghijklmnopqrstuvwxyz"[i] }
+            i = i + 1
+        }
+        salida = salida + convertido
+    }
+    retorna salida
+}
+
+funcion canal_valido(canal) {
+    sea c = _minusculas(canal)
+    para valido_en en ["email", "sms", "push", "app", "webhook"] {
+        si c == valido_en { retorna verdadero }
+    }
+    retorna falso
+}
+
+funcion crear(canal, titulo, mensaje, nivel_prioridad) {
+    sea c = _minusculas(canal)
+    si !canal_valido(c) { c = "app" }
+    sea p = nivel_prioridad
+    si p < 1 { p = 1 }
+    si p > 5 { p = 5 }
+    retorna {"canal": c, "titulo": titulo, "mensaje": mensaje, "prioridad": p, "leida": falso}
+}
+
+funcion resumen(notificaciones) {
+    sea sin_leer = 0
+    para n en notificaciones { si !n["leida"] { sin_leer = sin_leer + 1 } }
+    retorna texto(largo(notificaciones)) + " notificaciones, " + texto(sin_leer) + " sin leer"
+}
+
+funcion prioridad(tipo) {
+    sea t = _minusculas(tipo)
+    si t == "urgente" || t == "error" || t == "seguridad" { retorna 5 }
+    si t == "pago" || t == "aviso" { retorna 3 }
+    si t == "info" || t == "promo" { retorna 1 }
+    retorna 2
+}
+
+sea create = crear
+sea is_valid_channel = canal_valido
+sea summary = resumen
+sea priority_for = prioridad
+
+prueba "notificaciones-nube" {
+    sea n = crear("PUSH", "Hola", "Tienes un mensaje", 3)
+    afirma n["canal"] == "push"
+    afirma n["titulo"] == "Hola"
+    afirma n["prioridad"] == 3
+    afirma !n["leida"]
+    afirma crear("paloma", "X", "Y", 99)["canal"] == "app"
+    afirma crear("sms", "X", "Y", 99)["prioridad"] == 5
+    afirma crear("sms", "X", "Y", 0)["prioridad"] == 1
+    afirma canal_valido("email")
+    afirma !canal_valido("paloma mensajera")
+    sea lista = [crear("app", "A", "a", 1), crear("app", "B", "b", 1)]
+    afirma resumen(lista) == "2 notificaciones, 2 sin leer"
+    lista[0]["leida"] = verdadero
+    afirma resumen(lista) == "2 notificaciones, 1 sin leer"
+    afirma resumen([]) == "0 notificaciones, 0 sin leer"
+    afirma prioridad("urgente") == 5
+    afirma prioridad("promo") == 1
+    afirma priority_for("pago") == 3
+}

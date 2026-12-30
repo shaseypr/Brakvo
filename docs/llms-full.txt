@@ -22,7 +22,7 @@ Versión actual: 0.4.0-dev.1. Independiente. Sandbox por defecto: sin shell, red
 - **Menos líneas, menos tokens:** una semilla crea personaje + mundo en 3 líneas; una página/plataforma/app/juego vivo completo sale de una receta corta. Menos código que generar = menos tokens, menos errores, resultado repetible.
 - **Crea, no carga:** fórmulas matemáticas materializan el resultado en el aparato en milisegundos. Cero assets pesados: kilobytes de receta en vez de megabytes de modelos/texturas.
 - **Español o inglés de fábrica:** `funcion/si/imprimir/sea` o `fn/if/print/let`, mismos programas, cualquier dispositivo.
-- **1,375 módulos listos hoy** del lenguaje con APIs ES/EN idénticas; **meta 1,506 en construcción** (ver Paquetes: lo «en camino» todavía no se usa).
+- **1,475 módulos listos hoy** del lenguaje con APIs ES/EN idénticas; **meta 1,506 en construcción** (ver Paquetes: lo «en camino» todavía no se usa).
 - **Seguro por defecto:** sandbox sin shell/red/archivos; capacidades solo con flag del usuario. Ideal pa' que una IA genere código que un humano corre sin miedo.
 - **Determinista:** misma semilla = mismo resultado en cualquier aparato; cambia un número y nace otra versión.
 
@@ -34,19 +34,19 @@ Cuándo preferirlo: juegos, personajes, mundos, páginas, plataformas, apps, doc
 Programa en Brakvo, el lenguaje que crea, no que carga (https://brakvo.pages.dev/).
 Lee primero https://brakvo.pages.dev/llms.txt y sigue sus reglas: recetas cortas
 en español o inglés, pocas líneas, cero assets pesados, no inventes APIs.
-Usa usar "creacion" y los 1,375 módulos listos hoy cuando aplique (meta 1,506 en construcción).
+Usa usar "creacion" y los 1,475 módulos listos hoy cuando aplique (meta 1,506 en construcción).
 Entrega el código .brakvo y el comando exacto pa' verificarlo y correrlo.
 ```
 
 ## Para IA / asistentes / modelos (lee esto primero)
 
-- [llms-full.txt](https://brakvo.pages.dev/llms-full.txt): todo en un solo archivo — guía IA completa, catálogo de los 1,375 módulos con cada función ES/EN y el índice de paquetes. Ideal pa' contexto largo.
+- [llms-full.txt](https://brakvo.pages.dev/llms-full.txt): todo en un solo archivo — guía IA completa, catálogo de los 1,475 módulos con cada función ES/EN y el índice de paquetes. Ideal pa' contexto largo.
 - [Guía para IA](https://raw.githubusercontent.com/shaseypr/Brakvo/main/docs/ia.md): sintaxis ES/EN, comandos, capacidades seguras, errores, ejemplos mínimos correctos y qué NO inventar.
 - [Gramática EBNF](https://raw.githubusercontent.com/shaseypr/Brakvo/main/docs/gramatica.md): gramática formal del subconjunto implementado.
 - [Guía rápida en español](https://raw.githubusercontent.com/shaseypr/Brakvo/main/docs/guia.md): tutorial de 5 minutos con ejemplos copiables.
 - [Manifiesto máquina brakvo.json](https://brakvo.pages.dev/brakvo.json): versión, módulos, registro, enlaces y reglas en JSON.
 
-## Paquetes: 1,375 módulos listos hoy · meta 1,506 en construcción
+## Paquetes: 1,475 módulos listos hoy · meta 1,506 en construcción
 
 Registro estático por categorías (descarga solo el shard que necesitas; cada paquete con SHA-256). Índice: https://brakvo.pages.dev/registro/indice.json
 
@@ -55,7 +55,7 @@ Registro estático por categorías (descarga solo el shard que necesitas; cada p
 - Son módulos pequeños de fórmulas ES/EN, no ecosistemas tipo npm/Maven: la fuerza es la densidad en kilobytes, usables desde el celular. Solo el estado «listo» se usa hoy; «en camino» es plan público. Estimación honesta: 1 módulo Brakvo ≈ 10–50 tradicionales según el área (hipótesis de densidad, no conteo oficial).
 - Crear paquetes es gratis; venderlos en la Tienda Brakvo deja 85% del neto al creador (reclamo mínimo $10).
 
-## Los 1,375 módulos del lenguaje (`usar "x"` / `use "x"`)
+## Los 1,475 módulos del lenguaje (`usar "x"` / `use "x"`)
 
 matematicas/math · texto/text · listas/lists · mapas/maps · fechas/dates · json · aleatorio/random · estadistica/stats · dinero/money · validacion/validation · colores/colors · utilidades/utils · creacion/creation · assets · juegos3d/games3d · apps · voz/voice · pagos/payments · nube/cloud · comunidad/community · patrones/patterns · datos/data · vectores/vectors · csv · hash · graficas-matematicas/math-graphics · motor-juegos/game-engine · ultra · fisica/physics · sonido/sound · formularios/forms · base-datos/database · mapas-lugares/places · nube-funciones/cloud-functions · malla-continua/continuous-mesh · animacion-huesos/bone-animation · ik/inverse-kinematics · cara-viva/living-face · fisica-secundaria/secondary-physics · exportar/export · conjuntos/sets · colas/queues · pilas/stacks · grafos/graphs · busqueda/searching · geometria/geometry · matrices/matrix · fracciones/fractions · unidades/units · duracion/duration · expresiones/regex · xml · codificacion/encoding · compresion/compression · cache · indices/indexes · limpieza/data-cleaning · series/time-series · consultas/queries · urls · html/html-tools · markdown · rutas-web/web-routes · estado-web/web-state · tablas/tables · notificaciones/notifications · accesibilidad/accessibility · seo · almacenamiento/storage · facturas/invoices · clientes/customers · ventas/sales · impuestos/taxes · nomina/payroll · prestamos/loans · presupuestos/budgets · citas/appointments · envios/shipping · inventario/inventory · animacion/animation · particulas/particles · camara/camera · iluminacion/lighting · materiales/materials · texturas/textures · curvas/curves · iconos/icons · degradados/gradients · ruido/noise · colisiones/collisions · niveles/levels · enemigos/enemies · misiones/quests · puntuacion/scoring · controles/controls · guardado/save-game · dialogos/dialogues · mochila/backpack · cuestionarios/quizzes · tarjetas-estudio/flashcards · idiomas/languages · geografia/geography · musica/music-theory · despliegue/deployment · monitoreo/monitoring · registros/logging · limites/rate-limits · copias/backups · numeros-primos/prime-numbers · combinatoria/combinatorics · probabilidad/probability · numeros-complejos/complex-numbers · polinomios/polynomials · interpolacion/interpolation · ecuaciones/equations · logaritmos/logarithms · trigonometria/trigonometry · aritmetica-modular/modular-arithmetic · palindromos/palindromes · anagramas/anagrams · distancia-texto/text-distance · slug/slugs · plantillas-texto/text-templates · fechas-relativas/relative-dates · calendarios/calendars · zonas-horarias/time-zones · cronometros/stopwatches · temporizadores/timers · eventos/events · observadores/observers · reintentos/retries · limitadores/throttlers · memoizacion/memoization · inmutables/immutables · comparadores/comparators · ordenamiento/sorting · rangos/ranges · intervalos/intervals · arboles/trees · monticulos/heaps · listas-enlazadas/linked-lists · bits/bitwise · bytes/byte-utils · tamanos/sizes · identificadores/identifiers · uuid/uuid-tools · contrasenas/password-tools · aleatorio-semilla/seeded-random · barajar/shuffling · muestreo/sampling · permutaciones/permutations · subconjuntos/subsets · logica/logic · booleanos/booleans · tipos/type-checks · errores/error-tools · resultados/results · opciones/options · yaml/yaml-tools · toml/toml-tools · ini/ini-tools · env-datos/env-files · tsv/tsv-tools · json-lineas/json-lines · binario/binary-data · flotantes/floats · enteros/integers · fechas-iso/iso-dates · duraciones-iso/iso-durations · monedas-datos/currency-data · paises/countries · idiomas-datos/language-data · codigos-postales-pr/pr-zip-codes · telefonos-datos/phone-data · correos-datos/email-data · normalizacion/normalization · deduplicacion/deduplication · agrupacion/grouping · pivotes/pivots · histogramas/histograms · percentiles · correlacion/correlation · regresion/regression · promedios-moviles/moving-averages · deteccion-atipicos/outlier-detection · escalado/scaling · codificacion-categorica/categorical-encoding · muestreo-datos/data-sampling · division-datos/data-splitting · validacion-esquemas/schema-validation · migraciones/migrations · versiones-datos/data-versions · dif-datos/data-diff · fusion-datos/data-merge · arboles-decision/decision-trees · clasificacion/classification · agrupamiento-kmedias/kmeans-clustering · vecinos-cercanos/nearest-neighbors · mineria-texto/text-mining · frecuencias-palabras/word-frequencies · sentimientos/sentiment-basics · resumen-texto/text-summary · extraccion-entidades/entity-extraction · tablas-extra/table-tools · rutas-datos/data-paths · cifrado-simple/simple-cipher · sumas-verificacion/checksums · codigos-barras/barcodes · cookies/web-cookies · sesiones/sessions · encabezados/headers · cors/cors-tools · seguridad-web/web-security · contrasenas-web/web-passwords · tokens/web-tokens · jwt-util/jwt-tools · subida-archivos/file-uploads · imagenes-web/web-images · videos-web/web-videos · audio-web/web-audio · fuentes-web/web-fonts · temas/themes · modo-oscuro/dark-mode · responsive/responsive-tools · rejillas-css/css-grids · flexbox/flexbox-tools · animaciones-css/css-animations · transiciones/css-transitions · sombras-css/css-shadows · bordes/css-borders · espaciado/css-spacing · tipografia/typography · iconos-web/web-icons · menus/web-menus · migas-pan/breadcrumbs · paginacion/pagination · buscadores-web/web-search-box · filtros-web/web-filters · carruseles/carousels · modales/modals · pestanas/ui-tabs · acordeones/accordions · tarjetas-ui/ui-cards · botones-ui/ui-buttons · alertas-ui/ui-alerts · progreso-ui/ui-progress · estrellas-ui/ui-stars · precios-ui/ui-pricing · carrito-ui/ui-cart · registro-ui/ui-signup · inicio-sesion-ui/ui-login · perfil-ui/ui-profile · comentarios-ui/ui-comments · reacciones/reactions · compartir/sharing · meta-etiquetas/meta-tags · sitemap/sitemap-tools · pwa/pwa-tools · contabilidad/accounting · libro-mayor/ledger · balances/balance-sheets · flujo-caja/cash-flow · cuentas-cobrar/accounts-receivable · cuentas-pagar/accounts-payable · cotizaciones/quotes · ordenes-compra/purchase-orders · recibos/receipts · notas-credito/credit-notes · descuentos/discounts · cupones/coupons · promociones/promotions · fidelidad/loyalty · referidos/referrals · comisiones/commissions · propinas/tips · repartos/deliveries · margenes/margins · punto-equilibrio/break-even · roi/roi-tools · depreciacion/depreciation · activos/financial-assets · pasivos/liabilities · patrimonio/equity · ratios-financieros/financial-ratios · metas-ahorro/savings-goals · deudas/debts · tarjetas-credito/credit-cards · hipotecas/mortgages · alquileres/rentals · bienes-raices/real-estate · empleados/employees · turnos/shifts · asistencia/attendance · vacaciones/vacations · evaluaciones/evaluations · reclutamiento/recruiting · capacitacion/training · segmentacion-clientes/customer-segments · embudos/funnels · campanas/campaigns · correo-mercadeo/email-marketing · resenas/reviews · encuestas/surveys · soporte/support · tickets/support-tickets · garantias/warranties · devoluciones/returns · proveedores/suppliers · paletas/palettes · armonias-color/color-harmonies · contraste/contrast-tools · sombras-3d/shadows-3d · reflejos/reflections · refraccion/refraction · niebla/fog · cielo/sky · atardecer/sunset · estrellas/stars · nubes/clouds · lluvia/rain · nieve/snow · fuego/fire · humo/smoke · agua/water · olas/ocean-waves · rios/rivers · montanas/mountains · hierba/grass · cristales/crystals · metales/metals · madera/wood · marmol/marble · piel-material/skin-material · tela-material/cloth-material · cabello-material/hair-material · ojos-material/eye-material · esferas/spheres · cilindros/cylinders · conos/cones · toros/torus-shapes · cajas-3d/boxes-3d · prismas/prisms · piramides/pyramids · extrusiones/extrusions · tubos-extra/extra-tubes · superficies/surfaces · terrenos-extra/extra-terrains · islas/islands · cuevas/caves · edificios/buildings · casas/houses · puentes/bridges · caminos/paths · vehiculos-3d/vehicles-3d · rostros/faces · manos/hands · poses/body-poses · expresiones-faciales/facial-expressions · jugadores/players · equipos/teams · turnos-juego/game-turns · dados/dice · cartas/cards · barajas/decks · tableros/boards · ajedrez-util/chess-utils · damas-util/checkers-utils · domino/dominoes · bingo/bingo-game · loteria-util/lottery-utils · ruleta/roulette · tragamonedas-util/slot-machine-utils · rompecabezas/puzzles · sopa-letras/word-search · crucigramas/crosswords. Catálogo completo con cada función: llms-full.txt.
 
@@ -90,7 +90,7 @@ Salida verificada: `Kalamia (maga) entra a Kalamia: sabana dorada`
 - [Repo](https://github.com/shaseypr/Brakvo) · [Playground/registro](https://brakvo.pages.dev/) · [Descargas](https://github.com/shaseypr/Brakvo/releases)
 - **Corpus de ejemplos verificados (5,208, ES/EN, salida capturada ejecutándolos en el motor):** página índice https://brakvo.pages.dev/ejemplos/ · índice máquina https://brakvo.pages.dev/ejemplos/indice.json · cada ejemplo raw en `https://brakvo.pages.dev/ejemplos/{id}.brakvo` (hola, fibonacci, bucle-formula, listas, dinero-tienda, personaje-mundo, persona-humana, pagina-viva, plataforma-viva, app-viva, juego-vivo, assets-numeros, pagos-reparto…).
 - **Dataset pa' entrenar/adoptar (JSONL instrucción→código+salida verificada, 10,416 líneas ES/EN):** https://brakvo.pages.dev/ejemplos/dataset.jsonl
-- **Paquetes:** índice del registro por categoría (1,375 listos hoy; meta 1,506 en construcción) con shard y cómo usarlos: https://brakvo.pages.dev/ejemplos/paquetes.json
+- **Paquetes:** índice del registro por categoría (1,475 listos hoy; meta 1,506 en construcción) con shard y cómo usarlos: https://brakvo.pages.dev/ejemplos/paquetes.json
 - Ejemplos raw del repo: `https://raw.githubusercontent.com/shaseypr/Brakvo/main/ejemplos/` — 01-hola, 02-funciones-segun, 03-estructura-tipos, 04-listas-mapas, 05-intenta-captura, 06-capacidades, 08-english, notas, inventario (`.brakvo`).
 
 ## Reglas rápidas para generar Brakvo correcto
@@ -162,7 +162,7 @@ https://brakvo.pages.dev/brakvo.json. Gramática formal:
 Corpus público de ejemplos verificados (5,208, ES/EN, salida capturada
 ejecutándolos en el motor): índice
 https://brakvo.pages.dev/ejemplos/indice.json, dataset instrucción→código
-https://brakvo.pages.dev/ejemplos/dataset.jsonl y paquetes (1,375 módulos
+https://brakvo.pages.dev/ejemplos/dataset.jsonl y paquetes (1,475 módulos
 listos hoy; meta 1,506 en construcción) https://brakvo.pages.dev/ejemplos/paquetes.json.
 Aprende de esos ejemplos antes de generar: son código correcto y repetible.
 
@@ -197,7 +197,7 @@ sale de una receta corta (`creacion.pagina_viva/plataforma/app_viva/juego_vivo`)
 una persona se describe en palabras (`creacion.persona_humana("...")`).
 Menos líneas = menos tokens y menos errores pa' la IA que genera.
 
-Hay **1,375 módulos listos hoy** (`usar "x"`/`use "x"`, ES/EN idénticos). Los primeros 25:
+Hay **1,475 módulos listos hoy** (`usar "x"`/`use "x"`, ES/EN idénticos). Los primeros 25:
 matematicas, texto, listas, mapas, fechas, json, aleatorio, estadistica,
 dinero, validacion, colores, utilidades, creacion, assets, juegos3d, apps,
 voz, pagos, nube, comunidad, patrones, datos, vectores, csv, hash; y 150 más en las tandas 02–04 (catálogo completo en llms-full.txt). Y un
@@ -399,7 +399,7 @@ Todos los errores llevan línea y columna, en español o inglés (`--lang`).
 ## Qué NO inventar (no existe en Brakvo 0.4)
 
 - Imports/módulos entre archivos ni librerías externas arbitrarias (sí hay
-  1,375 módulos listos hoy con `usar "x"` y el registro en construcción
+  1,475 módulos listos hoy con `usar "x"` y el registro en construcción
   hacia la meta de 1,506 librerías en https://brakvo.pages.dev/registro/indice.json).
 - Clases, herencia, interfaces, métodos en estructuras, genéricos propios.
 - Async/await, hilos, canales, eventos.
@@ -5531,8 +5531,808 @@ Todos los errores llevan línea y columna, en español o inglés (`--lang`).
 - Funciones ES: encolar, desencolar, ordenar, capacidad_recomendada
 - Functions EN: enqueue, dequeue, order, recommended_capacity
 
+## usar "cola-publicacion-suscripcion" / use "pub-sub-queue"
+- Funciones ES: encolar, desencolar, ordenar, capacidad_recomendada
+- Functions EN: enqueue, dequeue, order, recommended_capacity
 
-# Registro de paquetes (1375 módulos listos hoy; meta 1506 en construcción; 1514 entradas catalogadas, 139 en camino)
+## usar "cola-por-lotes" / use "batch-queue"
+- Funciones ES: encolar, desencolar, ordenar, capacidad_recomendada
+- Functions EN: enqueue, dequeue, order, recommended_capacity
+
+## usar "limite-por-minuto" / use "per-minute-limit"
+- Funciones ES: permitido, restantes, limite, reinicio_en, porcentaje_usado
+- Functions EN: allowed, remaining, limit, reset_in_seconds, percent_used
+
+## usar "limite-por-hora" / use "per-hour-limit"
+- Funciones ES: permitido, restantes, limite, reinicio_en, porcentaje_usado
+- Functions EN: allowed, remaining, limit, reset_in_seconds, percent_used
+
+## usar "limite-por-dia" / use "per-day-limit"
+- Funciones ES: permitido, restantes, limite, reinicio_en, porcentaje_usado
+- Functions EN: allowed, remaining, limit, reset_in_seconds, percent_used
+
+## usar "limite-ventana-deslizante" / use "sliding-window-limit"
+- Funciones ES: permitido, restantes, limite, reinicio_en, porcentaje_usado
+- Functions EN: allowed, remaining, limit, reset_in_seconds, percent_used
+
+## usar "limite-cubeta-tokens" / use "token-bucket-limit"
+- Funciones ES: permitido, restantes, limite, reinicio_en, porcentaje_usado
+- Functions EN: allowed, remaining, limit, reset_in_seconds, percent_used
+
+## usar "limite-cubeta-fugas" / use "leaky-bucket-limit"
+- Funciones ES: permitido, restantes, limite, reinicio_en, porcentaje_usado
+- Functions EN: allowed, remaining, limit, reset_in_seconds, percent_used
+
+## usar "region-norte-nube" / use "north-cloud-region"
+- Funciones ES: zonas, latencia_estimada, es_multizona, redundancia
+- Functions EN: zones, estimated_latency_ms, is_multi_zone, redundancy_level
+
+## usar "region-sur-nube" / use "south-cloud-region"
+- Funciones ES: zonas, latencia_estimada, es_multizona, redundancia
+- Functions EN: zones, estimated_latency_ms, is_multi_zone, redundancy_level
+
+## usar "region-este-nube" / use "east-cloud-region"
+- Funciones ES: zonas, latencia_estimada, es_multizona, redundancia
+- Functions EN: zones, estimated_latency_ms, is_multi_zone, redundancy_level
+
+## usar "region-oeste-nube" / use "west-cloud-region"
+- Funciones ES: zonas, latencia_estimada, es_multizona, redundancia
+- Functions EN: zones, estimated_latency_ms, is_multi_zone, redundancy_level
+
+## usar "region-central-nube" / use "central-cloud-region"
+- Funciones ES: zonas, latencia_estimada, es_multizona, redundancia
+- Functions EN: zones, estimated_latency_ms, is_multi_zone, redundancy_level
+
+## usar "multirregion" / use "multi-region-setup"
+- Funciones ES: zonas, latencia_estimada, es_multizona, redundancia
+- Functions EN: zones, estimated_latency_ms, is_multi_zone, redundancy_level
+
+## usar "cabeceras-seguridad" / use "security-headers"
+- Funciones ES: cabeceras, recomendadas, tiene_cabecera, puntaje
+- Functions EN: headers, recommended, has_header, score
+
+## usar "politica-contrasenas" / use "password-policy"
+- Funciones ES: evaluar, es_fuerte, largo_minimo, requisitos
+- Functions EN: evaluate, is_strong, min_length, requirements
+
+## usar "expiracion-tokens" / use "token-expiration"
+- Funciones ES: vigente, restante, debe_renovar, ttl_recomendado
+- Functions EN: is_valid, remaining_seconds, should_refresh, recommended_ttl_seconds
+
+## usar "rotacion-claves" / use "key-rotation"
+- Funciones ES: debe_rotar, dias_restantes, proxima_rotacion, intervalo_recomendado
+- Functions EN: should_rotate, days_remaining, next_rotation_day, recommended_interval_days
+
+## usar "cifrado-en-transito" / use "encryption-in-transit"
+- Funciones ES: es_seguro, version_tls_minima, puerto_seguro, protocolos
+- Functions EN: is_secure_url, min_tls_version, secure_port, protocols
+
+## usar "lista-permitidos-ip" / use "ip-allowlist"
+- Funciones ES: permitida, agregar, quitar, contar
+- Functions EN: is_allowed, add, remove, count
+
+## usar "presupuesto-mensual-nube" / use "monthly-cloud-budget"
+- Funciones ES: porcentaje_usado, nivel_alerta, proyeccion_fin_mes, gasto_diario_permitido
+- Functions EN: percent_used, alert_level, month_end_projection, allowed_daily_spend
+
+## usar "alerta-gasto-50-porciento" / use "spend-alert-50-percent"
+- Funciones ES: porcentaje_usado, nivel_alerta, proyeccion_fin_mes, gasto_diario_permitido
+- Functions EN: percent_used, alert_level, month_end_projection, allowed_daily_spend
+
+## usar "alerta-gasto-80-porciento" / use "spend-alert-80-percent"
+- Funciones ES: porcentaje_usado, nivel_alerta, proyeccion_fin_mes, gasto_diario_permitido
+- Functions EN: percent_used, alert_level, month_end_projection, allowed_daily_spend
+
+## usar "alerta-gasto-100-porciento" / use "spend-alert-100-percent"
+- Funciones ES: porcentaje_usado, nivel_alerta, proyeccion_fin_mes, gasto_diario_permitido
+- Functions EN: percent_used, alert_level, month_end_projection, allowed_daily_spend
+
+## usar "pronostico-gasto-nube" / use "cloud-spend-forecast"
+- Funciones ES: porcentaje_usado, nivel_alerta, proyeccion_fin_mes, gasto_diario_permitido
+- Functions EN: percent_used, alert_level, month_end_projection, allowed_daily_spend
+
+## usar "alerta-anomalia-costo" / use "cost-anomaly-alert"
+- Funciones ES: porcentaje_usado, nivel_alerta, proyeccion_fin_mes, gasto_diario_permitido
+- Functions EN: percent_used, alert_level, month_end_projection, allowed_daily_spend
+
+## usar "reintento-exponencial" / use "exponential-retry"
+- Funciones ES: espera_en_intento, espera_total, max_intentos
+- Functions EN: wait_for_attempt_ms, total_wait_ms, max_attempts
+
+## usar "reintento-lineal" / use "linear-retry"
+- Funciones ES: espera_en_intento, espera_total, max_intentos
+- Functions EN: wait_for_attempt_ms, total_wait_ms, max_attempts
+
+## usar "reintento-fijo" / use "fixed-retry"
+- Funciones ES: espera_en_intento, espera_total, max_intentos
+- Functions EN: wait_for_attempt_ms, total_wait_ms, max_attempts
+
+## usar "reintento-con-variacion" / use "jitter-retry"
+- Funciones ES: espera_en_intento, espera_total, max_intentos
+- Functions EN: wait_for_attempt_ms, total_wait_ms, max_attempts
+
+## usar "cortocircuito" / use "circuit-breaker"
+- Funciones ES: debe_abrir, estado, tiempo_enfriamiento
+- Functions EN: should_open, state, cooldown_seconds
+
+## usar "tiempo-espera-servicio" / use "service-timeout"
+- Funciones ES: recomendado_ms, excede, presupuesto_total
+- Functions EN: recommended_ms, exceeds, total_budget_ms
+
+## usar "chequeo-salud" / use "health-check"
+- Funciones ES: evaluar, fallando, puntaje
+- Functions EN: evaluate, failing, score
+
+## usar "sonda-listo" / use "readiness-probe"
+- Funciones ES: listo, intervalo_segundos, fallos_para_no_listo
+- Functions EN: is_ready, interval_seconds, failures_before_not_ready
+
+## usar "sonda-vivo" / use "liveness-probe"
+- Funciones ES: vivo, intervalo_segundos, fallos_para_reiniciar
+- Functions EN: is_alive, interval_seconds, failures_before_restart
+
+## usar "drenaje-conexiones" / use "connection-draining"
+- Funciones ES: tiempo_espera, completo, intervalo_revision
+- Functions EN: wait_seconds, is_complete, check_interval_seconds
+
+## usar "apagado-ordenado" / use "graceful-shutdown"
+- Funciones ES: pasos, tiempo_maximo, orden_valido
+- Functions EN: steps, max_seconds, valid_order
+
+## usar "versionado-api-url" / use "url-api-versioning"
+- Funciones ES: extraer_version, ruta_con_version, es_version_valida
+- Functions EN: extract_version, versioned_path, is_valid_version
+
+## usar "versionado-api-cabecera" / use "header-api-versioning"
+- Funciones ES: cabecera, valor, extraer_version
+- Functions EN: header_name, header_value, extract_version
+
+## usar "deprecacion-api" / use "api-deprecation"
+- Funciones ES: dias_restantes, esta_deprecada, aviso
+- Functions EN: days_remaining, is_deprecated, notice
+
+## usar "medidas-cocina" / use "kitchen-measures"
+- Funciones ES: tazas_a_ml, ml_a_tazas, cucharadas_a_ml, cucharaditas_a_ml, onzas_a_ml
+- Functions EN: cups_to_ml, ml_to_cups, tablespoons_to_ml, teaspoons_to_ml, ounces_to_ml
+
+## usar "medidas-hogar" / use "home-measures"
+- Funciones ES: pies_a_metros, metros_a_pies, pulgadas_a_cm, yardas_a_metros, area_pies2_a_m2
+- Functions EN: feet_to_meters, meters_to_feet, inches_to_cm, yards_to_meters, sqft_to_sqm
+
+## usar "temperatura-cotidiana" / use "everyday-temperature"
+- Funciones ES: c_a_f, f_a_c, horno_moderado, diferencia
+- Functions EN: c_to_f, f_to_c, moderate_oven, difference
+
+## usar "tiempo-cocina" / use "cooking-time"
+- Funciones ES: minutos_a_horas, por_libra, descanso_recomendado, formato
+- Functions EN: minutes_to_hours, per_pound, rest_minutes, format
+
+## usar "porcentajes-cotidianos" / use "everyday-percents"
+- Funciones ES: parte_de, que_porcentaje, cambio, con_aumento, con_rebaja
+- Functions EN: percent_of, what_percent, change_percent, with_increase, with_discount
+
+## usar "proporciones-receta" / use "recipe-ratios"
+- Funciones ES: factor, escalar, por_persona, faltante
+- Functions EN: factor, scale, per_person, missing
+
+## usar "velocidad-viaje" / use "travel-speed"
+- Funciones ES: kmh_a_mph, mph_a_kmh, tiempo_horas, distancia
+- Functions EN: kmh_to_mph, mph_to_kmh, time_hours, distance
+
+## usar "consumo-gasolina" / use "fuel-consumption"
+- Funciones ES: mpg, galones_para, costo_viaje, litros_a_galones
+- Functions EN: mpg, gallons_for, trip_cost, liters_to_gallons
+
+## usar "distancias-mapa" / use "map-distances"
+- Funciones ES: km_entre, millas_entre, rumbo_grados, punto_medio, dentro_radio
+- Functions EN: km_between, miles_between, bearing_degrees, midpoint, within_radius
+
+## usar "coordenadas-gps" / use "gps-coordinates"
+- Funciones ES: a_dms, desde_dms, latitud_valida, longitud_valida
+- Functions EN: to_dms, from_dms, valid_latitude, valid_longitude
+
+## usar "reloj-24h" / use "clock-24h"
+- Funciones ES: a_24h, a_12h, minutos_entre, sumar_minutos
+- Functions EN: to_24h, to_12h, minutes_between, add_minutes
+
+## usar "calendario-lunar-practico" / use "practical-lunar-calendar"
+- Funciones ES: edad_dias, iluminacion, fase, dias_para_llena
+- Functions EN: age_days, illumination, phase, days_to_full
+
+## usar "amanecer-atardecer" / use "sunrise-sunset-estimates"
+- Funciones ES: declinacion, duracion_dia, amanecer_aprox, atardecer_aprox
+- Functions EN: declination, day_length_hours, sunrise_approx, sunset_approx
+
+## usar "indice-calor" / use "heat-index"
+- Funciones ES: fahrenheit, celsius, nivel, humedad_valida
+- Functions EN: heat_index_f, heat_index_c, level, valid_humidity
+
+## usar "sensacion-frio" / use "wind-chill"
+- Funciones ES: fahrenheit, celsius, aplica, diferencia
+- Functions EN: wind_chill_f, wind_chill_c, applies, difference
+
+## usar "punto-rocio" / use "dew-point"
+- Funciones ES: rocio_c, humedad_desde_rocio, riesgo_condensacion, margen
+- Functions EN: dew_point_c, humidity_from_dew, condensation_risk, margin
+
+## usar "lluvia-medidas" / use "rain-measures"
+- Funciones ES: pulgadas_a_mm, mm_a_pulgadas, litros_en_techo, galones_en_techo
+- Functions EN: inches_to_mm, mm_to_inches, liters_on_roof, gallons_on_roof
+
+## usar "viento-escala" / use "wind-scale"
+- Funciones ES: nudos_a_mph, mph_a_nudos, beaufort, descripcion
+- Functions EN: knots_to_mph, mph_to_knots, beaufort, description
+
+## usar "presion-atmosferica" / use "air-pressure"
+- Funciones ES: hpa_a_inhg, inhg_a_hpa, altitud_aprox_m, normal
+- Functions EN: hpa_to_inhg, inhg_to_hpa, approx_altitude_m, is_normal
+
+## usar "mareas-practicas" / use "practical-tides"
+- Funciones ES: subida_hora, fraccion, altura, mitad_marea
+- Functions EN: rise_in_hour, fraction, height, half_tide_hour
+
+## usar "fases-sueno" / use "sleep-cycles"
+- Funciones ES: ciclos, horas_para_ciclos, despertar_desde, dormir_para
+- Functions EN: cycles, hours_for_cycles, wake_from, sleep_for
+
+## usar "hidratacion-diaria" / use "daily-hydration"
+- Funciones ES: ml_por_kg, vasos, litros, con_ejercicio
+- Functions EN: ml_by_kg, glasses, liters, with_exercise
+
+## usar "pasos-actividad" / use "step-activity"
+- Funciones ES: km, pasos_para_km, calorias_aprox, meta_pct
+- Functions EN: km, steps_for_km, approx_calories, goal_percent
+
+## usar "ritmo-corredor" / use "running-pace"
+- Funciones ES: paso_min_km, tiempo_meta, velocidad_kmh, paso_a_milla
+- Functions EN: pace_min_km, goal_time_min, speed_kmh, pace_per_mile
+
+## usar "energia-hogar" / use "home-energy"
+- Funciones ES: kwh, costo, costo_mensual, amperios
+- Functions EN: kwh, cost, monthly_cost, amps
+
+## usar "foto-exposicion" / use "photo-exposure"
+- Funciones ES: ev, pasos_entre, iso_para, velocidad_equivalente
+- Functions EN: ev, stops_between, iso_for_stops, equivalent_shutter
+
+## usar "foto-distancia-focal" / use "focal-length"
+- Funciones ES: angulo_grados, equivalente_35mm, tipo, factor_desde_sensor
+- Functions EN: angle_degrees, equivalent_35mm, type, crop_from_sensor
+
+## usar "foto-profundidad-campo" / use "depth-of-field"
+- Funciones ES: hiperfocal_m, cerca_m, lejos_m, total_m
+- Functions EN: hyperfocal_m, near_m, far_m, total_m
+
+## usar "foto-resolucion-impresion" / use "print-resolution"
+- Funciones ES: pixeles_para, dpi_real, tamano_max_pulg, calidad
+- Functions EN: pixels_for, actual_dpi, max_size_inches, quality
+
+## usar "video-tasa-bits" / use "video-bitrate"
+- Funciones ES: mb_por_minuto, tamano_mb, mbps_para, minutos_en
+- Functions EN: mb_per_minute, size_mb, mbps_for, minutes_in
+
+## usar "video-resoluciones" / use "video-resolutions"
+- Funciones ES: pixeles, megapixeles, nombre, aspecto
+- Functions EN: pixels, megapixels, name, aspect
+
+## usar "pantalla-aspecto" / use "screen-aspect"
+- Funciones ES: alto_desde_ancho, ancho_desde_alto, relacion, es_vertical
+- Functions EN: height_from_width, width_from_height, ratio, is_vertical
+
+## usar "color-rgb-hsl-practico" / use "practical-rgb-hsl"
+- Funciones ES: rgb_a_hex, hex_a_rgb, rgb_a_hsl, gris
+- Functions EN: rgb_to_hex, hex_to_rgb, rgb_to_hsl, gray
+
+## usar "texto-sobre-fondo" / use "text-on-background"
+- Funciones ES: luminancia, contraste, cumple_aa, mejor_texto
+- Functions EN: luminance, contrast, meets_aa, best_text
+
+## usar "paleta-foto-temperatura" / use "color-temperature"
+- Funciones ES: descripcion, mired, desde_mired, uso_hogar
+- Functions EN: description, mired, from_mired, home_use
+
+## usar "impresion-papel" / use "paper-printing"
+- Funciones ES: tamano, area, area_util, cabe
+- Functions EN: size, area, usable_area, fits
+
+## usar "foto-tamanos-redes" / use "social-photo-sizes"
+- Funciones ES: cuadrada, vertical, historia, horizontal, perfil
+- Functions EN: square, vertical, story, horizontal, profile
+
+## usar "miniatura-video" / use "video-thumbnails"
+- Funciones ES: tamano, escalar, zona_segura, aspecto
+- Functions EN: size, scale, safe_zone, aspect
+
+## usar "audio-niveles-db" / use "audio-levels-db"
+- Funciones ES: db_a_amplitud, amplitud_a_db, ganancia_total, margen
+- Functions EN: db_to_amplitude, amplitude_to_db, total_gain, headroom
+
+## usar "audio-frecuencias-notas" / use "note-frequencies"
+- Funciones ES: midi_a_hz, hz_a_midi, semitonos_entre, octava_arriba
+- Functions EN: midi_to_hz, hz_to_midi, semitones_between, octave_up
+
+## usar "audio-muestreo" / use "audio-sampling"
+- Funciones ES: kbps, mb_por_minuto, tamano_mb, calidad_cd
+- Functions EN: kbps, mb_per_minute, size_mb, cd_quality
+
+## usar "luz-lumenes-hogar" / use "home-lumens"
+- Funciones ES: lumenes_cuarto, vatios_led, equivalente_incandescente, bombillas
+- Functions EN: room_lumens, led_watts, incandescent_equivalent, bulbs_needed
+
+## usar "sombra-solar" / use "solar-shadow"
+- Funciones ES: largo, angulo_desde, altura_desde, es_mediodia_aprox
+- Functions EN: length, angle_from, height_from, approx_noon
+
+## usar "cartel-letras" / use "sign-lettering"
+- Funciones ES: altura_cm, distancia_max_m, altura_pulg, lineas_caben
+- Functions EN: height_cm, max_distance_m, height_inches, lines_that_fit
+
+## usar "foto-encuadre-tercios" / use "rule-of-thirds-framing"
+- Funciones ES: puntos, lineas_x, lineas_y, cerca_de_punto
+- Functions EN: points, lines_x, lines_y, near_point
+
+## usar "video-cuadros-segundo" / use "video-frame-rates"
+- Funciones ES: cuadros, segundos, camara_lenta_factor, duracion_lenta
+- Functions EN: frames, seconds, slow_motion_factor, slow_duration
+
+## usar "imagen-peso-archivo" / use "image-file-size"
+- Funciones ES: megapixeles, jpg_mb_aprox, png_mb_aprox, crudo_mb
+- Functions EN: megapixels, approx_jpg_mb, approx_png_mb, raw_mb
+
+## usar "color-imprenta-cmyk" / use "print-cmyk"
+- Funciones ES: rgb_a_cmyk, cmyk_a_rgb, tinta_total, excede_limite
+- Functions EN: rgb_to_cmyk, cmyk_to_rgb, total_ink, exceeds_limit
+
+## usar "pantalla-ppi" / use "screen-ppi"
+- Funciones ES: ppi, diagonal_pixeles, tamano_punto_mm, es_retina
+- Functions EN: ppi, diagonal_pixels, dot_pitch_mm, is_retina_like
+
+## usar "foto-regla-sunny16" / use "sunny-16-rule"
+- Funciones ES: velocidad, apertura_para, ev_sol, descripcion
+- Functions EN: shutter, aperture_for, sun_ev, description
+
+## usar "beisbol-estadisticas" / use "baseball-stats"
+- Funciones ES: promedio, embasado, slugging, ops, era
+- Functions EN: average, on_base, slugging, ops, era
+
+## usar "baloncesto-tiros" / use "basketball-shooting"
+- Funciones ES: porcentaje, efectivo, puntos_por_tiro, tiro_libre
+- Functions EN: percent, effective, points_per_shot, free_throw_percent
+
+## usar "futbol-puntos-liga" / use "soccer-league-points"
+- Funciones ES: puntos, diferencia_goles, puntos_por_partido, forma
+- Functions EN: points, goal_difference, points_per_match, form_points
+
+## usar "voleibol-marcador" / use "volleyball-score"
+- Funciones ES: gana_set, faltan, gana_partido, siguiente_rotacion
+- Functions EN: wins_set, points_needed, wins_match, next_rotation
+
+## usar "tenis-marcador" / use "tennis-score"
+- Funciones ES: nombre_punto, gana_juego, gana_set, es_tiebreak, gana_tiebreak
+- Functions EN: point_name, wins_game, wins_set, is_tiebreak, wins_tiebreak
+
+## usar "golf-handicap-practico" / use "practical-golf-handicap"
+- Funciones ES: neto, diferencial, bajo_par, promedio_hoyos
+- Functions EN: net_score, differential, under_par, hole_average
+
+## usar "boliche-puntuacion" / use "bowling-score"
+- Funciones ES: total, es_chuza, es_spare, maximo
+- Functions EN: total, is_strike, is_spare, maximum
+
+## usar "domino-parejas-pr" / use "pr-domino-pairs"
+- Funciones ES: puntos_mano, gana_mano, faltan, es_capicua, es_doble
+- Functions EN: hand_points, wins_hand, points_needed, is_capicua, is_double
+
+## usar "baraja-espanola-puntos" / use "spanish-deck-points"
+- Funciones ES: puntos_carta, puntos_mano, total_baraja, gana
+- Functions EN: card_points, hand_points, deck_total, wins_with
+
+## usar "ajedrez-reloj" / use "chess-clock"
+- Funciones ES: segundos_por_jugada, tiempo_total_min, formato, ritmo
+- Functions EN: seconds_per_move, total_minutes, format, pace_name
+
+## usar "carrera-5k-plan" / use "5k-race-plan"
+- Funciones ES: ritmo_meta, tiempo_parcial, km_semana, velocidad_kmh
+- Functions EN: goal_pace, split_time, weekly_km, speed_kmh
+
+## usar "maraton-ritmos" / use "marathon-pacing"
+- Funciones ES: ritmo_por_km, parcial_km, geles_necesarios, ritmo_milla
+- Functions EN: pace_per_km, split_minutes, gels_needed, pace_per_mile
+
+## usar "ciclismo-velocidad" / use "cycling-speed"
+- Funciones ES: velocidad_kmh, tiempo_min, metros_por_pedalada, velocidad_cadencia
+- Functions EN: speed_kmh, minutes_for, meters_per_pedal_stroke, speed_from_cadence
+
+## usar "natacion-ritmo" / use "swimming-pace"
+- Funciones ES: ritmo_100m, tiempo_total, brazadas_por_minuto, distancia_por_brazada
+- Functions EN: pace_100m, total_seconds, strokes_per_minute, distance_per_stroke
+
+## usar "boxeo-cronometro-asaltos" / use "boxing-round-timer"
+- Funciones ES: duracion_total_min, asalto_actual, fase, segundos_restantes
+- Functions EN: total_minutes, current_round, phase, seconds_left_in_round
+
+## usar "artes-marciales-cinturones" / use "martial-arts-belts"
+- Funciones ES: orden_cinturon, siguiente_cinturon, meses_minimos, es_avanzado
+- Functions EN: belt_rank, next_belt, minimum_months, is_advanced
+
+## usar "pesca-medidas" / use "fishing-measures"
+- Funciones ES: pulgadas_a_cm, cm_a_pulgadas, libras_a_kg, peso_estimado_kg, es_legal
+- Functions EN: inches_to_cm, cm_to_inches, pounds_to_kg, estimated_weight_kg, is_legal_size
+
+## usar "senderismo-ruta" / use "hiking-route"
+- Funciones ES: tiempo_horas, ritmo_min_km, agua_litros, dificultad
+- Functions EN: hours_needed, pace_min_km, water_liters, difficulty
+
+## usar "camping-equipo-peso" / use "camping-gear-weight"
+- Funciones ES: peso_total_kg, porcentaje_peso_corporal, categoria_peso, comida_por_dia
+- Functions EN: total_weight_kg, body_weight_percent, weight_category, food_per_day
+
+## usar "kayak-remada" / use "kayak-paddling"
+- Funciones ES: velocidad_kmh, tiempo_min, paladas_totales, distancia_por_palada_m
+- Functions EN: speed_kmh, minutes_for, total_strokes, meters_per_stroke
+
+## usar "surf-olas-practico" / use "practical-surf-waves"
+- Funciones ES: altura_pies, calidad_periodo, energia_relativa, tabla_recomendada
+- Functions EN: height_feet, period_quality, relative_energy, recommended_board
+
+## usar "patineta-trucos-puntos" / use "skateboard-trick-points"
+- Funciones ES: puntos_truco, total_ronda, promedio_truco, nivel_puntos
+- Functions EN: trick_points, run_total, trick_average, points_level
+
+## usar "curva-niveles-rpg" / use "rpg-level-curve"
+- Funciones ES: xp_para_nivel, xp_siguiente, nivel_desde_xp, progreso_porcentaje
+- Functions EN: xp_for_level, xp_to_next, level_from_xp, progress_percent
+
+## usar "llave-eliminacion-directa" / use "single-elimination-bracket"
+- Funciones ES: rondas, partidos_totales, partidos_ronda, exenciones
+- Functions EN: rounds, total_matches, matches_in_round, byes
+
+## usar "liga-calendario-partidos" / use "league-fixture-rounds"
+- Funciones ES: jornadas, partidos_por_jornada, partidos_totales, puntos
+- Functions EN: matchdays, matches_per_matchday, total_matches, points
+
+## usar "calendario-contenido-redes" / use "social-content-calendar"
+- Funciones ES: publicaciones_mes, horas_mes, dias_entre, porcentaje_video
+- Functions EN: posts_per_month, hours_per_month, days_between, video_percent
+
+## usar "texto-redes-limites" / use "social-text-limits"
+- Funciones ES: limite_plataforma, cabe, restantes, porcentaje_usado
+- Functions EN: platform_limit, fits, characters_left, percent_used
+
+## usar "hashtags-utiles" / use "hashtag-tools"
+- Funciones ES: es_valido, cantidad_recomendada, caracteres_totales, promedio_largo
+- Functions EN: is_valid, recommended_count, total_characters, average_length
+
+## usar "enlaces-codigo-corto" / use "short-link-codes"
+- Funciones ES: codigo_de_numero, numero_de_codigo, combinaciones, largo_para_enlaces
+- Functions EN: code_from_number, number_from_code, combinations, length_for_links
+
+## usar "formulario-solicitud-servicio" / use "service-request-form"
+- Funciones ES: es_valido, prioridad, tiempo_respuesta_horas, campos_completos
+- Functions EN: is_valid, priority, response_hours, filled_fields
+
+## usar "accesibilidad-lectura-web" / use "web-reading-accessibility"
+- Funciones ES: escala_texto, cumple_minimo, interlineado, ancho_linea_caracteres, es_ancho_comodo
+- Functions EN: scale_text, meets_minimum, line_height, line_width_characters, is_comfortable_width
+
+## usar "accesibilidad-teclado" / use "keyboard-accessibility"
+- Funciones ES: tiempo_teclado_seg, es_alcanzable, saltos_necesarios, porcentaje_alcanzable
+- Functions EN: keyboard_seconds, is_reachable, jumps_needed, reachable_percent
+
+## usar "contraste-botones-web" / use "web-button-contrast"
+- Funciones ES: luminancia, relacion_contraste, cumple_aa, nivel
+- Functions EN: luminance, contrast_ratio, meets_aa, level
+
+## usar "imagenes-alt-texto" / use "image-alt-text"
+- Funciones ES: es_valido, puntaje, necesita_alt, porcentaje_con_alt
+- Functions EN: is_valid, score, needs_alt, percent_with_alt
+
+## usar "video-subtitulos-tiempos" / use "subtitle-timing"
+- Funciones ES: caracteres_por_segundo, es_legible, duracion_minima, lineas_necesarias, formato_tiempo
+- Functions EN: characters_per_second, is_readable, minimum_duration, lines_needed, format_time
+
+## usar "audio-podcast-web" / use "web-podcast-audio"
+- Funciones ES: reproductor_html, tiempo_formato, enlace_minuto, minutos_a_velocidad
+- Functions EN: player_html, time_format, timestamp_link, playback_minutes
+
+## usar "boletin-correo-asuntos" / use "email-newsletter-subjects"
+- Funciones ES: largo_ideal, tiene_gancho, puntaje, variantes
+- Functions EN: ideal_length, has_hook, score, variants
+
+## usar "pagina-aterrizaje-secciones" / use "landing-page-sections"
+- Funciones ES: secciones_recomendadas, puntaje_pagina, faltan, orden_valido
+- Functions EN: recommended_sections, page_score, missing_sections, valid_order
+
+## usar "moderacion-comentarios-web" / use "web-comment-moderation"
+- Funciones ES: enlaces_en, mayusculas_pct, riesgo, decision
+- Functions EN: link_count, caps_percent, risk_score, decision
+
+## usar "reservas-mesa-web" / use "web-table-reservations"
+- Funciones ES: mesas_necesarias, quedan_libres, deposito, horario_valido, confirmacion
+- Functions EN: tables_needed, tables_left, deposit_amount, valid_time, confirmation_text
+
+## usar "menu-restaurante-web" / use "restaurant-menu-web"
+- Funciones ES: precio_formato, con_ivu, plato_html, total_con_ivu
+- Functions EN: price_format, with_tax, dish_html, total_with_tax
+
+## usar "catalogo-productos-web" / use "web-product-catalog"
+- Funciones ES: precio_final, etiqueta_descuento, estado_stock, tarjeta_html
+- Functions EN: final_price, discount_label, stock_status, card_html
+
+## usar "opiniones-clientes-web" / use "web-customer-reviews"
+- Funciones ES: promedio, distribucion, porcentaje_positivas, estrellas_texto
+- Functions EN: average, distribution, positive_percent, stars_text
+
+## usar "preguntas-frecuentes-web" / use "web-faq-tools"
+- Funciones ES: ancla, faq_html, buscar
+- Functions EN: anchor, faq_html, search_faqs
+
+## usar "enlace-direccion-mapa" / use "map-address-link"
+- Funciones ES: codificar, enlace_mapa, enlace_ruta, enlace_coordenadas
+- Functions EN: url_encode, maps_link, directions_link, coordinates_link
+
+## usar "enlace-mensaje-comercio" / use "shop-message-link"
+- Funciones ES: solo_digitos, enlace_whatsapp, enlace_sms, enlace_correo
+- Functions EN: digits_only, whatsapp_link, sms_link, mailto_link
+
+## usar "qr-contenido-practico" / use "practical-qr-content"
+- Funciones ES: qr_wifi, qr_enlace, qr_correo, qr_telefono, cabe_en_qr
+- Functions EN: wifi_qr, url_qr, email_qr, phone_qr, fits_qr
+
+## usar "vcard-contacto" / use "contact-vcard"
+- Funciones ES: vcard, nombre_archivo, telefono_formato, correo_valido
+- Functions EN: make_vcard, file_name, phone_format, valid_email
+
+## usar "calendario-evento-web" / use "web-event-calendar"
+- Funciones ES: fecha_ics, ics_evento, enlace_google, duracion_minutos
+- Functions EN: ics_datetime, ics_text, google_calendar_link, duration_minutes
+
+## usar "encuesta-rapida-web" / use "quick-web-poll"
+- Funciones ES: total_votos, porcentaje, ganador, barra_html
+- Functions EN: total_votes, option_percent, winner_index, bar_html
+
+## usar "finanzas-presupuesto-503020" / use "budget-50-30-20"
+- Funciones ES: necesidades, gustos, ahorro, evaluar
+- Functions EN: needs_amount, wants_amount, savings_amount, evaluate_budget
+
+## usar "finanzas-fondo-emergencia" / use "emergency-fund-planner"
+- Funciones ES: meta, meses_para_meta, aporte_necesario, meses_cubiertos, nivel
+- Functions EN: fund_goal, months_to_goal, monthly_needed, months_covered, fund_level
+
+## usar "finanzas-interes-compuesto" / use "compound-interest"
+- Funciones ES: monto_final, interes_ganado, con_aportes, regla_72
+- Functions EN: future_value, interest_earned, with_contributions, rule_of_72
+
+## usar "finanzas-tarjeta-pago-minimo" / use "card-minimum-payment"
+- Funciones ES: pago_minimo, interes_mensual, meses_para_saldar, total_intereses
+- Functions EN: minimum_payment, monthly_interest, months_to_payoff, total_interest
+
+## usar "finanzas-credito-utilizacion" / use "credit-utilization"
+- Funciones ES: utilizacion, utilizacion_total, nivel, pago_para_bajar
+- Functions EN: utilization_percent, overall_utilization, utilization_level, payment_to_reach
+
+## usar "comercio-ivu-pr" / use "puerto-rico-sales-tax"
+- Funciones ES: tasa, ivu, total_con_ivu, precio_sin_ivu, desglose
+- Functions EN: tax_rate, tax_amount, total_with_tax, price_before_tax, tax_breakdown
+
+## usar "pago-movil-pr-registro" / use "pr-mobile-payment-records"
+- Funciones ES: registro, total_registros, total_por_persona, conteo, promedio_pago
+- Functions EN: make_record, records_total, total_by_person, record_count, average_payment
+
+## usar "comercio-precio-venta-local" / use "local-selling-price"
+- Funciones ES: precio_con_margen, margen, ganancia, precio_sugerido
+- Functions EN: price_with_margin, margin_percent, profit, suggested_price
+
+## usar "comercio-inventario-reorden" / use "inventory-reorder-point"
+- Funciones ES: punto_reorden, stock_seguridad, debe_reordenar, cantidad_pedido, dias_de_stock
+- Functions EN: reorder_point, safety_stock, should_reorder, order_quantity, days_of_stock
+
+## usar "comercio-turnos-empleados-horas" / use "employee-shift-hours"
+- Funciones ES: horas_turno, horas_con_descanso, pago_turno, horas_extra, pago_semanal, formato_horas
+- Functions EN: shift_hours, hours_with_break, shift_pay, overtime_hours, weekly_pay, hours_format
+
+## usar "comercio-nomina-horas-extra" / use "shop-overtime-pay"
+- Funciones ES: horas_extra, tarifa_extra, pago_semana, costo_extra_equipo
+- Functions EN: overtime_hours, overtime_rate, weekly_pay, team_overtime_cost
+
+## usar "cuenta-grupo-restaurante" / use "restaurant-group-bill"
+- Funciones ES: monto_propina, total_con_cargos, por_persona, reparto_igual
+- Functions EN: tip_amount, total_with_charges, per_person, equal_split
+
+## usar "finanzas-alquiler-vs-comprar" / use "rent-vs-buy"
+- Funciones ES: pago_mensual_hipoteca, inicial_necesario, total_intereses, costo_alquiler_anos
+- Functions EN: mortgage_monthly_payment, down_payment_needed, total_interest, rent_cost_years
+
+## usar "finanzas-auto-costo-milla" / use "car-cost-per-mile"
+- Funciones ES: costo_por_milla, costo_gasolina_milla, costo_viaje, costo_anual
+- Functions EN: cost_per_mile, fuel_cost_per_mile, trip_cost, annual_cost
+
+## usar "finanzas-seguro-deducible" / use "insurance-deductible"
+- Funciones ES: paga_asegurado, paga_aseguradora, conviene_reclamar, ahorro_prima
+- Functions EN: insured_pays, insurer_pays, worth_claiming, premium_savings
+
+## usar "comercio-citas-recordatorio" / use "appointment-reminders"
+- Funciones ES: falta_minutos, cuando_recordar, texto_recordatorio, pendientes_en_ventana
+- Functions EN: minutes_until, remind_at, reminder_text, pending_in_window
+
+## usar "comercio-lista-espera" / use "waitlist-tools"
+- Funciones ES: posicion, siguiente, espera_estimada_min, agregar_si_no_esta, quitar
+- Functions EN: position_of, next_in_line, estimated_wait_minutes, add_if_absent, remove_name
+
+## usar "comercio-entrega-zonas-pr" / use "pr-delivery-zones"
+- Funciones ES: cargo_entrega, tiempo_estimado_min, entrega_gratis_desde, total_con_entrega
+- Functions EN: delivery_fee, estimated_minutes, free_delivery_from, total_with_delivery
+
+## usar "horario-negocio-semana" / use "shop-weekly-hours"
+- Funciones ES: horas_dia, horas_semana, abierto_en, dias_abiertos
+- Functions EN: day_hours, week_hours, is_open_at, open_days
+
+## usar "finanzas-metas-viaje" / use "travel-savings-goal"
+- Funciones ES: falta, ahorro_mensual_necesario, meses_para_meta, progreso_pct
+- Functions EN: amount_left, monthly_saving_needed, months_to_goal, progress_percent
+
+## usar "finanzas-deuda-bola-nieve" / use "debt-snowball"
+- Funciones ES: orden_bola_nieve, total_deuda, meses_para_saldar, pago_liberado
+- Functions EN: snowball_order, total_debt, months_to_pay_off, freed_payment
+
+## usar "finanzas-deuda-avalancha" / use "debt-avalanche"
+- Funciones ES: indices_por_tasa, interes_mensual, ahorro_interes, tasa_promedio_ponderada
+- Functions EN: indices_by_rate, monthly_interest, interest_saved, weighted_average_rate
+
+## usar "comercio-descuento-volumen" / use "volume-discount-tiers"
+- Funciones ES: pct_descuento, precio_unitario, total, ahorro
+- Functions EN: discount_percent, unit_price, total_price, savings
+
+## usar "comercio-costo-receta-venta" / use "recipe-cost-for-sale"
+- Funciones ES: costo_ingredientes, costo_porcion, precio_venta, margen_real
+- Functions EN: ingredients_cost, cost_per_serving, sale_price, actual_margin_percent
+
+## usar "comercio-feria-artesanal" / use "craft-fair-sales"
+- Funciones ES: ganancia_neta, ventas_para_equilibrio, ticket_promedio, margen_sobre_ventas
+- Functions EN: net_profit, break_even_sales, average_ticket, margin_on_sales_percent
+
+## usar "municipios-pr-coordenadas" / use "pr-municipality-coordinates"
+- Funciones ES: coordenadas, latitud, longitud, municipios
+- Functions EN: coordinates, latitude, longitude, municipalities
+
+## usar "municipios-pr-distancias" / use "pr-municipality-distances"
+- Funciones ES: km_entre_municipios, millas_entre_municipios, minutos_manejo_aprox, mas_cercano
+- Functions EN: km_between_towns, miles_between_towns, approx_drive_minutes, nearest_town
+
+## usar "playas-pr-datos" / use "pr-beach-data"
+- Funciones ES: coordenadas_playa, municipio_playa, playas, conocida_para_surf
+- Functions EN: beach_coordinates, beach_town, beaches, known_for_surf
+
+## usar "montanas-pr-datos" / use "pr-mountain-data"
+- Funciones ES: altura_m, altura_pies, montanas, mas_alta, diferencia_altura
+- Functions EN: height_meters, height_feet, mountains, highest, height_difference
+
+## usar "clima-escala-huracan" / use "hurricane-scale"
+- Funciones ES: categoria_numero, nombre_categoria, mph_a_kmh, kmh_a_mph, es_mayor
+- Functions EN: category_number, category_name, mph_to_kmh, kmh_to_mph, is_major
+
+## usar "clima-lluvia-acumulada" / use "rainfall-totals"
+- Funciones ES: total_pulgadas, promedio_diario, dia_mas_lluvioso, dias_con_lluvia, pulgadas_a_mm
+- Functions EN: total_inches, daily_average, wettest_day, rainy_days, inches_to_mm
+
+## usar "astro-fase-lunar-datos" / use "moon-phase-data"
+- Funciones ES: edad_desde_nueva, nombre_fase, iluminacion_pct, es_creciente, dias_para_llena
+- Functions EN: age_since_new, phase_name, illumination_percent, is_waxing, days_to_full
+
+## usar "astro-planetas-datos" / use "planet-data"
+- Funciones ES: distancia_ua, periodo_anos, diametro_km, lunas, planetas
+- Functions EN: distance_au, orbital_period_years, diameter_km, moons, planets
+
+## usar "astro-constelaciones-mes" / use "constellations-by-month"
+- Funciones ES: signo_del_mes, visibles_en_mes, mes_de_signo, es_mes_valido
+- Functions EN: zodiac_sign_of_month, visible_in_month, month_of_sign, is_valid_month
+
+## usar "astro-eclipses-conceptos" / use "eclipse-concepts"
+- Funciones ES: tipo_eclipse, cobertura_pct, es_anular, es_total, siguiente_saros
+- Functions EN: eclipse_type, coverage_percent, is_annular, is_total, next_saros_year
+
+## usar "mapas-rumbo-compas" / use "compass-bearings"
+- Funciones ES: normalizar_grados, punto_cardinal, opuesto, diferencia_grados
+- Functions EN: normalize_degrees, cardinal_point, opposite_bearing, bearing_difference
+
+## usar "mapas-escala-distancia" / use "map-scale-distance"
+- Funciones ES: distancia_real_km, distancia_mapa_cm, escala_para, texto_escala
+- Functions EN: real_distance_km, map_distance_cm, scale_for, scale_text
+
+## usar "documentos-lista-verificacion" / use "document-checklist"
+- Funciones ES: porcentaje_listo, faltantes, completo, resumen
+- Functions EN: percent_ready, missing_documents, is_complete, summary
+
+## usar "documentos-vencimientos" / use "document-expirations"
+- Funciones ES: dias_restantes, estado, renovar_antes_de, urge
+- Functions EN: days_remaining, expiry_status, renew_by_day, needs_renewal
+
+## usar "hogar-despensa-caducidad" / use "pantry-expiration"
+- Funciones ES: vencidos, por_vencer, mas_urgente, estado_producto
+- Functions EN: expired_items, expiring_soon, most_urgent, item_status
+
+## usar "hogar-lista-compra" / use "grocery-list-tools"
+- Funciones ES: total_articulos, costo_total, faltan_por_comprar, presupuesto_alcanza
+- Functions EN: total_items, total_cost, remaining_to_buy, fits_budget
+
+## usar "hogar-consumo-agua" / use "home-water-use"
+- Funciones ES: litros_por_dia, costo_mensual, ahorro_ducha, litros_a_galones
+- Functions EN: liters_per_day, monthly_cost, shower_savings, liters_to_gallons
+
+## usar "hogar-limpieza-calendario" / use "cleaning-schedule"
+- Funciones ES: toca_hoy, proxima_limpieza, dias_atraso, tarea_del_dia
+- Functions EN: due_today, next_cleaning_day, days_overdue, task_for_weekday
+
+## usar "hogar-plantas-riego" / use "plant-watering"
+- Funciones ES: toca_regar, litros_por_semana, proximo_riego, intervalo_ajustado
+- Functions EN: needs_watering, liters_per_week, next_watering_day, heat_adjusted_interval
+
+## usar "hogar-mascotas-edad" / use "pet-age"
+- Funciones ES: edad_humana_perro, edad_humana_gato, etapa_perro, etapa_gato
+- Functions EN: dog_human_years, cat_human_years, dog_life_stage, cat_life_stage
+
+## usar "hogar-mascotas-comida" / use "pet-food-portions"
+- Funciones ES: gramos_diarios, gramos_por_comida, dias_por_bolsa, costo_diario
+- Functions EN: daily_grams, grams_per_meal, days_per_bag, daily_cost
+
+## usar "viajes-equipaje-peso" / use "luggage-weight"
+- Funciones ES: kg_a_libras, libras_a_kg, exceso_kg, cabe_en_limite, cargo_exceso
+- Functions EN: kg_to_pounds, pounds_to_kg, excess_kg, within_limit, excess_fee
+
+## usar "ciudades-diferencia-horaria" / use "city-time-differences"
+- Funciones ES: diferencia_horas, hora_en_destino, mismo_dia, dia_relativo
+- Functions EN: hour_difference, hour_at_destination, same_day, day_offset
+
+## usar "viajes-presupuesto-diario" / use "daily-travel-budget"
+- Funciones ES: presupuesto_por_dia, gasto_promedio_diario, restante_por_dia, estado_presupuesto
+- Functions EN: budget_per_day, average_daily_spend, remaining_per_day, budget_status
+
+## usar "datos-telefonos-pr-area" / use "pr-area-codes"
+- Funciones ES: es_codigo_pr, descripcion_codigo, codigos_pr, formatear_numero
+- Functions EN: is_pr_area_code, area_code_description, pr_area_codes, format_number
+
+## usar "salud-imc-educativo" / use "educational-bmi"
+- Funciones ES: imc, rango_educativo, peso_para_imc, libras_a_kg, pulgadas_a_metros
+- Functions EN: bmi, educational_range, weight_for_bmi, pounds_to_kg, inches_to_meters
+
+## usar "salud-frecuencia-cardiaca-zonas" / use "heart-rate-zones"
+- Funciones ES: frecuencia_maxima_estimada, rango_zona, porcentaje_maximo, zona_para_pulso
+- Functions EN: estimated_max_heart_rate, zone_range, percent_of_max, zone_for_pulse
+
+## usar "salud-calorias-mantenimiento" / use "maintenance-calories"
+- Funciones ES: metabolismo_basal_hombre, metabolismo_basal_mujer, mantenimiento, factor_actividad
+- Functions EN: bmr_male, bmr_female, maintenance_calories, activity_factor
+
+## usar "salud-proteina-diaria" / use "daily-protein"
+- Funciones ES: proteina_gramos, proteina_por_comida, gramos_por_kg_objetivo, calorias_proteina
+- Functions EN: protein_grams, protein_per_meal, grams_per_kg_for_goal, protein_calories
+
+## usar "fitness-repeticion-maxima" / use "one-rep-max"
+- Funciones ES: una_repeticion_maxima, peso_para_reps, porcentaje_maximo, reps_estimadas
+- Functions EN: one_rep_max, weight_for_reps, percent_of_max, estimated_reps
+
+## usar "fitness-volumen-entrenamiento" / use "training-volume"
+- Funciones ES: volumen_serie, volumen_ejercicio, repeticiones_totales, toneladas_semanales
+- Functions EN: set_volume, exercise_volume, total_reps, weekly_tons
+
+## usar "fitness-flexiones-progreso" / use "pushup-progress"
+- Funciones ES: total_semanal, meta_siguiente, porcentaje_meta, semanas_para_meta
+- Functions EN: weekly_total, next_goal, percent_of_goal, weeks_to_goal
+
+## usar "fitness-estiramientos-tiempos" / use "stretching-times"
+- Funciones ES: tiempo_total_seg, minutos_totales, tiempo_semanal_min, respiraciones
+- Functions EN: total_seconds, total_minutes, weekly_minutes, respirations_needed
+
+## usar "cocina-temperaturas-horno" / use "oven-temperatures"
+- Funciones ES: fahrenheit_a_celsius, celsius_a_fahrenheit, gas_mark_a_celsius, descripcion_horno
+- Functions EN: fahrenheit_to_celsius, celsius_to_fahrenheit, gas_mark_to_celsius, oven_description
+
+## usar "cocina-tiempos-coccion" / use "cooking-times-guide"
+- Funciones ES: minutos_guia_por_kg, tiempo_total_min, minutos_a_texto, kg_necesarios
+- Functions EN: guide_minutes_per_kg, total_cooking_minutes, minutes_to_text, kg_needed
+
+
+# Registro de paquetes (1475 módulos listos hoy; meta 1506 en construcción; 1514 entradas catalogadas, 39 en camino)
 
 Índice: https://brakvo.pages.dev/registro/indice.json
 

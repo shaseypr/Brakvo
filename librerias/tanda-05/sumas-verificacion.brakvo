@@ -68,8 +68,6 @@ funcion mod11(entrada) {
 sea byte_sum = suma_bytes
 sea luhn_check_digit = luhn
 sea luhn_valid = luhn_valido
-sea mod11 = mod11
-
 prueba "sumas-verificacion" {
     afirma suma_bytes("") == 0
     afirma suma_bytes("A") == 65

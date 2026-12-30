@@ -38,7 +38,6 @@ funcion ancho_contenedor(ancho) {
 sea breakpoint = punto_quiebre
 sea is_mobile = es_movil
 sea columns = columnas
-sea media_query = media_query
 sea container_width = ancho_contenedor
 
 prueba "responsive" {

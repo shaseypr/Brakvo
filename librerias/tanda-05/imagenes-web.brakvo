@@ -72,7 +72,6 @@ funcion carga_diferida(prioritaria) {
 }
 
 sea aspect_ratio = relacion_aspecto
-sea srcset = srcset
 sea fit_size = tamano_ajustado
 sea alt_text = texto_alternativo
 sea lazy_attrs = carga_diferida

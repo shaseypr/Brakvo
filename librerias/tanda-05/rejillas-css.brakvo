@@ -28,7 +28,6 @@ funcion posicion(indice, columnas) {
 }
 
 sea columns_css = columnas_css
-sea areas_css = areas_css
 sea total_cells = celdas_totales
 sea position = posicion
 

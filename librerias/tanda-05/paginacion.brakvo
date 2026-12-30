@@ -45,7 +45,6 @@ funcion info(total_items, pagina, por_pagina) {
     retorna {"desde": desde, "hasta": hasta, "total": total_items, "paginas": paginas, "pagina": p}
 }
 
-sea info = info
 sea total_pages = total_paginas
 sea range = rango
 sea slice = recorte

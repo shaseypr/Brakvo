@@ -58,7 +58,6 @@ funcion es_imagen(nombre) {
     retorna tipo_permitido(nombre, ["jpg", "jpeg", "png", "gif", "webp", "svg"])
 }
 
-sea extension = extension
 sea type_allowed = tipo_permitido
 sea size_ok = tamano_valido
 sea safe_name = nombre_seguro

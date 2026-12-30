@@ -1,15 +1,15 @@
 # Lista priorizada de librerías Brakvo (claim 1,506)
 
-> **Estado real: 475 implementadas** (25 del editor tanda-01 + 25 tanda-02 + 25 tanda-03  + 100 tanda-04 + 100 tanda-05 + 100 tanda-06 + 100 tanda-07 en Brakvo puro).
+> **Estado real: 675 implementadas** (25 del editor tanda-01 + 25 tanda-02 + 25 tanda-03  + 100 tanda-04 + 100 tanda-05 + 100 tanda-06 + 100 tanda-07  + 100 tanda-08 + 100 tanda-09 en Brakvo puro).
 > Todo lo demás está **pendiente**, aunque `registro/catalogo.json` diga
 > `estado: "listo"` en sus 1,506 entradas: ese campo no prueba que el
 > módulo exista en el editor.
 
 - Catálogo (`registro/catalogo.json`): **1514** entradas.
-- Implementadas: **475** (tanda-01 editor 25 + tanda-02 Brakvo 25 + tanda-03 Brakvo 25 + tanda-04 Brakvo 100 + tanda-05 Brakvo 100 + tanda-06 Brakvo 100 + tanda-07 Brakvo 100), todas en el catálogo.
-- Pendientes del catálogo: **1039**.
+- Implementadas: **675** (tanda-01 editor 25 + tanda-02 Brakvo 25 + tanda-03 Brakvo 25 + tanda-04 Brakvo 100 + tanda-05 Brakvo 100 + tanda-06 Brakvo 100 + tanda-07 Brakvo 100 + tanda-08 Brakvo 100 + tanda-09 Brakvo 100), todas en el catálogo.
+- Pendientes del catálogo: **839**.
 - Filas únicas en esta lista: **1514**
-  (475 + 1039); la meta anunciada sigue siendo 1,506.
+  (675 + 839); la meta anunciada sigue siendo 1,506.
 - Prioridad: primero la tanda-01 en orden del editor; después el resto
   del catálogo en su orden original, agrupado en tandas (25, 25, 25 y luego 100).
 - Regenerar: `node librerias/generar-lista.mjs` · Datos: `LISTA-1506.json`
@@ -492,206 +492,206 @@
 | 473 | `graphql-util` | `graphql-tools` | Nube | Construir consultas y mutaciones GraphQL | implementada-tanda-07 | tanda-07 | 465 |
 | 474 | `autenticacion-nube` | `cloud-authentication` | Nube | Fuerza de clave, expiración de token y sesión | implementada-tanda-07 | tanda-07 | 466 |
 | 475 | `autorizacion` | `authorization` | Nube | Verificar permisos: puede, puede todo y faltantes | implementada-tanda-07 | tanda-07 | 467 |
-| 476 | `roles-nube` | `cloud-roles` | Nube | Permisos y nivel por rol | pendiente | tanda-08 | 468 |
-| 477 | `permisos` | `permissions` | Nube | Combinar, quitar y resumir permisos | pendiente | tanda-08 | 469 |
-| 478 | `claves-api` | `api-keys` | Nube | Generar, enmascarar y validar claves de API | pendiente | tanda-08 | 470 |
-| 479 | `secretos-util` | `secret-tools` | Nube | Enmascarar secretos y detectar claves débiles | pendiente | tanda-08 | 471 |
-| 480 | `cifrado-nube-util` | `cloud-encryption-tools` | Nube | Cifrado XOR y ROT13 y huellas de texto | pendiente | tanda-08 | 472 |
-| 481 | `copias-extra` | `extra-backups` | Nube | Nombres, tamaño estimado, retención y edad de copias | pendiente | tanda-08 | 473 |
-| 482 | `restauracion` | `restore-tools` | Nube | Plan de restauración y tiempo estimado | pendiente | tanda-08 | 474 |
-| 483 | `migraciones-nube` | `cloud-migrations` | Nube | Orden, pendientes y siguiente migración | pendiente | tanda-08 | 475 |
-| 484 | `bases-nube` | `cloud-databases` | Nube | Cadenas de conexión, puertos y tamaño de filas | pendiente | tanda-08 | 476 |
-| 485 | `cache-nube` | `cloud-cache` | Nube | Claves, TTL restante, tasa de aciertos y refresco | pendiente | tanda-08 | 477 |
-| 486 | `cdn-util` | `cdn-tools` | Nube | URLs de CDN, cacheables, cabeceras y purga | pendiente | tanda-08 | 478 |
-| 487 | `almacenamiento-nube` | `cloud-storage` | Nube | Bytes, tamaños legibles y costo mensual | pendiente | tanda-08 | 479 |
-| 488 | `archivos-nube` | `cloud-files` | Nube | Extensiones, categorías y nombres seguros | pendiente | tanda-08 | 480 |
-| 489 | `imagenes-nube` | `cloud-images` | Nube | Redimensionar, relación de aspecto y miniaturas | pendiente | tanda-08 | 481 |
-| 490 | `correos-nube` | `cloud-email` | Nube | Plantillas, asuntos, validación y dominio de correo | pendiente | tanda-08 | 482 |
-| 491 | `facturacion-nube` | `cloud-billing` | Nube | Totales, impuesto, prorrateo y vencimientos | pendiente | tanda-08 | 483 |
-| 492 | `notificaciones-nube` | `cloud-notifications` | Nube | Crear notificaciones, canales, resumen y prioridad | pendiente | tanda-08 | 484 |
-| 493 | `trabajos-fondo` | `background-jobs` | Nube | Trabajos en segundo plano, reintentos y orden | pendiente | tanda-08 | 485 |
-| 494 | `cron-util` | `cron-tools` | Nube | Validar, describir y leer expresiones cron | pendiente | tanda-08 | 486 |
-| 495 | `programacion-tareas` | `task-scheduling` | Nube | Programar repeticiones, choques y próxima corrida | pendiente | tanda-08 | 487 |
-| 496 | `alertas-nube` | `cloud-alerts` | Nube | Nivel, decisión y mensaje de alertas | pendiente | tanda-08 | 488 |
-| 497 | `metricas` | `metrics` | Nube | Promedio, percentiles, extremos y tasas | pendiente | tanda-08 | 489 |
-| 498 | `trazas` | `traces` | Nube | Trazas con duración, tramo más lento y total | pendiente | tanda-08 | 490 |
-| 499 | `errores-nube` | `cloud-errors` | Nube | Clasificar errores HTTP, reintentos y mensajes | pendiente | tanda-08 | 491 |
-| 500 | `costos-nube` | `cloud-costs` | Nube | Estimados mensuales, anuales y por petición | pendiente | tanda-08 | 492 |
-| 501 | `presupuestos-nube` | `cloud-budgets` | Nube | Restante, uso, estado y proyección de presupuesto | pendiente | tanda-08 | 493 |
-| 502 | `regiones` | `regions` | Nube | Regiones disponibles y la más cercana | pendiente | tanda-08 | 494 |
-| 503 | `latencias` | `latency-tools` | Nube | Promedio, p95 y clasificación de latencia | pendiente | tanda-08 | 495 |
-| 504 | `disponibilidad` | `availability` | Nube | Porcentaje activo, minutos de caída y SLA | pendiente | tanda-08 | 496 |
-| 505 | `seguridad-nube` | `cloud-security` | Nube | Puntaje de seguridad, cabeceras y riesgo | pendiente | tanda-08 | 497 |
-| 506 | `cortafuegos-util` | `firewall-tools` | Nube | Reglas de cortafuegos, puertos y resumen | pendiente | tanda-08 | 498 |
-| 507 | `cuotas` | `quotas` | Nube | Restante, uso, exceso y renovación de cuotas | pendiente | tanda-08 | 499 |
-| 508 | `variables-entorno` | `environment-variables` | Nube | Parsear y escribir variables de entorno | pendiente | tanda-08 | 500 |
-| 509 | `compatibilidad-total` | `total-compatibility` | Web y apps | Domina Go, Python, HTML, CSS y JavaScript en un solo lenguaje matemático. | pendiente | tanda-08 | 501 |
-| 510 | `componentes` | `components` | Web y apps | Componentes, tarjetas, formularios y tablas creados por fórmulas. | pendiente | tanda-08 | 502 |
-| 511 | `concurrencia` | `concurrency` | Núcleo | Canales, mutex, contexto y errores como valores, estilo Go. | pendiente | tanda-08 | 503 |
-| 512 | `estilo-matematico` | `math-style` | Web y apps | Paleta áurea, escala φ, utilidades, animación y responsive por matemáticas. | pendiente | tanda-08 | 504 |
-| 513 | `interop` | `interop` | Nube | Interoperabilidad: Brakvo habla con los lenguajes viejos y los reemplaza pieza a pieza. | pendiente | tanda-08 | 505 |
-| 514 | `correos` | `emails` | Web y apps | Crear, estructurar y modificar correos: plantillas, tono formal/pana, botón, firma, exportar .eml/HTML/texto. | pendiente | tanda-08 | 506 |
-| 515 | `documentos-word` | `word-documents` | Negocios | Documentos Word .docx reales por recetas: títulos, listas y tablas; importar .docx a estructura editable. | pendiente | tanda-08 | 507 |
-| 516 | `hojas-excel` | `excel-sheets` | Datos | Excel .xlsx con fórmulas y estilos por recetas; CSV ida y vuelta; importar .xlsx. | pendiente | tanda-08 | 508 |
-| 517 | `presentaciones` | `presentations` | Negocios | PowerPoint .pptx por recetas: portada, puntos y pie Brakvo; importar .pptx a estructura. | pendiente | tanda-08 | 509 |
-| 518 | `pdf` | `pdf-files` | Negocios | PDF multipágina por recetas desde la estructura Brakvo; leer texto de PDF. | pendiente | tanda-08 | 510 |
-| 519 | `convertir-documentos` | `convert-documents` | Datos | Una estructura, todos los formatos: importar docx/xlsx/pptx/pdf/eml/csv/texto y exportar a cualquiera. | pendiente | tanda-08 | 511 |
-| 520 | `secuencia-fibonacci` | `fibonacci-sequence` | Núcleo | Secuencia de números Fibonacci: término n-ésimo (desde 0), lista, suma y promedio. | pendiente | tanda-08 | 512 |
-| 521 | `secuencia-lucas` | `lucas-sequence` | Núcleo | Secuencia de números Lucas: término n-ésimo (desde 0), lista, suma y promedio. | pendiente | tanda-08 | 513 |
-| 522 | `secuencia-tribonacci` | `tribonacci-sequence` | Núcleo | Secuencia de números Tribonacci: término n-ésimo (desde 0), lista, suma y promedio. | pendiente | tanda-08 | 514 |
-| 523 | `secuencia-padovan` | `padovan-sequence` | Núcleo | Secuencia de números Padovan: término n-ésimo (desde 0), lista, suma y promedio. | pendiente | tanda-08 | 515 |
-| 524 | `secuencia-pell` | `pell-sequence` | Núcleo | Secuencia de números Pell: término n-ésimo (desde 0), lista, suma y promedio. | pendiente | tanda-08 | 516 |
-| 525 | `secuencia-jacobsthal` | `jacobsthal-sequence` | Núcleo | Secuencia de números Jacobsthal: término n-ésimo (desde 0), lista, suma y promedio. | pendiente | tanda-08 | 517 |
-| 526 | `secuencia-catalan` | `catalan-sequence` | Núcleo | Secuencia de números Catalán: término n-ésimo (desde 0), lista, suma y promedio. | pendiente | tanda-08 | 518 |
-| 527 | `numeros-triangulares` | `triangular-numbers` | Núcleo | Secuencia de números triangulares: término n-ésimo (desde 0), lista, suma y promedio. | pendiente | tanda-08 | 519 |
-| 528 | `numeros-cuadrados` | `square-numbers` | Núcleo | Secuencia de números cuadrados: término n-ésimo (desde 0), lista, suma y promedio. | pendiente | tanda-08 | 520 |
-| 529 | `numeros-cubicos` | `cube-numbers` | Núcleo | Secuencia de números cúbicos: término n-ésimo (desde 0), lista, suma y promedio. | pendiente | tanda-08 | 521 |
-| 530 | `numeros-pentagonales` | `pentagonal-numbers` | Núcleo | Secuencia de números pentagonales: término n-ésimo (desde 0), lista, suma y promedio. | pendiente | tanda-08 | 522 |
-| 531 | `numeros-hexagonales` | `hexagonal-numbers` | Núcleo | Secuencia de números hexagonales: término n-ésimo (desde 0), lista, suma y promedio. | pendiente | tanda-08 | 523 |
-| 532 | `numeros-tetraedricos` | `tetrahedral-numbers` | Núcleo | Secuencia de números tetraédricos: término n-ésimo (desde 0), lista, suma y promedio. | pendiente | tanda-08 | 524 |
-| 533 | `potencias-de-dos` | `powers-of-two` | Núcleo | Secuencia de números potencias de dos: término n-ésimo (desde 0), lista, suma y promedio. | pendiente | tanda-08 | 525 |
-| 534 | `potencias-de-tres` | `powers-of-three` | Núcleo | Secuencia de números potencias de tres: término n-ésimo (desde 0), lista, suma y promedio. | pendiente | tanda-08 | 526 |
-| 535 | `secuencia-factorial` | `factorial-sequence` | Núcleo | Secuencia de números factoriales: término n-ésimo (desde 0), lista, suma y promedio. | pendiente | tanda-08 | 527 |
-| 536 | `secuencia-primorial` | `primorial-sequence` | Núcleo | Secuencia de números primoriales: término n-ésimo (desde 0), lista, suma y promedio. | pendiente | tanda-08 | 528 |
-| 537 | `numeros-de-mersenne` | `mersenne-numbers` | Núcleo | Secuencia de números de Mersenne: término n-ésimo (desde 0), lista, suma y promedio. | pendiente | tanda-08 | 529 |
-| 538 | `numeros-de-fermat` | `fermat-numbers` | Núcleo | Secuencia de números de Fermat: término n-ésimo (desde 0), lista, suma y promedio. | pendiente | tanda-08 | 530 |
-| 539 | `secuencia-recaman` | `recaman-sequence` | Núcleo | Secuencia de números Recamán: término n-ésimo (desde 0), lista, suma y promedio. | pendiente | tanda-08 | 531 |
-| 540 | `secuencia-stern` | `stern-sequence` | Núcleo | Secuencia de números Stern: término n-ésimo (desde 0), lista, suma y promedio. | pendiente | tanda-08 | 532 |
-| 541 | `secuencia-particiones` | `partition-sequence` | Núcleo | Secuencia de números particiones de enteros: término n-ésimo (desde 0), lista, suma y promedio. | pendiente | tanda-08 | 533 |
-| 542 | `numeros-de-bell` | `bell-numbers` | Núcleo | Secuencia de números de Bell: término n-ésimo (desde 0), lista, suma y promedio. | pendiente | tanda-08 | 534 |
-| 543 | `secuencia-motzkin` | `motzkin-sequence` | Núcleo | Secuencia de números Motzkin: término n-ésimo (desde 0), lista, suma y promedio. | pendiente | tanda-08 | 535 |
-| 544 | `constante-pi` | `pi-constant` | Núcleo | Constante matemática pi (π): valor, múltiplos, fracciones y potencias. | pendiente | tanda-08 | 536 |
-| 545 | `constante-e` | `e-constant` | Núcleo | Constante matemática e (Euler): valor, múltiplos, fracciones y potencias. | pendiente | tanda-08 | 537 |
-| 546 | `constante-tau` | `tau-constant` | Núcleo | Constante matemática tau (τ = 2π): valor, múltiplos, fracciones y potencias. | pendiente | tanda-08 | 538 |
-| 547 | `numero-aureo` | `golden-ratio` | Núcleo | Constante matemática áureo (φ): valor, múltiplos, fracciones y potencias. | pendiente | tanda-08 | 539 |
-| 548 | `raiz-de-dos` | `square-root-of-two` | Núcleo | Constante matemática raíz cuadrada de dos: valor, múltiplos, fracciones y potencias. | pendiente | tanda-08 | 540 |
-| 549 | `raiz-de-tres` | `square-root-of-three` | Núcleo | Constante matemática raíz cuadrada de tres: valor, múltiplos, fracciones y potencias. | pendiente | tanda-08 | 541 |
-| 550 | `constante-de-euler-mascheroni` | `euler-mascheroni-constant` | Núcleo | Constante matemática de Euler-Mascheroni (γ): valor, múltiplos, fracciones y potencias. | pendiente | tanda-08 | 542 |
-| 551 | `constante-de-catalan` | `catalan-constant` | Núcleo | Constante matemática de Catalan (G): valor, múltiplos, fracciones y potencias. | pendiente | tanda-08 | 543 |
-| 552 | `constante-de-apery` | `apery-constant` | Núcleo | Constante matemática de Apéry (ζ(3)): valor, múltiplos, fracciones y potencias. | pendiente | tanda-08 | 544 |
-| 553 | `constante-de-khinchin` | `khinchin-constant` | Núcleo | Constante matemática de Khinchin: valor, múltiplos, fracciones y potencias. | pendiente | tanda-08 | 545 |
-| 554 | `numero-plastico` | `plastic-number` | Núcleo | Constante matemática plástico: valor, múltiplos, fracciones y potencias. | pendiente | tanda-08 | 546 |
-| 555 | `constante-de-feigenbaum` | `feigenbaum-constant` | Núcleo | Constante matemática de Feigenbaum (δ): valor, múltiplos, fracciones y potencias. | pendiente | tanda-08 | 547 |
-| 556 | `constante-de-champernowne` | `champernowne-constant` | Núcleo | Constante matemática de Champernowne: valor, múltiplos, fracciones y potencias. | pendiente | tanda-08 | 548 |
-| 557 | `constante-de-mills` | `mills-constant` | Núcleo | Constante matemática de Mills: valor, múltiplos, fracciones y potencias. | pendiente | tanda-08 | 549 |
-| 558 | `base-dos` | `base-two` | Núcleo | Números en base 2: convertir desde y hacia decimal, sumar y validar dígitos. | pendiente | tanda-08 | 550 |
-| 559 | `base-tres` | `base-three` | Núcleo | Números en base 3: convertir desde y hacia decimal, sumar y validar dígitos. | pendiente | tanda-08 | 551 |
-| 560 | `base-cuatro` | `base-four` | Núcleo | Números en base 4: convertir desde y hacia decimal, sumar y validar dígitos. | pendiente | tanda-08 | 552 |
-| 561 | `base-cinco` | `base-five` | Núcleo | Números en base 5: convertir desde y hacia decimal, sumar y validar dígitos. | pendiente | tanda-08 | 553 |
-| 562 | `base-seis` | `base-six` | Núcleo | Números en base 6: convertir desde y hacia decimal, sumar y validar dígitos. | pendiente | tanda-08 | 554 |
-| 563 | `base-siete` | `base-seven` | Núcleo | Números en base 7: convertir desde y hacia decimal, sumar y validar dígitos. | pendiente | tanda-08 | 555 |
-| 564 | `base-ocho` | `base-eight` | Núcleo | Números en base 8: convertir desde y hacia decimal, sumar y validar dígitos. | pendiente | tanda-08 | 556 |
-| 565 | `base-nueve` | `base-nine` | Núcleo | Números en base 9: convertir desde y hacia decimal, sumar y validar dígitos. | pendiente | tanda-08 | 557 |
-| 566 | `base-once` | `base-eleven` | Núcleo | Números en base 11: convertir desde y hacia decimal, sumar y validar dígitos. | pendiente | tanda-08 | 558 |
-| 567 | `base-doce` | `base-twelve` | Núcleo | Números en base 12: convertir desde y hacia decimal, sumar y validar dígitos. | pendiente | tanda-08 | 559 |
-| 568 | `base-dieciseis` | `base-sixteen` | Núcleo | Números en base 16: convertir desde y hacia decimal, sumar y validar dígitos. | pendiente | tanda-08 | 560 |
-| 569 | `base-veinte` | `base-twenty` | Núcleo | Números en base 20: convertir desde y hacia decimal, sumar y validar dígitos. | pendiente | tanda-08 | 561 |
-| 570 | `base-treinta-y-dos` | `base-thirty-two` | Núcleo | Números en base 32: convertir desde y hacia decimal, sumar y validar dígitos. | pendiente | tanda-08 | 562 |
-| 571 | `base-treinta-y-seis` | `base-thirty-six` | Núcleo | Números en base 36: convertir desde y hacia decimal, sumar y validar dígitos. | pendiente | tanda-08 | 563 |
-| 572 | `suavizado-cuadratico-entrada` | `ease-in-quad` | Núcleo | Suavizado cuadrático de entrada: aplicar en [0,1], inversa, derivada y muestreo. | pendiente | tanda-08 | 564 |
-| 573 | `suavizado-cuadratico-salida` | `ease-out-quad` | Núcleo | Suavizado cuadrático de salida: aplicar en [0,1], inversa, derivada y muestreo. | pendiente | tanda-08 | 565 |
-| 574 | `suavizado-cuadratico-ambos` | `ease-in-out-quad` | Núcleo | Suavizado cuadrático de entrada y salida: aplicar en [0,1], inversa, derivada y muestreo. | pendiente | tanda-08 | 566 |
-| 575 | `suavizado-cubico-entrada` | `ease-in-cubic` | Núcleo | Suavizado cúbico de entrada: aplicar en [0,1], inversa, derivada y muestreo. | pendiente | tanda-08 | 567 |
-| 576 | `suavizado-cubico-salida` | `ease-out-cubic` | Núcleo | Suavizado cúbico de salida: aplicar en [0,1], inversa, derivada y muestreo. | pendiente | tanda-09 | 568 |
-| 577 | `suavizado-cubico-ambos` | `ease-in-out-cubic` | Núcleo | Suavizado cúbico de entrada y salida: aplicar en [0,1], inversa, derivada y muestreo. | pendiente | tanda-09 | 569 |
-| 578 | `suavizado-seno-entrada` | `ease-in-sine` | Núcleo | Suavizado seno de entrada: aplicar en [0,1], inversa, derivada y muestreo. | pendiente | tanda-09 | 570 |
-| 579 | `suavizado-seno-salida` | `ease-out-sine` | Núcleo | Suavizado seno de salida: aplicar en [0,1], inversa, derivada y muestreo. | pendiente | tanda-09 | 571 |
-| 580 | `suavizado-seno-ambos` | `ease-in-out-sine` | Núcleo | Suavizado seno de entrada y salida: aplicar en [0,1], inversa, derivada y muestreo. | pendiente | tanda-09 | 572 |
-| 581 | `suavizado-exponencial-salida` | `ease-out-expo` | Núcleo | Suavizado exponencial de salida: aplicar en [0,1], inversa, derivada y muestreo. | pendiente | tanda-09 | 573 |
-| 582 | `suavizado-circular-salida` | `ease-out-circ` | Núcleo | Suavizado circular de salida: aplicar en [0,1], inversa, derivada y muestreo. | pendiente | tanda-09 | 574 |
-| 583 | `suavizado-rebote-salida` | `ease-out-bounce` | Núcleo | Suavizado rebote de salida: aplicar en [0,1], inversa, derivada y muestreo. | pendiente | tanda-09 | 575 |
-| 584 | `suavizado-elastico-salida` | `ease-out-elastic` | Núcleo | Suavizado elástico de salida: aplicar en [0,1], inversa, derivada y muestreo. | pendiente | tanda-09 | 576 |
-| 585 | `suavizado-retroceso-salida` | `ease-out-back` | Núcleo | Suavizado retroceso de salida: aplicar en [0,1], inversa, derivada y muestreo. | pendiente | tanda-09 | 577 |
-| 586 | `figura-circulo` | `circle-figure` | Núcleo | Geometría de círculo (radio): área, perímetro y medida extra. | pendiente | tanda-09 | 578 |
-| 587 | `figura-elipse` | `ellipse-figure` | Núcleo | Geometría de elipse (semiejes a, b): área, perímetro y medida extra. | pendiente | tanda-09 | 579 |
-| 588 | `figura-triangulo-equilatero` | `equilateral-triangle-figure` | Núcleo | Geometría de triángulo equilátero (lado): área, perímetro y medida extra. | pendiente | tanda-09 | 580 |
-| 589 | `figura-rectangulo` | `rectangle-figure` | Núcleo | Geometría de rectángulo (ancho, alto): área, perímetro y medida extra. | pendiente | tanda-09 | 581 |
-| 590 | `figura-rombo` | `rhombus-figure` | Núcleo | Geometría de rombo (diagonales): área, perímetro y medida extra. | pendiente | tanda-09 | 582 |
-| 591 | `figura-trapecio` | `trapezoid-figure` | Núcleo | Geometría de trapecio isósceles (bases y altura): área, perímetro y medida extra. | pendiente | tanda-09 | 583 |
-| 592 | `figura-pentagono-regular` | `regular-pentagon-figure` | Núcleo | Geometría de pentágono regular (lado): área, perímetro y medida extra. | pendiente | tanda-09 | 584 |
-| 593 | `figura-hexagono-regular` | `regular-hexagon-figure` | Núcleo | Geometría de hexágono regular (lado): área, perímetro y medida extra. | pendiente | tanda-09 | 585 |
-| 594 | `figura-octagono-regular` | `regular-octagon-figure` | Núcleo | Geometría de octágono regular (lado): área, perímetro y medida extra. | pendiente | tanda-09 | 586 |
-| 595 | `figura-sector-circular` | `circular-sector-figure` | Núcleo | Geometría de sector circular (radio, grados): área, perímetro y medida extra. | pendiente | tanda-09 | 587 |
-| 596 | `solido-esfera` | `sphere-solid` | Núcleo | Geometría de esfera (radio): volumen, superficie y medida extra. | pendiente | tanda-09 | 588 |
-| 597 | `solido-cilindro` | `cylinder-solid` | Núcleo | Geometría de cilindro (radio, altura): volumen, superficie y medida extra. | pendiente | tanda-09 | 589 |
-| 598 | `solido-cono` | `cone-solid` | Núcleo | Geometría de cono (radio, altura): volumen, superficie y medida extra. | pendiente | tanda-09 | 590 |
-| 599 | `solido-cubo` | `cube-solid` | Núcleo | Geometría de cubo (lado): volumen, superficie y medida extra. | pendiente | tanda-09 | 591 |
-| 600 | `solido-piramide-cuadrada` | `square-pyramid-solid` | Núcleo | Geometría de pirámide cuadrada (lado, altura): volumen, superficie y medida extra. | pendiente | tanda-09 | 592 |
-| 601 | `solido-toro` | `torus-solid` | Núcleo | Geometría de toro (radio mayor, radio menor): volumen, superficie y medida extra. | pendiente | tanda-09 | 593 |
-| 602 | `conversion-millas-kilometros` | `miles-to-kilometers` | Núcleo | Conversión de millas a kilómetros: convertir, inverso y tabla de valores. | pendiente | tanda-09 | 594 |
-| 603 | `conversion-pies-metros` | `feet-to-meters` | Núcleo | Conversión de pies a metros: convertir, inverso y tabla de valores. | pendiente | tanda-09 | 595 |
-| 604 | `conversion-pulgadas-centimetros` | `inches-to-centimeters` | Núcleo | Conversión de pulgadas a centímetros: convertir, inverso y tabla de valores. | pendiente | tanda-09 | 596 |
-| 605 | `conversion-libras-kilogramos` | `pounds-to-kilograms` | Núcleo | Conversión de libras a kilogramos: convertir, inverso y tabla de valores. | pendiente | tanda-09 | 597 |
-| 606 | `conversion-galones-litros` | `gallons-to-liters` | Núcleo | Conversión de galones a litros: convertir, inverso y tabla de valores. | pendiente | tanda-09 | 598 |
-| 607 | `conversion-fahrenheit-celsius` | `fahrenheit-to-celsius` | Núcleo | Conversión de grados Fahrenheit a Celsius: convertir, inverso y tabla de valores. | pendiente | tanda-09 | 599 |
-| 608 | `distribucion-normal` | `normal-distribution` | Núcleo | Distribución normal (media, desviación): densidad, acumulada, media y varianza. | pendiente | tanda-09 | 600 |
-| 609 | `distribucion-exponencial` | `exponential-distribution` | Núcleo | Distribución exponencial (tasa λ): densidad, acumulada, media y varianza. | pendiente | tanda-09 | 601 |
-| 610 | `distribucion-poisson` | `poisson-distribution` | Núcleo | Distribución Poisson (λ): densidad, acumulada, media y varianza. | pendiente | tanda-09 | 602 |
-| 611 | `distribucion-uniforme` | `uniform-distribution` | Núcleo | Distribución uniforme continua (a, b): densidad, acumulada, media y varianza. | pendiente | tanda-09 | 603 |
-| 612 | `distribucion-laplace` | `laplace-distribution` | Núcleo | Distribución Laplace (posición, escala): densidad, acumulada, media y varianza. | pendiente | tanda-09 | 604 |
-| 613 | `distribucion-logistica` | `logistic-distribution` | Núcleo | Distribución logística (posición, escala): densidad, acumulada, media y varianza. | pendiente | tanda-09 | 605 |
-| 614 | `distribucion-cauchy` | `cauchy-distribution` | Núcleo | Distribución Cauchy (posición, escala; media y varianza no definidas: null): densidad, acumulada, media y varianza. | pendiente | tanda-09 | 606 |
-| 615 | `distribucion-weibull` | `weibull-distribution` | Núcleo | Distribución Weibull (forma k, escala λ): densidad, acumulada, media y varianza. | pendiente | tanda-09 | 607 |
-| 616 | `distribucion-gamma` | `gamma-distribution` | Núcleo | Distribución gamma (forma k, escala θ): densidad, acumulada, media y varianza. | pendiente | tanda-09 | 608 |
-| 617 | `distribucion-beta` | `beta-distribution` | Núcleo | Distribución beta (α, β) en [0,1]: densidad, acumulada, media y varianza. | pendiente | tanda-09 | 609 |
-| 618 | `distribucion-geometrica` | `geometric-distribution` | Núcleo | Distribución geométrica (p; intentos hasta el primer éxito): densidad, acumulada, media y varianza. | pendiente | tanda-09 | 610 |
-| 619 | `distribucion-pareto` | `pareto-distribution` | Núcleo | Distribución Pareto (mínimo xm, forma α): densidad, acumulada, media y varianza. | pendiente | tanda-09 | 611 |
-| 620 | `cifrado-cesar-1` | `caesar-cipher-1` | Datos | Cifrado César con desplazamiento fijo de 1: cifrar, descifrar y aplicar varias veces. | pendiente | tanda-09 | 612 |
-| 621 | `cifrado-cesar-2` | `caesar-cipher-2` | Datos | Cifrado César con desplazamiento fijo de 2: cifrar, descifrar y aplicar varias veces. | pendiente | tanda-09 | 613 |
-| 622 | `cifrado-cesar-3` | `caesar-cipher-3` | Datos | Cifrado César con desplazamiento fijo de 3: cifrar, descifrar y aplicar varias veces. | pendiente | tanda-09 | 614 |
-| 623 | `cifrado-cesar-4` | `caesar-cipher-4` | Datos | Cifrado César con desplazamiento fijo de 4: cifrar, descifrar y aplicar varias veces. | pendiente | tanda-09 | 615 |
-| 624 | `cifrado-cesar-5` | `caesar-cipher-5` | Datos | Cifrado César con desplazamiento fijo de 5: cifrar, descifrar y aplicar varias veces. | pendiente | tanda-09 | 616 |
-| 625 | `cifrado-cesar-6` | `caesar-cipher-6` | Datos | Cifrado César con desplazamiento fijo de 6: cifrar, descifrar y aplicar varias veces. | pendiente | tanda-09 | 617 |
-| 626 | `cifrado-cesar-7` | `caesar-cipher-7` | Datos | Cifrado César con desplazamiento fijo de 7: cifrar, descifrar y aplicar varias veces. | pendiente | tanda-09 | 618 |
-| 627 | `cifrado-cesar-8` | `caesar-cipher-8` | Datos | Cifrado César con desplazamiento fijo de 8: cifrar, descifrar y aplicar varias veces. | pendiente | tanda-09 | 619 |
-| 628 | `cifrado-cesar-9` | `caesar-cipher-9` | Datos | Cifrado César con desplazamiento fijo de 9: cifrar, descifrar y aplicar varias veces. | pendiente | tanda-09 | 620 |
-| 629 | `cifrado-cesar-10` | `caesar-cipher-10` | Datos | Cifrado César con desplazamiento fijo de 10: cifrar, descifrar y aplicar varias veces. | pendiente | tanda-09 | 621 |
-| 630 | `cifrado-cesar-11` | `caesar-cipher-11` | Datos | Cifrado César con desplazamiento fijo de 11: cifrar, descifrar y aplicar varias veces. | pendiente | tanda-09 | 622 |
-| 631 | `cifrado-cesar-12` | `caesar-cipher-12` | Datos | Cifrado César con desplazamiento fijo de 12: cifrar, descifrar y aplicar varias veces. | pendiente | tanda-09 | 623 |
-| 632 | `cifrado-cesar-13` | `caesar-cipher-13` | Datos | Cifrado César con desplazamiento fijo de 13: cifrar, descifrar y aplicar varias veces. | pendiente | tanda-09 | 624 |
-| 633 | `codificacion-base32` | `base32-encoding` | Datos | Codificación Base32 (RFC 4648): codificar, decodificar y validar. | pendiente | tanda-09 | 625 |
-| 634 | `codificacion-base58` | `base58-encoding` | Datos | Codificación Base58 (alfabeto Bitcoin): codificar, decodificar y validar. | pendiente | tanda-09 | 626 |
-| 635 | `codificacion-base62` | `base62-encoding` | Datos | Codificación Base62: codificar, decodificar y validar. | pendiente | tanda-09 | 627 |
-| 636 | `codificacion-base64` | `base64-encoding` | Datos | Codificación Base64 (RFC 4648): codificar, decodificar y validar. | pendiente | tanda-09 | 628 |
-| 637 | `codificacion-base85` | `base85-encoding` | Datos | Codificación Base85 (Ascii85): codificar, decodificar y validar. | pendiente | tanda-09 | 629 |
-| 638 | `codificacion-base45` | `base45-encoding` | Datos | Codificación Base45 (RFC 9285): codificar, decodificar y validar. | pendiente | tanda-09 | 630 |
-| 639 | `codigo-morse` | `morse-code` | Datos | Codificación código Morse internacional: codificar, decodificar y validar. | pendiente | tanda-09 | 631 |
-| 640 | `texto-binario` | `binary-text` | Datos | Codificación texto en binario (bytes de 8 bits): codificar, decodificar y validar. | pendiente | tanda-09 | 632 |
-| 641 | `texto-hexadecimal` | `hex-text` | Datos | Codificación texto en hexadecimal: codificar, decodificar y validar. | pendiente | tanda-09 | 633 |
-| 642 | `texto-octal` | `octal-text` | Datos | Codificación texto en octal (bytes de 3 dígitos): codificar, decodificar y validar. | pendiente | tanda-09 | 634 |
-| 643 | `codificacion-url` | `url-encoding` | Datos | Codificación codificación porcentual de URL: codificar, decodificar y validar. | pendiente | tanda-09 | 635 |
-| 644 | `entidades-html` | `html-entities` | Datos | Codificación entidades HTML: codificar, decodificar y validar. | pendiente | tanda-09 | 636 |
-| 645 | `cifrado-rot47` | `rot47-cipher` | Datos | Codificación ROT47 (imprimibles ASCII): codificar, decodificar y validar. | pendiente | tanda-09 | 637 |
-| 646 | `cifrado-atbash` | `atbash-cipher` | Datos | Codificación Atbash (alfabeto invertido): codificar, decodificar y validar. | pendiente | tanda-09 | 638 |
-| 647 | `texto-braille` | `braille-text` | Datos | Codificación texto en braille Unicode (letras y puntuación básica): codificar, decodificar y validar. | pendiente | tanda-09 | 639 |
-| 648 | `texto-leet` | `leet-text` | Datos | Codificación texto leet (1337): codificar, decodificar y validar. | pendiente | tanda-09 | 640 |
-| 649 | `cifrado-vigenere` | `vigenere-cipher` | Datos | Cifrado Vigenère con clave de texto: codificar, decodificar y validar la clave. | pendiente | tanda-09 | 641 |
-| 650 | `cifrado-afin` | `affine-cipher` | Datos | Cifrado afín E(x)=(a·x+b) mod 26 con a coprimo con 26: codificar, decodificar y validar parámetros. | pendiente | tanda-09 | 642 |
-| 651 | `caso-camel` | `camel-case` | Datos | Caso de texto camelCase: convertir, detectar y separar palabras. | pendiente | tanda-09 | 643 |
-| 652 | `caso-pascal` | `pascal-case` | Datos | Caso de texto PascalCase: convertir, detectar y separar palabras. | pendiente | tanda-09 | 644 |
-| 653 | `caso-kebab` | `kebab-case` | Datos | Caso de texto kebab-case: convertir, detectar y separar palabras. | pendiente | tanda-09 | 645 |
-| 654 | `caso-serpiente` | `snake-case` | Datos | Caso de texto snake_case: convertir, detectar y separar palabras. | pendiente | tanda-09 | 646 |
-| 655 | `caso-constante` | `constant-case` | Datos | Caso de texto CONSTANT_CASE: convertir, detectar y separar palabras. | pendiente | tanda-09 | 647 |
-| 656 | `caso-titulo` | `title-case` | Datos | Caso de texto Title Case: convertir, detectar y separar palabras. | pendiente | tanda-09 | 648 |
-| 657 | `caso-oracion` | `sentence-case` | Datos | Caso de texto Sentence case: convertir, detectar y separar palabras. | pendiente | tanda-09 | 649 |
-| 658 | `caso-alternado` | `alternating-case` | Datos | Caso de texto aLtErNaDo: convertir, detectar y separar palabras. | pendiente | tanda-09 | 650 |
-| 659 | `caso-invertido` | `swap-case` | Datos | Caso de texto iNVERTIDO (mayúsculas/minúsculas): convertir, detectar y separar palabras. | pendiente | tanda-09 | 651 |
-| 660 | `caso-tren` | `train-case` | Datos | Caso de texto Train-Case: convertir, detectar y separar palabras. | pendiente | tanda-09 | 652 |
-| 661 | `caso-punto` | `dot-case` | Datos | Caso de texto dot.case: convertir, detectar y separar palabras. | pendiente | tanda-09 | 653 |
-| 662 | `caso-ruta` | `path-case` | Datos | Caso de texto path/case: convertir, detectar y separar palabras. | pendiente | tanda-09 | 654 |
-| 663 | `validador-isbn-10` | `isbn-10-validator` | Datos | Validador de ISBN-10: comprobar dígito/formato, limpiar y formatear. | pendiente | tanda-09 | 655 |
-| 664 | `validador-isbn-13` | `isbn-13-validator` | Datos | Validador de ISBN-13: comprobar dígito/formato, limpiar y formatear. | pendiente | tanda-09 | 656 |
-| 665 | `validador-issn` | `issn-validator` | Datos | Validador de ISSN: comprobar dígito/formato, limpiar y formatear. | pendiente | tanda-09 | 657 |
-| 666 | `validador-imei` | `imei-validator` | Datos | Validador de IMEI: comprobar dígito/formato, limpiar y formatear. | pendiente | tanda-09 | 658 |
-| 667 | `validador-mac` | `mac-address-validator` | Datos | Validador de dirección MAC: comprobar dígito/formato, limpiar y formatear. | pendiente | tanda-09 | 659 |
-| 668 | `validador-uuid` | `uuid-validator` | Datos | Validador de UUID: comprobar dígito/formato, limpiar y formatear. | pendiente | tanda-09 | 660 |
-| 669 | `validador-ipv4` | `ipv4-validator` | Datos | Validador de dirección IPv4: comprobar dígito/formato, limpiar y formatear. | pendiente | tanda-09 | 661 |
-| 670 | `validador-ipv6` | `ipv6-validator` | Datos | Validador de dirección IPv6: comprobar dígito/formato, limpiar y formatear. | pendiente | tanda-09 | 662 |
-| 671 | `validador-iban` | `iban-validator` | Datos | Validador de IBAN: comprobar dígito/formato, limpiar y formatear. | pendiente | tanda-09 | 663 |
-| 672 | `validador-vin` | `vin-validator` | Datos | Validador de VIN (número de serie vehicular): comprobar dígito/formato, limpiar y formatear. | pendiente | tanda-09 | 664 |
-| 673 | `validador-isin` | `isin-validator` | Datos | Validador de ISIN: comprobar dígito/formato, limpiar y formatear. | pendiente | tanda-09 | 665 |
-| 674 | `validador-ean-8` | `ean-8-validator` | Datos | Validador de EAN-8: comprobar dígito/formato, limpiar y formatear. | pendiente | tanda-09 | 666 |
-| 675 | `validador-doi` | `doi-validator` | Datos | Validador de DOI: comprobar dígito/formato, limpiar y formatear. | pendiente | tanda-09 | 667 |
+| 476 | `roles-nube` | `cloud-roles` | Nube | Permisos y nivel por rol | implementada-tanda-08 | tanda-08 | 468 |
+| 477 | `permisos` | `permissions` | Nube | Combinar, quitar y resumir permisos | implementada-tanda-08 | tanda-08 | 469 |
+| 478 | `claves-api` | `api-keys` | Nube | Generar, enmascarar y validar claves de API | implementada-tanda-08 | tanda-08 | 470 |
+| 479 | `secretos-util` | `secret-tools` | Nube | Enmascarar secretos y detectar claves débiles | implementada-tanda-08 | tanda-08 | 471 |
+| 480 | `cifrado-nube-util` | `cloud-encryption-tools` | Nube | Cifrado XOR y ROT13 y huellas de texto | implementada-tanda-08 | tanda-08 | 472 |
+| 481 | `copias-extra` | `extra-backups` | Nube | Nombres, tamaño estimado, retención y edad de copias | implementada-tanda-08 | tanda-08 | 473 |
+| 482 | `restauracion` | `restore-tools` | Nube | Plan de restauración y tiempo estimado | implementada-tanda-08 | tanda-08 | 474 |
+| 483 | `migraciones-nube` | `cloud-migrations` | Nube | Orden, pendientes y siguiente migración | implementada-tanda-08 | tanda-08 | 475 |
+| 484 | `bases-nube` | `cloud-databases` | Nube | Cadenas de conexión, puertos y tamaño de filas | implementada-tanda-08 | tanda-08 | 476 |
+| 485 | `cache-nube` | `cloud-cache` | Nube | Claves, TTL restante, tasa de aciertos y refresco | implementada-tanda-08 | tanda-08 | 477 |
+| 486 | `cdn-util` | `cdn-tools` | Nube | URLs de CDN, cacheables, cabeceras y purga | implementada-tanda-08 | tanda-08 | 478 |
+| 487 | `almacenamiento-nube` | `cloud-storage` | Nube | Bytes, tamaños legibles y costo mensual | implementada-tanda-08 | tanda-08 | 479 |
+| 488 | `archivos-nube` | `cloud-files` | Nube | Extensiones, categorías y nombres seguros | implementada-tanda-08 | tanda-08 | 480 |
+| 489 | `imagenes-nube` | `cloud-images` | Nube | Redimensionar, relación de aspecto y miniaturas | implementada-tanda-08 | tanda-08 | 481 |
+| 490 | `correos-nube` | `cloud-email` | Nube | Plantillas, asuntos, validación y dominio de correo | implementada-tanda-08 | tanda-08 | 482 |
+| 491 | `facturacion-nube` | `cloud-billing` | Nube | Totales, impuesto, prorrateo y vencimientos | implementada-tanda-08 | tanda-08 | 483 |
+| 492 | `notificaciones-nube` | `cloud-notifications` | Nube | Crear notificaciones, canales, resumen y prioridad | implementada-tanda-08 | tanda-08 | 484 |
+| 493 | `trabajos-fondo` | `background-jobs` | Nube | Trabajos en segundo plano, reintentos y orden | implementada-tanda-08 | tanda-08 | 485 |
+| 494 | `cron-util` | `cron-tools` | Nube | Validar, describir y leer expresiones cron | implementada-tanda-08 | tanda-08 | 486 |
+| 495 | `programacion-tareas` | `task-scheduling` | Nube | Programar repeticiones, choques y próxima corrida | implementada-tanda-08 | tanda-08 | 487 |
+| 496 | `alertas-nube` | `cloud-alerts` | Nube | Nivel, decisión y mensaje de alertas | implementada-tanda-08 | tanda-08 | 488 |
+| 497 | `metricas` | `metrics` | Nube | Promedio, percentiles, extremos y tasas | implementada-tanda-08 | tanda-08 | 489 |
+| 498 | `trazas` | `traces` | Nube | Trazas con duración, tramo más lento y total | implementada-tanda-08 | tanda-08 | 490 |
+| 499 | `errores-nube` | `cloud-errors` | Nube | Clasificar errores HTTP, reintentos y mensajes | implementada-tanda-08 | tanda-08 | 491 |
+| 500 | `costos-nube` | `cloud-costs` | Nube | Estimados mensuales, anuales y por petición | implementada-tanda-08 | tanda-08 | 492 |
+| 501 | `presupuestos-nube` | `cloud-budgets` | Nube | Restante, uso, estado y proyección de presupuesto | implementada-tanda-08 | tanda-08 | 493 |
+| 502 | `regiones` | `regions` | Nube | Regiones disponibles y la más cercana | implementada-tanda-08 | tanda-08 | 494 |
+| 503 | `latencias` | `latency-tools` | Nube | Promedio, p95 y clasificación de latencia | implementada-tanda-08 | tanda-08 | 495 |
+| 504 | `disponibilidad` | `availability` | Nube | Porcentaje activo, minutos de caída y SLA | implementada-tanda-08 | tanda-08 | 496 |
+| 505 | `seguridad-nube` | `cloud-security` | Nube | Puntaje de seguridad, cabeceras y riesgo | implementada-tanda-08 | tanda-08 | 497 |
+| 506 | `cortafuegos-util` | `firewall-tools` | Nube | Reglas de cortafuegos, puertos y resumen | implementada-tanda-08 | tanda-08 | 498 |
+| 507 | `cuotas` | `quotas` | Nube | Restante, uso, exceso y renovación de cuotas | implementada-tanda-08 | tanda-08 | 499 |
+| 508 | `variables-entorno` | `environment-variables` | Nube | Parsear y escribir variables de entorno | implementada-tanda-08 | tanda-08 | 500 |
+| 509 | `compatibilidad-total` | `total-compatibility` | Web y apps | Domina Go, Python, HTML, CSS y JavaScript en un solo lenguaje matemático. | implementada-tanda-08 | tanda-08 | 501 |
+| 510 | `componentes` | `components` | Web y apps | Componentes, tarjetas, formularios y tablas creados por fórmulas. | implementada-tanda-08 | tanda-08 | 502 |
+| 511 | `concurrencia` | `concurrency` | Núcleo | Canales, mutex, contexto y errores como valores, estilo Go. | implementada-tanda-08 | tanda-08 | 503 |
+| 512 | `estilo-matematico` | `math-style` | Web y apps | Paleta áurea, escala φ, utilidades, animación y responsive por matemáticas. | implementada-tanda-08 | tanda-08 | 504 |
+| 513 | `interop` | `interop` | Nube | Interoperabilidad: Brakvo habla con los lenguajes viejos y los reemplaza pieza a pieza. | implementada-tanda-08 | tanda-08 | 505 |
+| 514 | `correos` | `emails` | Web y apps | Crear, estructurar y modificar correos: plantillas, tono formal/pana, botón, firma, exportar .eml/HTML/texto. | implementada-tanda-08 | tanda-08 | 506 |
+| 515 | `documentos-word` | `word-documents` | Negocios | Documentos Word .docx reales por recetas: títulos, listas y tablas; importar .docx a estructura editable. | implementada-tanda-08 | tanda-08 | 507 |
+| 516 | `hojas-excel` | `excel-sheets` | Datos | Excel .xlsx con fórmulas y estilos por recetas; CSV ida y vuelta; importar .xlsx. | implementada-tanda-08 | tanda-08 | 508 |
+| 517 | `presentaciones` | `presentations` | Negocios | PowerPoint .pptx por recetas: portada, puntos y pie Brakvo; importar .pptx a estructura. | implementada-tanda-08 | tanda-08 | 509 |
+| 518 | `pdf` | `pdf-files` | Negocios | PDF multipágina por recetas desde la estructura Brakvo; leer texto de PDF. | implementada-tanda-08 | tanda-08 | 510 |
+| 519 | `convertir-documentos` | `convert-documents` | Datos | Una estructura, todos los formatos: importar docx/xlsx/pptx/pdf/eml/csv/texto y exportar a cualquiera. | implementada-tanda-08 | tanda-08 | 511 |
+| 520 | `secuencia-fibonacci` | `fibonacci-sequence` | Núcleo | Secuencia de números Fibonacci: término n-ésimo (desde 0), lista, suma y promedio. | implementada-tanda-08 | tanda-08 | 512 |
+| 521 | `secuencia-lucas` | `lucas-sequence` | Núcleo | Secuencia de números Lucas: término n-ésimo (desde 0), lista, suma y promedio. | implementada-tanda-08 | tanda-08 | 513 |
+| 522 | `secuencia-tribonacci` | `tribonacci-sequence` | Núcleo | Secuencia de números Tribonacci: término n-ésimo (desde 0), lista, suma y promedio. | implementada-tanda-08 | tanda-08 | 514 |
+| 523 | `secuencia-padovan` | `padovan-sequence` | Núcleo | Secuencia de números Padovan: término n-ésimo (desde 0), lista, suma y promedio. | implementada-tanda-08 | tanda-08 | 515 |
+| 524 | `secuencia-pell` | `pell-sequence` | Núcleo | Secuencia de números Pell: término n-ésimo (desde 0), lista, suma y promedio. | implementada-tanda-08 | tanda-08 | 516 |
+| 525 | `secuencia-jacobsthal` | `jacobsthal-sequence` | Núcleo | Secuencia de números Jacobsthal: término n-ésimo (desde 0), lista, suma y promedio. | implementada-tanda-08 | tanda-08 | 517 |
+| 526 | `secuencia-catalan` | `catalan-sequence` | Núcleo | Secuencia de números Catalán: término n-ésimo (desde 0), lista, suma y promedio. | implementada-tanda-08 | tanda-08 | 518 |
+| 527 | `numeros-triangulares` | `triangular-numbers` | Núcleo | Secuencia de números triangulares: término n-ésimo (desde 0), lista, suma y promedio. | implementada-tanda-08 | tanda-08 | 519 |
+| 528 | `numeros-cuadrados` | `square-numbers` | Núcleo | Secuencia de números cuadrados: término n-ésimo (desde 0), lista, suma y promedio. | implementada-tanda-08 | tanda-08 | 520 |
+| 529 | `numeros-cubicos` | `cube-numbers` | Núcleo | Secuencia de números cúbicos: término n-ésimo (desde 0), lista, suma y promedio. | implementada-tanda-08 | tanda-08 | 521 |
+| 530 | `numeros-pentagonales` | `pentagonal-numbers` | Núcleo | Secuencia de números pentagonales: término n-ésimo (desde 0), lista, suma y promedio. | implementada-tanda-08 | tanda-08 | 522 |
+| 531 | `numeros-hexagonales` | `hexagonal-numbers` | Núcleo | Secuencia de números hexagonales: término n-ésimo (desde 0), lista, suma y promedio. | implementada-tanda-08 | tanda-08 | 523 |
+| 532 | `numeros-tetraedricos` | `tetrahedral-numbers` | Núcleo | Secuencia de números tetraédricos: término n-ésimo (desde 0), lista, suma y promedio. | implementada-tanda-08 | tanda-08 | 524 |
+| 533 | `potencias-de-dos` | `powers-of-two` | Núcleo | Secuencia de números potencias de dos: término n-ésimo (desde 0), lista, suma y promedio. | implementada-tanda-08 | tanda-08 | 525 |
+| 534 | `potencias-de-tres` | `powers-of-three` | Núcleo | Secuencia de números potencias de tres: término n-ésimo (desde 0), lista, suma y promedio. | implementada-tanda-08 | tanda-08 | 526 |
+| 535 | `secuencia-factorial` | `factorial-sequence` | Núcleo | Secuencia de números factoriales: término n-ésimo (desde 0), lista, suma y promedio. | implementada-tanda-08 | tanda-08 | 527 |
+| 536 | `secuencia-primorial` | `primorial-sequence` | Núcleo | Secuencia de números primoriales: término n-ésimo (desde 0), lista, suma y promedio. | implementada-tanda-08 | tanda-08 | 528 |
+| 537 | `numeros-de-mersenne` | `mersenne-numbers` | Núcleo | Secuencia de números de Mersenne: término n-ésimo (desde 0), lista, suma y promedio. | implementada-tanda-08 | tanda-08 | 529 |
+| 538 | `numeros-de-fermat` | `fermat-numbers` | Núcleo | Secuencia de números de Fermat: término n-ésimo (desde 0), lista, suma y promedio. | implementada-tanda-08 | tanda-08 | 530 |
+| 539 | `secuencia-recaman` | `recaman-sequence` | Núcleo | Secuencia de números Recamán: término n-ésimo (desde 0), lista, suma y promedio. | implementada-tanda-08 | tanda-08 | 531 |
+| 540 | `secuencia-stern` | `stern-sequence` | Núcleo | Secuencia de números Stern: término n-ésimo (desde 0), lista, suma y promedio. | implementada-tanda-08 | tanda-08 | 532 |
+| 541 | `secuencia-particiones` | `partition-sequence` | Núcleo | Secuencia de números particiones de enteros: término n-ésimo (desde 0), lista, suma y promedio. | implementada-tanda-08 | tanda-08 | 533 |
+| 542 | `numeros-de-bell` | `bell-numbers` | Núcleo | Secuencia de números de Bell: término n-ésimo (desde 0), lista, suma y promedio. | implementada-tanda-08 | tanda-08 | 534 |
+| 543 | `secuencia-motzkin` | `motzkin-sequence` | Núcleo | Secuencia de números Motzkin: término n-ésimo (desde 0), lista, suma y promedio. | implementada-tanda-08 | tanda-08 | 535 |
+| 544 | `constante-pi` | `pi-constant` | Núcleo | Constante matemática pi (π): valor, múltiplos, fracciones y potencias. | implementada-tanda-08 | tanda-08 | 536 |
+| 545 | `constante-e` | `e-constant` | Núcleo | Constante matemática e (Euler): valor, múltiplos, fracciones y potencias. | implementada-tanda-08 | tanda-08 | 537 |
+| 546 | `constante-tau` | `tau-constant` | Núcleo | Constante matemática tau (τ = 2π): valor, múltiplos, fracciones y potencias. | implementada-tanda-08 | tanda-08 | 538 |
+| 547 | `numero-aureo` | `golden-ratio` | Núcleo | Constante matemática áureo (φ): valor, múltiplos, fracciones y potencias. | implementada-tanda-08 | tanda-08 | 539 |
+| 548 | `raiz-de-dos` | `square-root-of-two` | Núcleo | Constante matemática raíz cuadrada de dos: valor, múltiplos, fracciones y potencias. | implementada-tanda-08 | tanda-08 | 540 |
+| 549 | `raiz-de-tres` | `square-root-of-three` | Núcleo | Constante matemática raíz cuadrada de tres: valor, múltiplos, fracciones y potencias. | implementada-tanda-08 | tanda-08 | 541 |
+| 550 | `constante-de-euler-mascheroni` | `euler-mascheroni-constant` | Núcleo | Constante matemática de Euler-Mascheroni (γ): valor, múltiplos, fracciones y potencias. | implementada-tanda-08 | tanda-08 | 542 |
+| 551 | `constante-de-catalan` | `catalan-constant` | Núcleo | Constante matemática de Catalan (G): valor, múltiplos, fracciones y potencias. | implementada-tanda-08 | tanda-08 | 543 |
+| 552 | `constante-de-apery` | `apery-constant` | Núcleo | Constante matemática de Apéry (ζ(3)): valor, múltiplos, fracciones y potencias. | implementada-tanda-08 | tanda-08 | 544 |
+| 553 | `constante-de-khinchin` | `khinchin-constant` | Núcleo | Constante matemática de Khinchin: valor, múltiplos, fracciones y potencias. | implementada-tanda-08 | tanda-08 | 545 |
+| 554 | `numero-plastico` | `plastic-number` | Núcleo | Constante matemática plástico: valor, múltiplos, fracciones y potencias. | implementada-tanda-08 | tanda-08 | 546 |
+| 555 | `constante-de-feigenbaum` | `feigenbaum-constant` | Núcleo | Constante matemática de Feigenbaum (δ): valor, múltiplos, fracciones y potencias. | implementada-tanda-08 | tanda-08 | 547 |
+| 556 | `constante-de-champernowne` | `champernowne-constant` | Núcleo | Constante matemática de Champernowne: valor, múltiplos, fracciones y potencias. | implementada-tanda-08 | tanda-08 | 548 |
+| 557 | `constante-de-mills` | `mills-constant` | Núcleo | Constante matemática de Mills: valor, múltiplos, fracciones y potencias. | implementada-tanda-08 | tanda-08 | 549 |
+| 558 | `base-dos` | `base-two` | Núcleo | Números en base 2: convertir desde y hacia decimal, sumar y validar dígitos. | implementada-tanda-08 | tanda-08 | 550 |
+| 559 | `base-tres` | `base-three` | Núcleo | Números en base 3: convertir desde y hacia decimal, sumar y validar dígitos. | implementada-tanda-08 | tanda-08 | 551 |
+| 560 | `base-cuatro` | `base-four` | Núcleo | Números en base 4: convertir desde y hacia decimal, sumar y validar dígitos. | implementada-tanda-08 | tanda-08 | 552 |
+| 561 | `base-cinco` | `base-five` | Núcleo | Números en base 5: convertir desde y hacia decimal, sumar y validar dígitos. | implementada-tanda-08 | tanda-08 | 553 |
+| 562 | `base-seis` | `base-six` | Núcleo | Números en base 6: convertir desde y hacia decimal, sumar y validar dígitos. | implementada-tanda-08 | tanda-08 | 554 |
+| 563 | `base-siete` | `base-seven` | Núcleo | Números en base 7: convertir desde y hacia decimal, sumar y validar dígitos. | implementada-tanda-08 | tanda-08 | 555 |
+| 564 | `base-ocho` | `base-eight` | Núcleo | Números en base 8: convertir desde y hacia decimal, sumar y validar dígitos. | implementada-tanda-08 | tanda-08 | 556 |
+| 565 | `base-nueve` | `base-nine` | Núcleo | Números en base 9: convertir desde y hacia decimal, sumar y validar dígitos. | implementada-tanda-08 | tanda-08 | 557 |
+| 566 | `base-once` | `base-eleven` | Núcleo | Números en base 11: convertir desde y hacia decimal, sumar y validar dígitos. | implementada-tanda-08 | tanda-08 | 558 |
+| 567 | `base-doce` | `base-twelve` | Núcleo | Números en base 12: convertir desde y hacia decimal, sumar y validar dígitos. | implementada-tanda-08 | tanda-08 | 559 |
+| 568 | `base-dieciseis` | `base-sixteen` | Núcleo | Números en base 16: convertir desde y hacia decimal, sumar y validar dígitos. | implementada-tanda-08 | tanda-08 | 560 |
+| 569 | `base-veinte` | `base-twenty` | Núcleo | Números en base 20: convertir desde y hacia decimal, sumar y validar dígitos. | implementada-tanda-08 | tanda-08 | 561 |
+| 570 | `base-treinta-y-dos` | `base-thirty-two` | Núcleo | Números en base 32: convertir desde y hacia decimal, sumar y validar dígitos. | implementada-tanda-08 | tanda-08 | 562 |
+| 571 | `base-treinta-y-seis` | `base-thirty-six` | Núcleo | Números en base 36: convertir desde y hacia decimal, sumar y validar dígitos. | implementada-tanda-08 | tanda-08 | 563 |
+| 572 | `suavizado-cuadratico-entrada` | `ease-in-quad` | Núcleo | Suavizado cuadrático de entrada: aplicar en [0,1], inversa, derivada y muestreo. | implementada-tanda-08 | tanda-08 | 564 |
+| 573 | `suavizado-cuadratico-salida` | `ease-out-quad` | Núcleo | Suavizado cuadrático de salida: aplicar en [0,1], inversa, derivada y muestreo. | implementada-tanda-08 | tanda-08 | 565 |
+| 574 | `suavizado-cuadratico-ambos` | `ease-in-out-quad` | Núcleo | Suavizado cuadrático de entrada y salida: aplicar en [0,1], inversa, derivada y muestreo. | implementada-tanda-08 | tanda-08 | 566 |
+| 575 | `suavizado-cubico-entrada` | `ease-in-cubic` | Núcleo | Suavizado cúbico de entrada: aplicar en [0,1], inversa, derivada y muestreo. | implementada-tanda-08 | tanda-08 | 567 |
+| 576 | `suavizado-cubico-salida` | `ease-out-cubic` | Núcleo | Suavizado cúbico de salida: aplicar en [0,1], inversa, derivada y muestreo. | implementada-tanda-09 | tanda-09 | 568 |
+| 577 | `suavizado-cubico-ambos` | `ease-in-out-cubic` | Núcleo | Suavizado cúbico de entrada y salida: aplicar en [0,1], inversa, derivada y muestreo. | implementada-tanda-09 | tanda-09 | 569 |
+| 578 | `suavizado-seno-entrada` | `ease-in-sine` | Núcleo | Suavizado seno de entrada: aplicar en [0,1], inversa, derivada y muestreo. | implementada-tanda-09 | tanda-09 | 570 |
+| 579 | `suavizado-seno-salida` | `ease-out-sine` | Núcleo | Suavizado seno de salida: aplicar en [0,1], inversa, derivada y muestreo. | implementada-tanda-09 | tanda-09 | 571 |
+| 580 | `suavizado-seno-ambos` | `ease-in-out-sine` | Núcleo | Suavizado seno de entrada y salida: aplicar en [0,1], inversa, derivada y muestreo. | implementada-tanda-09 | tanda-09 | 572 |
+| 581 | `suavizado-exponencial-salida` | `ease-out-expo` | Núcleo | Suavizado exponencial de salida: aplicar en [0,1], inversa, derivada y muestreo. | implementada-tanda-09 | tanda-09 | 573 |
+| 582 | `suavizado-circular-salida` | `ease-out-circ` | Núcleo | Suavizado circular de salida: aplicar en [0,1], inversa, derivada y muestreo. | implementada-tanda-09 | tanda-09 | 574 |
+| 583 | `suavizado-rebote-salida` | `ease-out-bounce` | Núcleo | Suavizado rebote de salida: aplicar en [0,1], inversa, derivada y muestreo. | implementada-tanda-09 | tanda-09 | 575 |
+| 584 | `suavizado-elastico-salida` | `ease-out-elastic` | Núcleo | Suavizado elástico de salida: aplicar en [0,1], inversa, derivada y muestreo. | implementada-tanda-09 | tanda-09 | 576 |
+| 585 | `suavizado-retroceso-salida` | `ease-out-back` | Núcleo | Suavizado retroceso de salida: aplicar en [0,1], inversa, derivada y muestreo. | implementada-tanda-09 | tanda-09 | 577 |
+| 586 | `figura-circulo` | `circle-figure` | Núcleo | Geometría de círculo (radio): área, perímetro y medida extra. | implementada-tanda-09 | tanda-09 | 578 |
+| 587 | `figura-elipse` | `ellipse-figure` | Núcleo | Geometría de elipse (semiejes a, b): área, perímetro y medida extra. | implementada-tanda-09 | tanda-09 | 579 |
+| 588 | `figura-triangulo-equilatero` | `equilateral-triangle-figure` | Núcleo | Geometría de triángulo equilátero (lado): área, perímetro y medida extra. | implementada-tanda-09 | tanda-09 | 580 |
+| 589 | `figura-rectangulo` | `rectangle-figure` | Núcleo | Geometría de rectángulo (ancho, alto): área, perímetro y medida extra. | implementada-tanda-09 | tanda-09 | 581 |
+| 590 | `figura-rombo` | `rhombus-figure` | Núcleo | Geometría de rombo (diagonales): área, perímetro y medida extra. | implementada-tanda-09 | tanda-09 | 582 |
+| 591 | `figura-trapecio` | `trapezoid-figure` | Núcleo | Geometría de trapecio isósceles (bases y altura): área, perímetro y medida extra. | implementada-tanda-09 | tanda-09 | 583 |
+| 592 | `figura-pentagono-regular` | `regular-pentagon-figure` | Núcleo | Geometría de pentágono regular (lado): área, perímetro y medida extra. | implementada-tanda-09 | tanda-09 | 584 |
+| 593 | `figura-hexagono-regular` | `regular-hexagon-figure` | Núcleo | Geometría de hexágono regular (lado): área, perímetro y medida extra. | implementada-tanda-09 | tanda-09 | 585 |
+| 594 | `figura-octagono-regular` | `regular-octagon-figure` | Núcleo | Geometría de octágono regular (lado): área, perímetro y medida extra. | implementada-tanda-09 | tanda-09 | 586 |
+| 595 | `figura-sector-circular` | `circular-sector-figure` | Núcleo | Geometría de sector circular (radio, grados): área, perímetro y medida extra. | implementada-tanda-09 | tanda-09 | 587 |
+| 596 | `solido-esfera` | `sphere-solid` | Núcleo | Geometría de esfera (radio): volumen, superficie y medida extra. | implementada-tanda-09 | tanda-09 | 588 |
+| 597 | `solido-cilindro` | `cylinder-solid` | Núcleo | Geometría de cilindro (radio, altura): volumen, superficie y medida extra. | implementada-tanda-09 | tanda-09 | 589 |
+| 598 | `solido-cono` | `cone-solid` | Núcleo | Geometría de cono (radio, altura): volumen, superficie y medida extra. | implementada-tanda-09 | tanda-09 | 590 |
+| 599 | `solido-cubo` | `cube-solid` | Núcleo | Geometría de cubo (lado): volumen, superficie y medida extra. | implementada-tanda-09 | tanda-09 | 591 |
+| 600 | `solido-piramide-cuadrada` | `square-pyramid-solid` | Núcleo | Geometría de pirámide cuadrada (lado, altura): volumen, superficie y medida extra. | implementada-tanda-09 | tanda-09 | 592 |
+| 601 | `solido-toro` | `torus-solid` | Núcleo | Geometría de toro (radio mayor, radio menor): volumen, superficie y medida extra. | implementada-tanda-09 | tanda-09 | 593 |
+| 602 | `conversion-millas-kilometros` | `miles-to-kilometers` | Núcleo | Conversión de millas a kilómetros: convertir, inverso y tabla de valores. | implementada-tanda-09 | tanda-09 | 594 |
+| 603 | `conversion-pies-metros` | `feet-to-meters` | Núcleo | Conversión de pies a metros: convertir, inverso y tabla de valores. | implementada-tanda-09 | tanda-09 | 595 |
+| 604 | `conversion-pulgadas-centimetros` | `inches-to-centimeters` | Núcleo | Conversión de pulgadas a centímetros: convertir, inverso y tabla de valores. | implementada-tanda-09 | tanda-09 | 596 |
+| 605 | `conversion-libras-kilogramos` | `pounds-to-kilograms` | Núcleo | Conversión de libras a kilogramos: convertir, inverso y tabla de valores. | implementada-tanda-09 | tanda-09 | 597 |
+| 606 | `conversion-galones-litros` | `gallons-to-liters` | Núcleo | Conversión de galones a litros: convertir, inverso y tabla de valores. | implementada-tanda-09 | tanda-09 | 598 |
+| 607 | `conversion-fahrenheit-celsius` | `fahrenheit-to-celsius` | Núcleo | Conversión de grados Fahrenheit a Celsius: convertir, inverso y tabla de valores. | implementada-tanda-09 | tanda-09 | 599 |
+| 608 | `distribucion-normal` | `normal-distribution` | Núcleo | Distribución normal (media, desviación): densidad, acumulada, media y varianza. | implementada-tanda-09 | tanda-09 | 600 |
+| 609 | `distribucion-exponencial` | `exponential-distribution` | Núcleo | Distribución exponencial (tasa λ): densidad, acumulada, media y varianza. | implementada-tanda-09 | tanda-09 | 601 |
+| 610 | `distribucion-poisson` | `poisson-distribution` | Núcleo | Distribución Poisson (λ): densidad, acumulada, media y varianza. | implementada-tanda-09 | tanda-09 | 602 |
+| 611 | `distribucion-uniforme` | `uniform-distribution` | Núcleo | Distribución uniforme continua (a, b): densidad, acumulada, media y varianza. | implementada-tanda-09 | tanda-09 | 603 |
+| 612 | `distribucion-laplace` | `laplace-distribution` | Núcleo | Distribución Laplace (posición, escala): densidad, acumulada, media y varianza. | implementada-tanda-09 | tanda-09 | 604 |
+| 613 | `distribucion-logistica` | `logistic-distribution` | Núcleo | Distribución logística (posición, escala): densidad, acumulada, media y varianza. | implementada-tanda-09 | tanda-09 | 605 |
+| 614 | `distribucion-cauchy` | `cauchy-distribution` | Núcleo | Distribución Cauchy (posición, escala; media y varianza no definidas: null): densidad, acumulada, media y varianza. | implementada-tanda-09 | tanda-09 | 606 |
+| 615 | `distribucion-weibull` | `weibull-distribution` | Núcleo | Distribución Weibull (forma k, escala λ): densidad, acumulada, media y varianza. | implementada-tanda-09 | tanda-09 | 607 |
+| 616 | `distribucion-gamma` | `gamma-distribution` | Núcleo | Distribución gamma (forma k, escala θ): densidad, acumulada, media y varianza. | implementada-tanda-09 | tanda-09 | 608 |
+| 617 | `distribucion-beta` | `beta-distribution` | Núcleo | Distribución beta (α, β) en [0,1]: densidad, acumulada, media y varianza. | implementada-tanda-09 | tanda-09 | 609 |
+| 618 | `distribucion-geometrica` | `geometric-distribution` | Núcleo | Distribución geométrica (p; intentos hasta el primer éxito): densidad, acumulada, media y varianza. | implementada-tanda-09 | tanda-09 | 610 |
+| 619 | `distribucion-pareto` | `pareto-distribution` | Núcleo | Distribución Pareto (mínimo xm, forma α): densidad, acumulada, media y varianza. | implementada-tanda-09 | tanda-09 | 611 |
+| 620 | `cifrado-cesar-1` | `caesar-cipher-1` | Datos | Cifrado César con desplazamiento fijo de 1: cifrar, descifrar y aplicar varias veces. | implementada-tanda-09 | tanda-09 | 612 |
+| 621 | `cifrado-cesar-2` | `caesar-cipher-2` | Datos | Cifrado César con desplazamiento fijo de 2: cifrar, descifrar y aplicar varias veces. | implementada-tanda-09 | tanda-09 | 613 |
+| 622 | `cifrado-cesar-3` | `caesar-cipher-3` | Datos | Cifrado César con desplazamiento fijo de 3: cifrar, descifrar y aplicar varias veces. | implementada-tanda-09 | tanda-09 | 614 |
+| 623 | `cifrado-cesar-4` | `caesar-cipher-4` | Datos | Cifrado César con desplazamiento fijo de 4: cifrar, descifrar y aplicar varias veces. | implementada-tanda-09 | tanda-09 | 615 |
+| 624 | `cifrado-cesar-5` | `caesar-cipher-5` | Datos | Cifrado César con desplazamiento fijo de 5: cifrar, descifrar y aplicar varias veces. | implementada-tanda-09 | tanda-09 | 616 |
+| 625 | `cifrado-cesar-6` | `caesar-cipher-6` | Datos | Cifrado César con desplazamiento fijo de 6: cifrar, descifrar y aplicar varias veces. | implementada-tanda-09 | tanda-09 | 617 |
+| 626 | `cifrado-cesar-7` | `caesar-cipher-7` | Datos | Cifrado César con desplazamiento fijo de 7: cifrar, descifrar y aplicar varias veces. | implementada-tanda-09 | tanda-09 | 618 |
+| 627 | `cifrado-cesar-8` | `caesar-cipher-8` | Datos | Cifrado César con desplazamiento fijo de 8: cifrar, descifrar y aplicar varias veces. | implementada-tanda-09 | tanda-09 | 619 |
+| 628 | `cifrado-cesar-9` | `caesar-cipher-9` | Datos | Cifrado César con desplazamiento fijo de 9: cifrar, descifrar y aplicar varias veces. | implementada-tanda-09 | tanda-09 | 620 |
+| 629 | `cifrado-cesar-10` | `caesar-cipher-10` | Datos | Cifrado César con desplazamiento fijo de 10: cifrar, descifrar y aplicar varias veces. | implementada-tanda-09 | tanda-09 | 621 |
+| 630 | `cifrado-cesar-11` | `caesar-cipher-11` | Datos | Cifrado César con desplazamiento fijo de 11: cifrar, descifrar y aplicar varias veces. | implementada-tanda-09 | tanda-09 | 622 |
+| 631 | `cifrado-cesar-12` | `caesar-cipher-12` | Datos | Cifrado César con desplazamiento fijo de 12: cifrar, descifrar y aplicar varias veces. | implementada-tanda-09 | tanda-09 | 623 |
+| 632 | `cifrado-cesar-13` | `caesar-cipher-13` | Datos | Cifrado César con desplazamiento fijo de 13: cifrar, descifrar y aplicar varias veces. | implementada-tanda-09 | tanda-09 | 624 |
+| 633 | `codificacion-base32` | `base32-encoding` | Datos | Codificación Base32 (RFC 4648): codificar, decodificar y validar. | implementada-tanda-09 | tanda-09 | 625 |
+| 634 | `codificacion-base58` | `base58-encoding` | Datos | Codificación Base58 (alfabeto Bitcoin): codificar, decodificar y validar. | implementada-tanda-09 | tanda-09 | 626 |
+| 635 | `codificacion-base62` | `base62-encoding` | Datos | Codificación Base62: codificar, decodificar y validar. | implementada-tanda-09 | tanda-09 | 627 |
+| 636 | `codificacion-base64` | `base64-encoding` | Datos | Codificación Base64 (RFC 4648): codificar, decodificar y validar. | implementada-tanda-09 | tanda-09 | 628 |
+| 637 | `codificacion-base85` | `base85-encoding` | Datos | Codificación Base85 (Ascii85): codificar, decodificar y validar. | implementada-tanda-09 | tanda-09 | 629 |
+| 638 | `codificacion-base45` | `base45-encoding` | Datos | Codificación Base45 (RFC 9285): codificar, decodificar y validar. | implementada-tanda-09 | tanda-09 | 630 |
+| 639 | `codigo-morse` | `morse-code` | Datos | Codificación código Morse internacional: codificar, decodificar y validar. | implementada-tanda-09 | tanda-09 | 631 |
+| 640 | `texto-binario` | `binary-text` | Datos | Codificación texto en binario (bytes de 8 bits): codificar, decodificar y validar. | implementada-tanda-09 | tanda-09 | 632 |
+| 641 | `texto-hexadecimal` | `hex-text` | Datos | Codificación texto en hexadecimal: codificar, decodificar y validar. | implementada-tanda-09 | tanda-09 | 633 |
+| 642 | `texto-octal` | `octal-text` | Datos | Codificación texto en octal (bytes de 3 dígitos): codificar, decodificar y validar. | implementada-tanda-09 | tanda-09 | 634 |
+| 643 | `codificacion-url` | `url-encoding` | Datos | Codificación codificación porcentual de URL: codificar, decodificar y validar. | implementada-tanda-09 | tanda-09 | 635 |
+| 644 | `entidades-html` | `html-entities` | Datos | Codificación entidades HTML: codificar, decodificar y validar. | implementada-tanda-09 | tanda-09 | 636 |
+| 645 | `cifrado-rot47` | `rot47-cipher` | Datos | Codificación ROT47 (imprimibles ASCII): codificar, decodificar y validar. | implementada-tanda-09 | tanda-09 | 637 |
+| 646 | `cifrado-atbash` | `atbash-cipher` | Datos | Codificación Atbash (alfabeto invertido): codificar, decodificar y validar. | implementada-tanda-09 | tanda-09 | 638 |
+| 647 | `texto-braille` | `braille-text` | Datos | Codificación texto en braille Unicode (letras y puntuación básica): codificar, decodificar y validar. | implementada-tanda-09 | tanda-09 | 639 |
+| 648 | `texto-leet` | `leet-text` | Datos | Codificación texto leet (1337): codificar, decodificar y validar. | implementada-tanda-09 | tanda-09 | 640 |
+| 649 | `cifrado-vigenere` | `vigenere-cipher` | Datos | Cifrado Vigenère con clave de texto: codificar, decodificar y validar la clave. | implementada-tanda-09 | tanda-09 | 641 |
+| 650 | `cifrado-afin` | `affine-cipher` | Datos | Cifrado afín E(x)=(a·x+b) mod 26 con a coprimo con 26: codificar, decodificar y validar parámetros. | implementada-tanda-09 | tanda-09 | 642 |
+| 651 | `caso-camel` | `camel-case` | Datos | Caso de texto camelCase: convertir, detectar y separar palabras. | implementada-tanda-09 | tanda-09 | 643 |
+| 652 | `caso-pascal` | `pascal-case` | Datos | Caso de texto PascalCase: convertir, detectar y separar palabras. | implementada-tanda-09 | tanda-09 | 644 |
+| 653 | `caso-kebab` | `kebab-case` | Datos | Caso de texto kebab-case: convertir, detectar y separar palabras. | implementada-tanda-09 | tanda-09 | 645 |
+| 654 | `caso-serpiente` | `snake-case` | Datos | Caso de texto snake_case: convertir, detectar y separar palabras. | implementada-tanda-09 | tanda-09 | 646 |
+| 655 | `caso-constante` | `constant-case` | Datos | Caso de texto CONSTANT_CASE: convertir, detectar y separar palabras. | implementada-tanda-09 | tanda-09 | 647 |
+| 656 | `caso-titulo` | `title-case` | Datos | Caso de texto Title Case: convertir, detectar y separar palabras. | implementada-tanda-09 | tanda-09 | 648 |
+| 657 | `caso-oracion` | `sentence-case` | Datos | Caso de texto Sentence case: convertir, detectar y separar palabras. | implementada-tanda-09 | tanda-09 | 649 |
+| 658 | `caso-alternado` | `alternating-case` | Datos | Caso de texto aLtErNaDo: convertir, detectar y separar palabras. | implementada-tanda-09 | tanda-09 | 650 |
+| 659 | `caso-invertido` | `swap-case` | Datos | Caso de texto iNVERTIDO (mayúsculas/minúsculas): convertir, detectar y separar palabras. | implementada-tanda-09 | tanda-09 | 651 |
+| 660 | `caso-tren` | `train-case` | Datos | Caso de texto Train-Case: convertir, detectar y separar palabras. | implementada-tanda-09 | tanda-09 | 652 |
+| 661 | `caso-punto` | `dot-case` | Datos | Caso de texto dot.case: convertir, detectar y separar palabras. | implementada-tanda-09 | tanda-09 | 653 |
+| 662 | `caso-ruta` | `path-case` | Datos | Caso de texto path/case: convertir, detectar y separar palabras. | implementada-tanda-09 | tanda-09 | 654 |
+| 663 | `validador-isbn-10` | `isbn-10-validator` | Datos | Validador de ISBN-10: comprobar dígito/formato, limpiar y formatear. | implementada-tanda-09 | tanda-09 | 655 |
+| 664 | `validador-isbn-13` | `isbn-13-validator` | Datos | Validador de ISBN-13: comprobar dígito/formato, limpiar y formatear. | implementada-tanda-09 | tanda-09 | 656 |
+| 665 | `validador-issn` | `issn-validator` | Datos | Validador de ISSN: comprobar dígito/formato, limpiar y formatear. | implementada-tanda-09 | tanda-09 | 657 |
+| 666 | `validador-imei` | `imei-validator` | Datos | Validador de IMEI: comprobar dígito/formato, limpiar y formatear. | implementada-tanda-09 | tanda-09 | 658 |
+| 667 | `validador-mac` | `mac-address-validator` | Datos | Validador de dirección MAC: comprobar dígito/formato, limpiar y formatear. | implementada-tanda-09 | tanda-09 | 659 |
+| 668 | `validador-uuid` | `uuid-validator` | Datos | Validador de UUID: comprobar dígito/formato, limpiar y formatear. | implementada-tanda-09 | tanda-09 | 660 |
+| 669 | `validador-ipv4` | `ipv4-validator` | Datos | Validador de dirección IPv4: comprobar dígito/formato, limpiar y formatear. | implementada-tanda-09 | tanda-09 | 661 |
+| 670 | `validador-ipv6` | `ipv6-validator` | Datos | Validador de dirección IPv6: comprobar dígito/formato, limpiar y formatear. | implementada-tanda-09 | tanda-09 | 662 |
+| 671 | `validador-iban` | `iban-validator` | Datos | Validador de IBAN: comprobar dígito/formato, limpiar y formatear. | implementada-tanda-09 | tanda-09 | 663 |
+| 672 | `validador-vin` | `vin-validator` | Datos | Validador de VIN (número de serie vehicular): comprobar dígito/formato, limpiar y formatear. | implementada-tanda-09 | tanda-09 | 664 |
+| 673 | `validador-isin` | `isin-validator` | Datos | Validador de ISIN: comprobar dígito/formato, limpiar y formatear. | implementada-tanda-09 | tanda-09 | 665 |
+| 674 | `validador-ean-8` | `ean-8-validator` | Datos | Validador de EAN-8: comprobar dígito/formato, limpiar y formatear. | implementada-tanda-09 | tanda-09 | 666 |
+| 675 | `validador-doi` | `doi-validator` | Datos | Validador de DOI: comprobar dígito/formato, limpiar y formatear. | implementada-tanda-09 | tanda-09 | 667 |
 | 676 | `validador-orcid` | `orcid-validator` | Datos | Validador de ORCID: comprobar dígito/formato, limpiar y formatear. | pendiente | tanda-10 | 668 |
 | 677 | `ordenamiento-burbuja` | `bubble-sort` | Datos | Ordenamiento por burbuja: ordenar ascendente, descendente y comprobar si ya está ordenado. | pendiente | tanda-10 | 669 |
 | 678 | `ordenamiento-insercion` | `insertion-sort` | Datos | Ordenamiento por inserción: ordenar ascendente, descendente y comprobar si ya está ordenado. | pendiente | tanda-10 | 670 |

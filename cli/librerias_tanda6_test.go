@@ -12,8 +12,8 @@ import (
 
 func TestLibreriasTanda6Paridad(t *testing.T) {
 	registerLibs()
-	if len(libDefs) != 475 {
-		t.Fatalf("catálogo: %d módulos, quiero 475 (275 hasta tanda-05 + 100 tanda-06)", len(libDefs))
+	if len(libDefs) != 675 {
+		t.Fatalf("catálogo: %d módulos, quiero 675 (275 hasta tanda-05 + 100 tanda-06)", len(libDefs))
 	}
 	casos := []struct{ es, en, codigoES, codigoEN, esperado string }{
 		{"repartos", "deliveries", "imprimir(repartos.costo_distancia(100, 10, 5))", "print(deliveries.delivery_cost(100, 10, 5))", "510"},

@@ -1,17 +1,17 @@
 # Librerías Brakvo — estado real
 
-**475 módulos implementados hoy**: 25 del editor (tanda-01) + 450 escritos
-en Brakvo puro (tanda-02 26–50, tanda-03 51–75, tanda-04 76–175, tanda-05 176–275, tanda-06 276–375, tanda-07 376–475). La meta anunciada
+**675 módulos implementados hoy**: 25 del editor (tanda-01) + 650 escritos
+en Brakvo puro (tanda-02 26–50, tanda-03 51–75, tanda-04 76–175, tanda-05 176–275, tanda-06 276–375, tanda-07 376–475, tanda-08 476–575, tanda-09 576–675). La meta anunciada
 es **1,506**; el registro (`registro/catalogo.json`) tiene 1,514 entradas
 porque la tanda-01 añadió los 8 módulos reales que faltaban en el
-catálogo. **1,039 entradas están pendientes**: nada pendiente se presenta
+catálogo. **839 entradas están pendientes**: nada pendiente se presenta
 aquí como implementado.
 
 ## Archivos
 
 | Archivo | Qué es |
 |---|---|
-| `LISTA-1506.md` / `LISTA-1506.json` | Lista priorizada ES/EN con estado real. 1–25 tanda-01, 26–50 tanda-02, 51–75 tanda-03 y 76–175 tanda-04 y 176–275 tanda-05 y 276–375 tanda-06 y 376–475 tanda-07 implementadas; resto pendiente en tandas de 100. |
+| `LISTA-1506.md` / `LISTA-1506.json` | Lista priorizada ES/EN con estado real. 1–25 tanda-01, 26–50 tanda-02, 51–75 tanda-03 y 76–175 tanda-04 y 176–275 tanda-05 y 276–375 tanda-06 y 376–475 tanda-07 y 476–575 tanda-08 y 576–675 tanda-09 implementadas; resto pendiente en tandas de 100. |
 | `tanda-01/manifiesto.json` | Los 25 módulos del editor con funciones y ejemplo ES/EN. |
 | `tanda-02/*.brakvo` | Las 25 librerías tanda-02 **en nuestro lenguaje**: fuente única, con sus `prueba` adentro. |
 | `tanda-02/generar-embebido.mjs` | Embebe esas fuentes tal cual en CLI, compilado y web. Sin puentes. |
@@ -31,7 +31,13 @@ aquí como implementado.
 | `tanda-07/*.brakvo` | Las 100 librerías tanda-07 **en nuestro lenguaje**: fuente única, con sus `prueba` adentro. |
 | `tanda-07/generar-embebido.mjs` | Embebe esas fuentes tal cual en CLI, compilado y web. Sin puentes. |
 | `tanda-07/pruebas.mjs` | Sonda real por módulo ES+EN en web; misma sonda en CLI: `cli/librerias_tanda7_test.go`. |
-| `generar-lista.mjs` | Regenera lista desde catálogo + página + fuentes tanda-02/03/04/05/06/07. |
+| `tanda-08/*.brakvo` | Las 100 librerías tanda-08 **en nuestro lenguaje**: fuente única, con sus `prueba` adentro. |
+| `tanda-08/generar-embebido.mjs` | Embebe esas fuentes tal cual en CLI, compilado y web. Sin puentes. |
+| `tanda-08/pruebas.mjs` | Sonda real por módulo ES+EN en web; misma sonda en CLI: `cli/librerias_tanda8_test.go`. |
+| `tanda-09/*.brakvo` | Las 100 librerías tanda-09 **en nuestro lenguaje**: fuente única, con sus `prueba` adentro. |
+| `tanda-09/generar-embebido.mjs` | Embebe esas fuentes tal cual en CLI, compilado y web. Sin puentes. |
+| `tanda-09/pruebas.mjs` | Sonda real por módulo ES+EN en web; misma sonda en CLI: `cli/librerias_tanda9_test.go`. |
+| `generar-lista.mjs` | Regenera lista desde catálogo + página + fuentes tanda-02/03/04/05/06/07/08/09. |
 
 ## Cómo se verifica
 
@@ -45,14 +51,16 @@ node librerias/tanda-04/pruebas.mjs            # 100/100 ES+EN web
 node librerias/tanda-05/pruebas.mjs            # 100/100 ES+EN web
 node librerias/tanda-06/pruebas.mjs            # 100/100 ES+EN web
 node librerias/tanda-07/pruebas.mjs            # 100/100 ES+EN web
+node librerias/tanda-08/pruebas.mjs            # 100/100 ES+EN web
+node librerias/tanda-09/pruebas.mjs            # 100/100 ES+EN web
 brakvo probar librerias/tanda-02/conjuntos.brakvo
-node pruebas-librerias.mjs                     # catálogo 475 + motor
+node pruebas-librerias.mjs                     # catálogo 675 + motor
 ```
 
 ## Regla de estado
 
 - Implementada = se importa con `usar "x"` / `use "x"` en web, CLI y
-  compilado, ES y EN, con prueba que corre. Hoy son exactamente 475.
+  compilado, ES y EN, con prueba que corre. Hoy son exactamente 675.
 - `pendiente`: en el catálogo pero no en el lenguaje; `estado: "listo"`
   en `catalogo.json` no basta.
 - Al completar una tanda: prueba corriendo, regenerar lista/embebido y

@@ -1,0 +1,37 @@
+// brakvo:es
+// modulo: balanceo-aleatorio-con-semilla | seeded-random-balancing | funciones: elegir=choose, distribuir=distribute, algoritmo=algorithm, descripcion=description
+// Balanceo aleatorio con semilla: generador congruencial determinista, misma semilla da el mismo reparto; distribuir simula la secuencia completa.
+funcion algoritmo() { retorna "aleatorio-con-semilla" }
+funcion descripcion() { retorna "Azar determinista: la misma semilla da el mismo reparto." }
+funcion _siguiente(s) { retorna ((entero(absoluto(s)) % 1000003) * 48271 + 11) % 1000003 }
+funcion elegir(semilla, servidores) { retorna _siguiente(semilla) % maximo(1, entero(servidores)) }
+funcion distribuir(peticiones, servidores, semilla) {
+    sea n = maximo(1, entero(servidores))
+    sea conteo = []
+    para i en 0..n { conteo = conteo + [0] }
+    sea s = entero(absoluto(semilla))
+    para p en 0..maximo(0, entero(peticiones)) {
+        s = _siguiente(s)
+        sea servidor = s % n
+        conteo[servidor] = conteo[servidor] + 1
+    }
+    retorna conteo
+}
+
+sea choose = elegir
+sea distribute = distribuir
+sea algorithm = algoritmo
+sea description = descripcion
+
+prueba "balanceo-aleatorio-con-semilla" {
+    afirma algoritmo() == "aleatorio-con-semilla"
+    afirma elegir(42, 3) == 0
+    afirma elegir(42, 3) == elegir(42, 3)
+    afirma distribuir(90, 3, 42) == [38, 27, 25]
+    afirma distribuir(50, 5, 7) == [7, 13, 7, 15, 8]
+    afirma distribuir(90, 3, 42) == distribuir(90, 3, 42)
+    afirma choose(42, 3) == elegir(42, 3)
+    afirma distribute(90, 3, 42) == distribuir(90, 3, 42)
+    afirma algorithm() == algoritmo()
+    afirma description() == descripcion()
+}

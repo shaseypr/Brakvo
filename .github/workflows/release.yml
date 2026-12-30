@@ -39,8 +39,8 @@ jobs:
           chmod +x dist/binarios/brakvo-*
           ./dist/binarios/brakvo-linux-amd64 --version | tee /tmp/version.txt
           grep -F $VERSION /tmp/version.txt
-          ./dist/binarios/brakvo-linux-amd64 ejemplos/01-hola.brakvo
-          printf 'Brakvo v%s\nUso: brakvo --version\nUso: brakvo ejemplos/01-hola.brakvo\nUso: brakvo tu-programa.brakvo\nEn macOS/Linux/Android: chmod +x brakvo-* si hace falta.\nVerifica SHA-256 con manifiesto.json.\n' $VERSION > dist/LEEME.txt
+          ./dist/binarios/brakvo-linux-amd64 ejecutar ejemplos/01-hola.brakvo
+          printf 'Brakvo v%s\nUso: brakvo --version\nUso: brakvo ejecutar ejemplos/01-hola.brakvo\nUso: brakvo ejecutar tu-programa.brakvo\nEn macOS/Linux/Android: chmod +x brakvo-* si hace falta.\nVerifica SHA-256 con manifiesto.json.\n' $VERSION > dist/LEEME.txt
           cp -r ejemplos dist/ejemplos
           python3 - <<'PY'
           import hashlib, json, os, zipfile
@@ -68,7 +68,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          printf '## Brakvo v%s\n\nBinarios y ZIP nuevos compilados desde esta etiqueta y verificados en CI: go test, brakvo --version y ejecucion de ejemplos/01-hola.brakvo.\n\nDescargas: Brakvo-%s-binarios.zip con los 9 binarios, ejemplos, LEEME y manifiesto; ZIP por sistema Windows, Mac, Linux, Android y WASM; binarios sueltos para Windows amd64/arm64, macOS Intel/arm64, Linux amd64/arm64, Android arm64, WASI y WebAssembly. manifiesto.json y MANIFIESTO-%s.txt traen SHA-256 y tamano; el manifiesto tambien quedo en docs/descargas/nativo/manifiesto.json.\n\nUso:\n  brakvo --version\n  brakvo ejemplos/01-hola.brakvo\n  brakvo tu-programa.brakvo\nEn macOS/Linux/Android: chmod +x brakvo-* si hace falta.\n' $VERSION $VERSION $VERSION > /tmp/notas.md
+          printf '## Brakvo v%s\n\nBinarios y ZIP nuevos compilados desde esta etiqueta y verificados en CI: go test, brakvo --version y ejecucion de ejemplos/01-hola.brakvo.\n\nDescargas: Brakvo-%s-binarios.zip con los 9 binarios, ejemplos, LEEME y manifiesto; ZIP por sistema Windows, Mac, Linux, Android y WASM; binarios sueltos para Windows amd64/arm64, macOS Intel/arm64, Linux amd64/arm64, Android arm64, WASI y WebAssembly. manifiesto.json y MANIFIESTO-%s.txt traen SHA-256 y tamano; el manifiesto tambien quedo en docs/descargas/nativo/manifiesto.json.\n\nUso:\n  brakvo --version\n  brakvo ejecutar ejemplos/01-hola.brakvo\n  brakvo ejecutar tu-programa.brakvo\nEn macOS/Linux/Android: chmod +x brakvo-* si hace falta.\n' $VERSION $VERSION $VERSION > /tmp/notas.md
           gh release create v$VERSION dist/binarios/* dist/*.zip dist/manifiesto.json dist/MANIFIESTO-$VERSION.txt --title "Brakvo v$VERSION" --notes-file /tmp/notas.md --prerelease --target $GITHUB_SHA
           gh release view v$VERSION --json url,assets
       - name: Actualizar manifiesto en docs

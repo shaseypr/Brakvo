@@ -1,0 +1,29 @@
+// brakvo:es
+// modulo: respaldo-3-2-1 | backup-3-2-1 | funciones: espacio_total=total_storage_gb, tiempo_restauracion=restore_minutes, copias_recomendadas=recommended_copies, retencion_dias=retention_days
+// Regla 3-2-1: minimo 3 copias en 2 medios con 1 fuera del sitio; restaurar desde la copia local a la velocidad de red dada.
+funcion _r2(v) { retorna entero(v * 100 + 0.5) / 100.0 }
+funcion _pct(v) { retorna maximo(0, minimo(100, v)) }
+funcion _techo(v) { si v == entero(v) { retorna entero(v) } retorna entero(v) + 1 }
+funcion _minutos(gb, mbps) { retorna maximo(0, gb) * 1024.0 / (maximo(1, mbps) / 8.0) / 60.0 }
+
+funcion espacio_total(gb, copias) { retorna _r2(maximo(0, gb) * maximo(3, entero(copias))) }
+funcion tiempo_restauracion(gb, mbps) { retorna _r2(_minutos(gb, mbps)) }
+funcion copias_recomendadas() { retorna 3 }
+funcion retencion_dias(copias) { retorna maximo(0, entero(copias)) * 30 }
+
+sea total_storage_gb = espacio_total
+sea restore_minutes = tiempo_restauracion
+sea recommended_copies = copias_recomendadas
+sea retention_days = retencion_dias
+
+prueba "respaldo-3-2-1" {
+    afirma espacio_total(100, 2) == 300
+    afirma espacio_total(100, 4) == 400
+    afirma tiempo_restauracion(100, 800) == 17.07
+    afirma copias_recomendadas() == 3
+    afirma retencion_dias(3) == 90
+    afirma total_storage_gb(100, 2) == espacio_total(100, 2)
+    afirma restore_minutes(100, 800) == tiempo_restauracion(100, 800)
+    afirma recommended_copies() == copias_recomendadas()
+    afirma retention_days(3) == retencion_dias(3)
+}

@@ -1,0 +1,36 @@
+// brakvo:es
+// modulo: metrica-uso-disco | disk-usage-metric | funciones: umbrales=thresholds, nivel=level, es_critico=is_critical, margen_al_critico=margin_to_critical
+// Metrica de uso de disco en %: aviso desde 80 %, critico desde 95 %.
+funcion _r2(v) { si v < 0 { retorna entero(v * 100 - 0.5) / 100.0 } retorna entero(v * 100 + 0.5) / 100.0 }
+funcion umbrales() { retorna {"aviso": 80, "critico": 95, "unidad": "%"} }
+funcion nivel(valor) {
+    si valor >= 95 { retorna "critico" }
+    si valor >= 80 { retorna "aviso" }
+    retorna "ok"
+}
+funcion es_critico(valor) { retorna valor >= 95 }
+funcion margen_al_critico(valor) { retorna _r2(95 - valor) }
+
+sea thresholds = umbrales
+sea level = nivel
+sea is_critical = es_critico
+sea margin_to_critical = margen_al_critico
+
+prueba "metrica-uso-disco" {
+    afirma umbrales()["aviso"] == 80
+    afirma umbrales()["critico"] == 95
+    afirma umbrales()["unidad"] == "%"
+    afirma nivel(40) == "ok"
+    afirma nivel(80) == "aviso"
+    afirma nivel(95) == "critico"
+    afirma nivel(95 + 1) == "critico"
+    afirma es_critico(95) == verdadero
+    afirma es_critico(80) == falso
+    afirma margen_al_critico(80) == 15
+    afirma margen_al_critico(95) == 0
+    afirma margen_al_critico(95 + 10) == -10
+    afirma thresholds()["critico"] == 95
+    afirma level(80) == nivel(80)
+    afirma is_critical(95) == es_critico(95)
+    afirma margin_to_critical(80) == margen_al_critico(80)
+}

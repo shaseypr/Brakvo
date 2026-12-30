@@ -1,0 +1,34 @@
+// brakvo:es
+// modulo: respaldo-incremental | incremental-backup | funciones: espacio_total=total_storage_gb, tiempo_restauracion=restore_minutes, copias_recomendadas=recommended_copies, retencion_dias=retention_days
+// Respaldo incremental: base completa mas solo el cambio diario; restaurar aplica cada incremental (2 min extra por dia).
+funcion _r2(v) { retorna entero(v * 100 + 0.5) / 100.0 }
+funcion _pct(v) { retorna maximo(0, minimo(100, v)) }
+funcion _techo(v) { si v == entero(v) { retorna entero(v) } retorna entero(v) + 1 }
+funcion _minutos(gb, mbps) { retorna maximo(0, gb) * 1024.0 / (maximo(1, mbps) / 8.0) / 60.0 }
+
+funcion espacio_total(gb, cambio_pct_dia, dias) {
+    retorna _r2(maximo(0, gb) + maximo(0, gb) * _pct(cambio_pct_dia) / 100.0 * maximo(0, entero(dias)))
+}
+funcion tiempo_restauracion(gb, dias, mbps) {
+    retorna _r2(_minutos(gb, mbps) + maximo(0, entero(dias)) * 2)
+}
+funcion copias_recomendadas(dias) { retorna maximo(0, entero(dias)) }
+funcion retencion_dias(copias) { retorna maximo(0, entero(copias)) }
+
+sea total_storage_gb = espacio_total
+sea restore_minutes = tiempo_restauracion
+sea recommended_copies = copias_recomendadas
+sea retention_days = retencion_dias
+
+prueba "respaldo-incremental" {
+    afirma espacio_total(100, 5, 6) == 130
+    afirma espacio_total(100, 5, 0) == 100
+    afirma tiempo_restauracion(100, 6, 800) == 29.07
+    afirma tiempo_restauracion(100, 0, 800) == 17.07
+    afirma copias_recomendadas(14) == 14
+    afirma retencion_dias(14) == 14
+    afirma total_storage_gb(100, 5, 6) == espacio_total(100, 5, 6)
+    afirma restore_minutes(100, 6, 800) == tiempo_restauracion(100, 6, 800)
+    afirma recommended_copies(14) == copias_recomendadas(14)
+    afirma retention_days(14) == retencion_dias(14)
+}

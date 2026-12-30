@@ -1,15 +1,15 @@
 # Lista priorizada de librerías Brakvo (claim 1,506)
 
-> **Estado real: 1375 implementadas** (25 del editor tanda-01 + 25 tanda-02 + 25 tanda-03  + 100 tanda-04 + 100 tanda-05 + 100 tanda-06 + 100 tanda-07  + 100 tanda-08 + 100 tanda-09 + 100 tanda-10 + 100 tanda-11 + 100 tanda-12 + 100 tanda-13 + 100 tanda-14 + 100 tanda-15 + 100 tanda-16 en Brakvo puro).
+> **Estado real: 1475 implementadas** (25 del editor tanda-01 + 25 tanda-02 + 25 tanda-03  + 100 tanda-04 + 100 tanda-05 + 100 tanda-06 + 100 tanda-07  + 100 tanda-08 + 100 tanda-09 + 100 tanda-10 + 100 tanda-11 + 100 tanda-12 + 100 tanda-13 + 100 tanda-14 + 100 tanda-15 + 100 tanda-16 + 100 tanda-17 en Brakvo puro).
 > Todo lo demás está **pendiente**, aunque `registro/catalogo.json` diga
 > `estado: "listo"` en sus 1,506 entradas: ese campo no prueba que el
 > módulo exista en el editor.
 
 - Catálogo (`registro/catalogo.json`): **1514** entradas.
-- Implementadas: **1375** (tanda-01 editor 25 + tanda-02 Brakvo 25 + tanda-03 Brakvo 25 + tanda-04 Brakvo 100 + tanda-05 Brakvo 100 + tanda-06 Brakvo 100 + tanda-07 Brakvo 100 + tanda-08 Brakvo 100 + tanda-09 Brakvo 100 + tanda-10 Brakvo 100 + tanda-11 Brakvo 100 + tanda-12 Brakvo 100 + tanda-13 Brakvo 100 + tanda-14 Brakvo 100 + tanda-15 Brakvo 100 + tanda-16 Brakvo 100), todas en el catálogo.
-- Pendientes del catálogo: **139**.
+- Implementadas: **1475** (tanda-01 editor 25 + tanda-02 Brakvo 25 + tanda-03 Brakvo 25 + tanda-04 Brakvo 100 + tanda-05 Brakvo 100 + tanda-06 Brakvo 100 + tanda-07 Brakvo 100 + tanda-08 Brakvo 100 + tanda-09 Brakvo 100 + tanda-10 Brakvo 100 + tanda-11 Brakvo 100 + tanda-12 Brakvo 100 + tanda-13 Brakvo 100 + tanda-14 Brakvo 100 + tanda-15 Brakvo 100 + tanda-16 Brakvo 100 + tanda-17 Brakvo 100), todas en el catálogo.
+- Pendientes del catálogo: **39**.
 - Filas únicas en esta lista: **1514**
-  (1375 + 139); la meta anunciada sigue siendo 1,506.
+  (1475 + 39); la meta anunciada sigue siendo 1,506.
 - Prioridad: primero la tanda-01 en orden del editor; después el resto
   del catálogo en su orden original, agrupado en tandas (25, 25, 25 y luego 100).
 - Regenerar: `node librerias/generar-lista.mjs` · Datos: `LISTA-1506.json`
@@ -1392,106 +1392,106 @@
 | 1373 | `domino-parejas-pr` | `pr-domino-pairs` | Juegos | Dominó en parejas estilo PR: puntos de la mano y meta. | implementada-tanda-16 | tanda-16 | 1365 |
 | 1374 | `baraja-espanola-puntos` | `spanish-deck-points` | Juegos | Baraja española: puntos de brisca por carta. | implementada-tanda-16 | tanda-16 | 1366 |
 | 1375 | `ajedrez-reloj` | `chess-clock` | Juegos | Reloj de ajedrez: tiempo por jugada e incremento. | implementada-tanda-16 | tanda-16 | 1367 |
-| 1376 | `carrera-5k-plan` | `5k-race-plan` | Juegos | Plan 5K: parciales por kilómetro y ritmo meta. | pendiente | tanda-17 | 1368 |
-| 1377 | `maraton-ritmos` | `marathon-pacing` | Juegos | Maratón: ritmo por milla y parciales de mitad. | pendiente | tanda-17 | 1369 |
-| 1378 | `ciclismo-velocidad` | `cycling-speed` | Juegos | Ciclismo: desarrollo, cadencia y velocidad. | pendiente | tanda-17 | 1370 |
-| 1379 | `natacion-ritmo` | `swimming-pace` | Juegos | Natación: ritmo por 100 metros y vueltas de piscina. | pendiente | tanda-17 | 1371 |
-| 1380 | `boxeo-cronometro-asaltos` | `boxing-round-timer` | Juegos | Boxeo: asaltos, descansos y tiempo total de combate. | pendiente | tanda-17 | 1372 |
-| 1381 | `artes-marciales-cinturones` | `martial-arts-belts` | Juegos | Cinturones de artes marciales: orden general de colores. | pendiente | tanda-17 | 1373 |
-| 1382 | `pesca-medidas` | `fishing-measures` | Juegos | Pesca: línea, peso y largo en medidas comunes. | pendiente | tanda-17 | 1374 |
-| 1383 | `senderismo-ruta` | `hiking-route` | Juegos | Senderismo: tiempo de ruta con la regla de Naismith. | pendiente | tanda-17 | 1375 |
-| 1384 | `camping-equipo-peso` | `camping-gear-weight` | Juegos | Camping: peso de mochila y porcentaje del peso corporal. | pendiente | tanda-17 | 1376 |
-| 1385 | `kayak-remada` | `kayak-paddling` | Juegos | Kayak: velocidad, tiempo de ruta y distancia. | pendiente | tanda-17 | 1377 |
-| 1386 | `surf-olas-practico` | `practical-surf-waves` | Juegos | Surf práctico: altura de ola y energía aproximada. | pendiente | tanda-17 | 1378 |
-| 1387 | `patineta-trucos-puntos` | `skateboard-trick-points` | Juegos | Patineta: promedio de jueces y mejor ronda. | pendiente | tanda-17 | 1379 |
-| 1388 | `curva-niveles-rpg` | `rpg-level-curve` | Juegos | Curva de niveles RPG: experiencia por nivel y acumulado. | pendiente | tanda-17 | 1380 |
-| 1389 | `llave-eliminacion-directa` | `single-elimination-bracket` | Juegos | Eliminación directa: rondas, partidos y byes. | pendiente | tanda-17 | 1381 |
-| 1390 | `liga-calendario-partidos` | `league-fixture-rounds` | Juegos | Liga todos contra todos: rondas y partidos totales. | pendiente | tanda-17 | 1382 |
-| 1391 | `calendario-contenido-redes` | `social-content-calendar` | Web y apps | Calendario de contenido: publicaciones por semana y mes. | pendiente | tanda-17 | 1383 |
-| 1392 | `texto-redes-limites` | `social-text-limits` | Web y apps | Texto para redes: caracteres, palabras y hashtags. | pendiente | tanda-17 | 1384 |
-| 1393 | `hashtags-utiles` | `hashtag-tools` | Web y apps | Hashtags limpios desde frases y listas. | pendiente | tanda-17 | 1385 |
-| 1394 | `enlaces-codigo-corto` | `short-link-codes` | Web y apps | Códigos cortos para enlaces propios desde un número. | pendiente | tanda-17 | 1386 |
-| 1395 | `formulario-solicitud-servicio` | `service-request-form` | Web y apps | Formulario de solicitud de servicio: campos y resumen. | pendiente | tanda-17 | 1387 |
-| 1396 | `accesibilidad-lectura-web` | `web-reading-accessibility` | Web y apps | Lectura web accesible: fuente, interlineado y ancho de línea. | pendiente | tanda-17 | 1388 |
-| 1397 | `accesibilidad-teclado` | `keyboard-accessibility` | Web y apps | Navegación por teclado: orden de foco y atajos claros. | pendiente | tanda-17 | 1389 |
-| 1398 | `contraste-botones-web` | `web-button-contrast` | Web y apps | Contraste de botones web y texto grande accesible. | pendiente | tanda-17 | 1390 |
-| 1399 | `imagenes-alt-texto` | `image-alt-text` | Web y apps | Texto alternativo de imágenes: largo y plantilla útil. | pendiente | tanda-17 | 1391 |
-| 1400 | `video-subtitulos-tiempos` | `subtitle-timing` | Web y apps | Subtítulos: caracteres por segundo y duración de línea. | pendiente | tanda-17 | 1392 |
-| 1401 | `audio-podcast-web` | `web-podcast-audio` | Web y apps | Podcast web: duración, tamaño y marcas de capítulo. | pendiente | tanda-17 | 1393 |
-| 1402 | `boletin-correo-asuntos` | `email-newsletter-subjects` | Web y apps | Boletín por correo: asunto, preencabezado y largo ideal. | pendiente | tanda-17 | 1394 |
-| 1403 | `pagina-aterrizaje-secciones` | `landing-page-sections` | Web y apps | Página de aterrizaje: secciones clave y orden sugerido. | pendiente | tanda-17 | 1395 |
-| 1404 | `moderacion-comentarios-web` | `web-comment-moderation` | Web y apps | Moderación de comentarios con lista propia de palabras. | pendiente | tanda-17 | 1396 |
-| 1405 | `reservas-mesa-web` | `web-table-reservations` | Web y apps | Reservas de mesa: cupo por turno y mesas necesarias. | pendiente | tanda-17 | 1397 |
-| 1406 | `menu-restaurante-web` | `restaurant-menu-web` | Web y apps | Menú de restaurante web: precios, categorías y etiquetas. | pendiente | tanda-17 | 1398 |
-| 1407 | `catalogo-productos-web` | `web-product-catalog` | Web y apps | Catálogo web: buscar, filtrar por precio y ordenar. | pendiente | tanda-17 | 1399 |
-| 1408 | `opiniones-clientes-web` | `web-customer-reviews` | Web y apps | Opiniones de clientes: promedio y distribución de estrellas. | pendiente | tanda-17 | 1400 |
-| 1409 | `preguntas-frecuentes-web` | `web-faq-tools` | Web y apps | Preguntas frecuentes: buscar respuesta por palabras clave. | pendiente | tanda-17 | 1401 |
-| 1410 | `enlace-direccion-mapa` | `map-address-link` | Web y apps | Enlace de mapa desde una dirección escrita. | pendiente | tanda-17 | 1402 |
-| 1411 | `enlace-mensaje-comercio` | `shop-message-link` | Web y apps | Enlace de mensaje para comercio con teléfono de PR. | pendiente | tanda-17 | 1403 |
-| 1412 | `qr-contenido-practico` | `practical-qr-content` | Web y apps | Contenido para códigos QR: texto, wifi y contacto. | pendiente | tanda-17 | 1404 |
-| 1413 | `vcard-contacto` | `contact-vcard` | Web y apps | Tarjeta de contacto vCard en texto listo para guardar. | pendiente | tanda-17 | 1405 |
-| 1414 | `calendario-evento-web` | `web-event-calendar` | Web y apps | Evento de calendario en formato ICS desde la web. | pendiente | tanda-17 | 1406 |
-| 1415 | `encuesta-rapida-web` | `quick-web-poll` | Web y apps | Encuesta rápida web: porcentajes y opción ganadora. | pendiente | tanda-17 | 1407 |
-| 1416 | `finanzas-presupuesto-503020` | `budget-50-30-20` | Negocios | Presupuesto 50/30/20: necesidades, gustos y ahorro. | pendiente | tanda-17 | 1408 |
-| 1417 | `finanzas-fondo-emergencia` | `emergency-fund-planner` | Negocios | Fondo de emergencia: meta por meses de gastos. | pendiente | tanda-17 | 1409 |
-| 1418 | `finanzas-interes-compuesto` | `compound-interest` | Negocios | Interés compuesto con aportación mensual. | pendiente | tanda-17 | 1410 |
-| 1419 | `finanzas-tarjeta-pago-minimo` | `card-minimum-payment` | Negocios | Tarjeta: meses para saldar pagando una cantidad fija. | pendiente | tanda-17 | 1411 |
-| 1420 | `finanzas-credito-utilizacion` | `credit-utilization` | Negocios | Uso de crédito: porcentaje y pago para bajarlo. | pendiente | tanda-17 | 1412 |
-| 1421 | `comercio-ivu-pr` | `puerto-rico-sales-tax` | Negocios | IVU de Puerto Rico: añadir, separar y total con impuesto. | pendiente | tanda-17 | 1413 |
-| 1422 | `pago-movil-pr-registro` | `pr-mobile-payment-records` | Negocios | Registro de pagos móviles en PR: teléfono y referencia. | pendiente | tanda-17 | 1414 |
-| 1423 | `comercio-precio-venta-local` | `local-selling-price` | Negocios | Precio de venta local desde costo y margen deseado. | pendiente | tanda-17 | 1415 |
-| 1424 | `comercio-inventario-reorden` | `inventory-reorder-point` | Negocios | Inventario: punto de reorden y días de existencia. | pendiente | tanda-17 | 1416 |
-| 1425 | `comercio-turnos-empleados-horas` | `employee-shift-hours` | Negocios | Horas de empleados por semana y horas extra. | pendiente | tanda-17 | 1417 |
-| 1426 | `comercio-nomina-horas-extra` | `shop-overtime-pay` | Negocios | Pago de horas extra a tiempo y medio. | pendiente | tanda-17 | 1418 |
-| 1427 | `cuenta-grupo-restaurante` | `restaurant-group-bill` | Negocios | Cuenta de grupo: dividir total, propina e IVU. | pendiente | tanda-17 | 1419 |
-| 1428 | `finanzas-alquiler-vs-comprar` | `rent-vs-buy` | Negocios | Alquiler contra compra: costo simple en varios años. | pendiente | tanda-17 | 1420 |
-| 1429 | `finanzas-auto-costo-milla` | `car-cost-per-mile` | Negocios | Costo del auto por milla: gasolina y mantenimiento. | pendiente | tanda-17 | 1421 |
-| 1430 | `finanzas-seguro-deducible` | `insurance-deductible` | Negocios | Seguro: deducible, pago de la aseguradora y conveniencia. | pendiente | tanda-17 | 1422 |
-| 1431 | `comercio-citas-recordatorio` | `appointment-reminders` | Negocios | Recordatorios de citas: cuándo avisar y texto listo. | pendiente | tanda-17 | 1423 |
-| 1432 | `comercio-lista-espera` | `waitlist-tools` | Negocios | Lista de espera: posición y tiempo estimado. | pendiente | tanda-17 | 1424 |
-| 1433 | `comercio-entrega-zonas-pr` | `pr-delivery-zones` | Negocios | Entregas locales: tarifa por distancia y envío gratis. | pendiente | tanda-17 | 1425 |
-| 1434 | `horario-negocio-semana` | `shop-weekly-hours` | Negocios | Horario semanal del negocio: abierto ahora y horas totales. | pendiente | tanda-17 | 1426 |
-| 1435 | `finanzas-metas-viaje` | `travel-savings-goal` | Negocios | Meta de viaje: ahorro semanal y diario. | pendiente | tanda-17 | 1427 |
-| 1436 | `finanzas-deuda-bola-nieve` | `debt-snowball` | Negocios | Deudas bola de nieve: orden por balance menor. | pendiente | tanda-17 | 1428 |
-| 1437 | `finanzas-deuda-avalancha` | `debt-avalanche` | Negocios | Deudas avalancha: orden por interés mayor. | pendiente | tanda-17 | 1429 |
-| 1438 | `comercio-descuento-volumen` | `volume-discount-tiers` | Negocios | Descuento por volumen con niveles de cantidad. | pendiente | tanda-17 | 1430 |
-| 1439 | `comercio-costo-receta-venta` | `recipe-cost-for-sale` | Negocios | Costo de receta para vender: por porción y precio sugerido. | pendiente | tanda-17 | 1431 |
-| 1440 | `comercio-feria-artesanal` | `craft-fair-sales` | Negocios | Feria artesanal: cuota de mesa y ventas para cubrirla. | pendiente | tanda-17 | 1432 |
-| 1441 | `municipios-pr-coordenadas` | `pr-municipality-coordinates` | Datos | Coordenadas aproximadas de municipios de Puerto Rico. | pendiente | tanda-17 | 1433 |
-| 1442 | `municipios-pr-distancias` | `pr-municipality-distances` | Datos | Distancia en línea recta entre municipios de PR. | pendiente | tanda-17 | 1434 |
-| 1443 | `playas-pr-datos` | `pr-beach-data` | Datos | Playas conocidas de PR: municipio y coordenadas aprox. | pendiente | tanda-17 | 1435 |
-| 1444 | `montanas-pr-datos` | `pr-mountain-data` | Datos | Picos altos de PR con altura aproximada en metros. | pendiente | tanda-17 | 1436 |
-| 1445 | `clima-escala-huracan` | `hurricane-scale` | Datos | Escala Saffir-Simpson por viento sostenido en mph. | pendiente | tanda-17 | 1437 |
-| 1446 | `clima-lluvia-acumulada` | `rainfall-totals` | Datos | Lluvia acumulada: totales, promedios y días de lluvia. | pendiente | tanda-17 | 1438 |
-| 1447 | `astro-fase-lunar-datos` | `moon-phase-data` | Datos | Datos de la Luna: ciclo, iluminación y próxima fase. | pendiente | tanda-17 | 1439 |
-| 1448 | `astro-planetas-datos` | `planet-data` | Datos | Planetas: periodo orbital en años y distancia en UA. | pendiente | tanda-17 | 1440 |
-| 1449 | `astro-constelaciones-mes` | `constellations-by-month` | Datos | Constelación destacada del hemisferio norte por mes. | pendiente | tanda-17 | 1441 |
-| 1450 | `astro-eclipses-conceptos` | `eclipse-concepts` | Datos | Eclipses: tipos, ciclo de Saros y seguridad para mirar. | pendiente | tanda-17 | 1442 |
-| 1451 | `mapas-rumbo-compas` | `compass-bearings` | Datos | Rumbo de brújula: grados a punto cardinal de 16 vientos. | pendiente | tanda-17 | 1443 |
-| 1452 | `mapas-escala-distancia` | `map-scale-distance` | Datos | Escala de mapa: distancia real desde centímetros. | pendiente | tanda-17 | 1444 |
-| 1453 | `documentos-lista-verificacion` | `document-checklist` | Datos | Lista de documentos genéricos: progreso y faltantes. | pendiente | tanda-17 | 1445 |
-| 1454 | `documentos-vencimientos` | `document-expirations` | Datos | Vencimientos de documentos: días restantes y estado. | pendiente | tanda-17 | 1446 |
-| 1455 | `hogar-despensa-caducidad` | `pantry-expiration` | Datos | Despensa: caducidad, faltantes y lista de compra. | pendiente | tanda-17 | 1447 |
-| 1456 | `hogar-lista-compra` | `grocery-list-tools` | Datos | Lista de compra: agrupar por pasillo y total estimado. | pendiente | tanda-17 | 1448 |
-| 1457 | `hogar-consumo-agua` | `home-water-use` | Datos | Agua en el hogar: galones por uso y costo mensual. | pendiente | tanda-17 | 1449 |
-| 1458 | `hogar-limpieza-calendario` | `cleaning-schedule` | Datos | Calendario de limpieza por frecuencia de cada tarea. | pendiente | tanda-17 | 1450 |
-| 1459 | `hogar-plantas-riego` | `plant-watering` | Datos | Riego de plantas: frecuencia guía y próximo riego. | pendiente | tanda-17 | 1451 |
-| 1460 | `hogar-mascotas-edad` | `pet-age` | Datos | Edad de mascotas en años humanos aproximados, educativo. | pendiente | tanda-17 | 1452 |
-| 1461 | `hogar-mascotas-comida` | `pet-food-portions` | Datos | Comida de mascotas: gramos guía por peso, educativo. | pendiente | tanda-17 | 1453 |
-| 1462 | `viajes-equipaje-peso` | `luggage-weight` | Datos | Equipaje: libras, kilos y exceso sobre el límite común. | pendiente | tanda-17 | 1454 |
-| 1463 | `ciudades-diferencia-horaria` | `city-time-differences` | Datos | Diferencia horaria entre ciudades con offsets fijos guía. | pendiente | tanda-17 | 1455 |
-| 1464 | `viajes-presupuesto-diario` | `daily-travel-budget` | Datos | Presupuesto de viaje por día y por categoría. | pendiente | tanda-17 | 1456 |
-| 1465 | `datos-telefonos-pr-area` | `pr-area-codes` | Datos | Códigos de área 787 y 939 de Puerto Rico. | pendiente | tanda-17 | 1457 |
-| 1466 | `salud-imc-educativo` | `educational-bmi` | Educación | Índice de masa corporal educativo, sin diagnóstico. | pendiente | tanda-17 | 1458 |
-| 1467 | `salud-frecuencia-cardiaca-zonas` | `heart-rate-zones` | Educación | Zonas de frecuencia cardíaca por edad, educativo. | pendiente | tanda-17 | 1459 |
-| 1468 | `salud-calorias-mantenimiento` | `maintenance-calories` | Educación | Calorías de mantenimiento con Mifflin-St Jeor, educativo. | pendiente | tanda-17 | 1460 |
-| 1469 | `salud-proteina-diaria` | `daily-protein` | Educación | Proteína diaria guía por peso y actividad, educativo. | pendiente | tanda-17 | 1461 |
-| 1470 | `fitness-repeticion-maxima` | `one-rep-max` | Educación | Repetición máxima estimada con la fórmula de Epley. | pendiente | tanda-17 | 1462 |
-| 1471 | `fitness-volumen-entrenamiento` | `training-volume` | Educación | Volumen de entrenamiento: series, repeticiones y tonelaje. | pendiente | tanda-17 | 1463 |
-| 1472 | `fitness-flexiones-progreso` | `pushup-progress` | Educación | Progreso de flexiones: plan semanal de incremento. | pendiente | tanda-17 | 1464 |
-| 1473 | `fitness-estiramientos-tiempos` | `stretching-times` | Educación | Estiramientos: tiempo total de rutina por lados. | pendiente | tanda-17 | 1465 |
-| 1474 | `cocina-temperaturas-horno` | `oven-temperatures` | Educación | Horno: gas mark, Celsius y Fahrenheit en tabla guía. | pendiente | tanda-17 | 1466 |
-| 1475 | `cocina-tiempos-coccion` | `cooking-times-guide` | Educación | Tiempos guía de cocción de alimentos comunes. | pendiente | tanda-17 | 1467 |
+| 1376 | `carrera-5k-plan` | `5k-race-plan` | Juegos | Plan 5K: parciales por kilómetro y ritmo meta. | implementada-tanda-17 | tanda-17 | 1368 |
+| 1377 | `maraton-ritmos` | `marathon-pacing` | Juegos | Maratón: ritmo por milla y parciales de mitad. | implementada-tanda-17 | tanda-17 | 1369 |
+| 1378 | `ciclismo-velocidad` | `cycling-speed` | Juegos | Ciclismo: desarrollo, cadencia y velocidad. | implementada-tanda-17 | tanda-17 | 1370 |
+| 1379 | `natacion-ritmo` | `swimming-pace` | Juegos | Natación: ritmo por 100 metros y vueltas de piscina. | implementada-tanda-17 | tanda-17 | 1371 |
+| 1380 | `boxeo-cronometro-asaltos` | `boxing-round-timer` | Juegos | Boxeo: asaltos, descansos y tiempo total de combate. | implementada-tanda-17 | tanda-17 | 1372 |
+| 1381 | `artes-marciales-cinturones` | `martial-arts-belts` | Juegos | Cinturones de artes marciales: orden general de colores. | implementada-tanda-17 | tanda-17 | 1373 |
+| 1382 | `pesca-medidas` | `fishing-measures` | Juegos | Pesca: línea, peso y largo en medidas comunes. | implementada-tanda-17 | tanda-17 | 1374 |
+| 1383 | `senderismo-ruta` | `hiking-route` | Juegos | Senderismo: tiempo de ruta con la regla de Naismith. | implementada-tanda-17 | tanda-17 | 1375 |
+| 1384 | `camping-equipo-peso` | `camping-gear-weight` | Juegos | Camping: peso de mochila y porcentaje del peso corporal. | implementada-tanda-17 | tanda-17 | 1376 |
+| 1385 | `kayak-remada` | `kayak-paddling` | Juegos | Kayak: velocidad, tiempo de ruta y distancia. | implementada-tanda-17 | tanda-17 | 1377 |
+| 1386 | `surf-olas-practico` | `practical-surf-waves` | Juegos | Surf práctico: altura de ola y energía aproximada. | implementada-tanda-17 | tanda-17 | 1378 |
+| 1387 | `patineta-trucos-puntos` | `skateboard-trick-points` | Juegos | Patineta: promedio de jueces y mejor ronda. | implementada-tanda-17 | tanda-17 | 1379 |
+| 1388 | `curva-niveles-rpg` | `rpg-level-curve` | Juegos | Curva de niveles RPG: experiencia por nivel y acumulado. | implementada-tanda-17 | tanda-17 | 1380 |
+| 1389 | `llave-eliminacion-directa` | `single-elimination-bracket` | Juegos | Eliminación directa: rondas, partidos y byes. | implementada-tanda-17 | tanda-17 | 1381 |
+| 1390 | `liga-calendario-partidos` | `league-fixture-rounds` | Juegos | Liga todos contra todos: rondas y partidos totales. | implementada-tanda-17 | tanda-17 | 1382 |
+| 1391 | `calendario-contenido-redes` | `social-content-calendar` | Web y apps | Calendario de contenido: publicaciones por semana y mes. | implementada-tanda-17 | tanda-17 | 1383 |
+| 1392 | `texto-redes-limites` | `social-text-limits` | Web y apps | Texto para redes: caracteres, palabras y hashtags. | implementada-tanda-17 | tanda-17 | 1384 |
+| 1393 | `hashtags-utiles` | `hashtag-tools` | Web y apps | Hashtags limpios desde frases y listas. | implementada-tanda-17 | tanda-17 | 1385 |
+| 1394 | `enlaces-codigo-corto` | `short-link-codes` | Web y apps | Códigos cortos para enlaces propios desde un número. | implementada-tanda-17 | tanda-17 | 1386 |
+| 1395 | `formulario-solicitud-servicio` | `service-request-form` | Web y apps | Formulario de solicitud de servicio: campos y resumen. | implementada-tanda-17 | tanda-17 | 1387 |
+| 1396 | `accesibilidad-lectura-web` | `web-reading-accessibility` | Web y apps | Lectura web accesible: fuente, interlineado y ancho de línea. | implementada-tanda-17 | tanda-17 | 1388 |
+| 1397 | `accesibilidad-teclado` | `keyboard-accessibility` | Web y apps | Navegación por teclado: orden de foco y atajos claros. | implementada-tanda-17 | tanda-17 | 1389 |
+| 1398 | `contraste-botones-web` | `web-button-contrast` | Web y apps | Contraste de botones web y texto grande accesible. | implementada-tanda-17 | tanda-17 | 1390 |
+| 1399 | `imagenes-alt-texto` | `image-alt-text` | Web y apps | Texto alternativo de imágenes: largo y plantilla útil. | implementada-tanda-17 | tanda-17 | 1391 |
+| 1400 | `video-subtitulos-tiempos` | `subtitle-timing` | Web y apps | Subtítulos: caracteres por segundo y duración de línea. | implementada-tanda-17 | tanda-17 | 1392 |
+| 1401 | `audio-podcast-web` | `web-podcast-audio` | Web y apps | Podcast web: duración, tamaño y marcas de capítulo. | implementada-tanda-17 | tanda-17 | 1393 |
+| 1402 | `boletin-correo-asuntos` | `email-newsletter-subjects` | Web y apps | Boletín por correo: asunto, preencabezado y largo ideal. | implementada-tanda-17 | tanda-17 | 1394 |
+| 1403 | `pagina-aterrizaje-secciones` | `landing-page-sections` | Web y apps | Página de aterrizaje: secciones clave y orden sugerido. | implementada-tanda-17 | tanda-17 | 1395 |
+| 1404 | `moderacion-comentarios-web` | `web-comment-moderation` | Web y apps | Moderación de comentarios con lista propia de palabras. | implementada-tanda-17 | tanda-17 | 1396 |
+| 1405 | `reservas-mesa-web` | `web-table-reservations` | Web y apps | Reservas de mesa: cupo por turno y mesas necesarias. | implementada-tanda-17 | tanda-17 | 1397 |
+| 1406 | `menu-restaurante-web` | `restaurant-menu-web` | Web y apps | Menú de restaurante web: precios, categorías y etiquetas. | implementada-tanda-17 | tanda-17 | 1398 |
+| 1407 | `catalogo-productos-web` | `web-product-catalog` | Web y apps | Catálogo web: buscar, filtrar por precio y ordenar. | implementada-tanda-17 | tanda-17 | 1399 |
+| 1408 | `opiniones-clientes-web` | `web-customer-reviews` | Web y apps | Opiniones de clientes: promedio y distribución de estrellas. | implementada-tanda-17 | tanda-17 | 1400 |
+| 1409 | `preguntas-frecuentes-web` | `web-faq-tools` | Web y apps | Preguntas frecuentes: buscar respuesta por palabras clave. | implementada-tanda-17 | tanda-17 | 1401 |
+| 1410 | `enlace-direccion-mapa` | `map-address-link` | Web y apps | Enlace de mapa desde una dirección escrita. | implementada-tanda-17 | tanda-17 | 1402 |
+| 1411 | `enlace-mensaje-comercio` | `shop-message-link` | Web y apps | Enlace de mensaje para comercio con teléfono de PR. | implementada-tanda-17 | tanda-17 | 1403 |
+| 1412 | `qr-contenido-practico` | `practical-qr-content` | Web y apps | Contenido para códigos QR: texto, wifi y contacto. | implementada-tanda-17 | tanda-17 | 1404 |
+| 1413 | `vcard-contacto` | `contact-vcard` | Web y apps | Tarjeta de contacto vCard en texto listo para guardar. | implementada-tanda-17 | tanda-17 | 1405 |
+| 1414 | `calendario-evento-web` | `web-event-calendar` | Web y apps | Evento de calendario en formato ICS desde la web. | implementada-tanda-17 | tanda-17 | 1406 |
+| 1415 | `encuesta-rapida-web` | `quick-web-poll` | Web y apps | Encuesta rápida web: porcentajes y opción ganadora. | implementada-tanda-17 | tanda-17 | 1407 |
+| 1416 | `finanzas-presupuesto-503020` | `budget-50-30-20` | Negocios | Presupuesto 50/30/20: necesidades, gustos y ahorro. | implementada-tanda-17 | tanda-17 | 1408 |
+| 1417 | `finanzas-fondo-emergencia` | `emergency-fund-planner` | Negocios | Fondo de emergencia: meta por meses de gastos. | implementada-tanda-17 | tanda-17 | 1409 |
+| 1418 | `finanzas-interes-compuesto` | `compound-interest` | Negocios | Interés compuesto con aportación mensual. | implementada-tanda-17 | tanda-17 | 1410 |
+| 1419 | `finanzas-tarjeta-pago-minimo` | `card-minimum-payment` | Negocios | Tarjeta: meses para saldar pagando una cantidad fija. | implementada-tanda-17 | tanda-17 | 1411 |
+| 1420 | `finanzas-credito-utilizacion` | `credit-utilization` | Negocios | Uso de crédito: porcentaje y pago para bajarlo. | implementada-tanda-17 | tanda-17 | 1412 |
+| 1421 | `comercio-ivu-pr` | `puerto-rico-sales-tax` | Negocios | IVU de Puerto Rico: añadir, separar y total con impuesto. | implementada-tanda-17 | tanda-17 | 1413 |
+| 1422 | `pago-movil-pr-registro` | `pr-mobile-payment-records` | Negocios | Registro de pagos móviles en PR: teléfono y referencia. | implementada-tanda-17 | tanda-17 | 1414 |
+| 1423 | `comercio-precio-venta-local` | `local-selling-price` | Negocios | Precio de venta local desde costo y margen deseado. | implementada-tanda-17 | tanda-17 | 1415 |
+| 1424 | `comercio-inventario-reorden` | `inventory-reorder-point` | Negocios | Inventario: punto de reorden y días de existencia. | implementada-tanda-17 | tanda-17 | 1416 |
+| 1425 | `comercio-turnos-empleados-horas` | `employee-shift-hours` | Negocios | Horas de empleados por semana y horas extra. | implementada-tanda-17 | tanda-17 | 1417 |
+| 1426 | `comercio-nomina-horas-extra` | `shop-overtime-pay` | Negocios | Pago de horas extra a tiempo y medio. | implementada-tanda-17 | tanda-17 | 1418 |
+| 1427 | `cuenta-grupo-restaurante` | `restaurant-group-bill` | Negocios | Cuenta de grupo: dividir total, propina e IVU. | implementada-tanda-17 | tanda-17 | 1419 |
+| 1428 | `finanzas-alquiler-vs-comprar` | `rent-vs-buy` | Negocios | Alquiler contra compra: costo simple en varios años. | implementada-tanda-17 | tanda-17 | 1420 |
+| 1429 | `finanzas-auto-costo-milla` | `car-cost-per-mile` | Negocios | Costo del auto por milla: gasolina y mantenimiento. | implementada-tanda-17 | tanda-17 | 1421 |
+| 1430 | `finanzas-seguro-deducible` | `insurance-deductible` | Negocios | Seguro: deducible, pago de la aseguradora y conveniencia. | implementada-tanda-17 | tanda-17 | 1422 |
+| 1431 | `comercio-citas-recordatorio` | `appointment-reminders` | Negocios | Recordatorios de citas: cuándo avisar y texto listo. | implementada-tanda-17 | tanda-17 | 1423 |
+| 1432 | `comercio-lista-espera` | `waitlist-tools` | Negocios | Lista de espera: posición y tiempo estimado. | implementada-tanda-17 | tanda-17 | 1424 |
+| 1433 | `comercio-entrega-zonas-pr` | `pr-delivery-zones` | Negocios | Entregas locales: tarifa por distancia y envío gratis. | implementada-tanda-17 | tanda-17 | 1425 |
+| 1434 | `horario-negocio-semana` | `shop-weekly-hours` | Negocios | Horario semanal del negocio: abierto ahora y horas totales. | implementada-tanda-17 | tanda-17 | 1426 |
+| 1435 | `finanzas-metas-viaje` | `travel-savings-goal` | Negocios | Meta de viaje: ahorro semanal y diario. | implementada-tanda-17 | tanda-17 | 1427 |
+| 1436 | `finanzas-deuda-bola-nieve` | `debt-snowball` | Negocios | Deudas bola de nieve: orden por balance menor. | implementada-tanda-17 | tanda-17 | 1428 |
+| 1437 | `finanzas-deuda-avalancha` | `debt-avalanche` | Negocios | Deudas avalancha: orden por interés mayor. | implementada-tanda-17 | tanda-17 | 1429 |
+| 1438 | `comercio-descuento-volumen` | `volume-discount-tiers` | Negocios | Descuento por volumen con niveles de cantidad. | implementada-tanda-17 | tanda-17 | 1430 |
+| 1439 | `comercio-costo-receta-venta` | `recipe-cost-for-sale` | Negocios | Costo de receta para vender: por porción y precio sugerido. | implementada-tanda-17 | tanda-17 | 1431 |
+| 1440 | `comercio-feria-artesanal` | `craft-fair-sales` | Negocios | Feria artesanal: cuota de mesa y ventas para cubrirla. | implementada-tanda-17 | tanda-17 | 1432 |
+| 1441 | `municipios-pr-coordenadas` | `pr-municipality-coordinates` | Datos | Coordenadas aproximadas de municipios de Puerto Rico. | implementada-tanda-17 | tanda-17 | 1433 |
+| 1442 | `municipios-pr-distancias` | `pr-municipality-distances` | Datos | Distancia en línea recta entre municipios de PR. | implementada-tanda-17 | tanda-17 | 1434 |
+| 1443 | `playas-pr-datos` | `pr-beach-data` | Datos | Playas conocidas de PR: municipio y coordenadas aprox. | implementada-tanda-17 | tanda-17 | 1435 |
+| 1444 | `montanas-pr-datos` | `pr-mountain-data` | Datos | Picos altos de PR con altura aproximada en metros. | implementada-tanda-17 | tanda-17 | 1436 |
+| 1445 | `clima-escala-huracan` | `hurricane-scale` | Datos | Escala Saffir-Simpson por viento sostenido en mph. | implementada-tanda-17 | tanda-17 | 1437 |
+| 1446 | `clima-lluvia-acumulada` | `rainfall-totals` | Datos | Lluvia acumulada: totales, promedios y días de lluvia. | implementada-tanda-17 | tanda-17 | 1438 |
+| 1447 | `astro-fase-lunar-datos` | `moon-phase-data` | Datos | Datos de la Luna: ciclo, iluminación y próxima fase. | implementada-tanda-17 | tanda-17 | 1439 |
+| 1448 | `astro-planetas-datos` | `planet-data` | Datos | Planetas: periodo orbital en años y distancia en UA. | implementada-tanda-17 | tanda-17 | 1440 |
+| 1449 | `astro-constelaciones-mes` | `constellations-by-month` | Datos | Constelación destacada del hemisferio norte por mes. | implementada-tanda-17 | tanda-17 | 1441 |
+| 1450 | `astro-eclipses-conceptos` | `eclipse-concepts` | Datos | Eclipses: tipos, ciclo de Saros y seguridad para mirar. | implementada-tanda-17 | tanda-17 | 1442 |
+| 1451 | `mapas-rumbo-compas` | `compass-bearings` | Datos | Rumbo de brújula: grados a punto cardinal de 16 vientos. | implementada-tanda-17 | tanda-17 | 1443 |
+| 1452 | `mapas-escala-distancia` | `map-scale-distance` | Datos | Escala de mapa: distancia real desde centímetros. | implementada-tanda-17 | tanda-17 | 1444 |
+| 1453 | `documentos-lista-verificacion` | `document-checklist` | Datos | Lista de documentos genéricos: progreso y faltantes. | implementada-tanda-17 | tanda-17 | 1445 |
+| 1454 | `documentos-vencimientos` | `document-expirations` | Datos | Vencimientos de documentos: días restantes y estado. | implementada-tanda-17 | tanda-17 | 1446 |
+| 1455 | `hogar-despensa-caducidad` | `pantry-expiration` | Datos | Despensa: caducidad, faltantes y lista de compra. | implementada-tanda-17 | tanda-17 | 1447 |
+| 1456 | `hogar-lista-compra` | `grocery-list-tools` | Datos | Lista de compra: agrupar por pasillo y total estimado. | implementada-tanda-17 | tanda-17 | 1448 |
+| 1457 | `hogar-consumo-agua` | `home-water-use` | Datos | Agua en el hogar: galones por uso y costo mensual. | implementada-tanda-17 | tanda-17 | 1449 |
+| 1458 | `hogar-limpieza-calendario` | `cleaning-schedule` | Datos | Calendario de limpieza por frecuencia de cada tarea. | implementada-tanda-17 | tanda-17 | 1450 |
+| 1459 | `hogar-plantas-riego` | `plant-watering` | Datos | Riego de plantas: frecuencia guía y próximo riego. | implementada-tanda-17 | tanda-17 | 1451 |
+| 1460 | `hogar-mascotas-edad` | `pet-age` | Datos | Edad de mascotas en años humanos aproximados, educativo. | implementada-tanda-17 | tanda-17 | 1452 |
+| 1461 | `hogar-mascotas-comida` | `pet-food-portions` | Datos | Comida de mascotas: gramos guía por peso, educativo. | implementada-tanda-17 | tanda-17 | 1453 |
+| 1462 | `viajes-equipaje-peso` | `luggage-weight` | Datos | Equipaje: libras, kilos y exceso sobre el límite común. | implementada-tanda-17 | tanda-17 | 1454 |
+| 1463 | `ciudades-diferencia-horaria` | `city-time-differences` | Datos | Diferencia horaria entre ciudades con offsets fijos guía. | implementada-tanda-17 | tanda-17 | 1455 |
+| 1464 | `viajes-presupuesto-diario` | `daily-travel-budget` | Datos | Presupuesto de viaje por día y por categoría. | implementada-tanda-17 | tanda-17 | 1456 |
+| 1465 | `datos-telefonos-pr-area` | `pr-area-codes` | Datos | Códigos de área 787 y 939 de Puerto Rico. | implementada-tanda-17 | tanda-17 | 1457 |
+| 1466 | `salud-imc-educativo` | `educational-bmi` | Educación | Índice de masa corporal educativo, sin diagnóstico. | implementada-tanda-17 | tanda-17 | 1458 |
+| 1467 | `salud-frecuencia-cardiaca-zonas` | `heart-rate-zones` | Educación | Zonas de frecuencia cardíaca por edad, educativo. | implementada-tanda-17 | tanda-17 | 1459 |
+| 1468 | `salud-calorias-mantenimiento` | `maintenance-calories` | Educación | Calorías de mantenimiento con Mifflin-St Jeor, educativo. | implementada-tanda-17 | tanda-17 | 1460 |
+| 1469 | `salud-proteina-diaria` | `daily-protein` | Educación | Proteína diaria guía por peso y actividad, educativo. | implementada-tanda-17 | tanda-17 | 1461 |
+| 1470 | `fitness-repeticion-maxima` | `one-rep-max` | Educación | Repetición máxima estimada con la fórmula de Epley. | implementada-tanda-17 | tanda-17 | 1462 |
+| 1471 | `fitness-volumen-entrenamiento` | `training-volume` | Educación | Volumen de entrenamiento: series, repeticiones y tonelaje. | implementada-tanda-17 | tanda-17 | 1463 |
+| 1472 | `fitness-flexiones-progreso` | `pushup-progress` | Educación | Progreso de flexiones: plan semanal de incremento. | implementada-tanda-17 | tanda-17 | 1464 |
+| 1473 | `fitness-estiramientos-tiempos` | `stretching-times` | Educación | Estiramientos: tiempo total de rutina por lados. | implementada-tanda-17 | tanda-17 | 1465 |
+| 1474 | `cocina-temperaturas-horno` | `oven-temperatures` | Educación | Horno: gas mark, Celsius y Fahrenheit en tabla guía. | implementada-tanda-17 | tanda-17 | 1466 |
+| 1475 | `cocina-tiempos-coccion` | `cooking-times-guide` | Educación | Tiempos guía de cocción de alimentos comunes. | implementada-tanda-17 | tanda-17 | 1467 |
 | 1476 | `cocina-sustituciones` | `ingredient-substitutions` | Educación | Sustituciones comunes de ingredientes en la cocina. | pendiente | tanda-18 | 1468 |
 | 1477 | `cocina-pesos-ingredientes` | `ingredient-weights` | Educación | Peso en gramos de una taza de ingredientes comunes. | pendiente | tanda-18 | 1469 |
 | 1478 | `musica-tempo-bpm` | `tempo-bpm` | Educación | Tempo musical: milisegundos por pulso y duración del compás. | pendiente | tanda-18 | 1470 |

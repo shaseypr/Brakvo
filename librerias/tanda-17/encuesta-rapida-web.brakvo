@@ -1,0 +1,43 @@
+// brakvo:es
+// modulo: encuesta-rapida-web | quick-web-poll | funciones: total_votos=total_votes, porcentaje=option_percent, ganador=winner_index, barra_html=bar_html
+// Encuesta rapida web: total_votos(votos) suma; porcentaje(votos_opcion, total) % de una opcion (0 si no hay votos); ganador(votos) indice de la opcion con mas votos (la primera si hay empate, -1 si nadie voto); barra_html(etiqueta, votos_opcion, total) barra de resultados lista.
+funcion total_votos(votos) {
+    sea suma = 0
+    para i en 0..largo(votos) { suma = suma + votos[i] }
+    retorna suma
+}
+funcion porcentaje(votos_opcion, total) {
+    si total <= 0 { retorna 0 }
+    retorna votos_opcion * 100.0 / total
+}
+funcion ganador(votos) {
+    si total_votos(votos) == 0 { retorna -1 }
+    sea mejor = 0
+    para i en 1..largo(votos) {
+        si votos[i] > votos[mejor] { mejor = i }
+    }
+    retorna mejor
+}
+funcion barra_html(etiqueta, votos_opcion, total) {
+    sea pct = entero(porcentaje(votos_opcion, total) + 0.5)
+    retorna "<div class=\"opcion\"><span>" + etiqueta + "</span><div class=\"barra\" style=\"width:" + texto(pct) + "%\"></div><span>" + texto(pct) + "%</span></div>"
+}
+sea total_votes = total_votos
+sea option_percent = porcentaje
+sea winner_index = ganador
+sea bar_html = barra_html
+prueba "encuesta-rapida-web" {
+    afirma total_votos([10, 25, 5]) == 40
+    afirma total_votos([]) == 0
+    afirma absoluto(porcentaje(25, 40) - 62.5) < 0.001
+    afirma porcentaje(5, 0) == 0
+    afirma ganador([10, 25, 5]) == 1
+    afirma ganador([7, 7, 3]) == 0
+    afirma ganador([0, 0]) == -1
+    afirma barra_html("Si", 30, 40) == "<div class=\"opcion\"><span>Si</span><div class=\"barra\" style=\"width:75%\"></div><span>75%</span></div>"
+    afirma barra_html("No", 1, 3) == "<div class=\"opcion\"><span>No</span><div class=\"barra\" style=\"width:33%\"></div><span>33%</span></div>"
+    afirma total_votes([1, 2]) == 3
+    afirma absoluto(option_percent(1, 4) - 25.0) < 0.001
+    afirma winner_index([3, 9, 9]) == 1
+    afirma bar_html("Tal vez", 0, 0) == "<div class=\"opcion\"><span>Tal vez</span><div class=\"barra\" style=\"width:0%\"></div><span>0%</span></div>"
+}

@@ -1,0 +1,54 @@
+// brakvo:es
+// modulo: enlace-direccion-mapa | map-address-link | funciones: codificar=url_encode, enlace_mapa=maps_link, enlace_ruta=directions_link, enlace_coordenadas=coordinates_link
+// Enlaces de mapa para negocios: codificar(texto) codifica para URL (espacio %20, acentos en UTF-8); enlace_mapa(direccion) abre Google Maps buscando la direccion; enlace_ruta(destino) abre como llegar; enlace_coordenadas(lat, lon) abre el punto exacto.
+funcion codificar(texto_base) {
+    sea resultado = ""
+    para i en 0..largo(texto_base) {
+        sea c = texto_base[i]
+        si (c >= "a" && c <= "z") || (c >= "A" && c <= "Z") || (c >= "0" && c <= "9") || c == "-" || c == "_" || c == "." || c == "~" {
+            resultado = resultado + c
+        } sino si c == " " { resultado = resultado + "%20" }
+        sino si c == "&" { resultado = resultado + "%26" }
+        sino si c == "?" { resultado = resultado + "%3F" }
+        sino si c == "=" { resultado = resultado + "%3D" }
+        sino si c == "#" { resultado = resultado + "%23" }
+        sino si c == "+" { resultado = resultado + "%2B" }
+        sino si c == "/" { resultado = resultado + "%2F" }
+        sino si c == ":" { resultado = resultado + "%3A" }
+        sino si c == "@" { resultado = resultado + "%40" }
+        sino si c == "," { resultado = resultado + "%2C" }
+        sino si c == "á" { resultado = resultado + "%C3%A1" }
+        sino si c == "é" { resultado = resultado + "%C3%A9" }
+        sino si c == "í" { resultado = resultado + "%C3%AD" }
+        sino si c == "ó" { resultado = resultado + "%C3%B3" }
+        sino si c == "ú" { resultado = resultado + "%C3%BA" }
+        sino si c == "ñ" { resultado = resultado + "%C3%B1" }
+        sino { resultado = resultado + c }
+    }
+    retorna resultado
+}
+funcion enlace_mapa(direccion) {
+    retorna "https://www.google.com/maps/search/?api=1&query=" + codificar(direccion)
+}
+funcion enlace_ruta(destino) {
+    retorna "https://www.google.com/maps/dir/?api=1&destination=" + codificar(destino)
+}
+funcion enlace_coordenadas(lat, lon) {
+    retorna "https://www.google.com/maps/search/?api=1&query=" + texto(lat) + "," + texto(lon)
+}
+sea url_encode = codificar
+sea maps_link = enlace_mapa
+sea directions_link = enlace_ruta
+sea coordinates_link = enlace_coordenadas
+prueba "enlace-direccion-mapa" {
+    afirma codificar("Juncos PR") == "Juncos%20PR"
+    afirma codificar("Café & Más") == "Caf%C3%A9%20%26%20M%C3%A1s"
+    afirma codificar("a+b=c") == "a%2Bb%3Dc"
+    afirma enlace_mapa("Juncos, PR") == "https://www.google.com/maps/search/?api=1&query=Juncos%2C%20PR"
+    afirma enlace_ruta("Humacao PR") == "https://www.google.com/maps/dir/?api=1&destination=Humacao%20PR"
+    afirma enlace_coordenadas(18.227, -65.921) == "https://www.google.com/maps/search/?api=1&query=18.227,-65.921"
+    afirma url_encode("San Juan") == "San%20Juan"
+    afirma maps_link("Ponce") == "https://www.google.com/maps/search/?api=1&query=Ponce"
+    afirma directions_link("Ponce") == "https://www.google.com/maps/dir/?api=1&destination=Ponce"
+    afirma coordinates_link(18.4, -66.1) == "https://www.google.com/maps/search/?api=1&query=18.4,-66.1"
+}

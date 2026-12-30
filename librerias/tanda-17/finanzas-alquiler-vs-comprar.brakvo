@@ -1,0 +1,45 @@
+// brakvo:es
+// modulo: finanzas-alquiler-vs-comprar | rent-vs-buy | funciones: pago_mensual_hipoteca=mortgage_monthly_payment, inicial_necesario=down_payment_needed, total_intereses=total_interest, costo_alquiler_anos=rent_cost_years
+// Alquiler vs comprar: pago de hipoteca con la formula de amortizacion (tasa mensual = anual/12, meses = anos*12); costo de alquiler suma la renta anual con su aumento anual compuesto.
+funcion _potencia(base, exponente) {
+    sea r = 1.0
+    para i en 0..exponente { r = r * base }
+    retorna r
+}
+funcion pago_mensual_hipoteca(principal, interes_anual_pct, anos) {
+    sea meses = anos * 12
+    si meses <= 0 { retorna 0 }
+    si interes_anual_pct <= 0 { retorna principal / meses }
+    sea tasa = interes_anual_pct / 100.0 / 12.0
+    sea factor = _potencia(1.0 + tasa, meses)
+    retorna principal * tasa * factor / (factor - 1.0)
+}
+funcion inicial_necesario(precio, inicial_pct) { retorna precio * inicial_pct / 100.0 }
+funcion total_intereses(principal, interes_anual_pct, anos) {
+    retorna pago_mensual_hipoteca(principal, interes_anual_pct, anos) * anos * 12 - principal
+}
+funcion costo_alquiler_anos(renta_mensual, anos, aumento_anual_pct) {
+    sea total = 0.0
+    sea renta = renta_mensual
+    para a en 0..anos {
+        total = total + renta * 12
+        renta = renta * (1.0 + aumento_anual_pct / 100.0)
+    }
+    retorna total
+}
+sea mortgage_monthly_payment = pago_mensual_hipoteca
+sea down_payment_needed = inicial_necesario
+sea total_interest = total_intereses
+sea rent_cost_years = costo_alquiler_anos
+prueba "finanzas-alquiler-vs-comprar" {
+    afirma absoluto(pago_mensual_hipoteca(120000, 0, 10) - 1000) < 0.001
+    afirma absoluto(pago_mensual_hipoteca(150000, 6, 30) - 899.33) < 0.01
+    afirma inicial_necesario(200000, 20) == 40000
+    afirma inicial_necesario(150000, 3.5) == 5250
+    afirma absoluto(total_intereses(120000, 0, 10)) < 0.001
+    afirma total_intereses(150000, 6, 30) > 170000
+    afirma costo_alquiler_anos(1000, 2, 0) == 24000
+    afirma absoluto(costo_alquiler_anos(1000, 2, 10) - 25200) < 0.001
+    afirma absoluto(mortgage_monthly_payment(120000, 0, 10) - 1000) < 0.001
+    afirma rent_cost_years(500, 1, 5) == 6000
+}

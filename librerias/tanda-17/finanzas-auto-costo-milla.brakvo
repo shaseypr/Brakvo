@@ -1,0 +1,28 @@
+// brakvo:es
+// modulo: finanzas-auto-costo-milla | car-cost-per-mile | funciones: costo_por_milla=cost_per_mile, costo_gasolina_milla=fuel_cost_per_mile, costo_viaje=trip_cost, costo_anual=annual_cost
+// Costo real de un auto por milla: gasto total (gasolina, seguro, gomas, mantenimiento) entre millas; la gasolina sola es precio del galon entre mpg.
+funcion costo_por_milla(gasto_total, millas) {
+    si millas <= 0 { retorna 0 }
+    retorna gasto_total / millas
+}
+funcion costo_gasolina_milla(precio_galon, rendimiento_mpg) {
+    si rendimiento_mpg <= 0 { retorna 0 }
+    retorna precio_galon / rendimiento_mpg
+}
+funcion costo_viaje(millas, costo_milla, peajes) { retorna millas * costo_milla + peajes }
+funcion costo_anual(millas_ano, costo_milla) { retorna millas_ano * costo_milla }
+sea cost_per_mile = costo_por_milla
+sea fuel_cost_per_mile = costo_gasolina_milla
+sea trip_cost = costo_viaje
+sea annual_cost = costo_anual
+prueba "finanzas-auto-costo-milla" {
+    afirma costo_por_milla(6000, 10000) == 0.6
+    afirma costo_por_milla(6000, 0) == 0
+    afirma absoluto(costo_gasolina_milla(3.5, 25) - 0.14) < 0.001
+    afirma absoluto(costo_gasolina_milla(4, 40) - 0.1) < 0.001
+    afirma costo_viaje(100, 0.6, 5) == 65
+    afirma costo_viaje(50, 0.5, 0) == 25
+    afirma costo_anual(12000, 0.6) == 7200
+    afirma cost_per_mile(6000, 10000) == 0.6
+    afirma absoluto(fuel_cost_per_mile(3.5, 25) - 0.14) < 0.001
+}

@@ -1,0 +1,70 @@
+// brakvo:es
+// modulo: enlace-mensaje-comercio | shop-message-link | funciones: solo_digitos=digits_only, enlace_whatsapp=whatsapp_link, enlace_sms=sms_link, enlace_correo=mailto_link
+// Enlaces para que el cliente escriba al comercio: solo_digitos(telefono) limpia parentesis, guiones y espacios; enlace_whatsapp(telefono, mensaje) abre WhatsApp con el mensaje listo (anade el 1 de PR/EEUU si son 10 digitos); enlace_sms igual por texto; enlace_correo(correo, asunto, cuerpo) abre el correo con todo escrito.
+funcion solo_digitos(texto_base) {
+    sea resultado = ""
+    para i en 0..largo(texto_base) {
+        sea c = texto_base[i]
+        si c >= "0" && c <= "9" { resultado = resultado + c }
+    }
+    retorna resultado
+}
+funcion _con_codigo_pais(telefono) {
+    sea digitos = solo_digitos(telefono)
+    si largo(digitos) == 10 { retorna "1" + digitos }
+    retorna digitos
+}
+funcion _codificar(texto_base) {
+    sea resultado = ""
+    para i en 0..largo(texto_base) {
+        sea c = texto_base[i]
+        si (c >= "a" && c <= "z") || (c >= "A" && c <= "Z") || (c >= "0" && c <= "9") || c == "-" || c == "_" || c == "." || c == "~" {
+            resultado = resultado + c
+        } sino si c == " " { resultado = resultado + "%20" }
+        sino si c == "&" { resultado = resultado + "%26" }
+        sino si c == "?" { resultado = resultado + "%3F" }
+        sino si c == "=" { resultado = resultado + "%3D" }
+        sino si c == "#" { resultado = resultado + "%23" }
+        sino si c == "+" { resultado = resultado + "%2B" }
+        sino si c == "/" { resultado = resultado + "%2F" }
+        sino si c == ":" { resultado = resultado + "%3A" }
+        sino si c == "@" { resultado = resultado + "%40" }
+        sino si c == "," { resultado = resultado + "%2C" }
+        sino si c == "á" { resultado = resultado + "%C3%A1" }
+        sino si c == "é" { resultado = resultado + "%C3%A9" }
+        sino si c == "í" { resultado = resultado + "%C3%AD" }
+        sino si c == "ó" { resultado = resultado + "%C3%B3" }
+        sino si c == "ú" { resultado = resultado + "%C3%BA" }
+        sino si c == "ñ" { resultado = resultado + "%C3%B1" }
+        sino { resultado = resultado + c }
+    }
+    retorna resultado
+}
+funcion enlace_whatsapp(telefono, mensaje) {
+    sea base_url = "https://wa.me/" + _con_codigo_pais(telefono)
+    si largo(mensaje) == 0 { retorna base_url }
+    retorna base_url + "?text=" + _codificar(mensaje)
+}
+funcion enlace_sms(telefono, mensaje) {
+    sea base_url = "sms:+" + _con_codigo_pais(telefono)
+    si largo(mensaje) == 0 { retorna base_url }
+    retorna base_url + "?&body=" + _codificar(mensaje)
+}
+funcion enlace_correo(correo, asunto, cuerpo) {
+    retorna "mailto:" + correo + "?subject=" + _codificar(asunto) + "&body=" + _codificar(cuerpo)
+}
+sea digits_only = solo_digitos
+sea whatsapp_link = enlace_whatsapp
+sea sms_link = enlace_sms
+sea mailto_link = enlace_correo
+prueba "enlace-mensaje-comercio" {
+    afirma solo_digitos("(787) 555-0100") == "7875550100"
+    afirma enlace_whatsapp("787-555-0100", "Hola, quiero ordenar") == "https://wa.me/17875550100?text=Hola%2C%20quiero%20ordenar"
+    afirma enlace_whatsapp("17875550100", "") == "https://wa.me/17875550100"
+    afirma enlace_sms("(939) 555-0101", "Precio?") == "sms:+19395550101?&body=Precio%3F"
+    afirma enlace_correo("tienda@ejemplo.com", "Cotización", "Hola, precio de la página") == "mailto:tienda@ejemplo.com?subject=Cotizaci%C3%B3n&body=Hola%2C%20precio%20de%20la%20p%C3%A1gina"
+    afirma digits_only("+1 787 555 0100") == "17875550100"
+    afirma whatsapp_link("7875550100", "Hola") == "https://wa.me/17875550100?text=Hola"
+    afirma sms_link("7875550100", "") == "sms:+17875550100"
+    afirma mailto_link("a@b.com", "Hola", "Texto") == "mailto:a@b.com?subject=Hola&body=Texto"
+}

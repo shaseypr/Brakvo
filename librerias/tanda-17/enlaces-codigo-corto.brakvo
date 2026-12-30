@@ -1,0 +1,64 @@
+// brakvo:es
+// modulo: enlaces-codigo-corto | short-link-codes | funciones: codigo_de_numero=code_from_number, numero_de_codigo=number_from_code, combinaciones=combinations, largo_para_enlaces=length_for_links
+// Codigos cortos base 62 (0-9, a-z, A-Z): codigo_de_numero convierte el id del enlace en codigo (62 = "10") y numero_de_codigo hace lo contrario. combinaciones = 62^largo. largo_para_enlaces da el largo minimo que aguanta cierta cantidad de enlaces.
+funcion _alfabeto() { retorna "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ" }
+funcion codigo_de_numero(numero) {
+    si numero == 0 { retorna "0" }
+    sea codigo = ""
+    sea n = numero
+    mientras n > 0 {
+        codigo = _alfabeto()[n % 62] + codigo
+        n = entero(n / 62)
+    }
+    retorna codigo
+}
+funcion _valor_caracter(caracter) {
+    sea i = 0
+    mientras i < 62 {
+        si _alfabeto()[i] == caracter { retorna i }
+        i = i + 1
+    }
+    retorna 0
+}
+funcion numero_de_codigo(codigo) {
+    sea total = 0
+    sea i = 0
+    mientras i < largo(codigo) {
+        total = total * 62 + _valor_caracter(codigo[i])
+        i = i + 1
+    }
+    retorna total
+}
+funcion combinaciones(largo_codigo) {
+    sea total = 1
+    sea i = 0
+    mientras i < largo_codigo { total = total * 62 i = i + 1 }
+    retorna total
+}
+funcion largo_para_enlaces(cantidad) {
+    sea largo_codigo = 1
+    mientras combinaciones(largo_codigo) < cantidad { largo_codigo = largo_codigo + 1 }
+    retorna largo_codigo
+}
+sea code_from_number = codigo_de_numero
+sea number_from_code = numero_de_codigo
+sea combinations = combinaciones
+sea length_for_links = largo_para_enlaces
+prueba "enlaces-codigo-corto" {
+    afirma codigo_de_numero(0) == "0"
+    afirma codigo_de_numero(10) == "a"
+    afirma codigo_de_numero(61) == "Z"
+    afirma codigo_de_numero(62) == "10"
+    afirma codigo_de_numero(123) == "1Z"
+    afirma numero_de_codigo("0") == 0
+    afirma numero_de_codigo("a") == 10
+    afirma numero_de_codigo("1Z") == 123
+    afirma combinaciones(1) == 62
+    afirma combinaciones(2) == 3844
+    afirma largo_para_enlaces(62) == 1
+    afirma largo_para_enlaces(3844) == 2
+    afirma largo_para_enlaces(3845) == 3
+    afirma code_from_number(62) == "10"
+    afirma number_from_code("1Z") == 123
+    afirma length_for_links(3845) == 3
+}

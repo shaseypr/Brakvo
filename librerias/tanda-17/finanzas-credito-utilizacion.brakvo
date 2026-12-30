@@ -1,0 +1,49 @@
+// brakvo:es
+// modulo: finanzas-credito-utilizacion | credit-utilization | funciones: utilizacion=utilization_percent, utilizacion_total=overall_utilization, nivel=utilization_level, pago_para_bajar=payment_to_reach
+// Utilizacion de credito: utilizacion(balance, limite) % del limite usado; utilizacion_total(balances, limites) % combinado de todas las tarjetas; nivel(pct) "sin uso", "excelente" (<10), "buena" (<=30), "alta" (<=50) o "muy alta"; pago_para_bajar(balance, limite, meta_pct) cuanto pagar para bajar a esa meta.
+funcion utilizacion(balance, limite) {
+    si limite <= 0 { retorna 0 }
+    retorna balance * 100.0 / limite
+}
+funcion utilizacion_total(balances, limites) {
+    sea suma_balances = 0
+    sea suma_limites = 0
+    para i en 0..largo(balances) {
+        suma_balances = suma_balances + balances[i]
+        suma_limites = suma_limites + limites[i]
+    }
+    retorna utilizacion(suma_balances, suma_limites)
+}
+funcion nivel(pct) {
+    si pct <= 0 { retorna "sin uso" }
+    si pct < 10 { retorna "excelente" }
+    si pct <= 30 { retorna "buena" }
+    si pct <= 50 { retorna "alta" }
+    retorna "muy alta"
+}
+funcion pago_para_bajar(balance, limite, meta_pct) {
+    sea meta_balance = limite * meta_pct / 100
+    si balance <= meta_balance { retorna 0 }
+    retorna balance - meta_balance
+}
+sea utilization_percent = utilizacion
+sea overall_utilization = utilizacion_total
+sea utilization_level = nivel
+sea payment_to_reach = pago_para_bajar
+prueba "finanzas-credito-utilizacion" {
+    afirma absoluto(utilizacion(300, 1000) - 30.0) < 0.001
+    afirma absoluto(utilizacion(0, 1000) - 0.0) < 0.001
+    afirma utilizacion(100, 0) == 0
+    afirma absoluto(utilizacion_total([300, 200], [1000, 1000]) - 25.0) < 0.001
+    afirma nivel(0) == "sin uso"
+    afirma nivel(5) == "excelente"
+    afirma nivel(30) == "buena"
+    afirma nivel(45) == "alta"
+    afirma nivel(80) == "muy alta"
+    afirma absoluto(pago_para_bajar(800, 1000, 30) - 500) < 0.001
+    afirma pago_para_bajar(200, 1000, 30) == 0
+    afirma absoluto(utilization_percent(500, 2000) - 25.0) < 0.001
+    afirma absoluto(overall_utilization([100], [500]) - 20.0) < 0.001
+    afirma utilization_level(9) == "excelente"
+    afirma absoluto(payment_to_reach(900, 1000, 10) - 800) < 0.001
+}

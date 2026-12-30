@@ -1,0 +1,36 @@
+// brakvo:es
+// modulo: documentos-vencimientos | document-expirations | funciones: dias_restantes=days_remaining, estado=expiry_status, renovar_antes_de=renew_by_day, urge=needs_renewal
+// Vencimientos contando dias como numeros (dia del ano o dias desde una fecha): dias_restantes = vence - hoy. estado: vencido si ya paso, vence_hoy en 0, por_vencer hasta 30 dias, vigente despues. renovar_antes_de resta la anticipacion que quieras; urge dice si ya toca renovar con esa anticipacion.
+funcion dias_restantes(dia_vence, dia_hoy) {
+    retorna dia_vence - dia_hoy
+}
+funcion estado(dias) {
+    si dias < 0 { retorna "vencido" }
+    si dias == 0 { retorna "vence_hoy" }
+    si dias <= 30 { retorna "por_vencer" }
+    retorna "vigente"
+}
+funcion renovar_antes_de(dia_vence, anticipacion_dias) {
+    retorna dia_vence - anticipacion_dias
+}
+funcion urge(dias, anticipacion_dias) {
+    retorna dias <= anticipacion_dias
+}
+sea days_remaining = dias_restantes
+sea expiry_status = estado
+sea renew_by_day = renovar_antes_de
+sea needs_renewal = urge
+prueba "documentos-vencimientos" {
+    afirma dias_restantes(200, 150) == 50
+    afirma dias_restantes(100, 130) == -30
+    afirma estado(-1) == "vencido"
+    afirma estado(0) == "vence_hoy"
+    afirma estado(30) == "por_vencer"
+    afirma estado(31) == "vigente"
+    afirma renovar_antes_de(200, 45) == 155
+    afirma urge(20, 30)
+    afirma urge(40, 30) == falso
+    afirma days_remaining(365, 365) == 0
+    afirma expiry_status(10) == "por_vencer"
+    afirma needs_renewal(-5, 30)
+}

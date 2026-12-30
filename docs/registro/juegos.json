@@ -601,7 +601,7 @@
    "descEs": "Tabla de botin de cofre por pesos: probabilidad de cada premio y valor esperado.",
    "en": "chest-loot",
    "es": "botin-cofre",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "probabilidad/probability",
     "valor_esperado/expected_value",
@@ -621,7 +621,7 @@
    "descEs": "Tabla de botin de jefe por pesos: probabilidad de cada premio y valor esperado.",
    "en": "boss-loot",
    "es": "botin-jefe",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "probabilidad/probability",
     "valor_esperado/expected_value",
@@ -641,7 +641,7 @@
    "descEs": "Tabla de botin de mazmorra por pesos: probabilidad de cada premio y valor esperado.",
    "en": "dungeon-loot",
    "es": "botin-mazmorra",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "probabilidad/probability",
     "valor_esperado/expected_value",
@@ -1576,7 +1576,7 @@
    "descEs": "Generador de niveles de bosque con semilla: mapa reproducible, conteos, dificultad y recursos.",
    "en": "forest-level-generator",
    "es": "generador-nivel-bosque",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "generar/generate",
     "contar/count",
@@ -1596,7 +1596,7 @@
    "descEs": "Generador de niveles de cueva con semilla: mapa reproducible, conteos, dificultad y recursos.",
    "en": "cave-level-generator",
    "es": "generador-nivel-cueva",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "generar/generate",
     "contar/count",
@@ -1616,7 +1616,7 @@
    "descEs": "Generador de niveles de desierto con semilla: mapa reproducible, conteos, dificultad y recursos.",
    "en": "desert-level-generator",
    "es": "generador-nivel-desierto",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "generar/generate",
     "contar/count",
@@ -1636,7 +1636,7 @@
    "descEs": "Generador de niveles de nieve con semilla: mapa reproducible, conteos, dificultad y recursos.",
    "en": "snow-level-generator",
    "es": "generador-nivel-nieve",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "generar/generate",
     "contar/count",
@@ -1656,7 +1656,7 @@
    "descEs": "Generador de niveles de pantano con semilla: mapa reproducible, conteos, dificultad y recursos.",
    "en": "swamp-level-generator",
    "es": "generador-nivel-pantano",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "generar/generate",
     "contar/count",
@@ -1676,7 +1676,7 @@
    "descEs": "Generador de niveles de playa con semilla: mapa reproducible, conteos, dificultad y recursos.",
    "en": "beach-level-generator",
    "es": "generador-nivel-playa",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "generar/generate",
     "contar/count",
@@ -1696,7 +1696,7 @@
    "descEs": "Generador de niveles de volcan con semilla: mapa reproducible, conteos, dificultad y recursos.",
    "en": "volcano-level-generator",
    "es": "generador-nivel-volcan",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "generar/generate",
     "contar/count",
@@ -1814,7 +1814,7 @@
    "descEs": "Hechizo de agua: dano por nivel contra resistencia, costo de mana y DPS con efecto continuo.",
    "en": "water-spell",
    "es": "hechizo-agua",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "dano/damage",
     "costo/cost",
@@ -1834,7 +1834,7 @@
    "descEs": "Hechizo de fuego: dano por nivel contra resistencia, costo de mana y DPS con efecto continuo.",
    "en": "fire-spell",
    "es": "hechizo-fuego",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "dano/damage",
     "costo/cost",
@@ -1854,7 +1854,7 @@
    "descEs": "Hechizo de hielo: dano por nivel contra resistencia, costo de mana y DPS con efecto continuo.",
    "en": "ice-spell",
    "es": "hechizo-hielo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "dano/damage",
     "costo/cost",
@@ -1874,7 +1874,7 @@
    "descEs": "Hechizo de luz: dano por nivel contra resistencia, costo de mana y DPS con efecto continuo.",
    "en": "light-spell",
    "es": "hechizo-luz",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "dano/damage",
     "costo/cost",
@@ -1894,7 +1894,7 @@
    "descEs": "Hechizo de rayo: dano por nivel contra resistencia, costo de mana y DPS con efecto continuo.",
    "en": "lightning-spell",
    "es": "hechizo-rayo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "dano/damage",
     "costo/cost",
@@ -1914,7 +1914,7 @@
    "descEs": "Hechizo de sombra: dano por nivel contra resistencia, costo de mana y DPS con efecto continuo.",
    "en": "shadow-spell",
    "es": "hechizo-sombra",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "dano/damage",
     "costo/cost",
@@ -1934,7 +1934,7 @@
    "descEs": "Hechizo de tierra: dano por nivel contra resistencia, costo de mana y DPS con efecto continuo.",
    "en": "earth-spell",
    "es": "hechizo-tierra",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "dano/damage",
     "costo/cost",
@@ -1954,7 +1954,7 @@
    "descEs": "Hechizo de viento: dano por nivel contra resistencia, costo de mana y DPS con efecto continuo.",
    "en": "wind-spell",
    "es": "hechizo-viento",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "dano/damage",
     "costo/cost",
@@ -2234,7 +2234,7 @@
    "descEs": "Logros de artesania por umbrales [5, 30, 150, 600]: nivel alcanzado, siguiente meta y puntos.",
    "en": "crafting-achievement",
    "es": "logro-artesania",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "nivel/level",
     "siguiente/next_goal",
@@ -2254,7 +2254,7 @@
    "descEs": "Logros de coleccion por umbrales [10, 40, 120, 400]: nivel alcanzado, siguiente meta y puntos.",
    "en": "collection-achievement",
    "es": "logro-coleccion",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "nivel/level",
     "siguiente/next_goal",
@@ -2274,7 +2274,7 @@
    "descEs": "Logros de combate por umbrales [10, 50, 200, 1000]: nivel alcanzado, siguiente meta y puntos.",
    "en": "combat-achievement",
    "es": "logro-combate",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "nivel/level",
     "siguiente/next_goal",
@@ -2294,7 +2294,7 @@
    "descEs": "Logros de exploracion por umbrales [5, 25, 100, 300]: nivel alcanzado, siguiente meta y puntos.",
    "en": "exploration-achievement",
    "es": "logro-exploracion",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "nivel/level",
     "siguiente/next_goal",
@@ -2314,7 +2314,7 @@
    "descEs": "Logros de velocidad por umbrales [1, 5, 20, 60]: nivel alcanzado, siguiente meta y puntos.",
    "en": "speed-achievement",
    "es": "logro-velocidad",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "nivel/level",
     "siguiente/next_goal",
@@ -2434,7 +2434,7 @@
    "descEs": "Mision de caza: objetivo, recompensa y progreso segun nivel del jugador.",
    "en": "hunt-quest",
    "es": "mision-caza",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "objetivo/goal",
     "recompensa/reward",
@@ -2454,7 +2454,7 @@
    "descEs": "Mision de defensa: objetivo, recompensa y progreso segun nivel del jugador.",
    "en": "defense-quest",
    "es": "mision-defensa",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "objetivo/goal",
     "recompensa/reward",
@@ -2474,7 +2474,7 @@
    "descEs": "Mision de entrega: objetivo, recompensa y progreso segun nivel del jugador.",
    "en": "delivery-quest",
    "es": "mision-entrega",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "objetivo/goal",
     "recompensa/reward",
@@ -2494,7 +2494,7 @@
    "descEs": "Mision de escolta: objetivo, recompensa y progreso segun nivel del jugador.",
    "en": "escort-quest",
    "es": "mision-escolta",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "objetivo/goal",
     "recompensa/reward",
@@ -2514,7 +2514,7 @@
    "descEs": "Mision de exploracion: objetivo, recompensa y progreso segun nivel del jugador.",
    "en": "exploration-quest",
    "es": "mision-exploracion",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "objetivo/goal",
     "recompensa/reward",
@@ -2534,7 +2534,7 @@
    "descEs": "Mision de recoleccion: objetivo, recompensa y progreso segun nivel del jugador.",
    "en": "gathering-quest",
    "es": "mision-recoleccion",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "objetivo/goal",
     "recompensa/reward",
@@ -2929,7 +2929,7 @@
    "descEs": "Puntuacion de beisbol: puntos por eventos ['carrera', 'jonron', 'ponche'], ganador, diferencia y empate.",
    "en": "baseball-scoring",
    "es": "puntuacion-beisbol",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "puntos/points",
     "ganador/winner",
@@ -2949,7 +2949,7 @@
    "descEs": "Puntuacion de blackjack: puntos por eventos ['natural', 'ganada', 'empate'], ganador, diferencia y empate.",
    "en": "blackjack-scoring",
    "es": "puntuacion-blackjack",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "puntos/points",
     "ganador/winner",
@@ -2969,7 +2969,7 @@
    "descEs": "Puntuacion de bolos: puntos por eventos ['chuza', 'semipleno', 'tiro'], ganador, diferencia y empate.",
    "en": "bowling-scoring",
    "es": "puntuacion-bolos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "puntos/points",
     "ganador/winner",
@@ -2989,7 +2989,7 @@
    "descEs": "Puntuacion de poker: puntos por eventos ['pareja', 'trio', 'escalera', 'color', 'full', 'poker'], ganador, diferencia y empate.",
    "en": "poker-scoring",
    "es": "puntuacion-poker",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "puntos/points",
     "ganador/winner",
@@ -3009,7 +3009,7 @@
    "descEs": "Puntuacion de tenis: puntos por eventos ['juego', 'set', 'ace'], ganador, diferencia y empate.",
    "en": "tennis-scoring",
    "es": "puntuacion-tenis",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "puntos/points",
     "ganador/winner",
@@ -3029,7 +3029,7 @@
    "descEs": "Puntuacion de voleibol: puntos por eventos ['punto', 'bloqueo', 'saque_directo'], ganador, diferencia y empate.",
    "en": "volleyball-scoring",
    "es": "puntuacion-voleibol",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "puntos/points",
     "ganador/winner",
@@ -3069,7 +3069,7 @@
    "descEs": "Rareza comun: probabilidad 0.55, multiplicadores de estadisticas y precio, y color.",
    "en": "common-rarity",
    "es": "rareza-comun",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "probabilidad/probability",
     "valor/value",
@@ -3089,7 +3089,7 @@
    "descEs": "Rareza epica: probabilidad 0.055, multiplicadores de estadisticas y precio, y color.",
    "en": "epic-rarity",
    "es": "rareza-epica",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "probabilidad/probability",
     "valor/value",
@@ -3109,7 +3109,7 @@
    "descEs": "Rareza legendaria: probabilidad 0.02, multiplicadores de estadisticas y precio, y color.",
    "en": "legendary-rarity",
    "es": "rareza-legendaria",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "probabilidad/probability",
     "valor/value",
@@ -3129,7 +3129,7 @@
    "descEs": "Rareza mitica: probabilidad 0.005, multiplicadores de estadisticas y precio, y color.",
    "en": "mythic-rarity",
    "es": "rareza-mitica",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "probabilidad/probability",
     "valor/value",
@@ -3149,7 +3149,7 @@
    "descEs": "Rareza poco-comun: probabilidad 0.25, multiplicadores de estadisticas y precio, y color.",
    "en": "uncommon-rarity",
    "es": "rareza-poco-comun",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "probabilidad/probability",
     "valor/value",
@@ -3169,7 +3169,7 @@
    "descEs": "Rareza rara: probabilidad 0.12, multiplicadores de estadisticas y precio, y color.",
    "en": "rare-rarity",
    "es": "rareza-rara",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "probabilidad/probability",
     "valor/value",

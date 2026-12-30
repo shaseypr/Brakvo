@@ -22361,12 +22361,12 @@
    "descEs": "Plan 5K: parciales por kilómetro y ritmo meta.",
    "en": "5k-race-plan",
    "es": "carrera-5k-plan",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "ritmo_min_km/pace_min_km",
-    "parciales/splits",
-    "velocidad_kmh/speed_kmh",
-    "calorias_aprox/approx_calories"
+    "ritmo_meta/goal_pace",
+    "tiempo_parcial/split_time",
+    "km_semana/weekly_km",
+    "velocidad_kmh/speed_kmh"
    ],
    "version": "0.1.0"
   },
@@ -22377,12 +22377,12 @@
    "descEs": "Maratón: ritmo por milla y parciales de mitad.",
    "en": "marathon-pacing",
    "es": "maraton-ritmos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "ritmo_milla/pace_per_mile",
-    "ritmo_km/pace_per_km",
-    "mitad/half_split",
-    "parcial_10k/split_10k"
+    "ritmo_por_km/pace_per_km",
+    "parcial_km/split_minutes",
+    "geles_necesarios/gels_needed",
+    "ritmo_milla/pace_per_mile"
    ],
    "version": "0.1.0"
   },
@@ -22393,12 +22393,12 @@
    "descEs": "Ciclismo: desarrollo, cadencia y velocidad.",
    "en": "cycling-speed",
    "es": "ciclismo-velocidad",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "desarrollo_m/development_m",
     "velocidad_kmh/speed_kmh",
-    "cadencia_para/cadence_for",
-    "relacion/ratio"
+    "tiempo_min/minutes_for",
+    "metros_por_pedalada/meters_per_pedal_stroke",
+    "velocidad_cadencia/speed_from_cadence"
    ],
    "version": "0.1.0"
   },
@@ -22409,12 +22409,12 @@
    "descEs": "Natación: ritmo por 100 metros y vueltas de piscina.",
    "en": "swimming-pace",
    "es": "natacion-ritmo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "ritmo_100m/pace_100m_min",
-    "vueltas/laps",
-    "tiempo_para/time_for",
-    "brazadas_por_largo/strokes_per_length"
+    "ritmo_100m/pace_100m",
+    "tiempo_total/total_seconds",
+    "brazadas_por_minuto/strokes_per_minute",
+    "distancia_por_brazada/distance_per_stroke"
    ],
    "version": "0.1.0"
   },
@@ -22425,12 +22425,12 @@
    "descEs": "Boxeo: asaltos, descansos y tiempo total de combate.",
    "en": "boxing-round-timer",
    "es": "boxeo-cronometro-asaltos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "total_minutos/total_minutes",
-    "descansos/rests",
-    "tiempo_pelea/fight_minutes",
-    "asalto_en/round_at"
+    "duracion_total_min/total_minutes",
+    "asalto_actual/current_round",
+    "fase/phase",
+    "segundos_restantes/seconds_left_in_round"
    ],
    "version": "0.1.0"
   },
@@ -22441,11 +22441,11 @@
    "descEs": "Cinturones de artes marciales: orden general de colores.",
    "en": "martial-arts-belts",
    "es": "artes-marciales-cinturones",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "orden/order",
-    "nivel/level",
-    "siguiente/next",
+    "orden_cinturon/belt_rank",
+    "siguiente_cinturon/next_belt",
+    "meses_minimos/minimum_months",
     "es_avanzado/is_advanced"
    ],
    "version": "0.1.0"
@@ -22457,12 +22457,13 @@
    "descEs": "Pesca: línea, peso y largo en medidas comunes.",
    "en": "fishing-measures",
    "es": "pesca-medidas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "libras_a_kg/pounds_to_kg",
-    "kg_a_libras/kg_to_pounds",
     "pulgadas_a_cm/inches_to_cm",
-    "linea_recomendada/recommended_line_lb"
+    "cm_a_pulgadas/cm_to_inches",
+    "libras_a_kg/pounds_to_kg",
+    "peso_estimado_kg/estimated_weight_kg",
+    "es_legal/is_legal_size"
    ],
    "version": "0.1.0"
   },
@@ -22473,10 +22474,10 @@
    "descEs": "Senderismo: tiempo de ruta con la regla de Naismith.",
    "en": "hiking-route",
    "es": "senderismo-ruta",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "horas/hours",
-    "minutos/minutes",
+    "tiempo_horas/hours_needed",
+    "ritmo_min_km/pace_min_km",
     "agua_litros/water_liters",
     "dificultad/difficulty"
    ],
@@ -22489,12 +22490,12 @@
    "descEs": "Camping: peso de mochila y porcentaje del peso corporal.",
    "en": "camping-gear-weight",
    "es": "camping-equipo-peso",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "peso_total/total_weight",
-    "porcentaje_corporal/body_percent",
-    "es_ligero/is_light",
-    "faltan_kg/kg_to_cut"
+    "peso_total_kg/total_weight_kg",
+    "porcentaje_peso_corporal/body_weight_percent",
+    "categoria_peso/weight_category",
+    "comida_por_dia/food_per_day"
    ],
    "version": "0.1.0"
   },
@@ -22505,12 +22506,12 @@
    "descEs": "Kayak: velocidad, tiempo de ruta y distancia.",
    "en": "kayak-paddling",
    "es": "kayak-remada",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "tiempo_horas/time_hours",
-    "distancia/distance",
-    "nudos_a_kmh/knots_to_kmh",
-    "calorias_aprox/approx_calories"
+    "velocidad_kmh/speed_kmh",
+    "tiempo_min/minutes_for",
+    "paladas_totales/total_strokes",
+    "distancia_por_palada_m/meters_per_stroke"
    ],
    "version": "0.1.0"
   },
@@ -22521,12 +22522,12 @@
    "descEs": "Surf práctico: altura de ola y energía aproximada.",
    "en": "practical-surf-waves",
    "es": "surf-olas-practico",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "pies_a_metros/feet_to_meters",
-    "metros_a_pies/meters_to_feet",
+    "altura_pies/height_feet",
+    "calidad_periodo/period_quality",
     "energia_relativa/relative_energy",
-    "nivel/level"
+    "tabla_recomendada/recommended_board"
    ],
    "version": "0.1.0"
   },
@@ -22537,12 +22538,12 @@
    "descEs": "Patineta: promedio de jueces y mejor ronda.",
    "en": "skateboard-trick-points",
    "es": "patineta-trucos-puntos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "promedio_jueces/judges_average",
-    "mejor_ronda/best_run",
-    "total/total",
-    "descarta_extremos/trimmed_average"
+    "puntos_truco/trick_points",
+    "total_ronda/run_total",
+    "promedio_truco/trick_average",
+    "nivel_puntos/points_level"
    ],
    "version": "0.1.0"
   },
@@ -22553,12 +22554,12 @@
    "descEs": "Curva de niveles RPG: experiencia por nivel y acumulado.",
    "en": "rpg-level-curve",
    "es": "curva-niveles-rpg",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "xp_para_nivel/xp_for_level",
-    "xp_acumulada/cumulative_xp",
-    "nivel_con_xp/level_with_xp",
-    "falta_para_siguiente/missing_for_next"
+    "xp_siguiente/xp_to_next",
+    "nivel_desde_xp/level_from_xp",
+    "progreso_porcentaje/progress_percent"
    ],
    "version": "0.1.0"
   },
@@ -22569,12 +22570,12 @@
    "descEs": "Eliminación directa: rondas, partidos y byes.",
    "en": "single-elimination-bracket",
    "es": "llave-eliminacion-directa",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "rondas/rounds",
-    "partidos/matches",
-    "tamano_llave/bracket_size",
-    "byes/byes"
+    "partidos_totales/total_matches",
+    "partidos_ronda/matches_in_round",
+    "exenciones/byes"
    ],
    "version": "0.1.0"
   },
@@ -22585,12 +22586,12 @@
    "descEs": "Liga todos contra todos: rondas y partidos totales.",
    "en": "league-fixture-rounds",
    "es": "liga-calendario-partidos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "rondas/rounds",
-    "partidos_por_ronda/matches_per_round",
+    "jornadas/matchdays",
+    "partidos_por_jornada/matches_per_matchday",
     "partidos_totales/total_matches",
-    "ida_y_vuelta/double_round_matches"
+    "puntos/points"
    ],
    "version": "0.1.0"
   },
@@ -22601,12 +22602,12 @@
    "descEs": "Calendario de contenido: publicaciones por semana y mes.",
    "en": "social-content-calendar",
    "es": "calendario-contenido-redes",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "por_mes/per_month",
-    "por_ano/per_year",
-    "intervalo_dias/interval_days",
-    "fechas/dates"
+    "publicaciones_mes/posts_per_month",
+    "horas_mes/hours_per_month",
+    "dias_entre/days_between",
+    "porcentaje_video/video_percent"
    ],
    "version": "0.1.0"
   },
@@ -22617,13 +22618,12 @@
    "descEs": "Texto para redes: caracteres, palabras y hashtags.",
    "en": "social-text-limits",
    "es": "texto-redes-limites",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "caracteres/characters",
-    "palabras/words",
-    "hashtags/hashtags",
+    "limite_plataforma/platform_limit",
     "cabe/fits",
-    "restan/remaining"
+    "restantes/characters_left",
+    "porcentaje_usado/percent_used"
    ],
    "version": "0.1.0"
   },
@@ -22634,12 +22634,12 @@
    "descEs": "Hashtags limpios desde frases y listas.",
    "en": "hashtag-tools",
    "es": "hashtags-utiles",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "desde_frase/from_phrase",
-    "limpiar/clean",
-    "lista/list",
-    "sin_repetir/unique"
+    "es_valido/is_valid",
+    "cantidad_recomendada/recommended_count",
+    "caracteres_totales/total_characters",
+    "promedio_largo/average_length"
    ],
    "version": "0.1.0"
   },
@@ -22650,12 +22650,12 @@
    "descEs": "Códigos cortos para enlaces propios desde un número.",
    "en": "short-link-codes",
    "es": "enlaces-codigo-corto",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "codigo/code",
-    "numero/number",
-    "largo/length_for",
-    "es_valido/is_valid"
+    "codigo_de_numero/code_from_number",
+    "numero_de_codigo/number_from_code",
+    "combinaciones/combinations",
+    "largo_para_enlaces/length_for_links"
    ],
    "version": "0.1.0"
   },
@@ -22666,12 +22666,12 @@
    "descEs": "Formulario de solicitud de servicio: campos y resumen.",
    "en": "service-request-form",
    "es": "formulario-solicitud-servicio",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "campos/fields",
-    "faltantes/missing",
-    "completo/is_complete",
-    "resumen/summary"
+    "es_valido/is_valid",
+    "prioridad/priority",
+    "tiempo_respuesta_horas/response_hours",
+    "campos_completos/filled_fields"
    ],
    "version": "0.1.0"
   },
@@ -22682,13 +22682,13 @@
    "descEs": "Lectura web accesible: fuente, interlineado y ancho de línea.",
    "en": "web-reading-accessibility",
    "es": "accesibilidad-lectura-web",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "interlineado_px/line_height_px",
-    "ancho_linea_ch/line_width_ch",
-    "fuente_minima/minimum_font_px",
-    "rem_a_px/rem_to_px",
-    "px_a_rem/px_to_rem"
+    "escala_texto/scale_text",
+    "cumple_minimo/meets_minimum",
+    "interlineado/line_height",
+    "ancho_linea_caracteres/line_width_characters",
+    "es_ancho_comodo/is_comfortable_width"
    ],
    "version": "0.1.0"
   },
@@ -22699,12 +22699,12 @@
    "descEs": "Navegación por teclado: orden de foco y atajos claros.",
    "en": "keyboard-accessibility",
    "es": "accesibilidad-teclado",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "siguiente_foco/next_focus",
-    "anterior_foco/previous_focus",
-    "es_tecla_activacion/is_activation_key",
-    "orden_valido/valid_order"
+    "tiempo_teclado_seg/keyboard_seconds",
+    "es_alcanzable/is_reachable",
+    "saltos_necesarios/jumps_needed",
+    "porcentaje_alcanzable/reachable_percent"
    ],
    "version": "0.1.0"
   },
@@ -22715,11 +22715,11 @@
    "descEs": "Contraste de botones web y texto grande accesible.",
    "en": "web-button-contrast",
    "es": "contraste-botones-web",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "ratio/ratio",
+    "luminancia/luminance",
+    "relacion_contraste/contrast_ratio",
     "cumple_aa/meets_aa",
-    "cumple_aaa/meets_aaa",
     "nivel/level"
    ],
    "version": "0.1.0"
@@ -22731,12 +22731,12 @@
    "descEs": "Texto alternativo de imágenes: largo y plantilla útil.",
    "en": "image-alt-text",
    "es": "imagenes-alt-texto",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "largo_ok/length_ok",
-    "plantilla/template",
-    "es_decorativa/is_decorative",
-    "empieza_bien/starts_well"
+    "es_valido/is_valid",
+    "puntaje/score",
+    "necesita_alt/needs_alt",
+    "porcentaje_con_alt/percent_with_alt"
    ],
    "version": "0.1.0"
   },
@@ -22747,12 +22747,13 @@
    "descEs": "Subtítulos: caracteres por segundo y duración de línea.",
    "en": "subtitle-timing",
    "es": "video-subtitulos-tiempos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "cps/chars_per_second",
-    "segundos_para/seconds_for",
+    "caracteres_por_segundo/characters_per_second",
     "es_legible/is_readable",
-    "lineas/lines"
+    "duracion_minima/minimum_duration",
+    "lineas_necesarias/lines_needed",
+    "formato_tiempo/format_time"
    ],
    "version": "0.1.0"
   },
@@ -22763,12 +22764,12 @@
    "descEs": "Podcast web: duración, tamaño y marcas de capítulo.",
    "en": "web-podcast-audio",
    "es": "audio-podcast-web",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "tamano_mb/size_mb",
-    "minutos_en_mb/minutes_in_mb",
-    "marca_capitulo/chapter_mark",
-    "capitulos/chapters"
+    "reproductor_html/player_html",
+    "tiempo_formato/time_format",
+    "enlace_minuto/timestamp_link",
+    "minutos_a_velocidad/playback_minutes"
    ],
    "version": "0.1.0"
   },
@@ -22779,12 +22780,12 @@
    "descEs": "Boletín por correo: asunto, preencabezado y largo ideal.",
    "en": "email-newsletter-subjects",
    "es": "boletin-correo-asuntos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "largo_asunto/subject_length",
-    "asunto_ideal/ideal_subject",
-    "preencabezado/preheader",
-    "palabras_asunto/subject_words"
+    "largo_ideal/ideal_length",
+    "tiene_gancho/has_hook",
+    "puntaje/score",
+    "variantes/variants"
    ],
    "version": "0.1.0"
   },
@@ -22795,12 +22796,12 @@
    "descEs": "Página de aterrizaje: secciones clave y orden sugerido.",
    "en": "landing-page-sections",
    "es": "pagina-aterrizaje-secciones",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "secciones/sections",
-    "faltantes/missing",
-    "completa/is_complete",
-    "posicion/position"
+    "secciones_recomendadas/recommended_sections",
+    "puntaje_pagina/page_score",
+    "faltan/missing_sections",
+    "orden_valido/valid_order"
    ],
    "version": "0.1.0"
   },
@@ -22811,12 +22812,12 @@
    "descEs": "Moderación de comentarios con lista propia de palabras.",
    "en": "web-comment-moderation",
    "es": "moderacion-comentarios-web",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "contiene/contains_word",
-    "ocultar/hide_words",
-    "enlaces/links",
-    "mayusculas_pct/caps_percent"
+    "enlaces_en/link_count",
+    "mayusculas_pct/caps_percent",
+    "riesgo/risk_score",
+    "decision/decision"
    ],
    "version": "0.1.0"
   },
@@ -22827,12 +22828,13 @@
    "descEs": "Reservas de mesa: cupo por turno y mesas necesarias.",
    "en": "web-table-reservations",
    "es": "reservas-mesa-web",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "cupo_turno/seats_per_seating",
-    "mesas_para/tables_for",
-    "quedan/seats_left",
-    "turnos/seatings"
+    "mesas_necesarias/tables_needed",
+    "quedan_libres/tables_left",
+    "deposito/deposit_amount",
+    "horario_valido/valid_time",
+    "confirmacion/confirmation_text"
    ],
    "version": "0.1.0"
   },
@@ -22843,12 +22845,12 @@
    "descEs": "Menú de restaurante web: precios, categorías y etiquetas.",
    "en": "restaurant-menu-web",
    "es": "menu-restaurante-web",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "precio_texto/price_text",
-    "por_categoria/by_category",
-    "precio_promedio/average_price",
-    "con_etiqueta/with_tag"
+    "precio_formato/price_format",
+    "con_ivu/with_tax",
+    "plato_html/dish_html",
+    "total_con_ivu/total_with_tax"
    ],
    "version": "0.1.0"
   },
@@ -22859,12 +22861,12 @@
    "descEs": "Catálogo web: buscar, filtrar por precio y ordenar.",
    "en": "web-product-catalog",
    "es": "catalogo-productos-web",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "buscar/search",
-    "hasta_precio/up_to_price",
-    "ordenar_precio/sort_by_price",
-    "en_oferta/on_sale"
+    "precio_final/final_price",
+    "etiqueta_descuento/discount_label",
+    "estado_stock/stock_status",
+    "tarjeta_html/card_html"
    ],
    "version": "0.1.0"
   },
@@ -22875,12 +22877,12 @@
    "descEs": "Opiniones de clientes: promedio y distribución de estrellas.",
    "en": "web-customer-reviews",
    "es": "opiniones-clientes-web",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "promedio/average",
     "distribucion/distribution",
-    "positivas_pct/positive_percent",
-    "total/total"
+    "porcentaje_positivas/positive_percent",
+    "estrellas_texto/stars_text"
    ],
    "version": "0.1.0"
   },
@@ -22891,12 +22893,11 @@
    "descEs": "Preguntas frecuentes: buscar respuesta por palabras clave.",
    "en": "web-faq-tools",
    "es": "preguntas-frecuentes-web",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "buscar/search",
-    "mejor/best",
-    "categorias/categories",
-    "contar/count"
+    "ancla/anchor",
+    "faq_html/faq_html",
+    "buscar/search_faqs"
    ],
    "version": "0.1.0"
   },
@@ -22907,12 +22908,12 @@
    "descEs": "Enlace de mapa desde una dirección escrita.",
    "en": "map-address-link",
    "es": "enlace-direccion-mapa",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "enlace/link",
-    "enlace_coordenadas/coordinate_link",
-    "direccion_corta/short_address",
-    "tiene_zip/has_zip"
+    "codificar/url_encode",
+    "enlace_mapa/maps_link",
+    "enlace_ruta/directions_link",
+    "enlace_coordenadas/coordinates_link"
    ],
    "version": "0.1.0"
   },
@@ -22923,12 +22924,12 @@
    "descEs": "Enlace de mensaje para comercio con teléfono de PR.",
    "en": "shop-message-link",
    "es": "enlace-mensaje-comercio",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "telefono_limpio/clean_phone",
-    "enlace/link",
-    "es_pr/is_pr_number",
-    "formato/format"
+    "solo_digitos/digits_only",
+    "enlace_whatsapp/whatsapp_link",
+    "enlace_sms/sms_link",
+    "enlace_correo/mailto_link"
    ],
    "version": "0.1.0"
   },
@@ -22939,12 +22940,13 @@
    "descEs": "Contenido para códigos QR: texto, wifi y contacto.",
    "en": "practical-qr-content",
    "es": "qr-contenido-practico",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "texto/text",
-    "wifi/wifi",
-    "telefono/phone",
-    "correo/email"
+    "qr_wifi/wifi_qr",
+    "qr_enlace/url_qr",
+    "qr_correo/email_qr",
+    "qr_telefono/phone_qr",
+    "cabe_en_qr/fits_qr"
    ],
    "version": "0.1.0"
   },
@@ -22955,12 +22957,12 @@
    "descEs": "Tarjeta de contacto vCard en texto listo para guardar.",
    "en": "contact-vcard",
    "es": "vcard-contacto",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "crear/create",
-    "lineas/lines",
-    "es_vcard/is_vcard",
-    "campo/field"
+    "vcard/make_vcard",
+    "nombre_archivo/file_name",
+    "telefono_formato/phone_format",
+    "correo_valido/valid_email"
    ],
    "version": "0.1.0"
   },
@@ -22971,12 +22973,12 @@
    "descEs": "Evento de calendario en formato ICS desde la web.",
    "en": "web-event-calendar",
    "es": "calendario-evento-web",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "crear_ics/create_ics",
-    "duracion_min/duration_minutes",
-    "es_ics/is_ics",
-    "titulo/title_of"
+    "fecha_ics/ics_datetime",
+    "ics_evento/ics_text",
+    "enlace_google/google_calendar_link",
+    "duracion_minutos/duration_minutes"
    ],
    "version": "0.1.0"
   },
@@ -22987,12 +22989,12 @@
    "descEs": "Encuesta rápida web: porcentajes y opción ganadora.",
    "en": "quick-web-poll",
    "es": "encuesta-rapida-web",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "porcentajes/percentages",
-    "ganadora/winner_index",
-    "total/total",
-    "margen/margin"
+    "total_votos/total_votes",
+    "porcentaje/option_percent",
+    "ganador/winner_index",
+    "barra_html/bar_html"
    ],
    "version": "0.1.0"
   },
@@ -23003,12 +23005,12 @@
    "descEs": "Presupuesto 50/30/20: necesidades, gustos y ahorro.",
    "en": "budget-50-30-20",
    "es": "finanzas-presupuesto-503020",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "reparto/split",
-    "ahorro_anual/yearly_savings",
-    "pct_real/actual_percent",
-    "sobra/leftover"
+    "necesidades/needs_amount",
+    "gustos/wants_amount",
+    "ahorro/savings_amount",
+    "evaluar/evaluate_budget"
    ],
    "version": "0.1.0"
   },
@@ -23019,12 +23021,13 @@
    "descEs": "Fondo de emergencia: meta por meses de gastos.",
    "en": "emergency-fund-planner",
    "es": "finanzas-fondo-emergencia",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "meta/goal",
-    "ahorro_mensual/monthly_saving",
+    "meta/fund_goal",
+    "meses_para_meta/months_to_goal",
+    "aporte_necesario/monthly_needed",
     "meses_cubiertos/months_covered",
-    "progreso_pct/progress_percent"
+    "nivel/fund_level"
    ],
    "version": "0.1.0"
   },
@@ -23035,11 +23038,11 @@
    "descEs": "Interés compuesto con aportación mensual.",
    "en": "compound-interest",
    "es": "finanzas-interes-compuesto",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "valor_futuro/future_value",
-    "aportado/contributed",
+    "monto_final/future_value",
     "interes_ganado/interest_earned",
+    "con_aportes/with_contributions",
     "regla_72/rule_of_72"
    ],
    "version": "0.1.0"
@@ -23051,12 +23054,12 @@
    "descEs": "Tarjeta: meses para saldar pagando una cantidad fija.",
    "en": "card-minimum-payment",
    "es": "finanzas-tarjeta-pago-minimo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "meses/months",
-    "interes_total/total_interest",
-    "pago_minimo_aprox/approx_minimum",
-    "utilizacion/utilization"
+    "pago_minimo/minimum_payment",
+    "interes_mensual/monthly_interest",
+    "meses_para_saldar/months_to_payoff",
+    "total_intereses/total_interest"
    ],
    "version": "0.1.0"
   },
@@ -23067,12 +23070,12 @@
    "descEs": "Uso de crédito: porcentaje y pago para bajarlo.",
    "en": "credit-utilization",
    "es": "finanzas-credito-utilizacion",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "porcentaje/percent",
-    "pago_para_meta/payment_to_target",
-    "nivel/level",
-    "limite_para/limit_for"
+    "utilizacion/utilization_percent",
+    "utilizacion_total/overall_utilization",
+    "nivel/utilization_level",
+    "pago_para_bajar/payment_to_reach"
    ],
    "version": "0.1.0"
   },
@@ -23083,13 +23086,13 @@
    "descEs": "IVU de Puerto Rico: añadir, separar y total con impuesto.",
    "en": "puerto-rico-sales-tax",
    "es": "comercio-ivu-pr",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "tasa/rate",
+    "tasa/tax_rate",
     "ivu/tax_amount",
-    "total/total",
-    "precio_sin_ivu/price_without_tax",
-    "ivu_incluido/tax_included"
+    "total_con_ivu/total_with_tax",
+    "precio_sin_ivu/price_before_tax",
+    "desglose/tax_breakdown"
    ],
    "version": "0.1.0"
   },
@@ -23100,12 +23103,13 @@
    "descEs": "Registro de pagos móviles en PR: teléfono y referencia.",
    "en": "pr-mobile-payment-records",
    "es": "pago-movil-pr-registro",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "telefono_valido/valid_phone",
-    "referencia/reference",
-    "monto_texto/amount_text",
-    "resumen/summary"
+    "registro/make_record",
+    "total_registros/records_total",
+    "total_por_persona/total_by_person",
+    "conteo/record_count",
+    "promedio_pago/average_payment"
    ],
    "version": "0.1.0"
   },
@@ -23116,12 +23120,12 @@
    "descEs": "Precio de venta local desde costo y margen deseado.",
    "en": "local-selling-price",
    "es": "comercio-precio-venta-local",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "precio/price",
-    "con_ivu/with_tax",
+    "precio_con_margen/price_with_margin",
+    "margen/margin_percent",
     "ganancia/profit",
-    "margen_real/actual_margin"
+    "precio_sugerido/suggested_price"
    ],
    "version": "0.1.0"
   },
@@ -23132,12 +23136,13 @@
    "descEs": "Inventario: punto de reorden y días de existencia.",
    "en": "inventory-reorder-point",
    "es": "comercio-inventario-reorden",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "punto_reorden/reorder_point",
-    "dias_existencia/days_of_stock",
-    "pedir/order_quantity",
-    "necesita_pedir/needs_order"
+    "stock_seguridad/safety_stock",
+    "debe_reordenar/should_reorder",
+    "cantidad_pedido/order_quantity",
+    "dias_de_stock/days_of_stock"
    ],
    "version": "0.1.0"
   },
@@ -23148,12 +23153,14 @@
    "descEs": "Horas de empleados por semana y horas extra.",
    "en": "employee-shift-hours",
    "es": "comercio-turnos-empleados-horas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "horas_semana/week_hours",
+    "horas_turno/shift_hours",
+    "horas_con_descanso/hours_with_break",
+    "pago_turno/shift_pay",
     "horas_extra/overtime_hours",
-    "horas_regulares/regular_hours",
-    "promedio_dia/daily_average"
+    "pago_semanal/weekly_pay",
+    "formato_horas/hours_format"
    ],
    "version": "0.1.0"
   },
@@ -23164,12 +23171,12 @@
    "descEs": "Pago de horas extra a tiempo y medio.",
    "en": "shop-overtime-pay",
    "es": "comercio-nomina-horas-extra",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "pago_total/total_pay",
+    "horas_extra/overtime_hours",
     "tarifa_extra/overtime_rate",
-    "solo_extra/overtime_only",
-    "bruto_semanal/weekly_gross"
+    "pago_semana/weekly_pay",
+    "costo_extra_equipo/team_overtime_cost"
    ],
    "version": "0.1.0"
   },
@@ -23180,12 +23187,12 @@
    "descEs": "Cuenta de grupo: dividir total, propina e IVU.",
    "en": "restaurant-group-bill",
    "es": "cuenta-grupo-restaurante",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
+    "monto_propina/tip_amount",
+    "total_con_cargos/total_with_charges",
     "por_persona/per_person",
-    "total/total",
-    "propina/tip",
-    "ivu/tax"
+    "reparto_igual/equal_split"
    ],
    "version": "0.1.0"
   },
@@ -23196,12 +23203,12 @@
    "descEs": "Alquiler contra compra: costo simple en varios años.",
    "en": "rent-vs-buy",
    "es": "finanzas-alquiler-vs-comprar",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "costo_alquiler/rent_cost",
-    "costo_compra_simple/simple_buy_cost",
-    "diferencia/difference",
-    "anos_equilibrio/break_even_years"
+    "pago_mensual_hipoteca/mortgage_monthly_payment",
+    "inicial_necesario/down_payment_needed",
+    "total_intereses/total_interest",
+    "costo_alquiler_anos/rent_cost_years"
    ],
    "version": "0.1.0"
   },
@@ -23212,12 +23219,12 @@
    "descEs": "Costo del auto por milla: gasolina y mantenimiento.",
    "en": "car-cost-per-mile",
    "es": "finanzas-auto-costo-milla",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "gasolina_por_milla/fuel_per_mile",
-    "total_por_milla/total_per_mile",
+    "costo_por_milla/cost_per_mile",
+    "costo_gasolina_milla/fuel_cost_per_mile",
     "costo_viaje/trip_cost",
-    "costo_anual/yearly_cost"
+    "costo_anual/annual_cost"
    ],
    "version": "0.1.0"
   },
@@ -23228,12 +23235,12 @@
    "descEs": "Seguro: deducible, pago de la aseguradora y conveniencia.",
    "en": "insurance-deductible",
    "es": "finanzas-seguro-deducible",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
+    "paga_asegurado/insured_pays",
     "paga_aseguradora/insurer_pays",
-    "pagas_tu/you_pay",
-    "conviene_reclamar/worth_filing",
-    "ahorro_prima/premium_saving"
+    "conviene_reclamar/worth_claiming",
+    "ahorro_prima/premium_savings"
    ],
    "version": "0.1.0"
   },
@@ -23244,12 +23251,12 @@
    "descEs": "Recordatorios de citas: cuándo avisar y texto listo.",
    "en": "appointment-reminders",
    "es": "comercio-citas-recordatorio",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "avisar_en/notify_at",
-    "texto/text",
-    "horas_para/hours_until",
-    "es_hoy/is_today"
+    "falta_minutos/minutes_until",
+    "cuando_recordar/remind_at",
+    "texto_recordatorio/reminder_text",
+    "pendientes_en_ventana/pending_in_window"
    ],
    "version": "0.1.0"
   },
@@ -23260,12 +23267,13 @@
    "descEs": "Lista de espera: posición y tiempo estimado.",
    "en": "waitlist-tools",
    "es": "comercio-lista-espera",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "tiempo_estimado_min/estimated_wait_minutes",
     "posicion/position_of",
-    "siguiente/next_up",
-    "quedan/remaining"
+    "siguiente/next_in_line",
+    "espera_estimada_min/estimated_wait_minutes",
+    "agregar_si_no_esta/add_if_absent",
+    "quitar/remove_name"
    ],
    "version": "0.1.0"
   },
@@ -23276,12 +23284,12 @@
    "descEs": "Entregas locales: tarifa por distancia y envío gratis.",
    "en": "pr-delivery-zones",
    "es": "comercio-entrega-zonas-pr",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "tarifa/fee",
-    "gratis_desde/free_from",
-    "total_con_entrega/total_with_delivery",
-    "zona/zone"
+    "cargo_entrega/delivery_fee",
+    "tiempo_estimado_min/estimated_minutes",
+    "entrega_gratis_desde/free_delivery_from",
+    "total_con_entrega/total_with_delivery"
    ],
    "version": "0.1.0"
   },
@@ -23292,12 +23300,12 @@
    "descEs": "Horario semanal del negocio: abierto ahora y horas totales.",
    "en": "shop-weekly-hours",
    "es": "horario-negocio-semana",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "abierto/open_now",
+    "horas_dia/day_hours",
     "horas_semana/week_hours",
-    "dias_abierto/open_days",
-    "cierra_en/closes_at"
+    "abierto_en/is_open_at",
+    "dias_abiertos/open_days"
    ],
    "version": "0.1.0"
   },
@@ -23308,11 +23316,11 @@
    "descEs": "Meta de viaje: ahorro semanal y diario.",
    "en": "travel-savings-goal",
    "es": "finanzas-metas-viaje",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "semanal/weekly",
-    "diario/daily",
-    "semanas_para/weeks_needed",
+    "falta/amount_left",
+    "ahorro_mensual_necesario/monthly_saving_needed",
+    "meses_para_meta/months_to_goal",
     "progreso_pct/progress_percent"
    ],
    "version": "0.1.0"
@@ -23324,12 +23332,12 @@
    "descEs": "Deudas bola de nieve: orden por balance menor.",
    "en": "debt-snowball",
    "es": "finanzas-deuda-bola-nieve",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "orden/order",
-    "total/total",
-    "pago_minimo_total/total_minimum",
-    "primera/first"
+    "orden_bola_nieve/snowball_order",
+    "total_deuda/total_debt",
+    "meses_para_saldar/months_to_pay_off",
+    "pago_liberado/freed_payment"
    ],
    "version": "0.1.0"
   },
@@ -23340,12 +23348,12 @@
    "descEs": "Deudas avalancha: orden por interés mayor.",
    "en": "debt-avalanche",
    "es": "finanzas-deuda-avalancha",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "orden/order",
-    "interes_anual_aprox/approx_yearly_interest",
-    "tasa_promedio/average_rate",
-    "primera/first"
+    "indices_por_tasa/indices_by_rate",
+    "interes_mensual/monthly_interest",
+    "ahorro_interes/interest_saved",
+    "tasa_promedio_ponderada/weighted_average_rate"
    ],
    "version": "0.1.0"
   },
@@ -23356,11 +23364,11 @@
    "descEs": "Descuento por volumen con niveles de cantidad.",
    "en": "volume-discount-tiers",
    "es": "comercio-descuento-volumen",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "pct/pct_off",
+    "pct_descuento/discount_percent",
     "precio_unitario/unit_price",
-    "total/total",
+    "total/total_price",
     "ahorro/savings"
    ],
    "version": "0.1.0"
@@ -23372,12 +23380,12 @@
    "descEs": "Costo de receta para vender: por porción y precio sugerido.",
    "en": "recipe-cost-for-sale",
    "es": "comercio-costo-receta-venta",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "costo_total/total_cost",
-    "por_porcion/per_serving",
-    "precio_sugerido/suggested_price",
-    "ganancia_porcion/profit_per_serving"
+    "costo_ingredientes/ingredients_cost",
+    "costo_porcion/cost_per_serving",
+    "precio_venta/sale_price",
+    "margen_real/actual_margin_percent"
    ],
    "version": "0.1.0"
   },
@@ -23388,12 +23396,12 @@
    "descEs": "Feria artesanal: cuota de mesa y ventas para cubrirla.",
    "en": "craft-fair-sales",
    "es": "comercio-feria-artesanal",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "ventas_para_cubrir/sales_to_cover",
-    "ganancia/profit",
-    "margen_pct/margin_percent",
-    "ticket_promedio/average_ticket"
+    "ganancia_neta/net_profit",
+    "ventas_para_equilibrio/break_even_sales",
+    "ticket_promedio/average_ticket",
+    "margen_sobre_ventas/margin_on_sales_percent"
    ],
    "version": "0.1.0"
   },
@@ -23404,12 +23412,12 @@
    "descEs": "Coordenadas aproximadas de municipios de Puerto Rico.",
    "en": "pr-municipality-coordinates",
    "es": "municipios-pr-coordenadas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "buscar/lookup",
-    "existe/has",
-    "contar/count",
-    "nombres/names"
+    "coordenadas/coordinates",
+    "latitud/latitude",
+    "longitud/longitude",
+    "municipios/municipalities"
    ],
    "version": "0.1.0"
   },
@@ -23420,12 +23428,12 @@
    "descEs": "Distancia en línea recta entre municipios de PR.",
    "en": "pr-municipality-distances",
    "es": "municipios-pr-distancias",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "km/km",
-    "millas/miles",
-    "horas_manejo_aprox/approx_drive_hours",
-    "mas_cercano/nearest_of"
+    "km_entre_municipios/km_between_towns",
+    "millas_entre_municipios/miles_between_towns",
+    "minutos_manejo_aprox/approx_drive_minutes",
+    "mas_cercano/nearest_town"
    ],
    "version": "0.1.0"
   },
@@ -23436,12 +23444,12 @@
    "descEs": "Playas conocidas de PR: municipio y coordenadas aprox.",
    "en": "pr-beach-data",
    "es": "playas-pr-datos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "buscar/lookup",
-    "municipio/municipality",
-    "contar/count",
-    "distancia_km/distance_km"
+    "coordenadas_playa/beach_coordinates",
+    "municipio_playa/beach_town",
+    "playas/beaches",
+    "conocida_para_surf/known_for_surf"
    ],
    "version": "0.1.0"
   },
@@ -23452,12 +23460,13 @@
    "descEs": "Picos altos de PR con altura aproximada en metros.",
    "en": "pr-mountain-data",
    "es": "montanas-pr-datos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "altura_m/height_m",
+    "altura_m/height_meters",
     "altura_pies/height_feet",
-    "mas_alto/tallest",
-    "sobre_mil/above_1000m"
+    "montanas/mountains",
+    "mas_alta/highest",
+    "diferencia_altura/height_difference"
    ],
    "version": "0.1.0"
   },
@@ -23468,12 +23477,13 @@
    "descEs": "Escala Saffir-Simpson por viento sostenido en mph.",
    "en": "hurricane-scale",
    "es": "clima-escala-huracan",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "categoria/category",
-    "es_huracan/is_hurricane",
-    "es_mayor/is_major",
-    "kmh/kmh"
+    "categoria_numero/category_number",
+    "nombre_categoria/category_name",
+    "mph_a_kmh/mph_to_kmh",
+    "kmh_a_mph/kmh_to_mph",
+    "es_mayor/is_major"
    ],
    "version": "0.1.0"
   },
@@ -23484,13 +23494,13 @@
    "descEs": "Lluvia acumulada: totales, promedios y días de lluvia.",
    "en": "rainfall-totals",
    "es": "clima-lluvia-acumulada",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "total/total",
-    "promedio/average",
-    "dias_lluvia/rainy_days",
-    "maximo/maximum",
-    "pct_del_mes/month_percent"
+    "total_pulgadas/total_inches",
+    "promedio_diario/daily_average",
+    "dia_mas_lluvioso/wettest_day",
+    "dias_con_lluvia/rainy_days",
+    "pulgadas_a_mm/inches_to_mm"
    ],
    "version": "0.1.0"
   },
@@ -23501,12 +23511,13 @@
    "descEs": "Datos de la Luna: ciclo, iluminación y próxima fase.",
    "en": "moon-phase-data",
    "es": "astro-fase-lunar-datos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "ciclo_dias/cycle_days",
+    "edad_desde_nueva/age_since_new",
+    "nombre_fase/phase_name",
     "iluminacion_pct/illumination_percent",
-    "nombre/phase_name",
-    "cuarto/quarter"
+    "es_creciente/is_waxing",
+    "dias_para_llena/days_to_full"
    ],
    "version": "0.1.0"
   },
@@ -23517,12 +23528,13 @@
    "descEs": "Planetas: periodo orbital en años y distancia en UA.",
    "en": "planet-data",
    "es": "astro-planetas-datos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "periodo_anos/period_years",
     "distancia_ua/distance_au",
-    "orden/order",
-    "es_gaseoso/is_gas_giant"
+    "periodo_anos/orbital_period_years",
+    "diametro_km/diameter_km",
+    "lunas/moons",
+    "planetas/planets"
    ],
    "version": "0.1.0"
   },
@@ -23533,12 +23545,12 @@
    "descEs": "Constelación destacada del hemisferio norte por mes.",
    "en": "constellations-by-month",
    "es": "astro-constelaciones-mes",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "del_mes/for_month",
-    "es_visible_noche/is_night_visible",
-    "contar/count",
-    "lista/list"
+    "signo_del_mes/zodiac_sign_of_month",
+    "visibles_en_mes/visible_in_month",
+    "mes_de_signo/month_of_sign",
+    "es_mes_valido/is_valid_month"
    ],
    "version": "0.1.0"
   },
@@ -23549,12 +23561,13 @@
    "descEs": "Eclipses: tipos, ciclo de Saros y seguridad para mirar.",
    "en": "eclipse-concepts",
    "es": "astro-eclipses-conceptos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "tipos_solares/solar_types",
-    "tipos_lunares/lunar_types",
-    "saros_anos/saros_years",
-    "mirar_seguro/safe_viewing"
+    "tipo_eclipse/eclipse_type",
+    "cobertura_pct/coverage_percent",
+    "es_anular/is_annular",
+    "es_total/is_total",
+    "siguiente_saros/next_saros_year"
    ],
    "version": "0.1.0"
   },
@@ -23565,12 +23578,12 @@
    "descEs": "Rumbo de brújula: grados a punto cardinal de 16 vientos.",
    "en": "compass-bearings",
    "es": "mapas-rumbo-compas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "punto/point",
-    "grados_de/degrees_of",
-    "opuesto/opposite",
-    "es_cardinal/is_cardinal"
+    "normalizar_grados/normalize_degrees",
+    "punto_cardinal/cardinal_point",
+    "opuesto/opposite_bearing",
+    "diferencia_grados/bearing_difference"
    ],
    "version": "0.1.0"
   },
@@ -23581,12 +23594,12 @@
    "descEs": "Escala de mapa: distancia real desde centímetros.",
    "en": "map-scale-distance",
    "es": "mapas-escala-distancia",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "km_reales/real_km",
-    "cm_en_mapa/map_cm",
-    "metros_reales/real_meters",
-    "escala_texto/scale_text"
+    "distancia_real_km/real_distance_km",
+    "distancia_mapa_cm/map_distance_cm",
+    "escala_para/scale_for",
+    "texto_escala/scale_text"
    ],
    "version": "0.1.0"
   },
@@ -23597,12 +23610,12 @@
    "descEs": "Lista de documentos genéricos: progreso y faltantes.",
    "en": "document-checklist",
    "es": "documentos-lista-verificacion",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "faltantes/missing",
-    "progreso_pct/progress_percent",
-    "completa/is_complete",
-    "siguiente/next"
+    "porcentaje_listo/percent_ready",
+    "faltantes/missing_documents",
+    "completo/is_complete",
+    "resumen/summary"
    ],
    "version": "0.1.0"
   },
@@ -23613,12 +23626,12 @@
    "descEs": "Vencimientos de documentos: días restantes y estado.",
    "en": "document-expirations",
    "es": "documentos-vencimientos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "dias_restantes/days_left",
-    "estado/status",
-    "renovar_antes/renew_by",
-    "meses_restantes/months_left"
+    "dias_restantes/days_remaining",
+    "estado/expiry_status",
+    "renovar_antes_de/renew_by_day",
+    "urge/needs_renewal"
    ],
    "version": "0.1.0"
   },
@@ -23629,12 +23642,12 @@
    "descEs": "Despensa: caducidad, faltantes y lista de compra.",
    "en": "pantry-expiration",
    "es": "hogar-despensa-caducidad",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
+    "vencidos/expired_items",
     "por_vencer/expiring_soon",
-    "vencidos/expired",
-    "faltantes/missing",
-    "contar/count"
+    "mas_urgente/most_urgent",
+    "estado_producto/item_status"
    ],
    "version": "0.1.0"
   },
@@ -23645,12 +23658,12 @@
    "descEs": "Lista de compra: agrupar por pasillo y total estimado.",
    "en": "grocery-list-tools",
    "es": "hogar-lista-compra",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "total_estimado/estimated_total",
-    "por_pasillo/by_aisle",
-    "pasillos/aisles",
-    "articulos/items"
+    "total_articulos/total_items",
+    "costo_total/total_cost",
+    "faltan_por_comprar/remaining_to_buy",
+    "presupuesto_alcanza/fits_budget"
    ],
    "version": "0.1.0"
   },
@@ -23661,12 +23674,12 @@
    "descEs": "Agua en el hogar: galones por uso y costo mensual.",
    "en": "home-water-use",
    "es": "hogar-consumo-agua",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "ducha_galones/shower_gallons",
-    "inodoro_galones/toilet_gallons",
-    "lavadora_galones/washer_gallons",
-    "costo_mensual/monthly_cost"
+    "litros_por_dia/liters_per_day",
+    "costo_mensual/monthly_cost",
+    "ahorro_ducha/shower_savings",
+    "litros_a_galones/liters_to_gallons"
    ],
    "version": "0.1.0"
   },
@@ -23677,12 +23690,12 @@
    "descEs": "Calendario de limpieza por frecuencia de cada tarea.",
    "en": "cleaning-schedule",
    "es": "hogar-limpieza-calendario",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "proxima/next_date",
     "toca_hoy/due_today",
-    "veces_mes/times_per_month",
-    "atrasada_dias/overdue_days"
+    "proxima_limpieza/next_cleaning_day",
+    "dias_atraso/days_overdue",
+    "tarea_del_dia/task_for_weekday"
    ],
    "version": "0.1.0"
   },
@@ -23693,12 +23706,12 @@
    "descEs": "Riego de plantas: frecuencia guía y próximo riego.",
    "en": "plant-watering",
    "es": "hogar-plantas-riego",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "cada_dias/every_days",
-    "proximo/next_watering",
-    "veces_mes/times_per_month",
-    "necesita_agua/needs_water"
+    "toca_regar/needs_watering",
+    "litros_por_semana/liters_per_week",
+    "proximo_riego/next_watering_day",
+    "intervalo_ajustado/heat_adjusted_interval"
    ],
    "version": "0.1.0"
   },
@@ -23709,12 +23722,12 @@
    "descEs": "Edad de mascotas en años humanos aproximados, educativo.",
    "en": "pet-age",
    "es": "hogar-mascotas-edad",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "perro/dog_years",
-    "gato/cat_years",
-    "etapa_perro/dog_stage",
-    "meses_a_anos/months_to_years"
+    "edad_humana_perro/dog_human_years",
+    "edad_humana_gato/cat_human_years",
+    "etapa_perro/dog_life_stage",
+    "etapa_gato/cat_life_stage"
    ],
    "version": "0.1.0"
   },
@@ -23725,12 +23738,12 @@
    "descEs": "Comida de mascotas: gramos guía por peso, educativo.",
    "en": "pet-food-portions",
    "es": "hogar-mascotas-comida",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "perro_gramos_dia/dog_grams_day",
-    "gato_gramos_dia/cat_grams_day",
-    "por_comida/per_meal",
-    "dias_por_bolsa/days_per_bag"
+    "gramos_diarios/daily_grams",
+    "gramos_por_comida/grams_per_meal",
+    "dias_por_bolsa/days_per_bag",
+    "costo_diario/daily_cost"
    ],
    "version": "0.1.0"
   },
@@ -23741,12 +23754,13 @@
    "descEs": "Equipaje: libras, kilos y exceso sobre el límite común.",
    "en": "luggage-weight",
    "es": "viajes-equipaje-peso",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "libras_a_kg/pounds_to_kg",
     "kg_a_libras/kg_to_pounds",
-    "exceso_libras/excess_pounds",
-    "cabe_en_limite/within_limit"
+    "libras_a_kg/pounds_to_kg",
+    "exceso_kg/excess_kg",
+    "cabe_en_limite/within_limit",
+    "cargo_exceso/excess_fee"
    ],
    "version": "0.1.0"
   },
@@ -23757,12 +23771,12 @@
    "descEs": "Diferencia horaria entre ciudades con offsets fijos guía.",
    "en": "city-time-differences",
    "es": "ciudades-diferencia-horaria",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "offset/offset",
-    "diferencia/difference_hours",
-    "hora_en/hour_in",
-    "misma_hora/same_time"
+    "diferencia_horas/hour_difference",
+    "hora_en_destino/hour_at_destination",
+    "mismo_dia/same_day",
+    "dia_relativo/day_offset"
    ],
    "version": "0.1.0"
   },
@@ -23773,12 +23787,12 @@
    "descEs": "Presupuesto de viaje por día y por categoría.",
    "en": "daily-travel-budget",
    "es": "viajes-presupuesto-diario",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "por_dia/per_day",
-    "reparto/split",
-    "queda/remaining",
-    "ritmo_diario/daily_pace"
+    "presupuesto_por_dia/budget_per_day",
+    "gasto_promedio_diario/average_daily_spend",
+    "restante_por_dia/remaining_per_day",
+    "estado_presupuesto/budget_status"
    ],
    "version": "0.1.0"
   },
@@ -23789,12 +23803,12 @@
    "descEs": "Códigos de área 787 y 939 de Puerto Rico.",
    "en": "pr-area-codes",
    "es": "datos-telefonos-pr-area",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "es_pr/is_pr",
-    "area/area_code",
-    "formato/format",
-    "codigos/codes"
+    "es_codigo_pr/is_pr_area_code",
+    "descripcion_codigo/area_code_description",
+    "codigos_pr/pr_area_codes",
+    "formatear_numero/format_number"
    ],
    "version": "0.1.0"
   },
@@ -23805,12 +23819,13 @@
    "descEs": "Índice de masa corporal educativo, sin diagnóstico.",
    "en": "educational-bmi",
    "es": "salud-imc-educativo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "imc/bmi",
-    "categoria/category",
+    "rango_educativo/educational_range",
     "peso_para_imc/weight_for_bmi",
-    "nota/note"
+    "libras_a_kg/pounds_to_kg",
+    "pulgadas_a_metros/inches_to_meters"
    ],
    "version": "0.1.0"
   },
@@ -23821,12 +23836,12 @@
    "descEs": "Zonas de frecuencia cardíaca por edad, educativo.",
    "en": "heart-rate-zones",
    "es": "salud-frecuencia-cardiaca-zonas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "maxima/maximum",
-    "zona/zone",
-    "porcentaje/percent_of_max",
-    "reposo_tipico/typical_resting"
+    "frecuencia_maxima_estimada/estimated_max_heart_rate",
+    "rango_zona/zone_range",
+    "porcentaje_maximo/percent_of_max",
+    "zona_para_pulso/zone_for_pulse"
    ],
    "version": "0.1.0"
   },
@@ -23837,12 +23852,12 @@
    "descEs": "Calorías de mantenimiento con Mifflin-St Jeor, educativo.",
    "en": "maintenance-calories",
    "es": "salud-calorias-mantenimiento",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "basal/basal",
-    "mantenimiento/maintenance",
-    "factor_actividad/activity_factor",
-    "nota/note"
+    "metabolismo_basal_hombre/bmr_male",
+    "metabolismo_basal_mujer/bmr_female",
+    "mantenimiento/maintenance_calories",
+    "factor_actividad/activity_factor"
    ],
    "version": "0.1.0"
   },
@@ -23853,12 +23868,12 @@
    "descEs": "Proteína diaria guía por peso y actividad, educativo.",
    "en": "daily-protein",
    "es": "salud-proteina-diaria",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "gramos/grams",
-    "por_comida/per_meal",
-    "calorias/calories",
-    "pct_calorias/percent_of_calories"
+    "proteina_gramos/protein_grams",
+    "proteina_por_comida/protein_per_meal",
+    "gramos_por_kg_objetivo/grams_per_kg_for_goal",
+    "calorias_proteina/protein_calories"
    ],
    "version": "0.1.0"
   },
@@ -23869,12 +23884,12 @@
    "descEs": "Repetición máxima estimada con la fórmula de Epley.",
    "en": "one-rep-max",
    "es": "fitness-repeticion-maxima",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "maxima/maximum",
-    "peso_para_pct/weight_for_percent",
-    "reps_estimadas/estimated_reps",
-    "tabla_pcts/percent_table"
+    "una_repeticion_maxima/one_rep_max",
+    "peso_para_reps/weight_for_reps",
+    "porcentaje_maximo/percent_of_max",
+    "reps_estimadas/estimated_reps"
    ],
    "version": "0.1.0"
   },
@@ -23885,12 +23900,12 @@
    "descEs": "Volumen de entrenamiento: series, repeticiones y tonelaje.",
    "en": "training-volume",
    "es": "fitness-volumen-entrenamiento",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "volumen/volume",
+    "volumen_serie/set_volume",
+    "volumen_ejercicio/exercise_volume",
     "repeticiones_totales/total_reps",
-    "tonelaje_kg/tonnage_kg",
-    "progreso_pct/progress_percent"
+    "toneladas_semanales/weekly_tons"
    ],
    "version": "0.1.0"
   },
@@ -23901,12 +23916,12 @@
    "descEs": "Progreso de flexiones: plan semanal de incremento.",
    "en": "pushup-progress",
    "es": "fitness-flexiones-progreso",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "plan_semanal/weekly_plan",
-    "meta_en/meta_in_weeks",
-    "total_semana/week_total",
-    "nivel/level"
+    "total_semanal/weekly_total",
+    "meta_siguiente/next_goal",
+    "porcentaje_meta/percent_of_goal",
+    "semanas_para_meta/weeks_to_goal"
    ],
    "version": "0.1.0"
   },
@@ -23917,12 +23932,12 @@
    "descEs": "Estiramientos: tiempo total de rutina por lados.",
    "en": "stretching-times",
    "es": "fitness-estiramientos-tiempos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "total_minutos/total_minutes",
-    "por_lado/per_side_seconds",
-    "rutina_segundos/routine_seconds",
-    "recomendado_seg/recommended_seconds"
+    "tiempo_total_seg/total_seconds",
+    "minutos_totales/total_minutes",
+    "tiempo_semanal_min/weekly_minutes",
+    "respiraciones/respirations_needed"
    ],
    "version": "0.1.0"
   },
@@ -23933,12 +23948,12 @@
    "descEs": "Horno: gas mark, Celsius y Fahrenheit en tabla guía.",
    "en": "oven-temperatures",
    "es": "cocina-temperaturas-horno",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "gas_a_c/gas_to_c",
-    "c_a_f/c_to_f",
-    "nombre/name",
-    "tabla/table"
+    "fahrenheit_a_celsius/fahrenheit_to_celsius",
+    "celsius_a_fahrenheit/celsius_to_fahrenheit",
+    "gas_mark_a_celsius/gas_mark_to_celsius",
+    "descripcion_horno/oven_description"
    ],
    "version": "0.1.0"
   },
@@ -23949,12 +23964,12 @@
    "descEs": "Tiempos guía de cocción de alimentos comunes.",
    "en": "cooking-times-guide",
    "es": "cocina-tiempos-coccion",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
-    "minutos/minutes",
-    "existe/has",
-    "contar/count",
-    "total_menu/menu_total_minutes"
+    "minutos_guia_por_kg/guide_minutes_per_kg",
+    "tiempo_total_min/total_cooking_minutes",
+    "minutos_a_texto/minutes_to_text",
+    "kg_necesarios/kg_needed"
    ],
    "version": "0.1.0"
   },

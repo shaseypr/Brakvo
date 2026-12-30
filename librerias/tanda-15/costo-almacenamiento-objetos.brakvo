@@ -1,0 +1,40 @@
+// brakvo:es
+// modulo: costo-almacenamiento-objetos | object-storage-cost | funciones: precio_base=base_price, unidad=unit, costo_mensual=monthly_cost, costo_anual=yearly_cost, estimar=estimate
+// Costo de almacenamiento de objetos: precio de ejemplo de 0.023 USD por GB-mes, 15% de descuento en GB extra sobre 1000 y 8% anual por compromiso.
+funcion _r2(v) { retorna entero(v * 100 + 0.5) / 100.0 }
+funcion precio_base() { retorna 0.023 }
+funcion unidad() { retorna "GB-mes" }
+funcion _con_precio(cantidad, precio) {
+    sea facturable = maximo(0, cantidad - 0)
+    sea base = minimo(facturable, 1000)
+    sea extra = maximo(0, facturable - 1000)
+    retorna _r2((base + extra * 0.85) * maximo(0, precio))
+}
+funcion costo_mensual(cantidad) { retorna _con_precio(cantidad, precio_base()) }
+funcion costo_anual(cantidad) { retorna _r2(costo_mensual(cantidad) * 12 * 0.92) }
+funcion estimar(cantidad, precio) { retorna _con_precio(cantidad, precio) }
+
+sea base_price = precio_base
+sea unit = unidad
+sea monthly_cost = costo_mensual
+sea yearly_cost = costo_anual
+sea estimate = estimar
+
+prueba "costo-almacenamiento-objetos" {
+    afirma precio_base() == 0.023
+    afirma unidad() == "GB-mes"
+    afirma costo_mensual(0) == 0
+    afirma costo_mensual(1000) == 23
+    afirma costo_mensual(3000) == 62.1
+    afirma costo_mensual(3000) > costo_mensual(1000)
+    afirma costo_mensual(-5) == 0
+    afirma costo_anual(1000) == 253.92
+    afirma costo_anual(1000) < costo_mensual(1000) * 12
+    afirma estimar(1000, 0.046) == 46
+    afirma estimar(1000, precio_base()) == costo_mensual(1000)
+    afirma base_price() == precio_base()
+    afirma unit() == unidad()
+    afirma monthly_cost(1000) == costo_mensual(1000)
+    afirma yearly_cost(1000) == costo_anual(1000)
+    afirma estimate(1000, precio_base()) == estimar(1000, precio_base())
+}

@@ -1,0 +1,62 @@
+// brakvo:es
+// modulo: cola-con-retraso | delay-queue | funciones: encolar=enqueue, desencolar=dequeue, ordenar=order, capacidad_recomendada=recommended_capacity
+// Cola con retraso pura: mensajes [retraso_seg, texto]; solo se desencola cuando el tiempo transcurrido alcanza el retraso del frente.
+funcion _techo(v) { si v == entero(v) { retorna entero(v) } retorna entero(v) + 1 }
+funcion _resto(cola) {
+    sea r = []
+    para i en 1..largo(cola) { r = agregar(r, cola[i]) }
+    retorna r
+}
+
+funcion _insertar(ordenada, item) {
+    sea nueva = []
+    sea insertado = falso
+    para i en 0..largo(ordenada) {
+        si insertado == falso && ordenada[i][0] > item[0] {
+            nueva = agregar(nueva, item)
+            insertado = verdadero
+        }
+        nueva = agregar(nueva, ordenada[i])
+    }
+    si insertado == falso { nueva = agregar(nueva, item) }
+    retorna nueva
+}
+funcion ordenar(cola) {
+    sea r = []
+    para i en 0..largo(cola) { r = _insertar(r, cola[i]) }
+    retorna r
+}
+funcion encolar(cola, retraso_seg, texto) {
+    retorna ordenar(agregar(cola, [maximo(0, retraso_seg), texto]))
+}
+funcion desencolar(cola, transcurrido_seg) {
+    sea o = ordenar(cola)
+    si largo(o) == 0 { retorna {"mensaje": "", "resto": [], "espera_seg": 0} }
+    si o[0][0] > transcurrido_seg {
+        retorna {"mensaje": "", "resto": o, "espera_seg": o[0][0] - transcurrido_seg}
+    }
+    retorna {"mensaje": o[0][1], "resto": _resto(o), "espera_seg": 0}
+}
+funcion capacidad_recomendada(tasa_por_seg, retraso_medio_seg) {
+    retorna _techo(maximo(0, tasa_por_seg) * maximo(0, retraso_medio_seg))
+}
+
+sea enqueue = encolar
+sea dequeue = desencolar
+sea order = ordenar
+sea recommended_capacity = capacidad_recomendada
+
+prueba "cola-con-retraso" {
+    afirma ordenar([[300, "c"], [60, "a"], [120, "b"]]) == [[60, "a"], [120, "b"], [300, "c"]]
+    afirma desencolar([[60, "a"], [120, "b"]], 30)["mensaje"] == ""
+    afirma desencolar([[60, "a"], [120, "b"]], 30)["espera_seg"] == 30
+    afirma desencolar([[60, "a"], [120, "b"]], 60)["mensaje"] == "a"
+    afirma desencolar([[60, "a"], [120, "b"]], 60)["resto"] == [[120, "b"]]
+    afirma desencolar([], 999)["mensaje"] == ""
+    afirma capacidad_recomendada(10, 300) == 3000
+    afirma capacidad_recomendada(7, 90) == 630
+    afirma enqueue([], 60, "x")[0] == [60, "x"]
+    afirma dequeue([[60, "x"]], 60)["mensaje"] == "x"
+    afirma order([[120, "b"], [60, "a"]]) == [[60, "a"], [120, "b"]]
+    afirma recommended_capacity(10, 300) == capacidad_recomendada(10, 300)
+}

@@ -1,0 +1,40 @@
+// brakvo:es
+// modulo: costo-balanceador | load-balancer-cost | funciones: precio_base=base_price, unidad=unit, costo_mensual=monthly_cost, costo_anual=yearly_cost, estimar=estimate
+// Costo de balanceador de carga: precio de ejemplo de 18 USD por balanceador-mes, 10% de descuento en extra sobre 3 y 8% anual por compromiso.
+funcion _r2(v) { retorna entero(v * 100 + 0.5) / 100.0 }
+funcion precio_base() { retorna 18 }
+funcion unidad() { retorna "balanceador-mes" }
+funcion _con_precio(cantidad, precio) {
+    sea facturable = maximo(0, cantidad - 0)
+    sea base = minimo(facturable, 3)
+    sea extra = maximo(0, facturable - 3)
+    retorna _r2((base + extra * 0.9) * maximo(0, precio))
+}
+funcion costo_mensual(cantidad) { retorna _con_precio(cantidad, precio_base()) }
+funcion costo_anual(cantidad) { retorna _r2(costo_mensual(cantidad) * 12 * 0.92) }
+funcion estimar(cantidad, precio) { retorna _con_precio(cantidad, precio) }
+
+sea base_price = precio_base
+sea unit = unidad
+sea monthly_cost = costo_mensual
+sea yearly_cost = costo_anual
+sea estimate = estimar
+
+prueba "costo-balanceador" {
+    afirma precio_base() == 18
+    afirma unidad() == "balanceador-mes"
+    afirma costo_mensual(0) == 0
+    afirma costo_mensual(3) == 54
+    afirma costo_mensual(9) == 151.2
+    afirma costo_mensual(9) > costo_mensual(3)
+    afirma costo_mensual(-5) == 0
+    afirma costo_anual(3) == 596.16
+    afirma costo_anual(3) < costo_mensual(3) * 12
+    afirma estimar(3, 36) == 108
+    afirma estimar(3, precio_base()) == costo_mensual(3)
+    afirma base_price() == precio_base()
+    afirma unit() == unidad()
+    afirma monthly_cost(3) == costo_mensual(3)
+    afirma yearly_cost(3) == costo_anual(3)
+    afirma estimate(3, precio_base()) == estimar(3, precio_base())
+}

@@ -1,0 +1,41 @@
+// brakvo:es
+// modulo: cache-escritura-directa | write-through-cache | funciones: operaciones=operations, lecturas_bd=db_reads, latencia_media=average_latency_ms, consistencia=consistency
+// Cache escritura directa (write-through): cada escritura va sincrona al cache y a la base (21 ms); lectura con acierto 1 ms, fallo 21 ms.
+funcion _pct(v) { retorna maximo(0, minimo(100, v)) }
+funcion _r2(v) { retorna entero(v * 100 + 0.5) / 100.0 }
+funcion _ent(v) { retorna entero(maximo(0, v) + 0.5) }
+funcion _fallos(lecturas, aciertos_pct) { retorna maximo(0, entero(lecturas)) - _ent(maximo(0, entero(lecturas)) * _pct(aciertos_pct) / 100.0) }
+funcion _lat_lectura(aciertos_pct) { retorna _pct(aciertos_pct) / 100.0 * 1 + (1 - _pct(aciertos_pct) / 100.0) * 21 }
+
+funcion operaciones(escrituras) {
+    sea n = maximo(0, entero(escrituras))
+    retorna {"escrituras": n, "escrituras_cache": n, "escrituras_bd": n}
+}
+funcion lecturas_bd(lecturas, escrituras, aciertos_pct) {
+    retorna _fallos(lecturas, aciertos_pct) + maximo(0, entero(escrituras))
+}
+funcion latencia_media(aciertos_pct, pct_escrituras) {
+    sea e = _pct(pct_escrituras) / 100.0
+    retorna _r2((1 - e) * _lat_lectura(aciertos_pct) + e * 21)
+}
+funcion consistencia() { retorna "fuerte: cache y base se actualizan en la misma escritura" }
+
+sea operations = operaciones
+sea db_reads = lecturas_bd
+sea average_latency_ms = latencia_media
+sea consistency = consistencia
+
+prueba "cache-escritura-directa" {
+    afirma operaciones(100)["escrituras_cache"] == 100
+    afirma operaciones(100)["escrituras_bd"] == 100
+    afirma lecturas_bd(1000, 100, 90) == 200
+    afirma lecturas_bd(1000, 0, 100) == 0
+    afirma latencia_media(90, 0) == 3
+    afirma latencia_media(90, 50) == 12
+    afirma latencia_media(100, 100) == 21
+    afirma consistencia() == "fuerte: cache y base se actualizan en la misma escritura"
+    afirma operations(5)["escrituras_bd"] == 5
+    afirma db_reads(1000, 100, 90) == lecturas_bd(1000, 100, 90)
+    afirma average_latency_ms(90, 50) == latencia_media(90, 50)
+    afirma consistency() == consistencia()
+}

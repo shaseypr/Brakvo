@@ -1,0 +1,41 @@
+// brakvo:es
+// modulo: cache-lectura-directa | read-through-cache | funciones: operaciones=operations, lecturas_bd=db_reads, latencia_media=average_latency_ms, consistencia=consistency
+// Cache lectura directa (read-through): el fallo de cache carga de la base de datos (20 ms) y puebla el cache; acierto 1 ms, fallo 21 ms.
+funcion _pct(v) { retorna maximo(0, minimo(100, v)) }
+funcion _r2(v) { retorna entero(v * 100 + 0.5) / 100.0 }
+funcion _ent(v) { retorna entero(maximo(0, v) + 0.5) }
+funcion _fallos(lecturas, aciertos_pct) { retorna maximo(0, entero(lecturas)) - _ent(maximo(0, entero(lecturas)) * _pct(aciertos_pct) / 100.0) }
+funcion _lat_lectura(aciertos_pct) { retorna _pct(aciertos_pct) / 100.0 * 1 + (1 - _pct(aciertos_pct) / 100.0) * 21 }
+
+funcion operaciones(lecturas, aciertos_pct) {
+    sea n = maximo(0, entero(lecturas))
+    sea aciertos = _ent(n * _pct(aciertos_pct) / 100.0)
+    sea fallos = n - aciertos
+    retorna {"lecturas": n, "aciertos": aciertos, "fallos": fallos, "lecturas_bd": fallos, "poblados_cache": fallos}
+}
+funcion lecturas_bd(lecturas, aciertos_pct) { retorna _fallos(lecturas, aciertos_pct) }
+funcion latencia_media(aciertos_pct) { retorna _r2(_lat_lectura(aciertos_pct)) }
+funcion consistencia() { retorna "eventual: el fallo carga de la base y puebla el cache" }
+
+sea operations = operaciones
+sea db_reads = lecturas_bd
+sea average_latency_ms = latencia_media
+sea consistency = consistencia
+
+prueba "cache-lectura-directa" {
+    afirma operaciones(1000, 90)["aciertos"] == 900
+    afirma operaciones(1000, 90)["fallos"] == 100
+    afirma operaciones(1000, 90)["poblados_cache"] == 100
+    afirma lecturas_bd(1000, 90) == 100
+    afirma lecturas_bd(1000, 100) == 0
+    afirma lecturas_bd(1000, 0) == 1000
+    afirma latencia_media(90) == 3
+    afirma latencia_media(100) == 1
+    afirma latencia_media(0) == 21
+    afirma latencia_media(50) == 11
+    afirma consistencia() == "eventual: el fallo carga de la base y puebla el cache"
+    afirma operations(1000, 90)["lecturas_bd"] == 100
+    afirma db_reads(1000, 90) == lecturas_bd(1000, 90)
+    afirma average_latency_ms(90) == latencia_media(90)
+    afirma consistency() == consistencia()
+}

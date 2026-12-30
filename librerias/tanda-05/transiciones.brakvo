@@ -1,0 +1,46 @@
+// brakvo:es
+// modulo: transiciones | css-transitions | funciones: css=transition_css,todas=all_css,es_suave=is_smooth,retraso_css=delay_css
+// Transiciones CSS: propiedad, suavidad valida y retraso.
+
+funcion es_suave(suavidad) {
+    retorna suavidad == "ease" || suavidad == "linear" || suavidad == "ease-in" || suavidad == "ease-out" || suavidad == "ease-in-out"
+}
+
+funcion _suavidad(s) {
+    si es_suave(s) { retorna s }
+    retorna "ease"
+}
+
+funcion css(propiedad, milisegundos, suavidad) {
+    sea p = propiedad
+    si largo(p) == 0 { p = "all" }
+    retorna "transition:" + p + " " + texto(maximo(0, milisegundos)) + "ms " + _suavidad(suavidad)
+}
+
+funcion todas(milisegundos, suavidad) {
+    retorna css("all", milisegundos, suavidad)
+}
+
+funcion retraso_css(milisegundos) {
+    retorna "transition-delay:" + texto(maximo(0, milisegundos)) + "ms"
+}
+
+sea transition_css = css
+sea all_css = todas
+sea is_smooth = es_suave
+sea delay_css = retraso_css
+
+prueba "transiciones" {
+    afirma css("opacity", 300, "ease-out") == "transition:opacity 300ms ease-out"
+    afirma css("", 200, "malo") == "transition:all 200ms ease"
+    afirma css("transform", 0 - 5, "linear") == "transition:transform 0ms linear"
+    afirma todas(250, "ease-in-out") == "transition:all 250ms ease-in-out"
+    afirma es_suave("ease") == verdadero
+    afirma es_suave("rebote") == falso
+    afirma retraso_css(100) == "transition-delay:100ms"
+    afirma retraso_css(0 - 1) == "transition-delay:0ms"
+    afirma transition_css("color", 150, "ease-in") == "transition:color 150ms ease-in"
+    afirma all_css(500, "linear") == "transition:all 500ms linear"
+    afirma is_smooth("ease-out") == verdadero
+    afirma delay_css(0) == "transition-delay:0ms"
+}

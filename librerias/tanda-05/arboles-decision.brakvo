@@ -1,0 +1,51 @@
+// brakvo:es
+// modulo: arboles-decision | decision-trees | funciones: nodo=node,hoja=leaf,predecir=predict,profundidad=depth
+// Arbol de decision: nodo compara ejemplo[campo] <= umbral (izquierda)
+// o mayor (derecha); hoja guarda el valor final. Si falta el campo,
+// predecir retorna nulo.
+
+funcion nodo(campo, umbral, izquierda, derecha) {
+    retorna {"tipo": "nodo", "campo": campo, "umbral": umbral, "izquierda": izquierda, "derecha": derecha}
+}
+
+funcion hoja(valor) {
+    retorna {"tipo": "hoja", "valor": valor}
+}
+
+funcion _tiene(mapa, clave) {
+    para k en claves(mapa) { si k == clave { retorna verdadero } }
+    retorna falso
+}
+
+funcion predecir(arbol, ejemplo) {
+    si arbol["tipo"] == "hoja" { retorna arbol["valor"] }
+    si !_tiene(ejemplo, arbol["campo"]) { retorna nulo }
+    si ejemplo[arbol["campo"]] <= arbol["umbral"] {
+        retorna predecir(arbol["izquierda"], ejemplo)
+    }
+    retorna predecir(arbol["derecha"], ejemplo)
+}
+
+funcion profundidad(arbol) {
+    si arbol["tipo"] == "hoja" { retorna 0 }
+    retorna 1 + maximo(profundidad(arbol["izquierda"]), profundidad(arbol["derecha"]))
+}
+
+sea node = nodo
+sea leaf = hoja
+sea predict = predecir
+sea depth = profundidad
+
+prueba "arboles-decision" {
+    sea arbol = nodo("edad", 18, hoja("menor"), nodo("ingreso", 1000, hoja("basico"), hoja("premium")))
+    afirma predecir(arbol, {"edad": 10, "ingreso": 5000}) == "menor"
+    afirma predecir(arbol, {"edad": 18, "ingreso": 5000}) == "menor"
+    afirma predecir(arbol, {"edad": 30, "ingreso": 500}) == "basico"
+    afirma predecir(arbol, {"edad": 30, "ingreso": 2000}) == "premium"
+    afirma predecir(arbol, {"ingreso": 2000}) == nulo
+    afirma profundidad(arbol) == 2
+    afirma profundidad(hoja("x")) == 0
+    afirma hoja(7) == {"tipo": "hoja", "valor": 7}
+    afirma predict(leaf("si"), {}) == "si"
+    afirma depth(node("x", 1, leaf(1), leaf(2))) == 1
+}

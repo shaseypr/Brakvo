@@ -1,0 +1,64 @@
+// brakvo:es
+// modulo: modo-oscuro | dark-mode | funciones: preferido=preferred,siguiente=next,es_oscuro=is_dark,clase=class_name,valor_guardado=storage_value
+// Modo oscuro: preferencia guardada o del sistema, alternar y clase CSS.
+
+funcion _valido(modo) {
+    retorna modo == "oscuro" || modo == "claro" || modo == "auto"
+}
+
+funcion preferido(sistema, guardado) {
+    si guardado == "oscuro" || guardado == "claro" { retorna guardado }
+    si sistema == "oscuro" || sistema == "claro" { retorna sistema }
+    retorna "claro"
+}
+
+funcion siguiente(actual) {
+    si actual == "oscuro" { retorna "claro" }
+    retorna "oscuro"
+}
+
+funcion es_oscuro(modo, hora) {
+    si modo == "oscuro" { retorna verdadero }
+    si modo == "claro" { retorna falso }
+    retorna hora >= 19 || hora < 7
+}
+
+funcion clase(modo, hora) {
+    si es_oscuro(modo, hora) { retorna "oscuro" }
+    retorna "claro"
+}
+
+funcion valor_guardado(modo) {
+    si _valido(modo) { retorna modo }
+    retorna "auto"
+}
+
+sea preferred = preferido
+sea next = siguiente
+sea is_dark = es_oscuro
+sea class_name = clase
+sea storage_value = valor_guardado
+
+prueba "modo-oscuro" {
+    afirma preferido("oscuro", "") == "oscuro"
+    afirma preferido("oscuro", "claro") == "claro"
+    afirma preferido("claro", "oscuro") == "oscuro"
+    afirma preferido("", "") == "claro"
+    afirma preferido("oscuro", "auto") == "oscuro"
+    afirma siguiente("oscuro") == "claro"
+    afirma siguiente("claro") == "oscuro"
+    afirma es_oscuro("oscuro", 12) == verdadero
+    afirma es_oscuro("claro", 23) == falso
+    afirma es_oscuro("auto", 20) == verdadero
+    afirma es_oscuro("auto", 12) == falso
+    afirma es_oscuro("auto", 3) == verdadero
+    afirma clase("auto", 21) == "oscuro"
+    afirma clase("auto", 10) == "claro"
+    afirma valor_guardado("oscuro") == "oscuro"
+    afirma valor_guardado("inventado") == "auto"
+    afirma preferred("oscuro", "") == "oscuro"
+    afirma next("claro") == "oscuro"
+    afirma is_dark("auto", 22) == verdadero
+    afirma class_name("claro", 22) == "claro"
+    afirma storage_value("auto") == "auto"
+}

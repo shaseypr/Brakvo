@@ -1,0 +1,48 @@
+// brakvo:es
+// modulo: espaciado | css-spacing | funciones: escala=scale,css=spacing_css,px_a_rem=px_to_rem,es_multiplo=is_multiple
+// Espaciado CSS: escala en px, shorthand, conversion px a rem y multiplos.
+
+funcion escala(nivel) {
+    sea valores = [0, 4, 8, 12, 16, 24, 32, 48, 64]
+    sea n = minimo(8, maximo(0, entero(nivel)))
+    retorna valores[n]
+}
+
+funcion css(arriba, derecha, abajo, izquierda) {
+    retorna "padding:" + texto(maximo(0, arriba)) + "px " + texto(maximo(0, derecha)) + "px " + texto(maximo(0, abajo)) + "px " + texto(maximo(0, izquierda)) + "px"
+}
+
+funcion px_a_rem(px, base) {
+    sea b = base
+    si b <= 0 { b = 16 }
+    retorna px / b
+}
+
+funcion es_multiplo(valor, base) {
+    si base == 0 { retorna falso }
+    retorna valor % base == 0
+}
+
+sea scale = escala
+sea spacing_css = css
+sea px_to_rem = px_a_rem
+sea is_multiple = es_multiplo
+
+prueba "espaciado" {
+    afirma escala(0) == 0
+    afirma escala(4) == 16
+    afirma escala(8) == 64
+    afirma escala(99) == 64
+    afirma escala(0 - 1) == 0
+    afirma css(8, 16, 8, 16) == "padding:8px 16px 8px 16px"
+    afirma css(0 - 4, 0, 4, 0) == "padding:0px 0px 4px 0px"
+    afirma px_a_rem(32, 16) == 2
+    afirma px_a_rem(24, 0) == 1.5
+    afirma es_multiplo(24, 8) == verdadero
+    afirma es_multiplo(25, 8) == falso
+    afirma es_multiplo(24, 0) == falso
+    afirma scale(2) == 8
+    afirma spacing_css(4, 4, 4, 4) == "padding:4px 4px 4px 4px"
+    afirma px_to_rem(16, 16) == 1
+    afirma is_multiple(16, 4) == verdadero
+}

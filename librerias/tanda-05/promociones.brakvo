@@ -1,0 +1,48 @@
+// brakvo:es
+// modulo: promociones | promotions | funciones: precio_promo=promo_price,es_vigente=is_active,ahorro=savings,dos_por_uno=bogo_total
+// Promociones: precio promo, vigencia en dias, ahorro y 2x1.
+
+funcion _red2(n) {
+    si n >= 0 { retorna entero(n * 100 + 0.5) / 100 }
+    retorna 0 - entero((0 - n) * 100 + 0.5) / 100
+}
+
+funcion precio_promo(precio, porcentaje_desc) {
+    retorna _red2(precio * (1 - porcentaje_desc / 100))
+}
+
+funcion es_vigente(dia, desde, hasta) {
+    retorna dia >= desde && dia <= hasta
+}
+
+funcion ahorro(precio, porcentaje_desc) {
+    retorna _red2(precio - precio_promo(precio, porcentaje_desc))
+}
+
+funcion dos_por_uno(precio, cantidad) {
+    sea pares = entero(cantidad / 2)
+    sea resto = cantidad - pares * 2
+    retorna _red2((pares + resto) * precio)
+}
+
+sea promo_price = precio_promo
+sea is_active = es_vigente
+sea savings = ahorro
+sea bogo_total = dos_por_uno
+
+prueba "promociones" {
+    afirma precio_promo(100, 30) == 70
+    afirma precio_promo(50, 0) == 50
+    afirma es_vigente(15, 10, 20) == verdadero
+    afirma es_vigente(21, 10, 20) == falso
+    afirma ahorro(100, 30) == 30
+    afirma ahorro(80, 25) == 20
+    afirma dos_por_uno(10, 2) == 10
+    afirma dos_por_uno(10, 3) == 20
+    afirma dos_por_uno(10, 4) == 20
+    afirma dos_por_uno(10, 1) == 10
+    afirma dos_por_uno(10, 0) == 0
+    afirma promo_price(200, 50) == 100
+    afirma savings(200, 50) == 100
+    afirma bogo_total(15, 5) == 45
+}

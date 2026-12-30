@@ -1,0 +1,100 @@
+// brakvo:es
+// modulo: registro-ui | ui-signup | funciones: es_email=is_email,validar=validate,clave_ok=password_ok,progreso=progress
+// Registro UI: validacion de nombre, correo y clave, con progreso.
+
+funcion _minusculas(t) {
+    sea mayusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    sea minusculas = "abcdefghijklmnopqrstuvwxyz"
+    sea salida = ""
+    para i en 0..largo(t) {
+        sea letra = t[i]
+        para j en 0..26 { si mayusculas[j] == letra { letra = minusculas[j] } }
+        salida = salida + letra
+    }
+    retorna salida
+}
+
+funcion _recortar(t) {
+    sea inicio = 0
+    sea fin = largo(t)
+    mientras inicio < fin && t[inicio] == " " { inicio = inicio + 1 }
+    mientras fin > inicio && t[fin - 1] == " " { fin = fin - 1 }
+    sea salida = ""
+    para i en inicio..fin { salida = salida + t[i] }
+    retorna salida
+}
+
+funcion es_email(correo) {
+    sea s = _minusculas(_recortar(correo))
+    sea arroba = 0 - 1
+    sea punto = 0 - 1
+    para i en 0..largo(s) {
+        si s[i] == " " { retorna falso }
+        si s[i] == "@" {
+            si arroba >= 0 { retorna falso }
+            arroba = i
+        }
+        si s[i] == "." && arroba >= 0 && i > arroba { punto = i }
+    }
+    retorna arroba > 0 && punto > arroba + 1 && punto < largo(s) - 1
+}
+
+funcion _tiene(clave, conjunto) {
+    para i en 0..largo(clave) {
+        para j en 0..largo(conjunto) {
+            si clave[i] == conjunto[j] { retorna verdadero }
+        }
+    }
+    retorna falso
+}
+
+funcion clave_ok(clave) {
+    retorna largo(clave) >= 8 && _tiene(clave, "0123456789") && _tiene(clave, "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ")
+}
+
+funcion validar(nombre, correo, clave) {
+    sea errores = []
+    si largo(_recortar(nombre)) < 2 { agregar(errores, "nombre corto") }
+    si !es_email(correo) { agregar(errores, "correo invalido") }
+    si !clave_ok(clave) { agregar(errores, "clave debil") }
+    retorna errores
+}
+
+funcion progreso(nombre, correo, clave) {
+    sea buenos = 0
+    si largo(_recortar(nombre)) >= 2 { buenos = buenos + 1 }
+    si es_email(correo) { buenos = buenos + 1 }
+    si clave_ok(clave) { buenos = buenos + 1 }
+    si buenos == 3 { retorna 100 }
+    si buenos == 2 { retorna 67 }
+    si buenos == 1 { retorna 33 }
+    retorna 0
+}
+
+sea is_email = es_email
+sea validate = validar
+sea password_ok = clave_ok
+sea progress = progreso
+
+prueba "registro-ui" {
+    afirma es_email("ana@ejemplo.com") == verdadero
+    afirma es_email(" Ana@Ejemplo.COM ") == verdadero
+    afirma es_email("sin-arroba.com") == falso
+    afirma es_email("a@b") == falso
+    afirma es_email("a@@b.com") == falso
+    afirma clave_ok("clave123") == verdadero
+    afirma clave_ok("corta1") == falso
+    afirma clave_ok("sololetras") == falso
+    afirma clave_ok("12345678") == falso
+    afirma validar("Ana", "ana@ejemplo.com", "clave123") == []
+    afirma validar("A", "malo", "123") == ["nombre corto", "correo invalido", "clave debil"]
+    afirma validar("Ana", "malo", "clave123") == ["correo invalido"]
+    afirma progreso("Ana", "ana@ejemplo.com", "clave123") == 100
+    afirma progreso("Ana", "malo", "clave123") == 67
+    afirma progreso("Ana", "malo", "123") == 33
+    afirma progreso("", "malo", "123") == 0
+    afirma is_email("a@b.co") == verdadero
+    afirma validate("Ana", "ana@ejemplo.com", "clave123") == []
+    afirma password_ok("Abcdefg1") == verdadero
+    afirma progress("Ana", "ana@ejemplo.com", "clave123") == 100
+}

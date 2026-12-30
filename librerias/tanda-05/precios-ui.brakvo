@@ -1,0 +1,75 @@
+// brakvo:es
+// modulo: precios-ui | ui-pricing | funciones: formato=format,insignia_descuento=discount_badge,por_mes=per_month,es_oferta=is_deal
+// Precios UI: formato moneda, insignia de descuento, por mes y oferta.
+
+funcion _entero_texto(n) {
+    si n == 0 { retorna "0" }
+    sea digitos = "0123456789"
+    sea salida = ""
+    sea valor = n
+    sea grupo = 0
+    mientras valor > 0 {
+        si grupo == 3 {
+            salida = "," + salida
+            grupo = 0
+        }
+        salida = digitos[valor % 10] + salida
+        valor = entero(valor / 10)
+        grupo = grupo + 1
+    }
+    retorna salida
+}
+
+funcion formato(monto) {
+    sea signo = ""
+    sea valor = monto
+    si valor < 0 {
+        signo = "-"
+        valor = 0 - valor
+    }
+    sea centavos = entero(valor * 100 + 0.5)
+    sea dolares = entero(centavos / 100)
+    sea resto = centavos % 100
+    sea digitos = "0123456789"
+    retorna signo + "$" + _entero_texto(dolares) + "." + digitos[entero(resto / 10)] + digitos[resto % 10]
+}
+
+funcion es_oferta(precio, antes) {
+    retorna antes > 0 && precio >= 0 && precio < antes
+}
+
+funcion insignia_descuento(precio, antes) {
+    si !es_oferta(precio, antes) { retorna "" }
+    sea pct = entero((1 - precio / antes) * 100 + 0.5)
+    retorna "-" + texto(pct) + "%"
+}
+
+funcion por_mes(total, meses) {
+    si meses <= 0 { retorna total }
+    retorna total / meses
+}
+
+sea format = formato
+sea discount_badge = insignia_descuento
+sea per_month = por_mes
+sea is_deal = es_oferta
+
+prueba "precios-ui" {
+    afirma formato(0) == "$0.00"
+    afirma formato(9.9) == "$9.90"
+    afirma formato(1234.56) == "$1,234.56"
+    afirma formato(1000000) == "$1,000,000.00"
+    afirma formato(0 - 5.5) == "-$5.50"
+    afirma formato(10.999) == "$11.00"
+    afirma es_oferta(75, 100) == verdadero
+    afirma es_oferta(100, 100) == falso
+    afirma es_oferta(50, 0) == falso
+    afirma insignia_descuento(75, 100) == "-25%"
+    afirma insignia_descuento(100, 100) == ""
+    afirma por_mes(120, 12) == 10
+    afirma por_mes(120, 0) == 120
+    afirma format(20) == "$20.00"
+    afirma discount_badge(50, 100) == "-50%"
+    afirma per_month(60, 3) == 20
+    afirma is_deal(1, 2) == verdadero
+}

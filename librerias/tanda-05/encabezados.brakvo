@@ -1,0 +1,117 @@
+// brakvo:es
+// modulo: encabezados | headers | funciones: crear=create,obtener=get,tipo_contenido=content_type,cache_control=cache_control,acepta=accepts
+// Encabezados HTTP: nombres normalizados, tipos de contenido y cache.
+
+funcion _minusculas(t) {
+    sea mayus = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    sea minus = "abcdefghijklmnopqrstuvwxyz"
+    sea salida = ""
+    para i en 0..largo(t) {
+        sea c = t[i]
+        para j en 0..26 { si mayus[j] == c { c = minus[j] } }
+        salida = salida + c
+    }
+    retorna salida
+}
+
+funcion _titulo(t) {
+    sea minus = "abcdefghijklmnopqrstuvwxyz"
+    sea mayus = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    sea salida = ""
+    sea subir = verdadero
+    para i en 0..largo(_minusculas(t)) {
+        sea c = _minusculas(t)[i]
+        si subir {
+            para j en 0..26 { si minus[j] == c { c = mayus[j] } }
+            subir = falso
+        }
+        si c == "-" { subir = verdadero }
+        salida = salida + c
+    }
+    retorna salida
+}
+
+funcion crear(mapa) {
+    sea salida = {}
+    para k en claves(mapa) { salida[_titulo(k)] = mapa[k] }
+    retorna salida
+}
+
+funcion obtener(mapa, nombre) {
+    sea buscado = _minusculas(nombre)
+    para k en claves(mapa) {
+        si _minusculas(k) == buscado { retorna mapa[k] }
+    }
+    retorna nulo
+}
+
+funcion tipo_contenido(nombre) {
+    sea s = _minusculas(texto(nombre))
+    sea ext = s
+    sea pos = 0 - 1
+    para i en 0..largo(s) { si s[i] == "." { pos = i } }
+    si pos >= 0 { ext = s[(pos + 1)..largo(s)] }
+    si ext == "html" { retorna "text/html; charset=utf-8" }
+    si ext == "css" { retorna "text/css; charset=utf-8" }
+    si ext == "js" { retorna "text/javascript; charset=utf-8" }
+    si ext == "json" { retorna "application/json" }
+    si ext == "png" { retorna "image/png" }
+    si ext == "jpg" || ext == "jpeg" { retorna "image/jpeg" }
+    si ext == "svg" { retorna "image/svg+xml" }
+    si ext == "pdf" { retorna "application/pdf" }
+    si ext == "txt" { retorna "text/plain; charset=utf-8" }
+    si ext == "mp3" { retorna "audio/mpeg" }
+    si ext == "mp4" { retorna "video/mp4" }
+    retorna "application/octet-stream"
+}
+
+funcion cache_control(segundos, es_publico) {
+    si segundos <= 0 { retorna "no-store" }
+    si es_publico { retorna "public, max-age=" + texto(entero(segundos)) }
+    retorna "private, max-age=" + texto(entero(segundos))
+}
+
+funcion _contiene(t, buscado) {
+    si largo(buscado) > largo(t) { retorna falso }
+    para i en 0..(largo(t) - largo(buscado) + 1) {
+        si t[i..(i + largo(buscado))] == buscado { retorna verdadero }
+    }
+    retorna falso
+}
+
+funcion acepta(mapa, tipo) {
+    sea accept = obtener(mapa, "accept")
+    si accept == nulo { retorna verdadero }
+    sea s = _minusculas(texto(accept))
+    retorna _contiene(s, _minusculas(tipo)) || _contiene(s, "*/*")
+}
+
+sea create = crear
+sea get = obtener
+sea content_type = tipo_contenido
+sea cache_control = cache_control
+sea accepts = acepta
+
+prueba "encabezados" {
+    sea h = crear({"content-type": "text/html", "x-uno": "1"})
+    afirma h["Content-Type"] == "text/html"
+    afirma h["X-Uno"] == "1"
+    afirma obtener(h, "content-type") == "text/html"
+    afirma obtener(h, "CONTENT-TYPE") == "text/html"
+    afirma obtener(h, "falta") == nulo
+    afirma tipo_contenido("index.html") == "text/html; charset=utf-8"
+    afirma tipo_contenido("foto.PNG") == "image/png"
+    afirma tipo_contenido("datos.json") == "application/json"
+    afirma tipo_contenido("raro.xyz") == "application/octet-stream"
+    afirma cache_control(3600, verdadero) == "public, max-age=3600"
+    afirma cache_control(60, falso) == "private, max-age=60"
+    afirma cache_control(0, verdadero) == "no-store"
+    afirma acepta({"Accept": "text/html, application/json"}, "application/json") == verdadero
+    afirma acepta({"Accept": "text/html"}, "image/png") == falso
+    afirma acepta({"Accept": "*/*"}, "image/png") == verdadero
+    afirma acepta({}, "image/png") == verdadero
+    afirma create({"accept": "x"})["Accept"] == "x"
+    afirma get(h, "x-uno") == "1"
+    afirma content_type("a.css") == "text/css; charset=utf-8"
+    afirma accepts({"accept": "text/html"}, "text/html") == verdadero
+}

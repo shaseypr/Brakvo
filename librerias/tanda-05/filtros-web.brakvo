@@ -1,0 +1,82 @@
+// brakvo:es
+// modulo: filtros-web | web-filters | funciones: aplicar=apply,ordenar_por=sort_by,rango=range_filter,unicos=unique_values,contar_por=count_by
+// Filtros web: aplicar por valor, ordenar, rango, unicos y conteos.
+
+funcion aplicar(items, clave, valor) {
+    sea salida = []
+    para item en items {
+        si item[clave] == valor { agregar(salida, item) }
+    }
+    retorna salida
+}
+
+funcion ordenar_por(items, clave, descendente) {
+    sea salida = []
+    para item en items { agregar(salida, item) }
+    sea n = largo(salida)
+    para i en 0..n {
+        para j en 0..maximo(0, n - 1) {
+            sea cambiar = salida[j][clave] > salida[j + 1][clave]
+            si descendente { cambiar = salida[j][clave] < salida[j + 1][clave] }
+            si cambiar {
+                sea tmp = salida[j]
+                salida[j] = salida[j + 1]
+                salida[j + 1] = tmp
+            }
+        }
+    }
+    retorna salida
+}
+
+funcion rango(items, clave, min_v, max_v) {
+    sea salida = []
+    para item en items {
+        si item[clave] >= min_v && item[clave] <= max_v { agregar(salida, item) }
+    }
+    retorna salida
+}
+
+funcion unicos(items, clave) {
+    sea salida = []
+    para item en items {
+        sea visto = falso
+        para v en salida { si v == item[clave] { visto = verdadero } }
+        si !visto { agregar(salida, item[clave]) }
+    }
+    retorna salida
+}
+
+funcion contar_por(items, clave) {
+    sea salida = {}
+    para item en items {
+        sea k = texto(item[clave])
+        sea existe = falso
+        para existente en claves(salida) { si existente == k { existe = verdadero } }
+        si existe { salida[k] = salida[k] + 1 } sino { salida[k] = 1 }
+    }
+    retorna salida
+}
+
+sea apply = aplicar
+sea sort_by = ordenar_por
+sea range_filter = rango
+sea unique_values = unicos
+sea count_by = contar_por
+
+prueba "filtros-web" {
+    sea items = [{"nombre": "a", "color": "rojo", "precio": 30}, {"nombre": "b", "color": "azul", "precio": 10}, {"nombre": "c", "color": "rojo", "precio": 20}]
+    afirma largo(aplicar(items, "color", "rojo")) == 2
+    afirma aplicar(items, "color", "verde") == []
+    afirma ordenar_por(items, "precio", falso)[0]["nombre"] == "b"
+    afirma ordenar_por(items, "precio", verdadero)[0]["nombre"] == "a"
+    afirma items[0]["nombre"] == "a"
+    afirma largo(rango(items, "precio", 15, 30)) == 2
+    afirma rango(items, "precio", 10, 10)[0]["nombre"] == "b"
+    afirma unicos(items, "color") == ["rojo", "azul"]
+    afirma contar_por(items, "color") == {"rojo": 2, "azul": 1}
+    afirma largo(apply(items, "color", "azul")) == 1
+    afirma sort_by(items, "precio", falso)[2]["precio"] == 30
+    afirma largo(range_filter(items, "precio", 0, 100)) == 3
+    afirma unique_values(items, "color") == ["rojo", "azul"]
+    afirma count_by(items, "color")["rojo"] == 2
+}

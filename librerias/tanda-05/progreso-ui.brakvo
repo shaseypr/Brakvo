@@ -1,0 +1,48 @@
+// brakvo:es
+// modulo: progreso-ui | ui-progress | funciones: porcentaje=percent,html=bar_html,restante=remaining,nivel=level
+// Progreso UI: porcentaje, barra accesible, restante y nivel.
+
+funcion porcentaje(actual, meta) {
+    si meta <= 0 { retorna 0 }
+    retorna minimo(100, maximo(0, actual / meta * 100))
+}
+
+funcion html(actual, meta) {
+    sea p = entero(porcentaje(actual, meta) + 0.5)
+    retorna "<div class=\"progreso\" role=\"progressbar\" aria-valuenow=\"" + texto(p) + "\" aria-valuemin=\"0\" aria-valuemax=\"100\"><div class=\"progreso-barra\" style=\"width:" + texto(p) + "%\"></div></div>"
+}
+
+funcion restante(actual, meta) {
+    retorna maximo(0, meta - actual)
+}
+
+funcion nivel(actual, meta) {
+    sea p = porcentaje(actual, meta)
+    si p >= 100 { retorna "completo" }
+    si p >= 67 { retorna "alto" }
+    si p >= 34 { retorna "medio" }
+    retorna "bajo"
+}
+
+sea percent = porcentaje
+sea bar_html = html
+sea remaining = restante
+sea level = nivel
+
+prueba "progreso-ui" {
+    afirma porcentaje(50, 200) == 25
+    afirma porcentaje(300, 200) == 100
+    afirma porcentaje(0 - 5, 200) == 0
+    afirma porcentaje(50, 0) == 0
+    afirma html(1, 4) == "<div class=\"progreso\" role=\"progressbar\" aria-valuenow=\"25\" aria-valuemin=\"0\" aria-valuemax=\"100\"><div class=\"progreso-barra\" style=\"width:25%\"></div></div>"
+    afirma restante(30, 100) == 70
+    afirma restante(120, 100) == 0
+    afirma nivel(10, 100) == "bajo"
+    afirma nivel(50, 100) == "medio"
+    afirma nivel(80, 100) == "alto"
+    afirma nivel(100, 100) == "completo"
+    afirma percent(1, 2) == 50
+    afirma remaining(1, 10) == 9
+    afirma level(100, 100) == "completo"
+    afirma largo(bar_html(1, 2)) > 50
+}

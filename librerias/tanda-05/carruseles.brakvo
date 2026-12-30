@@ -1,0 +1,56 @@
+// brakvo:es
+// modulo: carruseles | carousels | funciones: siguiente=next,anterior=prev,ir_a=go_to,progreso=progress,es_visible=is_visible
+// Carruseles: siguiente y anterior circular, ir a, progreso y visibilidad.
+
+funcion ir_a(indice, total) {
+    si total <= 0 { retorna 0 }
+    sea i = entero(indice) % total
+    si i < 0 { i = i + total }
+    retorna i
+}
+
+funcion siguiente(actual, total) {
+    retorna ir_a(actual + 1, total)
+}
+
+funcion anterior(actual, total) {
+    retorna ir_a(actual - 1, total)
+}
+
+funcion progreso(actual, total) {
+    si total <= 0 { retorna 0 }
+    retorna (ir_a(actual, total) + 1) / total * 100
+}
+
+funcion es_visible(indice, actual, visibles, total) {
+    si total <= 0 || visibles <= 0 { retorna falso }
+    sea distancia = ir_a(indice - actual, total)
+    retorna distancia < visibles
+}
+
+sea next = siguiente
+sea prev = anterior
+sea go_to = ir_a
+sea progress = progreso
+sea is_visible = es_visible
+
+prueba "carruseles" {
+    afirma siguiente(0, 3) == 1
+    afirma siguiente(2, 3) == 0
+    afirma anterior(0, 3) == 2
+    afirma anterior(2, 3) == 1
+    afirma ir_a(5, 3) == 2
+    afirma ir_a(0 - 1, 3) == 2
+    afirma ir_a(2, 0) == 0
+    afirma progreso(0, 4) == 25
+    afirma progreso(3, 4) == 100
+    afirma progreso(0, 0) == 0
+    afirma es_visible(1, 0, 2, 5) == verdadero
+    afirma es_visible(3, 0, 2, 5) == falso
+    afirma es_visible(0, 4, 2, 5) == verdadero
+    afirma next(1, 3) == 2
+    afirma prev(1, 3) == 0
+    afirma go_to(7, 3) == 1
+    afirma progress(1, 2) == 100
+    afirma is_visible(0, 0, 1, 3) == verdadero
+}

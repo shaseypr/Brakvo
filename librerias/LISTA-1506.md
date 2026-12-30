@@ -1,15 +1,15 @@
 # Lista priorizada de librerías Brakvo (claim 1,506)
 
-> **Estado real: 175 implementadas** (25 del editor tanda-01 + 25 tanda-02 + 25 tanda-03 + 100 tanda-04 en Brakvo puro).
+> **Estado real: 275 implementadas** (25 del editor tanda-01 + 25 tanda-02 + 25 tanda-03  + 100 tanda-04 + 100 tanda-05 en Brakvo puro).
 > Todo lo demás está **pendiente**, aunque `registro/catalogo.json` diga
 > `estado: "listo"` en sus 1,506 entradas: ese campo no prueba que el
 > módulo exista en el editor.
 
 - Catálogo (`registro/catalogo.json`): **1514** entradas.
-- Implementadas: **175** (tanda-01 editor 25 + tanda-02 Brakvo 25 + tanda-03 Brakvo 25 + tanda-04 Brakvo 100), todas en el catálogo.
-- Pendientes del catálogo: **1339**.
+- Implementadas: **275** (tanda-01 editor 25 + tanda-02 Brakvo 25 + tanda-03 Brakvo 25 + tanda-04 Brakvo 100 + tanda-05 Brakvo 100), todas en el catálogo.
+- Pendientes del catálogo: **1239**.
 - Filas únicas en esta lista: **1514**
-  (175 + 1339); la meta anunciada sigue siendo 1,506.
+  (275 + 1239); la meta anunciada sigue siendo 1,506.
 - Prioridad: primero la tanda-01 en orden del editor; después el resto
   del catálogo en su orden original, agrupado en tandas (25, 25, 25 y luego 100).
 - Regenerar: `node librerias/generar-lista.mjs` · Datos: `LISTA-1506.json`
@@ -192,106 +192,106 @@
 | 173 | `codigos-postales-pr` | `pr-zip-codes` | Datos | Códigos postales de Puerto Rico y su región. | implementada-tanda-04 | tanda-04 | 165 |
 | 174 | `telefonos-datos` | `phone-data` | Datos | Teléfonos: formato, validez y área PR 787/939. | implementada-tanda-04 | tanda-04 | 166 |
 | 175 | `correos-datos` | `email-data` | Datos | Correos: validar, usuario, dominio y normalizar. | implementada-tanda-04 | tanda-04 | 167 |
-| 176 | `normalizacion` | `normalization` | Datos | Normalizar texto y números (min-max, zscore). | pendiente | tanda-05 | 168 |
-| 177 | `deduplicacion` | `deduplication` | Datos | Quitar duplicados por valor o clave. | pendiente | tanda-05 | 169 |
-| 178 | `agrupacion` | `grouping` | Datos | Agrupar filas y contar/sumar por grupo. | pendiente | tanda-05 | 170 |
-| 179 | `pivotes` | `pivots` | Datos | Tablas pivote fila × columna. | pendiente | tanda-05 | 171 |
-| 180 | `histogramas` | `histograms` | Datos | Histogramas con cubetas y bordes. | pendiente | tanda-05 | 172 |
-| 181 | `percentiles` | `percentiles` | Datos | Percentiles, mediana, cuartiles e IQR. | pendiente | tanda-05 | 173 |
-| 182 | `correlacion` | `correlation` | Datos | Correlación de Pearson y covarianza. | pendiente | tanda-05 | 174 |
-| 183 | `regresion` | `regression` | Datos | Regresión lineal, predicción y error. | pendiente | tanda-05 | 175 |
-| 184 | `promedios-moviles` | `moving-averages` | Datos | Promedios móviles simple, exponencial y ponderado. | pendiente | tanda-05 | 176 |
-| 185 | `deteccion-atipicos` | `outlier-detection` | Datos | Detectar valores atípicos por IQR o zscore. | pendiente | tanda-05 | 177 |
-| 186 | `escalado` | `scaling` | Datos | Escalar datos a rangos, log, raíz y recorte. | pendiente | tanda-05 | 178 |
-| 187 | `codificacion-categorica` | `categorical-encoding` | Datos | Codificación de etiquetas y uno-caliente. | pendiente | tanda-05 | 179 |
-| 188 | `muestreo-datos` | `data-sampling` | Datos | Muestrear filas al azar, sistemático o por %. | pendiente | tanda-05 | 180 |
-| 189 | `division-datos` | `data-splitting` | Datos | Dividir datos: entrenar/probar, partes y pliegues. | pendiente | tanda-05 | 181 |
-| 190 | `validacion-esquemas` | `schema-validation` | Datos | Validar objetos contra un esquema de tipos. | pendiente | tanda-05 | 182 |
-| 191 | `migraciones` | `migrations` | Datos | Migrar filas: renombrar, agregar, quitar, convertir campos. | pendiente | tanda-05 | 183 |
-| 192 | `versiones-datos` | `data-versions` | Datos | Versiones semánticas: comparar y siguiente. | pendiente | tanda-05 | 184 |
-| 193 | `dif-datos` | `data-diff` | Datos | Diferencias entre objetos y listas. | pendiente | tanda-05 | 185 |
-| 194 | `fusion-datos` | `data-merge` | Datos | Fusionar objetos en profundidad y por clave. | pendiente | tanda-05 | 186 |
-| 195 | `arboles-decision` | `decision-trees` | Datos | Árboles de decisión simples y predicción. | pendiente | tanda-05 | 187 |
-| 196 | `clasificacion` | `classification` | Datos | Métricas de clasificación: exactitud, precisión, recuerdo. | pendiente | tanda-05 | 188 |
-| 197 | `agrupamiento-kmedias` | `kmeans-clustering` | Datos | Agrupamiento k-medias (k-means). | pendiente | tanda-05 | 189 |
-| 198 | `vecinos-cercanos` | `nearest-neighbors` | Datos | Vecinos más cercanos (k-NN) y clasificación. | pendiente | tanda-05 | 190 |
-| 199 | `mineria-texto` | `text-mining` | Datos | Minería de texto: palabras, vacías y n-gramas. | pendiente | tanda-05 | 191 |
-| 200 | `frecuencias-palabras` | `word-frequencies` | Datos | Frecuencias de palabras y más comunes. | pendiente | tanda-05 | 192 |
-| 201 | `sentimientos` | `sentiment-basics` | Datos | Sentimiento básico por léxico ES/EN. | pendiente | tanda-05 | 193 |
-| 202 | `resumen-texto` | `text-summary` | Datos | Resumen: primeras oraciones, recorte y lectura. | pendiente | tanda-05 | 194 |
-| 203 | `extraccion-entidades` | `entity-extraction` | Datos | Extraer correos, teléfonos, enlaces, números y menciones. | pendiente | tanda-05 | 195 |
-| 204 | `tablas-extra` | `table-tools` | Datos | Tablas de filas: columna, suma, promedio, orden y filtro. | pendiente | tanda-05 | 196 |
-| 205 | `rutas-datos` | `data-paths` | Datos | Rutas en objetos anidados: obtener, poner, aplanar. | pendiente | tanda-05 | 197 |
-| 206 | `cifrado-simple` | `simple-cipher` | Datos | Cifrado educativo César/XOR. No seguro para secretos. | pendiente | tanda-05 | 198 |
-| 207 | `sumas-verificacion` | `checksums` | Datos | Sumas de verificación: bytes, Luhn y módulo 11. | pendiente | tanda-05 | 199 |
-| 208 | `codigos-barras` | `barcodes` | Datos | Códigos de barras EAN-13 y UPC: dígito y validez. | pendiente | tanda-05 | 200 |
-| 209 | `cookies` | `web-cookies` | Web y apps | Crear, leer y borrar cookies con opciones seguras. | pendiente | tanda-05 | 201 |
-| 210 | `sesiones` | `sessions` | Web y apps | Sesiones con expiración: crear, renovar y detectar vencidas. | pendiente | tanda-05 | 202 |
-| 211 | `encabezados` | `headers` | Web y apps | Encabezados HTTP: lectura sin importar mayúsculas, tipos y caché. | pendiente | tanda-05 | 203 |
-| 212 | `cors` | `cors-tools` | Web y apps | CORS: orígenes permitidos, encabezados y peticiones previas. | pendiente | tanda-05 | 204 |
-| 213 | `seguridad-web` | `web-security` | Web y apps | Escape HTML/atributos, política CSP y URLs seguras. | pendiente | tanda-05 | 205 |
-| 214 | `contrasenas-web` | `web-passwords` | Web y apps | Fortaleza, entropía y política de contraseñas. | pendiente | tanda-05 | 206 |
-| 215 | `tokens` | `web-tokens` | Web y apps | Tokens aleatorios, máscara y comparación segura. | pendiente | tanda-05 | 207 |
-| 216 | `jwt-util` | `jwt-tools` | Web y apps | Leer JWT: carga útil, encabezado y expiración (sin verificar firma). | pendiente | tanda-05 | 208 |
-| 217 | `subida-archivos` | `file-uploads` | Web y apps | Validar subidas: extensión, tipo, tamaño y nombre seguro. | pendiente | tanda-05 | 209 |
-| 218 | `imagenes-web` | `web-images` | Web y apps | Imágenes web: proporción, srcset, ajuste y texto alternativo. | pendiente | tanda-05 | 210 |
-| 219 | `videos-web` | `web-videos` | Web y apps | Video web: duración, progreso, miniatura y velocidades. | pendiente | tanda-05 | 211 |
-| 220 | `audio-web` | `web-audio` | Web y apps | Audio web: decibeles, ganancia y frecuencia de notas. | pendiente | tanda-05 | 212 |
-| 221 | `fuentes-web` | `web-fonts` | Web y apps | Fuentes web: pilas, @font-face y escala tipográfica. | pendiente | tanda-05 | 213 |
-| 222 | `temas` | `themes` | Web y apps | Temas visuales: variables CSS, mezcla y contraste de texto. | pendiente | tanda-05 | 214 |
-| 223 | `modo-oscuro` | `dark-mode` | Web y apps | Modo oscuro: preferencia por hora, alternar y clase CSS. | pendiente | tanda-05 | 215 |
-| 224 | `responsive` | `responsive-tools` | Web y apps | Diseño adaptable: puntos de quiebre, columnas y contenedor. | pendiente | tanda-05 | 216 |
-| 225 | `rejillas-css` | `css-grids` | Web y apps | Rejillas CSS: columnas, áreas y posición de celdas. | pendiente | tanda-05 | 217 |
-| 226 | `flexbox` | `flexbox-tools` | Web y apps | Flexbox: contenedor, centrado, crecimiento y orden. | pendiente | tanda-05 | 218 |
-| 227 | `animaciones-css` | `css-animations` | Web y apps | Animaciones CSS: fotogramas, duración y escalonado. | pendiente | tanda-05 | 219 |
-| 228 | `transiciones` | `css-transitions` | Web y apps | Transiciones CSS: propiedad, suavidad y retraso. | pendiente | tanda-05 | 220 |
-| 229 | `sombras-css` | `css-shadows` | Web y apps | Sombras CSS: elevación, texto y sombra interna. | pendiente | tanda-05 | 221 |
-| 230 | `bordes` | `css-borders` | Web y apps | Bordes CSS: radio, estilo válido y círculo. | pendiente | tanda-05 | 222 |
-| 231 | `espaciado` | `css-spacing` | Web y apps | Espaciado: escala, shorthand, px a rem y múltiplos. | pendiente | tanda-05 | 223 |
-| 232 | `tipografia` | `typography` | Web y apps | Tipografía: altura de línea, clamp, truncado y legibilidad. | pendiente | tanda-05 | 224 |
-| 233 | `iconos-web` | `web-icons` | Web y apps | Iconos web: SVG, tamaños, etiqueta aria y sprite. | pendiente | tanda-05 | 225 |
-| 234 | `menus` | `web-menus` | Web y apps | Menús: elemento activo, HTML accesible y aplanado. | pendiente | tanda-05 | 226 |
-| 235 | `migas-pan` | `breadcrumbs` | Web y apps | Migas de pan desde una ruta, con HTML accesible. | pendiente | tanda-05 | 227 |
-| 236 | `paginacion` | `pagination` | Web y apps | Paginación: total, ventana de páginas, recorte e info. | pendiente | tanda-05 | 228 |
-| 237 | `buscadores-web` | `web-search-box` | Web y apps | Buscador web: normalizar, puntuar, resaltar y sugerir. | pendiente | tanda-05 | 229 |
-| 238 | `filtros-web` | `web-filters` | Web y apps | Filtros web: aplicar, ordenar, rangos y conteos. | pendiente | tanda-05 | 230 |
-| 239 | `carruseles` | `carousels` | Web y apps | Carruseles: siguiente, anterior, salto circular y progreso. | pendiente | tanda-05 | 231 |
-| 240 | `modales` | `modals` | Web y apps | Modales: estado abrir/cerrar y HTML con rol de diálogo. | pendiente | tanda-05 | 232 |
-| 241 | `pestanas` | `ui-tabs` | Web y apps | Pestañas: activar, avanzar y HTML con roles tab. | pendiente | tanda-05 | 233 |
-| 242 | `acordeones` | `accordions` | Web y apps | Acordeones: abrir/cerrar secciones, modo exclusivo. | pendiente | tanda-05 | 234 |
-| 243 | `tarjetas-ui` | `ui-cards` | Web y apps | Tarjetas UI: HTML, resumen, iniciales y color por texto. | pendiente | tanda-05 | 235 |
-| 244 | `botones-ui` | `ui-buttons` | Web y apps | Botones UI: HTML, clases por variante/tamaño y enlaces. | pendiente | tanda-05 | 236 |
-| 245 | `alertas-ui` | `ui-alerts` | Web y apps | Alertas UI: HTML con rol alert, icono y clase por tipo. | pendiente | tanda-05 | 237 |
-| 246 | `progreso-ui` | `ui-progress` | Web y apps | Progreso UI: porcentaje, barra accesible y nivel. | pendiente | tanda-05 | 238 |
-| 247 | `estrellas-ui` | `ui-stars` | Web y apps | Estrellas UI: HTML, texto, porcentaje y media estrella. | pendiente | tanda-05 | 239 |
-| 248 | `precios-ui` | `ui-pricing` | Web y apps | Precios UI: formato, insignia de descuento y por mes. | pendiente | tanda-05 | 240 |
-| 249 | `carrito-ui` | `ui-cart` | Web y apps | Carrito UI: total, agregar/quitar y resumen (solo cálculo). | pendiente | tanda-05 | 241 |
-| 250 | `registro-ui` | `ui-signup` | Web y apps | Registro UI: validación de nombre, correo y clave. | pendiente | tanda-05 | 242 |
-| 251 | `inicio-sesion-ui` | `ui-login` | Web y apps | Inicio de sesión UI: validación, intentos y bloqueo temporal. | pendiente | tanda-05 | 243 |
-| 252 | `perfil-ui` | `ui-profile` | Web y apps | Perfil UI: iniciales, nombre visible, URL y completitud. | pendiente | tanda-05 | 244 |
-| 253 | `comentarios-ui` | `ui-comments` | Web y apps | Comentarios UI: HTML seguro, validez y tiempo relativo. | pendiente | tanda-05 | 245 |
-| 254 | `reacciones` | `reactions` | Web y apps | Reacciones: conteo, dominante y alternar por usuario. | pendiente | tanda-05 | 246 |
-| 255 | `compartir` | `sharing` | Web y apps | Compartir: enlaces de WhatsApp, X, Facebook y correo. | pendiente | tanda-05 | 247 |
-| 256 | `meta-etiquetas` | `meta-tags` | Web y apps | Meta etiquetas: descripción, Open Graph, Twitter y canónica. | pendiente | tanda-05 | 248 |
-| 257 | `sitemap` | `sitemap-tools` | Web y apps | Sitemap XML: generar, prioridad y frecuencia de cambio. | pendiente | tanda-05 | 249 |
-| 258 | `pwa` | `pwa-tools` | Web y apps | PWA: manifiesto, instalabilidad, meta de tema y nombre corto. | pendiente | tanda-05 | 250 |
-| 259 | `contabilidad` | `accounting` | Negocios | Contabilidad: debe/haber, saldo por cuenta y cuadre. | pendiente | tanda-05 | 251 |
-| 260 | `libro-mayor` | `ledger` | Negocios | Libro mayor: registrar, cuentas y saldo acumulado. | pendiente | tanda-05 | 252 |
-| 261 | `balances` | `balance-sheets` | Negocios | Balance general: activos, pasivos, patrimonio y cuadre. | pendiente | tanda-05 | 253 |
-| 262 | `flujo-caja` | `cash-flow` | Negocios | Flujo de caja: neto, acumulado, promedio y meses de reserva. | pendiente | tanda-05 | 254 |
-| 263 | `cuentas-cobrar` | `accounts-receivable` | Negocios | Cuentas por cobrar: pendientes, vencidas y antigüedad. | pendiente | tanda-05 | 255 |
-| 264 | `cuentas-pagar` | `accounts-payable` | Negocios | Cuentas por pagar: pendientes, por vencer y prioridad. | pendiente | tanda-05 | 256 |
-| 265 | `cotizaciones` | `quotes` | Negocios | Cotizaciones: total con impuesto, vigencia y número. | pendiente | tanda-05 | 257 |
-| 266 | `ordenes-compra` | `purchase-orders` | Negocios | Órdenes de compra: total, aprobación y pendientes. | pendiente | tanda-05 | 258 |
-| 267 | `recibos` | `receipts` | Negocios | Recibos: número, texto, validez y cambio. | pendiente | tanda-05 | 259 |
-| 268 | `notas-credito` | `credit-notes` | Negocios | Notas de crédito: total, aplicación a saldo y número. | pendiente | tanda-05 | 260 |
-| 269 | `descuentos` | `discounts` | Negocios | Descuentos: aplicar, porcentaje, escalonado y tope. | pendiente | tanda-05 | 261 |
-| 270 | `cupones` | `coupons` | Negocios | Cupones: vigencia, aplicación, código válido y generación. | pendiente | tanda-05 | 262 |
-| 271 | `promociones` | `promotions` | Negocios | Promociones: precio promo, vigencia, ahorro y 2x1. | pendiente | tanda-05 | 263 |
-| 272 | `fidelidad` | `loyalty` | Negocios | Fidelidad: puntos, nivel, valor y puntos al próximo nivel. | pendiente | tanda-05 | 264 |
-| 273 | `referidos` | `referrals` | Negocios | Referidos: código, validez, comisión y conversión. | pendiente | tanda-05 | 265 |
-| 274 | `comisiones` | `commissions` | Negocios | Comisiones: monto, escalonada marginal, neta y meta. | pendiente | tanda-05 | 266 |
-| 275 | `propinas` | `tips` | Negocios | Propinas: monto, total, por persona y sugeridas. | pendiente | tanda-05 | 267 |
+| 176 | `normalizacion` | `normalization` | Datos | Normalizar texto y números (min-max, zscore). | implementada-tanda-05 | tanda-05 | 168 |
+| 177 | `deduplicacion` | `deduplication` | Datos | Quitar duplicados por valor o clave. | implementada-tanda-05 | tanda-05 | 169 |
+| 178 | `agrupacion` | `grouping` | Datos | Agrupar filas y contar/sumar por grupo. | implementada-tanda-05 | tanda-05 | 170 |
+| 179 | `pivotes` | `pivots` | Datos | Tablas pivote fila × columna. | implementada-tanda-05 | tanda-05 | 171 |
+| 180 | `histogramas` | `histograms` | Datos | Histogramas con cubetas y bordes. | implementada-tanda-05 | tanda-05 | 172 |
+| 181 | `percentiles` | `percentiles` | Datos | Percentiles, mediana, cuartiles e IQR. | implementada-tanda-05 | tanda-05 | 173 |
+| 182 | `correlacion` | `correlation` | Datos | Correlación de Pearson y covarianza. | implementada-tanda-05 | tanda-05 | 174 |
+| 183 | `regresion` | `regression` | Datos | Regresión lineal, predicción y error. | implementada-tanda-05 | tanda-05 | 175 |
+| 184 | `promedios-moviles` | `moving-averages` | Datos | Promedios móviles simple, exponencial y ponderado. | implementada-tanda-05 | tanda-05 | 176 |
+| 185 | `deteccion-atipicos` | `outlier-detection` | Datos | Detectar valores atípicos por IQR o zscore. | implementada-tanda-05 | tanda-05 | 177 |
+| 186 | `escalado` | `scaling` | Datos | Escalar datos a rangos, log, raíz y recorte. | implementada-tanda-05 | tanda-05 | 178 |
+| 187 | `codificacion-categorica` | `categorical-encoding` | Datos | Codificación de etiquetas y uno-caliente. | implementada-tanda-05 | tanda-05 | 179 |
+| 188 | `muestreo-datos` | `data-sampling` | Datos | Muestrear filas al azar, sistemático o por %. | implementada-tanda-05 | tanda-05 | 180 |
+| 189 | `division-datos` | `data-splitting` | Datos | Dividir datos: entrenar/probar, partes y pliegues. | implementada-tanda-05 | tanda-05 | 181 |
+| 190 | `validacion-esquemas` | `schema-validation` | Datos | Validar objetos contra un esquema de tipos. | implementada-tanda-05 | tanda-05 | 182 |
+| 191 | `migraciones` | `migrations` | Datos | Migrar filas: renombrar, agregar, quitar, convertir campos. | implementada-tanda-05 | tanda-05 | 183 |
+| 192 | `versiones-datos` | `data-versions` | Datos | Versiones semánticas: comparar y siguiente. | implementada-tanda-05 | tanda-05 | 184 |
+| 193 | `dif-datos` | `data-diff` | Datos | Diferencias entre objetos y listas. | implementada-tanda-05 | tanda-05 | 185 |
+| 194 | `fusion-datos` | `data-merge` | Datos | Fusionar objetos en profundidad y por clave. | implementada-tanda-05 | tanda-05 | 186 |
+| 195 | `arboles-decision` | `decision-trees` | Datos | Árboles de decisión simples y predicción. | implementada-tanda-05 | tanda-05 | 187 |
+| 196 | `clasificacion` | `classification` | Datos | Métricas de clasificación: exactitud, precisión, recuerdo. | implementada-tanda-05 | tanda-05 | 188 |
+| 197 | `agrupamiento-kmedias` | `kmeans-clustering` | Datos | Agrupamiento k-medias (k-means). | implementada-tanda-05 | tanda-05 | 189 |
+| 198 | `vecinos-cercanos` | `nearest-neighbors` | Datos | Vecinos más cercanos (k-NN) y clasificación. | implementada-tanda-05 | tanda-05 | 190 |
+| 199 | `mineria-texto` | `text-mining` | Datos | Minería de texto: palabras, vacías y n-gramas. | implementada-tanda-05 | tanda-05 | 191 |
+| 200 | `frecuencias-palabras` | `word-frequencies` | Datos | Frecuencias de palabras y más comunes. | implementada-tanda-05 | tanda-05 | 192 |
+| 201 | `sentimientos` | `sentiment-basics` | Datos | Sentimiento básico por léxico ES/EN. | implementada-tanda-05 | tanda-05 | 193 |
+| 202 | `resumen-texto` | `text-summary` | Datos | Resumen: primeras oraciones, recorte y lectura. | implementada-tanda-05 | tanda-05 | 194 |
+| 203 | `extraccion-entidades` | `entity-extraction` | Datos | Extraer correos, teléfonos, enlaces, números y menciones. | implementada-tanda-05 | tanda-05 | 195 |
+| 204 | `tablas-extra` | `table-tools` | Datos | Tablas de filas: columna, suma, promedio, orden y filtro. | implementada-tanda-05 | tanda-05 | 196 |
+| 205 | `rutas-datos` | `data-paths` | Datos | Rutas en objetos anidados: obtener, poner, aplanar. | implementada-tanda-05 | tanda-05 | 197 |
+| 206 | `cifrado-simple` | `simple-cipher` | Datos | Cifrado educativo César/XOR. No seguro para secretos. | implementada-tanda-05 | tanda-05 | 198 |
+| 207 | `sumas-verificacion` | `checksums` | Datos | Sumas de verificación: bytes, Luhn y módulo 11. | implementada-tanda-05 | tanda-05 | 199 |
+| 208 | `codigos-barras` | `barcodes` | Datos | Códigos de barras EAN-13 y UPC: dígito y validez. | implementada-tanda-05 | tanda-05 | 200 |
+| 209 | `cookies` | `web-cookies` | Web y apps | Crear, leer y borrar cookies con opciones seguras. | implementada-tanda-05 | tanda-05 | 201 |
+| 210 | `sesiones` | `sessions` | Web y apps | Sesiones con expiración: crear, renovar y detectar vencidas. | implementada-tanda-05 | tanda-05 | 202 |
+| 211 | `encabezados` | `headers` | Web y apps | Encabezados HTTP: lectura sin importar mayúsculas, tipos y caché. | implementada-tanda-05 | tanda-05 | 203 |
+| 212 | `cors` | `cors-tools` | Web y apps | CORS: orígenes permitidos, encabezados y peticiones previas. | implementada-tanda-05 | tanda-05 | 204 |
+| 213 | `seguridad-web` | `web-security` | Web y apps | Escape HTML/atributos, política CSP y URLs seguras. | implementada-tanda-05 | tanda-05 | 205 |
+| 214 | `contrasenas-web` | `web-passwords` | Web y apps | Fortaleza, entropía y política de contraseñas. | implementada-tanda-05 | tanda-05 | 206 |
+| 215 | `tokens` | `web-tokens` | Web y apps | Tokens aleatorios, máscara y comparación segura. | implementada-tanda-05 | tanda-05 | 207 |
+| 216 | `jwt-util` | `jwt-tools` | Web y apps | Leer JWT: carga útil, encabezado y expiración (sin verificar firma). | implementada-tanda-05 | tanda-05 | 208 |
+| 217 | `subida-archivos` | `file-uploads` | Web y apps | Validar subidas: extensión, tipo, tamaño y nombre seguro. | implementada-tanda-05 | tanda-05 | 209 |
+| 218 | `imagenes-web` | `web-images` | Web y apps | Imágenes web: proporción, srcset, ajuste y texto alternativo. | implementada-tanda-05 | tanda-05 | 210 |
+| 219 | `videos-web` | `web-videos` | Web y apps | Video web: duración, progreso, miniatura y velocidades. | implementada-tanda-05 | tanda-05 | 211 |
+| 220 | `audio-web` | `web-audio` | Web y apps | Audio web: decibeles, ganancia y frecuencia de notas. | implementada-tanda-05 | tanda-05 | 212 |
+| 221 | `fuentes-web` | `web-fonts` | Web y apps | Fuentes web: pilas, @font-face y escala tipográfica. | implementada-tanda-05 | tanda-05 | 213 |
+| 222 | `temas` | `themes` | Web y apps | Temas visuales: variables CSS, mezcla y contraste de texto. | implementada-tanda-05 | tanda-05 | 214 |
+| 223 | `modo-oscuro` | `dark-mode` | Web y apps | Modo oscuro: preferencia por hora, alternar y clase CSS. | implementada-tanda-05 | tanda-05 | 215 |
+| 224 | `responsive` | `responsive-tools` | Web y apps | Diseño adaptable: puntos de quiebre, columnas y contenedor. | implementada-tanda-05 | tanda-05 | 216 |
+| 225 | `rejillas-css` | `css-grids` | Web y apps | Rejillas CSS: columnas, áreas y posición de celdas. | implementada-tanda-05 | tanda-05 | 217 |
+| 226 | `flexbox` | `flexbox-tools` | Web y apps | Flexbox: contenedor, centrado, crecimiento y orden. | implementada-tanda-05 | tanda-05 | 218 |
+| 227 | `animaciones-css` | `css-animations` | Web y apps | Animaciones CSS: fotogramas, duración y escalonado. | implementada-tanda-05 | tanda-05 | 219 |
+| 228 | `transiciones` | `css-transitions` | Web y apps | Transiciones CSS: propiedad, suavidad y retraso. | implementada-tanda-05 | tanda-05 | 220 |
+| 229 | `sombras-css` | `css-shadows` | Web y apps | Sombras CSS: elevación, texto y sombra interna. | implementada-tanda-05 | tanda-05 | 221 |
+| 230 | `bordes` | `css-borders` | Web y apps | Bordes CSS: radio, estilo válido y círculo. | implementada-tanda-05 | tanda-05 | 222 |
+| 231 | `espaciado` | `css-spacing` | Web y apps | Espaciado: escala, shorthand, px a rem y múltiplos. | implementada-tanda-05 | tanda-05 | 223 |
+| 232 | `tipografia` | `typography` | Web y apps | Tipografía: altura de línea, clamp, truncado y legibilidad. | implementada-tanda-05 | tanda-05 | 224 |
+| 233 | `iconos-web` | `web-icons` | Web y apps | Iconos web: SVG, tamaños, etiqueta aria y sprite. | implementada-tanda-05 | tanda-05 | 225 |
+| 234 | `menus` | `web-menus` | Web y apps | Menús: elemento activo, HTML accesible y aplanado. | implementada-tanda-05 | tanda-05 | 226 |
+| 235 | `migas-pan` | `breadcrumbs` | Web y apps | Migas de pan desde una ruta, con HTML accesible. | implementada-tanda-05 | tanda-05 | 227 |
+| 236 | `paginacion` | `pagination` | Web y apps | Paginación: total, ventana de páginas, recorte e info. | implementada-tanda-05 | tanda-05 | 228 |
+| 237 | `buscadores-web` | `web-search-box` | Web y apps | Buscador web: normalizar, puntuar, resaltar y sugerir. | implementada-tanda-05 | tanda-05 | 229 |
+| 238 | `filtros-web` | `web-filters` | Web y apps | Filtros web: aplicar, ordenar, rangos y conteos. | implementada-tanda-05 | tanda-05 | 230 |
+| 239 | `carruseles` | `carousels` | Web y apps | Carruseles: siguiente, anterior, salto circular y progreso. | implementada-tanda-05 | tanda-05 | 231 |
+| 240 | `modales` | `modals` | Web y apps | Modales: estado abrir/cerrar y HTML con rol de diálogo. | implementada-tanda-05 | tanda-05 | 232 |
+| 241 | `pestanas` | `ui-tabs` | Web y apps | Pestañas: activar, avanzar y HTML con roles tab. | implementada-tanda-05 | tanda-05 | 233 |
+| 242 | `acordeones` | `accordions` | Web y apps | Acordeones: abrir/cerrar secciones, modo exclusivo. | implementada-tanda-05 | tanda-05 | 234 |
+| 243 | `tarjetas-ui` | `ui-cards` | Web y apps | Tarjetas UI: HTML, resumen, iniciales y color por texto. | implementada-tanda-05 | tanda-05 | 235 |
+| 244 | `botones-ui` | `ui-buttons` | Web y apps | Botones UI: HTML, clases por variante/tamaño y enlaces. | implementada-tanda-05 | tanda-05 | 236 |
+| 245 | `alertas-ui` | `ui-alerts` | Web y apps | Alertas UI: HTML con rol alert, icono y clase por tipo. | implementada-tanda-05 | tanda-05 | 237 |
+| 246 | `progreso-ui` | `ui-progress` | Web y apps | Progreso UI: porcentaje, barra accesible y nivel. | implementada-tanda-05 | tanda-05 | 238 |
+| 247 | `estrellas-ui` | `ui-stars` | Web y apps | Estrellas UI: HTML, texto, porcentaje y media estrella. | implementada-tanda-05 | tanda-05 | 239 |
+| 248 | `precios-ui` | `ui-pricing` | Web y apps | Precios UI: formato, insignia de descuento y por mes. | implementada-tanda-05 | tanda-05 | 240 |
+| 249 | `carrito-ui` | `ui-cart` | Web y apps | Carrito UI: total, agregar/quitar y resumen (solo cálculo). | implementada-tanda-05 | tanda-05 | 241 |
+| 250 | `registro-ui` | `ui-signup` | Web y apps | Registro UI: validación de nombre, correo y clave. | implementada-tanda-05 | tanda-05 | 242 |
+| 251 | `inicio-sesion-ui` | `ui-login` | Web y apps | Inicio de sesión UI: validación, intentos y bloqueo temporal. | implementada-tanda-05 | tanda-05 | 243 |
+| 252 | `perfil-ui` | `ui-profile` | Web y apps | Perfil UI: iniciales, nombre visible, URL y completitud. | implementada-tanda-05 | tanda-05 | 244 |
+| 253 | `comentarios-ui` | `ui-comments` | Web y apps | Comentarios UI: HTML seguro, validez y tiempo relativo. | implementada-tanda-05 | tanda-05 | 245 |
+| 254 | `reacciones` | `reactions` | Web y apps | Reacciones: conteo, dominante y alternar por usuario. | implementada-tanda-05 | tanda-05 | 246 |
+| 255 | `compartir` | `sharing` | Web y apps | Compartir: enlaces de WhatsApp, X, Facebook y correo. | implementada-tanda-05 | tanda-05 | 247 |
+| 256 | `meta-etiquetas` | `meta-tags` | Web y apps | Meta etiquetas: descripción, Open Graph, Twitter y canónica. | implementada-tanda-05 | tanda-05 | 248 |
+| 257 | `sitemap` | `sitemap-tools` | Web y apps | Sitemap XML: generar, prioridad y frecuencia de cambio. | implementada-tanda-05 | tanda-05 | 249 |
+| 258 | `pwa` | `pwa-tools` | Web y apps | PWA: manifiesto, instalabilidad, meta de tema y nombre corto. | implementada-tanda-05 | tanda-05 | 250 |
+| 259 | `contabilidad` | `accounting` | Negocios | Contabilidad: debe/haber, saldo por cuenta y cuadre. | implementada-tanda-05 | tanda-05 | 251 |
+| 260 | `libro-mayor` | `ledger` | Negocios | Libro mayor: registrar, cuentas y saldo acumulado. | implementada-tanda-05 | tanda-05 | 252 |
+| 261 | `balances` | `balance-sheets` | Negocios | Balance general: activos, pasivos, patrimonio y cuadre. | implementada-tanda-05 | tanda-05 | 253 |
+| 262 | `flujo-caja` | `cash-flow` | Negocios | Flujo de caja: neto, acumulado, promedio y meses de reserva. | implementada-tanda-05 | tanda-05 | 254 |
+| 263 | `cuentas-cobrar` | `accounts-receivable` | Negocios | Cuentas por cobrar: pendientes, vencidas y antigüedad. | implementada-tanda-05 | tanda-05 | 255 |
+| 264 | `cuentas-pagar` | `accounts-payable` | Negocios | Cuentas por pagar: pendientes, por vencer y prioridad. | implementada-tanda-05 | tanda-05 | 256 |
+| 265 | `cotizaciones` | `quotes` | Negocios | Cotizaciones: total con impuesto, vigencia y número. | implementada-tanda-05 | tanda-05 | 257 |
+| 266 | `ordenes-compra` | `purchase-orders` | Negocios | Órdenes de compra: total, aprobación y pendientes. | implementada-tanda-05 | tanda-05 | 258 |
+| 267 | `recibos` | `receipts` | Negocios | Recibos: número, texto, validez y cambio. | implementada-tanda-05 | tanda-05 | 259 |
+| 268 | `notas-credito` | `credit-notes` | Negocios | Notas de crédito: total, aplicación a saldo y número. | implementada-tanda-05 | tanda-05 | 260 |
+| 269 | `descuentos` | `discounts` | Negocios | Descuentos: aplicar, porcentaje, escalonado y tope. | implementada-tanda-05 | tanda-05 | 261 |
+| 270 | `cupones` | `coupons` | Negocios | Cupones: vigencia, aplicación, código válido y generación. | implementada-tanda-05 | tanda-05 | 262 |
+| 271 | `promociones` | `promotions` | Negocios | Promociones: precio promo, vigencia, ahorro y 2x1. | implementada-tanda-05 | tanda-05 | 263 |
+| 272 | `fidelidad` | `loyalty` | Negocios | Fidelidad: puntos, nivel, valor y puntos al próximo nivel. | implementada-tanda-05 | tanda-05 | 264 |
+| 273 | `referidos` | `referrals` | Negocios | Referidos: código, validez, comisión y conversión. | implementada-tanda-05 | tanda-05 | 265 |
+| 274 | `comisiones` | `commissions` | Negocios | Comisiones: monto, escalonada marginal, neta y meta. | implementada-tanda-05 | tanda-05 | 266 |
+| 275 | `propinas` | `tips` | Negocios | Propinas: monto, total, por persona y sugeridas. | implementada-tanda-05 | tanda-05 | 267 |
 | 276 | `repartos` | `deliveries` | Negocios | Repartos: costo por distancia, tiempo estimado y zona. | pendiente | tanda-06 | 268 |
 | 277 | `margenes` | `margins` | Negocios | Márgenes: bruto, neto, markup y precio desde margen. | pendiente | tanda-06 | 269 |
 | 278 | `punto-equilibrio` | `break-even` | Negocios | Punto de equilibrio: unidades, ingresos y rentabilidad. | pendiente | tanda-06 | 270 |

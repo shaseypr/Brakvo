@@ -1,0 +1,83 @@
+// brakvo:es
+// modulo: division-datos | data-splitting | funciones: entrenar_probar=train_test,en_partes=in_chunks,pliegues=folds
+// Dividir datos: entrenar/probar barajando con semilla, en partes
+// contiguas balanceadas y en pliegues repartidos uno a uno.
+
+funcion _siguiente(estado) {
+    sea s = estado % 2147483647
+    si s <= 0 { s = s + 2147483646 }
+    retorna (s * 48271) % 2147483647
+}
+
+funcion _barajada(lista, semilla) {
+    sea copia = []
+    para x en lista { agregar(copia, x) }
+    sea estado = semilla
+    sea i = largo(copia) - 1
+    mientras i > 0 {
+        estado = _siguiente(estado)
+        sea j = estado % (i + 1)
+        sea temporal = copia[i]
+        copia[i] = copia[j]
+        copia[j] = temporal
+        i = i - 1
+    }
+    retorna copia
+}
+
+funcion entrenar_probar(lista, porciento_entrenar, semilla) {
+    sea mezclada = _barajada(lista, semilla)
+    sea corte = entero(largo(mezclada) * porciento_entrenar / 100 + 0.5)
+    si corte < 0 { corte = 0 }
+    si corte > largo(mezclada) { corte = largo(mezclada) }
+    retorna {"entrenar": mezclada[0..corte], "probar": mezclada[corte..largo(mezclada)]}
+}
+
+funcion en_partes(lista, partes) {
+    sea salida = []
+    si partes <= 0 { retorna salida }
+    sea base = entero(largo(lista) / partes)
+    sea resto = largo(lista) % partes
+    sea inicio = 0
+    para i en 0..partes {
+        sea tamano = base
+        si i < resto { tamano = tamano + 1 }
+        agregar(salida, lista[inicio..inicio + tamano])
+        inicio = inicio + tamano
+    }
+    retorna salida
+}
+
+funcion pliegues(lista, cantidad) {
+    sea salida = []
+    si cantidad <= 0 { retorna salida }
+    para i en 0..cantidad { agregar(salida, []) }
+    para i en 0..largo(lista) {
+        sea indice = i % cantidad
+        sea pliegue = salida[indice]
+        agregar(pliegue, lista[i])
+        salida[indice] = pliegue
+    }
+    retorna salida
+}
+
+sea train_test = entrenar_probar
+sea in_chunks = en_partes
+sea folds = pliegues
+
+prueba "division-datos" {
+    sea datos = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    sea division = entrenar_probar(datos, 80, 42)
+    afirma largo(division["entrenar"]) == 8
+    afirma largo(division["probar"]) == 2
+    afirma entrenar_probar(datos, 80, 42) == division
+    afirma datos == [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    afirma en_partes(datos, 3) == [[1, 2, 3, 4], [5, 6, 7], [8, 9, 10]]
+    afirma en_partes([1, 2, 3, 4], 2) == [[1, 2], [3, 4]]
+    afirma en_partes([1, 2], 0) == []
+    afirma pliegues([1, 2, 3, 4, 5, 6], 3) == [[1, 4], [2, 5], [3, 6]]
+    afirma pliegues([1, 2, 3], 1) == [[1, 2, 3]]
+    afirma largo(train_test(datos, 50, 1)["entrenar"]) == 5
+    afirma in_chunks([1, 2, 3], 3) == [[1], [2], [3]]
+    afirma folds([1, 2, 3, 4], 2) == [[1, 3], [2, 4]]
+}

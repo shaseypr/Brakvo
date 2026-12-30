@@ -1,0 +1,53 @@
+// brakvo:es
+// modulo: reacciones | reactions | funciones: contar=count,total=total,dominante=top,alternar=toggle
+// Reacciones: conteo por tipo, total, la dominante y alternar una reaccion.
+
+funcion contar(reacciones, tipo) {
+    sea n = 0
+    para r en reacciones { si r == tipo { n = n + 1 } }
+    retorna n
+}
+
+funcion total(reacciones) {
+    retorna largo(reacciones)
+}
+
+funcion dominante(reacciones) {
+    sea mejor = ""
+    sea mejor_n = 0
+    para r en reacciones {
+        sea n = contar(reacciones, r)
+        si n > mejor_n { mejor_n = n; mejor = r }
+    }
+    retorna mejor
+}
+
+funcion alternar(reacciones, tipo) {
+    sea salida = []
+    si contar(reacciones, tipo) > 0 {
+        para r en reacciones { si r != tipo { agregar(salida, r) } }
+    } sino {
+        para r en reacciones { agregar(salida, r) }
+        agregar(salida, tipo)
+    }
+    retorna salida
+}
+
+sea count = contar
+sea top = dominante
+sea toggle = alternar
+
+prueba "reacciones" {
+    sea lista = ["like", "love", "like", "wow", "like", "love"]
+    afirma contar(lista, "like") == 3
+    afirma contar(lista, "sad") == 0
+    afirma total(lista) == 6
+    afirma total([]) == 0
+    afirma dominante(lista) == "like"
+    afirma dominante([]) == ""
+    afirma alternar(["like", "love"], "wow") == ["like", "love", "wow"]
+    afirma alternar(["like", "love", "like"], "like") == ["love"]
+    afirma count(lista, "love") == 2
+    afirma top(["wow", "wow", "like"]) == "wow"
+    afirma toggle([], "like") == ["like"]
+}

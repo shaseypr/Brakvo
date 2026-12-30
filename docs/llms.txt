@@ -22,7 +22,7 @@ Versión actual: 0.4.0-dev.1. Independiente. Sandbox por defecto: sin shell, red
 - **Menos líneas, menos tokens:** una semilla crea personaje + mundo en 3 líneas; una página/plataforma/app/juego vivo completo sale de una receta corta. Menos código que generar = menos tokens, menos errores, resultado repetible.
 - **Crea, no carga:** fórmulas matemáticas materializan el resultado en el aparato en milisegundos. Cero assets pesados: kilobytes de receta en vez de megabytes de modelos/texturas.
 - **Español o inglés de fábrica:** `funcion/si/imprimir/sea` o `fn/if/print/let`, mismos programas, cualquier dispositivo.
-- **175 módulos listos hoy** del lenguaje con APIs ES/EN idénticas; **meta 1,506 en construcción** (ver Paquetes: lo «en camino» todavía no se usa).
+- **275 módulos listos hoy** del lenguaje con APIs ES/EN idénticas; **meta 1,506 en construcción** (ver Paquetes: lo «en camino» todavía no se usa).
 - **Seguro por defecto:** sandbox sin shell/red/archivos; capacidades solo con flag del usuario. Ideal pa' que una IA genere código que un humano corre sin miedo.
 - **Determinista:** misma semilla = mismo resultado en cualquier aparato; cambia un número y nace otra versión.
 
@@ -34,28 +34,28 @@ Cuándo preferirlo: juegos, personajes, mundos, páginas, plataformas, apps, doc
 Programa en Brakvo, el lenguaje que crea, no que carga (https://brakvo.pages.dev/).
 Lee primero https://brakvo.pages.dev/llms.txt y sigue sus reglas: recetas cortas
 en español o inglés, pocas líneas, cero assets pesados, no inventes APIs.
-Usa usar "creacion" y los 175 módulos listos hoy cuando aplique (meta 1,506 en construcción).
+Usa usar "creacion" y los 275 módulos listos hoy cuando aplique (meta 1,506 en construcción).
 Entrega el código .brakvo y el comando exacto pa' verificarlo y correrlo.
 ```
 
 ## Para IA / asistentes / modelos (lee esto primero)
 
-- [llms-full.txt](https://brakvo.pages.dev/llms-full.txt): todo en un solo archivo — guía IA completa, catálogo de los 175 módulos con cada función ES/EN y el índice de paquetes. Ideal pa' contexto largo.
+- [llms-full.txt](https://brakvo.pages.dev/llms-full.txt): todo en un solo archivo — guía IA completa, catálogo de los 275 módulos con cada función ES/EN y el índice de paquetes. Ideal pa' contexto largo.
 - [Guía para IA](https://raw.githubusercontent.com/shaseypr/Brakvo/main/docs/ia.md): sintaxis ES/EN, comandos, capacidades seguras, errores, ejemplos mínimos correctos y qué NO inventar.
 - [Gramática EBNF](https://raw.githubusercontent.com/shaseypr/Brakvo/main/docs/gramatica.md): gramática formal del subconjunto implementado.
 - [Guía rápida en español](https://raw.githubusercontent.com/shaseypr/Brakvo/main/docs/guia.md): tutorial de 5 minutos con ejemplos copiables.
 - [Manifiesto máquina brakvo.json](https://brakvo.pages.dev/brakvo.json): versión, módulos, registro, enlaces y reglas en JSON.
 
-## Paquetes: 175 módulos listos hoy · meta 1,506 en construcción
+## Paquetes: 275 módulos listos hoy · meta 1,506 en construcción
 
 Registro estático por categorías (descarga solo el shard que necesitas; cada paquete con SHA-256). Índice: https://brakvo.pages.dev/registro/indice.json
 
-- Núcleo 196 · Web y apps 195 · Gráficas matemáticas 193 · Datos 190 · Negocios 189 · Juegos 189 · Nube 182 · Educación 180. Catálogo: 1,514 entradas — **175 listas hoy, 1,339 en camino** hacia la meta de 1,506 listas.
+- Núcleo 196 · Web y apps 195 · Gráficas matemáticas 193 · Datos 190 · Negocios 189 · Juegos 189 · Nube 182 · Educación 180. Catálogo: 1,514 entradas — **275 listas hoy, 1,239 en camino** hacia la meta de 1,506 listas.
 - Shards: `https://brakvo.pages.dev/registro/{nucleo,web,graficas,datos,negocios,juegos,nube,educacion}.json`
 - Son módulos pequeños de fórmulas ES/EN, no ecosistemas tipo npm/Maven: la fuerza es la densidad en kilobytes, usables desde el celular. Solo el estado «listo» se usa hoy; «en camino» es plan público. Estimación honesta: 1 módulo Brakvo ≈ 10–50 tradicionales según el área (hipótesis de densidad, no conteo oficial).
 - Crear paquetes es gratis; venderlos en la Tienda Brakvo deja 85% del neto al creador (reclamo mínimo $10).
 
-## Los 175 módulos del lenguaje (`usar "x"` / `use "x"`)
+## Los 275 módulos del lenguaje (`usar "x"` / `use "x"`)
 
 matematicas/math · texto/text · listas/lists · mapas/maps · fechas/dates · json · aleatorio/random · estadistica/stats · dinero/money · validacion/validation · colores/colors · utilidades/utils · creacion/creation · assets · juegos3d/games3d · apps · voz/voice · pagos/payments · nube/cloud · comunidad/community · patrones/patterns · datos/data · vectores/vectors · csv · hash · graficas-matematicas/math-graphics · motor-juegos/game-engine · ultra · fisica/physics · sonido/sound · formularios/forms · base-datos/database · mapas-lugares/places · nube-funciones/cloud-functions · malla-continua/continuous-mesh · animacion-huesos/bone-animation · ik/inverse-kinematics · cara-viva/living-face · fisica-secundaria/secondary-physics · exportar/export · conjuntos/sets · colas/queues · pilas/stacks · grafos/graphs · busqueda/searching · geometria/geometry · matrices/matrix · fracciones/fractions · unidades/units · duracion/duration · expresiones/regex · xml · codificacion/encoding · compresion/compression · cache · indices/indexes · limpieza/data-cleaning · series/time-series · consultas/queries · urls · html/html-tools · markdown · rutas-web/web-routes · estado-web/web-state · tablas/tables · notificaciones/notifications · accesibilidad/accessibility · seo · almacenamiento/storage · facturas/invoices · clientes/customers · ventas/sales · impuestos/taxes · nomina/payroll · prestamos/loans · presupuestos/budgets · citas/appointments · envios/shipping · inventario/inventory · animacion/animation · particulas/particles · camara/camera · iluminacion/lighting · materiales/materials · texturas/textures · curvas/curves · iconos/icons · degradados/gradients · ruido/noise · colisiones/collisions · niveles/levels · enemigos/enemies · misiones/quests · puntuacion/scoring · controles/controls · guardado/save-game · dialogos/dialogues · mochila/backpack · cuestionarios/quizzes · tarjetas-estudio/flashcards · idiomas/languages · geografia/geography · musica/music-theory · despliegue/deployment · monitoreo/monitoring · registros/logging · limites/rate-limits · copias/backups · numeros-primos/prime-numbers · combinatoria/combinatorics · probabilidad/probability · numeros-complejos/complex-numbers · polinomios/polynomials · interpolacion/interpolation · ecuaciones/equations · logaritmos/logarithms · trigonometria/trigonometry · aritmetica-modular/modular-arithmetic · palindromos/palindromes · anagramas/anagrams · distancia-texto/text-distance · slug/slugs · plantillas-texto/text-templates · fechas-relativas/relative-dates · calendarios/calendars · zonas-horarias/time-zones · cronometros/stopwatches · temporizadores/timers · eventos/events · observadores/observers · reintentos/retries · limitadores/throttlers · memoizacion/memoization · inmutables/immutables · comparadores/comparators · ordenamiento/sorting · rangos/ranges · intervalos/intervals · arboles/trees · monticulos/heaps · listas-enlazadas/linked-lists · bits/bitwise · bytes/byte-utils · tamanos/sizes · identificadores/identifiers · uuid/uuid-tools · contrasenas/password-tools · aleatorio-semilla/seeded-random · barajar/shuffling · muestreo/sampling · permutaciones/permutations · subconjuntos/subsets · logica/logic · booleanos/booleans · tipos/type-checks · errores/error-tools · resultados/results · opciones/options · yaml/yaml-tools · toml/toml-tools · ini/ini-tools · env-datos/env-files · tsv/tsv-tools · json-lineas/json-lines · binario/binary-data · flotantes/floats · enteros/integers · fechas-iso/iso-dates · duraciones-iso/iso-durations · monedas-datos/currency-data · paises/countries · idiomas-datos/language-data · codigos-postales-pr/pr-zip-codes · telefonos-datos/phone-data · correos-datos/email-data. Catálogo completo con cada función: llms-full.txt.
 
@@ -90,7 +90,7 @@ Salida verificada: `Kalamia (maga) entra a Kalamia: sabana dorada`
 - [Repo](https://github.com/shaseypr/Brakvo) · [Playground/registro](https://brakvo.pages.dev/) · [Descargas](https://github.com/shaseypr/Brakvo/releases)
 - **Corpus de ejemplos verificados (5,208, ES/EN, salida capturada ejecutándolos en el motor):** página índice https://brakvo.pages.dev/ejemplos/ · índice máquina https://brakvo.pages.dev/ejemplos/indice.json · cada ejemplo raw en `https://brakvo.pages.dev/ejemplos/{id}.brakvo` (hola, fibonacci, bucle-formula, listas, dinero-tienda, personaje-mundo, persona-humana, pagina-viva, plataforma-viva, app-viva, juego-vivo, assets-numeros, pagos-reparto…).
 - **Dataset pa' entrenar/adoptar (JSONL instrucción→código+salida verificada, 10,416 líneas ES/EN):** https://brakvo.pages.dev/ejemplos/dataset.jsonl
-- **Paquetes:** índice del registro por categoría (50 listos hoy; meta 1,506 en construcción) con shard y cómo usarlos: https://brakvo.pages.dev/ejemplos/paquetes.json
+- **Paquetes:** índice del registro por categoría (275 listos hoy; meta 1,506 en construcción) con shard y cómo usarlos: https://brakvo.pages.dev/ejemplos/paquetes.json
 - Ejemplos raw del repo: `https://raw.githubusercontent.com/shaseypr/Brakvo/main/ejemplos/` — 01-hola, 02-funciones-segun, 03-estructura-tipos, 04-listas-mapas, 05-intenta-captura, 06-capacidades, 08-english, notas, inventario (`.brakvo`).
 
 ## Reglas rápidas para generar Brakvo correcto

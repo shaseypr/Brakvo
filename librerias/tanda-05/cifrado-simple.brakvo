@@ -1,0 +1,81 @@
+// brakvo:es
+// modulo: cifrado-simple | simple-cipher | funciones: cesar=caesar,des_cesar=decode_caesar,xor=xor,nota=note
+// Cifrado educativo Cesar y XOR. NO es seguro: no usar para secretos reales.
+
+funcion _tabla() {
+    retorna " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"
+}
+
+funcion _codigo(c) {
+    sea tabla = _tabla()
+    para i en 0..largo(tabla) { si tabla[i] == c { retorna i + 32 } }
+    retorna 63
+}
+
+funcion _desplazar_letra(c, desplazamiento) {
+    sea minus = "abcdefghijklmnopqrstuvwxyz"
+    sea mayus = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    sea d = desplazamiento % 26
+    si d < 0 { d = d + 26 }
+    para i en 0..26 {
+        si minus[i] == c { retorna minus[(i + d) % 26] }
+        si mayus[i] == c { retorna mayus[(i + d) % 26] }
+    }
+    retorna c
+}
+
+funcion cesar(entrada, desplazamiento) {
+    sea salida = ""
+    para i en 0..largo(entrada) { salida = salida + _desplazar_letra(entrada[i], desplazamiento) }
+    retorna salida
+}
+
+funcion des_cesar(entrada, desplazamiento) {
+    retorna cesar(entrada, 0 - desplazamiento)
+}
+
+funcion xor(entrada, clave) {
+    sea salida = []
+    si largo(clave) == 0 { retorna salida }
+    para i en 0..largo(entrada) {
+        sea a = _codigo(entrada[i])
+        sea b = _codigo(clave[i % largo(clave)])
+        sea resultado = 0
+        sea bit = 1
+        para j en 0..8 {
+            sea ba = entero(a / bit) % 2
+            sea bb = entero(b / bit) % 2
+            si ba != bb { resultado = resultado + bit }
+            bit = bit * 2
+        }
+        agregar(salida, resultado)
+    }
+    retorna salida
+}
+
+funcion nota() {
+    retorna "Cesar y XOR son educativos, no seguros para secretos reales."
+}
+
+sea caesar = cesar
+sea decode_caesar = des_cesar
+sea xor = xor
+sea note = nota
+
+prueba "cifrado-simple" {
+    afirma cesar("abc", 3) == "def"
+    afirma cesar("xyz", 3) == "abc"
+    afirma cesar("Hola", 3) == "Krod"
+    afirma cesar("abc 123!", 1) == "bcd 123!"
+    afirma cesar("abc", 26) == "abc"
+    afirma des_cesar("def", 3) == "abc"
+    afirma des_cesar(cesar("Brakvo", 7), 7) == "Brakvo"
+    afirma xor("A", "A") == [0]
+    afirma xor("AB", "A") == [0, 3]
+    afirma largo(xor("hola", "clave")) == 4
+    afirma xor("hola", "") == []
+    afirma largo(nota()) > 10
+    afirma caesar("abc", 1) == "bcd"
+    afirma decode_caesar("bcd", 1) == "abc"
+    afirma note() == nota()
+}

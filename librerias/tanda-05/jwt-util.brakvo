@@ -1,0 +1,177 @@
+// brakvo:es
+// modulo: jwt-util | jwt-tools | funciones: decodificar=decode,encabezado=header,expirado=is_expired,restante_seg=remaining_seconds,emisor=issuer
+// Leer un JWT (encabezado y carga plana) SIN verificar la firma.
+// Nunca confies en estos datos sin verificar la firma en el servidor.
+
+funcion _partes(token) {
+    sea salida = []
+    sea actual = ""
+    para i en 0..largo(token) {
+        si token[i] == "." { agregar(salida, actual); actual = "" }
+        sino { actual = actual + token[i] }
+    }
+    agregar(salida, actual)
+    retorna salida
+}
+
+funcion _valor_b64(c) {
+    sea alfabeto = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"
+    para i en 0..largo(alfabeto) { si alfabeto[i] == c { retorna i } }
+    retorna 0
+}
+
+funcion _caracter(codigo) {
+    sea tabla = " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"
+    si codigo < 32 || codigo > 126 { retorna "?" }
+    retorna tabla[codigo - 32]
+}
+
+funcion _desde_b64url(entrada) {
+    sea salida = ""
+    sea acumulador = 0
+    sea bits = 0
+    para i en 0..largo(entrada) {
+        si entrada[i] != "=" {
+            acumulador = acumulador * 64 + _valor_b64(entrada[i])
+            bits = bits + 6
+            si bits >= 8 {
+                bits = bits - 8
+                sea divisor = 1
+                para j en 0..bits { divisor = divisor * 2 }
+                salida = salida + _caracter(entero(acumulador / divisor) % 256)
+                acumulador = acumulador % divisor
+            }
+        }
+    }
+    retorna salida
+}
+
+funcion _saltar_espacios(t, i) {
+    mientras i < largo(t) && (t[i] == " " || t[i] == "\n" || t[i] == "\t") { i = i + 1 }
+    retorna i
+}
+
+funcion _leer_texto_json(t, i) {
+    sea salida = ""
+    sea j = i + 1
+    mientras j < largo(t) && t[j] != "\"" {
+        si t[j] == "\\" && j + 1 < largo(t) { j = j + 1 }
+        salida = salida + t[j]
+        j = j + 1
+    }
+    retorna [salida, j + 1]
+}
+
+funcion _leer_valor_json(t, i) {
+    sea j = _saltar_espacios(t, i)
+    si j < largo(t) && t[j] == "\"" { retorna _leer_texto_json(t, j) }
+    sea crudo = ""
+    mientras j < largo(t) && t[j] != "," && t[j] != "}" {
+        crudo = crudo + t[j]
+        j = j + 1
+    }
+    sea limpio = ""
+    para k en 0..largo(crudo) { si crudo[k] != " " { limpio = limpio + crudo[k] } }
+    si limpio == "true" { retorna [verdadero, j] }
+    si limpio == "false" { retorna [falso, j] }
+    si limpio == "null" { retorna [nulo, j] }
+    retorna [entero(limpio), j]
+}
+
+funcion _objeto_plano(json) {
+    sea salida = {}
+    sea i = _saltar_espacios(json, 0)
+    si i >= largo(json) || json[i] != "{" { retorna salida }
+    i = i + 1
+    mientras i < largo(json) {
+        i = _saltar_espacios(json, i)
+        si i < largo(json) && json[i] == "}" { retorna salida }
+        si i < largo(json) && json[i] == "\"" {
+            sea clave = _leer_texto_json(json, i)
+            i = _saltar_espacios(json, clave[1])
+            si i < largo(json) && json[i] == ":" { i = i + 1 }
+            sea valor = _leer_valor_json(json, i)
+            salida[clave[0]] = valor[0]
+            i = _saltar_espacios(json, valor[1])
+            si i < largo(json) && json[i] == "," { i = i + 1 }
+        } sino { retorna salida }
+    }
+    retorna salida
+}
+
+funcion decodificar(token) {
+    sea partes = _partes(token)
+    si largo(partes) != 3 { retorna nulo }
+    retorna {"encabezado": _objeto_plano(_desde_b64url(partes[0])),
+        "carga": _objeto_plano(_desde_b64url(partes[1])),
+        "firma": partes[2]}
+}
+
+funcion encabezado(token) {
+    sea datos = decodificar(token)
+    si datos == nulo { retorna nulo }
+    retorna datos["encabezado"]
+}
+
+funcion _carga(token) {
+    sea datos = decodificar(token)
+    si datos == nulo { retorna {} }
+    retorna datos["carga"]
+}
+
+funcion expirado(token, ahora_seg) {
+    sea carga = _carga(token)
+    para k en claves(carga) {
+        si k == "exp" { retorna ahora_seg >= carga[k] }
+    }
+    retorna verdadero
+}
+
+funcion restante_seg(token, ahora_seg) {
+    sea carga = _carga(token)
+    para k en claves(carga) {
+        si k == "exp" {
+            sea resta = carga[k] - ahora_seg
+            si resta < 0 { retorna 0 }
+            retorna resta
+        }
+    }
+    retorna 0
+}
+
+funcion emisor(token) {
+    sea carga = _carga(token)
+    para k en claves(carga) {
+        si k == "iss" { retorna carga[k] }
+    }
+    retorna nulo
+}
+
+sea decode = decodificar
+sea header = encabezado
+sea is_expired = expirado
+sea remaining_seconds = restante_seg
+sea issuer = emisor
+
+prueba "jwt-util" {
+    sea token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJicmFrdm8iLCJzdWIiOiIxMjMiLCJleHAiOjIwMDAwMDAwMDAsImFkbWluIjp0cnVlfQ.firma123"
+    afirma encabezado(token)["alg"] == "HS256"
+    afirma encabezado(token)["typ"] == "JWT"
+    afirma decodificar(token)["carga"]["sub"] == "123"
+    afirma decodificar(token)["carga"]["exp"] == 2000000000
+    afirma decodificar(token)["carga"]["admin"] == verdadero
+    afirma decodificar(token)["firma"] == "firma123"
+    afirma emisor(token) == "brakvo"
+    afirma expirado(token, 1999999999) == falso
+    afirma expirado(token, 2000000000) == verdadero
+    afirma restante_seg(token, 1999999900) == 100
+    afirma restante_seg(token, 2000000100) == 0
+    afirma decodificar("no-es-jwt") == nulo
+    afirma expirado("no-es-jwt", 0) == verdadero
+    afirma emisor("no-es-jwt") == nulo
+    afirma header(token)["alg"] == "HS256"
+    afirma is_expired(token, 0) == falso
+    afirma remaining_seconds(token, 1999999900) == 100
+    afirma issuer(token) == "brakvo"
+    afirma decode(token)["carga"]["iss"] == "brakvo"
+}

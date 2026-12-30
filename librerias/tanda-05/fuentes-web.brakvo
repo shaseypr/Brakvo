@@ -1,0 +1,74 @@
+// brakvo:es
+// modulo: fuentes-web | web-fonts | funciones: pila=stack,css_carga=font_face_css,escala_tipografica=type_scale,es_segura=is_web_safe
+// Fuentes web: pilas con respaldo, @font-face, escala tipografica y seguras.
+
+funcion _minusculas(t) {
+    sea mayus = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    sea minus = "abcdefghijklmnopqrstuvwxyz"
+    sea salida = ""
+    para i en 0..largo(t) {
+        sea c = t[i]
+        para j en 0..26 { si mayus[j] == c { c = minus[j] } }
+        salida = salida + c
+    }
+    retorna salida
+}
+
+funcion pila(nombre) {
+    sea n = _minusculas(texto(nombre))
+    si n == "sans" || n == "sans-serif" {
+        retorna "system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif"
+    }
+    si n == "serif" { retorna "Georgia, 'Times New Roman', Times, serif" }
+    si n == "mono" || n == "monospace" {
+        retorna "ui-monospace, 'SF Mono', Consolas, monospace"
+    }
+    retorna "'" + texto(nombre) + "', system-ui, Arial, sans-serif"
+}
+
+funcion css_carga(nombre, url, peso) {
+    retorna "@font-face { font-family: '" + texto(nombre) + "'; src: url('" +
+        texto(url) + "') format('woff2'); font-weight: " + texto(peso) +
+        "; font-display: swap; }"
+}
+
+funcion escala_tipografica(base, razon, niveles) {
+    sea salida = []
+    sea tamano = base
+    para i en 0..niveles {
+        agregar(salida, entero(tamano * 10 + 0.5) / 10)
+        tamano = tamano * razon
+    }
+    retorna salida
+}
+
+funcion es_segura(nombre) {
+    sea seguras = ["arial", "verdana", "georgia", "times new roman", "courier new",
+        "tahoma", "trebuchet ms", "impact", "comic sans ms", "helvetica"]
+    sea n = _minusculas(texto(nombre))
+    para s en seguras { si s == n { retorna verdadero } }
+    retorna falso
+}
+
+sea stack = pila
+sea font_face_css = css_carga
+sea type_scale = escala_tipografica
+sea is_web_safe = es_segura
+
+prueba "fuentes-web" {
+    afirma pila("sans") == "system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif"
+    afirma pila("serif") == "Georgia, 'Times New Roman', Times, serif"
+    afirma pila("mono") == "ui-monospace, 'SF Mono', Consolas, monospace"
+    afirma pila("MiFuente") == "'MiFuente', system-ui, Arial, sans-serif"
+    afirma css_carga("MiFuente", "/fuentes/mi.woff2", 700) == "@font-face { font-family: 'MiFuente'; src: url('/fuentes/mi.woff2') format('woff2'); font-weight: 700; font-display: swap; }"
+    afirma escala_tipografica(16, 1.25, 4) == [16, 20, 25, 31.3]
+    afirma escala_tipografica(10, 2, 3) == [10, 20, 40]
+    afirma escala_tipografica(16, 1.25, 0) == []
+    afirma es_segura("Arial") == verdadero
+    afirma es_segura("Georgia") == verdadero
+    afirma es_segura("MiFuenteInventada") == falso
+    afirma stack("serif") == pila("serif")
+    afirma largo(font_face_css("X", "/x.woff2", 400)) > 20
+    afirma type_scale(10, 2, 2) == [10, 20]
+    afirma is_web_safe("Verdana") == verdadero
+}

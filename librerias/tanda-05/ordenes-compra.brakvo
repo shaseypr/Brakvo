@@ -1,0 +1,61 @@
+// brakvo:es
+// modulo: ordenes-compra | purchase-orders | funciones: total=total,numero=number,es_aprobada=is_approved,items_pendientes=pending_items
+// Ordenes de compra: items {precio, cantidad, recibidos}, aprobacion y pendientes.
+
+funcion _red2(n) {
+    si n >= 0 { retorna entero(n * 100 + 0.5) / 100 }
+    retorna 0 - entero((0 - n) * 100 + 0.5) / 100
+}
+
+funcion _subtotal(items) {
+    sea suma = 0
+    para item en items { suma = suma + item["precio"] * item["cantidad"] }
+    retorna suma
+}
+
+funcion _rellenar(n, ancho) {
+    sea salida = texto(n)
+    mientras largo(salida) < ancho { salida = "0" + salida }
+    retorna salida
+}
+
+funcion total(items) {
+    retorna _red2(_subtotal(items))
+}
+
+funcion numero(prefijo, consecutivo) {
+    retorna prefijo + "-" + _rellenar(consecutivo, 4)
+}
+
+funcion es_aprobada(total_orden, limite, aprobada_por) {
+    retorna total_orden > 0 && total_orden <= limite && largo(aprobada_por) > 0
+}
+
+funcion items_pendientes(items) {
+    sea pendientes = 0
+    para item en items {
+        si item["cantidad"] > item["recibidos"] {
+            pendientes = pendientes + item["cantidad"] - item["recibidos"]
+        }
+    }
+    retorna pendientes
+}
+
+sea number = numero
+sea is_approved = es_aprobada
+sea pending_items = items_pendientes
+
+prueba "ordenes-compra" {
+    sea items = [{"precio": 10, "cantidad": 5, "recibidos": 5}, {"precio": 20, "cantidad": 3, "recibidos": 1}]
+    afirma total(items) == 110
+    afirma total([]) == 0
+    afirma numero("OC", 42) == "OC-0042"
+    afirma es_aprobada(110, 500, "Ana") == verdadero
+    afirma es_aprobada(600, 500, "Ana") == falso
+    afirma es_aprobada(110, 500, "") == falso
+    afirma items_pendientes(items) == 2
+    afirma items_pendientes([{"precio": 1, "cantidad": 2, "recibidos": 2}]) == 0
+    afirma number("PO", 1) == "PO-0001"
+    afirma is_approved(100, 100, "Luis") == verdadero
+    afirma pending_items(items) == 2
+}

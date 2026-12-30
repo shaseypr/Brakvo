@@ -1,0 +1,65 @@
+// brakvo:es
+// modulo: promedios-moviles | moving-averages | funciones: simple=simple,exponencial=exponential,ponderado=weighted
+// Promedios moviles: simple por ventana, exponencial con factor alfa
+// (0 a 1) y ponderado por ventana con pesos.
+
+funcion _limpio(v) {
+    si v % 1 == 0 { retorna entero(v) }
+    retorna v
+}
+
+funcion simple(valores, ventana) {
+    sea salida = []
+    si ventana <= 0 || ventana > largo(valores) { retorna salida }
+    para i en 0..largo(valores) - ventana + 1 {
+        sea suma = 0
+        para j en 0..ventana { suma = suma + valores[i + j] }
+        agregar(salida, _limpio(suma / ventana))
+    }
+    retorna salida
+}
+
+funcion exponencial(valores, alfa) {
+    sea salida = []
+    si largo(valores) == 0 { retorna salida }
+    sea actual = valores[0]
+    agregar(salida, _limpio(actual))
+    para i en 1..largo(valores) {
+        actual = alfa * valores[i] + (1 - alfa) * actual
+        agregar(salida, _limpio(actual))
+    }
+    retorna salida
+}
+
+funcion ponderado(valores, pesos) {
+    sea salida = []
+    sea ventana = largo(pesos)
+    si ventana == 0 || ventana > largo(valores) { retorna salida }
+    sea total_pesos = 0
+    para p en pesos { total_pesos = total_pesos + p }
+    si total_pesos == 0 { retorna salida }
+    para i en 0..largo(valores) - ventana + 1 {
+        sea suma = 0
+        para j en 0..ventana { suma = suma + valores[i + j] * pesos[j] }
+        agregar(salida, _limpio(suma / total_pesos))
+    }
+    retorna salida
+}
+
+sea exponential = exponencial
+sea weighted = ponderado
+
+prueba "promedios-moviles" {
+    afirma simple([1, 2, 3, 4, 5], 3) == [2, 3, 4]
+    afirma simple([2, 4], 2) == [3]
+    afirma simple([1, 2], 5) == []
+    afirma simple([1, 2], 0) == []
+    afirma exponencial([10, 20, 30], 0.5) == [10, 15, 22.5]
+    afirma exponencial([5, 5, 5], 0.3) == [5, 5, 5]
+    afirma exponencial([], 0.5) == []
+    afirma ponderado([10, 20, 30], [1, 1]) == [15, 25]
+    afirma ponderado([0, 10], [1, 3]) == [7.5]
+    afirma ponderado([1, 2], [0, 0]) == []
+    afirma exponential([0, 10], 1) == [0, 10]
+    afirma weighted([2, 4, 6], [1, 2, 1]) == [4]
+}

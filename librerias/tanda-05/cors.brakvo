@@ -1,0 +1,79 @@
+// brakvo:es
+// modulo: cors | cors-tools | funciones: origen_permitido=origin_allowed,encabezados=headers,metodo_permitido=method_allowed,es_prevuelo=is_preflight
+// CORS: origenes permitidos, encabezados de respuesta y prevuelo (preflight).
+
+funcion _mayusculas(t) {
+    sea minus = "abcdefghijklmnopqrstuvwxyz"
+    sea mayus = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    sea salida = ""
+    para i en 0..largo(t) {
+        sea c = t[i]
+        para j en 0..26 { si minus[j] == c { c = mayus[j] } }
+        salida = salida + c
+    }
+    retorna salida
+}
+
+funcion origen_permitido(origen, permitidos) {
+    para p en permitidos {
+        si p == "*" || p == origen { retorna verdadero }
+    }
+    retorna falso
+}
+
+funcion encabezados(origen, permitidos) {
+    si !origen_permitido(origen, permitidos) { retorna {} }
+    sea valor = origen
+    para p en permitidos { si p == "*" { valor = "*" } }
+    retorna {"Access-Control-Allow-Origin": valor,
+        "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
+        "Access-Control-Allow-Headers": "Content-Type, Authorization",
+        "Vary": "Origin"}
+}
+
+funcion metodo_permitido(metodo, permitidos) {
+    sea buscado = _mayusculas(metodo)
+    para p en permitidos {
+        si _mayusculas(p) == buscado { retorna verdadero }
+    }
+    retorna falso
+}
+
+funcion es_prevuelo(metodo, mapa) {
+    si _mayusculas(metodo) != "OPTIONS" { retorna falso }
+    para k en claves(mapa) {
+        sea minus = "abcdefghijklmnopqrstuvwxyz"
+        sea mayus = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+        sea nombre = ""
+        para i en 0..largo(k) {
+            sea c = k[i]
+            para j en 0..26 { si mayus[j] == c { c = minus[j] } }
+            nombre = nombre + c
+        }
+        si nombre == "access-control-request-method" { retorna verdadero }
+    }
+    retorna falso
+}
+
+sea origin_allowed = origen_permitido
+sea headers = encabezados
+sea method_allowed = metodo_permitido
+sea is_preflight = es_prevuelo
+
+prueba "cors" {
+    afirma origen_permitido("https://a.com", ["https://a.com", "https://b.com"]) == verdadero
+    afirma origen_permitido("https://malo.com", ["https://a.com"]) == falso
+    afirma origen_permitido("https://loquesea.com", ["*"]) == verdadero
+    afirma encabezados("https://a.com", ["https://a.com"])["Access-Control-Allow-Origin"] == "https://a.com"
+    afirma encabezados("https://a.com", ["*"])["Access-Control-Allow-Origin"] == "*"
+    afirma encabezados("https://malo.com", ["https://a.com"]) == {}
+    afirma metodo_permitido("get", ["GET", "POST"]) == verdadero
+    afirma metodo_permitido("DELETE", ["GET", "POST"]) == falso
+    afirma es_prevuelo("OPTIONS", {"Access-Control-Request-Method": "POST"}) == verdadero
+    afirma es_prevuelo("GET", {"Access-Control-Request-Method": "POST"}) == falso
+    afirma es_prevuelo("OPTIONS", {}) == falso
+    afirma origin_allowed("https://a.com", ["*"]) == verdadero
+    afirma headers("https://a.com", ["*"])["Vary"] == "Origin"
+    afirma method_allowed("post", ["POST"]) == verdadero
+    afirma is_preflight("options", {"access-control-request-method": "GET"}) == verdadero
+}

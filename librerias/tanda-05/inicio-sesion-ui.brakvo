@@ -1,0 +1,59 @@
+// brakvo:es
+// modulo: inicio-sesion-ui | ui-login | funciones: es_email=is_email,validar=validate,intentos_restantes=attempts_left,bloqueado=is_locked
+// Inicio de sesion: correo valido, clave minima, intentos y bloqueo.
+
+funcion _posicion(t, buscado) {
+    para i en 0..largo(t) { si t[i] == buscado { retorna i } }
+    retorna 0 - 1
+}
+
+funcion es_email(correo) {
+    sea arroba = _posicion(correo, "@")
+    si arroba <= 0 { retorna falso }
+    si arroba >= largo(correo) - 3 { retorna falso }
+    sea punto = falso
+    para i en arroba + 1..largo(correo) {
+        si correo[i] == "@" { retorna falso }
+        si correo[i] == " " { retorna falso }
+        si correo[i] == "." && i > arroba + 1 && i < largo(correo) - 1 { punto = verdadero }
+    }
+    retorna punto
+}
+
+funcion validar(correo, clave) {
+    si es_email(correo) == falso { retorna "correo_invalido" }
+    si largo(clave) < 8 { retorna "clave_corta" }
+    retorna ""
+}
+
+funcion intentos_restantes(maximo_intentos, usados) {
+    si usados >= maximo_intentos { retorna 0 }
+    retorna maximo_intentos - usados
+}
+
+funcion bloqueado(usados, maximo_intentos) {
+    retorna maximo_intentos > 0 && usados >= maximo_intentos
+}
+
+sea is_email = es_email
+sea validate = validar
+sea attempts_left = intentos_restantes
+sea is_locked = bloqueado
+
+prueba "inicio-sesion-ui" {
+    afirma es_email("ana@ejemplo.com") == verdadero
+    afirma es_email("ana.ejemplo.com") == falso
+    afirma es_email("@ejemplo.com") == falso
+    afirma es_email("ana@ejemplo") == falso
+    afirma es_email("ana@ejem plo.com") == falso
+    afirma validar("ana@ejemplo.com", "clave123") == ""
+    afirma validar("malo", "clave123") == "correo_invalido"
+    afirma validar("ana@ejemplo.com", "corta") == "clave_corta"
+    afirma intentos_restantes(5, 2) == 3
+    afirma intentos_restantes(5, 9) == 0
+    afirma bloqueado(5, 5) == verdadero
+    afirma bloqueado(4, 5) == falso
+    afirma is_email("luis@tienda.pr") == verdadero
+    afirma attempts_left(3, 1) == 2
+    afirma is_locked(3, 3) == verdadero
+}

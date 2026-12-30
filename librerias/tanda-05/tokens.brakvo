@@ -1,0 +1,93 @@
+// brakvo:es
+// modulo: tokens | web-tokens | funciones: generar=generate,es_valido=is_valid,enmascarar=mask,comparar_seguro=safe_compare
+// Tokens web desde semilla (deterministas): generar, validar, enmascarar
+// y comparar sin salir temprano. Para produccion usa una semilla secreta.
+
+funcion _siguiente(estado) {
+    sea s = estado % 2147483647
+    si s <= 0 { s = s + 2147483646 }
+    retorna (s * 48271) % 2147483647
+}
+
+funcion generar(semilla, largo_token) {
+    sea alfabeto = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_"
+    sea estado = semilla
+    sea salida = ""
+    para i en 0..largo_token {
+        estado = _siguiente(estado)
+        salida = salida + alfabeto[estado % largo(alfabeto)]
+    }
+    retorna salida
+}
+
+funcion es_valido(token) {
+    si largo(token) < 16 { retorna falso }
+    sea alfabeto = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_"
+    para i en 0..largo(token) {
+        sea ok = falso
+        para j en 0..largo(alfabeto) { si alfabeto[j] == token[i] { ok = verdadero } }
+        si !ok { retorna falso }
+    }
+    retorna verdadero
+}
+
+funcion enmascarar(token) {
+    si largo(token) <= 8 { retorna "****" }
+    retorna token[0..4] + "..." + token[(largo(token) - 4)..largo(token)]
+}
+
+funcion _tabla() {
+    retorna " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"
+}
+
+funcion _codigo(c) {
+    sea tabla = _tabla()
+    para i en 0..largo(tabla) { si tabla[i] == c { retorna i + 32 } }
+    retorna 63
+}
+
+funcion comparar_seguro(a, b) {
+    sea diferencia = largo(a) - largo(b)
+    si diferencia < 0 { diferencia = 0 - diferencia }
+    sea limite = largo(a)
+    si largo(b) > limite { limite = largo(b) }
+    para i en 0..limite {
+        sea ca = 0
+        sea cb = 0
+        si i < largo(a) { ca = _codigo(a[i]) }
+        si i < largo(b) { cb = _codigo(b[i]) }
+        sea xor_bits = 0
+        sea bit = 1
+        para j en 0..8 {
+            si entero(ca / bit) % 2 != entero(cb / bit) % 2 { xor_bits = xor_bits + bit }
+            bit = bit * 2
+        }
+        diferencia = diferencia + xor_bits
+    }
+    retorna diferencia == 0
+}
+
+sea generate = generar
+sea is_valid = es_valido
+sea mask = enmascarar
+sea safe_compare = comparar_seguro
+
+prueba "tokens" {
+    sea token = generar(42, 32)
+    afirma largo(token) == 32
+    afirma generar(42, 32) == token
+    afirma generar(43, 32) != token
+    afirma es_valido(token) == verdadero
+    afirma es_valido("corto") == falso
+    afirma es_valido("token con espacios!!") == falso
+    afirma enmascarar("abcdefghijklmnop") == "abcd...mnop"
+    afirma enmascarar("corto") == "****"
+    afirma comparar_seguro("abc123", "abc123") == verdadero
+    afirma comparar_seguro("abc123", "abc124") == falso
+    afirma comparar_seguro("abc", "abcd") == falso
+    afirma comparar_seguro("", "") == verdadero
+    afirma largo(generate(7, 16)) == 16
+    afirma is_valid(generate(7, 16)) == verdadero
+    afirma mask("abcdefghijklmnop") == "abcd...mnop"
+    afirma safe_compare("x", "x") == verdadero
+}

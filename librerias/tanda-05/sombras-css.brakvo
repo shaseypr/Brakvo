@@ -1,0 +1,47 @@
+// brakvo:es
+// modulo: sombras-css | css-shadows | funciones: sombra_css=shadow_css,elevacion=elevation,texto_css=text_shadow,interna_css=inset_shadow
+// Sombras CSS: caja, elevacion por nivel, texto e interna.
+
+funcion _color(color) {
+    si largo(color) == 0 { retorna "rgba(0,0,0,0.2)" }
+    retorna color
+}
+
+funcion sombra_css(x, y, difusion, color) {
+    retorna "box-shadow:" + texto(x) + "px " + texto(y) + "px " + texto(maximo(0, difusion)) + "px " + _color(color)
+}
+
+funcion elevacion(nivel) {
+    sea niveles = ["none", "0px 1px 2px rgba(0,0,0,0.15)", "0px 2px 6px rgba(0,0,0,0.18)", "0px 4px 12px rgba(0,0,0,0.2)", "0px 8px 24px rgba(0,0,0,0.24)", "0px 16px 40px rgba(0,0,0,0.28)"]
+    sea n = minimo(5, maximo(0, entero(nivel)))
+    si n == 0 { retorna "box-shadow:none" }
+    retorna "box-shadow:" + niveles[n]
+}
+
+funcion texto_css(x, y, difusion, color) {
+    retorna "text-shadow:" + texto(x) + "px " + texto(y) + "px " + texto(maximo(0, difusion)) + "px " + _color(color)
+}
+
+funcion interna_css(x, y, difusion, color) {
+    retorna "box-shadow:inset " + texto(x) + "px " + texto(y) + "px " + texto(maximo(0, difusion)) + "px " + _color(color)
+}
+
+sea shadow_css = sombra_css
+sea elevation = elevacion
+sea text_shadow = texto_css
+sea inset_shadow = interna_css
+
+prueba "sombras-css" {
+    afirma sombra_css(0, 4, 12, "") == "box-shadow:0px 4px 12px rgba(0,0,0,0.2)"
+    afirma sombra_css(2, 2, 4, "#000") == "box-shadow:2px 2px 4px #000"
+    afirma elevacion(0) == "box-shadow:none"
+    afirma elevacion(3) == "box-shadow:0px 4px 12px rgba(0,0,0,0.2)"
+    afirma elevacion(99) == elevacion(5)
+    afirma elevacion(0 - 2) == "box-shadow:none"
+    afirma texto_css(1, 1, 2, "red") == "text-shadow:1px 1px 2px red"
+    afirma interna_css(0, 2, 6, "") == "box-shadow:inset 0px 2px 6px rgba(0,0,0,0.2)"
+    afirma shadow_css(0, 1, 2, "#111") == "box-shadow:0px 1px 2px #111"
+    afirma elevation(1) == "box-shadow:0px 1px 2px rgba(0,0,0,0.15)"
+    afirma text_shadow(0, 0, 3, "") == "text-shadow:0px 0px 3px rgba(0,0,0,0.2)"
+    afirma inset_shadow(1, 1, 1, "#222") == "box-shadow:inset 1px 1px 1px #222"
+}

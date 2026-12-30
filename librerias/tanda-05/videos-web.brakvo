@@ -1,0 +1,75 @@
+// brakvo:es
+// modulo: videos-web | web-videos | funciones: duracion_texto=duration_text,porcentaje_visto=percent_watched,miniatura=thumbnail,velocidad_valida=valid_rate,restante_texto=remaining_text
+// Videos web: duracion en texto, progreso, miniatura y velocidades.
+
+funcion _dos_digitos(n) {
+    si n < 10 { retorna "0" + texto(n) }
+    retorna texto(n)
+}
+
+funcion duracion_texto(segundos) {
+    sea total = entero(segundos)
+    si total < 0 { total = 0 }
+    sea horas = entero(total / 3600)
+    sea minutos = entero((total % 3600) / 60)
+    sea resto = total % 60
+    si horas > 0 {
+        retorna texto(horas) + ":" + _dos_digitos(minutos) + ":" + _dos_digitos(resto)
+    }
+    retorna texto(minutos) + ":" + _dos_digitos(resto)
+}
+
+funcion porcentaje_visto(actual, duracion) {
+    si duracion <= 0 { retorna 0 }
+    sea p = actual / duracion * 100
+    si p < 0 { retorna 0 }
+    si p > 100 { retorna 100 }
+    retorna entero(p * 10 + 0.5) / 10
+}
+
+funcion miniatura(url, segundo) {
+    sea separador = "#t="
+    para i en 0..largo(url) { si url[i] == "?" { separador = "&t=" } }
+    retorna url + separador + texto(entero(segundo))
+}
+
+funcion velocidad_valida(velocidad) {
+    sea validas = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2]
+    para v en validas { si v == velocidad { retorna verdadero } }
+    retorna falso
+}
+
+funcion restante_texto(actual, duracion) {
+    sea resta = duracion - actual
+    si resta < 0 { resta = 0 }
+    retorna "-" + duracion_texto(resta)
+}
+
+sea duration_text = duracion_texto
+sea percent_watched = porcentaje_visto
+sea thumbnail = miniatura
+sea valid_rate = velocidad_valida
+sea remaining_text = restante_texto
+
+prueba "videos-web" {
+    afirma duracion_texto(0) == "0:00"
+    afirma duracion_texto(65) == "1:05"
+    afirma duracion_texto(600) == "10:00"
+    afirma duracion_texto(3661) == "1:01:01"
+    afirma porcentaje_visto(30, 60) == 50
+    afirma porcentaje_visto(60, 60) == 100
+    afirma porcentaje_visto(90, 60) == 100
+    afirma porcentaje_visto(10, 0) == 0
+    afirma miniatura("video.mp4", 12) == "video.mp4#t=12"
+    afirma miniatura("video.mp4?x=1", 5) == "video.mp4?x=1&t=5"
+    afirma velocidad_valida(1.5) == verdadero
+    afirma velocidad_valida(1) == verdadero
+    afirma velocidad_valida(3) == falso
+    afirma restante_texto(30, 90) == "-1:00"
+    afirma restante_texto(90, 90) == "-0:00"
+    afirma duration_text(125) == "2:05"
+    afirma percent_watched(15, 60) == 25
+    afirma thumbnail("v.mp4", 0) == "v.mp4#t=0"
+    afirma valid_rate(0.5) == verdadero
+    afirma remaining_text(0, 65) == "-1:05"
+}

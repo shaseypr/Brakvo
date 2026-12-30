@@ -1,0 +1,91 @@
+// brakvo:es
+// modulo: agrupamiento-kmedias | kmeans-clustering | funciones: distancia=distance,asignar=assign,centroide=centroid,agrupar=cluster
+// K-medias: distancia euclidiana, asignar cada punto al centroide mas
+// cercano, centroide promedio y agrupar iterando. Los centroides
+// iniciales son puntos repartidos en la lista.
+usar "matematicas"
+
+funcion _limpio(v) {
+    si v % 1 == 0 { retorna entero(v) }
+    retorna v
+}
+
+funcion distancia(a, b) {
+    sea n = minimo(largo(a), largo(b))
+    sea suma = 0
+    para i en 0..n { suma = suma + (a[i] - b[i]) * (a[i] - b[i]) }
+    retorna matematicas.raiz(suma)
+}
+
+funcion asignar(puntos, centroides) {
+    sea salida = []
+    para punto en puntos {
+        sea mejor = 0
+        sea mejor_distancia = distancia(punto, centroides[0])
+        para i en 1..largo(centroides) {
+            sea d = distancia(punto, centroides[i])
+            si d < mejor_distancia {
+                mejor_distancia = d
+                mejor = i
+            }
+        }
+        agregar(salida, mejor)
+    }
+    retorna salida
+}
+
+funcion centroide(puntos) {
+    sea salida = []
+    si largo(puntos) == 0 { retorna salida }
+    para j en 0..largo(puntos[0]) {
+        sea suma = 0
+        para punto en puntos { suma = suma + punto[j] }
+        agregar(salida, _limpio(suma / largo(puntos)))
+    }
+    retorna salida
+}
+
+funcion agrupar(puntos, k, iteraciones) {
+    si largo(puntos) == 0 || k <= 0 {
+        retorna {"centroides": [], "asignaciones": []}
+    }
+    sea centroides = []
+    para i en 0..k {
+        agregar(centroides, puntos[entero(i * largo(puntos) / k)])
+    }
+    sea asignaciones = asignar(puntos, centroides)
+    para vuelta en 0..iteraciones {
+        sea nuevos = []
+        para c en 0..k {
+            sea miembros = []
+            para i en 0..largo(puntos) {
+                si asignaciones[i] == c { agregar(miembros, puntos[i]) }
+            }
+            si largo(miembros) == 0 { agregar(nuevos, centroides[c]) }
+            sino { agregar(nuevos, centroide(miembros)) }
+        }
+        centroides = nuevos
+        asignaciones = asignar(puntos, centroides)
+    }
+    retorna {"centroides": centroides, "asignaciones": asignaciones}
+}
+
+sea distance = distancia
+sea assign = asignar
+sea centroid = centroide
+sea cluster = agrupar
+
+prueba "agrupamiento-kmedias" {
+    afirma distancia([0, 0], [3, 4]) == 5
+    afirma distancia([1, 2], [1, 2]) == 0
+    afirma asignar([[0, 0], [10, 10], [1, 1]], [[0, 0], [10, 10]]) == [0, 1, 0]
+    afirma centroide([[0, 0], [2, 4]]) == [1, 2]
+    afirma centroide([[0, 0], [0, 1]]) == [0, 0.5]
+    afirma centroide([]) == []
+    sea resultado = agrupar([[0, 0], [0, 1], [10, 10], [10, 11]], 2, 10)
+    afirma resultado["asignaciones"] == [0, 0, 1, 1]
+    afirma resultado["centroides"] == [[0, 0.5], [10, 10.5]]
+    afirma agrupar([], 2, 5) == {"centroides": [], "asignaciones": []}
+    afirma distance([0], [5]) == 5
+    afirma cluster([[0], [10]], 2, 3)["asignaciones"] == [0, 1]
+}

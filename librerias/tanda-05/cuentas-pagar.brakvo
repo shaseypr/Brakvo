@@ -1,0 +1,56 @@
+// brakvo:es
+// modulo: cuentas-pagar | accounts-payable | funciones: total_pendiente=total_due,por_vencer=due_soon,vencidas=overdue,prioridad=payment_priority
+// Cuentas por pagar: facturas {proveedor, monto, vence_en} en dias; negativo = vencida.
+
+funcion _red2(n) {
+    si n >= 0 { retorna entero(n * 100 + 0.5) / 100 }
+    retorna 0 - entero((0 - n) * 100 + 0.5) / 100
+}
+
+funcion _total(facturas) {
+    sea suma = 0
+    para f en facturas { suma = suma + f["monto"] }
+    retorna _red2(suma)
+}
+
+funcion total_pendiente(facturas) { retorna _total(facturas) }
+
+funcion por_vencer(facturas, dias) {
+    sea salida = []
+    para f en facturas {
+        si f["vence_en"] >= 0 && f["vence_en"] <= dias { agregar(salida, f) }
+    }
+    retorna salida
+}
+
+funcion vencidas(facturas) {
+    sea salida = []
+    para f en facturas { si f["vence_en"] < 0 { agregar(salida, f) } }
+    retorna salida
+}
+
+funcion prioridad(factura) {
+    si factura["vence_en"] <= 3 { retorna "alta" }
+    si factura["vence_en"] <= 7 { retorna "media" }
+    retorna "baja"
+}
+
+sea total_due = total_pendiente
+sea due_soon = por_vencer
+sea overdue = vencidas
+sea payment_priority = prioridad
+
+prueba "cuentas-pagar" {
+    sea facturas = [{"proveedor": "Luz", "monto": 120, "vence_en": 2}, {"proveedor": "Agua", "monto": 60, "vence_en": -1}, {"proveedor": "Renta", "monto": 800, "vence_en": 20}, {"proveedor": "Net", "monto": 50, "vence_en": 5}]
+    afirma total_pendiente(facturas) == 1030
+    afirma largo(por_vencer(facturas, 7)) == 2
+    afirma por_vencer(facturas, 7)[0]["proveedor"] == "Luz"
+    afirma largo(vencidas(facturas)) == 1
+    afirma prioridad(facturas[1]) == "alta"
+    afirma prioridad(facturas[0]) == "alta"
+    afirma prioridad(facturas[3]) == "media"
+    afirma prioridad(facturas[2]) == "baja"
+    afirma total_due(facturas) == 1030
+    afirma largo(due_soon(facturas, 30)) == 3
+    afirma payment_priority(facturas[2]) == "baja"
+}

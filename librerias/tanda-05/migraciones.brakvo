@@ -1,0 +1,126 @@
+// brakvo:es
+// modulo: migraciones | migrations | funciones: renombrar=rename_field,agregar_campo=add_field,quitar_campo=drop_field,convertir=convert_field
+// Migrar filas (lista de mapas) sin tocar las originales: renombrar un
+// campo, agregar uno con valor, quitar uno y convertir su tipo
+// ("texto", "numero", "entero" o "booleano").
+
+funcion _tiene(mapa, clave) {
+    para k en claves(mapa) { si k == clave { retorna verdadero } }
+    retorna falso
+}
+
+funcion _copia(fila) {
+    sea salida = {}
+    para k en claves(fila) { salida[k] = fila[k] }
+    retorna salida
+}
+
+funcion _a_numero(t) {
+    sea negativo = falso
+    sea inicio = 0
+    si largo(t) > 0 && t[0] == "-" { negativo = verdadero; inicio = 1 }
+    sea parte_entera = 0
+    sea fraccion = 0.0
+    sea divisor = 10.0
+    sea en_fraccion = falso
+    para i en inicio..largo(t) {
+        si t[i] == "." { en_fraccion = verdadero }
+        sino si t[i] >= "0" && t[i] <= "9" {
+            sea digito = 0
+            para d en 0..10 { si texto(d) == t[i] { digito = d } }
+            si en_fraccion {
+                fraccion = fraccion + digito / divisor
+                divisor = divisor * 10
+            } sino { parte_entera = parte_entera * 10 + digito }
+        }
+    }
+    sea valor = parte_entera + fraccion
+    si valor % 1 == 0 { valor = entero(valor) }
+    si negativo { retorna 0 - valor }
+    retorna valor
+}
+
+funcion _convertir_valor(valor, tipo) {
+    si tipo == "texto" { retorna texto(valor) }
+    si tipo == "numero" {
+        si valor == texto(valor) { retorna _a_numero(valor) }
+        retorna valor
+    }
+    si tipo == "entero" {
+        si valor == texto(valor) { retorna entero(_a_numero(valor)) }
+        si valor == verdadero { retorna 1 }
+        si valor == falso { retorna 0 }
+        retorna entero(valor)
+    }
+    si tipo == "booleano" {
+        retorna valor == verdadero || valor == "verdadero" || valor == "true" || valor == 1
+    }
+    retorna valor
+}
+
+funcion renombrar(filas, viejo, nuevo) {
+    sea salida = []
+    para fila en filas {
+        sea copia = {}
+        para k en claves(fila) {
+            si k == viejo { copia[nuevo] = fila[k] }
+            sino { copia[k] = fila[k] }
+        }
+        agregar(salida, copia)
+    }
+    retorna salida
+}
+
+funcion agregar_campo(filas, campo, valor) {
+    sea salida = []
+    para fila en filas {
+        sea copia = _copia(fila)
+        copia[campo] = valor
+        agregar(salida, copia)
+    }
+    retorna salida
+}
+
+funcion quitar_campo(filas, campo) {
+    sea salida = []
+    para fila en filas {
+        sea copia = {}
+        para k en claves(fila) {
+            si k != campo { copia[k] = fila[k] }
+        }
+        agregar(salida, copia)
+    }
+    retorna salida
+}
+
+funcion convertir(filas, campo, tipo) {
+    sea salida = []
+    para fila en filas {
+        sea copia = _copia(fila)
+        si _tiene(copia, campo) { copia[campo] = _convertir_valor(copia[campo], tipo) }
+        agregar(salida, copia)
+    }
+    retorna salida
+}
+
+sea rename_field = renombrar
+sea add_field = agregar_campo
+sea drop_field = quitar_campo
+sea convert_field = convertir
+
+prueba "migraciones" {
+    sea filas = [{"nombre": "Ana", "edad": "30"}, {"nombre": "Luis", "edad": "25.5"}]
+    afirma renombrar(filas, "nombre", "cliente")[0] == {"cliente": "Ana", "edad": "30"}
+    afirma filas[0] == {"nombre": "Ana", "edad": "30"}
+    afirma agregar_campo(filas, "activo", verdadero)[1]["activo"] == verdadero
+    afirma quitar_campo(filas, "edad")[0] == {"nombre": "Ana"}
+    afirma convertir(filas, "edad", "numero")[0]["edad"] == 30
+    afirma convertir(filas, "edad", "numero")[1]["edad"] == 25.5
+    afirma convertir(filas, "edad", "entero")[1]["edad"] == 25
+    afirma convertir([{"n": 42}], "n", "texto")[0]["n"] == "42"
+    afirma convertir([{"a": "verdadero"}, {"a": "no"}], "a", "booleano")[0]["a"] == verdadero
+    afirma convertir([{"a": "verdadero"}, {"a": "no"}], "a", "booleano")[1]["a"] == falso
+    afirma rename_field(filas, "edad", "anos")[0]["anos"] == "30"
+    afirma add_field(filas, "x", 1)[0]["x"] == 1
+    afirma drop_field(filas, "nombre")[0] == {"edad": "30"}
+}

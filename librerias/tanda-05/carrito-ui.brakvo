@@ -1,0 +1,63 @@
+// brakvo:es
+// modulo: carrito-ui | ui-cart | funciones: total=total,cantidad_items=item_count,agregar=add,quitar=remove,resumen=summary
+// Carrito UI: total, cantidad, agregar en el sitio sumando duplicados, quitar y resumen.
+
+funcion total(items) {
+    sea suma = 0
+    para item en items { suma = suma + item["precio"] * item["cantidad"] }
+    retorna suma
+}
+
+funcion cantidad_items(items) {
+    sea suma = 0
+    para item en items { suma = suma + item["cantidad"] }
+    retorna suma
+}
+
+funcion agregar(items, nuevo) {
+    para item en items {
+        si item["nombre"] == nuevo["nombre"] {
+            item["cantidad"] = item["cantidad"] + nuevo["cantidad"]
+            retorna items
+        }
+    }
+    retorna items + [nuevo]
+}
+
+funcion quitar(items, nombre) {
+    sea salida = []
+    para item en items {
+        si item["nombre"] != nombre { salida = salida + [item] }
+    }
+    retorna salida
+}
+
+funcion resumen(items) {
+    retorna {"total": total(items), "cantidad": cantidad_items(items), "productos": largo(items)}
+}
+
+sea total = total
+sea item_count = cantidad_items
+sea add = agregar
+sea remove = quitar
+sea summary = resumen
+
+prueba "carrito-ui" {
+    sea items = [{"nombre": "libro", "precio": 10, "cantidad": 2}, {"nombre": "lapiz", "precio": 1, "cantidad": 3}]
+    afirma total(items) == 23
+    afirma total([]) == 0
+    afirma cantidad_items(items) == 5
+    sea mas = agregar(items, {"nombre": "libro", "precio": 10, "cantidad": 1})
+    afirma largo(mas) == 2
+    afirma mas[0]["cantidad"] == 3
+    afirma total(mas) == 33
+    sea nuevo = agregar(items, {"nombre": "cuaderno", "precio": 5, "cantidad": 1})
+    afirma largo(nuevo) == 3
+    afirma largo(quitar(items, "libro")) == 2
+    afirma quitar(items, "nada") == items
+    afirma resumen(items) == {"total": 38, "cantidad": 7, "productos": 3}
+    afirma item_count(items) == 7
+    afirma total(add(items, {"nombre": "x", "precio": 2, "cantidad": 2})) == 42
+    afirma largo(remove(items, "lapiz")) == 2
+    afirma summary(items)["total"] == 38
+}

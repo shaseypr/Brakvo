@@ -1,0 +1,62 @@
+// brakvo:es
+// modulo: cotizaciones | quotes | funciones: total=total,valida_hasta=valid_until,es_vigente=is_valid,numero=number,descuento_total=total_discount
+// Cotizaciones: items {precio, cantidad}, impuesto, vigencia y numero.
+
+funcion _red2(n) {
+    si n >= 0 { retorna entero(n * 100 + 0.5) / 100 }
+    retorna 0 - entero((0 - n) * 100 + 0.5) / 100
+}
+
+funcion _subtotal(items) {
+    sea suma = 0
+    para item en items { suma = suma + item["precio"] * item["cantidad"] }
+    retorna suma
+}
+
+funcion _rellenar(n, ancho) {
+    sea salida = texto(n)
+    mientras largo(salida) < ancho { salida = "0" + salida }
+    retorna salida
+}
+
+funcion total(items, impuesto_pct) {
+    retorna _red2(_subtotal(items) * (1 + impuesto_pct / 100))
+}
+
+funcion valida_hasta(dia_emision, dias_validez) {
+    retorna dia_emision + dias_validez
+}
+
+funcion es_vigente(dia_hoy, dia_vence) {
+    retorna dia_hoy <= dia_vence
+}
+
+funcion numero(prefijo, consecutivo) {
+    retorna prefijo + "-" + _rellenar(consecutivo, 4)
+}
+
+funcion descuento_total(items, descuento_pct) {
+    retorna _red2(_subtotal(items) * descuento_pct / 100)
+}
+
+sea valid_until = valida_hasta
+sea is_valid = es_vigente
+sea number = numero
+sea total_discount = descuento_total
+
+prueba "cotizaciones" {
+    sea items = [{"precio": 100, "cantidad": 2}, {"precio": 50, "cantidad": 1}]
+    afirma total(items, 0) == 250
+    afirma total(items, 10) == 275
+    afirma valida_hasta(100, 30) == 130
+    afirma es_vigente(130, 130) == verdadero
+    afirma es_vigente(131, 130) == falso
+    afirma numero("COT", 7) == "COT-0007"
+    afirma numero("COT", 12345) == "COT-12345"
+    afirma descuento_total(items, 10) == 25
+    afirma descuento_total(items, 0) == 0
+    afirma valid_until(1, 15) == 16
+    afirma is_valid(10, 20) == verdadero
+    afirma number("Q", 3) == "Q-0003"
+    afirma total_discount(items, 20) == 50
+}

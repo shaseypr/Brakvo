@@ -1,0 +1,89 @@
+// brakvo:es
+// modulo: mineria-texto | text-mining | funciones: palabras=words,sin_vacias=remove_stopwords,ngramas=ngrams,contar_palabras=count_words
+// Mineria de texto: separar en palabras en minusculas, quitar palabras
+// vacias en espanol, formar n-gramas y contar palabras.
+
+funcion _minuscula(letra) {
+    sea mayusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZÁÉÍÓÚÜÑ"
+    sea minusculas = "abcdefghijklmnopqrstuvwxyzáéíóúüñ"
+    para i en 0..largo(mayusculas) {
+        si mayusculas[i] == letra { retorna minusculas[i] }
+    }
+    retorna letra
+}
+
+funcion _es_letra(letra) {
+    sea letras = "abcdefghijklmnopqrstuvwxyzáéíóúüñ0123456789"
+    para i en 0..largo(letras) {
+        si letras[i] == _minuscula(letra) { retorna verdadero }
+    }
+    retorna falso
+}
+
+funcion palabras(t) {
+    sea salida = []
+    sea actual = ""
+    para i en 0..largo(t) {
+        si _es_letra(t[i]) {
+            actual = actual + _minuscula(t[i])
+        } sino si largo(actual) > 0 {
+            agregar(salida, actual)
+            actual = ""
+        }
+    }
+    si largo(actual) > 0 { agregar(salida, actual) }
+    retorna salida
+}
+
+funcion sin_vacias(lista_palabras) {
+    sea vacias = ["el", "la", "los", "las", "un", "una", "unos", "unas", "de", "del", "en", "y", "o", "a", "con", "por", "para", "que", "es", "se", "su", "al", "lo", "como", "mas", "más", "pero", "sus", "le", "ya", "este", "esta", "esto", "son", "fue", "han", "muy", "sin", "sobre", "tambien", "también", "me", "mi", "tu", "nos", "les", "si", "no"]
+    sea salida = []
+    para palabra en lista_palabras {
+        sea es_vacia = falso
+        para vacia en vacias { si vacia == palabra { es_vacia = verdadero } }
+        si !es_vacia { agregar(salida, palabra) }
+    }
+    retorna salida
+}
+
+funcion ngramas(lista_palabras, n) {
+    sea salida = []
+    si n <= 0 || n > largo(lista_palabras) { retorna salida }
+    para i en 0..largo(lista_palabras) - n + 1 {
+        sea grama = lista_palabras[i]
+        para j en 1..n { grama = grama + " " + lista_palabras[i + j] }
+        agregar(salida, grama)
+    }
+    retorna salida
+}
+
+funcion contar_palabras(t) {
+    sea salida = {}
+    para palabra en palabras(t) {
+        sea visto = falso
+        para k en claves(salida) { si k == palabra { visto = verdadero } }
+        si !visto { salida[palabra] = 0 }
+        salida[palabra] = salida[palabra] + 1
+    }
+    retorna salida
+}
+
+sea words = palabras
+sea remove_stopwords = sin_vacias
+sea ngrams = ngramas
+sea count_words = contar_palabras
+
+prueba "mineria-texto" {
+    afirma palabras("Hola, mundo! Hola Puerto Rico.") == ["hola", "mundo", "hola", "puerto", "rico"]
+    afirma palabras("") == []
+    afirma palabras("uno-dos  tres") == ["uno", "dos", "tres"]
+    afirma sin_vacias(palabras("el perro de la casa y el gato")) == ["perro", "casa", "gato"]
+    afirma sin_vacias(["casa", "de", "playa"]) == ["casa", "playa"]
+    afirma ngramas(["a", "b", "c", "d"], 2) == ["a b", "b c", "c d"]
+    afirma ngramas(["a", "b", "c"], 3) == ["a b c"]
+    afirma ngramas(["a"], 2) == []
+    afirma contar_palabras("sol sol luna") == {"sol": 2, "luna": 1}
+    afirma words("ABC def") == ["abc", "def"]
+    afirma ngrams(["x", "y"], 1) == ["x", "y"]
+    afirma count_words("a a b")["a"] == 2
+}

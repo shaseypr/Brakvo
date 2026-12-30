@@ -1,0 +1,66 @@
+// brakvo:es
+// modulo: libro-mayor | ledger | funciones: registrar=record,cuentas=accounts,saldo_cuenta=account_balance,saldo_acumulado=running_balance
+// Libro mayor: registrar asientos, cuentas unicas y saldo acumulado.
+
+funcion _red2(n) {
+    si n >= 0 { retorna entero(n * 100 + 0.5) / 100 }
+    retorna 0 - entero((0 - n) * 100 + 0.5) / 100
+}
+
+funcion registrar(asientos, cuenta, debe, haber) {
+    sea salida = []
+    para a en asientos { agregar(salida, a) }
+    agregar(salida, {"cuenta": cuenta, "debe": debe, "haber": haber})
+    retorna salida
+}
+
+funcion cuentas(asientos) {
+    sea salida = []
+    para a en asientos {
+        sea visto = falso
+        para c en salida { si c == a["cuenta"] { visto = verdadero } }
+        si visto == falso { agregar(salida, a["cuenta"]) }
+    }
+    retorna salida
+}
+
+funcion saldo_cuenta(asientos, cuenta) {
+    sea suma = 0
+    para a en asientos {
+        si a["cuenta"] == cuenta { suma = suma + a["debe"] - a["haber"] }
+    }
+    retorna _red2(suma)
+}
+
+funcion saldo_acumulado(asientos, cuenta) {
+    sea salida = []
+    sea suma = 0
+    para a en asientos {
+        si a["cuenta"] == cuenta {
+            suma = suma + a["debe"] - a["haber"]
+            agregar(salida, _red2(suma))
+        }
+    }
+    retorna salida
+}
+
+sea record = registrar
+sea accounts = cuentas
+sea account_balance = saldo_cuenta
+sea running_balance = saldo_acumulado
+
+prueba "libro-mayor" {
+    sea libro = registrar([], "caja", 100, 0)
+    libro = registrar(libro, "ventas", 0, 100)
+    libro = registrar(libro, "caja", 0, 40)
+    afirma largo(libro) == 3
+    afirma cuentas(libro) == ["caja", "ventas"]
+    afirma saldo_cuenta(libro, "caja") == 60
+    afirma saldo_cuenta(libro, "ventas") == -100
+    afirma saldo_acumulado(libro, "caja") == [100, 60]
+    afirma saldo_acumulado(libro, "otra") == []
+    afirma accounts(libro) == ["caja", "ventas"]
+    afirma account_balance(libro, "caja") == 60
+    afirma running_balance(libro, "caja") == [100, 60]
+    afirma largo(record(libro, "caja", 10, 0)) == 4
+}

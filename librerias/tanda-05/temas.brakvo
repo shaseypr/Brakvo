@@ -1,0 +1,84 @@
+// brakvo:es
+// modulo: temas | themes | funciones: crear=create,variables_css=css_variables,mezclar=merge,contraste_texto=text_contrast
+// Temas: crear, variables CSS, mezclar temas y contraste de texto.
+
+funcion crear(nombre, primario, fondo, texto_color) {
+    retorna {"nombre": nombre, "primario": primario, "fondo": fondo, "texto": texto_color}
+}
+
+funcion variables_css(tema) {
+    sea salida = ":root {"
+    sea orden = ["primario", "fondo", "texto"]
+    para k en orden {
+        para clave en claves(tema) {
+            si clave == k {
+                salida = salida + " --" + k + ": " + texto(tema[k]) + ";"
+            }
+        }
+    }
+    para k en claves(tema) {
+        si k != "nombre" && k != "primario" && k != "fondo" && k != "texto" {
+            salida = salida + " --" + k + ": " + texto(tema[k]) + ";"
+        }
+    }
+    retorna salida + " }"
+}
+
+funcion mezclar(base, encima) {
+    sea salida = {}
+    para k en claves(base) { salida[k] = base[k] }
+    para k en claves(encima) { salida[k] = encima[k] }
+    retorna salida
+}
+
+funcion _valor_hex(c) {
+    sea digitos = "0123456789abcdef"
+    sea mayus = "ABCDEF"
+    para i en 0..16 { si digitos[i] == c { retorna i } }
+    para i en 0..6 { si mayus[i] == c { retorna i + 10 } }
+    retorna 0
+}
+
+funcion _canal(hex, inicio) {
+    retorna _valor_hex(hex[inicio]) * 16 + _valor_hex(hex[inicio + 1])
+}
+
+funcion contraste_texto(fondo) {
+    sea hex = texto(fondo)
+    si largo(hex) > 0 && hex[0] == "#" { hex = hex[1..largo(hex)] }
+    si largo(hex) == 3 {
+        hex = hex[0] + hex[0] + hex[1] + hex[1] + hex[2] + hex[2]
+    }
+    si largo(hex) != 6 { retorna "#000000" }
+    sea r = _canal(hex, 0)
+    sea g = _canal(hex, 2)
+    sea b = _canal(hex, 4)
+    sea luminancia = (0.299 * r + 0.587 * g + 0.114 * b) / 255
+    si luminancia > 0.6 { retorna "#000000" }
+    retorna "#ffffff"
+}
+
+sea create = crear
+sea css_variables = variables_css
+sea merge = mezclar
+sea text_contrast = contraste_texto
+
+prueba "temas" {
+    sea tema = crear("claro", "#0066ff", "#ffffff", "#111111")
+    afirma tema["nombre"] == "claro"
+    afirma tema["primario"] == "#0066ff"
+    afirma variables_css(tema) == ":root { --primario: #0066ff; --fondo: #ffffff; --texto: #111111; }"
+    sea oscuro = mezclar(tema, {"fondo": "#111111", "texto": "#ffffff"})
+    afirma oscuro["fondo"] == "#111111"
+    afirma oscuro["primario"] == "#0066ff"
+    afirma tema["fondo"] == "#ffffff"
+    afirma contraste_texto("#ffffff") == "#000000"
+    afirma contraste_texto("#000000") == "#ffffff"
+    afirma contraste_texto("#fff") == "#000000"
+    afirma contraste_texto("#111111") == "#ffffff"
+    afirma contraste_texto("malo") == "#000000"
+    afirma create("x", "#000", "#fff", "#000")["nombre"] == "x"
+    afirma largo(css_variables(tema)) > 10
+    afirma merge({"a": 1}, {"b": 2})["b"] == 2
+    afirma text_contrast("#ffffff") == "#000000"
+}

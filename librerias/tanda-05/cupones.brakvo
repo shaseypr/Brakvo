@@ -1,0 +1,70 @@
+// brakvo:es
+// modulo: cupones | coupons | funciones: es_vigente=is_active,aplicar=apply,codigo_valido=valid_code,generar_codigo=generate_code
+// Cupones {descuento_pct, desde, hasta} en dias: vigencia, aplicar y codigos.
+
+funcion _red2(n) {
+    si n >= 0 { retorna entero(n * 100 + 0.5) / 100 }
+    retorna 0 - entero((0 - n) * 100 + 0.5) / 100
+}
+
+funcion es_vigente(cupon, dia) {
+    retorna cupon["descuento_pct"] > 0 && dia >= cupon["desde"] && dia <= cupon["hasta"]
+}
+
+funcion aplicar(precio, cupon, dia) {
+    si es_vigente(cupon, dia) == falso { retorna _red2(precio) }
+    retorna _red2(precio * (1 - cupon["descuento_pct"] / 100))
+}
+
+funcion _es_codigo_char(c) {
+    sea conjunto = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+    para i en 0..largo(conjunto) { si conjunto[i] == c { retorna verdadero } }
+    retorna falso
+}
+
+funcion codigo_valido(codigo) {
+    si largo(codigo) != 9 { retorna falso }
+    si codigo[4] != "-" { retorna falso }
+    para i en 0..9 {
+        si i != 4 && _es_codigo_char(codigo[i]) == falso { retorna falso }
+    }
+    retorna verdadero
+}
+
+funcion generar_codigo(semilla) {
+    sea alfabeto = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+    sea estado = semilla % 2147483647
+    si estado <= 0 { estado = estado + 2147483646 }
+    sea salida = ""
+    para i en 0..8 {
+        estado = (estado * 48271) % 2147483647
+        si i == 4 { salida = salida + "-" }
+        salida = salida + alfabeto[estado % largo(alfabeto)]
+    }
+    retorna salida
+}
+
+sea is_active = es_vigente
+sea apply = aplicar
+sea valid_code = codigo_valido
+sea generate_code = generar_codigo
+
+prueba "cupones" {
+    sea cupon = {"descuento_pct": 20, "desde": 10, "hasta": 20}
+    afirma es_vigente(cupon, 15) == verdadero
+    afirma es_vigente(cupon, 21) == falso
+    afirma es_vigente(cupon, 9) == falso
+    afirma aplicar(100, cupon, 15) == 80
+    afirma aplicar(100, cupon, 25) == 100
+    afirma codigo_valido("ABCD-1234") == verdadero
+    afirma codigo_valido("abcd-1234") == falso
+    afirma codigo_valido("ABC-1234") == falso
+    sea codigo = generar_codigo(42)
+    afirma largo(codigo) == 9
+    afirma codigo_valido(codigo) == verdadero
+    afirma generar_codigo(42) == codigo
+    afirma generar_codigo(43) != codigo
+    afirma is_active(cupon, 10) == verdadero
+    afirma apply(50, cupon, 20) == 40
+    afirma valid_code(codigo) == verdadero
+}

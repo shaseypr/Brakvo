@@ -1,0 +1,68 @@
+// brakvo:es
+// modulo: percentiles | percentiles | funciones: percentil=percentile,mediana=median,cuartiles=quartiles,rango_intercuartil=iqr
+// Percentiles con interpolacion lineal sobre los datos ordenados,
+// mediana, cuartiles [Q1, Q2, Q3] y rango intercuartil Q3 - Q1.
+
+funcion _ordenados(valores) {
+    sea salida = []
+    para v en valores { agregar(salida, v) }
+    para i en 0..largo(salida) {
+        para j en 0..largo(salida) - 1 - i {
+            si salida[j] > salida[j + 1] {
+                sea temporal = salida[j]
+                salida[j] = salida[j + 1]
+                salida[j + 1] = temporal
+            }
+        }
+    }
+    retorna salida
+}
+
+funcion percentil(valores, p) {
+    si largo(valores) == 0 { retorna nulo }
+    sea ordenados = _ordenados(valores)
+    si largo(ordenados) == 1 { retorna ordenados[0] }
+    sea punto = p
+    si punto < 0 { punto = 0 }
+    si punto > 100 { punto = 100 }
+    sea posicion = punto / 100 * (largo(ordenados) - 1)
+    sea bajo = entero(posicion)
+    sea fraccion = posicion - bajo
+    si bajo + 1 >= largo(ordenados) { retorna ordenados[bajo] }
+    retorna ordenados[bajo] + fraccion * (ordenados[bajo + 1] - ordenados[bajo])
+}
+
+funcion mediana(valores) {
+    retorna percentil(valores, 50)
+}
+
+funcion cuartiles(valores) {
+    retorna [percentil(valores, 25), percentil(valores, 50), percentil(valores, 75)]
+}
+
+funcion rango_intercuartil(valores) {
+    si largo(valores) == 0 { retorna nulo }
+    retorna percentil(valores, 75) - percentil(valores, 25)
+}
+
+sea percentile = percentil
+sea median = mediana
+sea quartiles = cuartiles
+sea iqr = rango_intercuartil
+
+prueba "percentiles" {
+    sea datos = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    afirma percentil(datos, 0) == 1
+    afirma percentil(datos, 100) == 10
+    afirma percentil(datos, 50) == 5.5
+    afirma absoluto(percentil(datos, 90) - 9.1) < 0.000001
+    afirma percentil(datos, 200) == 10
+    afirma mediana([3, 1, 2]) == 2
+    afirma mediana([1, 2, 3, 4]) == 2.5
+    afirma mediana([]) == nulo
+    afirma cuartiles(datos) == [3.25, 5.5, 7.75]
+    afirma rango_intercuartil(datos) == 4.5
+    afirma datos == [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    afirma median([5]) == 5
+    afirma iqr([1, 2, 3, 4, 5]) == 2
+}

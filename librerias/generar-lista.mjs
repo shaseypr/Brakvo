@@ -62,6 +62,7 @@ function carpetaTanda(prioridad) {
   if (prioridad <= 50) return 'tanda-02';
   if (prioridad <= 75) return 'tanda-03';
   if (prioridad <= 175) return 'tanda-04';
+  if (prioridad <= 275) return 'tanda-05';
   return null;
 }
 function estadoTanda(prioridad, es) {
@@ -102,6 +103,7 @@ const resumen = {
   implementadas_tanda02: pendientes.filter(m => m.estado_real === 'implementada-tanda-02').length,
   implementadas_tanda03: pendientes.filter(m => m.estado_real === 'implementada-tanda-03').length,
   implementadas_tanda04: pendientes.filter(m => m.estado_real === 'implementada-tanda-04').length,
+  implementadas_tanda05: pendientes.filter(m => m.estado_real === 'implementada-tanda-05').length,
   implementadas_total: tanda01.length + pendientes.filter(m => m.estado_real !== 'pendiente').length,
   solape_editor_en_catalogo: tanda01.filter(m => m.en_catalogo).length,
   editor_fuera_de_catalogo: tanda01.filter(m => !m.en_catalogo).map(m => m.es),
@@ -109,7 +111,7 @@ const resumen = {
   total_entradas_unicas: lista.length,
   nota: 'La meta anunciada es 1,506; el registro (registro/catalogo.json) tiene 1,514 entradas ' +
     'porque la tanda-01 añadió los 8 módulos reales del editor que faltaban en el catálogo. ' +
-    '175 implementadas (25 tanda-01 + 25 tanda-02 + 25 tanda-03 + 100 tanda-04 en Brakvo puro) + 1,339 pendientes. Ninguna pendiente se marca implementada.',
+    '275 implementadas (25 tanda-01 + 25 tanda-02 + 25 tanda-03 + 100 tanda-04 + 100 tanda-05 en Brakvo puro) + 1,239 pendientes. Ninguna pendiente se marca implementada.',
 };
 
 const salida = {
@@ -135,13 +137,13 @@ const filas = lista.map(m =>
   `| ${m.prioridad} | \`${m.es}\` | \`${m.en}\` | ${esc(m.categoria_es)} | ${esc(m.para_que_es)} | ${m.estado_real} | ${m.tanda} | ${m.posicion_catalogo ?? '—'} |`);
 const md = `# Lista priorizada de librerías Brakvo (claim 1,506)
 
-> **Estado real: ${resumen.implementadas_total} implementadas** (25 del editor tanda-01 + ${resumen.implementadas_tanda02} tanda-02 + ${resumen.implementadas_tanda03} tanda-03 + ${resumen.implementadas_tanda04} tanda-04 en Brakvo puro).
+> **Estado real: ${resumen.implementadas_total} implementadas** (25 del editor tanda-01 + ${resumen.implementadas_tanda02} tanda-02 + ${resumen.implementadas_tanda03} tanda-03  + ${resumen.implementadas_tanda04} tanda-04 + ${resumen.implementadas_tanda05} tanda-05 en Brakvo puro).
 > Todo lo demás está **pendiente**, aunque \`registro/catalogo.json\` diga
 > \`estado: "listo"\` en sus 1,506 entradas: ese campo no prueba que el
 > módulo exista en el editor.
 
 - Catálogo (\`registro/catalogo.json\`): **${resumen.catalogo_total}** entradas.
-- Implementadas: **${resumen.implementadas_total}** (tanda-01 editor 25 + tanda-02 Brakvo ${resumen.implementadas_tanda02} + tanda-03 Brakvo ${resumen.implementadas_tanda03} + tanda-04 Brakvo ${resumen.implementadas_tanda04}), todas en el catálogo.
+- Implementadas: **${resumen.implementadas_total}** (tanda-01 editor 25 + tanda-02 Brakvo ${resumen.implementadas_tanda02} + tanda-03 Brakvo ${resumen.implementadas_tanda03} + tanda-04 Brakvo ${resumen.implementadas_tanda04} + tanda-05 Brakvo ${resumen.implementadas_tanda05}), todas en el catálogo.
 - Pendientes del catálogo: **${resumen.pendientes_del_catalogo}**.
 - Filas únicas en esta lista: **${resumen.total_entradas_unicas}**
   (${resumen.implementadas_total} + ${resumen.pendientes_del_catalogo}); la meta anunciada sigue siendo 1,506.

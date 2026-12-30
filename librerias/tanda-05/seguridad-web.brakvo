@@ -1,0 +1,100 @@
+// brakvo:es
+// modulo: seguridad-web | web-security | funciones: escapar_html=escape_html,escapar_atributo=escape_attr,csp=csp_policy,encabezados_seguros=security_headers,es_url_segura=is_safe_url
+// Seguridad web: escape HTML, CSP, encabezados seguros y URLs seguras.
+
+funcion escapar_html(entrada) {
+    sea salida = ""
+    para i en 0..largo(entrada) {
+        sea c = entrada[i]
+        si c == "&" { salida = salida + "&amp;" }
+        sino {
+            si c == "<" { salida = salida + "&lt;" }
+            sino {
+                si c == ">" { salida = salida + "&gt;" }
+                sino { salida = salida + c }
+            }
+        }
+    }
+    retorna salida
+}
+
+funcion escapar_atributo(entrada) {
+    sea salida = ""
+    para i en 0..largo(entrada) {
+        sea c = entrada[i]
+        si c == "\"" { salida = salida + "&quot;" }
+        sino {
+            si c == "'" { salida = salida + "&#39;" }
+            sino { salida = salida + escapar_html(c) }
+        }
+    }
+    retorna salida
+}
+
+funcion csp(fuentes_scripts) {
+    sea scripts = "'self'"
+    para fuente en fuentes_scripts { scripts = scripts + " " + fuente }
+    retorna "default-src 'self'; script-src " + scripts +
+        "; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
+}
+
+funcion encabezados_seguros() {
+    retorna {"X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "SAMEORIGIN",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Content-Security-Policy": csp([])}
+}
+
+funcion _empieza(t, prefijo) {
+    si largo(t) < largo(prefijo) { retorna falso }
+    retorna t[0..largo(prefijo)] == prefijo
+}
+
+funcion _minusculas(t) {
+    sea mayus = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    sea minus = "abcdefghijklmnopqrstuvwxyz"
+    sea salida = ""
+    para i en 0..largo(t) {
+        sea c = t[i]
+        para j en 0..26 { si mayus[j] == c { c = minus[j] } }
+        salida = salida + c
+    }
+    retorna salida
+}
+
+funcion es_url_segura(url) {
+    sea s = _minusculas(texto(url))
+    para i en 0..largo(s) {
+        si s[i] == " " || s[i] == "\"" || s[i] == "<" { retorna falso }
+    }
+    si _empieza(s, "https://") && largo(s) > 8 { retorna verdadero }
+    si _empieza(s, "/") && !_empieza(s, "//") { retorna verdadero }
+    retorna falso
+}
+
+sea escape_html = escapar_html
+sea escape_attr = escapar_atributo
+sea csp_policy = csp
+sea security_headers = encabezados_seguros
+sea is_safe_url = es_url_segura
+
+prueba "seguridad-web" {
+    afirma escapar_html("<b>Ana & Luis</b>") == "&lt;b&gt;Ana &amp; Luis&lt;/b&gt;"
+    afirma escapar_html("sin peligro") == "sin peligro"
+    afirma escapar_atributo("dijo \"hola\"") == "dijo &quot;hola&quot;"
+    afirma escapar_atributo("a'b") == "a&#39;b"
+    afirma csp([]) == "default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
+    afirma csp(["https://cdn.ejemplo.com"]) == "default-src 'self'; script-src 'self' https://cdn.ejemplo.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
+    afirma encabezados_seguros()["X-Content-Type-Options"] == "nosniff"
+    afirma encabezados_seguros()["X-Frame-Options"] == "SAMEORIGIN"
+    afirma es_url_segura("https://brakvo.pages.dev") == verdadero
+    afirma es_url_segura("/pagina") == verdadero
+    afirma es_url_segura("javascript:alert(1)") == falso
+    afirma es_url_segura("//malo.com") == falso
+    afirma es_url_segura("http://ejemplo.com") == falso
+    afirma escape_html("<x>") == "&lt;x&gt;"
+    afirma escape_attr("\"") == "&quot;"
+    afirma largo(csp_policy([])) > 10
+    afirma security_headers()["Referrer-Policy"] == "strict-origin-when-cross-origin"
+    afirma is_safe_url("https://a.com") == verdadero
+}

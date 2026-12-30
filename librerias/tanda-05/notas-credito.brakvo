@@ -1,0 +1,56 @@
+// brakvo:es
+// modulo: notas-credito | credit-notes | funciones: total=total,aplicar=apply,numero=number,es_valida=is_valid
+// Notas de credito: items {precio, cantidad}, aplicar a factura y validez.
+
+funcion _red2(n) {
+    si n >= 0 { retorna entero(n * 100 + 0.5) / 100 }
+    retorna 0 - entero((0 - n) * 100 + 0.5) / 100
+}
+
+funcion _subtotal(items) {
+    sea suma = 0
+    para item en items { suma = suma + item["precio"] * item["cantidad"] }
+    retorna suma
+}
+
+funcion _rellenar(n, ancho) {
+    sea salida = texto(n)
+    mientras largo(salida) < ancho { salida = "0" + salida }
+    retorna salida
+}
+
+funcion total(items) {
+    retorna _red2(_subtotal(items))
+}
+
+funcion aplicar(total_factura, total_nota) {
+    si total_nota >= total_factura { retorna 0 }
+    retorna _red2(total_factura - total_nota)
+}
+
+funcion numero(prefijo, consecutivo) {
+    retorna prefijo + "-" + _rellenar(consecutivo, 4)
+}
+
+funcion es_valida(monto_nota, total_factura) {
+    retorna monto_nota > 0 && monto_nota <= total_factura
+}
+
+sea apply = aplicar
+sea number = numero
+sea is_valid = es_valida
+
+prueba "notas-credito" {
+    sea items = [{"precio": 30, "cantidad": 2}, {"precio": 10, "cantidad": 1}]
+    afirma total(items) == 70
+    afirma aplicar(200, 70) == 130
+    afirma aplicar(50, 70) == 0
+    afirma aplicar(70, 70) == 0
+    afirma numero("NC", 9) == "NC-0009"
+    afirma es_valida(70, 200) == verdadero
+    afirma es_valida(250, 200) == falso
+    afirma es_valida(0, 200) == falso
+    afirma apply(100, 25) == 75
+    afirma number("CN", 2) == "CN-0002"
+    afirma is_valid(10, 10) == verdadero
+}

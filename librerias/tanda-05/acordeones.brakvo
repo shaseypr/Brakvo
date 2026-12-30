@@ -1,0 +1,73 @@
+// brakvo:es
+// modulo: acordeones | accordions | funciones: crear=create,alternar=toggle,abrir=open,cerrar_todo=close_all,cantidad_abiertos=open_count
+// Acordeones: abrir, alternar, cerrar todo y modo exclusivo.
+
+funcion crear(cantidad, exclusivo) {
+    sea abiertos = []
+    para i en 0..maximo(0, entero(cantidad)) { agregar(abiertos, falso) }
+    retorna {"abiertos": abiertos, "exclusivo": exclusivo}
+}
+
+funcion _valido(estado, indice) {
+    retorna indice >= 0 && indice < largo(estado["abiertos"])
+}
+
+funcion abrir(estado, indice) {
+    si !_valido(estado, indice) { retorna estado }
+    si estado["exclusivo"] {
+        para i en 0..largo(estado["abiertos"]) { estado["abiertos"][i] = falso }
+    }
+    estado["abiertos"][indice] = verdadero
+    retorna estado
+}
+
+funcion alternar(estado, indice) {
+    si !_valido(estado, indice) { retorna estado }
+    si estado["abiertos"][indice] {
+        estado["abiertos"][indice] = falso
+        retorna estado
+    }
+    retorna abrir(estado, indice)
+}
+
+funcion cerrar_todo(estado) {
+    para i en 0..largo(estado["abiertos"]) { estado["abiertos"][i] = falso }
+    retorna estado
+}
+
+funcion cantidad_abiertos(estado) {
+    sea total = 0
+    para abierto en estado["abiertos"] {
+        si abierto { total = total + 1 }
+    }
+    retorna total
+}
+
+sea create = crear
+sea toggle = alternar
+sea open = abrir
+sea close_all = cerrar_todo
+sea open_count = cantidad_abiertos
+
+prueba "acordeones" {
+    sea a = crear(3, falso)
+    afirma cantidad_abiertos(a) == 0
+    abrir(a, 0)
+    abrir(a, 2)
+    afirma cantidad_abiertos(a) == 2
+    afirma alternar(a, 0)["abiertos"][0] == falso
+    afirma cantidad_abiertos(a) == 1
+    afirma cerrar_todo(a)["abiertos"] == [falso, falso, falso]
+    sea e = crear(3, verdadero)
+    abrir(e, 0)
+    abrir(e, 1)
+    afirma e["abiertos"] == [falso, verdadero, falso]
+    afirma cantidad_abiertos(e) == 1
+    abrir(e, 99)
+    afirma cantidad_abiertos(e) == 1
+    sea b = create(2, falso)
+    afirma toggle(b, 1)["abiertos"][1] == verdadero
+    afirma open_count(b) == 1
+    afirma close_all(b)["abiertos"] == [falso, falso]
+    afirma open(b, 0)["abiertos"][0] == verdadero
+}

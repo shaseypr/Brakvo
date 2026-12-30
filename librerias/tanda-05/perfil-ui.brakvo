@@ -1,0 +1,95 @@
+// brakvo:es
+// modulo: perfil-ui | ui-profile | funciones: iniciales=initials,nombre_visible=display_name,url_perfil=profile_url,completitud=completeness
+// Perfil: iniciales, nombre visible, URL publica y completitud del perfil.
+
+funcion _mayuscula(c) {
+    sea minusculas = "abcdefghijklmnopqrstuvwxyz"
+    sea mayusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    para i en 0..26 { si minusculas[i] == c { retorna mayusculas[i] } }
+    retorna c
+}
+
+funcion _minusculas(t) {
+    sea minusculas = "abcdefghijklmnopqrstuvwxyz"
+    sea mayusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    sea salida = ""
+    para i en 0..largo(t) {
+        sea letra = t[i]
+        para j en 0..26 { si mayusculas[j] == letra { letra = minusculas[j] } }
+        salida = salida + letra
+    }
+    retorna salida
+}
+
+funcion _recortar(t) {
+    sea inicio = 0
+    sea fin = largo(t)
+    mientras inicio < fin && t[inicio] == " " { inicio = inicio + 1 }
+    mientras fin > inicio && t[fin - 1] == " " { fin = fin - 1 }
+    sea salida = ""
+    para i en inicio..fin { salida = salida + t[i] }
+    retorna salida
+}
+
+funcion iniciales(nombre) {
+    sea limpio = _recortar(nombre)
+    si largo(limpio) == 0 { retorna "?" }
+    sea primera = _mayuscula(limpio[0])
+    sea ultima = ""
+    para i en 1..largo(limpio) {
+        si limpio[i - 1] == " " && limpio[i] != " " { ultima = _mayuscula(limpio[i]) }
+    }
+    retorna primera + ultima
+}
+
+funcion nombre_visible(nombre, apodo) {
+    si largo(_recortar(apodo)) > 0 { retorna _recortar(apodo) }
+    retorna _recortar(nombre)
+}
+
+funcion url_perfil(base, usuario) {
+    sea raiz = _recortar(base)
+    mientras largo(raiz) > 0 && raiz[largo(raiz) - 1] == "/" {
+        sea corta = ""
+        para i en 0..largo(raiz) - 1 { corta = corta + raiz[i] }
+        raiz = corta
+    }
+    sea slug = ""
+    sea limpio = _minusculas(_recortar(usuario))
+    para i en 0..largo(limpio) {
+        si limpio[i] == " " { slug = slug + "_" } sino { slug = slug + limpio[i] }
+    }
+    retorna raiz + "/@" + slug
+}
+
+funcion completitud(perfil) {
+    sea campos = ["nombre", "foto", "bio", "ciudad"]
+    sea llenos = 0
+    para campo en campos {
+        para clave en claves(perfil) {
+            si clave == campo && largo(_recortar(perfil[clave])) > 0 { llenos = llenos + 1 }
+        }
+    }
+    retorna llenos * 25
+}
+
+sea initials = iniciales
+sea display_name = nombre_visible
+sea profile_url = url_perfil
+sea completeness = completitud
+
+prueba "perfil-ui" {
+    afirma iniciales("Israel Requena") == "IR"
+    afirma iniciales("Ana Maria Lopez") == "AL"
+    afirma iniciales("ana") == "A"
+    afirma iniciales("") == "?"
+    afirma nombre_visible("Israel Requena", "Isrrra") == "Isrrra"
+    afirma nombre_visible("Israel Requena", "  ") == "Israel Requena"
+    afirma url_perfil("https://tiralepr.com/", "Isrrra") == "https://tiralepr.com/@isrrra"
+    afirma url_perfil("https://ejemplo.com", "Ana Lopez") == "https://ejemplo.com/@ana_lopez"
+    afirma completitud({"nombre": "Ana", "foto": "f.jpg", "bio": "", "ciudad": "Juncos"}) == 75
+    afirma completitud({}) == 0
+    afirma completitud({"nombre": "Ana", "foto": "f", "bio": "hola", "ciudad": "Juncos"}) == 100
+    afirma initials("Luis Perez") == "LP"
+    afirma completeness({"nombre": "Ana"}) == 25
+}

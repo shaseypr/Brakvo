@@ -1,0 +1,103 @@
+// brakvo:es
+// modulo: audio-web | web-audio | funciones: db_a_lineal=db_to_linear,lineal_a_db=linear_to_db,ganancia=gain,frecuencia_nota=note_frequency,tiempo_texto=time_text
+// Audio web: decibeles, ganancia, frecuencia de nota MIDI y tiempo.
+
+funcion _exp(x) {
+    sea resultado = 1.0
+    sea termino = 1.0
+    para i en 1..40 {
+        termino = termino * x / i
+        resultado = resultado + termino
+    }
+    retorna resultado
+}
+
+funcion _potencia10(x) {
+    retorna _exp(x * 2.302585092994046)
+}
+
+funcion _potencia2(x) {
+    retorna _exp(x * 0.6931471805599453)
+}
+
+funcion _log10(x) {
+    sea resultado = 0
+    sea valor = x
+    mientras valor >= 10 { valor = valor / 10; resultado = resultado + 1 }
+    mientras valor < 1 { valor = valor * 10; resultado = resultado - 1 }
+    sea fraccion = 0.5
+    para i en 0..20 {
+        valor = valor * valor
+        si valor >= 10 {
+            valor = valor / 10
+            resultado = resultado + fraccion
+        }
+        fraccion = fraccion / 2
+    }
+    retorna resultado
+}
+
+funcion db_a_lineal(db) {
+    retorna _potencia10(db / 20)
+}
+
+funcion lineal_a_db(lineal) {
+    si lineal <= 0 { retorna 0 - 100 }
+    retorna 20 * _log10(lineal)
+}
+
+funcion ganancia(porcentaje) {
+    sea p = porcentaje
+    si p < 0 { p = 0 }
+    si p > 100 { p = 100 }
+    retorna p / 100
+}
+
+funcion frecuencia_nota(midi) {
+    retorna 440 * _potencia2((midi - 69) / 12)
+}
+
+funcion _dos_digitos(n) {
+    si n < 10 { retorna "0" + texto(n) }
+    retorna texto(n)
+}
+
+funcion tiempo_texto(segundos) {
+    sea total = segundos
+    si total < 0 { total = 0 }
+    sea minutos = entero(total / 60)
+    sea resto = total - minutos * 60
+    sea enteros = entero(resto)
+    sea decimas = entero((resto - enteros) * 10 + 0.5)
+    si decimas == 10 { decimas = 0; enteros = enteros + 1 }
+    retorna texto(minutos) + ":" + _dos_digitos(enteros) + "." + texto(decimas)
+}
+
+sea db_to_linear = db_a_lineal
+sea linear_to_db = lineal_a_db
+sea gain = ganancia
+sea note_frequency = frecuencia_nota
+sea time_text = tiempo_texto
+
+prueba "audio-web" {
+    afirma absoluto(db_a_lineal(0) - 1) < 0.0001
+    afirma absoluto(db_a_lineal(20) - 10) < 0.001
+    afirma absoluto(db_a_lineal(0 - 20) - 0.1) < 0.0001
+    afirma absoluto(lineal_a_db(1)) < 0.001
+    afirma absoluto(lineal_a_db(10) - 20) < 0.01
+    afirma absoluto(lineal_a_db(0.5) + 6.0206) < 0.01
+    afirma lineal_a_db(0) == 0 - 100
+    afirma ganancia(50) == 0.5
+    afirma ganancia(150) == 1
+    afirma ganancia(0 - 10) == 0
+    afirma absoluto(frecuencia_nota(69) - 440) < 0.01
+    afirma absoluto(frecuencia_nota(81) - 880) < 0.01
+    afirma absoluto(frecuencia_nota(60) - 261.63) < 0.1
+    afirma tiempo_texto(65.5) == "1:05.5"
+    afirma tiempo_texto(9.04) == "0:09.0"
+    afirma absoluto(db_to_linear(20) - 10) < 0.001
+    afirma absoluto(linear_to_db(100) - 40) < 0.01
+    afirma gain(25) == 0.25
+    afirma absoluto(note_frequency(69) - 440) < 0.01
+    afirma time_text(125.2) == "2:05.2"
+}

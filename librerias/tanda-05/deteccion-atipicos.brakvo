@@ -1,0 +1,90 @@
+// brakvo:es
+// modulo: deteccion-atipicos | outlier-detection | funciones: por_iqr=by_iqr,por_zscore=by_zscore,sin_atipicos=without_outliers
+// Valores atipicos por rango intercuartil (fuera de Q1-1.5*IQR o
+// Q3+1.5*IQR) o por puntaje z mayor que un umbral.
+usar "matematicas"
+
+funcion _ordenados(valores) {
+    sea salida = []
+    para v en valores { agregar(salida, v) }
+    para i en 0..largo(salida) {
+        para j en 0..largo(salida) - 1 - i {
+            si salida[j] > salida[j + 1] {
+                sea temporal = salida[j]
+                salida[j] = salida[j + 1]
+                salida[j + 1] = temporal
+            }
+        }
+    }
+    retorna salida
+}
+
+funcion _percentil(valores, p) {
+    sea ordenados = _ordenados(valores)
+    si largo(ordenados) == 1 { retorna ordenados[0] }
+    sea posicion = p / 100 * (largo(ordenados) - 1)
+    sea bajo = entero(posicion)
+    sea fraccion = posicion - bajo
+    si bajo + 1 >= largo(ordenados) { retorna ordenados[bajo] }
+    retorna ordenados[bajo] + fraccion * (ordenados[bajo + 1] - ordenados[bajo])
+}
+
+funcion _limites_iqr(valores) {
+    sea q1 = _percentil(valores, 25)
+    sea q3 = _percentil(valores, 75)
+    sea iqr = q3 - q1
+    retorna [q1 - 1.5 * iqr, q3 + 1.5 * iqr]
+}
+
+funcion por_iqr(valores) {
+    sea salida = []
+    si largo(valores) == 0 { retorna salida }
+    sea limites = _limites_iqr(valores)
+    para v en valores {
+        si v < limites[0] || v > limites[1] { agregar(salida, v) }
+    }
+    retorna salida
+}
+
+funcion por_zscore(valores, umbral) {
+    sea salida = []
+    si largo(valores) == 0 { retorna salida }
+    sea suma = 0
+    para v en valores { suma = suma + v }
+    sea media = suma / largo(valores)
+    sea varianza = 0
+    para v en valores { varianza = varianza + (v - media) * (v - media) }
+    sea desviacion = matematicas.raiz(varianza / largo(valores))
+    si desviacion == 0 { retorna salida }
+    para v en valores {
+        si absoluto((v - media) / desviacion) > umbral { agregar(salida, v) }
+    }
+    retorna salida
+}
+
+funcion sin_atipicos(valores) {
+    sea salida = []
+    si largo(valores) == 0 { retorna salida }
+    sea limites = _limites_iqr(valores)
+    para v en valores {
+        si v >= limites[0] && v <= limites[1] { agregar(salida, v) }
+    }
+    retorna salida
+}
+
+sea by_iqr = por_iqr
+sea by_zscore = por_zscore
+sea without_outliers = sin_atipicos
+
+prueba "deteccion-atipicos" {
+    afirma por_iqr([1, 2, 3, 4, 5, 100]) == [100]
+    afirma por_iqr([1, 2, 3, 4, 5]) == []
+    afirma por_iqr([]) == []
+    afirma por_zscore([0, 0, 0, 0, 10], 1.5) == [10]
+    afirma por_zscore([1, 2, 3], 3) == []
+    afirma por_zscore([7, 7, 7], 1) == []
+    afirma sin_atipicos([1, 2, 3, 4, 5, 100]) == [1, 2, 3, 4, 5]
+    afirma sin_atipicos([1, 2, 3]) == [1, 2, 3]
+    afirma by_iqr([10, 11, 12, 13, 14, 200]) == [200]
+    afirma without_outliers([1, 2, 3, 4, 5, 100]) == [1, 2, 3, 4, 5]
+}

@@ -1,0 +1,58 @@
+// brakvo:es
+// modulo: descuentos | discounts | funciones: aplicar=apply,monto=amount,porcentaje=percent,escalonado=tiered,precio_final=final_price
+// Descuentos: aplicar porcentaje, monto, porcentaje inverso, escalones y tope.
+
+funcion _red2(n) {
+    si n >= 0 { retorna entero(n * 100 + 0.5) / 100 }
+    retorna 0 - entero((0 - n) * 100 + 0.5) / 100
+}
+
+funcion monto(precio, porcentaje_desc) {
+    retorna _red2(precio * porcentaje_desc / 100)
+}
+
+funcion aplicar(precio, porcentaje_desc) {
+    retorna _red2(precio - monto(precio, porcentaje_desc))
+}
+
+funcion porcentaje(precio, precio_con_descuento) {
+    si precio <= 0 { retorna 0 }
+    retorna _red2((precio - precio_con_descuento) / precio * 100)
+}
+
+funcion escalonado(precio) {
+    si precio >= 100 { retorna aplicar(precio, 20) }
+    si precio >= 50 { retorna aplicar(precio, 10) }
+    si precio >= 20 { retorna aplicar(precio, 5) }
+    retorna _red2(precio)
+}
+
+funcion precio_final(precio, porcentaje_desc, tope) {
+    sea descuento = monto(precio, porcentaje_desc)
+    si descuento > tope { descuento = tope }
+    retorna _red2(precio - descuento)
+}
+
+sea apply = aplicar
+sea amount = monto
+sea percent = porcentaje
+sea tiered = escalonado
+sea final_price = precio_final
+
+prueba "descuentos" {
+    afirma monto(200, 25) == 50
+    afirma aplicar(200, 25) == 150
+    afirma aplicar(80, 0) == 80
+    afirma porcentaje(200, 150) == 25
+    afirma porcentaje(0, 0) == 0
+    afirma escalonado(200) == 160
+    afirma escalonado(80) == 72
+    afirma escalonado(40) == 38
+    afirma escalonado(10) == 10
+    afirma precio_final(200, 50, 30) == 170
+    afirma precio_final(200, 10, 30) == 180
+    afirma apply(100, 10) == 90
+    afirma amount(100, 10) == 10
+    afirma tiered(100) == 80
+    afirma final_price(100, 50, 10) == 90
+}

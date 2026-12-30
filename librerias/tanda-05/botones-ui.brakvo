@@ -1,0 +1,59 @@
+// brakvo:es
+// modulo: botones-ui | ui-buttons | funciones: html=button_html,clase=class_name,es_variante=is_variant,enlace_html=link_html
+// Botones UI: HTML, clases por variante y tamano, y enlace con estilo boton.
+
+funcion _esc(t) {
+    sea salida = ""
+    para i en 0..largo(t) {
+        si t[i] == "&" { salida = salida + "&amp;" }
+        sino si t[i] == "<" { salida = salida + "&lt;" }
+        sino si t[i] == ">" { salida = salida + "&gt;" }
+        sino si t[i] == "\"" { salida = salida + "&quot;" }
+        sino { salida = salida + t[i] }
+    }
+    retorna salida
+}
+
+funcion es_variante(variante) {
+    retorna variante == "primario" || variante == "secundario" || variante == "peligro" || variante == "exito"
+}
+
+funcion _variante(v) {
+    si es_variante(v) { retorna v }
+    retorna "primario"
+}
+
+funcion _tamano(t) {
+    si t == "sm" || t == "md" || t == "lg" { retorna t }
+    retorna "md"
+}
+
+funcion clase(variante, tamano) {
+    retorna "btn btn-" + _variante(variante) + " btn-" + _tamano(tamano)
+}
+
+funcion html(contenido, variante, tamano) {
+    retorna "<button class=\"" + clase(variante, tamano) + "\">" + _esc(contenido) + "</button>"
+}
+
+funcion enlace_html(contenido, ruta, variante) {
+    retorna "<a class=\"" + clase(variante, "md") + "\" href=\"" + _esc(ruta) + "\">" + _esc(contenido) + "</a>"
+}
+
+sea button_html = html
+sea class_name = clase
+sea is_variant = es_variante
+sea link_html = enlace_html
+
+prueba "botones-ui" {
+    afirma clase("primario", "lg") == "btn btn-primario btn-lg"
+    afirma clase("malo", "malo") == "btn btn-primario btn-md"
+    afirma es_variante("peligro") == verdadero
+    afirma es_variante("arcoiris") == falso
+    afirma html("Guardar", "exito", "sm") == "<button class=\"btn btn-exito btn-sm\">Guardar</button>"
+    afirma enlace_html("Ir", "/tienda", "secundario") == "<a class=\"btn btn-secundario btn-md\" href=\"/tienda\">Ir</a>"
+    afirma button_html("Ok", "primario", "md") == "<button class=\"btn btn-primario btn-md\">Ok</button>"
+    afirma class_name("peligro", "lg") == "btn btn-peligro btn-lg"
+    afirma is_variant("exito") == verdadero
+    afirma link_html("Ver", "/x", "malo") == "<a class=\"btn btn-primario btn-md\" href=\"/x\">Ver</a>"
+}

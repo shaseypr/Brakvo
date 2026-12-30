@@ -1,6 +1,6 @@
 package main
 
-// Tanda-03: 100 librerías escritas en Brakvo puro, embebidas en el CLI.
+// Tanda-04: 100 librerías escritas en Brakvo puro, embebidas en el CLI.
 // Mismas sondas que librerias/tanda-04/pruebas.mjs (web): paridad
 // CLI = web, ES = EN, con el resultado exacto esperado.
 
@@ -12,8 +12,8 @@ import (
 
 func TestLibreriasTanda4Paridad(t *testing.T) {
 	registerLibs()
-	if len(libDefs) != 175 {
-		t.Fatalf("catálogo: %d módulos, quiero 50 (25 tanda-01 + 25 tanda-04)", len(libDefs))
+	if len(libDefs) != 275 {
+		t.Fatalf("catálogo: %d módulos, quiero 275 (175 hasta tanda-04 + 100 tanda-05)", len(libDefs))
 	}
 	casos := []struct{ es, en, codigoES, codigoEN, esperado string }{
 		{"presupuestos", "budgets", "imprimir(presupuestos.alerta(100, 90))", "print(budgets.alert(100, 90))", "cuidado"},

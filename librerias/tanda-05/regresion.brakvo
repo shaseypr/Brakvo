@@ -1,0 +1,61 @@
+// brakvo:es
+// modulo: regresion | regression | funciones: lineal=linear,predecir=predict,error_cuadratico=mse
+// Regresion lineal por minimos cuadrados: modelo con pendiente e
+// intercepto, prediccion y error cuadratico medio.
+
+funcion _media(valores) {
+    sea suma = 0
+    para v en valores { suma = suma + v }
+    retorna suma / largo(valores)
+}
+
+funcion lineal(x, y) {
+    sea n = minimo(largo(x), largo(y))
+    si n == 0 { retorna {"pendiente": 0, "intercepto": 0} }
+    sea media_x = _media(x[0..n])
+    sea media_y = _media(y[0..n])
+    sea numerador = 0
+    sea denominador = 0
+    para i en 0..n {
+        numerador = numerador + (x[i] - media_x) * (y[i] - media_y)
+        denominador = denominador + (x[i] - media_x) * (x[i] - media_x)
+    }
+    sea pendiente = 0
+    si denominador != 0 { pendiente = numerador / denominador }
+    retorna {"pendiente": pendiente, "intercepto": media_y - pendiente * media_x}
+}
+
+funcion predecir(modelo, x) {
+    retorna modelo["pendiente"] * x + modelo["intercepto"]
+}
+
+funcion error_cuadratico(x, y, modelo) {
+    sea n = minimo(largo(x), largo(y))
+    si n == 0 { retorna 0 }
+    sea suma = 0
+    para i en 0..n {
+        sea diferencia = y[i] - predecir(modelo, x[i])
+        suma = suma + diferencia * diferencia
+    }
+    retorna suma / n
+}
+
+sea linear = lineal
+sea predict = predecir
+sea mse = error_cuadratico
+
+prueba "regresion" {
+    sea modelo = lineal([1, 2, 3, 4], [3, 5, 7, 9])
+    afirma modelo["pendiente"] == 2
+    afirma modelo["intercepto"] == 1
+    afirma predecir(modelo, 10) == 21
+    afirma predecir(modelo, 0) == 1
+    afirma error_cuadratico([1, 2, 3, 4], [3, 5, 7, 9], modelo) == 0
+    sea plano = lineal([5, 5, 5], [2, 4, 6])
+    afirma plano["pendiente"] == 0
+    afirma plano["intercepto"] == 4
+    afirma absoluto(error_cuadratico([1, 2], [3, 6], modelo) - 0.5) < 0.000001
+    afirma linear([0, 1], [0, 1])["pendiente"] == 1
+    afirma predict(modelo, 5) == 11
+    afirma mse([], [], modelo) == 0
+}

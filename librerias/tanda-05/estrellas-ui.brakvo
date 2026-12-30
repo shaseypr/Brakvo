@@ -1,0 +1,63 @@
+// brakvo:es
+// modulo: estrellas-ui | ui-stars | funciones: html=stars_html,texto=text,porcentaje=percent,redondear_media=round_half
+// Estrellas UI: HTML de 5 estrellas, texto, porcentaje y redondeo a media.
+
+funcion redondear_media(calificacion) {
+    sea c = minimo(5, maximo(0, calificacion))
+    retorna entero(c * 2 + 0.5) / 2
+}
+
+funcion porcentaje(calificacion) {
+    retorna minimo(5, maximo(0, calificacion)) / 5 * 100
+}
+
+funcion _numero(x) {
+    sea digitos = "0123456789"
+    sea entera = entero(x)
+    sea salida = digitos[entera]
+    si x > entera { salida = salida + ".5" }
+    retorna salida
+}
+
+funcion texto(calificacion) {
+    retorna _numero(redondear_media(calificacion)) + " de 5"
+}
+
+funcion html(calificacion) {
+    sea c = redondear_media(calificacion)
+    sea salida = "<span class=\"estrellas\" aria-label=\"" + texto(calificacion) + "\">"
+    para i en 1..6 {
+        si c >= i {
+            salida = salida + "<span class=\"estrella llena\">*</span>"
+        } sino si c >= i - 0.5 {
+            salida = salida + "<span class=\"estrella media\">*</span>"
+        } sino {
+            salida = salida + "<span class=\"estrella vacia\">*</span>"
+        }
+    }
+    retorna salida + "</span>"
+}
+
+sea stars_html = html
+sea text = texto
+sea percent = porcentaje
+sea round_half = redondear_media
+
+prueba "estrellas-ui" {
+    afirma redondear_media(4.3) == 4.5
+    afirma redondear_media(4.2) == 4
+    afirma redondear_media(9) == 5
+    afirma redondear_media(0 - 1) == 0
+    afirma porcentaje(5) == 100
+    afirma porcentaje(2.5) == 50
+    afirma porcentaje(9) == 100
+    afirma texto(4.5) == "4.5 de 5"
+    afirma texto(4) == "4 de 5"
+    afirma texto(9) == "5 de 5"
+    afirma html(5) == "<span class=\"estrellas\" aria-label=\"5 de 5\"><span class=\"estrella llena\">*</span><span class=\"estrella llena\">*</span><span class=\"estrella llena\">*</span><span class=\"estrella llena\">*</span><span class=\"estrella llena\">*</span></span>"
+    afirma html(0) == "<span class=\"estrellas\" aria-label=\"0 de 5\"><span class=\"estrella vacia\">*</span><span class=\"estrella vacia\">*</span><span class=\"estrella vacia\">*</span><span class=\"estrella vacia\">*</span><span class=\"estrella vacia\">*</span></span>"
+    afirma stars_html(4.5) == html(4.5)
+    afirma text(3.5) == "3.5 de 5"
+    afirma percent(1) == 20
+    afirma round_half(3.24) == 3
+}

@@ -1,0 +1,90 @@
+// brakvo:es
+// modulo: tarjetas-ui | ui-cards | funciones: html=card_html,resumen=summary,iniciales=initials,color_fondo=background_color
+// Tarjetas UI: HTML, resumen truncado, iniciales y color de fondo por nombre.
+
+funcion _esc(t) {
+    sea salida = ""
+    para i en 0..largo(t) {
+        si t[i] == "&" { salida = salida + "&amp;" }
+        sino si t[i] == "<" { salida = salida + "&lt;" }
+        sino si t[i] == ">" { salida = salida + "&gt;" }
+        sino si t[i] == "\"" { salida = salida + "&quot;" }
+        sino { salida = salida + t[i] }
+    }
+    retorna salida
+}
+
+funcion html(titulo, descripcion) {
+    retorna "<article class=\"tarjeta\"><h3>" + _esc(titulo) + "</h3><p>" + _esc(descripcion) + "</p></article>"
+}
+
+funcion resumen(contenido, maximo_caracteres) {
+    si maximo_caracteres <= 0 { retorna "" }
+    si largo(contenido) <= maximo_caracteres { retorna contenido }
+    si maximo_caracteres <= 3 {
+        sea corta = ""
+        para i en 0..maximo_caracteres { corta = corta + contenido[i] }
+        retorna corta
+    }
+    sea salida = ""
+    para i en 0..maximo_caracteres - 3 { salida = salida + contenido[i] }
+    retorna salida + "..."
+}
+
+funcion _mayuscula(letra) {
+    sea minusculas = "abcdefghijklmnopqrstuvwxyz"
+    sea mayusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    para j en 0..26 {
+        si minusculas[j] == letra { retorna mayusculas[j] }
+    }
+    retorna letra
+}
+
+funcion iniciales(nombre) {
+    sea salida = ""
+    sea inicio_palabra = verdadero
+    para i en 0..largo(nombre) {
+        si nombre[i] == " " {
+            inicio_palabra = verdadero
+        } sino si inicio_palabra && largo(salida) < 2 {
+            salida = salida + _mayuscula(nombre[i])
+            inicio_palabra = falso
+        }
+    }
+    retorna salida
+}
+
+funcion color_fondo(nombre) {
+    sea colores = ["#e74c3c", "#3498db", "#2ecc71", "#f39c12", "#9b59b6", "#1abc9c", "#e67e22", "#34495e"]
+    sea alfabeto = "abcdefghijklmnopqrstuvwxyz"
+    sea suma = 0
+    para i en 0..largo(nombre) {
+        para j en 0..26 {
+            si alfabeto[j] == nombre[i] || _mayuscula(alfabeto[j]) == nombre[i] { suma = suma + j + 1 }
+        }
+    }
+    retorna colores[suma % largo(colores)]
+}
+
+sea card_html = html
+sea summary = resumen
+sea initials = iniciales
+sea background_color = color_fondo
+
+prueba "tarjetas-ui" {
+    afirma html("Hola", "Mundo") == "<article class=\"tarjeta\"><h3>Hola</h3><p>Mundo</p></article>"
+    afirma html("<b>", "a & b") == "<article class=\"tarjeta\"><h3>&lt;b&gt;</h3><p>a &amp; b</p></article>"
+    afirma resumen("hola mundo bonito", 8) == "hola ..."
+    afirma resumen("hola", 20) == "hola"
+    afirma iniciales("Israel Requena") == "IR"
+    afirma iniciales("maria") == "M"
+    afirma iniciales("  ana  maria lopez") == "AM"
+    afirma iniciales("") == ""
+    afirma color_fondo("a") == "#3498db"
+    afirma color_fondo("a") == color_fondo("A")
+    afirma color_fondo("") == "#e74c3c"
+    afirma card_html("T", "D") == html("T", "D")
+    afirma summary("abcdef", 5) == "ab..."
+    afirma initials("juan perez") == "JP"
+    afirma background_color("a") == "#3498db"
+}

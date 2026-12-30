@@ -1,0 +1,74 @@
+// brakvo:es
+// modulo: paginacion | pagination | funciones: total_paginas=total_pages,rango=range,recorte=slice,info=info,limitar=clamp_page
+// Paginacion: total de paginas, ventana visible, recorte e info.
+
+funcion total_paginas(total_items, por_pagina) {
+    si por_pagina <= 0 || total_items <= 0 { retorna 0 }
+    retorna entero((total_items + por_pagina - 1) / por_pagina)
+}
+
+funcion limitar(pagina, total) {
+    si total <= 0 { retorna 1 }
+    retorna minimo(total, maximo(1, entero(pagina)))
+}
+
+funcion rango(actual, total, ventana) {
+    sea salida = []
+    si total <= 0 { retorna salida }
+    sea v = minimo(total, maximo(1, entero(ventana)))
+    sea centro = limitar(actual, total)
+    sea inicio = centro - entero(v / 2)
+    si inicio < 1 { inicio = 1 }
+    si inicio + v - 1 > total { inicio = total - v + 1 }
+    para i en 0..v { agregar(salida, inicio + i) }
+    retorna salida
+}
+
+funcion recorte(items, pagina, por_pagina) {
+    sea salida = []
+    si por_pagina <= 0 { retorna salida }
+    sea p = limitar(pagina, maximo(1, total_paginas(largo(items), por_pagina)))
+    sea inicio = (p - 1) * por_pagina
+    sea fin = minimo(largo(items), inicio + por_pagina)
+    para i en inicio..fin { agregar(salida, items[i]) }
+    retorna salida
+}
+
+funcion info(total_items, pagina, por_pagina) {
+    sea paginas = total_paginas(total_items, por_pagina)
+    si paginas == 0 {
+        retorna {"desde": 0, "hasta": 0, "total": total_items, "paginas": 0, "pagina": 1}
+    }
+    sea p = limitar(pagina, paginas)
+    sea desde = (p - 1) * por_pagina + 1
+    sea hasta = minimo(total_items, p * por_pagina)
+    retorna {"desde": desde, "hasta": hasta, "total": total_items, "paginas": paginas, "pagina": p}
+}
+
+sea info = info
+sea total_pages = total_paginas
+sea range = rango
+sea slice = recorte
+sea clamp_page = limitar
+
+prueba "paginacion" {
+    afirma total_paginas(95, 10) == 10
+    afirma total_paginas(100, 10) == 10
+    afirma total_paginas(0, 10) == 0
+    afirma total_paginas(50, 0) == 0
+    afirma limitar(0, 10) == 1
+    afirma limitar(99, 10) == 10
+    afirma limitar(5, 0) == 1
+    afirma rango(1, 10, 5) == [1, 2, 3, 4, 5]
+    afirma rango(5, 10, 5) == [3, 4, 5, 6, 7]
+    afirma rango(10, 10, 5) == [6, 7, 8, 9, 10]
+    afirma rango(2, 3, 5) == [1, 2, 3]
+    afirma recorte([1, 2, 3, 4, 5], 2, 2) == [3, 4]
+    afirma recorte([1, 2, 3, 4, 5], 3, 2) == [5]
+    afirma info(95, 10, 10) == {"desde": 91, "hasta": 95, "total": 95, "paginas": 10, "pagina": 10}
+    afirma info(0, 1, 10)["paginas"] == 0
+    afirma total_pages(21, 10) == 3
+    afirma range(5, 10, 3) == [4, 5, 6]
+    afirma slice([1, 2, 3], 1, 2) == [1, 2]
+    afirma clamp_page(3, 10) == 3
+}

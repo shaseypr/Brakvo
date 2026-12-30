@@ -2684,7 +2684,7 @@
    "descEs": "Normalizar texto y números (min-max, zscore).",
    "en": "normalization",
    "es": "normalizacion",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "texto/text",
     "numeros/min_max",
@@ -2700,7 +2700,7 @@
    "descEs": "Quitar duplicados por valor o clave.",
    "en": "deduplication",
    "es": "deduplicacion",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "unicos/unique",
     "por_clave/by_key",
@@ -2716,7 +2716,7 @@
    "descEs": "Agrupar filas y contar/sumar por grupo.",
    "en": "grouping",
    "es": "agrupacion",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "por/by",
     "conteo/count_by",
@@ -2731,7 +2731,7 @@
    "descEs": "Tablas pivote fila × columna.",
    "en": "pivots",
    "es": "pivotes",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "columnas/columns",
@@ -2746,7 +2746,7 @@
    "descEs": "Histogramas con cubetas y bordes.",
    "en": "histograms",
    "es": "histogramas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "bordes/edges",
@@ -2761,7 +2761,7 @@
    "descEs": "Percentiles, mediana, cuartiles e IQR.",
    "en": "percentiles",
    "es": "percentiles",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "percentil/percentile",
     "mediana/median",
@@ -2777,7 +2777,7 @@
    "descEs": "Correlación de Pearson y covarianza.",
    "en": "correlation",
    "es": "correlacion",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "pearson/pearson",
     "covarianza/covariance",
@@ -2792,7 +2792,7 @@
    "descEs": "Regresión lineal, predicción y error.",
    "en": "regression",
    "es": "regresion",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "lineal/linear",
     "predecir/predict",
@@ -2807,7 +2807,7 @@
    "descEs": "Promedios móviles simple, exponencial y ponderado.",
    "en": "moving-averages",
    "es": "promedios-moviles",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "simple/simple",
     "exponencial/exponential",
@@ -2822,7 +2822,7 @@
    "descEs": "Detectar valores atípicos por IQR o zscore.",
    "en": "outlier-detection",
    "es": "deteccion-atipicos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "por_iqr/by_iqr",
     "por_zscore/by_zscore",
@@ -2837,7 +2837,7 @@
    "descEs": "Escalar datos a rangos, log, raíz y recorte.",
    "en": "scaling",
    "es": "escalado",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "a_rango/to_range",
     "logaritmico/log_scale",
@@ -2853,7 +2853,7 @@
    "descEs": "Codificación de etiquetas y uno-caliente.",
    "en": "categorical-encoding",
    "es": "codificacion-categorica",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "etiquetas/label_encode",
     "uno_caliente/one_hot",
@@ -2868,7 +2868,7 @@
    "descEs": "Muestrear filas al azar, sistemático o por %.",
    "en": "data-sampling",
    "es": "muestreo-datos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "aleatorio/random",
     "sistematico/systematic",
@@ -2883,7 +2883,7 @@
    "descEs": "Dividir datos: entrenar/probar, partes y pliegues.",
    "en": "data-splitting",
    "es": "division-datos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "entrenar_probar/train_test",
     "en_partes/in_chunks",
@@ -2898,7 +2898,7 @@
    "descEs": "Validar objetos contra un esquema de tipos.",
    "en": "schema-validation",
    "es": "validacion-esquemas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "validar/validate",
     "requeridos/required",
@@ -2913,7 +2913,7 @@
    "descEs": "Migrar filas: renombrar, agregar, quitar, convertir campos.",
    "en": "migrations",
    "es": "migraciones",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "renombrar/rename_field",
     "agregar_campo/add_field",
@@ -2929,7 +2929,7 @@
    "descEs": "Versiones semánticas: comparar y siguiente.",
    "en": "data-versions",
    "es": "versiones-datos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "comparar/compare",
     "siguiente_mayor/next_major",
@@ -2945,7 +2945,7 @@
    "descEs": "Diferencias entre objetos y listas.",
    "en": "data-diff",
    "es": "dif-datos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "objetos/diff_objects",
     "listas/diff_lists",
@@ -2960,7 +2960,7 @@
    "descEs": "Fusionar objetos en profundidad y por clave.",
    "en": "data-merge",
    "es": "fusion-datos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "profunda/deep_merge",
     "por_clave/by_key",
@@ -2975,7 +2975,7 @@
    "descEs": "Árboles de decisión simples y predicción.",
    "en": "decision-trees",
    "es": "arboles-decision",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "nodo/node",
     "hoja/leaf",
@@ -2991,7 +2991,7 @@
    "descEs": "Métricas de clasificación: exactitud, precisión, recuerdo.",
    "en": "classification",
    "es": "clasificacion",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "exactitud/accuracy",
     "matriz_confusion/confusion",
@@ -3007,7 +3007,7 @@
    "descEs": "Agrupamiento k-medias (k-means).",
    "en": "kmeans-clustering",
    "es": "agrupamiento-kmedias",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "distancia/distance",
     "asignar/assign",
@@ -3023,7 +3023,7 @@
    "descEs": "Vecinos más cercanos (k-NN) y clasificación.",
    "en": "nearest-neighbors",
    "es": "vecinos-cercanos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "distancia/distance",
     "mas_cercanos/nearest",
@@ -3038,7 +3038,7 @@
    "descEs": "Minería de texto: palabras, vacías y n-gramas.",
    "en": "text-mining",
    "es": "mineria-texto",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "palabras/words",
     "sin_vacias/remove_stopwords",
@@ -3054,7 +3054,7 @@
    "descEs": "Frecuencias de palabras y más comunes.",
    "en": "word-frequencies",
    "es": "frecuencias-palabras",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "contar/count",
     "mas_comunes/most_common",
@@ -3069,7 +3069,7 @@
    "descEs": "Sentimiento básico por léxico ES/EN.",
    "en": "sentiment-basics",
    "es": "sentimientos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "puntaje/score",
     "etiqueta/label",
@@ -3084,7 +3084,7 @@
    "descEs": "Resumen: primeras oraciones, recorte y lectura.",
    "en": "text-summary",
    "es": "resumen-texto",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "primeras_oraciones/first_sentences",
     "recortar/truncate",
@@ -3100,7 +3100,7 @@
    "descEs": "Extraer correos, teléfonos, enlaces, números y menciones.",
    "en": "entity-extraction",
    "es": "extraccion-entidades",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "correos/emails",
     "telefonos/phones",
@@ -3117,7 +3117,7 @@
    "descEs": "Tablas de filas: columna, suma, promedio, orden y filtro.",
    "en": "table-tools",
    "es": "tablas-extra",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "columna/column",
     "suma_columna/column_sum",
@@ -3134,7 +3134,7 @@
    "descEs": "Rutas en objetos anidados: obtener, poner, aplanar.",
    "en": "data-paths",
    "es": "rutas-datos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "obtener/get_path",
     "poner/set_path",
@@ -3150,7 +3150,7 @@
    "descEs": "Cifrado educativo César/XOR. No seguro para secretos.",
    "en": "simple-cipher",
    "es": "cifrado-simple",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "cesar/caesar",
     "des_cesar/decode_caesar",
@@ -3166,7 +3166,7 @@
    "descEs": "Sumas de verificación: bytes, Luhn y módulo 11.",
    "en": "checksums",
    "es": "sumas-verificacion",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "suma_bytes/byte_sum",
     "luhn/luhn_check_digit",
@@ -3182,7 +3182,7 @@
    "descEs": "Códigos de barras EAN-13 y UPC: dígito y validez.",
    "en": "barcodes",
    "es": "codigos-barras",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "ean13_digito/ean13_check_digit",
     "ean13_completo/ean13_complete",
@@ -3198,7 +3198,7 @@
    "descEs": "Crear, leer y borrar cookies con opciones seguras.",
    "en": "web-cookies",
    "es": "cookies",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "leer/parse",
@@ -3215,7 +3215,7 @@
    "descEs": "Sesiones con expiración: crear, renovar y detectar vencidas.",
    "en": "sessions",
    "es": "sesiones",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "vigente/is_active",
@@ -3232,7 +3232,7 @@
    "descEs": "Encabezados HTTP: lectura sin importar mayúsculas, tipos y caché.",
    "en": "headers",
    "es": "encabezados",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "obtener/get",
@@ -3249,7 +3249,7 @@
    "descEs": "CORS: orígenes permitidos, encabezados y peticiones previas.",
    "en": "cors-tools",
    "es": "cors",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "origen_permitido/origin_allowed",
     "encabezados/headers",
@@ -3265,7 +3265,7 @@
    "descEs": "Escape HTML/atributos, política CSP y URLs seguras.",
    "en": "web-security",
    "es": "seguridad-web",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "escapar_html/escape_html",
     "escapar_atributo/escape_attr",
@@ -3282,7 +3282,7 @@
    "descEs": "Fortaleza, entropía y política de contraseñas.",
    "en": "web-passwords",
    "es": "contrasenas-web",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "fortaleza/strength",
     "nivel/level",
@@ -3299,7 +3299,7 @@
    "descEs": "Tokens aleatorios, máscara y comparación segura.",
    "en": "web-tokens",
    "es": "tokens",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "generar/generate",
     "es_valido/is_valid",
@@ -3315,7 +3315,7 @@
    "descEs": "Leer JWT: carga útil, encabezado y expiración (sin verificar firma).",
    "en": "jwt-tools",
    "es": "jwt-util",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "decodificar/decode",
     "encabezado/header",
@@ -3332,7 +3332,7 @@
    "descEs": "Validar subidas: extensión, tipo, tamaño y nombre seguro.",
    "en": "file-uploads",
    "es": "subida-archivos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "extension/extension",
     "tipo_permitido/type_allowed",
@@ -3349,7 +3349,7 @@
    "descEs": "Imágenes web: proporción, srcset, ajuste y texto alternativo.",
    "en": "web-images",
    "es": "imagenes-web",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "relacion_aspecto/aspect_ratio",
     "srcset/srcset",
@@ -3366,7 +3366,7 @@
    "descEs": "Video web: duración, progreso, miniatura y velocidades.",
    "en": "web-videos",
    "es": "videos-web",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "duracion_texto/duration_text",
     "porcentaje_visto/percent_watched",
@@ -3383,7 +3383,7 @@
    "descEs": "Audio web: decibeles, ganancia y frecuencia de notas.",
    "en": "web-audio",
    "es": "audio-web",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "db_a_lineal/db_to_linear",
     "lineal_a_db/linear_to_db",
@@ -3400,7 +3400,7 @@
    "descEs": "Fuentes web: pilas, @font-face y escala tipográfica.",
    "en": "web-fonts",
    "es": "fuentes-web",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "pila/stack",
     "css_carga/font_face_css",
@@ -3416,7 +3416,7 @@
    "descEs": "Temas visuales: variables CSS, mezcla y contraste de texto.",
    "en": "themes",
    "es": "temas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "variables_css/css_variables",
@@ -3432,7 +3432,7 @@
    "descEs": "Modo oscuro: preferencia por hora, alternar y clase CSS.",
    "en": "dark-mode",
    "es": "modo-oscuro",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "preferido/preferred",
     "siguiente/next",
@@ -3449,7 +3449,7 @@
    "descEs": "Diseño adaptable: puntos de quiebre, columnas y contenedor.",
    "en": "responsive-tools",
    "es": "responsive",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "punto_quiebre/breakpoint",
     "es_movil/is_mobile",
@@ -3466,7 +3466,7 @@
    "descEs": "Rejillas CSS: columnas, áreas y posición de celdas.",
    "en": "css-grids",
    "es": "rejillas-css",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "columnas_css/columns_css",
     "areas_css/areas_css",
@@ -3482,7 +3482,7 @@
    "descEs": "Flexbox: contenedor, centrado, crecimiento y orden.",
    "en": "flexbox-tools",
    "es": "flexbox",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "contenedor/container",
     "centrar/center_css",
@@ -3498,7 +3498,7 @@
    "descEs": "Animaciones CSS: fotogramas, duración y escalonado.",
    "en": "css-animations",
    "es": "animaciones-css",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "fotogramas/keyframes",
     "duracion_css/duration_css",
@@ -3514,7 +3514,7 @@
    "descEs": "Transiciones CSS: propiedad, suavidad y retraso.",
    "en": "css-transitions",
    "es": "transiciones",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "css/transition_css",
     "todas/all_css",
@@ -3530,7 +3530,7 @@
    "descEs": "Sombras CSS: elevación, texto y sombra interna.",
    "en": "css-shadows",
    "es": "sombras-css",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "sombra_css/shadow_css",
     "elevacion/elevation",
@@ -3546,7 +3546,7 @@
    "descEs": "Bordes CSS: radio, estilo válido y círculo.",
    "en": "css-borders",
    "es": "bordes",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "radio_css/radius_css",
     "borde_css/border_css",
@@ -3562,7 +3562,7 @@
    "descEs": "Espaciado: escala, shorthand, px a rem y múltiplos.",
    "en": "css-spacing",
    "es": "espaciado",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "escala/scale",
     "css/spacing_css",
@@ -3578,7 +3578,7 @@
    "descEs": "Tipografía: altura de línea, clamp, truncado y legibilidad.",
    "en": "typography",
    "es": "tipografia",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "altura_linea/line_height",
     "tamano_clamp/clamp_css",
@@ -3595,7 +3595,7 @@
    "descEs": "Iconos web: SVG, tamaños, etiqueta aria y sprite.",
    "en": "web-icons",
    "es": "iconos-web",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "svg/svg_icon",
     "tamano_px/size_px",
@@ -3611,7 +3611,7 @@
    "descEs": "Menús: elemento activo, HTML accesible y aplanado.",
    "en": "web-menus",
    "es": "menus",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "activo/active_item",
     "html/menu_html",
@@ -3627,7 +3627,7 @@
    "descEs": "Migas de pan desde una ruta, con HTML accesible.",
    "en": "breadcrumbs",
    "es": "migas-pan",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "construir/build",
     "html/breadcrumbs_html",
@@ -3643,7 +3643,7 @@
    "descEs": "Paginación: total, ventana de páginas, recorte e info.",
    "en": "pagination",
    "es": "paginacion",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "total_paginas/total_pages",
     "rango/range",
@@ -3660,7 +3660,7 @@
    "descEs": "Buscador web: normalizar, puntuar, resaltar y sugerir.",
    "en": "web-search-box",
    "es": "buscadores-web",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "normalizar/normalize",
     "coincide/matches",
@@ -3677,7 +3677,7 @@
    "descEs": "Filtros web: aplicar, ordenar, rangos y conteos.",
    "en": "web-filters",
    "es": "filtros-web",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "aplicar/apply",
     "ordenar_por/sort_by",
@@ -3694,7 +3694,7 @@
    "descEs": "Carruseles: siguiente, anterior, salto circular y progreso.",
    "en": "carousels",
    "es": "carruseles",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "siguiente/next",
     "anterior/prev",
@@ -3711,7 +3711,7 @@
    "descEs": "Modales: estado abrir/cerrar y HTML con rol de diálogo.",
    "en": "modals",
    "es": "modales",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "abrir/open",
@@ -3728,7 +3728,7 @@
    "descEs": "Pestañas: activar, avanzar y HTML con roles tab.",
    "en": "ui-tabs",
    "es": "pestanas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "activar/activate",
@@ -3745,7 +3745,7 @@
    "descEs": "Acordeones: abrir/cerrar secciones, modo exclusivo.",
    "en": "accordions",
    "es": "acordeones",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "alternar/toggle",
@@ -3762,7 +3762,7 @@
    "descEs": "Tarjetas UI: HTML, resumen, iniciales y color por texto.",
    "en": "ui-cards",
    "es": "tarjetas-ui",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "html/card_html",
     "resumen/summary",
@@ -3778,7 +3778,7 @@
    "descEs": "Botones UI: HTML, clases por variante/tamaño y enlaces.",
    "en": "ui-buttons",
    "es": "botones-ui",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "html/button_html",
     "clase/class_name",
@@ -3794,7 +3794,7 @@
    "descEs": "Alertas UI: HTML con rol alert, icono y clase por tipo.",
    "en": "ui-alerts",
    "es": "alertas-ui",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "html/alert_html",
     "icono/icon",
@@ -3810,7 +3810,7 @@
    "descEs": "Progreso UI: porcentaje, barra accesible y nivel.",
    "en": "ui-progress",
    "es": "progreso-ui",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "porcentaje/percent",
     "html/bar_html",
@@ -3826,7 +3826,7 @@
    "descEs": "Estrellas UI: HTML, texto, porcentaje y media estrella.",
    "en": "ui-stars",
    "es": "estrellas-ui",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "html/stars_html",
     "texto/text",
@@ -3842,7 +3842,7 @@
    "descEs": "Precios UI: formato, insignia de descuento y por mes.",
    "en": "ui-pricing",
    "es": "precios-ui",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "formato/format",
     "insignia_descuento/discount_badge",
@@ -3858,7 +3858,7 @@
    "descEs": "Carrito UI: total, agregar/quitar y resumen (solo cálculo).",
    "en": "ui-cart",
    "es": "carrito-ui",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "total/total",
     "cantidad_items/item_count",
@@ -3875,7 +3875,7 @@
    "descEs": "Registro UI: validación de nombre, correo y clave.",
    "en": "ui-signup",
    "es": "registro-ui",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "es_email/is_email",
     "validar/validate",
@@ -3891,7 +3891,7 @@
    "descEs": "Inicio de sesión UI: validación, intentos y bloqueo temporal.",
    "en": "ui-login",
    "es": "inicio-sesion-ui",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "es_email/is_email",
     "validar/validate",
@@ -3907,7 +3907,7 @@
    "descEs": "Perfil UI: iniciales, nombre visible, URL y completitud.",
    "en": "ui-profile",
    "es": "perfil-ui",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "iniciales/initials",
     "nombre_visible/display_name",
@@ -3923,7 +3923,7 @@
    "descEs": "Comentarios UI: HTML seguro, validez y tiempo relativo.",
    "en": "ui-comments",
    "es": "comentarios-ui",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "html/comment_html",
     "contar_palabras/word_count",
@@ -3939,7 +3939,7 @@
    "descEs": "Reacciones: conteo, dominante y alternar por usuario.",
    "en": "reactions",
    "es": "reacciones",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "contar/count",
     "total/total",
@@ -3955,7 +3955,7 @@
    "descEs": "Compartir: enlaces de WhatsApp, X, Facebook y correo.",
    "en": "sharing",
    "es": "compartir",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "url_whatsapp/whatsapp_url",
     "url_x/x_url",
@@ -3972,7 +3972,7 @@
    "descEs": "Meta etiquetas: descripción, Open Graph, Twitter y canónica.",
    "en": "meta-tags",
    "es": "meta-etiquetas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "descripcion/description",
     "og/open_graph",
@@ -3988,7 +3988,7 @@
    "descEs": "Sitemap XML: generar, prioridad y frecuencia de cambio.",
    "en": "sitemap-tools",
    "es": "sitemap",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "xml/sitemap_xml",
     "es_valida/is_valid_url",
@@ -4004,7 +4004,7 @@
    "descEs": "PWA: manifiesto, instalabilidad, meta de tema y nombre corto.",
    "en": "pwa-tools",
    "es": "pwa",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "manifiesto/manifest",
     "es_instalable/is_installable",
@@ -4020,7 +4020,7 @@
    "descEs": "Contabilidad: debe/haber, saldo por cuenta y cuadre.",
    "en": "accounting",
    "es": "contabilidad",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "debe_haber/debit_credit",
     "saldo/balance",
@@ -4036,7 +4036,7 @@
    "descEs": "Libro mayor: registrar, cuentas y saldo acumulado.",
    "en": "ledger",
    "es": "libro-mayor",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "registrar/record",
     "cuentas/accounts",
@@ -4052,7 +4052,7 @@
    "descEs": "Balance general: activos, pasivos, patrimonio y cuadre.",
    "en": "balance-sheets",
    "es": "balances",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "activo_total/total_assets",
     "pasivo_total/total_liabilities",
@@ -4069,7 +4069,7 @@
    "descEs": "Flujo de caja: neto, acumulado, promedio y meses de reserva.",
    "en": "cash-flow",
    "es": "flujo-caja",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "neto/net",
     "acumulado/cumulative",
@@ -4086,7 +4086,7 @@
    "descEs": "Cuentas por cobrar: pendientes, vencidas y antigüedad.",
    "en": "accounts-receivable",
    "es": "cuentas-cobrar",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "total_pendiente/total_due",
     "vencidas/overdue",
@@ -4102,7 +4102,7 @@
    "descEs": "Cuentas por pagar: pendientes, por vencer y prioridad.",
    "en": "accounts-payable",
    "es": "cuentas-pagar",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "total_pendiente/total_due",
     "por_vencer/due_soon",
@@ -4118,7 +4118,7 @@
    "descEs": "Cotizaciones: total con impuesto, vigencia y número.",
    "en": "quotes",
    "es": "cotizaciones",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "total/total",
     "valida_hasta/valid_until",
@@ -4135,7 +4135,7 @@
    "descEs": "Órdenes de compra: total, aprobación y pendientes.",
    "en": "purchase-orders",
    "es": "ordenes-compra",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "total/total",
     "numero/number",
@@ -4151,7 +4151,7 @@
    "descEs": "Recibos: número, texto, validez y cambio.",
    "en": "receipts",
    "es": "recibos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "numero/number",
     "texto/text",
@@ -4167,7 +4167,7 @@
    "descEs": "Notas de crédito: total, aplicación a saldo y número.",
    "en": "credit-notes",
    "es": "notas-credito",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "total/total",
     "aplicar/apply",
@@ -4183,7 +4183,7 @@
    "descEs": "Descuentos: aplicar, porcentaje, escalonado y tope.",
    "en": "discounts",
    "es": "descuentos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "aplicar/apply",
     "monto/amount",
@@ -4200,7 +4200,7 @@
    "descEs": "Cupones: vigencia, aplicación, código válido y generación.",
    "en": "coupons",
    "es": "cupones",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "es_vigente/is_active",
     "aplicar/apply",
@@ -4216,7 +4216,7 @@
    "descEs": "Promociones: precio promo, vigencia, ahorro y 2x1.",
    "en": "promotions",
    "es": "promociones",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "precio_promo/promo_price",
     "es_vigente/is_active",
@@ -4232,7 +4232,7 @@
    "descEs": "Fidelidad: puntos, nivel, valor y puntos al próximo nivel.",
    "en": "loyalty",
    "es": "fidelidad",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "puntos/points",
     "nivel/tier",
@@ -4248,7 +4248,7 @@
    "descEs": "Referidos: código, validez, comisión y conversión.",
    "en": "referrals",
    "es": "referidos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "codigo/code",
     "es_valido/is_valid_referral",
@@ -4265,7 +4265,7 @@
    "descEs": "Comisiones: monto, escalonada marginal, neta y meta.",
    "en": "commissions",
    "es": "comisiones",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "monto/amount",
     "escalonada/tiered",
@@ -4281,7 +4281,7 @@
    "descEs": "Propinas: monto, total, por persona y sugeridas.",
    "en": "tips",
    "es": "propinas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "monto/amount",
     "total_con_propina/total_with_tip",

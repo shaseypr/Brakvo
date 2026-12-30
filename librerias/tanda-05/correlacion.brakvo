@@ -1,0 +1,64 @@
+// brakvo:es
+// modulo: correlacion | correlation | funciones: pearson=pearson,covarianza=covariance,fuerza=strength
+// Correlacion de Pearson (-1 a 1), covarianza poblacional y fuerza
+// cualitativa de una correlacion.
+usar "matematicas"
+
+funcion _media(valores) {
+    sea suma = 0
+    para v en valores { suma = suma + v }
+    retorna suma / largo(valores)
+}
+
+funcion covarianza(x, y) {
+    sea n = minimo(largo(x), largo(y))
+    si n == 0 { retorna 0 }
+    sea media_x = _media(x[0..n])
+    sea media_y = _media(y[0..n])
+    sea suma = 0
+    para i en 0..n { suma = suma + (x[i] - media_x) * (y[i] - media_y) }
+    retorna suma / n
+}
+
+funcion pearson(x, y) {
+    sea n = minimo(largo(x), largo(y))
+    si n == 0 { retorna 0 }
+    sea media_x = _media(x[0..n])
+    sea media_y = _media(y[0..n])
+    sea numerador = 0
+    sea suma_x = 0
+    sea suma_y = 0
+    para i en 0..n {
+        numerador = numerador + (x[i] - media_x) * (y[i] - media_y)
+        suma_x = suma_x + (x[i] - media_x) * (x[i] - media_x)
+        suma_y = suma_y + (y[i] - media_y) * (y[i] - media_y)
+    }
+    si suma_x == 0 || suma_y == 0 { retorna 0 }
+    retorna numerador / matematicas.raiz(suma_x * suma_y)
+}
+
+funcion fuerza(r) {
+    sea magnitud = absoluto(r)
+    si magnitud >= 0.7 { retorna "fuerte" }
+    si magnitud >= 0.4 { retorna "moderada" }
+    si magnitud >= 0.1 { retorna "debil" }
+    retorna "nula"
+}
+
+sea covariance = covarianza
+sea strength = fuerza
+
+prueba "correlacion" {
+    afirma absoluto(pearson([1, 2, 3], [2, 4, 6]) - 1) < 0.000001
+    afirma absoluto(pearson([1, 2, 3], [6, 4, 2]) + 1) < 0.000001
+    afirma pearson([1, 1, 1], [1, 2, 3]) == 0
+    afirma pearson([], []) == 0
+    afirma absoluto(covarianza([1, 2, 3], [2, 4, 6]) - 4 / 3) < 0.000001
+    afirma covarianza([1, 2, 3], [1, 1, 1]) == 0
+    afirma fuerza(0.9) == "fuerte"
+    afirma fuerza(0 - 0.5) == "moderada"
+    afirma fuerza(0.2) == "debil"
+    afirma fuerza(0.05) == "nula"
+    afirma strength(0.7) == "fuerte"
+    afirma covariance([2, 2], [3, 3]) == 0
+}

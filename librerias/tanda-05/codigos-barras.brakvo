@@ -1,0 +1,76 @@
+// brakvo:es
+// modulo: codigos-barras | barcodes | funciones: ean13_digito=ean13_check_digit,ean13_completo=ean13_complete,ean13_valido=ean13_valid,upc_valido=upc_valid
+// Codigos de barras EAN-13 y UPC-A: digito de control y validez.
+
+funcion _digitos(entrada) {
+    sea salida = []
+    sea s = texto(entrada)
+    sea d = "0123456789"
+    para i en 0..largo(s) {
+        para j en 0..10 { si d[j] == s[i] { agregar(salida, j) } }
+    }
+    retorna salida
+}
+
+funcion _solo_digitos(entrada, cantidad) {
+    sea s = texto(entrada)
+    si largo(s) != cantidad { retorna falso }
+    retorna largo(_digitos(s)) == cantidad
+}
+
+funcion ean13_digito(entrada) {
+    sea digitos = _digitos(entrada)
+    sea suma = 0
+    para i en 0..largo(digitos) {
+        si i % 2 == 0 { suma = suma + digitos[i] }
+        sino { suma = suma + digitos[i] * 3 }
+    }
+    retorna (10 - (suma % 10)) % 10
+}
+
+funcion ean13_completo(entrada) {
+    sea s = texto(entrada)
+    si !_solo_digitos(s, 12) { retorna nulo }
+    retorna s + texto(ean13_digito(s))
+}
+
+funcion ean13_valido(entrada) {
+    sea s = texto(entrada)
+    si !_solo_digitos(s, 13) { retorna falso }
+    sea base = s[0..12]
+    retorna ean13_digito(base) == entero(s[12])
+}
+
+funcion upc_valido(entrada) {
+    sea s = texto(entrada)
+    si !_solo_digitos(s, 12) { retorna falso }
+    sea digitos = _digitos(s)
+    sea suma = 0
+    para i en 0..11 {
+        si i % 2 == 0 { suma = suma + digitos[i] * 3 }
+        sino { suma = suma + digitos[i] }
+    }
+    sea control = (10 - (suma % 10)) % 10
+    retorna control == digitos[11]
+}
+
+sea ean13_check_digit = ean13_digito
+sea ean13_complete = ean13_completo
+sea ean13_valid = ean13_valido
+sea upc_valid = upc_valido
+
+prueba "codigos-barras" {
+    afirma ean13_digito("400638133393") == 1
+    afirma ean13_completo("400638133393") == "4006381333931"
+    afirma ean13_valido("4006381333931") == verdadero
+    afirma ean13_valido("4006381333932") == falso
+    afirma ean13_valido("123") == falso
+    afirma ean13_completo("123") == nulo
+    afirma upc_valido("036000291452") == verdadero
+    afirma upc_valido("036000291453") == falso
+    afirma upc_valido("03600029145") == falso
+    afirma ean13_check_digit("400638133393") == 1
+    afirma ean13_complete("400638133393") == "4006381333931"
+    afirma ean13_valid("4006381333931") == verdadero
+    afirma upc_valid("036000291452") == verdadero
+}

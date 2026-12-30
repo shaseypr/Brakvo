@@ -1,0 +1,42 @@
+// brakvo:es
+// modulo: animaciones-css | css-animations | funciones: fotogramas=keyframes,duracion_css=duration_css,retraso_escalonado=stagger_delay,valor_en=value_at
+// Animaciones CSS: fotogramas, duracion, retraso escalonado y valor interpolado.
+
+funcion fotogramas(nombre, desde, hasta) {
+    retorna "@keyframes " + nombre + "{from{opacity:" + texto(desde) + "}to{opacity:" + texto(hasta) + "}}"
+}
+
+funcion duracion_css(milisegundos) {
+    retorna "animation-duration:" + texto(maximo(0, milisegundos)) + "ms"
+}
+
+funcion retraso_escalonado(indice, paso_ms) {
+    retorna maximo(0, indice) * maximo(0, paso_ms)
+}
+
+funcion valor_en(inicio, fin, progreso) {
+    sea p = minimo(1, maximo(0, progreso))
+    retorna inicio + (fin - inicio) * p
+}
+
+sea keyframes = fotogramas
+sea duration_css = duracion_css
+sea stagger_delay = retraso_escalonado
+sea value_at = valor_en
+
+prueba "animaciones-css" {
+    afirma fotogramas("aparecer", 0, 1) == "@keyframes aparecer{from{opacity:0}to{opacity:1}}"
+    afirma duracion_css(300) == "animation-duration:300ms"
+    afirma duracion_css(0 - 50) == "animation-duration:0ms"
+    afirma retraso_escalonado(3, 100) == 300
+    afirma retraso_escalonado(0, 100) == 0
+    afirma retraso_escalonado(0 - 2, 100) == 0
+    afirma valor_en(0, 100, 0.5) == 50
+    afirma valor_en(10, 20, 0) == 10
+    afirma valor_en(10, 20, 2) == 20
+    afirma valor_en(100, 0, 0.25) == 75
+    afirma keyframes("salir", 1, 0) == "@keyframes salir{from{opacity:1}to{opacity:0}}"
+    afirma duration_css(1000) == "animation-duration:1000ms"
+    afirma stagger_delay(2, 150) == 300
+    afirma value_at(0, 10, 0.1) == 1
+}

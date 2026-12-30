@@ -1,0 +1,54 @@
+// brakvo:es
+// modulo: fidelidad | loyalty | funciones: puntos=points,nivel=tier,valor_puntos=points_value,faltan_para=points_to_next
+// Fidelidad: puntos por compra, nivel, valor en dinero y faltante al proximo.
+
+funcion _red2(n) {
+    si n >= 0 { retorna entero(n * 100 + 0.5) / 100 }
+    retorna 0 - entero((0 - n) * 100 + 0.5) / 100
+}
+
+funcion puntos(monto_compra, tasa) {
+    si monto_compra <= 0 { retorna 0 }
+    retorna entero(monto_compra * tasa)
+}
+
+funcion nivel(puntos_acumulados) {
+    si puntos_acumulados >= 5000 { retorna "platino" }
+    si puntos_acumulados >= 1000 { retorna "oro" }
+    si puntos_acumulados >= 500 { retorna "plata" }
+    retorna "bronce"
+}
+
+funcion valor_puntos(puntos_acumulados) {
+    retorna _red2(puntos_acumulados * 0.01)
+}
+
+funcion faltan_para(puntos_acumulados) {
+    si puntos_acumulados < 500 { retorna 500 - puntos_acumulados }
+    si puntos_acumulados < 1000 { retorna 1000 - puntos_acumulados }
+    si puntos_acumulados < 5000 { retorna 5000 - puntos_acumulados }
+    retorna 0
+}
+
+sea points = puntos
+sea tier = nivel
+sea points_value = valor_puntos
+sea points_to_next = faltan_para
+
+prueba "fidelidad" {
+    afirma puntos(100, 1) == 100
+    afirma puntos(49.9, 2) == 99
+    afirma puntos(0, 1) == 0
+    afirma nivel(0) == "bronce"
+    afirma nivel(500) == "plata"
+    afirma nivel(1500) == "oro"
+    afirma nivel(6000) == "platino"
+    afirma valor_puntos(1000) == 10
+    afirma valor_puntos(250) == 2.5
+    afirma faltan_para(300) == 200
+    afirma faltan_para(900) == 100
+    afirma faltan_para(6000) == 0
+    afirma points(50, 1) == 50
+    afirma tier(1000) == "oro"
+    afirma points_to_next(0) == 500
+}

@@ -1,0 +1,76 @@
+// brakvo:es
+// modulo: migas-pan | breadcrumbs | funciones: construir=build,html=breadcrumbs_html,actual=current,niveles=levels
+// Migas de pan: construir desde la ruta, HTML accesible, actual y niveles.
+
+funcion _esc(t) {
+    sea salida = ""
+    para i en 0..largo(t) {
+        si t[i] == "&" { salida = salida + "&amp;" }
+        sino si t[i] == "<" { salida = salida + "&lt;" }
+        sino si t[i] == ">" { salida = salida + "&gt;" }
+        sino si t[i] == "\"" { salida = salida + "&quot;" }
+        sino { salida = salida + t[i] }
+    }
+    retorna salida
+}
+
+funcion construir(ruta) {
+    sea migas = [{"texto": "inicio", "ruta": "/"}]
+    sea parte = ""
+    sea acumulado = ""
+    para i en 0..largo(ruta) + 1 {
+        si i == largo(ruta) || ruta[i] == "/" {
+            si largo(parte) > 0 {
+                acumulado = acumulado + "/" + parte
+                agregar(migas, {"texto": parte, "ruta": acumulado})
+                parte = ""
+            }
+        } sino {
+            parte = parte + ruta[i]
+        }
+    }
+    retorna migas
+}
+
+funcion html(migas) {
+    sea salida = "<nav aria-label=\"breadcrumb\"><ol>"
+    para i en 0..largo(migas) {
+        si i == largo(migas) - 1 {
+            salida = salida + "<li aria-current=\"page\">" + _esc(migas[i]["texto"]) + "</li>"
+        } sino {
+            salida = salida + "<li><a href=\"" + _esc(migas[i]["ruta"]) + "\">" + _esc(migas[i]["texto"]) + "</a></li>"
+        }
+    }
+    retorna salida + "</ol></nav>"
+}
+
+funcion actual(migas) {
+    si largo(migas) == 0 { retorna nulo }
+    retorna migas[largo(migas) - 1]["texto"]
+}
+
+funcion niveles(migas) {
+    retorna largo(migas)
+}
+
+sea build = construir
+sea breadcrumbs_html = html
+sea current = actual
+sea levels = niveles
+
+prueba "migas-pan" {
+    sea migas = construir("/tienda/zapatos")
+    afirma niveles(migas) == 3
+    afirma migas[0] == {"texto": "inicio", "ruta": "/"}
+    afirma migas[1] == {"texto": "tienda", "ruta": "/tienda"}
+    afirma migas[2] == {"texto": "zapatos", "ruta": "/tienda/zapatos"}
+    afirma actual(migas) == "zapatos"
+    afirma actual([]) == nulo
+    afirma construir("/") == [{"texto": "inicio", "ruta": "/"}]
+    afirma construir("blog//2026/") == [{"texto": "inicio", "ruta": "/"}, {"texto": "blog", "ruta": "/blog"}, {"texto": "2026", "ruta": "/blog/2026"}]
+    afirma html(migas) == "<nav aria-label=\"breadcrumb\"><ol><li><a href=\"/\">inicio</a></li><li><a href=\"/tienda\">tienda</a></li><li aria-current=\"page\">zapatos</li></ol></nav>"
+    afirma build("/a")[1]["ruta"] == "/a"
+    afirma current(migas) == "zapatos"
+    afirma levels(migas) == 3
+    afirma largo(breadcrumbs_html(migas)) > 30
+}

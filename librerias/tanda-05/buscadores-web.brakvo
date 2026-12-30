@@ -1,0 +1,125 @@
+// brakvo:es
+// modulo: buscadores-web | web-search-box | funciones: normalizar=normalize,coincide=matches,puntuar=score,resaltar=highlight,sugerencias=suggestions
+// Buscador web: normalizar, coincidir, puntuar, resaltar y sugerir.
+
+funcion _minusculas(t) {
+    sea mayusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    sea minusculas = "abcdefghijklmnopqrstuvwxyz"
+    sea salida = ""
+    para i en 0..largo(t) {
+        sea letra = t[i]
+        para j en 0..26 { si mayusculas[j] == letra { letra = minusculas[j] } }
+        salida = salida + letra
+    }
+    retorna salida
+}
+
+funcion normalizar(t) {
+    sea s = _minusculas(t)
+    sea salida = ""
+    sea espacio = verdadero
+    para i en 0..largo(s) {
+        si s[i] == " " || s[i] == "\t" {
+            si !espacio { salida = salida + " " }
+            espacio = verdadero
+        } sino {
+            salida = salida + s[i]
+            espacio = falso
+        }
+    }
+    si largo(salida) > 0 && salida[largo(salida) - 1] == " " {
+        sea recortada = ""
+        para i en 0..largo(salida) - 1 { recortada = recortada + salida[i] }
+        retorna recortada
+    }
+    retorna salida
+}
+
+funcion _posicion(t, busca) {
+    si largo(busca) == 0 { retorna 0 }
+    para i en 0..largo(t) - largo(busca) + 1 {
+        sea igual = verdadero
+        para j en 0..largo(busca) {
+            si t[i + j] != busca[j] { igual = falso }
+        }
+        si igual { retorna i }
+    }
+    retorna 0 - 1
+}
+
+funcion coincide(contenido, consulta) {
+    sea q = normalizar(consulta)
+    si largo(q) == 0 { retorna verdadero }
+    retorna _posicion(normalizar(contenido), q) >= 0
+}
+
+funcion puntuar(contenido, consulta) {
+    sea t = normalizar(contenido)
+    sea q = normalizar(consulta)
+    si largo(q) == 0 { retorna 0 }
+    si t == q { retorna 100 }
+    sea pos = _posicion(t, q)
+    si pos == 0 { retorna 80 }
+    si pos > 0 { retorna 50 }
+    retorna 0
+}
+
+funcion resaltar(contenido, consulta) {
+    sea q = normalizar(consulta)
+    si largo(q) == 0 { retorna contenido }
+    sea pos = _posicion(_minusculas(contenido), q)
+    si pos < 0 { retorna contenido }
+    sea salida = ""
+    para i en 0..pos { salida = salida + contenido[i] }
+    salida = salida + "<mark>"
+    para i en pos..pos + largo(q) { salida = salida + contenido[i] }
+    salida = salida + "</mark>"
+    para i en pos + largo(q)..largo(contenido) { salida = salida + contenido[i] }
+    retorna salida
+}
+
+funcion sugerencias(items, consulta, limite) {
+    sea salida = []
+    para item en items {
+        si coincide(item, consulta) { agregar(salida, item) }
+    }
+    sea n = largo(salida)
+    para i en 0..n {
+        para j en 0..maximo(0, n - 1) {
+            si puntuar(salida[j], consulta) < puntuar(salida[j + 1], consulta) {
+                sea tmp = salida[j]
+                salida[j] = salida[j + 1]
+                salida[j + 1] = tmp
+            }
+        }
+    }
+    sea resultado = []
+    para i en 0..minimo(largo(salida), maximo(0, limite)) { agregar(resultado, salida[i]) }
+    retorna resultado
+}
+
+sea normalize = normalizar
+sea matches = coincide
+sea score = puntuar
+sea highlight = resaltar
+sea suggestions = sugerencias
+
+prueba "buscadores-web" {
+    afirma normalizar("  Hola   MUNDO ") == "hola mundo"
+    afirma coincide("Zapatos Rojos", "zap") == verdadero
+    afirma coincide("Zapatos", "camisa") == falso
+    afirma coincide("Zapatos", "") == verdadero
+    afirma puntuar("zapato", "zapato") == 100
+    afirma puntuar("zapato rojo", "zap") == 80
+    afirma puntuar("un zapato", "zap") == 50
+    afirma puntuar("camisa", "zap") == 0
+    afirma resaltar("Zapatos rojos", "zap") == "<mark>Zap</mark>atos rojos"
+    afirma resaltar("camisa", "zap") == "camisa"
+    afirma sugerencias(["un zapato", "zapato", "zapato rojo", "camisa"], "zapato", 2) == ["zapato", "zapato rojo"]
+    afirma sugerencias(["camisa"], "zap", 5) == []
+    afirma normalize("  ABC ") == "abc"
+    afirma matches("Hola", "hol") == verdadero
+    afirma score("hola", "hola") == 100
+    afirma highlight("hola mundo", "mundo") == "hola <mark>mundo</mark>"
+    afirma suggestions(["hola", "hola tu"], "hola", 1) == ["hola"]
+}

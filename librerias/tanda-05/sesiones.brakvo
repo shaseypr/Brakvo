@@ -1,0 +1,61 @@
+// brakvo:es
+// modulo: sesiones | sessions | funciones: crear=create,vigente=is_active,restante_ms=remaining_ms,renovar=renew,vencidas=expired_list
+// Sesiones con expiracion en milisegundos: crear, vigente, renovar, vencidas.
+
+funcion crear(id, ahora_ms, duracion_ms) {
+    retorna {"id": id, "creada_ms": ahora_ms, "expira_ms": ahora_ms + duracion_ms}
+}
+
+funcion vigente(sesion, ahora_ms) {
+    retorna ahora_ms < sesion["expira_ms"]
+}
+
+funcion restante_ms(sesion, ahora_ms) {
+    sea resta = sesion["expira_ms"] - ahora_ms
+    si resta < 0 { retorna 0 }
+    retorna resta
+}
+
+funcion renovar(sesion, ahora_ms, duracion_ms) {
+    retorna {"id": sesion["id"], "creada_ms": sesion["creada_ms"],
+        "expira_ms": ahora_ms + duracion_ms}
+}
+
+funcion vencidas(lista, ahora_ms) {
+    sea salida = []
+    para sesion en lista {
+        si !vigente(sesion, ahora_ms) { agregar(salida, sesion["id"]) }
+    }
+    retorna salida
+}
+
+sea create = crear
+sea is_active = vigente
+sea remaining_ms = restante_ms
+sea renew = renovar
+sea expired_list = vencidas
+
+prueba "sesiones" {
+    sea s = crear("abc", 1000, 5000)
+    afirma s["id"] == "abc"
+    afirma s["creada_ms"] == 1000
+    afirma s["expira_ms"] == 6000
+    afirma vigente(s, 5999) == verdadero
+    afirma vigente(s, 6000) == falso
+    afirma vigente(s, 7000) == falso
+    afirma restante_ms(s, 1000) == 5000
+    afirma restante_ms(s, 4500) == 1500
+    afirma restante_ms(s, 9999) == 0
+    sea renovada = renovar(s, 5000, 5000)
+    afirma renovada["expira_ms"] == 10000
+    afirma renovada["creada_ms"] == 1000
+    afirma vigente(renovada, 9000) == verdadero
+    sea lista = [crear("a", 0, 100), crear("b", 0, 10000), crear("c", 0, 50)]
+    afirma vencidas(lista, 1000) == ["a", "c"]
+    afirma vencidas(lista, 10) == []
+    afirma create("x", 0, 10)["expira_ms"] == 10
+    afirma is_active(s, 1000) == verdadero
+    afirma remaining_ms(s, 1000) == 5000
+    afirma renew(s, 0, 100)["expira_ms"] == 100
+    afirma expired_list(lista, 1000) == ["a", "c"]
+}

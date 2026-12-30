@@ -1,0 +1,88 @@
+// brakvo:es
+// modulo: tablas-extra | table-tools | funciones: columna=column,suma_columna=column_sum,promedio_columna=column_average,ordenar_por=sort_by,filtrar=filter_rows
+// Tablas como lista de mapas: columna, suma, promedio, orden y filtro.
+
+funcion _tiene(mapa, clave) {
+    para k en claves(mapa) { si k == clave { retorna verdadero } }
+    retorna falso
+}
+
+funcion columna(filas, nombre) {
+    sea salida = []
+    para fila en filas {
+        si _tiene(fila, nombre) { agregar(salida, fila[nombre]) }
+        sino { agregar(salida, nulo) }
+    }
+    retorna salida
+}
+
+funcion suma_columna(filas, nombre) {
+    sea total = 0
+    para valor en columna(filas, nombre) {
+        si valor != nulo { total = total + valor }
+    }
+    retorna total
+}
+
+funcion promedio_columna(filas, nombre) {
+    sea total = 0
+    sea cuenta = 0
+    para valor en columna(filas, nombre) {
+        si valor != nulo { total = total + valor; cuenta = cuenta + 1 }
+    }
+    si cuenta == 0 { retorna 0 }
+    retorna total / cuenta
+}
+
+funcion ordenar_por(filas, nombre) {
+    sea salida = []
+    para fila en filas { agregar(salida, fila) }
+    si largo(salida) >= 2 {
+        para i en 0..largo(salida) {
+            para j en 0..(largo(salida) - 1) {
+                si salida[j][nombre] > salida[j + 1][nombre] {
+                    sea tmp = salida[j]
+                    salida[j] = salida[j + 1]
+                    salida[j + 1] = tmp
+                }
+            }
+        }
+    }
+    retorna salida
+}
+
+funcion filtrar(filas, nombre, valor) {
+    sea salida = []
+    para fila en filas {
+        si _tiene(fila, nombre) && fila[nombre] == valor { agregar(salida, fila) }
+    }
+    retorna salida
+}
+
+sea column = columna
+sea column_sum = suma_columna
+sea column_average = promedio_columna
+sea sort_by = ordenar_por
+sea filter_rows = filtrar
+
+prueba "tablas-extra" {
+    sea filas = [{"nombre": "Ana", "edad": 30, "ciudad": "Juncos"},
+        {"nombre": "Luis", "edad": 20, "ciudad": "Humacao"},
+        {"nombre": "Maria", "edad": 40, "ciudad": "Juncos"}]
+    afirma columna(filas, "nombre") == ["Ana", "Luis", "Maria"]
+    afirma columna(filas, "edad") == [30, 20, 40]
+    afirma columna([{"a": 1}, {"b": 2}], "a") == [1, nulo]
+    afirma suma_columna(filas, "edad") == 90
+    afirma suma_columna([], "edad") == 0
+    afirma promedio_columna(filas, "edad") == 30
+    afirma promedio_columna([], "edad") == 0
+    afirma columna(ordenar_por(filas, "edad"), "nombre") == ["Luis", "Ana", "Maria"]
+    afirma columna(ordenar_por(filas, "nombre"), "nombre") == ["Ana", "Luis", "Maria"]
+    afirma largo(filtrar(filas, "ciudad", "Juncos")) == 2
+    afirma filtrar(filas, "ciudad", "Ponce") == []
+    afirma column(filas, "ciudad") == ["Juncos", "Humacao", "Juncos"]
+    afirma column_sum(filas, "edad") == 90
+    afirma column_average(filas, "edad") == 30
+    afirma largo(sort_by(filas, "edad")) == 3
+    afirma largo(filter_rows(filas, "nombre", "Ana")) == 1
+}

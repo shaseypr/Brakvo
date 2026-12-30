@@ -1,0 +1,88 @@
+// brakvo:es
+// modulo: fusion-datos | data-merge | funciones: profunda=deep_merge,por_clave=by_key,unir_listas=union_lists
+// Fusion profunda de mapas (el segundo gana, los mapas anidados se
+// mezclan), fusion de filas por clave y union de listas sin duplicados.
+
+funcion _tiene(mapa, clave) {
+    para k en claves(mapa) { si k == clave { retorna verdadero } }
+    retorna falso
+}
+
+funcion _es_mapa(v) {
+    si v == nulo || v == verdadero || v == falso || v == texto(v) { retorna falso }
+    retorna texto(v)[0] == "{"
+}
+
+funcion profunda(a, b) {
+    sea salida = {}
+    para k en claves(a) { salida[k] = a[k] }
+    para k en claves(b) {
+        si _tiene(salida, k) && _es_mapa(salida[k]) && _es_mapa(b[k]) {
+            salida[k] = profunda(salida[k], b[k])
+        } sino {
+            salida[k] = b[k]
+        }
+    }
+    retorna salida
+}
+
+funcion por_clave(a, b, clave) {
+    sea salida = []
+    para fila in a {
+        sea copia = {}
+        para k en claves(fila) { copia[k] = fila[k] }
+        agregar(salida, copia)
+    }
+    para fila in b {
+        sea posicion = 0 - 1
+        para i en 0..largo(salida) {
+            si _tiene(salida[i], clave) && _tiene(fila, clave) && salida[i][clave] == fila[clave] {
+                posicion = i
+            }
+        }
+        si posicion >= 0 {
+            salida[posicion] = profunda(salida[posicion], fila)
+        } sino {
+            sea copia = {}
+            para k en claves(fila) { copia[k] = fila[k] }
+            agregar(salida, copia)
+        }
+    }
+    retorna salida
+}
+
+funcion unir_listas(a, b) {
+    sea salida = []
+    para x en a {
+        sea visto = falso
+        para y en salida { si y == x { visto = verdadero } }
+        si !visto { agregar(salida, x) }
+    }
+    para x en b {
+        sea visto = falso
+        para y en salida { si y == x { visto = verdadero } }
+        si !visto { agregar(salida, x) }
+    }
+    retorna salida
+}
+
+sea deep_merge = profunda
+sea by_key = por_clave
+sea union_lists = unir_listas
+
+prueba "fusion-datos" {
+    afirma profunda({"a": 1, "b": 2}, {"b": 9, "c": 3}) == {"a": 1, "b": 9, "c": 3}
+    afirma profunda({"cfg": {"x": 1, "y": 2}}, {"cfg": {"y": 9, "z": 3}}) == {"cfg": {"x": 1, "y": 9, "z": 3}}
+    sea base = {"a": {"x": 1}}
+    sea fusion = profunda(base, {"a": {"y": 2}})
+    afirma base == {"a": {"x": 1}}
+    afirma fusion == {"a": {"x": 1, "y": 2}}
+    sea filas = por_clave([{"id": 1, "n": "a"}, {"id": 2, "n": "b"}], [{"id": 2, "n": "B", "extra": 5}, {"id": 3, "n": "c"}], "id")
+    afirma largo(filas) == 3
+    afirma filas[1] == {"id": 2, "n": "B", "extra": 5}
+    afirma filas[2]["n"] == "c"
+    afirma unir_listas([1, 2, 2], [2, 3, 1]) == [1, 2, 3]
+    afirma unir_listas([], ["a"]) == ["a"]
+    afirma deep_merge({"a": 1}, {"a": 2}) == {"a": 2}
+    afirma union_lists([1], [1, 2]) == [1, 2]
+}

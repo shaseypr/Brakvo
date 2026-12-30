@@ -1,0 +1,66 @@
+// brakvo:es
+// modulo: responsive | responsive-tools | funciones: punto_quiebre=breakpoint,es_movil=is_mobile,columnas=columns,media_query=media_query,ancho_contenedor=container_width
+// Responsive: puntos de quiebre, columnas, media queries y contenedor.
+
+funcion punto_quiebre(ancho) {
+    si ancho < 640 { retorna "movil" }
+    si ancho < 1024 { retorna "tableta" }
+    si ancho < 1440 { retorna "escritorio" }
+    retorna "grande"
+}
+
+funcion es_movil(ancho) {
+    retorna ancho < 640
+}
+
+funcion columnas(ancho) {
+    si ancho < 640 { retorna 1 }
+    si ancho < 1024 { retorna 2 }
+    si ancho < 1440 { retorna 3 }
+    retorna 4
+}
+
+funcion media_query(nombre) {
+    si nombre == "movil" { retorna "@media (max-width: 639px)" }
+    si nombre == "tableta" { retorna "@media (min-width: 640px) and (max-width: 1023px)" }
+    si nombre == "escritorio" { retorna "@media (min-width: 1024px) and (max-width: 1439px)" }
+    si nombre == "grande" { retorna "@media (min-width: 1440px)" }
+    retorna ""
+}
+
+funcion ancho_contenedor(ancho) {
+    sea disponible = ancho - 32
+    si disponible > 1200 { retorna 1200 }
+    si disponible < 0 { retorna 0 }
+    retorna disponible
+}
+
+sea breakpoint = punto_quiebre
+sea is_mobile = es_movil
+sea columns = columnas
+sea media_query = media_query
+sea container_width = ancho_contenedor
+
+prueba "responsive" {
+    afirma punto_quiebre(375) == "movil"
+    afirma punto_quiebre(639) == "movil"
+    afirma punto_quiebre(640) == "tableta"
+    afirma punto_quiebre(1024) == "escritorio"
+    afirma punto_quiebre(1440) == "grande"
+    afirma es_movil(375) == verdadero
+    afirma es_movil(800) == falso
+    afirma columnas(375) == 1
+    afirma columnas(800) == 2
+    afirma columnas(1200) == 3
+    afirma columnas(1600) == 4
+    afirma media_query("movil") == "@media (max-width: 639px)"
+    afirma media_query("grande") == "@media (min-width: 1440px)"
+    afirma media_query("inventado") == ""
+    afirma ancho_contenedor(375) == 343
+    afirma ancho_contenedor(2000) == 1200
+    afirma ancho_contenedor(20) == 0
+    afirma breakpoint(375) == "movil"
+    afirma is_mobile(375) == verdadero
+    afirma columns(1200) == 3
+    afirma container_width(2000) == 1200
+}

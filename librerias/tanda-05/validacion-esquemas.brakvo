@@ -1,0 +1,69 @@
+// brakvo:es
+// modulo: validacion-esquemas | schema-validation | funciones: validar=validate,requeridos=required,tipos=types_of
+// Validar un objeto contra un esquema campo -> tipo esperado ("texto",
+// "numero", "entero", "decimal", "booleano", "lista", "mapa", "nulo").
+// validar retorna la lista de errores; vacia si todo esta bien.
+
+funcion _tipo(v) {
+    si v == nulo { retorna "nulo" }
+    si v == verdadero || v == falso { retorna "booleano" }
+    si v == texto(v) { retorna "texto" }
+    si texto(v)[0] == "[" { retorna "lista" }
+    si texto(v)[0] == "{" { retorna "mapa" }
+    si v % 1 == 0 { retorna "entero" }
+    retorna "decimal"
+}
+
+funcion _tiene(mapa, clave) {
+    para k en claves(mapa) { si k == clave { retorna verdadero } }
+    retorna falso
+}
+
+funcion _cumple(valor, esperado) {
+    sea real = _tipo(valor)
+    si esperado == "numero" { retorna real == "entero" || real == "decimal" }
+    retorna real == esperado
+}
+
+funcion validar(objeto, esquema) {
+    sea errores = []
+    para campo en claves(esquema) {
+        si !_tiene(objeto, campo) {
+            agregar(errores, "falta: " + campo)
+        } sino si !_cumple(objeto[campo], esquema[campo]) {
+            agregar(errores, "tipo: " + campo + " espera " + esquema[campo] + " y es " + _tipo(objeto[campo]))
+        }
+    }
+    retorna errores
+}
+
+funcion requeridos(objeto, campos) {
+    sea faltantes = []
+    para campo en campos {
+        si !_tiene(objeto, campo) { agregar(faltantes, campo) }
+    }
+    retorna faltantes
+}
+
+funcion tipos(objeto) {
+    sea salida = {}
+    para campo en claves(objeto) { salida[campo] = _tipo(objeto[campo]) }
+    retorna salida
+}
+
+sea validate = validar
+sea required = requeridos
+sea types_of = tipos
+
+prueba "validacion-esquemas" {
+    sea esquema = {"nombre": "texto", "edad": "numero", "activo": "booleano"}
+    afirma validar({"nombre": "Ana", "edad": 30, "activo": verdadero}, esquema) == []
+    afirma validar({"nombre": "Ana", "edad": 30.5, "activo": falso}, esquema) == []
+    afirma validar({"edad": 30, "activo": verdadero}, esquema) == ["falta: nombre"]
+    afirma validar({"nombre": 5, "edad": 30, "activo": verdadero}, esquema) == ["tipo: nombre espera texto y es entero"]
+    afirma requeridos({"a": 1}, ["a", "b", "c"]) == ["b", "c"]
+    afirma requeridos({"a": 1, "b": 2}, ["a", "b"]) == []
+    afirma tipos({"n": "x", "e": 3, "d": 1.5, "l": [1], "m": {"a": 1}}) == {"n": "texto", "e": "entero", "d": "decimal", "l": "lista", "m": "mapa"}
+    afirma validate({"x": "y"}, {"x": "texto"}) == []
+    afirma types_of({"a": nulo})["a"] == "nulo"
+}

@@ -1,0 +1,75 @@
+// brakvo:es
+// modulo: pivotes | pivots | funciones: crear=create,columnas=columns,total_fila=row_total
+// Tabla pivote fila x columna sumando un campo valor. Las claves de fila
+// y columna son el valor convertido a texto.
+
+funcion _tiene(mapa, clave) {
+    para k en claves(mapa) { si k == clave { retorna verdadero } }
+    retorna falso
+}
+
+funcion _valor_texto(fila, campo) {
+    si _tiene(fila, campo) { retorna texto(fila[campo]) }
+    retorna texto(nulo)
+}
+
+funcion crear(filas, campo_fila, campo_columna, campo_valor) {
+    sea tabla = {}
+    para fila en filas {
+        sea f = _valor_texto(fila, campo_fila)
+        sea c = _valor_texto(fila, campo_columna)
+        si !_tiene(tabla, f) { tabla[f] = {} }
+        si !_tiene(tabla[f], c) { tabla[f][c] = 0 }
+        si _tiene(fila, campo_valor) {
+            tabla[f][c] = tabla[f][c] + fila[campo_valor]
+        }
+    }
+    retorna tabla
+}
+
+funcion columnas(tabla) {
+    sea salida = []
+    para f en claves(tabla) {
+        para c en claves(tabla[f]) {
+            sea visto = falso
+            para x en salida { si x == c { visto = verdadero } }
+            si !visto { agregar(salida, c) }
+        }
+    }
+    para i en 0..largo(salida) {
+        para j en 0..largo(salida) - 1 - i {
+            si salida[j] > salida[j + 1] {
+                sea temporal = salida[j]
+                salida[j] = salida[j + 1]
+                salida[j + 1] = temporal
+            }
+        }
+    }
+    retorna salida
+}
+
+funcion total_fila(tabla, fila) {
+    si !_tiene(tabla, fila) { retorna 0 }
+    sea suma = 0
+    para c en claves(tabla[fila]) { suma = suma + tabla[fila][c] }
+    retorna suma
+}
+
+sea create = crear
+sea columns = columnas
+sea row_total = total_fila
+
+prueba "pivotes" {
+    sea filas = [{"mes": "ene", "producto": "a", "venta": 10}, {"mes": "ene", "producto": "b", "venta": 3}, {"mes": "feb", "producto": "a", "venta": 7}, {"mes": "ene", "producto": "a", "venta": 2}]
+    sea tabla = crear(filas, "mes", "producto", "venta")
+    afirma tabla["ene"]["a"] == 12
+    afirma tabla["ene"]["b"] == 3
+    afirma tabla["feb"]["a"] == 7
+    afirma columnas(tabla) == ["a", "b"]
+    afirma total_fila(tabla, "ene") == 15
+    afirma total_fila(tabla, "feb") == 7
+    afirma total_fila(tabla, "mar") == 0
+    afirma crear([], "mes", "producto", "venta") == {}
+    afirma columns(tabla) == ["a", "b"]
+    afirma row_total(tabla, "ene") == 15
+}

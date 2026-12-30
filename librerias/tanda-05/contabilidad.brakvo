@@ -1,0 +1,59 @@
+// brakvo:es
+// modulo: contabilidad | accounting | funciones: debe_haber=debit_credit,saldo=balance,cuadra=is_balanced,por_cuenta=by_account
+// Contabilidad: asientos {cuenta, debe, haber}, totales, saldo y cuadre.
+
+funcion _red2(n) {
+    si n >= 0 { retorna entero(n * 100 + 0.5) / 100 }
+    retorna 0 - entero((0 - n) * 100 + 0.5) / 100
+}
+
+funcion debe_haber(asientos) {
+    sea debe = 0
+    sea haber = 0
+    para a en asientos { debe = debe + a["debe"]; haber = haber + a["haber"] }
+    retorna {"debe": _red2(debe), "haber": _red2(haber)}
+}
+
+funcion saldo(asientos, cuenta) {
+    sea suma = 0
+    para a en asientos {
+        si a["cuenta"] == cuenta { suma = suma + a["debe"] - a["haber"] }
+    }
+    retorna _red2(suma)
+}
+
+funcion cuadra(asientos) {
+    sea totales = debe_haber(asientos)
+    retorna totales["debe"] > 0 && totales["debe"] == totales["haber"]
+}
+
+funcion por_cuenta(asientos) {
+    sea salida = {}
+    para a en asientos {
+        sea visto = falso
+        para clave en claves(salida) { si clave == a["cuenta"] { visto = verdadero } }
+        si visto == falso { salida[a["cuenta"]] = saldo(asientos, a["cuenta"]) }
+    }
+    retorna salida
+}
+
+sea debit_credit = debe_haber
+sea balance = saldo
+sea is_balanced = cuadra
+sea by_account = por_cuenta
+
+prueba "contabilidad" {
+    sea asientos = [{"cuenta": "caja", "debe": 100, "haber": 0}, {"cuenta": "ventas", "debe": 0, "haber": 100}, {"cuenta": "caja", "debe": 0, "haber": 30}, {"cuenta": "gastos", "debe": 30, "haber": 0}]
+    afirma debe_haber(asientos) == {"debe": 130, "haber": 130}
+    afirma saldo(asientos, "caja") == 70
+    afirma saldo(asientos, "ventas") == -100
+    afirma saldo(asientos, "otra") == 0
+    afirma cuadra(asientos) == verdadero
+    afirma cuadra([{"cuenta": "caja", "debe": 50, "haber": 0}]) == falso
+    afirma cuadra([]) == falso
+    afirma por_cuenta(asientos)["gastos"] == 30
+    afirma por_cuenta(asientos)["caja"] == 70
+    afirma balance(asientos, "caja") == 70
+    afirma is_balanced(asientos) == verdadero
+    afirma by_account(asientos)["ventas"] == -100
+}

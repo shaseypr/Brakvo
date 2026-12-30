@@ -1,0 +1,70 @@
+// brakvo:es
+// modulo: deduplicacion | deduplication | funciones: unicos=unique,por_clave=by_key,duplicados=duplicates,contar_duplicados=count_duplicates
+// Quitar duplicados por valor o por clave de fila, conservando la primera
+// aparicion y el orden original.
+
+funcion _contiene(lista, valor) {
+    para x en lista { si x == valor { retorna verdadero } }
+    retorna falso
+}
+
+funcion _tiene(mapa, clave) {
+    para k en claves(mapa) { si k == clave { retorna verdadero } }
+    retorna falso
+}
+
+funcion unicos(lista) {
+    sea salida = []
+    para x en lista {
+        si !_contiene(salida, x) { agregar(salida, x) }
+    }
+    retorna salida
+}
+
+funcion por_clave(filas, clave) {
+    sea salida = []
+    sea vistos = []
+    para fila en filas {
+        sea valor = nulo
+        si _tiene(fila, clave) { valor = fila[clave] }
+        si !_contiene(vistos, valor) {
+            agregar(vistos, valor)
+            agregar(salida, fila)
+        }
+    }
+    retorna salida
+}
+
+funcion duplicados(lista) {
+    sea vistos = []
+    sea salida = []
+    para x en lista {
+        si _contiene(vistos, x) && !_contiene(salida, x) { agregar(salida, x) }
+        agregar(vistos, x)
+    }
+    retorna salida
+}
+
+funcion contar_duplicados(lista) {
+    retorna largo(lista) - largo(unicos(lista))
+}
+
+sea unique = unicos
+sea by_key = por_clave
+sea duplicates = duplicados
+sea count_duplicates = contar_duplicados
+
+prueba "deduplicacion" {
+    afirma unicos([1, 2, 2, 3, 1, 4]) == [1, 2, 3, 4]
+    afirma unicos(["a", "a", "b"]) == ["a", "b"]
+    afirma unicos([]) == []
+    sea filas = [{"id": 1, "n": "a"}, {"id": 2, "n": "b"}, {"id": 1, "n": "c"}]
+    afirma largo(por_clave(filas, "id")) == 2
+    afirma por_clave(filas, "id")[1]["n"] == "b"
+    afirma duplicados([1, 2, 2, 3, 1, 1]) == [2, 1]
+    afirma duplicados([1, 2, 3]) == []
+    afirma contar_duplicados([1, 1, 1, 2, 2]) == 3
+    afirma contar_duplicados([1, 2]) == 0
+    afirma unique([5, 5]) == [5]
+    afirma count_duplicates(["x", "x"]) == 1
+}

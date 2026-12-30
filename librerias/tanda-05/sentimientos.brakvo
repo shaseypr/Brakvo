@@ -1,0 +1,83 @@
+// brakvo:es
+// modulo: sentimientos | sentiment-basics | funciones: puntaje=score,etiqueta=label,es_positivo=is_positive
+// Sentimiento lexico ES/EN: palabras positivas suman 1, negativas restan 1.
+
+funcion _minusculas(t) {
+    sea mayus = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    sea minus = "abcdefghijklmnopqrstuvwxyz"
+    sea salida = ""
+    para i en 0..largo(t) {
+        sea c = t[i]
+        para j en 0..26 { si mayus[j] == c { c = minus[j] } }
+        salida = salida + c
+    }
+    retorna salida
+}
+
+funcion _palabras(t) {
+    sea letras = "abcdefghijklmnopqrstuvwxyz"
+    sea salida = []
+    sea actual = ""
+    sea s = _minusculas(t)
+    para i en 0..largo(s) {
+        sea es_letra = falso
+        para j en 0..26 { si letras[j] == s[i] { es_letra = verdadero } }
+        si es_letra { actual = actual + s[i] }
+        sino {
+            si largo(actual) > 0 { agregar(salida, actual); actual = "" }
+        }
+    }
+    si largo(actual) > 0 { agregar(salida, actual) }
+    retorna salida
+}
+
+funcion _en(palabra, lista) {
+    para p en lista { si p == palabra { retorna verdadero } }
+    retorna falso
+}
+
+funcion puntaje(entrada) {
+    sea positivas = ["bueno", "buena", "excelente", "feliz", "amor", "gusta",
+        "genial", "perfecto", "perfecta", "gracias", "mejor", "encanta",
+        "good", "great", "excellent", "happy", "love", "awesome", "perfect", "best", "thanks"]
+    sea negativas = ["malo", "mala", "terrible", "odio", "triste", "horrible",
+        "peor", "error", "feo", "fea", "bad", "awful", "hate", "sad", "worst", "ugly"]
+    sea total = 0
+    para palabra en _palabras(entrada) {
+        si _en(palabra, positivas) { total = total + 1 }
+        si _en(palabra, negativas) { total = total - 1 }
+    }
+    retorna total
+}
+
+funcion etiqueta(entrada) {
+    sea p = puntaje(entrada)
+    si p > 0 { retorna "positivo" }
+    si p < 0 { retorna "negativo" }
+    retorna "neutral"
+}
+
+funcion es_positivo(entrada) {
+    retorna puntaje(entrada) > 0
+}
+
+sea score = puntaje
+sea label = etiqueta
+sea is_positive = es_positivo
+
+prueba "sentimientos" {
+    afirma puntaje("Esto es bueno y excelente") == 2
+    afirma puntaje("good great happy") == 3
+    afirma puntaje("malo terrible odio") == 0 - 3
+    afirma puntaje("bad sad") == 0 - 2
+    afirma puntaje("bueno pero malo") == 0
+    afirma puntaje("la casa es grande") == 0
+    afirma etiqueta("Me encanta, gracias") == "positivo"
+    afirma etiqueta("I hate this awful thing") == "negativo"
+    afirma etiqueta("una mesa") == "neutral"
+    afirma es_positivo("genial perfecto") == verdadero
+    afirma es_positivo("triste") == falso
+    afirma score("love it, best ever") == 2
+    afirma label("horrible") == "negativo"
+    afirma is_positive("feliz") == verdadero
+}

@@ -1,0 +1,58 @@
+// brakvo:es
+// modulo: cuentas-cobrar | accounts-receivable | funciones: total_pendiente=total_due,vencidas=overdue,dias_vencida=days_overdue,antiguedad=aging
+// Cuentas por cobrar: facturas {cliente, monto, vence_en} en dias; negativo = vencida.
+
+funcion _red2(n) {
+    si n >= 0 { retorna entero(n * 100 + 0.5) / 100 }
+    retorna 0 - entero((0 - n) * 100 + 0.5) / 100
+}
+
+funcion _total(facturas) {
+    sea suma = 0
+    para f en facturas { suma = suma + f["monto"] }
+    retorna _red2(suma)
+}
+
+funcion total_pendiente(facturas) { retorna _total(facturas) }
+
+funcion vencidas(facturas) {
+    sea salida = []
+    para f en facturas { si f["vence_en"] < 0 { agregar(salida, f) } }
+    retorna salida
+}
+
+funcion dias_vencida(factura) {
+    si factura["vence_en"] >= 0 { retorna 0 }
+    retorna 0 - factura["vence_en"]
+}
+
+funcion antiguedad(facturas) {
+    sea salida = {"corriente": 0, "vencida_1_30": 0, "vencida_31_60": 0, "vencida_mas_60": 0}
+    para f en facturas {
+        sea dias = dias_vencida(f)
+        si dias == 0 { salida["corriente"] = salida["corriente"] + f["monto"] }
+        sino si dias <= 30 { salida["vencida_1_30"] = salida["vencida_1_30"] + f["monto"] }
+        sino si dias <= 60 { salida["vencida_31_60"] = salida["vencida_31_60"] + f["monto"] }
+        sino { salida["vencida_mas_60"] = salida["vencida_mas_60"] + f["monto"] }
+    }
+    retorna salida
+}
+
+sea total_due = total_pendiente
+sea overdue = vencidas
+sea days_overdue = dias_vencida
+sea aging = antiguedad
+
+prueba "cuentas-cobrar" {
+    sea facturas = [{"cliente": "Ana", "monto": 100, "vence_en": 10}, {"cliente": "Luis", "monto": 200, "vence_en": -5}, {"cliente": "Eva", "monto": 300, "vence_en": -45}, {"cliente": "Max", "monto": 50, "vence_en": -90}]
+    afirma total_pendiente(facturas) == 650
+    afirma largo(vencidas(facturas)) == 3
+    afirma vencidas(facturas)[0]["cliente"] == "Luis"
+    afirma dias_vencida(facturas[1]) == 5
+    afirma dias_vencida(facturas[0]) == 0
+    afirma antiguedad(facturas) == {"corriente": 100, "vencida_1_30": 200, "vencida_31_60": 300, "vencida_mas_60": 50}
+    afirma total_due(facturas) == 650
+    afirma largo(overdue(facturas)) == 3
+    afirma days_overdue(facturas[3]) == 90
+    afirma aging([])["corriente"] == 0
+}

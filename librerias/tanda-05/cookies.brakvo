@@ -1,0 +1,89 @@
+// brakvo:es
+// modulo: cookies | web-cookies | funciones: crear=create,leer=parse,obtener=get,borrar=remove,es_valida=is_valid
+// Cookies web: crear con Max-Age y SameSite, leer, obtener y borrar.
+
+funcion _recortar(t) {
+    sea inicio = 0
+    sea fin = largo(t)
+    mientras inicio < fin && t[inicio] == " " { inicio = inicio + 1 }
+    mientras fin > inicio && t[fin - 1] == " " { fin = fin - 1 }
+    sea salida = ""
+    para i en inicio..fin { salida = salida + t[i] }
+    retorna salida
+}
+
+funcion _tiene_caracter(t, buscados) {
+    para i en 0..largo(t) {
+        para j en 0..largo(buscados) { si t[i] == buscados[j] { retorna verdadero } }
+    }
+    retorna falso
+}
+
+funcion es_valida(nombre, valor) {
+    si largo(nombre) == 0 { retorna falso }
+    si _tiene_caracter(nombre, " =;,\t\n") { retorna falso }
+    si _tiene_caracter(texto(valor), ";\n") { retorna falso }
+    retorna verdadero
+}
+
+funcion crear(nombre, valor, dias) {
+    sea salida = nombre + "=" + texto(valor)
+    si dias > 0 { salida = salida + "; Max-Age=" + texto(entero(dias * 86400)) }
+    retorna salida + "; Path=/; SameSite=Lax"
+}
+
+funcion leer(entrada) {
+    sea salida = {}
+    sea partes = []
+    sea actual = ""
+    para i en 0..largo(entrada) {
+        si entrada[i] == ";" { agregar(partes, actual); actual = "" }
+        sino { actual = actual + entrada[i] }
+    }
+    si largo(actual) > 0 { agregar(partes, actual) }
+    para parte en partes {
+        sea limpia = _recortar(parte)
+        sea pos = 0 - 1
+        para i en 0..largo(limpia) { si limpia[i] == "=" && pos < 0 { pos = i } }
+        si pos > 0 {
+            salida[_recortar(limpia[0..pos])] = _recortar(limpia[(pos + 1)..largo(limpia)])
+        }
+    }
+    retorna salida
+}
+
+funcion obtener(entrada, nombre) {
+    sea mapa = leer(entrada)
+    para k en claves(mapa) { si k == nombre { retorna mapa[k] } }
+    retorna nulo
+}
+
+funcion borrar(nombre) {
+    retorna nombre + "=; Max-Age=0; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT"
+}
+
+sea create = crear
+sea parse = leer
+sea get = obtener
+sea remove = borrar
+sea is_valid = es_valida
+
+prueba "cookies" {
+    afirma crear("sesion", "abc", 1) == "sesion=abc; Max-Age=86400; Path=/; SameSite=Lax"
+    afirma crear("sesion", "abc", 0) == "sesion=abc; Path=/; SameSite=Lax"
+    afirma crear("tema", "oscuro", 30) == "tema=oscuro; Max-Age=2592000; Path=/; SameSite=Lax"
+    afirma leer("a=1; b=2")["a"] == "1"
+    afirma leer("a=1; b=2")["b"] == "2"
+    afirma obtener("tema=oscuro; idioma=es", "idioma") == "es"
+    afirma obtener("tema=oscuro", "falta") == nulo
+    afirma borrar("sesion") == "sesion=; Max-Age=0; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT"
+    afirma es_valida("sesion", "abc") == verdadero
+    afirma es_valida("mal nombre", "abc") == falso
+    afirma es_valida("", "abc") == falso
+    afirma es_valida("ok", "a;b") == falso
+    afirma create("x", "y", 0) == "x=y; Path=/; SameSite=Lax"
+    afirma parse("x=y")["x"] == "y"
+    afirma get("x=y", "x") == "y"
+    afirma largo(remove("x")) > 10
+    afirma is_valid("x", "y") == verdadero
+}

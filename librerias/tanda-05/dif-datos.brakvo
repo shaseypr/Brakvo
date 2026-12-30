@@ -1,0 +1,97 @@
+// brakvo:es
+// modulo: dif-datos | data-diff | funciones: objetos=diff_objects,listas=diff_lists,iguales=equal
+// Diferencias entre objetos (campo -> antes/despues, nulo si falta) y
+// entre listas (agregados/quitados contando repeticiones), e igualdad
+// profunda de listas y mapas anidados.
+
+funcion _tiene(mapa, clave) {
+    para k en claves(mapa) { si k == clave { retorna verdadero } }
+    retorna falso
+}
+
+funcion _es_lista(v) {
+    si v == nulo || v == verdadero || v == falso || v == texto(v) { retorna falso }
+    retorna texto(v)[0] == "["
+}
+
+funcion _es_mapa(v) {
+    si v == nulo || v == verdadero || v == falso || v == texto(v) { retorna falso }
+    retorna texto(v)[0] == "{"
+}
+
+funcion iguales(a, b) {
+    si _es_lista(a) && _es_lista(b) {
+        si largo(a) != largo(b) { retorna falso }
+        para i en 0..largo(a) {
+            si !iguales(a[i], b[i]) { retorna falso }
+        }
+        retorna verdadero
+    }
+    si _es_mapa(a) && _es_mapa(b) {
+        si largo(claves(a)) != largo(claves(b)) { retorna falso }
+        para k en claves(a) {
+            si !_tiene(b, k) || !iguales(a[k], b[k]) { retorna falso }
+        }
+        retorna verdadero
+    }
+    retorna a == b
+}
+
+funcion objetos(a, b) {
+    sea salida = {}
+    para k en claves(a) {
+        si !_tiene(b, k) {
+            salida[k] = {"antes": a[k], "despues": nulo}
+        } sino si !iguales(a[k], b[k]) {
+            salida[k] = {"antes": a[k], "despues": b[k]}
+        }
+    }
+    para k en claves(b) {
+        si !_tiene(a, k) {
+            salida[k] = {"antes": nulo, "despues": b[k]}
+        }
+    }
+    retorna salida
+}
+
+funcion _quitar_uno(lista, valor) {
+    sea salida = []
+    sea quitado = falso
+    para x en lista {
+        si !quitado && iguales(x, valor) { quitado = verdadero }
+        sino { agregar(salida, x) }
+    }
+    retorna salida
+}
+
+funcion listas(a, b) {
+    sea resto_b = []
+    para x en b { agregar(resto_b, x) }
+    sea quitados = []
+    para x en a {
+        sea antes = largo(resto_b)
+        resto_b = _quitar_uno(resto_b, x)
+        si largo(resto_b) == antes { agregar(quitados, x) }
+    }
+    retorna {"agregados": resto_b, "quitados": quitados}
+}
+
+sea diff_objects = objetos
+sea diff_lists = listas
+sea equal = iguales
+
+prueba "dif-datos" {
+    sea dif = objetos({"a": 1, "b": 2, "c": 3}, {"a": 1, "b": 9, "d": 4})
+    afirma dif["b"] == {"antes": 2, "despues": 9}
+    afirma dif["c"] == {"antes": 3, "despues": nulo}
+    afirma dif["d"] == {"antes": nulo, "despues": 4}
+    afirma objetos({"a": 1}, {"a": 1}) == {}
+    afirma listas([1, 2, 2, 3], [2, 3, 4]) == {"agregados": [4], "quitados": [1, 2]}
+    afirma listas([1, 2], [1, 2]) == {"agregados": [], "quitados": []}
+    afirma iguales({"a": [1, {"b": 2}]}, {"a": [1, {"b": 2}]}) == verdadero
+    afirma iguales([1, [2]], [1, [3]]) == falso
+    afirma iguales("x", "x") == verdadero
+    afirma iguales(1, "1") == falso
+    afirma diff_lists([1], [1, 2])["agregados"] == [2]
+    afirma equal([1, 2], [1, 2]) == verdadero
+}

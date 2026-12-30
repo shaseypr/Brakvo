@@ -1,0 +1,63 @@
+// brakvo:es
+// modulo: modales | modals | funciones: crear=create,abrir=open,cerrar=close,alternar=toggle,html=modal_html
+// Modales: crear, abrir, cerrar, alternar y HTML de dialogo accesible.
+
+funcion _esc(t) {
+    sea salida = ""
+    para i en 0..largo(t) {
+        si t[i] == "&" { salida = salida + "&amp;" }
+        sino si t[i] == "<" { salida = salida + "&lt;" }
+        sino si t[i] == ">" { salida = salida + "&gt;" }
+        sino si t[i] == "\"" { salida = salida + "&quot;" }
+        sino { salida = salida + t[i] }
+    }
+    retorna salida
+}
+
+funcion crear(id, titulo) {
+    retorna {"id": id, "titulo": titulo, "abierto": falso}
+}
+
+funcion abrir(modal) {
+    modal["abierto"] = verdadero
+    retorna modal
+}
+
+funcion cerrar(modal) {
+    modal["abierto"] = falso
+    retorna modal
+}
+
+funcion alternar(modal) {
+    modal["abierto"] = !modal["abierto"]
+    retorna modal
+}
+
+funcion html(modal) {
+    sea oculto = ""
+    si !modal["abierto"] { oculto = " hidden" }
+    retorna "<div class=\"modal\" id=\"" + _esc(modal["id"]) + "\" role=\"dialog\" aria-modal=\"true\" aria-label=\"" + _esc(modal["titulo"]) + "\"" + oculto + "><h2>" + _esc(modal["titulo"]) + "</h2></div>"
+}
+
+sea create = crear
+sea open = abrir
+sea close = cerrar
+sea toggle = alternar
+sea modal_html = html
+
+prueba "modales" {
+    sea m = crear("aviso", "Hola")
+    afirma m["abierto"] == falso
+    afirma abrir(m)["abierto"] == verdadero
+    afirma cerrar(m)["abierto"] == falso
+    afirma alternar(m)["abierto"] == verdadero
+    afirma alternar(m)["abierto"] == falso
+    afirma html(m) == "<div class=\"modal\" id=\"aviso\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Hola\" hidden><h2>Hola</h2></div>"
+    abrir(m)
+    afirma html(m) == "<div class=\"modal\" id=\"aviso\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Hola\"><h2>Hola</h2></div>"
+    sea n = create("x", "Titulo")
+    afirma open(n)["abierto"] == verdadero
+    afirma close(n)["abierto"] == falso
+    afirma toggle(n)["abierto"] == verdadero
+    afirma largo(modal_html(n)) > 40
+}

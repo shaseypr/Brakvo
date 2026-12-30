@@ -1,0 +1,51 @@
+// brakvo:es
+// modulo: comisiones | commissions | funciones: monto=amount,escalonada=tiered,neta=net,meta_alcanzada=goal_met
+// Comisiones: monto plano, escalonada por tramos, neta tras retencion y meta.
+
+funcion _red2(n) {
+    si n >= 0 { retorna entero(n * 100 + 0.5) / 100 }
+    retorna 0 - entero((0 - n) * 100 + 0.5) / 100
+}
+
+funcion monto(ventas, porcentaje_comision) {
+    retorna _red2(ventas * porcentaje_comision / 100)
+}
+
+funcion escalonada(ventas) {
+    sea total = 0
+    sea tramo1 = minimo(ventas, 1000)
+    total = total + tramo1 * 0.05
+    si ventas > 1000 { total = total + minimo(ventas - 1000, 4000) * 0.08 }
+    si ventas > 5000 { total = total + (ventas - 5000) * 0.12 }
+    retorna _red2(total)
+}
+
+funcion neta(comision_bruta, retencion_pct) {
+    retorna _red2(comision_bruta * (1 - retencion_pct / 100))
+}
+
+funcion meta_alcanzada(ventas, meta) {
+    retorna meta > 0 && ventas >= meta
+}
+
+sea amount = monto
+sea tiered = escalonada
+sea net = neta
+sea goal_met = meta_alcanzada
+
+prueba "comisiones" {
+    afirma monto(1000, 10) == 100
+    afirma monto(500, 0) == 0
+    afirma escalonada(1000) == 50
+    afirma escalonada(3000) == 210
+    afirma escalonada(6000) == 490
+    afirma escalonada(0) == 0
+    afirma neta(100, 10) == 90
+    afirma neta(200, 25) == 150
+    afirma meta_alcanzada(5000, 5000) == verdadero
+    afirma meta_alcanzada(4999, 5000) == falso
+    afirma amount(200, 15) == 30
+    afirma tiered(5000) == 370
+    afirma net(100, 20) == 80
+    afirma goal_met(6000, 5000) == verdadero
+}

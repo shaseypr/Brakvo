@@ -1,0 +1,61 @@
+// brakvo:es
+// modulo: alertas-ui | ui-alerts | funciones: html=alert_html,icono=icon,es_tipo=is_type,clase=class_name
+// Alertas UI: HTML con rol alert, icono y clase por tipo.
+
+funcion _esc(t) {
+    sea salida = ""
+    para i en 0..largo(t) {
+        si t[i] == "&" { salida = salida + "&amp;" }
+        sino si t[i] == "<" { salida = salida + "&lt;" }
+        sino si t[i] == ">" { salida = salida + "&gt;" }
+        sino si t[i] == "\"" { salida = salida + "&quot;" }
+        sino { salida = salida + t[i] }
+    }
+    retorna salida
+}
+
+funcion es_tipo(tipo) {
+    retorna tipo == "exito" || tipo == "error" || tipo == "aviso" || tipo == "info"
+}
+
+funcion _tipo(t) {
+    si es_tipo(t) { retorna t }
+    retorna "info"
+}
+
+funcion icono(tipo) {
+    si tipo == "exito" { retorna "OK" }
+    si tipo == "error" { retorna "X" }
+    si tipo == "aviso" { retorna "!" }
+    retorna "i"
+}
+
+funcion clase(tipo) {
+    retorna "alerta alerta-" + _tipo(tipo)
+}
+
+funcion html(tipo, mensaje) {
+    retorna "<div class=\"" + clase(tipo) + "\" role=\"alert\"><span class=\"alerta-icono\">" + icono(_tipo(tipo)) + "</span>" + _esc(mensaje) + "</div>"
+}
+
+sea alert_html = html
+sea icon = icono
+sea is_type = es_tipo
+sea class_name = clase
+
+prueba "alertas-ui" {
+    afirma es_tipo("exito") == verdadero
+    afirma es_tipo("malo") == falso
+    afirma icono("exito") == "OK"
+    afirma icono("error") == "X"
+    afirma icono("aviso") == "!"
+    afirma icono("info") == "i"
+    afirma clase("error") == "alerta alerta-error"
+    afirma clase("malo") == "alerta alerta-info"
+    afirma html("exito", "Guardado") == "<div class=\"alerta alerta-exito\" role=\"alert\"><span class=\"alerta-icono\">OK</span>Guardado</div>"
+    afirma html("malo", "<b>") == "<div class=\"alerta alerta-info\" role=\"alert\"><span class=\"alerta-icono\">i</span>&lt;b&gt;</div>"
+    afirma alert_html("aviso", "Ojo") == html("aviso", "Ojo")
+    afirma icon("error") == "X"
+    afirma is_type("info") == verdadero
+    afirma class_name("aviso") == "alerta alerta-aviso"
+}

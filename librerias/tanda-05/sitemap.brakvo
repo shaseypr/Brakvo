@@ -1,0 +1,78 @@
+// brakvo:es
+// modulo: sitemap | sitemap-tools | funciones: xml=sitemap_xml,es_valida=is_valid_url,prioridad=priority,frecuencia=changefreq
+// Sitemap: XML de URLs con prioridad y frecuencia de cambio.
+
+funcion _empieza(t, prefijo) {
+    si largo(t) < largo(prefijo) { retorna falso }
+    para i en 0..largo(prefijo) { si t[i] != prefijo[i] { retorna falso } }
+    retorna verdadero
+}
+
+funcion _escapar(t) {
+    sea salida = ""
+    para i en 0..largo(t) {
+        sea c = t[i]
+        si c == "&" { salida = salida + "&amp;" }
+        sino si c == "<" { salida = salida + "&lt;" }
+        sino si c == ">" { salida = salida + "&gt;" }
+        sino { salida = salida + c }
+    }
+    retorna salida
+}
+
+funcion es_valida(url) {
+    si _empieza(url, "https://") == falso && _empieza(url, "http://") == falso { retorna falso }
+    sea punto = falso
+    para i en 8..largo(url) {
+        si url[i] == " " { retorna falso }
+        si url[i] == "." { punto = verdadero }
+    }
+    retorna punto && largo(url) > 12
+}
+
+funcion prioridad(nivel) {
+    si nivel == "alta" { retorna 1 }
+    si nivel == "media" { retorna 0.5 }
+    retorna 0.1
+}
+
+funcion frecuencia(dias) {
+    si dias <= 1 { retorna "daily" }
+    si dias <= 7 { retorna "weekly" }
+    si dias <= 31 { retorna "monthly" }
+    retorna "yearly"
+}
+
+funcion xml(entradas) {
+    sea salida = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">"
+    para e en entradas {
+        salida = salida + "<url><loc>" + _escapar(e["url"]) + "</loc>"
+        salida = salida + "<changefreq>" + e["frecuencia"] + "</changefreq>"
+        salida = salida + "<priority>" + texto(e["prioridad"]) + "</priority></url>"
+    }
+    retorna salida + "</urlset>"
+}
+
+sea sitemap_xml = xml
+sea is_valid_url = es_valida
+sea priority = prioridad
+sea changefreq = frecuencia
+
+prueba "sitemap" {
+    afirma es_valida("https://ejemplo.com") == verdadero
+    afirma es_valida("http://ejemplo.com/pagina") == verdadero
+    afirma es_valida("ejemplo.com") == falso
+    afirma es_valida("https://ejemplo") == falso
+    afirma prioridad("alta") == 1
+    afirma prioridad("media") == 0.5
+    afirma prioridad("baja") == 0.1
+    afirma frecuencia(1) == "daily"
+    afirma frecuencia(7) == "weekly"
+    afirma frecuencia(30) == "monthly"
+    afirma frecuencia(365) == "yearly"
+    afirma xml([{"url": "https://e.com", "prioridad": 1, "frecuencia": "daily"}]) == "<?xml version=\"1.0\" encoding=\"UTF-8\"?><urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"><url><loc>https://e.com</loc><changefreq>daily</changefreq><priority>1</priority></url></urlset>"
+    afirma xml([]) == "<?xml version=\"1.0\" encoding=\"UTF-8\"?><urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"></urlset>"
+    afirma is_valid_url("https://e.com") == verdadero
+    afirma priority("alta") == 1
+    afirma changefreq(7) == "weekly"
+}

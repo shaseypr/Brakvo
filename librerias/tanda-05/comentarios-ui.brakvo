@@ -1,0 +1,69 @@
+// brakvo:es
+// modulo: comentarios-ui | ui-comments | funciones: html=comment_html,contar_palabras=word_count,es_valido=is_valid,tiempo_relativo=relative_time
+// Comentarios: HTML seguro escapado, conteo, validez y tiempo relativo.
+
+funcion html(comentario) {
+    sea salida = ""
+    para i en 0..largo(comentario) {
+        sea c = comentario[i]
+        si c == "&" { salida = salida + "&amp;" }
+        sino si c == "<" { salida = salida + "&lt;" }
+        sino si c == ">" { salida = salida + "&gt;" }
+        sino si c == "\"" { salida = salida + "&quot;" }
+        sino si c == "\n" { salida = salida + "<br>" }
+        sino { salida = salida + c }
+    }
+    retorna salida
+}
+
+funcion contar_palabras(comentario) {
+    sea total = 0
+    sea dentro = falso
+    para i en 0..largo(comentario) {
+        si comentario[i] == " " || comentario[i] == "\n" || comentario[i] == "\t" {
+            dentro = falso
+        } sino si dentro == falso {
+            dentro = verdadero
+            total = total + 1
+        }
+    }
+    retorna total
+}
+
+funcion es_valido(comentario, minimo_largo, maximo_largo) {
+    sea limpio = 0
+    para i en 0..largo(comentario) {
+        si comentario[i] != " " && comentario[i] != "\n" { limpio = limpio + 1 }
+    }
+    retorna limpio >= minimo_largo && largo(comentario) <= maximo_largo
+}
+
+funcion tiempo_relativo(segundos) {
+    si segundos < 60 { retorna "ahora" }
+    si segundos < 3600 { retorna "hace " + texto(entero(segundos / 60)) + " min" }
+    si segundos < 86400 { retorna "hace " + texto(entero(segundos / 3600)) + " h" }
+    retorna "hace " + texto(entero(segundos / 86400)) + " d"
+}
+
+sea comment_html = html
+sea word_count = contar_palabras
+sea is_valid = es_valido
+sea relative_time = tiempo_relativo
+
+prueba "comentarios-ui" {
+    afirma html("<b>Hola & \"tu\"</b>") == "&lt;b&gt;Hola &amp; &quot;tu&quot;&lt;/b&gt;"
+    afirma html("linea1\nlinea2") == "linea1<br>linea2"
+    afirma contar_palabras("hola mundo de nuevo") == 4
+    afirma contar_palabras("  hola   mundo  ") == 2
+    afirma contar_palabras("") == 0
+    afirma es_valido("hola", 2, 100) == verdadero
+    afirma es_valido("   ", 1, 100) == falso
+    afirma es_valido("hola mundo", 1, 5) == falso
+    afirma tiempo_relativo(30) == "ahora"
+    afirma tiempo_relativo(300) == "hace 5 min"
+    afirma tiempo_relativo(7200) == "hace 2 h"
+    afirma tiempo_relativo(259200) == "hace 3 d"
+    afirma comment_html("<script>") == "&lt;script&gt;"
+    afirma word_count("uno dos tres") == 3
+    afirma relative_time(60) == "hace 1 min"
+}

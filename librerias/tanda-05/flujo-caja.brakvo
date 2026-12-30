@@ -1,0 +1,58 @@
+// brakvo:es
+// modulo: flujo-caja | cash-flow | funciones: neto=net,acumulado=cumulative,promedio_mensual=monthly_average,meses_reserva=runway_months,es_positivo=is_positive
+// Flujo de caja: neto, acumulado mes a mes, promedio y meses de reserva.
+
+funcion _red2(n) {
+    si n >= 0 { retorna entero(n * 100 + 0.5) / 100 }
+    retorna 0 - entero((0 - n) * 100 + 0.5) / 100
+}
+
+funcion neto(flujos) {
+    sea suma = 0
+    para f en flujos { suma = suma + f }
+    retorna _red2(suma)
+}
+
+funcion acumulado(flujos) {
+    sea salida = []
+    sea suma = 0
+    para f en flujos { suma = suma + f; agregar(salida, _red2(suma)) }
+    retorna salida
+}
+
+funcion promedio_mensual(flujos) {
+    si largo(flujos) == 0 { retorna 0 }
+    retorna _red2(neto(flujos) / largo(flujos))
+}
+
+funcion meses_reserva(saldo, gasto_mensual) {
+    si gasto_mensual <= 0 { retorna 0 }
+    retorna _red2(saldo / gasto_mensual)
+}
+
+funcion es_positivo(flujos) {
+    retorna neto(flujos) > 0
+}
+
+sea net = neto
+sea cumulative = acumulado
+sea monthly_average = promedio_mensual
+sea runway_months = meses_reserva
+sea is_positive = es_positivo
+
+prueba "flujo-caja" {
+    sea flujos = [1000, -400, 600, -200]
+    afirma neto(flujos) == 1000
+    afirma neto([]) == 0
+    afirma acumulado(flujos) == [1000, 600, 1200, 1000]
+    afirma promedio_mensual(flujos) == 250
+    afirma promedio_mensual([]) == 0
+    afirma meses_reserva(6000, 1000) == 6
+    afirma meses_reserva(1500, 1000) == 1.5
+    afirma meses_reserva(100, 0) == 0
+    afirma es_positivo(flujos) == verdadero
+    afirma es_positivo([-100, 50]) == falso
+    afirma net(flujos) == 1000
+    afirma cumulative([10, -3]) == [10, 7]
+    afirma runway_months(3000, 500) == 6
+}

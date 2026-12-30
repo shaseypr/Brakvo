@@ -1,0 +1,70 @@
+// brakvo:es
+// modulo: meta-etiquetas | meta-tags | funciones: descripcion=description,og=open_graph,twitter=twitter_card,canonica=canonical
+// Meta etiquetas: descripcion, Open Graph, Twitter Card y canonica escapadas.
+
+funcion _escapar(t) {
+    sea salida = ""
+    para i en 0..largo(t) {
+        sea c = t[i]
+        si c == "&" { salida = salida + "&amp;" }
+        sino si c == "<" { salida = salida + "&lt;" }
+        sino si c == ">" { salida = salida + "&gt;" }
+        sino si c == "\"" { salida = salida + "&quot;" }
+        sino { salida = salida + c }
+    }
+    retorna salida
+}
+
+funcion _recortar_a(t, maximo_largo) {
+    si largo(t) <= maximo_largo { retorna t }
+    sea salida = ""
+    para i en 0..maximo_largo { salida = salida + t[i] }
+    retorna salida
+}
+
+funcion descripcion(texto_desc) {
+    retorna "<meta name=\"description\" content=\"" + _escapar(_recortar_a(texto_desc, 160)) + "\">"
+}
+
+funcion og(titulo, texto_desc, url, imagen) {
+    sea salida = "<meta property=\"og:title\" content=\"" + _escapar(titulo) + "\">"
+    salida = salida + "<meta property=\"og:description\" content=\"" + _escapar(_recortar_a(texto_desc, 200)) + "\">"
+    salida = salida + "<meta property=\"og:url\" content=\"" + _escapar(url) + "\">"
+    si largo(imagen) > 0 {
+        salida = salida + "<meta property=\"og:image\" content=\"" + _escapar(imagen) + "\">"
+    }
+    retorna salida
+}
+
+funcion twitter(titulo, texto_desc, imagen) {
+    sea tipo = "summary"
+    si largo(imagen) > 0 { tipo = "summary_large_image" }
+    sea salida = "<meta name=\"twitter:card\" content=\"" + tipo + "\">"
+    salida = salida + "<meta name=\"twitter:title\" content=\"" + _escapar(titulo) + "\">"
+    salida = salida + "<meta name=\"twitter:description\" content=\"" + _escapar(_recortar_a(texto_desc, 200)) + "\">"
+    si largo(imagen) > 0 {
+        salida = salida + "<meta name=\"twitter:image\" content=\"" + _escapar(imagen) + "\">"
+    }
+    retorna salida
+}
+
+funcion canonica(url) {
+    retorna "<link rel=\"canonical\" href=\"" + _escapar(url) + "\">"
+}
+
+sea description = descripcion
+sea open_graph = og
+sea twitter_card = twitter
+sea canonical = canonica
+
+prueba "meta-etiquetas" {
+    afirma descripcion("Hola mundo") == "<meta name=\"description\" content=\"Hola mundo\">"
+    afirma descripcion("A & B") == "<meta name=\"description\" content=\"A &amp; B\">"
+    afirma og("Titulo", "Desc", "https://e.com", "") == "<meta property=\"og:title\" content=\"Titulo\"><meta property=\"og:description\" content=\"Desc\"><meta property=\"og:url\" content=\"https://e.com\">"
+    afirma og("T", "D", "https://e.com", "https://e.com/i.jpg") == "<meta property=\"og:title\" content=\"T\"><meta property=\"og:description\" content=\"D\"><meta property=\"og:url\" content=\"https://e.com\"><meta property=\"og:image\" content=\"https://e.com/i.jpg\">"
+    afirma twitter("T", "D", "") == "<meta name=\"twitter:card\" content=\"summary\"><meta name=\"twitter:title\" content=\"T\"><meta name=\"twitter:description\" content=\"D\">"
+    afirma twitter("T", "D", "i.jpg") == "<meta name=\"twitter:card\" content=\"summary_large_image\"><meta name=\"twitter:title\" content=\"T\"><meta name=\"twitter:description\" content=\"D\"><meta name=\"twitter:image\" content=\"i.jpg\">"
+    afirma canonica("https://e.com/pagina") == "<link rel=\"canonical\" href=\"https://e.com/pagina\">"
+    afirma description("Hola") == descripcion("Hola")
+    afirma canonical("https://e.com") == canonica("https://e.com")
+}

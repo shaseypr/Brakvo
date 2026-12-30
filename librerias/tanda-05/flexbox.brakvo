@@ -1,0 +1,54 @@
+// brakvo:es
+// modulo: flexbox | flexbox-tools | funciones: contenedor=container,centrar=center_css,crecer=grow_css,orden=order_css
+// Flexbox CSS: contenedor, centrado, crecimiento y orden.
+
+funcion _direccion(d) {
+    si d == "column" || d == "columna" { retorna "column" }
+    si d == "row-reverse" || d == "column-reverse" { retorna d }
+    retorna "row"
+}
+
+funcion _alineacion(a) {
+    si a == "flex-start" || a == "inicio" { retorna "flex-start" }
+    si a == "flex-end" || a == "fin" { retorna "flex-end" }
+    si a == "stretch" || a == "estirar" { retorna "stretch" }
+    si a == "baseline" { retorna "baseline" }
+    retorna "center"
+}
+
+funcion contenedor(direccion, alineacion, brecha) {
+    sea b = maximo(0, brecha)
+    retorna "display:flex;flex-direction:" + _direccion(direccion) + ";align-items:" + _alineacion(alineacion) + ";gap:" + texto(b) + "px"
+}
+
+funcion centrar() {
+    retorna "display:flex;align-items:center;justify-content:center"
+}
+
+funcion crecer(factor) {
+    retorna "flex-grow:" + texto(maximo(0, factor))
+}
+
+funcion orden(numero) {
+    retorna "order:" + texto(entero(numero))
+}
+
+sea container = contenedor
+sea center_css = centrar
+sea grow_css = crecer
+sea order_css = orden
+
+prueba "flexbox" {
+    afirma contenedor("row", "center", 8) == "display:flex;flex-direction:row;align-items:center;gap:8px"
+    afirma contenedor("columna", "inicio", 0) == "display:flex;flex-direction:column;align-items:flex-start;gap:0px"
+    afirma contenedor("malo", "malo", 0 - 4) == "display:flex;flex-direction:row;align-items:center;gap:0px"
+    afirma centrar() == "display:flex;align-items:center;justify-content:center"
+    afirma crecer(2) == "flex-grow:2"
+    afirma crecer(0 - 1) == "flex-grow:0"
+    afirma orden(3) == "order:3"
+    afirma orden(0 - 2) == "order:-2"
+    afirma container("column", "stretch", 16) == "display:flex;flex-direction:column;align-items:stretch;gap:16px"
+    afirma center_css() == centrar()
+    afirma grow_css(1) == "flex-grow:1"
+    afirma order_css(0) == "order:0"
+}

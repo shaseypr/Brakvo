@@ -1,0 +1,64 @@
+// brakvo:es
+// modulo: agrupacion | grouping | funciones: por=by,conteo=count_by,suma_por=sum_by
+// Agrupar filas (mapas) por el valor de una clave y contar o sumar por
+// grupo. Las claves del resultado son el valor convertido a texto.
+
+funcion _tiene(mapa, clave) {
+    para k en claves(mapa) { si k == clave { retorna verdadero } }
+    retorna falso
+}
+
+funcion _clave_grupo(fila, clave) {
+    si _tiene(fila, clave) { retorna texto(fila[clave]) }
+    retorna texto(nulo)
+}
+
+funcion por(filas, clave) {
+    sea salida = {}
+    para fila en filas {
+        sea grupo = _clave_grupo(fila, clave)
+        si !_tiene(salida, grupo) { salida[grupo] = [] }
+        sea lista_grupo = salida[grupo]
+        agregar(lista_grupo, fila)
+        salida[grupo] = lista_grupo
+    }
+    retorna salida
+}
+
+funcion conteo(filas, clave) {
+    sea salida = {}
+    para fila en filas {
+        sea grupo = _clave_grupo(fila, clave)
+        si !_tiene(salida, grupo) { salida[grupo] = 0 }
+        salida[grupo] = salida[grupo] + 1
+    }
+    retorna salida
+}
+
+funcion suma_por(filas, clave, campo) {
+    sea salida = {}
+    para fila en filas {
+        sea grupo = _clave_grupo(fila, clave)
+        si !_tiene(salida, grupo) { salida[grupo] = 0 }
+        si _tiene(fila, campo) { salida[grupo] = salida[grupo] + fila[campo] }
+    }
+    retorna salida
+}
+
+sea by = por
+sea count_by = conteo
+sea sum_by = suma_por
+
+prueba "agrupacion" {
+    sea filas = [{"ciudad": "Juncos", "venta": 10}, {"ciudad": "Humacao", "venta": 5}, {"ciudad": "Juncos", "venta": 7}]
+    afirma largo(por(filas, "ciudad")["Juncos"]) == 2
+    afirma largo(por(filas, "ciudad")["Humacao"]) == 1
+    afirma conteo(filas, "ciudad")["Juncos"] == 2
+    afirma conteo(filas, "ciudad")["Humacao"] == 1
+    afirma suma_por(filas, "ciudad", "venta")["Juncos"] == 17
+    afirma suma_por(filas, "ciudad", "venta")["Humacao"] == 5
+    afirma suma_por(filas, "ciudad", "otro")["Juncos"] == 0
+    afirma conteo([], "ciudad") == {}
+    afirma count_by(filas, "ciudad")["Juncos"] == 2
+    afirma sum_by(filas, "ciudad", "venta")["Juncos"] == 17
+}

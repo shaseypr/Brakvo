@@ -1,0 +1,52 @@
+// brakvo:es
+// modulo: balances | balance-sheets | funciones: activo_total=total_assets,pasivo_total=total_liabilities,patrimonio=equity,cuadra=is_balanced,razon_corriente=current_ratio
+// Balance general: activos, pasivos, patrimonio, cuadre y razon corriente.
+
+funcion _red2(n) {
+    si n >= 0 { retorna entero(n * 100 + 0.5) / 100 }
+    retorna 0 - entero((0 - n) * 100 + 0.5) / 100
+}
+
+funcion _suma(valores) {
+    sea suma = 0
+    para v en valores { suma = suma + v }
+    retorna _red2(suma)
+}
+
+funcion activo_total(activos) { retorna _suma(activos) }
+
+funcion pasivo_total(pasivos) { retorna _suma(pasivos) }
+
+funcion patrimonio(activos, pasivos) {
+    retorna _red2(activo_total(activos) - pasivo_total(pasivos))
+}
+
+funcion cuadra(activos, pasivos, patrimonio_valor) {
+    retorna _red2(pasivo_total(pasivos) + patrimonio_valor) == activo_total(activos)
+}
+
+funcion razon_corriente(activo_corriente, pasivo_corriente) {
+    si pasivo_corriente <= 0 { retorna 0 }
+    retorna _red2(activo_corriente / pasivo_corriente)
+}
+
+sea total_assets = activo_total
+sea total_liabilities = pasivo_total
+sea equity = patrimonio
+sea is_balanced = cuadra
+sea current_ratio = razon_corriente
+
+prueba "balances" {
+    afirma activo_total([1000, 500, 250]) == 1750
+    afirma pasivo_total([400, 100]) == 500
+    afirma patrimonio([1000, 500], [400, 100]) == 1000
+    afirma patrimonio([100], [300]) == -200
+    afirma cuadra([1500], [500], 1000) == verdadero
+    afirma cuadra([1500], [500], 900) == falso
+    afirma razon_corriente(2000, 1000) == 2
+    afirma razon_corriente(1500, 1000) == 1.5
+    afirma razon_corriente(100, 0) == 0
+    afirma total_assets([10, 20]) == 30
+    afirma equity([1000], [250]) == 750
+    afirma current_ratio(300, 200) == 1.5
+}

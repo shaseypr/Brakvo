@@ -1,0 +1,99 @@
+// brakvo:es
+// modulo: resumen-texto | text-summary | funciones: primeras_oraciones=first_sentences,recortar=truncate,oraciones=sentences,lectura_minutos=reading_minutes
+// Resumen de texto: primeras oraciones, recorte limpio y tiempo de lectura.
+
+funcion _recortar_espacios(t) {
+    sea inicio = 0
+    sea fin = largo(t)
+    mientras inicio < fin && (t[inicio] == " " || t[inicio] == "\n" || t[inicio] == "\t") { inicio = inicio + 1 }
+    mientras fin > inicio && (t[fin - 1] == " " || t[fin - 1] == "\n" || t[fin - 1] == "\t") { fin = fin - 1 }
+    sea salida = ""
+    para i en inicio..fin { salida = salida + t[i] }
+    retorna salida
+}
+
+funcion oraciones(entrada) {
+    sea salida = []
+    sea actual = ""
+    para i en 0..largo(entrada) {
+        sea c = entrada[i]
+        si c == "." || c == "!" || c == "?" {
+            sea limpia = _recortar_espacios(actual)
+            si largo(limpia) > 0 { agregar(salida, limpia) }
+            actual = ""
+        } sino { actual = actual + c }
+    }
+    sea resto = _recortar_espacios(actual)
+    si largo(resto) > 0 { agregar(salida, resto) }
+    retorna salida
+}
+
+funcion primeras_oraciones(entrada, cantidad) {
+    sea lista = oraciones(entrada)
+    sea salida = ""
+    sea tomadas = 0
+    para o en lista {
+        si tomadas < cantidad {
+            si tomadas > 0 { salida = salida + " " }
+            salida = salida + o + "."
+            tomadas = tomadas + 1
+        }
+    }
+    retorna salida
+}
+
+funcion recortar(entrada, maximo) {
+    si maximo <= 3 { retorna entrada[0..maximo] }
+    si largo(entrada) <= maximo { retorna entrada }
+    sea limite = maximo - 3
+    sea corte = limite
+    sea i = limite
+    mientras i > 0 {
+        si entrada[i] == " " { corte = i; i = 0 }
+        sino { i = i - 1 }
+    }
+    sea salida = ""
+    para j en 0..corte { salida = salida + entrada[j] }
+    retorna _recortar_espacios(salida) + "..."
+}
+
+funcion lectura_minutos(entrada) {
+    sea palabras = 0
+    sea dentro = falso
+    para i en 0..largo(entrada) {
+        si entrada[i] == " " || entrada[i] == "\n" || entrada[i] == "\t" { dentro = falso }
+        sino {
+            si !dentro { palabras = palabras + 1; dentro = verdadero }
+        }
+    }
+    si palabras == 0 { retorna 0 }
+    sea minutos = entero((palabras + 199) / 200)
+    si minutos < 1 { retorna 1 }
+    retorna minutos
+}
+
+sea first_sentences = primeras_oraciones
+sea truncate = recortar
+sea sentences = oraciones
+sea reading_minutes = lectura_minutos
+
+prueba "resumen-texto" {
+    afirma oraciones("Uno. Dos! Tres?") == ["Uno", "Dos", "Tres"]
+    afirma oraciones("Sin punto final") == ["Sin punto final"]
+    afirma oraciones("") == []
+    afirma primeras_oraciones("Uno. Dos. Tres.", 2) == "Uno. Dos."
+    afirma primeras_oraciones("Uno. Dos.", 5) == "Uno. Dos."
+    afirma primeras_oraciones("", 2) == ""
+    afirma recortar("hola mundo bonito", 20) == "hola mundo bonito"
+    afirma recortar("hola mundo bonito", 12) == "hola..."
+    afirma largo(recortar("una frase muy larga de verdad", 15)) <= 15
+    afirma lectura_minutos("") == 0
+    afirma lectura_minutos("una dos tres") == 1
+    sea largo_texto = ""
+    para i en 0..401 { largo_texto = largo_texto + "palabra " }
+    afirma lectura_minutos(largo_texto) == 3
+    afirma first_sentences("A. B. C.", 1) == "A."
+    afirma truncate("abcdef", 10) == "abcdef"
+    afirma sentences("Hi. Bye.") == ["Hi", "Bye"]
+    afirma reading_minutes("hello world") == 1
+}

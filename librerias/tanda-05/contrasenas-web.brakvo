@@ -1,0 +1,111 @@
+// brakvo:es
+// modulo: contrasenas-web | web-passwords | funciones: fortaleza=strength,nivel=level,cumple=meets_policy,sugerencias=suggestions,entropia_bits=entropy_bits
+// Contrasenas web: fortaleza 0..4, nivel, politica, sugerencias y entropia.
+
+funcion _tiene(clave, conjunto) {
+    para i en 0..largo(clave) {
+        para j en 0..largo(conjunto) {
+            si clave[i] == conjunto[j] { retorna verdadero }
+        }
+    }
+    retorna falso
+}
+
+funcion _clases(clave) {
+    sea total = 0
+    si _tiene(clave, "abcdefghijklmnopqrstuvwxyz") { total = total + 1 }
+    si _tiene(clave, "ABCDEFGHIJKLMNOPQRSTUVWXYZ") { total = total + 1 }
+    si _tiene(clave, "0123456789") { total = total + 1 }
+    si _tiene(clave, "!@#$%&*?._-") { total = total + 1 }
+    retorna total
+}
+
+funcion fortaleza(clave) {
+    sea puntos = 0
+    si largo(clave) >= 8 { puntos = puntos + 1 }
+    si largo(clave) >= 12 { puntos = puntos + 1 }
+    si _clases(clave) >= 3 { puntos = puntos + 1 }
+    si _clases(clave) == 4 && largo(clave) >= 10 { puntos = puntos + 1 }
+    retorna puntos
+}
+
+funcion nivel(clave) {
+    sea f = fortaleza(clave)
+    si f <= 1 { retorna "debil" }
+    si f == 2 { retorna "media" }
+    si f == 3 { retorna "fuerte" }
+    retorna "muy fuerte"
+}
+
+funcion cumple(clave, minimo_largo) {
+    retorna largo(clave) >= minimo_largo && _clases(clave) >= 3
+}
+
+funcion sugerencias(clave) {
+    sea salida = []
+    si largo(clave) < 12 { agregar(salida, "Usa al menos 12 caracteres") }
+    si !_tiene(clave, "abcdefghijklmnopqrstuvwxyz") { agregar(salida, "Agrega minusculas") }
+    si !_tiene(clave, "ABCDEFGHIJKLMNOPQRSTUVWXYZ") { agregar(salida, "Agrega mayusculas") }
+    si !_tiene(clave, "0123456789") { agregar(salida, "Agrega numeros") }
+    si !_tiene(clave, "!@#$%&*?._-") { agregar(salida, "Agrega simbolos") }
+    retorna salida
+}
+
+funcion _log2(numero) {
+    sea resultado = 0
+    sea valor = numero
+    mientras valor >= 2 {
+        valor = valor / 2
+        resultado = resultado + 1
+    }
+    sea fraccion = 0.5
+    para i en 0..12 {
+        valor = valor * valor
+        si valor >= 2 {
+            valor = valor / 2
+            resultado = resultado + fraccion
+        }
+        fraccion = fraccion / 2
+    }
+    retorna resultado
+}
+
+funcion entropia_bits(clave) {
+    sea conjunto = 0
+    si _tiene(clave, "abcdefghijklmnopqrstuvwxyz") { conjunto = conjunto + 26 }
+    si _tiene(clave, "ABCDEFGHIJKLMNOPQRSTUVWXYZ") { conjunto = conjunto + 26 }
+    si _tiene(clave, "0123456789") { conjunto = conjunto + 10 }
+    si _tiene(clave, "!@#$%&*?._-") { conjunto = conjunto + 11 }
+    si conjunto == 0 { retorna 0 }
+    sea bits = largo(clave) * _log2(conjunto)
+    retorna entero(bits * 10 + 0.5) / 10
+}
+
+sea strength = fortaleza
+sea level = nivel
+sea meets_policy = cumple
+sea suggestions = sugerencias
+sea entropy_bits = entropia_bits
+
+prueba "contrasenas-web" {
+    afirma fortaleza("abc") == 0
+    afirma fortaleza("abcdefgh") == 1
+    afirma fortaleza("Abcdefg1") == 2
+    afirma fortaleza("Abcdefg1!xyz") == 4
+    afirma nivel("abc") == "debil"
+    afirma nivel("Abcdefg1") == "media"
+    afirma nivel("Abcdefg1!xyz") == "muy fuerte"
+    afirma cumple("Abcdefg1!xyz", 12) == verdadero
+    afirma cumple("abcdefgh", 8) == falso
+    afirma cumple("Abc1", 8) == falso
+    afirma sugerencias("Abcdefg1!xyz") == []
+    afirma largo(sugerencias("abc")) == 4
+    afirma entropia_bits("") == 0
+    afirma entropia_bits("Abcdefg1!xyz") > 70
+    afirma entropia_bits("aaaaaaaaaaaa") < entropia_bits("Abcdefg1!xyz")
+    afirma strength("Abcdefg1!xyz") == 4
+    afirma level("abc") == "debil"
+    afirma meets_policy("Abcdefg1!xyz", 12) == verdadero
+    afirma suggestions("Abcdefg1!xyz") == []
+    afirma entropy_bits("Abcdefg1!xyz") > 70
+}

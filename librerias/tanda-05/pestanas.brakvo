@@ -1,0 +1,70 @@
+// brakvo:es
+// modulo: pestanas | ui-tabs | funciones: crear=create,activar=activate,siguiente=next,html=tabs_html,es_activa=is_active
+// Pestanas UI: crear, activar, avanzar circular y HTML con roles.
+
+funcion _esc(t) {
+    sea salida = ""
+    para i en 0..largo(t) {
+        si t[i] == "&" { salida = salida + "&amp;" }
+        sino si t[i] == "<" { salida = salida + "&lt;" }
+        sino si t[i] == ">" { salida = salida + "&gt;" }
+        sino si t[i] == "\"" { salida = salida + "&quot;" }
+        sino { salida = salida + t[i] }
+    }
+    retorna salida
+}
+
+funcion crear(etiquetas) {
+    retorna {"etiquetas": etiquetas, "activa": 0}
+}
+
+funcion activar(estado, indice) {
+    si largo(estado["etiquetas"]) == 0 {
+        estado["activa"] = 0
+        retorna estado
+    }
+    estado["activa"] = minimo(largo(estado["etiquetas"]) - 1, maximo(0, entero(indice)))
+    retorna estado
+}
+
+funcion siguiente(estado) {
+    si largo(estado["etiquetas"]) == 0 { retorna estado }
+    estado["activa"] = (estado["activa"] + 1) % largo(estado["etiquetas"])
+    retorna estado
+}
+
+funcion es_activa(estado, indice) {
+    retorna estado["activa"] == indice
+}
+
+funcion html(estado) {
+    sea salida = "<div role=\"tablist\">"
+    para i en 0..largo(estado["etiquetas"]) {
+        sea sel = "false"
+        si es_activa(estado, i) { sel = "true" }
+        salida = salida + "<button role=\"tab\" aria-selected=\"" + sel + "\">" + _esc(estado["etiquetas"][i]) + "</button>"
+    }
+    retorna salida + "</div>"
+}
+
+sea create = crear
+sea activate = activar
+sea next = siguiente
+sea tabs_html = html
+sea is_active = es_activa
+
+prueba "pestanas" {
+    sea p = crear(["Uno", "Dos", "Tres"])
+    afirma p["activa"] == 0
+    afirma es_activa(p, 0) == verdadero
+    afirma activar(p, 2)["activa"] == 2
+    afirma activar(p, 99)["activa"] == 2
+    afirma siguiente(p)["activa"] == 0
+    afirma siguiente(p)["activa"] == 1
+    afirma html(p) == "<div role=\"tablist\"><button role=\"tab\" aria-selected=\"false\">Uno</button><button role=\"tab\" aria-selected=\"true\">Dos</button><button role=\"tab\" aria-selected=\"false\">Tres</button></div>"
+    sea q = create(["A", "B"])
+    afirma activate(q, 1)["activa"] == 1
+    afirma next(q)["activa"] == 0
+    afirma is_active(q, 0) == verdadero
+    afirma largo(tabs_html(q)) > 30
+}

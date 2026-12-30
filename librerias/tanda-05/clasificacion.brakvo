@@ -1,0 +1,90 @@
+// brakvo:es
+// modulo: clasificacion | classification | funciones: exactitud=accuracy,matriz_confusion=confusion,precision=precision,recuerdo=recall
+// Metricas de clasificacion: exactitud total, matriz de confusion
+// (filas = real, columnas = predicho, en el orden de etiquetas),
+// precision y recuerdo por etiqueta.
+
+funcion exactitud(reales, predichos) {
+    sea n = minimo(largo(reales), largo(predichos))
+    si n == 0 { retorna 0 }
+    sea aciertos = 0
+    para i en 0..n {
+        si reales[i] == predichos[i] { aciertos = aciertos + 1 }
+    }
+    retorna aciertos / n
+}
+
+funcion _indice(etiquetas, valor) {
+    para i en 0..largo(etiquetas) {
+        si etiquetas[i] == valor { retorna i }
+    }
+    retorna 0 - 1
+}
+
+funcion matriz_confusion(reales, predichos, etiquetas) {
+    sea matriz = []
+    para i en 0..largo(etiquetas) {
+        sea fila = []
+        para j en 0..largo(etiquetas) { agregar(fila, 0) }
+        agregar(matriz, fila)
+    }
+    sea n = minimo(largo(reales), largo(predichos))
+    para i en 0..n {
+        sea f = _indice(etiquetas, reales[i])
+        sea c = _indice(etiquetas, predichos[i])
+        si f >= 0 && c >= 0 {
+            sea fila = matriz[f]
+            fila[c] = fila[c] + 1
+            matriz[f] = fila
+        }
+    }
+    retorna matriz
+}
+
+funcion precision(reales, predichos, etiqueta) {
+    sea verdaderos = 0
+    sea predichos_como = 0
+    sea n = minimo(largo(reales), largo(predichos))
+    para i en 0..n {
+        si predichos[i] == etiqueta {
+            predichos_como = predichos_como + 1
+            si reales[i] == etiqueta { verdaderos = verdaderos + 1 }
+        }
+    }
+    si predichos_como == 0 { retorna 0 }
+    retorna verdaderos / predichos_como
+}
+
+funcion recuerdo(reales, predichos, etiqueta) {
+    sea verdaderos = 0
+    sea reales_como = 0
+    sea n = minimo(largo(reales), largo(predichos))
+    para i en 0..n {
+        si reales[i] == etiqueta {
+            reales_como = reales_como + 1
+            si predichos[i] == etiqueta { verdaderos = verdaderos + 1 }
+        }
+    }
+    si reales_como == 0 { retorna 0 }
+    retorna verdaderos / reales_como
+}
+
+sea accuracy = exactitud
+sea confusion = matriz_confusion
+sea recall = recuerdo
+
+prueba "clasificacion" {
+    sea reales = ["si", "si", "no", "no", "si"]
+    sea predichos = ["si", "no", "no", "no", "si"]
+    afirma exactitud(reales, predichos) == 0.8
+    afirma exactitud([], []) == 0
+    afirma matriz_confusion(reales, predichos, ["si", "no"]) == [[2, 1], [0, 2]]
+    afirma absoluto(precision(reales, predichos, "si") - 1) < 0.000001
+    afirma absoluto(precision(reales, predichos, "no") - 2 / 3) < 0.000001
+    afirma absoluto(recuerdo(reales, predichos, "si") - 2 / 3) < 0.000001
+    afirma recuerdo(reales, predichos, "no") == 1
+    afirma precision(reales, predichos, "quizas") == 0
+    afirma accuracy(reales, reales) == 1
+    afirma confusion(reales, reales, ["si", "no"]) == [[3, 0], [0, 2]]
+    afirma recall(reales, predichos, "no") == 1
+}

@@ -1,0 +1,58 @@
+// brakvo:es
+// modulo: recibos | receipts | funciones: numero=number,texto=text,es_valido=is_valid,cambio=change
+// Recibos: numero, texto del recibo, validez y cambio a devolver.
+
+funcion _red2(n) {
+    si n >= 0 { retorna entero(n * 100 + 0.5) / 100 }
+    retorna 0 - entero((0 - n) * 100 + 0.5) / 100
+}
+
+funcion _rellenar(n, ancho) {
+    sea salida = "" + n
+    mientras largo(salida) < ancho { salida = "0" + salida }
+    retorna salida
+}
+
+funcion numero(prefijo, consecutivo) {
+    retorna prefijo + "-" + _rellenar(consecutivo, 6)
+}
+
+funcion _dinero(monto) {
+    sea redondeado = _red2(monto)
+    sea entero_parte = entero(redondeado)
+    sea centavos = entero((redondeado - entero_parte) * 100 + 0.5)
+    retorna "$" + entero_parte + "." + _rellenar(centavos, 2)
+}
+
+funcion texto(cliente, monto, concepto) {
+    retorna "Recibo: " + cliente + " pago " + _dinero(monto) + " por " + concepto
+}
+
+funcion es_valido(monto, cliente) {
+    retorna monto > 0 && largo(cliente) > 0
+}
+
+funcion cambio(pagado, total) {
+    si pagado <= total { retorna 0 }
+    retorna _red2(pagado - total)
+}
+
+sea number = numero
+sea text = texto
+sea is_valid = es_valido
+sea change = cambio
+
+prueba "recibos" {
+    afirma numero("REC", 15) == "REC-000015"
+    afirma texto("Ana", 50, "diseno web") == "Recibo: Ana pago $50.00 por diseno web"
+    afirma texto("Luis", 12.5, "logo") == "Recibo: Luis pago $12.50 por logo"
+    afirma es_valido(50, "Ana") == verdadero
+    afirma es_valido(0, "Ana") == falso
+    afirma es_valido(50, "") == falso
+    afirma cambio(100, 73.5) == 26.5
+    afirma cambio(50, 50) == 0
+    afirma cambio(40, 50) == 0
+    afirma number("R", 1) == "R-000001"
+    afirma text("Eva", 9.99, "libro") == "Recibo: Eva pago $9.99 por libro"
+    afirma change(20, 15) == 5
+}

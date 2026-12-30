@@ -1,0 +1,66 @@
+// brakvo:es
+// modulo: codificacion-categorica | categorical-encoding | funciones: etiquetas=label_encode,uno_caliente=one_hot,categorias=categories
+// Codificar categorias de texto: lista ordenada de categorias, codigos
+// enteros por posicion y vectores uno-caliente (un 1 y el resto 0).
+
+funcion categorias(valores) {
+    sea salida = []
+    para v en valores {
+        sea visto = falso
+        para x en salida { si x == v { visto = verdadero } }
+        si !visto { agregar(salida, v) }
+    }
+    para i en 0..largo(salida) {
+        para j en 0..largo(salida) - 1 - i {
+            si texto(salida[j]) > texto(salida[j + 1]) {
+                sea temporal = salida[j]
+                salida[j] = salida[j + 1]
+                salida[j + 1] = temporal
+            }
+        }
+    }
+    retorna salida
+}
+
+funcion etiquetas(valores) {
+    sea cats = categorias(valores)
+    sea salida = []
+    para v en valores {
+        para i en 0..largo(cats) {
+            si cats[i] == v { agregar(salida, i) }
+        }
+    }
+    retorna salida
+}
+
+funcion uno_caliente(valores) {
+    sea cats = categorias(valores)
+    sea salida = []
+    para v en valores {
+        sea vector = []
+        para i en 0..largo(cats) {
+            si cats[i] == v { agregar(vector, 1) }
+            sino { agregar(vector, 0) }
+        }
+        agregar(salida, vector)
+    }
+    retorna salida
+}
+
+sea label_encode = etiquetas
+sea one_hot = uno_caliente
+sea categories = categorias
+
+prueba "codificacion-categorica" {
+    sea datos = ["rojo", "azul", "rojo", "verde"]
+    afirma categorias(datos) == ["azul", "rojo", "verde"]
+    afirma categorias([]) == []
+    afirma etiquetas(datos) == [1, 0, 1, 2]
+    afirma etiquetas(["b", "a", "b"]) == [1, 0, 1]
+    afirma uno_caliente(["rojo", "azul", "rojo"]) == [[0, 1], [1, 0], [0, 1]]
+    afirma uno_caliente(["solo"]) == [[1]]
+    afirma uno_caliente([]) == []
+    afirma label_encode(["x", "y"]) == [0, 1]
+    afirma categories(["b", "a"]) == ["a", "b"]
+    afirma one_hot(["a", "b"]) == [[1, 0], [0, 1]]
+}

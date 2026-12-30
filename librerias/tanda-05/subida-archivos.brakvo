@@ -1,0 +1,87 @@
+// brakvo:es
+// modulo: subida-archivos | file-uploads | funciones: extension=extension,tipo_permitido=type_allowed,tamano_valido=size_ok,nombre_seguro=safe_name,es_imagen=is_image
+// Subida de archivos: extension, tipo permitido, tamano y nombre seguro.
+
+funcion _minusculas(t) {
+    sea mayus = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    sea minus = "abcdefghijklmnopqrstuvwxyz"
+    sea salida = ""
+    para i en 0..largo(t) {
+        sea c = t[i]
+        para j en 0..26 { si mayus[j] == c { c = minus[j] } }
+        salida = salida + c
+    }
+    retorna salida
+}
+
+funcion extension(nombre) {
+    sea s = _minusculas(texto(nombre))
+    sea pos = 0 - 1
+    para i en 0..largo(s) { si s[i] == "." { pos = i } }
+    si pos <= 0 || pos == largo(s) - 1 { retorna "" }
+    retorna s[(pos + 1)..largo(s)]
+}
+
+funcion tipo_permitido(nombre, permitidas) {
+    sea ext = extension(nombre)
+    para p en permitidas {
+        sea limpia = _minusculas(texto(p))
+        si largo(limpia) > 0 && limpia[0] == "." { limpia = limpia[1..largo(limpia)] }
+        si limpia == ext && largo(ext) > 0 { retorna verdadero }
+    }
+    retorna falso
+}
+
+funcion tamano_valido(bytes, maximo) {
+    retorna bytes > 0 && bytes <= maximo
+}
+
+funcion nombre_seguro(nombre) {
+    sea s = _minusculas(texto(nombre))
+    sea permitidos = "abcdefghijklmnopqrstuvwxyz0123456789-_. "
+    sea salida = ""
+    para i en 0..largo(s) {
+        sea c = s[i]
+        sea ok = falso
+        para j en 0..largo(permitidos) { si permitidos[j] == c { ok = verdadero } }
+        si c == " " || c == "/" { c = "-"; ok = verdadero }
+        si ok { salida = salida + c }
+    }
+    mientras largo(salida) > 0 && (salida[0] == "." || salida[0] == "-") {
+        salida = salida[1..largo(salida)]
+    }
+    si largo(salida) == 0 { retorna "archivo" }
+    retorna salida
+}
+
+funcion es_imagen(nombre) {
+    retorna tipo_permitido(nombre, ["jpg", "jpeg", "png", "gif", "webp", "svg"])
+}
+
+sea extension = extension
+sea type_allowed = tipo_permitido
+sea size_ok = tamano_valido
+sea safe_name = nombre_seguro
+sea is_image = es_imagen
+
+prueba "subida-archivos" {
+    afirma extension("foto.PNG") == "png"
+    afirma extension("archivo.tar.gz") == "gz"
+    afirma extension("sin-extension") == ""
+    afirma extension(".oculto") == ""
+    afirma tipo_permitido("foto.png", ["png", "jpg"]) == verdadero
+    afirma tipo_permitido("foto.png", [".png"]) == verdadero
+    afirma tipo_permitido("programa.exe", ["png", "jpg"]) == falso
+    afirma tamano_valido(1024, 2048) == verdadero
+    afirma tamano_valido(4096, 2048) == falso
+    afirma tamano_valido(0, 2048) == falso
+    afirma nombre_seguro("Mi Foto (1).PNG") == "mi-foto-1.png"
+    afirma nombre_seguro("../../etc/passwd") == "etc-passwd"
+    afirma nombre_seguro("***") == "archivo"
+    afirma es_imagen("foto.webp") == verdadero
+    afirma es_imagen("doc.pdf") == falso
+    afirma type_allowed("a.txt", ["txt"]) == verdadero
+    afirma size_ok(10, 10) == verdadero
+    afirma safe_name("Hola Mundo.txt") == "hola-mundo.txt"
+    afirma is_image("a.svg") == verdadero
+}

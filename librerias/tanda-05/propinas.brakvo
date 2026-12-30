@@ -1,0 +1,46 @@
+// brakvo:es
+// modulo: propinas | tips | funciones: monto=amount,total_con_propina=total_with_tip,por_persona=per_person,sugeridas=suggested
+// Propinas: monto, total con propina, division por persona y sugeridas.
+
+funcion _red2(n) {
+    si n >= 0 { retorna entero(n * 100 + 0.5) / 100 }
+    retorna 0 - entero((0 - n) * 100 + 0.5) / 100
+}
+
+funcion monto(cuenta, porcentaje_propina) {
+    retorna _red2(cuenta * porcentaje_propina / 100)
+}
+
+funcion total_con_propina(cuenta, porcentaje_propina) {
+    retorna _red2(cuenta + monto(cuenta, porcentaje_propina))
+}
+
+funcion por_persona(cuenta, porcentaje_propina, personas) {
+    si personas <= 0 { retorna total_con_propina(cuenta, porcentaje_propina) }
+    retorna _red2(total_con_propina(cuenta, porcentaje_propina) / personas)
+}
+
+funcion sugeridas(cuenta) {
+    retorna [monto(cuenta, 15), monto(cuenta, 18), monto(cuenta, 20)]
+}
+
+sea amount = monto
+sea total_with_tip = total_con_propina
+sea per_person = por_persona
+sea suggested = sugeridas
+
+prueba "propinas" {
+    afirma monto(100, 15) == 15
+    afirma monto(50, 20) == 10
+    afirma total_con_propina(100, 15) == 115
+    afirma total_con_propina(80, 0) == 80
+    afirma por_persona(100, 20, 4) == 30
+    afirma por_persona(90, 0, 3) == 30
+    afirma por_persona(100, 10, 0) == 110
+    afirma sugeridas(100) == [15, 18, 20]
+    afirma sugeridas(50) == [7.5, 9, 10]
+    afirma amount(200, 18) == 36
+    afirma total_with_tip(50, 20) == 60
+    afirma per_person(120, 0, 4) == 30
+    afirma suggested(200) == [30, 36, 40]
+}

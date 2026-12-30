@@ -1,0 +1,71 @@
+// brakvo:es
+// modulo: pwa | pwa-tools | funciones: manifiesto=manifest,es_instalable=is_installable,meta_tema=theme_meta,nombre_corto=short_name
+// PWA: manifiesto JSON, instalabilidad, meta de tema y nombre corto.
+
+funcion _escapar_json(t) {
+    sea salida = ""
+    para i en 0..largo(t) {
+        sea c = t[i]
+        si c == "\"" { salida = salida + "\\\"" }
+        sino si c == "\\" { salida = salida + "\\\\" }
+        sino { salida = salida + c }
+    }
+    retorna salida
+}
+
+funcion nombre_corto(nombre) {
+    sea salida = ""
+    para i en 0..largo(nombre) {
+        si nombre[i] == " " && largo(salida) > 0 { retorna salida }
+        si largo(salida) < 12 && nombre[i] != " " { salida = salida + nombre[i] }
+    }
+    retorna salida
+}
+
+funcion manifiesto(nombre, corto, url_inicio, color) {
+    sea salida = "{\"name\":\"" + _escapar_json(nombre) + "\""
+    salida = salida + ",\"short_name\":\"" + _escapar_json(corto) + "\""
+    salida = salida + ",\"start_url\":\"" + _escapar_json(url_inicio) + "\""
+    salida = salida + ",\"display\":\"standalone\""
+    salida = salida + ",\"theme_color\":\"" + _escapar_json(color) + "\""
+    salida = salida + ",\"background_color\":\"" + _escapar_json(color) + "\"}"
+    retorna salida
+}
+
+funcion es_instalable(datos) {
+    sea tiene_nombre = falso
+    sea tiene_inicio = falso
+    sea tiene_display = falso
+    sea iconos = 0
+    para clave en claves(datos) {
+        si clave == "nombre" && largo(datos[clave]) > 0 { tiene_nombre = verdadero }
+        si clave == "url_inicio" && largo(datos[clave]) > 0 { tiene_inicio = verdadero }
+        si clave == "display" && (datos[clave] == "standalone" || datos[clave] == "fullscreen") { tiene_display = verdadero }
+        si clave == "iconos" { iconos = datos[clave] }
+    }
+    retorna tiene_nombre && tiene_inicio && tiene_display && iconos >= 1
+}
+
+funcion meta_tema(color) {
+    retorna "<meta name=\"theme-color\" content=\"" + color + "\">"
+}
+
+sea manifest = manifiesto
+sea is_installable = es_instalable
+sea theme_meta = meta_tema
+sea short_name = nombre_corto
+
+prueba "pwa" {
+    afirma nombre_corto("Tirale PR Social") == "Tirale"
+    afirma nombre_corto("Brakvo") == "Brakvo"
+    afirma nombre_corto("NombreLarguisimoApp") == "NombreLargui"
+    afirma manifiesto("Tirale PR", "Tirale", "/", "#000000") == "{\"name\":\"Tirale PR\",\"short_name\":\"Tirale\",\"start_url\":\"/\",\"display\":\"standalone\",\"theme_color\":\"#000000\",\"background_color\":\"#000000\"}"
+    afirma es_instalable({"nombre": "App", "url_inicio": "/", "display": "standalone", "iconos": 2}) == verdadero
+    afirma es_instalable({"nombre": "App", "url_inicio": "/", "display": "browser", "iconos": 2}) == falso
+    afirma es_instalable({"nombre": "App", "url_inicio": "/", "display": "standalone", "iconos": 0}) == falso
+    afirma es_instalable({}) == falso
+    afirma meta_tema("#ff0000") == "<meta name=\"theme-color\" content=\"#ff0000\">"
+    afirma short_name("DeUna PR") == "DeUna"
+    afirma theme_meta("#111111") == meta_tema("#111111")
+    afirma is_installable({"nombre": "A", "url_inicio": "/", "display": "fullscreen", "iconos": 1}) == verdadero
+}

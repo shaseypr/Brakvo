@@ -1,0 +1,58 @@
+// brakvo:es
+// modulo: iconos-web | web-icons | funciones: svg=svg_icon,tamano_px=size_px,etiqueta_aria=aria_label,sprite=sprite_use
+// Iconos web: SVG con sprite, tamanos nombrados y etiqueta accesible.
+
+funcion _esc(t) {
+    sea salida = ""
+    para i en 0..largo(t) {
+        si t[i] == "&" { salida = salida + "&amp;" }
+        sino si t[i] == "<" { salida = salida + "&lt;" }
+        sino si t[i] == ">" { salida = salida + "&gt;" }
+        sino si t[i] == "\"" { salida = salida + "&quot;" }
+        sino { salida = salida + t[i] }
+    }
+    retorna salida
+}
+
+funcion tamano_px(nombre) {
+    si nombre == "xs" { retorna 12 }
+    si nombre == "sm" { retorna 16 }
+    si nombre == "md" { retorna 24 }
+    si nombre == "lg" { retorna 32 }
+    si nombre == "xl" { retorna 48 }
+    retorna 24
+}
+
+funcion sprite(nombre) {
+    retorna "<use href=\"#icono-" + _esc(nombre) + "\"></use>"
+}
+
+funcion svg(nombre, tamano) {
+    sea t = tamano
+    si t <= 0 { t = 24 }
+    retorna "<svg class=\"icono icono-" + _esc(nombre) + "\" width=\"" + texto(t) + "\" height=\"" + texto(t) + "\" aria-hidden=\"true\">" + sprite(nombre) + "</svg>"
+}
+
+funcion etiqueta_aria(nombre) {
+    retorna "aria-label=\"" + _esc(nombre) + "\""
+}
+
+sea svg_icon = svg
+sea size_px = tamano_px
+sea aria_label = etiqueta_aria
+sea sprite_use = sprite
+
+prueba "iconos-web" {
+    afirma tamano_px("xs") == 12
+    afirma tamano_px("lg") == 32
+    afirma tamano_px("malo") == 24
+    afirma sprite("casa") == "<use href=\"#icono-casa\"></use>"
+    afirma svg("casa", 24) == "<svg class=\"icono icono-casa\" width=\"24\" height=\"24\" aria-hidden=\"true\"><use href=\"#icono-casa\"></use></svg>"
+    afirma svg("casa", 0) == svg("casa", 24)
+    afirma etiqueta_aria("Inicio") == "aria-label=\"Inicio\""
+    afirma etiqueta_aria("a\"b") == "aria-label=\"a&quot;b\""
+    afirma svg_icon("buscar", 16) == "<svg class=\"icono icono-buscar\" width=\"16\" height=\"16\" aria-hidden=\"true\"><use href=\"#icono-buscar\"></use></svg>"
+    afirma size_px("xl") == 48
+    afirma aria_label("Menu") == "aria-label=\"Menu\""
+    afirma sprite_use("menu") == "<use href=\"#icono-menu\"></use>"
+}

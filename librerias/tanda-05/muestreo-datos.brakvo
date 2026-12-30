@@ -1,0 +1,66 @@
+// brakvo:es
+// modulo: muestreo-datos | data-sampling | funciones: aleatorio=random,sistematico=systematic,porcentaje=percent
+// Muestreo reproducible con semilla (sin reemplazo), sistematico a
+// intervalos iguales y por porcentaje del total.
+
+funcion _siguiente(estado) {
+    sea s = estado % 2147483647
+    si s <= 0 { s = s + 2147483646 }
+    retorna (s * 48271) % 2147483647
+}
+
+funcion aleatorio(lista, cantidad, semilla) {
+    sea copia = []
+    para x en lista { agregar(copia, x) }
+    sea estado = semilla
+    sea i = largo(copia) - 1
+    mientras i > 0 {
+        estado = _siguiente(estado)
+        sea j = estado % (i + 1)
+        sea temporal = copia[i]
+        copia[i] = copia[j]
+        copia[j] = temporal
+        i = i - 1
+    }
+    sea tomar = minimo(cantidad, largo(copia))
+    si tomar < 0 { tomar = 0 }
+    retorna copia[0..tomar]
+}
+
+funcion sistematico(lista, cantidad) {
+    sea salida = []
+    si cantidad <= 0 || largo(lista) == 0 { retorna salida }
+    sea tomar = minimo(cantidad, largo(lista))
+    sea paso = largo(lista) / tomar
+    para i en 0..tomar {
+        agregar(salida, lista[entero(i * paso)])
+    }
+    retorna salida
+}
+
+funcion porcentaje(lista, porciento, semilla) {
+    sea cantidad = entero(largo(lista) * porciento / 100 + 0.5)
+    retorna aleatorio(lista, cantidad, semilla)
+}
+
+sea random = aleatorio
+sea systematic = sistematico
+sea percent = porcentaje
+
+prueba "muestreo-datos" {
+    sea datos = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
+    sea muestra = aleatorio(datos, 4, 42)
+    afirma largo(muestra) == 4
+    afirma aleatorio(datos, 4, 42) == muestra
+    afirma largo(aleatorio(datos, 99, 1)) == 10
+    afirma aleatorio(datos, 0, 1) == []
+    afirma datos == [10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
+    afirma sistematico([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 5) == [1, 3, 5, 7, 9]
+    afirma sistematico([1, 2, 3], 3) == [1, 2, 3]
+    afirma sistematico([1, 2, 3], 0) == []
+    afirma largo(porcentaje(datos, 50, 7)) == 5
+    afirma porcentaje(datos, 50, 7) == porcentaje(datos, 50, 7)
+    afirma largo(porcentaje(datos, 10, 7)) == 1
+    afirma systematic([1, 2, 3, 4], 2) == [1, 3]
+    afirma largo(percent(datos, 100, 3)) == 10
+}

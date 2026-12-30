@@ -1,0 +1,68 @@
+// brakvo:es
+// modulo: vecinos-cercanos | nearest-neighbors | funciones: distancia=distance,mas_cercanos=nearest,clasificar=classify
+// K vecinos mas cercanos: distancia euclidiana, indices de los k puntos
+// mas cercanos a la consulta y clasificacion por voto mayoritario
+// (empate: gana la etiqueta del vecino mas cercano entre las empatadas).
+usar "matematicas"
+
+funcion distancia(a, b) {
+    sea n = minimo(largo(a), largo(b))
+    sea suma = 0
+    para i en 0..n { suma = suma + (a[i] - b[i]) * (a[i] - b[i]) }
+    retorna matematicas.raiz(suma)
+}
+
+funcion mas_cercanos(puntos, consulta, k) {
+    sea indices = []
+    para i en 0..largo(puntos) { agregar(indices, i) }
+    para i en 0..largo(indices) {
+        para j en 0..largo(indices) - 1 - i {
+            si distancia(puntos[indices[j]], consulta) > distancia(puntos[indices[j + 1]], consulta) {
+                sea temporal = indices[j]
+                indices[j] = indices[j + 1]
+                indices[j + 1] = temporal
+            }
+        }
+    }
+    sea tomar = minimo(k, largo(indices))
+    si tomar < 0 { tomar = 0 }
+    retorna indices[0..tomar]
+}
+
+funcion clasificar(puntos, etiquetas, consulta, k) {
+    sea vecinos = mas_cercanos(puntos, consulta, k)
+    si largo(vecinos) == 0 { retorna nulo }
+    sea mejor_etiqueta = etiquetas[vecinos[0]]
+    sea mejor_votos = 0
+    para vecino en vecinos {
+        sea votos = 0
+        para otro_vecino en vecinos {
+            si etiquetas[otro_vecino] == etiquetas[vecino] { votos = votos + 1 }
+        }
+        si votos > mejor_votos {
+            mejor_votos = votos
+            mejor_etiqueta = etiquetas[vecino]
+        }
+    }
+    retorna mejor_etiqueta
+}
+
+sea distance = distancia
+sea nearest = mas_cercanos
+sea classify = clasificar
+
+prueba "vecinos-cercanos" {
+    sea puntos = [[0, 0], [1, 0], [10, 10], [11, 10]]
+    afirma distancia([0, 0], [3, 4]) == 5
+    afirma mas_cercanos(puntos, [0, 1], 2) == [0, 1]
+    afirma mas_cercanos(puntos, [10, 9], 1) == [2]
+    afirma mas_cercanos(puntos, [0, 0], 99) == [0, 1, 2, 3]
+    afirma mas_cercanos([], [0, 0], 3) == []
+    afirma clasificar(puntos, ["a", "a", "b", "b"], [1, 1], 3) == "a"
+    afirma clasificar(puntos, ["a", "a", "b", "b"], [10, 11], 3) == "b"
+    afirma clasificar(puntos, ["a", "b", "b", "b"], [0, 0], 2) == "a"
+    afirma clasificar([], [], [0, 0], 3) == nulo
+    afirma nearest(puntos, [11, 11], 2) == [3, 2]
+    afirma classify(puntos, ["a", "a", "b", "b"], [0, 2], 1) == "a"
+    afirma distance([2], [2]) == 0
+}

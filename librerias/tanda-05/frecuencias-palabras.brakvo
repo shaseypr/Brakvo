@@ -1,0 +1,65 @@
+// brakvo:es
+// modulo: frecuencias-palabras | word-frequencies | funciones: contar=count,mas_comunes=most_common,unicas=unique_words
+// Frecuencias de palabras: conteo por palabra, las mas comunes como
+// lista de {palabra, veces} (empate alfabetico) y palabras unicas.
+
+funcion contar(lista_palabras) {
+    sea salida = {}
+    para palabra en lista_palabras {
+        sea visto = falso
+        para k en claves(salida) { si k == palabra { visto = verdadero } }
+        si !visto { salida[palabra] = 0 }
+        salida[palabra] = salida[palabra] + 1
+    }
+    retorna salida
+}
+
+funcion unicas(lista_palabras) {
+    sea salida = []
+    para palabra en lista_palabras {
+        sea visto = falso
+        para x en salida { si x == palabra { visto = verdadero } }
+        si !visto { agregar(salida, palabra) }
+    }
+    retorna salida
+}
+
+funcion mas_comunes(lista_palabras, n) {
+    sea conteo = contar(lista_palabras)
+    sea entradas = []
+    para palabra en claves(conteo) {
+        agregar(entradas, {"palabra": palabra, "veces": conteo[palabra]})
+    }
+    para i en 0..largo(entradas) {
+        para j en 0..largo(entradas) - 1 - i {
+            sea a = entradas[j]
+            sea b = entradas[j + 1]
+            si a["veces"] < b["veces"] || (a["veces"] == b["veces"] && a["palabra"] > b["palabra"]) {
+                entradas[j] = b
+                entradas[j + 1] = a
+            }
+        }
+    }
+    sea tomar = minimo(n, largo(entradas))
+    si tomar < 0 { tomar = 0 }
+    retorna entradas[0..tomar]
+}
+
+sea count = contar
+sea most_common = mas_comunes
+sea unique_words = unicas
+
+prueba "frecuencias-palabras" {
+    sea datos = ["sol", "luna", "sol", "mar", "sol", "luna"]
+    afirma contar(datos) == {"sol": 3, "luna": 2, "mar": 1}
+    afirma contar([]) == {}
+    afirma unicas(datos) == ["sol", "luna", "mar"]
+    afirma unicas(["a", "a"]) == ["a"]
+    afirma mas_comunes(datos, 2) == [{"palabra": "sol", "veces": 3}, {"palabra": "luna", "veces": 2}]
+    afirma mas_comunes(datos, 99) == [{"palabra": "sol", "veces": 3}, {"palabra": "luna", "veces": 2}, {"palabra": "mar", "veces": 1}]
+    afirma mas_comunes(["b", "a"], 2) == [{"palabra": "a", "veces": 1}, {"palabra": "b", "veces": 1}]
+    afirma mas_comunes(datos, 0) == []
+    afirma count(datos)["sol"] == 3
+    afirma most_common(datos, 1)[0]["palabra"] == "sol"
+    afirma unique_words(datos) == ["sol", "luna", "mar"]
+}

@@ -1,0 +1,160 @@
+// brakvo:es
+// modulo: extraccion-entidades | entity-extraction | funciones: correos=emails,telefonos=phones,enlaces=links,numeros=numbers,menciones=mentions
+// Extraccion de entidades: correos, telefonos, enlaces, numeros y menciones.
+
+funcion _es_digito(c) {
+    sea d = "0123456789"
+    para i en 0..10 { si d[i] == c { retorna verdadero } }
+    retorna falso
+}
+
+funcion _es_letra(c) {
+    sea letras = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    para i en 0..largo(letras) { si letras[i] == c { retorna verdadero } }
+    retorna falso
+}
+
+funcion _tokens(entrada) {
+    sea salida = []
+    sea actual = ""
+    para i en 0..largo(entrada) {
+        sea c = entrada[i]
+        si c == " " || c == "\n" || c == "\t" || c == "," || c == ";" {
+            si largo(actual) > 0 { agregar(salida, actual); actual = "" }
+        } sino { actual = actual + c }
+    }
+    si largo(actual) > 0 { agregar(salida, actual) }
+    retorna salida
+}
+
+funcion _limpiar_bordes(t) {
+    sea inicio = 0
+    sea fin = largo(t)
+    mientras inicio < fin && (t[inicio] == "(" || t[inicio] == "<" || t[inicio] == "\"") { inicio = inicio + 1 }
+    mientras fin > inicio && (t[fin - 1] == ")" || t[fin - 1] == ">" || t[fin - 1] == "." || t[fin - 1] == "\"") { fin = fin - 1 }
+    sea salida = ""
+    para i en inicio..fin { salida = salida + t[i] }
+    retorna salida
+}
+
+funcion _contiene(t, buscado) {
+    si largo(buscado) > largo(t) { retorna falso }
+    para i en 0..(largo(t) - largo(buscado) + 1) {
+        si t[i..(i + largo(buscado))] == buscado { retorna verdadero }
+    }
+    retorna falso
+}
+
+funcion correos(entrada) {
+    sea salida = []
+    para token en _tokens(entrada) {
+        sea t = _limpiar_bordes(token)
+        si _contiene(t, "@") && _contiene(t, ".") { agregar(salida, t) }
+    }
+    retorna salida
+}
+
+funcion enlaces(entrada) {
+    sea salida = []
+    para token en _tokens(entrada) {
+        sea t = _limpiar_bordes(token)
+        si _contiene(t, "http://") || _contiene(t, "https://") || _contiene(t, "www.") {
+            agregar(salida, t)
+        }
+    }
+    retorna salida
+}
+
+funcion menciones(entrada) {
+    sea salida = []
+    para i en 0..largo(entrada) {
+        si entrada[i] == "@" && i + 1 < largo(entrada) && _es_letra(entrada[i + 1]) {
+            sea nombre = "@"
+            sea j = i + 1
+            mientras j < largo(entrada) && (_es_letra(entrada[j]) || _es_digito(entrada[j]) || entrada[j] == "_") {
+                nombre = nombre + entrada[j]
+                j = j + 1
+            }
+            si largo(nombre) > 1 { agregar(salida, nombre) }
+        }
+    }
+    retorna salida
+}
+
+funcion numeros(entrada) {
+    sea salida = []
+    sea i = 0
+    mientras i < largo(entrada) {
+        si _es_digito(entrada[i]) {
+            sea actual = ""
+            sea puntos = 0
+            mientras i < largo(entrada) && (_es_digito(entrada[i]) || (entrada[i] == "." && puntos == 0 && i + 1 < largo(entrada) && _es_digito(entrada[i + 1]))) {
+                si entrada[i] == "." { puntos = puntos + 1 }
+                actual = actual + entrada[i]
+                i = i + 1
+            }
+            si puntos == 0 { agregar(salida, entero(actual)) }
+            sino {
+                sea valor = 0.0
+                sea divisor = 1.0
+                sea tras_punto = falso
+                para k en 0..largo(actual) {
+                    si actual[k] == "." { tras_punto = verdadero }
+                    sino {
+                        si tras_punto { divisor = divisor * 10 }
+                        valor = valor * 10 + entero(actual[k])
+                    }
+                }
+                agregar(salida, valor / divisor)
+            }
+        } sino { i = i + 1 }
+    }
+    retorna salida
+}
+
+funcion telefonos(entrada) {
+    sea salida = []
+    sea i = 0
+    mientras i < largo(entrada) {
+        si _es_digito(entrada[i]) {
+            sea actual = ""
+            sea digitos = 0
+            mientras i < largo(entrada) && (_es_digito(entrada[i]) || entrada[i] == "-") {
+                si _es_digito(entrada[i]) { digitos = digitos + 1 }
+                actual = actual + entrada[i]
+                i = i + 1
+            }
+            mientras largo(actual) > 0 && actual[largo(actual) - 1] == "-" {
+                sea recorte = ""
+                para k en 0..(largo(actual) - 1) { recorte = recorte + actual[k] }
+                actual = recorte
+            }
+            si digitos >= 7 && digitos <= 15 { agregar(salida, actual) }
+        } sino { i = i + 1 }
+    }
+    retorna salida
+}
+
+sea emails = correos
+sea phones = telefonos
+sea links = enlaces
+sea numbers = numeros
+sea mentions = menciones
+
+prueba "extraccion-entidades" {
+    afirma correos("escribe a ana@ejemplo.com o luis@pr.org hoy") == ["ana@ejemplo.com", "luis@pr.org"]
+    afirma correos("sin correos aqui") == []
+    afirma enlaces("mira https://brakvo.pages.dev y www.ejemplo.com.") == ["https://brakvo.pages.dev", "www.ejemplo.com"]
+    afirma menciones("hola @isrrra y @shasey_pr") == ["@isrrra", "@shasey_pr"]
+    afirma menciones("correo ana@ejemplo.com") == ["@ejemplo"]
+    afirma numeros("hay 3 gatos y 25 perros") == [3, 25]
+    afirma numeros("sin numeros") == []
+    afirma numeros("precio 3.5 dolares") == [3.5]
+    afirma telefonos("llama al 787-914-8153 manana") == ["787-914-8153"]
+    afirma telefonos("codigo 123 corto") == []
+    afirma emails("a@b.com") == ["a@b.com"]
+    afirma links("https://x.com") == ["https://x.com"]
+    afirma mentions("@ana") == ["@ana"]
+    afirma numbers("10 20") == [10, 20]
+    afirma phones("7879148153") == ["7879148153"]
+}

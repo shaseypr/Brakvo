@@ -1,0 +1,90 @@
+// brakvo:es
+// modulo: sumas-verificacion | checksums | funciones: suma_bytes=byte_sum,luhn=luhn_check_digit,luhn_valido=luhn_valid,mod11=mod11
+// Sumas de verificacion: bytes modulo 256, digito Luhn y modulo 11 ponderado.
+
+funcion _tabla() {
+    retorna " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"
+}
+
+funcion _codigo(c) {
+    sea tabla = _tabla()
+    para i en 0..largo(tabla) { si tabla[i] == c { retorna i + 32 } }
+    retorna 63
+}
+
+funcion _digitos(entrada) {
+    sea salida = []
+    sea s = texto(entrada)
+    para i en 0..largo(s) {
+        sea d = "0123456789"
+        para j en 0..10 { si d[j] == s[i] { agregar(salida, j) } }
+    }
+    retorna salida
+}
+
+funcion suma_bytes(entrada) {
+    sea total = 0
+    si entrada == texto(entrada) {
+        para i en 0..largo(entrada) { total = total + _codigo(entrada[i]) }
+    } sino {
+        para b en entrada { total = total + b }
+    }
+    retorna total % 256
+}
+
+funcion luhn(entrada) {
+    sea digitos = _digitos(entrada)
+    sea suma = 0
+    sea doblar = verdadero
+    sea i = largo(digitos) - 1
+    mientras i >= 0 {
+        sea d = digitos[i]
+        si doblar {
+            d = d * 2
+            si d > 9 { d = d - 9 }
+        }
+        suma = suma + d
+        doblar = !doblar
+        i = i - 1
+    }
+    retorna (10 - (suma % 10)) % 10
+}
+
+funcion luhn_valido(entrada) {
+    sea digitos = _digitos(entrada)
+    si largo(digitos) < 2 { retorna falso }
+    sea sin_ultimo = ""
+    para i en 0..(largo(digitos) - 1) { sin_ultimo = sin_ultimo + texto(digitos[i]) }
+    retorna luhn(sin_ultimo) == digitos[largo(digitos) - 1]
+}
+
+funcion mod11(entrada) {
+    sea digitos = _digitos(entrada)
+    sea suma = 0
+    para i en 0..largo(digitos) { suma = suma + digitos[i] * (i + 2) }
+    retorna suma % 11
+}
+
+sea byte_sum = suma_bytes
+sea luhn_check_digit = luhn
+sea luhn_valid = luhn_valido
+sea mod11 = mod11
+
+prueba "sumas-verificacion" {
+    afirma suma_bytes("") == 0
+    afirma suma_bytes("A") == 65
+    afirma suma_bytes("AB") == 131
+    afirma suma_bytes([200, 100]) == 44
+    afirma suma_bytes([1, 2, 3]) == 6
+    afirma luhn("7992739871") == 3
+    afirma luhn_valido("79927398713") == verdadero
+    afirma luhn_valido("79927398710") == falso
+    afirma luhn_valido("4242424242424242") == verdadero
+    afirma luhn_valido("123") == falso
+    afirma mod11("123") == 9
+    afirma mod11("0") == 0
+    afirma mod11("10") == 2
+    afirma byte_sum("A") == 65
+    afirma luhn_check_digit("7992739871") == 3
+    afirma luhn_valid("79927398713") == verdadero
+}

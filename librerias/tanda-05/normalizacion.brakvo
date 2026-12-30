@@ -1,0 +1,115 @@
+// brakvo:es
+// modulo: normalizacion | normalization | funciones: texto=text,numeros=min_max,zscore=zscore,nombre=name
+// Normalizar texto (minusculas, sin acentos, espacios simples) y numeros
+// a rango 0..1 (min-max) o a puntaje z (media 0, desviacion 1).
+usar "matematicas"
+
+funcion _minuscula(letra) {
+    sea mayusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZÁÉÍÓÚÜÑ"
+    sea minusculas = "abcdefghijklmnopqrstuvwxyzáéíóúüñ"
+    para i en 0..largo(mayusculas) {
+        si mayusculas[i] == letra { retorna minusculas[i] }
+    }
+    retorna letra
+}
+
+funcion _sin_acento(letra) {
+    sea con = "áéíóúüñ"
+    sea sin = "aeiouun"
+    para i en 0..largo(con) {
+        si con[i] == letra { retorna sin[i] }
+    }
+    retorna letra
+}
+
+funcion texto(t) {
+    sea salida = ""
+    sea espacio_pendiente = falso
+    para i en 0..largo(t) {
+        sea letra = t[i]
+        si letra == " " || letra == "\t" || letra == "\n" {
+            si largo(salida) > 0 { espacio_pendiente = verdadero }
+        } sino {
+            si espacio_pendiente { salida = salida + " "; espacio_pendiente = falso }
+            salida = salida + _sin_acento(_minuscula(letra))
+        }
+    }
+    retorna salida
+}
+
+funcion numeros(valores) {
+    sea salida = []
+    si largo(valores) == 0 { retorna salida }
+    sea bajo = valores[0]
+    sea alto = valores[0]
+    para v en valores {
+        si v < bajo { bajo = v }
+        si v > alto { alto = v }
+    }
+    para v en valores {
+        si alto == bajo { agregar(salida, 0) }
+        sino { agregar(salida, (v - bajo) / (alto - bajo)) }
+    }
+    retorna salida
+}
+
+funcion zscore(valores) {
+    sea salida = []
+    si largo(valores) == 0 { retorna salida }
+    sea suma = 0
+    para v en valores { suma = suma + v }
+    sea media = suma / largo(valores)
+    sea varianza = 0
+    para v en valores { varianza = varianza + (v - media) * (v - media) }
+    varianza = varianza / largo(valores)
+    sea desviacion = matematicas.raiz(varianza)
+    para v en valores {
+        si desviacion == 0 { agregar(salida, 0) }
+        sino { agregar(salida, (v - media) / desviacion) }
+    }
+    retorna salida
+}
+
+funcion nombre(t) {
+    sea limpio = texto(t)
+    sea salida = ""
+    sea mayusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    sea minusculas = "abcdefghijklmnopqrstuvwxyz"
+    sea inicio_palabra = verdadero
+    para i en 0..largo(limpio) {
+        sea letra = limpio[i]
+        si letra == " " {
+            salida = salida + " "
+            inicio_palabra = verdadero
+        } sino {
+            si inicio_palabra {
+                para j en 0..largo(minusculas) {
+                    si minusculas[j] == letra { letra = mayusculas[j] }
+                }
+                inicio_palabra = falso
+            }
+            salida = salida + letra
+        }
+    }
+    retorna salida
+}
+
+sea text = texto
+sea min_max = numeros
+sea name = nombre
+
+prueba "normalizacion" {
+    afirma texto("  HOLA   Mundo  ") == "hola mundo"
+    afirma texto("José Ñúñez") == "jose nunez"
+    afirma texto("") == ""
+    afirma numeros([10, 20, 30]) == [0, 0.5, 1]
+    afirma numeros([5, 5, 5]) == [0, 0, 0]
+    afirma numeros([]) == []
+    afirma zscore([2, 4]) == [0 - 1, 1]
+    afirma zscore([7, 7]) == [0, 0]
+    afirma nombre("  jUAN   perez ") == "Juan Perez"
+    afirma nombre("MARIA") == "Maria"
+    afirma text("  ABC ") == "abc"
+    afirma min_max([0, 50, 100]) == [0, 0.5, 1]
+    afirma name("ana maria") == "Ana Maria"
+}

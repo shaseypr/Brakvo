@@ -1,0 +1,90 @@
+// brakvo:es
+// modulo: histogramas | histograms | funciones: crear=create,bordes=edges,texto=text
+// Histograma en cubetas iguales entre el minimo y el maximo; el maximo
+// cae en la ultima cubeta. texto dibuja una linea "conteo: ***" por cubeta.
+
+funcion _bajo_alto(valores) {
+    sea bajo = valores[0]
+    sea alto = valores[0]
+    para v en valores {
+        si v < bajo { bajo = v }
+        si v > alto { alto = v }
+    }
+    retorna [bajo, alto]
+}
+
+funcion _limpio(v) {
+    si v % 1 == 0 { retorna entero(v) }
+    retorna v
+}
+
+funcion bordes(valores, cubetas) {
+    sea salida = []
+    si largo(valores) == 0 || cubetas <= 0 { retorna salida }
+    sea rango = _bajo_alto(valores)
+    sea ancho = (rango[1] - rango[0]) / cubetas
+    sea limite = cubetas + 1
+    para i en 0..limite { agregar(salida, _limpio(rango[0] + ancho * i)) }
+    retorna salida
+}
+
+funcion crear(valores, cubetas) {
+    sea salida = []
+    si largo(valores) == 0 || cubetas <= 0 { retorna salida }
+    para i en 0..cubetas { agregar(salida, 0) }
+    sea rango = _bajo_alto(valores)
+    si rango[1] == rango[0] {
+        salida[0] = largo(valores)
+        retorna salida
+    }
+    sea ancho = (rango[1] - rango[0]) / cubetas
+    para v en valores {
+        sea indice = entero((v - rango[0]) / ancho)
+        si indice >= cubetas { indice = cubetas - 1 }
+        si indice < 0 { indice = 0 }
+        salida[indice] = salida[indice] + 1
+    }
+    retorna salida
+}
+
+funcion _entero_texto(n) {
+    si n == 0 { retorna "0" }
+    sea digitos = "0123456789"
+    sea salida = ""
+    sea resto = n
+    mientras resto > 0 {
+        salida = digitos[resto % 10] + salida
+        resto = entero(resto / 10)
+    }
+    retorna salida
+}
+
+funcion texto(valores, cubetas) {
+    sea conteos = crear(valores, cubetas)
+    sea salida = ""
+    para i en 0..largo(conteos) {
+        si i > 0 { salida = salida + "\n" }
+        salida = salida + _entero_texto(conteos[i]) + ": "
+        para j en 0..conteos[i] { salida = salida + "*" }
+    }
+    retorna salida
+}
+
+sea create = crear
+sea edges = bordes
+sea text = texto
+
+prueba "histogramas" {
+    afirma crear([0, 1, 2, 3], 2) == [2, 2]
+    afirma crear([0, 0, 0, 10], 2) == [3, 1]
+    afirma crear([5, 5, 5], 3) == [3, 0, 0]
+    afirma crear([], 3) == []
+    afirma crear([1, 2], 0) == []
+    afirma bordes([0, 10], 2) == [0, 5, 10]
+    afirma bordes([0, 3], 2) == [0, 1.5, 3]
+    afirma bordes([], 2) == []
+    afirma texto([0, 1, 2, 3], 2) == "2: **\n2: **"
+    afirma texto([0, 0, 10], 2) == "2: **\n1: *"
+    afirma create([1, 2, 3, 4], 4) == [1, 1, 1, 1]
+    afirma edges([0, 4], 4) == [0, 1, 2, 3, 4]
+}

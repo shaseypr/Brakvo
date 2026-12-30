@@ -1,0 +1,59 @@
+// brakvo:es
+// modulo: compartir | sharing | funciones: url_whatsapp=whatsapp_url,url_x=x_url,url_facebook=facebook_url,url_correo=email_url,texto=text
+// Compartir: enlaces de WhatsApp, X, Facebook y correo con texto codificado.
+
+funcion _codificar(t) {
+    sea salida = ""
+    para i en 0..largo(t) {
+        sea c = t[i]
+        si c == " " { salida = salida + "%20" }
+        sino si c == "&" { salida = salida + "%26" }
+        sino si c == "?" { salida = salida + "%3F" }
+        sino si c == "#" { salida = salida + "%23" }
+        sino si c == "=" { salida = salida + "%3D" }
+        sino si c == "+" { salida = salida + "%2B" }
+        sino si c == ":" { salida = salida + "%3A" }
+        sino si c == "/" { salida = salida + "%2F" }
+        sino si c == "\n" { salida = salida + "%0A" }
+        sino { salida = salida + c }
+    }
+    retorna salida
+}
+
+funcion texto(titulo, url) {
+    si largo(titulo) == 0 { retorna url }
+    retorna titulo + " " + url
+}
+
+funcion url_whatsapp(titulo, url) {
+    retorna "https://wa.me/?text=" + _codificar(texto(titulo, url))
+}
+
+funcion url_x(titulo, url) {
+    retorna "https://twitter.com/intent/tweet?text=" + _codificar(titulo) + "&url=" + _codificar(url)
+}
+
+funcion url_facebook(url) {
+    retorna "https://www.facebook.com/sharer/sharer.php?u=" + _codificar(url)
+}
+
+funcion url_correo(asunto, cuerpo) {
+    retorna "mailto:?subject=" + _codificar(asunto) + "&body=" + _codificar(cuerpo)
+}
+
+sea whatsapp_url = url_whatsapp
+sea x_url = url_x
+sea facebook_url = url_facebook
+sea email_url = url_correo
+sea text = texto
+
+prueba "compartir" {
+    afirma texto("Hola", "https://ejemplo.com") == "Hola https://ejemplo.com"
+    afirma texto("", "https://ejemplo.com") == "https://ejemplo.com"
+    afirma url_whatsapp("Hola mundo", "https://ejemplo.com") == "https://wa.me/?text=Hola%20mundo%20https%3A%2F%2Fejemplo.com"
+    afirma url_x("Hola", "https://ejemplo.com") == "https://twitter.com/intent/tweet?text=Hola&url=https%3A%2F%2Fejemplo.com"
+    afirma url_facebook("https://ejemplo.com/a?b=1") == "https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fejemplo.com%2Fa%3Fb%3D1"
+    afirma url_correo("Hola tu", "Mira esto") == "mailto:?subject=Hola%20tu&body=Mira%20esto"
+    afirma whatsapp_url("", "https://e.com") == "https://wa.me/?text=https%3A%2F%2Fe.com"
+    afirma text("Titulo", "https://e.com") == "Titulo https://e.com"
+}

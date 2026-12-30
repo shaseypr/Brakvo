@@ -1,0 +1,64 @@
+// brakvo:es
+// modulo: tipografia | typography | funciones: altura_linea=line_height,tamano_clamp=clamp_css,palabras_por_linea=words_per_line,truncar=truncate,es_legible=is_readable
+// Tipografia: altura de linea, clamp, palabras por linea, truncado y legibilidad.
+
+funcion altura_linea(tamano, factor) {
+    sea f = factor
+    si f <= 0 { f = 1.5 }
+    retorna entero(maximo(0, tamano) * f + 0.5)
+}
+
+funcion tamano_clamp(minimo_px, preferido_vw, maximo_px) {
+    sea a = minimo(minimo_px, maximo_px)
+    sea b = maximo(minimo_px, maximo_px)
+    retorna "clamp(" + texto(a) + "px," + texto(maximo(0, preferido_vw)) + "vw," + texto(b) + "px)"
+}
+
+funcion palabras_por_linea(ancho_px, tamano) {
+    si tamano <= 0 || ancho_px <= 0 { retorna 0 }
+    retorna entero(ancho_px / (tamano * 3))
+}
+
+funcion truncar(contenido, maximo_caracteres) {
+    si maximo_caracteres <= 0 { retorna "" }
+    si largo(contenido) <= maximo_caracteres { retorna contenido }
+    si maximo_caracteres <= 3 {
+        sea corta = ""
+        para i en 0..maximo_caracteres { corta = corta + contenido[i] }
+        retorna corta
+    }
+    sea salida = ""
+    para i en 0..maximo_caracteres - 3 { salida = salida + contenido[i] }
+    retorna salida + "..."
+}
+
+funcion es_legible(tamano, altura) {
+    retorna tamano >= 14 && altura >= tamano * 1.4
+}
+
+sea line_height = altura_linea
+sea clamp_css = tamano_clamp
+sea words_per_line = palabras_por_linea
+sea truncate = truncar
+sea is_readable = es_legible
+
+prueba "tipografia" {
+    afirma altura_linea(16, 1.5) == 24
+    afirma altura_linea(16, 0) == 24
+    afirma tamano_clamp(16, 4, 24) == "clamp(16px,4vw,24px)"
+    afirma tamano_clamp(24, 4, 16) == "clamp(16px,4vw,24px)"
+    afirma palabras_por_linea(600, 16) == 12
+    afirma palabras_por_linea(600, 0) == 0
+    afirma truncar("hola mundo", 20) == "hola mundo"
+    afirma truncar("hola mundo bonito", 8) == "hola ..."
+    afirma truncar("hola", 2) == "ho"
+    afirma truncar("hola", 0) == ""
+    afirma es_legible(16, 24) == verdadero
+    afirma es_legible(12, 24) == falso
+    afirma es_legible(16, 20) == falso
+    afirma line_height(20, 1.4) == 28
+    afirma clamp_css(14, 3, 20) == "clamp(14px,3vw,20px)"
+    afirma words_per_line(480, 16) == 10
+    afirma truncate("abcdef", 5) == "ab..."
+    afirma is_readable(18, 27) == verdadero
+}

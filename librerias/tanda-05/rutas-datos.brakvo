@@ -1,0 +1,153 @@
+// brakvo:es
+// modulo: rutas-datos | data-paths | funciones: obtener=get_path,poner=set_path,existe=has_path,aplanar=flatten
+// Rutas anidadas tipo "a.b.0.c": obtener, poner, existe y aplanar.
+
+funcion _partes(ruta) {
+    sea salida = []
+    sea actual = ""
+    para i en 0..largo(ruta) {
+        si ruta[i] == "." {
+            si largo(actual) > 0 { agregar(salida, actual) }
+            actual = ""
+        } sino { actual = actual + ruta[i] }
+    }
+    si largo(actual) > 0 { agregar(salida, actual) }
+    retorna salida
+}
+
+funcion _es_indice(parte) {
+    si largo(parte) == 0 { retorna falso }
+    sea d = "0123456789"
+    para i en 0..largo(parte) {
+        sea ok = falso
+        para j en 0..10 { si d[j] == parte[i] { ok = verdadero } }
+        si !ok { retorna falso }
+    }
+    retorna verdadero
+}
+
+funcion _tipo(v) {
+    si v == nulo || v == verdadero || v == falso { retorna "otro" }
+    si v == texto(v) { retorna "texto" }
+    si texto(v)[0] == "[" { retorna "lista" }
+    si texto(v)[0] == "{" { retorna "mapa" }
+    retorna "otro"
+}
+
+funcion _tiene(mapa, clave) {
+    para k en claves(mapa) { si k == clave { retorna verdadero } }
+    retorna falso
+}
+
+funcion existe(datos, ruta) {
+    sea actual = datos
+    para parte en _partes(ruta) {
+        si _tipo(actual) == "mapa" {
+            si !_tiene(actual, parte) { retorna falso }
+            actual = actual[parte]
+        } sino {
+            si _tipo(actual) == "lista" && _es_indice(parte) {
+                sea idx = entero(parte)
+                si idx >= largo(actual) { retorna falso }
+                actual = actual[idx]
+            } sino { retorna falso }
+        }
+    }
+    retorna verdadero
+}
+
+funcion obtener(datos, ruta, defecto) {
+    si !existe(datos, ruta) { retorna defecto }
+    sea actual = datos
+    para parte en _partes(ruta) {
+        si _tipo(actual) == "lista" { actual = actual[entero(parte)] }
+        sino { actual = actual[parte] }
+    }
+    retorna actual
+}
+
+funcion _poner_en(actual, partes, i, valor) {
+    sea parte = partes[i]
+    sea ultimo = i == largo(partes) - 1
+    si _es_indice(parte) && _tipo(actual) == "lista" {
+        sea idx = entero(parte)
+        mientras largo(actual) <= idx { agregar(actual, nulo) }
+        si ultimo { actual[idx] = valor }
+        sino {
+            sea hijo = actual[idx]
+            si _tipo(hijo) != "mapa" && _tipo(hijo) != "lista" {
+                si _es_indice(partes[i + 1]) { hijo = [] }
+                sino { hijo = {} }
+            }
+            actual[idx] = _poner_en(hijo, partes, i + 1, valor)
+        }
+        retorna actual
+    }
+    si ultimo { actual[parte] = valor }
+    sino {
+        sea hijo = nulo
+        si _tiene(actual, parte) { hijo = actual[parte] }
+        si _tipo(hijo) != "mapa" && _tipo(hijo) != "lista" {
+            si _es_indice(partes[i + 1]) { hijo = [] }
+            sino { hijo = {} }
+        }
+        actual[parte] = _poner_en(hijo, partes, i + 1, valor)
+    }
+    retorna actual
+}
+
+funcion poner(datos, ruta, valor) {
+    retorna _poner_en(datos, _partes(ruta), 0, valor)
+}
+
+funcion _aplanar_en(datos, prefijo, salida) {
+    si _tipo(datos) == "mapa" {
+        para k en claves(datos) {
+            sea ruta = k
+            si largo(prefijo) > 0 { ruta = prefijo + "." + k }
+            _aplanar_en(datos[k], ruta, salida)
+        }
+    } sino {
+        si _tipo(datos) == "lista" {
+            para i en 0..largo(datos) {
+                sea ruta = texto(i)
+                si largo(prefijo) > 0 { ruta = prefijo + "." + texto(i) }
+                _aplanar_en(datos[i], ruta, salida)
+            }
+        } sino { salida[prefijo] = datos }
+    }
+    retorna salida
+}
+
+funcion aplanar(datos) {
+    retorna _aplanar_en(datos, "", {})
+}
+
+sea get_path = obtener
+sea set_path = poner
+sea has_path = existe
+sea flatten = aplanar
+
+prueba "rutas-datos" {
+    sea datos = {"usuario": {"nombre": "Ana", "roles": ["admin", "editor"]}, "activo": verdadero}
+    afirma obtener(datos, "usuario.nombre", "") == "Ana"
+    afirma obtener(datos, "usuario.roles.1", "") == "editor"
+    afirma obtener(datos, "usuario.edad", 0) == 0
+    afirma existe(datos, "usuario.roles.0") == verdadero
+    afirma existe(datos, "usuario.roles.5") == falso
+    afirma existe(datos, "nada") == falso
+    sea nuevo = poner({}, "a.b.c", 42)
+    afirma obtener(nuevo, "a.b.c", 0) == 42
+    sea con_lista = poner({}, "items.1", "segundo")
+    afirma obtener(con_lista, "items.1", "") == "segundo"
+    afirma obtener(con_lista, "items.0", "vacio") == nulo
+    poner(datos, "usuario.edad", 30)
+    afirma obtener(datos, "usuario.edad", 0) == 30
+    sea plano = aplanar({"a": {"b": 1}, "c": [10, 20]})
+    afirma plano["a.b"] == 1
+    afirma plano["c.0"] == 10
+    afirma plano["c.1"] == 20
+    afirma get_path(datos, "activo", falso) == verdadero
+    afirma has_path(datos, "usuario") == verdadero
+    afirma flatten({"x": 1})["x"] == 1
+}

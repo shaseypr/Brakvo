@@ -1,0 +1,82 @@
+// brakvo:es
+// modulo: menus | web-menus | funciones: activo=active_item,html=menu_html,aplanar=flatten,es_padre=is_parent
+// Menus web: item activo por ruta, HTML accesible, aplanado y padres.
+
+funcion _esc(t) {
+    sea salida = ""
+    para i en 0..largo(t) {
+        si t[i] == "&" { salida = salida + "&amp;" }
+        sino si t[i] == "<" { salida = salida + "&lt;" }
+        sino si t[i] == ">" { salida = salida + "&gt;" }
+        sino si t[i] == "\"" { salida = salida + "&quot;" }
+        sino { salida = salida + t[i] }
+    }
+    retorna salida
+}
+
+funcion _tiene(mapa, clave) {
+    para k en claves(mapa) { si k == clave { retorna verdadero } }
+    retorna falso
+}
+
+funcion es_padre(item) {
+    si !_tiene(item, "hijos") { retorna falso }
+    retorna largo(item["hijos"]) > 0
+}
+
+funcion activo(items, ruta) {
+    para item en items {
+        si item["ruta"] == ruta { retorna item["texto"] }
+        si es_padre(item) {
+            sea hallado = activo(item["hijos"], ruta)
+            si hallado != nulo { retorna hallado }
+        }
+    }
+    retorna nulo
+}
+
+funcion aplanar(items) {
+    sea salida = []
+    para item en items {
+        agregar(salida, item["texto"])
+        si es_padre(item) {
+            para hijo en aplanar(item["hijos"]) { agregar(salida, hijo) }
+        }
+    }
+    retorna salida
+}
+
+funcion html(items, ruta_activa) {
+    sea salida = "<nav aria-label=\"Menu\"><ul>"
+    para item en items {
+        sea clase = ""
+        sea actual = ""
+        si item["ruta"] == ruta_activa {
+            clase = " class=\"activo\""
+            actual = " aria-current=\"page\""
+        }
+        salida = salida + "<li" + clase + "><a href=\"" + _esc(item["ruta"]) + "\"" + actual + ">" + _esc(item["texto"]) + "</a></li>"
+    }
+    retorna salida + "</ul></nav>"
+}
+
+sea active_item = activo
+sea menu_html = html
+sea flatten = aplanar
+sea is_parent = es_padre
+
+prueba "menus" {
+    sea items = [{"texto": "Inicio", "ruta": "/", "hijos": []}, {"texto": "Tienda", "ruta": "/tienda", "hijos": [{"texto": "Zapatos", "ruta": "/tienda/zapatos", "hijos": []}]}]
+    afirma activo(items, "/") == "Inicio"
+    afirma activo(items, "/tienda/zapatos") == "Zapatos"
+    afirma activo(items, "/nada") == nulo
+    afirma aplanar(items) == ["Inicio", "Tienda", "Zapatos"]
+    afirma es_padre(items[1]) == verdadero
+    afirma es_padre(items[0]) == falso
+    afirma es_padre({"texto": "Solo", "ruta": "/solo"}) == falso
+    afirma html(items, "/") == "<nav aria-label=\"Menu\"><ul><li class=\"activo\"><a href=\"/\" aria-current=\"page\">Inicio</a></li><li><a href=\"/tienda\">Tienda</a></li></ul></nav>"
+    afirma active_item(items, "/tienda") == "Tienda"
+    afirma flatten(items)[2] == "Zapatos"
+    afirma is_parent(items[1]) == verdadero
+    afirma largo(menu_html(items, "/nada")) > 20
+}

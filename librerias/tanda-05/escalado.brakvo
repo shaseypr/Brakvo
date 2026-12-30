@@ -1,0 +1,78 @@
+// brakvo:es
+// modulo: escalado | scaling | funciones: a_rango=to_range,logaritmico=log_scale,raiz=sqrt_scale,recortar=clip
+// Escalar valores a un rango nuevo, con logaritmo natural de 1+x, con
+// raiz cuadrada, o recortando a un minimo y maximo. Negativos en
+// logaritmico/raiz dan nulo en esa posicion.
+usar "matematicas"
+
+funcion _limpio(v) {
+    si v % 1 == 0 { retorna entero(v) }
+    retorna v
+}
+
+funcion a_rango(valores, bajo_nuevo, alto_nuevo) {
+    sea salida = []
+    si largo(valores) == 0 { retorna salida }
+    sea bajo = valores[0]
+    sea alto = valores[0]
+    para v en valores {
+        si v < bajo { bajo = v }
+        si v > alto { alto = v }
+    }
+    para v en valores {
+        si alto == bajo { agregar(salida, bajo_nuevo) }
+        sino {
+            agregar(salida, _limpio(bajo_nuevo + (v - bajo) / (alto - bajo) * (alto_nuevo - bajo_nuevo)))
+        }
+    }
+    retorna salida
+}
+
+funcion logaritmico(valores) {
+    sea salida = []
+    para v en valores {
+        si v < 0 { agregar(salida, nulo) }
+        sino { agregar(salida, _limpio(matematicas.logaritmo(1 + v))) }
+    }
+    retorna salida
+}
+
+funcion raiz(valores) {
+    sea salida = []
+    para v en valores {
+        si v < 0 { agregar(salida, nulo) }
+        sino { agregar(salida, _limpio(matematicas.raiz(v))) }
+    }
+    retorna salida
+}
+
+funcion recortar(valores, bajo, alto) {
+    sea salida = []
+    para v en valores {
+        si v < bajo { agregar(salida, bajo) }
+        sino si v > alto { agregar(salida, alto) }
+        sino { agregar(salida, v) }
+    }
+    retorna salida
+}
+
+sea to_range = a_rango
+sea log_scale = logaritmico
+sea sqrt_scale = raiz
+sea clip = recortar
+
+prueba "escalado" {
+    afirma a_rango([0, 5, 10], 0, 100) == [0, 50, 100]
+    afirma a_rango([10, 20], 0 - 1, 1) == [0 - 1, 1]
+    afirma a_rango([7, 7], 3, 9) == [3, 3]
+    afirma a_rango([], 0, 1) == []
+    afirma logaritmico([0]) == [0]
+    afirma absoluto(logaritmico([1.718281828])[0] - 1) < 0.000001
+    afirma logaritmico([0 - 5]) == [nulo]
+    afirma raiz([0, 9, 16]) == [0, 3, 4]
+    afirma raiz([0 - 1]) == [nulo]
+    afirma recortar([0 - 5, 0, 5, 99], 0, 10) == [0, 0, 5, 10]
+    afirma to_range([0, 10], 0, 1) == [0, 1]
+    afirma clip([100], 0, 10) == [10]
+    afirma sqrt_scale([25]) == [5]
+}

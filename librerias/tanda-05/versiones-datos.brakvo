@@ -1,0 +1,103 @@
+// brakvo:es
+// modulo: versiones-datos | data-versions | funciones: comparar=compare,siguiente_mayor=next_major,siguiente_menor=next_minor,es_valida=is_valid
+// Versiones semanticas mayor.menor.parche: comparar numericamente,
+// siguiente mayor/menor y validar el formato.
+
+funcion _partes(v) {
+    sea salida = []
+    sea actual = ""
+    para i en 0..largo(v) {
+        si v[i] == "." {
+            agregar(salida, actual)
+            actual = ""
+        } sino { actual = actual + v[i] }
+    }
+    agregar(salida, actual)
+    retorna salida
+}
+
+funcion _es_numero_texto(t) {
+    si largo(t) == 0 { retorna falso }
+    para i en 0..largo(t) {
+        si t[i] < "0" || t[i] > "9" { retorna falso }
+    }
+    retorna verdadero
+}
+
+funcion _a_entero(t) {
+    sea valor = 0
+    para i en 0..largo(t) {
+        sea digito = 0
+        para d en 0..10 { si texto(d) == t[i] { digito = d } }
+        valor = valor * 10 + digito
+    }
+    retorna valor
+}
+
+funcion _numeros(v) {
+    sea salida = []
+    para parte en _partes(v) {
+        si _es_numero_texto(parte) { agregar(salida, _a_entero(parte)) }
+        sino { agregar(salida, 0) }
+    }
+    retorna salida
+}
+
+funcion es_valida(v) {
+    sea partes = _partes(v)
+    si largo(partes) != 3 { retorna falso }
+    para parte en partes {
+        si !_es_numero_texto(parte) { retorna falso }
+    }
+    retorna verdadero
+}
+
+funcion comparar(a, b) {
+    sea numeros_a = _numeros(a)
+    sea numeros_b = _numeros(b)
+    sea n = maximo(largo(numeros_a), largo(numeros_b))
+    para i en 0..n {
+        sea va = 0
+        sea vb = 0
+        si i < largo(numeros_a) { va = numeros_a[i] }
+        si i < largo(numeros_b) { vb = numeros_b[i] }
+        si va < vb { retorna 0 - 1 }
+        si va > vb { retorna 1 }
+    }
+    retorna 0
+}
+
+funcion siguiente_mayor(v) {
+    sea numeros = _numeros(v)
+    retorna texto(numeros[0] + 1) + ".0.0"
+}
+
+funcion siguiente_menor(v) {
+    sea numeros = _numeros(v)
+    sea menor = 0
+    si largo(numeros) > 1 { menor = numeros[1] }
+    retorna texto(numeros[0]) + "." + texto(menor + 1) + ".0"
+}
+
+sea compare = comparar
+sea next_major = siguiente_mayor
+sea next_minor = siguiente_menor
+sea is_valid = es_valida
+
+prueba "versiones-datos" {
+    afirma comparar("1.2.3", "1.2.3") == 0
+    afirma comparar("1.10.0", "1.9.9") == 1
+    afirma comparar("2.0.0", "10.0.0") == 0 - 1
+    afirma comparar("1.2", "1.2.0") == 0
+    afirma siguiente_mayor("1.2.3") == "2.0.0"
+    afirma siguiente_mayor("0.9.9") == "1.0.0"
+    afirma siguiente_menor("1.2.3") == "1.3.0"
+    afirma es_valida("1.2.3") == verdadero
+    afirma es_valida("1.2") == falso
+    afirma es_valida("1.2.x") == falso
+    afirma es_valida("v1.2.3") == falso
+    afirma compare("3.0.0", "2.9.9") == 1
+    afirma next_major("4.5.6") == "5.0.0"
+    afirma next_minor("4.5.6") == "4.6.0"
+    afirma is_valid("0.0.1") == verdadero
+}

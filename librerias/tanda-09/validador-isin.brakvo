@@ -1,0 +1,126 @@
+// brakvo:es
+// modulo: validador-isin | isin-validator | funciones: es_valido=is_valid,limpiar=clean,formatear=format
+// Validador de ISIN: pais de 2 letras, 9 caracteres y verificador Luhn, limpiar y formatear.
+
+funcion _posicion(c, lista) {
+    para i en 0..largo(lista) { si lista[i] == c { retorna i } }
+    retorna -1
+}
+
+funcion _valor_digito(c) { retorna _posicion(c, "0123456789") }
+funcion _es_digito(c) { retorna _valor_digito(c) >= 0 }
+funcion _todos_digitos(s) {
+    si largo(s) == 0 { retorna falso }
+    para i en 0..largo(s) { si !_es_digito(s[i]) { retorna falso } }
+    retorna verdadero
+}
+
+funcion _es_mayus(c) { retorna _posicion(c, "ABCDEFGHIJKLMNOPQRSTUVWXYZ") >= 0 }
+funcion _es_minus(c) { retorna _posicion(c, "abcdefghijklmnopqrstuvwxyz") >= 0 }
+funcion _es_letra(c) { retorna _es_mayus(c) || _es_minus(c) }
+funcion _a_mayus(c) {
+    sea mayusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    sea minusculas = "abcdefghijklmnopqrstuvwxyz"
+    sea p = _posicion(c, minusculas)
+    si p >= 0 { retorna mayusculas[p] }
+    retorna c
+}
+funcion _a_minus(c) {
+    sea mayusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    sea minusculas = "abcdefghijklmnopqrstuvwxyz"
+    sea p = _posicion(c, mayusculas)
+    si p >= 0 { retorna minusculas[p] }
+    retorna c
+}
+funcion _mayusculas(s) {
+    sea salida = ""
+    para i en 0..largo(s) { salida = salida + _a_mayus(s[i]) }
+    retorna salida
+}
+funcion _minusculas(s) {
+    sea salida = ""
+    para i en 0..largo(s) { salida = salida + _a_minus(s[i]) }
+    retorna salida
+}
+
+funcion _solo_permitidos(s, permitidos) {
+    para i en 0..largo(s) { si _posicion(s[i], permitidos) < 0 { retorna falso } }
+    retorna verdadero
+}
+funcion _quedarse_con(s, permitidos) {
+    sea salida = ""
+    para i en 0..largo(s) {
+        si _posicion(s[i], permitidos) >= 0 { salida = salida + s[i] }
+    }
+    retorna salida
+}
+
+funcion _trozo(s, desde, hasta) {
+    sea salida = ""
+    para i en desde..hasta { salida = salida + s[i] }
+    retorna salida
+}
+funcion _desde(s, desde) { retorna _trozo(s, desde, largo(s)) }
+
+funcion limpiar(s) {
+    sea salida = ""
+    para i en 0..largo(s) {
+        si s[i] != " " && s[i] != "-" { salida = salida + _a_mayus(s[i]) }
+    }
+    retorna salida
+}
+funcion es_valido(s) {
+    si !_solo_permitidos(s, "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ- ") { retorna falso }
+    sea t = limpiar(s)
+    si largo(t) != 12 { retorna falso }
+    si !_es_mayus(t[0]) || !_es_mayus(t[1]) { retorna falso }
+    si !_es_digito(t[11]) { retorna falso }
+    sea digitos = []
+    para i en 0..12 {
+        sea c = t[i]
+        si _es_digito(c) {
+            digitos = agregar(digitos, _valor_digito(c))
+        } sino si _es_mayus(c) {
+            sea v = 10 + _posicion(c, "ABCDEFGHIJKLMNOPQRSTUVWXYZ")
+            digitos = agregar(digitos, entero(v / 10))
+            digitos = agregar(digitos, v % 10)
+        } sino {
+            retorna falso
+        }
+    }
+    sea suma = 0
+    para i en 0..largo(digitos) {
+        sea d = digitos[largo(digitos) - 1 - i]
+        si i % 2 == 1 {
+            d = d * 2
+            si d > 9 { d = d - 9 }
+        }
+        suma = suma + d
+    }
+    retorna suma % 10 == 0
+}
+// Agrupa pais-cuerpo-verificador (2-9-1); si no es valido retorna el texto limpio.
+funcion formatear(s) {
+    sea t = limpiar(s)
+    si !es_valido(s) { retorna t }
+    retorna _trozo(t, 0, 2) + "-" + _trozo(t, 2, 11) + "-" + _trozo(t, 11, 12)
+}
+
+sea is_valid = es_valido
+sea clean = limpiar
+sea format = formatear
+
+prueba "validador-isin" {
+    afirma es_valido("US0378331005")
+    afirma es_valido("GB0002374006")
+    afirma es_valido("us0378331005")
+    afirma !es_valido("US0378331006")
+    afirma !es_valido("US037833100")
+    afirma !es_valido("U10378331005")
+    afirma limpiar("us-037833100-5") == "US0378331005"
+    afirma formatear("us0378331005") == "US-037833100-5"
+    afirma formatear("US0378331006") == "US0378331006"
+    afirma is_valid("US0378331005")
+    afirma clean("US0378331005") == "US0378331005"
+    afirma format("GB0002374006") == "GB-000237400-6"
+}

@@ -1,0 +1,100 @@
+// brakvo:es
+// modulo: validador-uuid | uuid-validator | funciones: es_valido=is_valid,limpiar=clean,formatear=format
+// Validador de UUID: forma 8-4-4-4-12 hexadecimal, limpiar y formatear.
+
+funcion _posicion(c, lista) {
+    para i en 0..largo(lista) { si lista[i] == c { retorna i } }
+    retorna -1
+}
+
+funcion _es_mayus(c) { retorna _posicion(c, "ABCDEFGHIJKLMNOPQRSTUVWXYZ") >= 0 }
+funcion _es_minus(c) { retorna _posicion(c, "abcdefghijklmnopqrstuvwxyz") >= 0 }
+funcion _es_letra(c) { retorna _es_mayus(c) || _es_minus(c) }
+funcion _a_mayus(c) {
+    sea mayusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    sea minusculas = "abcdefghijklmnopqrstuvwxyz"
+    sea p = _posicion(c, minusculas)
+    si p >= 0 { retorna mayusculas[p] }
+    retorna c
+}
+funcion _a_minus(c) {
+    sea mayusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    sea minusculas = "abcdefghijklmnopqrstuvwxyz"
+    sea p = _posicion(c, mayusculas)
+    si p >= 0 { retorna minusculas[p] }
+    retorna c
+}
+funcion _mayusculas(s) {
+    sea salida = ""
+    para i en 0..largo(s) { salida = salida + _a_mayus(s[i]) }
+    retorna salida
+}
+funcion _minusculas(s) {
+    sea salida = ""
+    para i en 0..largo(s) { salida = salida + _a_minus(s[i]) }
+    retorna salida
+}
+
+funcion _trozo(s, desde, hasta) {
+    sea salida = ""
+    para i en desde..hasta { salida = salida + s[i] }
+    retorna salida
+}
+funcion _desde(s, desde) { retorna _trozo(s, desde, largo(s)) }
+
+funcion _es_hex(c) { retorna _posicion(_a_mayus(c), "0123456789ABCDEF") >= 0 }
+// Deja solo los hexadecimales, en minuscula.
+funcion limpiar(s) {
+    sea salida = ""
+    para i en 0..largo(s) {
+        si _es_hex(s[i]) { salida = salida + _a_minus(s[i]) }
+    }
+    retorna salida
+}
+funcion es_valido(s) {
+    sea t = ""
+    para i en 0..largo(s) {
+        si s[i] != " " { t = t + s[i] }
+    }
+    si largo(t) >= 2 && t[0] == "{" && t[largo(t) - 1] == "}" {
+        t = _trozo(t, 1, largo(t) - 1)
+    }
+    si largo(t) == 32 {
+        para i en 0..32 { si !_es_hex(t[i]) { retorna falso } }
+        retorna verdadero
+    }
+    si largo(t) != 36 { retorna falso }
+    para i en 0..36 {
+        si i == 8 || i == 13 || i == 18 || i == 23 {
+            si t[i] != "-" { retorna falso }
+        } sino si !_es_hex(t[i]) {
+            retorna falso
+        }
+    }
+    retorna verdadero
+}
+// Forma canonica en minuscula; si no es valido retorna el texto limpio.
+funcion formatear(s) {
+    sea t = limpiar(s)
+    si !es_valido(s) { retorna t }
+    retorna _trozo(t, 0, 8) + "-" + _trozo(t, 8, 12) + "-" + _trozo(t, 12, 16) + "-" + _trozo(t, 16, 20) + "-" + _trozo(t, 20, 32)
+}
+
+sea is_valid = es_valido
+sea clean = limpiar
+sea format = formatear
+
+prueba "validador-uuid" {
+    afirma es_valido("550e8400-e29b-41d4-a716-446655440000")
+    afirma es_valido("550E8400E29B41D4A716446655440000")
+    afirma es_valido("{550e8400-e29b-41d4-a716-446655440000}")
+    afirma !es_valido("550e8400-e29b-41d4-a716-44665544000")
+    afirma !es_valido("550e8400e29b-41d4-a716-446655440000")
+    afirma !es_valido("zzze8400-e29b-41d4-a716-446655440000")
+    afirma limpiar("550E8400-E29B-41D4-A716-446655440000") == "550e8400e29b41d4a716446655440000"
+    afirma formatear("550E8400E29B41D4A716446655440000") == "550e8400-e29b-41d4-a716-446655440000"
+    afirma formatear("abc") == "abc"
+    afirma is_valid("550e8400-e29b-41d4-a716-446655440000")
+    afirma clean("550e8400-e29b-41d4-a716-446655440000") == "550e8400e29b41d4a716446655440000"
+    afirma format("550e8400e29b41d4a716446655440000") == "550e8400-e29b-41d4-a716-446655440000"
+}

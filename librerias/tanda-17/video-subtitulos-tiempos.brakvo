@@ -1,0 +1,46 @@
+// brakvo:es
+// modulo: video-subtitulos-tiempos | subtitle-timing | funciones: caracteres_por_segundo=characters_per_second, es_legible=is_readable, duracion_minima=minimum_duration, lineas_necesarias=lines_needed, formato_tiempo=format_time
+// Subtitulos: caracteres_por_segundo = caracteres/duracion. es_legible pide 20 cps o menos y al menos 1 segundo en pantalla. duracion_minima = caracteres/cps maximo. lineas_necesarias redondea hacia arriba caracteres/caracteres por linea. formato_tiempo pasa segundos a "mm:ss".
+funcion caracteres_por_segundo(caracteres, duracion_seg) {
+    si duracion_seg <= 0 { retorna 0 }
+    retorna caracteres / duracion_seg
+}
+funcion es_legible(caracteres, duracion_seg) {
+    retorna duracion_seg >= 1 && caracteres_por_segundo(caracteres, duracion_seg) <= 20
+}
+funcion duracion_minima(caracteres, cps_maximo) {
+    si cps_maximo <= 0 { retorna 0 }
+    retorna caracteres / cps_maximo
+}
+funcion _techo(x) { sea e = entero(x) si x > e { retorna e + 1 } retorna e }
+funcion lineas_necesarias(caracteres, por_linea) {
+    si por_linea <= 0 { retorna 0 }
+    retorna _techo(caracteres / por_linea)
+}
+funcion _dos(n) { si n < 10 { retorna "0" + texto(n) } retorna texto(n) }
+funcion formato_tiempo(segundos) {
+    sea s = entero(segundos)
+    retorna _dos(entero(s / 60)) + ":" + _dos(s % 60)
+}
+sea characters_per_second = caracteres_por_segundo
+sea is_readable = es_legible
+sea minimum_duration = duracion_minima
+sea lines_needed = lineas_necesarias
+sea format_time = formato_tiempo
+prueba "video-subtitulos-tiempos" {
+    afirma caracteres_por_segundo(40, 2) == 20
+    afirma caracteres_por_segundo(40, 0) == 0
+    afirma es_legible(40, 2) == verdadero
+    afirma es_legible(60, 2) == falso
+    afirma es_legible(10, 0.5) == falso
+    afirma duracion_minima(60, 20) == 3
+    afirma duracion_minima(40, 20) == 2
+    afirma lineas_necesarias(84, 42) == 2
+    afirma lineas_necesarias(85, 42) == 3
+    afirma formato_tiempo(65) == "01:05"
+    afirma formato_tiempo(600) == "10:00"
+    afirma characters_per_second(40, 2) == 20
+    afirma is_readable(40, 2) == verdadero
+    afirma lines_needed(85, 42) == 3
+    afirma format_time(65) == "01:05"
+}

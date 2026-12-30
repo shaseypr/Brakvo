@@ -1,0 +1,33 @@
+// brakvo:es
+// modulo: mareas-practicas | practical-tides | funciones: subida_hora=rise_in_hour, fraccion=fraction, altura=height, mitad_marea=half_tide_hour
+// Regla de los doceavos: en las 6 horas entre baja y alta la marea sube 1,2,3,3,2,1 doceavos del rango por hora. altura(rango, horas) suma las horas completas; la mitad se alcanza a la hora 3.
+funcion fraccion(hora) {
+    sea partes = [1, 2, 3, 3, 2, 1]
+    si hora < 1 || hora > 6 { retorna 0 }
+    retorna partes[entero(hora) - 1] / 12.0
+}
+funcion subida_hora(rango, hora) { retorna rango * fraccion(hora) }
+funcion altura(rango, horas) {
+    sea total = 0.0
+    sea h = entero(maximo(0, minimo(6, horas)))
+    para i en 1..7 { si i <= h { total = total + subida_hora(rango, i) } }
+    retorna total
+}
+funcion mitad_marea() { retorna 3 }
+sea rise_in_hour = subida_hora
+sea fraction = fraccion
+sea height = altura
+sea half_tide_hour = mitad_marea
+prueba "mareas-practicas" {
+    afirma absoluto(fraccion(1) - 1.0 / 12) < 0.0001
+    afirma absoluto(fraccion(3) - 0.25) < 0.0001
+    afirma fraccion(7) == 0
+    afirma absoluto(subida_hora(12, 1) - 1) < 0.0001
+    afirma absoluto(subida_hora(12, 3) - 3) < 0.0001
+    afirma absoluto(altura(12, 0) - 0) < 0.0001
+    afirma absoluto(altura(12, 3) - 6) < 0.0001
+    afirma absoluto(altura(12, 6) - 12) < 0.0001
+    afirma mitad_marea() == 3
+    afirma absoluto(rise_in_hour(12, 2) - 2) < 0.0001
+    afirma absoluto(height(12, 6) - 12) < 0.0001
+}

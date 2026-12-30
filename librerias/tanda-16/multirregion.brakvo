@@ -1,0 +1,30 @@
+// brakvo:es
+// modulo: multirregion | multi-region-setup | funciones: zonas=zones, latencia_estimada=estimated_latency_ms, es_multizona=is_multi_zone, redundancia=redundancy_level
+// Region de nube con 9 zonas. latencia_estimada(distancia_km) en ms = base 2 ms de esta region + distancia/100 (la luz en fibra recorre ~200 km/ms; ida y vuelta = distancia x 2 / 200 = distancia/100). redundancia() segun numero de zonas: 1 baja, 2 media, 3 a 8 alta, 9 o mas muy-alta.
+funcion zonas() { retorna ["norte-1", "norte-2", "sur-1", "sur-2", "este-1", "este-2", "oeste-1", "oeste-2", "central-1"] }
+funcion latencia_estimada(distancia_km) { retorna 2.0 + maximo(0, distancia_km) / 100.0 }
+funcion es_multizona() { retorna largo(zonas()) > 1 }
+funcion redundancia() {
+    sea n = largo(zonas())
+    si n >= 9 { retorna "muy-alta" }
+    si n >= 3 { retorna "alta" }
+    si n == 2 { retorna "media" }
+    retorna "baja"
+}
+sea zones = zonas
+sea estimated_latency_ms = latencia_estimada
+sea is_multi_zone = es_multizona
+sea redundancy_level = redundancia
+prueba "multirregion" {
+    afirma largo(zonas()) == 9
+    afirma zonas()[0] == "norte-1"
+    afirma absoluto(latencia_estimada(0) - 2.0) < 0.001
+    afirma absoluto(latencia_estimada(1000) - 12.0) < 0.001
+    afirma absoluto(latencia_estimada(500) - 7.0) < 0.001
+    afirma latencia_estimada(2000) > latencia_estimada(1000)
+    afirma es_multizona()
+    afirma redundancia() == "muy-alta"
+    afirma largo(zones()) == 9
+    afirma absoluto(estimated_latency_ms(1000) - 12.0) < 0.001
+    afirma is_multi_zone() && redundancy_level() == redundancia()
+}

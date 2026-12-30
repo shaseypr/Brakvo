@@ -1,0 +1,26 @@
+// brakvo:es
+// modulo: medidas-cocina | kitchen-measures | funciones: tazas_a_ml=cups_to_ml, ml_a_tazas=ml_to_cups, cucharadas_a_ml=tablespoons_to_ml, cucharaditas_a_ml=teaspoons_to_ml, onzas_a_ml=ounces_to_ml
+// Medidas de cocina a mililitros: taza = 240 ml, cucharada = 15 ml, cucharadita = 5 ml, onza liquida = 29.5735 ml.
+funcion tazas_a_ml(tazas) { retorna tazas * 240.0 }
+funcion ml_a_tazas(ml) { retorna ml / 240.0 }
+funcion cucharadas_a_ml(cucharadas) { retorna cucharadas * 15.0 }
+funcion cucharaditas_a_ml(cucharaditas) { retorna cucharaditas * 5.0 }
+funcion onzas_a_ml(onzas) { retorna onzas * 29.5735 }
+sea cups_to_ml = tazas_a_ml
+sea ml_to_cups = ml_a_tazas
+sea tablespoons_to_ml = cucharadas_a_ml
+sea teaspoons_to_ml = cucharaditas_a_ml
+sea ounces_to_ml = onzas_a_ml
+prueba "medidas-cocina" {
+    afirma tazas_a_ml(1) == 240
+    afirma tazas_a_ml(2.5) == 600
+    afirma ml_a_tazas(480) == 2
+    afirma ml_a_tazas(120) == 0.5
+    afirma cucharadas_a_ml(2) == 30
+    afirma cucharaditas_a_ml(3) == 15
+    afirma cucharadas_a_ml(1) == cucharaditas_a_ml(3)
+    afirma absoluto(onzas_a_ml(1) - 29.5735) < 0.001
+    afirma absoluto(onzas_a_ml(8) - 236.588) < 0.001
+    afirma cups_to_ml(2) == 480
+    afirma ounces_to_ml(1) == onzas_a_ml(1)
+}

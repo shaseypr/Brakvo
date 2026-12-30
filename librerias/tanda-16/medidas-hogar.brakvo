@@ -1,0 +1,26 @@
+// brakvo:es
+// modulo: medidas-hogar | home-measures | funciones: pies_a_metros=feet_to_meters, metros_a_pies=meters_to_feet, pulgadas_a_cm=inches_to_cm, yardas_a_metros=yards_to_meters, area_pies2_a_m2=sqft_to_sqm
+// Medidas del hogar: pie = 0.3048 m, pulgada = 2.54 cm, yarda = 0.9144 m, pie cuadrado = 0.092903 m2.
+funcion pies_a_metros(pies) { retorna pies * 0.3048 }
+funcion metros_a_pies(metros) { retorna metros / 0.3048 }
+funcion pulgadas_a_cm(pulgadas) { retorna pulgadas * 2.54 }
+funcion yardas_a_metros(yardas) { retorna yardas * 0.9144 }
+funcion area_pies2_a_m2(pies2) { retorna pies2 * 0.092903 }
+sea feet_to_meters = pies_a_metros
+sea meters_to_feet = metros_a_pies
+sea inches_to_cm = pulgadas_a_cm
+sea yards_to_meters = yardas_a_metros
+sea sqft_to_sqm = area_pies2_a_m2
+prueba "medidas-hogar" {
+    afirma absoluto(pies_a_metros(1) - 0.3048) < 0.001
+    afirma absoluto(pies_a_metros(10) - 3.048) < 0.001
+    afirma absoluto(metros_a_pies(0.3048) - 1) < 0.001
+    afirma absoluto(metros_a_pies(pies_a_metros(7)) - 7) < 0.001
+    afirma pulgadas_a_cm(1) == 2.54
+    afirma pulgadas_a_cm(12) == 30.48
+    afirma absoluto(yardas_a_metros(1) - 0.9144) < 0.001
+    afirma absoluto(yardas_a_metros(3) - pies_a_metros(9)) < 0.001
+    afirma absoluto(area_pies2_a_m2(100) - 9.2903) < 0.001
+    afirma feet_to_meters(10) == pies_a_metros(10)
+    afirma inches_to_cm(12) == 30.48
+}

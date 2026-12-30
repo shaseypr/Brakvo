@@ -1,0 +1,38 @@
+// brakvo:es
+// modulo: luz-lumenes-hogar | home-lumens | funciones: lumenes_cuarto=room_lumens, vatios_led=led_watts, equivalente_incandescente=incandescent_equivalent, bombillas=bulbs_needed
+// Lumenes por metro cuadrado segun cuarto (guia practica): sala 150, cocina 300, bano 200, dormitorio 100, oficina 300, pasillo 100. LED rinde aprox 100 lumenes/vatio; incandescente aprox 12 lumenes/vatio, asi que equivalente_incandescente(vatios_led) da los vatios incandescentes que dan la misma luz.
+funcion _techo(v) { si v == entero(v) { retorna entero(v) } retorna entero(v) + 1 }
+funcion lumenes_cuarto(tipo, metros2) {
+    sea por_m2 = 150
+    si tipo == "cocina" { por_m2 = 300 }
+    si tipo == "bano" { por_m2 = 200 }
+    si tipo == "dormitorio" { por_m2 = 100 }
+    si tipo == "oficina" { por_m2 = 300 }
+    si tipo == "pasillo" { por_m2 = 100 }
+    retorna por_m2 * metros2
+}
+funcion vatios_led(lumenes) { retorna lumenes / 100 }
+funcion equivalente_incandescente(vatios_led_entrada) { retorna vatios_led_entrada * 100 / 12 }
+funcion bombillas(lumenes_totales, lumenes_por_bombilla) {
+    si lumenes_por_bombilla <= 0 { retorna 0 }
+    retorna _techo(lumenes_totales / lumenes_por_bombilla)
+}
+sea room_lumens = lumenes_cuarto
+sea led_watts = vatios_led
+sea incandescent_equivalent = equivalente_incandescente
+sea bulbs_needed = bombillas
+prueba "luz-lumenes-hogar" {
+    afirma lumenes_cuarto("sala", 20) == 3000
+    afirma lumenes_cuarto("cocina", 10) == 3000
+    afirma lumenes_cuarto("dormitorio", 12) == 1200
+    afirma lumenes_cuarto("bano", 5) == 1000
+    afirma vatios_led(800) == 8
+    afirma vatios_led(3000) == 30
+    afirma absoluto(equivalente_incandescente(9) - 75) < 0.001
+    afirma absoluto(equivalente_incandescente(12) - 100) < 0.001
+    afirma bombillas(3000, 800) == 4
+    afirma bombillas(3200, 800) == 4
+    afirma bombillas(3000, 0) == 0
+    afirma room_lumens("oficina", 10) == 3000
+    afirma bulbs_needed(1600, 800) == 2
+}

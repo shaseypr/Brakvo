@@ -1,0 +1,32 @@
+// brakvo:es
+// modulo: miniatura-video | video-thumbnails | funciones: tamano=size, escalar=scale, zona_segura=safe_zone, aspecto=aspect
+// Miniatura estandar 1280x720 (16:9). escalar ajusta [ancho, alto] dentro de la caja maxima manteniendo el aspecto (redondea al pixel). zona_segura es el 90% central de 1280x720 = 1152x648, donde no se corta texto. aspecto reduce la razon ancho:alto con el maximo comun divisor.
+funcion _mcd(a, b) { mientras b != 0 { sea r = a % b a = b b = r } retorna a }
+funcion tamano() { retorna [1280, 720] }
+funcion escalar(ancho, alto, ancho_max, alto_max) {
+    sea factor = minimo(ancho_max / ancho, alto_max / alto)
+    retorna [entero(ancho * factor + 0.5), entero(alto * factor + 0.5)]
+}
+funcion zona_segura() { retorna [1152, 648] }
+funcion aspecto(ancho, alto) {
+    sea g = _mcd(ancho, alto)
+    retorna [entero(ancho / g), entero(alto / g)]
+}
+sea size = tamano
+sea scale = escalar
+sea safe_zone = zona_segura
+sea aspect = aspecto
+prueba "miniatura-video" {
+    afirma tamano() == [1280, 720]
+    afirma escalar(1920, 1080, 1280, 720) == [1280, 720]
+    afirma escalar(1080, 1920, 1280, 720) == [405, 720]
+    afirma escalar(640, 480, 1280, 720) == [960, 720]
+    afirma zona_segura() == [1152, 648]
+    afirma aspecto(1280, 720) == [16, 9]
+    afirma aspecto(1080, 1350) == [4, 5]
+    afirma aspecto(1080, 1080) == [1, 1]
+    afirma size() == tamano()
+    afirma scale(1920, 1080, 1280, 720) == [1280, 720]
+    afirma safe_zone() == zona_segura()
+    afirma aspect(1920, 1080) == [16, 9]
+}

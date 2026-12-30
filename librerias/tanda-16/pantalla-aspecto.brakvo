@@ -1,0 +1,36 @@
+// brakvo:es
+// modulo: pantalla-aspecto | screen-aspect | funciones: alto_desde_ancho=height_from_width, ancho_desde_alto=width_from_height, relacion=ratio, es_vertical=is_vertical
+// Relacion de aspecto: alto = ancho x ah/aw y ancho = alto x aw/ah para relacion aw:ah; relacion(ancho, alto) reduce por el maximo comun divisor y devuelve [aw, ah].
+funcion alto_desde_ancho(ancho, aw, ah) {
+    si aw <= 0 { retorna 0 }
+    retorna ancho * ah / aw
+}
+funcion ancho_desde_alto(alto, aw, ah) {
+    si ah <= 0 { retorna 0 }
+    retorna alto * aw / ah
+}
+funcion relacion(ancho, alto) {
+    sea a = entero(ancho)
+    sea b = entero(alto)
+    mientras b != 0 { sea t = a % b a = b b = t }
+    si a <= 0 { retorna [0, 0] }
+    retorna [entero(ancho) / a, entero(alto) / a]
+}
+funcion es_vertical(ancho, alto) { retorna alto > ancho }
+sea height_from_width = alto_desde_ancho
+sea width_from_height = ancho_desde_alto
+sea ratio = relacion
+sea is_vertical = es_vertical
+prueba "pantalla-aspecto" {
+    afirma alto_desde_ancho(1920, 16, 9) == 1080
+    afirma ancho_desde_alto(1080, 16, 9) == 1920
+    afirma alto_desde_ancho(1000, 4, 3) == 750
+    afirma relacion(1920, 1080) == [16, 9]
+    afirma relacion(1080, 1920) == [9, 16]
+    afirma relacion(800, 600) == [4, 3]
+    afirma es_vertical(1080, 1920) == verdadero
+    afirma es_vertical(1920, 1080) == falso
+    afirma alto_desde_ancho(100, 0, 9) == 0
+    afirma height_from_width(1920, 16, 9) == 1080
+    afirma ratio(1920, 1080) == [16, 9]
+}

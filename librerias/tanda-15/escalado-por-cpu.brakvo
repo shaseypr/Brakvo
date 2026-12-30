@@ -1,0 +1,43 @@
+// brakvo:es
+// modulo: escalado-por-cpu | cpu-based-scaling | funciones: replicas_necesarias=replicas_needed, debe_escalar=should_scale, enfriamiento=cooldown_minutes, limites=limits, objetivo=target
+// Escalado automatico por CPU: objetivo 70% (formula de Kubernetes: replicas = actuales * metrica / objetivo, tolerancia 10%), entre 1 y 50 replicas, enfriamiento 5 min.
+// metrica: uso de CPU en %
+funcion objetivo() { retorna 70 }
+funcion limites() { retorna [1, 50] }
+funcion enfriamiento() { retorna 5 }
+funcion _techo(v) {
+    sea e = entero(v)
+    si v > e { retorna e + 1 }
+    retorna e
+}
+funcion replicas_necesarias(actuales, metrica) {
+    sea a = maximo(1, entero(actuales))
+    sea razon = maximo(0, metrica) / objetivo()
+    si razon >= 0.9 && razon <= 1.1 { retorna maximo(1, minimo(50, a)) }
+    retorna maximo(1, minimo(50, _techo(a * razon)))
+}
+funcion debe_escalar(actuales, metrica) { retorna replicas_necesarias(actuales, metrica) > maximo(1, entero(actuales)) }
+
+sea replicas_needed = replicas_necesarias
+sea should_scale = debe_escalar
+sea cooldown_minutes = enfriamiento
+sea limits = limites
+sea target = objetivo
+
+prueba "escalado-por-cpu" {
+    afirma objetivo() == 70
+    afirma limites() == [1, 50]
+    afirma enfriamiento() == 5
+    afirma replicas_necesarias(4, 70) == 4
+    afirma replicas_necesarias(4, 140) == 8
+    afirma replicas_necesarias(4, 35) == 2
+    afirma replicas_necesarias(4, 0) == 1
+    afirma replicas_necesarias(4, 7000) == 50
+    afirma debe_escalar(4, 140) == verdadero
+    afirma debe_escalar(4, 70) == falso
+    afirma replicas_needed(4, 70) == replicas_necesarias(4, 70)
+    afirma should_scale(4, 70) == debe_escalar(4, 70)
+    afirma cooldown_minutes() == enfriamiento()
+    afirma limits() == limites()
+    afirma target() == objetivo()
+}

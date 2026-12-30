@@ -1,0 +1,43 @@
+// brakvo:es
+// modulo: escalado-por-peticiones | request-based-scaling | funciones: replicas_necesarias=replicas_needed, debe_escalar=should_scale, enfriamiento=cooldown_minutes, limites=limits, objetivo=target
+// Escalado automatico por peticiones: objetivo 500 rps por replica (replicas = actuales * metrica / objetivo, tolerancia 10%), entre 2 y 100 replicas, enfriamiento 2 min.
+// metrica: peticiones por segundo por replica
+funcion objetivo() { retorna 500 }
+funcion limites() { retorna [2, 100] }
+funcion enfriamiento() { retorna 2 }
+funcion _techo(v) {
+    sea e = entero(v)
+    si v > e { retorna e + 1 }
+    retorna e
+}
+funcion replicas_necesarias(actuales, metrica) {
+    sea a = maximo(1, entero(actuales))
+    sea razon = maximo(0, metrica) / objetivo()
+    si razon >= 0.9 && razon <= 1.1 { retorna maximo(2, minimo(100, a)) }
+    retorna maximo(2, minimo(100, _techo(a * razon)))
+}
+funcion debe_escalar(actuales, metrica) { retorna replicas_necesarias(actuales, metrica) > maximo(1, entero(actuales)) }
+
+sea replicas_needed = replicas_necesarias
+sea should_scale = debe_escalar
+sea cooldown_minutes = enfriamiento
+sea limits = limites
+sea target = objetivo
+
+prueba "escalado-por-peticiones" {
+    afirma objetivo() == 500
+    afirma limites() == [2, 100]
+    afirma enfriamiento() == 2
+    afirma replicas_necesarias(4, 500) == 4
+    afirma replicas_necesarias(4, 1000) == 8
+    afirma replicas_necesarias(4, 250) == 2
+    afirma replicas_necesarias(4, 0) == 2
+    afirma replicas_necesarias(4, 50000) == 100
+    afirma debe_escalar(4, 1000) == verdadero
+    afirma debe_escalar(4, 500) == falso
+    afirma replicas_needed(4, 500) == replicas_necesarias(4, 500)
+    afirma should_scale(4, 500) == debe_escalar(4, 500)
+    afirma cooldown_minutes() == enfriamiento()
+    afirma limits() == limites()
+    afirma target() == objetivo()
+}

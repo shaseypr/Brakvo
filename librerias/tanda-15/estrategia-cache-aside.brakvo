@@ -1,0 +1,42 @@
+// brakvo:es
+// modulo: estrategia-cache-aside | cache-aside-strategy | funciones: operaciones=operations, lecturas_bd=db_reads, latencia_media=average_latency_ms, consistencia=consistency
+// Estrategia cache-aside: la app busca en cache, si falta lee la base de datos y guarda el resultado; cache 1 ms, base de datos 50 ms, consistencia eventual.
+funcion _r2(v) { retorna entero(v * 100 + 0.5) / 100.0 }
+funcion _techo(v) {
+    sea e = entero(v)
+    si v > e { retorna e + 1 }
+    retorna e
+}
+funcion operaciones() { retorna ["buscar-en-cache", "si-falta-leer-bd", "guardar-en-cache", "responder"] }
+funcion lecturas_bd(peticiones, tasa_aciertos) {
+    sea tasa = maximo(0, minimo(100, tasa_aciertos))
+    retorna _techo(maximo(0, peticiones) * (1 - tasa / 100.0))
+}
+funcion latencia_media(tasa_aciertos) {
+    sea tasa = maximo(0, minimo(100, tasa_aciertos)) / 100.0
+    retorna _r2(tasa * 1 + (1 - tasa) * 50)
+}
+funcion consistencia() { retorna "eventual" }
+
+sea operations = operaciones
+sea db_reads = lecturas_bd
+sea average_latency_ms = latencia_media
+sea consistency = consistencia
+
+prueba "estrategia-cache-aside" {
+    afirma operaciones()[0] == "buscar-en-cache"
+    afirma largo(operaciones()) == 4
+    afirma lecturas_bd(1000, 90) == 100
+    afirma lecturas_bd(1000, 100) == 0
+    afirma lecturas_bd(1000, 0) == 1000
+    afirma lecturas_bd(333, 90) == 34
+    afirma latencia_media(100) == 1
+    afirma latencia_media(0) == 50
+    afirma latencia_media(90) == 5.9
+    afirma latencia_media(90) < latencia_media(50)
+    afirma consistencia() == "eventual"
+    afirma operations() == operaciones()
+    afirma db_reads(1000, 90) == lecturas_bd(1000, 90)
+    afirma average_latency_ms(90) == latencia_media(90)
+    afirma consistency() == consistencia()
+}

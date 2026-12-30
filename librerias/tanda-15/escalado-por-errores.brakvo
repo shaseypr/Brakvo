@@ -1,0 +1,43 @@
+// brakvo:es
+// modulo: escalado-por-errores | error-based-scaling | funciones: replicas_necesarias=replicas_needed, debe_escalar=should_scale, enfriamiento=cooldown_minutes, limites=limits, objetivo=target
+// Escalado automatico por errores: objetivo 1% de errores (replicas = actuales * metrica / objetivo, tolerancia 10%), entre 1 y 20 replicas, enfriamiento 10 min.
+// metrica: tasa de errores en %
+funcion objetivo() { retorna 1 }
+funcion limites() { retorna [1, 20] }
+funcion enfriamiento() { retorna 10 }
+funcion _techo(v) {
+    sea e = entero(v)
+    si v > e { retorna e + 1 }
+    retorna e
+}
+funcion replicas_necesarias(actuales, metrica) {
+    sea a = maximo(1, entero(actuales))
+    sea razon = maximo(0, metrica) / objetivo()
+    si razon >= 0.9 && razon <= 1.1 { retorna maximo(1, minimo(20, a)) }
+    retorna maximo(1, minimo(20, _techo(a * razon)))
+}
+funcion debe_escalar(actuales, metrica) { retorna replicas_necesarias(actuales, metrica) > maximo(1, entero(actuales)) }
+
+sea replicas_needed = replicas_necesarias
+sea should_scale = debe_escalar
+sea cooldown_minutes = enfriamiento
+sea limits = limites
+sea target = objetivo
+
+prueba "escalado-por-errores" {
+    afirma objetivo() == 1
+    afirma limites() == [1, 20]
+    afirma enfriamiento() == 10
+    afirma replicas_necesarias(4, 1) == 4
+    afirma replicas_necesarias(4, 2) == 8
+    afirma replicas_necesarias(4, 0.2) == 1
+    afirma replicas_necesarias(4, 0) == 1
+    afirma replicas_necesarias(4, 100) == 20
+    afirma debe_escalar(4, 2) == verdadero
+    afirma debe_escalar(4, 1) == falso
+    afirma replicas_needed(4, 1) == replicas_necesarias(4, 1)
+    afirma should_scale(4, 1) == debe_escalar(4, 1)
+    afirma cooldown_minutes() == enfriamiento()
+    afirma limits() == limites()
+    afirma target() == objetivo()
+}

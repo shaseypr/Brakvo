@@ -1,0 +1,43 @@
+// brakvo:es
+// modulo: escalado-por-cola | queue-based-scaling | funciones: replicas_necesarias=replicas_needed, debe_escalar=should_scale, enfriamiento=cooldown_minutes, limites=limits, objetivo=target
+// Escalado automatico por cola: objetivo 100 mensajes por replica (replicas = actuales * metrica / objetivo, tolerancia 10%), entre 1 y 100 replicas, enfriamiento 3 min.
+// metrica: mensajes en cola por replica
+funcion objetivo() { retorna 100 }
+funcion limites() { retorna [1, 100] }
+funcion enfriamiento() { retorna 3 }
+funcion _techo(v) {
+    sea e = entero(v)
+    si v > e { retorna e + 1 }
+    retorna e
+}
+funcion replicas_necesarias(actuales, metrica) {
+    sea a = maximo(1, entero(actuales))
+    sea razon = maximo(0, metrica) / objetivo()
+    si razon >= 0.9 && razon <= 1.1 { retorna maximo(1, minimo(100, a)) }
+    retorna maximo(1, minimo(100, _techo(a * razon)))
+}
+funcion debe_escalar(actuales, metrica) { retorna replicas_necesarias(actuales, metrica) > maximo(1, entero(actuales)) }
+
+sea replicas_needed = replicas_necesarias
+sea should_scale = debe_escalar
+sea cooldown_minutes = enfriamiento
+sea limits = limites
+sea target = objetivo
+
+prueba "escalado-por-cola" {
+    afirma objetivo() == 100
+    afirma limites() == [1, 100]
+    afirma enfriamiento() == 3
+    afirma replicas_necesarias(4, 100) == 4
+    afirma replicas_necesarias(4, 200) == 8
+    afirma replicas_necesarias(4, 50) == 2
+    afirma replicas_necesarias(4, 0) == 1
+    afirma replicas_necesarias(4, 10000) == 100
+    afirma debe_escalar(4, 200) == verdadero
+    afirma debe_escalar(4, 100) == falso
+    afirma replicas_needed(4, 100) == replicas_necesarias(4, 100)
+    afirma should_scale(4, 100) == debe_escalar(4, 100)
+    afirma cooldown_minutes() == enfriamiento()
+    afirma limits() == limites()
+    afirma target() == objetivo()
+}

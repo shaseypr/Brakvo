@@ -1,0 +1,34 @@
+// brakvo:es
+// modulo: ejercicios-restas | subtraction-exercises | funciones: generar=generate,verificar=check,tipo=type,ejemplo=example
+// Generador determinista de ejercicios de restas con semilla: Resta con resultado no negativo: minuendo = sustraendo + diferencia. generar(semilla) devuelve pregunta, respuesta y operandos; verificar(semilla, respuesta) comprueba.
+
+funcion _s(semilla) { retorna entero(absoluto(semilla)) }
+funcion generar(semilla) {
+    sea b = (_s(semilla) * 41 + 5) % 90 + 2
+    sea d = (_s(semilla) * 29 + 3) % 90 + 1
+    sea a = b + d
+    retorna {"pregunta": texto(a) + " - " + texto(b) + " = ?", "respuesta": d, "operandos": [a, b]}
+}
+funcion verificar(semilla, respuesta) { retorna generar(semilla)["respuesta"] == respuesta }
+funcion tipo() { retorna "restas" }
+funcion ejemplo() { retorna generar(7) }
+
+sea generate = generar
+sea check = verificar
+sea type = tipo
+sea example = ejemplo
+
+prueba "ejercicios-restas" {
+    afirma tipo() == "restas"
+    afirma generar(5) == generar(5)
+    afirma generar(-5) == generar(5)
+    afirma ejemplo() == generar(7)
+    afirma largo(generar(5)["pregunta"]) > 5
+    afirma generar(5)["respuesta"] == generar(5)["operandos"][0] - generar(5)["operandos"][1]
+    afirma generar(5)["respuesta"] >= 1 && generar(5)["operandos"][0] > generar(5)["operandos"][1]
+    afirma verificar(5, generar(5)["respuesta"])
+    afirma verificar(5, generar(5)["respuesta"] + 1) == falso
+    afirma verificar(9, generar(9)["respuesta"])
+    afirma generate(5) == generar(5) && check(5, generar(5)["respuesta"])
+    afirma type() == tipo() && example() == ejemplo()
+}

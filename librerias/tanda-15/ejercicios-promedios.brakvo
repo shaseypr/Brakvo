@@ -1,0 +1,35 @@
+// brakvo:es
+// modulo: ejercicios-promedios | average-exercises | funciones: generar=generate,verificar=check,tipo=type,ejemplo=example
+// Generador determinista de ejercicios de promedios de tres números con semilla: Promedio entero de tres números: el tercero se ajusta para que la suma sea divisible entre 3. generar(semilla) devuelve pregunta, respuesta y operandos; verificar(semilla, respuesta) comprueba.
+
+funcion _s(semilla) { retorna entero(absoluto(semilla)) }
+funcion generar(semilla) {
+    sea a = (_s(semilla) * 37 + 11) % 30 + 3
+    sea b = (_s(semilla) * 53 + 7) % 30 + 3
+    sea c0 = (_s(semilla) * 29 + 3) % 30 + 3
+    sea c = c0 + (3 - (a + b + c0) % 3) % 3
+    retorna {"pregunta": "Promedio de " + texto(a) + ", " + texto(b) + " y " + texto(c) + " = ?", "respuesta": entero((a + b + c) / 3), "operandos": [a, b, c]}
+}
+funcion verificar(semilla, respuesta) { retorna generar(semilla)["respuesta"] == respuesta }
+funcion tipo() { retorna "promedios de tres números" }
+funcion ejemplo() { retorna generar(7) }
+
+sea generate = generar
+sea check = verificar
+sea type = tipo
+sea example = ejemplo
+
+prueba "ejercicios-promedios" {
+    afirma tipo() == "promedios de tres números"
+    afirma generar(5) == generar(5)
+    afirma generar(-5) == generar(5)
+    afirma ejemplo() == generar(7)
+    afirma largo(generar(5)["pregunta"]) > 5
+    afirma generar(5)["respuesta"] * 3 == generar(5)["operandos"][0] + generar(5)["operandos"][1] + generar(5)["operandos"][2]
+    afirma largo(generar(5)["operandos"]) == 3
+    afirma verificar(5, generar(5)["respuesta"])
+    afirma verificar(5, generar(5)["respuesta"] + 1) == falso
+    afirma verificar(9, generar(9)["respuesta"])
+    afirma generate(5) == generar(5) && check(5, generar(5)["respuesta"])
+    afirma type() == tipo() && example() == ejemplo()
+}

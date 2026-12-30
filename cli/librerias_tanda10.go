@@ -5428,9 +5428,6 @@ sea is_error = es_error
 sea is_redirect = es_redireccion
 sea class_code = clase_codigo
 sea message_en = mensaje_en
-
-sea message = mensaje
-sea description = descripcion
 `},
 	{es: "estado-http-403", en: "http-status-403", aliases: []string{"estado_http_403", "http_status_403"}, fuente: `// brakvo:es
 // modulo: estado-http-403 | http-status-403 | funciones: codigo=code,mensaje=message,clase=class_name,es_exito=is_success,reintentar=should_retry,es_error_cliente=is_client_error,es_error_servidor=is_server_error,es_error=is_error,es_redireccion=is_redirect,clase_codigo=class_code,mensaje_en=message_en,descripcion=description
@@ -5461,9 +5458,6 @@ sea is_error = es_error
 sea is_redirect = es_redireccion
 sea class_code = clase_codigo
 sea message_en = mensaje_en
-
-sea message = mensaje
-sea description = descripcion
 `},
 	{es: "estado-http-404", en: "http-status-404", aliases: []string{"estado_http_404", "http_status_404"}, fuente: `// brakvo:es
 // modulo: estado-http-404 | http-status-404 | funciones: codigo=code,mensaje=message,clase=class_name,es_exito=is_success,reintentar=should_retry,es_error_cliente=is_client_error,es_error_servidor=is_server_error,es_error=is_error,es_redireccion=is_redirect,clase_codigo=class_code,mensaje_en=message_en,descripcion=description
@@ -5494,9 +5488,6 @@ sea is_error = es_error
 sea is_redirect = es_redireccion
 sea class_code = clase_codigo
 sea message_en = mensaje_en
-
-sea message = mensaje
-sea description = descripcion
 `},
 	{es: "estado-http-405", en: "http-status-405", aliases: []string{"estado_http_405", "http_status_405"}, fuente: `// brakvo:es
 // modulo: estado-http-405 | http-status-405 | funciones: codigo=code,mensaje=message,clase=class_name,es_exito=is_success,reintentar=should_retry,es_error_cliente=is_client_error,es_error_servidor=is_server_error,es_error=is_error,es_redireccion=is_redirect,clase_codigo=class_code,mensaje_en=message_en,descripcion=description
@@ -5527,9 +5518,6 @@ sea is_error = es_error
 sea is_redirect = es_redireccion
 sea class_code = clase_codigo
 sea message_en = mensaje_en
-
-sea message = mensaje
-sea description = descripcion
 `},
 	{es: "estado-http-409", en: "http-status-409", aliases: []string{"estado_http_409", "http_status_409"}, fuente: `// brakvo:es
 // modulo: estado-http-409 | http-status-409 | funciones: codigo=code,mensaje=message,clase=class_name,es_exito=is_success,reintentar=should_retry,es_error_cliente=is_client_error,es_error_servidor=is_server_error,es_error=is_error,es_redireccion=is_redirect,clase_codigo=class_code,mensaje_en=message_en,descripcion=description
@@ -5560,9 +5548,6 @@ sea is_error = es_error
 sea is_redirect = es_redireccion
 sea class_code = clase_codigo
 sea message_en = mensaje_en
-
-sea message = mensaje
-sea description = descripcion
 `},
 	{es: "estado-http-418", en: "http-status-418", aliases: []string{"estado_http_418", "http_status_418"}, fuente: `// brakvo:es
 // modulo: estado-http-418 | http-status-418 | funciones: codigo=code,mensaje=message,clase=class_name,es_exito=is_success,reintentar=should_retry,es_error_cliente=is_client_error,es_error_servidor=is_server_error,es_error=is_error,es_redireccion=is_redirect,clase_codigo=class_code,mensaje_en=message_en,descripcion=description
@@ -5593,9 +5578,6 @@ sea is_error = es_error
 sea is_redirect = es_redireccion
 sea class_code = clase_codigo
 sea message_en = mensaje_en
-
-sea message = mensaje
-sea description = descripcion
 `},
 	{es: "estado-http-422", en: "http-status-422", aliases: []string{"estado_http_422", "http_status_422"}, fuente: `// brakvo:es
 // modulo: estado-http-422 | http-status-422 | funciones: codigo=code,mensaje=message,clase=class_name,es_exito=is_success,reintentar=should_retry,es_error_cliente=is_client_error,es_error_servidor=is_server_error,es_error=is_error,es_redireccion=is_redirect,clase_codigo=class_code,mensaje_en=message_en,descripcion=description
@@ -5626,9 +5608,6 @@ sea is_error = es_error
 sea is_redirect = es_redireccion
 sea class_code = clase_codigo
 sea message_en = mensaje_en
-
-sea message = mensaje
-sea description = descripcion
 `},
 	{es: "estado-http-429", en: "http-status-429", aliases: []string{"estado_http_429", "http_status_429"}, fuente: `// brakvo:es
 // modulo: estado-http-429 | http-status-429 | funciones: codigo=code,mensaje=message,clase=class_name,es_exito=is_success,reintentar=should_retry,es_error_cliente=is_client_error,es_error_servidor=is_server_error,es_error=is_error,es_redireccion=is_redirect,clase_codigo=class_code,mensaje_en=message_en,descripcion=description
@@ -5659,9 +5638,6 @@ sea is_error = es_error
 sea is_redirect = es_redireccion
 sea class_code = clase_codigo
 sea message_en = mensaje_en
-
-sea message = mensaje
-sea description = descripcion
 `},
 	{es: "estado-http-500", en: "http-status-500", aliases: []string{"estado_http_500", "http_status_500"}, fuente: `// brakvo:es
 // modulo: estado-http-500 | http-status-500 | funciones: codigo=code,mensaje=message,clase=class_name,es_exito=is_success,reintentar=should_retry,es_error_cliente=is_client_error,es_error_servidor=is_server_error,es_error=is_error,es_redireccion=is_redirect,clase_codigo=class_code,mensaje_en=message_en,descripcion=description
@@ -5692,9 +5668,6 @@ sea is_error = es_error
 sea is_redirect = es_redireccion
 sea class_code = clase_codigo
 sea message_en = mensaje_en
-
-sea message = mensaje
-sea description = descripcion
 `},
 	{es: "estado-http-502", en: "http-status-502", aliases: []string{"estado_http_502", "http_status_502"}, fuente: `// brakvo:es
 // modulo: estado-http-502 | http-status-502 | funciones: codigo=code,mensaje=message,clase=class_name,es_exito=is_success,reintentar=should_retry,es_error_cliente=is_client_error,es_error_servidor=is_server_error,es_error=is_error,es_redireccion=is_redirect,clase_codigo=class_code,mensaje_en=message_en,descripcion=description
@@ -5725,9 +5698,6 @@ sea is_error = es_error
 sea is_redirect = es_redireccion
 sea class_code = clase_codigo
 sea message_en = mensaje_en
-
-sea message = mensaje
-sea description = descripcion
 `},
 	{es: "estado-http-503", en: "http-status-503", aliases: []string{"estado_http_503", "http_status_503"}, fuente: `// brakvo:es
 // modulo: estado-http-503 | http-status-503 | funciones: codigo=code,mensaje=message,clase=class_name,es_exito=is_success,reintentar=should_retry,es_error_cliente=is_client_error,es_error_servidor=is_server_error,es_error=is_error,es_redireccion=is_redirect,clase_codigo=class_code,mensaje_en=message_en,descripcion=description
@@ -5758,9 +5728,6 @@ sea is_error = es_error
 sea is_redirect = es_redireccion
 sea class_code = clase_codigo
 sea message_en = mensaje_en
-
-sea message = mensaje
-sea description = descripcion
 `},
 	{es: "estado-http-504", en: "http-status-504", aliases: []string{"estado_http_504", "http_status_504"}, fuente: `// brakvo:es
 // modulo: estado-http-504 | http-status-504 | funciones: codigo=code,mensaje=message,clase=class_name,es_exito=is_success,reintentar=should_retry,es_error_cliente=is_client_error,es_error_servidor=is_server_error,es_error=is_error,es_redireccion=is_redirect,clase_codigo=class_code,mensaje_en=message_en,descripcion=description
@@ -5791,9 +5758,6 @@ sea is_error = es_error
 sea is_redirect = es_redireccion
 sea class_code = clase_codigo
 sea message_en = mensaje_en
-
-sea message = mensaje
-sea description = descripcion
 `},
 	{es: "tipo-mime-html", en: "mime-type-html", aliases: []string{"tipo_mime_html", "mime_type_html"}, fuente: `// brakvo:es
 // modulo: tipo-mime-html | mime-type-html | funciones: tipo=type,extension=extension,extensiones=extensions,categoria=category,es_binario=is_binary,es_texto=is_text,coincide_extension=matches_extension,tipo_principal=main_type,subtipo=subtype
@@ -5851,8 +5815,6 @@ sea extensions = extensiones
 sea is_binary = es_binario
 sea is_text = es_texto
 sea matches_extension = coincide_extension
-
-sea category = categoria
 `},
 	{es: "tipo-mime-css", en: "mime-type-css", aliases: []string{"tipo_mime_css", "mime_type_css"}, fuente: `// brakvo:es
 // modulo: tipo-mime-css | mime-type-css | funciones: tipo=type,extension=extension,extensiones=extensions,categoria=category,es_binario=is_binary,es_texto=is_text,coincide_extension=matches_extension,tipo_principal=main_type,subtipo=subtype
@@ -5910,8 +5872,6 @@ sea extensions = extensiones
 sea is_binary = es_binario
 sea is_text = es_texto
 sea matches_extension = coincide_extension
-
-sea category = categoria
 `},
 	{es: "tipo-mime-javascript", en: "mime-type-javascript", aliases: []string{"tipo_mime_javascript", "mime_type_javascript"}, fuente: `// brakvo:es
 // modulo: tipo-mime-javascript | mime-type-javascript | funciones: tipo=type,extension=extension,extensiones=extensions,categoria=category,es_binario=is_binary,es_texto=is_text,coincide_extension=matches_extension,tipo_principal=main_type,subtipo=subtype
@@ -5969,8 +5929,6 @@ sea extensions = extensiones
 sea is_binary = es_binario
 sea is_text = es_texto
 sea matches_extension = coincide_extension
-
-sea category = categoria
 `},
 	{es: "tipo-mime-json", en: "mime-type-json", aliases: []string{"tipo_mime_json", "mime_type_json"}, fuente: `// brakvo:es
 // modulo: tipo-mime-json | mime-type-json | funciones: tipo=type,extension=extension,extensiones=extensions,categoria=category,es_binario=is_binary,es_texto=is_text,coincide_extension=matches_extension,tipo_principal=main_type,subtipo=subtype
@@ -6028,8 +5986,6 @@ sea extensions = extensiones
 sea is_binary = es_binario
 sea is_text = es_texto
 sea matches_extension = coincide_extension
-
-sea category = categoria
 `},
 	{es: "tipo-mime-png", en: "mime-type-png", aliases: []string{"tipo_mime_png", "mime_type_png"}, fuente: `// brakvo:es
 // modulo: tipo-mime-png | mime-type-png | funciones: tipo=type,extension=extension,extensiones=extensions,categoria=category,es_binario=is_binary,es_texto=is_text,coincide_extension=matches_extension,tipo_principal=main_type,subtipo=subtype
@@ -6087,8 +6043,6 @@ sea extensions = extensiones
 sea is_binary = es_binario
 sea is_text = es_texto
 sea matches_extension = coincide_extension
-
-sea category = categoria
 `},
 	{es: "tipo-mime-jpeg", en: "mime-type-jpeg", aliases: []string{"tipo_mime_jpeg", "mime_type_jpeg"}, fuente: `// brakvo:es
 // modulo: tipo-mime-jpeg | mime-type-jpeg | funciones: tipo=type,extension=extension,extensiones=extensions,categoria=category,es_binario=is_binary,es_texto=is_text,coincide_extension=matches_extension,tipo_principal=main_type,subtipo=subtype
@@ -6146,8 +6100,6 @@ sea extensions = extensiones
 sea is_binary = es_binario
 sea is_text = es_texto
 sea matches_extension = coincide_extension
-
-sea category = categoria
 `},
 	{es: "tipo-mime-gif", en: "mime-type-gif", aliases: []string{"tipo_mime_gif", "mime_type_gif"}, fuente: `// brakvo:es
 // modulo: tipo-mime-gif | mime-type-gif | funciones: tipo=type,extension=extension,extensiones=extensions,categoria=category,es_binario=is_binary,es_texto=is_text,coincide_extension=matches_extension,tipo_principal=main_type,subtipo=subtype
@@ -6205,8 +6157,6 @@ sea extensions = extensiones
 sea is_binary = es_binario
 sea is_text = es_texto
 sea matches_extension = coincide_extension
-
-sea category = categoria
 `},
 	{es: "tipo-mime-svg", en: "mime-type-svg", aliases: []string{"tipo_mime_svg", "mime_type_svg"}, fuente: `// brakvo:es
 // modulo: tipo-mime-svg | mime-type-svg | funciones: tipo=type,extension=extension,extensiones=extensions,categoria=category,es_binario=is_binary,es_texto=is_text,coincide_extension=matches_extension,tipo_principal=main_type,subtipo=subtype
@@ -6264,8 +6214,6 @@ sea extensions = extensiones
 sea is_binary = es_binario
 sea is_text = es_texto
 sea matches_extension = coincide_extension
-
-sea category = categoria
 `},
 	{es: "tipo-mime-webp", en: "mime-type-webp", aliases: []string{"tipo_mime_webp", "mime_type_webp"}, fuente: `// brakvo:es
 // modulo: tipo-mime-webp | mime-type-webp | funciones: tipo=type,extension=extension,extensiones=extensions,categoria=category,es_binario=is_binary,es_texto=is_text,coincide_extension=matches_extension,tipo_principal=main_type,subtipo=subtype
@@ -6323,8 +6271,6 @@ sea extensions = extensiones
 sea is_binary = es_binario
 sea is_text = es_texto
 sea matches_extension = coincide_extension
-
-sea category = categoria
 `},
 	{es: "tipo-mime-pdf", en: "mime-type-pdf", aliases: []string{"tipo_mime_pdf", "mime_type_pdf"}, fuente: `// brakvo:es
 // modulo: tipo-mime-pdf | mime-type-pdf | funciones: tipo=type,extension=extension,extensiones=extensions,categoria=category,es_binario=is_binary,es_texto=is_text,coincide_extension=matches_extension,tipo_principal=main_type,subtipo=subtype
@@ -6382,8 +6328,6 @@ sea extensions = extensiones
 sea is_binary = es_binario
 sea is_text = es_texto
 sea matches_extension = coincide_extension
-
-sea category = categoria
 `},
 	{es: "tipo-mime-texto", en: "mime-type-texto", aliases: []string{"tipo_mime_texto", "mime_type_texto"}, fuente: `// brakvo:es
 // modulo: tipo-mime-texto | mime-type-texto | funciones: tipo=type,extension=extension,extensiones=extensions,categoria=category,es_binario=is_binary,es_texto=is_text,coincide_extension=matches_extension,tipo_principal=main_type,subtipo=subtype
@@ -6441,8 +6385,6 @@ sea extensions = extensiones
 sea is_binary = es_binario
 sea is_text = es_texto
 sea matches_extension = coincide_extension
-
-sea category = categoria
 `},
 	{es: "tipo-mime-csv", en: "mime-type-csv", aliases: []string{"tipo_mime_csv", "mime_type_csv"}, fuente: `// brakvo:es
 // modulo: tipo-mime-csv | mime-type-csv | funciones: tipo=type,extension=extension,extensiones=extensions,categoria=category,es_binario=is_binary,es_texto=is_text,coincide_extension=matches_extension,tipo_principal=main_type,subtipo=subtype
@@ -6500,8 +6442,6 @@ sea extensions = extensiones
 sea is_binary = es_binario
 sea is_text = es_texto
 sea matches_extension = coincide_extension
-
-sea category = categoria
 `},
 	{es: "tipo-mime-xml", en: "mime-type-xml", aliases: []string{"tipo_mime_xml", "mime_type_xml"}, fuente: `// brakvo:es
 // modulo: tipo-mime-xml | mime-type-xml | funciones: tipo=type,extension=extension,extensiones=extensions,categoria=category,es_binario=is_binary,es_texto=is_text,coincide_extension=matches_extension,tipo_principal=main_type,subtipo=subtype
@@ -6559,7 +6499,5 @@ sea extensions = extensiones
 sea is_binary = es_binario
 sea is_text = es_texto
 sea matches_extension = coincide_extension
-
-sea category = categoria
 `},
 }

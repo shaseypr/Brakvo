@@ -3872,7 +3872,6 @@ funcion variables_json(pares) {
 
 sea query = consulta
 sea mutation = mutacion
-sea variables_json = variables_json
 `},
 	{es: "autenticacion-nube", en: "cloud-authentication", aliases: []string{"autenticacion_nube", "cloud_authentication"}, fuente: `// brakvo:es
 // modulo: autenticacion-nube | cloud-authentication | funciones: fuerza_clave=password_strength,token_expirado=is_token_expired,sesion_valida=is_session_valid

@@ -1732,7 +1732,6 @@ funcion total_m(focal_mm, apertura, distancia_m) {
 sea hyperfocal_m = hiperfocal_m
 sea near_m = cerca_m
 sea far_m = lejos_m
-sea total_m = total_m
 `},
 	{es: "foto-resolucion-impresion", en: "print-resolution", aliases: []string{"foto_resolucion_impresion", "print_resolution"}, fuente: `// brakvo:es
 // modulo: foto-resolucion-impresion | print-resolution | funciones: pixeles_para=pixels_for, dpi_real=actual_dpi, tamano_max_pulg=max_size_inches, calidad=quality

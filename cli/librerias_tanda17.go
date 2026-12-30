@@ -822,7 +822,6 @@ funcion decision(texto_base) {
 sea link_count = enlaces_en
 sea caps_percent = mayusculas_pct
 sea risk_score = riesgo
-sea decision = decision
 `},
 	{es: "reservas-mesa-web", en: "web-table-reservations", aliases: []string{"reservas_mesa_web", "web_table_reservations"}, fuente: `// brakvo:es
 // modulo: reservas-mesa-web | web-table-reservations | funciones: mesas_necesarias=tables_needed, quedan_libres=tables_left, deposito=deposit_amount, horario_valido=valid_time, confirmacion=confirmation_text
@@ -1025,7 +1024,6 @@ funcion buscar(preguntas, palabra) {
     retorna resultado
 }
 sea anchor = ancla
-sea faq_html = faq_html
 sea search_faqs = buscar
 `},
 	{es: "enlace-direccion-mapa", en: "map-address-link", aliases: []string{"enlace_direccion_mapa", "map_address_link"}, fuente: `// brakvo:es

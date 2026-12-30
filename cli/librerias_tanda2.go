@@ -683,7 +683,6 @@ funcion pose(tiempo) {
 sea bones = huesos
 sea bone_position = posicion_hueso
 sea skin_weight = peso_piel
-sea pose = pose
 `},
 	{es: "animacion-huesos", en: "bone-animation", aliases: []string{"animacion_huesos", "bone_animation"}, fuente: `// brakvo:es
 // modulo: animacion-huesos | bone-animation | funciones: pose_caminar=walk_pose, pose_apuntar=aim_pose, respiracion=breathing, mezclar_poses=blend_poses

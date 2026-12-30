@@ -2180,7 +2180,6 @@ funcion nota() {
 
 sea caesar = cesar
 sea decode_caesar = des_cesar
-sea xor = xor
 sea note = nota
 `},
 	{es: "sumas-verificacion", en: "checksums", aliases: []string{"sumas_verificacion"}, fuente: `// brakvo:es
@@ -2253,7 +2252,6 @@ funcion mod11(entrada) {
 sea byte_sum = suma_bytes
 sea luhn_check_digit = luhn
 sea luhn_valid = luhn_valido
-sea mod11 = mod11
 `},
 	{es: "codigos-barras", en: "barcodes", aliases: []string{"codigos_barras"}, fuente: `// brakvo:es
 // modulo: codigos-barras | barcodes | funciones: ean13_digito=ean13_check_digit,ean13_completo=ean13_complete,ean13_valido=ean13_valid,upc_valido=upc_valid
@@ -2514,7 +2512,6 @@ funcion acepta(mapa, tipo) {
 sea create = crear
 sea get = obtener
 sea content_type = tipo_contenido
-sea cache_control = cache_control
 sea accepts = acepta
 `},
 	{es: "cors", en: "cors-tools", aliases: []string{"cors_tools"}, fuente: `// brakvo:es
@@ -3037,7 +3034,6 @@ funcion es_imagen(nombre) {
     retorna tipo_permitido(nombre, ["jpg", "jpeg", "png", "gif", "webp", "svg"])
 }
 
-sea extension = extension
 sea type_allowed = tipo_permitido
 sea size_ok = tamano_valido
 sea safe_name = nombre_seguro
@@ -3117,7 +3113,6 @@ funcion carga_diferida(prioritaria) {
 }
 
 sea aspect_ratio = relacion_aspecto
-sea srcset = srcset
 sea fit_size = tamano_ajustado
 sea alt_text = texto_alternativo
 sea lazy_attrs = carga_diferida
@@ -3459,7 +3454,6 @@ funcion ancho_contenedor(ancho) {
 sea breakpoint = punto_quiebre
 sea is_mobile = es_movil
 sea columns = columnas
-sea media_query = media_query
 sea container_width = ancho_contenedor
 `},
 	{es: "rejillas-css", en: "css-grids", aliases: []string{"rejillas_css", "css_grids"}, fuente: `// brakvo:es
@@ -3492,7 +3486,6 @@ funcion posicion(indice, columnas) {
 }
 
 sea columns_css = columnas_css
-sea areas_css = areas_css
 sea total_cells = celdas_totales
 sea position = posicion
 `},
@@ -3949,7 +3942,6 @@ funcion info(total_items, pagina, por_pagina) {
     retorna {"desde": desde, "hasta": hasta, "total": total_items, "paginas": paginas, "pagina": p}
 }
 
-sea info = info
 sea total_pages = total_paginas
 sea range = rango
 sea slice = recorte
@@ -4650,7 +4642,6 @@ funcion resumen(items) {
     retorna {"total": total(items), "cantidad": cantidad_items(items), "productos": largo(items)}
 }
 
-sea total = total
 sea item_count = cantidad_items
 sea add = agregar
 sea remove = quitar

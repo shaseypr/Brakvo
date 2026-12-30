@@ -324,7 +324,6 @@ funcion huella(texto_entrada) {
 }
 
 sea xor_cipher = xor
-sea rot13 = rot13
 sea decrypt = descifrar
 sea fingerprint = huella
 `},
@@ -1013,7 +1012,6 @@ funcion vencimiento(fecha, dias) {
     retorna texto(anio) + "-" + _dos(mes) + "-" + _dos(dia)
 }
 
-sea total = total
 sea with_tax = con_impuesto
 sea prorate = prorrateo
 sea due_date = vencimiento
@@ -1407,7 +1405,6 @@ funcion total_ms(trazas) {
 sea create = crear
 sea duration_ms = duracion_ms
 sea slowest = mas_lenta
-sea total_ms = total_ms
 `},
 	{es: "errores-nube", en: "cloud-errors", aliases: []string{"errores_nube", "cloud_errors"}, fuente: `// brakvo:es
 // modulo: errores-nube | cloud-errors | funciones: clasificar=classify,reintentable=is_retryable,mensaje=message_for
@@ -3062,6 +3059,7 @@ sea average = promedio
 
 funcion termino(n) {
     si n < 0 { retorna 0 }
+    si n < 2 { retorna 1 }
     sea resultado = 1
     para i en 2..(n + 1) { resultado = resultado * i }
     retorna resultado

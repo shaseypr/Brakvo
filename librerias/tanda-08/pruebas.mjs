@@ -8,7 +8,7 @@ const aqui = dirname(fileURLToPath(import.meta.url));
 const raiz = join(aqui, '..', '..');
 await import(join(raiz, 'docs/brakvo-engine.js'));
 const Brakvo = globalThis.BrakvoPlayground;
-assert.equal(Brakvo.modules.length, 1075, 'catálogo total 1075');
+assert.equal(Brakvo.modules.length, 1175, 'catálogo total 1175');
 const SONDAS = {
  "roles-nube": [
   "imprimir(roles_nube.nivel(\"editor\"))",
@@ -437,4 +437,4 @@ for (const archivo of archivos) {
   assert.ok(rEs.output.trim().length > 0, es + ' sonda con salida');
   console.log('OK ' + es + ' / ' + en + ' -> ' + rEs.output.trim());
 }
-console.log('100/100 librerías tanda-08 OK (ES+EN, web) · ' + funciones + ' funciones · catálogo total 1075');
+console.log('100/100 librerías tanda-08 OK (ES+EN, web) · ' + funciones + ' funciones · catálogo total 1175');

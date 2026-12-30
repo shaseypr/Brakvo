@@ -5439,8 +5439,8 @@
  "registro": {
   "meta": 1506,
   "total": 1514,
-  "listas": 1075,
-  "en_camino": 439,
+  "listas": 1175,
+  "en_camino": 339,
   "indice": "https://brakvo.pages.dev/registro/indice.json",
   "categorias": [
    {

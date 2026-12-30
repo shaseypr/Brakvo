@@ -1,0 +1,81 @@
+name: Publicar release
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version sin la v inicial
+        required: true
+        default: '0.4.0-dev.2'
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ inputs.version }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: cli/go.mod
+      - name: Pruebas
+        run: cd cli && go test ./...
+      - name: Compilar verificar y empaquetar
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist/binarios
+          build() { (cd cli && GOOS=$1 GOARCH=$2 CGO_ENABLED=0 go build -trimpath -ldflags='-s -w' -o ../dist/binarios/$3 .); }
+          build windows amd64 brakvo-windows-amd64.exe
+          build windows arm64 brakvo-windows-arm64.exe
+          build darwin amd64 brakvo-macos-intel
+          build darwin arm64 brakvo-macos-arm64
+          build linux amd64 brakvo-linux-amd64
+          build linux arm64 brakvo-linux-arm64
+          build android arm64 brakvo-android-arm64
+          build wasip1 wasm brakvo-wasi.wasm
+          build js wasm brakvo.wasm
+          chmod +x dist/binarios/brakvo-*
+          ./dist/binarios/brakvo-linux-amd64 --version | tee /tmp/version.txt
+          grep -F $VERSION /tmp/version.txt
+          ./dist/binarios/brakvo-linux-amd64 ejemplos/01-hola.brakvo
+          printf 'Brakvo v%s\nUso: brakvo --version\nUso: brakvo ejemplos/01-hola.brakvo\nUso: brakvo tu-programa.brakvo\nEn macOS/Linux/Android: chmod +x brakvo-* si hace falta.\nVerifica SHA-256 con manifiesto.json.\n' $VERSION > dist/LEEME.txt
+          cp -r ejemplos dist/ejemplos
+          python3 - <<'PY'
+          import hashlib, json, os, zipfile
+          from datetime import datetime, timezone
+          v=os.environ['VERSION']; bins=sorted(os.listdir('dist/binarios')); assert len(bins)==9, bins
+          ent=[]
+          for n in bins:
+              d=open('dist/binarios/'+n,'rb').read(); ent.append({'nombre':n,'sha256':hashlib.sha256(d).hexdigest(),'bytes':len(d)})
+          man={'version':v,'generado':datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),'binarios':ent}
+          txt=json.dumps(man,indent=2,ensure_ascii=False)+chr(10)
+          open('docs/descargas/nativo/manifiesto.json','w').write(txt)
+          open('dist/manifiesto.json','w').write(txt)
+          open('dist/MANIFIESTO-'+v+'.txt','w').write(chr(10).join(e['sha256']+'  '+e['nombre']+'  '+str(e['bytes'])+' bytes' for e in ent)+chr(10))
+          def mk(out,files):
+              with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED) as z:
+                  for s,a in files: z.write(s,a)
+          extra=[('dist/LEEME.txt','LEEME.txt'),('dist/manifiesto.json','manifiesto.json')]
+          mk('dist/Brakvo-'+v+'-binarios.zip',[('dist/binarios/'+b,'binarios/'+b) for b in bins]+extra+[('dist/ejemplos/'+f,'ejemplos/'+f) for f in sorted(os.listdir('dist/ejemplos'))])
+          grupos={'Brakvo-Windows.zip':['brakvo-windows-amd64.exe','brakvo-windows-arm64.exe'],'Brakvo-Mac.zip':['brakvo-macos-intel','brakvo-macos-arm64'],'Brakvo-Linux.zip':['brakvo-linux-amd64','brakvo-linux-arm64'],'Brakvo-Android.zip':['brakvo-android-arm64'],'Brakvo-WASM.zip':['brakvo.wasm','brakvo-wasi.wasm']}
+          for out,names in grupos.items(): mk('dist/'+out,[('dist/binarios/'+n,n) for n in names]+extra)
+          PY
+          ls -lh dist dist/binarios
+          sha256sum dist/*.zip
+      - name: Crear release
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf '## Brakvo v%s\n\nBinarios y ZIP nuevos compilados desde esta etiqueta y verificados en CI: go test, brakvo --version y ejecucion de ejemplos/01-hola.brakvo.\n\nDescargas: Brakvo-%s-binarios.zip con los 9 binarios, ejemplos, LEEME y manifiesto; ZIP por sistema Windows, Mac, Linux, Android y WASM; binarios sueltos para Windows amd64/arm64, macOS Intel/arm64, Linux amd64/arm64, Android arm64, WASI y WebAssembly. manifiesto.json y MANIFIESTO-%s.txt traen SHA-256 y tamano; el manifiesto tambien quedo en docs/descargas/nativo/manifiesto.json.\n\nUso:\n  brakvo --version\n  brakvo ejemplos/01-hola.brakvo\n  brakvo tu-programa.brakvo\nEn macOS/Linux/Android: chmod +x brakvo-* si hace falta.\n' $VERSION $VERSION $VERSION > /tmp/notas.md
+          gh release create v$VERSION dist/binarios/* dist/*.zip dist/manifiesto.json dist/MANIFIESTO-$VERSION.txt --title "Brakvo v$VERSION" --notes-file /tmp/notas.md --prerelease --target $GITHUB_SHA
+          gh release view v$VERSION --json url,assets
+      - name: Actualizar manifiesto en docs
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/descargas/nativo/manifiesto.json
+          if git diff --cached --quiet; then echo 'Manifiesto sin cambios'; else git commit -m "Manifiesto de descargas v$VERSION con SHA-256 de binarios nuevos" && git push; fi

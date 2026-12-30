@@ -45,6 +45,7 @@ funcion _exp(entrada) {
 
 // Poisson de media lambda > 0: probabilidad de k eventos (k entero >= 0).
 funcion _ln_factorial(k) {
+    si k < 2 { retorna 0.0 }
     sea total = 0.0
     para i en 2..k + 1 { total = total + _ln(i) }
     retorna total

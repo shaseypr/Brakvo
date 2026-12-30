@@ -4,6 +4,7 @@
 
 funcion termino(n) {
     si n < 0 { retorna 0 }
+    si n < 2 { retorna 1 }
     sea resultado = 1
     para i en 2..(n + 1) { resultado = resultado * i }
     retorna resultado

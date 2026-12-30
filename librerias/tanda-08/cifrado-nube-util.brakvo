@@ -103,7 +103,6 @@ funcion huella(texto_entrada) {
 }
 
 sea xor_cipher = xor
-sea rot13 = rot13
 sea decrypt = descifrar
 sea fingerprint = huella
 

@@ -56,7 +56,6 @@ funcion vencimiento(fecha, dias) {
     retorna texto(anio) + "-" + _dos(mes) + "-" + _dos(dia)
 }
 
-sea total = total
 sea with_tax = con_impuesto
 sea prorate = prorrateo
 sea due_date = vencimiento

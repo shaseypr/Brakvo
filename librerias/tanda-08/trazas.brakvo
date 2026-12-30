@@ -30,8 +30,6 @@ funcion total_ms(trazas) {
 sea create = crear
 sea duration_ms = duracion_ms
 sea slowest = mas_lenta
-sea total_ms = total_ms
-
 prueba "trazas" {
     sea lista = [crear("api", 0, 120), crear("base-datos", 10, 310), crear("cache", 5, 25)]
     afirma duracion_ms(lista[0]) == 120

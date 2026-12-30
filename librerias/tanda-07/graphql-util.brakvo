@@ -38,8 +38,6 @@ funcion variables_json(pares) {
 
 sea query = consulta
 sea mutation = mutacion
-sea variables_json = variables_json
-
 prueba "graphql-util" {
     afirma consulta("usuario", ["id", "nombre"]) == "{ usuario { id nombre } }"
     afirma mutacion("crearCurso", ["id", "titulo"]) == "mutation { crearCurso { id titulo } }"

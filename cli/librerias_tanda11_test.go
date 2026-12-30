@@ -10,8 +10,8 @@ import (
 
 func TestLibreriasTanda11Paridad(t *testing.T) {
 	registerLibs()
-	if len(libDefs) != 1175 {
-		t.Fatalf("catálogo: %d módulos, quiero 1175", len(libDefs))
+	if len(libDefs) != 1275 {
+		t.Fatalf("catálogo: %d módulos, quiero 1275", len(libDefs))
 	}
 	casos := []struct{ es, en, codigoES, codigoEN, esperado string }{
 		{"tipo-mime-mp4", "mime-type-mp4", "imprimir(tipo_mime_mp4.tipo())", "print(mime_type_mp4.type())", "video/mp4"},

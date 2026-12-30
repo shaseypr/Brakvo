@@ -1,0 +1,49 @@
+// brakvo:es
+// modulo: secuencia-tribonacci | tribonacci-sequence | funciones: termino=term,lista=list,suma=sum,promedio=average
+// Secuencia Tribonacci: termino n-esimo (desde 0), lista, suma y promedio de los primeros n.
+
+funcion termino(n) {
+    si n < 0 { retorna 0 }
+    sea a = 0
+    sea b = 0
+    sea c = 1
+    para i en 0..n { sea t = a + b + c; a = b; b = c; c = t }
+    retorna a
+}
+
+funcion lista(n) {
+    sea salida = []
+    para i en 0..n { salida = agregar(salida, termino(i)) }
+    retorna salida
+}
+
+funcion suma(n) {
+    sea total = 0
+    para v en lista(n) { total = total + v }
+    retorna total
+}
+
+funcion promedio(n) {
+    si n <= 0 { retorna 0 }
+    retorna suma(n) * 1.0 / n
+}
+
+sea term = termino
+sea list = lista
+sea sum = suma
+sea average = promedio
+
+prueba "secuencia-tribonacci" {
+    afirma lista(8) == [0, 0, 1, 1, 2, 4, 7, 13]
+    afirma lista(0) == []
+    afirma termino(0) == 0
+    afirma termino(5) == 4
+    afirma termino(10) == 81
+    afirma termino(0 - 1) == 0
+    afirma suma(5) == 4
+    afirma suma(0) == 0
+    afirma promedio(5) == 0.8
+    afirma promedio(0) == 0
+    afirma term(5) == 4
+    afirma list(3) == [0, 0, 1]
+}

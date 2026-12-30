@@ -1,0 +1,102 @@
+{
+ "presupuestos-nube": [
+  "imprimir(presupuestos_nube.restante(100, 30))",
+  "print(cloud_budgets.remaining(100, 30))"
+ ],
+ "regiones": [
+  "imprimir(regiones.mas_cercana(18, -66))",
+  "print(regions.nearest(18, -66))"
+ ],
+ "latencias": [
+  "imprimir(latencias.promedio_ms([10, 20, 30]))",
+  "print(latency_tools.average_ms([10, 20, 30]))"
+ ],
+ "disponibilidad": [
+  "imprimir(disponibilidad.nueves(99.95))",
+  "print(availability.nines(99.95))"
+ ],
+ "seguridad-nube": [
+  "imprimir(seguridad_nube.puntaje(seguridad_nube.cabeceras()))",
+  "print(cloud_security.score(cloud_security.headers()))"
+ ],
+ "cortafuegos-util": [
+  "sea reglas = [cortafuegos_util.regla(443, \"permitir\", \"*\")]\nimprimir(cortafuegos_util.puerto_abierto(reglas, 443))",
+  "sea reglas = [firewall_tools.rule(443, \"permitir\", \"*\")]\nprint(firewall_tools.is_port_open(reglas, 443))"
+ ],
+ "cuotas": [
+  "imprimir(cuotas.restante(1000, 250))",
+  "print(quotas.remaining(1000, 250))"
+ ],
+ "variables-entorno": [
+  "imprimir(variables_entorno.parsear(\"PUERTO=8080\")[\"PUERTO\"])",
+  "print(environment_variables.parse(\"PUERTO=8080\")[\"PUERTO\"])"
+ ],
+ "compatibilidad-total": [
+  "imprimir(compatibilidad_total.etiqueta_html(\"p\", \"Hola\"))",
+  "print(total_compatibility.html_tag(\"p\", \"Hola\"))"
+ ],
+ "componentes": [
+  "imprimir(componentes.tarjeta(\"Titulo\", \"Texto\"))",
+  "print(components.card(\"Titulo\", \"Texto\"))"
+ ],
+ "concurrencia": [
+  "imprimir(concurrencia.intentar(42, \"\")[\"valor\"])",
+  "print(concurrency.try_value(42, \"\")[\"valor\"])"
+ ],
+ "estilo-matematico": [
+  "imprimir(estilo_matematico.escala(10, 3))",
+  "print(math_style.scale(10, 3))"
+ ],
+ "interop": [
+  "imprimir(interop.exportar_python(\"saludo\", \"Hola\"))",
+  "print(interop.export_python(\"saludo\", \"Hola\"))"
+ ],
+ "correos": [
+  "sea correo = correos.crear_email(\"a@ejemplo.com\", \"b@ejemplo.com\", \"Hola\", \"Cuerpo\")\nimprimir(correos.email_a_html(correo))",
+  "sea correo = emails.create_email(\"a@ejemplo.com\", \"b@ejemplo.com\", \"Hola\", \"Cuerpo\")\nprint(emails.email_to_html(correo))"
+ ],
+ "documentos-word": [
+  "sea doc = documentos_word.crear_documento(\"Titulo\", [\"Uno\"])\nimprimir(documentos_word.leer_word(documentos_word.documento_a_word(doc)))",
+  "sea doc = word_documents.create_document(\"Titulo\", [\"Uno\"])\nprint(word_documents.read_word(word_documents.document_to_word(doc)))"
+ ],
+ "hojas-excel": [
+  "imprimir(hojas_excel.tabla_a_csv([[\"a\", \"b\"], [\"1\", \"2\"]]))",
+  "print(excel_sheets.table_to_csv([[\"a\", \"b\"], [\"1\", \"2\"]]))"
+ ],
+ "presentaciones": [
+  "sea pres = presentaciones.crear_presentacion(\"Brakvo\", [])\nimprimir(presentaciones.leer_powerpoint(presentaciones.presentacion_a_powerpoint(pres)))",
+  "sea pres = presentations.create_presentation(\"Brakvo\", [])\nprint(presentations.read_powerpoint(presentations.presentation_to_powerpoint(pres)))"
+ ],
+ "pdf": [
+  "imprimir(pdf.leer_pdf(pdf.documento_a_pdf(\"Titulo\", [\"Linea\"])))",
+  "print(pdf_files.read_pdf(pdf_files.document_to_pdf(\"Titulo\", [\"Linea\"])))"
+ ],
+ "convertir-documentos": [
+  "imprimir(convertir_documentos.documento_a_markdown(convertir_documentos.importar(\"# Titulo\\n\\nTexto\", \"markdown\")))",
+  "print(convert_documents.document_to_markdown(convert_documents.import_file(\"# Titulo\\n\\nTexto\", \"markdown\")))"
+ ],
+ "secuencia-fibonacci": [
+  "imprimir(secuencia_fibonacci.lista(8))",
+  "print(fibonacci_sequence.list(8))"
+ ],
+ "secuencia-lucas": [
+  "imprimir(secuencia_lucas.lista(8))",
+  "print(lucas_sequence.list(8))"
+ ],
+ "secuencia-tribonacci": [
+  "imprimir(secuencia_tribonacci.lista(8))",
+  "print(tribonacci_sequence.list(8))"
+ ],
+ "secuencia-padovan": [
+  "imprimir(secuencia_padovan.lista(8))",
+  "print(padovan_sequence.list(8))"
+ ],
+ "secuencia-pell": [
+  "imprimir(secuencia_pell.lista(8))",
+  "print(pell_sequence.list(8))"
+ ],
+ "secuencia-jacobsthal": [
+  "imprimir(secuencia_jacobsthal.lista(8))",
+  "print(jacobsthal_sequence.list(8))"
+ ]
+}

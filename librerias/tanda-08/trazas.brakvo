@@ -1,0 +1,44 @@
+// brakvo:es
+// modulo: trazas | traces | funciones: crear=create,duracion_ms=duration_ms,mas_lenta=slowest,total_ms=total_ms
+// Trazas: tramos con inicio y fin en ms, duracion, mas lenta y total.
+
+funcion crear(nombre, inicio_ms, fin_ms) {
+    retorna {"nombre": nombre, "inicio_ms": inicio_ms, "fin_ms": fin_ms}
+}
+
+funcion duracion_ms(traza) {
+    sea duracion = traza["fin_ms"] - traza["inicio_ms"]
+    si duracion < 0 { retorna 0 }
+    retorna duracion
+}
+
+funcion mas_lenta(trazas) {
+    si largo(trazas) == 0 { retorna "" }
+    sea peor = trazas[0]
+    para t en trazas {
+        si duracion_ms(t) > duracion_ms(peor) { peor = t }
+    }
+    retorna peor["nombre"]
+}
+
+funcion total_ms(trazas) {
+    sea suma = 0
+    para t en trazas { suma = suma + duracion_ms(t) }
+    retorna suma
+}
+
+sea create = crear
+sea duration_ms = duracion_ms
+sea slowest = mas_lenta
+sea total_ms = total_ms
+
+prueba "trazas" {
+    sea lista = [crear("api", 0, 120), crear("base-datos", 10, 310), crear("cache", 5, 25)]
+    afirma duracion_ms(lista[0]) == 120
+    afirma duracion_ms(crear("mal", 100, 50)) == 0
+    afirma mas_lenta(lista) == "base-datos"
+    afirma mas_lenta([]) == ""
+    afirma total_ms(lista) == 440
+    afirma total_ms([]) == 0
+    afirma slowest(lista) == "base-datos"
+}

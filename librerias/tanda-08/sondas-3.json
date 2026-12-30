@@ -1,0 +1,102 @@
+{
+ "secuencia-catalan": [
+  "imprimir(secuencia_catalan.termino(6))",
+  "print(catalan_sequence.term(6))"
+ ],
+ "numeros-triangulares": [
+  "imprimir(numeros_triangulares.termino(6))",
+  "print(triangular_numbers.term(6))"
+ ],
+ "numeros-cuadrados": [
+  "imprimir(numeros_cuadrados.termino(6))",
+  "print(square_numbers.term(6))"
+ ],
+ "numeros-cubicos": [
+  "imprimir(numeros_cubicos.termino(6))",
+  "print(cube_numbers.term(6))"
+ ],
+ "numeros-pentagonales": [
+  "imprimir(numeros_pentagonales.termino(6))",
+  "print(pentagonal_numbers.term(6))"
+ ],
+ "numeros-hexagonales": [
+  "imprimir(numeros_hexagonales.termino(6))",
+  "print(hexagonal_numbers.term(6))"
+ ],
+ "numeros-tetraedricos": [
+  "imprimir(numeros_tetraedricos.termino(6))",
+  "print(tetrahedral_numbers.term(6))"
+ ],
+ "potencias-de-dos": [
+  "imprimir(potencias_de_dos.termino(6))",
+  "print(powers_of_two.term(6))"
+ ],
+ "potencias-de-tres": [
+  "imprimir(potencias_de_tres.termino(6))",
+  "print(powers_of_three.term(6))"
+ ],
+ "secuencia-factorial": [
+  "imprimir(secuencia_factorial.termino(6))",
+  "print(factorial_sequence.term(6))"
+ ],
+ "secuencia-primorial": [
+  "imprimir(secuencia_primorial.termino(6))",
+  "print(primorial_sequence.term(6))"
+ ],
+ "numeros-de-mersenne": [
+  "imprimir(numeros_de_mersenne.termino(6))",
+  "print(mersenne_numbers.term(6))"
+ ],
+ "numeros-de-fermat": [
+  "imprimir(numeros_de_fermat.termino(4))",
+  "print(fermat_numbers.term(4))"
+ ],
+ "secuencia-recaman": [
+  "imprimir(secuencia_recaman.termino(6))",
+  "print(recaman_sequence.term(6))"
+ ],
+ "secuencia-stern": [
+  "imprimir(secuencia_stern.termino(6))",
+  "print(stern_sequence.term(6))"
+ ],
+ "secuencia-particiones": [
+  "imprimir(secuencia_particiones.termino(6))",
+  "print(partition_sequence.term(6))"
+ ],
+ "numeros-de-bell": [
+  "imprimir(numeros_de_bell.termino(6))",
+  "print(bell_numbers.term(6))"
+ ],
+ "secuencia-motzkin": [
+  "imprimir(secuencia_motzkin.termino(6))",
+  "print(motzkin_sequence.term(6))"
+ ],
+ "constante-pi": [
+  "imprimir(constante_pi.multiplo(2))",
+  "print(pi_constant.multiple(2))"
+ ],
+ "constante-e": [
+  "imprimir(constante_e.multiplo(2))",
+  "print(e_constant.multiple(2))"
+ ],
+ "constante-tau": [
+  "imprimir(constante_tau.multiplo(2))",
+  "print(tau_constant.multiple(2))"
+ ],
+ "numero-aureo": [
+  "imprimir(numero_aureo.multiplo(2))",
+  "print(golden_ratio.multiple(2))"
+ ],
+ "raiz-de-dos": [
+  "imprimir(raiz_de_dos.multiplo(2))",
+  "print(square_root_of_two.multiple(2))"
+ ],
+ "raiz-de-tres": [
+  "imprimir(raiz_de_tres.multiplo(2))",
+  "print(square_root_of_three.multiple(2))"
+ ],
+ "constante-de-euler-mascheroni": [
+  "imprimir(constante_de_euler_mascheroni.multiplo(2))",
+  "print(euler_mascheroni_constant.multiple(2))"
+ ]
+}

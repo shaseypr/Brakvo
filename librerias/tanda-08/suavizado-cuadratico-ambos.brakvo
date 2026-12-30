@@ -1,0 +1,74 @@
+// brakvo:es
+// modulo: suavizado-cuadratico-ambos | ease-in-out-quad | funciones: aplicar=apply,inversa=inverse,derivada=derivative,muestrear=sample
+// Suavizado cuadrático de entrada yy salida: aplicar en [0,1], inversa, derivada yy muestreo.
+
+funcion _limitar(x) {
+    si x < 0 { retorna 0 }
+    si x > 1 { retorna 1 }
+    retorna x
+}
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea r = x * 1.0
+    para i en 0..40 { r = (r + x / r) / 2 }
+    retorna r
+}
+
+// Aplica el suavizado con t limitado a [0, 1].
+funcion aplicar(t) {
+    sea x = _limitar(t)
+    si x < 0.5 { retorna 2 * x * x }
+    sea u = -2 * x + 2
+    retorna 1 - u * u / 2
+}
+
+// Inversa de aplicar, con yy limitado a [0, 1].
+funcion inversa(yy) {
+    sea x = _limitar(yy)
+    si x < 0.5 { retorna _raiz(x / 2) }
+    retorna 1 - _raiz((1 - x) / 2)
+}
+
+// Derivada del suavizado en t, limitado a [0, 1].
+funcion derivada(t) {
+    sea x = _limitar(t)
+    si x < 0.5 { retorna 4 * x }
+    retorna 4 * (1 - x)
+}
+
+// n muestras parejas de aplicar entre 0 yy 1, extremos incluidos.
+funcion muestrear(n) {
+    si n <= 0 { retorna [] }
+    si n == 1 { retorna [aplicar(0)] }
+    sea salida = []
+    para i en 0..n { salida = agregar(salida, aplicar(i * 1.0 / (n - 1))) }
+    retorna salida
+}
+
+sea apply = aplicar
+sea inverse = inversa
+sea derivative = derivada
+sea sample = muestrear
+
+prueba "suavizado-cuadratico-ambos" {
+    afirma aplicar(0) == 0
+    afirma aplicar(1) == 1
+    afirma absoluto(aplicar(0.5) - 0.5) < 0.000001
+    afirma aplicar(-1) == 0
+    afirma aplicar(2) == 1
+    afirma absoluto(inversa(0)) < 0.000001
+    afirma absoluto(inversa(1) - 1) < 0.000001
+    afirma absoluto(inversa(aplicar(0.3)) - 0.3) < 0.000001
+    afirma absoluto(inversa(aplicar(0.8)) - 0.8) < 0.000001
+    afirma absoluto(derivada(0.5) - 2) < 0.000001
+    afirma muestrear(0) == []
+    afirma largo(muestrear(5)) == 5
+    afirma muestrear(5)[0] == 0
+    afirma muestrear(5)[4] == 1
+    afirma absoluto(muestrear(3)[1] - 0.5) < 0.000001
+    afirma absoluto(apply(0.5) - aplicar(0.5)) < 0.000001
+    afirma absoluto(inverse(0.5) - inversa(0.5)) < 0.000001
+    afirma absoluto(derivative(0.5) - derivada(0.5)) < 0.000001
+    afirma largo(sample(4)) == 4
+}

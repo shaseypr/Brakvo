@@ -1,0 +1,102 @@
+{
+ "constante-de-catalan": [
+  "imprimir(constante_de_catalan.multiplo(2))",
+  "print(catalan_constant.multiple(2))"
+ ],
+ "constante-de-apery": [
+  "imprimir(constante_de_apery.multiplo(2))",
+  "print(apery_constant.multiple(2))"
+ ],
+ "constante-de-khinchin": [
+  "imprimir(constante_de_khinchin.multiplo(2))",
+  "print(khinchin_constant.multiple(2))"
+ ],
+ "numero-plastico": [
+  "imprimir(numero_plastico.multiplo(2))",
+  "print(plastic_number.multiple(2))"
+ ],
+ "constante-de-feigenbaum": [
+  "imprimir(constante_de_feigenbaum.multiplo(2))",
+  "print(feigenbaum_constant.multiple(2))"
+ ],
+ "constante-de-champernowne": [
+  "imprimir(constante_de_champernowne.multiplo(2))",
+  "print(champernowne_constant.multiple(2))"
+ ],
+ "constante-de-mills": [
+  "imprimir(constante_de_mills.multiplo(2))",
+  "print(mills_constant.multiple(2))"
+ ],
+ "base-dos": [
+  "imprimir(base_dos.a_base(255))",
+  "print(base_two.to_base(255))"
+ ],
+ "base-tres": [
+  "imprimir(base_tres.a_base(255))",
+  "print(base_three.to_base(255))"
+ ],
+ "base-cuatro": [
+  "imprimir(base_cuatro.a_base(255))",
+  "print(base_four.to_base(255))"
+ ],
+ "base-cinco": [
+  "imprimir(base_cinco.a_base(255))",
+  "print(base_five.to_base(255))"
+ ],
+ "base-seis": [
+  "imprimir(base_seis.a_base(255))",
+  "print(base_six.to_base(255))"
+ ],
+ "base-siete": [
+  "imprimir(base_siete.a_base(255))",
+  "print(base_seven.to_base(255))"
+ ],
+ "base-ocho": [
+  "imprimir(base_ocho.a_base(255))",
+  "print(base_eight.to_base(255))"
+ ],
+ "base-nueve": [
+  "imprimir(base_nueve.a_base(255))",
+  "print(base_nine.to_base(255))"
+ ],
+ "base-once": [
+  "imprimir(base_once.a_base(255))",
+  "print(base_eleven.to_base(255))"
+ ],
+ "base-doce": [
+  "imprimir(base_doce.a_base(255))",
+  "print(base_twelve.to_base(255))"
+ ],
+ "base-dieciseis": [
+  "imprimir(base_dieciseis.a_base(255))",
+  "print(base_sixteen.to_base(255))"
+ ],
+ "base-veinte": [
+  "imprimir(base_veinte.a_base(255))",
+  "print(base_twenty.to_base(255))"
+ ],
+ "base-treinta-y-dos": [
+  "imprimir(base_treinta_y_dos.a_base(255))",
+  "print(base_thirty_two.to_base(255))"
+ ],
+ "base-treinta-y-seis": [
+  "imprimir(base_treinta_y_seis.a_base(255))",
+  "print(base_thirty_six.to_base(255))"
+ ],
+ "suavizado-cuadratico-entrada": [
+  "imprimir(suavizado_cuadratico_entrada.aplicar(0.5))",
+  "print(ease_in_quad.apply(0.5))"
+ ],
+ "suavizado-cuadratico-salida": [
+  "imprimir(suavizado_cuadratico_salida.aplicar(0.5))",
+  "print(ease_out_quad.apply(0.5))"
+ ],
+ "suavizado-cuadratico-ambos": [
+  "imprimir(suavizado_cuadratico_ambos.aplicar(0.5))",
+  "print(ease_in_out_quad.apply(0.5))"
+ ],
+ "suavizado-cubico-entrada": [
+  "imprimir(suavizado_cubico_entrada.aplicar(0.5))",
+  "print(ease_in_cubic.apply(0.5))"
+ ]
+}

@@ -1,0 +1,119 @@
+// brakvo:es
+// modulo: caso-punto | dot-case | funciones: convertir=convert,es_este_caso=is_this_case,palabras=words
+// Caso de texto dot.case: convertir, detectar y separar palabras.
+
+funcion _posicion(c, lista) {
+    para i en 0..largo(lista) { si lista[i] == c { retorna i } }
+    retorna -1
+}
+
+funcion _es_mayus(c) { retorna _posicion(c, "ABCDEFGHIJKLMNOPQRSTUVWXYZÁÉÍÓÚÜÑ") >= 0 }
+funcion _es_minus(c) { retorna _posicion(c, "abcdefghijklmnopqrstuvwxyzáéíóúüñ") >= 0 }
+funcion _es_digito(c) { retorna _posicion(c, "0123456789") >= 0 }
+funcion _es_letra(c) { retorna _es_mayus(c) || _es_minus(c) }
+funcion _a_minus(c) {
+    sea mayusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZÁÉÍÓÚÜÑ"
+    sea minusculas = "abcdefghijklmnopqrstuvwxyzáéíóúüñ"
+    sea p = _posicion(c, mayusculas)
+    si p >= 0 { retorna minusculas[p] }
+    retorna c
+}
+funcion _a_mayus(c) {
+    sea mayusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZÁÉÍÓÚÜÑ"
+    sea minusculas = "abcdefghijklmnopqrstuvwxyzáéíóúüñ"
+    sea p = _posicion(c, minusculas)
+    si p >= 0 { retorna mayusculas[p] }
+    retorna c
+}
+funcion _minusculas(s) {
+    sea salida = ""
+    para i en 0..largo(s) { salida = salida + _a_minus(s[i]) }
+    retorna salida
+}
+funcion _mayusculas(s) {
+    sea salida = ""
+    para i en 0..largo(s) { salida = salida + _a_mayus(s[i]) }
+    retorna salida
+}
+funcion _tiene_letra(s) {
+    para i en 0..largo(s) { si _es_letra(s[i]) { retorna verdadero } }
+    retorna falso
+}
+
+funcion _trozo(s, desde, hasta) {
+    sea salida = ""
+    para i en desde..hasta { salida = salida + s[i] }
+    retorna salida
+}
+funcion _desde(s, desde) { retorna _trozo(s, desde, largo(s)) }
+
+funcion _unir(lista, separador) {
+    sea salida = ""
+    para i en 0..largo(lista) {
+        si i > 0 { salida = salida + separador }
+        salida = salida + lista[i]
+    }
+    retorna salida
+}
+
+// Separa el texto en palabras minusculas: corta por separadores y por
+// cambios de minuscula a mayuscula (holaMundo -> hola, mundo; XMLHttp -> xml, http).
+funcion palabras(s) {
+    sea lista = []
+    sea actual = ""
+    para i en 0..largo(s) {
+        sea c = s[i]
+        si _es_letra(c) || _es_digito(c) {
+            si largo(actual) > 0 && _es_mayus(c) {
+                sea previo = s[i - 1]
+                sea corte = falso
+                si _es_minus(previo) || _es_digito(previo) { corte = verdadero }
+                si _es_mayus(previo) && i + 1 < largo(s) && _es_minus(s[i + 1]) { corte = verdadero }
+                si corte {
+                    lista = agregar(lista, _minusculas(actual))
+                    actual = ""
+                }
+            }
+            actual = actual + c
+        } sino {
+            si largo(actual) > 0 {
+                lista = agregar(lista, _minusculas(actual))
+                actual = ""
+            }
+        }
+    }
+    si largo(actual) > 0 { lista = agregar(lista, _minusculas(actual)) }
+    retorna lista
+}
+funcion _capitalizar(p) {
+    si largo(p) == 0 { retorna p }
+    retorna _a_mayus(p[0]) + _desde(p, 1)
+}
+
+funcion convertir(s) { retorna _unir(palabras(s), ".") }
+
+funcion es_este_caso(s) {
+    retorna _tiene_letra(s) && convertir(s) == s
+}
+
+sea convert = convertir
+sea is_this_case = es_este_caso
+sea words = palabras
+
+prueba "caso-punto" {
+    afirma convertir("hola mundo cruel") == "hola.mundo.cruel"
+    afirma convertir("hola-mundo_cruel") == "hola.mundo.cruel"
+    afirma convertir("") == ""
+    afirma es_este_caso("hola.mundo.cruel")
+    afirma !es_este_caso("hola-mundo")
+    afirma !es_este_caso("")
+    afirma !es_este_caso("123")
+    afirma largo(palabras("holaMundo cruel")) == 3
+    afirma palabras("holaMundo cruel")[0] == "hola"
+    afirma palabras("holaMundo cruel")[1] == "mundo"
+    afirma palabras("XMLHttpRequest")[0] == "xml"
+    afirma palabras("XMLHttpRequest")[1] == "http"
+    afirma convert("hola mundo cruel") == "hola.mundo.cruel"
+    afirma is_this_case("hola.mundo.cruel")
+    afirma words("hola mundo")[1] == "mundo"
+}

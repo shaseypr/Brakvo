@@ -1,0 +1,61 @@
+// brakvo:es
+// modulo: roles-nube | cloud-roles | funciones: permisos_de=permissions_of,es_admin=is_admin,nivel=level_of
+// Roles de nube: permisos por rol, si es admin y nivel numerico del rol.
+
+funcion _minusculas(texto_entrada) {
+    sea salida = ""
+    para c en texto_entrada {
+        sea i = 0
+        sea convertido = c
+        para m en "ABCDEFGHIJKLMNOPQRSTUVWXYZ" {
+            si c == m { convertido = "abcdefghijklmnopqrstuvwxyz"[i] }
+            i = i + 1
+        }
+        salida = salida + convertido
+    }
+    retorna salida
+}
+
+funcion permisos_de(rol) {
+    sea r = _minusculas(rol)
+    si r == "admin" { retorna ["*"] }
+    si r == "editor" { retorna ["leer", "escribir", "publicar"] }
+    si r == "autor" { retorna ["leer", "escribir"] }
+    si r == "lector" { retorna ["leer"] }
+    retorna []
+}
+
+funcion es_admin(rol) {
+    retorna _minusculas(rol) == "admin"
+}
+
+funcion nivel(rol) {
+    sea r = _minusculas(rol)
+    si r == "admin" { retorna 100 }
+    si r == "editor" { retorna 70 }
+    si r == "autor" { retorna 50 }
+    si r == "lector" { retorna 20 }
+    si r == "invitado" { retorna 0 }
+    retorna -1
+}
+
+sea permissions_of = permisos_de
+sea is_admin = es_admin
+sea level_of = nivel
+
+prueba "roles-nube" {
+    afirma permisos_de("admin") == ["*"]
+    afirma permisos_de("Editor") == ["leer", "escribir", "publicar"]
+    afirma permisos_de("autor") == ["leer", "escribir"]
+    afirma permisos_de("lector") == ["leer"]
+    afirma permisos_de("invitado") == []
+    afirma permisos_de("desconocido") == []
+    afirma es_admin("ADMIN")
+    afirma !es_admin("editor")
+    afirma nivel("admin") == 100
+    afirma nivel("editor") == 70
+    afirma nivel("lector") == 20
+    afirma nivel("invitado") == 0
+    afirma nivel("otro") == -1
+    afirma level_of("autor") == 50
+}

@@ -1,0 +1,48 @@
+// brakvo:es
+// modulo: seguridad-nube | cloud-security | funciones: puntaje=score,cabeceras=headers,es_https=is_https,riesgo=risk_level
+// Seguridad nube: puntaje por cabeceras presentes, lista recomendada, HTTPS y riesgo.
+
+funcion cabeceras() {
+    retorna ["strict-transport-security", "content-security-policy", "x-content-type-options", "x-frame-options", "referrer-policy"]
+}
+
+funcion puntaje(presentes) {
+    sea buenas = 0
+    para recomendada en cabeceras() {
+        para p en presentes { si p == recomendada { buenas = buenas + 1 } }
+    }
+    retorna buenas * 100.0 / largo(cabeceras())
+}
+
+funcion es_https(url) {
+    si largo(url) < 8 { retorna falso }
+    sea inicio = ""
+    para i en 0..8 { inicio = inicio + url[i] }
+    retorna inicio == "https://"
+}
+
+funcion riesgo(puntos) {
+    si puntos >= 80 { retorna "bajo" }
+    si puntos >= 50 { retorna "medio" }
+    retorna "alto"
+}
+
+sea score = puntaje
+sea headers = cabeceras
+sea is_https = es_https
+sea risk_level = riesgo
+
+prueba "seguridad-nube" {
+    afirma largo(cabeceras()) == 5
+    afirma puntaje(cabeceras()) == 100
+    afirma puntaje([]) == 0
+    afirma puntaje(["x-frame-options", "referrer-policy", "otra"]) == 40
+    afirma es_https("https://brakvo.pages.dev")
+    afirma !es_https("http://brakvo.pages.dev")
+    afirma !es_https("https:/x")
+    afirma riesgo(100) == "bajo"
+    afirma riesgo(60) == "medio"
+    afirma riesgo(20) == "alto"
+    afirma score(cabeceras()) == 100
+    afirma is_https("https://ejemplo.com")
+}

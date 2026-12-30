@@ -1,0 +1,77 @@
+// brakvo:es
+// modulo: damas-util | checkers-utils | funciones: es_casilla_valida=is_valid_square,saltos_posibles=possible_jumps,es_coronacion=is_promotion,movimientos_simples=simple_moves,cantidad_casillas_validas=valid_square_count
+// Damas: casillas validas, saltos diagonales y coronacion.
+
+funcion _dentro(fila, columna) {
+    retorna fila >= 0 && fila < 8 && columna >= 0 && columna < 8
+}
+
+funcion es_casilla_valida(fila, columna) {
+    retorna _dentro(fila, columna) && (fila + columna) % 2 == 1
+}
+
+funcion saltos_posibles(fila, columna, es_rey) {
+    sea salida = []
+    sea direcciones = [[2, -2], [2, 2]]
+    si es_rey { direcciones = [[-2, -2], [-2, 2], [2, -2], [2, 2]] }
+    para direccion en direcciones {
+        sea nueva_fila = fila + direccion[0]
+        sea nueva_columna = columna + direccion[1]
+        si es_casilla_valida(nueva_fila, nueva_columna) {
+            agregar(salida, [nueva_fila, nueva_columna])
+        }
+    }
+    retorna salida
+}
+
+funcion es_coronacion(fila, es_blanca) {
+    si es_blanca { retorna fila == 0 }
+    retorna fila == 7
+}
+
+funcion movimientos_simples(fila, columna, es_blanca) {
+    sea salida = []
+    sea avance = 1
+    si es_blanca { avance = -1 }
+    sea desplazamientos = [-1, 1]
+    para desplazamiento en desplazamientos {
+        sea nueva_fila = fila + avance
+        sea nueva_columna = columna + desplazamiento
+        si es_casilla_valida(nueva_fila, nueva_columna) {
+            agregar(salida, [nueva_fila, nueva_columna])
+        }
+    }
+    retorna salida
+}
+
+funcion cantidad_casillas_validas() {
+    sea total = 0
+    para f en 0..8 {
+        para c en 0..8 {
+            si es_casilla_valida(f, c) { total = total + 1 }
+        }
+    }
+    retorna total
+}
+
+sea is_valid_square = es_casilla_valida
+sea possible_jumps = saltos_posibles
+sea is_promotion = es_coronacion
+sea simple_moves = movimientos_simples
+sea valid_square_count = cantidad_casillas_validas
+
+prueba "damas-util" {
+    afirma es_casilla_valida(0, 1) == verdadero
+    afirma es_casilla_valida(0, 0) == falso
+    afirma es_casilla_valida(8, 1) == falso
+    afirma saltos_posibles(2, 1, falso) == [[4, 3]]
+    afirma largo(saltos_posibles(3, 2, verdadero)) == 4
+    afirma es_coronacion(0, verdadero) == verdadero
+    afirma es_coronacion(7, falso) == verdadero
+    afirma es_coronacion(3, verdadero) == falso
+    afirma movimientos_simples(5, 2, verdadero) == [[4, 1], [4, 3]]
+    afirma movimientos_simples(2, 1, falso) == [[3, 0], [3, 2]]
+    afirma cantidad_casillas_validas() == 32
+    afirma is_valid_square(1, 0) == verdadero
+    afirma valid_square_count() == 32
+}

@@ -1,0 +1,73 @@
+// brakvo:es
+// modulo: correo-mercadeo | email-marketing | funciones: puntaje_asunto=subject_score,personalizar=personalize,tasa_apertura=open_rate,tasa_clics=click_rate,riesgo_spam=spam_risk
+// Correo de mercadeo: asunto, personalizacion, tasas y riesgo de spam.
+funcion _contiene(texto_buscar, palabra) {
+    sea n = largo(texto_buscar)
+    sea m = largo(palabra)
+    si m == 0 || m > n { retorna falso }
+    para i en 0..(n - m + 1) {
+        sea ok = verdadero
+        para j en 0..m { si texto_buscar[i + j] != palabra[j] { ok = falso } }
+        si ok { retorna verdadero }
+    }
+    retorna falso
+}
+funcion puntaje_asunto(asunto) {
+    sea n = largo(asunto)
+    si n == 0 { retorna 0 }
+    sea p = 50
+    si n >= 20 && n <= 60 { p = p + 30 }
+    si n < 10 { p = p - 20 }
+    si n > 80 { p = p - 25 }
+    si _contiene(asunto, "?") { p = p + 10 }
+    si _contiene(asunto, "!") { p = p - 5 }
+    si _contiene(asunto, "GRATIS") { p = p - 20 }
+    retorna maximo(0, minimo(100, p))
+}
+funcion personalizar(plantilla, nombre) {
+    sea salida = ""
+    sea i = 0
+    mientras i < largo(plantilla) {
+        si i + 8 <= largo(plantilla) && plantilla[i..(i + 8)] == "{nombre}" {
+            salida = salida + nombre
+            i = i + 8
+        } sino {
+            salida = salida + plantilla[i]
+            i = i + 1
+        }
+    }
+    retorna salida
+}
+funcion tasa_apertura(enviados, abiertos) {
+    si enviados <= 0 { retorna 0 }
+    retorna maximo(0, minimo(100, abiertos * 100 / enviados))
+}
+funcion tasa_clics(abiertos, clics) {
+    si abiertos <= 0 { retorna 0 }
+    retorna maximo(0, minimo(100, clics * 100 / abiertos))
+}
+funcion riesgo_spam(asunto, enlaces) {
+    sea r = 0
+    si _contiene(asunto, "GRATIS") { r = r + 35 }
+    si _contiene(asunto, "$$$") { r = r + 35 }
+    si _contiene(asunto, "!!!") { r = r + 20 }
+    si enlaces > 5 { r = r + (enlaces - 5) * 5 }
+    retorna maximo(0, minimo(100, r))
+}
+sea subject_score = puntaje_asunto
+sea personalize = personalizar
+sea open_rate = tasa_apertura
+sea click_rate = tasa_clics
+sea spam_risk = riesgo_spam
+prueba "correo-mercadeo" {
+    afirma puntaje_asunto("Oferta especial para ti hoy?") == 90
+    afirma puntaje_asunto("") == 0
+    afirma personalizar("Hola {nombre}, bienvenido {nombre}", "Ana") == "Hola Ana, bienvenido Ana"
+    afirma tasa_apertura(200, 50) == 25
+    afirma tasa_apertura(0, 5) == 0
+    afirma tasa_clics(50, 10) == 20
+    afirma riesgo_spam("GRATIS $$$ !!!", 8) == 100
+    afirma riesgo_spam("Boletin semanal", 3) == 0
+    afirma open_rate(100, 40) == 40
+    afirma personalize("Hola {nombre}", "Luis") == "Hola Luis"
+}

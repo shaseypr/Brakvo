@@ -1,0 +1,113 @@
+// brakvo:es
+// modulo: contraste | contrast-tools | funciones: luminancia=luminance,razon_contraste=contrast_ratio,es_legible=is_readable,nivel=level,mejor_texto=best_text
+// Contraste y legibilidad segun luminancia relativa WCAG. Color [r,g,b] 0-255.
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea g = x / 2
+    si g < 1 { g = 1 }
+    para i en 0..30 { g = (g + x / g) / 2 }
+    retorna g
+}
+funcion _ln(x) {
+    si x <= 0 { retorna 0 }
+    sea m = x
+    sea k = 0
+    mientras m >= 2 { m = m / 2; k = k + 1 }
+    mientras m < 0.5 { m = m * 2; k = k - 1 }
+    sea y = (m - 1) / (m + 1)
+    sea y2 = y * y
+    sea termino = y
+    sea suma = 0
+    para i en 0..20 {
+        suma = suma + termino / (2 * i + 1)
+        termino = termino * y2
+    }
+    retorna 2 * suma + k * 0.6931471805599453
+}
+funcion _exp(x) {
+    sea v = maximo(-20, minimo(20, x)) / 16
+    sea termino = 1
+    sea suma = 1
+    para i en 1..20 {
+        termino = termino * v / i
+        suma = suma + termino
+    }
+    para i en 0..4 { suma = suma * suma }
+    retorna suma
+}
+funcion _pot(a, b) {
+    si a <= 0 { retorna 0 }
+    retorna _exp(b * _ln(a))
+}
+funcion _sen(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = v
+    sea suma = v
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i) * (2 * i + 1))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _cos(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = 1
+    sea suma = 1
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i - 1) * (2 * i))
+        suma = suma + termino
+    }
+    retorna suma
+}
+
+funcion _canal_lineal(c) {
+    sea v = maximo(0, minimo(255, c)) / 255
+    si v <= 0.03928 { retorna v / 12.92 }
+    retorna _pot((v + 0.055) / 1.055, 2.4)
+}
+funcion luminancia(color) {
+    retorna 0.2126 * _canal_lineal(color[0]) + 0.7152 * _canal_lineal(color[1]) + 0.0722 * _canal_lineal(color[2])
+}
+funcion razon_contraste(a, b) {
+    sea la = luminancia(a)
+    sea lb = luminancia(b)
+    retorna (maximo(la, lb) + 0.05) / (minimo(la, lb) + 0.05)
+}
+funcion es_legible(a, b, texto_grande) {
+    si texto_grande { retorna razon_contraste(a, b) >= 3 }
+    retorna razon_contraste(a, b) >= 4.5
+}
+funcion nivel(a, b) {
+    sea r = razon_contraste(a, b)
+    si r >= 7 { retorna "AAA" }
+    si r >= 4.5 { retorna "AA" }
+    si r >= 3 { retorna "AA-grande" }
+    retorna "insuficiente"
+}
+funcion mejor_texto(fondo) {
+    si razon_contraste(fondo, [0, 0, 0]) >= razon_contraste(fondo, [255, 255, 255]) { retorna [0, 0, 0] }
+    retorna [255, 255, 255]
+}
+sea luminance = luminancia
+sea contrast_ratio = razon_contraste
+sea is_readable = es_legible
+sea level = nivel
+sea best_text = mejor_texto
+prueba "contraste" {
+    afirma absoluto(luminancia([255, 255, 255]) - 1) < 0.001
+    afirma luminancia([0, 0, 0]) == 0
+    afirma absoluto(razon_contraste([0, 0, 0], [255, 255, 255]) - 21) < 0.001
+    afirma absoluto(razon_contraste([255, 255, 255], [255, 255, 255]) - 1) < 0.001
+    afirma es_legible([0, 0, 0], [255, 255, 255], falso) == verdadero
+    afirma es_legible([255, 255, 255], [255, 255, 255], falso) == falso
+    afirma nivel([0, 0, 0], [255, 255, 255]) == "AAA"
+    afirma nivel([200, 200, 200], [255, 255, 255]) == "insuficiente"
+    afirma mejor_texto([255, 255, 255]) == [0, 0, 0]
+    afirma mejor_texto([0, 0, 0]) == [255, 255, 255]
+    afirma absoluto(contrast_ratio([0, 0, 0], [255, 255, 255]) - 21) < 0.001
+}

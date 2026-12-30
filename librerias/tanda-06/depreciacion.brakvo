@@ -1,0 +1,49 @@
+// brakvo:es
+// modulo: depreciacion | depreciation | funciones: lineal_anual=straight_line_annual,valor_en_libros=book_value,saldo_decreciente=declining_balance,depreciacion_acumulada=accumulated_depreciation,porcentaje_depreciado=percent_depreciated
+// Depreciacion lineal y por saldo decreciente, valor en libros.
+
+funcion lineal_anual(costo, valor_residual, vida_anios) {
+    si vida_anios <= 0 { retorna 0 }
+    retorna (costo - valor_residual) / vida_anios
+}
+
+funcion valor_en_libros(costo, valor_residual, vida_anios, anios) {
+    sea usados = minimo(maximo(0, anios), vida_anios)
+    retorna costo - lineal_anual(costo, valor_residual, vida_anios) * usados
+}
+
+funcion saldo_decreciente(costo, tasa_pct, anios) {
+    sea valor = costo
+    para i en 0..maximo(0, entero(anios)) {
+        valor = valor * (1 - tasa_pct / 100)
+    }
+    retorna valor
+}
+
+funcion depreciacion_acumulada(costo, valor_actual) {
+    retorna costo - valor_actual
+}
+
+funcion porcentaje_depreciado(costo, valor_actual) {
+    si costo <= 0 { retorna 0 }
+    retorna (costo - valor_actual) / costo * 100
+}
+
+sea straight_line_annual = lineal_anual
+sea book_value = valor_en_libros
+sea declining_balance = saldo_decreciente
+sea accumulated_depreciation = depreciacion_acumulada
+sea percent_depreciated = porcentaje_depreciado
+
+prueba "depreciacion" {
+    afirma lineal_anual(10000, 1000, 9) == 1000
+    afirma lineal_anual(10000, 1000, 0) == 0
+    afirma valor_en_libros(10000, 1000, 9, 3) == 7000
+    afirma valor_en_libros(10000, 1000, 9, 20) == 1000
+    afirma absoluto(saldo_decreciente(10000, 10, 2) - 8100) < 0.001
+    afirma saldo_decreciente(10000, 10, 0) == 10000
+    afirma depreciacion_acumulada(10000, 7000) == 3000
+    afirma porcentaje_depreciado(10000, 7000) == 30
+    afirma book_value(5000, 0, 5, 5) == 0
+    afirma straight_line_annual(5000, 0, 5) == 1000
+}

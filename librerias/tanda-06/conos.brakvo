@@ -1,0 +1,119 @@
+// brakvo:es
+// modulo: conos | cones | funciones: volumen=volume,generatriz=slant_height,radio_altura=radius_at_height,area_lateral=lateral_area,area_total=total_area
+// Conos: volumen, generatriz, radio por altura y areas.
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea g = x / 2
+    si g < 1 { g = 1 }
+    para i en 0..40 { g = (g + x / g) / 2 }
+    sea r = entero(g + 0.5)
+    si r * r == x { retorna r }
+    retorna g
+}
+funcion _seno(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = v
+    sea suma = v
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i) * (2 * i + 1))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _coseno(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = 1
+    sea suma = 1
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i - 1) * (2 * i))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _tangente(x) {
+    sea c = _coseno(x)
+    si absoluto(c) < 0.000000000001 { retorna 0 }
+    retorna _seno(x) / c
+}
+funcion _hipotenusa(a, b) { retorna _raiz(a * a + b * b) }
+funcion _exp(x) {
+    sea v = maximo(-20, minimo(20, x)) / 16
+    sea termino = 1
+    sea suma = 1
+    para i en 1..15 {
+        termino = termino * v / i
+        suma = suma + termino
+    }
+    para i en 0..4 { suma = suma * suma }
+    retorna suma
+}
+funcion _ln(x) {
+    si x <= 0 { retorna 0 }
+    sea m = x
+    sea k = 0
+    mientras m >= 2 { m = m / 2; k = k + 1 }
+    mientras m < 0.5 { m = m * 2; k = k - 1 }
+    sea y = (m - 1) / (m + 1)
+    sea y2 = y * y
+    sea termino = y
+    sea suma = 0
+    para i en 0..20 {
+        suma = suma + termino / (2 * i + 1)
+        termino = termino * y2
+    }
+    retorna 2 * suma + k * 0.6931471805599453
+}
+
+
+funcion _pi() { retorna 3.141592653589793 }
+
+funcion volumen(radio, altura) {
+    si radio <= 0 || altura <= 0 { retorna 0 }
+    retorna _pi() * radio * radio * altura / 3
+}
+
+funcion generatriz(radio, altura) {
+    retorna _hipotenusa(maximo(0, radio), maximo(0, altura))
+}
+
+funcion radio_altura(radio, altura, y) {
+    si radio <= 0 || altura <= 0 { retorna 0 }
+    sea f = minimo(1, maximo(0, y / altura))
+    retorna radio * (1 - f)
+}
+
+funcion area_lateral(radio, altura) {
+    si radio <= 0 || altura <= 0 { retorna 0 }
+    retorna _pi() * radio * generatriz(radio, altura)
+}
+
+funcion area_total(radio, altura) {
+    si radio <= 0 || altura <= 0 { retorna 0 }
+    retorna area_lateral(radio, altura) + _pi() * radio * radio
+}
+
+sea volume = volumen
+sea slant_height = generatriz
+sea radius_at_height = radio_altura
+sea lateral_area = area_lateral
+sea total_area = area_total
+
+prueba "conos" {
+    afirma absoluto(volumen(3, 4) - 37.69911184307752) < 0.01
+    afirma volumen(0, 4) == 0
+    afirma generatriz(3, 4) == 5
+    afirma radio_altura(6, 4, 0) == 6
+    afirma radio_altura(6, 4, 2) == 3
+    afirma radio_altura(6, 4, 4) == 0
+    afirma radio_altura(6, 0, 1) == 0
+    afirma absoluto(area_lateral(3, 4) - 47.1238898038469) < 0.01
+    afirma absoluto(area_total(3, 4) - 75.39822368615504) < 0.01
+    afirma slant_height(6, 8) == 10
+    afirma radius_at_height(6, 4, 1) == 4.5
+    afirma absoluto(volume(1, 3) - 3.141592653589793) < 0.01
+}

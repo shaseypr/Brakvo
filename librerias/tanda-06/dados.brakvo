@@ -1,0 +1,66 @@
+// brakvo:es
+// modulo: dados | dice | funciones: tirada=roll,tiradas=rolls,probabilidad_exacta=probability_exact,probabilidad_al_menos=probability_at_least,promedio=average,suma_maxima=max_sum
+// Dados: tiradas deterministas con semilla, probabilidades y promedio.
+
+funcion _siguiente(estado) {
+    retorna (estado * 1664525 + 1013904223) % 4294967296
+}
+
+funcion tirada(semilla, caras) {
+    si caras < 1 { retorna 1 }
+    retorna _siguiente(semilla) % caras + 1
+}
+
+funcion tiradas(semilla, cantidad, caras) {
+    sea salida = []
+    sea estado = semilla
+    para i en 0..maximo(0, cantidad) {
+        estado = _siguiente(estado)
+        si caras < 1 { agregar(salida, 1) } sino { agregar(salida, estado % caras + 1) }
+    }
+    retorna salida
+}
+
+funcion probabilidad_exacta(caras) {
+    si caras < 1 { retorna 0 }
+    retorna 1 / caras
+}
+
+funcion probabilidad_al_menos(caras, minimo_deseado) {
+    si caras < 1 { retorna 0 }
+    si minimo_deseado <= 1 { retorna 1 }
+    si minimo_deseado > caras { retorna 0 }
+    retorna (caras - minimo_deseado + 1) / caras
+}
+
+funcion promedio(caras) {
+    si caras < 1 { retorna 0 }
+    retorna (caras + 1) / 2
+}
+
+funcion suma_maxima(cantidad, caras) {
+    retorna maximo(0, cantidad) * maximo(0, caras)
+}
+
+sea roll = tirada
+sea rolls = tiradas
+sea probability_exact = probabilidad_exacta
+sea probability_at_least = probabilidad_al_menos
+sea average = promedio
+sea max_sum = suma_maxima
+
+prueba "dados" {
+    afirma tirada(42, 6) == 2
+    afirma tiradas(42, 3, 6) == [2, 5, 6]
+    afirma tirada(42, 1) == 1
+    afirma absoluto(probabilidad_exacta(6) - 0.166667) < 0.001
+    afirma probabilidad_al_menos(6, 5) == 2 / 6
+    afirma probabilidad_al_menos(6, 1) == 1
+    afirma probabilidad_al_menos(6, 7) == 0
+    afirma promedio(6) == 3.5
+    afirma promedio(20) == 10.5
+    afirma suma_maxima(3, 6) == 18
+    afirma roll(42, 6) == 2
+    afirma rolls(42, 3, 6) == [2, 5, 6]
+    afirma average(6) == 3.5
+}

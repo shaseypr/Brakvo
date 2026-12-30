@@ -1,0 +1,56 @@
+// brakvo:es
+// modulo: embudos | funnels | funciones: conversion=conversion_rate,caida_pct=drop_percent,paso_debil=weakest_step,conversion_total=overall_conversion,retencion_paso=step_retention
+// Embudos: conversion por paso, caida, paso debil y conversion total.
+
+funcion conversion(entraron, convirtieron) {
+    si entraron <= 0 { retorna 0 }
+    retorna convirtieron / entraron * 100
+}
+
+funcion caida_pct(antes, despues) {
+    si antes <= 0 { retorna 0 }
+    retorna (antes - despues) / antes * 100
+}
+
+funcion retencion_paso(antes, despues) {
+    si antes <= 0 { retorna 0 }
+    retorna despues / antes * 100
+}
+
+funcion paso_debil(conteos) {
+    si largo(conteos) < 2 { retorna 0 }
+    sea peor = 0
+    sea peor_caida = -1
+    para i en 0..largo(conteos) - 1 {
+        sea caida = caida_pct(conteos[i], conteos[i + 1])
+        si caida > peor_caida {
+            peor_caida = caida
+            peor = i
+        }
+    }
+    retorna peor
+}
+
+funcion conversion_total(conteos) {
+    si largo(conteos) == 0 { retorna 0 }
+    retorna conversion(conteos[0], conteos[largo(conteos) - 1])
+}
+
+sea conversion_rate = conversion
+sea drop_percent = caida_pct
+sea weakest_step = paso_debil
+sea overall_conversion = conversion_total
+sea step_retention = retencion_paso
+
+prueba "embudos" {
+    afirma conversion(1000, 250) == 25
+    afirma conversion(0, 250) == 0
+    afirma caida_pct(1000, 500) == 50
+    afirma retencion_paso(1000, 500) == 50
+    afirma paso_debil([1000, 500, 400, 100]) == 2
+    afirma paso_debil([100]) == 0
+    afirma conversion_total([1000, 500, 100]) == 10
+    afirma conversion_total([]) == 0
+    afirma conversion_rate(200, 50) == 25
+    afirma weakest_step([100, 90, 10]) == 1
+}

@@ -1,0 +1,82 @@
+// brakvo:es
+// modulo: cielo | sky | funciones: altura_sol=sun_height,color_cielo=sky_color,color_sol=sun_color,intensidad_luz=light_intensity,es_de_dia=is_daytime
+// Cielo: color, sol y luz segun la hora (0-24). Color [r,g,b].
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea g = x / 2
+    si g < 1 { g = 1 }
+    para i en 0..30 { g = (g + x / g) / 2 }
+    retorna g
+}
+funcion _sen(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = v
+    sea suma = v
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i) * (2 * i + 1))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _cos(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = 1
+    sea suma = 1
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i - 1) * (2 * i))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _mezcla(a, b, f) {
+    sea t = maximo(0, minimo(1, f))
+    retorna [entero(a[0] + (b[0] - a[0]) * t + 0.5), entero(a[1] + (b[1] - a[1]) * t + 0.5), entero(a[2] + (b[2] - a[2]) * t + 0.5)]
+}
+funcion _azar(semilla) {
+    sea x = entero(absoluto(semilla)) % 2147483648
+    x = (x * 1103515245 + 12345) % 2147483648
+    retorna x / 2147483648
+}
+
+funcion altura_sol(hora) {
+    retorna _sen((hora - 6) * 3.141592653589793 / 12)
+}
+funcion es_de_dia(hora) { retorna hora >= 6 && hora < 18 }
+funcion intensidad_luz(hora) {
+    retorna maximo(0, minimo(1, altura_sol(hora)))
+}
+funcion color_cielo(hora) {
+    sea a = altura_sol(hora)
+    si a <= 0 { retorna [10, 15, 40] }
+    si a < 0.3 { retorna _mezcla([255, 140, 60], [90, 160, 230], a / 0.3) }
+    retorna _mezcla([90, 160, 230], [70, 140, 235], minimo(1, (a - 0.3) / 0.7))
+}
+funcion color_sol(hora) {
+    sea a = altura_sol(hora)
+    si a <= 0 { retorna [0, 0, 0] }
+    retorna _mezcla([255, 90, 30], [255, 240, 200], minimo(1, a))
+}
+sea sun_height = altura_sol
+sea sky_color = color_cielo
+sea sun_color = color_sol
+sea light_intensity = intensidad_luz
+sea is_daytime = es_de_dia
+prueba "cielo" {
+    afirma absoluto(altura_sol(12) - 1) < 0.001
+    afirma absoluto(altura_sol(6)) < 0.001
+    afirma absoluto(altura_sol(0) + 1) < 0.001
+    afirma es_de_dia(12) == verdadero
+    afirma es_de_dia(0) == falso
+    afirma absoluto(intensidad_luz(12) - 1) < 0.001
+    afirma intensidad_luz(0) == 0
+    afirma color_cielo(0) == [10, 15, 40]
+    afirma color_cielo(12) == [70, 140, 235]
+    afirma color_sol(0) == [0, 0, 0]
+    afirma color_sol(12) == [255, 240, 200]
+    afirma is_daytime(18) == falso
+}

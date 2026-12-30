@@ -1,0 +1,128 @@
+// brakvo:es
+// modulo: cuevas | caves | funciones: centro_tunel=tunnel_center,dentro_cueva=inside_cave,estalactita=stalactite,oscuridad=darkness,eco=echo_time
+// Cuevas por semilla: tunel, estalactitas, oscuridad y eco.
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea g = x / 2
+    si g < 1 { g = 1 }
+    para i en 0..40 { g = (g + x / g) / 2 }
+    sea r = entero(g + 0.5)
+    si r * r == x { retorna r }
+    retorna g
+}
+funcion _seno(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = v
+    sea suma = v
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i) * (2 * i + 1))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _coseno(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = 1
+    sea suma = 1
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i - 1) * (2 * i))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _tangente(x) {
+    sea c = _coseno(x)
+    si absoluto(c) < 0.000000000001 { retorna 0 }
+    retorna _seno(x) / c
+}
+funcion _hipotenusa(a, b) { retorna _raiz(a * a + b * b) }
+funcion _exp(x) {
+    sea v = maximo(-20, minimo(20, x)) / 16
+    sea termino = 1
+    sea suma = 1
+    para i en 1..15 {
+        termino = termino * v / i
+        suma = suma + termino
+    }
+    para i en 0..4 { suma = suma * suma }
+    retorna suma
+}
+funcion _ln(x) {
+    si x <= 0 { retorna 0 }
+    sea m = x
+    sea k = 0
+    mientras m >= 2 { m = m / 2; k = k + 1 }
+    mientras m < 0.5 { m = m * 2; k = k - 1 }
+    sea y = (m - 1) / (m + 1)
+    sea y2 = y * y
+    sea termino = y
+    sea suma = 0
+    para i en 0..20 {
+        suma = suma + termino / (2 * i + 1)
+        termino = termino * y2
+    }
+    retorna 2 * suma + k * 0.6931471805599453
+}
+
+
+funcion _hash(semilla, indice, sal) {
+    sea v = absoluto(_seno(semilla * 12.9898 + indice * 78.233 + sal * 37.719) * 43758.5453)
+    retorna v - entero(v)
+}
+
+funcion centro_tunel(semilla, x, ancho) {
+    si ancho <= 0 { retorna 0 }
+    sea t = _hash(semilla, entero(x), 7)
+    retorna (t - 0.5) * ancho
+}
+
+funcion dentro_cueva(semilla, x, y, ancho) {
+    si ancho <= 0 { retorna falso }
+    retorna absoluto(y - centro_tunel(semilla, x, ancho)) < ancho / 2
+}
+
+funcion estalactita(semilla, indice, longitud_max) {
+    si longitud_max <= 0 { retorna 0 }
+    retorna _hash(semilla, indice, 9) * longitud_max
+}
+
+funcion oscuridad(distancia_entrada, alcance) {
+    si alcance <= 0 { retorna 1 }
+    retorna minimo(1, maximo(0, distancia_entrada / alcance))
+}
+
+funcion eco(distancia, velocidad_sonido) {
+    si distancia <= 0 || velocidad_sonido <= 0 { retorna 0 }
+    retorna 2 * distancia / velocidad_sonido
+}
+
+sea tunnel_center = centro_tunel
+sea inside_cave = dentro_cueva
+sea stalactite = estalactita
+sea darkness = oscuridad
+sea echo_time = eco
+
+prueba "cuevas" {
+    afirma centro_tunel(4, 10, 0) == 0
+    afirma absoluto(centro_tunel(4, 10, 6)) <= 3
+    afirma centro_tunel(4, 10, 6) == centro_tunel(4, 10, 6)
+    afirma dentro_cueva(4, 10, centro_tunel(4, 10, 6), 6) == verdadero
+    afirma dentro_cueva(4, 10, 100, 6) == falso
+    afirma dentro_cueva(4, 10, 0, 0) == falso
+    afirma estalactita(4, 2, 0) == 0
+    afirma estalactita(4, 2, 5) >= 0 && estalactita(4, 2, 5) < 5
+    afirma estalactita(4, 2, 5) == estalactita(4, 2, 5)
+    afirma oscuridad(0, 50) == 0
+    afirma oscuridad(25, 50) == 0.5
+    afirma oscuridad(100, 50) == 1
+    afirma eco(171.5, 343) == 1
+    afirma eco(100, 0) == 0
+    afirma darkness(50, 50) == 1
+    afirma echo_time(343, 343) == 2
+    afirma stalactite(4, 2, 5) == estalactita(4, 2, 5)
+}

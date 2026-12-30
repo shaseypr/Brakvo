@@ -1,0 +1,52 @@
+// brakvo:es
+// modulo: encuestas | surveys | funciones: total_votos=total_votes,porcentaje=percent,porcentajes=percents,ganadora=winner,margen_error=margin_of_error
+// Encuestas: porcentajes por opcion, ganadora y margen de error.
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea g = x / 2
+    si g < 1 { g = 1 }
+    para i en 0..30 { g = (g + x / g) / 2 }
+    retorna g
+}
+funcion total_votos(votos) {
+    sea s = 0
+    para v en votos { s = s + maximo(0, v) }
+    retorna s
+}
+funcion porcentaje(votos, indice) {
+    sea t = total_votos(votos)
+    si t == 0 || indice < 0 || indice >= largo(votos) { retorna 0 }
+    retorna maximo(0, votos[indice]) * 100 / t
+}
+funcion porcentajes(votos) {
+    sea salida = []
+    para i en 0..largo(votos) { agregar(salida, porcentaje(votos, i)) }
+    retorna salida
+}
+funcion ganadora(votos) {
+    si largo(votos) == 0 { retorna -1 }
+    sea mejor = 0
+    para i en 1..largo(votos) { si votos[i] > votos[mejor] { mejor = i } }
+    retorna mejor
+}
+funcion margen_error(muestra) {
+    si muestra <= 0 { retorna 100 }
+    retorna 98 / _raiz(muestra)
+}
+sea total_votes = total_votos
+sea percent = porcentaje
+sea percents = porcentajes
+sea winner = ganadora
+sea margin_of_error = margen_error
+prueba "encuestas" {
+    afirma total_votos([10, 30, 60]) == 100
+    afirma porcentaje([10, 30, 60], 2) == 60
+    afirma porcentaje([10, 30], 9) == 0
+    afirma porcentajes([25, 75]) == [25, 75]
+    afirma ganadora([10, 30, 60]) == 2
+    afirma ganadora([]) == -1
+    afirma margen_error(100) == 9.8
+    afirma margen_error(0) == 100
+    afirma winner([5, 5, 1]) == 0
+    afirma absoluto(margin_of_error(400) - 4.9) < 0.001
+}

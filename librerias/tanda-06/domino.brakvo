@@ -1,0 +1,62 @@
+// brakvo:es
+// modulo: domino | dominoes | funciones: crear=create,puntos_ficha=tile_points,puntos_lista=list_points,encaja=fits,es_doble=is_double,cantidad_fichas=tile_count,otro_extremo=other_end
+// Domino: fichas [a, b], puntos totales, encaje y cantidad de fichas.
+
+funcion crear(a, b) {
+    retorna [minimo(a, b), maximo(a, b)]
+}
+
+funcion puntos_ficha(ficha) {
+    retorna ficha[0] + ficha[1]
+}
+
+funcion puntos_lista(fichas) {
+    sea total = 0
+    para ficha en fichas { total = total + puntos_ficha(ficha) }
+    retorna total
+}
+
+funcion encaja(ficha, extremo) {
+    retorna ficha[0] == extremo || ficha[1] == extremo
+}
+
+funcion es_doble(ficha) {
+    retorna ficha[0] == ficha[1]
+}
+
+funcion cantidad_fichas(maximo_puntos) {
+    si maximo_puntos < 0 { retorna 0 }
+    retorna (maximo_puntos + 1) * (maximo_puntos + 2) / 2
+}
+
+funcion otro_extremo(ficha, extremo) {
+    si ficha[0] == extremo { retorna ficha[1] }
+    si ficha[1] == extremo { retorna ficha[0] }
+    retorna -1
+}
+
+sea create = crear
+sea tile_points = puntos_ficha
+sea list_points = puntos_lista
+sea fits = encaja
+sea is_double = es_doble
+sea tile_count = cantidad_fichas
+sea other_end = otro_extremo
+
+prueba "domino" {
+    afirma crear(6, 2) == [2, 6]
+    afirma crear(3, 3) == [3, 3]
+    afirma puntos_ficha([6, 6]) == 12
+    afirma puntos_lista([[6, 6], [1, 2], [0, 0]]) == 15
+    afirma encaja([2, 6], 6) == verdadero
+    afirma encaja([2, 6], 5) == falso
+    afirma es_doble([4, 4]) == verdadero
+    afirma es_doble([4, 5]) == falso
+    afirma cantidad_fichas(6) == 28
+    afirma cantidad_fichas(9) == 55
+    afirma otro_extremo([2, 6], 2) == 6
+    afirma otro_extremo([2, 6], 6) == 2
+    afirma otro_extremo([2, 6], 5) == -1
+    afirma tile_count(6) == 28
+    afirma fits([1, 1], 1) == verdadero
+}

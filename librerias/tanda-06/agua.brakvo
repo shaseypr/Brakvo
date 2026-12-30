@@ -1,0 +1,100 @@
+// brakvo:es
+// modulo: agua | water | funciones: altura_ola=wave_height,normal_aproximada=approx_normal,color_profundidad=depth_color,espuma=foam,transparencia=transparency
+// Agua: olas por suma de senos, normal, color por profundidad y espuma.
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea g = x / 2
+    si g < 1 { g = 1 }
+    para i en 0..30 { g = (g + x / g) / 2 }
+    retorna g
+}
+funcion _sen(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = v
+    sea suma = v
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i) * (2 * i + 1))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _cos(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = 1
+    sea suma = 1
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i - 1) * (2 * i))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _exp(x) {
+    sea v = maximo(-20, minimo(20, x)) / 16
+    sea termino = 1
+    sea suma = 1
+    para i en 1..20 {
+        termino = termino * v / i
+        suma = suma + termino
+    }
+    para i en 0..4 { suma = suma * suma }
+    retorna suma
+}
+funcion _mezcla(a, b, f) {
+    sea t = maximo(0, minimo(1, f))
+    retorna [entero(a[0] + (b[0] - a[0]) * t + 0.5), entero(a[1] + (b[1] - a[1]) * t + 0.5), entero(a[2] + (b[2] - a[2]) * t + 0.5)]
+}
+funcion _azar(semilla) {
+    sea x = entero(absoluto(semilla)) % 2147483648
+    x = (x * 1103515245 + 12345) % 2147483648
+    retorna x / 2147483648
+}
+
+funcion altura_ola(x, y, tiempo) {
+    retorna _sen(x * 0.8 + tiempo * 1.5) * 0.15 + _sen(y * 1.1 + tiempo * 1.1) * 0.1 + _sen((x + y) * 0.5 + tiempo * 0.7) * 0.08
+}
+funcion normal_aproximada(x, y, tiempo) {
+    sea e = 0.1
+    sea dx = altura_ola(x + e, y, tiempo) - altura_ola(x - e, y, tiempo)
+    sea dy = altura_ola(x, y + e, tiempo) - altura_ola(x, y - e, tiempo)
+    sea nx = -dx / (2 * e)
+    sea ny = -dy / (2 * e)
+    sea m = _raiz(nx * nx + ny * ny + 1)
+    retorna [nx / m, ny / m, 1 / m]
+}
+funcion color_profundidad(profundidad) {
+    sea t = maximo(0, minimo(1, profundidad / 20))
+    retorna _mezcla([80, 200, 210], [5, 40, 90], t)
+}
+funcion espuma(altura, umbral) {
+    si altura <= umbral { retorna 0 }
+    retorna maximo(0, minimo(1, (altura - umbral) * 4))
+}
+funcion transparencia(profundidad, densidad) {
+    retorna maximo(0, minimo(1, _exp(-maximo(0, profundidad) * maximo(0, densidad))))
+}
+sea wave_height = altura_ola
+sea approx_normal = normal_aproximada
+sea depth_color = color_profundidad
+sea foam = espuma
+sea transparency = transparencia
+prueba "agua" {
+    afirma absoluto(altura_ola(0, 0, 0)) < 0.001
+    sea h = altura_ola(2, 3, 1)
+    afirma h >= -0.33 && h <= 0.33
+    sea n = normal_aproximada(2, 3, 1)
+    afirma absoluto(_raiz(n[0] * n[0] + n[1] * n[1] + n[2] * n[2]) - 1) < 0.001
+    afirma n[2] > 0
+    afirma color_profundidad(0) == [80, 200, 210]
+    afirma color_profundidad(20) == [5, 40, 90]
+    afirma color_profundidad(100) == [5, 40, 90]
+    afirma espuma(0.1, 0.2) == 0
+    afirma espuma(0.45, 0.2) == 1
+    afirma transparencia(0, 0.5) == 1
+    afirma absoluto(transparencia(2, 0.5) - 0.3678794412) < 0.001
+    afirma foam(0.325, 0.2) == 0.5
+}

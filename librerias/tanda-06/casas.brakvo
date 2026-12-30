@@ -1,0 +1,49 @@
+// brakvo:es
+// modulo: casas | houses | funciones: area_techo=roof_area,volumen=volume,area_paredes=wall_area,ventanas_sugeridas=suggested_windows,altura_total=total_height,costo_estimado=estimated_cost
+// Casas: techo segun pendiente, volumen, paredes y ventanas sugeridas.
+usar "matematicas"
+
+funcion area_techo(ancho, profundidad, pendiente) {
+    retorna ancho * profundidad * matematicas.raiz(1 + pendiente * pendiente)
+}
+
+funcion volumen(ancho, profundidad, alto) {
+    retorna ancho * profundidad * alto
+}
+
+funcion area_paredes(ancho, profundidad, alto) {
+    retorna 2 * alto * (ancho + profundidad)
+}
+
+funcion ventanas_sugeridas(area_piso) {
+    retorna maximo(1, entero(area_piso / 15))
+}
+
+funcion altura_total(alto_pared, ancho, pendiente) {
+    retorna alto_pared + ancho / 2 * pendiente
+}
+
+funcion costo_estimado(area, precio_m2) {
+    retorna area * precio_m2
+}
+
+sea roof_area = area_techo
+sea volume = volumen
+sea wall_area = area_paredes
+sea suggested_windows = ventanas_sugeridas
+sea total_height = altura_total
+sea estimated_cost = costo_estimado
+
+prueba "casas" {
+    afirma area_techo(6, 10, 0) == 60
+    afirma absoluto(area_techo(6, 10, 0.75) - 75) < 0.001
+    afirma volumen(6, 10, 3) == 180
+    afirma area_paredes(6, 10, 3) == 96
+    afirma ventanas_sugeridas(60) == 4
+    afirma ventanas_sugeridas(10) == 1
+    afirma altura_total(3, 8, 0.5) == 5
+    afirma costo_estimado(60, 500) == 30000
+    afirma roof_area(5, 4, 0) == 20
+    afirma volume(2, 3, 4) == 24
+    afirma suggested_windows(45) == 3
+}

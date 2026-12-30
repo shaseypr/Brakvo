@@ -1,0 +1,101 @@
+// brakvo:es
+// modulo: crucigramas | crosswords | funciones: encaja=fits,cruces=crossings,puntos=points,huecos=blanks,palabras_posibles=possible_words,bloques=blocks
+// Crucigramas: encaje en patron, cruces, puntos y huecos.
+
+funcion encaja(palabra, patron) {
+    si largo(palabra) != largo(patron) { retorna falso }
+    para i en 0..largo(palabra) {
+        si patron[i] != "." && patron[i] != palabra[i] { retorna falso }
+    }
+    retorna verdadero
+}
+
+funcion _es_letra(celda) {
+    retorna celda != "." && celda != "#"
+}
+
+funcion cruces(cuadricula) {
+    sea total = 0
+    para f en 0..largo(cuadricula) {
+        para c en 0..largo(cuadricula[f]) {
+            si _es_letra(cuadricula[f][c]) {
+                sea horizontal = (c > 0 && _es_letra(cuadricula[f][c - 1])) || (c + 1 < largo(cuadricula[f]) && _es_letra(cuadricula[f][c + 1]))
+                sea vertical = (f > 0 && c < largo(cuadricula[f - 1]) && _es_letra(cuadricula[f - 1][c])) || (f + 1 < largo(cuadricula) && c < largo(cuadricula[f + 1]) && _es_letra(cuadricula[f + 1][c]))
+                si horizontal && vertical { total = total + 1 }
+            }
+        }
+    }
+    retorna total
+}
+
+funcion _valor_letra(letra) {
+    sea grupos = ["AEIOULNRST", "DG", "BCMP", "FHVWY", "K", "JX", "QZ"]
+    sea valores = [1, 2, 3, 4, 5, 8, 10]
+    para g en 0..largo(grupos) {
+        para i en 0..largo(grupos[g]) {
+            si grupos[g][i] == letra { retorna valores[g] }
+        }
+    }
+    retorna 0
+}
+
+funcion puntos(palabra) {
+    sea total = 0
+    para i en 0..largo(palabra) {
+        total = total + _valor_letra(palabra[i])
+    }
+    retorna total
+}
+
+funcion huecos(cuadricula) {
+    sea total = 0
+    para fila en cuadricula {
+        para c en 0..largo(fila) {
+            si fila[c] == "." { total = total + 1 }
+        }
+    }
+    retorna total
+}
+
+funcion bloques(cuadricula) {
+    sea total = 0
+    para fila en cuadricula {
+        para c en 0..largo(fila) {
+            si fila[c] == "#" { total = total + 1 }
+        }
+    }
+    retorna total
+}
+
+funcion palabras_posibles(patron, candidatas) {
+    sea salida = []
+    para candidata en candidatas {
+        si encaja(candidata, patron) { agregar(salida, candidata) }
+    }
+    retorna salida
+}
+
+sea fits = encaja
+sea crossings = cruces
+sea points = puntos
+sea blanks = huecos
+sea possible_words = palabras_posibles
+sea blocks = bloques
+
+prueba "crucigramas" {
+    afirma encaja("SOL", "S.L") == verdadero
+    afirma encaja("SOL", "S.A") == falso
+    afirma encaja("SOL", "SO") == falso
+    afirma encaja("SOL", "...") == verdadero
+    afirma cruces(["SOL", "O..", "L.."]) == 1
+    afirma cruces(["ABC", "DEF"]) == 6
+    afirma puntos("SOL") == 3
+    afirma puntos("ZOO") == 12
+    afirma puntos("K") == 5
+    afirma huecos(["S.L", "..."]) == 4
+    afirma bloques(["S#L", "###"]) == 4
+    afirma palabras_posibles("S.L", ["SOL", "SAL", "MAR", "SOLES"]) == ["SOL", "SAL"]
+    afirma fits("MAR", "M.R") == verdadero
+    afirma points("SOL") == 3
+    afirma blanks([".."]) == 2
+}

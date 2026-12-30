@@ -1,0 +1,43 @@
+// brakvo:es
+// modulo: alquileres | rentals | funciones: renta_anual=annual_rent,rendimiento=rental_yield,deposito=deposit,prorrateo=prorated_rent,costo_total=total_cost
+// Alquileres: renta anual, rendimiento, deposito y prorrateo.
+
+funcion renta_anual(renta_mensual) {
+    retorna renta_mensual * 12
+}
+
+funcion rendimiento(renta_mensual, precio_propiedad) {
+    si precio_propiedad <= 0 { retorna 0 }
+    retorna renta_anual(renta_mensual) / precio_propiedad * 100
+}
+
+funcion deposito(renta_mensual, meses) {
+    retorna renta_mensual * meses
+}
+
+funcion prorrateo(renta_mensual, dias_ocupados, dias_mes) {
+    si dias_mes <= 0 { retorna 0 }
+    retorna renta_mensual / dias_mes * dias_ocupados
+}
+
+funcion costo_total(renta_mensual, meses, deposito_monto) {
+    retorna renta_mensual * meses + deposito_monto
+}
+
+sea annual_rent = renta_anual
+sea rental_yield = rendimiento
+sea deposit = deposito
+sea prorated_rent = prorrateo
+sea total_cost = costo_total
+
+prueba "alquileres" {
+    afirma renta_anual(1000) == 12000
+    afirma rendimiento(1000, 200000) == 6
+    afirma rendimiento(1000, 0) == 0
+    afirma deposito(1000, 2) == 2000
+    afirma prorrateo(900, 10, 30) == 300
+    afirma prorrateo(900, 10, 0) == 0
+    afirma costo_total(1000, 12, 2000) == 14000
+    afirma annual_rent(500) == 6000
+    afirma prorated_rent(600, 15, 30) == 300
+}

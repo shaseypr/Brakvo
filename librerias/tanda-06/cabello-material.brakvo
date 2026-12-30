@@ -1,0 +1,127 @@
+// brakvo:es
+// modulo: cabello-material | hair-material | funciones: brillo_cabello=hair_shine,ondulacion=wave,color_cabello=hair_color,mechones=strands,cobertura=coverage
+// Material de cabello: brillo anisotropico, ondulacion y color.
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea g = x / 2
+    si g < 1 { g = 1 }
+    para i en 0..40 { g = (g + x / g) / 2 }
+    sea r = entero(g + 0.5)
+    si r * r == x { retorna r }
+    retorna g
+}
+funcion _seno(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = v
+    sea suma = v
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i) * (2 * i + 1))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _coseno(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = 1
+    sea suma = 1
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i - 1) * (2 * i))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _tangente(x) {
+    sea c = _coseno(x)
+    si absoluto(c) < 0.000000000001 { retorna 0 }
+    retorna _seno(x) / c
+}
+funcion _hipotenusa(a, b) { retorna _raiz(a * a + b * b) }
+funcion _exp(x) {
+    sea v = maximo(-20, minimo(20, x)) / 16
+    sea termino = 1
+    sea suma = 1
+    para i en 1..15 {
+        termino = termino * v / i
+        suma = suma + termino
+    }
+    para i en 0..4 { suma = suma * suma }
+    retorna suma
+}
+funcion _ln(x) {
+    si x <= 0 { retorna 0 }
+    sea m = x
+    sea k = 0
+    mientras m >= 2 { m = m / 2; k = k + 1 }
+    mientras m < 0.5 { m = m * 2; k = k - 1 }
+    sea y = (m - 1) / (m + 1)
+    sea y2 = y * y
+    sea termino = y
+    sea suma = 0
+    para i en 0..20 {
+        suma = suma + termino / (2 * i + 1)
+        termino = termino * y2
+    }
+    retorna 2 * suma + k * 0.6931471805599453
+}
+
+
+funcion brillo_cabello(angulo_luz, angulo_vista, intensidad) {
+    si intensidad <= 0 { retorna 0 }
+    sea s = _seno(angulo_luz - angulo_vista)
+    retorna intensidad * s * s
+}
+
+funcion ondulacion(posicion, frecuencia, amplitud, fase) {
+    retorna _seno(posicion * frecuencia + fase) * amplitud
+}
+
+funcion color_cabello(nombre) {
+    sea tabla = {
+        "negro": {"r": 20, "g": 18, "b": 16},
+        "marron": {"r": 90, "g": 55, "b": 30},
+        "rubio": {"r": 220, "g": 190, "b": 120},
+        "rojo": {"r": 170, "g": 60, "b": 30},
+        "gris": {"r": 160, "g": 160, "b": 160}
+    }
+    para clave en claves(tabla) {
+        si clave == nombre { retorna tabla[clave] }
+    }
+    retorna {"r": 60, "g": 40, "b": 25}
+}
+
+funcion mechones(cantidad, grosor) {
+    si cantidad <= 0 || grosor <= 0 { retorna 0 }
+    retorna cantidad * grosor
+}
+
+funcion cobertura(cantidad, grosor, area) {
+    si area <= 0 { retorna 0 }
+    retorna minimo(1, mechones(cantidad, grosor) / area)
+}
+
+sea hair_shine = brillo_cabello
+sea wave = ondulacion
+sea hair_color = color_cabello
+sea strands = mechones
+sea coverage = cobertura
+
+prueba "cabello-material" {
+    afirma brillo_cabello(0, 0, 1) == 0
+    afirma absoluto(brillo_cabello(1.5707963267948966, 0, 0.8) - 0.8) < 0.001
+    afirma ondulacion(0, 2, 3, 0) == 0
+    afirma absoluto(ondulacion(1.5707963267948966, 1, 2, 0) - 2) < 0.001
+    afirma color_cabello("rubio") == {"r": 220, "g": 190, "b": 120}
+    afirma color_cabello("desconocido") == {"r": 60, "g": 40, "b": 25}
+    afirma mechones(100, 0.5) == 50
+    afirma cobertura(100, 0.5, 100) == 0.5
+    afirma cobertura(100, 2, 100) == 1
+    afirma cobertura(10, 1, 0) == 0
+    afirma hair_shine(0, 0, 1) == 0
+    afirma wave(0, 1, 5, 0) == 0
+    afirma hair_color("negro")["r"] == 20
+}

@@ -1,0 +1,138 @@
+// brakvo:es
+// modulo: edificios | buildings | funciones: pisos=floors,ventanas=windows,huella=footprint,sombra=shadow_length,volumen_edificio=building_volume,ventanas_encendidas=lit_windows
+// Edificios: pisos, ventanas, huella, sombra y volumen.
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea g = x / 2
+    si g < 1 { g = 1 }
+    para i en 0..40 { g = (g + x / g) / 2 }
+    sea r = entero(g + 0.5)
+    si r * r == x { retorna r }
+    retorna g
+}
+funcion _seno(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = v
+    sea suma = v
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i) * (2 * i + 1))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _coseno(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = 1
+    sea suma = 1
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i - 1) * (2 * i))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _tangente(x) {
+    sea c = _coseno(x)
+    si absoluto(c) < 0.000000000001 { retorna 0 }
+    retorna _seno(x) / c
+}
+funcion _hipotenusa(a, b) { retorna _raiz(a * a + b * b) }
+funcion _exp(x) {
+    sea v = maximo(-20, minimo(20, x)) / 16
+    sea termino = 1
+    sea suma = 1
+    para i en 1..15 {
+        termino = termino * v / i
+        suma = suma + termino
+    }
+    para i en 0..4 { suma = suma * suma }
+    retorna suma
+}
+funcion _ln(x) {
+    si x <= 0 { retorna 0 }
+    sea m = x
+    sea k = 0
+    mientras m >= 2 { m = m / 2; k = k + 1 }
+    mientras m < 0.5 { m = m * 2; k = k - 1 }
+    sea y = (m - 1) / (m + 1)
+    sea y2 = y * y
+    sea termino = y
+    sea suma = 0
+    para i en 0..20 {
+        suma = suma + termino / (2 * i + 1)
+        termino = termino * y2
+    }
+    retorna 2 * suma + k * 0.6931471805599453
+}
+
+
+funcion _hash(semilla, indice) {
+    sea v = absoluto(_seno(semilla * 12.9898 + indice * 78.233) * 43758.5453)
+    retorna v - entero(v)
+}
+
+funcion pisos(altura, altura_piso) {
+    si altura <= 0 || altura_piso <= 0 { retorna 0 }
+    retorna entero(altura / altura_piso)
+}
+
+funcion ventanas(cantidad_pisos, ventanas_por_piso) {
+    si cantidad_pisos <= 0 || ventanas_por_piso <= 0 { retorna 0 }
+    retorna entero(cantidad_pisos) * entero(ventanas_por_piso)
+}
+
+funcion huella(ancho, fondo) {
+    si ancho <= 0 || fondo <= 0 { retorna 0 }
+    retorna ancho * fondo
+}
+
+funcion sombra(altura, angulo_sol) {
+    si altura <= 0 { retorna 0 }
+    sea t = _tangente(angulo_sol)
+    si t <= 0 { retorna 0 }
+    retorna altura / t
+}
+
+funcion volumen_edificio(ancho, fondo, altura) {
+    si ancho <= 0 || fondo <= 0 || altura <= 0 { retorna 0 }
+    retorna ancho * fondo * altura
+}
+
+funcion ventanas_encendidas(semilla, total, probabilidad) {
+    sea p = minimo(1, maximo(0, probabilidad))
+    sea cuenta = 0
+    para i en 0..maximo(0, entero(total)) {
+        si _hash(semilla, i) < p { cuenta = cuenta + 1 }
+    }
+    retorna cuenta
+}
+
+sea floors = pisos
+sea windows = ventanas
+sea footprint = huella
+sea shadow_length = sombra
+sea building_volume = volumen_edificio
+sea lit_windows = ventanas_encendidas
+
+prueba "edificios" {
+    afirma pisos(30, 3) == 10
+    afirma pisos(31, 3) == 10
+    afirma pisos(30, 0) == 0
+    afirma ventanas(10, 6) == 60
+    afirma ventanas(0, 6) == 0
+    afirma huella(20, 15) == 300
+    afirma absoluto(sombra(10, 0.7853981633974483) - 10) < 0.01
+    afirma sombra(10, 0) == 0
+    afirma volumen_edificio(20, 15, 30) == 9000
+    afirma ventanas_encendidas(8, 50, 0) == 0
+    afirma ventanas_encendidas(8, 50, 1) == 50
+    afirma ventanas_encendidas(8, 50, 0.5) == ventanas_encendidas(8, 50, 0.5)
+    afirma floors(12, 3) == 4
+    afirma windows(4, 5) == 20
+    afirma footprint(10, 10) == 100
+    afirma lit_windows(8, 10, 1) == 10
+}

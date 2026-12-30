@@ -1,0 +1,44 @@
+// brakvo:es
+// modulo: empleados | employees | funciones: antiguedad=seniority_years,es_tiempo_completo=is_full_time,costo_anual=annual_cost,rotacion=turnover_rate,salario_hora=hourly_wage
+// Empleados: antiguedad, tiempo completo, costo anual y rotacion.
+
+funcion antiguedad(anio_inicio, anio_actual) {
+    retorna maximo(0, anio_actual - anio_inicio)
+}
+
+funcion es_tiempo_completo(horas_semana) {
+    retorna horas_semana >= 40
+}
+
+funcion costo_anual(salario_mensual, beneficios_pct) {
+    retorna salario_mensual * 12 * (1 + beneficios_pct / 100)
+}
+
+funcion rotacion(salidas, promedio_empleados) {
+    si promedio_empleados <= 0 { retorna 0 }
+    retorna salidas / promedio_empleados * 100
+}
+
+funcion salario_hora(salario_mensual, horas_mes) {
+    si horas_mes <= 0 { retorna 0 }
+    retorna salario_mensual / horas_mes
+}
+
+sea seniority_years = antiguedad
+sea is_full_time = es_tiempo_completo
+sea annual_cost = costo_anual
+sea turnover_rate = rotacion
+sea hourly_wage = salario_hora
+
+prueba "empleados" {
+    afirma antiguedad(2020, 2026) == 6
+    afirma antiguedad(2026, 2020) == 0
+    afirma es_tiempo_completo(40) == verdadero
+    afirma es_tiempo_completo(20) == falso
+    afirma costo_anual(2000, 25) == 30000
+    afirma rotacion(5, 50) == 10
+    afirma rotacion(5, 0) == 0
+    afirma salario_hora(1600, 160) == 10
+    afirma seniority_years(2016, 2026) == 10
+    afirma hourly_wage(800, 80) == 10
+}

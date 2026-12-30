@@ -1,0 +1,73 @@
+// brakvo:es
+// modulo: cartas | cards | funciones: crear=create,valor_blackjack=blackjack_value,es_roja=is_red,comparar=compare,puntos_blackjack=blackjack_points,nombre_valor=rank_name
+// Cartas: valor, color por palo, comparacion y puntos de blackjack.
+
+funcion crear(valor, palo) {
+    retorna {"valor": valor, "palo": palo}
+}
+
+funcion valor_blackjack(valor) {
+    si valor == 1 { retorna 11 }
+    si valor >= 10 { retorna 10 }
+    retorna valor
+}
+
+funcion es_roja(palo) {
+    retorna palo == 1 || palo == 2
+}
+
+funcion comparar(valor_a, valor_b) {
+    si valor_a > valor_b { retorna 1 }
+    si valor_a < valor_b { retorna -1 }
+    retorna 0
+}
+
+funcion puntos_blackjack(valores) {
+    sea total = 0
+    sea ases = 0
+    para valor en valores {
+        total = total + valor_blackjack(valor)
+        si valor == 1 { ases = ases + 1 }
+    }
+    para i en 0..ases {
+        si total > 21 { total = total - 10 }
+    }
+    retorna total
+}
+
+funcion nombre_valor(valor) {
+    si valor == 1 { retorna "As" }
+    si valor == 11 { retorna "J" }
+    si valor == 12 { retorna "Q" }
+    si valor == 13 { retorna "K" }
+    retorna texto(valor)
+}
+
+sea create = crear
+sea blackjack_value = valor_blackjack
+sea is_red = es_roja
+sea compare = comparar
+sea blackjack_points = puntos_blackjack
+sea rank_name = nombre_valor
+
+prueba "cartas" {
+    afirma crear(1, 1)["valor"] == 1
+    afirma valor_blackjack(1) == 11
+    afirma valor_blackjack(13) == 10
+    afirma valor_blackjack(7) == 7
+    afirma es_roja(1) == verdadero
+    afirma es_roja(2) == verdadero
+    afirma es_roja(0) == falso
+    afirma es_roja(3) == falso
+    afirma comparar(10, 5) == 1
+    afirma comparar(5, 10) == -1
+    afirma comparar(7, 7) == 0
+    afirma puntos_blackjack([1, 13]) == 21
+    afirma puntos_blackjack([1, 1, 9]) == 21
+    afirma puntos_blackjack([10, 9, 5]) == 24
+    afirma nombre_valor(1) == "As"
+    afirma nombre_valor(12) == "Q"
+    afirma nombre_valor(7) == "7"
+    afirma blackjack_points([1, 10]) == 21
+    afirma is_red(2) == verdadero
+}

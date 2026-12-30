@@ -1,0 +1,70 @@
+// brakvo:es
+// modulo: ajedrez-util | chess-utils | funciones: valor_pieza=piece_value,movimientos_torre=rook_moves,distancia_rey=king_distance,es_casilla_clara=is_light_square,material=material_value,dentro_tablero=on_board
+// Ajedrez: valores de piezas, movimientos de torre y distancia del rey.
+
+funcion valor_pieza(pieza) {
+    si pieza == "peon" { retorna 1 }
+    si pieza == "caballo" { retorna 3 }
+    si pieza == "alfil" { retorna 3 }
+    si pieza == "torre" { retorna 5 }
+    si pieza == "dama" { retorna 9 }
+    si pieza == "rey" { retorna 100 }
+    retorna 0
+}
+
+funcion dentro_tablero(fila, columna) {
+    retorna fila >= 0 && fila < 8 && columna >= 0 && columna < 8
+}
+
+funcion movimientos_torre(fila, columna) {
+    sea salida = []
+    si !dentro_tablero(fila, columna) { retorna salida }
+    para c en 0..8 {
+        si c != columna { agregar(salida, [fila, c]) }
+    }
+    para f en 0..8 {
+        si f != fila { agregar(salida, [f, columna]) }
+    }
+    retorna salida
+}
+
+funcion distancia_rey(fila_a, columna_a, fila_b, columna_b) {
+    retorna maximo(absoluto(fila_b - fila_a), absoluto(columna_b - columna_a))
+}
+
+funcion es_casilla_clara(fila, columna) {
+    retorna (fila + columna) % 2 == 0
+}
+
+funcion material(piezas) {
+    sea total = 0
+    para pieza en piezas { total = total + valor_pieza(pieza) }
+    retorna total
+}
+
+sea piece_value = valor_pieza
+sea rook_moves = movimientos_torre
+sea king_distance = distancia_rey
+sea is_light_square = es_casilla_clara
+sea material_value = material
+sea on_board = dentro_tablero
+
+prueba "ajedrez-util" {
+    afirma valor_pieza("peon") == 1
+    afirma valor_pieza("dama") == 9
+    afirma valor_pieza("torre") == 5
+    afirma valor_pieza("desconocida") == 0
+    afirma largo(movimientos_torre(3, 3)) == 14
+    afirma movimientos_torre(3, 3)[0] == [3, 0]
+    afirma movimientos_torre(0, 0)[0] == [0, 1]
+    afirma largo(movimientos_torre(9, 0)) == 0
+    afirma distancia_rey(0, 0, 3, 5) == 5
+    afirma distancia_rey(4, 4, 4, 4) == 0
+    afirma es_casilla_clara(0, 0) == verdadero
+    afirma es_casilla_clara(0, 1) == falso
+    afirma material(["dama", "torre", "peon", "peon"]) == 16
+    afirma dentro_tablero(7, 7) == verdadero
+    afirma dentro_tablero(8, 0) == falso
+    afirma piece_value("caballo") == 3
+    afirma king_distance(0, 0, 2, 2) == 2
+}

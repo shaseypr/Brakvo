@@ -1,0 +1,43 @@
+// brakvo:es
+// modulo: campanas | campaigns | funciones: ctr=ctr,cpc=cpc,cpm=cpm,conversion=conversion_rate,roas=roas
+// Campanas: CTR, CPC, CPM, conversion y ROAS.
+
+funcion ctr(clics, impresiones) {
+    si impresiones <= 0 { retorna 0 }
+    retorna clics / impresiones * 100
+}
+
+funcion cpc(costo, clics) {
+    si clics <= 0 { retorna 0 }
+    retorna costo / clics
+}
+
+funcion cpm(costo, impresiones) {
+    si impresiones <= 0 { retorna 0 }
+    retorna costo / impresiones * 1000
+}
+
+funcion conversion(conversiones, clics) {
+    si clics <= 0 { retorna 0 }
+    retorna conversiones / clics * 100
+}
+
+funcion roas(ingresos, costo) {
+    si costo <= 0 { retorna 0 }
+    retorna ingresos / costo
+}
+
+sea conversion_rate = conversion
+
+prueba "campanas" {
+    afirma ctr(50, 1000) == 5
+    afirma ctr(50, 0) == 0
+    afirma cpc(200, 100) == 2
+    afirma cpc(200, 0) == 0
+    afirma cpm(50, 10000) == 5
+    afirma conversion(10, 200) == 5
+    afirma roas(5000, 1000) == 5
+    afirma roas(5000, 0) == 0
+    afirma conversion_rate(25, 100) == 25
+    afirma ctr(0, 1000) == 0
+}

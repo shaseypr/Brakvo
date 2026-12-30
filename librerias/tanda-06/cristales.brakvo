@@ -1,0 +1,121 @@
+// brakvo:es
+// modulo: cristales | crystals | funciones: facetas=facets,destello=sparkle,seno_refraccion=refraction_sine,reflexion_fresnel=fresnel_reflection,transparencia=transparency
+// Cristales: facetas, destello, refraccion y transparencia.
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea g = x / 2
+    si g < 1 { g = 1 }
+    para i en 0..40 { g = (g + x / g) / 2 }
+    sea r = entero(g + 0.5)
+    si r * r == x { retorna r }
+    retorna g
+}
+funcion _seno(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = v
+    sea suma = v
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i) * (2 * i + 1))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _coseno(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = 1
+    sea suma = 1
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i - 1) * (2 * i))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _tangente(x) {
+    sea c = _coseno(x)
+    si absoluto(c) < 0.000000000001 { retorna 0 }
+    retorna _seno(x) / c
+}
+funcion _hipotenusa(a, b) { retorna _raiz(a * a + b * b) }
+funcion _exp(x) {
+    sea v = maximo(-20, minimo(20, x)) / 16
+    sea termino = 1
+    sea suma = 1
+    para i en 1..15 {
+        termino = termino * v / i
+        suma = suma + termino
+    }
+    para i en 0..4 { suma = suma * suma }
+    retorna suma
+}
+funcion _ln(x) {
+    si x <= 0 { retorna 0 }
+    sea m = x
+    sea k = 0
+    mientras m >= 2 { m = m / 2; k = k + 1 }
+    mientras m < 0.5 { m = m * 2; k = k - 1 }
+    sea y = (m - 1) / (m + 1)
+    sea y2 = y * y
+    sea termino = y
+    sea suma = 0
+    para i en 0..20 {
+        suma = suma + termino / (2 * i + 1)
+        termino = termino * y2
+    }
+    retorna 2 * suma + k * 0.6931471805599453
+}
+
+
+funcion facetas(lados) {
+    si lados < 3 { retorna 0 }
+    retorna entero(lados) + 2
+}
+
+funcion destello(angulo_luz, angulo_vista, intensidad) {
+    si intensidad <= 0 { retorna 0 }
+    sea c = maximo(0, _coseno(angulo_luz - angulo_vista))
+    retorna intensidad * c * c * c
+}
+
+funcion seno_refraccion(indice, angulo_incidente) {
+    si indice <= 0 { retorna 0 }
+    retorna minimo(1, maximo(-1, _seno(angulo_incidente) / indice))
+}
+
+funcion reflexion_fresnel(indice) {
+    si indice <= 0 { retorna 0 }
+    sea f = (indice - 1) / (indice + 1)
+    retorna f * f
+}
+
+funcion transparencia(grosor, absorcion) {
+    si grosor <= 0 || absorcion <= 0 { retorna 1 }
+    retorna _exp(-absorcion * grosor)
+}
+
+sea facets = facetas
+sea sparkle = destello
+sea refraction_sine = seno_refraccion
+sea fresnel_reflection = reflexion_fresnel
+sea transparency = transparencia
+
+prueba "cristales" {
+    afirma facetas(6) == 8
+    afirma facetas(2) == 0
+    afirma destello(1, 1, 0.8) == 0.8
+    afirma absoluto(destello(0, 3.141592653589793, 1)) < 0.001
+    afirma absoluto(seno_refraccion(2, 1.5707963267948966) - 0.5) < 0.001
+    afirma seno_refraccion(0, 1) == 0
+    afirma reflexion_fresnel(1) == 0
+    afirma reflexion_fresnel(3) == 0.25
+    afirma transparencia(0, 2) == 1
+    afirma absoluto(transparencia(1, 1) - 0.36787944117144233) < 0.001
+    afirma facets(4) == 6
+    afirma sparkle(0, 0, 2) == 2
+    afirma fresnel_reflection(1) == 0
+    afirma transparency(2, 0) == 1
+}

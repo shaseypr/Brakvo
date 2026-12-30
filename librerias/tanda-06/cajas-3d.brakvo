@@ -1,0 +1,123 @@
+// brakvo:es
+// modulo: cajas-3d | boxes-3d | funciones: volumen=volume,superficie=surface,diagonal=diagonal,esquinas=corners,centro=center
+// Cajas 3D: volumen, superficie, diagonal, esquinas y centro.
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea g = x / 2
+    si g < 1 { g = 1 }
+    para i en 0..40 { g = (g + x / g) / 2 }
+    sea r = entero(g + 0.5)
+    si r * r == x { retorna r }
+    retorna g
+}
+funcion _seno(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = v
+    sea suma = v
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i) * (2 * i + 1))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _coseno(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = 1
+    sea suma = 1
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i - 1) * (2 * i))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _tangente(x) {
+    sea c = _coseno(x)
+    si absoluto(c) < 0.000000000001 { retorna 0 }
+    retorna _seno(x) / c
+}
+funcion _hipotenusa(a, b) { retorna _raiz(a * a + b * b) }
+funcion _exp(x) {
+    sea v = maximo(-20, minimo(20, x)) / 16
+    sea termino = 1
+    sea suma = 1
+    para i en 1..15 {
+        termino = termino * v / i
+        suma = suma + termino
+    }
+    para i en 0..4 { suma = suma * suma }
+    retorna suma
+}
+funcion _ln(x) {
+    si x <= 0 { retorna 0 }
+    sea m = x
+    sea k = 0
+    mientras m >= 2 { m = m / 2; k = k + 1 }
+    mientras m < 0.5 { m = m * 2; k = k - 1 }
+    sea y = (m - 1) / (m + 1)
+    sea y2 = y * y
+    sea termino = y
+    sea suma = 0
+    para i en 0..20 {
+        suma = suma + termino / (2 * i + 1)
+        termino = termino * y2
+    }
+    retorna 2 * suma + k * 0.6931471805599453
+}
+
+
+funcion volumen(ancho, alto, fondo) {
+    si ancho <= 0 || alto <= 0 || fondo <= 0 { retorna 0 }
+    retorna ancho * alto * fondo
+}
+
+funcion superficie(ancho, alto, fondo) {
+    si ancho <= 0 || alto <= 0 || fondo <= 0 { retorna 0 }
+    retorna 2 * (ancho * alto + ancho * fondo + alto * fondo)
+}
+
+funcion diagonal(ancho, alto, fondo) {
+    retorna _raiz(ancho * ancho + alto * alto + fondo * fondo)
+}
+
+funcion esquinas(ancho, alto, fondo) {
+    sea lista = []
+    para x en [0, ancho] {
+        para y en [0, alto] {
+            para z en [0, fondo] {
+                agregar(lista, [x, y, z])
+            }
+        }
+    }
+    retorna lista
+}
+
+funcion centro(ancho, alto, fondo) {
+    retorna [ancho / 2, alto / 2, fondo / 2]
+}
+
+sea volume = volumen
+sea surface = superficie
+sea corners = esquinas
+sea center = centro
+
+prueba "cajas-3d" {
+    afirma volumen(2, 3, 4) == 24
+    afirma volumen(0, 3, 4) == 0
+    afirma superficie(2, 3, 4) == 52
+    afirma diagonal(2, 3, 6) == 7
+    afirma diagonal(0, 0, 0) == 0
+    sea e = esquinas(2, 3, 4)
+    afirma largo(e) == 8
+    afirma e[0] == [0, 0, 0]
+    afirma e[7] == [2, 3, 4]
+    afirma centro(2, 4, 6) == [1, 2, 3]
+    afirma volume(1, 1, 1) == 1
+    afirma surface(1, 1, 1) == 6
+    afirma corners(1, 1, 1)[7] == [1, 1, 1]
+    afirma center(4, 4, 4) == [2, 2, 2]
+}

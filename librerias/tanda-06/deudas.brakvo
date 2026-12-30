@@ -1,0 +1,65 @@
+// brakvo:es
+// modulo: deudas | debts | funciones: total=total_debt,minimos=total_minimums,interes_mensual=monthly_interest,primera_a_pagar=payoff_strategy_first,meses_saldar=months_to_payoff
+// Deudas: total, pagos minimos, interes y estrategia de pago.
+
+funcion _techo_div(a, b) {
+    sea q = entero(a / b)
+    si q * b < a { q = q + 1 }
+    retorna q
+}
+
+funcion total(deudas) {
+    sea suma = 0
+    para d en deudas { suma = suma + d["saldo"] }
+    retorna suma
+}
+
+funcion minimos(deudas) {
+    sea suma = 0
+    para d en deudas { suma = suma + d["minimo"] }
+    retorna suma
+}
+
+funcion interes_mensual(saldo, tasa_anual_pct) {
+    retorna saldo * tasa_anual_pct / 100 / 12
+}
+
+funcion primera_a_pagar(deudas, estrategia) {
+    si largo(deudas) == 0 { retorna "" }
+    sea elegida = deudas[0]
+    para d en deudas {
+        si estrategia == "avalancha" {
+            si d["tasa"] > elegida["tasa"] { elegida = d }
+        } sino {
+            si d["saldo"] < elegida["saldo"] { elegida = d }
+        }
+    }
+    retorna elegida["nombre"]
+}
+
+funcion meses_saldar(saldo, pago_mensual) {
+    si saldo <= 0 { retorna 0 }
+    si pago_mensual <= 0 { retorna 0 }
+    retorna _techo_div(saldo, pago_mensual)
+}
+
+sea total_debt = total
+sea total_minimums = minimos
+sea monthly_interest = interes_mensual
+sea payoff_strategy_first = primera_a_pagar
+sea months_to_payoff = meses_saldar
+
+prueba "deudas" {
+    sea lista = [{"nombre": "tarjeta", "saldo": 2000, "minimo": 60, "tasa": 24}, {"nombre": "prestamo", "saldo": 500, "minimo": 50, "tasa": 8}]
+    afirma total(lista) == 2500
+    afirma minimos(lista) == 110
+    afirma interes_mensual(1200, 12) == 12
+    afirma primera_a_pagar(lista, "avalancha") == "tarjeta"
+    afirma primera_a_pagar(lista, "bola") == "prestamo"
+    afirma primera_a_pagar([], "bola") == ""
+    afirma meses_saldar(1000, 250) == 4
+    afirma meses_saldar(1000, 300) == 4
+    afirma meses_saldar(0, 300) == 0
+    afirma total_debt(lista) == 2500
+    afirma monthly_interest(600, 12) == 6
+}

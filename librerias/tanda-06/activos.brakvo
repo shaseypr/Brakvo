@@ -1,0 +1,52 @@
+// brakvo:es
+// modulo: activos | financial-assets | funciones: total=total_assets,por_tipo=by_type,razon_liquidez=liquidity_ratio,mayor_activo=largest_asset,cantidad=asset_count
+// Activos: total, suma por tipo, liquidez y mayor activo.
+
+funcion total(activos) {
+    sea suma = 0
+    para a en activos { suma = suma + a["monto"] }
+    retorna suma
+}
+
+funcion por_tipo(activos, tipo) {
+    sea suma = 0
+    para a en activos {
+        si a["tipo"] == tipo { suma = suma + a["monto"] }
+    }
+    retorna suma
+}
+
+funcion razon_liquidez(activos_corrientes, pasivos_corrientes) {
+    si pasivos_corrientes <= 0 { retorna 0 }
+    retorna activos_corrientes / pasivos_corrientes
+}
+
+funcion mayor_activo(activos) {
+    sea mayor = 0
+    para a en activos { mayor = maximo(mayor, a["monto"]) }
+    retorna mayor
+}
+
+funcion cantidad(activos) {
+    retorna largo(activos)
+}
+
+sea total_assets = total
+sea by_type = por_tipo
+sea liquidity_ratio = razon_liquidez
+sea largest_asset = mayor_activo
+sea asset_count = cantidad
+
+prueba "activos" {
+    sea lista = [{"tipo": "efectivo", "monto": 1000}, {"tipo": "equipo", "monto": 3000}, {"tipo": "efectivo", "monto": 500}]
+    afirma total(lista) == 4500
+    afirma por_tipo(lista, "efectivo") == 1500
+    afirma por_tipo(lista, "inventario") == 0
+    afirma razon_liquidez(2000, 1000) == 2
+    afirma razon_liquidez(2000, 0) == 0
+    afirma mayor_activo(lista) == 3000
+    afirma cantidad(lista) == 3
+    afirma total_assets([]) == 0
+    afirma largest_asset([]) == 0
+    afirma liquidity_ratio(1500, 1000) == 1.5
+}

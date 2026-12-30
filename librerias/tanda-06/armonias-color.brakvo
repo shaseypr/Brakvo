@@ -1,0 +1,40 @@
+// brakvo:es
+// modulo: armonias-color | color-harmonies | funciones: tonos_armonia=harmony_hues,complementaria=complementary,dividida=split_complementary,cuadrada=square,rectangular=rectangular
+// Armonias en el circulo cromatico: tonos segun el tipo de armonia.
+funcion _mod360(h) {
+    sea x = h
+    mientras x >= 360 { x = x - 360 }
+    mientras x < 0 { x = x + 360 }
+    retorna x
+}
+funcion tonos_armonia(base, tipo) {
+    sea desplazamientos = [0]
+    si tipo == "complementaria" { desplazamientos = [0, 180] }
+    sino si tipo == "dividida" { desplazamientos = [0, 150, 210] }
+    sino si tipo == "triada" { desplazamientos = [0, 120, 240] }
+    sino si tipo == "cuadrada" { desplazamientos = [0, 90, 180, 270] }
+    sino si tipo == "rectangular" { desplazamientos = [0, 60, 180, 240] }
+    sino si tipo == "analoga" { desplazamientos = [-30, 0, 30] }
+    sea salida = []
+    para d en desplazamientos { agregar(salida, _mod360(base + d)) }
+    retorna salida
+}
+funcion complementaria(base) { retorna tonos_armonia(base, "complementaria") }
+funcion dividida(base) { retorna tonos_armonia(base, "dividida") }
+funcion cuadrada(base) { retorna tonos_armonia(base, "cuadrada") }
+funcion rectangular(base) { retorna tonos_armonia(base, "rectangular") }
+sea harmony_hues = tonos_armonia
+sea complementary = complementaria
+sea split_complementary = dividida
+sea square = cuadrada
+prueba "armonias-color" {
+    afirma complementaria(30) == [30, 210]
+    afirma dividida(0) == [0, 150, 210]
+    afirma cuadrada(10) == [10, 100, 190, 280]
+    afirma rectangular(0) == [0, 60, 180, 240]
+    afirma tonos_armonia(350, "complementaria") == [350, 170]
+    afirma tonos_armonia(0, "analoga") == [330, 0, 30]
+    afirma tonos_armonia(45, "desconocida") == [45]
+    afirma harmony_hues(0, "triada") == [0, 120, 240]
+    afirma square(0) == [0, 90, 180, 270]
+}

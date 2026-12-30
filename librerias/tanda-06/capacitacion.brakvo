@@ -1,0 +1,52 @@
+// brakvo:es
+// modulo: capacitacion | training | funciones: progreso=progress_percent,es_certificado=is_certified,horas_totales=total_hours,proximo_curso=next_course,promedio_horas=average_hours
+// Capacitacion: progreso, certificacion, horas y proximo curso.
+
+funcion progreso(cursos_completados, cursos_total) {
+    si cursos_total <= 0 { retorna 0 }
+    retorna minimo(100, cursos_completados / cursos_total * 100)
+}
+
+funcion es_certificado(progreso_pct, minimo_pct) {
+    retorna progreso_pct >= minimo_pct
+}
+
+funcion horas_totales(horas_lista) {
+    sea suma = 0
+    para h en horas_lista { suma = suma + h }
+    retorna suma
+}
+
+funcion promedio_horas(horas_lista) {
+    si largo(horas_lista) == 0 { retorna 0 }
+    retorna horas_totales(horas_lista) / largo(horas_lista)
+}
+
+funcion proximo_curso(cursos) {
+    para c en cursos {
+        si !c["completado"] { retorna c["nombre"] }
+    }
+    retorna ""
+}
+
+sea progress_percent = progreso
+sea is_certified = es_certificado
+sea total_hours = horas_totales
+sea next_course = proximo_curso
+sea average_hours = promedio_horas
+
+prueba "capacitacion" {
+    afirma progreso(3, 4) == 75
+    afirma progreso(5, 4) == 100
+    afirma progreso(3, 0) == 0
+    afirma es_certificado(75, 70) == verdadero
+    afirma es_certificado(50, 70) == falso
+    afirma horas_totales([2, 3, 5]) == 10
+    afirma promedio_horas([2, 4]) == 3
+    afirma promedio_horas([]) == 0
+    sea cursos = [{"nombre": "intro", "completado": verdadero}, {"nombre": "avanzado", "completado": falso}]
+    afirma proximo_curso(cursos) == "avanzado"
+    afirma proximo_curso([{"nombre": "intro", "completado": verdadero}]) == ""
+    afirma progress_percent(1, 2) == 50
+    afirma next_course(cursos) == "avanzado"
+}

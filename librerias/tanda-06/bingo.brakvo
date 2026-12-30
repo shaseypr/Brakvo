@@ -1,0 +1,125 @@
+// brakvo:es
+// modulo: bingo | bingo-game | funciones: carton=card,cantidad_marcas=mark_count,tiene_linea=has_line,cantidad_sin_marcar=unmarked_count,columna_de_numero=column_of_number
+// Bingo: carton 5x5 con semilla, marcas y deteccion de linea.
+
+funcion _siguiente(estado) {
+    retorna (estado * 1664525 + 1013904223) % 4294967296
+}
+
+funcion carton(semilla) {
+    sea estado = semilla
+    sea columnas = []
+    para c en 0..5 {
+        sea disponibles = []
+        para n en 0..15 { agregar(disponibles, c * 15 + n + 1) }
+        sea columna = []
+        para i en 0..5 {
+            estado = _siguiente(estado)
+            sea indice = estado % largo(disponibles)
+            agregar(columna, disponibles[indice])
+            sea restantes = []
+            para j en 0..largo(disponibles) {
+                si j != indice { agregar(restantes, disponibles[j]) }
+            }
+            disponibles = restantes
+        }
+        agregar(columnas, columna)
+    }
+    sea salida = []
+    para f en 0..5 {
+        sea fila = []
+        para c en 0..5 {
+            si f == 2 && c == 2 { agregar(fila, 0) } sino { agregar(fila, columnas[c][f]) }
+        }
+        agregar(salida, fila)
+    }
+    retorna salida
+}
+
+funcion _esta_marcada(celda, cantados) {
+    si celda == 0 { retorna verdadero }
+    para numero en cantados {
+        si numero == celda { retorna verdadero }
+    }
+    retorna falso
+}
+
+funcion cantidad_marcas(carton_juego, cantados) {
+    sea total = 0
+    para fila en carton_juego {
+        para celda en fila {
+            si _esta_marcada(celda, cantados) { total = total + 1 }
+        }
+    }
+    retorna total
+}
+
+funcion cantidad_sin_marcar(carton_juego, cantados) {
+    sea total = 0
+    para fila en carton_juego {
+        para celda en fila { total = total + 1 }
+    }
+    retorna total - cantidad_marcas(carton_juego, cantados)
+}
+
+funcion tiene_linea(carton_juego, cantados) {
+    sea filas = largo(carton_juego)
+    si filas == 0 { retorna falso }
+    sea columnas = largo(carton_juego[0])
+    para f en 0..filas {
+        sea completa = verdadero
+        para c en 0..columnas {
+            si !_esta_marcada(carton_juego[f][c], cantados) { completa = falso }
+        }
+        si completa { retorna verdadero }
+    }
+    para c en 0..columnas {
+        sea completa = verdadero
+        para f en 0..filas {
+            si !_esta_marcada(carton_juego[f][c], cantados) { completa = falso }
+        }
+        si completa { retorna verdadero }
+    }
+    si filas == columnas {
+        sea diagonal = verdadero
+        sea inversa = verdadero
+        para i en 0..filas {
+            si !_esta_marcada(carton_juego[i][i], cantados) { diagonal = falso }
+            si !_esta_marcada(carton_juego[i][columnas - 1 - i], cantados) { inversa = falso }
+        }
+        si diagonal || inversa { retorna verdadero }
+    }
+    retorna falso
+}
+
+funcion columna_de_numero(numero) {
+    si numero < 1 || numero > 75 { retorna -1 }
+    retorna entero((numero - 1) / 15)
+}
+
+sea card = carton
+sea mark_count = cantidad_marcas
+sea has_line = tiene_linea
+sea unmarked_count = cantidad_sin_marcar
+sea column_of_number = columna_de_numero
+
+prueba "bingo" {
+    sea mi_carton = carton(7)
+    afirma largo(mi_carton) == 5
+    afirma largo(mi_carton[0]) == 5
+    afirma mi_carton[2][2] == 0
+    afirma mi_carton[0] == [4, 25, 37, 47, 65]
+    afirma mi_carton[0][0] >= 1 && mi_carton[0][0] <= 15
+    afirma mi_carton[0][4] >= 61 && mi_carton[0][4] <= 75
+    afirma cantidad_marcas([[1, 2], [3, 0]], [1, 3]) == 3
+    afirma cantidad_sin_marcar([[1, 2], [3, 0]], [1, 3]) == 1
+    afirma tiene_linea([[1, 2], [3, 4]], [1, 2]) == verdadero
+    afirma tiene_linea([[1, 2], [3, 4]], [1]) == falso
+    afirma tiene_linea([[1, 2], [3, 4]], [2, 3]) == verdadero
+    afirma columna_de_numero(15) == 0
+    afirma columna_de_numero(16) == 1
+    afirma columna_de_numero(75) == 4
+    afirma columna_de_numero(76) == -1
+    afirma card(7)[2][2] == 0
+    afirma has_line([[1, 2], [3, 4]], [1, 3]) == verdadero
+}

@@ -1,0 +1,62 @@
+// brakvo:es
+// modulo: asistencia | attendance | funciones: porcentaje=attendance_percent,tardanzas=late_count,ausencias=absences,puntualidad=punctuality_percent,promedio_tardanza=average_lateness
+// Asistencia: porcentaje, tardanzas, ausencias y puntualidad.
+
+funcion porcentaje(dias_asistidos, total_dias) {
+    si total_dias <= 0 { retorna 0 }
+    retorna dias_asistidos / total_dias * 100
+}
+
+funcion tardanzas(minutos_lista) {
+    sea cuenta = 0
+    para m en minutos_lista {
+        si m > 0 { cuenta = cuenta + 1 }
+    }
+    retorna cuenta
+}
+
+funcion ausencias(total_dias, dias_asistidos) {
+    retorna maximo(0, total_dias - dias_asistidos)
+}
+
+funcion puntualidad(minutos_lista) {
+    si largo(minutos_lista) == 0 { retorna 0 }
+    sea puntuales = 0
+    para m en minutos_lista {
+        si m <= 0 { puntuales = puntuales + 1 }
+    }
+    retorna puntuales / largo(minutos_lista) * 100
+}
+
+funcion promedio_tardanza(minutos_lista) {
+    sea suma = 0
+    sea cuenta = 0
+    para m en minutos_lista {
+        si m > 0 {
+            suma = suma + m
+            cuenta = cuenta + 1
+        }
+    }
+    si cuenta == 0 { retorna 0 }
+    retorna suma / cuenta
+}
+
+sea attendance_percent = porcentaje
+sea late_count = tardanzas
+sea absences = ausencias
+sea punctuality_percent = puntualidad
+sea average_lateness = promedio_tardanza
+
+prueba "asistencia" {
+    afirma porcentaje(18, 20) == 90
+    afirma porcentaje(18, 0) == 0
+    afirma tardanzas([0, 5, 0, 10]) == 2
+    afirma ausencias(20, 18) == 2
+    afirma ausencias(20, 25) == 0
+    afirma puntualidad([0, 5, 0, -2]) == 75
+    afirma puntualidad([]) == 0
+    afirma promedio_tardanza([10, 0, 20]) == 15
+    afirma promedio_tardanza([0, -5]) == 0
+    afirma attendance_percent(10, 10) == 100
+    afirma late_count([1, 2, 3]) == 3
+}

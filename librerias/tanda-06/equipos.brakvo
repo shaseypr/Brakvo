@@ -1,0 +1,79 @@
+// brakvo:es
+// modulo: equipos | teams | funciones: balancear=balance,poder_equipo=team_power,ventaja=advantage,diferencia_maxima=max_difference,es_equilibrado=is_balanced
+// Equipos: balanceo por serpiente segun poder, ventaja y equilibrio.
+
+funcion balancear(poderes, cantidad_equipos) {
+    sea equipos = []
+    si cantidad_equipos <= 0 { retorna equipos }
+    para e en 0..cantidad_equipos { agregar(equipos, []) }
+    sea indices = []
+    para i en 0..largo(poderes) { agregar(indices, i) }
+    si largo(indices) >= 2 {
+        para i en 0..largo(indices) {
+            para j en 0..largo(indices) - 1 - i {
+                si poderes[indices[j]] < poderes[indices[j + 1]] {
+                    sea temporal = indices[j]
+                    indices[j] = indices[j + 1]
+                    indices[j + 1] = temporal
+                }
+            }
+        }
+    }
+    para posicion en 0..largo(indices) {
+        sea ronda = entero(posicion / cantidad_equipos)
+        sea dentro = posicion % cantidad_equipos
+        sea equipo = dentro
+        si ronda % 2 == 1 { equipo = cantidad_equipos - 1 - dentro }
+        sea lista_equipo = equipos[equipo]
+        agregar(lista_equipo, indices[posicion])
+        equipos[equipo] = lista_equipo
+    }
+    retorna equipos
+}
+
+funcion poder_equipo(poderes, indices) {
+    sea total = 0
+    para indice en indices { total = total + poderes[indice] }
+    retorna total
+}
+
+funcion ventaja(poder_a, poder_b) {
+    retorna poder_a - poder_b
+}
+
+funcion diferencia_maxima(poderes_equipos) {
+    si largo(poderes_equipos) == 0 { retorna 0 }
+    sea mayor = poderes_equipos[0]
+    sea menor = poderes_equipos[0]
+    para poder en poderes_equipos {
+        mayor = maximo(mayor, poder)
+        menor = minimo(menor, poder)
+    }
+    retorna mayor - menor
+}
+
+funcion es_equilibrado(poderes_equipos, tolerancia) {
+    retorna diferencia_maxima(poderes_equipos) <= tolerancia
+}
+
+sea balance = balancear
+sea team_power = poder_equipo
+sea advantage = ventaja
+sea max_difference = diferencia_maxima
+sea is_balanced = es_equilibrado
+
+prueba "equipos" {
+    sea poderes = [40, 30, 20, 10]
+    sea equipos = balancear(poderes, 2)
+    afirma equipos == [[0, 3], [1, 2]]
+    afirma poder_equipo(poderes, equipos[0]) == 50
+    afirma poder_equipo(poderes, equipos[1]) == 50
+    afirma balancear([10, 40, 20, 30], 2) == [[1, 0], [3, 2]]
+    afirma ventaja(60, 45) == 15
+    afirma diferencia_maxima([50, 50]) == 0
+    afirma diferencia_maxima([60, 40, 55]) == 20
+    afirma es_equilibrado([50, 52], 5) == verdadero
+    afirma es_equilibrado([50, 70], 5) == falso
+    afirma balance(poderes, 2) == [[0, 3], [1, 2]]
+    afirma team_power(poderes, [0, 1]) == 70
+}

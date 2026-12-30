@@ -1,0 +1,48 @@
+// brakvo:es
+// modulo: bienes-raices | real-estate | funciones: precio_por_pie=price_per_sqft,apreciacion=appreciation,valor_futuro=future_value,costo_cierre=closing_cost,costo_total=total_cost
+// Bienes raices: precio por pie cuadrado, apreciacion y costo de cierre.
+
+funcion precio_por_pie(precio, pies_cuadrados) {
+    si pies_cuadrados <= 0 { retorna 0 }
+    retorna precio / pies_cuadrados
+}
+
+funcion apreciacion(precio_inicial, precio_actual) {
+    si precio_inicial <= 0 { retorna 0 }
+    retorna (precio_actual - precio_inicial) / precio_inicial * 100
+}
+
+funcion valor_futuro(precio, tasa_anual_pct, anios) {
+    sea valor = precio
+    para i en 0..maximo(0, entero(anios)) {
+        valor = valor * (1 + tasa_anual_pct / 100)
+    }
+    retorna valor
+}
+
+funcion costo_cierre(precio, pct) {
+    retorna precio * pct / 100
+}
+
+funcion costo_total(precio, pct_cierre) {
+    retorna precio + costo_cierre(precio, pct_cierre)
+}
+
+sea price_per_sqft = precio_por_pie
+sea appreciation = apreciacion
+sea future_value = valor_futuro
+sea closing_cost = costo_cierre
+sea total_cost = costo_total
+
+prueba "bienes-raices" {
+    afirma precio_por_pie(200000, 1000) == 200
+    afirma precio_por_pie(200000, 0) == 0
+    afirma apreciacion(100000, 125000) == 25
+    afirma apreciacion(100000, 80000) == -20
+    afirma absoluto(valor_futuro(100000, 10, 2) - 121000) < 0.001
+    afirma valor_futuro(100000, 10, 0) == 100000
+    afirma costo_cierre(200000, 3) == 6000
+    afirma costo_total(200000, 3) == 206000
+    afirma price_per_sqft(150000, 1500) == 100
+    afirma closing_cost(100000, 2) == 2000
+}

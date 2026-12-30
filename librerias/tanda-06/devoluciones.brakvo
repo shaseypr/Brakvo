@@ -1,0 +1,48 @@
+// brakvo:es
+// modulo: devoluciones | returns | funciones: elegible=is_eligible,monto_reembolso=refund_amount,conteo_motivos=reason_counts,motivo_principal=top_reason,autorizacion=authorization
+// Devoluciones: elegibilidad, reembolso, motivos y autorizacion.
+funcion elegible(dias_desde_compra, plazo, usado) {
+    retorna !usado && dias_desde_compra >= 0 && dias_desde_compra <= plazo
+}
+funcion monto_reembolso(precio, dias_desde_compra, plazo, usado) {
+    si !elegible(dias_desde_compra, plazo, usado) { retorna 0 }
+    si dias_desde_compra <= 7 { retorna precio }
+    retorna precio * 0.9
+}
+funcion conteo_motivos(motivos) {
+    sea c = {}
+    para m en motivos {
+        sea actual = 0
+        para k en claves(c) { si k == m { actual = c[k] } }
+        c[m] = actual + 1
+    }
+    retorna c
+}
+funcion motivo_principal(motivos) {
+    si largo(motivos) == 0 { retorna "" }
+    sea c = conteo_motivos(motivos)
+    sea mejor = motivos[0]
+    para k en claves(c) { si c[k] > c[mejor] { mejor = k } }
+    retorna mejor
+}
+funcion autorizacion(numero_orden) {
+    retorna "DEV-" + texto(numero_orden)
+}
+sea is_eligible = elegible
+sea refund_amount = monto_reembolso
+sea reason_counts = conteo_motivos
+sea top_reason = motivo_principal
+sea authorization = autorizacion
+prueba "devoluciones" {
+    afirma elegible(10, 30, falso) == verdadero
+    afirma elegible(31, 30, falso) == falso
+    afirma elegible(10, 30, verdadero) == falso
+    afirma monto_reembolso(100, 3, 30, falso) == 100
+    afirma monto_reembolso(100, 10, 30, falso) == 90
+    afirma monto_reembolso(100, 99, 30, falso) == 0
+    afirma conteo_motivos(["talla", "color", "talla"])["talla"] == 2
+    afirma motivo_principal(["talla", "color", "talla"]) == "talla"
+    afirma motivo_principal([]) == ""
+    afirma autorizacion(123) == "DEV-123"
+    afirma refund_amount(50, 1, 30, falso) == 50
+}

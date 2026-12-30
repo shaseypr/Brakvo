@@ -1,0 +1,84 @@
+// brakvo:es
+// modulo: barajas | decks | funciones: crear=create,barajar=shuffle,repartir=deal,valor_carta=card_rank,palo_carta=card_suit,restantes=remaining
+// Barajas de 52 cartas (0 a 51): crear, barajar con semilla y repartir.
+
+funcion _siguiente(estado) {
+    retorna (estado * 1664525 + 1013904223) % 4294967296
+}
+
+funcion crear() {
+    sea baraja = []
+    para i en 0..52 { agregar(baraja, i) }
+    retorna baraja
+}
+
+funcion barajar(semilla) {
+    sea baraja = crear()
+    sea estado = semilla
+    para i en 0..51 {
+        sea posicion = 51 - i
+        estado = _siguiente(estado)
+        sea j = estado % (posicion + 1)
+        sea temporal = baraja[posicion]
+        baraja[posicion] = baraja[j]
+        baraja[j] = temporal
+    }
+    retorna baraja
+}
+
+funcion repartir(baraja, cantidad_jugadores, cartas_por_jugador) {
+    sea manos = []
+    si cantidad_jugadores <= 0 { retorna manos }
+    para j en 0..cantidad_jugadores { agregar(manos, []) }
+    sea necesarias = cantidad_jugadores * cartas_por_jugador
+    sea disponibles = minimo(largo(baraja), necesarias)
+    para i en 0..disponibles {
+        sea mano = manos[i % cantidad_jugadores]
+        agregar(mano, baraja[i])
+        manos[i % cantidad_jugadores] = mano
+    }
+    retorna manos
+}
+
+funcion valor_carta(carta) {
+    retorna carta % 13 + 1
+}
+
+funcion palo_carta(carta) {
+    retorna entero(carta / 13)
+}
+
+funcion restantes(baraja, repartidas) {
+    retorna maximo(0, largo(baraja) - repartidas)
+}
+
+sea create = crear
+sea shuffle = barajar
+sea deal = repartir
+sea card_rank = valor_carta
+sea card_suit = palo_carta
+sea remaining = restantes
+
+prueba "barajas" {
+    sea baraja = crear()
+    afirma largo(baraja) == 52
+    afirma baraja[0] == 0
+    afirma baraja[51] == 51
+    sea mezclada = barajar(7)
+    afirma largo(mezclada) == 52
+    afirma mezclada[0] == 31
+    afirma mezclada[1] == 23
+    sea suma = 0
+    para carta en mezclada { suma = suma + carta }
+    afirma suma == 1326
+    afirma repartir([0, 1, 2, 3, 4, 5], 2, 2) == [[0, 2], [1, 3]]
+    afirma valor_carta(0) == 1
+    afirma valor_carta(12) == 13
+    afirma valor_carta(13) == 1
+    afirma palo_carta(51) == 3
+    afirma palo_carta(0) == 0
+    afirma restantes(baraja, 10) == 42
+    afirma restantes(baraja, 99) == 0
+    afirma shuffle(7)[0] == 31
+    afirma deal([0, 1, 2, 3], 2, 1) == [[0], [1]]
+}

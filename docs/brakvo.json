@@ -5434,13 +5434,1013 @@
    "es": "pocion-antidoto",
    "en": "antidote-potion",
    "funciones": 4
+  },
+  {
+   "es": "hechizo-fuego",
+   "en": "fire-spell",
+   "funciones": 6
+  },
+  {
+   "es": "hechizo-hielo",
+   "en": "ice-spell",
+   "funciones": 6
+  },
+  {
+   "es": "hechizo-rayo",
+   "en": "lightning-spell",
+   "funciones": 6
+  },
+  {
+   "es": "hechizo-tierra",
+   "en": "earth-spell",
+   "funciones": 6
+  },
+  {
+   "es": "hechizo-agua",
+   "en": "water-spell",
+   "funciones": 6
+  },
+  {
+   "es": "hechizo-viento",
+   "en": "wind-spell",
+   "funciones": 6
+  },
+  {
+   "es": "hechizo-luz",
+   "en": "light-spell",
+   "funciones": 6
+  },
+  {
+   "es": "hechizo-sombra",
+   "en": "shadow-spell",
+   "funciones": 6
+  },
+  {
+   "es": "rareza-comun",
+   "en": "common-rarity",
+   "funciones": 9
+  },
+  {
+   "es": "rareza-poco-comun",
+   "en": "uncommon-rarity",
+   "funciones": 9
+  },
+  {
+   "es": "rareza-rara",
+   "en": "rare-rarity",
+   "funciones": 9
+  },
+  {
+   "es": "rareza-epica",
+   "en": "epic-rarity",
+   "funciones": 9
+  },
+  {
+   "es": "rareza-legendaria",
+   "en": "legendary-rarity",
+   "funciones": 9
+  },
+  {
+   "es": "rareza-mitica",
+   "en": "mythic-rarity",
+   "funciones": 9
+  },
+  {
+   "es": "botin-cofre",
+   "en": "chest-loot",
+   "funciones": 7
+  },
+  {
+   "es": "botin-jefe",
+   "en": "boss-loot",
+   "funciones": 7
+  },
+  {
+   "es": "botin-mazmorra",
+   "en": "dungeon-loot",
+   "funciones": 7
+  },
+  {
+   "es": "mision-caza",
+   "en": "hunt-quest",
+   "funciones": 6
+  },
+  {
+   "es": "mision-recoleccion",
+   "en": "gathering-quest",
+   "funciones": 6
+  },
+  {
+   "es": "mision-escolta",
+   "en": "escort-quest",
+   "funciones": 6
+  },
+  {
+   "es": "mision-entrega",
+   "en": "delivery-quest",
+   "funciones": 6
+  },
+  {
+   "es": "mision-exploracion",
+   "en": "exploration-quest",
+   "funciones": 6
+  },
+  {
+   "es": "mision-defensa",
+   "en": "defense-quest",
+   "funciones": 6
+  },
+  {
+   "es": "logro-combate",
+   "en": "combat-achievement",
+   "funciones": 6
+  },
+  {
+   "es": "logro-exploracion",
+   "en": "exploration-achievement",
+   "funciones": 6
+  },
+  {
+   "es": "logro-coleccion",
+   "en": "collection-achievement",
+   "funciones": 5
+  },
+  {
+   "es": "logro-velocidad",
+   "en": "speed-achievement",
+   "funciones": 5
+  },
+  {
+   "es": "logro-artesania",
+   "en": "crafting-achievement",
+   "funciones": 5
+  },
+  {
+   "es": "puntuacion-beisbol",
+   "en": "baseball-scoring",
+   "funciones": 5
+  },
+  {
+   "es": "puntuacion-tenis",
+   "en": "tennis-scoring",
+   "funciones": 5
+  },
+  {
+   "es": "puntuacion-voleibol",
+   "en": "volleyball-scoring",
+   "funciones": 5
+  },
+  {
+   "es": "puntuacion-poker",
+   "en": "poker-scoring",
+   "funciones": 5
+  },
+  {
+   "es": "puntuacion-blackjack",
+   "en": "blackjack-scoring",
+   "funciones": 5
+  },
+  {
+   "es": "puntuacion-bolos",
+   "en": "bowling-scoring",
+   "funciones": 5
+  },
+  {
+   "es": "generador-nivel-bosque",
+   "en": "forest-level-generator",
+   "funciones": 5
+  },
+  {
+   "es": "generador-nivel-desierto",
+   "en": "desert-level-generator",
+   "funciones": 5
+  },
+  {
+   "es": "generador-nivel-nieve",
+   "en": "snow-level-generator",
+   "funciones": 5
+  },
+  {
+   "es": "generador-nivel-volcan",
+   "en": "volcano-level-generator",
+   "funciones": 5
+  },
+  {
+   "es": "generador-nivel-playa",
+   "en": "beach-level-generator",
+   "funciones": 5
+  },
+  {
+   "es": "generador-nivel-cueva",
+   "en": "cave-level-generator",
+   "funciones": 5
+  },
+  {
+   "es": "generador-nivel-pantano",
+   "en": "swamp-level-generator",
+   "funciones": 5
+  },
+  {
+   "es": "palabras-animales-domesticos",
+   "en": "domestic-animals-words",
+   "funciones": 5
+  },
+  {
+   "es": "palabras-animales-salvajes",
+   "en": "wild-animals-words",
+   "funciones": 5
+  },
+  {
+   "es": "palabras-aves",
+   "en": "birds-words",
+   "funciones": 5
+  },
+  {
+   "es": "palabras-peces",
+   "en": "fish-words",
+   "funciones": 5
+  },
+  {
+   "es": "palabras-insectos",
+   "en": "insects-words",
+   "funciones": 5
+  },
+  {
+   "es": "palabras-frutas",
+   "en": "fruits-words",
+   "funciones": 5
+  },
+  {
+   "es": "palabras-vegetales",
+   "en": "vegetables-words",
+   "funciones": 5
+  },
+  {
+   "es": "palabras-comidas",
+   "en": "foods-words",
+   "funciones": 5
+  },
+  {
+   "es": "palabras-bebidas",
+   "en": "drinks-words",
+   "funciones": 5
+  },
+  {
+   "es": "palabras-cuerpo",
+   "en": "body-words",
+   "funciones": 5
+  },
+  {
+   "es": "palabras-ropa",
+   "en": "clothing-words",
+   "funciones": 5
+  },
+  {
+   "es": "palabras-habitaciones-casa",
+   "en": "house-rooms-words",
+   "funciones": 5
+  },
+  {
+   "es": "palabras-utiles-escuela",
+   "en": "school-supplies-words",
+   "funciones": 5
+  },
+  {
+   "es": "palabras-transporte",
+   "en": "transportation-words",
+   "funciones": 5
+  },
+  {
+   "es": "palabras-profesiones",
+   "en": "professions-words",
+   "funciones": 5
+  },
+  {
+   "es": "palabras-clima",
+   "en": "weather-words",
+   "funciones": 5
+  },
+  {
+   "es": "palabras-naturaleza",
+   "en": "nature-words",
+   "funciones": 5
+  },
+  {
+   "es": "palabras-deportes",
+   "en": "sports-words",
+   "funciones": 5
+  },
+  {
+   "es": "palabras-instrumentos",
+   "en": "instruments-words",
+   "funciones": 5
+  },
+  {
+   "es": "palabras-tecnologia-basica",
+   "en": "basic-technology-words",
+   "funciones": 5
+  },
+  {
+   "es": "palabras-emociones",
+   "en": "emotions-words",
+   "funciones": 5
+  },
+  {
+   "es": "palabras-familia",
+   "en": "family-words",
+   "funciones": 5
+  },
+  {
+   "es": "palabras-dias-y-meses",
+   "en": "days-and-months-words",
+   "funciones": 5
+  },
+  {
+   "es": "palabras-herramientas",
+   "en": "tools-words",
+   "funciones": 5
+  },
+  {
+   "es": "palabras-mar-y-playa",
+   "en": "sea-and-beach-words",
+   "funciones": 5
+  },
+  {
+   "es": "palabras-granja",
+   "en": "farm-words",
+   "funciones": 5
+  },
+  {
+   "es": "palabras-espacio",
+   "en": "space-words",
+   "funciones": 5
+  },
+  {
+   "es": "palabras-colores-basicos",
+   "en": "basic-colors-words",
+   "funciones": 5
+  },
+  {
+   "es": "verbos-irregulares-ingles",
+   "en": "irregular-english-verbs",
+   "funciones": 5
+  },
+  {
+   "es": "antonimos",
+   "en": "antonyms",
+   "funciones": 4
+  },
+  {
+   "es": "tabla-del-2",
+   "en": "times-table-2",
+   "funciones": 5
+  },
+  {
+   "es": "tabla-del-3",
+   "en": "times-table-3",
+   "funciones": 5
+  },
+  {
+   "es": "tabla-del-4",
+   "en": "times-table-4",
+   "funciones": 5
+  },
+  {
+   "es": "tabla-del-5",
+   "en": "times-table-5",
+   "funciones": 5
+  },
+  {
+   "es": "tabla-del-6",
+   "en": "times-table-6",
+   "funciones": 4
+  },
+  {
+   "es": "tabla-del-7",
+   "en": "times-table-7",
+   "funciones": 4
+  },
+  {
+   "es": "tabla-del-8",
+   "en": "times-table-8",
+   "funciones": 4
+  },
+  {
+   "es": "tabla-del-9",
+   "en": "times-table-9",
+   "funciones": 4
+  },
+  {
+   "es": "tabla-del-10",
+   "en": "times-table-10",
+   "funciones": 4
+  },
+  {
+   "es": "planeta-mercurio",
+   "en": "planet-mercury",
+   "funciones": 4
+  },
+  {
+   "es": "planeta-venus",
+   "en": "planet-venus",
+   "funciones": 4
+  },
+  {
+   "es": "planeta-tierra",
+   "en": "planet-earth",
+   "funciones": 4
+  },
+  {
+   "es": "planeta-marte",
+   "en": "planet-mars",
+   "funciones": 4
+  },
+  {
+   "es": "planeta-jupiter",
+   "en": "planet-jupiter",
+   "funciones": 4
+  },
+  {
+   "es": "planeta-saturno",
+   "en": "planet-saturn",
+   "funciones": 4
+  },
+  {
+   "es": "planeta-urano",
+   "en": "planet-uranus",
+   "funciones": 4
+  },
+  {
+   "es": "planeta-neptuno",
+   "en": "planet-neptune",
+   "funciones": 4
+  },
+  {
+   "es": "capitales-caribe",
+   "en": "caribbean-capitals",
+   "funciones": 4
+  },
+  {
+   "es": "capitales-norte-y-centroamerica",
+   "en": "north-and-central-america-capitals",
+   "funciones": 4
+  },
+  {
+   "es": "capitales-america-del-sur",
+   "en": "south-america-capitals",
+   "funciones": 4
+  },
+  {
+   "es": "capitales-europa",
+   "en": "europe-capitals",
+   "funciones": 4
+  },
+  {
+   "es": "capitales-asia",
+   "en": "asia-capitals",
+   "funciones": 4
+  },
+  {
+   "es": "capitales-africa",
+   "en": "africa-capitals",
+   "funciones": 4
+  },
+  {
+   "es": "municipios-metro-pr",
+   "en": "metro-pr-municipalities",
+   "funciones": 4
+  },
+  {
+   "es": "municipios-norte-pr",
+   "en": "north-pr-municipalities",
+   "funciones": 4
+  },
+  {
+   "es": "municipios-oeste-pr",
+   "en": "west-pr-municipalities",
+   "funciones": 4
+  },
+  {
+   "es": "municipios-sur-pr",
+   "en": "south-pr-municipalities",
+   "funciones": 4
+  },
+  {
+   "es": "municipios-este-pr",
+   "en": "east-pr-municipalities",
+   "funciones": 4
+  },
+  {
+   "es": "municipios-centro-pr",
+   "en": "central-pr-municipalities",
+   "funciones": 4
+  },
+  {
+   "es": "elementos-ligeros",
+   "en": "light-elements",
+   "funciones": 5
+  },
+  {
+   "es": "elementos-comunes",
+   "en": "common-elements",
+   "funciones": 5
+  },
+  {
+   "es": "elementos-metales-conocidos",
+   "en": "well-known-metals",
+   "funciones": 5
+  },
+  {
+   "es": "elementos-gases-nobles",
+   "en": "noble-gases",
+   "funciones": 5
+  },
+  {
+   "es": "elementos-halogenos",
+   "en": "halogens",
+   "funciones": 5
+  },
+  {
+   "es": "elementos-alcalinos",
+   "en": "alkali-metals",
+   "funciones": 5
+  },
+  {
+   "es": "elementos-alcalinoterreos",
+   "en": "alkaline-earth-metals",
+   "funciones": 5
+  },
+  {
+   "es": "elementos-metaloides",
+   "en": "metalloids",
+   "funciones": 5
+  },
+  {
+   "es": "acorde-do-mayor",
+   "en": "c-major-chord",
+   "funciones": 5
+  },
+  {
+   "es": "acorde-do-menor",
+   "en": "c-minor-chord",
+   "funciones": 5
+  },
+  {
+   "es": "acorde-re-mayor",
+   "en": "d-major-chord",
+   "funciones": 5
+  },
+  {
+   "es": "acorde-re-menor",
+   "en": "d-minor-chord",
+   "funciones": 5
+  },
+  {
+   "es": "acorde-mi-mayor",
+   "en": "e-major-chord",
+   "funciones": 5
+  },
+  {
+   "es": "acorde-mi-menor",
+   "en": "e-minor-chord",
+   "funciones": 5
+  },
+  {
+   "es": "acorde-fa-mayor",
+   "en": "f-major-chord",
+   "funciones": 5
+  },
+  {
+   "es": "acorde-fa-menor",
+   "en": "f-minor-chord",
+   "funciones": 5
+  },
+  {
+   "es": "acorde-sol-mayor",
+   "en": "g-major-chord",
+   "funciones": 5
+  },
+  {
+   "es": "acorde-sol-menor",
+   "en": "g-minor-chord",
+   "funciones": 5
+  },
+  {
+   "es": "acorde-la-mayor",
+   "en": "a-major-chord",
+   "funciones": 5
+  },
+  {
+   "es": "acorde-la-menor",
+   "en": "a-minor-chord",
+   "funciones": 5
+  },
+  {
+   "es": "acorde-si-mayor",
+   "en": "b-major-chord",
+   "funciones": 5
+  },
+  {
+   "es": "acorde-si-menor",
+   "en": "b-minor-chord",
+   "funciones": 5
+  },
+  {
+   "es": "escala-do-mayor",
+   "en": "c-major-scale",
+   "funciones": 5
+  },
+  {
+   "es": "escala-re-mayor",
+   "en": "d-major-scale",
+   "funciones": 5
+  },
+  {
+   "es": "escala-mi-mayor",
+   "en": "e-major-scale",
+   "funciones": 5
+  },
+  {
+   "es": "escala-fa-mayor",
+   "en": "f-major-scale",
+   "funciones": 5
+  },
+  {
+   "es": "escala-sol-mayor",
+   "en": "g-major-scale",
+   "funciones": 5
+  },
+  {
+   "es": "escala-la-mayor",
+   "en": "a-major-scale",
+   "funciones": 5
+  },
+  {
+   "es": "escala-si-mayor",
+   "en": "b-major-scale",
+   "funciones": 5
+  },
+  {
+   "es": "ejercicios-sumas",
+   "en": "addition-exercises",
+   "funciones": 4
+  },
+  {
+   "es": "ejercicios-restas",
+   "en": "subtraction-exercises",
+   "funciones": 4
+  },
+  {
+   "es": "ejercicios-multiplicaciones",
+   "en": "multiplication-exercises",
+   "funciones": 4
+  },
+  {
+   "es": "ejercicios-divisiones",
+   "en": "division-exercises",
+   "funciones": 4
+  },
+  {
+   "es": "ejercicios-fracciones",
+   "en": "fraction-exercises",
+   "funciones": 4
+  },
+  {
+   "es": "ejercicios-porcentajes",
+   "en": "percentage-exercises",
+   "funciones": 4
+  },
+  {
+   "es": "ejercicios-ecuaciones",
+   "en": "equation-exercises",
+   "funciones": 4
+  },
+  {
+   "es": "ejercicios-geometria",
+   "en": "geometry-exercises",
+   "funciones": 4
+  },
+  {
+   "es": "ejercicios-potencias",
+   "en": "power-exercises",
+   "funciones": 4
+  },
+  {
+   "es": "ejercicios-raices",
+   "en": "root-exercises",
+   "funciones": 4
+  },
+  {
+   "es": "ejercicios-promedios",
+   "en": "average-exercises",
+   "funciones": 4
+  },
+  {
+   "es": "ejercicios-secuencias",
+   "en": "sequence-exercises",
+   "funciones": 4
+  },
+  {
+   "es": "sla-99",
+   "en": "sla-99-percent",
+   "funciones": 5
+  },
+  {
+   "es": "sla-99-5",
+   "en": "sla-99-5-percent",
+   "funciones": 5
+  },
+  {
+   "es": "sla-99-9",
+   "en": "sla-99-9-percent",
+   "funciones": 5
+  },
+  {
+   "es": "sla-99-95",
+   "en": "sla-99-95-percent",
+   "funciones": 5
+  },
+  {
+   "es": "sla-99-99",
+   "en": "sla-99-99-percent",
+   "funciones": 5
+  },
+  {
+   "es": "sla-99-999",
+   "en": "sla-99-999-percent",
+   "funciones": 5
+  },
+  {
+   "es": "costo-servidor-pequeno",
+   "en": "small-server-cost",
+   "funciones": 5
+  },
+  {
+   "es": "costo-servidor-mediano",
+   "en": "medium-server-cost",
+   "funciones": 5
+  },
+  {
+   "es": "costo-servidor-grande",
+   "en": "large-server-cost",
+   "funciones": 5
+  },
+  {
+   "es": "costo-base-datos",
+   "en": "database-cost",
+   "funciones": 5
+  },
+  {
+   "es": "costo-almacenamiento-objetos",
+   "en": "object-storage-cost",
+   "funciones": 5
+  },
+  {
+   "es": "costo-transferencia-salida",
+   "en": "egress-cost",
+   "funciones": 5
+  },
+  {
+   "es": "costo-balanceador",
+   "en": "load-balancer-cost",
+   "funciones": 5
+  },
+  {
+   "es": "costo-cache",
+   "en": "cache-cost",
+   "funciones": 5
+  },
+  {
+   "es": "costo-funciones-sin-servidor",
+   "en": "serverless-functions-cost",
+   "funciones": 5
+  },
+  {
+   "es": "despliegue-azul-verde",
+   "en": "blue-green-deployment",
+   "funciones": 5
+  },
+  {
+   "es": "despliegue-canario",
+   "en": "canary-deployment",
+   "funciones": 5
+  },
+  {
+   "es": "despliegue-progresivo",
+   "en": "progressive-deployment",
+   "funciones": 5
+  },
+  {
+   "es": "despliegue-recrear",
+   "en": "recreate-deployment",
+   "funciones": 5
+  },
+  {
+   "es": "despliegue-sombra",
+   "en": "shadow-deployment",
+   "funciones": 5
+  },
+  {
+   "es": "despliegue-con-banderas",
+   "en": "feature-flag-deployment",
+   "funciones": 5
+  },
+  {
+   "es": "escalado-por-cpu",
+   "en": "cpu-based-scaling",
+   "funciones": 5
+  },
+  {
+   "es": "escalado-por-memoria",
+   "en": "memory-based-scaling",
+   "funciones": 5
+  },
+  {
+   "es": "escalado-por-cola",
+   "en": "queue-based-scaling",
+   "funciones": 5
+  },
+  {
+   "es": "escalado-por-peticiones",
+   "en": "request-based-scaling",
+   "funciones": 5
+  },
+  {
+   "es": "escalado-por-latencia",
+   "en": "latency-based-scaling",
+   "funciones": 5
+  },
+  {
+   "es": "escalado-por-errores",
+   "en": "error-based-scaling",
+   "funciones": 5
+  },
+  {
+   "es": "balanceo-round-robin",
+   "en": "round-robin-balancing",
+   "funciones": 4
+  },
+  {
+   "es": "balanceo-menos-conexiones",
+   "en": "least-connections-balancing",
+   "funciones": 4
+  },
+  {
+   "es": "balanceo-hash-ip",
+   "en": "ip-hash-balancing",
+   "funciones": 4
+  },
+  {
+   "es": "balanceo-ponderado",
+   "en": "weighted-balancing",
+   "funciones": 4
+  },
+  {
+   "es": "balanceo-aleatorio-con-semilla",
+   "en": "seeded-random-balancing",
+   "funciones": 4
+  },
+  {
+   "es": "balanceo-menor-latencia",
+   "en": "least-latency-balancing",
+   "funciones": 4
+  },
+  {
+   "es": "estrategia-cache-aside",
+   "en": "cache-aside-strategy",
+   "funciones": 4
+  },
+  {
+   "es": "cache-lectura-directa",
+   "en": "read-through-cache",
+   "funciones": 4
+  },
+  {
+   "es": "cache-escritura-directa",
+   "en": "write-through-cache",
+   "funciones": 4
+  },
+  {
+   "es": "cache-escritura-diferida",
+   "en": "write-back-cache",
+   "funciones": 4
+  },
+  {
+   "es": "cache-escritura-alrededor",
+   "en": "write-around-cache",
+   "funciones": 4
+  },
+  {
+   "es": "cache-con-ttl",
+   "en": "ttl-cache",
+   "funciones": 4
+  },
+  {
+   "es": "respaldo-completo",
+   "en": "full-backup",
+   "funciones": 4
+  },
+  {
+   "es": "respaldo-incremental",
+   "en": "incremental-backup",
+   "funciones": 4
+  },
+  {
+   "es": "respaldo-diferencial",
+   "en": "differential-backup",
+   "funciones": 4
+  },
+  {
+   "es": "respaldo-espejo",
+   "en": "mirror-backup",
+   "funciones": 4
+  },
+  {
+   "es": "respaldo-3-2-1",
+   "en": "backup-3-2-1",
+   "funciones": 4
+  },
+  {
+   "es": "respaldo-instantaneas",
+   "en": "snapshot-backup",
+   "funciones": 4
+  },
+  {
+   "es": "metrica-latencia-p95",
+   "en": "p95-latency-metric",
+   "funciones": 4
+  },
+  {
+   "es": "metrica-tasa-errores",
+   "en": "error-rate-metric",
+   "funciones": 4
+  },
+  {
+   "es": "metrica-uso-cpu-servidor",
+   "en": "server-cpu-metric",
+   "funciones": 4
+  },
+  {
+   "es": "metrica-uso-memoria-servidor",
+   "en": "server-memory-metric",
+   "funciones": 4
+  },
+  {
+   "es": "metrica-uso-disco",
+   "en": "disk-usage-metric",
+   "funciones": 4
+  },
+  {
+   "es": "metrica-conexiones-activas",
+   "en": "active-connections-metric",
+   "funciones": 4
+  },
+  {
+   "es": "metrica-profundidad-cola",
+   "en": "queue-depth-metric",
+   "funciones": 4
+  },
+  {
+   "es": "metrica-peticiones-por-segundo",
+   "en": "requests-per-second-metric",
+   "funciones": 4
+  },
+  {
+   "es": "metrica-saturacion-hilos",
+   "en": "thread-saturation-metric",
+   "funciones": 4
+  },
+  {
+   "es": "metrica-tiempo-respuesta-db",
+   "en": "db-response-time-metric",
+   "funciones": 4
+  },
+  {
+   "es": "cola-fifo",
+   "en": "fifo-queue",
+   "funciones": 4
+  },
+  {
+   "es": "cola-de-prioridad",
+   "en": "priority-queue",
+   "funciones": 4
+  },
+  {
+   "es": "cola-con-retraso",
+   "en": "delay-queue",
+   "funciones": 4
+  },
+  {
+   "es": "cola-de-muertos",
+   "en": "dead-letter-queue",
+   "funciones": 4
   }
  ],
  "registro": {
   "meta": 1506,
   "total": 1514,
-  "listas": 1175,
-  "en_camino": 339,
+  "listas": 1275,
+  "en_camino": 239,
   "indice": "https://brakvo.pages.dev/registro/indice.json",
   "categorias": [
    {

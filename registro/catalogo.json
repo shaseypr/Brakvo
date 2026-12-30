@@ -15801,7 +15801,7 @@
    "descEs": "Material PBR plata: color #c0c0c0, rugosidad 0.18, metalicidad 1, Fresnel y brillo.",
    "en": "silver-material",
    "es": "material-plata",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "propiedades/properties",
     "css/css",
@@ -15818,7 +15818,7 @@
    "descEs": "Material PBR cobre: color #b87333, rugosidad 0.3, metalicidad 1, Fresnel y brillo.",
    "en": "copper-material",
    "es": "material-cobre",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "propiedades/properties",
     "css/css",
@@ -15835,7 +15835,7 @@
    "descEs": "Material PBR bronce: color #cd7f32, rugosidad 0.38, metalicidad 1, Fresnel y brillo.",
    "en": "bronze-material",
    "es": "material-bronce",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "propiedades/properties",
     "css/css",
@@ -15852,7 +15852,7 @@
    "descEs": "Material PBR cromo: color #e8e8ec, rugosidad 0.08, metalicidad 1, Fresnel y brillo.",
    "en": "chrome-material",
    "es": "material-cromo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "propiedades/properties",
     "css/css",
@@ -15869,7 +15869,7 @@
    "descEs": "Material PBR vidrio: color #cfe8ef, rugosidad 0.05, metalicidad 0, Fresnel y brillo.",
    "en": "glass-material",
    "es": "material-vidrio",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "propiedades/properties",
     "css/css",
@@ -15886,7 +15886,7 @@
    "descEs": "Material PBR hielo: color #bfe3f2, rugosidad 0.15, metalicidad 0, Fresnel y brillo.",
    "en": "ice-material",
    "es": "material-hielo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "propiedades/properties",
     "css/css",
@@ -15903,7 +15903,7 @@
    "descEs": "Material PBR goma: color #232323, rugosidad 0.92, metalicidad 0, Fresnel y brillo.",
    "en": "rubber-material",
    "es": "material-goma",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "propiedades/properties",
     "css/css",
@@ -15920,7 +15920,7 @@
    "descEs": "Material PBR cuero: color #7a4a2b, rugosidad 0.75, metalicidad 0, Fresnel y brillo.",
    "en": "leather-material",
    "es": "material-cuero",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "propiedades/properties",
     "css/css",
@@ -15937,7 +15937,7 @@
    "descEs": "Material PBR ceramica: color #f2ede4, rugosidad 0.35, metalicidad 0, Fresnel y brillo.",
    "en": "ceramic-material",
    "es": "material-ceramica",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "propiedades/properties",
     "css/css",
@@ -15954,7 +15954,7 @@
    "descEs": "Material PBR hormigon: color #9a9a96, rugosidad 0.95, metalicidad 0, Fresnel y brillo.",
    "en": "concrete-material",
    "es": "material-hormigon",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "propiedades/properties",
     "css/css",
@@ -15971,7 +15971,7 @@
    "descEs": "Material PBR arena: color #d9c08a, rugosidad 1, metalicidad 0, Fresnel y brillo.",
    "en": "sand-material",
    "es": "material-arena",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "propiedades/properties",
     "css/css",
@@ -15988,7 +15988,7 @@
    "descEs": "Material PBR obsidiana: color #14121c, rugosidad 0.12, metalicidad 0, Fresnel y brillo.",
    "en": "obsidian-material",
    "es": "material-obsidiana",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "propiedades/properties",
     "css/css",
@@ -16005,7 +16005,7 @@
    "descEs": "Material PBR perla: color #f4ead8, rugosidad 0.28, metalicidad 0, Fresnel y brillo.",
    "en": "pearl-material",
    "es": "material-perla",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "propiedades/properties",
     "css/css",
@@ -16022,7 +16022,7 @@
    "descEs": "Luz de amanecer (#ffb37a): intensidad segun la hora, RGB, CSS y atenuacion por distancia.",
    "en": "dawn-light",
    "es": "luz-amanecer",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "color/color",
     "rgb/rgb",
@@ -16039,7 +16039,7 @@
    "descEs": "Luz de manana (#ffe9c4): intensidad segun la hora, RGB, CSS y atenuacion por distancia.",
    "en": "morning-light",
    "es": "luz-manana",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "color/color",
     "rgb/rgb",
@@ -16056,7 +16056,7 @@
    "descEs": "Luz de mediodia (#ffffff): intensidad segun la hora, RGB, CSS y atenuacion por distancia.",
    "en": "noon-light",
    "es": "luz-mediodia",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "color/color",
     "rgb/rgb",
@@ -16073,7 +16073,7 @@
    "descEs": "Luz de tarde (#ffd9a0): intensidad segun la hora, RGB, CSS y atenuacion por distancia.",
    "en": "afternoon-light",
    "es": "luz-tarde",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "color/color",
     "rgb/rgb",
@@ -16090,7 +16090,7 @@
    "descEs": "Luz de atardecer (#ff8a5c): intensidad segun la hora, RGB, CSS y atenuacion por distancia.",
    "en": "sunset-light",
    "es": "luz-atardecer",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "color/color",
     "rgb/rgb",
@@ -16107,7 +16107,7 @@
    "descEs": "Luz de crepusculo (#7a7fc9): intensidad segun la hora, RGB, CSS y atenuacion por distancia.",
    "en": "twilight-light",
    "es": "luz-crepusculo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "color/color",
     "rgb/rgb",
@@ -16124,7 +16124,7 @@
    "descEs": "Luz de noche (#33406e): intensidad segun la hora, RGB, CSS y atenuacion por distancia.",
    "en": "night-light",
    "es": "luz-noche",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "color/color",
     "rgb/rgb",
@@ -16141,7 +16141,7 @@
    "descEs": "Luz de tormenta (#8fa3b8): intensidad segun la hora, RGB, CSS y atenuacion por distancia.",
    "en": "storm-light",
    "es": "luz-tormenta",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "color/color",
     "rgb/rgb",
@@ -16158,7 +16158,7 @@
    "descEs": "Gradiente amanecer con 3 paradas: CSS, color en t, paradas y SVG.",
    "en": "sunrise-gradient",
    "es": "gradiente-amanecer",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "css/css",
     "color_en/color_at",
@@ -16174,7 +16174,7 @@
    "descEs": "Gradiente oceano con 3 paradas: CSS, color en t, paradas y SVG.",
    "en": "ocean-gradient",
    "es": "gradiente-oceano",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "css/css",
     "color_en/color_at",
@@ -16190,7 +16190,7 @@
    "descEs": "Gradiente bosque con 3 paradas: CSS, color en t, paradas y SVG.",
    "en": "forest-gradient",
    "es": "gradiente-bosque",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "css/css",
     "color_en/color_at",
@@ -16206,7 +16206,7 @@
    "descEs": "Gradiente desierto con 3 paradas: CSS, color en t, paradas y SVG.",
    "en": "desert-gradient",
    "es": "gradiente-desierto",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "css/css",
     "color_en/color_at",
@@ -16222,7 +16222,7 @@
    "descEs": "Gradiente aurora con 3 paradas: CSS, color en t, paradas y SVG.",
    "en": "aurora-gradient",
    "es": "gradiente-aurora",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "css/css",
     "color_en/color_at",
@@ -16238,7 +16238,7 @@
    "descEs": "Gradiente lava con 3 paradas: CSS, color en t, paradas y SVG.",
    "en": "lava-gradient",
    "es": "gradiente-lava",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "css/css",
     "color_en/color_at",
@@ -16254,7 +16254,7 @@
    "descEs": "Gradiente hielo con 3 paradas: CSS, color en t, paradas y SVG.",
    "en": "ice-gradient",
    "es": "gradiente-hielo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "css/css",
     "color_en/color_at",
@@ -16270,7 +16270,7 @@
    "descEs": "Gradiente atardecer-rosa con 3 paradas: CSS, color en t, paradas y SVG.",
    "en": "pink-sunset-gradient",
    "es": "gradiente-atardecer-rosa",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "css/css",
     "color_en/color_at",
@@ -16286,7 +16286,7 @@
    "descEs": "Textura por formula vetas-marmol: valor en (x,y), color, mosaico y normal aproximada.",
    "en": "marble-veins-texture",
    "es": "textura-vetas-marmol",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "valor/value",
     "color/color",
@@ -16302,7 +16302,7 @@
    "descEs": "Textura por formula anillos-madera: valor en (x,y), color, mosaico y normal aproximada.",
    "en": "wood-rings-texture",
    "es": "textura-anillos-madera",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "valor/value",
     "color/color",
@@ -16318,7 +16318,7 @@
    "descEs": "Textura por formula grano-arena: valor en (x,y), color, mosaico y normal aproximada.",
    "en": "sand-grain-texture",
    "es": "textura-grano-arena",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "valor/value",
     "color/color",
@@ -16334,7 +16334,7 @@
    "descEs": "Textura por formula nube-suave: valor en (x,y), color, mosaico y normal aproximada.",
    "en": "soft-cloud-texture",
    "es": "textura-nube-suave",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "valor/value",
     "color/color",
@@ -16350,7 +16350,7 @@
    "descEs": "Textura por formula lava-fluida: valor en (x,y), color, mosaico y normal aproximada.",
    "en": "flowing-lava-texture",
    "es": "textura-lava-fluida",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "valor/value",
     "color/color",
@@ -16366,7 +16366,7 @@
    "descEs": "Textura por formula cristal-hielo: valor en (x,y), color, mosaico y normal aproximada.",
    "en": "ice-crystal-texture",
    "es": "textura-cristal-hielo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "valor/value",
     "color/color",
@@ -16382,7 +16382,7 @@
    "descEs": "Textura por formula tejido-tela: valor en (x,y), color, mosaico y normal aproximada.",
    "en": "woven-fabric-texture",
    "es": "textura-tejido-tela",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "valor/value",
     "color/color",
@@ -16398,7 +16398,7 @@
    "descEs": "Textura por formula piedra-rugosa: valor en (x,y), color, mosaico y normal aproximada.",
    "en": "rough-stone-texture",
    "es": "textura-piedra-rugosa",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "valor/value",
     "color/color",
@@ -16414,7 +16414,7 @@
    "descEs": "Proyeccion perspectiva (FOV 60): proyectar puntos 3D, FOV horizontal y distancia de encuadre.",
    "en": "perspective-projection",
    "es": "proyeccion-perspectiva",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "proyectar/project",
     "fov_horizontal/horizontal_fov",
@@ -16430,7 +16430,7 @@
    "descEs": "Proyeccion ortografica (FOV 0): proyectar puntos 3D, FOV horizontal y distancia de encuadre.",
    "en": "orthographic-projection",
    "es": "proyeccion-ortografica",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "proyectar/project",
     "fov_horizontal/horizontal_fov",
@@ -16446,7 +16446,7 @@
    "descEs": "Proyeccion isometrica (FOV 0): proyectar puntos 3D, FOV horizontal y distancia de encuadre.",
    "en": "isometric-projection",
    "es": "proyeccion-isometrica",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "proyectar/project",
     "fov_horizontal/horizontal_fov",
@@ -16462,7 +16462,7 @@
    "descEs": "Proyeccion ojo-pez (FOV 180): proyectar puntos 3D, FOV horizontal y distancia de encuadre.",
    "en": "fisheye-projection",
    "es": "proyeccion-ojo-pez",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "proyectar/project",
     "fov_horizontal/horizontal_fov",
@@ -16478,7 +16478,7 @@
    "descEs": "Proyeccion panoramica (FOV 120): proyectar puntos 3D, FOV horizontal y distancia de encuadre.",
    "en": "panoramic-projection",
    "es": "proyeccion-panoramica",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "proyectar/project",
     "fov_horizontal/horizontal_fov",
@@ -16494,7 +16494,7 @@
    "descEs": "Dado de 3 caras: probabilidad exacta, al menos k, media y varianza.",
    "en": "d3-die",
    "es": "dado-d3",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "probabilidad/probability",
     "al_menos/at_least",
@@ -16511,7 +16511,7 @@
    "descEs": "Dado de 4 caras: probabilidad exacta, al menos k, media y varianza.",
    "en": "d4-die",
    "es": "dado-d4",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "probabilidad/probability",
     "al_menos/at_least",
@@ -16528,7 +16528,7 @@
    "descEs": "Dado de 6 caras: probabilidad exacta, al menos k, media y varianza.",
    "en": "d6-die",
    "es": "dado-d6",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "probabilidad/probability",
     "al_menos/at_least",
@@ -16545,7 +16545,7 @@
    "descEs": "Dado de 8 caras: probabilidad exacta, al menos k, media y varianza.",
    "en": "d8-die",
    "es": "dado-d8",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "probabilidad/probability",
     "al_menos/at_least",
@@ -16562,7 +16562,7 @@
    "descEs": "Dado de 10 caras: probabilidad exacta, al menos k, media y varianza.",
    "en": "d10-die",
    "es": "dado-d10",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "probabilidad/probability",
     "al_menos/at_least",
@@ -16579,7 +16579,7 @@
    "descEs": "Dado de 12 caras: probabilidad exacta, al menos k, media y varianza.",
    "en": "d12-die",
    "es": "dado-d12",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "probabilidad/probability",
     "al_menos/at_least",
@@ -16596,7 +16596,7 @@
    "descEs": "Dado de 20 caras: probabilidad exacta, al menos k, media y varianza.",
    "en": "d20-die",
    "es": "dado-d20",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "probabilidad/probability",
     "al_menos/at_least",
@@ -16613,7 +16613,7 @@
    "descEs": "Dado de 30 caras: probabilidad exacta, al menos k, media y varianza.",
    "en": "d30-die",
    "es": "dado-d30",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "probabilidad/probability",
     "al_menos/at_least",
@@ -16630,7 +16630,7 @@
    "descEs": "Curva de experiencia del guerrero: XP por nivel (base 100, exponente 1.55), total y nivel segun XP.",
    "en": "warrior-xp",
    "es": "xp-guerrero",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "para_nivel/for_level",
     "total_hasta/total_until",
@@ -16646,7 +16646,7 @@
    "descEs": "Curva de experiencia del mago: XP por nivel (base 90, exponente 1.65), total y nivel segun XP.",
    "en": "mage-xp",
    "es": "xp-mago",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "para_nivel/for_level",
     "total_hasta/total_until",
@@ -16662,7 +16662,7 @@
    "descEs": "Curva de experiencia del arquero: XP por nivel (base 95, exponente 1.58), total y nivel segun XP.",
    "en": "archer-xp",
    "es": "xp-arquero",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "para_nivel/for_level",
     "total_hasta/total_until",
@@ -16678,7 +16678,7 @@
    "descEs": "Curva de experiencia del sanador: XP por nivel (base 85, exponente 1.6), total y nivel segun XP.",
    "en": "healer-xp",
    "es": "xp-sanador",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "para_nivel/for_level",
     "total_hasta/total_until",
@@ -16694,7 +16694,7 @@
    "descEs": "Curva de experiencia del explorador: XP por nivel (base 80, exponente 1.5), total y nivel segun XP.",
    "en": "explorer-xp",
    "es": "xp-explorador",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "para_nivel/for_level",
     "total_hasta/total_until",
@@ -16710,7 +16710,7 @@
    "descEs": "Curva de experiencia del alquimista: XP por nivel (base 88, exponente 1.62), total y nivel segun XP.",
    "en": "alchemist-xp",
    "es": "xp-alquimista",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "para_nivel/for_level",
     "total_hasta/total_until",
@@ -16726,7 +16726,7 @@
    "descEs": "Curva de experiencia del bardo: XP por nivel (base 82, exponente 1.52), total y nivel segun XP.",
    "en": "bard-xp",
    "es": "xp-bardo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "para_nivel/for_level",
     "total_hasta/total_until",
@@ -16742,7 +16742,7 @@
    "descEs": "Curva de experiencia del guardian: XP por nivel (base 110, exponente 1.57), total y nivel segun XP.",
    "en": "guardian-xp",
    "es": "xp-guardian",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "para_nivel/for_level",
     "total_hasta/total_until",
@@ -16758,7 +16758,7 @@
    "descEs": "Curva de experiencia del invocador: XP por nivel (base 92, exponente 1.66), total y nivel segun XP.",
    "en": "summoner-xp",
    "es": "xp-invocador",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "para_nivel/for_level",
     "total_hasta/total_until",
@@ -16774,7 +16774,7 @@
    "descEs": "Curva de experiencia del artesano: XP por nivel (base 75, exponente 1.48), total y nivel segun XP.",
    "en": "crafter-xp",
    "es": "xp-artesano",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "para_nivel/for_level",
     "total_hasta/total_until",
@@ -16790,7 +16790,7 @@
    "descEs": "Enemigo original lobo-ceniza: estadisticas, vida, dano y recompensa escalando por nivel.",
    "en": "ash-wolf-enemy",
    "es": "enemigo-lobo-ceniza",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "estadisticas/stats",
     "vida/health",
@@ -16806,7 +16806,7 @@
    "descEs": "Enemigo original golem-sal: estadisticas, vida, dano y recompensa escalando por nivel.",
    "en": "salt-golem-enemy",
    "es": "enemigo-golem-sal",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "estadisticas/stats",
     "vida/health",
@@ -16822,7 +16822,7 @@
    "descEs": "Enemigo original sombra-rio: estadisticas, vida, dano y recompensa escalando por nivel.",
    "en": "river-shadow-enemy",
    "es": "enemigo-sombra-rio",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "estadisticas/stats",
     "vida/health",
@@ -16838,7 +16838,7 @@
    "descEs": "Enemigo original arana-cristal: estadisticas, vida, dano y recompensa escalando por nivel.",
    "en": "crystal-spider-enemy",
    "es": "enemigo-arana-cristal",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "estadisticas/stats",
     "vida/health",
@@ -16854,7 +16854,7 @@
    "descEs": "Enemigo original cuervo-hueso: estadisticas, vida, dano y recompensa escalando por nivel.",
    "en": "bone-raven-enemy",
    "es": "enemigo-cuervo-hueso",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "estadisticas/stats",
     "vida/health",
@@ -16870,7 +16870,7 @@
    "descEs": "Enemigo original sapo-lava: estadisticas, vida, dano y recompensa escalando por nivel.",
    "en": "lava-toad-enemy",
    "es": "enemigo-sapo-lava",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "estadisticas/stats",
     "vida/health",
@@ -16886,7 +16886,7 @@
    "descEs": "Enemigo original espectro-faro: estadisticas, vida, dano y recompensa escalando por nivel.",
    "en": "lighthouse-wraith-enemy",
    "es": "enemigo-espectro-faro",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "estadisticas/stats",
     "vida/health",
@@ -16902,7 +16902,7 @@
    "descEs": "Enemigo original tortuga-coraza: estadisticas, vida, dano y recompensa escalando por nivel.",
    "en": "shell-turtle-enemy",
    "es": "enemigo-tortuga-coraza",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "estadisticas/stats",
     "vida/health",
@@ -16918,7 +16918,7 @@
    "descEs": "Enemigo original murcielago-cueva: estadisticas, vida, dano y recompensa escalando por nivel.",
    "en": "cave-bat-enemy",
    "es": "enemigo-murcielago-cueva",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "estadisticas/stats",
     "vida/health",
@@ -16934,7 +16934,7 @@
    "descEs": "Enemigo original serpiente-duna: estadisticas, vida, dano y recompensa escalando por nivel.",
    "en": "dune-serpent-enemy",
    "es": "enemigo-serpiente-duna",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "estadisticas/stats",
     "vida/health",
@@ -16950,7 +16950,7 @@
    "descEs": "Enemigo original cangrejo-magma: estadisticas, vida, dano y recompensa escalando por nivel.",
    "en": "magma-crab-enemy",
    "es": "enemigo-cangrejo-magma",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "estadisticas/stats",
     "vida/health",
@@ -16966,7 +16966,7 @@
    "descEs": "Enemigo original buho-vigia: estadisticas, vida, dano y recompensa escalando por nivel.",
    "en": "watch-owl-enemy",
    "es": "enemigo-buho-vigia",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "estadisticas/stats",
     "vida/health",
@@ -16982,7 +16982,7 @@
    "descEs": "Jefe original reina-bruma: estadisticas por nivel, fases segun vida restante y ataque especial.",
    "en": "mist-queen-boss",
    "es": "jefe-reina-bruma",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "estadisticas/stats",
     "fase/phase",
@@ -16998,7 +16998,7 @@
    "descEs": "Jefe original rey-salitre: estadisticas por nivel, fases segun vida restante y ataque especial.",
    "en": "saltpeter-king-boss",
    "es": "jefe-rey-salitre",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "estadisticas/stats",
     "fase/phase",
@@ -17014,7 +17014,7 @@
    "descEs": "Jefe original corazon-volcan: estadisticas por nivel, fases segun vida restante y ataque especial.",
    "en": "volcano-heart-boss",
    "es": "jefe-corazon-volcan",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "estadisticas/stats",
     "fase/phase",
@@ -17030,7 +17030,7 @@
    "descEs": "Jefe original guardian-faro: estadisticas por nivel, fases segun vida restante y ataque especial.",
    "en": "lighthouse-keeper-boss",
    "es": "jefe-guardian-faro",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "estadisticas/stats",
     "fase/phase",
@@ -17046,7 +17046,7 @@
    "descEs": "Jefe original madre-raices: estadisticas por nivel, fases segun vida restante y ataque especial.",
    "en": "root-mother-boss",
    "es": "jefe-madre-raices",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "estadisticas/stats",
     "fase/phase",
@@ -17062,7 +17062,7 @@
    "descEs": "Jefe original espejo-vacio: estadisticas por nivel, fases segun vida restante y ataque especial.",
    "en": "void-mirror-boss",
    "es": "jefe-espejo-vacio",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "estadisticas/stats",
     "fase/phase",
@@ -17078,7 +17078,7 @@
    "descEs": "Arma espada-corta: dano por nivel contra defensa, DPS, critico y dano esperado.",
    "en": "short-sword-weapon",
    "es": "arma-espada-corta",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "dano/damage",
     "dps/dps",
@@ -17095,7 +17095,7 @@
    "descEs": "Arma espada-larga: dano por nivel contra defensa, DPS, critico y dano esperado.",
    "en": "long-sword-weapon",
    "es": "arma-espada-larga",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "dano/damage",
     "dps/dps",
@@ -17112,7 +17112,7 @@
    "descEs": "Arma hacha-guerra: dano por nivel contra defensa, DPS, critico y dano esperado.",
    "en": "war-axe-weapon",
    "es": "arma-hacha-guerra",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "dano/damage",
     "dps/dps",
@@ -17129,7 +17129,7 @@
    "descEs": "Arma lanza: dano por nivel contra defensa, DPS, critico y dano esperado.",
    "en": "spear-weapon",
    "es": "arma-lanza",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "dano/damage",
     "dps/dps",
@@ -17146,7 +17146,7 @@
    "descEs": "Arma arco-largo: dano por nivel contra defensa, DPS, critico y dano esperado.",
    "en": "longbow-weapon",
    "es": "arma-arco-largo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "dano/damage",
     "dps/dps",
@@ -17163,7 +17163,7 @@
    "descEs": "Arma ballesta: dano por nivel contra defensa, DPS, critico y dano esperado.",
    "en": "crossbow-weapon",
    "es": "arma-ballesta",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "dano/damage",
     "dps/dps",
@@ -17180,7 +17180,7 @@
    "descEs": "Arma daga: dano por nivel contra defensa, DPS, critico y dano esperado.",
    "en": "dagger-weapon",
    "es": "arma-daga",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "dano/damage",
     "dps/dps",
@@ -17197,7 +17197,7 @@
    "descEs": "Arma maza: dano por nivel contra defensa, DPS, critico y dano esperado.",
    "en": "mace-weapon",
    "es": "arma-maza",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "dano/damage",
     "dps/dps",
@@ -17214,7 +17214,7 @@
    "descEs": "Arma baston-arcano: dano por nivel contra defensa, DPS, critico y dano esperado.",
    "en": "arcane-staff-weapon",
    "es": "arma-baston-arcano",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "dano/damage",
     "dps/dps",
@@ -17231,7 +17231,7 @@
    "descEs": "Arma cimitarra: dano por nivel contra defensa, DPS, critico y dano esperado.",
    "en": "scimitar-weapon",
    "es": "arma-cimitarra",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "dano/damage",
     "dps/dps",
@@ -17248,7 +17248,7 @@
    "descEs": "Armadura de tela: defensa por nivel, reduccion de dano, dano recibido y peso.",
    "en": "cloth-armor",
    "es": "armadura-tela",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "defensa/defense",
     "reduccion/reduction",
@@ -17265,7 +17265,7 @@
    "descEs": "Armadura de cuero: defensa por nivel, reduccion de dano, dano recibido y peso.",
    "en": "leather-armor",
    "es": "armadura-cuero",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "defensa/defense",
     "reduccion/reduction",
@@ -17282,7 +17282,7 @@
    "descEs": "Armadura de escamas: defensa por nivel, reduccion de dano, dano recibido y peso.",
    "en": "scale-armor",
    "es": "armadura-escamas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "defensa/defense",
     "reduccion/reduction",
@@ -17299,7 +17299,7 @@
    "descEs": "Armadura de malla: defensa por nivel, reduccion de dano, dano recibido y peso.",
    "en": "chainmail-armor",
    "es": "armadura-malla",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "defensa/defense",
     "reduccion/reduction",
@@ -17316,7 +17316,7 @@
    "descEs": "Armadura de placas: defensa por nivel, reduccion de dano, dano recibido y peso.",
    "en": "plate-armor",
    "es": "armadura-placas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "defensa/defense",
     "reduccion/reduction",
@@ -17333,7 +17333,7 @@
    "descEs": "Armadura de obsidiana: defensa por nivel, reduccion de dano, dano recibido y peso.",
    "en": "obsidian-armor",
    "es": "armadura-obsidiana",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "defensa/defense",
     "reduccion/reduction",
@@ -17350,7 +17350,7 @@
    "descEs": "Pocion de vida: efecto y precio por nivel, duracion y cuando puede reusarse.",
    "en": "health-potion",
    "es": "pocion-vida",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "efecto/effect",
     "duracion/duration",
@@ -17366,7 +17366,7 @@
    "descEs": "Pocion de mana: efecto y precio por nivel, duracion y cuando puede reusarse.",
    "en": "mana-potion",
    "es": "pocion-mana",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "efecto/effect",
     "duracion/duration",
@@ -17382,7 +17382,7 @@
    "descEs": "Pocion de velocidad: efecto y precio por nivel, duracion y cuando puede reusarse.",
    "en": "speed-potion",
    "es": "pocion-velocidad",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "efecto/effect",
     "duracion/duration",
@@ -17398,7 +17398,7 @@
    "descEs": "Pocion de fuerza: efecto y precio por nivel, duracion y cuando puede reusarse.",
    "en": "strength-potion",
    "es": "pocion-fuerza",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "efecto/effect",
     "duracion/duration",
@@ -17414,7 +17414,7 @@
    "descEs": "Pocion de escudo: efecto y precio por nivel, duracion y cuando puede reusarse.",
    "en": "shield-potion",
    "es": "pocion-escudo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "efecto/effect",
     "duracion/duration",
@@ -17430,7 +17430,7 @@
    "descEs": "Pocion de antidoto: efecto y precio por nivel, duracion y cuando puede reusarse.",
    "en": "antidote-potion",
    "es": "pocion-antidoto",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "efecto/effect",
     "duracion/duration",
@@ -17446,7 +17446,7 @@
    "descEs": "Hechizo de fuego: dano por nivel contra resistencia, costo de mana y DPS con efecto continuo.",
    "en": "fire-spell",
    "es": "hechizo-fuego",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "dano/damage",
     "costo/cost",
@@ -17462,7 +17462,7 @@
    "descEs": "Hechizo de hielo: dano por nivel contra resistencia, costo de mana y DPS con efecto continuo.",
    "en": "ice-spell",
    "es": "hechizo-hielo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "dano/damage",
     "costo/cost",
@@ -17478,7 +17478,7 @@
    "descEs": "Hechizo de rayo: dano por nivel contra resistencia, costo de mana y DPS con efecto continuo.",
    "en": "lightning-spell",
    "es": "hechizo-rayo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "dano/damage",
     "costo/cost",
@@ -17494,7 +17494,7 @@
    "descEs": "Hechizo de tierra: dano por nivel contra resistencia, costo de mana y DPS con efecto continuo.",
    "en": "earth-spell",
    "es": "hechizo-tierra",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "dano/damage",
     "costo/cost",
@@ -17510,7 +17510,7 @@
    "descEs": "Hechizo de agua: dano por nivel contra resistencia, costo de mana y DPS con efecto continuo.",
    "en": "water-spell",
    "es": "hechizo-agua",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "dano/damage",
     "costo/cost",
@@ -17526,7 +17526,7 @@
    "descEs": "Hechizo de viento: dano por nivel contra resistencia, costo de mana y DPS con efecto continuo.",
    "en": "wind-spell",
    "es": "hechizo-viento",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "dano/damage",
     "costo/cost",
@@ -17542,7 +17542,7 @@
    "descEs": "Hechizo de luz: dano por nivel contra resistencia, costo de mana y DPS con efecto continuo.",
    "en": "light-spell",
    "es": "hechizo-luz",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "dano/damage",
     "costo/cost",
@@ -17558,7 +17558,7 @@
    "descEs": "Hechizo de sombra: dano por nivel contra resistencia, costo de mana y DPS con efecto continuo.",
    "en": "shadow-spell",
    "es": "hechizo-sombra",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "dano/damage",
     "costo/cost",
@@ -17574,7 +17574,7 @@
    "descEs": "Rareza comun: probabilidad 0.55, multiplicadores de estadisticas y precio, y color.",
    "en": "common-rarity",
    "es": "rareza-comun",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "probabilidad/probability",
     "valor/value",
@@ -17590,7 +17590,7 @@
    "descEs": "Rareza poco-comun: probabilidad 0.25, multiplicadores de estadisticas y precio, y color.",
    "en": "uncommon-rarity",
    "es": "rareza-poco-comun",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "probabilidad/probability",
     "valor/value",
@@ -17606,7 +17606,7 @@
    "descEs": "Rareza rara: probabilidad 0.12, multiplicadores de estadisticas y precio, y color.",
    "en": "rare-rarity",
    "es": "rareza-rara",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "probabilidad/probability",
     "valor/value",
@@ -17622,7 +17622,7 @@
    "descEs": "Rareza epica: probabilidad 0.055, multiplicadores de estadisticas y precio, y color.",
    "en": "epic-rarity",
    "es": "rareza-epica",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "probabilidad/probability",
     "valor/value",
@@ -17638,7 +17638,7 @@
    "descEs": "Rareza legendaria: probabilidad 0.02, multiplicadores de estadisticas y precio, y color.",
    "en": "legendary-rarity",
    "es": "rareza-legendaria",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "probabilidad/probability",
     "valor/value",
@@ -17654,7 +17654,7 @@
    "descEs": "Rareza mitica: probabilidad 0.005, multiplicadores de estadisticas y precio, y color.",
    "en": "mythic-rarity",
    "es": "rareza-mitica",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "probabilidad/probability",
     "valor/value",
@@ -17670,7 +17670,7 @@
    "descEs": "Tabla de botin de cofre por pesos: probabilidad de cada premio y valor esperado.",
    "en": "chest-loot",
    "es": "botin-cofre",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "probabilidad/probability",
     "valor_esperado/expected_value",
@@ -17686,7 +17686,7 @@
    "descEs": "Tabla de botin de jefe por pesos: probabilidad de cada premio y valor esperado.",
    "en": "boss-loot",
    "es": "botin-jefe",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "probabilidad/probability",
     "valor_esperado/expected_value",
@@ -17702,7 +17702,7 @@
    "descEs": "Tabla de botin de mazmorra por pesos: probabilidad de cada premio y valor esperado.",
    "en": "dungeon-loot",
    "es": "botin-mazmorra",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "probabilidad/probability",
     "valor_esperado/expected_value",
@@ -17718,7 +17718,7 @@
    "descEs": "Mision de caza: objetivo, recompensa y progreso segun nivel del jugador.",
    "en": "hunt-quest",
    "es": "mision-caza",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "objetivo/goal",
     "recompensa/reward",
@@ -17734,7 +17734,7 @@
    "descEs": "Mision de recoleccion: objetivo, recompensa y progreso segun nivel del jugador.",
    "en": "gathering-quest",
    "es": "mision-recoleccion",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "objetivo/goal",
     "recompensa/reward",
@@ -17750,7 +17750,7 @@
    "descEs": "Mision de escolta: objetivo, recompensa y progreso segun nivel del jugador.",
    "en": "escort-quest",
    "es": "mision-escolta",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "objetivo/goal",
     "recompensa/reward",
@@ -17766,7 +17766,7 @@
    "descEs": "Mision de entrega: objetivo, recompensa y progreso segun nivel del jugador.",
    "en": "delivery-quest",
    "es": "mision-entrega",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "objetivo/goal",
     "recompensa/reward",
@@ -17782,7 +17782,7 @@
    "descEs": "Mision de exploracion: objetivo, recompensa y progreso segun nivel del jugador.",
    "en": "exploration-quest",
    "es": "mision-exploracion",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "objetivo/goal",
     "recompensa/reward",
@@ -17798,7 +17798,7 @@
    "descEs": "Mision de defensa: objetivo, recompensa y progreso segun nivel del jugador.",
    "en": "defense-quest",
    "es": "mision-defensa",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "objetivo/goal",
     "recompensa/reward",
@@ -17814,7 +17814,7 @@
    "descEs": "Logros de combate por umbrales [10, 50, 200, 1000]: nivel alcanzado, siguiente meta y puntos.",
    "en": "combat-achievement",
    "es": "logro-combate",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "nivel/level",
     "siguiente/next_goal",
@@ -17830,7 +17830,7 @@
    "descEs": "Logros de exploracion por umbrales [5, 25, 100, 300]: nivel alcanzado, siguiente meta y puntos.",
    "en": "exploration-achievement",
    "es": "logro-exploracion",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "nivel/level",
     "siguiente/next_goal",
@@ -17846,7 +17846,7 @@
    "descEs": "Logros de coleccion por umbrales [10, 40, 120, 400]: nivel alcanzado, siguiente meta y puntos.",
    "en": "collection-achievement",
    "es": "logro-coleccion",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "nivel/level",
     "siguiente/next_goal",
@@ -17862,7 +17862,7 @@
    "descEs": "Logros de velocidad por umbrales [1, 5, 20, 60]: nivel alcanzado, siguiente meta y puntos.",
    "en": "speed-achievement",
    "es": "logro-velocidad",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "nivel/level",
     "siguiente/next_goal",
@@ -17878,7 +17878,7 @@
    "descEs": "Logros de artesania por umbrales [5, 30, 150, 600]: nivel alcanzado, siguiente meta y puntos.",
    "en": "crafting-achievement",
    "es": "logro-artesania",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "nivel/level",
     "siguiente/next_goal",
@@ -17894,7 +17894,7 @@
    "descEs": "Puntuacion de beisbol: puntos por eventos ['carrera', 'jonron', 'ponche'], ganador, diferencia y empate.",
    "en": "baseball-scoring",
    "es": "puntuacion-beisbol",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "puntos/points",
     "ganador/winner",
@@ -17910,7 +17910,7 @@
    "descEs": "Puntuacion de tenis: puntos por eventos ['juego', 'set', 'ace'], ganador, diferencia y empate.",
    "en": "tennis-scoring",
    "es": "puntuacion-tenis",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "puntos/points",
     "ganador/winner",
@@ -17926,7 +17926,7 @@
    "descEs": "Puntuacion de voleibol: puntos por eventos ['punto', 'bloqueo', 'saque_directo'], ganador, diferencia y empate.",
    "en": "volleyball-scoring",
    "es": "puntuacion-voleibol",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "puntos/points",
     "ganador/winner",
@@ -17942,7 +17942,7 @@
    "descEs": "Puntuacion de poker: puntos por eventos ['pareja', 'trio', 'escalera', 'color', 'full', 'poker'], ganador, diferencia y empate.",
    "en": "poker-scoring",
    "es": "puntuacion-poker",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "puntos/points",
     "ganador/winner",
@@ -17958,7 +17958,7 @@
    "descEs": "Puntuacion de blackjack: puntos por eventos ['natural', 'ganada', 'empate'], ganador, diferencia y empate.",
    "en": "blackjack-scoring",
    "es": "puntuacion-blackjack",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "puntos/points",
     "ganador/winner",
@@ -17974,7 +17974,7 @@
    "descEs": "Puntuacion de bolos: puntos por eventos ['chuza', 'semipleno', 'tiro'], ganador, diferencia y empate.",
    "en": "bowling-scoring",
    "es": "puntuacion-bolos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "puntos/points",
     "ganador/winner",
@@ -17990,7 +17990,7 @@
    "descEs": "Generador de niveles de bosque con semilla: mapa reproducible, conteos, dificultad y recursos.",
    "en": "forest-level-generator",
    "es": "generador-nivel-bosque",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "generar/generate",
     "contar/count",
@@ -18006,7 +18006,7 @@
    "descEs": "Generador de niveles de desierto con semilla: mapa reproducible, conteos, dificultad y recursos.",
    "en": "desert-level-generator",
    "es": "generador-nivel-desierto",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "generar/generate",
     "contar/count",
@@ -18022,7 +18022,7 @@
    "descEs": "Generador de niveles de nieve con semilla: mapa reproducible, conteos, dificultad y recursos.",
    "en": "snow-level-generator",
    "es": "generador-nivel-nieve",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "generar/generate",
     "contar/count",
@@ -18038,7 +18038,7 @@
    "descEs": "Generador de niveles de volcan con semilla: mapa reproducible, conteos, dificultad y recursos.",
    "en": "volcano-level-generator",
    "es": "generador-nivel-volcan",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "generar/generate",
     "contar/count",
@@ -18054,7 +18054,7 @@
    "descEs": "Generador de niveles de playa con semilla: mapa reproducible, conteos, dificultad y recursos.",
    "en": "beach-level-generator",
    "es": "generador-nivel-playa",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "generar/generate",
     "contar/count",
@@ -18070,7 +18070,7 @@
    "descEs": "Generador de niveles de cueva con semilla: mapa reproducible, conteos, dificultad y recursos.",
    "en": "cave-level-generator",
    "es": "generador-nivel-cueva",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "generar/generate",
     "contar/count",
@@ -18086,7 +18086,7 @@
    "descEs": "Generador de niveles de pantano con semilla: mapa reproducible, conteos, dificultad y recursos.",
    "en": "swamp-level-generator",
    "es": "generador-nivel-pantano",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "generar/generate",
     "contar/count",
@@ -18102,7 +18102,7 @@
    "descEs": "Vocabulario español-inglés de animales domésticos: 10 palabras, traducción y quiz con semilla.",
    "en": "domestic-animals-words",
    "es": "palabras-animales-domesticos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -18119,7 +18119,7 @@
    "descEs": "Vocabulario español-inglés de animales salvajes: 10 palabras, traducción y quiz con semilla.",
    "en": "wild-animals-words",
    "es": "palabras-animales-salvajes",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -18136,7 +18136,7 @@
    "descEs": "Vocabulario español-inglés de aves: 10 palabras, traducción y quiz con semilla.",
    "en": "birds-words",
    "es": "palabras-aves",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -18153,7 +18153,7 @@
    "descEs": "Vocabulario español-inglés de peces: 10 palabras, traducción y quiz con semilla.",
    "en": "fish-words",
    "es": "palabras-peces",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -18170,7 +18170,7 @@
    "descEs": "Vocabulario español-inglés de insectos: 10 palabras, traducción y quiz con semilla.",
    "en": "insects-words",
    "es": "palabras-insectos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -18187,7 +18187,7 @@
    "descEs": "Vocabulario español-inglés de frutas: 10 palabras, traducción y quiz con semilla.",
    "en": "fruits-words",
    "es": "palabras-frutas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -18204,7 +18204,7 @@
    "descEs": "Vocabulario español-inglés de vegetales: 10 palabras, traducción y quiz con semilla.",
    "en": "vegetables-words",
    "es": "palabras-vegetales",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -18221,7 +18221,7 @@
    "descEs": "Vocabulario español-inglés de comidas: 10 palabras, traducción y quiz con semilla.",
    "en": "foods-words",
    "es": "palabras-comidas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -18238,7 +18238,7 @@
    "descEs": "Vocabulario español-inglés de bebidas: 10 palabras, traducción y quiz con semilla.",
    "en": "drinks-words",
    "es": "palabras-bebidas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -18255,7 +18255,7 @@
    "descEs": "Vocabulario español-inglés de partes del cuerpo: 10 palabras, traducción y quiz con semilla.",
    "en": "body-words",
    "es": "palabras-cuerpo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -18272,7 +18272,7 @@
    "descEs": "Vocabulario español-inglés de ropa: 10 palabras, traducción y quiz con semilla.",
    "en": "clothing-words",
    "es": "palabras-ropa",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -18289,7 +18289,7 @@
    "descEs": "Vocabulario español-inglés de habitaciones de la casa: 10 palabras, traducción y quiz con semilla.",
    "en": "house-rooms-words",
    "es": "palabras-habitaciones-casa",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -18306,7 +18306,7 @@
    "descEs": "Vocabulario español-inglés de útiles de la escuela: 10 palabras, traducción y quiz con semilla.",
    "en": "school-supplies-words",
    "es": "palabras-utiles-escuela",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -18323,7 +18323,7 @@
    "descEs": "Vocabulario español-inglés de transporte: 10 palabras, traducción y quiz con semilla.",
    "en": "transportation-words",
    "es": "palabras-transporte",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -18340,7 +18340,7 @@
    "descEs": "Vocabulario español-inglés de profesiones: 10 palabras, traducción y quiz con semilla.",
    "en": "professions-words",
    "es": "palabras-profesiones",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -18357,7 +18357,7 @@
    "descEs": "Vocabulario español-inglés de clima: 10 palabras, traducción y quiz con semilla.",
    "en": "weather-words",
    "es": "palabras-clima",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -18374,7 +18374,7 @@
    "descEs": "Vocabulario español-inglés de naturaleza: 10 palabras, traducción y quiz con semilla.",
    "en": "nature-words",
    "es": "palabras-naturaleza",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -18391,7 +18391,7 @@
    "descEs": "Vocabulario español-inglés de deportes: 10 palabras, traducción y quiz con semilla.",
    "en": "sports-words",
    "es": "palabras-deportes",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -18408,7 +18408,7 @@
    "descEs": "Vocabulario español-inglés de instrumentos musicales: 10 palabras, traducción y quiz con semilla.",
    "en": "instruments-words",
    "es": "palabras-instrumentos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -18425,7 +18425,7 @@
    "descEs": "Vocabulario español-inglés de tecnología básica: 10 palabras, traducción y quiz con semilla.",
    "en": "basic-technology-words",
    "es": "palabras-tecnologia-basica",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -18442,7 +18442,7 @@
    "descEs": "Vocabulario español-inglés de emociones: 10 palabras, traducción y quiz con semilla.",
    "en": "emotions-words",
    "es": "palabras-emociones",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -18459,7 +18459,7 @@
    "descEs": "Vocabulario español-inglés de familia: 10 palabras, traducción y quiz con semilla.",
    "en": "family-words",
    "es": "palabras-familia",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -18476,7 +18476,7 @@
    "descEs": "Vocabulario español-inglés de días y meses: 10 palabras, traducción y quiz con semilla.",
    "en": "days-and-months-words",
    "es": "palabras-dias-y-meses",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -18493,7 +18493,7 @@
    "descEs": "Vocabulario español-inglés de herramientas: 10 palabras, traducción y quiz con semilla.",
    "en": "tools-words",
    "es": "palabras-herramientas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -18510,7 +18510,7 @@
    "descEs": "Vocabulario español-inglés de mar y playa: 10 palabras, traducción y quiz con semilla.",
    "en": "sea-and-beach-words",
    "es": "palabras-mar-y-playa",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -18527,7 +18527,7 @@
    "descEs": "Vocabulario español-inglés de granja: 10 palabras, traducción y quiz con semilla.",
    "en": "farm-words",
    "es": "palabras-granja",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -18544,7 +18544,7 @@
    "descEs": "Vocabulario español-inglés de espacio: 10 palabras, traducción y quiz con semilla.",
    "en": "space-words",
    "es": "palabras-espacio",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -18561,7 +18561,7 @@
    "descEs": "Vocabulario español-inglés de colores básicos: 10 palabras, traducción y quiz con semilla.",
    "en": "basic-colors-words",
    "es": "palabras-colores-basicos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -18578,7 +18578,7 @@
    "descEs": "Pasado irregular en inglés: 10 verbos comunes con traducción y quiz con semilla.",
    "en": "irregular-english-verbs",
    "es": "verbos-irregulares-ingles",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -18595,7 +18595,7 @@
    "descEs": "Antónimos en español: 10 pares opuestos con quiz con semilla.",
    "en": "antonyms",
    "es": "antonimos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -18612,7 +18612,7 @@
    "descEs": "Tabla de multiplicar del 2: filas, múltiplos y quiz con semilla.",
    "en": "times-table-2",
    "es": "tabla-del-2",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "fila/row",
     "lista/list",
@@ -18629,7 +18629,7 @@
    "descEs": "Tabla de multiplicar del 3: filas, múltiplos y quiz con semilla.",
    "en": "times-table-3",
    "es": "tabla-del-3",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "fila/row",
     "lista/list",
@@ -18646,7 +18646,7 @@
    "descEs": "Tabla de multiplicar del 4: filas, múltiplos y quiz con semilla.",
    "en": "times-table-4",
    "es": "tabla-del-4",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "fila/row",
     "lista/list",
@@ -18663,7 +18663,7 @@
    "descEs": "Tabla de multiplicar del 5: filas, múltiplos y quiz con semilla.",
    "en": "times-table-5",
    "es": "tabla-del-5",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "fila/row",
     "lista/list",
@@ -18680,7 +18680,7 @@
    "descEs": "Tabla de multiplicar del 6: filas, múltiplos y quiz con semilla.",
    "en": "times-table-6",
    "es": "tabla-del-6",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "fila/row",
     "lista/list",
@@ -18697,7 +18697,7 @@
    "descEs": "Tabla de multiplicar del 7: filas, múltiplos y quiz con semilla.",
    "en": "times-table-7",
    "es": "tabla-del-7",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "fila/row",
     "lista/list",
@@ -18714,7 +18714,7 @@
    "descEs": "Tabla de multiplicar del 8: filas, múltiplos y quiz con semilla.",
    "en": "times-table-8",
    "es": "tabla-del-8",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "fila/row",
     "lista/list",
@@ -18731,7 +18731,7 @@
    "descEs": "Tabla de multiplicar del 9: filas, múltiplos y quiz con semilla.",
    "en": "times-table-9",
    "es": "tabla-del-9",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "fila/row",
     "lista/list",
@@ -18748,7 +18748,7 @@
    "descEs": "Tabla de multiplicar del 10: filas, múltiplos y quiz con semilla.",
    "en": "times-table-10",
    "es": "tabla-del-10",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "fila/row",
     "lista/list",
@@ -18765,7 +18765,7 @@
    "descEs": "Datos reales de Mercurio: distancia, radio, lunas, período y peso según su gravedad.",
    "en": "planet-mercury",
    "es": "planeta-mercurio",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "datos/data",
     "distancia_ua/distance_au",
@@ -18782,7 +18782,7 @@
    "descEs": "Datos reales de Venus: distancia, radio, lunas, período y peso según su gravedad.",
    "en": "planet-venus",
    "es": "planeta-venus",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "datos/data",
     "distancia_ua/distance_au",
@@ -18799,7 +18799,7 @@
    "descEs": "Datos reales de Tierra: distancia, radio, lunas, período y peso según su gravedad.",
    "en": "planet-earth",
    "es": "planeta-tierra",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "datos/data",
     "distancia_ua/distance_au",
@@ -18816,7 +18816,7 @@
    "descEs": "Datos reales de Marte: distancia, radio, lunas, período y peso según su gravedad.",
    "en": "planet-mars",
    "es": "planeta-marte",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "datos/data",
     "distancia_ua/distance_au",
@@ -18833,7 +18833,7 @@
    "descEs": "Datos reales de Júpiter: distancia, radio, lunas, período y peso según su gravedad.",
    "en": "planet-jupiter",
    "es": "planeta-jupiter",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "datos/data",
     "distancia_ua/distance_au",
@@ -18850,7 +18850,7 @@
    "descEs": "Datos reales de Saturno: distancia, radio, lunas, período y peso según su gravedad.",
    "en": "planet-saturn",
    "es": "planeta-saturno",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "datos/data",
     "distancia_ua/distance_au",
@@ -18867,7 +18867,7 @@
    "descEs": "Datos reales de Urano: distancia, radio, lunas, período y peso según su gravedad.",
    "en": "planet-uranus",
    "es": "planeta-urano",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "datos/data",
     "distancia_ua/distance_au",
@@ -18884,7 +18884,7 @@
    "descEs": "Datos reales de Neptuno: distancia, radio, lunas, período y peso según su gravedad.",
    "en": "planet-neptune",
    "es": "planeta-neptuno",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "datos/data",
     "distancia_ua/distance_au",
@@ -18901,7 +18901,7 @@
    "descEs": "Capitales de el Caribe: 10 países con su capital y quiz con semilla.",
    "en": "caribbean-capitals",
    "es": "capitales-caribe",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "capital_de/capital_of",
     "pais_de/country_of",
@@ -18918,7 +18918,7 @@
    "descEs": "Capitales de Norte y Centroamérica: 10 países con su capital y quiz con semilla.",
    "en": "north-and-central-america-capitals",
    "es": "capitales-norte-y-centroamerica",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "capital_de/capital_of",
     "pais_de/country_of",
@@ -18935,7 +18935,7 @@
    "descEs": "Capitales de América del Sur: 10 países con su capital y quiz con semilla.",
    "en": "south-america-capitals",
    "es": "capitales-america-del-sur",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "capital_de/capital_of",
     "pais_de/country_of",
@@ -18952,7 +18952,7 @@
    "descEs": "Capitales de Europa: 10 países con su capital y quiz con semilla.",
    "en": "europe-capitals",
    "es": "capitales-europa",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "capital_de/capital_of",
     "pais_de/country_of",
@@ -18969,7 +18969,7 @@
    "descEs": "Capitales de Asia: 10 países con su capital y quiz con semilla.",
    "en": "asia-capitals",
    "es": "capitales-asia",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "capital_de/capital_of",
     "pais_de/country_of",
@@ -18986,7 +18986,7 @@
    "descEs": "Capitales de África: 10 países con su capital y quiz con semilla.",
    "en": "africa-capitals",
    "es": "capitales-africa",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "capital_de/capital_of",
     "pais_de/country_of",
@@ -19003,7 +19003,7 @@
    "descEs": "Municipios de la región metro de Puerto Rico: lista real, búsqueda y quiz con semilla.",
    "en": "metro-pr-municipalities",
    "es": "municipios-metro-pr",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "lista/list",
     "contar/count",
@@ -19020,7 +19020,7 @@
    "descEs": "Municipios de la región norte de Puerto Rico: lista real, búsqueda y quiz con semilla.",
    "en": "north-pr-municipalities",
    "es": "municipios-norte-pr",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "lista/list",
     "contar/count",
@@ -19037,7 +19037,7 @@
    "descEs": "Municipios de la región oeste de Puerto Rico: lista real, búsqueda y quiz con semilla.",
    "en": "west-pr-municipalities",
    "es": "municipios-oeste-pr",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "lista/list",
     "contar/count",
@@ -19054,7 +19054,7 @@
    "descEs": "Municipios de la región sur de Puerto Rico: lista real, búsqueda y quiz con semilla.",
    "en": "south-pr-municipalities",
    "es": "municipios-sur-pr",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "lista/list",
     "contar/count",
@@ -19071,7 +19071,7 @@
    "descEs": "Municipios de la región este de Puerto Rico: lista real, búsqueda y quiz con semilla.",
    "en": "east-pr-municipalities",
    "es": "municipios-este-pr",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "lista/list",
     "contar/count",
@@ -19088,7 +19088,7 @@
    "descEs": "Municipios de la región centro de Puerto Rico: lista real, búsqueda y quiz con semilla.",
    "en": "central-pr-municipalities",
    "es": "municipios-centro-pr",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "lista/list",
     "contar/count",
@@ -19105,7 +19105,7 @@
    "descEs": "Elementos químicos ligeros: símbolo y número atómico correctos, con quiz con semilla.",
    "en": "light-elements",
    "es": "elementos-ligeros",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "simbolo_de/symbol_of",
     "numero_de/atomic_number_of",
@@ -19122,7 +19122,7 @@
    "descEs": "Elementos químicos comunes: símbolo y número atómico correctos, con quiz con semilla.",
    "en": "common-elements",
    "es": "elementos-comunes",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "simbolo_de/symbol_of",
     "numero_de/atomic_number_of",
@@ -19139,7 +19139,7 @@
    "descEs": "Elementos químicos metales conocidos: símbolo y número atómico correctos, con quiz con semilla.",
    "en": "well-known-metals",
    "es": "elementos-metales-conocidos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "simbolo_de/symbol_of",
     "numero_de/atomic_number_of",
@@ -19156,7 +19156,7 @@
    "descEs": "Elementos químicos gases nobles: símbolo y número atómico correctos, con quiz con semilla.",
    "en": "noble-gases",
    "es": "elementos-gases-nobles",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "simbolo_de/symbol_of",
     "numero_de/atomic_number_of",
@@ -19173,7 +19173,7 @@
    "descEs": "Elementos químicos halógenos: símbolo y número atómico correctos, con quiz con semilla.",
    "en": "halogens",
    "es": "elementos-halogenos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "simbolo_de/symbol_of",
     "numero_de/atomic_number_of",
@@ -19190,7 +19190,7 @@
    "descEs": "Elementos químicos metales alcalinos: símbolo y número atómico correctos, con quiz con semilla.",
    "en": "alkali-metals",
    "es": "elementos-alcalinos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "simbolo_de/symbol_of",
     "numero_de/atomic_number_of",
@@ -19207,7 +19207,7 @@
    "descEs": "Elementos químicos metales alcalinotérreos: símbolo y número atómico correctos, con quiz con semilla.",
    "en": "alkaline-earth-metals",
    "es": "elementos-alcalinoterreos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "simbolo_de/symbol_of",
     "numero_de/atomic_number_of",
@@ -19224,7 +19224,7 @@
    "descEs": "Elementos químicos metaloides: símbolo y número atómico correctos, con quiz con semilla.",
    "en": "metalloids",
    "es": "elementos-metaloides",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "simbolo_de/symbol_of",
     "numero_de/atomic_number_of",
@@ -19241,7 +19241,7 @@
    "descEs": "Acorde de Do mayor: notas, frecuencias por fórmula e intervalos.",
    "en": "c-major-chord",
    "es": "acorde-do-mayor",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "notas/notes",
     "notas_ingles/english_notes",
@@ -19258,7 +19258,7 @@
    "descEs": "Acorde de Do menor: notas, frecuencias por fórmula e intervalos.",
    "en": "c-minor-chord",
    "es": "acorde-do-menor",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "notas/notes",
     "notas_ingles/english_notes",
@@ -19275,7 +19275,7 @@
    "descEs": "Acorde de Re mayor: notas, frecuencias por fórmula e intervalos.",
    "en": "d-major-chord",
    "es": "acorde-re-mayor",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "notas/notes",
     "notas_ingles/english_notes",
@@ -19292,7 +19292,7 @@
    "descEs": "Acorde de Re menor: notas, frecuencias por fórmula e intervalos.",
    "en": "d-minor-chord",
    "es": "acorde-re-menor",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "notas/notes",
     "notas_ingles/english_notes",
@@ -19309,7 +19309,7 @@
    "descEs": "Acorde de Mi mayor: notas, frecuencias por fórmula e intervalos.",
    "en": "e-major-chord",
    "es": "acorde-mi-mayor",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "notas/notes",
     "notas_ingles/english_notes",
@@ -19326,7 +19326,7 @@
    "descEs": "Acorde de Mi menor: notas, frecuencias por fórmula e intervalos.",
    "en": "e-minor-chord",
    "es": "acorde-mi-menor",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "notas/notes",
     "notas_ingles/english_notes",
@@ -19343,7 +19343,7 @@
    "descEs": "Acorde de Fa mayor: notas, frecuencias por fórmula e intervalos.",
    "en": "f-major-chord",
    "es": "acorde-fa-mayor",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "notas/notes",
     "notas_ingles/english_notes",
@@ -19360,7 +19360,7 @@
    "descEs": "Acorde de Fa menor: notas, frecuencias por fórmula e intervalos.",
    "en": "f-minor-chord",
    "es": "acorde-fa-menor",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "notas/notes",
     "notas_ingles/english_notes",
@@ -19377,7 +19377,7 @@
    "descEs": "Acorde de Sol mayor: notas, frecuencias por fórmula e intervalos.",
    "en": "g-major-chord",
    "es": "acorde-sol-mayor",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "notas/notes",
     "notas_ingles/english_notes",
@@ -19394,7 +19394,7 @@
    "descEs": "Acorde de Sol menor: notas, frecuencias por fórmula e intervalos.",
    "en": "g-minor-chord",
    "es": "acorde-sol-menor",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "notas/notes",
     "notas_ingles/english_notes",
@@ -19411,7 +19411,7 @@
    "descEs": "Acorde de La mayor: notas, frecuencias por fórmula e intervalos.",
    "en": "a-major-chord",
    "es": "acorde-la-mayor",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "notas/notes",
     "notas_ingles/english_notes",
@@ -19428,7 +19428,7 @@
    "descEs": "Acorde de La menor: notas, frecuencias por fórmula e intervalos.",
    "en": "a-minor-chord",
    "es": "acorde-la-menor",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "notas/notes",
     "notas_ingles/english_notes",
@@ -19445,7 +19445,7 @@
    "descEs": "Acorde de Si mayor: notas, frecuencias por fórmula e intervalos.",
    "en": "b-major-chord",
    "es": "acorde-si-mayor",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "notas/notes",
     "notas_ingles/english_notes",
@@ -19462,7 +19462,7 @@
    "descEs": "Acorde de Si menor: notas, frecuencias por fórmula e intervalos.",
    "en": "b-minor-chord",
    "es": "acorde-si-menor",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "notas/notes",
     "notas_ingles/english_notes",
@@ -19479,7 +19479,7 @@
    "descEs": "Escala de Do mayor: 7 notas, frecuencias por fórmula e intervalos.",
    "en": "c-major-scale",
    "es": "escala-do-mayor",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "notas/notes",
     "notas_ingles/english_notes",
@@ -19496,7 +19496,7 @@
    "descEs": "Escala de Re mayor: 7 notas, frecuencias por fórmula e intervalos.",
    "en": "d-major-scale",
    "es": "escala-re-mayor",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "notas/notes",
     "notas_ingles/english_notes",
@@ -19513,7 +19513,7 @@
    "descEs": "Escala de Mi mayor: 7 notas, frecuencias por fórmula e intervalos.",
    "en": "e-major-scale",
    "es": "escala-mi-mayor",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "notas/notes",
     "notas_ingles/english_notes",
@@ -19530,7 +19530,7 @@
    "descEs": "Escala de Fa mayor: 7 notas, frecuencias por fórmula e intervalos.",
    "en": "f-major-scale",
    "es": "escala-fa-mayor",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "notas/notes",
     "notas_ingles/english_notes",
@@ -19547,7 +19547,7 @@
    "descEs": "Escala de Sol mayor: 7 notas, frecuencias por fórmula e intervalos.",
    "en": "g-major-scale",
    "es": "escala-sol-mayor",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "notas/notes",
     "notas_ingles/english_notes",
@@ -19564,7 +19564,7 @@
    "descEs": "Escala de La mayor: 7 notas, frecuencias por fórmula e intervalos.",
    "en": "a-major-scale",
    "es": "escala-la-mayor",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "notas/notes",
     "notas_ingles/english_notes",
@@ -19581,7 +19581,7 @@
    "descEs": "Escala de Si mayor: 7 notas, frecuencias por fórmula e intervalos.",
    "en": "b-major-scale",
    "es": "escala-si-mayor",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "notas/notes",
     "notas_ingles/english_notes",
@@ -19598,7 +19598,7 @@
    "descEs": "Generador de ejercicios de sumas con semilla y respuesta verificable.",
    "en": "addition-exercises",
    "es": "ejercicios-sumas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "generar/generate",
     "verificar/check",
@@ -19614,7 +19614,7 @@
    "descEs": "Generador de ejercicios de restas con semilla y respuesta verificable.",
    "en": "subtraction-exercises",
    "es": "ejercicios-restas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "generar/generate",
     "verificar/check",
@@ -19630,7 +19630,7 @@
    "descEs": "Generador de ejercicios de multiplicaciones con semilla y respuesta verificable.",
    "en": "multiplication-exercises",
    "es": "ejercicios-multiplicaciones",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "generar/generate",
     "verificar/check",
@@ -19646,7 +19646,7 @@
    "descEs": "Generador de ejercicios de divisiones exactas con semilla y respuesta verificable.",
    "en": "division-exercises",
    "es": "ejercicios-divisiones",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "generar/generate",
     "verificar/check",
@@ -19662,7 +19662,7 @@
    "descEs": "Generador de ejercicios de suma de fracciones con igual denominador con semilla y respuesta verificable.",
    "en": "fraction-exercises",
    "es": "ejercicios-fracciones",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "generar/generate",
     "verificar/check",
@@ -19678,7 +19678,7 @@
    "descEs": "Generador de ejercicios de porcentajes con semilla y respuesta verificable.",
    "en": "percentage-exercises",
    "es": "ejercicios-porcentajes",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "generar/generate",
     "verificar/check",
@@ -19694,7 +19694,7 @@
    "descEs": "Generador de ejercicios de ecuaciones de un paso con semilla y respuesta verificable.",
    "en": "equation-exercises",
    "es": "ejercicios-ecuaciones",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "generar/generate",
     "verificar/check",
@@ -19710,7 +19710,7 @@
    "descEs": "Generador de ejercicios de área de rectángulos con semilla y respuesta verificable.",
    "en": "geometry-exercises",
    "es": "ejercicios-geometria",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "generar/generate",
     "verificar/check",
@@ -19726,7 +19726,7 @@
    "descEs": "Generador de ejercicios de potencias con semilla y respuesta verificable.",
    "en": "power-exercises",
    "es": "ejercicios-potencias",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "generar/generate",
     "verificar/check",
@@ -19742,7 +19742,7 @@
    "descEs": "Generador de ejercicios de raíces cuadradas exactas con semilla y respuesta verificable.",
    "en": "root-exercises",
    "es": "ejercicios-raices",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "generar/generate",
     "verificar/check",
@@ -19758,7 +19758,7 @@
    "descEs": "Generador de ejercicios de promedios de tres números con semilla y respuesta verificable.",
    "en": "average-exercises",
    "es": "ejercicios-promedios",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "generar/generate",
     "verificar/check",
@@ -19774,7 +19774,7 @@
    "descEs": "Generador de ejercicios de secuencias aritméticas con semilla y respuesta verificable.",
    "en": "sequence-exercises",
    "es": "ejercicios-secuencias",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "generar/generate",
     "verificar/check",
@@ -19790,7 +19790,7 @@
    "descEs": "Nivel SLA 99%: minutos de inactividad permitidos por mes y año y presupuesto de error.",
    "en": "sla-99-percent",
    "es": "sla-99",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "disponibilidad/availability",
     "inactividad_mes/downtime_month_minutes",
@@ -19807,7 +19807,7 @@
    "descEs": "Nivel SLA 99.5%: minutos de inactividad permitidos por mes y año y presupuesto de error.",
    "en": "sla-99-5-percent",
    "es": "sla-99-5",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "disponibilidad/availability",
     "inactividad_mes/downtime_month_minutes",
@@ -19824,7 +19824,7 @@
    "descEs": "Nivel SLA 99.9%: minutos de inactividad permitidos por mes y año y presupuesto de error.",
    "en": "sla-99-9-percent",
    "es": "sla-99-9",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "disponibilidad/availability",
     "inactividad_mes/downtime_month_minutes",
@@ -19841,7 +19841,7 @@
    "descEs": "Nivel SLA 99.95%: minutos de inactividad permitidos por mes y año y presupuesto de error.",
    "en": "sla-99-95-percent",
    "es": "sla-99-95",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "disponibilidad/availability",
     "inactividad_mes/downtime_month_minutes",
@@ -19858,7 +19858,7 @@
    "descEs": "Nivel SLA 99.99%: minutos de inactividad permitidos por mes y año y presupuesto de error.",
    "en": "sla-99-99-percent",
    "es": "sla-99-99",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "disponibilidad/availability",
     "inactividad_mes/downtime_month_minutes",
@@ -19875,7 +19875,7 @@
    "descEs": "Nivel SLA 99.999%: minutos de inactividad permitidos por mes y año y presupuesto de error.",
    "en": "sla-99-999-percent",
    "es": "sla-99-999",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "disponibilidad/availability",
     "inactividad_mes/downtime_month_minutes",
@@ -19892,7 +19892,7 @@
    "descEs": "Costo de servidor pequeño: precio de ejemplo parametrizable y estimación mensual y anual.",
    "en": "small-server-cost",
    "es": "costo-servidor-pequeno",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "precio_base/base_price",
     "unidad/unit",
@@ -19909,7 +19909,7 @@
    "descEs": "Costo de servidor mediano: precio de ejemplo parametrizable y estimación mensual y anual.",
    "en": "medium-server-cost",
    "es": "costo-servidor-mediano",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "precio_base/base_price",
     "unidad/unit",
@@ -19926,7 +19926,7 @@
    "descEs": "Costo de servidor grande: precio de ejemplo parametrizable y estimación mensual y anual.",
    "en": "large-server-cost",
    "es": "costo-servidor-grande",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "precio_base/base_price",
     "unidad/unit",
@@ -19943,7 +19943,7 @@
    "descEs": "Costo de base de datos administrada: precio de ejemplo parametrizable y estimación mensual y anual.",
    "en": "database-cost",
    "es": "costo-base-datos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "precio_base/base_price",
     "unidad/unit",
@@ -19960,7 +19960,7 @@
    "descEs": "Costo de almacenamiento de objetos: precio de ejemplo parametrizable y estimación mensual y anual.",
    "en": "object-storage-cost",
    "es": "costo-almacenamiento-objetos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "precio_base/base_price",
     "unidad/unit",
@@ -19977,7 +19977,7 @@
    "descEs": "Costo de transferencia de salida: precio de ejemplo parametrizable y estimación mensual y anual.",
    "en": "egress-cost",
    "es": "costo-transferencia-salida",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "precio_base/base_price",
     "unidad/unit",
@@ -19994,7 +19994,7 @@
    "descEs": "Costo de balanceador de carga: precio de ejemplo parametrizable y estimación mensual y anual.",
    "en": "load-balancer-cost",
    "es": "costo-balanceador",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "precio_base/base_price",
     "unidad/unit",
@@ -20011,7 +20011,7 @@
    "descEs": "Costo de cache administrada: precio de ejemplo parametrizable y estimación mensual y anual.",
    "en": "cache-cost",
    "es": "costo-cache",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "precio_base/base_price",
     "unidad/unit",
@@ -20028,7 +20028,7 @@
    "descEs": "Costo de funciones sin servidor: precio de ejemplo parametrizable y estimación mensual y anual.",
    "en": "serverless-functions-cost",
    "es": "costo-funciones-sin-servidor",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "precio_base/base_price",
     "unidad/unit",
@@ -20045,7 +20045,7 @@
    "descEs": "Estrategia de despliegue azul-verde: pasos, porcentaje de tráfico por paso y riesgo.",
    "en": "blue-green-deployment",
    "es": "despliegue-azul-verde",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "pasos/steps",
     "trafico_en_paso/traffic_at_step",
@@ -20062,7 +20062,7 @@
    "descEs": "Estrategia de despliegue canario: pasos, porcentaje de tráfico por paso y riesgo.",
    "en": "canary-deployment",
    "es": "despliegue-canario",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "pasos/steps",
     "trafico_en_paso/traffic_at_step",
@@ -20079,7 +20079,7 @@
    "descEs": "Estrategia de despliegue progresivo: pasos, porcentaje de tráfico por paso y riesgo.",
    "en": "progressive-deployment",
    "es": "despliegue-progresivo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "pasos/steps",
     "trafico_en_paso/traffic_at_step",
@@ -20096,7 +20096,7 @@
    "descEs": "Estrategia de despliegue recrear: pasos, porcentaje de tráfico por paso y riesgo.",
    "en": "recreate-deployment",
    "es": "despliegue-recrear",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "pasos/steps",
     "trafico_en_paso/traffic_at_step",
@@ -20113,7 +20113,7 @@
    "descEs": "Estrategia de despliegue sombra: pasos, porcentaje de tráfico por paso y riesgo.",
    "en": "shadow-deployment",
    "es": "despliegue-sombra",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "pasos/steps",
     "trafico_en_paso/traffic_at_step",
@@ -20130,7 +20130,7 @@
    "descEs": "Estrategia de despliegue con banderas de función: pasos, porcentaje de tráfico por paso y riesgo.",
    "en": "feature-flag-deployment",
    "es": "despliegue-con-banderas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "pasos/steps",
     "trafico_en_paso/traffic_at_step",
@@ -20147,7 +20147,7 @@
    "descEs": "Escalado automático por uso de CPU: objetivo 70, réplicas necesarias y enfriamiento.",
    "en": "cpu-based-scaling",
    "es": "escalado-por-cpu",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "replicas_necesarias/replicas_needed",
     "debe_escalar/should_scale",
@@ -20164,7 +20164,7 @@
    "descEs": "Escalado automático por uso de memoria: objetivo 75, réplicas necesarias y enfriamiento.",
    "en": "memory-based-scaling",
    "es": "escalado-por-memoria",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "replicas_necesarias/replicas_needed",
     "debe_escalar/should_scale",
@@ -20181,7 +20181,7 @@
    "descEs": "Escalado automático por profundidad de cola por réplica: objetivo 100, réplicas necesarias y enfriamiento.",
    "en": "queue-based-scaling",
    "es": "escalado-por-cola",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "replicas_necesarias/replicas_needed",
     "debe_escalar/should_scale",
@@ -20198,7 +20198,7 @@
    "descEs": "Escalado automático por peticiones por segundo por réplica: objetivo 500, réplicas necesarias y enfriamiento.",
    "en": "request-based-scaling",
    "es": "escalado-por-peticiones",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "replicas_necesarias/replicas_needed",
     "debe_escalar/should_scale",
@@ -20215,7 +20215,7 @@
    "descEs": "Escalado automático por latencia en ms: objetivo 300, réplicas necesarias y enfriamiento.",
    "en": "latency-based-scaling",
    "es": "escalado-por-latencia",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "replicas_necesarias/replicas_needed",
     "debe_escalar/should_scale",
@@ -20232,7 +20232,7 @@
    "descEs": "Escalado automático por tasa de errores en %: objetivo 1, réplicas necesarias y enfriamiento.",
    "en": "error-based-scaling",
    "es": "escalado-por-errores",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "replicas_necesarias/replicas_needed",
     "debe_escalar/should_scale",
@@ -20249,7 +20249,7 @@
    "descEs": "Balanceo round robin (turnos): elegir servidor y simular la distribución de peticiones.",
    "en": "round-robin-balancing",
    "es": "balanceo-round-robin",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "elegir/choose",
     "distribuir/distribute",
@@ -20265,7 +20265,7 @@
    "descEs": "Balanceo menos conexiones: elegir servidor y simular la distribución de peticiones.",
    "en": "least-connections-balancing",
    "es": "balanceo-menos-conexiones",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "elegir/choose",
     "distribuir/distribute",
@@ -20281,7 +20281,7 @@
    "descEs": "Balanceo hash de IP: elegir servidor y simular la distribución de peticiones.",
    "en": "ip-hash-balancing",
    "es": "balanceo-hash-ip",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "elegir/choose",
     "distribuir/distribute",
@@ -20297,7 +20297,7 @@
    "descEs": "Balanceo ponderado por pesos: elegir servidor y simular la distribución de peticiones.",
    "en": "weighted-balancing",
    "es": "balanceo-ponderado",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "elegir/choose",
     "distribuir/distribute",
@@ -20313,7 +20313,7 @@
    "descEs": "Balanceo aleatorio con semilla: elegir servidor y simular la distribución de peticiones.",
    "en": "seeded-random-balancing",
    "es": "balanceo-aleatorio-con-semilla",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "elegir/choose",
     "distribuir/distribute",
@@ -20329,7 +20329,7 @@
    "descEs": "Balanceo menor latencia: elegir servidor y simular la distribución de peticiones.",
    "en": "least-latency-balancing",
    "es": "balanceo-menor-latencia",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "elegir/choose",
     "distribuir/distribute",
@@ -20345,7 +20345,7 @@
    "descEs": "Estrategia de cache cache-aside: operaciones, lecturas a base de datos y latencia media según aciertos.",
    "en": "cache-aside-strategy",
    "es": "estrategia-cache-aside",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "operaciones/operations",
     "lecturas_bd/db_reads",
@@ -20361,7 +20361,7 @@
    "descEs": "Estrategia de cache lectura directa (read-through): operaciones, lecturas a base de datos y latencia media según aciertos.",
    "en": "read-through-cache",
    "es": "cache-lectura-directa",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "operaciones/operations",
     "lecturas_bd/db_reads",
@@ -20377,7 +20377,7 @@
    "descEs": "Estrategia de cache escritura directa (write-through): operaciones, lecturas a base de datos y latencia media según aciertos.",
    "en": "write-through-cache",
    "es": "cache-escritura-directa",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "operaciones/operations",
     "lecturas_bd/db_reads",
@@ -20393,7 +20393,7 @@
    "descEs": "Estrategia de cache escritura diferida (write-back): operaciones, lecturas a base de datos y latencia media según aciertos.",
    "en": "write-back-cache",
    "es": "cache-escritura-diferida",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "operaciones/operations",
     "lecturas_bd/db_reads",
@@ -20409,7 +20409,7 @@
    "descEs": "Estrategia de cache escritura alrededor (write-around): operaciones, lecturas a base de datos y latencia media según aciertos.",
    "en": "write-around-cache",
    "es": "cache-escritura-alrededor",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "operaciones/operations",
     "lecturas_bd/db_reads",
@@ -20425,7 +20425,7 @@
    "descEs": "Estrategia de cache cache con TTL: operaciones, lecturas a base de datos y latencia media según aciertos.",
    "en": "ttl-cache",
    "es": "cache-con-ttl",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "operaciones/operations",
     "lecturas_bd/db_reads",
@@ -20441,7 +20441,7 @@
    "descEs": "Respaldo completo: espacio total según copias y cambios, y tiempo de restauración.",
    "en": "full-backup",
    "es": "respaldo-completo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "espacio_total/total_storage_gb",
     "tiempo_restauracion/restore_minutes",
@@ -20457,7 +20457,7 @@
    "descEs": "Respaldo incremental: espacio total según copias y cambios, y tiempo de restauración.",
    "en": "incremental-backup",
    "es": "respaldo-incremental",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "espacio_total/total_storage_gb",
     "tiempo_restauracion/restore_minutes",
@@ -20473,7 +20473,7 @@
    "descEs": "Respaldo diferencial: espacio total según copias y cambios, y tiempo de restauración.",
    "en": "differential-backup",
    "es": "respaldo-diferencial",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "espacio_total/total_storage_gb",
     "tiempo_restauracion/restore_minutes",
@@ -20489,7 +20489,7 @@
    "descEs": "Respaldo espejo: espacio total según copias y cambios, y tiempo de restauración.",
    "en": "mirror-backup",
    "es": "respaldo-espejo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "espacio_total/total_storage_gb",
     "tiempo_restauracion/restore_minutes",
@@ -20505,7 +20505,7 @@
    "descEs": "Respaldo 3-2-1: espacio total según copias y cambios, y tiempo de restauración.",
    "en": "backup-3-2-1",
    "es": "respaldo-3-2-1",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "espacio_total/total_storage_gb",
     "tiempo_restauracion/restore_minutes",
@@ -20521,7 +20521,7 @@
    "descEs": "Respaldo instantáneas: espacio total según copias y cambios, y tiempo de restauración.",
    "en": "snapshot-backup",
    "es": "respaldo-instantaneas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "espacio_total/total_storage_gb",
     "tiempo_restauracion/restore_minutes",
@@ -20537,7 +20537,7 @@
    "descEs": "Métrica de latencia p95: umbrales de aviso (300 ms) y crítico (800 ms).",
    "en": "p95-latency-metric",
    "es": "metrica-latencia-p95",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "umbrales/thresholds",
     "nivel/level",
@@ -20553,7 +20553,7 @@
    "descEs": "Métrica de tasa de errores: umbrales de aviso (1 %) y crítico (5 %).",
    "en": "error-rate-metric",
    "es": "metrica-tasa-errores",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "umbrales/thresholds",
     "nivel/level",
@@ -20569,7 +20569,7 @@
    "descEs": "Métrica de uso de CPU del servidor: umbrales de aviso (70 %) y crítico (90 %).",
    "en": "server-cpu-metric",
    "es": "metrica-uso-cpu-servidor",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "umbrales/thresholds",
     "nivel/level",
@@ -20585,7 +20585,7 @@
    "descEs": "Métrica de uso de memoria del servidor: umbrales de aviso (75 %) y crítico (90 %).",
    "en": "server-memory-metric",
    "es": "metrica-uso-memoria-servidor",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "umbrales/thresholds",
     "nivel/level",
@@ -20601,7 +20601,7 @@
    "descEs": "Métrica de uso de disco: umbrales de aviso (80 %) y crítico (95 %).",
    "en": "disk-usage-metric",
    "es": "metrica-uso-disco",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "umbrales/thresholds",
     "nivel/level",
@@ -20617,7 +20617,7 @@
    "descEs": "Métrica de conexiones activas: umbrales de aviso (800 conexiones) y crítico (1000 conexiones).",
    "en": "active-connections-metric",
    "es": "metrica-conexiones-activas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "umbrales/thresholds",
     "nivel/level",
@@ -20633,7 +20633,7 @@
    "descEs": "Métrica de profundidad de cola: umbrales de aviso (100 mensajes) y crítico (1000 mensajes).",
    "en": "queue-depth-metric",
    "es": "metrica-profundidad-cola",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "umbrales/thresholds",
     "nivel/level",
@@ -20649,7 +20649,7 @@
    "descEs": "Métrica de peticiones por segundo contra capacidad: umbrales de aviso (800 rps) y crítico (1000 rps).",
    "en": "requests-per-second-metric",
    "es": "metrica-peticiones-por-segundo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "umbrales/thresholds",
     "nivel/level",
@@ -20665,7 +20665,7 @@
    "descEs": "Métrica de saturación de hilos: umbrales de aviso (70 %) y crítico (90 %).",
    "en": "thread-saturation-metric",
    "es": "metrica-saturacion-hilos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "umbrales/thresholds",
     "nivel/level",
@@ -20681,7 +20681,7 @@
    "descEs": "Métrica de tiempo de respuesta de la base de datos: umbrales de aviso (100 ms) y crítico (500 ms).",
    "en": "db-response-time-metric",
    "es": "metrica-tiempo-respuesta-db",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "umbrales/thresholds",
     "nivel/level",
@@ -20697,7 +20697,7 @@
    "descEs": "Cola FIFO (primero en entrar, primero en salir): encolar, desencolar y ordenar mensajes de forma pura.",
    "en": "fifo-queue",
    "es": "cola-fifo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "encolar/enqueue",
     "desencolar/dequeue",
@@ -20713,7 +20713,7 @@
    "descEs": "Cola de prioridad: encolar, desencolar y ordenar mensajes de forma pura.",
    "en": "priority-queue",
    "es": "cola-de-prioridad",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "encolar/enqueue",
     "desencolar/dequeue",
@@ -20729,7 +20729,7 @@
    "descEs": "Cola con retraso: encolar, desencolar y ordenar mensajes de forma pura.",
    "en": "delay-queue",
    "es": "cola-con-retraso",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "encolar/enqueue",
     "desencolar/dequeue",
@@ -20745,7 +20745,7 @@
    "descEs": "Cola de mensajes muertos: encolar, desencolar y ordenar mensajes de forma pura.",
    "en": "dead-letter-queue",
    "es": "cola-de-muertos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "encolar/enqueue",
     "desencolar/dequeue",

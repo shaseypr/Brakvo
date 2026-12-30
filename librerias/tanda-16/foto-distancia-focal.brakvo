@@ -1,0 +1,65 @@
+// brakvo:es
+// modulo: foto-distancia-focal | focal-length | funciones: angulo_grados=angle_degrees, equivalente_35mm=equivalent_35mm, tipo=type, factor_desde_sensor=crop_from_sensor
+// Distancia focal: angulo horizontal = 2*atan(18/f) para sensor full frame de 36 mm de ancho; equivalente 35mm = focal x factor de recorte; factor = 36/ancho_sensor_mm. Tipo segun focal equivalente.
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea g = x / 2.0
+    si g < 1 { g = 1.0 }
+    para i en 0..40 { g = (g + x / g) / 2.0 }
+    retorna g
+}
+
+funcion _atan(x) {
+    si x > 1 { retorna 1.5707963267948966 - _atan(1.0 / x) }
+    si x < -1 { retorna -1.5707963267948966 - _atan(1.0 / x) }
+    sea z = x / (1 + _raiz(1 + x * x))
+    z = z / (1 + _raiz(1 + z * z))
+    sea t = z
+    sea s = z
+    para i en 1..10 { t = -t * z * z s = s + t / (2 * i + 1) }
+    retorna 4 * s
+}
+funcion _acos(x) {
+    si x > 1 { x = 1.0 }
+    si x < -1 { x = -1.0 }
+    si x == 0 { retorna 1.5707963267948966 }
+    si x > 0 { retorna _atan(_raiz(1 - x * x) / x) }
+    retorna 3.141592653589793 - _atan(_raiz(1 - x * x) / absoluto(x))
+}
+
+funcion angulo_grados(focal_mm) {
+    si focal_mm <= 0 { retorna 0 }
+    retorna 2 * _atan(18.0 / focal_mm) * 180.0 / 3.141592653589793
+}
+funcion equivalente_35mm(focal_mm, factor) { retorna focal_mm * factor }
+funcion tipo(focal_equivalente) {
+    si focal_equivalente < 24 { retorna "ultra gran angular" }
+    si focal_equivalente < 35 { retorna "gran angular" }
+    si focal_equivalente < 70 { retorna "normal" }
+    si focal_equivalente < 135 { retorna "tele corto" }
+    retorna "teleobjetivo"
+}
+funcion factor_desde_sensor(ancho_sensor_mm) {
+    si ancho_sensor_mm <= 0 { retorna 0 }
+    retorna 36.0 / ancho_sensor_mm
+}
+sea angle_degrees = angulo_grados
+sea equivalent_35mm = equivalente_35mm
+sea type = tipo
+sea crop_from_sensor = factor_desde_sensor
+prueba "foto-distancia-focal" {
+    afirma absoluto(angulo_grados(50) - 39.6) < 0.2
+    afirma absoluto(angulo_grados(24) - 73.7) < 0.2
+    afirma angulo_grados(16) > angulo_grados(85)
+    afirma equivalente_35mm(35, 1.5) == 52.5
+    afirma equivalente_35mm(50, 1) == 50
+    afirma tipo(16) == "ultra gran angular"
+    afirma tipo(28) == "gran angular"
+    afirma tipo(50) == "normal"
+    afirma tipo(85) == "tele corto"
+    afirma tipo(200) == "teleobjetivo"
+    afirma absoluto(factor_desde_sensor(23.5) - 1.5319) < 0.001
+    afirma absoluto(angle_degrees(50) - angulo_grados(50)) < 0.0001
+    afirma type(50) == "normal"
+}

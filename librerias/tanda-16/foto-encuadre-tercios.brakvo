@@ -1,0 +1,38 @@
+// brakvo:es
+// modulo: foto-encuadre-tercios | rule-of-thirds-framing | funciones: puntos=points, lineas_x=lines_x, lineas_y=lines_y, cerca_de_punto=near_point
+// Regla de tercios: lineas verticales en ancho/3 y 2*ancho/3, horizontales en alto/3 y 2*alto/3; los 4 cruces son los puntos fuertes. cerca_de_punto dice si (x, y) esta a la tolerancia o menos (distancia recta) de algun punto.
+funcion _raiz(x) { si x <= 0 { retorna 0 } sea g = x / 2 si g < 1 { g = 1 } para i en 0..40 { g = (g + x / g) / 2 } retorna g }
+funcion lineas_x(ancho) { retorna [ancho / 3, 2 * ancho / 3] }
+funcion lineas_y(alto) { retorna [alto / 3, 2 * alto / 3] }
+funcion puntos(ancho, alto) {
+    sea xs = lineas_x(ancho)
+    sea ys = lineas_y(alto)
+    retorna [[xs[0], ys[0]], [xs[1], ys[0]], [xs[0], ys[1]], [xs[1], ys[1]]]
+}
+funcion cerca_de_punto(x, y, ancho, alto, tolerancia) {
+    sea pts = puntos(ancho, alto)
+    para i en 0..4 {
+        sea dx = x - pts[i][0]
+        sea dy = y - pts[i][1]
+        si _raiz(dx * dx + dy * dy) <= tolerancia { retorna verdadero }
+    }
+    retorna falso
+}
+sea points = puntos
+sea lines_x = lineas_x
+sea lines_y = lineas_y
+sea near_point = cerca_de_punto
+prueba "foto-encuadre-tercios" {
+    afirma lineas_x(900) == [300, 600]
+    afirma lineas_y(600) == [200, 400]
+    afirma puntos(900, 600)[0] == [300, 200]
+    afirma puntos(900, 600)[3] == [600, 400]
+    afirma largo(puntos(900, 600)) == 4
+    afirma cerca_de_punto(300, 200, 900, 600, 10)
+    afirma cerca_de_punto(310, 200, 900, 600, 10)
+    afirma cerca_de_punto(450, 300, 900, 600, 10) == falso
+    afirma cerca_de_punto(600, 400, 900, 600, 0)
+    afirma points(900, 600)[1] == [600, 200]
+    afirma near_point(305, 205, 900, 600, 10)
+    afirma lines_x(900) == [300, 600]
+}

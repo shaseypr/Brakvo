@@ -1,0 +1,38 @@
+// brakvo:es
+// modulo: foto-profundidad-campo | depth-of-field | funciones: hiperfocal_m=hyperfocal_m, cerca_m=near_m, lejos_m=far_m, total_m=total_m
+// Profundidad de campo full frame, circulo de confusion c=0.029 mm: hiperfocal H=f^2/(N*c) en mm; cerca=sH/(H+s), lejos=sH/(H-s) con s distancia de enfoque en metros. Lejos -1 significa infinito (enfoque en o mas alla de H).
+funcion hiperfocal_m(focal_mm, apertura) {
+    si apertura <= 0 { retorna 0 }
+    retorna focal_mm * focal_mm / (apertura * 0.029) / 1000.0
+}
+funcion cerca_m(focal_mm, apertura, distancia_m) {
+    sea h = hiperfocal_m(focal_mm, apertura)
+    retorna distancia_m * h / (h + distancia_m)
+}
+funcion lejos_m(focal_mm, apertura, distancia_m) {
+    sea h = hiperfocal_m(focal_mm, apertura)
+    si distancia_m >= h { retorna -1 }
+    retorna distancia_m * h / (h - distancia_m)
+}
+funcion total_m(focal_mm, apertura, distancia_m) {
+    sea lejos = lejos_m(focal_mm, apertura, distancia_m)
+    si lejos < 0 { retorna -1 }
+    retorna lejos - cerca_m(focal_mm, apertura, distancia_m)
+}
+sea hyperfocal_m = hiperfocal_m
+sea near_m = cerca_m
+sea far_m = lejos_m
+sea total_m = total_m
+prueba "foto-profundidad-campo" {
+    afirma absoluto(hiperfocal_m(50, 8) - 10.7759) < 0.01
+    afirma hiperfocal_m(50, 16) < hiperfocal_m(50, 4)
+    afirma cerca_m(50, 8, 5) < 5
+    afirma lejos_m(50, 8, 5) > 5
+    afirma absoluto(cerca_m(50, 8, 5) - 3.415) < 0.01
+    afirma absoluto(lejos_m(50, 8, 5) - 9.33) < 0.05
+    afirma lejos_m(50, 8, 20) == -1
+    afirma total_m(50, 8, 20) == -1
+    afirma absoluto(total_m(50, 8, 5) - (lejos_m(50, 8, 5) - cerca_m(50, 8, 5))) < 0.0001
+    afirma absoluto(hyperfocal_m(50, 8) - hiperfocal_m(50, 8)) < 0.0001
+    afirma near_m(50, 8, 5) < 5
+}

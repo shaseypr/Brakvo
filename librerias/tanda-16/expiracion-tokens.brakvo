@@ -1,0 +1,31 @@
+// brakvo:es
+// modulo: expiracion-tokens | token-expiration | funciones: vigente=is_valid, restante=remaining_seconds, debe_renovar=should_refresh, ttl_recomendado=recommended_ttl_seconds
+// Expiracion de tokens en segundos (marcas tipo epoch): vigente(emitido_en, ahora, ttl) si ahora < emitido_en + ttl; restante(emitido_en, ahora, ttl) = max(0, emitido_en + ttl - ahora); debe_renovar(emitido_en, ahora, ttl) cuando queda 20% o menos del ttl (incluye ya expirado); ttl_recomendado(tipo): "acceso" 3600 (1 h), "sesion" 86400 (1 dia), "refresco" 2592000 (30 dias), otro 900 (15 min).
+funcion vigente(emitido_en, ahora, ttl) { retorna ahora < emitido_en + ttl }
+funcion restante(emitido_en, ahora, ttl) { retorna maximo(0, emitido_en + ttl - ahora) }
+funcion debe_renovar(emitido_en, ahora, ttl) { retorna restante(emitido_en, ahora, ttl) <= ttl * 0.2 }
+funcion ttl_recomendado(tipo_token) {
+    si tipo_token == "acceso" { retorna 3600 }
+    si tipo_token == "sesion" { retorna 86400 }
+    si tipo_token == "refresco" { retorna 2592000 }
+    retorna 900
+}
+sea is_valid = vigente
+sea remaining_seconds = restante
+sea should_refresh = debe_renovar
+sea recommended_ttl_seconds = ttl_recomendado
+prueba "expiracion-tokens" {
+    afirma vigente(1000, 1000, 3600)
+    afirma vigente(1000, 4599, 3600)
+    afirma vigente(1000, 4600, 3600) == falso
+    afirma restante(1000, 1600, 3600) == 3000
+    afirma restante(1000, 9999, 3600) == 0
+    afirma debe_renovar(1000, 4000, 3600)
+    afirma debe_renovar(1000, 1600, 3600) == falso
+    afirma debe_renovar(1000, 9999, 3600)
+    afirma ttl_recomendado("acceso") == 3600
+    afirma ttl_recomendado("refresco") == 2592000
+    afirma ttl_recomendado("otro-tipo") == 900
+    afirma is_valid(1000, 2000, 3600) && remaining_seconds(1000, 1600, 3600) == 3000
+    afirma should_refresh(1000, 4000, 3600) && recommended_ttl_seconds("sesion") == 86400
+}

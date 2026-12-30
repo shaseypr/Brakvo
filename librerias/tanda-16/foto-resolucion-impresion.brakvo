@@ -1,0 +1,36 @@
+// brakvo:es
+// modulo: foto-resolucion-impresion | print-resolution | funciones: pixeles_para=pixels_for, dpi_real=actual_dpi, tamano_max_pulg=max_size_inches, calidad=quality
+// Resolucion de impresion: pixeles = pulgadas x DPI; DPI real = pixeles/pulgadas; tamano maximo = pixeles/DPI deseado. Calidad: 300+ excelente, 200+ buena, 150+ aceptable, menos baja.
+funcion pixeles_para(pulgadas, dpi) { retorna entero(pulgadas * dpi + 0.5) }
+funcion dpi_real(pixeles, pulgadas) {
+    si pulgadas <= 0 { retorna 0 }
+    retorna pixeles / pulgadas
+}
+funcion tamano_max_pulg(pixeles, dpi) {
+    si dpi <= 0 { retorna 0 }
+    retorna pixeles / dpi
+}
+funcion calidad(dpi) {
+    si dpi >= 300 { retorna "excelente" }
+    si dpi >= 200 { retorna "buena" }
+    si dpi >= 150 { retorna "aceptable" }
+    retorna "baja"
+}
+sea pixels_for = pixeles_para
+sea actual_dpi = dpi_real
+sea max_size_inches = tamano_max_pulg
+sea quality = calidad
+prueba "foto-resolucion-impresion" {
+    afirma pixeles_para(10, 300) == 3000
+    afirma pixeles_para(8, 300) == 2400
+    afirma dpi_real(3000, 10) == 300
+    afirma dpi_real(2400, 12) == 200
+    afirma tamano_max_pulg(3000, 300) == 10
+    afirma tamano_max_pulg(6000, 300) == 20
+    afirma calidad(300) == "excelente"
+    afirma calidad(240) == "buena"
+    afirma calidad(150) == "aceptable"
+    afirma calidad(72) == "baja"
+    afirma pixels_for(10, 300) == 3000
+    afirma quality(300) == "excelente"
+}

@@ -1,0 +1,58 @@
+// brakvo:es
+// modulo: foto-exposicion | photo-exposure | funciones: ev=ev, pasos_entre=stops_between, iso_para=iso_for_stops, velocidad_equivalente=equivalent_shutter
+// Exposicion fotografica: EV = log2(N^2/t) con N apertura y t segundos (ISO 100). Un paso duplica o parte la luz: ISO x2^pasos; velocidad equivalente con pasos positivos de mas luz duplica el tiempo t x2^pasos.
+
+funcion _ln(x) {
+    si x <= 0 { retorna 0 }
+    sea k = 0
+    mientras x > 1.41421356237 { x = x / 2.0 k = k + 1 }
+    mientras x < 0.70710678118 { x = x * 2.0 k = k - 1 }
+    sea yy = (x - 1) / (x + 1)
+    sea y2 = yy * yy
+    sea t = yy
+    sea s = yy
+    para i en 1..12 { t = t * y2 s = s + t / (2 * i + 1) }
+    retorna k * 0.6931471805599453 + 2 * s
+}
+funcion _exp(x) {
+    sea k = entero(x / 0.6931471805599453)
+    sea r = x - k * 0.6931471805599453
+    sea t = 1.0
+    sea s = 1.0
+    para i en 1..14 { t = t * r / i s = s + t }
+    mientras k > 0 { s = s * 2.0 k = k - 1 }
+    mientras k < 0 { s = s / 2.0 k = k + 1 }
+    retorna s
+}
+funcion _potencia_real(x, e) { si x <= 0 { retorna 0 } retorna _exp(e * _ln(x)) }
+
+funcion _dos_a(pasos) {
+    sea r = 1.0
+    sea n = entero(absoluto(pasos))
+    para i en 0..n { r = r * 2.0 }
+    si pasos < 0 { retorna 1.0 / r }
+    retorna r
+}
+funcion ev(apertura, segundos) {
+    si apertura <= 0 || segundos <= 0 { retorna 0 }
+    retorna _ln(apertura * apertura / segundos) / 0.6931471805599453
+}
+funcion pasos_entre(ev1, ev2) { retorna ev2 - ev1 }
+funcion iso_para(iso_base, pasos) { retorna iso_base * _dos_a(pasos) }
+funcion velocidad_equivalente(segundos, pasos) { retorna segundos * _dos_a(pasos) }
+sea stops_between = pasos_entre
+sea iso_for_stops = iso_para
+sea equivalent_shutter = velocidad_equivalente
+prueba "foto-exposicion" {
+    afirma absoluto(ev(1, 1) - 0) < 0.001
+    afirma absoluto(ev(2, 1) - 2) < 0.001
+    afirma absoluto(ev(8, 1.0 / 125) - 12.97) < 0.05
+    afirma ev(16, 1.0 / 125) > ev(8, 1.0 / 125)
+    afirma pasos_entre(10, 13) == 3
+    afirma pasos_entre(13, 10) == -3
+    afirma iso_para(100, 2) == 400
+    afirma iso_para(400, -1) == 200
+    afirma absoluto(velocidad_equivalente(1.0 / 125, 1) - 1.0 / 62.5) < 0.0001
+    afirma iso_for_stops(100, 3) == 800
+    afirma stops_between(10, 12) == 2
+}

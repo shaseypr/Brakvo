@@ -1,0 +1,38 @@
+// brakvo:es
+// modulo: fases-sueno | sleep-cycles | funciones: ciclos=cycles, horas_para_ciclos=hours_for_cycles, despertar_desde=wake_from, dormir_para=sleep_for
+// Ciclos de sueno de 90 minutos: ciclos completos en unas horas, horas para N ciclos, hora de despertar sumando ciclos y hora de dormir restandolos (devuelven [hora, minuto], modulo 24 h).
+
+funcion _mod_pos(a, n) {
+    sea r = a - entero(a / n) * n
+    si r < 0 { r = r + n }
+    si r >= n { r = r - n }
+    retorna r
+}
+
+funcion ciclos(horas) { retorna entero(maximo(0, horas) * 60 / 90) }
+funcion horas_para_ciclos(n) { retorna n * 1.5 }
+funcion despertar_desde(h, m, n) {
+    sea total = entero(_mod_pos(h * 60 + m + n * 90, 1440))
+    retorna [entero(total / 60), total % 60]
+}
+funcion dormir_para(h, m, n) {
+    sea total = entero(_mod_pos(h * 60 + m - n * 90, 1440))
+    retorna [entero(total / 60), total % 60]
+}
+sea cycles = ciclos
+sea hours_for_cycles = horas_para_ciclos
+sea wake_from = despertar_desde
+sea sleep_for = dormir_para
+prueba "fases-sueno" {
+    afirma ciclos(7.5) == 5
+    afirma ciclos(8) == 5
+    afirma ciclos(1) == 0
+    afirma horas_para_ciclos(5) == 7.5
+    afirma horas_para_ciclos(6) == 9
+    afirma despertar_desde(23, 0, 5) == [6, 30]
+    afirma despertar_desde(22, 30, 6) == [7, 30]
+    afirma dormir_para(7, 0, 5) == [23, 30]
+    afirma dormir_para(6, 30, 5) == [23, 0]
+    afirma cycles(7.5) == 5
+    afirma wake_from(23, 0, 5) == [6, 30]
+}

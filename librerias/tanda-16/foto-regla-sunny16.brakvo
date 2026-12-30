@@ -1,0 +1,50 @@
+// brakvo:es
+// modulo: foto-regla-sunny16 | sunny-16-rule | funciones: velocidad=shutter, apertura_para=aperture_for, ev_sol=sun_ev, descripcion=description
+// Regla Sunny 16: en sol directo, apertura f/16 y velocidad 1/ISO segundos (ISO 100 -> 1/100). EV del sol directo aprox 15 (a ISO 100). apertura_para(ev, iso) despeja N de EV = log2(N^2/t) con t = 1/iso: N = raiz(2^ev / iso).
+
+funcion _raiz(x) { si x <= 0 { retorna 0 } sea g = x / 2 si g < 1 { g = 1 } para i en 0..40 { g = (g + x / g) / 2 } retorna g }
+funcion _ln(x) {
+    si x <= 0 { retorna -999 }
+    sea k = 0
+    mientras x > 1.5 { x = x / 2 k = k + 1 }
+    mientras x < 0.75 { x = x * 2 k = k - 1 }
+    sea t = (x - 1) / (x + 1)
+    sea t2 = t * t
+    sea termino = t
+    sea suma = 0
+    para i en 0..30 { suma = suma + termino / (2 * i + 1) termino = termino * t2 }
+    retorna 2 * suma + k * 0.6931471805599453
+}
+funcion _exp(x) {
+    sea termino = 1
+    sea suma = 1
+    para i en 1..60 { termino = termino * x / i suma = suma + termino }
+    retorna suma
+}
+funcion _potencia(base, exponente) { retorna _exp(exponente * _ln(base)) }
+funcion _log2(x) { retorna _ln(x) / 0.6931471805599453 }
+funcion _log10(x) { retorna _ln(x) / 2.302585092994046 }
+funcion _techo(v) { si v == entero(v) { retorna entero(v) } si v > 0 { retorna entero(v) + 1 } retorna entero(v) }
+funcion _piso(v) { si v >= 0 { retorna entero(v) } si v == entero(v) { retorna entero(v) } retorna entero(v) - 1 }
+
+funcion velocidad(iso) { retorna 1 / iso }
+funcion apertura_para(ev, iso) { retorna _raiz(_potencia(2, ev) / iso) }
+funcion ev_sol() { retorna 15 }
+funcion descripcion() { retorna "Sol directo: f/16 con velocidad 1/ISO (ISO 100 -> 1/100)" }
+sea shutter = velocidad
+sea aperture_for = apertura_para
+sea sun_ev = ev_sol
+sea description = descripcion
+prueba "foto-regla-sunny16" {
+    afirma absoluto(velocidad(100) - 0.01) < 0.0001
+    afirma absoluto(velocidad(400) - 0.0025) < 0.0001
+    afirma absoluto(velocidad(800) - 0.00125) < 0.0001
+    afirma ev_sol() == 15
+    afirma absoluto(apertura_para(15, 100) - 18.1) < 0.05
+    afirma absoluto(apertura_para(15, 128) - 16) < 0.01
+    afirma absoluto(apertura_para(11, 100) - 4.53) < 0.01
+    afirma descripcion() == "Sol directo: f/16 con velocidad 1/ISO (ISO 100 -> 1/100)"
+    afirma absoluto(shutter(200) - 0.005) < 0.0001
+    afirma sun_ev() == 15
+    afirma description() == descripcion()
+}

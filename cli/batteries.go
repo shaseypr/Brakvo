@@ -339,8 +339,20 @@ func installBatteries(in *interp, g *env) {
 }
 
 func isPrivateIP(ip net.IP) bool {
-	return ip.IsLoopback() || ip.IsPrivate() || ip.IsLinkLocalUnicast() ||
-		ip.IsLinkLocalMulticast() || ip.IsUnspecified() || ip.IsMulticast()
+	if ip.IsLoopback() || ip.IsPrivate() || ip.IsLinkLocalUnicast() ||
+		ip.IsLinkLocalMulticast() || ip.IsUnspecified() || ip.IsMulticast() {
+		return true
+	}
+	if ip4 := ip.To4(); ip4 != nil {
+		// 100.64.0.0/10 (CGNAT) y 198.18.0.0/15 (benchmarking)
+		if ip4[0] == 100 && ip4[1]&0xc0 == 64 {
+			return true
+		}
+		if ip4[0] == 198 && (ip4[1] == 18 || ip4[1] == 19) {
+			return true
+		}
+	}
+	return false
 }
 
 func (in *interp) httpClient(p pos) (*http.Client, error) {

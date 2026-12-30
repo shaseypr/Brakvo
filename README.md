@@ -7,7 +7,7 @@
 Propietario/Dueño: Israel Requena Arzuaga.
 © 2026 Israel Requena Arzuaga. Todos los derechos reservados. Licencia propietaria Brakvo desde v0.4 (ver [LICENSE](LICENSE), [NOTICE.md](NOTICE.md) y [TRADEMARK.md](TRADEMARK.md)).
 
-**0.4.0-dev.1 — compila nativo/WASM, baterías seguras, segun y estructuras.**
+**0.4.0-dev.2 — compila nativo/WASM, baterías seguras, segun y estructuras.**
 Brakvo ejecuta y compila programas `.brakvo` con su propio lexer, parser e
 intérprete en Go (`cli/`), **sin Blood y sin `BRAKVO_BLOOD`**. Escribe en
 español (`funcion`, `sea`, `si`, `segun`, `estructura`, `retorna`…) con

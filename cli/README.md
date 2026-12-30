@@ -1,4 +1,4 @@
-# Brakvo 0.4.0-dev.1 — independent CLI
+# Brakvo 0.4.0-dev.2 — independent CLI
 
 **Brakvo — a super-safe language created in Juncos, Puerto Rico. Owner: Israel Requena Arzuaga, from Juncos, Puerto Rico.**
 © 2026 Israel Requena Arzuaga. All rights reserved. Proprietary license (see ../LICENSE).

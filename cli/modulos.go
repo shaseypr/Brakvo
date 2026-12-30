@@ -294,6 +294,7 @@ func registerLibs() {
 	libDefs = append(libDefs, tanda4LibDefs...)
 	libDefs = append(libDefs, tanda5LibDefs...)
 	libDefs = append(libDefs, tanda6LibDefs...)
+	libDefs = append(libDefs, tanda7LibDefs...)
 	libByName = map[string]*libDef{}
 	for _, def := range libDefs {
 		for _, name := range append([]string{def.es, def.en}, def.aliases...) {

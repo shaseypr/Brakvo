@@ -1,0 +1,48 @@
+// brakvo:es
+// modulo: salud-escolar | school-health | funciones: imc=bmi,categoria_imc=bmi_category,agua_diaria_litros=daily_water_liters,sueno_recomendado_horas=sleep_hours
+// Salud escolar: IMC, agua diaria y horas de sueno recomendadas por edad.
+
+funcion imc(peso_kg, altura_m) {
+    si altura_m <= 0 { retorna 0 }
+    retorna peso_kg * 1.0 / (altura_m * altura_m)
+}
+
+funcion categoria_imc(valor) {
+    si valor <= 0 { retorna "invalido" }
+    si valor < 18.5 { retorna "bajo peso" }
+    si valor < 25 { retorna "normal" }
+    si valor < 30 { retorna "sobrepeso" }
+    retorna "obesidad"
+}
+
+funcion agua_diaria_litros(peso_kg) {
+    si peso_kg <= 0 { retorna 0 }
+    retorna peso_kg * 0.035
+}
+
+funcion sueno_recomendado_horas(edad) {
+    si edad < 1 { retorna [12, 16] }
+    si edad < 6 { retorna [10, 13] }
+    si edad < 13 { retorna [9, 12] }
+    si edad < 18 { retorna [8, 10] }
+    si edad < 65 { retorna [7, 9] }
+    retorna [7, 8]
+}
+
+sea bmi = imc
+sea bmi_category = categoria_imc
+sea daily_water_liters = agua_diaria_litros
+sea sleep_hours = sueno_recomendado_horas
+
+prueba "salud-escolar" {
+    afirma absoluto(imc(70, 1.75) - 22.857) < 0.01
+    afirma imc(70, 0) == 0
+    afirma categoria_imc(17) == "bajo peso"
+    afirma categoria_imc(22) == "normal"
+    afirma categoria_imc(27) == "sobrepeso"
+    afirma categoria_imc(35) == "obesidad"
+    afirma absoluto(agua_diaria_litros(70) - 2.45) < 0.001
+    afirma sueno_recomendado_horas(10) == [9, 12]
+    afirma sueno_recomendado_horas(30) == [7, 9]
+    afirma bmi_category(22) == "normal"
+}

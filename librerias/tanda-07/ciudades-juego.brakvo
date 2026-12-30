@@ -1,0 +1,40 @@
+// brakvo:es
+// modulo: ciudades-juego | city-game | funciones: poblacion=population,impuestos=tax_income,felicidad=happiness,energia_neta=net_energy
+// Ciudad: población, impuestos, felicidad y energía.
+
+funcion poblacion(casas, habitantes_por_casa, ocupacion_pct) {
+    sea pct = maximo(0, minimo(100, ocupacion_pct))
+    retorna entero(maximo(0, casas) * maximo(0, habitantes_por_casa) * pct * 1.0 / 100)
+}
+
+funcion impuestos(poblacion_total, ingreso_medio, tasa_pct) {
+    retorna maximo(0, poblacion_total) * maximo(0, ingreso_medio) * maximo(0, tasa_pct) * 1.0 / 100
+}
+
+funcion felicidad(servicios, desempleo_pct, contaminacion) {
+    sea valor = 50 + servicios - desempleo_pct - contaminacion
+    retorna maximo(0, minimo(100, valor))
+}
+
+funcion energia_neta(generada, consumida) {
+    retorna generada - consumida
+}
+
+sea population = poblacion
+sea tax_income = impuestos
+sea happiness = felicidad
+sea net_energy = energia_neta
+
+prueba "ciudades-juego" {
+    afirma poblacion(100, 4, 75) == 300
+    afirma poblacion(10, 3, 100) == 30
+    afirma impuestos(1000, 2000, 10) == 200000
+    afirma impuestos(0, 2000, 10) == 0
+    afirma felicidad(20, 5, 5) == 60
+    afirma felicidad(99, 0, 0) == 100
+    afirma felicidad(0, 99, 99) == 0
+    afirma energia_neta(500, 300) == 200
+    afirma energia_neta(100, 300) == -200
+    afirma population(10, 2, 50) == 10
+    afirma net_energy(10, 10) == 0
+}

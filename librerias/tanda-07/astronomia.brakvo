@@ -1,0 +1,52 @@
+// brakvo:es
+// modulo: astronomia | astronomy | funciones: distancia_luz_km=light_distance_km,anios_luz_a_km=light_years_to_km,fase_luna=moon_phase,es_bisiesto=is_leap_year
+// Astronomia: distancias de la luz, fases de la Luna y anos bisiestos.
+
+funcion distancia_luz_km(segundos) {
+    si segundos < 0 { retorna 0 }
+    retorna 299792.458 * segundos
+}
+
+funcion anios_luz_a_km(anios) {
+    si anios < 0 { retorna 0 }
+    retorna anios * 9460730472580.8
+}
+
+funcion fase_luna(dia_ciclo) {
+    sea d = dia_ciclo % 29.53
+    si d < 1.85 { retorna "nueva" }
+    si d < 5.54 { retorna "creciente" }
+    si d < 9.23 { retorna "cuarto creciente" }
+    si d < 12.92 { retorna "gibosa creciente" }
+    si d < 16.61 { retorna "llena" }
+    si d < 20.30 { retorna "gibosa menguante" }
+    si d < 23.99 { retorna "cuarto menguante" }
+    si d < 27.68 { retorna "menguante" }
+    retorna "nueva"
+}
+
+funcion es_bisiesto(anio) {
+    si anio % 400 == 0 { retorna verdadero }
+    si anio % 100 == 0 { retorna falso }
+    retorna anio % 4 == 0
+}
+
+sea light_distance_km = distancia_luz_km
+sea light_years_to_km = anios_luz_a_km
+sea moon_phase = fase_luna
+sea is_leap_year = es_bisiesto
+
+prueba "astronomia" {
+    afirma absoluto(distancia_luz_km(1) - 299792.458) < 0.001
+    afirma distancia_luz_km(0) == 0
+    afirma absoluto(anios_luz_a_km(1) - 9460730472580.8) < 1
+    afirma fase_luna(0) == "nueva"
+    afirma fase_luna(7) == "cuarto creciente"
+    afirma fase_luna(14.8) == "llena"
+    afirma fase_luna(22) == "cuarto menguante"
+    afirma es_bisiesto(2024) == verdadero
+    afirma es_bisiesto(2023) == falso
+    afirma es_bisiesto(2000) == verdadero
+    afirma es_bisiesto(1900) == falso
+    afirma moon_phase(14.8) == "llena"
+}

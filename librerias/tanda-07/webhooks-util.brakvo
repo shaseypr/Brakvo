@@ -1,0 +1,55 @@
+// brakvo:es
+// modulo: webhooks-util | webhook-tools | funciones: firma=sign,verificar=verify,reintento_seg=retry_delay_sec,cabeceras=headers
+// Webhooks: firmar (hash simple determinista), verificar y reintentar con espera creciente.
+
+funcion _hash(texto_entrada) {
+    sea h = 5381
+    para c en texto_entrada {
+        sea v = 0
+        sea i = 0
+        para letra en "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 ._-:/{}[]," {
+            si c == letra { v = i + 1 }
+            i = i + 1
+        }
+        h = (h * 33 + v) % 1000000007
+    }
+    retorna h
+}
+
+funcion firma(secreto, cuerpo) {
+    retorna "bk1=" + texto(_hash(secreto + "." + cuerpo))
+}
+
+funcion verificar(secreto, cuerpo, firma_dada) {
+    retorna firma(secreto, cuerpo) == firma_dada
+}
+
+funcion reintento_seg(intento) {
+    si intento < 1 { retorna 30 }
+    sea espera = 30
+    para i en 1..intento { espera = espera * 2 }
+    retorna minimo(3600, espera)
+}
+
+funcion cabeceras(evento, firma_dada) {
+    retorna {"X-Brakvo-Evento": evento, "X-Brakvo-Firma": firma_dada, "Content-Type": "application/json"}
+}
+
+sea sign = firma
+sea verify = verificar
+sea retry_delay_sec = reintento_seg
+sea headers = cabeceras
+
+prueba "webhooks-util" {
+    sea f = firma("secreto123", "venta creada")
+    afirma verificar("secreto123", "venta creada", f)
+    afirma !verificar("secreto123", "venta borrada", f)
+    afirma !verificar("otro", "venta creada", f)
+    afirma firma("a", "b") == firma("a", "b")
+    afirma reintento_seg(1) == 30
+    afirma reintento_seg(2) == 60
+    afirma reintento_seg(3) == 120
+    afirma reintento_seg(20) == 3600
+    afirma cabeceras("venta", f)["X-Brakvo-Evento"] == "venta"
+    afirma verify("s", "c", sign("s", "c"))
+}

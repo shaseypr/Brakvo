@@ -1,0 +1,38 @@
+// brakvo:es
+// modulo: habilidades | skills | funciones: enfriamiento_restante=cooldown_left,escalar=scale,desbloqueada=unlocked,puntos_necesarios=points_needed
+// Habilidades: enfriamiento, escala y desbloqueo.
+
+funcion enfriamiento_restante(ultimo_uso, ahora, enfriamiento) {
+    retorna maximo(0, ultimo_uso + enfriamiento - ahora)
+}
+
+funcion escalar(base, nivel, por_nivel) {
+    retorna base + maximo(0, nivel - 1) * por_nivel
+}
+
+funcion desbloqueada(nivel, nivel_requerido) {
+    retorna nivel >= nivel_requerido
+}
+
+funcion puntos_necesarios(puntos_actuales, costo) {
+    retorna maximo(0, costo - puntos_actuales)
+}
+
+sea cooldown_left = enfriamiento_restante
+sea scale = escalar
+sea unlocked = desbloqueada
+sea points_needed = puntos_necesarios
+
+prueba "habilidades" {
+    afirma enfriamiento_restante(10, 12, 5) == 3
+    afirma enfriamiento_restante(10, 99, 5) == 0
+    afirma escalar(100, 3, 10) == 120
+    afirma escalar(100, 1, 10) == 100
+    afirma desbloqueada(5, 5) == verdadero
+    afirma desbloqueada(4, 5) == falso
+    afirma puntos_necesarios(30, 50) == 20
+    afirma puntos_necesarios(99, 50) == 0
+    afirma cooldown_left(0, 2, 10) == 8
+    afirma scale(10, 2, 5) == 15
+    afirma unlocked(9, 3) == verdadero
+}

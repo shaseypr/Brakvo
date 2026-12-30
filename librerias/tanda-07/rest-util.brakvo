@@ -1,0 +1,48 @@
+// brakvo:es
+// modulo: rest-util | rest-tools | funciones: metodo_para=method_for,estado_para=status_for,coleccion_url=collection_url,recurso_url=resource_url
+// REST: metodos y estados por accion, y URLs de recursos.
+
+funcion metodo_para(accion) {
+    si accion == "crear" { retorna "POST" }
+    si accion == "leer" || accion == "listar" { retorna "GET" }
+    si accion == "actualizar" { retorna "PUT" }
+    si accion == "parcial" { retorna "PATCH" }
+    si accion == "borrar" { retorna "DELETE" }
+    retorna ""
+}
+
+funcion estado_para(accion) {
+    si accion == "crear" { retorna 201 }
+    si accion == "borrar" { retorna 204 }
+    si accion == "no_encontrado" { retorna 404 }
+    si accion == "sin_permiso" { retorna 403 }
+    si accion == "invalido" { retorna 422 }
+    retorna 200
+}
+
+funcion coleccion_url(base, recurso) {
+    retorna base + "/" + recurso
+}
+
+funcion recurso_url(base, recurso, id) {
+    retorna base + "/" + recurso + "/" + texto(id)
+}
+
+sea method_for = metodo_para
+sea status_for = estado_para
+sea collection_url = coleccion_url
+sea resource_url = recurso_url
+
+prueba "rest-util" {
+    afirma metodo_para("crear") == "POST"
+    afirma metodo_para("listar") == "GET"
+    afirma metodo_para("borrar") == "DELETE"
+    afirma metodo_para("otra") == ""
+    afirma estado_para("crear") == 201
+    afirma estado_para("borrar") == 204
+    afirma estado_para("no_encontrado") == 404
+    afirma estado_para("leer") == 200
+    afirma coleccion_url("https://api.ejemplo.com", "cursos") == "https://api.ejemplo.com/cursos"
+    afirma recurso_url("https://api.ejemplo.com", "cursos", 7) == "https://api.ejemplo.com/cursos/7"
+    afirma method_for("parcial") == "PATCH"
+}

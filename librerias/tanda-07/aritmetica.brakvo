@@ -1,0 +1,64 @@
+// brakvo:es
+// modulo: aritmetica | arithmetic | funciones: suma_lista=sum_list,promedio=average,mayor=max_of,menor=min_of,ordenar=sort_numbers
+// Aritmetica: suma de listas, promedio, mayor, menor y orden de numeros.
+
+funcion suma_lista(numeros) {
+    sea suma = 0
+    para n en numeros { suma = suma + n }
+    retorna suma
+}
+
+funcion promedio(numeros) {
+    si largo(numeros) == 0 { retorna 0 }
+    retorna suma_lista(numeros) * 1.0 / largo(numeros)
+}
+
+funcion mayor(numeros) {
+    si largo(numeros) == 0 { retorna 0 }
+    sea m = numeros[0]
+    para n en numeros { m = maximo(m, n) }
+    retorna m
+}
+
+funcion menor(numeros) {
+    si largo(numeros) == 0 { retorna 0 }
+    sea m = numeros[0]
+    para n en numeros { m = minimo(m, n) }
+    retorna m
+}
+
+funcion ordenar(numeros) {
+    sea salida = []
+    para n en numeros { salida = agregar(salida, n) }
+    sea total = largo(salida)
+    para i en 0..total {
+        para j en 0..(total - i - 1) {
+            si salida[j] > salida[j + 1] {
+                sea temporal = salida[j]
+                salida[j] = salida[j + 1]
+                salida[j + 1] = temporal
+            }
+        }
+    }
+    retorna salida
+}
+
+sea sum_list = suma_lista
+sea average = promedio
+sea max_of = mayor
+sea min_of = menor
+sea sort_numbers = ordenar
+
+prueba "aritmetica" {
+    afirma suma_lista([1, 2, 3, 4]) == 10
+    afirma suma_lista([]) == 0
+    afirma promedio([10, 20, 30]) == 20
+    afirma promedio([1, 2]) == 1.5
+    afirma promedio([]) == 0
+    afirma mayor([3, 9, 4]) == 9
+    afirma menor([3, 9, 4]) == 3
+    afirma ordenar([5, 1, 4, 2, 3]) == [1, 2, 3, 4, 5]
+    afirma ordenar([]) == []
+    afirma sum_list([7, 8]) == 15
+    afirma sort_numbers([2, 1]) == [1, 2]
+}

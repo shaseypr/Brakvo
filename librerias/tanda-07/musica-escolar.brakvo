@@ -1,0 +1,52 @@
+// brakvo:es
+// modulo: musica-escolar | school-music | funciones: pulsos_compas=beats_per_measure,duracion_nota_ms=note_duration_ms,tempo_nombre=tempo_name
+// Musica escolar: pulsos por compas, duracion de notas y nombres de tempo.
+
+funcion pulsos_compas(compas) {
+    si compas == "2/4" { retorna 2 }
+    si compas == "3/4" { retorna 3 }
+    si compas == "4/4" { retorna 4 }
+    si compas == "6/8" { retorna 6 }
+    si compas == "12/8" { retorna 12 }
+    retorna 0
+}
+
+funcion duracion_nota_ms(nota, bpm) {
+    si bpm <= 0 { retorna 0 }
+    sea pulso = 60000.0 / bpm
+    si nota == "redonda" { retorna pulso * 4 }
+    si nota == "blanca" { retorna pulso * 2 }
+    si nota == "negra" { retorna pulso }
+    si nota == "corchea" { retorna pulso / 2 }
+    si nota == "semicorchea" { retorna pulso / 4 }
+    retorna 0
+}
+
+funcion tempo_nombre(bpm) {
+    si bpm <= 0 { retorna "invalido" }
+    si bpm < 60 { retorna "largo" }
+    si bpm < 76 { retorna "adagio" }
+    si bpm < 108 { retorna "andante" }
+    si bpm < 132 { retorna "allegro" }
+    si bpm < 168 { retorna "vivace" }
+    retorna "presto"
+}
+
+sea beats_per_measure = pulsos_compas
+sea note_duration_ms = duracion_nota_ms
+sea tempo_name = tempo_nombre
+
+prueba "musica-escolar" {
+    afirma pulsos_compas("3/4") == 3
+    afirma pulsos_compas("4/4") == 4
+    afirma pulsos_compas("6/8") == 6
+    afirma pulsos_compas("x") == 0
+    afirma duracion_nota_ms("negra", 60) == 1000
+    afirma duracion_nota_ms("blanca", 60) == 2000
+    afirma duracion_nota_ms("corchea", 120) == 250
+    afirma duracion_nota_ms("redonda", 120) == 2000
+    afirma tempo_nombre(50) == "largo"
+    afirma tempo_nombre(90) == "andante"
+    afirma tempo_nombre(120) == "allegro"
+    afirma tempo_name(200) == "presto"
+}

@@ -1,0 +1,44 @@
+// brakvo:es
+// modulo: ritmo | rhythm | funciones: ms_por_pulso=ms_per_beat,pulsos_en=pulses_in,patron=pattern,es_sincopa=is_syncopated
+// Ritmo: milisegundos por pulso, pulsos en un tiempo, patrones y sincopa.
+
+funcion ms_por_pulso(bpm) {
+    si bpm <= 0 { retorna 0 }
+    retorna 60000.0 / bpm
+}
+
+funcion pulsos_en(segundos, bpm) {
+    si segundos < 0 || bpm <= 0 { retorna 0 }
+    retorna segundos * bpm / 60.0
+}
+
+funcion patron(pulsos) {
+    sea salida = []
+    para i en 0..maximo(0, entero(pulsos)) {
+        si i == 0 { salida = agregar(salida, 2) } sino { salida = agregar(salida, 1) }
+    }
+    retorna salida
+}
+
+funcion es_sincopa(posicion) {
+    sea fraccion = posicion - entero(posicion)
+    retorna absoluto(fraccion - 0.5) < 0.001
+}
+
+sea ms_per_beat = ms_por_pulso
+sea pulses_in = pulsos_en
+sea pattern = patron
+sea is_syncopated = es_sincopa
+
+prueba "ritmo" {
+    afirma ms_por_pulso(60) == 1000
+    afirma ms_por_pulso(120) == 500
+    afirma ms_por_pulso(0) == 0
+    afirma pulsos_en(60, 120) == 120
+    afirma pulsos_en(30, 60) == 30
+    afirma patron(4) == [2, 1, 1, 1]
+    afirma patron(0) == []
+    afirma es_sincopa(1.5) == verdadero
+    afirma es_sincopa(2) == falso
+    afirma pattern(3) == [2, 1, 1]
+}

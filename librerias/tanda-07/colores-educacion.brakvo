@@ -1,0 +1,74 @@
+// brakvo:es
+// modulo: colores-educacion | color-education | funciones: hex_a_rgb=hex_to_rgb,rgb_a_hex=rgb_to_hex,aclarar=lighten,nombre=name_of
+// Colores: conversion hex/RGB, aclarar hacia blanco y nombre basico.
+
+funcion _valor_hex(c) {
+    sea digitos = "0123456789ABCDEF"
+    para i en 0..16 {
+        si digitos[i] == c { retorna i }
+    }
+    sea minusculas = "0123456789abcdef"
+    para i en 0..16 {
+        si minusculas[i] == c { retorna i }
+    }
+    retorna 0
+}
+
+funcion _par_hex(texto_hex, inicio) {
+    retorna _valor_hex(texto_hex[inicio]) * 16 + _valor_hex(texto_hex[inicio + 1])
+}
+
+funcion hex_a_rgb(hex) {
+    sea h = hex
+    si largo(h) == 7 && h[0] == "#" {
+        retorna [_par_hex(h, 1), _par_hex(h, 3), _par_hex(h, 5)]
+    }
+    si largo(h) == 6 {
+        retorna [_par_hex(h, 0), _par_hex(h, 2), _par_hex(h, 4)]
+    }
+    retorna [0, 0, 0]
+}
+
+funcion _hex2(n) {
+    sea v = entero(maximo(0, minimo(255, n)))
+    sea digitos = "0123456789ABCDEF"
+    retorna digitos[entero(v / 16)] + digitos[v % 16]
+}
+
+funcion rgb_a_hex(r, g, b) {
+    retorna "#" + _hex2(r) + _hex2(g) + _hex2(b)
+}
+
+funcion aclarar(rgb, factor) {
+    sea f = maximo(0, minimo(1, factor))
+    retorna [entero(rgb[0] + (255 - rgb[0]) * f + 0.5), entero(rgb[1] + (255 - rgb[1]) * f + 0.5), entero(rgb[2] + (255 - rgb[2]) * f + 0.5)]
+}
+
+funcion nombre(rgb) {
+    si rgb == [255, 0, 0] { retorna "rojo" }
+    si rgb == [0, 255, 0] { retorna "verde" }
+    si rgb == [0, 0, 255] { retorna "azul" }
+    si rgb == [255, 255, 255] { retorna "blanco" }
+    si rgb == [0, 0, 0] { retorna "negro" }
+    si rgb == [255, 255, 0] { retorna "amarillo" }
+    retorna "otro"
+}
+
+sea hex_to_rgb = hex_a_rgb
+sea rgb_to_hex = rgb_a_hex
+sea lighten = aclarar
+sea name_of = nombre
+
+prueba "colores-educacion" {
+    afirma hex_a_rgb("#FF8000") == [255, 128, 0]
+    afirma hex_a_rgb("00FF00") == [0, 255, 0]
+    afirma hex_a_rgb("#ff0000") == [255, 0, 0]
+    afirma hex_a_rgb("mal") == [0, 0, 0]
+    afirma rgb_a_hex(255, 128, 0) == "#FF8000"
+    afirma rgb_a_hex(0, 0, 0) == "#000000"
+    afirma aclarar([0, 0, 0], 1) == [255, 255, 255]
+    afirma aclarar([100, 100, 100], 0) == [100, 100, 100]
+    afirma nombre([255, 0, 0]) == "rojo"
+    afirma nombre([1, 2, 3]) == "otro"
+    afirma hex_to_rgb("#0000FF") == [0, 0, 255]
+}

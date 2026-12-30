@@ -1,0 +1,45 @@
+// brakvo:es
+// modulo: logica-ninos | kids-logic | funciones: siguiente_numero=next_number,es_par=is_even,es_impar=is_odd,patron_colores=color_pattern
+// Logica para ninos: siguiente numero de una serie, pares, impares y colores.
+
+funcion siguiente_numero(serie) {
+    si largo(serie) == 0 { retorna 0 }
+    si largo(serie) == 1 { retorna serie[0] + 1 }
+    sea paso = serie[largo(serie) - 1] - serie[largo(serie) - 2]
+    retorna serie[largo(serie) - 1] + paso
+}
+
+funcion es_par(n) {
+    retorna entero(n) % 2 == 0
+}
+
+funcion es_impar(n) {
+    retorna entero(n) % 2 != 0
+}
+
+funcion patron_colores(colores, cantidad) {
+    si largo(colores) == 0 { retorna [] }
+    sea salida = []
+    para i en 0..maximo(0, entero(cantidad)) {
+        salida = agregar(salida, colores[i % largo(colores)])
+    }
+    retorna salida
+}
+
+sea next_number = siguiente_numero
+sea is_even = es_par
+sea is_odd = es_impar
+sea color_pattern = patron_colores
+
+prueba "logica-ninos" {
+    afirma siguiente_numero([2, 4, 6]) == 8
+    afirma siguiente_numero([10, 7, 4]) == 1
+    afirma siguiente_numero([5]) == 6
+    afirma siguiente_numero([]) == 0
+    afirma es_par(4) == verdadero
+    afirma es_par(7) == falso
+    afirma es_impar(7) == verdadero
+    afirma es_impar(8) == falso
+    afirma patron_colores(["rojo", "azul"], 5) == ["rojo", "azul", "rojo", "azul", "rojo"]
+    afirma color_pattern([], 3) == []
+}

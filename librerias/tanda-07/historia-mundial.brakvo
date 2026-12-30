@@ -1,0 +1,54 @@
+// brakvo:es
+// modulo: historia-mundial | world-history | funciones: eventos=events,era=era_of,siglo=century_of,entre=between
+// Historia mundial: eventos, eras, siglos y rangos de anos.
+
+funcion eventos() {
+    retorna [
+        [-776, "primeros Juegos Olimpicos"],
+        [476, "caida del Imperio romano"],
+        [1492, "llegada a America"],
+        [1789, "Revolucion francesa"],
+        [1914, "Primera Guerra Mundial"],
+        [1945, "fin de la Segunda Guerra Mundial"],
+        [1969, "llegada a la Luna"],
+        [1989, "caida del Muro de Berlin"]
+    ]
+}
+
+funcion era(anio) {
+    si anio < 476 { retorna "antigua" }
+    si anio < 1492 { retorna "media" }
+    si anio < 1789 { retorna "moderna" }
+    retorna "contemporanea"
+}
+
+funcion siglo(anio) {
+    si anio > 0 { retorna entero((anio - 1) / 100) + 1 }
+    si anio < 0 { retorna -(entero((-anio - 1) / 100) + 1) }
+    retorna 0
+}
+
+funcion entre(anio, inicio, fin) {
+    retorna anio >= minimo(inicio, fin) && anio <= maximo(inicio, fin)
+}
+
+sea events = eventos
+sea era_of = era
+sea century_of = siglo
+sea between = entre
+
+prueba "historia-mundial" {
+    afirma largo(eventos()) == 8
+    afirma eventos()[6] == [1969, "llegada a la Luna"]
+    afirma era(100) == "antigua"
+    afirma era(1000) == "media"
+    afirma era(1600) == "moderna"
+    afirma era(2026) == "contemporanea"
+    afirma siglo(1969) == 20
+    afirma siglo(-776) == -8
+    afirma siglo(0) == 0
+    afirma entre(1950, 1900, 2000) == verdadero
+    afirma entre(1850, 1900, 2000) == falso
+    afirma era_of(476) == "media"
+    afirma between(2000, 2000, 1990) == verdadero
+}

@@ -1,0 +1,55 @@
+// brakvo:es
+// modulo: rubricas | rubrics | funciones: crear=create,total=total_points,nivel=level,promedio_criterios=criteria_average
+// Rubricas: crear criterios, totales, niveles y promedios por criterio.
+
+funcion crear(criterios, max_por_criterio) {
+    sea salida = []
+    para c en criterios { salida = agregar(salida, {"criterio": c, "maximo": max_por_criterio}) }
+    retorna salida
+}
+
+funcion total(puntos) {
+    sea suma = 0
+    para p en puntos { suma = suma + p }
+    retorna suma
+}
+
+funcion nivel(porcentaje) {
+    si porcentaje >= 90 { retorna "excelente" }
+    si porcentaje >= 75 { retorna "bueno" }
+    si porcentaje >= 60 { retorna "aceptable" }
+    retorna "a mejorar"
+}
+
+funcion promedio_criterios(evaluaciones) {
+    sea salida = []
+    si largo(evaluaciones) == 0 { retorna salida }
+    sea n = largo(evaluaciones[0])
+    para j en 0..n {
+        sea suma = 0
+        para ev en evaluaciones { suma = suma + ev[j] }
+        salida = agregar(salida, suma * 1.0 / largo(evaluaciones))
+    }
+    retorna salida
+}
+
+sea create = crear
+sea total_points = total
+sea level = nivel
+sea criteria_average = promedio_criterios
+
+prueba "rubricas" {
+    sea r = crear(["contenido", "ortografia", "presentacion"], 10)
+    afirma largo(r) == 3
+    afirma r[0]["maximo"] == 10
+    afirma total([8, 9, 10]) == 27
+    afirma total([]) == 0
+    afirma nivel(95) == "excelente"
+    afirma nivel(80) == "bueno"
+    afirma nivel(60) == "aceptable"
+    afirma nivel(40) == "a mejorar"
+    sea prom = promedio_criterios([[8, 6], [10, 8]])
+    afirma prom[0] == 9.0
+    afirma prom[1] == 7.0
+    afirma total_points([5, 5]) == 10
+}

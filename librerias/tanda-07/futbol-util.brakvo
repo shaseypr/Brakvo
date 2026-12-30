@@ -1,0 +1,42 @@
+// brakvo:es
+// modulo: futbol-util | soccer-utils | funciones: puntos=points,probabilidad_gol=xg_probability,fuera_de_juego=is_offside,formacion=formation_positions
+// Futbol: puntos, probabilidad de gol, fuera de juego y formacion.
+
+funcion puntos(ganados, empatados) {
+    retorna maximo(0, ganados) * 3 + maximo(0, empatados)
+}
+
+funcion probabilidad_gol(distancia_m, angulo_grados) {
+    si distancia_m < 0 { retorna 0 }
+    sea p = 0.9 - distancia_m * 0.03 + angulo_grados * 0.004
+    retorna maximo(0.01, minimo(0.95, p))
+}
+
+funcion fuera_de_juego(pos_atacante, pos_penultimo_defensor, pos_balon) {
+    retorna pos_atacante > pos_penultimo_defensor && pos_atacante > pos_balon
+}
+
+funcion formacion(defensas, medios, delanteros) {
+    si defensas + medios + delanteros != 10 { retorna [] }
+    si defensas < 0 || medios < 0 || delanteros < 0 { retorna [] }
+    retorna [1, defensas, medios, delanteros]
+}
+
+sea points = puntos
+sea xg_probability = probabilidad_gol
+sea is_offside = fuera_de_juego
+sea formation_positions = formacion
+
+prueba "futbol-util" {
+    afirma puntos(10, 5) == 35
+    afirma puntos(0, 0) == 0
+    afirma absoluto(probabilidad_gol(10, 25) - 0.7) < 0.001
+    afirma probabilidad_gol(40, 5) == 0.01
+    afirma fuera_de_juego(80, 75, 70) == verdadero
+    afirma fuera_de_juego(80, 75, 85) == falso
+    afirma fuera_de_juego(70, 75, 60) == falso
+    afirma formacion(4, 4, 2) == [1, 4, 4, 2]
+    afirma formacion(4, 3, 2) == []
+    afirma points(3, 2) == 11
+    afirma is_offside(90, 80, 80) == verdadero
+}

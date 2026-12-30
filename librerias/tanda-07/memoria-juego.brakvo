@@ -1,0 +1,42 @@
+// brakvo:es
+// modulo: memoria-juego | memory-game | funciones: parejas=pairs,es_pareja=is_match,intentos_esperados=expected_moves,puntuacion=score
+// Juego de memoria: parejas, aciertos y puntuación.
+
+funcion parejas(cartas) {
+    retorna entero(maximo(0, cartas) / 2)
+}
+
+funcion es_pareja(carta_a, carta_b) {
+    retorna carta_a == carta_b
+}
+
+funcion intentos_esperados(cantidad_parejas) {
+    si cantidad_parejas <= 0 { retorna 0 }
+    retorna maximo(cantidad_parejas * 1.0, cantidad_parejas * 1.6137)
+}
+
+funcion puntuacion(aciertos, intentos, segundos) {
+    sea fallos = maximo(0, intentos - aciertos)
+    retorna maximo(0, aciertos * 100 - fallos * 10 - entero(maximo(0, segundos)))
+}
+
+sea pairs = parejas
+sea is_match = es_pareja
+sea expected_moves = intentos_esperados
+sea score = puntuacion
+
+prueba "memoria-juego" {
+    afirma parejas(12) == 6
+    afirma parejas(7) == 3
+    afirma parejas(0) == 0
+    afirma es_pareja("sol", "sol") == verdadero
+    afirma es_pareja("sol", "luna") == falso
+    afirma absoluto(intentos_esperados(10) - 16.137) < 0.001
+    afirma intentos_esperados(0) == 0
+    afirma puntuacion(6, 8, 20) == 560
+    afirma puntuacion(6, 6, 0) == 600
+    afirma puntuacion(0, 99, 99) == 0
+    afirma pairs(20) == 10
+    afirma is_match(3, 3) == verdadero
+    afirma score(2, 3, 5) == 185
+}

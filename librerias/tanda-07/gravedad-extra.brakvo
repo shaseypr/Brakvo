@@ -1,0 +1,54 @@
+// brakvo:es
+// modulo: gravedad-extra | extra-gravity | funciones: aceleracion=acceleration,peso=weight,velocidad_terminal=terminal_velocity,velocidad_orbita=orbit_velocity
+// Gravedad: planetas, peso, velocidad terminal y órbita.
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea g = x * 1.0 / 2
+    si g < 1 { g = 1 }
+    para i en 0..30 { g = (g + x * 1.0 / g) / 2 }
+    retorna g
+}
+
+funcion aceleracion(planeta) {
+    si planeta == "luna" { retorna 1.62 }
+    si planeta == "marte" { retorna 3.71 }
+    si planeta == "venus" { retorna 8.87 }
+    si planeta == "mercurio" { retorna 3.7 }
+    si planeta == "jupiter" { retorna 24.79 }
+    retorna 9.8
+}
+
+funcion peso(masa, planeta) {
+    retorna maximo(0, masa) * aceleracion(planeta)
+}
+
+funcion velocidad_terminal(masa, area, coeficiente) {
+    si masa <= 0 || area <= 0 || coeficiente <= 0 { retorna 0 }
+    retorna _raiz(2 * masa * 9.8 / (1.225 * area * coeficiente))
+}
+
+funcion velocidad_orbita(gravedad, radio) {
+    si gravedad <= 0 || radio <= 0 { retorna 0 }
+    retorna _raiz(gravedad * radio)
+}
+
+sea acceleration = aceleracion
+sea weight = peso
+sea terminal_velocity = velocidad_terminal
+sea orbit_velocity = velocidad_orbita
+
+prueba "gravedad-extra" {
+    afirma aceleracion("tierra") == 9.8
+    afirma aceleracion("luna") == 1.62
+    afirma aceleracion("marte") == 3.71
+    afirma aceleracion("otro") == 9.8
+    afirma peso(10, "tierra") == 98
+    afirma absoluto(peso(10, "luna") - 16.2) < 0.001
+    afirma absoluto(velocidad_terminal(25, 1, 1) - 20) < 0.001
+    afirma velocidad_terminal(0, 1, 1) == 0
+    afirma absoluto(velocidad_orbita(10, 10) - 10) < 0.001
+    afirma velocidad_orbita(10, 0) == 0
+    afirma acceleration("jupiter") == 24.79
+    afirma absoluto(weight(1, "venus") - 8.87) < 0.001
+}

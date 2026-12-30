@@ -1,0 +1,46 @@
+// brakvo:es
+// modulo: oleadas | waves | funciones: enemigos=enemy_count,escala_vida=health_scale,descanso=rest_time,es_jefe=is_boss_wave
+// Oleadas: enemigos, escala de vida, descanso y jefe.
+
+funcion enemigos(oleada, base) {
+    si oleada < 1 { retorna 0 }
+    sea total = base + (oleada - 1) * 2
+    si es_jefe(oleada) { total = total + 1 }
+    retorna total
+}
+
+funcion escala_vida(oleada) {
+    si oleada < 1 { retorna 1 }
+    retorna 1 + (oleada - 1) * 0.15
+}
+
+funcion descanso(oleada) {
+    si oleada < 1 { retorna 0 }
+    si es_jefe(oleada) { retorna 30 }
+    retorna minimo(25, 10 + oleada)
+}
+
+funcion es_jefe(oleada) {
+    retorna oleada >= 1 && oleada % 5 == 0
+}
+
+sea enemy_count = enemigos
+sea health_scale = escala_vida
+sea rest_time = descanso
+sea is_boss_wave = es_jefe
+
+prueba "oleadas" {
+    afirma enemigos(1, 5) == 5
+    afirma enemigos(3, 5) == 9
+    afirma enemigos(5, 5) == 14
+    afirma enemigos(0, 5) == 0
+    afirma escala_vida(1) == 1
+    afirma absoluto(escala_vida(11) - 2.5) < 0.001
+    afirma descanso(1) == 11
+    afirma descanso(5) == 30
+    afirma descanso(20) == 30
+    afirma es_jefe(10) == verdadero
+    afirma es_jefe(7) == falso
+    afirma enemy_count(2, 4) == 6
+    afirma is_boss_wave(15) == verdadero
+}

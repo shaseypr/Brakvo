@@ -1,0 +1,38 @@
+// brakvo:es
+// modulo: orquestacion-util | orchestration-tools | funciones: replicas=replicas_for,listas_percent=ready_percent,paso_actualizacion=rolling_step
+// Orquestacion: replicas, porcentaje listo y pasos de actualizacion.
+
+funcion replicas(peticiones, por_replica) {
+    si peticiones <= 0 { retorna 1 }
+    si por_replica <= 0 { retorna 1 }
+    sea q = entero(peticiones / por_replica)
+    si q * por_replica < peticiones { q = q + 1 }
+    retorna maximo(1, q)
+}
+
+funcion listas_percent(listas, total) {
+    si total <= 0 { retorna 0 }
+    retorna maximo(0, minimo(100, listas * 100 / total))
+}
+
+funcion paso_actualizacion(total_replicas, porcentaje) {
+    si total_replicas <= 0 { retorna 0 }
+    retorna maximo(1, entero(total_replicas * porcentaje / 100))
+}
+
+sea replicas_for = replicas
+sea ready_percent = listas_percent
+sea rolling_step = paso_actualizacion
+
+prueba "orquestacion-util" {
+    afirma replicas(900, 300) == 3
+    afirma replicas(901, 300) == 4
+    afirma replicas(0, 300) == 1
+    afirma listas_percent(3, 4) == 75
+    afirma listas_percent(3, 0) == 0
+    afirma paso_actualizacion(10, 25) == 2
+    afirma paso_actualizacion(4, 25) == 1
+    afirma paso_actualizacion(2, 10) == 1
+    afirma paso_actualizacion(0, 25) == 0
+    afirma replicas_for(100, 100) == 1
+}

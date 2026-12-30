@@ -1,0 +1,40 @@
+// brakvo:es
+// modulo: pociones | potions | funciones: curacion=healing,duracion=duration,mezcla=mix,costo=craft_cost
+// Pociones: curación, duración, mezcla y costo.
+
+funcion curacion(vida_actual, vida_maxima, cantidad) {
+    retorna minimo(vida_maxima, maximo(0, vida_actual) + maximo(0, cantidad))
+}
+
+funcion duracion(nivel) {
+    retorna 30 + maximo(0, nivel) * 15
+}
+
+funcion mezcla(potencia_a, potencia_b) {
+    retorna (maximo(0, potencia_a) + maximo(0, potencia_b)) * 1.0 / 2 * 1.1
+}
+
+funcion costo(precios_ingredientes, multiplicador) {
+    sea total = 0
+    para p en precios_ingredientes { total = total + maximo(0, p) }
+    retorna total * maximo(0, multiplicador)
+}
+
+sea healing = curacion
+sea duration = duracion
+sea mix = mezcla
+sea craft_cost = costo
+
+prueba "pociones" {
+    afirma curacion(50, 100, 20) == 70
+    afirma curacion(80, 100, 50) == 100
+    afirma duracion(0) == 30
+    afirma duracion(2) == 60
+    afirma absoluto(mezcla(100, 100) - 110) < 0.001
+    afirma absoluto(mezcla(40, 60) - 55) < 0.001
+    afirma costo([10, 5], 2) == 30
+    afirma costo([], 5) == 0
+    afirma healing(10, 100, 5) == 15
+    afirma duration(1) == 45
+    afirma craft_cost([3], 3) == 9
+}

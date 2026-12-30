@@ -1,0 +1,73 @@
+// brakvo:es
+// modulo: dominios | domains | funciones: valido=is_valid,tld=tld_of,subdominio=subdomain_of,raiz=root_domain
+// Dominios: validar, TLD, subdominio y raiz.
+
+funcion _partes(dominio) {
+    sea salida = []
+    sea actual = ""
+    para c en dominio {
+        si c == "." { salida = agregar(salida, actual); actual = "" } sino { actual = actual + c }
+    }
+    salida = agregar(salida, actual)
+    retorna salida
+}
+
+funcion _es_letra(c) {
+    para l en "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ" { si c == l { retorna verdadero } }
+    retorna falso
+}
+
+funcion valido(dominio) {
+    sea partes = _partes(dominio)
+    si largo(partes) < 2 { retorna falso }
+    para p en partes {
+        si largo(p) == 0 { retorna falso }
+        para c en p {
+            si !_es_letra(c) && c != "-" {
+                sea digito = falso
+                para d en "0123456789" { si c == d { digito = verdadero } }
+                si !digito { retorna falso }
+            }
+        }
+    }
+    retorna largo(partes[largo(partes) - 1]) >= 2
+}
+
+funcion tld(dominio) {
+    sea partes = _partes(dominio)
+    retorna partes[largo(partes) - 1]
+}
+
+funcion subdominio(dominio) {
+    sea partes = _partes(dominio)
+    si largo(partes) < 3 { retorna "" }
+    sea salida = partes[0]
+    para i en 1..(largo(partes) - 2) { salida = salida + "." + partes[i] }
+    retorna salida
+}
+
+funcion raiz(dominio) {
+    sea partes = _partes(dominio)
+    si largo(partes) < 2 { retorna dominio }
+    retorna partes[largo(partes) - 2] + "." + partes[largo(partes) - 1]
+}
+
+sea is_valid = valido
+sea tld_of = tld
+sea subdomain_of = subdominio
+sea root_domain = raiz
+
+prueba "dominios" {
+    afirma valido("tiralepr.com")
+    afirma valido("www.brakvo.pages.dev")
+    afirma !valido("sinpunto")
+    afirma !valido("mal..com")
+    afirma !valido("con espacio.com")
+    afirma !valido("ejemplo.c")
+    afirma tld("www.brakvo.pages.dev") == "dev"
+    afirma subdominio("www.brakvo.pages.dev") == "www.brakvo"
+    afirma subdominio("tiralepr.com") == ""
+    afirma raiz("www.brakvo.pages.dev") == "pages.dev"
+    afirma raiz("tiralepr.com") == "tiralepr.com"
+    afirma root_domain("api.deunapr.com") == "deunapr.com"
+}

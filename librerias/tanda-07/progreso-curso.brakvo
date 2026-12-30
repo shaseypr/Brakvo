@@ -1,0 +1,44 @@
+// brakvo:es
+// modulo: progreso-curso | course-progress | funciones: porcentaje=percent_complete,restantes=remaining_lessons,ritmo=lessons_per_day,dias_estimados=estimated_days
+// Progreso de curso: porcentaje completado, ritmo y dias estimados.
+
+funcion porcentaje(hechas, total) {
+    si total <= 0 { retorna 0 }
+    retorna maximo(0, minimo(100, hechas * 100 / total))
+}
+
+funcion restantes(hechas, total) {
+    retorna maximo(0, total - hechas)
+}
+
+funcion ritmo(hechas, dias) {
+    si dias <= 0 { retorna 0 }
+    retorna hechas * 1.0 / dias
+}
+
+funcion dias_estimados(restantes_n, por_dia) {
+    si restantes_n <= 0 { retorna 0 }
+    si por_dia <= 0 { retorna 0 }
+    sea q = entero(restantes_n / por_dia)
+    si q * por_dia < restantes_n { q = q + 1 }
+    retorna q
+}
+
+sea percent_complete = porcentaje
+sea remaining_lessons = restantes
+sea lessons_per_day = ritmo
+sea estimated_days = dias_estimados
+
+prueba "progreso-curso" {
+    afirma porcentaje(15, 20) == 75
+    afirma porcentaje(25, 20) == 100
+    afirma porcentaje(5, 0) == 0
+    afirma restantes(15, 20) == 5
+    afirma restantes(25, 20) == 0
+    afirma ritmo(10, 4) == 2.5
+    afirma ritmo(10, 0) == 0
+    afirma dias_estimados(5, 2) == 3
+    afirma dias_estimados(6, 2) == 3
+    afirma dias_estimados(0, 2) == 0
+    afirma percent_complete(1, 4) == 25
+}

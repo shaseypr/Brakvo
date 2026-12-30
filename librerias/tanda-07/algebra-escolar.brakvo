@@ -1,0 +1,55 @@
+// brakvo:es
+// modulo: algebra-escolar | school-algebra | funciones: despejar_x=solve_x,evaluar=evaluate,pendiente=slope,cuadratica=quadratic
+// Algebra escolar: despejar x, evaluar polinomios, pendiente y cuadraticas.
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea r = x * 1.0
+    para i en 0..40 { r = (r + x / r) / 2 }
+    retorna r
+}
+
+funcion despejar_x(a, b) {
+    si a == 0 { retorna 0 }
+    retorna -b * 1.0 / a
+}
+
+funcion evaluar(coeficientes, x) {
+    sea resultado = 0
+    para c en coeficientes { resultado = resultado * x + c }
+    retorna resultado
+}
+
+funcion pendiente(x1, y1, x2, y2) {
+    si x2 == x1 { retorna 0 }
+    retorna (y2 - y1) * 1.0 / (x2 - x1)
+}
+
+funcion cuadratica(a, b, c) {
+    si a == 0 { retorna [] }
+    sea discriminante = b * b - 4 * a * c
+    si discriminante < 0 { retorna [] }
+    sea raiz_disc = _raiz(discriminante)
+    retorna [(-b + raiz_disc) / (2.0 * a), (-b - raiz_disc) / (2.0 * a)]
+}
+
+sea solve_x = despejar_x
+sea evaluate = evaluar
+sea slope = pendiente
+sea quadratic = cuadratica
+
+prueba "algebra-escolar" {
+    afirma despejar_x(2, -10) == 5
+    afirma despejar_x(4, 8) == -2
+    afirma despejar_x(0, 8) == 0
+    afirma evaluar([2, -3, 1], 4) == 21
+    afirma evaluar([5], 99) == 5
+    afirma pendiente(0, 0, 4, 8) == 2
+    afirma pendiente(2, 1, 2, 9) == 0
+    afirma absoluto(cuadratica(1, -5, 6)[0] - 3) < 0.001
+    afirma absoluto(cuadratica(1, -5, 6)[1] - 2) < 0.001
+    afirma cuadratica(1, 0, 1) == []
+    afirma cuadratica(0, 2, 1) == []
+    afirma solve_x(3, -9) == 3
+    afirma slope(1, 2, 3, 8) == 3
+}

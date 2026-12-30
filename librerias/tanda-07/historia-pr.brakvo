@@ -1,0 +1,51 @@
+// brakvo:es
+// modulo: historia-pr | puerto-rico-history | funciones: eventos=events,anio_de=year_of,siglo=century_of,hace_anos=years_ago
+// Historia de Puerto Rico: eventos clave, siglos y anos transcurridos.
+
+funcion eventos() {
+    retorna [
+        [1493, "llegada de Colon"],
+        [1508, "fundacion de Caparra"],
+        [1868, "Grito de Lares"],
+        [1873, "abolicion de la esclavitud"],
+        [1898, "guerra hispanoamericana"],
+        [1917, "ciudadania estadounidense"],
+        [1952, "Estado Libre Asociado"],
+        [2017, "huracan Maria"]
+    ]
+}
+
+funcion anio_de(nombre) {
+    para evento en eventos() {
+        si evento[1] == nombre { retorna evento[0] }
+    }
+    retorna 0
+}
+
+funcion siglo(anio) {
+    si anio <= 0 { retorna 0 }
+    retorna entero((anio - 1) / 100) + 1
+}
+
+funcion hace_anos(anio, anio_actual) {
+    retorna anio_actual - anio
+}
+
+sea events = eventos
+sea year_of = anio_de
+sea century_of = siglo
+sea years_ago = hace_anos
+
+prueba "historia-pr" {
+    afirma largo(eventos()) == 8
+    afirma eventos()[0] == [1493, "llegada de Colon"]
+    afirma anio_de("Grito de Lares") == 1868
+    afirma anio_de("huracan Maria") == 2017
+    afirma anio_de("otro") == 0
+    afirma siglo(1493) == 15
+    afirma siglo(2000) == 20
+    afirma siglo(2001) == 21
+    afirma hace_anos(1952, 2026) == 74
+    afirma year_of("Estado Libre Asociado") == 1952
+    afirma century_of(1868) == 19
+}

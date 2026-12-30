@@ -1,0 +1,49 @@
+// brakvo:es
+// modulo: vehiculos-juego | game-vehicles | funciones: aceleracion=acceleration,velocidad_maxima=top_speed,distancia_frenada=braking_distance,consumo=fuel_use
+// Vehiculos de juego: aceleracion, velocidad maxima, frenada y consumo.
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea r = x * 1.0
+    para i en 0..30 { r = (r + x / r) / 2 }
+    retorna r
+}
+
+funcion aceleracion(velocidad_final, velocidad_inicial, segundos) {
+    si segundos <= 0 { retorna 0 }
+    retorna (velocidad_final - velocidad_inicial) * 1.0 / segundos
+}
+
+funcion velocidad_maxima(potencia_hp, peso_kg) {
+    si potencia_hp <= 0 || peso_kg <= 0 { retorna 0 }
+    retorna _raiz(potencia_hp * 1000.0 / peso_kg) * 10
+}
+
+funcion distancia_frenada(velocidad_kmh, friccion) {
+    si velocidad_kmh <= 0 || friccion <= 0 { retorna 0 }
+    sea v = velocidad_kmh / 3.6
+    retorna v * v / (2 * 9.81 * friccion)
+}
+
+funcion consumo(distancia_km, litros_por_100km) {
+    si distancia_km <= 0 || litros_por_100km <= 0 { retorna 0 }
+    retorna distancia_km * litros_por_100km / 100
+}
+
+sea acceleration = aceleracion
+sea top_speed = velocidad_maxima
+sea braking_distance = distancia_frenada
+sea fuel_use = consumo
+
+prueba "vehiculos-juego" {
+    afirma aceleracion(30, 10, 4) == 5
+    afirma aceleracion(30, 10, 0) == 0
+    afirma absoluto(velocidad_maxima(250, 1000) - 158.11) < 0.1
+    afirma velocidad_maxima(0, 1000) == 0
+    afirma absoluto(distancia_frenada(36, 0.5) - 10.19) < 0.1
+    afirma distancia_frenada(0, 0.8) == 0
+    afirma consumo(250, 8) == 20
+    afirma consumo(0, 8) == 0
+    afirma acceleration(20, 0, 5) == 4
+    afirma fuel_use(100, 6.5) == 6.5
+}

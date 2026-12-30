@@ -1,0 +1,43 @@
+// brakvo:es
+// modulo: granjas-juego | farming-game | funciones: crecimiento=growth,cosecha=harvest_yield,precio_venta=sell_price,agua_necesaria=water_needed
+// Granja: crecimiento, cosecha, precio y riego.
+
+funcion crecimiento(dias, dias_totales) {
+    si dias_totales <= 0 { retorna 100 }
+    retorna maximo(0, minimo(100, dias * 100.0 / dias_totales))
+}
+
+funcion cosecha(parcelas, rendimiento_por_parcela, bono_pct) {
+    retorna maximo(0, parcelas) * maximo(0, rendimiento_por_parcela) * (1 + maximo(0, bono_pct) * 1.0 / 100)
+}
+
+funcion precio_venta(precio_base, calidad) {
+    si calidad == "plata" { retorna precio_base * 1.25 }
+    si calidad == "oro" { retorna precio_base * 1.5 }
+    si calidad == "iridio" { retorna precio_base * 2 }
+    retorna precio_base
+}
+
+funcion agua_necesaria(parcelas, agua_por_parcela, lluvia_pct) {
+    sea pct = maximo(0, minimo(100, lluvia_pct))
+    retorna maximo(0, parcelas) * maximo(0, agua_por_parcela) * (1 - pct * 1.0 / 100)
+}
+
+sea growth = crecimiento
+sea harvest_yield = cosecha
+sea sell_price = precio_venta
+sea water_needed = agua_necesaria
+
+prueba "granjas-juego" {
+    afirma crecimiento(5, 10) == 50
+    afirma crecimiento(99, 10) == 100
+    afirma cosecha(10, 5, 20) == 60
+    afirma cosecha(10, 5, 0) == 50
+    afirma precio_venta(100, "normal") == 100
+    afirma precio_venta(100, "oro") == 150
+    afirma precio_venta(100, "iridio") == 200
+    afirma agua_necesaria(10, 2, 50) == 10
+    afirma agua_necesaria(10, 2, 100) == 0
+    afirma growth(1, 4) == 25
+    afirma sell_price(80, "plata") == 100
+}

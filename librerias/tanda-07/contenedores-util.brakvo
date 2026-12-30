@@ -1,0 +1,57 @@
+// brakvo:es
+// modulo: contenedores-util | container-tools | funciones: nombre_valido=is_valid_name,memoria_mb=memory_mb,cpu_limite=cpu_limit
+// Contenedores: nombres, memoria y limites de CPU.
+
+funcion nombre_valido(nombre) {
+    si largo(nombre) == 0 || largo(nombre) > 63 { retorna falso }
+    sea validos = "abcdefghijklmnopqrstuvwxyz0123456789-_"
+    para c en nombre {
+        sea ok = falso
+        para v en validos { si c == v { ok = verdadero } }
+        si !ok { retorna falso }
+    }
+    sea primero = nombre[0]
+    si primero == "-" || primero == "_" { retorna falso }
+    retorna verdadero
+}
+
+funcion memoria_mb(texto_mem) {
+    sea n = largo(texto_mem)
+    si n == 0 { retorna 0 }
+    sea ultimo = texto_mem[n - 1]
+    sea digitos = texto_mem
+    sea factor = 1
+    si ultimo == "g" || ultimo == "G" { factor = 1024; digitos = "" ; para i en 0..(n - 1) { digitos = digitos + texto_mem[i] } }
+    si ultimo == "m" || ultimo == "M" { digitos = "" ; para i en 0..(n - 1) { digitos = digitos + texto_mem[i] } }
+    sea valor = 0
+    para c en digitos {
+        sea v = 0 - 1
+        sea d = 0
+        para digito en "0123456789" { si c == digito { v = d }; d = d + 1 }
+        si v < 0 { retorna 0 }
+        valor = valor * 10 + v
+    }
+    retorna valor * factor
+}
+
+funcion cpu_limite(nucleos, porcentaje) {
+    retorna nucleos * porcentaje * 10
+}
+
+sea is_valid_name = nombre_valido
+sea memory_mb = memoria_mb
+sea cpu_limit = cpu_limite
+
+prueba "contenedores-util" {
+    afirma nombre_valido("brakvo-web_1")
+    afirma !nombre_valido("Brakvo Web")
+    afirma !nombre_valido("-mal")
+    afirma !nombre_valido("")
+    afirma memoria_mb("512m") == 512
+    afirma memoria_mb("2g") == 2048
+    afirma memoria_mb("256") == 256
+    afirma memoria_mb("mal") == 0
+    afirma cpu_limite(2, 50) == 1000
+    afirma cpu_limite(1, 25) == 250
+    afirma memory_mb("1G") == 1024
+}

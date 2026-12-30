@@ -1,0 +1,49 @@
+// brakvo:es
+// modulo: geometria-escolar | school-geometry | funciones: area_triangulo=triangle_area,area_cuadrado=square_area,perimetro_rectangulo=rect_perimeter,area_circulo=circle_area,angulo_triangulo=triangle_angle
+// Geometria escolar: areas, perimetros y angulos basicos.
+
+funcion area_triangulo(base, altura) {
+    si base <= 0 || altura <= 0 { retorna 0 }
+    retorna base * altura / 2.0
+}
+
+funcion area_cuadrado(lado) {
+    si lado <= 0 { retorna 0 }
+    retorna lado * lado
+}
+
+funcion perimetro_rectangulo(largo_lado, ancho) {
+    si largo_lado <= 0 || ancho <= 0 { retorna 0 }
+    retorna 2 * (largo_lado + ancho)
+}
+
+funcion area_circulo(radio) {
+    si radio <= 0 { retorna 0 }
+    retorna 3.14159265 * radio * radio
+}
+
+funcion angulo_triangulo(angulo_a, angulo_b) {
+    sea tercero = 180 - angulo_a - angulo_b
+    si tercero <= 0 { retorna 0 }
+    retorna tercero
+}
+
+sea triangle_area = area_triangulo
+sea square_area = area_cuadrado
+sea rect_perimeter = perimetro_rectangulo
+sea circle_area = area_circulo
+sea triangle_angle = angulo_triangulo
+
+prueba "geometria-escolar" {
+    afirma area_triangulo(10, 6) == 30
+    afirma area_triangulo(5, 3) == 7.5
+    afirma area_cuadrado(7) == 49
+    afirma area_cuadrado(0) == 0
+    afirma perimetro_rectangulo(8, 5) == 26
+    afirma absoluto(area_circulo(1) - 3.14159) < 0.001
+    afirma absoluto(area_circulo(2) - 12.56637) < 0.001
+    afirma angulo_triangulo(60, 70) == 50
+    afirma angulo_triangulo(100, 90) == 0
+    afirma triangle_area(4, 4) == 8
+    afirma circle_area(0) == 0
+}

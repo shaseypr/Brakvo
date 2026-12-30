@@ -1,0 +1,42 @@
+// brakvo:es
+// modulo: armas-juego | game-weapons | funciones: dano_por_segundo=dps,dano_con_distancia=damage_at_distance,retroceso=recoil,precision=accuracy
+// Armas: DPS, caída de daño, retroceso y precisión.
+
+funcion dano_por_segundo(dano, disparos_por_segundo) {
+    retorna maximo(0, dano) * maximo(0, disparos_por_segundo)
+}
+
+funcion dano_con_distancia(dano, distancia, inicio_caida, fin_caida) {
+    si distancia <= inicio_caida { retorna dano }
+    si fin_caida <= inicio_caida || distancia >= fin_caida { retorna dano * 0.25 }
+    sea fraccion = (distancia - inicio_caida) * 1.0 / (fin_caida - inicio_caida)
+    retorna dano * (1 - 0.75 * fraccion)
+}
+
+funcion retroceso(disparos, por_disparo, recuperacion) {
+    retorna maximo(0, disparos * por_disparo - recuperacion)
+}
+
+funcion precision(aciertos, disparos) {
+    si disparos <= 0 { retorna 0 }
+    retorna minimo(100, aciertos * 100.0 / disparos)
+}
+
+sea dps = dano_por_segundo
+sea damage_at_distance = dano_con_distancia
+sea recoil = retroceso
+sea accuracy = precision
+
+prueba "armas-juego" {
+    afirma dano_por_segundo(20, 5) == 100
+    afirma dano_por_segundo(0, 5) == 0
+    afirma dano_con_distancia(100, 5, 10, 20) == 100
+    afirma dano_con_distancia(100, 15, 10, 20) == 62.5
+    afirma dano_con_distancia(100, 30, 10, 20) == 25
+    afirma retroceso(10, 2, 5) == 15
+    afirma retroceso(1, 2, 99) == 0
+    afirma precision(8, 10) == 80
+    afirma precision(0, 0) == 0
+    afirma dps(10, 3) == 30
+    afirma accuracy(1, 4) == 25
+}

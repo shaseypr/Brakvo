@@ -1,0 +1,42 @@
+// brakvo:es
+// modulo: temporadas | seasons | funciones: dia_actual=current_day,progreso=progress,recompensa_nivel=tier_reward,dias_para_reinicio=reset_in_days
+// Temporadas: día actual, progreso y recompensas.
+
+funcion dia_actual(inicio, hoy, duracion) {
+    si duracion <= 0 { retorna 0 }
+    retorna maximo(1, minimo(duracion, hoy - inicio + 1))
+}
+
+funcion progreso(dia, duracion) {
+    si duracion <= 0 { retorna 100 }
+    retorna maximo(0, minimo(100, dia * 100.0 / duracion))
+}
+
+funcion recompensa_nivel(nivel) {
+    si nivel <= 0 { retorna 0 }
+    retorna 150 * nivel - 50
+}
+
+funcion dias_para_reinicio(inicio, hoy, duracion) {
+    retorna maximo(0, inicio + duracion - hoy)
+}
+
+sea current_day = dia_actual
+sea progress = progreso
+sea tier_reward = recompensa_nivel
+sea reset_in_days = dias_para_reinicio
+
+prueba "temporadas" {
+    afirma dia_actual(0, 9, 30) == 10
+    afirma dia_actual(10, 0, 30) == 1
+    afirma dia_actual(0, 99, 30) == 30
+    afirma progreso(15, 30) == 50
+    afirma progreso(99, 30) == 100
+    afirma recompensa_nivel(1) == 100
+    afirma recompensa_nivel(2) == 250
+    afirma recompensa_nivel(0) == 0
+    afirma dias_para_reinicio(0, 10, 30) == 20
+    afirma dias_para_reinicio(0, 30, 30) == 0
+    afirma current_day(0, 0, 30) == 1
+    afirma tier_reward(3) == 400
+}

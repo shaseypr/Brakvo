@@ -1,0 +1,70 @@
+// brakvo:es
+// modulo: clasificaciones | leaderboards | funciones: posicion=position,percentil=percentile,top=top_n,diferencia_top=gap_to_top
+// Clasificaciones: posición, percentil y top.
+
+funcion posicion(puntuacion, puntuaciones) {
+    sea lugar = 1
+    para p en puntuaciones {
+        si p > puntuacion { lugar = lugar + 1 }
+    }
+    retorna lugar
+}
+
+funcion percentil(puntuacion, puntuaciones) {
+    si largo(puntuaciones) == 0 { retorna 0 }
+    sea debajo = 0
+    para p en puntuaciones {
+        si p <= puntuacion { debajo = debajo + 1 }
+    }
+    retorna debajo * 100.0 / largo(puntuaciones)
+}
+
+funcion top(puntuaciones, cantidad) {
+    sea copia = []
+    para p en puntuaciones { copia = agregar(copia, p) }
+    si largo(copia) >= 2 {
+        para i en 0..largo(copia) {
+            para j en 0..largo(copia) - 1 - i {
+                si copia[j] < copia[j + 1] {
+                    sea temporal = copia[j]
+                    copia[j] = copia[j + 1]
+                    copia[j + 1] = temporal
+                }
+            }
+        }
+    }
+    sea salida = []
+    para i en 0..minimo(maximo(0, cantidad), largo(copia)) {
+        salida = agregar(salida, copia[i])
+    }
+    retorna salida
+}
+
+funcion diferencia_top(puntuacion, puntuaciones) {
+    si largo(puntuaciones) == 0 { retorna 0 }
+    sea mejor = puntuaciones[0]
+    para p en puntuaciones {
+        si p > mejor { mejor = p }
+    }
+    retorna maximo(0, mejor - puntuacion)
+}
+
+sea position = posicion
+sea percentile = percentil
+sea top_n = top
+sea gap_to_top = diferencia_top
+
+prueba "clasificaciones" {
+    afirma posicion(90, [100, 90, 80]) == 2
+    afirma posicion(200, [100, 90]) == 1
+    afirma absoluto(percentil(90, [100, 90, 80]) - 66.6667) < 0.001
+    afirma percentil(90, []) == 0
+    afirma top([10, 30, 20], 2) == [30, 20]
+    afirma top([10, 30, 20], 0) == []
+    afirma top([5], 9) == [5]
+    afirma diferencia_top(90, [100, 80]) == 10
+    afirma diferencia_top(100, [100, 80]) == 0
+    afirma diferencia_top(90, []) == 0
+    afirma position(80, [100, 90, 80]) == 3
+    afirma top_n([1, 9, 5], 1) == [9]
+}

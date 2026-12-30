@@ -1,0 +1,45 @@
+// brakvo:es
+// modulo: asistencia-escolar | school-attendance | funciones: porcentaje=attendance_percent,ausencias=absences,en_riesgo=at_risk,dias_para_meta=days_to_goal
+// Asistencia escolar: porcentaje, ausencias, riesgo y dias para llegar a la meta.
+
+funcion porcentaje(asistidos, total) {
+    si total <= 0 { retorna 0 }
+    retorna maximo(0, minimo(100, asistidos * 100.0 / total))
+}
+
+funcion ausencias(total, asistidos) {
+    retorna maximo(0, total - asistidos)
+}
+
+funcion en_riesgo(porcentaje_asistencia) {
+    retorna porcentaje_asistencia < 90
+}
+
+funcion dias_para_meta(asistidos, total, meta_porcentaje) {
+    si meta_porcentaje >= 100 { retorna -1 }
+    si porcentaje(asistidos, total) >= meta_porcentaje { retorna 0 }
+    sea dias = 0
+    mientras porcentaje(asistidos + dias, total + dias) < meta_porcentaje {
+        dias = dias + 1
+    }
+    retorna dias
+}
+
+sea attendance_percent = porcentaje
+sea absences = ausencias
+sea at_risk = en_riesgo
+sea days_to_goal = dias_para_meta
+
+prueba "asistencia-escolar" {
+    afirma porcentaje(18, 20) == 90
+    afirma porcentaje(20, 20) == 100
+    afirma porcentaje(5, 0) == 0
+    afirma ausencias(20, 18) == 2
+    afirma ausencias(20, 25) == 0
+    afirma en_riesgo(85) == verdadero
+    afirma en_riesgo(95) == falso
+    afirma dias_para_meta(18, 20, 90) == 0
+    afirma dias_para_meta(16, 20, 90) == 20
+    afirma dias_para_meta(19, 20, 100) == -1
+    afirma attendance_percent(9, 10) == 90
+}

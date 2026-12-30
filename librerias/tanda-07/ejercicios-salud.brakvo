@@ -1,0 +1,55 @@
+// brakvo:es
+// modulo: ejercicios-salud | health-exercises | funciones: calorias_quemadas=calories_burned,zona_cardiaca=heart_zone,pasos_a_km=steps_to_km,meta_semanal=weekly_goal_met
+// Ejercicios y salud: calorias quemadas (MET), zona cardiaca, pasos y meta semanal.
+
+funcion _met(actividad) {
+    si actividad == "caminar" { retorna 3.5 }
+    si actividad == "correr" { retorna 9.8 }
+    si actividad == "bicicleta" { retorna 7.5 }
+    si actividad == "nadar" { retorna 8 }
+    si actividad == "pesas" { retorna 5 }
+    retorna 4
+}
+
+funcion calorias_quemadas(actividad, minutos, peso_kg) {
+    si minutos <= 0 || peso_kg <= 0 { retorna 0 }
+    retorna _met(actividad) * peso_kg * minutos / 60
+}
+
+funcion zona_cardiaca(edad, pulsaciones) {
+    sea maxima = 220 - edad
+    si maxima <= 0 { retorna "invalida" }
+    sea pct = pulsaciones * 100.0 / maxima
+    si pct < 50 { retorna "reposo" }
+    si pct < 60 { retorna "ligera" }
+    si pct < 70 { retorna "moderada" }
+    si pct < 85 { retorna "vigorosa" }
+    retorna "maxima"
+}
+
+funcion pasos_a_km(pasos) {
+    si pasos < 0 { retorna 0 }
+    retorna pasos * 0.000762
+}
+
+funcion meta_semanal(minutos_moderados) {
+    retorna minutos_moderados >= 150
+}
+
+sea calories_burned = calorias_quemadas
+sea heart_zone = zona_cardiaca
+sea steps_to_km = pasos_a_km
+sea weekly_goal_met = meta_semanal
+
+prueba "ejercicios-salud" {
+    afirma absoluto(calorias_quemadas("correr", 30, 70) - 343) < 0.001
+    afirma absoluto(calorias_quemadas("caminar", 60, 70) - 245) < 0.001
+    afirma calorias_quemadas("correr", 0, 70) == 0
+    afirma zona_cardiaca(30, 100) == "ligera"
+    afirma zona_cardiaca(30, 150) == "vigorosa"
+    afirma zona_cardiaca(30, 70) == "reposo"
+    afirma absoluto(pasos_a_km(10000) - 7.62) < 0.001
+    afirma meta_semanal(150) == verdadero
+    afirma meta_semanal(100) == falso
+    afirma steps_to_km(0) == 0
+}

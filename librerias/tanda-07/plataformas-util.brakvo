@@ -1,0 +1,41 @@
+// brakvo:es
+// modulo: plataformas-util | platformer-utils | funciones: altura_salto=jump_height,tiempo_aire=air_time,distancia_salto=jump_distance,coyote=coyote_ok
+// Plataformas: salto, tiempo en aire y coyote time.
+
+funcion altura_salto(velocidad, gravedad) {
+    si gravedad <= 0 { retorna 0 }
+    retorna velocidad * velocidad * 1.0 / (2 * gravedad)
+}
+
+funcion tiempo_aire(velocidad, gravedad) {
+    si gravedad <= 0 { retorna 0 }
+    retorna 2 * velocidad * 1.0 / gravedad
+}
+
+funcion distancia_salto(velocidad_horizontal, velocidad_vertical, gravedad) {
+    retorna velocidad_horizontal * tiempo_aire(velocidad_vertical, gravedad)
+}
+
+funcion coyote(segundos_desde_borde, limite) {
+    retorna segundos_desde_borde >= 0 && segundos_desde_borde <= limite
+}
+
+sea jump_height = altura_salto
+sea air_time = tiempo_aire
+sea jump_distance = distancia_salto
+sea coyote_ok = coyote
+
+prueba "plataformas-util" {
+    afirma altura_salto(10, 10) == 5
+    afirma altura_salto(20, 10) == 20
+    afirma altura_salto(10, 0) == 0
+    afirma tiempo_aire(10, 10) == 2
+    afirma tiempo_aire(15, 10) == 3
+    afirma distancia_salto(5, 10, 10) == 10
+    afirma distancia_salto(0, 10, 10) == 0
+    afirma coyote(0.1, 0.15) == verdadero
+    afirma coyote(0.2, 0.15) == falso
+    afirma coyote(-1, 0.15) == falso
+    afirma jump_height(10, 10) == 5
+    afirma coyote_ok(0, 0.1) == verdadero
+}

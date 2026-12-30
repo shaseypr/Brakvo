@@ -1,0 +1,53 @@
+// brakvo:es
+// modulo: colas-nube | cloud-queues | funciones: crear=create,enviar=send,recibir=receive,profundidad=depth,espera_estimada_seg=estimated_wait_sec
+// Cola de mensajes: crear, enviar, recibir, profundidad y espera estimada.
+
+funcion crear(nombre) {
+    retorna {"nombre": nombre, "mensajes": []}
+}
+
+funcion enviar(cola, mensaje) {
+    cola["mensajes"] = agregar(cola["mensajes"], mensaje)
+    retorna cola
+}
+
+funcion recibir(cola) {
+    si largo(cola["mensajes"]) == 0 { retorna "" }
+    sea primero = cola["mensajes"][0]
+    sea resto = []
+    para i en 1..largo(cola["mensajes"]) { resto = agregar(resto, cola["mensajes"][i]) }
+    cola["mensajes"] = resto
+    retorna primero
+}
+
+funcion profundidad(cola) {
+    retorna largo(cola["mensajes"])
+}
+
+funcion espera_estimada_seg(cola, procesados_por_seg) {
+    si procesados_por_seg <= 0 { retorna 0 }
+    sea p = profundidad(cola)
+    sea q = p / procesados_por_seg
+    si q * procesados_por_seg < p { q = q + 1 }
+    retorna q
+}
+
+sea create = crear
+sea send = enviar
+sea receive = recibir
+sea depth = profundidad
+sea estimated_wait_sec = espera_estimada_seg
+
+prueba "colas-nube" {
+    sea cola = crear("pedidos")
+    afirma profundidad(cola) == 0
+    enviar(cola, "pedido-1")
+    enviar(cola, "pedido-2")
+    afirma profundidad(cola) == 2
+    afirma espera_estimada_seg(cola, 1) == 2
+    afirma recibir(cola) == "pedido-1"
+    afirma profundidad(cola) == 1
+    afirma recibir(cola) == "pedido-2"
+    afirma recibir(cola) == ""
+    afirma depth(cola) == 0
+}

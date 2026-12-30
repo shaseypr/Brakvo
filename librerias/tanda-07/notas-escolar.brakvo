@@ -1,0 +1,52 @@
+// brakvo:es
+// modulo: notas-escolar | school-grades | funciones: letra=letter_grade,puntos=gpa_points,aprobado=is_passing,necesita=needs_to_pass
+// Notas escolares: letra, puntos GPA, aprobado y puntos que faltan para la meta.
+
+funcion letra(puntos_nota) {
+    si puntos_nota >= 90 { retorna "A" }
+    si puntos_nota >= 80 { retorna "B" }
+    si puntos_nota >= 70 { retorna "C" }
+    si puntos_nota >= 60 { retorna "D" }
+    retorna "F"
+}
+
+funcion puntos(letra_nota) {
+    si letra_nota == "A" { retorna 4 }
+    si letra_nota == "B" { retorna 3 }
+    si letra_nota == "C" { retorna 2 }
+    si letra_nota == "D" { retorna 1 }
+    retorna 0
+}
+
+funcion aprobado(puntos_nota) {
+    retorna puntos_nota >= 60
+}
+
+funcion necesita(puntos_actuales, maximo_restante, meta_total) {
+    sea falta = meta_total - puntos_actuales
+    si falta <= 0 { retorna 0 }
+    si falta > maximo_restante { retorna -1 }
+    retorna falta
+}
+
+sea letter_grade = letra
+sea gpa_points = puntos
+sea is_passing = aprobado
+sea needs_to_pass = necesita
+
+prueba "notas-escolar" {
+    afirma letra(95) == "A"
+    afirma letra(85) == "B"
+    afirma letra(75) == "C"
+    afirma letra(65) == "D"
+    afirma letra(40) == "F"
+    afirma puntos("A") == 4
+    afirma puntos("C") == 2
+    afirma puntos("F") == 0
+    afirma aprobado(60) == verdadero
+    afirma aprobado(59) == falso
+    afirma necesita(150, 100, 200) == 50
+    afirma necesita(210, 100, 200) == 0
+    afirma necesita(50, 100, 200) == -1
+    afirma letter_grade(90) == "A"
+}

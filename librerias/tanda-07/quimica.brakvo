@@ -1,0 +1,61 @@
+// brakvo:es
+// modulo: quimica | chemistry | funciones: simbolo=symbol,masa_molar=molar_mass,ph_tipo=ph_type,estados=states_of_matter
+// Quimica escolar: simbolos, masa molar de compuestos comunes, pH y estados.
+
+funcion simbolo(elemento) {
+    si elemento == "hidrogeno" { retorna "H" }
+    si elemento == "oxigeno" { retorna "O" }
+    si elemento == "carbono" { retorna "C" }
+    si elemento == "nitrogeno" { retorna "N" }
+    si elemento == "sodio" { retorna "Na" }
+    si elemento == "cloro" { retorna "Cl" }
+    si elemento == "hierro" { retorna "Fe" }
+    si elemento == "oro" { retorna "Au" }
+    si elemento == "plata" { retorna "Ag" }
+    si elemento == "calcio" { retorna "Ca" }
+    retorna "?"
+}
+
+funcion masa_molar(compuesto) {
+    si compuesto == "H2O" { retorna 18.015 }
+    si compuesto == "CO2" { retorna 44.009 }
+    si compuesto == "NaCl" { retorna 58.44 }
+    si compuesto == "O2" { retorna 31.998 }
+    si compuesto == "H2" { retorna 2.016 }
+    si compuesto == "CH4" { retorna 16.043 }
+    si compuesto == "C6H12O6" { retorna 180.156 }
+    retorna 0
+}
+
+funcion ph_tipo(ph) {
+    si ph < 0 || ph > 14 { retorna "invalido" }
+    si ph < 7 { retorna "acido" }
+    si ph == 7 { retorna "neutro" }
+    retorna "base"
+}
+
+funcion estados() {
+    retorna ["solido", "liquido", "gas", "plasma"]
+}
+
+sea symbol = simbolo
+sea molar_mass = masa_molar
+sea ph_type = ph_tipo
+sea states_of_matter = estados
+
+prueba "quimica" {
+    afirma simbolo("oxigeno") == "O"
+    afirma simbolo("hierro") == "Fe"
+    afirma simbolo("sodio") == "Na"
+    afirma simbolo("nada") == "?"
+    afirma absoluto(masa_molar("H2O") - 18.015) < 0.001
+    afirma absoluto(masa_molar("NaCl") - 58.44) < 0.001
+    afirma masa_molar("Xx") == 0
+    afirma ph_tipo(2) == "acido"
+    afirma ph_tipo(7) == "neutro"
+    afirma ph_tipo(12) == "base"
+    afirma ph_tipo(20) == "invalido"
+    afirma estados() == ["solido", "liquido", "gas", "plasma"]
+    afirma symbol("oro") == "Au"
+    afirma ph_type(5) == "acido"
+}

@@ -1,0 +1,54 @@
+// brakvo:es
+// modulo: autenticacion-nube | cloud-authentication | funciones: fuerza_clave=password_strength,token_expirado=is_token_expired,sesion_valida=is_session_valid
+// Autenticacion: fuerza de clave, expiracion de token y sesion.
+
+funcion fuerza_clave(clave) {
+    sea puntos = 0
+    si largo(clave) >= 8 { puntos = puntos + 25 }
+    si largo(clave) >= 12 { puntos = puntos + 15 }
+    sea minus = falso
+    sea mayus = falso
+    sea digito = falso
+    sea simbolo = falso
+    para c en clave {
+        sea es_minus = falso
+        sea es_mayus = falso
+        sea es_digito = falso
+        para l en "abcdefghijklmnopqrstuvwxyz" { si c == l { es_minus = verdadero } }
+        para l en "ABCDEFGHIJKLMNOPQRSTUVWXYZ" { si c == l { es_mayus = verdadero } }
+        para l en "0123456789" { si c == l { es_digito = verdadero } }
+        si es_minus { minus = verdadero }
+        si es_mayus { mayus = verdadero }
+        si es_digito { digito = verdadero }
+        si !es_minus && !es_mayus && !es_digito { simbolo = verdadero }
+    }
+    si minus { puntos = puntos + 15 }
+    si mayus { puntos = puntos + 15 }
+    si digito { puntos = puntos + 15 }
+    si simbolo { puntos = puntos + 15 }
+    retorna minimo(100, puntos)
+}
+
+funcion token_expirado(expira_en, ahora) {
+    retorna ahora >= expira_en
+}
+
+funcion sesion_valida(inicio, ahora, duracion_max_seg, activa) {
+    retorna activa && ahora >= inicio && (ahora - inicio) < duracion_max_seg
+}
+
+sea password_strength = fuerza_clave
+sea is_token_expired = token_expirado
+sea is_session_valid = sesion_valida
+
+prueba "autenticacion-nube" {
+    afirma fuerza_clave("abc") == 15
+    afirma fuerza_clave("ClaveSegura123!") == 100
+    afirma fuerza_clave("abcdefgh") == 40
+    afirma token_expirado(1000, 1000)
+    afirma !token_expirado(1000, 999)
+    afirma sesion_valida(100, 200, 3600, verdadero)
+    afirma !sesion_valida(100, 5000, 3600, verdadero)
+    afirma !sesion_valida(100, 200, 3600, falso)
+    afirma password_strength("") == 0
+}

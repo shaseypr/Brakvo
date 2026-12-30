@@ -1,0 +1,51 @@
+// brakvo:es
+// modulo: trivia-juego | trivia-game | funciones: puntos=points,bono_racha=streak_bonus,dificultad_por_aciertos=difficulty_from_accuracy,tiempo_sugerido=suggested_time
+// Trivia: puntos por tiempo, racha y dificultad.
+
+funcion puntos(correcta, segundos_restantes, limite) {
+    si correcta == falso { retorna 0 }
+    si limite <= 0 { retorna 100 }
+    sea fraccion = maximo(0, minimo(1, segundos_restantes * 1.0 / limite))
+    retorna 100 + entero(100 * fraccion)
+}
+
+funcion bono_racha(racha) {
+    retorna minimo(50, maximo(0, racha - 1) * 10)
+}
+
+funcion dificultad_por_aciertos(aciertos, total) {
+    si total <= 0 { retorna "facil" }
+    sea pct = aciertos * 100.0 / total
+    si pct < 40 { retorna "facil" }
+    si pct < 70 { retorna "media" }
+    retorna "dificil"
+}
+
+funcion tiempo_sugerido(dificultad) {
+    si dificultad == "facil" { retorna 20 }
+    si dificultad == "dificil" { retorna 45 }
+    retorna 30
+}
+
+sea points = puntos
+sea streak_bonus = bono_racha
+sea difficulty_from_accuracy = dificultad_por_aciertos
+sea suggested_time = tiempo_sugerido
+
+prueba "trivia-juego" {
+    afirma puntos(verdadero, 5, 10) == 150
+    afirma puntos(verdadero, 10, 10) == 200
+    afirma puntos(verdadero, 99, 10) == 200
+    afirma puntos(falso, 10, 10) == 0
+    afirma bono_racha(1) == 0
+    afirma bono_racha(5) == 40
+    afirma bono_racha(99) == 50
+    afirma dificultad_por_aciertos(2, 10) == "facil"
+    afirma dificultad_por_aciertos(5, 10) == "media"
+    afirma dificultad_por_aciertos(9, 10) == "dificil"
+    afirma dificultad_por_aciertos(0, 0) == "facil"
+    afirma tiempo_sugerido("facil") == 20
+    afirma tiempo_sugerido("dificil") == 45
+    afirma points(verdadero, 0, 10) == 100
+    afirma suggested_time("media") == 30
+}

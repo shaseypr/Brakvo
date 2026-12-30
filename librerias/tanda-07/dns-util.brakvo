@@ -1,0 +1,75 @@
+// brakvo:es
+// modulo: dns-util | dns-tools | funciones: registro=record,ttl_texto=ttl_text,es_ip=is_ip,reverso=reverse_name
+// DNS: registros, TTL legible, IPs y nombres reversos.
+
+funcion registro(tipo, nombre, valor, ttl_seg) {
+    retorna {"tipo": tipo, "nombre": nombre, "valor": valor, "ttl": ttl_seg}
+}
+
+funcion ttl_texto(segundos) {
+    si segundos < 60 { retorna texto(segundos) + "s" }
+    si segundos < 3600 { retorna texto(entero(segundos / 60)) + "m" }
+    si segundos % 3600 == 0 { retorna texto(segundos / 3600) + "h" }
+    retorna texto(entero(segundos / 3600)) + "h " + texto(entero((segundos % 3600) / 60)) + "m"
+}
+
+funcion _octetos(ip) {
+    sea salida = []
+    sea actual = ""
+    para c en ip {
+        si c == "." { salida = agregar(salida, actual); actual = "" } sino { actual = actual + c }
+    }
+    salida = agregar(salida, actual)
+    retorna salida
+}
+
+funcion _numero_texto(s) {
+    sea n = 0
+    para c en s {
+        sea v = 0 - 1
+        sea d = 0
+        para digito en "0123456789" { si c == digito { v = d }; d = d + 1 }
+        si v < 0 { retorna 0 - 1 }
+        n = n * 10 + v
+    }
+    retorna n
+}
+
+funcion es_ip(ip) {
+    sea partes = _octetos(ip)
+    si largo(partes) != 4 { retorna falso }
+    para p en partes {
+        si largo(p) == 0 || largo(p) > 3 { retorna falso }
+        sea n = _numero_texto(p)
+        si n < 0 || n > 255 { retorna falso }
+    }
+    retorna verdadero
+}
+
+funcion reverso(ip) {
+    si !es_ip(ip) { retorna "" }
+    sea p = _octetos(ip)
+    retorna p[3] + "." + p[2] + "." + p[1] + "." + p[0] + ".in-addr.arpa"
+}
+
+sea record = registro
+sea ttl_text = ttl_texto
+sea is_ip = es_ip
+sea reverse_name = reverso
+
+prueba "dns-util" {
+    sea r = registro("A", "brakvo.pages.dev", "192.0.2.10", 3600)
+    afirma r["tipo"] == "A"
+    afirma r["ttl"] == 3600
+    afirma ttl_texto(45) == "45s"
+    afirma ttl_texto(300) == "5m"
+    afirma ttl_texto(7200) == "2h"
+    afirma ttl_texto(5400) == "1h 30m"
+    afirma es_ip("192.168.1.1")
+    afirma !es_ip("256.1.1.1")
+    afirma !es_ip("192.168.1")
+    afirma !es_ip("a.b.c.d")
+    afirma reverso("192.168.1.10") == "10.1.168.192.in-addr.arpa"
+    afirma reverso("mal") == ""
+    afirma is_ip("8.8.8.8")
+}

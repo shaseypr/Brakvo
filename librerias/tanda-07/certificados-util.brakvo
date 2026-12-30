@@ -1,0 +1,63 @@
+// brakvo:es
+// modulo: certificados-util | certificate-tools | funciones: codigo=code,texto=certificate_text,valido=is_valid_code
+// Certificados de curso: codigo verificable y texto del certificado.
+
+funcion _mayuscula(letra) {
+    sea minus = "abcdefghijklmnopqrstuvwxyz"
+    sea mayus = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    para i en 0..26 { si letra == minus[i] { retorna mayus[i] } }
+    retorna letra
+}
+
+funcion _es_digito(c) {
+    para d en "0123456789" { si c == d { retorna verdadero } }
+    retorna falso
+}
+
+funcion _num_texto(n) {
+    si n == 0 { retorna "0" }
+    sea salida = ""
+    mientras n > 0 {
+        salida = "0123456789"[n % 10] + salida
+        n = entero(n / 10)
+    }
+    retorna salida
+}
+
+funcion codigo(nombre, numero) {
+    sea letras = ""
+    para c en nombre {
+        si largo(letras) < 3 && c != " " { letras = letras + _mayuscula(c) }
+    }
+    mientras largo(letras) < 3 { letras = letras + "X" }
+    sea num = _num_texto(numero)
+    mientras largo(num) < 4 { num = "0" + num }
+    retorna "CERT-" + letras + "-" + num
+}
+
+funcion texto(nombre, curso, fecha) {
+    retorna "Certificamos que " + nombre + " completo el curso " + curso + " el " + fecha + "."
+}
+
+funcion valido(cod) {
+    si largo(cod) != 13 { retorna falso }
+    si cod[0] != "C" || cod[1] != "E" || cod[2] != "R" || cod[3] != "T" || cod[4] != "-" || cod[8] != "-" { retorna falso }
+    para i en 9..13 { si !_es_digito(cod[i]) { retorna falso } }
+    retorna verdadero
+}
+
+sea code = codigo
+sea certificate_text = texto
+sea is_valid_code = valido
+
+prueba "certificados-util" {
+    afirma codigo("Ana Ruiz", 7) == "CERT-ANA-0007"
+    afirma codigo("Luis", 1234) == "CERT-LUI-1234"
+    afirma codigo("Al", 1) == "CERT-ALX-0001"
+    afirma texto("Ana Ruiz", "Brakvo Basico", "2026-12-30") == "Certificamos que Ana Ruiz completo el curso Brakvo Basico el 2026-12-30."
+    afirma valido("CERT-ANA-0007")
+    afirma !valido("CERT-ANA-7")
+    afirma !valido("XXXX-ANA-0007")
+    afirma !valido("CERT-ANA-00A7")
+    afirma code("Maria", 42) == "CERT-MAR-0042"
+}

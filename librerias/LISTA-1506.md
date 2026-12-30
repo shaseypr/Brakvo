@@ -1,15 +1,15 @@
 # Lista priorizada de librerías Brakvo (claim 1,506)
 
-> **Estado real: 375 implementadas** (25 del editor tanda-01 + 25 tanda-02 + 25 tanda-03  + 100 tanda-04 + 100 tanda-05 + 100 tanda-06 en Brakvo puro).
+> **Estado real: 475 implementadas** (25 del editor tanda-01 + 25 tanda-02 + 25 tanda-03  + 100 tanda-04 + 100 tanda-05 + 100 tanda-06 + 100 tanda-07 en Brakvo puro).
 > Todo lo demás está **pendiente**, aunque `registro/catalogo.json` diga
 > `estado: "listo"` en sus 1,506 entradas: ese campo no prueba que el
 > módulo exista en el editor.
 
 - Catálogo (`registro/catalogo.json`): **1514** entradas.
-- Implementadas: **375** (tanda-01 editor 25 + tanda-02 Brakvo 25 + tanda-03 Brakvo 25 + tanda-04 Brakvo 100 + tanda-05 Brakvo 100 + tanda-06 Brakvo 100), todas en el catálogo.
-- Pendientes del catálogo: **1139**.
+- Implementadas: **475** (tanda-01 editor 25 + tanda-02 Brakvo 25 + tanda-03 Brakvo 25 + tanda-04 Brakvo 100 + tanda-05 Brakvo 100 + tanda-06 Brakvo 100 + tanda-07 Brakvo 100), todas en el catálogo.
+- Pendientes del catálogo: **1039**.
 - Filas únicas en esta lista: **1514**
-  (375 + 1139); la meta anunciada sigue siendo 1,506.
+  (475 + 1039); la meta anunciada sigue siendo 1,506.
 - Prioridad: primero la tanda-01 en orden del editor; después el resto
   del catálogo en su orden original, agrupado en tandas (25, 25, 25 y luego 100).
 - Regenerar: `node librerias/generar-lista.mjs` · Datos: `LISTA-1506.json`
@@ -392,106 +392,106 @@
 | 373 | `rompecabezas` | `puzzles` | Juegos | Rompecabezas: piezas, dificultad y tiempo estimado. | implementada-tanda-06 | tanda-06 | 365 |
 | 374 | `sopa-letras` | `word-search` | Juegos | Sopa de letras: colocar, buscar y generar. | implementada-tanda-06 | tanda-06 | 366 |
 | 375 | `crucigramas` | `crosswords` | Juegos | Crucigramas: encaje, cruces, puntos y huecos. | implementada-tanda-06 | tanda-06 | 367 |
-| 376 | `memoria-juego` | `memory-game` | Juegos | Juego de memoria: parejas, aciertos y puntuación. | pendiente | tanda-07 | 368 |
-| 377 | `trivia-juego` | `trivia-game` | Juegos | Trivia: puntos por tiempo, racha y dificultad. | pendiente | tanda-07 | 369 |
-| 378 | `plataformas-util` | `platformer-utils` | Juegos | Plataformas: salto, tiempo en aire y coyote time. | pendiente | tanda-07 | 370 |
-| 379 | `saltos` | `jumps` | Juegos | Saltos: velocidad para altura, doble salto e impacto. | pendiente | tanda-07 | 371 |
-| 380 | `gravedad-extra` | `extra-gravity` | Juegos | Gravedad: planetas, peso, velocidad terminal y órbita. | pendiente | tanda-07 | 372 |
-| 381 | `proyectiles` | `projectiles` | Juegos | Proyectiles: alcance, altura, vuelo y posición. | pendiente | tanda-07 | 373 |
-| 382 | `armas-juego` | `game-weapons` | Juegos | Armas: DPS, caída de daño, retroceso y precisión. | pendiente | tanda-07 | 374 |
-| 383 | `armaduras` | `armor` | Juegos | Armaduras: reducción, daño recibido, peso y resistencia. | pendiente | tanda-07 | 375 |
-| 384 | `pociones` | `potions` | Juegos | Pociones: curación, duración, mezcla y costo. | pendiente | tanda-07 | 376 |
-| 385 | `magia-juego` | `game-magic` | Juegos | Magia: maná, daño, enfriamiento y alcance. | pendiente | tanda-07 | 377 |
-| 386 | `habilidades` | `skills` | Juegos | Habilidades: enfriamiento, escala y desbloqueo. | pendiente | tanda-07 | 378 |
-| 387 | `experiencia` | `experience` | Juegos | Experiencia: curva XP, nivel, bonus y barra. | pendiente | tanda-07 | 379 |
-| 388 | `rangos-juego` | `game-ranks` | Juegos | Rangos competitivos: puntos, división y degradación. | pendiente | tanda-07 | 380 |
-| 389 | `logros` | `achievements` | Juegos | Logros: progreso, puntos y rareza. | pendiente | tanda-07 | 381 |
-| 390 | `clasificaciones` | `leaderboards` | Juegos | Clasificaciones: posición, percentil y top. | pendiente | tanda-07 | 382 |
-| 391 | `torneos` | `tournaments` | Juegos | Torneos: rondas, partidos, byes y probabilidad Elo. | pendiente | tanda-07 | 383 |
-| 392 | `ligas` | `leagues` | Juegos | Ligas: puntos de tabla, diferencia y posiciones. | pendiente | tanda-07 | 384 |
-| 393 | `temporadas` | `seasons` | Juegos | Temporadas: día actual, progreso y recompensas. | pendiente | tanda-07 | 385 |
-| 394 | `recompensas` | `rewards` | Juegos | Recompensas: botín ponderado, suerte y racha diaria. | pendiente | tanda-07 | 386 |
-| 395 | `monedas-juego` | `game-coins` | Juegos | Monedas del juego: formato, conversión, impuesto e inflación. | pendiente | tanda-07 | 387 |
-| 396 | `tienda-juego` | `game-shop` | Juegos | Tienda del juego: descuentos, paquetes y rotación. | pendiente | tanda-07 | 388 |
-| 397 | `crafteo` | `crafting` | Juegos | Crafteo: puede crear, faltantes, máximo y tiempo. | pendiente | tanda-07 | 389 |
-| 398 | `recetas-juego` | `game-recipes` | Juegos | Recetas del juego: escalar, costo, tiempo y nutrición. | pendiente | tanda-07 | 390 |
-| 399 | `granjas-juego` | `farming-game` | Juegos | Granja: crecimiento, cosecha, precio y riego. | pendiente | tanda-07 | 391 |
-| 400 | `ciudades-juego` | `city-game` | Juegos | Ciudad: población, impuestos, felicidad y energía. | pendiente | tanda-07 | 392 |
-| 401 | `carreras-util` | `racing-utils` | Juegos | Carreras: vuelta, velocidad media, ventaja y derrape. | pendiente | tanda-07 | 393 |
-| 402 | `vehiculos-juego` | `game-vehicles` | Juegos | Vehículos de juego: aceleración, frenada y consumo. | pendiente | tanda-07 | 394 |
-| 403 | `futbol-util` | `soccer-utils` | Juegos | Fútbol: puntos, probabilidad de gol, fuera de juego y formación. | pendiente | tanda-07 | 395 |
-| 404 | `baloncesto-util` | `basketball-utils` | Juegos | Baloncesto: tiro, eficiencia verdadera y ritmo. | pendiente | tanda-07 | 396 |
-| 405 | `boxeo-util` | `boxing-utils` | Juegos | Boxeo: puntos del round, daño, resistencia y nocaut. | pendiente | tanda-07 | 397 |
-| 406 | `oleadas` | `waves` | Juegos | Oleadas: enemigos, escala de vida, descanso y jefe. | pendiente | tanda-07 | 398 |
-| 407 | `jefes` | `bosses` | Juegos | Jefes: vida, fases, daño de área y botín. | pendiente | tanda-07 | 399 |
-| 408 | `trampas` | `traps` | Juegos | Trampas: daño, activación, enfriamiento y detección. | pendiente | tanda-07 | 400 |
-| 409 | `matematicas-escolar` | `school-math` | Educación | Tablas de multiplicar, primos, factores, redondeo y porcentajes | pendiente | tanda-07 | 401 |
-| 410 | `aritmetica` | `arithmetic` | Educación | Suma de listas, promedio, mayor, menor y orden de números | pendiente | tanda-07 | 402 |
-| 411 | `fracciones-escolar` | `school-fractions` | Educación | Simplificar, sumar, convertir y comparar fracciones | pendiente | tanda-07 | 403 |
-| 412 | `geometria-escolar` | `school-geometry` | Educación | Áreas, perímetros y ángulos básicos | pendiente | tanda-07 | 404 |
-| 413 | `algebra-escolar` | `school-algebra` | Educación | Despejar x, evaluar polinomios, pendiente y cuadráticas | pendiente | tanda-07 | 405 |
-| 414 | `lectura` | `reading` | Educación | Contar palabras y oraciones, tiempo de lectura y palabra más larga | pendiente | tanda-07 | 406 |
-| 415 | `escritura` | `writing` | Educación | Capitalizar, títulos, conteo de caracteres y limpieza de espacios | pendiente | tanda-07 | 407 |
-| 416 | `ortografia` | `spanish-spelling` | Educación | Tildes, sílabas, terminaciones y mayúscula inicial en español | pendiente | tanda-07 | 408 |
-| 417 | `gramatica-es` | `spanish-grammar` | Educación | Vocales, consonantes, plurales y artículos en español | pendiente | tanda-07 | 409 |
-| 418 | `vocabulario` | `vocabulary` | Educación | Definiciones, sinónimos y antónimos de palabras comunes | pendiente | tanda-07 | 410 |
-| 419 | `ingles-basico` | `basic-english` | Educación | Traducción básica, números, colores y días en inglés | pendiente | tanda-07 | 411 |
-| 420 | `verbos-ingles` | `english-verbs` | Educación | Pasado, gerundio y tercera persona de verbos en inglés | pendiente | tanda-07 | 412 |
-| 421 | `pronunciacion-util` | `pronunciation-tools` | Educación | Sílabas en inglés, deletreo, vocales y terminaciones | pendiente | tanda-07 | 413 |
-| 422 | `historia-pr` | `puerto-rico-history` | Educación | Eventos clave de Puerto Rico, siglos y años transcurridos | pendiente | tanda-07 | 414 |
-| 423 | `historia-mundial` | `world-history` | Educación | Eventos mundiales, eras, siglos y rangos de años | pendiente | tanda-07 | 415 |
-| 424 | `ciencias` | `science` | Educación | Método científico, temperatura, densidad y velocidad | pendiente | tanda-07 | 416 |
-| 425 | `biologia` | `biology` | Educación | Reinos, clasificación de seres vivos y fotosíntesis | pendiente | tanda-07 | 417 |
-| 426 | `quimica` | `chemistry` | Educación | Símbolos, masa molar, pH y estados de la materia | pendiente | tanda-07 | 418 |
-| 427 | `fisica-escolar` | `school-physics` | Educación | Fuerza, energía cinética, trabajo, potencia y caída libre | pendiente | tanda-07 | 419 |
-| 428 | `astronomia` | `astronomy` | Educación | Distancias de luz, fases de la Luna y años bisiestos | pendiente | tanda-07 | 420 |
-| 429 | `planetas` | `planets` | Educación | Datos de los 8 planetas: orden, diámetro y distancia | pendiente | tanda-07 | 421 |
-| 430 | `cuerpo-humano` | `human-body` | Educación | Huesos, sistemas por órgano, pulso y sentidos | pendiente | tanda-07 | 422 |
-| 431 | `salud-escolar` | `school-health` | Educación | IMC, agua diaria y horas de sueño recomendadas | pendiente | tanda-07 | 423 |
-| 432 | `nutricion` | `nutrition` | Educación | Calorías, grupos de alimentos y macros | pendiente | tanda-07 | 424 |
-| 433 | `ejercicios-salud` | `health-exercises` | Educación | Calorías quemadas, zona cardíaca y metas semanales | pendiente | tanda-07 | 425 |
-| 434 | `arte-educacion` | `art-education` | Educación | Colores primarios, mezclas, cálidos y complementarios | pendiente | tanda-07 | 426 |
-| 435 | `dibujo-util` | `drawing-tools` | Educación | Proporciones, cuadrículas, puntos medios y escalas | pendiente | tanda-07 | 427 |
-| 436 | `colores-educacion` | `color-education` | Educación | Conversión hex/RGB, aclarar colores y nombres | pendiente | tanda-07 | 428 |
-| 437 | `musica-escolar` | `school-music` | Educación | Pulsos por compás, duración de notas y tempos | pendiente | tanda-07 | 429 |
-| 438 | `ritmo` | `rhythm` | Educación | Milisegundos por pulso, patrones y síncopa | pendiente | tanda-07 | 430 |
-| 439 | `notas-musicales` | `musical-notes` | Educación | Notas Do-Si, siguiente nota y frecuencias | pendiente | tanda-07 | 431 |
-| 440 | `acordes` | `chords` | Educación | Acordes mayores, menores, séptimas e inversiones | pendiente | tanda-07 | 432 |
-| 441 | `escalas-musicales` | `musical-scales` | Educación | Escalas mayor, menor natural, pentatónica y grados | pendiente | tanda-07 | 433 |
-| 442 | `programacion-ninos` | `kids-coding` | Educación | Patrones, secuencias, si-entonces y conteo para niños | pendiente | tanda-07 | 434 |
-| 443 | `logica-ninos` | `kids-logic` | Educación | Siguiente número, pares, impares y patrones de colores | pendiente | tanda-07 | 435 |
-| 444 | `memoria-estudio` | `study-memory` | Educación | Intervalos de repaso y retención estimada | pendiente | tanda-07 | 436 |
-| 445 | `concentracion` | `concentration` | Educación | Plan pomodoro, puntaje de enfoque y bloques | pendiente | tanda-07 | 437 |
-| 446 | `habitos-estudio` | `study-habits` | Educación | Rachas, cumplimiento y metas de hábito | pendiente | tanda-07 | 438 |
-| 447 | `horarios-clase` | `class-schedules` | Educación | Duración, choques, orden y huecos entre clases | pendiente | tanda-07 | 439 |
-| 448 | `notas-escolar` | `school-grades` | Educación | Letras de nota, puntos GPA y nota necesaria | pendiente | tanda-07 | 440 |
-| 449 | `promedios-escolar` | `school-averages` | Educación | Promedio, ponderado, mediana y moda | pendiente | tanda-07 | 441 |
-| 450 | `asistencia-escolar` | `school-attendance` | Educación | Porcentaje de asistencia, riesgo y días para la meta | pendiente | tanda-07 | 442 |
-| 451 | `tareas` | `homework` | Educación | Orden por entrega, vencidas, pendientes y prioridad | pendiente | tanda-07 | 443 |
-| 452 | `examenes-util` | `exam-tools` | Educación | Tiempo por pregunta, meta de aciertos y distribución de estudio | pendiente | tanda-07 | 444 |
-| 453 | `rubricas` | `rubrics` | Educación | Crear rúbricas, totales, niveles y promedios por criterio | pendiente | tanda-07 | 445 |
-| 454 | `certificados-util` | `certificate-tools` | Educación | Códigos y texto de certificados de curso | pendiente | tanda-07 | 446 |
-| 455 | `progreso-curso` | `course-progress` | Educación | Porcentaje completado, ritmo y días estimados | pendiente | tanda-07 | 447 |
-| 456 | `becas-util` | `scholarship-tools` | Educación | Elegibilidad, monto estimado y documentos faltantes | pendiente | tanda-07 | 448 |
-| 457 | `cursos` | `courses` | Educación | Crear cursos, duración total, nivel y precio por hora | pendiente | tanda-07 | 449 |
-| 458 | `carreras-profesionales` | `career-tools` | Educación | Compatibilidad con carreras, años de estudio y salarios | pendiente | tanda-07 | 450 |
-| 459 | `servidores-util` | `server-tools` | Nube | Capacidad, uso y necesidad de escalar servidores | pendiente | tanda-07 | 451 |
-| 460 | `dominios` | `domains` | Nube | Validar dominios, TLD, subdominio y raíz | pendiente | tanda-07 | 452 |
-| 461 | `dns-util` | `dns-tools` | Nube | Registros DNS, TTL legible, IPs y nombres reversos | pendiente | tanda-07 | 453 |
-| 462 | `certificados-nube` | `cloud-certificates` | Nube | Días restantes y estado de certificados | pendiente | tanda-07 | 454 |
-| 463 | `balanceo` | `load-balancing` | Nube | Reparto entre servidores: turno, menos cargado y pesos | pendiente | tanda-07 | 455 |
-| 464 | `escalado-nube` | `cloud-scaling` | Nube | Instancias necesarias y decisiones de subir o bajar | pendiente | tanda-07 | 456 |
-| 465 | `contenedores-util` | `container-tools` | Nube | Nombres, memoria y límites de CPU de contenedores | pendiente | tanda-07 | 457 |
-| 466 | `imagenes-contenedor` | `container-images` | Nube | Parsear referencias de imagen, etiquetas y tamaños | pendiente | tanda-07 | 458 |
-| 467 | `orquestacion-util` | `orchestration-tools` | Nube | Réplicas, porcentaje listo y pasos de actualización | pendiente | tanda-07 | 459 |
-| 468 | `colas-nube` | `cloud-queues` | Nube | Cola de mensajes con profundidad y espera estimada | pendiente | tanda-07 | 460 |
-| 469 | `eventos-nube` | `cloud-events` | Nube | Crear, filtrar y contar eventos por tipo | pendiente | tanda-07 | 461 |
-| 470 | `webhooks-util` | `webhook-tools` | Nube | Firmar, verificar y reintentar webhooks | pendiente | tanda-07 | 462 |
-| 471 | `api-util` | `api-tools` | Nube | Rutas, consultas y respuestas de API | pendiente | tanda-07 | 463 |
-| 472 | `rest-util` | `rest-tools` | Nube | Métodos y estados REST por acción y URLs de recursos | pendiente | tanda-07 | 464 |
-| 473 | `graphql-util` | `graphql-tools` | Nube | Construir consultas y mutaciones GraphQL | pendiente | tanda-07 | 465 |
-| 474 | `autenticacion-nube` | `cloud-authentication` | Nube | Fuerza de clave, expiración de token y sesión | pendiente | tanda-07 | 466 |
-| 475 | `autorizacion` | `authorization` | Nube | Verificar permisos: puede, puede todo y faltantes | pendiente | tanda-07 | 467 |
+| 376 | `memoria-juego` | `memory-game` | Juegos | Juego de memoria: parejas, aciertos y puntuación. | implementada-tanda-07 | tanda-07 | 368 |
+| 377 | `trivia-juego` | `trivia-game` | Juegos | Trivia: puntos por tiempo, racha y dificultad. | implementada-tanda-07 | tanda-07 | 369 |
+| 378 | `plataformas-util` | `platformer-utils` | Juegos | Plataformas: salto, tiempo en aire y coyote time. | implementada-tanda-07 | tanda-07 | 370 |
+| 379 | `saltos` | `jumps` | Juegos | Saltos: velocidad para altura, doble salto e impacto. | implementada-tanda-07 | tanda-07 | 371 |
+| 380 | `gravedad-extra` | `extra-gravity` | Juegos | Gravedad: planetas, peso, velocidad terminal y órbita. | implementada-tanda-07 | tanda-07 | 372 |
+| 381 | `proyectiles` | `projectiles` | Juegos | Proyectiles: alcance, altura, vuelo y posición. | implementada-tanda-07 | tanda-07 | 373 |
+| 382 | `armas-juego` | `game-weapons` | Juegos | Armas: DPS, caída de daño, retroceso y precisión. | implementada-tanda-07 | tanda-07 | 374 |
+| 383 | `armaduras` | `armor` | Juegos | Armaduras: reducción, daño recibido, peso y resistencia. | implementada-tanda-07 | tanda-07 | 375 |
+| 384 | `pociones` | `potions` | Juegos | Pociones: curación, duración, mezcla y costo. | implementada-tanda-07 | tanda-07 | 376 |
+| 385 | `magia-juego` | `game-magic` | Juegos | Magia: maná, daño, enfriamiento y alcance. | implementada-tanda-07 | tanda-07 | 377 |
+| 386 | `habilidades` | `skills` | Juegos | Habilidades: enfriamiento, escala y desbloqueo. | implementada-tanda-07 | tanda-07 | 378 |
+| 387 | `experiencia` | `experience` | Juegos | Experiencia: curva XP, nivel, bonus y barra. | implementada-tanda-07 | tanda-07 | 379 |
+| 388 | `rangos-juego` | `game-ranks` | Juegos | Rangos competitivos: puntos, división y degradación. | implementada-tanda-07 | tanda-07 | 380 |
+| 389 | `logros` | `achievements` | Juegos | Logros: progreso, puntos y rareza. | implementada-tanda-07 | tanda-07 | 381 |
+| 390 | `clasificaciones` | `leaderboards` | Juegos | Clasificaciones: posición, percentil y top. | implementada-tanda-07 | tanda-07 | 382 |
+| 391 | `torneos` | `tournaments` | Juegos | Torneos: rondas, partidos, byes y probabilidad Elo. | implementada-tanda-07 | tanda-07 | 383 |
+| 392 | `ligas` | `leagues` | Juegos | Ligas: puntos de tabla, diferencia y posiciones. | implementada-tanda-07 | tanda-07 | 384 |
+| 393 | `temporadas` | `seasons` | Juegos | Temporadas: día actual, progreso y recompensas. | implementada-tanda-07 | tanda-07 | 385 |
+| 394 | `recompensas` | `rewards` | Juegos | Recompensas: botín ponderado, suerte y racha diaria. | implementada-tanda-07 | tanda-07 | 386 |
+| 395 | `monedas-juego` | `game-coins` | Juegos | Monedas del juego: formato, conversión, impuesto e inflación. | implementada-tanda-07 | tanda-07 | 387 |
+| 396 | `tienda-juego` | `game-shop` | Juegos | Tienda del juego: descuentos, paquetes y rotación. | implementada-tanda-07 | tanda-07 | 388 |
+| 397 | `crafteo` | `crafting` | Juegos | Crafteo: puede crear, faltantes, máximo y tiempo. | implementada-tanda-07 | tanda-07 | 389 |
+| 398 | `recetas-juego` | `game-recipes` | Juegos | Recetas del juego: escalar, costo, tiempo y nutrición. | implementada-tanda-07 | tanda-07 | 390 |
+| 399 | `granjas-juego` | `farming-game` | Juegos | Granja: crecimiento, cosecha, precio y riego. | implementada-tanda-07 | tanda-07 | 391 |
+| 400 | `ciudades-juego` | `city-game` | Juegos | Ciudad: población, impuestos, felicidad y energía. | implementada-tanda-07 | tanda-07 | 392 |
+| 401 | `carreras-util` | `racing-utils` | Juegos | Carreras: vuelta, velocidad media, ventaja y derrape. | implementada-tanda-07 | tanda-07 | 393 |
+| 402 | `vehiculos-juego` | `game-vehicles` | Juegos | Vehículos de juego: aceleración, frenada y consumo. | implementada-tanda-07 | tanda-07 | 394 |
+| 403 | `futbol-util` | `soccer-utils` | Juegos | Fútbol: puntos, probabilidad de gol, fuera de juego y formación. | implementada-tanda-07 | tanda-07 | 395 |
+| 404 | `baloncesto-util` | `basketball-utils` | Juegos | Baloncesto: tiro, eficiencia verdadera y ritmo. | implementada-tanda-07 | tanda-07 | 396 |
+| 405 | `boxeo-util` | `boxing-utils` | Juegos | Boxeo: puntos del round, daño, resistencia y nocaut. | implementada-tanda-07 | tanda-07 | 397 |
+| 406 | `oleadas` | `waves` | Juegos | Oleadas: enemigos, escala de vida, descanso y jefe. | implementada-tanda-07 | tanda-07 | 398 |
+| 407 | `jefes` | `bosses` | Juegos | Jefes: vida, fases, daño de área y botín. | implementada-tanda-07 | tanda-07 | 399 |
+| 408 | `trampas` | `traps` | Juegos | Trampas: daño, activación, enfriamiento y detección. | implementada-tanda-07 | tanda-07 | 400 |
+| 409 | `matematicas-escolar` | `school-math` | Educación | Tablas de multiplicar, primos, factores, redondeo y porcentajes | implementada-tanda-07 | tanda-07 | 401 |
+| 410 | `aritmetica` | `arithmetic` | Educación | Suma de listas, promedio, mayor, menor y orden de números | implementada-tanda-07 | tanda-07 | 402 |
+| 411 | `fracciones-escolar` | `school-fractions` | Educación | Simplificar, sumar, convertir y comparar fracciones | implementada-tanda-07 | tanda-07 | 403 |
+| 412 | `geometria-escolar` | `school-geometry` | Educación | Áreas, perímetros y ángulos básicos | implementada-tanda-07 | tanda-07 | 404 |
+| 413 | `algebra-escolar` | `school-algebra` | Educación | Despejar x, evaluar polinomios, pendiente y cuadráticas | implementada-tanda-07 | tanda-07 | 405 |
+| 414 | `lectura` | `reading` | Educación | Contar palabras y oraciones, tiempo de lectura y palabra más larga | implementada-tanda-07 | tanda-07 | 406 |
+| 415 | `escritura` | `writing` | Educación | Capitalizar, títulos, conteo de caracteres y limpieza de espacios | implementada-tanda-07 | tanda-07 | 407 |
+| 416 | `ortografia` | `spanish-spelling` | Educación | Tildes, sílabas, terminaciones y mayúscula inicial en español | implementada-tanda-07 | tanda-07 | 408 |
+| 417 | `gramatica-es` | `spanish-grammar` | Educación | Vocales, consonantes, plurales y artículos en español | implementada-tanda-07 | tanda-07 | 409 |
+| 418 | `vocabulario` | `vocabulary` | Educación | Definiciones, sinónimos y antónimos de palabras comunes | implementada-tanda-07 | tanda-07 | 410 |
+| 419 | `ingles-basico` | `basic-english` | Educación | Traducción básica, números, colores y días en inglés | implementada-tanda-07 | tanda-07 | 411 |
+| 420 | `verbos-ingles` | `english-verbs` | Educación | Pasado, gerundio y tercera persona de verbos en inglés | implementada-tanda-07 | tanda-07 | 412 |
+| 421 | `pronunciacion-util` | `pronunciation-tools` | Educación | Sílabas en inglés, deletreo, vocales y terminaciones | implementada-tanda-07 | tanda-07 | 413 |
+| 422 | `historia-pr` | `puerto-rico-history` | Educación | Eventos clave de Puerto Rico, siglos y años transcurridos | implementada-tanda-07 | tanda-07 | 414 |
+| 423 | `historia-mundial` | `world-history` | Educación | Eventos mundiales, eras, siglos y rangos de años | implementada-tanda-07 | tanda-07 | 415 |
+| 424 | `ciencias` | `science` | Educación | Método científico, temperatura, densidad y velocidad | implementada-tanda-07 | tanda-07 | 416 |
+| 425 | `biologia` | `biology` | Educación | Reinos, clasificación de seres vivos y fotosíntesis | implementada-tanda-07 | tanda-07 | 417 |
+| 426 | `quimica` | `chemistry` | Educación | Símbolos, masa molar, pH y estados de la materia | implementada-tanda-07 | tanda-07 | 418 |
+| 427 | `fisica-escolar` | `school-physics` | Educación | Fuerza, energía cinética, trabajo, potencia y caída libre | implementada-tanda-07 | tanda-07 | 419 |
+| 428 | `astronomia` | `astronomy` | Educación | Distancias de luz, fases de la Luna y años bisiestos | implementada-tanda-07 | tanda-07 | 420 |
+| 429 | `planetas` | `planets` | Educación | Datos de los 8 planetas: orden, diámetro y distancia | implementada-tanda-07 | tanda-07 | 421 |
+| 430 | `cuerpo-humano` | `human-body` | Educación | Huesos, sistemas por órgano, pulso y sentidos | implementada-tanda-07 | tanda-07 | 422 |
+| 431 | `salud-escolar` | `school-health` | Educación | IMC, agua diaria y horas de sueño recomendadas | implementada-tanda-07 | tanda-07 | 423 |
+| 432 | `nutricion` | `nutrition` | Educación | Calorías, grupos de alimentos y macros | implementada-tanda-07 | tanda-07 | 424 |
+| 433 | `ejercicios-salud` | `health-exercises` | Educación | Calorías quemadas, zona cardíaca y metas semanales | implementada-tanda-07 | tanda-07 | 425 |
+| 434 | `arte-educacion` | `art-education` | Educación | Colores primarios, mezclas, cálidos y complementarios | implementada-tanda-07 | tanda-07 | 426 |
+| 435 | `dibujo-util` | `drawing-tools` | Educación | Proporciones, cuadrículas, puntos medios y escalas | implementada-tanda-07 | tanda-07 | 427 |
+| 436 | `colores-educacion` | `color-education` | Educación | Conversión hex/RGB, aclarar colores y nombres | implementada-tanda-07 | tanda-07 | 428 |
+| 437 | `musica-escolar` | `school-music` | Educación | Pulsos por compás, duración de notas y tempos | implementada-tanda-07 | tanda-07 | 429 |
+| 438 | `ritmo` | `rhythm` | Educación | Milisegundos por pulso, patrones y síncopa | implementada-tanda-07 | tanda-07 | 430 |
+| 439 | `notas-musicales` | `musical-notes` | Educación | Notas Do-Si, siguiente nota y frecuencias | implementada-tanda-07 | tanda-07 | 431 |
+| 440 | `acordes` | `chords` | Educación | Acordes mayores, menores, séptimas e inversiones | implementada-tanda-07 | tanda-07 | 432 |
+| 441 | `escalas-musicales` | `musical-scales` | Educación | Escalas mayor, menor natural, pentatónica y grados | implementada-tanda-07 | tanda-07 | 433 |
+| 442 | `programacion-ninos` | `kids-coding` | Educación | Patrones, secuencias, si-entonces y conteo para niños | implementada-tanda-07 | tanda-07 | 434 |
+| 443 | `logica-ninos` | `kids-logic` | Educación | Siguiente número, pares, impares y patrones de colores | implementada-tanda-07 | tanda-07 | 435 |
+| 444 | `memoria-estudio` | `study-memory` | Educación | Intervalos de repaso y retención estimada | implementada-tanda-07 | tanda-07 | 436 |
+| 445 | `concentracion` | `concentration` | Educación | Plan pomodoro, puntaje de enfoque y bloques | implementada-tanda-07 | tanda-07 | 437 |
+| 446 | `habitos-estudio` | `study-habits` | Educación | Rachas, cumplimiento y metas de hábito | implementada-tanda-07 | tanda-07 | 438 |
+| 447 | `horarios-clase` | `class-schedules` | Educación | Duración, choques, orden y huecos entre clases | implementada-tanda-07 | tanda-07 | 439 |
+| 448 | `notas-escolar` | `school-grades` | Educación | Letras de nota, puntos GPA y nota necesaria | implementada-tanda-07 | tanda-07 | 440 |
+| 449 | `promedios-escolar` | `school-averages` | Educación | Promedio, ponderado, mediana y moda | implementada-tanda-07 | tanda-07 | 441 |
+| 450 | `asistencia-escolar` | `school-attendance` | Educación | Porcentaje de asistencia, riesgo y días para la meta | implementada-tanda-07 | tanda-07 | 442 |
+| 451 | `tareas` | `homework` | Educación | Orden por entrega, vencidas, pendientes y prioridad | implementada-tanda-07 | tanda-07 | 443 |
+| 452 | `examenes-util` | `exam-tools` | Educación | Tiempo por pregunta, meta de aciertos y distribución de estudio | implementada-tanda-07 | tanda-07 | 444 |
+| 453 | `rubricas` | `rubrics` | Educación | Crear rúbricas, totales, niveles y promedios por criterio | implementada-tanda-07 | tanda-07 | 445 |
+| 454 | `certificados-util` | `certificate-tools` | Educación | Códigos y texto de certificados de curso | implementada-tanda-07 | tanda-07 | 446 |
+| 455 | `progreso-curso` | `course-progress` | Educación | Porcentaje completado, ritmo y días estimados | implementada-tanda-07 | tanda-07 | 447 |
+| 456 | `becas-util` | `scholarship-tools` | Educación | Elegibilidad, monto estimado y documentos faltantes | implementada-tanda-07 | tanda-07 | 448 |
+| 457 | `cursos` | `courses` | Educación | Crear cursos, duración total, nivel y precio por hora | implementada-tanda-07 | tanda-07 | 449 |
+| 458 | `carreras-profesionales` | `career-tools` | Educación | Compatibilidad con carreras, años de estudio y salarios | implementada-tanda-07 | tanda-07 | 450 |
+| 459 | `servidores-util` | `server-tools` | Nube | Capacidad, uso y necesidad de escalar servidores | implementada-tanda-07 | tanda-07 | 451 |
+| 460 | `dominios` | `domains` | Nube | Validar dominios, TLD, subdominio y raíz | implementada-tanda-07 | tanda-07 | 452 |
+| 461 | `dns-util` | `dns-tools` | Nube | Registros DNS, TTL legible, IPs y nombres reversos | implementada-tanda-07 | tanda-07 | 453 |
+| 462 | `certificados-nube` | `cloud-certificates` | Nube | Días restantes y estado de certificados | implementada-tanda-07 | tanda-07 | 454 |
+| 463 | `balanceo` | `load-balancing` | Nube | Reparto entre servidores: turno, menos cargado y pesos | implementada-tanda-07 | tanda-07 | 455 |
+| 464 | `escalado-nube` | `cloud-scaling` | Nube | Instancias necesarias y decisiones de subir o bajar | implementada-tanda-07 | tanda-07 | 456 |
+| 465 | `contenedores-util` | `container-tools` | Nube | Nombres, memoria y límites de CPU de contenedores | implementada-tanda-07 | tanda-07 | 457 |
+| 466 | `imagenes-contenedor` | `container-images` | Nube | Parsear referencias de imagen, etiquetas y tamaños | implementada-tanda-07 | tanda-07 | 458 |
+| 467 | `orquestacion-util` | `orchestration-tools` | Nube | Réplicas, porcentaje listo y pasos de actualización | implementada-tanda-07 | tanda-07 | 459 |
+| 468 | `colas-nube` | `cloud-queues` | Nube | Cola de mensajes con profundidad y espera estimada | implementada-tanda-07 | tanda-07 | 460 |
+| 469 | `eventos-nube` | `cloud-events` | Nube | Crear, filtrar y contar eventos por tipo | implementada-tanda-07 | tanda-07 | 461 |
+| 470 | `webhooks-util` | `webhook-tools` | Nube | Firmar, verificar y reintentar webhooks | implementada-tanda-07 | tanda-07 | 462 |
+| 471 | `api-util` | `api-tools` | Nube | Rutas, consultas y respuestas de API | implementada-tanda-07 | tanda-07 | 463 |
+| 472 | `rest-util` | `rest-tools` | Nube | Métodos y estados REST por acción y URLs de recursos | implementada-tanda-07 | tanda-07 | 464 |
+| 473 | `graphql-util` | `graphql-tools` | Nube | Construir consultas y mutaciones GraphQL | implementada-tanda-07 | tanda-07 | 465 |
+| 474 | `autenticacion-nube` | `cloud-authentication` | Nube | Fuerza de clave, expiración de token y sesión | implementada-tanda-07 | tanda-07 | 466 |
+| 475 | `autorizacion` | `authorization` | Nube | Verificar permisos: puede, puede todo y faltantes | implementada-tanda-07 | tanda-07 | 467 |
 | 476 | `roles-nube` | `cloud-roles` | Nube | Permisos y nivel por rol | pendiente | tanda-08 | 468 |
 | 477 | `permisos` | `permissions` | Nube | Combinar, quitar y resumir permisos | pendiente | tanda-08 | 469 |
 | 478 | `claves-api` | `api-keys` | Nube | Generar, enmascarar y validar claves de API | pendiente | tanda-08 | 470 |

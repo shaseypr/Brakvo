@@ -1,0 +1,62 @@
+// brakvo:es
+// modulo: ingles-basico | basic-english | funciones: traducir=translate,numero=number_word,color=color,dia=day
+// Ingles basico: traduccion basica, numeros, colores y dias en ingles.
+
+funcion traducir(palabra) {
+    sea pares = [
+        ["hola", "hello"], ["gracias", "thank you"], ["casa", "house"],
+        ["perro", "dog"], ["gato", "cat"], ["libro", "book"],
+        ["agua", "water"], ["comida", "food"], ["amigo", "friend"],
+        ["escuela", "school"], ["amor", "love"], ["adios", "goodbye"]
+    ]
+    para par en pares {
+        si par[0] == palabra { retorna par[1] }
+    }
+    retorna ""
+}
+
+funcion numero(n) {
+    sea nombres = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
+    si n < 0 || n > 10 { retorna "" }
+    retorna nombres[n]
+}
+
+funcion color(nombre) {
+    sea pares = [
+        ["rojo", "red"], ["azul", "blue"], ["verde", "green"],
+        ["amarillo", "yellow"], ["negro", "black"], ["blanco", "white"],
+        ["naranja", "orange"], ["rosado", "pink"], ["morado", "purple"],
+        ["gris", "gray"], ["marron", "brown"]
+    ]
+    para par en pares {
+        si par[0] == nombre { retorna par[1] }
+    }
+    retorna ""
+}
+
+funcion dia(n) {
+    sea nombres = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+    si n < 1 || n > 7 { retorna "" }
+    retorna nombres[n - 1]
+}
+
+sea translate = traducir
+sea number_word = numero
+sea day = dia
+
+prueba "ingles-basico" {
+    afirma traducir("hola") == "hello"
+    afirma traducir("gracias") == "thank you"
+    afirma traducir("xyz") == ""
+    afirma numero(0) == "zero"
+    afirma numero(7) == "seven"
+    afirma numero(11) == ""
+    afirma color("rojo") == "red"
+    afirma color("azul") == "blue"
+    afirma color("xyz") == ""
+    afirma dia(1) == "monday"
+    afirma dia(7) == "sunday"
+    afirma dia(8) == ""
+    afirma translate("amor") == "love"
+    afirma day(5) == "friday"
+}

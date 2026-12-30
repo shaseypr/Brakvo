@@ -1,0 +1,39 @@
+// brakvo:es
+// modulo: dibujo-util | drawing-tools | funciones: proporcion=proportion,cuadricula=grid_cells,punto_medio=midpoint,escala=scale_size
+// Dibujo: proporciones, cuadriculas, puntos medios y escalas.
+
+funcion proporcion(parte, total) {
+    si total <= 0 { retorna 0 }
+    retorna parte * 100.0 / total
+}
+
+funcion cuadricula(ancho, alto, celda) {
+    si celda <= 0 { retorna [0, 0] }
+    retorna [entero(ancho / celda), entero(alto / celda)]
+}
+
+funcion punto_medio(x1, y1, x2, y2) {
+    retorna [(x1 + x2) / 2.0, (y1 + y2) / 2.0]
+}
+
+funcion escala(ancho, alto, factor) {
+    si factor < 0 { retorna [0, 0] }
+    retorna [ancho * factor, alto * factor]
+}
+
+sea proportion = proporcion
+sea grid_cells = cuadricula
+sea midpoint = punto_medio
+sea scale_size = escala
+
+prueba "dibujo-util" {
+    afirma proporcion(1, 4) == 25
+    afirma proporcion(5, 0) == 0
+    afirma cuadricula(100, 50, 10) == [10, 5]
+    afirma cuadricula(95, 50, 10) == [9, 5]
+    afirma punto_medio(0, 0, 10, 20) == [5.0, 10.0]
+    afirma escala(10, 20, 2) == [20, 40]
+    afirma escala(10, 20, 0.5) == [5.0, 10.0]
+    afirma midpoint(2, 2, 4, 4) == [3.0, 3.0]
+    afirma proportion(3, 6) == 50
+}

@@ -1,0 +1,49 @@
+// brakvo:es
+// modulo: graphql-util | graphql-tools | funciones: consulta=query,mutacion=mutation,variables_json=variables_json
+// GraphQL: construir consultas, mutaciones y variables en JSON.
+
+funcion _campos_texto(campos) {
+    sea salida = ""
+    sea primero = verdadero
+    para c en campos {
+        si !primero { salida = salida + " " }
+        salida = salida + c
+        primero = falso
+    }
+    retorna salida
+}
+
+funcion consulta(nombre, campos) {
+    retorna "{ " + nombre + " { " + _campos_texto(campos) + " } }"
+}
+
+funcion mutacion(nombre, campos) {
+    retorna "mutation { " + nombre + " { " + _campos_texto(campos) + " } }"
+}
+
+funcion variables_json(pares) {
+    sea salida = "{"
+    sea primero = verdadero
+    para par en pares {
+        si !primero { salida = salida + ", " }
+        si texto(par[1]) == par[1] {
+            salida = salida + "\"" + par[0] + "\": \"" + par[1] + "\""
+        } sino {
+            salida = salida + "\"" + par[0] + "\": " + texto(par[1])
+        }
+        primero = falso
+    }
+    retorna salida + "}"
+}
+
+sea query = consulta
+sea mutation = mutacion
+sea variables_json = variables_json
+
+prueba "graphql-util" {
+    afirma consulta("usuario", ["id", "nombre"]) == "{ usuario { id nombre } }"
+    afirma mutacion("crearCurso", ["id", "titulo"]) == "mutation { crearCurso { id titulo } }"
+    afirma variables_json([["id", 5], ["nombre", "Ana"]]) == "{\"id\": 5, \"nombre\": \"Ana\"}"
+    afirma variables_json([]) == "{}"
+    afirma query("cursos", ["titulo"]) == "{ cursos { titulo } }"
+}

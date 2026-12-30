@@ -1,0 +1,45 @@
+// brakvo:es
+// modulo: api-util | api-tools | funciones: ruta=path,consulta=query_string,respuesta=response,es_error=is_error
+// API: rutas, cadenas de consulta y respuestas.
+
+funcion ruta(base, recurso, id) {
+    sea salida = base + "/" + recurso
+    si largo(texto(id)) > 0 && texto(id) != "0" { salida = salida + "/" + texto(id) }
+    retorna salida
+}
+
+funcion consulta(pares) {
+    sea salida = ""
+    sea primero = verdadero
+    para par en pares {
+        si !primero { salida = salida + "&" }
+        salida = salida + par[0] + "=" + texto(par[1])
+        primero = falso
+    }
+    retorna salida
+}
+
+funcion respuesta(estado, datos) {
+    retorna {"estado": estado, "ok": estado >= 200 && estado < 300, "datos": datos}
+}
+
+funcion es_error(estado) {
+    retorna estado >= 400
+}
+
+sea path = ruta
+sea query_string = consulta
+sea response = respuesta
+sea is_error = es_error
+
+prueba "api-util" {
+    afirma ruta("/api/v1", "usuarios", 5) == "/api/v1/usuarios/5"
+    afirma ruta("/api/v1", "usuarios", 0) == "/api/v1/usuarios"
+    afirma consulta([["pagina", 2], ["limite", 10]]) == "pagina=2&limite=10"
+    afirma consulta([]) == ""
+    afirma respuesta(200, "ok")["ok"]
+    afirma !respuesta(404, "no")["ok"]
+    afirma es_error(500)
+    afirma !es_error(200)
+    afirma path("/api", "cursos", 9) == "/api/cursos/9"
+}

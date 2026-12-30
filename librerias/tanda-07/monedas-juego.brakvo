@@ -1,0 +1,49 @@
+// brakvo:es
+// modulo: monedas-juego | game-coins | funciones: formato=format,convertir=convert,impuesto_mercado=market_tax,inflacion=inflation
+// Monedas del juego: formato, conversión, impuesto e inflación.
+
+funcion _corto(cantidad, divisor, sufijo) {
+    sea decimas = entero(cantidad * 10.0 / divisor)
+    si decimas % 10 == 0 { retorna texto(entero(decimas / 10)) + sufijo }
+    retorna texto(decimas * 1.0 / 10) + sufijo
+}
+
+funcion formato(cantidad) {
+    si cantidad < 0 { retorna "-" + formato(-cantidad) }
+    si cantidad >= 1000000 { retorna _corto(cantidad, 1000000, "M") }
+    si cantidad >= 1000 { retorna _corto(cantidad, 1000, "K") }
+    retorna texto(entero(cantidad))
+}
+
+funcion convertir(cantidad, tasa) {
+    retorna cantidad * tasa
+}
+
+funcion impuesto_mercado(precio, impuesto_pct) {
+    retorna maximo(0, precio) * maximo(0, impuesto_pct) * 1.0 / 100
+}
+
+funcion inflacion(precio_inicial, precio_actual) {
+    si precio_inicial == 0 { retorna 0 }
+    retorna (precio_actual - precio_inicial) * 100.0 / precio_inicial
+}
+
+sea format = formato
+sea convert = convertir
+sea market_tax = impuesto_mercado
+sea inflation = inflacion
+
+prueba "monedas-juego" {
+    afirma formato(500) == "500"
+    afirma formato(1000) == "1K"
+    afirma formato(1500) == "1.5K"
+    afirma formato(2500000) == "2.5M"
+    afirma formato(-1500) == "-1.5K"
+    afirma convertir(100, 0.5) == 50
+    afirma impuesto_mercado(200, 5) == 10
+    afirma inflacion(100, 125) == 25
+    afirma inflacion(100, 80) == -20
+    afirma inflacion(0, 80) == 0
+    afirma format(2000) == "2K"
+    afirma market_tax(100, 10) == 10
+}

@@ -1,0 +1,62 @@
+// brakvo:es
+// modulo: torneos | tournaments | funciones: rondas=rounds,partidos=matches,byes=byes,probabilidad_victoria=win_probability
+// Torneos: rondas, partidos, byes y probabilidad Elo.
+
+funcion _exp(x) {
+    sea v = maximo(-20, minimo(20, x)) * 1.0 / 16
+    sea termino = 1
+    sea suma = 1
+    para i en 1..20 {
+        termino = termino * v / i
+        suma = suma + termino
+    }
+    para i en 0..4 { suma = suma * suma }
+    retorna suma
+}
+
+funcion rondas(participantes) {
+    si participantes <= 1 { retorna 0 }
+    sea capacidad = 1
+    sea total = 0
+    mientras capacidad < participantes {
+        capacidad = capacidad * 2
+        total = total + 1
+    }
+    retorna total
+}
+
+funcion partidos(participantes) {
+    retorna maximo(0, participantes - 1)
+}
+
+funcion byes(participantes) {
+    si participantes <= 1 { retorna 0 }
+    sea capacidad = 1
+    mientras capacidad < participantes { capacidad = capacidad * 2 }
+    retorna capacidad - participantes
+}
+
+funcion probabilidad_victoria(elo_a, elo_b) {
+    retorna 1.0 / (1 + _exp((elo_b - elo_a) * 2.302585092994046 / 400))
+}
+
+sea rounds = rondas
+sea matches = partidos
+sea win_probability = probabilidad_victoria
+
+prueba "torneos" {
+    afirma rondas(8) == 3
+    afirma rondas(9) == 4
+    afirma rondas(1) == 0
+    afirma rondas(2) == 1
+    afirma partidos(8) == 7
+    afirma partidos(1) == 0
+    afirma byes(6) == 2
+    afirma byes(8) == 0
+    afirma byes(5) == 3
+    afirma absoluto(probabilidad_victoria(1500, 1500) - 0.5) < 0.001
+    afirma absoluto(probabilidad_victoria(1900, 1500) - 0.90909) < 0.001
+    afirma absoluto(probabilidad_victoria(1500, 1900) - 0.09091) < 0.001
+    afirma rounds(16) == 4
+    afirma matches(4) == 3
+}

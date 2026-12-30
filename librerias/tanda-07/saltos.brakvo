@@ -1,0 +1,47 @@
+// brakvo:es
+// modulo: saltos | jumps | funciones: velocidad_para_altura=velocity_for_height,doble_salto=double_jump_height,gravedad_al_caer=fall_gravity,impacto=landing_impact
+// Saltos: velocidad para altura, doble salto e impacto.
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea g = x * 1.0 / 2
+    si g < 1 { g = 1 }
+    para i en 0..30 { g = (g + x * 1.0 / g) / 2 }
+    retorna g
+}
+
+funcion velocidad_para_altura(altura, gravedad) {
+    si altura <= 0 || gravedad <= 0 { retorna 0 }
+    retorna _raiz(2 * gravedad * altura)
+}
+
+funcion doble_salto(altura_primero, altura_segundo) {
+    retorna maximo(0, altura_primero) + maximo(0, altura_segundo)
+}
+
+funcion gravedad_al_caer(gravedad, multiplicador) {
+    retorna gravedad * maximo(1, multiplicador)
+}
+
+funcion impacto(velocidad, masa) {
+    retorna 0.5 * maximo(0, masa) * velocidad * velocidad
+}
+
+sea velocity_for_height = velocidad_para_altura
+sea double_jump_height = doble_salto
+sea fall_gravity = gravedad_al_caer
+sea landing_impact = impacto
+
+prueba "saltos" {
+    afirma absoluto(velocidad_para_altura(5, 10) - 10) < 0.001
+    afirma absoluto(velocidad_para_altura(20, 10) - 20) < 0.001
+    afirma velocidad_para_altura(0, 10) == 0
+    afirma doble_salto(3, 2) == 5
+    afirma doble_salto(-1, 2) == 2
+    afirma gravedad_al_caer(10, 1.5) == 15
+    afirma gravedad_al_caer(10, 0.5) == 10
+    afirma impacto(10, 2) == 100
+    afirma impacto(0, 80) == 0
+    afirma absoluto(velocity_for_height(5, 10) - 10) < 0.001
+    afirma double_jump_height(1, 1) == 2
+}

@@ -1,0 +1,56 @@
+// brakvo:es
+// modulo: notas-musicales | musical-notes | funciones: indice=index_of,siguiente=next_note,frecuencia=frequency,es_nota=is_note
+// Notas musicales Do-Si: indice, siguiente nota y frecuencia por octava.
+
+funcion _notas() {
+    retorna ["Do", "Re", "Mi", "Fa", "Sol", "La", "Si"]
+}
+
+funcion indice(nota) {
+    sea notas = _notas()
+    para i en 0..largo(notas) {
+        si notas[i] == nota { retorna i }
+    }
+    retorna -1
+}
+
+funcion siguiente(nota) {
+    sea i = indice(nota)
+    si i < 0 { retorna "?" }
+    retorna _notas()[(i + 1) % 7]
+}
+
+funcion frecuencia(nota, octava) {
+    sea base = [261.63, 293.66, 329.63, 349.23, 392.00, 440.00, 493.88]
+    sea i = indice(nota)
+    si i < 0 { retorna 0 }
+    sea f = base[i]
+    sea diferencia = entero(octava) - 4
+    mientras diferencia > 0 { f = f * 2 diferencia = diferencia - 1 }
+    mientras diferencia < 0 { f = f / 2 diferencia = diferencia + 1 }
+    retorna f
+}
+
+funcion es_nota(texto_nota) {
+    retorna indice(texto_nota) >= 0
+}
+
+sea index_of = indice
+sea next_note = siguiente
+sea frequency = frecuencia
+sea is_note = es_nota
+
+prueba "notas-musicales" {
+    afirma indice("Do") == 0
+    afirma indice("La") == 5
+    afirma indice("X") == -1
+    afirma siguiente("Do") == "Re"
+    afirma siguiente("Si") == "Do"
+    afirma siguiente("X") == "?"
+    afirma absoluto(frecuencia("La", 4) - 440) < 0.001
+    afirma absoluto(frecuencia("La", 5) - 880) < 0.001
+    afirma absoluto(frecuencia("Do", 3) - 130.815) < 0.01
+    afirma es_nota("Sol") == verdadero
+    afirma es_nota("Hola") == falso
+    afirma next_note("Mi") == "Fa"
+}

@@ -1,0 +1,41 @@
+// brakvo:es
+// modulo: recompensas | rewards | funciones: botin=loot,probabilidad_raro=rare_chance,valor_cofre=chest_value,bono_racha_diaria=daily_streak_bonus
+// Recompensas: botín ponderado, suerte y racha diaria.
+
+funcion botin(semilla, objetos) {
+    si largo(objetos) == 0 { retorna "nada" }
+    retorna objetos[entero(absoluto(semilla)) % largo(objetos)]
+}
+
+funcion probabilidad_raro(suerte) {
+    retorna minimo(50, 5 + maximo(0, suerte) * 0.1)
+}
+
+funcion valor_cofre(nivel, suerte) {
+    retorna maximo(0, nivel) * 100 * (1 + maximo(0, suerte) * 1.0 / 100)
+}
+
+funcion bono_racha_diaria(dias) {
+    retorna minimo(7, maximo(0, dias)) * 10
+}
+
+sea loot = botin
+sea rare_chance = probabilidad_raro
+sea chest_value = valor_cofre
+sea daily_streak_bonus = bono_racha_diaria
+
+prueba "recompensas" {
+    afirma botin(7, ["comun", "raro", "epico"]) == "raro"
+    afirma botin(0, ["comun", "raro"]) == "comun"
+    afirma botin(5, []) == "nada"
+    afirma probabilidad_raro(0) == 5
+    afirma probabilidad_raro(100) == 15
+    afirma probabilidad_raro(1000) == 50
+    afirma valor_cofre(2, 50) == 300
+    afirma valor_cofre(1, 0) == 100
+    afirma bono_racha_diaria(3) == 30
+    afirma bono_racha_diaria(20) == 70
+    afirma bono_racha_diaria(0) == 0
+    afirma loot(1, ["a", "b"]) == "b"
+    afirma chest_value(3, 0) == 300
+}

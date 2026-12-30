@@ -1,0 +1,58 @@
+// brakvo:es
+// modulo: crafteo | crafting | funciones: puede_craftear=can_craft,faltantes=missing,maximo_crafteable=max_craftable,tiempo_crafteo=craft_time
+// Crafteo: puede crear, faltantes, máximo y tiempo.
+
+funcion puede_craftear(tengo, necesito) {
+    para i en 0..largo(necesito) {
+        si i >= largo(tengo) || tengo[i] < necesito[i] { retorna falso }
+    }
+    retorna verdadero
+}
+
+funcion faltantes(tengo, necesito) {
+    sea salida = []
+    para i en 0..largo(necesito) {
+        sea hay = 0
+        si i < largo(tengo) { hay = tengo[i] }
+        salida = agregar(salida, maximo(0, necesito[i] - hay))
+    }
+    retorna salida
+}
+
+funcion maximo_crafteable(tengo, necesito) {
+    sea limite = -1
+    para i en 0..largo(necesito) {
+        si necesito[i] > 0 {
+            sea hay = 0
+            si i < largo(tengo) { hay = tengo[i] }
+            sea posible = entero(hay * 1.0 / necesito[i])
+            si limite < 0 || posible < limite { limite = posible }
+        }
+    }
+    si limite < 0 { retorna 0 }
+    retorna limite
+}
+
+funcion tiempo_crafteo(cantidad, segundos_por_unidad, bonus_velocidad_pct) {
+    sea pct = maximo(0, minimo(90, bonus_velocidad_pct))
+    retorna maximo(0, cantidad) * maximo(0, segundos_por_unidad) * (1 - pct * 1.0 / 100)
+}
+
+sea can_craft = puede_craftear
+sea missing = faltantes
+sea max_craftable = maximo_crafteable
+sea craft_time = tiempo_crafteo
+
+prueba "crafteo" {
+    afirma puede_craftear([5, 2], [3, 2]) == verdadero
+    afirma puede_craftear([5, 1], [3, 2]) == falso
+    afirma puede_craftear([5], [3, 2]) == falso
+    afirma faltantes([2, 0], [3, 1]) == [1, 1]
+    afirma faltantes([5], [2, 4]) == [0, 4]
+    afirma maximo_crafteable([10, 7], [3, 2]) == 3
+    afirma maximo_crafteable([10], [0]) == 0
+    afirma tiempo_crafteo(4, 10, 50) == 20
+    afirma tiempo_crafteo(2, 10, 0) == 20
+    afirma can_craft([1], [1]) == verdadero
+    afirma missing([0], [2]) == [2]
+}

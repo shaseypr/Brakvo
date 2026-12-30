@@ -1,0 +1,49 @@
+// brakvo:es
+// modulo: experiencia | experience | funciones: xp_para_nivel=xp_for_level,nivel_desde_xp=level_from_xp,xp_con_bonus=xp_with_bonus,barra=bar_percent
+// Experiencia: curva XP, nivel, bonus y barra.
+
+funcion xp_para_nivel(nivel) {
+    si nivel <= 1 { retorna 0 }
+    retorna 50 * nivel * (nivel - 1)
+}
+
+funcion nivel_desde_xp(xp) {
+    sea nivel = 1
+    mientras nivel < 999 && xp_para_nivel(nivel + 1) <= xp {
+        nivel = nivel + 1
+    }
+    retorna nivel
+}
+
+funcion xp_con_bonus(xp, bonus_pct) {
+    retorna maximo(0, xp) * (1 + maximo(0, bonus_pct) * 1.0 / 100)
+}
+
+funcion barra(xp) {
+    sea nivel = nivel_desde_xp(xp)
+    sea inicio = xp_para_nivel(nivel)
+    sea siguiente = xp_para_nivel(nivel + 1)
+    si siguiente <= inicio { retorna 100 }
+    retorna maximo(0, minimo(100, (xp - inicio) * 100.0 / (siguiente - inicio)))
+}
+
+sea xp_for_level = xp_para_nivel
+sea level_from_xp = nivel_desde_xp
+sea xp_with_bonus = xp_con_bonus
+sea bar_percent = barra
+
+prueba "experiencia" {
+    afirma xp_para_nivel(1) == 0
+    afirma xp_para_nivel(2) == 100
+    afirma xp_para_nivel(3) == 300
+    afirma nivel_desde_xp(0) == 1
+    afirma nivel_desde_xp(100) == 2
+    afirma nivel_desde_xp(299) == 2
+    afirma nivel_desde_xp(300) == 3
+    afirma xp_con_bonus(100, 25) == 125
+    afirma barra(0) == 0
+    afirma barra(150) == 25
+    afirma barra(100) == 0
+    afirma xp_for_level(4) == 600
+    afirma level_from_xp(600) == 4
+}

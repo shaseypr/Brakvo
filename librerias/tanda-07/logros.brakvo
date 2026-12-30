@@ -1,0 +1,46 @@
+// brakvo:es
+// modulo: logros | achievements | funciones: progreso=progress,desbloqueado=unlocked,puntos_totales=total_points,rareza=rarity
+// Logros: progreso, puntos y rareza.
+
+funcion progreso(actual, meta) {
+    si meta <= 0 { retorna 100 }
+    retorna maximo(0, minimo(100, actual * 100.0 / meta))
+}
+
+funcion desbloqueado(actual, meta) {
+    retorna actual >= meta
+}
+
+funcion puntos_totales(puntos) {
+    sea total = 0
+    para p en puntos { total = total + maximo(0, p) }
+    retorna total
+}
+
+funcion rareza(pct_jugadores) {
+    si pct_jugadores <= 1 { retorna "legendario" }
+    si pct_jugadores <= 5 { retorna "raro" }
+    si pct_jugadores <= 20 { retorna "poco comun" }
+    retorna "comun"
+}
+
+sea progress = progreso
+sea unlocked = desbloqueado
+sea total_points = puntos_totales
+sea rarity = rareza
+
+prueba "logros" {
+    afirma progreso(25, 50) == 50
+    afirma progreso(60, 50) == 100
+    afirma progreso(0, 0) == 100
+    afirma desbloqueado(50, 50) == verdadero
+    afirma desbloqueado(49, 50) == falso
+    afirma puntos_totales([10, 20, 30]) == 60
+    afirma puntos_totales([]) == 0
+    afirma rareza(0.5) == "legendario"
+    afirma rareza(3) == "raro"
+    afirma rareza(10) == "poco comun"
+    afirma rareza(80) == "comun"
+    afirma progress(1, 4) == 25
+    afirma rarity(1) == "legendario"
+}

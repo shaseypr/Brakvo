@@ -1,0 +1,99 @@
+// brakvo:es
+// modulo: verbos-ingles | english-verbs | funciones: pasado=past_tense,gerundio=gerund,tercera_persona=third_person
+// Verbos en ingles: pasado, gerundio y tercera persona.
+
+funcion _en_lista(caracter, lista) {
+    para i en 0..largo(lista) {
+        si lista[i] == caracter { retorna verdadero }
+    }
+    retorna falso
+}
+
+funcion _sin_ultima(palabra) {
+    sea salida = ""
+    para i en 0..(largo(palabra) - 1) { salida = salida + palabra[i] }
+    retorna salida
+}
+
+funcion _termina_en(texto, sufijo) {
+    si largo(sufijo) > largo(texto) { retorna falso }
+    sea inicio = largo(texto) - largo(sufijo)
+    para i en 0..largo(sufijo) {
+        si texto[inicio + i] != sufijo[i] { retorna falso }
+    }
+    retorna verdadero
+}
+
+funcion pasado(verbo) {
+    sea irregulares = [
+        ["go", "went"], ["be", "was"], ["have", "had"], ["do", "did"],
+        ["see", "saw"], ["eat", "ate"], ["run", "ran"], ["come", "came"],
+        ["take", "took"], ["give", "gave"], ["speak", "spoke"], ["write", "wrote"]
+    ]
+    para par en irregulares {
+        si par[0] == verbo { retorna par[1] }
+    }
+    si largo(verbo) == 0 { retorna "" }
+    sea ultima = verbo[largo(verbo) - 1]
+    si ultima == "e" { retorna verbo + "d" }
+    si ultima == "y" && largo(verbo) >= 2 && !_en_lista(verbo[largo(verbo) - 2], "aeiou") {
+        retorna _sin_ultima(verbo) + "ied"
+    }
+    retorna verbo + "ed"
+}
+
+funcion gerundio(verbo) {
+    si largo(verbo) == 0 { retorna "" }
+    si _termina_en(verbo, "ie") {
+        sea salida = ""
+        para i en 0..(largo(verbo) - 2) { salida = salida + verbo[i] }
+        retorna salida + "ying"
+    }
+    sea ultima = verbo[largo(verbo) - 1]
+    si ultima == "e" && !_termina_en(verbo, "ee") {
+        retorna _sin_ultima(verbo) + "ing"
+    }
+    si largo(verbo) >= 3 && !_en_lista(ultima, "aeiouwxy") && _en_lista(verbo[largo(verbo) - 2], "aeiou") && !_en_lista(verbo[largo(verbo) - 3], "aeiou") {
+        retorna verbo + ultima + "ing"
+    }
+    retorna verbo + "ing"
+}
+
+funcion tercera_persona(verbo) {
+    sea irregulares = [["have", "has"], ["be", "is"], ["do", "does"], ["go", "goes"]]
+    para par en irregulares {
+        si par[0] == verbo { retorna par[1] }
+    }
+    si largo(verbo) == 0 { retorna "" }
+    sea ultima = verbo[largo(verbo) - 1]
+    si _termina_en(verbo, "ch") || _termina_en(verbo, "sh") || _en_lista(ultima, "sxz") {
+        retorna verbo + "es"
+    }
+    si ultima == "y" && largo(verbo) >= 2 && !_en_lista(verbo[largo(verbo) - 2], "aeiou") {
+        retorna _sin_ultima(verbo) + "ies"
+    }
+    retorna verbo + "s"
+}
+
+sea past_tense = pasado
+sea gerund = gerundio
+sea third_person = tercera_persona
+
+prueba "verbos-ingles" {
+    afirma pasado("go") == "went"
+    afirma pasado("play") == "played"
+    afirma pasado("study") == "studied"
+    afirma pasado("love") == "loved"
+    afirma pasado("work") == "worked"
+    afirma gerundio("run") == "running"
+    afirma gerundio("play") == "playing"
+    afirma gerundio("make") == "making"
+    afirma gerundio("die") == "dying"
+    afirma gerundio("see") == "seeing"
+    afirma tercera_persona("have") == "has"
+    afirma tercera_persona("watch") == "watches"
+    afirma tercera_persona("study") == "studies"
+    afirma tercera_persona("play") == "plays"
+    afirma past_tense("eat") == "ate"
+    afirma third_person("go") == "goes"
+}

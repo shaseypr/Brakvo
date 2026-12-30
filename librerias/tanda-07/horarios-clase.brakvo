@@ -1,0 +1,53 @@
+// brakvo:es
+// modulo: horarios-clase | class-schedules | funciones: duracion_min=duration_minutes,choca=conflicts,ordenar=sort,huecos=gaps
+// Horarios de clase: duracion, choques, orden por inicio y huecos (minutos del dia).
+
+funcion duracion_min(inicio, fin) {
+    retorna maximo(0, fin - inicio)
+}
+
+funcion choca(a_inicio, a_fin, b_inicio, b_fin) {
+    retorna a_inicio < b_fin && b_inicio < a_fin
+}
+
+funcion ordenar(clases) {
+    sea salida = []
+    para clase en clases { salida = agregar(salida, clase) }
+    para i en 0..largo(salida) {
+        para j en 0..maximo(0, largo(salida) - 1 - i) {
+            si salida[j][0] > salida[j + 1][0] {
+                sea temporal = salida[j]
+                salida[j] = salida[j + 1]
+                salida[j + 1] = temporal
+            }
+        }
+    }
+    retorna salida
+}
+
+funcion huecos(clases) {
+    sea ordenadas = ordenar(clases)
+    sea total = 0
+    para i en 1..largo(ordenadas) {
+        sea hueco = ordenadas[i][0] - ordenadas[i - 1][1]
+        si hueco > 0 { total = total + hueco }
+    }
+    retorna total
+}
+
+sea duration_minutes = duracion_min
+sea conflicts = choca
+sea sort = ordenar
+sea gaps = huecos
+
+prueba "horarios-clase" {
+    afirma duracion_min(480, 540) == 60
+    afirma duracion_min(540, 480) == 0
+    afirma choca(480, 540, 530, 600) == verdadero
+    afirma choca(480, 540, 540, 600) == falso
+    afirma ordenar([[600, 660], [480, 540]]) == [[480, 540], [600, 660]]
+    afirma ordenar([]) == []
+    afirma huecos([[480, 540], [600, 660]]) == 60
+    afirma huecos([[600, 660], [480, 540], [660, 720]]) == 60
+    afirma sort([[540, 600], [480, 540]])[0] == [480, 540]
+}

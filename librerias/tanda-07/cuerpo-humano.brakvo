@@ -1,0 +1,49 @@
+// brakvo:es
+// modulo: cuerpo-humano | human-body | funciones: huesos=bones_count,sistema=system_of,pulso_normal=normal_pulse,sentidos=senses
+// Cuerpo humano: huesos, sistema de cada organo, pulso normal y sentidos.
+
+funcion huesos(etapa) {
+    si etapa == "bebe" { retorna 300 }
+    si etapa == "adulto" { retorna 206 }
+    retorna 0
+}
+
+funcion sistema(organo) {
+    si organo == "corazon" || organo == "sangre" { retorna "circulatorio" }
+    si organo == "pulmon" || organo == "nariz" { retorna "respiratorio" }
+    si organo == "estomago" || organo == "higado" || organo == "intestino" { retorna "digestivo" }
+    si organo == "cerebro" || organo == "nervio" { retorna "nervioso" }
+    si organo == "hueso" || organo == "musculo" { retorna "musculoesqueletico" }
+    si organo == "rinon" || organo == "vejiga" { retorna "urinario" }
+    retorna "desconocido"
+}
+
+funcion pulso_normal(edad) {
+    si edad < 1 { retorna [100, 160] }
+    si edad < 12 { retorna [70, 120] }
+    si edad < 65 { retorna [60, 100] }
+    retorna [55, 95]
+}
+
+funcion sentidos() {
+    retorna ["vista", "oido", "olfato", "gusto", "tacto"]
+}
+
+sea bones_count = huesos
+sea system_of = sistema
+sea normal_pulse = pulso_normal
+sea senses = sentidos
+
+prueba "cuerpo-humano" {
+    afirma huesos("adulto") == 206
+    afirma huesos("bebe") == 300
+    afirma huesos("otro") == 0
+    afirma sistema("corazon") == "circulatorio"
+    afirma sistema("cerebro") == "nervioso"
+    afirma sistema("estomago") == "digestivo"
+    afirma sistema("zapato") == "desconocido"
+    afirma pulso_normal(30) == [60, 100]
+    afirma pulso_normal(0) == [100, 160]
+    afirma largo(sentidos()) == 5
+    afirma senses()[0] == "vista"
+}

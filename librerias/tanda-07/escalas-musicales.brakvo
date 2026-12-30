@@ -1,0 +1,62 @@
+// brakvo:es
+// modulo: escalas-musicales | musical-scales | funciones: mayor=major_scale,menor_natural=natural_minor,pentatonica=pentatonic,grados=degrees
+// Escalas: mayor, menor natural, pentatonica mayor y grados romanos.
+
+funcion _cromatica() {
+    retorna ["Do", "Do#", "Re", "Re#", "Mi", "Fa", "Fa#", "Sol", "Sol#", "La", "La#", "Si"]
+}
+
+funcion _indice(raiz) {
+    sea notas = _cromatica()
+    para i en 0..largo(notas) {
+        si notas[i] == raiz { retorna i }
+    }
+    retorna -1
+}
+
+funcion _construir(raiz, intervalos) {
+    sea base = _indice(raiz)
+    si base < 0 { retorna [] }
+    sea salida = []
+    para paso en intervalos {
+        salida = agregar(salida, _cromatica()[(base + paso) % 12])
+    }
+    retorna salida
+}
+
+funcion mayor(raiz) {
+    retorna _construir(raiz, [0, 2, 4, 5, 7, 9, 11])
+}
+
+funcion menor_natural(raiz) {
+    retorna _construir(raiz, [0, 2, 3, 5, 7, 8, 10])
+}
+
+funcion pentatonica(raiz) {
+    retorna _construir(raiz, [0, 2, 4, 7, 9])
+}
+
+funcion grados(escala) {
+    sea romanos = ["I", "II", "III", "IV", "V", "VI", "VII"]
+    sea salida = []
+    para i en 0..minimo(largo(escala), 7) {
+        salida = agregar(salida, romanos[i])
+    }
+    retorna salida
+}
+
+sea major_scale = mayor
+sea natural_minor = menor_natural
+sea pentatonic = pentatonica
+sea degrees = grados
+
+prueba "escalas-musicales" {
+    afirma mayor("Do") == ["Do", "Re", "Mi", "Fa", "Sol", "La", "Si"]
+    afirma mayor("Sol") == ["Sol", "La", "Si", "Do", "Re", "Mi", "Fa#"]
+    afirma menor_natural("La") == ["La", "Si", "Do", "Re", "Mi", "Fa", "Sol"]
+    afirma pentatonica("Do") == ["Do", "Re", "Mi", "Sol", "La"]
+    afirma mayor("X") == []
+    afirma grados(mayor("Do")) == ["I", "II", "III", "IV", "V", "VI", "VII"]
+    afirma grados(pentatonica("Do")) == ["I", "II", "III", "IV", "V"]
+    afirma major_scale("Do")[0] == "Do"
+}

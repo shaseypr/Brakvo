@@ -1,0 +1,45 @@
+// brakvo:es
+// modulo: fisica-escolar | school-physics | funciones: fuerza=force,energia_cinetica=kinetic_energy,trabajo=work,potencia=power,caida_libre=free_fall_distance
+// Fisica escolar: fuerza, energia cinetica, trabajo, potencia y caida libre (g=9.8).
+
+funcion fuerza(masa_kg, aceleracion) {
+    retorna masa_kg * aceleracion
+}
+
+funcion energia_cinetica(masa_kg, velocidad) {
+    retorna 0.5 * masa_kg * velocidad * velocidad
+}
+
+funcion trabajo(fuerza_n, distancia_m) {
+    retorna fuerza_n * distancia_m
+}
+
+funcion potencia(trabajo_j, segundos) {
+    si segundos <= 0 { retorna 0 }
+    retorna trabajo_j * 1.0 / segundos
+}
+
+funcion caida_libre(segundos) {
+    si segundos < 0 { retorna 0 }
+    retorna 0.5 * 9.8 * segundos * segundos
+}
+
+sea force = fuerza
+sea kinetic_energy = energia_cinetica
+sea work = trabajo
+sea power = potencia
+sea free_fall_distance = caida_libre
+
+prueba "fisica-escolar" {
+    afirma fuerza(10, 2) == 20
+    afirma fuerza(5, 9.8) == 49
+    afirma energia_cinetica(2, 3) == 9
+    afirma energia_cinetica(10, 0) == 0
+    afirma trabajo(50, 4) == 200
+    afirma potencia(200, 4) == 50
+    afirma potencia(200, 0) == 0
+    afirma absoluto(caida_libre(2) - 19.6) < 0.001
+    afirma caida_libre(0) == 0
+    afirma force(3, 3) == 9
+    afirma absoluto(free_fall_distance(1) - 4.9) < 0.001
+}

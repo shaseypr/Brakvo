@@ -1,0 +1,36 @@
+// brakvo:es
+// modulo: autorizacion | authorization | funciones: puede=can,puede_todo=can_all,faltantes=missing
+// Autorizacion: verificar permisos, puede todo y faltantes. "*" = todo permitido.
+
+funcion puede(permisos, permiso) {
+    para p en permisos { si p == permiso || p == "*" { retorna verdadero } }
+    retorna falso
+}
+
+funcion puede_todo(permisos, requeridos) {
+    para r en requeridos { si !puede(permisos, r) { retorna falso } }
+    retorna verdadero
+}
+
+funcion faltantes(permisos, requeridos) {
+    sea salida = []
+    para r en requeridos { si !puede(permisos, r) { salida = agregar(salida, r) } }
+    retorna salida
+}
+
+sea can = puede
+sea can_all = puede_todo
+sea missing = faltantes
+
+prueba "autorizacion" {
+    sea permisos = ["leer", "escribir"]
+    afirma puede(permisos, "leer")
+    afirma !puede(permisos, "borrar")
+    afirma puede(["*"], "borrar")
+    afirma puede_todo(permisos, ["leer", "escribir"])
+    afirma !puede_todo(permisos, ["leer", "borrar"])
+    afirma faltantes(permisos, ["leer", "borrar", "publicar"]) == ["borrar", "publicar"]
+    afirma faltantes(["*"], ["borrar"]) == []
+    afirma can(permisos, "escribir")
+    afirma can_all(permisos, [])
+}

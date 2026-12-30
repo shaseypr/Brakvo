@@ -1,0 +1,48 @@
+// brakvo:es
+// modulo: carreras-profesionales | career-tools | funciones: lista=list_careers,compatibilidad=match_score,anios_estudio=years_of_study,salario_rango=salary_range
+// Carreras profesionales: compatibilidad, anios de estudio y salarios (USD/ano, referencia).
+
+funcion lista() {
+    retorna ["programacion", "enfermeria", "electricidad", "contabilidad", "diseno", "mecanica"]
+}
+
+funcion compatibilidad(coincidencias, total_intereses) {
+    si total_intereses <= 0 { retorna 0 }
+    retorna maximo(0, minimo(100, coincidencias * 100 / total_intereses))
+}
+
+funcion anios_estudio(carrera) {
+    si carrera == "programacion" || carrera == "diseno" { retorna 2 }
+    si carrera == "enfermeria" || carrera == "contabilidad" { retorna 4 }
+    si carrera == "electricidad" || carrera == "mecanica" { retorna 1 }
+    retorna 0
+}
+
+funcion salario_rango(carrera) {
+    si carrera == "programacion" { retorna [45000, 110000] }
+    si carrera == "enfermeria" { retorna [50000, 95000] }
+    si carrera == "electricidad" { retorna [40000, 80000] }
+    si carrera == "contabilidad" { retorna [42000, 85000] }
+    si carrera == "diseno" { retorna [38000, 80000] }
+    si carrera == "mecanica" { retorna [35000, 65000] }
+    retorna [0, 0]
+}
+
+sea list_careers = lista
+sea match_score = compatibilidad
+sea years_of_study = anios_estudio
+sea salary_range = salario_rango
+
+prueba "carreras-profesionales" {
+    afirma largo(lista()) == 6
+    afirma lista()[0] == "programacion"
+    afirma compatibilidad(3, 4) == 75
+    afirma compatibilidad(3, 0) == 0
+    afirma anios_estudio("enfermeria") == 4
+    afirma anios_estudio("electricidad") == 1
+    afirma anios_estudio("otra") == 0
+    afirma salario_rango("programacion")[0] == 45000
+    afirma salario_rango("mecanica")[1] == 65000
+    afirma salario_rango("otra") == [0, 0]
+    afirma match_score(1, 2) == 50
+}

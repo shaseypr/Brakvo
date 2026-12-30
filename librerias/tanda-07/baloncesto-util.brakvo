@@ -1,0 +1,41 @@
+// brakvo:es
+// modulo: baloncesto-util | basketball-utils | funciones: porcentaje_tiro=shooting_percent,puntos_por_tiro=points_per_shot,tiro_verdadero=true_shooting,ritmo=pace
+// Baloncesto: porcentaje de tiro, eficiencia verdadera y ritmo.
+
+funcion porcentaje_tiro(encestados, intentos) {
+    si intentos <= 0 { retorna 0 }
+    retorna maximo(0, minimo(100, encestados * 100.0 / intentos))
+}
+
+funcion puntos_por_tiro(puntos_totales, intentos) {
+    si intentos <= 0 { retorna 0 }
+    retorna puntos_totales * 1.0 / intentos
+}
+
+funcion tiro_verdadero(puntos_totales, tiros_campo, tiros_libres) {
+    sea denominador = 2 * (tiros_campo + 0.44 * tiros_libres)
+    si denominador <= 0 { retorna 0 }
+    retorna puntos_totales / denominador
+}
+
+funcion ritmo(posesiones, minutos) {
+    si minutos <= 0 { retorna 0 }
+    retorna posesiones * 48.0 / minutos
+}
+
+sea shooting_percent = porcentaje_tiro
+sea points_per_shot = puntos_por_tiro
+sea true_shooting = tiro_verdadero
+sea pace = ritmo
+
+prueba "baloncesto-util" {
+    afirma porcentaje_tiro(7, 10) == 70
+    afirma porcentaje_tiro(5, 0) == 0
+    afirma puntos_por_tiro(24, 16) == 1.5
+    afirma absoluto(tiro_verdadero(30, 20, 10) - 0.6148) < 0.001
+    afirma tiro_verdadero(0, 0, 0) == 0
+    afirma ritmo(50, 24) == 100
+    afirma ritmo(50, 0) == 0
+    afirma shooting_percent(1, 4) == 25
+    afirma pace(96, 48) == 96
+}

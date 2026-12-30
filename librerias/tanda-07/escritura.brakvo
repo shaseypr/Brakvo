@@ -1,0 +1,90 @@
+// brakvo:es
+// modulo: escritura | writing | funciones: capitalizar=capitalize,titulo=title_case,contar_caracteres=char_count,sin_espacios_extra=trim_spaces
+// Escritura: capitalizar, titulos, conteo de caracteres y limpieza de espacios.
+
+funcion _mayuscula(letra) {
+    sea minusculas = "abcdefghijklmnopqrstuvwxyzáéíóúüñ"
+    sea mayusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZÁÉÍÓÚÜÑ"
+    para i en 0..largo(minusculas) {
+        si minusculas[i] == letra { retorna mayusculas[i] }
+    }
+    retorna letra
+}
+
+funcion _minuscula(letra) {
+    sea minusculas = "abcdefghijklmnopqrstuvwxyzáéíóúüñ"
+    sea mayusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZÁÉÍÓÚÜÑ"
+    para i en 0..largo(mayusculas) {
+        si mayusculas[i] == letra { retorna minusculas[i] }
+    }
+    retorna letra
+}
+
+funcion capitalizar(texto) {
+    si largo(texto) == 0 { retorna "" }
+    sea salida = _mayuscula(texto[0])
+    para i en 1..largo(texto) { salida = salida + _minuscula(texto[i]) }
+    retorna salida
+}
+
+funcion titulo(texto) {
+    sea salida = ""
+    sea inicio_palabra = verdadero
+    para i en 0..largo(texto) {
+        si texto[i] == " " {
+            salida = salida + " "
+            inicio_palabra = verdadero
+        } sino {
+            si inicio_palabra {
+                salida = salida + _mayuscula(texto[i])
+            } sino {
+                salida = salida + _minuscula(texto[i])
+            }
+            inicio_palabra = falso
+        }
+    }
+    retorna salida
+}
+
+funcion contar_caracteres(texto, sin_espacios) {
+    si !sin_espacios { retorna largo(texto) }
+    sea cuenta = 0
+    para i en 0..largo(texto) {
+        si texto[i] != " " { cuenta = cuenta + 1 }
+    }
+    retorna cuenta
+}
+
+funcion sin_espacios_extra(texto) {
+    sea salida = ""
+    sea espacio_pendiente = falso
+    para i en 0..largo(texto) {
+        si texto[i] == " " {
+            si largo(salida) > 0 { espacio_pendiente = verdadero }
+        } sino {
+            si espacio_pendiente { salida = salida + " " }
+            espacio_pendiente = falso
+            salida = salida + texto[i]
+        }
+    }
+    retorna salida
+}
+
+sea capitalize = capitalizar
+sea title_case = titulo
+sea char_count = contar_caracteres
+sea trim_spaces = sin_espacios_extra
+
+prueba "escritura" {
+    afirma capitalizar("hOLA") == "Hola"
+    afirma capitalizar("árbol") == "Árbol"
+    afirma capitalizar("") == ""
+    afirma titulo("el arte del placer") == "El Arte Del Placer"
+    afirma titulo("HOLA MUNDO") == "Hola Mundo"
+    afirma contar_caracteres("hola mundo", falso) == 10
+    afirma contar_caracteres("hola mundo", verdadero) == 9
+    afirma sin_espacios_extra("  hola    mundo  ") == "hola mundo"
+    afirma sin_espacios_extra("   ") == ""
+    afirma capitalize("brakvo") == "Brakvo"
+    afirma trim_spaces("a  b") == "a b"
+}

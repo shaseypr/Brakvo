@@ -1,0 +1,57 @@
+// brakvo:es
+// modulo: rangos-juego | game-ranks | funciones: rango_por_puntos=rank_for_points,puntos_siguiente=points_to_next,division=division,degradacion=decay
+// Rangos competitivos: puntos, división y degradación.
+
+funcion rango_por_puntos(puntos) {
+    si puntos < 100 { retorna "bronce" }
+    si puntos < 300 { retorna "plata" }
+    si puntos < 600 { retorna "oro" }
+    si puntos < 1000 { retorna "platino" }
+    retorna "diamante"
+}
+
+funcion puntos_siguiente(puntos) {
+    si puntos < 100 { retorna 100 - puntos }
+    si puntos < 300 { retorna 300 - puntos }
+    si puntos < 600 { retorna 600 - puntos }
+    si puntos < 1000 { retorna 1000 - puntos }
+    retorna 0
+}
+
+funcion division(puntos) {
+    si puntos >= 1000 { retorna 1 }
+    sea inicio = 0
+    sea ancho = 100
+    si puntos >= 600 { inicio = 600; ancho = 400 }
+    sino si puntos >= 300 { inicio = 300; ancho = 300 }
+    sino si puntos >= 100 { inicio = 100; ancho = 200 }
+    sea avance = entero((puntos - inicio) * 4.0 / ancho)
+    retorna 4 - minimo(3, maximo(0, avance))
+}
+
+funcion degradacion(puntos, dias_inactivo) {
+    retorna maximo(0, puntos - maximo(0, dias_inactivo) * 5)
+}
+
+sea rank_for_points = rango_por_puntos
+sea points_to_next = puntos_siguiente
+sea decay = degradacion
+
+prueba "rangos-juego" {
+    afirma rango_por_puntos(50) == "bronce"
+    afirma rango_por_puntos(100) == "plata"
+    afirma rango_por_puntos(600) == "platino"
+    afirma rango_por_puntos(5000) == "diamante"
+    afirma puntos_siguiente(50) == 50
+    afirma puntos_siguiente(100) == 200
+    afirma puntos_siguiente(1000) == 0
+    afirma division(0) == 4
+    afirma division(75) == 1
+    afirma division(100) == 4
+    afirma division(250) == 1
+    afirma division(1000) == 1
+    afirma degradacion(100, 4) == 80
+    afirma degradacion(10, 99) == 0
+    afirma rank_for_points(300) == "oro"
+    afirma decay(50, 2) == 40
+}

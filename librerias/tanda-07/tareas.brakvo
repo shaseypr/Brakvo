@@ -1,0 +1,56 @@
+// brakvo:es
+// modulo: tareas | homework | funciones: ordenar_por_entrega=sort_by_due,vencidas=overdue,pendientes=pending_count,prioridad=priority_score
+// Tareas: orden por entrega, vencidas, pendientes y prioridad. Entrega = numero de dia.
+
+funcion ordenar_por_entrega(tareas) {
+    sea salida = []
+    para t en tareas { salida = agregar(salida, t) }
+    sea n = largo(salida)
+    para i en 0..n {
+        para j en 0..(n - 1) {
+            si salida[j]["entrega"] > salida[j + 1]["entrega"] {
+                sea tmp = salida[j]
+                salida[j] = salida[j + 1]
+                salida[j + 1] = tmp
+            }
+        }
+    }
+    retorna salida
+}
+
+funcion vencidas(tareas, hoy) {
+    sea c = 0
+    para t en tareas { si !t["hecha"] && t["entrega"] < hoy { c = c + 1 } }
+    retorna c
+}
+
+funcion pendientes(tareas) {
+    sea c = 0
+    para t en tareas { si !t["hecha"] { c = c + 1 } }
+    retorna c
+}
+
+funcion prioridad(tarea, hoy) {
+    si tarea["hecha"] { retorna 0 }
+    sea urgencia = 7 - (tarea["entrega"] - hoy)
+    si urgencia < 0 { urgencia = 0 }
+    retorna tarea["peso"] * 10 + urgencia
+}
+
+sea sort_by_due = ordenar_por_entrega
+sea overdue = vencidas
+sea pending_count = pendientes
+sea priority_score = prioridad
+
+prueba "tareas" {
+    sea lista = [{"nombre": "ensayo", "entrega": 10, "hecha": falso, "peso": 3}, {"nombre": "mate", "entrega": 5, "hecha": falso, "peso": 5}, {"nombre": "arte", "entrega": 7, "hecha": verdadero, "peso": 1}]
+    afirma ordenar_por_entrega(lista)[0]["nombre"] == "mate"
+    afirma ordenar_por_entrega(lista)[2]["nombre"] == "ensayo"
+    afirma vencidas(lista, 8) == 1
+    afirma vencidas(lista, 5) == 0
+    afirma pendientes(lista) == 2
+    afirma prioridad(lista[1], 5) == 57
+    afirma prioridad(lista[2], 5) == 0
+    afirma pending_count(lista) == 2
+    afirma sort_by_due(lista)[1]["nombre"] == "arte"
+}

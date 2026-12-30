@@ -1,0 +1,71 @@
+// brakvo:es
+// modulo: imagenes-contenedor | container-images | funciones: parsear=parse_ref,etiqueta=tag_of,es_latest=is_latest,tamano_total_mb=total_size_mb
+// Imagenes de contenedor: referencias, etiquetas y tamanos.
+
+funcion _antes_de(texto_ref, sep) {
+    sea salida = ""
+    para c en texto_ref {
+        si c == sep { retorna salida }
+        salida = salida + c
+    }
+    retorna salida
+}
+
+funcion _despues_de(texto_ref, sep) {
+    sea salida = ""
+    sea visto = falso
+    para c en texto_ref {
+        si visto { salida = salida + c }
+        si c == sep { visto = verdadero }
+    }
+    retorna salida
+}
+
+funcion etiqueta(ref) {
+    sea despues = _despues_de(ref, ":")
+    si largo(despues) == 0 { retorna "latest" }
+    retorna despues
+}
+
+funcion parsear(ref) {
+    sea sin_etiqueta = _antes_de(ref, ":")
+    sea registro = "docker.io"
+    sea nombre = sin_etiqueta
+    sea resto = _despues_de(sin_etiqueta, "/")
+    si largo(resto) > 0 {
+        sea primero = _antes_de(sin_etiqueta, "/")
+        sea tiene_punto = falso
+        para c en primero { si c == "." { tiene_punto = verdadero } }
+        si tiene_punto { registro = primero; nombre = resto }
+    }
+    retorna {"registro": registro, "nombre": nombre, "etiqueta": etiqueta(ref)}
+}
+
+funcion es_latest(ref) {
+    retorna etiqueta(ref) == "latest"
+}
+
+funcion tamano_total_mb(capas_mb) {
+    sea suma = 0
+    para c en capas_mb { suma = suma + c }
+    retorna suma
+}
+
+sea parse_ref = parsear
+sea tag_of = etiqueta
+sea is_latest = es_latest
+sea total_size_mb = tamano_total_mb
+
+prueba "imagenes-contenedor" {
+    sea p = parsear("ghcr.io/shaseypr/brakvo:1.0")
+    afirma p["registro"] == "ghcr.io"
+    afirma p["nombre"] == "shaseypr/brakvo"
+    afirma p["etiqueta"] == "1.0"
+    afirma parsear("nginx")["registro"] == "docker.io"
+    afirma parsear("nginx")["etiqueta"] == "latest"
+    afirma etiqueta("redis:7") == "7"
+    afirma es_latest("redis")
+    afirma !es_latest("redis:7")
+    afirma tamano_total_mb([50, 30, 20]) == 100
+    afirma tag_of("app:v2") == "v2"
+}

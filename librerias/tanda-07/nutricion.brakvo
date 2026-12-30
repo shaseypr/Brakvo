@@ -1,0 +1,47 @@
+// brakvo:es
+// modulo: nutricion | nutrition | funciones: calorias=calories,grupo=group_of,macros=macros_percent,es_saludable=is_healthy_choice
+// Nutricion: calorias por macros, grupos de alimentos y eleccion saludable.
+
+funcion calorias(proteina_g, carbos_g, grasa_g) {
+    retorna proteina_g * 4 + carbos_g * 4 + grasa_g * 9
+}
+
+funcion grupo(alimento) {
+    si alimento == "manzana" || alimento == "guineo" || alimento == "naranja" { retorna "frutas" }
+    si alimento == "lechuga" || alimento == "zanahoria" || alimento == "brocoli" { retorna "vegetales" }
+    si alimento == "pollo" || alimento == "huevo" || alimento == "pescado" || alimento == "habichuelas" { retorna "proteinas" }
+    si alimento == "arroz" || alimento == "pan" || alimento == "pasta" { retorna "granos" }
+    si alimento == "leche" || alimento == "queso" || alimento == "yogur" { retorna "lacteos" }
+    si alimento == "refresco" || alimento == "dulce" || alimento == "papas fritas" { retorna "procesados" }
+    retorna "desconocido"
+}
+
+funcion macros(proteina_g, carbos_g, grasa_g) {
+    sea total = calorias(proteina_g, carbos_g, grasa_g)
+    si total <= 0 { retorna [0, 0, 0] }
+    retorna [proteina_g * 400.0 / total, carbos_g * 400.0 / total, grasa_g * 900.0 / total]
+}
+
+funcion es_saludable(alimento) {
+    sea g = grupo(alimento)
+    retorna g == "frutas" || g == "vegetales" || g == "proteinas"
+}
+
+sea calories = calorias
+sea group_of = grupo
+sea macros_percent = macros
+sea is_healthy_choice = es_saludable
+
+prueba "nutricion" {
+    afirma calorias(10, 20, 10) == 210
+    afirma calorias(0, 0, 0) == 0
+    afirma grupo("manzana") == "frutas"
+    afirma grupo("pollo") == "proteinas"
+    afirma grupo("refresco") == "procesados"
+    afirma absoluto(macros(25, 25, 0)[0] - 50) < 0.001
+    afirma absoluto(macros(25, 25, 0)[1] - 50) < 0.001
+    afirma macros(0, 0, 0) == [0, 0, 0]
+    afirma es_saludable("brocoli") == verdadero
+    afirma es_saludable("dulce") == falso
+    afirma calories(10, 0, 0) == 40
+}

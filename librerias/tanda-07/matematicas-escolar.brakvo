@@ -1,0 +1,64 @@
+// brakvo:es
+// modulo: matematicas-escolar | school-math | funciones: tabla=multiplication_table,es_primo=is_prime,factores=factors,redondear=round_to,porcentaje=percent_of
+// Matematicas escolar: tablas, primos, factores, redondeo y porcentajes.
+
+funcion tabla(numero) {
+    sea salida = []
+    para i en 1..11 { salida = agregar(salida, numero * i) }
+    retorna salida
+}
+
+funcion es_primo(numero) {
+    si numero < 2 { retorna falso }
+    sea d = 2
+    mientras d * d <= numero {
+        si numero % d == 0 { retorna falso }
+        d = d + 1
+    }
+    retorna verdadero
+}
+
+funcion factores(numero) {
+    sea salida = []
+    si numero < 1 { retorna salida }
+    para d en 1..(numero + 1) {
+        si numero % d == 0 { salida = agregar(salida, d) }
+    }
+    retorna salida
+}
+
+funcion redondear(valor, decimales) {
+    sea factor = 1.0
+    para i en 0..decimales { factor = factor * 10 }
+    sea escalado = valor * factor
+    si escalado >= 0 { retorna entero(escalado + 0.5) / factor }
+    retorna entero(escalado - 0.5) / factor
+}
+
+funcion porcentaje(parte, total) {
+    si total == 0 { retorna 0 }
+    retorna parte * 100.0 / total
+}
+
+sea multiplication_table = tabla
+sea is_prime = es_primo
+sea factors = factores
+sea round_to = redondear
+sea percent_of = porcentaje
+
+prueba "matematicas-escolar" {
+    afirma tabla(3) == [3, 6, 9, 12, 15, 18, 21, 24, 27, 30]
+    afirma es_primo(7) == verdadero
+    afirma es_primo(8) == falso
+    afirma es_primo(1) == falso
+    afirma es_primo(97) == verdadero
+    afirma factores(12) == [1, 2, 3, 4, 6, 12]
+    afirma factores(0) == []
+    afirma redondear(3.14159, 2) == 3.14
+    afirma redondear(2.5, 0) == 3
+    afirma redondear(-2.5, 0) == -3
+    afirma porcentaje(25, 200) == 12.5
+    afirma porcentaje(5, 0) == 0
+    afirma is_prime(13) == verdadero
+    afirma percent_of(50, 50) == 100
+}

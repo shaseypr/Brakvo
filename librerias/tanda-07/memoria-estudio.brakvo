@@ -1,0 +1,55 @@
+// brakvo:es
+// modulo: memoria-estudio | study-memory | funciones: intervalos_dias=review_intervals,retencion=retention_percent,proxima_revision=next_review_day,repeticiones=repetitions_needed
+// Memoria de estudio: repaso espaciado, retencion estimada y proxima revision.
+
+funcion _tabla() {
+    retorna [1, 3, 7, 14, 30, 60]
+}
+
+funcion intervalos_dias(nivel) {
+    sea tabla = _tabla()
+    sea salida = []
+    para i en 0..minimo(maximo(0, entero(nivel)), largo(tabla)) {
+        salida = agregar(salida, tabla[i])
+    }
+    retorna salida
+}
+
+funcion retencion(dias, estabilidad) {
+    si dias <= 0 { retorna 100 }
+    si estabilidad <= 0 { retorna 0 }
+    retorna 100.0 / (1 + dias * 1.0 / estabilidad)
+}
+
+funcion proxima_revision(dia_actual, nivel) {
+    sea tabla = _tabla()
+    sea i = maximo(0, minimo(entero(nivel), largo(tabla) - 1))
+    retorna dia_actual + tabla[i]
+}
+
+funcion repeticiones(dias_meta) {
+    sea cuenta = 0
+    para intervalo en _tabla() {
+        si intervalo <= dias_meta { cuenta = cuenta + 1 }
+    }
+    retorna cuenta
+}
+
+sea review_intervals = intervalos_dias
+sea retention_percent = retencion
+sea next_review_day = proxima_revision
+sea repetitions_needed = repeticiones
+
+prueba "memoria-estudio" {
+    afirma intervalos_dias(3) == [1, 3, 7]
+    afirma intervalos_dias(0) == []
+    afirma intervalos_dias(99) == [1, 3, 7, 14, 30, 60]
+    afirma retencion(0, 7) == 100
+    afirma absoluto(retencion(7, 7) - 50) < 0.001
+    afirma absoluto(retencion(21, 7) - 25) < 0.001
+    afirma proxima_revision(10, 0) == 11
+    afirma proxima_revision(10, 2) == 17
+    afirma repeticiones(14) == 4
+    afirma repeticiones(0) == 0
+    afirma review_intervals(2) == [1, 3]
+}

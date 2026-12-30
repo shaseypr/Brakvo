@@ -1,0 +1,66 @@
+// brakvo:es
+// modulo: ortografia | spanish-spelling | funciones: tiene_tilde=has_accent,silabas=syllable_count,termina_en=ends_with,es_mayuscula_inicial=starts_upper
+// Ortografia: tildes, silabas, terminaciones y mayuscula inicial en espanol.
+
+funcion _en_lista(caracter, lista) {
+    para i en 0..largo(lista) {
+        si lista[i] == caracter { retorna verdadero }
+    }
+    retorna falso
+}
+
+funcion tiene_tilde(palabra) {
+    para i en 0..largo(palabra) {
+        si _en_lista(palabra[i], "áéíóúÁÉÍÓÚ") { retorna verdadero }
+    }
+    retorna falso
+}
+
+funcion silabas(palabra) {
+    sea cuenta = 0
+    sea en_vocal = falso
+    para i en 0..largo(palabra) {
+        si _en_lista(palabra[i], "aeiouáéíóúüAEIOUÁÉÍÓÚÜ") {
+            si !en_vocal { cuenta = cuenta + 1 }
+            en_vocal = verdadero
+        } sino {
+            en_vocal = falso
+        }
+    }
+    retorna maximo(1, cuenta)
+}
+
+funcion termina_en(texto, sufijo) {
+    si largo(sufijo) > largo(texto) { retorna falso }
+    sea inicio = largo(texto) - largo(sufijo)
+    para i en 0..largo(sufijo) {
+        si texto[inicio + i] != sufijo[i] { retorna falso }
+    }
+    retorna verdadero
+}
+
+funcion es_mayuscula_inicial(palabra) {
+    si largo(palabra) == 0 { retorna falso }
+    retorna _en_lista(palabra[0], "ABCDEFGHIJKLMNOPQRSTUVWXYZÁÉÍÓÚÜÑ")
+}
+
+sea has_accent = tiene_tilde
+sea syllable_count = silabas
+sea ends_with = termina_en
+sea starts_upper = es_mayuscula_inicial
+
+prueba "ortografia" {
+    afirma tiene_tilde("árbol") == verdadero
+    afirma tiene_tilde("casa") == falso
+    afirma tiene_tilde("camión") == verdadero
+    afirma silabas("casa") == 2
+    afirma silabas("elefante") == 4
+    afirma silabas("sol") == 1
+    afirma termina_en("cantando", "ando") == verdadero
+    afirma termina_en("casa", "ando") == falso
+    afirma termina_en("sol", "solares") == falso
+    afirma es_mayuscula_inicial("Puerto") == verdadero
+    afirma es_mayuscula_inicial("puerto") == falso
+    afirma has_accent("niño") == falso
+    afirma ends_with("libro", "bro") == verdadero
+}

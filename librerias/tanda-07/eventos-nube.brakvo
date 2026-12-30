@@ -1,0 +1,41 @@
+// brakvo:es
+// modulo: eventos-nube | cloud-events | funciones: crear=create,filtrar=filter_by_type,contar=count_by_type,ultimo=latest
+// Eventos: crear, filtrar y contar por tipo, y el ultimo de un tipo.
+
+funcion crear(tipo, detalle, dia) {
+    retorna {"tipo": tipo, "detalle": detalle, "dia": dia}
+}
+
+funcion filtrar(eventos, tipo) {
+    sea salida = []
+    para e en eventos { si e["tipo"] == tipo { salida = agregar(salida, e) } }
+    retorna salida
+}
+
+funcion contar(eventos, tipo) {
+    sea c = 0
+    para e en eventos { si e["tipo"] == tipo { c = c + 1 } }
+    retorna c
+}
+
+funcion ultimo(eventos, tipo) {
+    sea encontrado = {"tipo": "", "detalle": "", "dia": 0}
+    para e en eventos { si e["tipo"] == tipo { encontrado = e } }
+    retorna encontrado
+}
+
+sea create = crear
+sea filter_by_type = filtrar
+sea count_by_type = contar
+sea latest = ultimo
+
+prueba "eventos-nube" {
+    sea eventos = [crear("venta", "libro", 1), crear("registro", "ana", 1), crear("venta", "curso", 2)]
+    afirma largo(filtrar(eventos, "venta")) == 2
+    afirma contar(eventos, "venta") == 2
+    afirma contar(eventos, "error") == 0
+    afirma ultimo(eventos, "venta")["detalle"] == "curso"
+    afirma ultimo(eventos, "error")["tipo"] == ""
+    afirma count_by_type(eventos, "registro") == 1
+    afirma latest(eventos, "registro")["detalle"] == "ana"
+}

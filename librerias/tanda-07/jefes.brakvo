@@ -1,0 +1,47 @@
+// brakvo:es
+// modulo: jefes | bosses | funciones: vida=health,fase=phase,dano_area=area_damage,botin_garantizado=guaranteed_loot
+// Jefes: vida, fases, dano de area y botin garantizado.
+
+funcion vida(nivel, vida_base) {
+    si nivel < 1 || vida_base <= 0 { retorna 0 }
+    retorna entero(vida_base * (1 + (nivel - 1) * 0.5))
+}
+
+funcion fase(vida_actual, vida_maxima) {
+    si vida_maxima <= 0 || vida_actual <= 0 { retorna 0 }
+    sea fraccion = vida_actual * 1.0 / vida_maxima
+    si fraccion > 0.66 { retorna 1 }
+    si fraccion > 0.33 { retorna 2 }
+    retorna 3
+}
+
+funcion dano_area(dano_base, distancia, radio) {
+    si dano_base <= 0 || radio <= 0 || distancia > radio { retorna 0 }
+    retorna entero(dano_base * (1 - distancia * 1.0 / radio * 0.75))
+}
+
+funcion botin_garantizado(nivel) {
+    si nivel < 1 { retorna 0 }
+    retorna nivel * 100 + 50
+}
+
+sea health = vida
+sea phase = fase
+sea area_damage = dano_area
+sea guaranteed_loot = botin_garantizado
+
+prueba "jefes" {
+    afirma vida(1, 1000) == 1000
+    afirma vida(5, 1000) == 3000
+    afirma vida(0, 1000) == 0
+    afirma fase(900, 1000) == 1
+    afirma fase(500, 1000) == 2
+    afirma fase(100, 1000) == 3
+    afirma fase(0, 1000) == 0
+    afirma dano_area(100, 0, 10) == 100
+    afirma dano_area(100, 10, 10) == 25
+    afirma dano_area(100, 11, 10) == 0
+    afirma botin_garantizado(3) == 350
+    afirma health(3, 500) == 1000
+    afirma phase(200, 1000) == 3
+}

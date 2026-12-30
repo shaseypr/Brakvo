@@ -1,0 +1,51 @@
+// brakvo:es
+// modulo: ligas | leagues | funciones: puntos_tabla=table_points,diferencia_goles=goal_difference,posiciones=standings,zona_ascenso=promotion_zone
+// Ligas: puntos de tabla, diferencia y posiciones.
+
+funcion puntos_tabla(victorias, empates) {
+    retorna maximo(0, victorias) * 3 + maximo(0, empates)
+}
+
+funcion diferencia_goles(favor, contra) {
+    retorna favor - contra
+}
+
+funcion posiciones(puntos) {
+    sea indices = []
+    para i en 0..largo(puntos) { indices = agregar(indices, i) }
+    si largo(indices) >= 2 {
+        para i en 0..largo(indices) {
+            para j en 0..largo(indices) - 1 - i {
+                si puntos[indices[j]] < puntos[indices[j + 1]] {
+                    sea temporal = indices[j]
+                    indices[j] = indices[j + 1]
+                    indices[j + 1] = temporal
+                }
+            }
+        }
+    }
+    retorna indices
+}
+
+funcion zona_ascenso(posicion, total, plazas) {
+    retorna posicion >= 1 && posicion <= plazas && posicion <= total
+}
+
+sea table_points = puntos_tabla
+sea goal_difference = diferencia_goles
+sea standings = posiciones
+sea promotion_zone = zona_ascenso
+
+prueba "ligas" {
+    afirma puntos_tabla(3, 2) == 11
+    afirma puntos_tabla(0, 0) == 0
+    afirma diferencia_goles(10, 4) == 6
+    afirma diferencia_goles(2, 5) == -3
+    afirma posiciones([10, 30, 20]) == [1, 2, 0]
+    afirma posiciones([]) == []
+    afirma zona_ascenso(2, 20, 3) == verdadero
+    afirma zona_ascenso(4, 20, 3) == falso
+    afirma zona_ascenso(0, 20, 3) == falso
+    afirma table_points(1, 1) == 4
+    afirma standings([5, 5, 9]) == [2, 0, 1]
+}

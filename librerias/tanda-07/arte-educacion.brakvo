@@ -1,0 +1,49 @@
+// brakvo:es
+// modulo: arte-educacion | art-education | funciones: colores_primarios=primary_colors,mezcla=mix,es_calido=is_warm,complementario=complementary
+// Arte: colores primarios, mezclas de pintura, calidos y complementarios.
+
+funcion colores_primarios() {
+    retorna ["rojo", "azul", "amarillo"]
+}
+
+funcion mezcla(a, b) {
+    si a == b { retorna a }
+    si (a == "rojo" && b == "azul") || (a == "azul" && b == "rojo") { retorna "morado" }
+    si (a == "rojo" && b == "amarillo") || (a == "amarillo" && b == "rojo") { retorna "naranja" }
+    si (a == "azul" && b == "amarillo") || (a == "amarillo" && b == "azul") { retorna "verde" }
+    si a == "blanco" || b == "blanco" { retorna "claro" }
+    si a == "negro" || b == "negro" { retorna "oscuro" }
+    retorna "otro"
+}
+
+funcion es_calido(color) {
+    retorna color == "rojo" || color == "naranja" || color == "amarillo"
+}
+
+funcion complementario(color) {
+    si color == "rojo" { retorna "verde" }
+    si color == "verde" { retorna "rojo" }
+    si color == "azul" { retorna "naranja" }
+    si color == "naranja" { retorna "azul" }
+    si color == "amarillo" { retorna "morado" }
+    si color == "morado" { retorna "amarillo" }
+    retorna "ninguno"
+}
+
+sea primary_colors = colores_primarios
+sea mix = mezcla
+sea is_warm = es_calido
+sea complementary = complementario
+
+prueba "arte-educacion" {
+    afirma colores_primarios() == ["rojo", "azul", "amarillo"]
+    afirma mezcla("rojo", "azul") == "morado"
+    afirma mezcla("azul", "amarillo") == "verde"
+    afirma mezcla("amarillo", "rojo") == "naranja"
+    afirma mezcla("rojo", "rojo") == "rojo"
+    afirma es_calido("rojo") == verdadero
+    afirma es_calido("azul") == falso
+    afirma complementario("azul") == "naranja"
+    afirma complementario("morado") == "amarillo"
+    afirma mix("rojo", "azul") == "morado"
+}

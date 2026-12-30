@@ -1,0 +1,40 @@
+// brakvo:es
+// modulo: habitos-estudio | study-habits | funciones: racha=streak,cumplimiento=completion_percent,meta_alcanzada=goal_reached
+// Habitos de estudio: racha actual, porcentaje de cumplimiento y meta.
+
+funcion racha(dias) {
+    sea cuenta = 0
+    sea i = largo(dias) - 1
+    mientras i >= 0 && dias[i] == verdadero {
+        cuenta = cuenta + 1
+        i = i - 1
+    }
+    retorna cuenta
+}
+
+funcion cumplimiento(hechos, meta) {
+    si meta <= 0 { retorna 0 }
+    retorna maximo(0, minimo(100, hechos * 100.0 / meta))
+}
+
+funcion meta_alcanzada(hechos, meta) {
+    si meta <= 0 { retorna falso }
+    retorna hechos >= meta
+}
+
+sea streak = racha
+sea completion_percent = cumplimiento
+sea goal_reached = meta_alcanzada
+
+prueba "habitos-estudio" {
+    afirma racha([verdadero, falso, verdadero, verdadero]) == 2
+    afirma racha([verdadero, verdadero, verdadero]) == 3
+    afirma racha([verdadero, falso]) == 0
+    afirma racha([]) == 0
+    afirma cumplimiento(3, 4) == 75
+    afirma cumplimiento(10, 4) == 100
+    afirma cumplimiento(3, 0) == 0
+    afirma meta_alcanzada(4, 4) == verdadero
+    afirma meta_alcanzada(3, 4) == falso
+    afirma streak([falso, verdadero]) == 1
+}

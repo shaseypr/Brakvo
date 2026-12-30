@@ -1,0 +1,44 @@
+// brakvo:es
+// modulo: becas-util | scholarship-tools | funciones: elegible=is_eligible,monto_estimado=estimated_amount,faltan_documentos=missing_documents
+// Becas: elegibilidad, monto estimado y documentos faltantes.
+
+funcion elegible(promedio, ingreso_anual) {
+    retorna promedio >= 3.0 && ingreso_anual <= 30000
+}
+
+funcion monto_estimado(promedio, necesidad) {
+    si promedio < 3.0 { retorna 0 }
+    sea tope = 1000
+    si promedio >= 3.5 { tope = 2500 }
+    si promedio >= 3.8 { tope = 5000 }
+    retorna minimo(tope, necesidad)
+}
+
+funcion faltan_documentos(requeridos, entregados) {
+    sea salida = []
+    para r en requeridos {
+        sea esta = falso
+        para e en entregados { si e == r { esta = verdadero } }
+        si !esta { salida = agregar(salida, r) }
+    }
+    retorna salida
+}
+
+sea is_eligible = elegible
+sea estimated_amount = monto_estimado
+sea missing_documents = faltan_documentos
+
+prueba "becas-util" {
+    afirma elegible(3.5, 20000)
+    afirma !elegible(2.9, 20000)
+    afirma !elegible(3.9, 45000)
+    afirma monto_estimado(3.9, 8000) == 5000
+    afirma monto_estimado(3.6, 1500) == 1500
+    afirma monto_estimado(3.1, 9000) == 1000
+    afirma monto_estimado(2.5, 9000) == 0
+    sea faltan = faltan_documentos(["id", "notas", "carta"], ["id", "carta"])
+    afirma largo(faltan) == 1
+    afirma faltan[0] == "notas"
+    afirma largo(faltan_documentos(["id"], ["id"])) == 0
+    afirma is_eligible(3.0, 30000)
+}

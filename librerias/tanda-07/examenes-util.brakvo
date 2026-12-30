@@ -1,0 +1,56 @@
+// brakvo:es
+// modulo: examenes-util | exam-tools | funciones: tiempo_por_pregunta=time_per_question,preguntas_para_meta=questions_for_goal,distribucion=study_distribution,confianza=confidence_percent
+// Examenes: tiempo por pregunta, meta de aciertos y distribucion de estudio.
+
+funcion tiempo_por_pregunta(minutos, preguntas) {
+    si preguntas <= 0 { retorna 0 }
+    retorna minutos * 60 / preguntas
+}
+
+funcion preguntas_para_meta(total, meta_pct) {
+    si total <= 0 { retorna 0 }
+    sea necesarias = total * meta_pct
+    sea q = entero(necesarias / 100)
+    si q * 100 < necesarias { q = q + 1 }
+    retorna minimo(total, q)
+}
+
+funcion distribucion(temas, minutos) {
+    sea salida = []
+    si largo(temas) == 0 { retorna salida }
+    sea base = entero(minutos / largo(temas))
+    sea resto = minutos - base * largo(temas)
+    sea i = 0
+    para tema en temas {
+        sea m = base
+        si i < resto { m = m + 1 }
+        salida = agregar(salida, {"tema": tema, "minutos": m})
+        i = i + 1
+    }
+    retorna salida
+}
+
+funcion confianza(aciertos, total) {
+    si total <= 0 { retorna 0 }
+    retorna maximo(0, minimo(100, aciertos * 100 / total))
+}
+
+sea time_per_question = tiempo_por_pregunta
+sea questions_for_goal = preguntas_para_meta
+sea study_distribution = distribucion
+sea confidence_percent = confianza
+
+prueba "examenes-util" {
+    afirma tiempo_por_pregunta(60, 30) == 120
+    afirma tiempo_por_pregunta(60, 0) == 0
+    afirma preguntas_para_meta(40, 75) == 30
+    afirma preguntas_para_meta(30, 80) == 24
+    afirma preguntas_para_meta(10, 95) == 10
+    sea d = distribucion(["algebra", "geometria", "datos"], 100)
+    afirma d[0]["minutos"] == 34
+    afirma d[1]["minutos"] == 33
+    afirma d[0]["minutos"] + d[1]["minutos"] + d[2]["minutos"] == 100
+    afirma confianza(18, 20) == 90
+    afirma confianza(5, 0) == 0
+    afirma time_per_question(30, 10) == 180
+}

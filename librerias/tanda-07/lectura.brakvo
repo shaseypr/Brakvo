@@ -1,0 +1,70 @@
+// brakvo:es
+// modulo: lectura | reading | funciones: palabras=word_count,minutos_lectura=reading_minutes,oraciones=sentence_count,palabra_mas_larga=longest_word
+// Lectura: contar palabras y oraciones, tiempo de lectura y palabra mas larga.
+
+funcion _es_espacio(caracter) {
+    retorna caracter == " " || caracter == "\n" || caracter == "\t"
+}
+
+funcion palabras(texto) {
+    sea cuenta = 0
+    sea dentro = falso
+    para i en 0..largo(texto) {
+        si _es_espacio(texto[i]) {
+            dentro = falso
+        } sino {
+            si !dentro { cuenta = cuenta + 1 }
+            dentro = verdadero
+        }
+    }
+    retorna cuenta
+}
+
+funcion minutos_lectura(texto, palabras_por_minuto) {
+    si palabras_por_minuto <= 0 { retorna 0 }
+    retorna palabras(texto) * 1.0 / palabras_por_minuto
+}
+
+funcion oraciones(texto) {
+    sea cuenta = 0
+    para i en 0..largo(texto) {
+        si texto[i] == "." || texto[i] == "!" || texto[i] == "?" {
+            cuenta = cuenta + 1
+        }
+    }
+    retorna cuenta
+}
+
+funcion palabra_mas_larga(texto) {
+    sea mejor = ""
+    sea actual = ""
+    para i en 0..largo(texto) {
+        si _es_espacio(texto[i]) {
+            si largo(actual) > largo(mejor) { mejor = actual }
+            actual = ""
+        } sino {
+            actual = actual + texto[i]
+        }
+    }
+    si largo(actual) > largo(mejor) { mejor = actual }
+    retorna mejor
+}
+
+sea word_count = palabras
+sea reading_minutes = minutos_lectura
+sea sentence_count = oraciones
+sea longest_word = palabra_mas_larga
+
+prueba "lectura" {
+    afirma palabras("hola mundo bonito") == 3
+    afirma palabras("  hola   mundo  ") == 2
+    afirma palabras("") == 0
+    afirma minutos_lectura("uno dos tres cuatro", 2) == 2
+    afirma minutos_lectura("hola", 0) == 0
+    afirma oraciones("Hola. Como estas? Bien!") == 3
+    afirma oraciones("sin signos") == 0
+    afirma palabra_mas_larga("el elefante grande") == "elefante"
+    afirma palabra_mas_larga("") == ""
+    afirma word_count("uno dos") == 2
+    afirma longest_word("a bb ccc") == "ccc"
+}

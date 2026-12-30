@@ -1,0 +1,42 @@
+// brakvo:es
+// modulo: armaduras | armor | funciones: reduccion=reduction,dano_recibido=damage_taken,peso_total=total_weight,resistencia=resistance
+// Armaduras: reducción, daño recibido, peso y resistencia.
+
+funcion reduccion(puntos_armadura) {
+    si puntos_armadura <= 0 { retorna 0 }
+    retorna puntos_armadura * 100.0 / (puntos_armadura + 100)
+}
+
+funcion dano_recibido(dano, puntos_armadura) {
+    retorna maximo(0, dano) * (1 - reduccion(puntos_armadura) / 100)
+}
+
+funcion peso_total(pesos) {
+    sea total = 0
+    para p en pesos { total = total + maximo(0, p) }
+    retorna total
+}
+
+funcion resistencia(dano_elemental, porcentaje) {
+    sea pct = maximo(0, minimo(90, porcentaje))
+    retorna maximo(0, dano_elemental) * (1 - pct * 1.0 / 100)
+}
+
+sea reduction = reduccion
+sea damage_taken = dano_recibido
+sea total_weight = peso_total
+sea resistance = resistencia
+
+prueba "armaduras" {
+    afirma reduccion(0) == 0
+    afirma reduccion(100) == 50
+    afirma reduccion(300) == 75
+    afirma dano_recibido(100, 100) == 50
+    afirma dano_recibido(100, 0) == 100
+    afirma peso_total([2, 3, 5]) == 10
+    afirma peso_total([]) == 0
+    afirma resistencia(100, 25) == 75
+    afirma absoluto(resistencia(100, 200) - 10) < 0.001
+    afirma reduction(100) == 50
+    afirma total_weight([1, 1]) == 2
+}

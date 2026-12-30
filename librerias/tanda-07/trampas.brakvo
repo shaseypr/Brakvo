@@ -1,0 +1,51 @@
+// brakvo:es
+// modulo: trampas | traps | funciones: dano=damage,radio_activacion=trigger_radius,enfriamiento=cooldown,probabilidad_detectar=detect_chance
+// Trampas: dano, activacion, enfriamiento y deteccion.
+
+funcion dano(tipo) {
+    si tipo == "pinchos" { retorna 20 }
+    si tipo == "fuego" { retorna 35 }
+    si tipo == "veneno" { retorna 10 }
+    si tipo == "electricidad" { retorna 28 }
+    si tipo == "hielo" { retorna 15 }
+    retorna 0
+}
+
+funcion radio_activacion(nivel) {
+    si nivel < 1 { retorna 0 }
+    retorna 1 + nivel * 0.5
+}
+
+funcion enfriamiento(tipo) {
+    si tipo == "pinchos" { retorna 3 }
+    si tipo == "fuego" { retorna 6 }
+    si tipo == "veneno" { retorna 4 }
+    si tipo == "electricidad" { retorna 5 }
+    si tipo == "hielo" { retorna 4 }
+    retorna 0
+}
+
+funcion probabilidad_detectar(percepcion, dificultad) {
+    sea p = 0.5 + (percepcion - dificultad) * 0.05
+    retorna maximo(0.05, minimo(0.95, p))
+}
+
+sea damage = dano
+sea trigger_radius = radio_activacion
+sea cooldown = enfriamiento
+sea detect_chance = probabilidad_detectar
+
+prueba "trampas" {
+    afirma dano("fuego") == 35
+    afirma dano("pinchos") == 20
+    afirma dano("otra") == 0
+    afirma radio_activacion(4) == 3
+    afirma radio_activacion(0) == 0
+    afirma enfriamiento("fuego") == 6
+    afirma enfriamiento("otra") == 0
+    afirma absoluto(probabilidad_detectar(15, 10) - 0.75) < 0.001
+    afirma probabilidad_detectar(30, 0) == 0.95
+    afirma probabilidad_detectar(0, 30) == 0.05
+    afirma damage("hielo") == 15
+    afirma cooldown("veneno") == 4
+}

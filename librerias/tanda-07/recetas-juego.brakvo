@@ -1,0 +1,45 @@
+// brakvo:es
+// modulo: recetas-juego | game-recipes | funciones: escalar=scale,costo_total=total_cost,tiempo_total=total_time,nutricion=nutrition
+// Recetas del juego: escalar, costo, tiempo y nutrición.
+
+funcion escalar(cantidades, factor) {
+    sea salida = []
+    para c en cantidades { salida = agregar(salida, c * maximo(0, factor)) }
+    retorna salida
+}
+
+funcion costo_total(cantidades, precios) {
+    sea total = 0
+    sea limite = minimo(largo(cantidades), largo(precios))
+    para i en 0..limite { total = total + cantidades[i] * precios[i] }
+    retorna total
+}
+
+funcion tiempo_total(tiempo_base, porciones, porciones_base) {
+    si porciones_base <= 0 { retorna tiempo_base }
+    retorna tiempo_base * porciones * 1.0 / porciones_base
+}
+
+funcion nutricion(calorias_totales, porciones) {
+    si porciones <= 0 { retorna 0 }
+    retorna calorias_totales * 1.0 / porciones
+}
+
+sea scale = escalar
+sea total_cost = costo_total
+sea total_time = tiempo_total
+sea nutrition = nutricion
+
+prueba "recetas-juego" {
+    afirma escalar([2, 3], 2) == [4, 6]
+    afirma escalar([2, 3], 0.5) == [1.0, 1.5]
+    afirma costo_total([2, 3], [10, 5]) == 35
+    afirma costo_total([2], [10, 5]) == 20
+    afirma tiempo_total(60, 4, 2) == 120
+    afirma tiempo_total(60, 2, 0) == 60
+    afirma nutricion(800, 4) == 200
+    afirma nutricion(800, 0) == 0
+    afirma scale([1], 3) == [3]
+    afirma total_cost([1, 1], [2, 3]) == 5
+    afirma nutrition(500, 2) == 250
+}

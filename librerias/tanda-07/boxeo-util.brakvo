@@ -1,0 +1,49 @@
+// brakvo:es
+// modulo: boxeo-util | boxing-utils | funciones: puntos_round=round_score,dano_golpe=punch_damage,desgaste=stamina_drain,probabilidad_nocaut=knockout_chance
+// Boxeo: puntos del round, dano, desgaste y nocaut.
+
+funcion puntos_round(golpes_a, golpes_b) {
+    si golpes_a == golpes_b { retorna [10, 10] }
+    si golpes_a > golpes_b {
+        si golpes_a >= golpes_b * 2 + 5 { retorna [10, 8] }
+        retorna [10, 9]
+    }
+    si golpes_b >= golpes_a * 2 + 5 { retorna [8, 10] }
+    retorna [9, 10]
+}
+
+funcion dano_golpe(fuerza, velocidad) {
+    si fuerza <= 0 || velocidad <= 0 { retorna 0 }
+    retorna fuerza * velocidad / 10.0
+}
+
+funcion desgaste(golpes_lanzados, rounds) {
+    si golpes_lanzados <= 0 || rounds <= 0 { retorna 0 }
+    retorna minimo(100, golpes_lanzados * 0.5 + rounds * 3)
+}
+
+funcion probabilidad_nocaut(dano_acumulado, resistencia) {
+    si dano_acumulado <= 0 { retorna 0 }
+    si resistencia <= 0 { retorna 1 }
+    retorna dano_acumulado * 1.0 / (dano_acumulado + resistencia)
+}
+
+sea round_score = puntos_round
+sea punch_damage = dano_golpe
+sea stamina_drain = desgaste
+sea knockout_chance = probabilidad_nocaut
+
+prueba "boxeo-util" {
+    afirma puntos_round(20, 18) == [10, 9]
+    afirma puntos_round(30, 10) == [10, 8]
+    afirma puntos_round(15, 15) == [10, 10]
+    afirma puntos_round(10, 30) == [8, 10]
+    afirma dano_golpe(80, 9) == 72
+    afirma dano_golpe(0, 9) == 0
+    afirma desgaste(40, 4) == 32
+    afirma desgaste(500, 12) == 100
+    afirma probabilidad_nocaut(75, 25) == 0.75
+    afirma probabilidad_nocaut(0, 50) == 0
+    afirma round_score(18, 20) == [9, 10]
+    afirma knockout_chance(50, 0) == 1
+}

@@ -1,0 +1,51 @@
+// brakvo:es
+// modulo: programacion-ninos | kids-coding | funciones: repetir=repeat_pattern,secuencia=sequence,si_entonces=if_then,contar_hasta=count_to
+// Programacion para ninos: patrones, secuencias, si-entonces y conteo.
+
+funcion repetir(patron, veces) {
+    sea salida = []
+    para v en 0..maximo(0, entero(veces)) {
+        para elemento en patron {
+            salida = agregar(salida, elemento)
+        }
+    }
+    retorna salida
+}
+
+funcion secuencia(inicio, paso, cantidad) {
+    sea salida = []
+    para i en 0..maximo(0, entero(cantidad)) {
+        salida = agregar(salida, inicio + paso * i)
+    }
+    retorna salida
+}
+
+funcion si_entonces(condicion, si_valor, no_valor) {
+    si condicion { retorna si_valor }
+    retorna no_valor
+}
+
+funcion contar_hasta(n) {
+    sea salida = []
+    para i en 1..maximo(0, entero(n)) + 1 {
+        salida = agregar(salida, i)
+    }
+    retorna salida
+}
+
+sea repeat_pattern = repetir
+sea sequence = secuencia
+sea if_then = si_entonces
+sea count_to = contar_hasta
+
+prueba "programacion-ninos" {
+    afirma repetir(["rojo", "azul"], 3) == ["rojo", "azul", "rojo", "azul", "rojo", "azul"]
+    afirma repetir([1], 0) == []
+    afirma secuencia(2, 3, 4) == [2, 5, 8, 11]
+    afirma secuencia(10, -2, 3) == [10, 8, 6]
+    afirma si_entonces(verdadero, "salta", "espera") == "salta"
+    afirma si_entonces(falso, "salta", "espera") == "espera"
+    afirma contar_hasta(5) == [1, 2, 3, 4, 5]
+    afirma contar_hasta(0) == []
+    afirma sequence(1, 1, 3) == [1, 2, 3]
+}

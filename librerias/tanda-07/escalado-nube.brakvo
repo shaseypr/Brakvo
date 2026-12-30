@@ -1,0 +1,42 @@
+// brakvo:es
+// modulo: escalado-nube | cloud-scaling | funciones: instancias=instances_needed,decision=scale_decision,nuevo_total=new_total
+// Escalado: instancias necesarias y decisiones de subir o bajar.
+
+funcion instancias(peticiones, por_instancia) {
+    si peticiones <= 0 { retorna 1 }
+    si por_instancia <= 0 { retorna 1 }
+    sea q = entero(peticiones / por_instancia)
+    si q * por_instancia < peticiones { q = q + 1 }
+    retorna maximo(1, q)
+}
+
+funcion decision(uso_pct) {
+    si uso_pct >= 80 { retorna "subir" }
+    si uso_pct <= 25 { retorna "bajar" }
+    retorna "mantener"
+}
+
+funcion nuevo_total(actual, accion, minimo_n, maximo_n) {
+    sea total = actual
+    si accion == "subir" { total = actual + 1 }
+    si accion == "bajar" { total = actual - 1 }
+    retorna maximo(minimo_n, minimo(maximo_n, total))
+}
+
+sea instances_needed = instancias
+sea scale_decision = decision
+sea new_total = nuevo_total
+
+prueba "escalado-nube" {
+    afirma instancias(1000, 250) == 4
+    afirma instancias(1001, 250) == 5
+    afirma instancias(0, 250) == 1
+    afirma decision(90) == "subir"
+    afirma decision(50) == "mantener"
+    afirma decision(10) == "bajar"
+    afirma nuevo_total(3, "subir", 1, 10) == 4
+    afirma nuevo_total(1, "bajar", 1, 10) == 1
+    afirma nuevo_total(10, "subir", 1, 10) == 10
+    afirma nuevo_total(3, "mantener", 1, 10) == 3
+    afirma instances_needed(500, 500) == 1
+}

@@ -1,0 +1,57 @@
+// brakvo:es
+// modulo: vocabulario | vocabulary | funciones: definicion=definition,sinonimo=synonym,antonimo=antonym,lista=list_words
+// Vocabulario: definiciones, sinonimos y antonimos de palabras comunes.
+
+funcion _buscar(palabra, indice) {
+    sea datos = [
+        ["feliz", "que siente alegria", "contento", "triste"],
+        ["triste", "que siente pena", "apenado", "feliz"],
+        ["grande", "de tamano mayor", "enorme", "pequeno"],
+        ["pequeno", "de tamano menor", "chico", "grande"],
+        ["rapido", "que va con velocidad", "veloz", "lento"],
+        ["lento", "que va despacio", "pausado", "rapido"],
+        ["casa", "lugar donde se vive", "hogar", ""],
+        ["libro", "obra escrita en paginas", "texto", ""],
+        ["amigo", "persona de confianza", "companero", "enemigo"],
+        ["valiente", "que no teme", "audaz", "cobarde"]
+    ]
+    para fila en datos {
+        si fila[0] == palabra { retorna fila[indice] }
+    }
+    retorna ""
+}
+
+funcion definicion(palabra) {
+    retorna _buscar(palabra, 1)
+}
+
+funcion sinonimo(palabra) {
+    retorna _buscar(palabra, 2)
+}
+
+funcion antonimo(palabra) {
+    retorna _buscar(palabra, 3)
+}
+
+funcion lista() {
+    retorna ["feliz", "triste", "grande", "pequeno", "rapido", "lento", "casa", "libro", "amigo", "valiente"]
+}
+
+sea definition = definicion
+sea synonym = sinonimo
+sea antonym = antonimo
+sea list_words = lista
+
+prueba "vocabulario" {
+    afirma definicion("casa") == "lugar donde se vive"
+    afirma definicion("xyz") == ""
+    afirma sinonimo("feliz") == "contento"
+    afirma sinonimo("rapido") == "veloz"
+    afirma antonimo("grande") == "pequeno"
+    afirma antonimo("valiente") == "cobarde"
+    afirma antonimo("casa") == ""
+    afirma largo(lista()) == 10
+    afirma lista()[0] == "feliz"
+    afirma definition("libro") == "obra escrita en paginas"
+    afirma list_words()[9] == "valiente"
+}

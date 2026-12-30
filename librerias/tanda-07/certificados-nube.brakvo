@@ -1,0 +1,38 @@
+// brakvo:es
+// modulo: certificados-nube | cloud-certificates | funciones: dias_restantes=days_left,por_vencer=expiring_soon,estado=status
+// Certificados TLS: dias restantes y estado. Dias = numero de dia (ej. desde epoch).
+
+funcion dias_restantes(vence_dia, hoy) {
+    retorna vence_dia - hoy
+}
+
+funcion por_vencer(vence_dia, hoy, umbral_dias) {
+    sea d = dias_restantes(vence_dia, hoy)
+    retorna d >= 0 && d <= umbral_dias
+}
+
+funcion estado(vence_dia, hoy) {
+    sea d = dias_restantes(vence_dia, hoy)
+    si d < 0 { retorna "vencido" }
+    si d <= 7 { retorna "critico" }
+    si d <= 30 { retorna "por_vencer" }
+    retorna "vigente"
+}
+
+sea days_left = dias_restantes
+sea expiring_soon = por_vencer
+sea status = estado
+
+prueba "certificados-nube" {
+    afirma dias_restantes(100, 70) == 30
+    afirma dias_restantes(100, 110) == 0 - 10
+    afirma por_vencer(100, 85, 30)
+    afirma !por_vencer(100, 50, 30)
+    afirma !por_vencer(100, 110, 30)
+    afirma estado(100, 110) == "vencido"
+    afirma estado(100, 95) == "critico"
+    afirma estado(100, 80) == "por_vencer"
+    afirma estado(100, 10) == "vigente"
+    afirma days_left(50, 50) == 0
+    afirma status(50, 50) == "critico"
+}

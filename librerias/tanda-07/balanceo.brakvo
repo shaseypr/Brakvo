@@ -1,0 +1,59 @@
+// brakvo:es
+// modulo: balanceo | load-balancing | funciones: siguiente=next_server,menos_cargado=least_loaded,reparto=distribute,con_peso=pick_weighted
+// Balanceo de carga: turno, menos cargado, reparto y pesos.
+
+funcion siguiente(servidores, turno) {
+    si largo(servidores) == 0 { retorna "" }
+    retorna servidores[turno % largo(servidores)]
+}
+
+funcion menos_cargado(cargas) {
+    si largo(cargas) == 0 { retorna "" }
+    sea elegido = cargas[0]
+    para c en cargas { si c["carga"] < elegido["carga"] { elegido = c } }
+    retorna elegido["nombre"]
+}
+
+funcion reparto(total, servidores_n) {
+    sea salida = []
+    si servidores_n <= 0 { retorna salida }
+    sea base = entero(total / servidores_n)
+    sea resto = total - base * servidores_n
+    para i en 0..servidores_n {
+        sea v = base
+        si i < resto { v = v + 1 }
+        salida = agregar(salida, v)
+    }
+    retorna salida
+}
+
+funcion con_peso(servidores, pesos, numero) {
+    sea suma = 0
+    para p en pesos { suma = suma + p }
+    si suma <= 0 || largo(servidores) == 0 { retorna "" }
+    sea punto = numero % suma
+    sea acumulado = 0
+    para i en 0..largo(servidores) {
+        acumulado = acumulado + pesos[i]
+        si punto < acumulado { retorna servidores[i] }
+    }
+    retorna servidores[largo(servidores) - 1]
+}
+
+sea next_server = siguiente
+sea least_loaded = menos_cargado
+sea distribute = reparto
+sea pick_weighted = con_peso
+
+prueba "balanceo" {
+    afirma siguiente(["a", "b", "c"], 0) == "a"
+    afirma siguiente(["a", "b", "c"], 4) == "b"
+    afirma siguiente([], 1) == ""
+    afirma menos_cargado([{"nombre": "a", "carga": 80}, {"nombre": "b", "carga": 20}]) == "b"
+    afirma reparto(100, 3) == [34, 33, 33]
+    afirma reparto(10, 0) == []
+    afirma con_peso(["a", "b"], [3, 1], 0) == "a"
+    afirma con_peso(["a", "b"], [3, 1], 3) == "b"
+    afirma con_peso(["a", "b"], [3, 1], 4) == "a"
+    afirma next_server(["x", "y"], 3) == "y"
+}

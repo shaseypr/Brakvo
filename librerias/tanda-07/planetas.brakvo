@@ -1,0 +1,53 @@
+// brakvo:es
+// modulo: planetas | planets | funciones: lista=list,datos=data,orden=order_of,mas_grande=largest
+// Planetas: orden desde el Sol, diametro (km) y distancia media (millones de km).
+
+funcion lista() {
+    retorna ["Mercurio", "Venus", "Tierra", "Marte", "Jupiter", "Saturno", "Urano", "Neptuno"]
+}
+
+funcion datos(nombre) {
+    si nombre == "Mercurio" { retorna [1, 4879, 57.9] }
+    si nombre == "Venus" { retorna [2, 12104, 108.2] }
+    si nombre == "Tierra" { retorna [3, 12742, 149.6] }
+    si nombre == "Marte" { retorna [4, 6779, 227.9] }
+    si nombre == "Jupiter" { retorna [5, 139820, 778.5] }
+    si nombre == "Saturno" { retorna [6, 116460, 1434] }
+    si nombre == "Urano" { retorna [7, 50724, 2871] }
+    si nombre == "Neptuno" { retorna [8, 49244, 4495] }
+    retorna [0, 0, 0]
+}
+
+funcion orden(nombre) {
+    retorna datos(nombre)[0]
+}
+
+funcion mas_grande() {
+    sea mayor = ""
+    sea diametro = 0
+    para nombre en lista() {
+        si datos(nombre)[1] > diametro {
+            diametro = datos(nombre)[1]
+            mayor = nombre
+        }
+    }
+    retorna mayor
+}
+
+sea list = lista
+sea data = datos
+sea order_of = orden
+sea largest = mas_grande
+
+prueba "planetas" {
+    afirma largo(lista()) == 8
+    afirma lista()[2] == "Tierra"
+    afirma datos("Tierra")[1] == 12742
+    afirma absoluto(datos("Tierra")[2] - 149.6) < 0.001
+    afirma datos("Pluton") == [0, 0, 0]
+    afirma orden("Marte") == 4
+    afirma orden("Neptuno") == 8
+    afirma mas_grande() == "Jupiter"
+    afirma largest() == "Jupiter"
+    afirma order_of("Venus") == 2
+}

@@ -1,0 +1,73 @@
+// brakvo:es
+// modulo: pronunciacion-util | pronunciation-tools | funciones: silabas_ingles=english_syllables,deletrear=spell,vocales=vowels_in,terminacion=ending
+// Pronunciacion: silabas en ingles, deletreo, vocales y terminaciones.
+
+funcion _en_lista(caracter, lista) {
+    para i en 0..largo(lista) {
+        si lista[i] == caracter { retorna verdadero }
+    }
+    retorna falso
+}
+
+funcion silabas_ingles(palabra) {
+    sea cuenta = 0
+    sea en_vocal = falso
+    para i en 0..largo(palabra) {
+        si _en_lista(palabra[i], "aeiouyAEIOUY") {
+            si !en_vocal { cuenta = cuenta + 1 }
+            en_vocal = verdadero
+        } sino {
+            en_vocal = falso
+        }
+    }
+    si largo(palabra) > 2 && (palabra[largo(palabra) - 1] == "e" || palabra[largo(palabra) - 1] == "E") {
+        cuenta = cuenta - 1
+    }
+    retorna maximo(1, cuenta)
+}
+
+funcion deletrear(palabra) {
+    sea salida = ""
+    para i en 0..largo(palabra) {
+        si i > 0 { salida = salida + "-" }
+        salida = salida + palabra[i]
+    }
+    retorna salida
+}
+
+funcion vocales(palabra) {
+    sea cuenta = 0
+    para i en 0..largo(palabra) {
+        si _en_lista(palabra[i], "aeiouAEIOU") { cuenta = cuenta + 1 }
+    }
+    retorna cuenta
+}
+
+funcion terminacion(palabra, n) {
+    si n <= 0 { retorna "" }
+    sea inicio = maximo(0, largo(palabra) - n)
+    sea salida = ""
+    para i en inicio..largo(palabra) { salida = salida + palabra[i] }
+    retorna salida
+}
+
+sea english_syllables = silabas_ingles
+sea spell = deletrear
+sea vowels_in = vocales
+sea ending = terminacion
+
+prueba "pronunciacion-util" {
+    afirma silabas_ingles("cat") == 1
+    afirma silabas_ingles("hello") == 2
+    afirma silabas_ingles("make") == 1
+    afirma silabas_ingles("banana") == 3
+    afirma deletrear("casa") == "c-a-s-a"
+    afirma deletrear("") == ""
+    afirma vocales("banana") == 3
+    afirma vocales("xyz") == 0
+    afirma terminacion("cantando", 4) == "ando"
+    afirma terminacion("sol", 10) == "sol"
+    afirma terminacion("sol", 0) == ""
+    afirma english_syllables("computer") == 3
+    afirma spell("hi") == "h-i"
+}

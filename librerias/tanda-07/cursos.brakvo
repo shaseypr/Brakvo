@@ -1,0 +1,39 @@
+// brakvo:es
+// modulo: cursos | courses | funciones: crear=create,duracion_total_min=total_duration_min,nivel_recomendado=recommended_level,precio_por_hora=price_per_hour
+// Cursos: crear, duracion total, nivel recomendado y precio por hora.
+
+funcion crear(nombre, lecciones, minutos_por_leccion, precio) {
+    retorna {"nombre": nombre, "lecciones": lecciones, "minutos_por_leccion": minutos_por_leccion, "precio": precio}
+}
+
+funcion duracion_total_min(curso) {
+    retorna curso["lecciones"] * curso["minutos_por_leccion"]
+}
+
+funcion nivel_recomendado(anios_experiencia) {
+    si anios_experiencia < 1 { retorna "principiante" }
+    si anios_experiencia < 3 { retorna "intermedio" }
+    retorna "avanzado"
+}
+
+funcion precio_por_hora(precio, minutos_totales) {
+    si minutos_totales <= 0 { retorna 0 }
+    retorna precio * 60.0 / minutos_totales
+}
+
+sea create = crear
+sea total_duration_min = duracion_total_min
+sea recommended_level = nivel_recomendado
+sea price_per_hour = precio_por_hora
+
+prueba "cursos" {
+    sea c = crear("Brakvo desde cero", 20, 15, 50)
+    afirma c["nombre"] == "Brakvo desde cero"
+    afirma duracion_total_min(c) == 300
+    afirma nivel_recomendado(0) == "principiante"
+    afirma nivel_recomendado(2) == "intermedio"
+    afirma nivel_recomendado(5) == "avanzado"
+    afirma precio_por_hora(50, 300) == 10.0
+    afirma precio_por_hora(50, 0) == 0
+    afirma total_duration_min(create("X", 10, 30, 0)) == 300
+}

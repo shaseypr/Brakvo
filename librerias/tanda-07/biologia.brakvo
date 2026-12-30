@@ -1,0 +1,53 @@
+// brakvo:es
+// modulo: biologia | biology | funciones: reinos=kingdoms,clasificar=classify,es_vivo=is_alive,fotosintesis=photosynthesis
+// Biologia: reinos, clasificacion de seres vivos y fotosintesis.
+
+funcion reinos() {
+    retorna ["animal", "vegetal", "hongos", "protista", "bacterias", "arqueas"]
+}
+
+funcion clasificar(ser) {
+    sea datos = [
+        ["perro", "animal"], ["gato", "animal"], ["humano", "animal"],
+        ["aguila", "animal"], ["pez", "animal"], ["arbol", "vegetal"],
+        ["flor", "vegetal"], ["hierba", "vegetal"], ["seta", "hongos"],
+        ["levadura", "hongos"], ["ameba", "protista"], ["alga", "protista"],
+        ["ecoli", "bacterias"]
+    ]
+    para par en datos {
+        si par[0] == ser { retorna par[1] }
+    }
+    retorna "desconocido"
+}
+
+funcion es_vivo(ser) {
+    si clasificar(ser) != "desconocido" { retorna verdadero }
+    retorna falso
+}
+
+funcion fotosintesis(luz, agua, co2) {
+    si luz <= 0 || agua <= 0 || co2 <= 0 { retorna 0 }
+    sea limitante = minimo(luz, minimo(agua, co2))
+    retorna minimo(100, limitante * 1.0)
+}
+
+sea kingdoms = reinos
+sea classify = clasificar
+sea is_alive = es_vivo
+sea photosynthesis = fotosintesis
+
+prueba "biologia" {
+    afirma largo(reinos()) == 6
+    afirma reinos()[0] == "animal"
+    afirma clasificar("perro") == "animal"
+    afirma clasificar("arbol") == "vegetal"
+    afirma clasificar("seta") == "hongos"
+    afirma clasificar("piedra") == "desconocido"
+    afirma es_vivo("gato") == verdadero
+    afirma es_vivo("piedra") == falso
+    afirma fotosintesis(80, 50, 90) == 50
+    afirma fotosintesis(0, 50, 90) == 0
+    afirma fotosintesis(200, 200, 200) == 100
+    afirma classify("flor") == "vegetal"
+    afirma is_alive("humano") == verdadero
+}

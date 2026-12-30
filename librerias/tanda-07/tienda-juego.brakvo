@@ -1,0 +1,47 @@
+// brakvo:es
+// modulo: tienda-juego | game-shop | funciones: precio_con_descuento=discounted_price,descuento_paquete=bundle_discount,puede_comprar=can_afford,rotacion_diaria=daily_rotation
+// Tienda del juego: descuentos, paquetes y rotación.
+
+funcion precio_con_descuento(precio, descuento_pct) {
+    sea pct = maximo(0, minimo(100, descuento_pct))
+    retorna maximo(0, precio) * (1 - pct * 1.0 / 100)
+}
+
+funcion descuento_paquete(precios, descuento_pct) {
+    sea total = 0
+    para p en precios { total = total + maximo(0, p) }
+    retorna precio_con_descuento(total, descuento_pct)
+}
+
+funcion puede_comprar(saldo, precio) {
+    retorna saldo >= precio
+}
+
+funcion rotacion_diaria(dia, cantidad_objetos, por_dia) {
+    sea salida = []
+    si cantidad_objetos <= 0 || por_dia <= 0 { retorna salida }
+    sea inicio = entero(absoluto(dia)) * por_dia % cantidad_objetos
+    para i en 0..por_dia {
+        salida = agregar(salida, (inicio + i) % cantidad_objetos)
+    }
+    retorna salida
+}
+
+sea discounted_price = precio_con_descuento
+sea bundle_discount = descuento_paquete
+sea can_afford = puede_comprar
+sea daily_rotation = rotacion_diaria
+
+prueba "tienda-juego" {
+    afirma precio_con_descuento(100, 25) == 75
+    afirma precio_con_descuento(100, 200) == 0
+    afirma descuento_paquete([100, 50], 10) == 135
+    afirma descuento_paquete([], 10) == 0
+    afirma puede_comprar(100, 100) == verdadero
+    afirma puede_comprar(99, 100) == falso
+    afirma rotacion_diaria(1, 10, 3) == [3, 4, 5]
+    afirma rotacion_diaria(3, 10, 3) == [9, 0, 1]
+    afirma rotacion_diaria(1, 0, 3) == []
+    afirma discounted_price(200, 50) == 100
+    afirma can_afford(5, 3) == verdadero
+}

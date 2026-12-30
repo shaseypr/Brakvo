@@ -1,0 +1,64 @@
+// brakvo:es
+// modulo: gramatica-es | spanish-grammar | funciones: es_vocal=is_vowel,es_consonante=is_consonant,plural=pluralize,articulo=article_for
+// Gramatica en espanol: vocales, consonantes, plurales y articulos.
+
+funcion _en_lista(caracter, lista) {
+    para i en 0..largo(lista) {
+        si lista[i] == caracter { retorna verdadero }
+    }
+    retorna falso
+}
+
+funcion es_vocal(letra) {
+    retorna _en_lista(letra, "aeiouáéíóúüAEIOUÁÉÍÓÚÜ")
+}
+
+funcion es_consonante(letra) {
+    si largo(letra) != 1 { retorna falso }
+    si es_vocal(letra) { retorna falso }
+    retorna _en_lista(letra, "bcdfghjklmnñpqrstvwxyzBCDFGHJKLMNÑPQRSTVWXYZ")
+}
+
+funcion plural(palabra) {
+    si largo(palabra) == 0 { retorna "" }
+    sea ultima = palabra[largo(palabra) - 1]
+    si ultima == "z" {
+        sea salida = ""
+        para i en 0..(largo(palabra) - 1) { salida = salida + palabra[i] }
+        retorna salida + "ces"
+    }
+    si es_vocal(ultima) { retorna palabra + "s" }
+    si ultima == "s" { retorna palabra }
+    retorna palabra + "es"
+}
+
+funcion articulo(genero, numero) {
+    si genero == "femenino" {
+        si numero == "plural" { retorna "las" }
+        retorna "la"
+    }
+    si numero == "plural" { retorna "los" }
+    retorna "el"
+}
+
+sea is_vowel = es_vocal
+sea is_consonant = es_consonante
+sea pluralize = plural
+sea article_for = articulo
+
+prueba "gramatica-es" {
+    afirma es_vocal("a") == verdadero
+    afirma es_vocal("á") == verdadero
+    afirma es_vocal("b") == falso
+    afirma es_consonante("b") == verdadero
+    afirma es_consonante("ñ") == verdadero
+    afirma es_consonante("e") == falso
+    afirma plural("casa") == "casas"
+    afirma plural("luz") == "luces"
+    afirma plural("papel") == "papeles"
+    afirma plural("lunes") == "lunes"
+    afirma articulo("masculino", "singular") == "el"
+    afirma articulo("femenino", "plural") == "las"
+    afirma is_vowel("o") == verdadero
+    afirma pluralize("perro") == "perros"
+}

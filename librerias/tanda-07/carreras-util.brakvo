@@ -1,0 +1,42 @@
+// brakvo:es
+// modulo: carreras-util | racing-utils | funciones: tiempo_vuelta=lap_time,velocidad_media=average_speed,ventaja=gap_seconds,puntos_derrape=drift_score
+// Carreras: tiempo de vuelta, velocidad media, ventaja y puntos de derrape.
+
+funcion tiempo_vuelta(distancia_m, velocidad_kmh) {
+    si velocidad_kmh <= 0 { retorna 0 }
+    retorna distancia_m * 3.6 / velocidad_kmh
+}
+
+funcion velocidad_media(distancia_m, segundos) {
+    si segundos <= 0 { retorna 0 }
+    retorna distancia_m * 3.6 / segundos
+}
+
+funcion ventaja(tiempo_propio, tiempo_rival) {
+    retorna tiempo_rival - tiempo_propio
+}
+
+funcion puntos_derrape(angulo_grados, segundos) {
+    si angulo_grados <= 0 || segundos <= 0 { retorna 0 }
+    sea angulo = minimo(90, angulo_grados)
+    retorna entero(angulo * segundos * 10)
+}
+
+sea lap_time = tiempo_vuelta
+sea average_speed = velocidad_media
+sea gap_seconds = ventaja
+sea drift_score = puntos_derrape
+
+prueba "carreras-util" {
+    afirma tiempo_vuelta(3600, 36) == 360
+    afirma tiempo_vuelta(1000, 0) == 0
+    afirma velocidad_media(3600, 360) == 36
+    afirma velocidad_media(100, 0) == 0
+    afirma ventaja(90, 92.5) == 2.5
+    afirma ventaja(92.5, 90) == -2.5
+    afirma puntos_derrape(45, 2) == 900
+    afirma puntos_derrape(120, 1) == 900
+    afirma puntos_derrape(0, 5) == 0
+    afirma lap_time(3600, 36) == 360
+    afirma drift_score(30, 3) == 900
+}

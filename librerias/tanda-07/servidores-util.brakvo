@@ -1,0 +1,37 @@
+// brakvo:es
+// modulo: servidores-util | server-tools | funciones: capacidad=capacity_requests,uso_percent=usage_percent,sobra=headroom_percent,necesita_escalar=needs_scaling
+// Servidores: capacidad, uso y necesidad de escalar.
+
+funcion capacidad(servidores, peticiones_por_servidor) {
+    retorna maximo(0, servidores) * maximo(0, peticiones_por_servidor)
+}
+
+funcion uso_percent(usadas, capacidad_total) {
+    si capacidad_total <= 0 { retorna 0 }
+    retorna maximo(0, minimo(100, usadas * 100 / capacidad_total))
+}
+
+funcion sobra(usadas, capacidad_total) {
+    retorna 100 - uso_percent(usadas, capacidad_total)
+}
+
+funcion necesita_escalar(usadas, capacidad_total, umbral_pct) {
+    retorna uso_percent(usadas, capacidad_total) >= umbral_pct
+}
+
+sea capacity_requests = capacidad
+sea usage_percent = uso_percent
+sea headroom_percent = sobra
+sea needs_scaling = necesita_escalar
+
+prueba "servidores-util" {
+    afirma capacidad(4, 250) == 1000
+    afirma capacidad(0, 250) == 0
+    afirma uso_percent(750, 1000) == 75
+    afirma uso_percent(1500, 1000) == 100
+    afirma uso_percent(10, 0) == 0
+    afirma sobra(750, 1000) == 25
+    afirma necesita_escalar(850, 1000, 80)
+    afirma !necesita_escalar(500, 1000, 80)
+    afirma capacity_requests(2, 100) == 200
+}

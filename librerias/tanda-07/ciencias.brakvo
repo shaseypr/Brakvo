@@ -1,0 +1,52 @@
+// brakvo:es
+// modulo: ciencias | science | funciones: metodo_cientifico=scientific_method,convertir_temperatura=convert_temp,densidad=density,velocidad=speed
+// Ciencias: metodo cientifico, temperatura, densidad y velocidad.
+
+funcion metodo_cientifico() {
+    retorna ["observacion", "pregunta", "hipotesis", "experimento", "analisis", "conclusion"]
+}
+
+funcion _a_celsius(valor, escala) {
+    si escala == "C" { retorna valor * 1.0 }
+    si escala == "F" { retorna (valor - 32) * 5.0 / 9 }
+    si escala == "K" { retorna valor - 273.15 }
+    retorna 0
+}
+
+funcion convertir_temperatura(valor, desde, hacia) {
+    sea celsius = _a_celsius(valor, desde)
+    si hacia == "C" { retorna celsius }
+    si hacia == "F" { retorna celsius * 9.0 / 5 + 32 }
+    si hacia == "K" { retorna celsius + 273.15 }
+    retorna 0
+}
+
+funcion densidad(masa, volumen) {
+    si volumen <= 0 { retorna 0 }
+    retorna masa * 1.0 / volumen
+}
+
+funcion velocidad(distancia, tiempo) {
+    si tiempo <= 0 { retorna 0 }
+    retorna distancia * 1.0 / tiempo
+}
+
+sea scientific_method = metodo_cientifico
+sea convert_temp = convertir_temperatura
+sea density = densidad
+sea speed = velocidad
+
+prueba "ciencias" {
+    afirma largo(metodo_cientifico()) == 6
+    afirma metodo_cientifico()[2] == "hipotesis"
+    afirma convertir_temperatura(100, "C", "F") == 212
+    afirma convertir_temperatura(32, "F", "C") == 0
+    afirma absoluto(convertir_temperatura(0, "C", "K") - 273.15) < 0.001
+    afirma absoluto(convertir_temperatura(273.15, "K", "C")) < 0.001
+    afirma densidad(100, 50) == 2
+    afirma densidad(100, 0) == 0
+    afirma velocidad(120, 2) == 60
+    afirma velocidad(120, 0) == 0
+    afirma convert_temp(0, "C", "F") == 32
+    afirma speed(50, 5) == 10
+}

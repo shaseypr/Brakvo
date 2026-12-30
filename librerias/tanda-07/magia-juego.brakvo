@@ -1,0 +1,39 @@
+// brakvo:es
+// modulo: magia-juego | game-magic | funciones: costo_mana=mana_cost,dano=damage,enfriamiento=cooldown,alcance=range
+// Magia: maná, daño, enfriamiento y alcance.
+
+funcion costo_mana(nivel, base) {
+    retorna maximo(0, base + maximo(0, nivel - 1) * 5)
+}
+
+funcion dano(base, poder_magico, escala) {
+    retorna maximo(0, base + poder_magico * escala)
+}
+
+funcion enfriamiento(base, reduccion_pct) {
+    sea pct = maximo(0, minimo(90, reduccion_pct))
+    retorna maximo(0, base) * (1 - pct * 1.0 / 100)
+}
+
+funcion alcance(nivel) {
+    retorna 5 + maximo(0, nivel) * 2
+}
+
+sea mana_cost = costo_mana
+sea damage = dano
+sea cooldown = enfriamiento
+sea range = alcance
+
+prueba "magia-juego" {
+    afirma costo_mana(1, 10) == 10
+    afirma costo_mana(3, 10) == 20
+    afirma dano(50, 100, 0.5) == 100
+    afirma dano(10, 0, 2) == 10
+    afirma enfriamiento(10, 20) == 8
+    afirma absoluto(enfriamiento(10, 200) - 1) < 0.001
+    afirma alcance(3) == 11
+    afirma alcance(0) == 5
+    afirma mana_cost(2, 10) == 15
+    afirma damage(0, 10, 2) == 20
+    afirma range(1) == 7
+}

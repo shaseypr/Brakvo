@@ -1,0 +1,42 @@
+// brakvo:es
+// modulo: concentracion | concentration | funciones: pomodoro=plan,enfoque=focus_score,bloques=blocks_for
+// Concentracion: plan pomodoro (25/5, descanso largo 15 cada 4), enfoque y bloques.
+
+funcion pomodoro(cantidad_bloques) {
+    sea n = maximo(0, entero(cantidad_bloques))
+    sea trabajo_min = n * 25
+    sea descanso = 0
+    si n > 1 { para i en 1..n {
+        si i % 4 == 0 { descanso = descanso + 15 } sino { descanso = descanso + 5 }
+    } }
+    retorna [trabajo_min, descanso, trabajo_min + descanso]
+}
+
+funcion enfoque(minutos_sin_distraccion, distracciones) {
+    sea puntaje = minutos_sin_distraccion * 2 - maximo(0, distracciones) * 10
+    retorna maximo(0, minimo(100, puntaje))
+}
+
+funcion bloques(minutos_totales) {
+    si minutos_totales <= 0 { retorna 0 }
+    retorna entero((minutos_totales + 29) / 30)
+}
+
+sea plan = pomodoro
+sea focus_score = enfoque
+sea blocks_for = bloques
+
+prueba "concentracion" {
+    afirma pomodoro(1) == [25, 0, 25]
+    afirma pomodoro(2) == [50, 5, 55]
+    afirma pomodoro(4) == [100, 15, 115]
+    afirma pomodoro(5) == [125, 30, 155]
+    afirma pomodoro(0) == [0, 0, 0]
+    afirma enfoque(25, 0) == 50
+    afirma enfoque(60, 2) == 100
+    afirma enfoque(10, 5) == 0
+    afirma bloques(60) == 2
+    afirma bloques(61) == 3
+    afirma bloques(0) == 0
+    afirma plan(2) == [50, 5, 55]
+}

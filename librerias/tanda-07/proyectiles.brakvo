@@ -1,0 +1,74 @@
+// brakvo:es
+// modulo: proyectiles | projectiles | funciones: alcance=range,altura_maxima=max_height,tiempo_vuelo=flight_time,posicion=position
+// Proyectiles: alcance, altura, vuelo y posición.
+
+funcion _sen(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = v
+    sea suma = v
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i) * (2 * i + 1))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _cos(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = 1
+    sea suma = 1
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i - 1) * (2 * i))
+        suma = suma + termino
+    }
+    retorna suma
+}
+
+funcion _radianes(grados) {
+    retorna grados * 3.141592653589793 / 180
+}
+
+funcion alcance(velocidad, angulo_grados, gravedad) {
+    si gravedad <= 0 { retorna 0 }
+    retorna velocidad * velocidad * _sen(2 * _radianes(angulo_grados)) / gravedad
+}
+
+funcion altura_maxima(velocidad, angulo_grados, gravedad) {
+    si gravedad <= 0 { retorna 0 }
+    sea vertical = velocidad * _sen(_radianes(angulo_grados))
+    retorna vertical * vertical / (2 * gravedad)
+}
+
+funcion tiempo_vuelo(velocidad, angulo_grados, gravedad) {
+    si gravedad <= 0 { retorna 0 }
+    retorna 2 * velocidad * _sen(_radianes(angulo_grados)) / gravedad
+}
+
+funcion posicion(velocidad, angulo_grados, gravedad, tiempo) {
+    sea a = _radianes(angulo_grados)
+    retorna [velocidad * _cos(a) * tiempo, velocidad * _sen(a) * tiempo - 0.5 * gravedad * tiempo * tiempo]
+}
+
+sea range = alcance
+sea max_height = altura_maxima
+sea flight_time = tiempo_vuelo
+sea position = posicion
+
+prueba "proyectiles" {
+    afirma absoluto(alcance(10, 45, 10) - 10) < 0.001
+    afirma absoluto(alcance(10, 0, 10)) < 0.001
+    afirma absoluto(altura_maxima(10, 90, 10) - 5) < 0.001
+    afirma absoluto(tiempo_vuelo(10, 90, 10) - 2) < 0.001
+    afirma alcance(10, 45, 0) == 0
+    sea p = posicion(10, 0, 10, 1)
+    afirma absoluto(p[0] - 10) < 0.001
+    afirma absoluto(p[1] + 5) < 0.001
+    sea q = posicion(10, 90, 10, 1)
+    afirma absoluto(q[0]) < 0.001
+    afirma absoluto(q[1] - 5) < 0.001
+    afirma absoluto(range(10, 45, 10) - 10) < 0.001
+    afirma absoluto(max_height(10, 90, 10) - 5) < 0.001
+}

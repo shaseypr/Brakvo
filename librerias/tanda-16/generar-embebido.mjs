@@ -51,7 +51,7 @@ for (const es of ORDEN) {
     if (!a || !b) throw new Error(archivo + ': par de funciones malo: ' + par);
     if (!new RegExp('funcion\\s+' + a + '\\s*\\(').test(fuente))
       throw new Error(archivo + ': no existe funcion ' + a);
-    if (a !== b && !new RegExp('sea\\s+' + b + '\\s*=\\s*' + a + '\\b').test(fuente))
+    if (a !== b && !new RegExp('sea\\s+' + b + '\\s*=\\s*' + a + '\\b').test(fuente) && !new RegExp('funcion\\s+' + b + '\\s*\\(').test(fuente))
       throw new Error(archivo + ': falta alias sea ' + b + ' = ' + a);
     return [a, b];
   });

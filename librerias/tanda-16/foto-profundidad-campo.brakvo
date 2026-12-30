@@ -22,7 +22,6 @@ funcion total_m(focal_mm, apertura, distancia_m) {
 sea hyperfocal_m = hiperfocal_m
 sea near_m = cerca_m
 sea far_m = lejos_m
-sea total_m = total_m
 prueba "foto-profundidad-campo" {
     afirma absoluto(hiperfocal_m(50, 8) - 10.7759) < 0.01
     afirma hiperfocal_m(50, 16) < hiperfocal_m(50, 4)

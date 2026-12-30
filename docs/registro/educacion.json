@@ -342,7 +342,7 @@
    "descEs": "Antónimos en español: 10 pares opuestos con quiz con semilla.",
    "en": "antonyms",
    "es": "antonimos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -483,7 +483,7 @@
    "descEs": "Capitales de África: 10 países con su capital y quiz con semilla.",
    "en": "africa-capitals",
    "es": "capitales-africa",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "capital_de/capital_of",
     "pais_de/country_of",
@@ -504,7 +504,7 @@
    "descEs": "Capitales de América del Sur: 10 países con su capital y quiz con semilla.",
    "en": "south-america-capitals",
    "es": "capitales-america-del-sur",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "capital_de/capital_of",
     "pais_de/country_of",
@@ -525,7 +525,7 @@
    "descEs": "Capitales de Asia: 10 países con su capital y quiz con semilla.",
    "en": "asia-capitals",
    "es": "capitales-asia",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "capital_de/capital_of",
     "pais_de/country_of",
@@ -546,7 +546,7 @@
    "descEs": "Capitales de el Caribe: 10 países con su capital y quiz con semilla.",
    "en": "caribbean-capitals",
    "es": "capitales-caribe",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "capital_de/capital_of",
     "pais_de/country_of",
@@ -567,7 +567,7 @@
    "descEs": "Capitales de Europa: 10 países con su capital y quiz con semilla.",
    "en": "europe-capitals",
    "es": "capitales-europa",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "capital_de/capital_of",
     "pais_de/country_of",
@@ -588,7 +588,7 @@
    "descEs": "Capitales de Norte y Centroamérica: 10 países con su capital y quiz con semilla.",
    "en": "north-and-central-america-capitals",
    "es": "capitales-norte-y-centroamerica",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "capital_de/capital_of",
     "pais_de/country_of",
@@ -2006,7 +2006,7 @@
    "descEs": "Municipios de la región centro de Puerto Rico: lista real, búsqueda y quiz con semilla.",
    "en": "central-pr-municipalities",
    "es": "municipios-centro-pr",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "lista/list",
     "contar/count",
@@ -2027,7 +2027,7 @@
    "descEs": "Municipios de la región este de Puerto Rico: lista real, búsqueda y quiz con semilla.",
    "en": "east-pr-municipalities",
    "es": "municipios-este-pr",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "lista/list",
     "contar/count",
@@ -2048,7 +2048,7 @@
    "descEs": "Municipios de la región metro de Puerto Rico: lista real, búsqueda y quiz con semilla.",
    "en": "metro-pr-municipalities",
    "es": "municipios-metro-pr",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "lista/list",
     "contar/count",
@@ -2069,7 +2069,7 @@
    "descEs": "Municipios de la región norte de Puerto Rico: lista real, búsqueda y quiz con semilla.",
    "en": "north-pr-municipalities",
    "es": "municipios-norte-pr",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "lista/list",
     "contar/count",
@@ -2090,7 +2090,7 @@
    "descEs": "Municipios de la región oeste de Puerto Rico: lista real, búsqueda y quiz con semilla.",
    "en": "west-pr-municipalities",
    "es": "municipios-oeste-pr",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "lista/list",
     "contar/count",
@@ -2111,7 +2111,7 @@
    "descEs": "Municipios de la región sur de Puerto Rico: lista real, búsqueda y quiz con semilla.",
    "en": "south-pr-municipalities",
    "es": "municipios-sur-pr",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "lista/list",
     "contar/count",
@@ -2370,7 +2370,7 @@
    "descEs": "Vocabulario español-inglés de animales domésticos: 10 palabras, traducción y quiz con semilla.",
    "en": "domestic-animals-words",
    "es": "palabras-animales-domesticos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -2391,7 +2391,7 @@
    "descEs": "Vocabulario español-inglés de animales salvajes: 10 palabras, traducción y quiz con semilla.",
    "en": "wild-animals-words",
    "es": "palabras-animales-salvajes",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -2412,7 +2412,7 @@
    "descEs": "Vocabulario español-inglés de aves: 10 palabras, traducción y quiz con semilla.",
    "en": "birds-words",
    "es": "palabras-aves",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -2433,7 +2433,7 @@
    "descEs": "Vocabulario español-inglés de bebidas: 10 palabras, traducción y quiz con semilla.",
    "en": "drinks-words",
    "es": "palabras-bebidas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -2454,7 +2454,7 @@
    "descEs": "Vocabulario español-inglés de clima: 10 palabras, traducción y quiz con semilla.",
    "en": "weather-words",
    "es": "palabras-clima",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -2475,7 +2475,7 @@
    "descEs": "Vocabulario español-inglés de colores básicos: 10 palabras, traducción y quiz con semilla.",
    "en": "basic-colors-words",
    "es": "palabras-colores-basicos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -2496,7 +2496,7 @@
    "descEs": "Vocabulario español-inglés de comidas: 10 palabras, traducción y quiz con semilla.",
    "en": "foods-words",
    "es": "palabras-comidas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -2517,7 +2517,7 @@
    "descEs": "Vocabulario español-inglés de partes del cuerpo: 10 palabras, traducción y quiz con semilla.",
    "en": "body-words",
    "es": "palabras-cuerpo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -2538,7 +2538,7 @@
    "descEs": "Vocabulario español-inglés de deportes: 10 palabras, traducción y quiz con semilla.",
    "en": "sports-words",
    "es": "palabras-deportes",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -2559,7 +2559,7 @@
    "descEs": "Vocabulario español-inglés de días y meses: 10 palabras, traducción y quiz con semilla.",
    "en": "days-and-months-words",
    "es": "palabras-dias-y-meses",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -2580,7 +2580,7 @@
    "descEs": "Vocabulario español-inglés de emociones: 10 palabras, traducción y quiz con semilla.",
    "en": "emotions-words",
    "es": "palabras-emociones",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -2601,7 +2601,7 @@
    "descEs": "Vocabulario español-inglés de espacio: 10 palabras, traducción y quiz con semilla.",
    "en": "space-words",
    "es": "palabras-espacio",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -2622,7 +2622,7 @@
    "descEs": "Vocabulario español-inglés de familia: 10 palabras, traducción y quiz con semilla.",
    "en": "family-words",
    "es": "palabras-familia",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -2643,7 +2643,7 @@
    "descEs": "Vocabulario español-inglés de frutas: 10 palabras, traducción y quiz con semilla.",
    "en": "fruits-words",
    "es": "palabras-frutas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -2664,7 +2664,7 @@
    "descEs": "Vocabulario español-inglés de granja: 10 palabras, traducción y quiz con semilla.",
    "en": "farm-words",
    "es": "palabras-granja",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -2685,7 +2685,7 @@
    "descEs": "Vocabulario español-inglés de habitaciones de la casa: 10 palabras, traducción y quiz con semilla.",
    "en": "house-rooms-words",
    "es": "palabras-habitaciones-casa",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -2706,7 +2706,7 @@
    "descEs": "Vocabulario español-inglés de herramientas: 10 palabras, traducción y quiz con semilla.",
    "en": "tools-words",
    "es": "palabras-herramientas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -2727,7 +2727,7 @@
    "descEs": "Vocabulario español-inglés de insectos: 10 palabras, traducción y quiz con semilla.",
    "en": "insects-words",
    "es": "palabras-insectos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -2748,7 +2748,7 @@
    "descEs": "Vocabulario español-inglés de instrumentos musicales: 10 palabras, traducción y quiz con semilla.",
    "en": "instruments-words",
    "es": "palabras-instrumentos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -2769,7 +2769,7 @@
    "descEs": "Vocabulario español-inglés de mar y playa: 10 palabras, traducción y quiz con semilla.",
    "en": "sea-and-beach-words",
    "es": "palabras-mar-y-playa",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -2790,7 +2790,7 @@
    "descEs": "Vocabulario español-inglés de naturaleza: 10 palabras, traducción y quiz con semilla.",
    "en": "nature-words",
    "es": "palabras-naturaleza",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -2811,7 +2811,7 @@
    "descEs": "Vocabulario español-inglés de peces: 10 palabras, traducción y quiz con semilla.",
    "en": "fish-words",
    "es": "palabras-peces",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -2832,7 +2832,7 @@
    "descEs": "Vocabulario español-inglés de profesiones: 10 palabras, traducción y quiz con semilla.",
    "en": "professions-words",
    "es": "palabras-profesiones",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -2853,7 +2853,7 @@
    "descEs": "Vocabulario español-inglés de ropa: 10 palabras, traducción y quiz con semilla.",
    "en": "clothing-words",
    "es": "palabras-ropa",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -2874,7 +2874,7 @@
    "descEs": "Vocabulario español-inglés de tecnología básica: 10 palabras, traducción y quiz con semilla.",
    "en": "basic-technology-words",
    "es": "palabras-tecnologia-basica",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -2895,7 +2895,7 @@
    "descEs": "Vocabulario español-inglés de transporte: 10 palabras, traducción y quiz con semilla.",
    "en": "transportation-words",
    "es": "palabras-transporte",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -2916,7 +2916,7 @@
    "descEs": "Vocabulario español-inglés de útiles de la escuela: 10 palabras, traducción y quiz con semilla.",
    "en": "school-supplies-words",
    "es": "palabras-utiles-escuela",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -2937,7 +2937,7 @@
    "descEs": "Vocabulario español-inglés de vegetales: 10 palabras, traducción y quiz con semilla.",
    "en": "vegetables-words",
    "es": "palabras-vegetales",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",
@@ -2958,7 +2958,7 @@
    "descEs": "Datos reales de Júpiter: distancia, radio, lunas, período y peso según su gravedad.",
    "en": "planet-jupiter",
    "es": "planeta-jupiter",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "datos/data",
     "distancia_ua/distance_au",
@@ -2979,7 +2979,7 @@
    "descEs": "Datos reales de Marte: distancia, radio, lunas, período y peso según su gravedad.",
    "en": "planet-mars",
    "es": "planeta-marte",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "datos/data",
     "distancia_ua/distance_au",
@@ -3000,7 +3000,7 @@
    "descEs": "Datos reales de Mercurio: distancia, radio, lunas, período y peso según su gravedad.",
    "en": "planet-mercury",
    "es": "planeta-mercurio",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "datos/data",
     "distancia_ua/distance_au",
@@ -3021,7 +3021,7 @@
    "descEs": "Datos reales de Neptuno: distancia, radio, lunas, período y peso según su gravedad.",
    "en": "planet-neptune",
    "es": "planeta-neptuno",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "datos/data",
     "distancia_ua/distance_au",
@@ -3042,7 +3042,7 @@
    "descEs": "Datos reales de Saturno: distancia, radio, lunas, período y peso según su gravedad.",
    "en": "planet-saturn",
    "es": "planeta-saturno",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "datos/data",
     "distancia_ua/distance_au",
@@ -3063,7 +3063,7 @@
    "descEs": "Datos reales de Tierra: distancia, radio, lunas, período y peso según su gravedad.",
    "en": "planet-earth",
    "es": "planeta-tierra",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "datos/data",
     "distancia_ua/distance_au",
@@ -3084,7 +3084,7 @@
    "descEs": "Datos reales de Urano: distancia, radio, lunas, período y peso según su gravedad.",
    "en": "planet-uranus",
    "es": "planeta-urano",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "datos/data",
     "distancia_ua/distance_au",
@@ -3105,7 +3105,7 @@
    "descEs": "Datos reales de Venus: distancia, radio, lunas, período y peso según su gravedad.",
    "en": "planet-venus",
    "es": "planeta-venus",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "datos/data",
     "distancia_ua/distance_au",
@@ -3386,7 +3386,7 @@
    "descEs": "Tabla de multiplicar del 10: filas, múltiplos y quiz con semilla.",
    "en": "times-table-10",
    "es": "tabla-del-10",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "fila/row",
     "lista/list",
@@ -3407,7 +3407,7 @@
    "descEs": "Tabla de multiplicar del 2: filas, múltiplos y quiz con semilla.",
    "en": "times-table-2",
    "es": "tabla-del-2",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "fila/row",
     "lista/list",
@@ -3428,7 +3428,7 @@
    "descEs": "Tabla de multiplicar del 3: filas, múltiplos y quiz con semilla.",
    "en": "times-table-3",
    "es": "tabla-del-3",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "fila/row",
     "lista/list",
@@ -3449,7 +3449,7 @@
    "descEs": "Tabla de multiplicar del 4: filas, múltiplos y quiz con semilla.",
    "en": "times-table-4",
    "es": "tabla-del-4",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "fila/row",
     "lista/list",
@@ -3470,7 +3470,7 @@
    "descEs": "Tabla de multiplicar del 5: filas, múltiplos y quiz con semilla.",
    "en": "times-table-5",
    "es": "tabla-del-5",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "fila/row",
     "lista/list",
@@ -3491,7 +3491,7 @@
    "descEs": "Tabla de multiplicar del 6: filas, múltiplos y quiz con semilla.",
    "en": "times-table-6",
    "es": "tabla-del-6",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "fila/row",
     "lista/list",
@@ -3512,7 +3512,7 @@
    "descEs": "Tabla de multiplicar del 7: filas, múltiplos y quiz con semilla.",
    "en": "times-table-7",
    "es": "tabla-del-7",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "fila/row",
     "lista/list",
@@ -3533,7 +3533,7 @@
    "descEs": "Tabla de multiplicar del 8: filas, múltiplos y quiz con semilla.",
    "en": "times-table-8",
    "es": "tabla-del-8",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "fila/row",
     "lista/list",
@@ -3554,7 +3554,7 @@
    "descEs": "Tabla de multiplicar del 9: filas, múltiplos y quiz con semilla.",
    "en": "times-table-9",
    "es": "tabla-del-9",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "fila/row",
     "lista/list",
@@ -3634,7 +3634,7 @@
    "descEs": "Pasado irregular en inglés: 10 verbos comunes con traducción y quiz con semilla.",
    "en": "irregular-english-verbs",
    "es": "verbos-irregulares-ingles",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "traducir/translate",
     "lista/list",

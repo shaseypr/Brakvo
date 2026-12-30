@@ -1,0 +1,29 @@
+// brakvo:es
+// modulo: limite-por-minuto | per-minute-limit | funciones: permitido=allowed, restantes=remaining, limite=limit, reinicio_en=reset_in_seconds, porcentaje_usado=percent_used
+// Limite de 100 peticiones por cada 60 segundos. Ventana fija: permitido(usadas) si usadas < 100; restantes(usadas) = max(0, 100 - usadas); reinicio_en(segundos_transcurridos_en_ventana) = max(0, 60 - transcurridos); porcentaje_usado(usadas) = usadas/100 x 100 (tope 100).
+funcion permitido(usadas) { retorna maximo(0, usadas) < 100 }
+funcion restantes(usadas) { retorna maximo(0, 100 - maximo(0, usadas)) }
+funcion limite() { retorna 100 }
+funcion reinicio_en(segundos_transcurridos) { retorna maximo(0, 60 - maximo(0, segundos_transcurridos)) }
+funcion porcentaje_usado(usadas) { retorna minimo(100.0, maximo(0, usadas) * 100.0 / 100.0) }
+sea allowed = permitido
+sea remaining = restantes
+sea limit = limite
+sea reset_in_seconds = reinicio_en
+sea percent_used = porcentaje_usado
+prueba "limite-por-minuto" {
+    afirma permitido(0) && permitido(99)
+    afirma permitido(100) == falso
+    afirma restantes(0) == 100
+    afirma restantes(25) == 75
+    afirma restantes(150) == 0
+    afirma limite() == 100
+    afirma reinicio_en(0) == 60
+    afirma reinicio_en(15) == 45
+    afirma reinicio_en(70) == 0
+    afirma absoluto(porcentaje_usado(50) - 50.0) < 0.001
+    afirma porcentaje_usado(200) == 100.0
+    afirma remaining(25) == restantes(25)
+    afirma limit() == limite() && reset_in_seconds(0) == reinicio_en(0)
+    afirma absoluto(percent_used(50) - 50.0) < 0.001
+}

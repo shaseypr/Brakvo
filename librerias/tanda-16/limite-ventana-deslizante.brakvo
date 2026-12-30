@@ -1,0 +1,41 @@
+// brakvo:es
+// modulo: limite-ventana-deslizante | sliding-window-limit | funciones: permitido=allowed, restantes=remaining, limite=limit, reinicio_en=reset_in_seconds, porcentaje_usado=percent_used
+// Limite de 100 peticiones por 60 segundos con ventana deslizante real: se cuentan las marcas de tiempo (segundos) dentro de (ahora-60, ahora]. permitido(marcas, ahora), restantes(marcas, ahora), porcentaje_usado(marcas, ahora); reinicio_en(marcas, ahora) = 0 si hay cupo, si no los segundos hasta que la marca mas vieja de la ventana salga (vieja + 60 - ahora).
+funcion _en_ventana(marcas, ahora) {
+    sea c = 0
+    para i en 0..largo(marcas) {
+        si marcas[i] > ahora - 60 && marcas[i] <= ahora { c = c + 1 }
+    }
+    retorna c
+}
+funcion permitido(marcas, ahora) { retorna _en_ventana(marcas, ahora) < 100 }
+funcion restantes(marcas, ahora) { retorna maximo(0, 100 - _en_ventana(marcas, ahora)) }
+funcion limite() { retorna 100 }
+funcion reinicio_en(marcas, ahora) {
+    si _en_ventana(marcas, ahora) < 100 { retorna 0 }
+    sea vieja = ahora
+    para i en 0..largo(marcas) {
+        si marcas[i] > ahora - 60 && marcas[i] <= ahora && marcas[i] < vieja { vieja = marcas[i] }
+    }
+    retorna maximo(0, vieja + 60 - ahora)
+}
+funcion porcentaje_usado(marcas, ahora) { retorna minimo(100.0, _en_ventana(marcas, ahora) * 1.0) }
+sea allowed = permitido
+sea remaining = restantes
+sea limit = limite
+sea reset_in_seconds = reinicio_en
+sea percent_used = porcentaje_usado
+prueba "limite-ventana-deslizante" {
+    afirma permitido([], 1000)
+    afirma permitido([990, 995, 1000], 1000)
+    afirma restantes([990, 995, 1000], 1000) == 97
+    afirma restantes([100, 200, 300], 1000) == 100
+    afirma restantes([940, 941], 1000) == 99
+    afirma limite() == 100
+    afirma reinicio_en([990], 1000) == 0
+    afirma absoluto(porcentaje_usado([990, 995], 1000) - 2.0) < 0.001
+    afirma porcentaje_usado([], 1000) == 0.0
+    afirma remaining([990, 995, 1000], 1000) == 97
+    afirma allowed([], 500) && limit() == 100
+    afirma reset_in_seconds([990], 1000) == 0
+}

@@ -1,0 +1,53 @@
+// brakvo:es
+// modulo: lista-permitidos-ip | ip-allowlist | funciones: permitida=is_allowed, agregar=add, quitar=remove, contar=count
+// Lista de IPs permitidas: cada entrada es una IP exacta ("203.0.113.7") o un prefijo terminado en punto ("192.168.1." permite toda esa subred). permitida(lista, ip) si alguna entrada coincide exacta o es prefijo de la ip; agregar(lista, ip) devuelve lista nueva con la ip (sin duplicar; usa concatenacion de listas porque el nombre agregar sombrea el global); quitar(lista, ip) devuelve lista nueva sin esa entrada; contar(lista) = largo.
+funcion _empieza_con(texto_entrada, prefijo) {
+    si largo(prefijo) > largo(texto_entrada) { retorna falso }
+    para i en 0..largo(prefijo) {
+        si texto_entrada[i] != prefijo[i] { retorna falso }
+    }
+    retorna verdadero
+}
+funcion _es_prefijo(entrada) {
+    si largo(entrada) == 0 { retorna falso }
+    retorna entrada[largo(entrada) - 1] == "."
+}
+funcion permitida(lista, ip) {
+    para i en 0..largo(lista) {
+        si lista[i] == ip { retorna verdadero }
+        si _es_prefijo(lista[i]) && _empieza_con(ip, lista[i]) { retorna verdadero }
+    }
+    retorna falso
+}
+funcion agregar(lista, ip) {
+    para i en 0..largo(lista) {
+        si lista[i] == ip { retorna lista }
+    }
+    retorna lista + [ip]
+}
+funcion quitar(lista, ip) {
+    sea r = []
+    para i en 0..largo(lista) {
+        si lista[i] != ip { r = r + [lista[i]] }
+    }
+    retorna r
+}
+funcion contar(lista) { retorna largo(lista) }
+sea is_allowed = permitida
+sea add = agregar
+sea remove = quitar
+sea count = contar
+prueba "lista-permitidos-ip" {
+    afirma permitida(["203.0.113.7"], "203.0.113.7")
+    afirma permitida(["192.168.1."], "192.168.1.55")
+    afirma permitida(["192.168.1."], "192.168.2.55") == falso
+    afirma permitida([], "10.0.0.1") == falso
+    afirma agregar(["10.0.0.1"], "10.0.0.2") == ["10.0.0.1", "10.0.0.2"]
+    afirma agregar(["10.0.0.1"], "10.0.0.1") == ["10.0.0.1"]
+    afirma quitar(["10.0.0.1", "10.0.0.2"], "10.0.0.1") == ["10.0.0.2"]
+    afirma quitar(["10.0.0.1"], "10.0.0.9") == ["10.0.0.1"]
+    afirma contar(["a", "b", "c"]) == 3
+    afirma is_allowed(["192.168.1."], "192.168.1.9")
+    afirma count(add(["1.1.1.1"], "2.2.2.2")) == 2
+    afirma remove(["1.1.1.1", "2.2.2.2"], "1.1.1.1") == ["2.2.2.2"]
+}

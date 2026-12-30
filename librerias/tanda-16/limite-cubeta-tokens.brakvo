@@ -1,0 +1,37 @@
+// brakvo:es
+// modulo: limite-cubeta-tokens | token-bucket-limit | funciones: permitido=allowed, restantes=remaining, limite=limit, reinicio_en=reset_in_seconds, porcentaje_usado=percent_used
+// Cubeta de tokens: capacidad 50 tokens, recarga continua de 50 tokens cada 60 segundos; cada peticion cuesta 1 token. restantes(tokens_actuales, segundos_transcurridos) = min(50, piso(tokens + segundos x 50/60)); permitido(tokens_actuales, segundos_transcurridos) si restantes >= 1; reinicio_en(tokens_actuales) = segundos para llenar la cubeta, (50 - tokens) x 60/50; porcentaje_usado(tokens_actuales) = (50 - tokens)/50 x 100.
+funcion restantes(tokens_actuales, segundos_transcurridos) {
+    sea t = maximo(0, tokens_actuales) + maximo(0, segundos_transcurridos) * 50.0 / 60.0
+    retorna entero(minimo(50.0, t))
+}
+funcion permitido(tokens_actuales, segundos_transcurridos) { retorna restantes(tokens_actuales, segundos_transcurridos) >= 1 }
+funcion limite() { retorna 50 }
+funcion reinicio_en(tokens_actuales) {
+    si tokens_actuales >= 50 { retorna 0 }
+    retorna (50 - maximo(0, tokens_actuales)) * 60.0 / 50.0
+}
+funcion porcentaje_usado(tokens_actuales) {
+    retorna minimo(100.0, maximo(0, 50 - tokens_actuales) * 100.0 / 50.0)
+}
+sea allowed = permitido
+sea remaining = restantes
+sea limit = limite
+sea reset_in_seconds = reinicio_en
+sea percent_used = porcentaje_usado
+prueba "limite-cubeta-tokens" {
+    afirma permitido(1, 0) && permitido(0, 2)
+    afirma permitido(0, 0) == falso
+    afirma restantes(10, 0) == 10
+    afirma restantes(10, 12) == 20
+    afirma restantes(10, 60) == 50
+    afirma restantes(0, 60) == 50
+    afirma limite() == 50
+    afirma absoluto(reinicio_en(0) - 60.0) < 0.001
+    afirma absoluto(reinicio_en(25) - 30.0) < 0.001
+    afirma reinicio_en(50) == 0
+    afirma absoluto(porcentaje_usado(25) - 50.0) < 0.001
+    afirma remaining(10, 12) == 20
+    afirma allowed(5, 0) && limit() == 50
+    afirma absoluto(reset_in_seconds(0) - 60.0) < 0.001
+}

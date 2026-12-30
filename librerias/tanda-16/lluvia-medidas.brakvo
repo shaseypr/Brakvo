@@ -1,0 +1,23 @@
+// brakvo:es
+// modulo: lluvia-medidas | rain-measures | funciones: pulgadas_a_mm=inches_to_mm, mm_a_pulgadas=mm_to_inches, litros_en_techo=liters_on_roof, galones_en_techo=gallons_on_roof
+// Lluvia: 1 pulgada = 25.4 mm exactos; 1 mm sobre 1 m2 = 1 litro, asi que litros = mm x area_m2; 1 galon US = 3.785411784 litros.
+funcion pulgadas_a_mm(pulgadas) { retorna pulgadas * 25.4 }
+funcion mm_a_pulgadas(mm) { retorna mm / 25.4 }
+funcion litros_en_techo(mm, area_m2) { retorna maximo(0, mm) * maximo(0, area_m2) }
+funcion galones_en_techo(mm, area_m2) { retorna litros_en_techo(mm, area_m2) / 3.785411784 }
+sea inches_to_mm = pulgadas_a_mm
+sea mm_to_inches = mm_a_pulgadas
+sea liters_on_roof = litros_en_techo
+sea gallons_on_roof = galones_en_techo
+prueba "lluvia-medidas" {
+    afirma absoluto(pulgadas_a_mm(1) - 25.4) < 0.0001
+    afirma absoluto(pulgadas_a_mm(2) - 50.8) < 0.0001
+    afirma absoluto(mm_a_pulgadas(25.4) - 1) < 0.0001
+    afirma absoluto(mm_a_pulgadas(pulgadas_a_mm(3)) - 3) < 0.0001
+    afirma litros_en_techo(10, 50) == 500
+    afirma litros_en_techo(25.4, 100) == 2540
+    afirma absoluto(galones_en_techo(10, 50) - 132.086) < 0.01
+    afirma galones_en_techo(0, 50) == 0
+    afirma absoluto(inches_to_mm(1) - 25.4) < 0.0001
+    afirma absoluto(gallons_on_roof(10, 50) - galones_en_techo(10, 50)) < 0.0001
+}

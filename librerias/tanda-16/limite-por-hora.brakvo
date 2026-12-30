@@ -1,0 +1,29 @@
+// brakvo:es
+// modulo: limite-por-hora | per-hour-limit | funciones: permitido=allowed, restantes=remaining, limite=limit, reinicio_en=reset_in_seconds, porcentaje_usado=percent_used
+// Limite de 1000 peticiones por cada 3600 segundos (1 hora). Ventana fija: permitido(usadas) si usadas < 1000; restantes(usadas) = max(0, 1000 - usadas); reinicio_en(segundos_transcurridos_en_ventana) = max(0, 3600 - transcurridos); porcentaje_usado(usadas) = usadas/1000 x 100 (tope 100).
+funcion permitido(usadas) { retorna maximo(0, usadas) < 1000 }
+funcion restantes(usadas) { retorna maximo(0, 1000 - maximo(0, usadas)) }
+funcion limite() { retorna 1000 }
+funcion reinicio_en(segundos_transcurridos) { retorna maximo(0, 3600 - maximo(0, segundos_transcurridos)) }
+funcion porcentaje_usado(usadas) { retorna minimo(100.0, maximo(0, usadas) * 100.0 / 1000.0) }
+sea allowed = permitido
+sea remaining = restantes
+sea limit = limite
+sea reset_in_seconds = reinicio_en
+sea percent_used = porcentaje_usado
+prueba "limite-por-hora" {
+    afirma permitido(0) && permitido(999)
+    afirma permitido(1000) == falso
+    afirma restantes(0) == 1000
+    afirma restantes(250) == 750
+    afirma restantes(1050) == 0
+    afirma limite() == 1000
+    afirma reinicio_en(0) == 3600
+    afirma reinicio_en(900) == 2700
+    afirma reinicio_en(3610) == 0
+    afirma absoluto(porcentaje_usado(500) - 50.0) < 0.001
+    afirma porcentaje_usado(2000) == 100.0
+    afirma remaining(250) == restantes(250)
+    afirma limit() == limite() && reset_in_seconds(0) == reinicio_en(0)
+    afirma absoluto(percent_used(500) - 50.0) < 0.001
+}

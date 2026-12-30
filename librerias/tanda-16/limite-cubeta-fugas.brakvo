@@ -1,0 +1,38 @@
+// brakvo:es
+// modulo: limite-cubeta-fugas | leaky-bucket-limit | funciones: permitido=allowed, restantes=remaining, limite=limit, reinicio_en=reset_in_seconds, porcentaje_usado=percent_used
+// Cubeta con fugas: capacidad 20 peticiones en cola, drena a ritmo constante de 20 cada 60 segundos (1 cada 3 segundos). restantes(nivel_actual, segundos_transcurridos) = 20 - piso(max(0, nivel - segundos/3)); permitido(nivel_actual, segundos_transcurridos) si tras drenar el nivel es menor que 20; reinicio_en(nivel_actual) = nivel x 3 segundos para vaciarse; porcentaje_usado(nivel_actual) = nivel/20 x 100.
+funcion _nivel_tras_drenar(nivel_actual, segundos_transcurridos) {
+    retorna maximo(0.0, maximo(0, nivel_actual) - maximo(0, segundos_transcurridos) / 3.0)
+}
+funcion permitido(nivel_actual, segundos_transcurridos) {
+    retorna _nivel_tras_drenar(nivel_actual, segundos_transcurridos) < 20
+}
+funcion restantes(nivel_actual, segundos_transcurridos) {
+    retorna 20 - entero(_nivel_tras_drenar(nivel_actual, segundos_transcurridos))
+}
+funcion limite() { retorna 20 }
+funcion reinicio_en(nivel_actual) { retorna maximo(0, nivel_actual) * 3 }
+funcion porcentaje_usado(nivel_actual) {
+    retorna minimo(100.0, maximo(0, nivel_actual) * 100.0 / 20.0)
+}
+sea allowed = permitido
+sea remaining = restantes
+sea limit = limite
+sea reset_in_seconds = reinicio_en
+sea percent_used = porcentaje_usado
+prueba "limite-cubeta-fugas" {
+    afirma permitido(0, 0) && permitido(19, 0)
+    afirma permitido(20, 0) == falso
+    afirma permitido(20, 3)
+    afirma restantes(0, 0) == 20
+    afirma restantes(10, 0) == 10
+    afirma restantes(10, 30) == 20
+    afirma restantes(20, 30) == 10
+    afirma limite() == 20
+    afirma reinicio_en(20) == 60
+    afirma reinicio_en(5) == 15
+    afirma absoluto(porcentaje_usado(5) - 25.0) < 0.001
+    afirma remaining(10, 0) == 10
+    afirma allowed(0, 0) && limit() == 20
+    afirma reset_in_seconds(20) == 60
+}

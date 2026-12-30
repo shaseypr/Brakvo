@@ -1,0 +1,29 @@
+// brakvo:es
+// modulo: limite-por-dia | per-day-limit | funciones: permitido=allowed, restantes=remaining, limite=limit, reinicio_en=reset_in_seconds, porcentaje_usado=percent_used
+// Limite de 10000 peticiones por cada 86400 segundos (1 dia). Ventana fija: permitido(usadas) si usadas < 10000; restantes(usadas) = max(0, 10000 - usadas); reinicio_en(segundos_transcurridos_en_ventana) = max(0, 86400 - transcurridos); porcentaje_usado(usadas) = usadas/10000 x 100 (tope 100).
+funcion permitido(usadas) { retorna maximo(0, usadas) < 10000 }
+funcion restantes(usadas) { retorna maximo(0, 10000 - maximo(0, usadas)) }
+funcion limite() { retorna 10000 }
+funcion reinicio_en(segundos_transcurridos) { retorna maximo(0, 86400 - maximo(0, segundos_transcurridos)) }
+funcion porcentaje_usado(usadas) { retorna minimo(100.0, maximo(0, usadas) * 100.0 / 10000.0) }
+sea allowed = permitido
+sea remaining = restantes
+sea limit = limite
+sea reset_in_seconds = reinicio_en
+sea percent_used = porcentaje_usado
+prueba "limite-por-dia" {
+    afirma permitido(0) && permitido(9999)
+    afirma permitido(10000) == falso
+    afirma restantes(0) == 10000
+    afirma restantes(2500) == 7500
+    afirma restantes(10050) == 0
+    afirma limite() == 10000
+    afirma reinicio_en(0) == 86400
+    afirma reinicio_en(21600) == 64800
+    afirma reinicio_en(86410) == 0
+    afirma absoluto(porcentaje_usado(5000) - 50.0) < 0.001
+    afirma porcentaje_usado(20000) == 100.0
+    afirma remaining(2500) == restantes(2500)
+    afirma limit() == limite() && reset_in_seconds(0) == reinicio_en(0)
+    afirma absoluto(percent_used(5000) - 50.0) < 0.001
+}

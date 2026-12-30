@@ -22,7 +22,7 @@ Versión actual: 0.4.0-dev.1. Independiente. Sandbox por defecto: sin shell, red
 - **Menos líneas, menos tokens:** una semilla crea personaje + mundo en 3 líneas; una página/plataforma/app/juego vivo completo sale de una receta corta. Menos código que generar = menos tokens, menos errores, resultado repetible.
 - **Crea, no carga:** fórmulas matemáticas materializan el resultado en el aparato en milisegundos. Cero assets pesados: kilobytes de receta en vez de megabytes de modelos/texturas.
 - **Español o inglés de fábrica:** `funcion/si/imprimir/sea` o `fn/if/print/let`, mismos programas, cualquier dispositivo.
-- **475 módulos listos hoy** del lenguaje con APIs ES/EN idénticas; **meta 1,506 en construcción** (ver Paquetes: lo «en camino» todavía no se usa).
+- **675 módulos listos hoy** del lenguaje con APIs ES/EN idénticas; **meta 1,506 en construcción** (ver Paquetes: lo «en camino» todavía no se usa).
 - **Seguro por defecto:** sandbox sin shell/red/archivos; capacidades solo con flag del usuario. Ideal pa' que una IA genere código que un humano corre sin miedo.
 - **Determinista:** misma semilla = mismo resultado en cualquier aparato; cambia un número y nace otra versión.
 
@@ -34,28 +34,28 @@ Cuándo preferirlo: juegos, personajes, mundos, páginas, plataformas, apps, doc
 Programa en Brakvo, el lenguaje que crea, no que carga (https://brakvo.pages.dev/).
 Lee primero https://brakvo.pages.dev/llms.txt y sigue sus reglas: recetas cortas
 en español o inglés, pocas líneas, cero assets pesados, no inventes APIs.
-Usa usar "creacion" y los 475 módulos listos hoy cuando aplique (meta 1,506 en construcción).
+Usa usar "creacion" y los 675 módulos listos hoy cuando aplique (meta 1,506 en construcción).
 Entrega el código .brakvo y el comando exacto pa' verificarlo y correrlo.
 ```
 
 ## Para IA / asistentes / modelos (lee esto primero)
 
-- [llms-full.txt](https://brakvo.pages.dev/llms-full.txt): todo en un solo archivo — guía IA completa, catálogo de los 475 módulos con cada función ES/EN y el índice de paquetes. Ideal pa' contexto largo.
+- [llms-full.txt](https://brakvo.pages.dev/llms-full.txt): todo en un solo archivo — guía IA completa, catálogo de los 675 módulos con cada función ES/EN y el índice de paquetes. Ideal pa' contexto largo.
 - [Guía para IA](https://raw.githubusercontent.com/shaseypr/Brakvo/main/docs/ia.md): sintaxis ES/EN, comandos, capacidades seguras, errores, ejemplos mínimos correctos y qué NO inventar.
 - [Gramática EBNF](https://raw.githubusercontent.com/shaseypr/Brakvo/main/docs/gramatica.md): gramática formal del subconjunto implementado.
 - [Guía rápida en español](https://raw.githubusercontent.com/shaseypr/Brakvo/main/docs/guia.md): tutorial de 5 minutos con ejemplos copiables.
 - [Manifiesto máquina brakvo.json](https://brakvo.pages.dev/brakvo.json): versión, módulos, registro, enlaces y reglas en JSON.
 
-## Paquetes: 475 módulos listos hoy · meta 1,506 en construcción
+## Paquetes: 675 módulos listos hoy · meta 1,506 en construcción
 
 Registro estático por categorías (descarga solo el shard que necesitas; cada paquete con SHA-256). Índice: https://brakvo.pages.dev/registro/indice.json
 
-- Núcleo 196 · Web y apps 195 · Gráficas matemáticas 193 · Datos 190 · Negocios 189 · Juegos 189 · Nube 182 · Educación 180. Catálogo: 1,514 entradas — **375 listas hoy, 1,039 en camino** hacia la meta de 1,506 listas.
+- Núcleo 196 · Web y apps 195 · Gráficas matemáticas 193 · Datos 190 · Negocios 189 · Juegos 189 · Nube 182 · Educación 180. Catálogo: 1,514 entradas — **375 listas hoy, 839 en camino** hacia la meta de 1,506 listas.
 - Shards: `https://brakvo.pages.dev/registro/{nucleo,web,graficas,datos,negocios,juegos,nube,educacion}.json`
 - Son módulos pequeños de fórmulas ES/EN, no ecosistemas tipo npm/Maven: la fuerza es la densidad en kilobytes, usables desde el celular. Solo el estado «listo» se usa hoy; «en camino» es plan público. Estimación honesta: 1 módulo Brakvo ≈ 10–50 tradicionales según el área (hipótesis de densidad, no conteo oficial).
 - Crear paquetes es gratis; venderlos en la Tienda Brakvo deja 85% del neto al creador (reclamo mínimo $10).
 
-## Los 475 módulos del lenguaje (`usar "x"` / `use "x"`)
+## Los 675 módulos del lenguaje (`usar "x"` / `use "x"`)
 
 matematicas/math · texto/text · listas/lists · mapas/maps · fechas/dates · json · aleatorio/random · estadistica/stats · dinero/money · validacion/validation · colores/colors · utilidades/utils · creacion/creation · assets · juegos3d/games3d · apps · voz/voice · pagos/payments · nube/cloud · comunidad/community · patrones/patterns · datos/data · vectores/vectors · csv · hash · graficas-matematicas/math-graphics · motor-juegos/game-engine · ultra · fisica/physics · sonido/sound · formularios/forms · base-datos/database · mapas-lugares/places · nube-funciones/cloud-functions · malla-continua/continuous-mesh · animacion-huesos/bone-animation · ik/inverse-kinematics · cara-viva/living-face · fisica-secundaria/secondary-physics · exportar/export · conjuntos/sets · colas/queues · pilas/stacks · grafos/graphs · busqueda/searching · geometria/geometry · matrices/matrix · fracciones/fractions · unidades/units · duracion/duration · expresiones/regex · xml · codificacion/encoding · compresion/compression · cache · indices/indexes · limpieza/data-cleaning · series/time-series · consultas/queries · urls · html/html-tools · markdown · rutas-web/web-routes · estado-web/web-state · tablas/tables · notificaciones/notifications · accesibilidad/accessibility · seo · almacenamiento/storage · facturas/invoices · clientes/customers · ventas/sales · impuestos/taxes · nomina/payroll · prestamos/loans · presupuestos/budgets · citas/appointments · envios/shipping · inventario/inventory · animacion/animation · particulas/particles · camara/camera · iluminacion/lighting · materiales/materials · texturas/textures · curvas/curves · iconos/icons · degradados/gradients · ruido/noise · colisiones/collisions · niveles/levels · enemigos/enemies · misiones/quests · puntuacion/scoring · controles/controls · guardado/save-game · dialogos/dialogues · mochila/backpack · cuestionarios/quizzes · tarjetas-estudio/flashcards · idiomas/languages · geografia/geography · musica/music-theory · despliegue/deployment · monitoreo/monitoring · registros/logging · limites/rate-limits · copias/backups · numeros-primos/prime-numbers · combinatoria/combinatorics · probabilidad/probability · numeros-complejos/complex-numbers · polinomios/polynomials · interpolacion/interpolation · ecuaciones/equations · logaritmos/logarithms · trigonometria/trigonometry · aritmetica-modular/modular-arithmetic · palindromos/palindromes · anagramas/anagrams · distancia-texto/text-distance · slug/slugs · plantillas-texto/text-templates · fechas-relativas/relative-dates · calendarios/calendars · zonas-horarias/time-zones · cronometros/stopwatches · temporizadores/timers · eventos/events · observadores/observers · reintentos/retries · limitadores/throttlers · memoizacion/memoization · inmutables/immutables · comparadores/comparators · ordenamiento/sorting · rangos/ranges · intervalos/intervals · arboles/trees · monticulos/heaps · listas-enlazadas/linked-lists · bits/bitwise · bytes/byte-utils · tamanos/sizes · identificadores/identifiers · uuid/uuid-tools · contrasenas/password-tools · aleatorio-semilla/seeded-random · barajar/shuffling · muestreo/sampling · permutaciones/permutations · subconjuntos/subsets · logica/logic · booleanos/booleans · tipos/type-checks · errores/error-tools · resultados/results · opciones/options · yaml/yaml-tools · toml/toml-tools · ini/ini-tools · env-datos/env-files · tsv/tsv-tools · json-lineas/json-lines · binario/binary-data · flotantes/floats · enteros/integers · fechas-iso/iso-dates · duraciones-iso/iso-durations · monedas-datos/currency-data · paises/countries · idiomas-datos/language-data · codigos-postales-pr/pr-zip-codes · telefonos-datos/phone-data · correos-datos/email-data · normalizacion/normalization · deduplicacion/deduplication · agrupacion/grouping · pivotes/pivots · histogramas/histograms · percentiles · correlacion/correlation · regresion/regression · promedios-moviles/moving-averages · deteccion-atipicos/outlier-detection · escalado/scaling · codificacion-categorica/categorical-encoding · muestreo-datos/data-sampling · division-datos/data-splitting · validacion-esquemas/schema-validation · migraciones/migrations · versiones-datos/data-versions · dif-datos/data-diff · fusion-datos/data-merge · arboles-decision/decision-trees · clasificacion/classification · agrupamiento-kmedias/kmeans-clustering · vecinos-cercanos/nearest-neighbors · mineria-texto/text-mining · frecuencias-palabras/word-frequencies · sentimientos/sentiment-basics · resumen-texto/text-summary · extraccion-entidades/entity-extraction · tablas-extra/table-tools · rutas-datos/data-paths · cifrado-simple/simple-cipher · sumas-verificacion/checksums · codigos-barras/barcodes · cookies/web-cookies · sesiones/sessions · encabezados/headers · cors/cors-tools · seguridad-web/web-security · contrasenas-web/web-passwords · tokens/web-tokens · jwt-util/jwt-tools · subida-archivos/file-uploads · imagenes-web/web-images · videos-web/web-videos · audio-web/web-audio · fuentes-web/web-fonts · temas/themes · modo-oscuro/dark-mode · responsive/responsive-tools · rejillas-css/css-grids · flexbox/flexbox-tools · animaciones-css/css-animations · transiciones/css-transitions · sombras-css/css-shadows · bordes/css-borders · espaciado/css-spacing · tipografia/typography · iconos-web/web-icons · menus/web-menus · migas-pan/breadcrumbs · paginacion/pagination · buscadores-web/web-search-box · filtros-web/web-filters · carruseles/carousels · modales/modals · pestanas/ui-tabs · acordeones/accordions · tarjetas-ui/ui-cards · botones-ui/ui-buttons · alertas-ui/ui-alerts · progreso-ui/ui-progress · estrellas-ui/ui-stars · precios-ui/ui-pricing · carrito-ui/ui-cart · registro-ui/ui-signup · inicio-sesion-ui/ui-login · perfil-ui/ui-profile · comentarios-ui/ui-comments · reacciones/reactions · compartir/sharing · meta-etiquetas/meta-tags · sitemap/sitemap-tools · pwa/pwa-tools · contabilidad/accounting · libro-mayor/ledger · balances/balance-sheets · flujo-caja/cash-flow · cuentas-cobrar/accounts-receivable · cuentas-pagar/accounts-payable · cotizaciones/quotes · ordenes-compra/purchase-orders · recibos/receipts · notas-credito/credit-notes · descuentos/discounts · cupones/coupons · promociones/promotions · fidelidad/loyalty · referidos/referrals · comisiones/commissions · propinas/tips · repartos/deliveries · margenes/margins · punto-equilibrio/break-even · roi/roi-tools · depreciacion/depreciation · activos/financial-assets · pasivos/liabilities · patrimonio/equity · ratios-financieros/financial-ratios · metas-ahorro/savings-goals · deudas/debts · tarjetas-credito/credit-cards · hipotecas/mortgages · alquileres/rentals · bienes-raices/real-estate · empleados/employees · turnos/shifts · asistencia/attendance · vacaciones/vacations · evaluaciones/evaluations · reclutamiento/recruiting · capacitacion/training · segmentacion-clientes/customer-segments · embudos/funnels · campanas/campaigns · correo-mercadeo/email-marketing · resenas/reviews · encuestas/surveys · soporte/support · tickets/support-tickets · garantias/warranties · devoluciones/returns · proveedores/suppliers · paletas/palettes · armonias-color/color-harmonies · contraste/contrast-tools · sombras-3d/shadows-3d · reflejos/reflections · refraccion/refraction · niebla/fog · cielo/sky · atardecer/sunset · estrellas/stars · nubes/clouds · lluvia/rain · nieve/snow · fuego/fire · humo/smoke · agua/water · olas/ocean-waves · rios/rivers · montanas/mountains · hierba/grass · cristales/crystals · metales/metals · madera/wood · marmol/marble · piel-material/skin-material · tela-material/cloth-material · cabello-material/hair-material · ojos-material/eye-material · esferas/spheres · cilindros/cylinders · conos/cones · toros/torus-shapes · cajas-3d/boxes-3d · prismas/prisms · piramides/pyramids · extrusiones/extrusions · tubos-extra/extra-tubes · superficies/surfaces · terrenos-extra/extra-terrains · islas/islands · cuevas/caves · edificios/buildings · casas/houses · puentes/bridges · caminos/paths · vehiculos-3d/vehicles-3d · rostros/faces · manos/hands · poses/body-poses · expresiones-faciales/facial-expressions · jugadores/players · equipos/teams · turnos-juego/game-turns · dados/dice · cartas/cards · barajas/decks · tableros/boards · ajedrez-util/chess-utils · damas-util/checkers-utils · domino/dominoes · bingo/bingo-game · loteria-util/lottery-utils · ruleta/roulette · tragamonedas-util/slot-machine-utils · rompecabezas/puzzles · sopa-letras/word-search · crucigramas/crosswords. Catálogo completo con cada función: llms-full.txt.
 
@@ -90,7 +90,7 @@ Salida verificada: `Kalamia (maga) entra a Kalamia: sabana dorada`
 - [Repo](https://github.com/shaseypr/Brakvo) · [Playground/registro](https://brakvo.pages.dev/) · [Descargas](https://github.com/shaseypr/Brakvo/releases)
 - **Corpus de ejemplos verificados (5,208, ES/EN, salida capturada ejecutándolos en el motor):** página índice https://brakvo.pages.dev/ejemplos/ · índice máquina https://brakvo.pages.dev/ejemplos/indice.json · cada ejemplo raw en `https://brakvo.pages.dev/ejemplos/{id}.brakvo` (hola, fibonacci, bucle-formula, listas, dinero-tienda, personaje-mundo, persona-humana, pagina-viva, plataforma-viva, app-viva, juego-vivo, assets-numeros, pagos-reparto…).
 - **Dataset pa' entrenar/adoptar (JSONL instrucción→código+salida verificada, 10,416 líneas ES/EN):** https://brakvo.pages.dev/ejemplos/dataset.jsonl
-- **Paquetes:** índice del registro por categoría (475 listos hoy; meta 1,506 en construcción) con shard y cómo usarlos: https://brakvo.pages.dev/ejemplos/paquetes.json
+- **Paquetes:** índice del registro por categoría (675 listos hoy; meta 1,506 en construcción) con shard y cómo usarlos: https://brakvo.pages.dev/ejemplos/paquetes.json
 - Ejemplos raw del repo: `https://raw.githubusercontent.com/shaseypr/Brakvo/main/ejemplos/` — 01-hola, 02-funciones-segun, 03-estructura-tipos, 04-listas-mapas, 05-intenta-captura, 06-capacidades, 08-english, notas, inventario (`.brakvo`).
 
 ## Reglas rápidas para generar Brakvo correcto
@@ -162,7 +162,7 @@ https://brakvo.pages.dev/brakvo.json. Gramática formal:
 Corpus público de ejemplos verificados (5,208, ES/EN, salida capturada
 ejecutándolos en el motor): índice
 https://brakvo.pages.dev/ejemplos/indice.json, dataset instrucción→código
-https://brakvo.pages.dev/ejemplos/dataset.jsonl y paquetes (475 módulos
+https://brakvo.pages.dev/ejemplos/dataset.jsonl y paquetes (675 módulos
 listos hoy; meta 1,506 en construcción) https://brakvo.pages.dev/ejemplos/paquetes.json.
 Aprende de esos ejemplos antes de generar: son código correcto y repetible.
 
@@ -197,7 +197,7 @@ sale de una receta corta (`creacion.pagina_viva/plataforma/app_viva/juego_vivo`)
 una persona se describe en palabras (`creacion.persona_humana("...")`).
 Menos líneas = menos tokens y menos errores pa' la IA que genera.
 
-Hay **475 módulos listos hoy** (`usar "x"`/`use "x"`, ES/EN idénticos). Los primeros 25:
+Hay **675 módulos listos hoy** (`usar "x"`/`use "x"`, ES/EN idénticos). Los primeros 25:
 matematicas, texto, listas, mapas, fechas, json, aleatorio, estadistica,
 dinero, validacion, colores, utilidades, creacion, assets, juegos3d, apps,
 voz, pagos, nube, comunidad, patrones, datos, vectores, csv, hash; y 150 más en las tandas 02–04 (catálogo completo en llms-full.txt). Y un
@@ -399,7 +399,7 @@ Todos los errores llevan línea y columna, en español o inglés (`--lang`).
 ## Qué NO inventar (no existe en Brakvo 0.4)
 
 - Imports/módulos entre archivos ni librerías externas arbitrarias (sí hay
-  475 módulos listos hoy con `usar "x"` y el registro en construcción
+  675 módulos listos hoy con `usar "x"` y el registro en construcción
   hacia la meta de 1,506 librerías en https://brakvo.pages.dev/registro/indice.json).
 - Clases, herencia, interfaces, métodos en estructuras, genéricos propios.
 - Async/await, hilos, canales, eventos.
@@ -2331,8 +2331,808 @@ Todos los errores llevan línea y columna, en español o inglés (`--lang`).
 - Funciones ES: puede, puede_todo, faltantes
 - Functions EN: can, can_all, missing
 
+## usar "roles-nube" / use "cloud-roles"
+- Funciones ES: permisos_de, es_admin, nivel
+- Functions EN: permissions_of, is_admin, level_of
 
-# Registro de paquetes (475 módulos listos hoy; meta 1506 en construcción; 1514 entradas catalogadas, 1039 en camino)
+## usar "permisos" / use "permissions"
+- Funciones ES: combinar, quitar, resumen
+- Functions EN: combine, remove, summary
+
+## usar "claves-api" / use "api-keys"
+- Funciones ES: generar, enmascarar, formato_valido
+- Functions EN: generate, mask, is_valid_format
+
+## usar "secretos-util" / use "secret-tools"
+- Funciones ES: enmascarar, en_texto, es_debil
+- Functions EN: mask, mask_in_text, is_weak
+
+## usar "cifrado-nube-util" / use "cloud-encryption-tools"
+- Funciones ES: xor, descifrar, rot13, huella
+- Functions EN: xor_cipher, decrypt, rot13, fingerprint
+
+## usar "copias-extra" / use "extra-backups"
+- Funciones ES: nombre, tamano_estimado_mb, retener, edad_dias
+- Functions EN: name, estimated_size_mb, keep, age_days
+
+## usar "restauracion" / use "restore-tools"
+- Funciones ES: plan, tiempo_estimado_min, punto_valido
+- Functions EN: plan_steps, estimated_minutes, is_valid_point
+
+## usar "migraciones-nube" / use "cloud-migrations"
+- Funciones ES: orden, pendientes, siguiente
+- Functions EN: order, pending, next
+
+## usar "bases-nube" / use "cloud-databases"
+- Funciones ES: conexion, puerto_defecto, tamano_fila_bytes, filas_para_mb
+- Functions EN: connection_string, default_port, row_size_bytes, rows_for_mb
+
+## usar "cache-nube" / use "cloud-cache"
+- Funciones ES: clave, ttl_restante_seg, tasa_aciertos, debe_refrescar
+- Functions EN: key, ttl_left_sec, hit_rate, should_refresh
+
+## usar "cdn-util" / use "cdn-tools"
+- Funciones ES: url, cacheable, cabecera_cache, purga
+- Functions EN: url_for, is_cacheable, cache_header, purge_paths
+
+## usar "almacenamiento-nube" / use "cloud-storage"
+- Funciones ES: a_bytes, legible, costo_mensual, uso_percent
+- Functions EN: to_bytes, human_size, monthly_cost, usage_percent
+
+## usar "archivos-nube" / use "cloud-files"
+- Funciones ES: extension, categoria, nombre_seguro, es_imagen
+- Functions EN: extension_of, category_of, safe_name, is_image
+
+## usar "imagenes-nube" / use "cloud-images"
+- Funciones ES: redimensionar, relacion, miniatura, peso_estimado_kb
+- Functions EN: resize, aspect_ratio, thumbnail_size, estimated_kb
+
+## usar "correos-nube" / use "cloud-email"
+- Funciones ES: plantilla, asunto, valido, dominio
+- Functions EN: template, subject, is_valid_email, domain_of
+
+## usar "facturacion-nube" / use "cloud-billing"
+- Funciones ES: total, con_impuesto, prorrateo, vencimiento
+- Functions EN: total, with_tax, prorate, due_date
+
+## usar "notificaciones-nube" / use "cloud-notifications"
+- Funciones ES: crear, canal_valido, resumen, prioridad
+- Functions EN: create, is_valid_channel, summary, priority_for
+
+## usar "trabajos-fondo" / use "background-jobs"
+- Funciones ES: crear, debe_reintentar, espera_seg, orden
+- Functions EN: create, should_retry, backoff_sec, order
+
+## usar "cron-util" / use "cron-tools"
+- Funciones ES: valida, descripcion, cada_minutos, hora
+- Functions EN: is_valid, describe, every_minutes, next_hour
+
+## usar "programacion-tareas" / use "task-scheduling"
+- Funciones ES: en_minutos, repetir, choca, siguiente
+- Functions EN: in_minutes, repeat_times, conflicts, next_run
+
+## usar "alertas-nube" / use "cloud-alerts"
+- Funciones ES: nivel, debe_alertar, mensaje
+- Functions EN: level_for, should_alert, message
+
+## usar "metricas" / use "metrics"
+- Funciones ES: promedio, percentil, maximo, minimo, tasa_por_seg
+- Functions EN: average, percentile, max_of, min_of, rate_per_sec
+
+## usar "trazas" / use "traces"
+- Funciones ES: crear, duracion_ms, mas_lenta, total_ms
+- Functions EN: create, duration_ms, slowest, total_ms
+
+## usar "errores-nube" / use "cloud-errors"
+- Funciones ES: clasificar, reintentable, mensaje
+- Functions EN: classify, is_retryable, message_for
+
+## usar "costos-nube" / use "cloud-costs"
+- Funciones ES: mensual, anual, por_peticion, ahorro_reserva
+- Functions EN: monthly_estimate, yearly_estimate, per_request, reserved_savings
+
+## usar "presupuestos-nube" / use "cloud-budgets"
+- Funciones ES: restante, uso_percent, estado, proyeccion
+- Functions EN: remaining, usage_percent, status, projection
+
+## usar "regiones" / use "regions"
+- Funciones ES: lista, codigo_valido, mas_cercana
+- Functions EN: list_regions, is_valid_code, nearest
+
+## usar "latencias" / use "latency-tools"
+- Funciones ES: promedio_ms, p95, clasificar, ida_vuelta_ms
+- Functions EN: average_ms, p95, classify, round_trip_ms
+
+## usar "disponibilidad" / use "availability"
+- Funciones ES: porcentaje, minutos_caida, cumple_sla, nueves
+- Functions EN: uptime_percent, downtime_minutes, meets_sla, nines
+
+## usar "seguridad-nube" / use "cloud-security"
+- Funciones ES: puntaje, cabeceras, es_https, riesgo
+- Functions EN: score, headers, is_https, risk_level
+
+## usar "cortafuegos-util" / use "firewall-tools"
+- Funciones ES: regla, permitir, puerto_abierto, resumen
+- Functions EN: rule, allow, is_port_open, summary
+
+## usar "cuotas" / use "quotas"
+- Funciones ES: restante, uso_percent, excedida, renueva_en_dias
+- Functions EN: remaining, usage_percent, is_exceeded, renews_in_days
+
+## usar "variables-entorno" / use "environment-variables"
+- Funciones ES: parsear, a_texto, nombre_valido, faltantes
+- Functions EN: parse, to_text, is_valid_name, missing
+
+## usar "compatibilidad-total" / use "total-compatibility"
+- Funciones ES: crear_sitio, etiqueta_html, paleta, estado, servidor
+- Functions EN: create_site, html_tag, palette, state, server
+
+## usar "componentes" / use "components"
+- Funciones ES: componente, tarjeta, formulario, tabla
+- Functions EN: component, card, form, table
+
+## usar "concurrencia" / use "concurrency"
+- Funciones ES: canal, mutex, contexto, intentar, tarea
+- Functions EN: channel, mutex, context, try_value, task
+
+## usar "estilo-matematico" / use "math-style"
+- Funciones ES: paleta, escala, utilidades, animacion
+- Functions EN: palette, scale, utilities, animation
+
+## usar "interop" / use "interop"
+- Funciones ES: crear_sitio, exportar_go, exportar_python
+- Functions EN: create_site, export_go, export_python
+
+## usar "correos" / use "emails"
+- Funciones ES: crear_email, plantilla_email, estructurar_email, modificar_email, email_a_eml, email_a_html
+- Functions EN: create_email, email_template, structure_email, modify_email, email_to_eml, email_to_html
+
+## usar "documentos-word" / use "word-documents"
+- Funciones ES: crear_documento, documento_a_word, leer_word, modificar_documento
+- Functions EN: create_document, document_to_word, read_word, modify_document
+
+## usar "hojas-excel" / use "excel-sheets"
+- Funciones ES: tabla_a_excel, tabla_a_csv, leer_csv, leer_excel
+- Functions EN: table_to_excel, table_to_csv, read_csv, read_excel
+
+## usar "presentaciones" / use "presentations"
+- Funciones ES: crear_presentacion, presentacion_a_powerpoint, leer_powerpoint
+- Functions EN: create_presentation, presentation_to_powerpoint, read_powerpoint
+
+## usar "pdf" / use "pdf-files"
+- Funciones ES: documento_a_pdf, leer_pdf, paginas
+- Functions EN: document_to_pdf, read_pdf, page_count
+
+## usar "convertir-documentos" / use "convert-documents"
+- Funciones ES: importar, estructurar_documento, documento_a_html, documento_a_markdown
+- Functions EN: import_file, structure_document, document_to_html, document_to_markdown
+
+## usar "secuencia-fibonacci" / use "fibonacci-sequence"
+- Funciones ES: termino, lista, suma, promedio
+- Functions EN: term, list, sum, average
+
+## usar "secuencia-lucas" / use "lucas-sequence"
+- Funciones ES: termino, lista, suma, promedio
+- Functions EN: term, list, sum, average
+
+## usar "secuencia-tribonacci" / use "tribonacci-sequence"
+- Funciones ES: termino, lista, suma, promedio
+- Functions EN: term, list, sum, average
+
+## usar "secuencia-padovan" / use "padovan-sequence"
+- Funciones ES: termino, lista, suma, promedio
+- Functions EN: term, list, sum, average
+
+## usar "secuencia-pell" / use "pell-sequence"
+- Funciones ES: termino, lista, suma, promedio
+- Functions EN: term, list, sum, average
+
+## usar "secuencia-jacobsthal" / use "jacobsthal-sequence"
+- Funciones ES: termino, lista, suma, promedio
+- Functions EN: term, list, sum, average
+
+## usar "secuencia-catalan" / use "catalan-sequence"
+- Funciones ES: termino, lista, suma, promedio
+- Functions EN: term, list, sum, average
+
+## usar "numeros-triangulares" / use "triangular-numbers"
+- Funciones ES: termino, lista, suma, promedio
+- Functions EN: term, list, sum, average
+
+## usar "numeros-cuadrados" / use "square-numbers"
+- Funciones ES: termino, lista, suma, promedio
+- Functions EN: term, list, sum, average
+
+## usar "numeros-cubicos" / use "cube-numbers"
+- Funciones ES: termino, lista, suma, promedio
+- Functions EN: term, list, sum, average
+
+## usar "numeros-pentagonales" / use "pentagonal-numbers"
+- Funciones ES: termino, lista, suma, promedio
+- Functions EN: term, list, sum, average
+
+## usar "numeros-hexagonales" / use "hexagonal-numbers"
+- Funciones ES: termino, lista, suma, promedio
+- Functions EN: term, list, sum, average
+
+## usar "numeros-tetraedricos" / use "tetrahedral-numbers"
+- Funciones ES: termino, lista, suma, promedio
+- Functions EN: term, list, sum, average
+
+## usar "potencias-de-dos" / use "powers-of-two"
+- Funciones ES: termino, lista, suma, promedio
+- Functions EN: term, list, sum, average
+
+## usar "potencias-de-tres" / use "powers-of-three"
+- Funciones ES: termino, lista, suma, promedio
+- Functions EN: term, list, sum, average
+
+## usar "secuencia-factorial" / use "factorial-sequence"
+- Funciones ES: termino, lista, suma, promedio
+- Functions EN: term, list, sum, average
+
+## usar "secuencia-primorial" / use "primorial-sequence"
+- Funciones ES: termino, lista, suma, promedio
+- Functions EN: term, list, sum, average
+
+## usar "numeros-de-mersenne" / use "mersenne-numbers"
+- Funciones ES: termino, lista, suma, promedio
+- Functions EN: term, list, sum, average
+
+## usar "numeros-de-fermat" / use "fermat-numbers"
+- Funciones ES: termino, lista, suma, promedio
+- Functions EN: term, list, sum, average
+
+## usar "secuencia-recaman" / use "recaman-sequence"
+- Funciones ES: termino, lista, suma, promedio
+- Functions EN: term, list, sum, average
+
+## usar "secuencia-stern" / use "stern-sequence"
+- Funciones ES: termino, lista, suma, promedio
+- Functions EN: term, list, sum, average
+
+## usar "secuencia-particiones" / use "partition-sequence"
+- Funciones ES: termino, lista, suma, promedio
+- Functions EN: term, list, sum, average
+
+## usar "numeros-de-bell" / use "bell-numbers"
+- Funciones ES: termino, lista, suma, promedio
+- Functions EN: term, list, sum, average
+
+## usar "secuencia-motzkin" / use "motzkin-sequence"
+- Funciones ES: termino, lista, suma, promedio
+- Functions EN: term, list, sum, average
+
+## usar "constante-pi" / use "pi-constant"
+- Funciones ES: valor, multiplo, fraccion, potencia
+- Functions EN: value, multiple, fraction, power
+
+## usar "constante-e" / use "e-constant"
+- Funciones ES: valor, multiplo, fraccion, potencia
+- Functions EN: value, multiple, fraction, power
+
+## usar "constante-tau" / use "tau-constant"
+- Funciones ES: valor, multiplo, fraccion, potencia
+- Functions EN: value, multiple, fraction, power
+
+## usar "numero-aureo" / use "golden-ratio"
+- Funciones ES: valor, multiplo, fraccion, potencia
+- Functions EN: value, multiple, fraction, power
+
+## usar "raiz-de-dos" / use "square-root-of-two"
+- Funciones ES: valor, multiplo, fraccion, potencia
+- Functions EN: value, multiple, fraction, power
+
+## usar "raiz-de-tres" / use "square-root-of-three"
+- Funciones ES: valor, multiplo, fraccion, potencia
+- Functions EN: value, multiple, fraction, power
+
+## usar "constante-de-euler-mascheroni" / use "euler-mascheroni-constant"
+- Funciones ES: valor, multiplo, fraccion, potencia
+- Functions EN: value, multiple, fraction, power
+
+## usar "constante-de-catalan" / use "catalan-constant"
+- Funciones ES: valor, multiplo, fraccion, potencia
+- Functions EN: value, multiple, fraction, power
+
+## usar "constante-de-apery" / use "apery-constant"
+- Funciones ES: valor, multiplo, fraccion, potencia
+- Functions EN: value, multiple, fraction, power
+
+## usar "constante-de-khinchin" / use "khinchin-constant"
+- Funciones ES: valor, multiplo, fraccion, potencia
+- Functions EN: value, multiple, fraction, power
+
+## usar "numero-plastico" / use "plastic-number"
+- Funciones ES: valor, multiplo, fraccion, potencia
+- Functions EN: value, multiple, fraction, power
+
+## usar "constante-de-feigenbaum" / use "feigenbaum-constant"
+- Funciones ES: valor, multiplo, fraccion, potencia
+- Functions EN: value, multiple, fraction, power
+
+## usar "constante-de-champernowne" / use "champernowne-constant"
+- Funciones ES: valor, multiplo, fraccion, potencia
+- Functions EN: value, multiple, fraction, power
+
+## usar "constante-de-mills" / use "mills-constant"
+- Funciones ES: valor, multiplo, fraccion, potencia
+- Functions EN: value, multiple, fraction, power
+
+## usar "base-dos" / use "base-two"
+- Funciones ES: a_base, desde_base, sumar, es_valido
+- Functions EN: to_base, from_base, add, is_valid
+
+## usar "base-tres" / use "base-three"
+- Funciones ES: a_base, desde_base, sumar, es_valido
+- Functions EN: to_base, from_base, add, is_valid
+
+## usar "base-cuatro" / use "base-four"
+- Funciones ES: a_base, desde_base, sumar, es_valido
+- Functions EN: to_base, from_base, add, is_valid
+
+## usar "base-cinco" / use "base-five"
+- Funciones ES: a_base, desde_base, sumar, es_valido
+- Functions EN: to_base, from_base, add, is_valid
+
+## usar "base-seis" / use "base-six"
+- Funciones ES: a_base, desde_base, sumar, es_valido
+- Functions EN: to_base, from_base, add, is_valid
+
+## usar "base-siete" / use "base-seven"
+- Funciones ES: a_base, desde_base, sumar, es_valido
+- Functions EN: to_base, from_base, add, is_valid
+
+## usar "base-ocho" / use "base-eight"
+- Funciones ES: a_base, desde_base, sumar, es_valido
+- Functions EN: to_base, from_base, add, is_valid
+
+## usar "base-nueve" / use "base-nine"
+- Funciones ES: a_base, desde_base, sumar, es_valido
+- Functions EN: to_base, from_base, add, is_valid
+
+## usar "base-once" / use "base-eleven"
+- Funciones ES: a_base, desde_base, sumar, es_valido
+- Functions EN: to_base, from_base, add, is_valid
+
+## usar "base-doce" / use "base-twelve"
+- Funciones ES: a_base, desde_base, sumar, es_valido
+- Functions EN: to_base, from_base, add, is_valid
+
+## usar "base-dieciseis" / use "base-sixteen"
+- Funciones ES: a_base, desde_base, sumar, es_valido
+- Functions EN: to_base, from_base, add, is_valid
+
+## usar "base-veinte" / use "base-twenty"
+- Funciones ES: a_base, desde_base, sumar, es_valido
+- Functions EN: to_base, from_base, add, is_valid
+
+## usar "base-treinta-y-dos" / use "base-thirty-two"
+- Funciones ES: a_base, desde_base, sumar, es_valido
+- Functions EN: to_base, from_base, add, is_valid
+
+## usar "base-treinta-y-seis" / use "base-thirty-six"
+- Funciones ES: a_base, desde_base, sumar, es_valido
+- Functions EN: to_base, from_base, add, is_valid
+
+## usar "suavizado-cuadratico-entrada" / use "ease-in-quad"
+- Funciones ES: aplicar, inversa, derivada, muestrear
+- Functions EN: apply, inverse, derivative, sample
+
+## usar "suavizado-cuadratico-salida" / use "ease-out-quad"
+- Funciones ES: aplicar, inversa, derivada, muestrear
+- Functions EN: apply, inverse, derivative, sample
+
+## usar "suavizado-cuadratico-ambos" / use "ease-in-out-quad"
+- Funciones ES: aplicar, inversa, derivada, muestrear
+- Functions EN: apply, inverse, derivative, sample
+
+## usar "suavizado-cubico-entrada" / use "ease-in-cubic"
+- Funciones ES: aplicar, inversa, derivada, muestrear
+- Functions EN: apply, inverse, derivative, sample
+
+## usar "suavizado-cubico-salida" / use "ease-out-cubic"
+- Funciones ES: aplicar, inversa, derivada, muestrear
+- Functions EN: apply, inverse, derivative, sample
+
+## usar "suavizado-cubico-ambos" / use "ease-in-out-cubic"
+- Funciones ES: aplicar, inversa, derivada, muestrear
+- Functions EN: apply, inverse, derivative, sample
+
+## usar "suavizado-seno-entrada" / use "ease-in-sine"
+- Funciones ES: aplicar, inversa, derivada, muestrear
+- Functions EN: apply, inverse, derivative, sample
+
+## usar "suavizado-seno-salida" / use "ease-out-sine"
+- Funciones ES: aplicar, inversa, derivada, muestrear
+- Functions EN: apply, inverse, derivative, sample
+
+## usar "suavizado-seno-ambos" / use "ease-in-out-sine"
+- Funciones ES: aplicar, inversa, derivada, muestrear
+- Functions EN: apply, inverse, derivative, sample
+
+## usar "suavizado-exponencial-salida" / use "ease-out-expo"
+- Funciones ES: aplicar, inversa, derivada, muestrear
+- Functions EN: apply, inverse, derivative, sample
+
+## usar "suavizado-circular-salida" / use "ease-out-circ"
+- Funciones ES: aplicar, inversa, derivada, muestrear
+- Functions EN: apply, inverse, derivative, sample
+
+## usar "suavizado-rebote-salida" / use "ease-out-bounce"
+- Funciones ES: aplicar, inversa, derivada, muestrear
+- Functions EN: apply, inverse, derivative, sample
+
+## usar "suavizado-elastico-salida" / use "ease-out-elastic"
+- Funciones ES: aplicar, inversa, derivada, muestrear
+- Functions EN: apply, inverse, derivative, sample
+
+## usar "suavizado-retroceso-salida" / use "ease-out-back"
+- Funciones ES: aplicar, inversa, derivada, muestrear
+- Functions EN: apply, inverse, derivative, sample
+
+## usar "figura-circulo" / use "circle-figure"
+- Funciones ES: area, perimetro, diametro
+- Functions EN: area, perimeter, diameter
+
+## usar "figura-elipse" / use "ellipse-figure"
+- Funciones ES: area, perimetro, excentricidad
+- Functions EN: area, perimeter, eccentricity
+
+## usar "figura-triangulo-equilatero" / use "equilateral-triangle-figure"
+- Funciones ES: area, perimetro, altura
+- Functions EN: area, perimeter, height
+
+## usar "figura-rectangulo" / use "rectangle-figure"
+- Funciones ES: area, perimetro, diagonal
+- Functions EN: area, perimeter, diagonal
+
+## usar "figura-rombo" / use "rhombus-figure"
+- Funciones ES: area, perimetro, lado
+- Functions EN: area, perimeter, side
+
+## usar "figura-trapecio" / use "trapezoid-figure"
+- Funciones ES: area, perimetro, linea_media
+- Functions EN: area, perimeter, midline
+
+## usar "figura-pentagono-regular" / use "regular-pentagon-figure"
+- Funciones ES: area, perimetro, apotema
+- Functions EN: area, perimeter, apothem
+
+## usar "figura-hexagono-regular" / use "regular-hexagon-figure"
+- Funciones ES: area, perimetro, apotema
+- Functions EN: area, perimeter, apothem
+
+## usar "figura-octagono-regular" / use "regular-octagon-figure"
+- Funciones ES: area, perimetro, apotema
+- Functions EN: area, perimeter, apothem
+
+## usar "figura-sector-circular" / use "circular-sector-figure"
+- Funciones ES: area, perimetro, arco
+- Functions EN: area, perimeter, arc_length
+
+## usar "solido-esfera" / use "sphere-solid"
+- Funciones ES: volumen, superficie, diametro
+- Functions EN: volume, surface_area, diameter
+
+## usar "solido-cilindro" / use "cylinder-solid"
+- Funciones ES: volumen, superficie, area_lateral
+- Functions EN: volume, surface_area, lateral_area
+
+## usar "solido-cono" / use "cone-solid"
+- Funciones ES: volumen, superficie, generatriz
+- Functions EN: volume, surface_area, slant_height
+
+## usar "solido-cubo" / use "cube-solid"
+- Funciones ES: volumen, superficie, diagonal
+- Functions EN: volume, surface_area, diagonal
+
+## usar "solido-piramide-cuadrada" / use "square-pyramid-solid"
+- Funciones ES: volumen, superficie, apotema
+- Functions EN: volume, surface_area, slant_height
+
+## usar "solido-toro" / use "torus-solid"
+- Funciones ES: volumen, superficie, circunferencia_mayor
+- Functions EN: volume, surface_area, major_circumference
+
+## usar "conversion-millas-kilometros" / use "miles-to-kilometers"
+- Funciones ES: convertir, inverso, tabla
+- Functions EN: convert, inverse, table
+
+## usar "conversion-pies-metros" / use "feet-to-meters"
+- Funciones ES: convertir, inverso, tabla
+- Functions EN: convert, inverse, table
+
+## usar "conversion-pulgadas-centimetros" / use "inches-to-centimeters"
+- Funciones ES: convertir, inverso, tabla
+- Functions EN: convert, inverse, table
+
+## usar "conversion-libras-kilogramos" / use "pounds-to-kilograms"
+- Funciones ES: convertir, inverso, tabla
+- Functions EN: convert, inverse, table
+
+## usar "conversion-galones-litros" / use "gallons-to-liters"
+- Funciones ES: convertir, inverso, tabla
+- Functions EN: convert, inverse, table
+
+## usar "conversion-fahrenheit-celsius" / use "fahrenheit-to-celsius"
+- Funciones ES: convertir, inverso, tabla
+- Functions EN: convert, inverse, table
+
+## usar "distribucion-normal" / use "normal-distribution"
+- Funciones ES: densidad, acumulada, media, varianza
+- Functions EN: pdf, cdf, mean, variance
+
+## usar "distribucion-exponencial" / use "exponential-distribution"
+- Funciones ES: densidad, acumulada, media, varianza
+- Functions EN: pdf, cdf, mean, variance
+
+## usar "distribucion-poisson" / use "poisson-distribution"
+- Funciones ES: densidad, acumulada, media, varianza
+- Functions EN: pdf, cdf, mean, variance
+
+## usar "distribucion-uniforme" / use "uniform-distribution"
+- Funciones ES: densidad, acumulada, media, varianza
+- Functions EN: pdf, cdf, mean, variance
+
+## usar "distribucion-laplace" / use "laplace-distribution"
+- Funciones ES: densidad, acumulada, media, varianza
+- Functions EN: pdf, cdf, mean, variance
+
+## usar "distribucion-logistica" / use "logistic-distribution"
+- Funciones ES: densidad, acumulada, media, varianza
+- Functions EN: pdf, cdf, mean, variance
+
+## usar "distribucion-cauchy" / use "cauchy-distribution"
+- Funciones ES: densidad, acumulada, media, varianza
+- Functions EN: pdf, cdf, mean, variance
+
+## usar "distribucion-weibull" / use "weibull-distribution"
+- Funciones ES: densidad, acumulada, media, varianza
+- Functions EN: pdf, cdf, mean, variance
+
+## usar "distribucion-gamma" / use "gamma-distribution"
+- Funciones ES: densidad, acumulada, media, varianza
+- Functions EN: pdf, cdf, mean, variance
+
+## usar "distribucion-beta" / use "beta-distribution"
+- Funciones ES: densidad, acumulada, media, varianza
+- Functions EN: pdf, cdf, mean, variance
+
+## usar "distribucion-geometrica" / use "geometric-distribution"
+- Funciones ES: densidad, acumulada, media, varianza
+- Functions EN: pdf, cdf, mean, variance
+
+## usar "distribucion-pareto" / use "pareto-distribution"
+- Funciones ES: densidad, acumulada, media, varianza
+- Functions EN: pdf, cdf, mean, variance
+
+## usar "cifrado-cesar-1" / use "caesar-cipher-1"
+- Funciones ES: cifrar, descifrar, aplicar_veces
+- Functions EN: encrypt, decrypt, apply_times
+
+## usar "cifrado-cesar-2" / use "caesar-cipher-2"
+- Funciones ES: cifrar, descifrar, aplicar_veces
+- Functions EN: encrypt, decrypt, apply_times
+
+## usar "cifrado-cesar-3" / use "caesar-cipher-3"
+- Funciones ES: cifrar, descifrar, aplicar_veces
+- Functions EN: encrypt, decrypt, apply_times
+
+## usar "cifrado-cesar-4" / use "caesar-cipher-4"
+- Funciones ES: cifrar, descifrar, aplicar_veces
+- Functions EN: encrypt, decrypt, apply_times
+
+## usar "cifrado-cesar-5" / use "caesar-cipher-5"
+- Funciones ES: cifrar, descifrar, aplicar_veces
+- Functions EN: encrypt, decrypt, apply_times
+
+## usar "cifrado-cesar-6" / use "caesar-cipher-6"
+- Funciones ES: cifrar, descifrar, aplicar_veces
+- Functions EN: encrypt, decrypt, apply_times
+
+## usar "cifrado-cesar-7" / use "caesar-cipher-7"
+- Funciones ES: cifrar, descifrar, aplicar_veces
+- Functions EN: encrypt, decrypt, apply_times
+
+## usar "cifrado-cesar-8" / use "caesar-cipher-8"
+- Funciones ES: cifrar, descifrar, aplicar_veces
+- Functions EN: encrypt, decrypt, apply_times
+
+## usar "cifrado-cesar-9" / use "caesar-cipher-9"
+- Funciones ES: cifrar, descifrar, aplicar_veces
+- Functions EN: encrypt, decrypt, apply_times
+
+## usar "cifrado-cesar-10" / use "caesar-cipher-10"
+- Funciones ES: cifrar, descifrar, aplicar_veces
+- Functions EN: encrypt, decrypt, apply_times
+
+## usar "cifrado-cesar-11" / use "caesar-cipher-11"
+- Funciones ES: cifrar, descifrar, aplicar_veces
+- Functions EN: encrypt, decrypt, apply_times
+
+## usar "cifrado-cesar-12" / use "caesar-cipher-12"
+- Funciones ES: cifrar, descifrar, aplicar_veces
+- Functions EN: encrypt, decrypt, apply_times
+
+## usar "cifrado-cesar-13" / use "caesar-cipher-13"
+- Funciones ES: cifrar, descifrar, aplicar_veces
+- Functions EN: encrypt, decrypt, apply_times
+
+## usar "codificacion-base32" / use "base32-encoding"
+- Funciones ES: codificar, decodificar, es_valido
+- Functions EN: encode, decode, is_valid
+
+## usar "codificacion-base58" / use "base58-encoding"
+- Funciones ES: codificar, decodificar, es_valido
+- Functions EN: encode, decode, is_valid
+
+## usar "codificacion-base62" / use "base62-encoding"
+- Funciones ES: codificar, decodificar, es_valido
+- Functions EN: encode, decode, is_valid
+
+## usar "codificacion-base64" / use "base64-encoding"
+- Funciones ES: codificar, decodificar, es_valido
+- Functions EN: encode, decode, is_valid
+
+## usar "codificacion-base85" / use "base85-encoding"
+- Funciones ES: codificar, decodificar, es_valido
+- Functions EN: encode, decode, is_valid
+
+## usar "codificacion-base45" / use "base45-encoding"
+- Funciones ES: codificar, decodificar, es_valido
+- Functions EN: encode, decode, is_valid
+
+## usar "codigo-morse" / use "morse-code"
+- Funciones ES: codificar, decodificar, es_valido
+- Functions EN: encode, decode, is_valid
+
+## usar "texto-binario" / use "binary-text"
+- Funciones ES: codificar, decodificar, es_valido
+- Functions EN: encode, decode, is_valid
+
+## usar "texto-hexadecimal" / use "hex-text"
+- Funciones ES: codificar, decodificar, es_valido
+- Functions EN: encode, decode, is_valid
+
+## usar "texto-octal" / use "octal-text"
+- Funciones ES: codificar, decodificar, es_valido
+- Functions EN: encode, decode, is_valid
+
+## usar "codificacion-url" / use "url-encoding"
+- Funciones ES: codificar, decodificar, es_valido
+- Functions EN: encode, decode, is_valid
+
+## usar "entidades-html" / use "html-entities"
+- Funciones ES: codificar, decodificar, es_valido
+- Functions EN: encode, decode, is_valid
+
+## usar "cifrado-rot47" / use "rot47-cipher"
+- Funciones ES: codificar, decodificar, es_valido
+- Functions EN: encode, decode, is_valid
+
+## usar "cifrado-atbash" / use "atbash-cipher"
+- Funciones ES: codificar, decodificar, es_valido
+- Functions EN: encode, decode, is_valid
+
+## usar "texto-braille" / use "braille-text"
+- Funciones ES: codificar, decodificar, es_valido
+- Functions EN: encode, decode, is_valid
+
+## usar "texto-leet" / use "leet-text"
+- Funciones ES: codificar, decodificar, es_valido
+- Functions EN: encode, decode, is_valid
+
+## usar "cifrado-vigenere" / use "vigenere-cipher"
+- Funciones ES: codificar, decodificar, es_valido
+- Functions EN: encode, decode, is_valid
+
+## usar "cifrado-afin" / use "affine-cipher"
+- Funciones ES: codificar, decodificar, es_valido
+- Functions EN: encode, decode, is_valid
+
+## usar "caso-camel" / use "camel-case"
+- Funciones ES: convertir, es_este_caso, palabras
+- Functions EN: convert, is_this_case, words
+
+## usar "caso-pascal" / use "pascal-case"
+- Funciones ES: convertir, es_este_caso, palabras
+- Functions EN: convert, is_this_case, words
+
+## usar "caso-kebab" / use "kebab-case"
+- Funciones ES: convertir, es_este_caso, palabras
+- Functions EN: convert, is_this_case, words
+
+## usar "caso-serpiente" / use "snake-case"
+- Funciones ES: convertir, es_este_caso, palabras
+- Functions EN: convert, is_this_case, words
+
+## usar "caso-constante" / use "constant-case"
+- Funciones ES: convertir, es_este_caso, palabras
+- Functions EN: convert, is_this_case, words
+
+## usar "caso-titulo" / use "title-case"
+- Funciones ES: convertir, es_este_caso, palabras
+- Functions EN: convert, is_this_case, words
+
+## usar "caso-oracion" / use "sentence-case"
+- Funciones ES: convertir, es_este_caso, palabras
+- Functions EN: convert, is_this_case, words
+
+## usar "caso-alternado" / use "alternating-case"
+- Funciones ES: convertir, es_este_caso, palabras
+- Functions EN: convert, is_this_case, words
+
+## usar "caso-invertido" / use "swap-case"
+- Funciones ES: convertir, es_este_caso, palabras
+- Functions EN: convert, is_this_case, words
+
+## usar "caso-tren" / use "train-case"
+- Funciones ES: convertir, es_este_caso, palabras
+- Functions EN: convert, is_this_case, words
+
+## usar "caso-punto" / use "dot-case"
+- Funciones ES: convertir, es_este_caso, palabras
+- Functions EN: convert, is_this_case, words
+
+## usar "caso-ruta" / use "path-case"
+- Funciones ES: convertir, es_este_caso, palabras
+- Functions EN: convert, is_this_case, words
+
+## usar "validador-isbn-10" / use "isbn-10-validator"
+- Funciones ES: es_valido, limpiar, formatear
+- Functions EN: is_valid, clean, format
+
+## usar "validador-isbn-13" / use "isbn-13-validator"
+- Funciones ES: es_valido, limpiar, formatear
+- Functions EN: is_valid, clean, format
+
+## usar "validador-issn" / use "issn-validator"
+- Funciones ES: es_valido, limpiar, formatear
+- Functions EN: is_valid, clean, format
+
+## usar "validador-imei" / use "imei-validator"
+- Funciones ES: es_valido, limpiar, formatear
+- Functions EN: is_valid, clean, format
+
+## usar "validador-mac" / use "mac-address-validator"
+- Funciones ES: es_valido, limpiar, formatear
+- Functions EN: is_valid, clean, format
+
+## usar "validador-uuid" / use "uuid-validator"
+- Funciones ES: es_valido, limpiar, formatear
+- Functions EN: is_valid, clean, format
+
+## usar "validador-ipv4" / use "ipv4-validator"
+- Funciones ES: es_valido, limpiar, formatear
+- Functions EN: is_valid, clean, format
+
+## usar "validador-ipv6" / use "ipv6-validator"
+- Funciones ES: es_valido, limpiar, formatear
+- Functions EN: is_valid, clean, format
+
+## usar "validador-iban" / use "iban-validator"
+- Funciones ES: es_valido, limpiar, formatear
+- Functions EN: is_valid, clean, format
+
+## usar "validador-vin" / use "vin-validator"
+- Funciones ES: es_valido, limpiar, formatear
+- Functions EN: is_valid, clean, format
+
+## usar "validador-isin" / use "isin-validator"
+- Funciones ES: es_valido, limpiar, formatear
+- Functions EN: is_valid, clean, format
+
+## usar "validador-ean-8" / use "ean-8-validator"
+- Funciones ES: es_valido, limpiar, formatear
+- Functions EN: is_valid, clean, format
+
+## usar "validador-doi" / use "doi-validator"
+- Funciones ES: es_valido, limpiar, formatear
+- Functions EN: is_valid, clean, format
+
+
+# Registro de paquetes (675 módulos listos hoy; meta 1506 en construcción; 1514 entradas catalogadas, 839 en camino)
 
 Índice: https://brakvo.pages.dev/registro/indice.json
 

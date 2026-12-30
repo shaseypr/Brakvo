@@ -13,7 +13,7 @@ const raiz = join(aqui, '..', '..');
 await import(join(raiz, 'docs/brakvo-engine.js'));
 const Brakvo = globalThis.BrakvoPlayground;
 
-assert.equal(Brakvo.modules.length, 975, 'catálogo: 25 tanda-01 + 25 tanda-02 + 25 tanda-06');
+assert.equal(Brakvo.modules.length, 1075, 'catálogo: 25 tanda-01 + 25 tanda-02 + 25 tanda-06');
 
 // Sonda por módulo: [código ES, código EN] con el mismo resultado.
 const SONDAS = {
@@ -444,4 +444,4 @@ for (const archivo of archivos) {
   assert.ok(rEs.output.trim().length > 0, es + ' sonda con salida');
   console.log('OK ' + es + ' / ' + en + ' -> ' + rEs.output.trim());
 }
-console.log('100/100 librerías tanda-06 OK (ES+EN, web) · ' + funciones + ' funciones · catálogo total 975');
+console.log('100/100 librerías tanda-06 OK (ES+EN, web) · ' + funciones + ' funciones · catálogo total 1075');

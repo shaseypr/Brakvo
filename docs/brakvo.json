@@ -4934,13 +4934,513 @@
    "es": "material-oro",
    "en": "gold-material",
    "funciones": 5
+  },
+  {
+   "es": "material-plata",
+   "en": "silver-material",
+   "funciones": 5
+  },
+  {
+   "es": "material-cobre",
+   "en": "copper-material",
+   "funciones": 5
+  },
+  {
+   "es": "material-bronce",
+   "en": "bronze-material",
+   "funciones": 5
+  },
+  {
+   "es": "material-cromo",
+   "en": "chrome-material",
+   "funciones": 5
+  },
+  {
+   "es": "material-vidrio",
+   "en": "glass-material",
+   "funciones": 5
+  },
+  {
+   "es": "material-hielo",
+   "en": "ice-material",
+   "funciones": 5
+  },
+  {
+   "es": "material-goma",
+   "en": "rubber-material",
+   "funciones": 5
+  },
+  {
+   "es": "material-cuero",
+   "en": "leather-material",
+   "funciones": 5
+  },
+  {
+   "es": "material-ceramica",
+   "en": "ceramic-material",
+   "funciones": 5
+  },
+  {
+   "es": "material-hormigon",
+   "en": "concrete-material",
+   "funciones": 5
+  },
+  {
+   "es": "material-arena",
+   "en": "sand-material",
+   "funciones": 5
+  },
+  {
+   "es": "material-obsidiana",
+   "en": "obsidian-material",
+   "funciones": 5
+  },
+  {
+   "es": "material-perla",
+   "en": "pearl-material",
+   "funciones": 5
+  },
+  {
+   "es": "luz-amanecer",
+   "en": "dawn-light",
+   "funciones": 5
+  },
+  {
+   "es": "luz-manana",
+   "en": "morning-light",
+   "funciones": 5
+  },
+  {
+   "es": "luz-mediodia",
+   "en": "noon-light",
+   "funciones": 5
+  },
+  {
+   "es": "luz-tarde",
+   "en": "afternoon-light",
+   "funciones": 5
+  },
+  {
+   "es": "luz-atardecer",
+   "en": "sunset-light",
+   "funciones": 5
+  },
+  {
+   "es": "luz-crepusculo",
+   "en": "twilight-light",
+   "funciones": 5
+  },
+  {
+   "es": "luz-noche",
+   "en": "night-light",
+   "funciones": 5
+  },
+  {
+   "es": "luz-tormenta",
+   "en": "storm-light",
+   "funciones": 5
+  },
+  {
+   "es": "gradiente-amanecer",
+   "en": "sunrise-gradient",
+   "funciones": 4
+  },
+  {
+   "es": "gradiente-oceano",
+   "en": "ocean-gradient",
+   "funciones": 4
+  },
+  {
+   "es": "gradiente-bosque",
+   "en": "forest-gradient",
+   "funciones": 4
+  },
+  {
+   "es": "gradiente-desierto",
+   "en": "desert-gradient",
+   "funciones": 4
+  },
+  {
+   "es": "gradiente-aurora",
+   "en": "aurora-gradient",
+   "funciones": 4
+  },
+  {
+   "es": "gradiente-lava",
+   "en": "lava-gradient",
+   "funciones": 4
+  },
+  {
+   "es": "gradiente-hielo",
+   "en": "ice-gradient",
+   "funciones": 4
+  },
+  {
+   "es": "gradiente-atardecer-rosa",
+   "en": "pink-sunset-gradient",
+   "funciones": 4
+  },
+  {
+   "es": "textura-vetas-marmol",
+   "en": "marble-veins-texture",
+   "funciones": 4
+  },
+  {
+   "es": "textura-anillos-madera",
+   "en": "wood-rings-texture",
+   "funciones": 4
+  },
+  {
+   "es": "textura-grano-arena",
+   "en": "sand-grain-texture",
+   "funciones": 4
+  },
+  {
+   "es": "textura-nube-suave",
+   "en": "soft-cloud-texture",
+   "funciones": 4
+  },
+  {
+   "es": "textura-lava-fluida",
+   "en": "flowing-lava-texture",
+   "funciones": 4
+  },
+  {
+   "es": "textura-cristal-hielo",
+   "en": "ice-crystal-texture",
+   "funciones": 4
+  },
+  {
+   "es": "textura-tejido-tela",
+   "en": "woven-fabric-texture",
+   "funciones": 4
+  },
+  {
+   "es": "textura-piedra-rugosa",
+   "en": "rough-stone-texture",
+   "funciones": 4
+  },
+  {
+   "es": "proyeccion-perspectiva",
+   "en": "perspective-projection",
+   "funciones": 4
+  },
+  {
+   "es": "proyeccion-ortografica",
+   "en": "orthographic-projection",
+   "funciones": 4
+  },
+  {
+   "es": "proyeccion-isometrica",
+   "en": "isometric-projection",
+   "funciones": 4
+  },
+  {
+   "es": "proyeccion-ojo-pez",
+   "en": "fisheye-projection",
+   "funciones": 4
+  },
+  {
+   "es": "proyeccion-panoramica",
+   "en": "panoramic-projection",
+   "funciones": 4
+  },
+  {
+   "es": "dado-d3",
+   "en": "d3-die",
+   "funciones": 5
+  },
+  {
+   "es": "dado-d4",
+   "en": "d4-die",
+   "funciones": 5
+  },
+  {
+   "es": "dado-d6",
+   "en": "d6-die",
+   "funciones": 5
+  },
+  {
+   "es": "dado-d8",
+   "en": "d8-die",
+   "funciones": 5
+  },
+  {
+   "es": "dado-d10",
+   "en": "d10-die",
+   "funciones": 5
+  },
+  {
+   "es": "dado-d12",
+   "en": "d12-die",
+   "funciones": 5
+  },
+  {
+   "es": "dado-d20",
+   "en": "d20-die",
+   "funciones": 5
+  },
+  {
+   "es": "dado-d30",
+   "en": "d30-die",
+   "funciones": 5
+  },
+  {
+   "es": "xp-guerrero",
+   "en": "warrior-xp",
+   "funciones": 4
+  },
+  {
+   "es": "xp-mago",
+   "en": "mage-xp",
+   "funciones": 4
+  },
+  {
+   "es": "xp-arquero",
+   "en": "archer-xp",
+   "funciones": 4
+  },
+  {
+   "es": "xp-sanador",
+   "en": "healer-xp",
+   "funciones": 4
+  },
+  {
+   "es": "xp-explorador",
+   "en": "explorer-xp",
+   "funciones": 4
+  },
+  {
+   "es": "xp-alquimista",
+   "en": "alchemist-xp",
+   "funciones": 4
+  },
+  {
+   "es": "xp-bardo",
+   "en": "bard-xp",
+   "funciones": 4
+  },
+  {
+   "es": "xp-guardian",
+   "en": "guardian-xp",
+   "funciones": 4
+  },
+  {
+   "es": "xp-invocador",
+   "en": "summoner-xp",
+   "funciones": 4
+  },
+  {
+   "es": "xp-artesano",
+   "en": "crafter-xp",
+   "funciones": 4
+  },
+  {
+   "es": "enemigo-lobo-ceniza",
+   "en": "ash-wolf-enemy",
+   "funciones": 4
+  },
+  {
+   "es": "enemigo-golem-sal",
+   "en": "salt-golem-enemy",
+   "funciones": 4
+  },
+  {
+   "es": "enemigo-sombra-rio",
+   "en": "river-shadow-enemy",
+   "funciones": 4
+  },
+  {
+   "es": "enemigo-arana-cristal",
+   "en": "crystal-spider-enemy",
+   "funciones": 4
+  },
+  {
+   "es": "enemigo-cuervo-hueso",
+   "en": "bone-raven-enemy",
+   "funciones": 4
+  },
+  {
+   "es": "enemigo-sapo-lava",
+   "en": "lava-toad-enemy",
+   "funciones": 4
+  },
+  {
+   "es": "enemigo-espectro-faro",
+   "en": "lighthouse-wraith-enemy",
+   "funciones": 4
+  },
+  {
+   "es": "enemigo-tortuga-coraza",
+   "en": "shell-turtle-enemy",
+   "funciones": 4
+  },
+  {
+   "es": "enemigo-murcielago-cueva",
+   "en": "cave-bat-enemy",
+   "funciones": 4
+  },
+  {
+   "es": "enemigo-serpiente-duna",
+   "en": "dune-serpent-enemy",
+   "funciones": 4
+  },
+  {
+   "es": "enemigo-cangrejo-magma",
+   "en": "magma-crab-enemy",
+   "funciones": 4
+  },
+  {
+   "es": "enemigo-buho-vigia",
+   "en": "watch-owl-enemy",
+   "funciones": 4
+  },
+  {
+   "es": "jefe-reina-bruma",
+   "en": "mist-queen-boss",
+   "funciones": 4
+  },
+  {
+   "es": "jefe-rey-salitre",
+   "en": "saltpeter-king-boss",
+   "funciones": 4
+  },
+  {
+   "es": "jefe-corazon-volcan",
+   "en": "volcano-heart-boss",
+   "funciones": 4
+  },
+  {
+   "es": "jefe-guardian-faro",
+   "en": "lighthouse-keeper-boss",
+   "funciones": 4
+  },
+  {
+   "es": "jefe-madre-raices",
+   "en": "root-mother-boss",
+   "funciones": 4
+  },
+  {
+   "es": "jefe-espejo-vacio",
+   "en": "void-mirror-boss",
+   "funciones": 4
+  },
+  {
+   "es": "arma-espada-corta",
+   "en": "short-sword-weapon",
+   "funciones": 5
+  },
+  {
+   "es": "arma-espada-larga",
+   "en": "long-sword-weapon",
+   "funciones": 5
+  },
+  {
+   "es": "arma-hacha-guerra",
+   "en": "war-axe-weapon",
+   "funciones": 5
+  },
+  {
+   "es": "arma-lanza",
+   "en": "spear-weapon",
+   "funciones": 5
+  },
+  {
+   "es": "arma-arco-largo",
+   "en": "longbow-weapon",
+   "funciones": 5
+  },
+  {
+   "es": "arma-ballesta",
+   "en": "crossbow-weapon",
+   "funciones": 5
+  },
+  {
+   "es": "arma-daga",
+   "en": "dagger-weapon",
+   "funciones": 5
+  },
+  {
+   "es": "arma-maza",
+   "en": "mace-weapon",
+   "funciones": 5
+  },
+  {
+   "es": "arma-baston-arcano",
+   "en": "arcane-staff-weapon",
+   "funciones": 5
+  },
+  {
+   "es": "arma-cimitarra",
+   "en": "scimitar-weapon",
+   "funciones": 5
+  },
+  {
+   "es": "armadura-tela",
+   "en": "cloth-armor",
+   "funciones": 5
+  },
+  {
+   "es": "armadura-cuero",
+   "en": "leather-armor",
+   "funciones": 5
+  },
+  {
+   "es": "armadura-escamas",
+   "en": "scale-armor",
+   "funciones": 5
+  },
+  {
+   "es": "armadura-malla",
+   "en": "chainmail-armor",
+   "funciones": 5
+  },
+  {
+   "es": "armadura-placas",
+   "en": "plate-armor",
+   "funciones": 5
+  },
+  {
+   "es": "armadura-obsidiana",
+   "en": "obsidian-armor",
+   "funciones": 5
+  },
+  {
+   "es": "pocion-vida",
+   "en": "health-potion",
+   "funciones": 4
+  },
+  {
+   "es": "pocion-mana",
+   "en": "mana-potion",
+   "funciones": 4
+  },
+  {
+   "es": "pocion-velocidad",
+   "en": "speed-potion",
+   "funciones": 4
+  },
+  {
+   "es": "pocion-fuerza",
+   "en": "strength-potion",
+   "funciones": 4
+  },
+  {
+   "es": "pocion-escudo",
+   "en": "shield-potion",
+   "funciones": 4
+  },
+  {
+   "es": "pocion-antidoto",
+   "en": "antidote-potion",
+   "funciones": 4
   }
  ],
  "registro": {
   "meta": 1506,
   "total": 1514,
-  "listas": 975,
-  "en_camino": 539,
+  "listas": 1075,
+  "en_camino": 439,
   "indice": "https://brakvo.pages.dev/registro/indice.json",
   "categorias": [
    {

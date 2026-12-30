@@ -126,6 +126,9 @@ var runtimeLibreriasTanda15 []byte
 //go:embed librerias_tanda16.go
 var runtimeLibreriasTanda16 []byte
 
+//go:embed librerias_tanda17.go
+var runtimeLibreriasTanda17 []byte
+
 const payloadMagic = "BRAKVO-PAYLOAD-v1\n"
 
 // embeddedPayload detecta un programa .brakvo anexado a este ejecutable
@@ -345,7 +348,7 @@ func compileProgramBase(src []byte, outPath string, opts compileOptions, baseDir
 	files := map[string][]byte{
 		"core.go": runtimeCore, "types.go": runtimeTypes, "concurrencia.go": runtimeConcurrencia,
 		"comodidad.go": runtimeComodidad, "velocidad.go": runtimeVelocidad, "bibliotecas.go": runtimeBibliotecas,
-		"librerias_fuente.go": runtimeLibreriasFuente, "librerias_tanda2.go": runtimeLibreriasTanda2, "librerias_tanda3.go": runtimeLibreriasTanda3, "librerias_tanda4.go": runtimeLibreriasTanda4, "librerias_tanda5.go": runtimeLibreriasTanda5, "librerias_tanda6.go": runtimeLibreriasTanda6, "librerias_tanda7.go": runtimeLibreriasTanda7, "librerias_tanda8.go": runtimeLibreriasTanda8, "librerias_tanda9.go": runtimeLibreriasTanda9, "librerias_tanda10.go": runtimeLibreriasTanda10, "librerias_tanda11.go": runtimeLibreriasTanda11, "librerias_tanda12.go": runtimeLibreriasTanda12, "librerias_tanda13.go": runtimeLibreriasTanda13, "librerias_tanda14.go": runtimeLibreriasTanda14, "librerias_tanda15.go": runtimeLibreriasTanda15, "librerias_tanda16.go": runtimeLibreriasTanda16,
+		"librerias_fuente.go": runtimeLibreriasFuente, "librerias_tanda2.go": runtimeLibreriasTanda2, "librerias_tanda3.go": runtimeLibreriasTanda3, "librerias_tanda4.go": runtimeLibreriasTanda4, "librerias_tanda5.go": runtimeLibreriasTanda5, "librerias_tanda6.go": runtimeLibreriasTanda6, "librerias_tanda7.go": runtimeLibreriasTanda7, "librerias_tanda8.go": runtimeLibreriasTanda8, "librerias_tanda9.go": runtimeLibreriasTanda9, "librerias_tanda10.go": runtimeLibreriasTanda10, "librerias_tanda11.go": runtimeLibreriasTanda11, "librerias_tanda12.go": runtimeLibreriasTanda12, "librerias_tanda13.go": runtimeLibreriasTanda13, "librerias_tanda14.go": runtimeLibreriasTanda14, "librerias_tanda15.go": runtimeLibreriasTanda15, "librerias_tanda16.go": runtimeLibreriasTanda16, "librerias_tanda17.go": runtimeLibreriasTanda17,
 		"batteries.go": runtimeBatteries, "dialect.go": runtimeDialect,
 		"compile.go": runtimeCompile, "format.go": runtimeFormat,
 		"transpile.go": runtimeTranspile, "modulos.go": runtimeModulos,

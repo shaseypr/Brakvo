@@ -89,7 +89,6 @@ funcion acepta(mapa, tipo) {
 sea create = crear
 sea get = obtener
 sea content_type = tipo_contenido
-sea cache_control = cache_control
 sea accepts = acepta
 
 prueba "encabezados" {

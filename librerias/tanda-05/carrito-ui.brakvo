@@ -36,7 +36,6 @@ funcion resumen(items) {
     retorna {"total": total(items), "cantidad": cantidad_items(items), "productos": largo(items)}
 }
 
-sea total = total
 sea item_count = cantidad_items
 sea add = agregar
 sea remove = quitar

@@ -3,10 +3,10 @@
    v82 velocidad: precache solo la cáscara (home/motor/editor); cada página
    visitada se guarda al momento y queda disponible sin internet. */
 'use strict';
-var CACHE = 'brakvo-v174-librerias-tanda17';
+var CACHE = 'brakvo-v175-librerias-todas';
 var ESTATICOS = [
   '/', '/gate.js', '/brakvo-engine.js', '/stats.js', '/organizado.css', '/organizado.js', '/compartir-afiliado.js', '/tienda.html',
-  '/inicio.html', '/club.html', '/editor.html', '/generar-apk.js', '/assets-numeros.js', '/compatibilidad.js', '/librerias-vivas.js', '/plataformas-vivas.js', '/persona-humana.js', '/cuenta.html', '/perfil.html', '/apps.html', '/plataformas.html',
+  '/inicio.html', '/club.html', '/editor.html', '/generar-apk.js', '/assets-numeros.js', '/compatibilidad.js', '/librerias-vivas.js', '/librerias-catalogo.js', '/librerias.html', '/plataformas-vivas.js', '/persona-humana.js', '/cuenta.html', '/perfil.html', '/apps.html', '/plataformas.html',
   '/manifest.webmanifest', '/logo-mini.webp', '/icono-mini.webp',
   '/icono-192.png', '/icono-512.png', '/apple-touch-icon.png',
   '/icono.png', '/logo.png', '/favicon.ico'
@@ -24,7 +24,7 @@ self.addEventListener('fetch', function (e) {
   if (e.request.method !== 'GET') return;
   // Compra, precios y Amanita: siempre red primero, nunca copia vieja.
   var esJuego = /plataformas\.html$/.test(url.pathname) || url.pathname.indexOf('brakvo-engine.js') !== -1;
-  var fresco = url.pathname.indexOf('descargas') !== -1 || url.pathname.indexOf('precios') !== -1 || url.pathname.indexOf('tienda') !== -1 || url.pathname.indexOf('gracias') !== -1 ||
+  var fresco = url.pathname.indexOf('librerias') !== -1 || url.pathname.indexOf('descargas') !== -1 || url.pathname.indexOf('precios') !== -1 || url.pathname.indexOf('tienda') !== -1 || url.pathname.indexOf('gracias') !== -1 ||
                esJuego || e.request.mode === 'navigate' ||
                url.origin !== self.location.origin;
   if (fresco) {

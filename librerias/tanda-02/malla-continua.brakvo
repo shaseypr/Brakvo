@@ -50,8 +50,6 @@ funcion pose(tiempo) {
 sea bones = huesos
 sea bone_position = posicion_hueso
 sea skin_weight = peso_piel
-sea pose = pose
-
 prueba "malla-continua" {
     afirma largo(huesos()) == 17
     afirma huesos()[0] == "cadera"

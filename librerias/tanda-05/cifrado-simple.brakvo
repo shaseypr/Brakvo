@@ -59,7 +59,6 @@ funcion nota() {
 
 sea caesar = cesar
 sea decode_caesar = des_cesar
-sea xor = xor
 sea note = nota
 
 prueba "cifrado-simple" {

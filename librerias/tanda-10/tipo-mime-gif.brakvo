@@ -55,8 +55,6 @@ sea is_binary = es_binario
 sea is_text = es_texto
 sea matches_extension = coincide_extension
 
-sea category = categoria
-
 prueba "tipo-mime-gif" {
     afirma tipo() == "image/gif"
     afirma type() == "image/gif"

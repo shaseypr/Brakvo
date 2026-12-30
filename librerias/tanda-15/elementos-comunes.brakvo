@@ -1,0 +1,48 @@
+// brakvo:es
+// modulo: elementos-comunes | common-elements | funciones: simbolo_de=symbol_of, numero_de=atomic_number_of, elemento_por_simbolo=element_by_symbol, lista=list, quiz=quiz
+// Elementos químicos comunes: símbolo y número atómico correctos, con quiz con semilla.
+
+funcion _datos() { retorna [["Hidrógeno", "H", 1], ["Carbono", "C", 6], ["Nitrógeno", "N", 7], ["Oxígeno", "O", 8], ["Sodio", "Na", 11], ["Magnesio", "Mg", 12], ["Aluminio", "Al", 13], ["Silicio", "Si", 14], ["Fósforo", "P", 15], ["Azufre", "S", 16], ["Cloro", "Cl", 17], ["Potasio", "K", 19], ["Calcio", "Ca", 20], ["Hierro", "Fe", 26], ["Cobre", "Cu", 29], ["Zinc", "Zn", 30], ["Plata", "Ag", 47], ["Oro", "Au", 79]] }
+funcion simbolo_de(nombre) {
+    para e en _datos() { si e[0] == nombre { retorna e[1] } }
+    retorna ""
+}
+funcion numero_de(nombre) {
+    para e en _datos() { si e[0] == nombre { retorna e[2] } }
+    retorna 0
+}
+funcion elemento_por_simbolo(simbolo) {
+    para e en _datos() { si e[1] == simbolo { retorna e[0] } }
+    retorna ""
+}
+funcion lista() { retorna _datos() }
+funcion quiz(semilla) {
+    sea d = _datos()
+    sea i = (entero(absoluto(semilla)) * 37 + 11) % largo(d)
+    sea pos = entero(absoluto(semilla)) % 3
+    sea opciones = [d[(i + 1) % largo(d)][1], d[(i + 2) % largo(d)][1], d[(i + 3) % largo(d)][1]]
+    opciones[pos] = d[i][1]
+    retorna {"pregunta": "¿Cuál es el símbolo de " + d[i][0] + "?", "respuesta": d[i][1], "opciones": opciones}
+}
+
+sea symbol_of = simbolo_de
+sea atomic_number_of = numero_de
+sea element_by_symbol = elemento_por_simbolo
+sea list = lista
+
+prueba "elementos-comunes" {
+    afirma largo(lista()) == 18
+    afirma lista()[0] == ["Hidrógeno", "H", 1]
+    afirma lista()[17] == ["Oro", "Au", 79]
+    afirma simbolo_de("Hidrógeno") == "H" && numero_de("Hidrógeno") == 1
+    afirma simbolo_de("Oro") == "Au" && numero_de("Oro") == 79
+    afirma elemento_por_simbolo("H") == "Hidrógeno" && elemento_por_simbolo("Au") == "Oro"
+    afirma simbolo_de("NoExiste") == "" && numero_de("NoExiste") == 0 && elemento_por_simbolo("Xx") == ""
+    afirma quiz(7)["respuesta"] == simbolo_de(elemento_por_simbolo(quiz(7)["respuesta"]))
+    afirma largo(quiz(7)["opciones"]) == 3
+    afirma quiz(7)["opciones"][0] != quiz(7)["opciones"][1] && quiz(7)["opciones"][1] != quiz(7)["opciones"][2] && quiz(7)["opciones"][0] != quiz(7)["opciones"][2]
+    afirma quiz(7)["opciones"][0] == quiz(7)["respuesta"] || quiz(7)["opciones"][1] == quiz(7)["respuesta"] || quiz(7)["opciones"][2] == quiz(7)["respuesta"]
+    afirma quiz(7) == quiz(7) && numero_de(elemento_por_simbolo(quiz(3)["respuesta"])) > 0
+    afirma symbol_of("Hidrógeno") == "H" && atomic_number_of("Oro") == 79
+    afirma element_by_symbol("H") == "Hidrógeno" && largo(list()) == 18
+}

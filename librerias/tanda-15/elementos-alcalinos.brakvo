@@ -1,0 +1,48 @@
+// brakvo:es
+// modulo: elementos-alcalinos | alkali-metals | funciones: simbolo_de=symbol_of, numero_de=atomic_number_of, elemento_por_simbolo=element_by_symbol, lista=list, quiz=quiz
+// Elementos químicos metales alcalinos: símbolo y número atómico correctos, con quiz con semilla.
+
+funcion _datos() { retorna [["Litio", "Li", 3], ["Sodio", "Na", 11], ["Potasio", "K", 19], ["Rubidio", "Rb", 37], ["Cesio", "Cs", 55], ["Francio", "Fr", 87]] }
+funcion simbolo_de(nombre) {
+    para e en _datos() { si e[0] == nombre { retorna e[1] } }
+    retorna ""
+}
+funcion numero_de(nombre) {
+    para e en _datos() { si e[0] == nombre { retorna e[2] } }
+    retorna 0
+}
+funcion elemento_por_simbolo(simbolo) {
+    para e en _datos() { si e[1] == simbolo { retorna e[0] } }
+    retorna ""
+}
+funcion lista() { retorna _datos() }
+funcion quiz(semilla) {
+    sea d = _datos()
+    sea i = (entero(absoluto(semilla)) * 37 + 11) % largo(d)
+    sea pos = entero(absoluto(semilla)) % 3
+    sea opciones = [d[(i + 1) % largo(d)][1], d[(i + 2) % largo(d)][1], d[(i + 3) % largo(d)][1]]
+    opciones[pos] = d[i][1]
+    retorna {"pregunta": "¿Cuál es el símbolo de " + d[i][0] + "?", "respuesta": d[i][1], "opciones": opciones}
+}
+
+sea symbol_of = simbolo_de
+sea atomic_number_of = numero_de
+sea element_by_symbol = elemento_por_simbolo
+sea list = lista
+
+prueba "elementos-alcalinos" {
+    afirma largo(lista()) == 6
+    afirma lista()[0] == ["Litio", "Li", 3]
+    afirma lista()[5] == ["Francio", "Fr", 87]
+    afirma simbolo_de("Litio") == "Li" && numero_de("Litio") == 3
+    afirma simbolo_de("Francio") == "Fr" && numero_de("Francio") == 87
+    afirma elemento_por_simbolo("Li") == "Litio" && elemento_por_simbolo("Fr") == "Francio"
+    afirma simbolo_de("NoExiste") == "" && numero_de("NoExiste") == 0 && elemento_por_simbolo("Xx") == ""
+    afirma quiz(7)["respuesta"] == simbolo_de(elemento_por_simbolo(quiz(7)["respuesta"]))
+    afirma largo(quiz(7)["opciones"]) == 3
+    afirma quiz(7)["opciones"][0] != quiz(7)["opciones"][1] && quiz(7)["opciones"][1] != quiz(7)["opciones"][2] && quiz(7)["opciones"][0] != quiz(7)["opciones"][2]
+    afirma quiz(7)["opciones"][0] == quiz(7)["respuesta"] || quiz(7)["opciones"][1] == quiz(7)["respuesta"] || quiz(7)["opciones"][2] == quiz(7)["respuesta"]
+    afirma quiz(7) == quiz(7) && numero_de(elemento_por_simbolo(quiz(3)["respuesta"])) > 0
+    afirma symbol_of("Litio") == "Li" && atomic_number_of("Francio") == 87
+    afirma element_by_symbol("Li") == "Litio" && largo(list()) == 6
+}

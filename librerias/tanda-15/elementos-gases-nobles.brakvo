@@ -1,0 +1,48 @@
+// brakvo:es
+// modulo: elementos-gases-nobles | noble-gases | funciones: simbolo_de=symbol_of, numero_de=atomic_number_of, elemento_por_simbolo=element_by_symbol, lista=list, quiz=quiz
+// Elementos químicos gases nobles: símbolo y número atómico correctos, con quiz con semilla.
+
+funcion _datos() { retorna [["Helio", "He", 2], ["Neón", "Ne", 10], ["Argón", "Ar", 18], ["Kriptón", "Kr", 36], ["Xenón", "Xe", 54], ["Radón", "Rn", 86]] }
+funcion simbolo_de(nombre) {
+    para e en _datos() { si e[0] == nombre { retorna e[1] } }
+    retorna ""
+}
+funcion numero_de(nombre) {
+    para e en _datos() { si e[0] == nombre { retorna e[2] } }
+    retorna 0
+}
+funcion elemento_por_simbolo(simbolo) {
+    para e en _datos() { si e[1] == simbolo { retorna e[0] } }
+    retorna ""
+}
+funcion lista() { retorna _datos() }
+funcion quiz(semilla) {
+    sea d = _datos()
+    sea i = (entero(absoluto(semilla)) * 37 + 11) % largo(d)
+    sea pos = entero(absoluto(semilla)) % 3
+    sea opciones = [d[(i + 1) % largo(d)][1], d[(i + 2) % largo(d)][1], d[(i + 3) % largo(d)][1]]
+    opciones[pos] = d[i][1]
+    retorna {"pregunta": "¿Cuál es el símbolo de " + d[i][0] + "?", "respuesta": d[i][1], "opciones": opciones}
+}
+
+sea symbol_of = simbolo_de
+sea atomic_number_of = numero_de
+sea element_by_symbol = elemento_por_simbolo
+sea list = lista
+
+prueba "elementos-gases-nobles" {
+    afirma largo(lista()) == 6
+    afirma lista()[0] == ["Helio", "He", 2]
+    afirma lista()[5] == ["Radón", "Rn", 86]
+    afirma simbolo_de("Helio") == "He" && numero_de("Helio") == 2
+    afirma simbolo_de("Radón") == "Rn" && numero_de("Radón") == 86
+    afirma elemento_por_simbolo("He") == "Helio" && elemento_por_simbolo("Rn") == "Radón"
+    afirma simbolo_de("NoExiste") == "" && numero_de("NoExiste") == 0 && elemento_por_simbolo("Xx") == ""
+    afirma quiz(7)["respuesta"] == simbolo_de(elemento_por_simbolo(quiz(7)["respuesta"]))
+    afirma largo(quiz(7)["opciones"]) == 3
+    afirma quiz(7)["opciones"][0] != quiz(7)["opciones"][1] && quiz(7)["opciones"][1] != quiz(7)["opciones"][2] && quiz(7)["opciones"][0] != quiz(7)["opciones"][2]
+    afirma quiz(7)["opciones"][0] == quiz(7)["respuesta"] || quiz(7)["opciones"][1] == quiz(7)["respuesta"] || quiz(7)["opciones"][2] == quiz(7)["respuesta"]
+    afirma quiz(7) == quiz(7) && numero_de(elemento_por_simbolo(quiz(3)["respuesta"])) > 0
+    afirma symbol_of("Helio") == "He" && atomic_number_of("Radón") == 86
+    afirma element_by_symbol("He") == "Helio" && largo(list()) == 6
+}

@@ -1,0 +1,29 @@
+// brakvo:es
+// modulo: cortocircuito | circuit-breaker | funciones: debe_abrir=should_open, estado=state, tiempo_enfriamiento=cooldown_seconds
+// Cortocircuito: abre si los fallos son >= 50% con un minimo de 10 peticiones. Abierto deja pasar una prueba tras 30 s de enfriamiento (semiabierto); si no abre, cerrado.
+funcion tiempo_enfriamiento() { retorna 30 }
+funcion debe_abrir(peticiones, fallos) {
+    si peticiones < 10 { retorna falso }
+    retorna fallos / peticiones >= 0.5
+}
+funcion estado(peticiones, fallos, segundos_desde_apertura) {
+    si debe_abrir(peticiones, fallos) == falso { retorna "cerrado" }
+    si segundos_desde_apertura >= tiempo_enfriamiento() { retorna "semiabierto" }
+    retorna "abierto"
+}
+sea should_open = debe_abrir
+sea state = estado
+sea cooldown_seconds = tiempo_enfriamiento
+prueba "cortocircuito" {
+    afirma debe_abrir(20, 10)
+    afirma debe_abrir(20, 9) == falso
+    afirma debe_abrir(9, 9) == falso
+    afirma debe_abrir(10, 5)
+    afirma debe_abrir(100, 80)
+    afirma estado(20, 15, 5) == "abierto"
+    afirma estado(20, 15, 30) == "semiabierto"
+    afirma estado(20, 2, 0) == "cerrado"
+    afirma tiempo_enfriamiento() == 30
+    afirma state(20, 15, 5) == "abierto"
+    afirma cooldown_seconds() == 30
+}

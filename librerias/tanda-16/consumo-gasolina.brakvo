@@ -1,0 +1,31 @@
+// brakvo:es
+// modulo: consumo-gasolina | fuel-consumption | funciones: mpg=mpg, galones_para=gallons_for, costo_viaje=trip_cost, litros_a_galones=liters_to_gallons
+// Gasolina: mpg = millas/galones; galones = millas/mpg; costo = galones x precio; 1 galon = 3.78541 litros.
+funcion mpg(millas, galones) {
+    si galones <= 0 { retorna 0 }
+    retorna millas / galones
+}
+funcion galones_para(millas, rendimiento_mpg) {
+    si rendimiento_mpg <= 0 { retorna 0 }
+    retorna millas / rendimiento_mpg
+}
+funcion costo_viaje(millas, rendimiento_mpg, precio_galon) {
+    retorna galones_para(millas, rendimiento_mpg) * precio_galon
+}
+funcion litros_a_galones(litros) { retorna litros / 3.78541 }
+sea gallons_for = galones_para
+sea trip_cost = costo_viaje
+sea liters_to_gallons = litros_a_galones
+prueba "consumo-gasolina" {
+    afirma mpg(300, 10) == 30
+    afirma mpg(300, 0) == 0
+    afirma galones_para(300, 30) == 10
+    afirma galones_para(150, 25) == 6
+    afirma costo_viaje(300, 30, 3.5) == 35
+    afirma costo_viaje(100, 25, 4) == 16
+    afirma absoluto(litros_a_galones(3.78541) - 1) < 0.001
+    afirma absoluto(litros_a_galones(37.8541) - 10) < 0.001
+    afirma galones_para(300, mpg(300, 10)) == 10
+    afirma gallons_for(300, 30) == 10
+    afirma trip_cost(300, 30, 3.5) == 35
+}

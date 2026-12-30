@@ -1,0 +1,37 @@
+// brakvo:es
+// modulo: domino-parejas-pr | pr-domino-pairs | funciones: puntos_mano=hand_points, gana_mano=wins_hand, faltan=points_needed, es_capicua=is_capicua, es_doble=is_double
+// Domino en parejas estilo PR: la mano se cuenta sumando los puntos de las fichas que quedan (lista de fichas [a, b]); la partida suele ser a 200 puntos. Capicua: ficha no doble que encaja en los dos extremos a la vez. Doble: ficha con los dos lados iguales.
+funcion puntos_mano(fichas) {
+    sea suma = 0
+    para i en 0..largo(fichas) { suma = suma + fichas[i][0] + fichas[i][1] }
+    retorna suma
+}
+funcion gana_mano(puntos_pareja) { retorna puntos_pareja >= 200 }
+funcion faltan(puntos_pareja) { retorna maximo(0, 200 - puntos_pareja) }
+funcion es_capicua(extremo_izquierdo, extremo_derecho, ficha_a, ficha_b) {
+    si ficha_a == ficha_b { retorna falso }
+    retorna (ficha_a == extremo_izquierdo && ficha_b == extremo_derecho) || (ficha_b == extremo_izquierdo && ficha_a == extremo_derecho)
+}
+funcion es_doble(ficha_a, ficha_b) { retorna ficha_a == ficha_b }
+sea hand_points = puntos_mano
+sea wins_hand = gana_mano
+sea points_needed = faltan
+sea is_capicua = es_capicua
+sea is_double = es_doble
+prueba "domino-parejas-pr" {
+    afirma puntos_mano([[6, 6], [5, 3]]) == 20
+    afirma puntos_mano([[0, 0]]) == 0
+    afirma puntos_mano([]) == 0
+    afirma puntos_mano([[6, 5], [4, 4], [2, 1]]) == 22
+    afirma gana_mano(200)
+    afirma gana_mano(199) == falso
+    afirma faltan(150) == 50
+    afirma faltan(210) == 0
+    afirma es_capicua(3, 5, 5, 3)
+    afirma es_capicua(3, 5, 3, 3) == falso
+    afirma es_capicua(3, 5, 3, 4) == falso
+    afirma es_doble(6, 6)
+    afirma es_doble(6, 5) == falso
+    afirma hand_points([[6, 6], [5, 3]]) == 20
+    afirma points_needed(180) == 20
+}

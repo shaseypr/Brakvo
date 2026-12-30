@@ -1,0 +1,22 @@
+// brakvo:es
+// modulo: energia-hogar | home-energy | funciones: kwh=kwh, costo=cost, costo_mensual=monthly_cost, amperios=amps
+// Energia del hogar: kWh = vatios x horas / 1000; costo = kWh x precio por kWh; mensual = 30 dias; amperios = vatios / 120 V (voltaje residencial tipico en PR/EEUU).
+funcion kwh(vatios, horas) { retorna vatios * horas / 1000.0 }
+funcion costo(vatios, horas, precio_kwh) { retorna kwh(vatios, horas) * precio_kwh }
+funcion costo_mensual(vatios, horas_dia, precio_kwh) { retorna costo(vatios, horas_dia, precio_kwh) * 30 }
+funcion amperios(vatios) { retorna vatios / 120.0 }
+sea cost = costo
+sea monthly_cost = costo_mensual
+sea amps = amperios
+prueba "energia-hogar" {
+    afirma kwh(1000, 1) == 1
+    afirma kwh(100, 10) == 1
+    afirma absoluto(kwh(1500, 2) - 3) < 0.0001
+    afirma absoluto(costo(1000, 10, 0.25) - 2.5) < 0.0001
+    afirma absoluto(costo_mensual(100, 5, 0.25) - 3.75) < 0.0001
+    afirma amperios(1200) == 10
+    afirma amperios(120) == 1
+    afirma amperios(0) == 0
+    afirma absoluto(cost(1000, 10, 0.25) - 2.5) < 0.0001
+    afirma amps(1200) == 10
+}

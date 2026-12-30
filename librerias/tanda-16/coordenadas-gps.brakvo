@@ -1,0 +1,43 @@
+// brakvo:es
+// modulo: coordenadas-gps | gps-coordinates | funciones: a_dms=to_dms, desde_dms=from_dms, latitud_valida=valid_latitude, longitud_valida=valid_longitude
+// Coordenadas GPS: decimal a grados/minutos/segundos con signo aparte (segundos redondeados a 2 decimales) y vuelta: signo*(grados+minutos/60+segundos/3600). Latitud valida -90..90, longitud -180..180.
+funcion a_dms(decimal) {
+    sea signo = 1
+    si decimal < 0 { signo = -1 }
+    sea v = absoluto(decimal)
+    sea grados = entero(v)
+    sea resto_min = (v - grados) * 60.0
+    sea minutos = entero(resto_min)
+    sea segundos = entero((resto_min - minutos) * 60.0 * 100.0 + 0.5) / 100.0
+    si segundos >= 60 { segundos = 0
+        minutos = minutos + 1 }
+    si minutos >= 60 { minutos = 0
+        grados = grados + 1 }
+    retorna {"signo": signo, "grados": grados, "minutos": minutos, "segundos": segundos}
+}
+funcion desde_dms(grados, minutos, segundos, signo) {
+    retorna signo * (absoluto(grados) + minutos / 60.0 + segundos / 3600.0)
+}
+funcion latitud_valida(lat) { retorna lat >= -90 && lat <= 90 }
+funcion longitud_valida(lon) { retorna lon >= -180 && lon <= 180 }
+sea to_dms = a_dms
+sea from_dms = desde_dms
+sea valid_latitude = latitud_valida
+sea valid_longitude = longitud_valida
+prueba "coordenadas-gps" {
+    afirma a_dms(18.5)["grados"] == 18
+    afirma a_dms(18.5)["minutos"] == 30
+    afirma a_dms(18.5)["segundos"] == 0
+    afirma a_dms(-66.25)["signo"] == -1
+    afirma a_dms(-66.25)["grados"] == 66
+    afirma a_dms(-66.25)["minutos"] == 15
+    afirma desde_dms(18, 30, 0, 1) == 18.5
+    afirma desde_dms(66, 15, 0, -1) == -66.25
+    afirma absoluto(desde_dms(a_dms(18.4655)["grados"], a_dms(18.4655)["minutos"], a_dms(18.4655)["segundos"], a_dms(18.4655)["signo"]) - 18.4655) < 0.001
+    afirma latitud_valida(90) && latitud_valida(-90)
+    afirma latitud_valida(91) == falso
+    afirma longitud_valida(180) && longitud_valida(-180)
+    afirma longitud_valida(181) == falso
+    afirma from_dms(18, 30, 0, 1) == 18.5
+    afirma to_dms(18.5)["minutos"] == 30
+}

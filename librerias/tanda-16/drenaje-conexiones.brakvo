@@ -1,0 +1,26 @@
+// brakvo:es
+// modulo: drenaje-conexiones | connection-draining | funciones: tiempo_espera=wait_seconds, completo=is_complete, intervalo_revision=check_interval_seconds
+// Drenaje: tiempo para vaciar = techo(conexiones/ritmo_por_seg) segundos, con tope de 120 s. Completo cuando no quedan conexiones; se revisa cada 5 s.
+funcion _techo(v) { si v == entero(v) { retorna entero(v) } retorna entero(v) + 1 }
+funcion tiempo_espera(conexiones, ritmo_por_seg) {
+    si conexiones <= 0 { retorna 0 }
+    si ritmo_por_seg <= 0 { retorna 120 }
+    retorna minimo(120, _techo(conexiones / ritmo_por_seg))
+}
+funcion completo(conexiones) { retorna conexiones <= 0 }
+funcion intervalo_revision() { retorna 5 }
+sea wait_seconds = tiempo_espera
+sea is_complete = completo
+sea check_interval_seconds = intervalo_revision
+prueba "drenaje-conexiones" {
+    afirma tiempo_espera(100, 10) == 10
+    afirma tiempo_espera(105, 10) == 11
+    afirma tiempo_espera(0, 10) == 0
+    afirma tiempo_espera(10000, 10) == 120
+    afirma tiempo_espera(50, 0) == 120
+    afirma completo(0)
+    afirma completo(3) == falso
+    afirma intervalo_revision() == 5
+    afirma wait_seconds(100, 10) == 10
+    afirma check_interval_seconds() == 5
+}

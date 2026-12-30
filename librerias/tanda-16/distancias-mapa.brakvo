@@ -1,0 +1,105 @@
+// brakvo:es
+// modulo: distancias-mapa | map-distances | funciones: km_entre=km_between, millas_entre=miles_between, rumbo_grados=bearing_degrees, punto_medio=midpoint, dentro_radio=within_radius
+// Distancias en el mapa con haversine, radio terrestre 6371 km: a = sen2(dlat/2)+cos(lat1)cos(lat2)sen2(dlon/2), km = 2*6371*asen(raiz(a)). Rumbo inicial con atan2, punto medio esferico [lat, lon], dentro_radio compara km con el radio.
+funcion _pi() { retorna 3.141592653589793 }
+funcion _rad(grados) { retorna grados * _pi() / 180.0 }
+funcion _grados(radianes) { retorna radianes * 180.0 / _pi() }
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea r = x / 2.0 + 0.5
+    para i en 0..40 { r = (r + x / r) / 2.0 }
+    retorna r
+}
+funcion _seno(x) {
+    sea suma = x
+    sea termino = x
+    para n en 1..14 {
+        termino = termino * (0.0 - x * x) / ((2 * n) * (2 * n + 1))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _coseno(x) {
+    sea suma = 1.0
+    sea termino = 1.0
+    para n en 1..14 {
+        termino = termino * (0.0 - x * x) / ((2 * n - 1) * (2 * n))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _atan(x) {
+    si x < 0 { retorna 0.0 - _atan(0.0 - x) }
+    si x > 1 { retorna _pi() / 2.0 - _atan(1.0 / x) }
+    sea factor = 1.0
+    sea v = x
+    para i en 0..3 {
+        v = v / (1.0 + _raiz(1.0 + v * v))
+        factor = factor * 2.0
+    }
+    sea suma = v
+    sea termino = v
+    para n en 1..12 {
+        termino = termino * (0.0 - v * v)
+        suma = suma + termino / (2 * n + 1)
+    }
+    retorna factor * suma
+}
+funcion _atan2(y, x) {
+    si x > 0 { retorna _atan(y / x) }
+    si x < 0 && y >= 0 { retorna _atan(y / x) + _pi() }
+    si x < 0 { retorna _atan(y / x) - _pi() }
+    si y > 0 { retorna _pi() / 2.0 }
+    si y < 0 { retorna 0.0 - _pi() / 2.0 }
+    retorna 0
+}
+funcion km_entre(lat1, lon1, lat2, lon2) {
+    sea dlat = _rad(lat2 - lat1)
+    sea dlon = _rad(lon2 - lon1)
+    sea s1 = _seno(dlat / 2.0)
+    sea s2 = _seno(dlon / 2.0)
+    sea a = s1 * s1 + _coseno(_rad(lat1)) * _coseno(_rad(lat2)) * s2 * s2
+    si a > 1 { a = 1 }
+    retorna 2.0 * 6371.0 * _atan2(_raiz(a), _raiz(1.0 - a))
+}
+funcion millas_entre(lat1, lon1, lat2, lon2) {
+    retorna km_entre(lat1, lon1, lat2, lon2) / 1.609344
+}
+funcion rumbo_grados(lat1, lon1, lat2, lon2) {
+    sea dlon = _rad(lon2 - lon1)
+    sea y = _seno(dlon) * _coseno(_rad(lat2))
+    sea x = _coseno(_rad(lat1)) * _seno(_rad(lat2)) - _seno(_rad(lat1)) * _coseno(_rad(lat2)) * _coseno(dlon)
+    sea r = _grados(_atan2(y, x))
+    mientras r < 0 { r = r + 360.0 }
+    retorna r
+}
+funcion punto_medio(lat1, lon1, lat2, lon2) {
+    sea dlon = _rad(lon2 - lon1)
+    sea bx = _coseno(_rad(lat2)) * _coseno(dlon)
+    sea by = _coseno(_rad(lat2)) * _seno(dlon)
+    sea lat_m = _atan2(_seno(_rad(lat1)) + _seno(_rad(lat2)), _raiz((_coseno(_rad(lat1)) + bx) * (_coseno(_rad(lat1)) + bx) + by * by))
+    sea lon_m = _rad(lon1) + _atan2(by, _coseno(_rad(lat1)) + bx)
+    retorna [_grados(lat_m), _grados(lon_m)]
+}
+funcion dentro_radio(lat1, lon1, lat2, lon2, radio_km) {
+    retorna km_entre(lat1, lon1, lat2, lon2) <= radio_km
+}
+sea km_between = km_entre
+sea miles_between = millas_entre
+sea bearing_degrees = rumbo_grados
+sea midpoint = punto_medio
+sea within_radius = dentro_radio
+prueba "distancias-mapa" {
+    afirma absoluto(km_entre(0, 0, 0, 1) - 111.195) < 0.01
+    afirma absoluto(km_entre(0, 0, 1, 0) - 111.195) < 0.01
+    afirma km_entre(18.2, -66.5, 18.2, -66.5) == 0
+    afirma absoluto(millas_entre(0, 0, 0, 1) - 69.094) < 0.01
+    afirma absoluto(rumbo_grados(0, 0, 1, 0)) < 0.001
+    afirma absoluto(rumbo_grados(0, 0, 0, 1) - 90) < 0.001
+    afirma absoluto(rumbo_grados(0, 0, -1, 0) - 180) < 0.001
+    afirma absoluto(punto_medio(0, 0, 0, 2)[0]) < 0.001
+    afirma absoluto(punto_medio(0, 0, 0, 2)[1] - 1) < 0.001
+    afirma dentro_radio(0, 0, 0, 1, 200)
+    afirma dentro_radio(0, 0, 0, 1, 100) == falso
+    afirma absoluto(km_between(0, 0, 0, 1) - km_entre(0, 0, 0, 1)) < 0.001
+}

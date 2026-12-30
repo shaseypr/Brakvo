@@ -1,0 +1,28 @@
+// brakvo:es
+// modulo: deprecacion-api | api-deprecation | funciones: dias_restantes=days_remaining, esta_deprecada=is_deprecated, aviso=notice
+// Deprecacion por dias ordinales: dias_restantes = retiro - hoy (minimo 0); deprecada desde el anuncio hasta antes del retiro; aviso en texto con los dias que quedan.
+funcion dias_restantes(dia_actual, dia_retiro) {
+    retorna maximo(0, entero(dia_retiro) - entero(dia_actual))
+}
+funcion esta_deprecada(dia_actual, dia_anuncio, dia_retiro) {
+    retorna dia_actual >= dia_anuncio && dia_actual < dia_retiro
+}
+funcion aviso(dia_actual, dia_retiro) {
+    si dia_actual >= dia_retiro { retorna "Ya retirado" }
+    retorna "Se retira en " + texto(dias_restantes(dia_actual, dia_retiro)) + " dias"
+}
+sea days_remaining = dias_restantes
+sea is_deprecated = esta_deprecada
+sea notice = aviso
+prueba "deprecacion-api" {
+    afirma dias_restantes(10, 40) == 30
+    afirma dias_restantes(40, 40) == 0
+    afirma dias_restantes(50, 40) == 0
+    afirma esta_deprecada(20, 10, 40)
+    afirma esta_deprecada(5, 10, 40) == falso
+    afirma esta_deprecada(40, 10, 40) == falso
+    afirma aviso(10, 40) == "Se retira en 30 dias"
+    afirma aviso(40, 40) == "Ya retirado"
+    afirma days_remaining(10, 40) == 30
+    afirma notice(10, 40) == aviso(10, 40)
+}

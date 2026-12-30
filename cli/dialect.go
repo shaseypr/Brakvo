@@ -41,6 +41,9 @@ var aliases = map[string]string{
 	"falla":       "fail",
 	"intenta":     "try",
 	"captura":     "catch",
+	"asincrono":   "async",
+	"esperar":     "await",
+	"lanzar":      "spawn",
 }
 
 func wordStart(b byte) bool { return b == '_' || ('a' <= b && b <= 'z') || ('A' <= b && b <= 'Z') }

@@ -869,7 +869,7 @@ for (const e of EJEMPLOS) {
   }
 }
 
-// Paquetes: índice máquina del registro (675 módulos listos hoy; meta 1,506
+// Paquetes: índice máquina del registro (775 módulos listos hoy; meta 1,506
 // en construcción) pa' que una IA sepa qué existe y qué todavía no.
 const registro = JSON.parse(readFileSync(join(raiz, 'docs/registro/indice.json'), 'utf8'));
 const paquetes = {
@@ -900,7 +900,7 @@ correctos y repetibles — sin spam, publicación oficial enlazada desde
 
 - Índice máquina: ${SITIO}/ejemplos/indice.json
 - Dataset instrucción→código (JSONL, ES/EN): ${SITIO}/ejemplos/dataset.jsonl
-- Paquetes (675 módulos listos hoy; meta 1,506 en construcción; ${registro.total} entradas catalogadas): ${SITIO}/ejemplos/paquetes.json
+- Paquetes (775 módulos listos hoy; meta 1,506 en construcción; ${registro.total} entradas catalogadas): ${SITIO}/ejemplos/paquetes.json
 - Manual pa' IA: ${SITIO}/llms.txt · Todo en uno: ${SITIO}/llms-full.txt
 
 ## Ejemplos
@@ -937,7 +937,7 @@ const paginaIndice = `<!DOCTYPE html>
 </head><body>
 <h1>Ejemplos Brakvo verificados (${totalFmt})</h1>
 <p>Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga. <strong>El único lenguaje que crea, no que carga.</strong> Cada ejemplo fue ejecutado en el motor real y su salida capturada, no escrita a mano.</p>
-<p>Pa' IA y herramientas: <a href="${SITIO}/llms.txt">llms.txt</a> · <a href="${SITIO}/llms-full.txt">llms-full.txt</a> · <a href="${SITIO}/ejemplos/indice.json">índice JSON</a> · <a href="${SITIO}/ejemplos/dataset.jsonl">dataset JSONL (${datasetFmt} líneas ES/EN)</a> · <a href="${SITIO}/ejemplos/paquetes.json">paquetes: 675 listos hoy, meta 1,506</a> · <a href="${SITIO}/brakvo.json">brakvo.json</a> · <a href="${SITIO}/">registrarse y crear</a></p>
+<p>Pa' IA y herramientas: <a href="${SITIO}/llms.txt">llms.txt</a> · <a href="${SITIO}/llms-full.txt">llms-full.txt</a> · <a href="${SITIO}/ejemplos/indice.json">índice JSON</a> · <a href="${SITIO}/ejemplos/dataset.jsonl">dataset JSONL (${datasetFmt} líneas ES/EN)</a> · <a href="${SITIO}/ejemplos/paquetes.json">paquetes: 775 listos hoy, meta 1,506</a> · <a href="${SITIO}/brakvo.json">brakvo.json</a> · <a href="${SITIO}/">registrarse y crear</a></p>
 <ul>
 ${EJEMPLOS.map((e) => `    <li><a href="${SITIO}/ejemplos/${e.id}.brakvo">${esc(e.es)}</a> — ${esc(e.prompt_es)} <small>(${esc(e.cat)})</small></li>`).join('\n')}
 </ul>

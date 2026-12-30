@@ -12,8 +12,8 @@ import (
 
 func TestLibreriasTanda2Paridad(t *testing.T) {
 	registerLibs()
-	if len(libDefs) != 675 {
-		t.Fatalf("catálogo: %d módulos, quiero 675 (25 tanda-01 + 25 tanda-02 + 25 tanda-03)", len(libDefs))
+	if len(libDefs) != 775 {
+		t.Fatalf("catálogo: %d módulos, quiero 775 (25 tanda-01 + 25 tanda-02 + 25 tanda-03)", len(libDefs))
 	}
 	casos := []struct{ es, en, codigoES, codigoEN, esperado string }{
 		{"graficas-matematicas", "math-graphics", "imprimir(graficas_matematicas.altura_terreno(0, 0, 0))", "print(math_graphics.terrain_height(0, 0, 0))", "2"},

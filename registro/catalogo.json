@@ -10608,7 +10608,7 @@
    "descEs": "Validador de ORCID: comprobar dígito/formato, limpiar y formatear.",
    "en": "orcid-validator",
    "es": "validador-orcid",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "es_valido/is_valid",
     "limpiar/clean",
@@ -10623,11 +10623,11 @@
    "descEs": "Ordenamiento por burbuja: ordenar ascendente, descendente y comprobar si ya está ordenado.",
    "en": "bubble-sort",
    "es": "ordenamiento-burbuja",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "ordenar/sort",
-    "descendente/descending",
-    "es_ordenado/is_sorted"
+    "descendente/sort_desc",
+    "esta_ordenado/is_sorted"
    ],
    "version": "0.1.0"
   },
@@ -10638,11 +10638,11 @@
    "descEs": "Ordenamiento por inserción: ordenar ascendente, descendente y comprobar si ya está ordenado.",
    "en": "insertion-sort",
    "es": "ordenamiento-insercion",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "ordenar/sort",
-    "descendente/descending",
-    "es_ordenado/is_sorted"
+    "descendente/sort_desc",
+    "esta_ordenado/is_sorted"
    ],
    "version": "0.1.0"
   },
@@ -10653,11 +10653,11 @@
    "descEs": "Ordenamiento por selección: ordenar ascendente, descendente y comprobar si ya está ordenado.",
    "en": "selection-sort",
    "es": "ordenamiento-seleccion",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "ordenar/sort",
-    "descendente/descending",
-    "es_ordenado/is_sorted"
+    "descendente/sort_desc",
+    "esta_ordenado/is_sorted"
    ],
    "version": "0.1.0"
   },
@@ -10668,11 +10668,11 @@
    "descEs": "Ordenamiento por mezcla (merge): ordenar ascendente, descendente y comprobar si ya está ordenado.",
    "en": "merge-sort",
    "es": "ordenamiento-mezcla",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "ordenar/sort",
-    "descendente/descending",
-    "es_ordenado/is_sorted"
+    "descendente/sort_desc",
+    "esta_ordenado/is_sorted"
    ],
    "version": "0.1.0"
   },
@@ -10683,11 +10683,11 @@
    "descEs": "Ordenamiento por rápido (quick): ordenar ascendente, descendente y comprobar si ya está ordenado.",
    "en": "quick-sort",
    "es": "ordenamiento-rapido",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "ordenar/sort",
-    "descendente/descending",
-    "es_ordenado/is_sorted"
+    "descendente/sort_desc",
+    "esta_ordenado/is_sorted"
    ],
    "version": "0.1.0"
   },
@@ -10698,11 +10698,11 @@
    "descEs": "Ordenamiento por montículo (heap): ordenar ascendente, descendente y comprobar si ya está ordenado.",
    "en": "heap-sort",
    "es": "ordenamiento-monticulo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "ordenar/sort",
-    "descendente/descending",
-    "es_ordenado/is_sorted"
+    "descendente/sort_desc",
+    "esta_ordenado/is_sorted"
    ],
    "version": "0.1.0"
   },
@@ -10713,11 +10713,11 @@
    "descEs": "Ordenamiento por concha (Shell): ordenar ascendente, descendente y comprobar si ya está ordenado.",
    "en": "shell-sort",
    "es": "ordenamiento-concha",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "ordenar/sort",
-    "descendente/descending",
-    "es_ordenado/is_sorted"
+    "descendente/sort_desc",
+    "esta_ordenado/is_sorted"
    ],
    "version": "0.1.0"
   },
@@ -10728,11 +10728,11 @@
    "descEs": "Ordenamiento por conteo (enteros no negativos): ordenar ascendente, descendente y comprobar si ya está ordenado.",
    "en": "counting-sort",
    "es": "ordenamiento-conteo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "ordenar/sort",
-    "descendente/descending",
-    "es_ordenado/is_sorted"
+    "descendente/sort_desc",
+    "esta_ordenado/is_sorted"
    ],
    "version": "0.1.0"
   },
@@ -10743,11 +10743,11 @@
    "descEs": "Ordenamiento por radix (enteros no negativos): ordenar ascendente, descendente y comprobar si ya está ordenado.",
    "en": "radix-sort",
    "es": "ordenamiento-radix",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "ordenar/sort",
-    "descendente/descending",
-    "es_ordenado/is_sorted"
+    "descendente/sort_desc",
+    "esta_ordenado/is_sorted"
    ],
    "version": "0.1.0"
   },
@@ -10758,11 +10758,11 @@
    "descEs": "Ordenamiento por cubetas: ordenar ascendente, descendente y comprobar si ya está ordenado.",
    "en": "bucket-sort",
    "es": "ordenamiento-cubetas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "ordenar/sort",
-    "descendente/descending",
-    "es_ordenado/is_sorted"
+    "descendente/sort_desc",
+    "esta_ordenado/is_sorted"
    ],
    "version": "0.1.0"
   },
@@ -10773,11 +10773,11 @@
    "descEs": "Ordenamiento por gnomo: ordenar ascendente, descendente y comprobar si ya está ordenado.",
    "en": "gnome-sort",
    "es": "ordenamiento-gnomo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "ordenar/sort",
-    "descendente/descending",
-    "es_ordenado/is_sorted"
+    "descendente/sort_desc",
+    "esta_ordenado/is_sorted"
    ],
    "version": "0.1.0"
   },
@@ -10788,11 +10788,11 @@
    "descEs": "Ordenamiento por cóctel (burbuja bidireccional): ordenar ascendente, descendente y comprobar si ya está ordenado.",
    "en": "cocktail-sort",
    "es": "ordenamiento-coctel",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "ordenar/sort",
-    "descendente/descending",
-    "es_ordenado/is_sorted"
+    "descendente/sort_desc",
+    "esta_ordenado/is_sorted"
    ],
    "version": "0.1.0"
   },
@@ -10803,11 +10803,11 @@
    "descEs": "Ordenamiento por peine (comb): ordenar ascendente, descendente y comprobar si ya está ordenado.",
    "en": "comb-sort",
    "es": "ordenamiento-peine",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "ordenar/sort",
-    "descendente/descending",
-    "es_ordenado/is_sorted"
+    "descendente/sort_desc",
+    "esta_ordenado/is_sorted"
    ],
    "version": "0.1.0"
   },
@@ -10818,11 +10818,11 @@
    "descEs": "Ordenamiento por panqueque (volteos de prefijo): ordenar ascendente, descendente y comprobar si ya está ordenado.",
    "en": "pancake-sort",
    "es": "ordenamiento-panqueque",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "ordenar/sort",
-    "descendente/descending",
-    "es_ordenado/is_sorted"
+    "descendente/sort_desc",
+    "esta_ordenado/is_sorted"
    ],
    "version": "0.1.0"
   },
@@ -10833,8 +10833,9 @@
    "descEs": "Búsqueda lineal (cualquier lista): buscar índice, comprobar si contiene y contar apariciones.",
    "en": "linear-search",
    "es": "busqueda-lineal",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
+    "indice/index",
     "buscar/find",
     "contiene/contains",
     "contar/count"
@@ -10848,8 +10849,9 @@
    "descEs": "Búsqueda binaria (lista ordenada): buscar índice, comprobar si contiene y contar apariciones.",
    "en": "binary-search",
    "es": "busqueda-binaria",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
+    "indice/index",
     "buscar/find",
     "contiene/contains",
     "contar/count"
@@ -10863,8 +10865,9 @@
    "descEs": "Búsqueda por salto (lista ordenada): buscar índice, comprobar si contiene y contar apariciones.",
    "en": "jump-search",
    "es": "busqueda-salto",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
+    "indice/index",
     "buscar/find",
     "contiene/contains",
     "contar/count"
@@ -10878,8 +10881,9 @@
    "descEs": "Búsqueda por interpolación (lista ordenada): buscar índice, comprobar si contiene y contar apariciones.",
    "en": "interpolation-search",
    "es": "busqueda-interpolacion",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
+    "indice/index",
     "buscar/find",
     "contiene/contains",
     "contar/count"
@@ -10893,8 +10897,9 @@
    "descEs": "Búsqueda exponencial (lista ordenada): buscar índice, comprobar si contiene y contar apariciones.",
    "en": "exponential-search",
    "es": "busqueda-exponencial",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
+    "indice/index",
     "buscar/find",
     "contiene/contains",
     "contar/count"
@@ -10908,8 +10913,9 @@
    "descEs": "Búsqueda Fibonacci (lista ordenada): buscar índice, comprobar si contiene y contar apariciones.",
    "en": "fibonacci-search",
    "es": "busqueda-fibonacci",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
+    "indice/index",
     "buscar/find",
     "contiene/contains",
     "contar/count"
@@ -10923,8 +10929,9 @@
    "descEs": "Búsqueda ternaria (lista ordenada): buscar índice, comprobar si contiene y contar apariciones.",
    "en": "ternary-search",
    "es": "busqueda-ternaria",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
+    "indice/index",
     "buscar/find",
     "contiene/contains",
     "contar/count"
@@ -10938,8 +10945,9 @@
    "descEs": "Búsqueda con centinela (cualquier lista): buscar índice, comprobar si contiene y contar apariciones.",
    "en": "sentinel-search",
    "es": "busqueda-centinela",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
+    "indice/index",
     "buscar/find",
     "contiene/contains",
     "contar/count"
@@ -10953,7 +10961,7 @@
    "descEs": "Suma de verificación CRC-32 (IEEE): calcular, en hexadecimal y verificar.",
    "en": "crc32-checksum",
    "es": "crc-32",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "calcular/compute",
     "hexadecimal/hex",
@@ -10968,7 +10976,7 @@
    "descEs": "Suma de verificación CRC-16/CCITT-FALSE: calcular, en hexadecimal y verificar.",
    "en": "crc16-checksum",
    "es": "crc-16",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "calcular/compute",
     "hexadecimal/hex",
@@ -10983,7 +10991,7 @@
    "descEs": "Suma de verificación Adler-32: calcular, en hexadecimal y verificar.",
    "en": "adler32-checksum",
    "es": "adler-32",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "calcular/compute",
     "hexadecimal/hex",
@@ -10998,7 +11006,7 @@
    "descEs": "Suma de verificación FNV-1a de 32 bits: calcular, en hexadecimal y verificar.",
    "en": "fnv1a-32-checksum",
    "es": "fnv1a-32",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "calcular/compute",
     "hexadecimal/hex",
@@ -11013,7 +11021,7 @@
    "descEs": "Suma de verificación FNV-1 de 32 bits: calcular, en hexadecimal y verificar.",
    "en": "fnv1-32-checksum",
    "es": "fnv1-32",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "calcular/compute",
     "hexadecimal/hex",
@@ -11028,7 +11036,7 @@
    "descEs": "Suma de verificación djb2: calcular, en hexadecimal y verificar.",
    "en": "djb2-checksum",
    "es": "djb2",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "calcular/compute",
     "hexadecimal/hex",
@@ -11043,7 +11051,7 @@
    "descEs": "Suma de verificación sdbm: calcular, en hexadecimal y verificar.",
    "en": "sdbm-checksum",
    "es": "sdbm",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "calcular/compute",
     "hexadecimal/hex",
@@ -11058,7 +11066,7 @@
    "descEs": "Suma de verificación Jenkins one-at-a-time: calcular, en hexadecimal y verificar.",
    "en": "jenkins-checksum",
    "es": "jenkins",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "calcular/compute",
     "hexadecimal/hex",
@@ -11073,7 +11081,7 @@
    "descEs": "Suma de verificación MurmurHash3 de 32 bits (semilla 0): calcular, en hexadecimal y verificar.",
    "en": "murmur3-32-checksum",
    "es": "murmur3-32",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "calcular/compute",
     "hexadecimal/hex",
@@ -11088,7 +11096,7 @@
    "descEs": "Suma de verificación Fletcher-16: calcular, en hexadecimal y verificar.",
    "en": "fletcher16-checksum",
    "es": "fletcher-16",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "calcular/compute",
     "hexadecimal/hex",
@@ -11103,7 +11111,7 @@
    "descEs": "Suma de verificación xxHash de 32 bits (semilla 0): calcular, en hexadecimal y verificar.",
    "en": "xxhash32-checksum",
    "es": "xxhash-32",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "calcular/compute",
     "hexadecimal/hex",
@@ -11118,11 +11126,11 @@
    "descEs": "Formato de fecha/hora americana MM/DD/AAAA: formatear desde ISO, analizar de vuelta y validar.",
    "en": "american-date-format",
    "es": "fecha-americana",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "formatear/format",
     "analizar/parse",
-    "es_valido/is_valid"
+    "es_valida/is_valid"
    ],
    "version": "0.1.0"
   },
@@ -11133,11 +11141,11 @@
    "descEs": "Formato de fecha/hora europea DD/MM/AAAA: formatear desde ISO, analizar de vuelta y validar.",
    "en": "european-date-format",
    "es": "fecha-europea",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "formatear/format",
     "analizar/parse",
-    "es_valido/is_valid"
+    "es_valida/is_valid"
    ],
    "version": "0.1.0"
   },
@@ -11148,11 +11156,11 @@
    "descEs": "Formato de fecha/hora larga en español: formatear desde ISO, analizar de vuelta y validar.",
    "en": "long-date-format",
    "es": "fecha-larga",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "formatear/format",
     "analizar/parse",
-    "es_valido/is_valid"
+    "es_valida/is_valid"
    ],
    "version": "0.1.0"
   },
@@ -11163,11 +11171,11 @@
    "descEs": "Formato de fecha/hora RFC 2822 (correo): formatear desde ISO, analizar de vuelta y validar.",
    "en": "rfc-2822-date-format",
    "es": "fecha-rfc-2822",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "formatear/format",
     "analizar/parse",
-    "es_valido/is_valid"
+    "es_valida/is_valid"
    ],
    "version": "0.1.0"
   },
@@ -11178,11 +11186,11 @@
    "descEs": "Formato de fecha/hora marca Unix (segundos desde 1970): formatear desde ISO, analizar de vuelta y validar.",
    "en": "unix-timestamp-format",
    "es": "fecha-unix",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "formatear/format",
     "analizar/parse",
-    "es_valido/is_valid"
+    "es_valida/is_valid"
    ],
    "version": "0.1.0"
   },
@@ -11193,11 +11201,11 @@
    "descEs": "Formato de fecha/hora día juliano (JDN): formatear desde ISO, analizar de vuelta y validar.",
    "en": "julian-date-format",
    "es": "fecha-juliana",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "formatear/format",
     "analizar/parse",
-    "es_valido/is_valid"
+    "es_valida/is_valid"
    ],
    "version": "0.1.0"
   },
@@ -11208,11 +11216,11 @@
    "descEs": "Formato de fecha/hora ordinal AAAA-DDD: formatear desde ISO, analizar de vuelta y validar.",
    "en": "ordinal-date-format",
    "es": "fecha-ordinal",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "formatear/format",
     "analizar/parse",
-    "es_valido/is_valid"
+    "es_valida/is_valid"
    ],
    "version": "0.1.0"
   },
@@ -11223,11 +11231,11 @@
    "descEs": "Formato de fecha/hora hora de 12 horas: formatear desde ISO, analizar de vuelta y validar.",
    "en": "twelve-hour-time-format",
    "es": "hora-12-horas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "formatear/format",
     "analizar/parse",
-    "es_valido/is_valid"
+    "es_valida/is_valid"
    ],
    "version": "0.1.0"
   },
@@ -11238,11 +11246,11 @@
    "descEs": "Formato de fecha/hora semana ISO AAAA-Wss-d: formatear desde ISO, analizar de vuelta y validar.",
    "en": "iso-week-date-format",
    "es": "semana-iso",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "formatear/format",
     "analizar/parse",
-    "es_valido/is_valid"
+    "es_valida/is_valid"
    ],
    "version": "0.1.0"
   },
@@ -11253,13 +11261,15 @@
    "descEs": "Componente HTML <a> (enlace) con escapado seguro de texto y atributos.",
    "en": "link-tag",
    "es": "etiqueta-enlace",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "con_clase/with_class",
     "con_id/with_id",
     "atributos_default/default_attrs",
-    "escapar/escape"
+    "escapar/escape",
+    "atributo/attribute",
+    "externo/external"
    ],
    "version": "0.1.0"
   },
@@ -11270,13 +11280,15 @@
    "descEs": "Componente HTML <img> (imagen) con escapado seguro de texto y atributos.",
    "en": "image-tag",
    "es": "etiqueta-imagen",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "con_clase/with_class",
     "con_id/with_id",
     "atributos_default/default_attrs",
-    "escapar/escape"
+    "escapar/escape",
+    "atributo/attribute",
+    "con_dimensiones/with_dimensions"
    ],
    "version": "0.1.0"
   },
@@ -11287,13 +11299,15 @@
    "descEs": "Componente HTML <button> (botón) con escapado seguro de texto y atributos.",
    "en": "button-tag",
    "es": "etiqueta-boton",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "con_clase/with_class",
     "con_id/with_id",
     "atributos_default/default_attrs",
-    "escapar/escape"
+    "escapar/escape",
+    "atributo/attribute",
+    "enviar/submit"
    ],
    "version": "0.1.0"
   },
@@ -11304,13 +11318,15 @@
    "descEs": "Componente HTML <input> (entrada de texto) con escapado seguro de texto y atributos.",
    "en": "input-tag",
    "es": "etiqueta-entrada",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "con_clase/with_class",
     "con_id/with_id",
     "atributos_default/default_attrs",
-    "escapar/escape"
+    "escapar/escape",
+    "atributo/attribute",
+    "con_tipo/with_type"
    ],
    "version": "0.1.0"
   },
@@ -11321,13 +11337,15 @@
    "descEs": "Componente HTML <form> (formulario) con escapado seguro de texto y atributos.",
    "en": "form-tag",
    "es": "etiqueta-formulario",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "con_clase/with_class",
     "con_id/with_id",
     "atributos_default/default_attrs",
-    "escapar/escape"
+    "escapar/escape",
+    "atributo/attribute",
+    "con_campos/with_fields"
    ],
    "version": "0.1.0"
   },
@@ -11338,13 +11356,15 @@
    "descEs": "Componente HTML <table> (tabla) con escapado seguro de texto y atributos.",
    "en": "table-tag",
    "es": "etiqueta-tabla",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "con_clase/with_class",
     "con_id/with_id",
     "atributos_default/default_attrs",
-    "escapar/escape"
+    "escapar/escape",
+    "atributo/attribute",
+    "con_encabezado/with_header"
    ],
    "version": "0.1.0"
   },
@@ -11355,13 +11375,15 @@
    "descEs": "Componente HTML <ul> (lista sin orden) con escapado seguro de texto y atributos.",
    "en": "list-tag",
    "es": "etiqueta-lista",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "con_clase/with_class",
     "con_id/with_id",
     "atributos_default/default_attrs",
-    "escapar/escape"
+    "escapar/escape",
+    "atributo/attribute",
+    "ordenada/ordered"
    ],
    "version": "0.1.0"
   },
@@ -11372,13 +11394,15 @@
    "descEs": "Componente HTML <ol> (lista ordenada) con escapado seguro de texto y atributos.",
    "en": "ordered-list-tag",
    "es": "etiqueta-lista-ordenada",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "con_clase/with_class",
     "con_id/with_id",
     "atributos_default/default_attrs",
-    "escapar/escape"
+    "escapar/escape",
+    "atributo/attribute",
+    "con_inicio/with_start"
    ],
    "version": "0.1.0"
   },
@@ -11389,13 +11413,14 @@
    "descEs": "Componente HTML <h2> (título h2) con escapado seguro de texto y atributos.",
    "en": "heading-tag",
    "es": "etiqueta-titulo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "con_clase/with_class",
     "con_id/with_id",
     "atributos_default/default_attrs",
-    "escapar/escape"
+    "escapar/escape",
+    "atributo/attribute"
    ],
    "version": "0.1.0"
   },
@@ -11406,13 +11431,14 @@
    "descEs": "Componente HTML <p> (párrafo) con escapado seguro de texto y atributos.",
    "en": "paragraph-tag",
    "es": "etiqueta-parrafo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "con_clase/with_class",
     "con_id/with_id",
     "atributos_default/default_attrs",
-    "escapar/escape"
+    "escapar/escape",
+    "atributo/attribute"
    ],
    "version": "0.1.0"
   },
@@ -11423,13 +11449,14 @@
    "descEs": "Componente HTML <div> (división) con escapado seguro de texto y atributos.",
    "en": "division-tag",
    "es": "etiqueta-division",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "con_clase/with_class",
     "con_id/with_id",
     "atributos_default/default_attrs",
-    "escapar/escape"
+    "escapar/escape",
+    "atributo/attribute"
    ],
    "version": "0.1.0"
   },
@@ -11440,13 +11467,14 @@
    "descEs": "Componente HTML <section> (sección) con escapado seguro de texto y atributos.",
    "en": "section-tag",
    "es": "etiqueta-seccion",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "con_clase/with_class",
     "con_id/with_id",
     "atributos_default/default_attrs",
-    "escapar/escape"
+    "escapar/escape",
+    "atributo/attribute"
    ],
    "version": "0.1.0"
   },
@@ -11457,13 +11485,14 @@
    "descEs": "Componente HTML <article> (artículo) con escapado seguro de texto y atributos.",
    "en": "article-tag",
    "es": "etiqueta-articulo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "con_clase/with_class",
     "con_id/with_id",
     "atributos_default/default_attrs",
-    "escapar/escape"
+    "escapar/escape",
+    "atributo/attribute"
    ],
    "version": "0.1.0"
   },
@@ -11474,13 +11503,14 @@
    "descEs": "Componente HTML <header> (encabezado de página) con escapado seguro de texto y atributos.",
    "en": "page-header-tag",
    "es": "etiqueta-encabezado-pagina",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "con_clase/with_class",
     "con_id/with_id",
     "atributos_default/default_attrs",
-    "escapar/escape"
+    "escapar/escape",
+    "atributo/attribute"
    ],
    "version": "0.1.0"
   },
@@ -11491,13 +11521,14 @@
    "descEs": "Componente HTML <footer> (pie de página) con escapado seguro de texto y atributos.",
    "en": "page-footer-tag",
    "es": "etiqueta-pie-pagina",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "con_clase/with_class",
     "con_id/with_id",
     "atributos_default/default_attrs",
-    "escapar/escape"
+    "escapar/escape",
+    "atributo/attribute"
    ],
    "version": "0.1.0"
   },
@@ -11508,13 +11539,14 @@
    "descEs": "Componente HTML <nav> (navegación) con escapado seguro de texto y atributos.",
    "en": "navigation-tag",
    "es": "etiqueta-navegacion",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "con_clase/with_class",
     "con_id/with_id",
     "atributos_default/default_attrs",
-    "escapar/escape"
+    "escapar/escape",
+    "atributo/attribute"
    ],
    "version": "0.1.0"
   },
@@ -11525,13 +11557,14 @@
    "descEs": "Componente HTML <main> (contenido principal) con escapado seguro de texto y atributos.",
    "en": "main-tag",
    "es": "etiqueta-principal",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "con_clase/with_class",
     "con_id/with_id",
     "atributos_default/default_attrs",
-    "escapar/escape"
+    "escapar/escape",
+    "atributo/attribute"
    ],
    "version": "0.1.0"
   },
@@ -11542,13 +11575,14 @@
    "descEs": "Componente HTML <aside> (contenido lateral) con escapado seguro de texto y atributos.",
    "en": "aside-tag",
    "es": "etiqueta-lateral",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "con_clase/with_class",
     "con_id/with_id",
     "atributos_default/default_attrs",
-    "escapar/escape"
+    "escapar/escape",
+    "atributo/attribute"
    ],
    "version": "0.1.0"
   },
@@ -11559,13 +11593,15 @@
    "descEs": "Componente HTML <figure> (figura) con escapado seguro de texto y atributos.",
    "en": "figure-tag",
    "es": "etiqueta-figura",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "con_clase/with_class",
     "con_id/with_id",
     "atributos_default/default_attrs",
-    "escapar/escape"
+    "escapar/escape",
+    "atributo/attribute",
+    "con_pie/with_caption"
    ],
    "version": "0.1.0"
   },
@@ -11576,13 +11612,16 @@
    "descEs": "Componente HTML <video> (video) con escapado seguro de texto y atributos.",
    "en": "video-tag",
    "es": "etiqueta-video",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "con_clase/with_class",
     "con_id/with_id",
     "atributos_default/default_attrs",
-    "escapar/escape"
+    "escapar/escape",
+    "atributo/attribute",
+    "con_controles/with_controls",
+    "con_fuente/with_source"
    ],
    "version": "0.1.0"
   },
@@ -11593,13 +11632,16 @@
    "descEs": "Componente HTML <audio> (audio) con escapado seguro de texto y atributos.",
    "en": "audio-tag",
    "es": "etiqueta-audio",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "con_clase/with_class",
     "con_id/with_id",
     "atributos_default/default_attrs",
-    "escapar/escape"
+    "escapar/escape",
+    "atributo/attribute",
+    "con_controles/with_controls",
+    "con_fuente/with_source"
    ],
    "version": "0.1.0"
   },
@@ -11610,13 +11652,15 @@
    "descEs": "Componente HTML <canvas> (lienzo) con escapado seguro de texto y atributos.",
    "en": "canvas-tag",
    "es": "etiqueta-lienzo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "con_clase/with_class",
     "con_id/with_id",
     "atributos_default/default_attrs",
-    "escapar/escape"
+    "escapar/escape",
+    "atributo/attribute",
+    "con_tamano/with_size"
    ],
    "version": "0.1.0"
   },
@@ -11627,13 +11671,15 @@
    "descEs": "Componente HTML <select> (selección) con escapado seguro de texto y atributos.",
    "en": "select-tag",
    "es": "etiqueta-seleccion",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "con_clase/with_class",
     "con_id/with_id",
     "atributos_default/default_attrs",
-    "escapar/escape"
+    "escapar/escape",
+    "atributo/attribute",
+    "con_opciones/with_options"
    ],
    "version": "0.1.0"
   },
@@ -11644,13 +11690,15 @@
    "descEs": "Componente HTML <textarea> (área de texto) con escapado seguro de texto y atributos.",
    "en": "textarea-tag",
    "es": "etiqueta-area-texto",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "con_clase/with_class",
     "con_id/with_id",
     "atributos_default/default_attrs",
-    "escapar/escape"
+    "escapar/escape",
+    "atributo/attribute",
+    "con_filas/with_rows"
    ],
    "version": "0.1.0"
   },
@@ -11661,13 +11709,15 @@
    "descEs": "Estado HTTP 200 OK: mensaje ES/EN, clase, éxito y si conviene reintentar.",
    "en": "http-status-200",
    "es": "estado-http-200",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "codigo/code",
     "mensaje/message",
+    "mensaje_en/message_en",
     "clase/class_name",
     "es_exito/is_success",
-    "reintentar/should_retry"
+    "reintentar/should_retry",
+    "es_redireccion/is_redirect"
    ],
    "version": "0.1.0"
   },
@@ -11678,13 +11728,15 @@
    "descEs": "Estado HTTP 201 Creado: mensaje ES/EN, clase, éxito y si conviene reintentar.",
    "en": "http-status-201",
    "es": "estado-http-201",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "codigo/code",
     "mensaje/message",
+    "mensaje_en/message_en",
     "clase/class_name",
     "es_exito/is_success",
-    "reintentar/should_retry"
+    "reintentar/should_retry",
+    "es_redireccion/is_redirect"
    ],
    "version": "0.1.0"
   },
@@ -11695,13 +11747,15 @@
    "descEs": "Estado HTTP 204 Sin contenido: mensaje ES/EN, clase, éxito y si conviene reintentar.",
    "en": "http-status-204",
    "es": "estado-http-204",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "codigo/code",
     "mensaje/message",
+    "mensaje_en/message_en",
     "clase/class_name",
     "es_exito/is_success",
-    "reintentar/should_retry"
+    "reintentar/should_retry",
+    "es_redireccion/is_redirect"
    ],
    "version": "0.1.0"
   },
@@ -11712,13 +11766,15 @@
    "descEs": "Estado HTTP 301 Movido permanentemente: mensaje ES/EN, clase, éxito y si conviene reintentar.",
    "en": "http-status-301",
    "es": "estado-http-301",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "codigo/code",
     "mensaje/message",
+    "mensaje_en/message_en",
     "clase/class_name",
     "es_exito/is_success",
-    "reintentar/should_retry"
+    "reintentar/should_retry",
+    "es_redireccion/is_redirect"
    ],
    "version": "0.1.0"
   },
@@ -11729,13 +11785,15 @@
    "descEs": "Estado HTTP 302 Encontrado: mensaje ES/EN, clase, éxito y si conviene reintentar.",
    "en": "http-status-302",
    "es": "estado-http-302",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "codigo/code",
     "mensaje/message",
+    "mensaje_en/message_en",
     "clase/class_name",
     "es_exito/is_success",
-    "reintentar/should_retry"
+    "reintentar/should_retry",
+    "es_redireccion/is_redirect"
    ],
    "version": "0.1.0"
   },
@@ -11746,13 +11804,15 @@
    "descEs": "Estado HTTP 304 No modificado: mensaje ES/EN, clase, éxito y si conviene reintentar.",
    "en": "http-status-304",
    "es": "estado-http-304",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "codigo/code",
     "mensaje/message",
+    "mensaje_en/message_en",
     "clase/class_name",
     "es_exito/is_success",
-    "reintentar/should_retry"
+    "reintentar/should_retry",
+    "es_redireccion/is_redirect"
    ],
    "version": "0.1.0"
   },
@@ -11763,13 +11823,15 @@
    "descEs": "Estado HTTP 308 Redirección permanente: mensaje ES/EN, clase, éxito y si conviene reintentar.",
    "en": "http-status-308",
    "es": "estado-http-308",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "codigo/code",
     "mensaje/message",
+    "mensaje_en/message_en",
     "clase/class_name",
     "es_exito/is_success",
-    "reintentar/should_retry"
+    "reintentar/should_retry",
+    "es_redireccion/is_redirect"
    ],
    "version": "0.1.0"
   },
@@ -11780,13 +11842,15 @@
    "descEs": "Estado HTTP 400 Solicitud incorrecta: mensaje ES/EN, clase, éxito y si conviene reintentar.",
    "en": "http-status-400",
    "es": "estado-http-400",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "codigo/code",
     "mensaje/message",
+    "mensaje_en/message_en",
     "clase/class_name",
     "es_exito/is_success",
-    "reintentar/should_retry"
+    "reintentar/should_retry",
+    "es_redireccion/is_redirect"
    ],
    "version": "0.1.0"
   },
@@ -11797,13 +11861,20 @@
    "descEs": "Estado HTTP 401 No autorizado: mensaje ES/EN, clase, éxito y si conviene reintentar.",
    "en": "http-status-401",
    "es": "estado-http-401",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "codigo/code",
     "mensaje/message",
     "clase/class_name",
     "es_exito/is_success",
-    "reintentar/should_retry"
+    "reintentar/should_retry",
+    "es_error_cliente/is_client_error",
+    "es_error_servidor/is_server_error",
+    "es_error/is_error",
+    "es_redireccion/is_redirect",
+    "clase_codigo/class_code",
+    "mensaje_en/message_en",
+    "descripcion/description"
    ],
    "version": "0.1.0"
   },
@@ -11814,13 +11885,20 @@
    "descEs": "Estado HTTP 403 Prohibido: mensaje ES/EN, clase, éxito y si conviene reintentar.",
    "en": "http-status-403",
    "es": "estado-http-403",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "codigo/code",
     "mensaje/message",
     "clase/class_name",
     "es_exito/is_success",
-    "reintentar/should_retry"
+    "reintentar/should_retry",
+    "es_error_cliente/is_client_error",
+    "es_error_servidor/is_server_error",
+    "es_error/is_error",
+    "es_redireccion/is_redirect",
+    "clase_codigo/class_code",
+    "mensaje_en/message_en",
+    "descripcion/description"
    ],
    "version": "0.1.0"
   },
@@ -11831,13 +11909,20 @@
    "descEs": "Estado HTTP 404 No encontrado: mensaje ES/EN, clase, éxito y si conviene reintentar.",
    "en": "http-status-404",
    "es": "estado-http-404",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "codigo/code",
     "mensaje/message",
     "clase/class_name",
     "es_exito/is_success",
-    "reintentar/should_retry"
+    "reintentar/should_retry",
+    "es_error_cliente/is_client_error",
+    "es_error_servidor/is_server_error",
+    "es_error/is_error",
+    "es_redireccion/is_redirect",
+    "clase_codigo/class_code",
+    "mensaje_en/message_en",
+    "descripcion/description"
    ],
    "version": "0.1.0"
   },
@@ -11848,13 +11933,20 @@
    "descEs": "Estado HTTP 405 Método no permitido: mensaje ES/EN, clase, éxito y si conviene reintentar.",
    "en": "http-status-405",
    "es": "estado-http-405",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "codigo/code",
     "mensaje/message",
     "clase/class_name",
     "es_exito/is_success",
-    "reintentar/should_retry"
+    "reintentar/should_retry",
+    "es_error_cliente/is_client_error",
+    "es_error_servidor/is_server_error",
+    "es_error/is_error",
+    "es_redireccion/is_redirect",
+    "clase_codigo/class_code",
+    "mensaje_en/message_en",
+    "descripcion/description"
    ],
    "version": "0.1.0"
   },
@@ -11865,13 +11957,20 @@
    "descEs": "Estado HTTP 409 Conflicto: mensaje ES/EN, clase, éxito y si conviene reintentar.",
    "en": "http-status-409",
    "es": "estado-http-409",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "codigo/code",
     "mensaje/message",
     "clase/class_name",
     "es_exito/is_success",
-    "reintentar/should_retry"
+    "reintentar/should_retry",
+    "es_error_cliente/is_client_error",
+    "es_error_servidor/is_server_error",
+    "es_error/is_error",
+    "es_redireccion/is_redirect",
+    "clase_codigo/class_code",
+    "mensaje_en/message_en",
+    "descripcion/description"
    ],
    "version": "0.1.0"
   },
@@ -11882,13 +11981,20 @@
    "descEs": "Estado HTTP 418 Soy una tetera: mensaje ES/EN, clase, éxito y si conviene reintentar.",
    "en": "http-status-418",
    "es": "estado-http-418",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "codigo/code",
     "mensaje/message",
     "clase/class_name",
     "es_exito/is_success",
-    "reintentar/should_retry"
+    "reintentar/should_retry",
+    "es_error_cliente/is_client_error",
+    "es_error_servidor/is_server_error",
+    "es_error/is_error",
+    "es_redireccion/is_redirect",
+    "clase_codigo/class_code",
+    "mensaje_en/message_en",
+    "descripcion/description"
    ],
    "version": "0.1.0"
   },
@@ -11899,13 +12005,20 @@
    "descEs": "Estado HTTP 422 Entidad no procesable: mensaje ES/EN, clase, éxito y si conviene reintentar.",
    "en": "http-status-422",
    "es": "estado-http-422",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "codigo/code",
     "mensaje/message",
     "clase/class_name",
     "es_exito/is_success",
-    "reintentar/should_retry"
+    "reintentar/should_retry",
+    "es_error_cliente/is_client_error",
+    "es_error_servidor/is_server_error",
+    "es_error/is_error",
+    "es_redireccion/is_redirect",
+    "clase_codigo/class_code",
+    "mensaje_en/message_en",
+    "descripcion/description"
    ],
    "version": "0.1.0"
   },
@@ -11916,13 +12029,20 @@
    "descEs": "Estado HTTP 429 Demasiadas solicitudes: mensaje ES/EN, clase, éxito y si conviene reintentar.",
    "en": "http-status-429",
    "es": "estado-http-429",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "codigo/code",
     "mensaje/message",
     "clase/class_name",
     "es_exito/is_success",
-    "reintentar/should_retry"
+    "reintentar/should_retry",
+    "es_error_cliente/is_client_error",
+    "es_error_servidor/is_server_error",
+    "es_error/is_error",
+    "es_redireccion/is_redirect",
+    "clase_codigo/class_code",
+    "mensaje_en/message_en",
+    "descripcion/description"
    ],
    "version": "0.1.0"
   },
@@ -11933,13 +12053,20 @@
    "descEs": "Estado HTTP 500 Error interno del servidor: mensaje ES/EN, clase, éxito y si conviene reintentar.",
    "en": "http-status-500",
    "es": "estado-http-500",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "codigo/code",
     "mensaje/message",
     "clase/class_name",
     "es_exito/is_success",
-    "reintentar/should_retry"
+    "reintentar/should_retry",
+    "es_error_cliente/is_client_error",
+    "es_error_servidor/is_server_error",
+    "es_error/is_error",
+    "es_redireccion/is_redirect",
+    "clase_codigo/class_code",
+    "mensaje_en/message_en",
+    "descripcion/description"
    ],
    "version": "0.1.0"
   },
@@ -11950,13 +12077,20 @@
    "descEs": "Estado HTTP 502 Puerta de enlace incorrecta: mensaje ES/EN, clase, éxito y si conviene reintentar.",
    "en": "http-status-502",
    "es": "estado-http-502",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "codigo/code",
     "mensaje/message",
     "clase/class_name",
     "es_exito/is_success",
-    "reintentar/should_retry"
+    "reintentar/should_retry",
+    "es_error_cliente/is_client_error",
+    "es_error_servidor/is_server_error",
+    "es_error/is_error",
+    "es_redireccion/is_redirect",
+    "clase_codigo/class_code",
+    "mensaje_en/message_en",
+    "descripcion/description"
    ],
    "version": "0.1.0"
   },
@@ -11967,13 +12101,20 @@
    "descEs": "Estado HTTP 503 Servicio no disponible: mensaje ES/EN, clase, éxito y si conviene reintentar.",
    "en": "http-status-503",
    "es": "estado-http-503",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "codigo/code",
     "mensaje/message",
     "clase/class_name",
     "es_exito/is_success",
-    "reintentar/should_retry"
+    "reintentar/should_retry",
+    "es_error_cliente/is_client_error",
+    "es_error_servidor/is_server_error",
+    "es_error/is_error",
+    "es_redireccion/is_redirect",
+    "clase_codigo/class_code",
+    "mensaje_en/message_en",
+    "descripcion/description"
    ],
    "version": "0.1.0"
   },
@@ -11984,13 +12125,20 @@
    "descEs": "Estado HTTP 504 Tiempo de espera agotado: mensaje ES/EN, clase, éxito y si conviene reintentar.",
    "en": "http-status-504",
    "es": "estado-http-504",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "codigo/code",
     "mensaje/message",
     "clase/class_name",
     "es_exito/is_success",
-    "reintentar/should_retry"
+    "reintentar/should_retry",
+    "es_error_cliente/is_client_error",
+    "es_error_servidor/is_server_error",
+    "es_error/is_error",
+    "es_redireccion/is_redirect",
+    "clase_codigo/class_code",
+    "mensaje_en/message_en",
+    "descripcion/description"
    ],
    "version": "0.1.0"
   },
@@ -12001,13 +12149,17 @@
    "descEs": "Tipo MIME text/html: extensiones, categoría y si es binario.",
    "en": "mime-type-html",
    "es": "tipo-mime-html",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "tipo/type",
     "extension/extension",
     "extensiones/extensions",
     "categoria/category",
-    "es_binario/is_binary"
+    "es_binario/is_binary",
+    "es_texto/is_text",
+    "coincide_extension/matches_extension",
+    "tipo_principal/main_type",
+    "subtipo/subtype"
    ],
    "version": "0.1.0"
   },
@@ -12018,13 +12170,17 @@
    "descEs": "Tipo MIME text/css: extensiones, categoría y si es binario.",
    "en": "mime-type-css",
    "es": "tipo-mime-css",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "tipo/type",
     "extension/extension",
     "extensiones/extensions",
     "categoria/category",
-    "es_binario/is_binary"
+    "es_binario/is_binary",
+    "es_texto/is_text",
+    "coincide_extension/matches_extension",
+    "tipo_principal/main_type",
+    "subtipo/subtype"
    ],
    "version": "0.1.0"
   },
@@ -12035,13 +12191,17 @@
    "descEs": "Tipo MIME text/javascript: extensiones, categoría y si es binario.",
    "en": "mime-type-javascript",
    "es": "tipo-mime-javascript",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "tipo/type",
     "extension/extension",
     "extensiones/extensions",
     "categoria/category",
-    "es_binario/is_binary"
+    "es_binario/is_binary",
+    "es_texto/is_text",
+    "coincide_extension/matches_extension",
+    "tipo_principal/main_type",
+    "subtipo/subtype"
    ],
    "version": "0.1.0"
   },
@@ -12052,13 +12212,17 @@
    "descEs": "Tipo MIME application/json: extensiones, categoría y si es binario.",
    "en": "mime-type-json",
    "es": "tipo-mime-json",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "tipo/type",
     "extension/extension",
     "extensiones/extensions",
     "categoria/category",
-    "es_binario/is_binary"
+    "es_binario/is_binary",
+    "es_texto/is_text",
+    "coincide_extension/matches_extension",
+    "tipo_principal/main_type",
+    "subtipo/subtype"
    ],
    "version": "0.1.0"
   },
@@ -12069,13 +12233,17 @@
    "descEs": "Tipo MIME image/png: extensiones, categoría y si es binario.",
    "en": "mime-type-png",
    "es": "tipo-mime-png",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "tipo/type",
     "extension/extension",
     "extensiones/extensions",
     "categoria/category",
-    "es_binario/is_binary"
+    "es_binario/is_binary",
+    "es_texto/is_text",
+    "coincide_extension/matches_extension",
+    "tipo_principal/main_type",
+    "subtipo/subtype"
    ],
    "version": "0.1.0"
   },
@@ -12086,13 +12254,17 @@
    "descEs": "Tipo MIME image/jpeg: extensiones, categoría y si es binario.",
    "en": "mime-type-jpeg",
    "es": "tipo-mime-jpeg",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "tipo/type",
     "extension/extension",
     "extensiones/extensions",
     "categoria/category",
-    "es_binario/is_binary"
+    "es_binario/is_binary",
+    "es_texto/is_text",
+    "coincide_extension/matches_extension",
+    "tipo_principal/main_type",
+    "subtipo/subtype"
    ],
    "version": "0.1.0"
   },
@@ -12103,13 +12275,17 @@
    "descEs": "Tipo MIME image/gif: extensiones, categoría y si es binario.",
    "en": "mime-type-gif",
    "es": "tipo-mime-gif",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "tipo/type",
     "extension/extension",
     "extensiones/extensions",
     "categoria/category",
-    "es_binario/is_binary"
+    "es_binario/is_binary",
+    "es_texto/is_text",
+    "coincide_extension/matches_extension",
+    "tipo_principal/main_type",
+    "subtipo/subtype"
    ],
    "version": "0.1.0"
   },
@@ -12120,13 +12296,17 @@
    "descEs": "Tipo MIME image/svg+xml: extensiones, categoría y si es binario.",
    "en": "mime-type-svg",
    "es": "tipo-mime-svg",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "tipo/type",
     "extension/extension",
     "extensiones/extensions",
     "categoria/category",
-    "es_binario/is_binary"
+    "es_binario/is_binary",
+    "es_texto/is_text",
+    "coincide_extension/matches_extension",
+    "tipo_principal/main_type",
+    "subtipo/subtype"
    ],
    "version": "0.1.0"
   },
@@ -12137,13 +12317,17 @@
    "descEs": "Tipo MIME image/webp: extensiones, categoría y si es binario.",
    "en": "mime-type-webp",
    "es": "tipo-mime-webp",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "tipo/type",
     "extension/extension",
     "extensiones/extensions",
     "categoria/category",
-    "es_binario/is_binary"
+    "es_binario/is_binary",
+    "es_texto/is_text",
+    "coincide_extension/matches_extension",
+    "tipo_principal/main_type",
+    "subtipo/subtype"
    ],
    "version": "0.1.0"
   },
@@ -12154,13 +12338,17 @@
    "descEs": "Tipo MIME application/pdf: extensiones, categoría y si es binario.",
    "en": "mime-type-pdf",
    "es": "tipo-mime-pdf",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "tipo/type",
     "extension/extension",
     "extensiones/extensions",
     "categoria/category",
-    "es_binario/is_binary"
+    "es_binario/is_binary",
+    "es_texto/is_text",
+    "coincide_extension/matches_extension",
+    "tipo_principal/main_type",
+    "subtipo/subtype"
    ],
    "version": "0.1.0"
   },
@@ -12171,13 +12359,17 @@
    "descEs": "Tipo MIME text/plain: extensiones, categoría y si es binario.",
    "en": "mime-type-texto",
    "es": "tipo-mime-texto",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "tipo/type",
     "extension/extension",
     "extensiones/extensions",
     "categoria/category",
-    "es_binario/is_binary"
+    "es_binario/is_binary",
+    "es_texto/is_text",
+    "coincide_extension/matches_extension",
+    "tipo_principal/main_type",
+    "subtipo/subtype"
    ],
    "version": "0.1.0"
   },
@@ -12188,13 +12380,17 @@
    "descEs": "Tipo MIME text/csv: extensiones, categoría y si es binario.",
    "en": "mime-type-csv",
    "es": "tipo-mime-csv",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "tipo/type",
     "extension/extension",
     "extensiones/extensions",
     "categoria/category",
-    "es_binario/is_binary"
+    "es_binario/is_binary",
+    "es_texto/is_text",
+    "coincide_extension/matches_extension",
+    "tipo_principal/main_type",
+    "subtipo/subtype"
    ],
    "version": "0.1.0"
   },
@@ -12205,13 +12401,17 @@
    "descEs": "Tipo MIME application/xml: extensiones, categoría y si es binario.",
    "en": "mime-type-xml",
    "es": "tipo-mime-xml",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "tipo/type",
     "extension/extension",
     "extensiones/extensions",
     "categoria/category",
-    "es_binario/is_binary"
+    "es_binario/is_binary",
+    "es_texto/is_text",
+    "coincide_extension/matches_extension",
+    "tipo_principal/main_type",
+    "subtipo/subtype"
    ],
    "version": "0.1.0"
   },

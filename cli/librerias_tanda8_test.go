@@ -10,8 +10,8 @@ import (
 
 func TestLibreriasTanda8Paridad(t *testing.T) {
 	registerLibs()
-	if len(libDefs) != 675 {
-		t.Fatalf("catálogo: %d módulos, quiero 675", len(libDefs))
+	if len(libDefs) != 775 {
+		t.Fatalf("catálogo: %d módulos, quiero 775", len(libDefs))
 	}
 	casos := []struct{ es, en, codigoES, codigoEN, esperado string }{
 		{"roles-nube", "cloud-roles", "imprimir(roles_nube.nivel(\"editor\"))", "print(cloud_roles.level_of(\"editor\"))", "70"},

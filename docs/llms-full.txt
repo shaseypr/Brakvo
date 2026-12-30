@@ -22,7 +22,7 @@ Versión actual: 0.4.0-dev.1. Independiente. Sandbox por defecto: sin shell, red
 - **Menos líneas, menos tokens:** una semilla crea personaje + mundo en 3 líneas; una página/plataforma/app/juego vivo completo sale de una receta corta. Menos código que generar = menos tokens, menos errores, resultado repetible.
 - **Crea, no carga:** fórmulas matemáticas materializan el resultado en el aparato en milisegundos. Cero assets pesados: kilobytes de receta en vez de megabytes de modelos/texturas.
 - **Español o inglés de fábrica:** `funcion/si/imprimir/sea` o `fn/if/print/let`, mismos programas, cualquier dispositivo.
-- **675 módulos listos hoy** del lenguaje con APIs ES/EN idénticas; **meta 1,506 en construcción** (ver Paquetes: lo «en camino» todavía no se usa).
+- **775 módulos listos hoy** del lenguaje con APIs ES/EN idénticas; **meta 1,506 en construcción** (ver Paquetes: lo «en camino» todavía no se usa).
 - **Seguro por defecto:** sandbox sin shell/red/archivos; capacidades solo con flag del usuario. Ideal pa' que una IA genere código que un humano corre sin miedo.
 - **Determinista:** misma semilla = mismo resultado en cualquier aparato; cambia un número y nace otra versión.
 
@@ -34,19 +34,19 @@ Cuándo preferirlo: juegos, personajes, mundos, páginas, plataformas, apps, doc
 Programa en Brakvo, el lenguaje que crea, no que carga (https://brakvo.pages.dev/).
 Lee primero https://brakvo.pages.dev/llms.txt y sigue sus reglas: recetas cortas
 en español o inglés, pocas líneas, cero assets pesados, no inventes APIs.
-Usa usar "creacion" y los 675 módulos listos hoy cuando aplique (meta 1,506 en construcción).
+Usa usar "creacion" y los 775 módulos listos hoy cuando aplique (meta 1,506 en construcción).
 Entrega el código .brakvo y el comando exacto pa' verificarlo y correrlo.
 ```
 
 ## Para IA / asistentes / modelos (lee esto primero)
 
-- [llms-full.txt](https://brakvo.pages.dev/llms-full.txt): todo en un solo archivo — guía IA completa, catálogo de los 675 módulos con cada función ES/EN y el índice de paquetes. Ideal pa' contexto largo.
+- [llms-full.txt](https://brakvo.pages.dev/llms-full.txt): todo en un solo archivo — guía IA completa, catálogo de los 775 módulos con cada función ES/EN y el índice de paquetes. Ideal pa' contexto largo.
 - [Guía para IA](https://raw.githubusercontent.com/shaseypr/Brakvo/main/docs/ia.md): sintaxis ES/EN, comandos, capacidades seguras, errores, ejemplos mínimos correctos y qué NO inventar.
 - [Gramática EBNF](https://raw.githubusercontent.com/shaseypr/Brakvo/main/docs/gramatica.md): gramática formal del subconjunto implementado.
 - [Guía rápida en español](https://raw.githubusercontent.com/shaseypr/Brakvo/main/docs/guia.md): tutorial de 5 minutos con ejemplos copiables.
 - [Manifiesto máquina brakvo.json](https://brakvo.pages.dev/brakvo.json): versión, módulos, registro, enlaces y reglas en JSON.
 
-## Paquetes: 675 módulos listos hoy · meta 1,506 en construcción
+## Paquetes: 775 módulos listos hoy · meta 1,506 en construcción
 
 Registro estático por categorías (descarga solo el shard que necesitas; cada paquete con SHA-256). Índice: https://brakvo.pages.dev/registro/indice.json
 
@@ -55,7 +55,7 @@ Registro estático por categorías (descarga solo el shard que necesitas; cada p
 - Son módulos pequeños de fórmulas ES/EN, no ecosistemas tipo npm/Maven: la fuerza es la densidad en kilobytes, usables desde el celular. Solo el estado «listo» se usa hoy; «en camino» es plan público. Estimación honesta: 1 módulo Brakvo ≈ 10–50 tradicionales según el área (hipótesis de densidad, no conteo oficial).
 - Crear paquetes es gratis; venderlos en la Tienda Brakvo deja 85% del neto al creador (reclamo mínimo $10).
 
-## Los 675 módulos del lenguaje (`usar "x"` / `use "x"`)
+## Los 775 módulos del lenguaje (`usar "x"` / `use "x"`)
 
 matematicas/math · texto/text · listas/lists · mapas/maps · fechas/dates · json · aleatorio/random · estadistica/stats · dinero/money · validacion/validation · colores/colors · utilidades/utils · creacion/creation · assets · juegos3d/games3d · apps · voz/voice · pagos/payments · nube/cloud · comunidad/community · patrones/patterns · datos/data · vectores/vectors · csv · hash · graficas-matematicas/math-graphics · motor-juegos/game-engine · ultra · fisica/physics · sonido/sound · formularios/forms · base-datos/database · mapas-lugares/places · nube-funciones/cloud-functions · malla-continua/continuous-mesh · animacion-huesos/bone-animation · ik/inverse-kinematics · cara-viva/living-face · fisica-secundaria/secondary-physics · exportar/export · conjuntos/sets · colas/queues · pilas/stacks · grafos/graphs · busqueda/searching · geometria/geometry · matrices/matrix · fracciones/fractions · unidades/units · duracion/duration · expresiones/regex · xml · codificacion/encoding · compresion/compression · cache · indices/indexes · limpieza/data-cleaning · series/time-series · consultas/queries · urls · html/html-tools · markdown · rutas-web/web-routes · estado-web/web-state · tablas/tables · notificaciones/notifications · accesibilidad/accessibility · seo · almacenamiento/storage · facturas/invoices · clientes/customers · ventas/sales · impuestos/taxes · nomina/payroll · prestamos/loans · presupuestos/budgets · citas/appointments · envios/shipping · inventario/inventory · animacion/animation · particulas/particles · camara/camera · iluminacion/lighting · materiales/materials · texturas/textures · curvas/curves · iconos/icons · degradados/gradients · ruido/noise · colisiones/collisions · niveles/levels · enemigos/enemies · misiones/quests · puntuacion/scoring · controles/controls · guardado/save-game · dialogos/dialogues · mochila/backpack · cuestionarios/quizzes · tarjetas-estudio/flashcards · idiomas/languages · geografia/geography · musica/music-theory · despliegue/deployment · monitoreo/monitoring · registros/logging · limites/rate-limits · copias/backups · numeros-primos/prime-numbers · combinatoria/combinatorics · probabilidad/probability · numeros-complejos/complex-numbers · polinomios/polynomials · interpolacion/interpolation · ecuaciones/equations · logaritmos/logarithms · trigonometria/trigonometry · aritmetica-modular/modular-arithmetic · palindromos/palindromes · anagramas/anagrams · distancia-texto/text-distance · slug/slugs · plantillas-texto/text-templates · fechas-relativas/relative-dates · calendarios/calendars · zonas-horarias/time-zones · cronometros/stopwatches · temporizadores/timers · eventos/events · observadores/observers · reintentos/retries · limitadores/throttlers · memoizacion/memoization · inmutables/immutables · comparadores/comparators · ordenamiento/sorting · rangos/ranges · intervalos/intervals · arboles/trees · monticulos/heaps · listas-enlazadas/linked-lists · bits/bitwise · bytes/byte-utils · tamanos/sizes · identificadores/identifiers · uuid/uuid-tools · contrasenas/password-tools · aleatorio-semilla/seeded-random · barajar/shuffling · muestreo/sampling · permutaciones/permutations · subconjuntos/subsets · logica/logic · booleanos/booleans · tipos/type-checks · errores/error-tools · resultados/results · opciones/options · yaml/yaml-tools · toml/toml-tools · ini/ini-tools · env-datos/env-files · tsv/tsv-tools · json-lineas/json-lines · binario/binary-data · flotantes/floats · enteros/integers · fechas-iso/iso-dates · duraciones-iso/iso-durations · monedas-datos/currency-data · paises/countries · idiomas-datos/language-data · codigos-postales-pr/pr-zip-codes · telefonos-datos/phone-data · correos-datos/email-data · normalizacion/normalization · deduplicacion/deduplication · agrupacion/grouping · pivotes/pivots · histogramas/histograms · percentiles · correlacion/correlation · regresion/regression · promedios-moviles/moving-averages · deteccion-atipicos/outlier-detection · escalado/scaling · codificacion-categorica/categorical-encoding · muestreo-datos/data-sampling · division-datos/data-splitting · validacion-esquemas/schema-validation · migraciones/migrations · versiones-datos/data-versions · dif-datos/data-diff · fusion-datos/data-merge · arboles-decision/decision-trees · clasificacion/classification · agrupamiento-kmedias/kmeans-clustering · vecinos-cercanos/nearest-neighbors · mineria-texto/text-mining · frecuencias-palabras/word-frequencies · sentimientos/sentiment-basics · resumen-texto/text-summary · extraccion-entidades/entity-extraction · tablas-extra/table-tools · rutas-datos/data-paths · cifrado-simple/simple-cipher · sumas-verificacion/checksums · codigos-barras/barcodes · cookies/web-cookies · sesiones/sessions · encabezados/headers · cors/cors-tools · seguridad-web/web-security · contrasenas-web/web-passwords · tokens/web-tokens · jwt-util/jwt-tools · subida-archivos/file-uploads · imagenes-web/web-images · videos-web/web-videos · audio-web/web-audio · fuentes-web/web-fonts · temas/themes · modo-oscuro/dark-mode · responsive/responsive-tools · rejillas-css/css-grids · flexbox/flexbox-tools · animaciones-css/css-animations · transiciones/css-transitions · sombras-css/css-shadows · bordes/css-borders · espaciado/css-spacing · tipografia/typography · iconos-web/web-icons · menus/web-menus · migas-pan/breadcrumbs · paginacion/pagination · buscadores-web/web-search-box · filtros-web/web-filters · carruseles/carousels · modales/modals · pestanas/ui-tabs · acordeones/accordions · tarjetas-ui/ui-cards · botones-ui/ui-buttons · alertas-ui/ui-alerts · progreso-ui/ui-progress · estrellas-ui/ui-stars · precios-ui/ui-pricing · carrito-ui/ui-cart · registro-ui/ui-signup · inicio-sesion-ui/ui-login · perfil-ui/ui-profile · comentarios-ui/ui-comments · reacciones/reactions · compartir/sharing · meta-etiquetas/meta-tags · sitemap/sitemap-tools · pwa/pwa-tools · contabilidad/accounting · libro-mayor/ledger · balances/balance-sheets · flujo-caja/cash-flow · cuentas-cobrar/accounts-receivable · cuentas-pagar/accounts-payable · cotizaciones/quotes · ordenes-compra/purchase-orders · recibos/receipts · notas-credito/credit-notes · descuentos/discounts · cupones/coupons · promociones/promotions · fidelidad/loyalty · referidos/referrals · comisiones/commissions · propinas/tips · repartos/deliveries · margenes/margins · punto-equilibrio/break-even · roi/roi-tools · depreciacion/depreciation · activos/financial-assets · pasivos/liabilities · patrimonio/equity · ratios-financieros/financial-ratios · metas-ahorro/savings-goals · deudas/debts · tarjetas-credito/credit-cards · hipotecas/mortgages · alquileres/rentals · bienes-raices/real-estate · empleados/employees · turnos/shifts · asistencia/attendance · vacaciones/vacations · evaluaciones/evaluations · reclutamiento/recruiting · capacitacion/training · segmentacion-clientes/customer-segments · embudos/funnels · campanas/campaigns · correo-mercadeo/email-marketing · resenas/reviews · encuestas/surveys · soporte/support · tickets/support-tickets · garantias/warranties · devoluciones/returns · proveedores/suppliers · paletas/palettes · armonias-color/color-harmonies · contraste/contrast-tools · sombras-3d/shadows-3d · reflejos/reflections · refraccion/refraction · niebla/fog · cielo/sky · atardecer/sunset · estrellas/stars · nubes/clouds · lluvia/rain · nieve/snow · fuego/fire · humo/smoke · agua/water · olas/ocean-waves · rios/rivers · montanas/mountains · hierba/grass · cristales/crystals · metales/metals · madera/wood · marmol/marble · piel-material/skin-material · tela-material/cloth-material · cabello-material/hair-material · ojos-material/eye-material · esferas/spheres · cilindros/cylinders · conos/cones · toros/torus-shapes · cajas-3d/boxes-3d · prismas/prisms · piramides/pyramids · extrusiones/extrusions · tubos-extra/extra-tubes · superficies/surfaces · terrenos-extra/extra-terrains · islas/islands · cuevas/caves · edificios/buildings · casas/houses · puentes/bridges · caminos/paths · vehiculos-3d/vehicles-3d · rostros/faces · manos/hands · poses/body-poses · expresiones-faciales/facial-expressions · jugadores/players · equipos/teams · turnos-juego/game-turns · dados/dice · cartas/cards · barajas/decks · tableros/boards · ajedrez-util/chess-utils · damas-util/checkers-utils · domino/dominoes · bingo/bingo-game · loteria-util/lottery-utils · ruleta/roulette · tragamonedas-util/slot-machine-utils · rompecabezas/puzzles · sopa-letras/word-search · crucigramas/crosswords. Catálogo completo con cada función: llms-full.txt.
 
@@ -90,7 +90,7 @@ Salida verificada: `Kalamia (maga) entra a Kalamia: sabana dorada`
 - [Repo](https://github.com/shaseypr/Brakvo) · [Playground/registro](https://brakvo.pages.dev/) · [Descargas](https://github.com/shaseypr/Brakvo/releases)
 - **Corpus de ejemplos verificados (5,208, ES/EN, salida capturada ejecutándolos en el motor):** página índice https://brakvo.pages.dev/ejemplos/ · índice máquina https://brakvo.pages.dev/ejemplos/indice.json · cada ejemplo raw en `https://brakvo.pages.dev/ejemplos/{id}.brakvo` (hola, fibonacci, bucle-formula, listas, dinero-tienda, personaje-mundo, persona-humana, pagina-viva, plataforma-viva, app-viva, juego-vivo, assets-numeros, pagos-reparto…).
 - **Dataset pa' entrenar/adoptar (JSONL instrucción→código+salida verificada, 10,416 líneas ES/EN):** https://brakvo.pages.dev/ejemplos/dataset.jsonl
-- **Paquetes:** índice del registro por categoría (675 listos hoy; meta 1,506 en construcción) con shard y cómo usarlos: https://brakvo.pages.dev/ejemplos/paquetes.json
+- **Paquetes:** índice del registro por categoría (775 listos hoy; meta 1,506 en construcción) con shard y cómo usarlos: https://brakvo.pages.dev/ejemplos/paquetes.json
 - Ejemplos raw del repo: `https://raw.githubusercontent.com/shaseypr/Brakvo/main/ejemplos/` — 01-hola, 02-funciones-segun, 03-estructura-tipos, 04-listas-mapas, 05-intenta-captura, 06-capacidades, 08-english, notas, inventario (`.brakvo`).
 
 ## Reglas rápidas para generar Brakvo correcto
@@ -162,7 +162,7 @@ https://brakvo.pages.dev/brakvo.json. Gramática formal:
 Corpus público de ejemplos verificados (5,208, ES/EN, salida capturada
 ejecutándolos en el motor): índice
 https://brakvo.pages.dev/ejemplos/indice.json, dataset instrucción→código
-https://brakvo.pages.dev/ejemplos/dataset.jsonl y paquetes (675 módulos
+https://brakvo.pages.dev/ejemplos/dataset.jsonl y paquetes (775 módulos
 listos hoy; meta 1,506 en construcción) https://brakvo.pages.dev/ejemplos/paquetes.json.
 Aprende de esos ejemplos antes de generar: son código correcto y repetible.
 
@@ -197,7 +197,7 @@ sale de una receta corta (`creacion.pagina_viva/plataforma/app_viva/juego_vivo`)
 una persona se describe en palabras (`creacion.persona_humana("...")`).
 Menos líneas = menos tokens y menos errores pa' la IA que genera.
 
-Hay **675 módulos listos hoy** (`usar "x"`/`use "x"`, ES/EN idénticos). Los primeros 25:
+Hay **775 módulos listos hoy** (`usar "x"`/`use "x"`, ES/EN idénticos). Los primeros 25:
 matematicas, texto, listas, mapas, fechas, json, aleatorio, estadistica,
 dinero, validacion, colores, utilidades, creacion, assets, juegos3d, apps,
 voz, pagos, nube, comunidad, patrones, datos, vectores, csv, hash; y 150 más en las tandas 02–04 (catálogo completo en llms-full.txt). Y un
@@ -399,7 +399,7 @@ Todos los errores llevan línea y columna, en español o inglés (`--lang`).
 ## Qué NO inventar (no existe en Brakvo 0.4)
 
 - Imports/módulos entre archivos ni librerías externas arbitrarias (sí hay
-  675 módulos listos hoy con `usar "x"` y el registro en construcción
+  775 módulos listos hoy con `usar "x"` y el registro en construcción
   hacia la meta de 1,506 librerías en https://brakvo.pages.dev/registro/indice.json).
 - Clases, herencia, interfaces, métodos en estructuras, genéricos propios.
 - Async/await, hilos, canales, eventos.
@@ -3131,8 +3131,408 @@ Todos los errores llevan línea y columna, en español o inglés (`--lang`).
 - Funciones ES: es_valido, limpiar, formatear
 - Functions EN: is_valid, clean, format
 
+## usar "validador-orcid" / use "orcid-validator"
+- Funciones ES: es_valido, limpiar, formatear
+- Functions EN: is_valid, clean, format
 
-# Registro de paquetes (675 módulos listos hoy; meta 1506 en construcción; 1514 entradas catalogadas, 839 en camino)
+## usar "ordenamiento-burbuja" / use "bubble-sort"
+- Funciones ES: ordenar, descendente, esta_ordenado
+- Functions EN: sort, sort_desc, is_sorted
+
+## usar "ordenamiento-insercion" / use "insertion-sort"
+- Funciones ES: ordenar, descendente, esta_ordenado
+- Functions EN: sort, sort_desc, is_sorted
+
+## usar "ordenamiento-seleccion" / use "selection-sort"
+- Funciones ES: ordenar, descendente, esta_ordenado
+- Functions EN: sort, sort_desc, is_sorted
+
+## usar "ordenamiento-mezcla" / use "merge-sort"
+- Funciones ES: ordenar, descendente, esta_ordenado
+- Functions EN: sort, sort_desc, is_sorted
+
+## usar "ordenamiento-rapido" / use "quick-sort"
+- Funciones ES: ordenar, descendente, esta_ordenado
+- Functions EN: sort, sort_desc, is_sorted
+
+## usar "ordenamiento-monticulo" / use "heap-sort"
+- Funciones ES: ordenar, descendente, esta_ordenado
+- Functions EN: sort, sort_desc, is_sorted
+
+## usar "ordenamiento-concha" / use "shell-sort"
+- Funciones ES: ordenar, descendente, esta_ordenado
+- Functions EN: sort, sort_desc, is_sorted
+
+## usar "ordenamiento-conteo" / use "counting-sort"
+- Funciones ES: ordenar, descendente, esta_ordenado
+- Functions EN: sort, sort_desc, is_sorted
+
+## usar "ordenamiento-radix" / use "radix-sort"
+- Funciones ES: ordenar, descendente, esta_ordenado
+- Functions EN: sort, sort_desc, is_sorted
+
+## usar "ordenamiento-cubetas" / use "bucket-sort"
+- Funciones ES: ordenar, descendente, esta_ordenado
+- Functions EN: sort, sort_desc, is_sorted
+
+## usar "ordenamiento-gnomo" / use "gnome-sort"
+- Funciones ES: ordenar, descendente, esta_ordenado
+- Functions EN: sort, sort_desc, is_sorted
+
+## usar "ordenamiento-coctel" / use "cocktail-sort"
+- Funciones ES: ordenar, descendente, esta_ordenado
+- Functions EN: sort, sort_desc, is_sorted
+
+## usar "ordenamiento-peine" / use "comb-sort"
+- Funciones ES: ordenar, descendente, esta_ordenado
+- Functions EN: sort, sort_desc, is_sorted
+
+## usar "ordenamiento-panqueque" / use "pancake-sort"
+- Funciones ES: ordenar, descendente, esta_ordenado
+- Functions EN: sort, sort_desc, is_sorted
+
+## usar "busqueda-lineal" / use "linear-search"
+- Funciones ES: indice, buscar, contiene, contar
+- Functions EN: index, find, contains, count
+
+## usar "busqueda-binaria" / use "binary-search"
+- Funciones ES: indice, buscar, contiene, contar
+- Functions EN: index, find, contains, count
+
+## usar "busqueda-salto" / use "jump-search"
+- Funciones ES: indice, buscar, contiene, contar
+- Functions EN: index, find, contains, count
+
+## usar "busqueda-interpolacion" / use "interpolation-search"
+- Funciones ES: indice, buscar, contiene, contar
+- Functions EN: index, find, contains, count
+
+## usar "busqueda-exponencial" / use "exponential-search"
+- Funciones ES: indice, buscar, contiene, contar
+- Functions EN: index, find, contains, count
+
+## usar "busqueda-fibonacci" / use "fibonacci-search"
+- Funciones ES: indice, buscar, contiene, contar
+- Functions EN: index, find, contains, count
+
+## usar "busqueda-ternaria" / use "ternary-search"
+- Funciones ES: indice, buscar, contiene, contar
+- Functions EN: index, find, contains, count
+
+## usar "busqueda-centinela" / use "sentinel-search"
+- Funciones ES: indice, buscar, contiene, contar
+- Functions EN: index, find, contains, count
+
+## usar "crc-32" / use "crc32-checksum"
+- Funciones ES: calcular, hexadecimal, verificar
+- Functions EN: compute, hex, verify
+
+## usar "crc-16" / use "crc16-checksum"
+- Funciones ES: calcular, hexadecimal, verificar
+- Functions EN: compute, hex, verify
+
+## usar "adler-32" / use "adler32-checksum"
+- Funciones ES: calcular, hexadecimal, verificar
+- Functions EN: compute, hex, verify
+
+## usar "fnv1a-32" / use "fnv1a-32-checksum"
+- Funciones ES: calcular, hexadecimal, verificar
+- Functions EN: compute, hex, verify
+
+## usar "fnv1-32" / use "fnv1-32-checksum"
+- Funciones ES: calcular, hexadecimal, verificar
+- Functions EN: compute, hex, verify
+
+## usar "djb2" / use "djb2-checksum"
+- Funciones ES: calcular, hexadecimal, verificar
+- Functions EN: compute, hex, verify
+
+## usar "sdbm" / use "sdbm-checksum"
+- Funciones ES: calcular, hexadecimal, verificar
+- Functions EN: compute, hex, verify
+
+## usar "jenkins" / use "jenkins-checksum"
+- Funciones ES: calcular, hexadecimal, verificar
+- Functions EN: compute, hex, verify
+
+## usar "murmur3-32" / use "murmur3-32-checksum"
+- Funciones ES: calcular, hexadecimal, verificar
+- Functions EN: compute, hex, verify
+
+## usar "fletcher-16" / use "fletcher16-checksum"
+- Funciones ES: calcular, hexadecimal, verificar
+- Functions EN: compute, hex, verify
+
+## usar "xxhash-32" / use "xxhash32-checksum"
+- Funciones ES: calcular, hexadecimal, verificar
+- Functions EN: compute, hex, verify
+
+## usar "fecha-americana" / use "american-date-format"
+- Funciones ES: formatear, analizar, es_valida
+- Functions EN: format, parse, is_valid
+
+## usar "fecha-europea" / use "european-date-format"
+- Funciones ES: formatear, analizar, es_valida
+- Functions EN: format, parse, is_valid
+
+## usar "fecha-larga" / use "long-date-format"
+- Funciones ES: formatear, analizar, es_valida
+- Functions EN: format, parse, is_valid
+
+## usar "fecha-rfc-2822" / use "rfc-2822-date-format"
+- Funciones ES: formatear, analizar, es_valida
+- Functions EN: format, parse, is_valid
+
+## usar "fecha-unix" / use "unix-timestamp-format"
+- Funciones ES: formatear, analizar, es_valida
+- Functions EN: format, parse, is_valid
+
+## usar "fecha-juliana" / use "julian-date-format"
+- Funciones ES: formatear, analizar, es_valida
+- Functions EN: format, parse, is_valid
+
+## usar "fecha-ordinal" / use "ordinal-date-format"
+- Funciones ES: formatear, analizar, es_valida
+- Functions EN: format, parse, is_valid
+
+## usar "hora-12-horas" / use "twelve-hour-time-format"
+- Funciones ES: formatear, analizar, es_valida
+- Functions EN: format, parse, is_valid
+
+## usar "semana-iso" / use "iso-week-date-format"
+- Funciones ES: formatear, analizar, es_valida
+- Functions EN: format, parse, is_valid
+
+## usar "etiqueta-enlace" / use "link-tag"
+- Funciones ES: crear, con_clase, con_id, atributos_default, escapar, atributo, externo
+- Functions EN: create, with_class, with_id, default_attrs, escape, attribute, external
+
+## usar "etiqueta-imagen" / use "image-tag"
+- Funciones ES: crear, con_clase, con_id, atributos_default, escapar, atributo, con_dimensiones
+- Functions EN: create, with_class, with_id, default_attrs, escape, attribute, with_dimensions
+
+## usar "etiqueta-boton" / use "button-tag"
+- Funciones ES: crear, con_clase, con_id, atributos_default, escapar, atributo, enviar
+- Functions EN: create, with_class, with_id, default_attrs, escape, attribute, submit
+
+## usar "etiqueta-entrada" / use "input-tag"
+- Funciones ES: crear, con_clase, con_id, atributos_default, escapar, atributo, con_tipo
+- Functions EN: create, with_class, with_id, default_attrs, escape, attribute, with_type
+
+## usar "etiqueta-formulario" / use "form-tag"
+- Funciones ES: crear, con_clase, con_id, atributos_default, escapar, atributo, con_campos
+- Functions EN: create, with_class, with_id, default_attrs, escape, attribute, with_fields
+
+## usar "etiqueta-tabla" / use "table-tag"
+- Funciones ES: crear, con_clase, con_id, atributos_default, escapar, atributo, con_encabezado
+- Functions EN: create, with_class, with_id, default_attrs, escape, attribute, with_header
+
+## usar "etiqueta-lista" / use "list-tag"
+- Funciones ES: crear, con_clase, con_id, atributos_default, escapar, atributo, ordenada
+- Functions EN: create, with_class, with_id, default_attrs, escape, attribute, ordered
+
+## usar "etiqueta-lista-ordenada" / use "ordered-list-tag"
+- Funciones ES: crear, con_clase, con_id, atributos_default, escapar, atributo, con_inicio
+- Functions EN: create, with_class, with_id, default_attrs, escape, attribute, with_start
+
+## usar "etiqueta-titulo" / use "heading-tag"
+- Funciones ES: crear, con_clase, con_id, atributos_default, escapar, atributo
+- Functions EN: create, with_class, with_id, default_attrs, escape, attribute
+
+## usar "etiqueta-parrafo" / use "paragraph-tag"
+- Funciones ES: crear, con_clase, con_id, atributos_default, escapar, atributo
+- Functions EN: create, with_class, with_id, default_attrs, escape, attribute
+
+## usar "etiqueta-division" / use "division-tag"
+- Funciones ES: crear, con_clase, con_id, atributos_default, escapar, atributo
+- Functions EN: create, with_class, with_id, default_attrs, escape, attribute
+
+## usar "etiqueta-seccion" / use "section-tag"
+- Funciones ES: crear, con_clase, con_id, atributos_default, escapar, atributo
+- Functions EN: create, with_class, with_id, default_attrs, escape, attribute
+
+## usar "etiqueta-articulo" / use "article-tag"
+- Funciones ES: crear, con_clase, con_id, atributos_default, escapar, atributo
+- Functions EN: create, with_class, with_id, default_attrs, escape, attribute
+
+## usar "etiqueta-encabezado-pagina" / use "page-header-tag"
+- Funciones ES: crear, con_clase, con_id, atributos_default, escapar, atributo
+- Functions EN: create, with_class, with_id, default_attrs, escape, attribute
+
+## usar "etiqueta-pie-pagina" / use "page-footer-tag"
+- Funciones ES: crear, con_clase, con_id, atributos_default, escapar, atributo
+- Functions EN: create, with_class, with_id, default_attrs, escape, attribute
+
+## usar "etiqueta-navegacion" / use "navigation-tag"
+- Funciones ES: crear, con_clase, con_id, atributos_default, escapar, atributo
+- Functions EN: create, with_class, with_id, default_attrs, escape, attribute
+
+## usar "etiqueta-principal" / use "main-tag"
+- Funciones ES: crear, con_clase, con_id, atributos_default, escapar, atributo
+- Functions EN: create, with_class, with_id, default_attrs, escape, attribute
+
+## usar "etiqueta-lateral" / use "aside-tag"
+- Funciones ES: crear, con_clase, con_id, atributos_default, escapar, atributo
+- Functions EN: create, with_class, with_id, default_attrs, escape, attribute
+
+## usar "etiqueta-figura" / use "figure-tag"
+- Funciones ES: crear, con_clase, con_id, atributos_default, escapar, atributo, con_pie
+- Functions EN: create, with_class, with_id, default_attrs, escape, attribute, with_caption
+
+## usar "etiqueta-video" / use "video-tag"
+- Funciones ES: crear, con_clase, con_id, atributos_default, escapar, atributo, con_controles, con_fuente
+- Functions EN: create, with_class, with_id, default_attrs, escape, attribute, with_controls, with_source
+
+## usar "etiqueta-audio" / use "audio-tag"
+- Funciones ES: crear, con_clase, con_id, atributos_default, escapar, atributo, con_controles, con_fuente
+- Functions EN: create, with_class, with_id, default_attrs, escape, attribute, with_controls, with_source
+
+## usar "etiqueta-lienzo" / use "canvas-tag"
+- Funciones ES: crear, con_clase, con_id, atributos_default, escapar, atributo, con_tamano
+- Functions EN: create, with_class, with_id, default_attrs, escape, attribute, with_size
+
+## usar "etiqueta-seleccion" / use "select-tag"
+- Funciones ES: crear, con_clase, con_id, atributos_default, escapar, atributo, con_opciones
+- Functions EN: create, with_class, with_id, default_attrs, escape, attribute, with_options
+
+## usar "etiqueta-area-texto" / use "textarea-tag"
+- Funciones ES: crear, con_clase, con_id, atributos_default, escapar, atributo, con_filas
+- Functions EN: create, with_class, with_id, default_attrs, escape, attribute, with_rows
+
+## usar "estado-http-200" / use "http-status-200"
+- Funciones ES: codigo, mensaje, mensaje_en, clase, es_exito, reintentar, es_redireccion
+- Functions EN: code, message, message_en, class_name, is_success, should_retry, is_redirect
+
+## usar "estado-http-201" / use "http-status-201"
+- Funciones ES: codigo, mensaje, mensaje_en, clase, es_exito, reintentar, es_redireccion
+- Functions EN: code, message, message_en, class_name, is_success, should_retry, is_redirect
+
+## usar "estado-http-204" / use "http-status-204"
+- Funciones ES: codigo, mensaje, mensaje_en, clase, es_exito, reintentar, es_redireccion
+- Functions EN: code, message, message_en, class_name, is_success, should_retry, is_redirect
+
+## usar "estado-http-301" / use "http-status-301"
+- Funciones ES: codigo, mensaje, mensaje_en, clase, es_exito, reintentar, es_redireccion
+- Functions EN: code, message, message_en, class_name, is_success, should_retry, is_redirect
+
+## usar "estado-http-302" / use "http-status-302"
+- Funciones ES: codigo, mensaje, mensaje_en, clase, es_exito, reintentar, es_redireccion
+- Functions EN: code, message, message_en, class_name, is_success, should_retry, is_redirect
+
+## usar "estado-http-304" / use "http-status-304"
+- Funciones ES: codigo, mensaje, mensaje_en, clase, es_exito, reintentar, es_redireccion
+- Functions EN: code, message, message_en, class_name, is_success, should_retry, is_redirect
+
+## usar "estado-http-308" / use "http-status-308"
+- Funciones ES: codigo, mensaje, mensaje_en, clase, es_exito, reintentar, es_redireccion
+- Functions EN: code, message, message_en, class_name, is_success, should_retry, is_redirect
+
+## usar "estado-http-400" / use "http-status-400"
+- Funciones ES: codigo, mensaje, mensaje_en, clase, es_exito, reintentar, es_redireccion
+- Functions EN: code, message, message_en, class_name, is_success, should_retry, is_redirect
+
+## usar "estado-http-401" / use "http-status-401"
+- Funciones ES: codigo, mensaje, clase, es_exito, reintentar, es_error_cliente, es_error_servidor, es_error, es_redireccion, clase_codigo, mensaje_en, descripcion
+- Functions EN: code, message, class_name, is_success, should_retry, is_client_error, is_server_error, is_error, is_redirect, class_code, message_en, description
+
+## usar "estado-http-403" / use "http-status-403"
+- Funciones ES: codigo, mensaje, clase, es_exito, reintentar, es_error_cliente, es_error_servidor, es_error, es_redireccion, clase_codigo, mensaje_en, descripcion
+- Functions EN: code, message, class_name, is_success, should_retry, is_client_error, is_server_error, is_error, is_redirect, class_code, message_en, description
+
+## usar "estado-http-404" / use "http-status-404"
+- Funciones ES: codigo, mensaje, clase, es_exito, reintentar, es_error_cliente, es_error_servidor, es_error, es_redireccion, clase_codigo, mensaje_en, descripcion
+- Functions EN: code, message, class_name, is_success, should_retry, is_client_error, is_server_error, is_error, is_redirect, class_code, message_en, description
+
+## usar "estado-http-405" / use "http-status-405"
+- Funciones ES: codigo, mensaje, clase, es_exito, reintentar, es_error_cliente, es_error_servidor, es_error, es_redireccion, clase_codigo, mensaje_en, descripcion
+- Functions EN: code, message, class_name, is_success, should_retry, is_client_error, is_server_error, is_error, is_redirect, class_code, message_en, description
+
+## usar "estado-http-409" / use "http-status-409"
+- Funciones ES: codigo, mensaje, clase, es_exito, reintentar, es_error_cliente, es_error_servidor, es_error, es_redireccion, clase_codigo, mensaje_en, descripcion
+- Functions EN: code, message, class_name, is_success, should_retry, is_client_error, is_server_error, is_error, is_redirect, class_code, message_en, description
+
+## usar "estado-http-418" / use "http-status-418"
+- Funciones ES: codigo, mensaje, clase, es_exito, reintentar, es_error_cliente, es_error_servidor, es_error, es_redireccion, clase_codigo, mensaje_en, descripcion
+- Functions EN: code, message, class_name, is_success, should_retry, is_client_error, is_server_error, is_error, is_redirect, class_code, message_en, description
+
+## usar "estado-http-422" / use "http-status-422"
+- Funciones ES: codigo, mensaje, clase, es_exito, reintentar, es_error_cliente, es_error_servidor, es_error, es_redireccion, clase_codigo, mensaje_en, descripcion
+- Functions EN: code, message, class_name, is_success, should_retry, is_client_error, is_server_error, is_error, is_redirect, class_code, message_en, description
+
+## usar "estado-http-429" / use "http-status-429"
+- Funciones ES: codigo, mensaje, clase, es_exito, reintentar, es_error_cliente, es_error_servidor, es_error, es_redireccion, clase_codigo, mensaje_en, descripcion
+- Functions EN: code, message, class_name, is_success, should_retry, is_client_error, is_server_error, is_error, is_redirect, class_code, message_en, description
+
+## usar "estado-http-500" / use "http-status-500"
+- Funciones ES: codigo, mensaje, clase, es_exito, reintentar, es_error_cliente, es_error_servidor, es_error, es_redireccion, clase_codigo, mensaje_en, descripcion
+- Functions EN: code, message, class_name, is_success, should_retry, is_client_error, is_server_error, is_error, is_redirect, class_code, message_en, description
+
+## usar "estado-http-502" / use "http-status-502"
+- Funciones ES: codigo, mensaje, clase, es_exito, reintentar, es_error_cliente, es_error_servidor, es_error, es_redireccion, clase_codigo, mensaje_en, descripcion
+- Functions EN: code, message, class_name, is_success, should_retry, is_client_error, is_server_error, is_error, is_redirect, class_code, message_en, description
+
+## usar "estado-http-503" / use "http-status-503"
+- Funciones ES: codigo, mensaje, clase, es_exito, reintentar, es_error_cliente, es_error_servidor, es_error, es_redireccion, clase_codigo, mensaje_en, descripcion
+- Functions EN: code, message, class_name, is_success, should_retry, is_client_error, is_server_error, is_error, is_redirect, class_code, message_en, description
+
+## usar "estado-http-504" / use "http-status-504"
+- Funciones ES: codigo, mensaje, clase, es_exito, reintentar, es_error_cliente, es_error_servidor, es_error, es_redireccion, clase_codigo, mensaje_en, descripcion
+- Functions EN: code, message, class_name, is_success, should_retry, is_client_error, is_server_error, is_error, is_redirect, class_code, message_en, description
+
+## usar "tipo-mime-html" / use "mime-type-html"
+- Funciones ES: tipo, extension, extensiones, categoria, es_binario, es_texto, coincide_extension, tipo_principal, subtipo
+- Functions EN: type, extension, extensions, category, is_binary, is_text, matches_extension, main_type, subtype
+
+## usar "tipo-mime-css" / use "mime-type-css"
+- Funciones ES: tipo, extension, extensiones, categoria, es_binario, es_texto, coincide_extension, tipo_principal, subtipo
+- Functions EN: type, extension, extensions, category, is_binary, is_text, matches_extension, main_type, subtype
+
+## usar "tipo-mime-javascript" / use "mime-type-javascript"
+- Funciones ES: tipo, extension, extensiones, categoria, es_binario, es_texto, coincide_extension, tipo_principal, subtipo
+- Functions EN: type, extension, extensions, category, is_binary, is_text, matches_extension, main_type, subtype
+
+## usar "tipo-mime-json" / use "mime-type-json"
+- Funciones ES: tipo, extension, extensiones, categoria, es_binario, es_texto, coincide_extension, tipo_principal, subtipo
+- Functions EN: type, extension, extensions, category, is_binary, is_text, matches_extension, main_type, subtype
+
+## usar "tipo-mime-png" / use "mime-type-png"
+- Funciones ES: tipo, extension, extensiones, categoria, es_binario, es_texto, coincide_extension, tipo_principal, subtipo
+- Functions EN: type, extension, extensions, category, is_binary, is_text, matches_extension, main_type, subtype
+
+## usar "tipo-mime-jpeg" / use "mime-type-jpeg"
+- Funciones ES: tipo, extension, extensiones, categoria, es_binario, es_texto, coincide_extension, tipo_principal, subtipo
+- Functions EN: type, extension, extensions, category, is_binary, is_text, matches_extension, main_type, subtype
+
+## usar "tipo-mime-gif" / use "mime-type-gif"
+- Funciones ES: tipo, extension, extensiones, categoria, es_binario, es_texto, coincide_extension, tipo_principal, subtipo
+- Functions EN: type, extension, extensions, category, is_binary, is_text, matches_extension, main_type, subtype
+
+## usar "tipo-mime-svg" / use "mime-type-svg"
+- Funciones ES: tipo, extension, extensiones, categoria, es_binario, es_texto, coincide_extension, tipo_principal, subtipo
+- Functions EN: type, extension, extensions, category, is_binary, is_text, matches_extension, main_type, subtype
+
+## usar "tipo-mime-webp" / use "mime-type-webp"
+- Funciones ES: tipo, extension, extensiones, categoria, es_binario, es_texto, coincide_extension, tipo_principal, subtipo
+- Functions EN: type, extension, extensions, category, is_binary, is_text, matches_extension, main_type, subtype
+
+## usar "tipo-mime-pdf" / use "mime-type-pdf"
+- Funciones ES: tipo, extension, extensiones, categoria, es_binario, es_texto, coincide_extension, tipo_principal, subtipo
+- Functions EN: type, extension, extensions, category, is_binary, is_text, matches_extension, main_type, subtype
+
+## usar "tipo-mime-texto" / use "mime-type-texto"
+- Funciones ES: tipo, extension, extensiones, categoria, es_binario, es_texto, coincide_extension, tipo_principal, subtipo
+- Functions EN: type, extension, extensions, category, is_binary, is_text, matches_extension, main_type, subtype
+
+## usar "tipo-mime-csv" / use "mime-type-csv"
+- Funciones ES: tipo, extension, extensiones, categoria, es_binario, es_texto, coincide_extension, tipo_principal, subtipo
+- Functions EN: type, extension, extensions, category, is_binary, is_text, matches_extension, main_type, subtype
+
+## usar "tipo-mime-xml" / use "mime-type-xml"
+- Funciones ES: tipo, extension, extensiones, categoria, es_binario, es_texto, coincide_extension, tipo_principal, subtipo
+- Functions EN: type, extension, extensions, category, is_binary, is_text, matches_extension, main_type, subtype
+
+
+# Registro de paquetes (775 módulos listos hoy; meta 1506 en construcción; 1514 entradas catalogadas, 739 en camino)
 
 Índice: https://brakvo.pages.dev/registro/indice.json
 

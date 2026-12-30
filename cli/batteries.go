@@ -459,13 +459,16 @@ func safeNetErr(err error) string {
 	return msg
 }
 
-func serveLocal(port int64, handler http.Handler, maxRequests int, p pos) (any, error) {
+func serveLocal(port int64, handler http.Handler, maxRequests int, p pos, announce ...bool) (any, error) {
 	if port < 0 || port > 65535 {
 		return nil, errAt(p, "puerto inválido (0-65535)", "invalid port (0-65535)")
 	}
 	ln, err := net.Listen("tcp", net.JoinHostPort("127.0.0.1", strconv.FormatInt(port, 10)))
 	if err != nil {
 		return nil, errAt(p, "no pude abrir el puerto local indicado", "could not open the given local port")
+	}
+	if len(announce) > 0 && announce[0] {
+		fmt.Printf("Sirviendo página en http://127.0.0.1:%d/ (Ctrl+C para parar)\n", port)
 	}
 	var count int64
 	var mu sync.Mutex
@@ -516,7 +519,7 @@ func serveLocal(port int64, handler http.Handler, maxRequests int, p pos) (any, 
 func (in *interp) needServer(p pos, ui bool) error {
 	if ui {
 		if !in.caps.allowUI && !in.caps.allowLocal {
-			return denied(p, "capacidad UI no permitida: corre con --permitir-ui", "UI capability not granted: run with --allow-ui")
+			return denied(p, "capacidad UI no permitida: corre el comando completo, ej. brakvo ejecutar ejemplos/inventario.brakvo --permitir-archivos=./datos --permitir-ui", "UI capability not granted: run the full command, e.g. brakvo run examples/inventory.brakvo --allow-files=./data --allow-ui")
 		}
 		return nil
 	}
@@ -631,7 +634,7 @@ func (in *interp) uiServe(args []any, p pos, maxRequests int) (any, error) {
 		w.Header().Set("X-Content-Type-Options", "nosniff")
 		_, _ = io.WriteString(w, uiPage(titulo, texto, "Enviar", recibido))
 	})
-	return serveLocal(port, handler, maxRequests, p)
+	return serveLocal(port, handler, maxRequests, p, true)
 }
 
 // BD embebida propia de Brakvo (clave-valor JSON persistente). NO es SQLite.

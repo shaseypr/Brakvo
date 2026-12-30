@@ -15,7 +15,7 @@ publico funcion main() {
     imprimir(lineas)
     sea cafe = Producto{nombre: "cafe", cantidad: 12, precio: 4.5}
     imprimir("Producto destacado: ${cafe.nombre} x${cafe.cantidad} precio ${cafe.precio}")
-    imprimir("Sirviendo página en http://127.0.0.1:8765/ (Ctrl+C para parar)")
+    // ui.servir anuncia la página solo cuando el servidor ya abrió el puerto.
     ui.servir(8765, "Inventario Brakvo", "Cafe x12, pan x30, leche x8. Hecho en Juncos, Puerto Rico.")
     retorna 0
 }

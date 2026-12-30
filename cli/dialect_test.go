@@ -62,8 +62,15 @@ func TestAliasesReference(t *testing.T) {
 	if err := json.Unmarshal(raw, &m); err != nil {
 		t.Fatal(err)
 	}
-	if len(m) != 32 {
-		t.Fatalf("want 32 aliases, got %d", len(m))
+	// Cuenta desde los datos: crecer palabras.json no rompe la prueba,
+	// pero los alias de concurrencia tienen que seguir presentes.
+	if len(m) < 32 {
+		t.Fatalf("want at least 32 aliases, got %d", len(m))
+	}
+	for _, requerido := range []string{"asincrono", "esperar", "lanzar"} {
+		if _, ok := m[requerido]; !ok {
+			t.Fatalf("missing required alias %s", requerido)
+		}
 	}
 	for from, to := range m {
 		if len(from) < len(to) {

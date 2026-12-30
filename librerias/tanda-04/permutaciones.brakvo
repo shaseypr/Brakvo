@@ -1,0 +1,86 @@
+// brakvo:es
+// modulo: permutaciones | permutations | funciones: todas=all,contar=count,es_permutacion=is_permutation,siguiente=next
+// Permutaciones de una lista: todas, conteo, comparacion y siguiente lexicografica.
+
+funcion _sin_indice(lista, indice) {
+    sea salida = []
+    para i en 0..largo(lista) {
+        si i != indice { agregar(salida, lista[i]) }
+    }
+    retorna salida
+}
+
+funcion todas(lista) {
+    si largo(lista) <= 1 { retorna [lista] }
+    sea salida = []
+    para i en 0..largo(lista) {
+        sea resto = todas(_sin_indice(lista, i))
+        para r en resto {
+            agregar(salida, [lista[i]] + r)
+        }
+    }
+    retorna salida
+}
+
+funcion contar(lista) {
+    si largo(lista) < 2 { retorna 1 }
+    sea total = 1
+    para i en 2..largo(lista) + 1 { total = total * i }
+    retorna total
+}
+
+funcion es_permutacion(a, b) {
+    si largo(a) != largo(b) { retorna falso }
+    sea usados = []
+    para i en 0..largo(a) { agregar(usados, falso) }
+    para x en a {
+        sea hallado = falso
+        para j en 0..largo(b) {
+            si !hallado && !usados[j] && b[j] == x {
+                usados[j] = verdadero
+                hallado = verdadero
+            }
+        }
+        si !hallado { retorna falso }
+    }
+    retorna verdadero
+}
+
+funcion siguiente(lista) {
+    sea a = lista + []
+    sea i = largo(a) - 2
+    mientras i >= 0 && a[i] >= a[i + 1] { i = i - 1 }
+    si i < 0 { retorna nulo }
+    sea j = largo(a) - 1
+    mientras a[j] <= a[i] { j = j - 1 }
+    sea temporal = a[i]
+    a[i] = a[j]
+    a[j] = temporal
+    sea salida = []
+    para k en 0..i + 1 { agregar(salida, a[k]) }
+    sea k = largo(a) - 1
+    mientras k > i {
+        agregar(salida, a[k])
+        k = k - 1
+    }
+    retorna salida
+}
+
+sea all = todas
+sea count = contar
+sea is_permutation = es_permutacion
+sea next = siguiente
+
+prueba "permutaciones" {
+    afirma largo(todas([1, 2, 3])) == 6
+    afirma todas([1, 2])[1][0] == 2
+    afirma contar([1, 2, 3, 4]) == 24
+    afirma contar([]) == 1
+    afirma es_permutacion([1, 2, 2], [2, 1, 2]) == verdadero
+    afirma es_permutacion([1, 2], [1, 3]) == falso
+    afirma siguiente([1, 2, 3])[1] == 3
+    afirma siguiente([1, 3, 2])[0] == 2
+    afirma siguiente([3, 2, 1]) == nulo
+    afirma count([1, 2, 3]) == 6
+    afirma next([2, 1, 3])[1] == 3
+}

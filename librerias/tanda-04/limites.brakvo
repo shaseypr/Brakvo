@@ -1,0 +1,58 @@
+// brakvo:es
+// modulo: limites | rate-limits | funciones: crear=create,permitir=allow,restante=remaining,reiniciar=reset
+// Limites de uso: ventana, restante y permitir.
+
+funcion crear(limite, ventana_segundos) {
+    sea maximo = limite
+    si maximo < 1 { maximo = 1 }
+    sea ventana = ventana_segundos
+    si ventana < 1 { ventana = 1 }
+    retorna {"limite": maximo, "ventana": ventana, "inicio": -1, "usados": 0}
+}
+
+funcion _renovar(estado, ahora) {
+    si estado["inicio"] < 0 || ahora - estado["inicio"] >= estado["ventana"] {
+        estado["inicio"] = ahora
+        estado["usados"] = 0
+    }
+    retorna estado
+}
+
+funcion permitir(estado, ahora) {
+    _renovar(estado, ahora)
+    si estado["usados"] >= estado["limite"] { retorna falso }
+    estado["usados"] = estado["usados"] + 1
+    retorna verdadero
+}
+
+funcion restante(estado, ahora) {
+    _renovar(estado, ahora)
+    retorna estado["limite"] - estado["usados"]
+}
+
+funcion reiniciar(estado) {
+    estado["inicio"] = -1
+    estado["usados"] = 0
+    retorna estado
+}
+
+sea create = crear
+sea allow = permitir
+sea remaining = restante
+sea reset = reiniciar
+
+prueba "limites" {
+    sea e = crear(2, 60)
+    afirma permitir(e, 100) == verdadero
+    afirma permitir(e, 110) == verdadero
+    afirma permitir(e, 120) == falso
+    afirma restante(e, 120) == 0
+    afirma permitir(e, 161) == verdadero
+    afirma restante(e, 161) == 1
+    reiniciar(e)
+    afirma restante(e, 200) == 2
+    sea f = create(1, 10)
+    afirma allow(f, 0) == verdadero
+    afirma allow(f, 5) == falso
+    afirma remaining(f, 11) == 1
+}

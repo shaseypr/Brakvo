@@ -1,0 +1,88 @@
+// brakvo:es
+// modulo: idiomas | languages | funciones: saludo=greeting,despedida=goodbye,traducir=translate,tiene_traduccion=has_translation
+// Idiomas: saludos ES/EN y traducir palabras basicas.
+
+funcion _diccionario() {
+    retorna {
+        "hola": "hello", "gracias": "thanks", "casa": "house",
+        "perro": "dog", "gato": "cat", "agua": "water",
+        "libro": "book", "amigo": "friend", "amor": "love",
+        "musica": "music", "escuela": "school", "trabajo": "work",
+        "dinero": "money", "tiempo": "time", "dia": "day",
+        "noche": "night", "feliz": "happy", "grande": "big",
+        "nuevo": "new", "bueno": "good"
+    }
+}
+
+funcion _minusculas(t) {
+    sea salida = ""
+    sea mayus = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    sea minus = "abcdefghijklmnopqrstuvwxyz"
+    para i en 0..largo(t) {
+        sea c = t[i]
+        sea puesta = falso
+        para j en 0..largo(mayus) {
+            si c == mayus[j] {
+                salida = salida + minus[j]
+                puesta = verdadero
+            }
+        }
+        si !puesta { salida = salida + c }
+    }
+    retorna salida
+}
+
+funcion saludo(idioma) {
+    si _minusculas(idioma) == "en" { retorna "Hello" }
+    retorna "Hola"
+}
+
+funcion despedida(idioma) {
+    si _minusculas(idioma) == "en" { retorna "Goodbye" }
+    retorna "Adios"
+}
+
+funcion traducir(palabra, destino) {
+    sea d = _diccionario()
+    sea p = _minusculas(palabra)
+    si _minusculas(destino) == "en" {
+        si p en d { retorna d[p] }
+        retorna palabra
+    }
+    para clave en claves(d) {
+        si d[clave] == p { retorna clave }
+    }
+    retorna palabra
+}
+
+funcion tiene_traduccion(palabra) {
+    sea d = _diccionario()
+    sea p = _minusculas(palabra)
+    si p en d { retorna verdadero }
+    para clave en claves(d) {
+        si d[clave] == p { retorna verdadero }
+    }
+    retorna falso
+}
+
+sea greeting = saludo
+sea goodbye = despedida
+sea translate = traducir
+sea has_translation = tiene_traduccion
+
+prueba "idiomas" {
+    afirma saludo("es") == "Hola"
+    afirma saludo("EN") == "Hello"
+    afirma despedida("es") == "Adios"
+    afirma despedida("en") == "Goodbye"
+    afirma traducir("hola", "en") == "hello"
+    afirma traducir("Casa", "en") == "house"
+    afirma traducir("hello", "es") == "hola"
+    afirma traducir("dog", "es") == "perro"
+    afirma traducir("xyz", "en") == "xyz"
+    afirma tiene_traduccion("gracias") == verdadero
+    afirma tiene_traduccion("thanks") == verdadero
+    afirma tiene_traduccion("xyz") == falso
+    afirma greeting("en") == "Hello"
+    afirma translate("agua", "en") == "water"
+}

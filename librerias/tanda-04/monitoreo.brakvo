@@ -1,0 +1,49 @@
+// brakvo:es
+// modulo: monitoreo | monitoring | funciones: promedio=average,tasa_error=error_rate,salud=health,esta_bien=is_healthy
+// Monitoreo: promedio de latencia, errores y salud.
+
+funcion promedio(valores) {
+    si largo(valores) == 0 { retorna 0 }
+    sea total = 0
+    para v en valores { total = total + v }
+    retorna total / largo(valores)
+}
+
+funcion tasa_error(errores, total) {
+    si total <= 0 { retorna 0 }
+    retorna errores / total * 100
+}
+
+funcion salud(latencias, errores, total) {
+    sea tasa = tasa_error(errores, total)
+    sea media = promedio(latencias)
+    si tasa >= 10 || media >= 2000 { retorna "mal" }
+    si tasa >= 2 || media >= 500 { retorna "degradado" }
+    retorna "bien"
+}
+
+funcion esta_bien(latencias, errores, total) {
+    retorna salud(latencias, errores, total) == "bien"
+}
+
+sea average = promedio
+sea error_rate = tasa_error
+sea health = salud
+sea is_healthy = esta_bien
+
+prueba "monitoreo" {
+    afirma promedio([100, 200, 300]) == 200
+    afirma promedio([]) == 0
+    afirma promedio([50]) == 50
+    afirma tasa_error(5, 100) == 5
+    afirma tasa_error(0, 100) == 0
+    afirma tasa_error(3, 0) == 0
+    afirma salud([100, 120], 0, 100) == "bien"
+    afirma salud([600, 700], 0, 100) == "degradado"
+    afirma salud([100], 20, 100) == "mal"
+    afirma salud([3000], 0, 100) == "mal"
+    afirma esta_bien([80, 90], 1, 1000) == verdadero
+    afirma esta_bien([80], 50, 100) == falso
+    afirma average([10, 20]) == 15
+    afirma health([100], 0, 10) == "bien"
+}

@@ -1,0 +1,95 @@
+// brakvo:es
+// modulo: anagramas | anagrams | funciones: firma=signature,es_anagrama=is_anagram,agrupar=group,buscar=find_in
+// Anagramas: firma, comparacion y agrupacion.
+
+funcion _limpiar(t) {
+    sea salida = ""
+    sea mayus = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    sea minus = "abcdefghijklmnopqrstuvwxyz"
+    para i en 0..largo(t) {
+        sea c = t[i]
+        sea puesta = falso
+        para j en 0..largo(mayus) {
+            si c == mayus[j] {
+                salida = salida + minus[j]
+                puesta = verdadero
+            }
+        }
+        si !puesta && c en minus {
+            salida = salida + c
+        }
+    }
+    retorna salida
+}
+
+funcion firma(palabra) {
+    sea s = _limpiar(palabra)
+    sea letras = []
+    para i en 0..largo(s) {
+        agregar(letras, s[i])
+    }
+    si largo(letras) < 2 { retorna s }
+    para i en 0..largo(letras) {
+        para j en 0..largo(letras) - 1 {
+            si letras[j] > letras[j + 1] {
+                sea tmp = letras[j]
+                letras[j] = letras[j + 1]
+                letras[j + 1] = tmp
+            }
+        }
+    }
+    sea salida = ""
+    para letra en letras { salida = salida + letra }
+    retorna salida
+}
+
+funcion es_anagrama(a, b) {
+    si largo(_limpiar(a)) == 0 { retorna falso }
+    retorna firma(a) == firma(b)
+}
+
+funcion agrupar(palabras) {
+    sea grupos = {}
+    sea orden = []
+    para p en palabras {
+        sea f = firma(p)
+        si !(f en grupos) {
+            grupos[f] = []
+            agregar(orden, f)
+        }
+        sea grupo = grupos[f]
+        agregar(grupo, p)
+        grupos[f] = grupo
+    }
+    sea salida = []
+    para f en orden {
+        agregar(salida, grupos[f])
+    }
+    retorna salida
+}
+
+funcion buscar(palabra, lista) {
+    sea salida = []
+    para p en lista {
+        si es_anagrama(palabra, p) { agregar(salida, p) }
+    }
+    retorna salida
+}
+
+sea signature = firma
+sea is_anagram = es_anagrama
+sea group = agrupar
+sea find_in = buscar
+
+prueba "anagramas" {
+    afirma firma("roma") == "amor"
+    afirma firma("Amor") == "amor"
+    afirma es_anagrama("roma", "amor") == verdadero
+    afirma es_anagrama("listen", "silent") == verdadero
+    afirma es_anagrama("hola", "adios") == falso
+    afirma agrupar(["roma", "amor", "casa", "saca"])[0] == ["roma", "amor"]
+    afirma buscar("amor", ["roma", "casa", "mora"]) == ["roma", "mora"]
+    afirma buscar("xyz", ["roma"]) == []
+    afirma signature("casa") == "aacs"
+    afirma is_anagram("perro", "porer") == verdadero
+}

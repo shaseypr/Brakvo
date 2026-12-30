@@ -1,0 +1,44 @@
+// brakvo:es
+// modulo: trigonometria | trigonometry | funciones: grados_radianes=deg_to_rad,radianes_grados=rad_to_deg,seno_grados=sin_deg,coseno_grados=cos_deg,tangente_grados=tan_deg
+// Trigonometria en grados y conversion de angulos.
+usar "matematicas"
+
+funcion grados_radianes(grados) {
+    retorna grados * matematicas.pi / 180
+}
+
+funcion radianes_grados(radianes) {
+    retorna radianes * 180 / matematicas.pi
+}
+
+funcion seno_grados(grados) {
+    retorna matematicas.seno(grados_radianes(grados))
+}
+
+funcion coseno_grados(grados) {
+    retorna matematicas.coseno(grados_radianes(grados))
+}
+
+funcion tangente_grados(grados) {
+    retorna matematicas.tangente(grados_radianes(grados))
+}
+
+sea deg_to_rad = grados_radianes
+sea rad_to_deg = radianes_grados
+sea sin_deg = seno_grados
+sea cos_deg = coseno_grados
+sea tan_deg = tangente_grados
+
+prueba "trigonometria" {
+    afirma absoluto(grados_radianes(180) - matematicas.pi) < 0.000001
+    afirma absoluto(grados_radianes(90) - matematicas.pi / 2) < 0.000001
+    afirma absoluto(radianes_grados(matematicas.pi) - 180) < 0.000001
+    afirma absoluto(seno_grados(90) - 1) < 0.000001
+    afirma absoluto(seno_grados(30) - 0.5) < 0.000001
+    afirma absoluto(seno_grados(0)) < 0.000001
+    afirma absoluto(coseno_grados(0) - 1) < 0.000001
+    afirma absoluto(coseno_grados(60) - 0.5) < 0.000001
+    afirma absoluto(tangente_grados(45) - 1) < 0.000001
+    afirma absoluto(sin_deg(90) - 1) < 0.000001
+    afirma absoluto(rad_to_deg(grados_radianes(37)) - 37) < 0.000001
+}

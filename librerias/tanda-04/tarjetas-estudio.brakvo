@@ -1,0 +1,62 @@
+// brakvo:es
+// modulo: tarjetas-estudio | flashcards | funciones: crear=create,acertar=mark_pass,fallar=mark_fail,dias=days_until_review,vencida=is_due
+// Tarjetas de estudio con repeticion espaciada: acertar duplica los dias, fallar reinicia.
+
+funcion crear(frente, reverso) {
+    retorna {"frente": frente, "reverso": reverso, "nivel": 0, "dias": 0}
+}
+
+funcion acertar(tarjeta) {
+    tarjeta["nivel"] = tarjeta["nivel"] + 1
+    sea espera = 1
+    para i en 1..tarjeta["nivel"] {
+        espera = espera * 2
+    }
+    tarjeta["dias"] = minimo(espera, 30)
+    retorna tarjeta
+}
+
+funcion fallar(tarjeta) {
+    tarjeta["nivel"] = 0
+    tarjeta["dias"] = 0
+    retorna tarjeta
+}
+
+funcion dias(tarjeta) {
+    retorna tarjeta["dias"]
+}
+
+funcion vencida(tarjeta, dias_pasados) {
+    retorna dias_pasados >= tarjeta["dias"]
+}
+
+sea create = crear
+sea mark_pass = acertar
+sea mark_fail = fallar
+sea days_until_review = dias
+sea is_due = vencida
+
+prueba "tarjetas-estudio" {
+    sea t = crear("hola", "hello")
+    afirma t["frente"] == "hola"
+    afirma dias(t) == 0
+    afirma vencida(t, 0) == verdadero
+    acertar(t)
+    afirma t["nivel"] == 1
+    afirma dias(t) == 1
+    acertar(t)
+    afirma dias(t) == 2
+    acertar(t)
+    afirma dias(t) == 4
+    afirma vencida(t, 3) == falso
+    afirma vencida(t, 4) == verdadero
+    fallar(t)
+    afirma t["nivel"] == 0
+    afirma dias(t) == 0
+    sea u = crear("a", "b")
+    para i en 0..10 { acertar(u) }
+    afirma dias(u) == 30
+    afirma create("x", "y")["reverso"] == "y"
+    afirma days_until_review(t) == 0
+    afirma is_due(t, 0) == verdadero
+}

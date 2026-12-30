@@ -1,0 +1,52 @@
+// brakvo:es
+// modulo: camara | camera | funciones: orbital=orbit,zoom=zoom,fov=fov,mirar_a=look_at
+// Camara orbital: posicion alrededor de un centro, zoom, campo de vision y direccion al objetivo.
+usar "matematicas"
+
+funcion orbital(centro_x, centro_y, radio, angulo_grados) {
+    sea rad = angulo_grados * matematicas.pi / 180
+    retorna {
+        "x": centro_x + radio * matematicas.coseno(rad),
+        "y": centro_y + radio * matematicas.seno(rad)
+    }
+}
+
+funcion zoom(distancia, factor) {
+    si factor <= 0 { retorna distancia }
+    retorna minimo(100, maximo(1, distancia / factor))
+}
+
+funcion fov(base, factor_zoom) {
+    si factor_zoom <= 0 { retorna base }
+    retorna minimo(120, maximo(10, base / factor_zoom))
+}
+
+funcion mirar_a(cam_x, cam_y, obj_x, obj_y) {
+    sea dx = obj_x - cam_x
+    sea dy = obj_y - cam_y
+    sea d = matematicas.raiz(dx * dx + dy * dy)
+    si d == 0 { retorna {"dx": 0, "dy": 0} }
+    retorna {"dx": dx / d, "dy": dy / d}
+}
+
+sea orbit = orbital
+sea look_at = mirar_a
+
+prueba "camara" {
+    sea p0 = orbital(0, 0, 10, 0)
+    afirma absoluto(p0["x"] - 10) < 0.001
+    afirma absoluto(p0["y"]) < 0.001
+    sea p90 = orbital(5, 5, 10, 90)
+    afirma absoluto(p90["x"] - 5) < 0.001
+    afirma absoluto(p90["y"] - 15) < 0.001
+    afirma zoom(20, 2) == 10
+    afirma zoom(20, 100) == 1
+    afirma zoom(20, 0) == 20
+    afirma fov(60, 2) == 30
+    afirma fov(60, 100) == 10
+    sea dir = mirar_a(0, 0, 3, 4)
+    afirma absoluto(dir["dx"] - 0.6) < 0.001
+    afirma absoluto(dir["dy"] - 0.8) < 0.001
+    afirma mirar_a(1, 1, 1, 1) == {"dx": 0, "dy": 0}
+    afirma orbit(0, 0, 5, 0)["x"] == 5
+}

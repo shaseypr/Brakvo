@@ -1,0 +1,51 @@
+// brakvo:es
+// modulo: inventario | inventory | funciones: bajo_stock=low_stock,valor=value,reordenar=reorder_qty,total_unidades=total_units
+// Inventario: productos bajo el minimo, valor total y cantidad a reordenar.
+
+funcion bajo_stock(productos) {
+    sea salida = []
+    para p en productos {
+        si p["cantidad"] <= p["minimo"] { agregar(salida, p["nombre"]) }
+    }
+    retorna salida
+}
+
+funcion valor(productos) {
+    sea total = 0
+    para p en productos {
+        total = total + p["cantidad"] * p["precio"]
+    }
+    retorna total
+}
+
+funcion reordenar(producto) {
+    si producto["cantidad"] > producto["minimo"] { retorna 0 }
+    retorna producto["minimo"] * 2 - producto["cantidad"]
+}
+
+funcion total_unidades(productos) {
+    sea total = 0
+    para p en productos { total = total + p["cantidad"] }
+    retorna total
+}
+
+sea low_stock = bajo_stock
+sea value = valor
+sea reorder_qty = reordenar
+sea total_units = total_unidades
+
+prueba "inventario" {
+    sea productos = [
+        {"nombre": "tornillos", "cantidad": 3, "precio": 2, "minimo": 5},
+        {"nombre": "tuercas", "cantidad": 20, "precio": 1, "minimo": 5},
+        {"nombre": "clavos", "cantidad": 5, "precio": 4, "minimo": 5}
+    ]
+    afirma bajo_stock(productos) == ["tornillos", "clavos"]
+    afirma valor(productos) == 46
+    afirma total_unidades(productos) == 28
+    afirma reordenar(productos[0]) == 7
+    afirma reordenar(productos[1]) == 0
+    afirma reordenar(productos[2]) == 5
+    afirma low_stock([]) == []
+    afirma value(productos) == 46
+}

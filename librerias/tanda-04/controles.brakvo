@@ -1,0 +1,59 @@
+// brakvo:es
+// modulo: controles | controls | funciones: direccion=direction,joystick=joystick,zona_muerta=deadzone,boton=button
+// Controles: teclas a direccion normalizada y joystick con magnitud maxima 1.
+usar "matematicas"
+
+funcion _normalizar(x, y) {
+    sea d = matematicas.raiz(x * x + y * y)
+    si d == 0 { retorna {"dx": 0, "dy": 0} }
+    si d <= 1 { retorna {"dx": x, "dy": y} }
+    retorna {"dx": x / d, "dy": y / d}
+}
+
+funcion direccion(teclas) {
+    sea dx = 0
+    sea dy = 0
+    para t en teclas {
+        si t == "izquierda" || t == "a" { dx = dx - 1 }
+        si t == "derecha" || t == "d" { dx = dx + 1 }
+        si t == "arriba" || t == "w" { dy = dy - 1 }
+        si t == "abajo" || t == "s" { dy = dy + 1 }
+    }
+    retorna _normalizar(dx, dy)
+}
+
+funcion joystick(x, y) {
+    retorna _normalizar(x, y)
+}
+
+funcion zona_muerta(x, y, minimo_zona) {
+    sea d = matematicas.raiz(x * x + y * y)
+    si d < minimo_zona { retorna {"dx": 0, "dy": 0} }
+    retorna _normalizar(x, y)
+}
+
+funcion boton(teclas, nombre) {
+    retorna nombre en teclas
+}
+
+sea direction = direccion
+sea deadzone = zona_muerta
+sea button = boton
+
+prueba "controles" {
+    afirma direccion(["derecha"]) == {"dx": 1, "dy": 0}
+    afirma direccion(["arriba"]) == {"dx": 0, "dy": -1}
+    afirma direccion(["izquierda", "derecha"]) == {"dx": 0, "dy": 0}
+    afirma direccion([]) == {"dx": 0, "dy": 0}
+    sea diag = direccion(["derecha", "abajo"])
+    afirma absoluto(diag["dx"] - 0.7071) < 0.001
+    afirma absoluto(diag["dy"] - 0.7071) < 0.001
+    afirma joystick(0.5, 0) == {"dx": 0.5, "dy": 0}
+    afirma joystick(3, 4) == {"dx": 0.6, "dy": 0.8}
+    afirma zona_muerta(0.1, 0, 0.2) == {"dx": 0, "dy": 0}
+    afirma zona_muerta(1, 0, 0.2) == {"dx": 1, "dy": 0}
+    afirma boton(["salto", "correr"], "salto") == verdadero
+    afirma boton(["salto"], "correr") == falso
+    afirma direction(["w"]) == {"dx": 0, "dy": -1}
+    afirma button(["x"], "x") == verdadero
+}

@@ -1,0 +1,30 @@
+// brakvo:es
+// modulo: logica | logic | funciones: conjuncion=and_,disyuncion=or_,negacion=not_,xor=xor,implica=implies
+// Logica booleana: solo verdadero cuenta como cierto.
+
+funcion _cierto(v) { retorna v == verdadero }
+
+funcion conjuncion(a, b) { retorna _cierto(a) && _cierto(b) }
+funcion disyuncion(a, b) { retorna _cierto(a) || _cierto(b) }
+funcion negacion(a) { retorna !_cierto(a) }
+funcion xor(a, b) { retorna _cierto(a) != _cierto(b) }
+funcion implica(a, b) { retorna !_cierto(a) || _cierto(b) }
+
+sea and_ = conjuncion
+sea or_ = disyuncion
+sea not_ = negacion
+sea implies = implica
+
+prueba "logica" {
+    afirma conjuncion(verdadero, verdadero) == verdadero
+    afirma conjuncion(verdadero, falso) == falso
+    afirma disyuncion(falso, verdadero) == verdadero
+    afirma disyuncion(falso, falso) == falso
+    afirma negacion(falso) == verdadero
+    afirma xor(verdadero, falso) == verdadero
+    afirma xor(verdadero, verdadero) == falso
+    afirma implica(verdadero, falso) == falso
+    afirma implica(falso, falso) == verdadero
+    afirma and_(verdadero, verdadero) == verdadero
+    afirma implies(verdadero, verdadero) == verdadero
+}

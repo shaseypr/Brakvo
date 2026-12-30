@@ -1,0 +1,62 @@
+// brakvo:es
+// modulo: zonas-horarias | time-zones | funciones: convertir_hora=convert_hour,formato_offset=format_offset,es_valido_offset=is_valid_offset,desplazar=shift_hours
+// Conversion de horas entre desplazamientos UTC (hora decimal 0..24).
+
+funcion _envolver(hora) {
+    sea h = hora
+    mientras h >= 24 { h = h - 24 }
+    mientras h < 0 { h = h + 24 }
+    retorna h
+}
+
+funcion convertir_hora(hora, desde, hasta) {
+    retorna _envolver(hora - desde + hasta)
+}
+
+funcion desplazar(hora, horas) {
+    retorna _envolver(hora + horas)
+}
+
+funcion es_valido_offset(offset) {
+    si offset < -12 || offset > 14 { retorna falso }
+    sea cuartos = offset * 4
+    retorna cuartos == entero(cuartos)
+}
+
+funcion formato_offset(offset) {
+    sea signo = "+"
+    sea valor = offset
+    si offset < 0 {
+        signo = "-"
+        valor = -offset
+    }
+    sea horas = entero(valor)
+    sea minutos = entero((valor - horas) * 60 + 0.5)
+    si minutos == 0 { retorna "UTC" + signo + texto(horas) }
+    sea min_texto = texto(minutos)
+    si minutos < 10 { min_texto = "0" + min_texto }
+    retorna "UTC" + signo + texto(horas) + ":" + min_texto
+}
+
+sea convert_hour = convertir_hora
+sea format_offset = formato_offset
+sea is_valid_offset = es_valido_offset
+sea shift_hours = desplazar
+
+prueba "zonas-horarias" {
+    afirma convertir_hora(12, -4, 1) == 17
+    afirma convertir_hora(23, 0, 2) == 1
+    afirma convertir_hora(1, 2, -5) == 18
+    afirma desplazar(22, 5) == 3
+    afirma desplazar(2, -5) == 21
+    afirma formato_offset(-4) == "UTC-4"
+    afirma formato_offset(0) == "UTC+0"
+    afirma formato_offset(5.5) == "UTC+5:30"
+    afirma formato_offset(-3.5) == "UTC-3:30"
+    afirma es_valido_offset(-4) == verdadero
+    afirma es_valido_offset(14) == verdadero
+    afirma es_valido_offset(15) == falso
+    afirma es_valido_offset(5.3) == falso
+    afirma convert_hour(12, -4, 1) == 17
+    afirma format_offset(5.5) == "UTC+5:30"
+}

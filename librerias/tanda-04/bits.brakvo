@@ -1,0 +1,74 @@
+// brakvo:es
+// modulo: bits | bitwise | funciones: contar_unos=count_ones,poner_bit=set_bit,quitar_bit=clear_bit,alternar_bit=toggle_bit,es_potencia_dos=is_power_of_two
+// Operaciones de bits con aritmetica, para enteros no negativos.
+
+funcion _potencia_dos(exponente) {
+    sea resultado = 1
+    para i en 0..exponente {
+        resultado = resultado * 2
+    }
+    retorna resultado
+}
+
+funcion _tiene_bit(numero, posicion) {
+    sea divisor = _potencia_dos(posicion)
+    sea cociente = entero(numero / divisor)
+    retorna cociente % 2 == 1
+}
+
+funcion contar_unos(numero) {
+    sea total = 0
+    sea resto = numero
+    mientras resto > 0 {
+        si resto % 2 == 1 { total = total + 1 }
+        resto = entero(resto / 2)
+    }
+    retorna total
+}
+
+funcion poner_bit(numero, posicion) {
+    si _tiene_bit(numero, posicion) { retorna numero }
+    retorna numero + _potencia_dos(posicion)
+}
+
+funcion quitar_bit(numero, posicion) {
+    si _tiene_bit(numero, posicion) {
+        retorna numero - _potencia_dos(posicion)
+    }
+    retorna numero
+}
+
+funcion alternar_bit(numero, posicion) {
+    si _tiene_bit(numero, posicion) {
+        retorna numero - _potencia_dos(posicion)
+    }
+    retorna numero + _potencia_dos(posicion)
+}
+
+funcion es_potencia_dos(numero) {
+    si numero <= 0 { retorna falso }
+    retorna contar_unos(numero) == 1
+}
+
+sea count_ones = contar_unos
+sea set_bit = poner_bit
+sea clear_bit = quitar_bit
+sea toggle_bit = alternar_bit
+sea is_power_of_two = es_potencia_dos
+
+prueba "bits" {
+    afirma contar_unos(0) == 0
+    afirma contar_unos(7) == 3
+    afirma contar_unos(10) == 2
+    afirma poner_bit(8, 0) == 9
+    afirma poner_bit(9, 0) == 9
+    afirma quitar_bit(9, 0) == 8
+    afirma quitar_bit(8, 0) == 8
+    afirma alternar_bit(8, 1) == 10
+    afirma alternar_bit(10, 1) == 8
+    afirma es_potencia_dos(16) == verdadero
+    afirma es_potencia_dos(1) == verdadero
+    afirma es_potencia_dos(12) == falso
+    afirma es_potencia_dos(0) == falso
+    afirma count_ones(255) == 8
+}

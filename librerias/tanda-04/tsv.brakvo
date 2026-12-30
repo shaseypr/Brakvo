@@ -1,0 +1,91 @@
+// brakvo:es
+// modulo: tsv | tsv-tools | funciones: leer=parse,mapas=to_maps,escribir=stringify,a_csv=to_csv
+// TSV: filas separadas por tabulador, mapas con encabezado y paso a CSV.
+
+funcion _partir(t, separador) {
+    sea salida = []
+    sea actual = ""
+    para i en 0..largo(t) {
+        si t[i] == separador { agregar(salida, actual); actual = "" }
+        sino { actual = actual + t[i] }
+    }
+    agregar(salida, actual)
+    retorna salida
+}
+
+funcion _lineas(t) {
+    sea salida = []
+    para linea en _partir(t, "\n") {
+        sea limpia = linea
+        si largo(limpia) > 0 && limpia[largo(limpia) - 1] == "\r" {
+            sea sin_cr = ""
+            para i en 0..largo(limpia) - 1 { sin_cr = sin_cr + limpia[i] }
+            limpia = sin_cr
+        }
+        si largo(limpia) > 0 { agregar(salida, limpia) }
+    }
+    retorna salida
+}
+
+funcion leer(texto_tsv) {
+    sea salida = []
+    para linea en _lineas(texto_tsv) {
+        agregar(salida, _partir(linea, "\t"))
+    }
+    retorna salida
+}
+
+funcion mapas(texto_tsv) {
+    sea filas = leer(texto_tsv)
+    si largo(filas) == 0 { retorna [] }
+    sea encabezado = filas[0]
+    sea salida = []
+    para i en 1..largo(filas) {
+        sea fila = {}
+        para j en 0..largo(encabezado) {
+            sea valor = ""
+            si j < largo(filas[i]) { valor = filas[i][j] }
+            fila[encabezado[j]] = valor
+        }
+        agregar(salida, fila)
+    }
+    retorna salida
+}
+
+funcion _unir(lista, separador) {
+    sea salida = ""
+    para i en 0..largo(lista) {
+        si i > 0 { salida = salida + separador }
+        salida = salida + texto(lista[i])
+    }
+    retorna salida
+}
+
+funcion escribir(filas) {
+    sea salida = ""
+    para fila en filas { salida = salida + _unir(fila, "\t") + "\n" }
+    retorna salida
+}
+
+funcion a_csv(texto_tsv) {
+    sea salida = ""
+    para fila en leer(texto_tsv) { salida = salida + _unir(fila, ",") + "\n" }
+    retorna salida
+}
+
+sea parse = leer
+sea to_maps = mapas
+sea stringify = escribir
+sea to_csv = a_csv
+
+prueba "tsv" {
+    afirma leer("a\tb\n1\t2") == [["a", "b"], ["1", "2"]]
+    sea datos = mapas("nombre\tedad\nAna\t20\nLuis\t30")
+    afirma largo(datos) == 2
+    afirma datos[0]["nombre"] == "Ana"
+    afirma datos[1]["edad"] == "30"
+    afirma escribir([["a", "b"], ["1", "2"]]) == "a\tb\n1\t2\n"
+    afirma a_csv("a\tb\n1\t2") == "a,b\n1,2\n"
+    afirma parse("solo") == [["solo"]]
+    afirma to_maps("k\nv")[0]["k"] == "v"
+}

@@ -1,0 +1,61 @@
+// brakvo:es
+// modulo: logaritmos | logarithms | funciones: base=log_base,log2=log2,log10=log10,es_potencia_de=is_power_of,digitos=digits
+// Logaritmos en cualquier base y conteo de digitos.
+usar "matematicas"
+
+funcion base(x, b) {
+    si x <= 0 || b <= 0 || b == 1 { retorna nulo }
+    retorna matematicas.logaritmo(x) / matematicas.logaritmo(b)
+}
+
+funcion log2(x) {
+    retorna base(x, 2)
+}
+
+funcion log10(x) {
+    retorna base(x, 10)
+}
+
+funcion es_potencia_de(x, b) {
+    si x < 1 || b < 2 { retorna falso }
+    sea resto = x
+    mientras resto > 1 {
+        si resto % b != 0 { retorna falso }
+        resto = resto / b
+    }
+    retorna resto == 1
+}
+
+funcion digitos(n) {
+    sea valor = absoluto(entero(n))
+    si valor == 0 { retorna 1 }
+    sea total = 0
+    mientras valor > 0 {
+        total = total + 1
+        valor = entero(valor / 10)
+    }
+    retorna total
+}
+
+sea log_base = base
+sea is_power_of = es_potencia_de
+sea digits = digitos
+
+prueba "logaritmos" {
+    afirma absoluto(base(8, 2) - 3) < 0.000001
+    afirma absoluto(base(81, 3) - 4) < 0.000001
+    afirma base(0, 2) == nulo
+    afirma base(8, 1) == nulo
+    afirma absoluto(log2(1024) - 10) < 0.000001
+    afirma absoluto(log10(1000) - 3) < 0.000001
+    afirma es_potencia_de(8, 2) == verdadero
+    afirma es_potencia_de(9, 3) == verdadero
+    afirma es_potencia_de(12, 2) == falso
+    afirma es_potencia_de(1, 2) == verdadero
+    afirma digitos(0) == 1
+    afirma digitos(7) == 1
+    afirma digitos(12345) == 5
+    afirma digitos(-999) == 3
+    afirma absoluto(log_base(25, 5) - 2) < 0.000001
+    afirma digits(100) == 3
+}

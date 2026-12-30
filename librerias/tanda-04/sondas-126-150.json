@@ -1,0 +1,102 @@
+{
+ "aleatorio-semilla": [
+  "sea a = aleatorio_semilla.crear(42)\nimprimir(aleatorio_semilla.entero(a, 1, 100))",
+  "let a = seeded_random.create(42)\nprint(seeded_random.int(a, 1, 100))"
+ ],
+ "arboles": [
+  "imprimir(arboles.recorrer(arboles.nodo(\"raiz\", [arboles.nodo(\"a\", [])])))",
+  "print(trees.traverse(trees.node(\"raiz\", [trees.node(\"a\", [])])))"
+ ],
+ "barajar": [
+  "imprimir(barajar.entrelazar([1, 3], [2, 4]))",
+  "print(shuffling.interleave([1, 3], [2, 4]))"
+ ],
+ "bits": [
+  "imprimir(bits.contar_unos(10))",
+  "print(bitwise.count_ones(10))"
+ ],
+ "bytes": [
+  "imprimir(bytes.a_hex(bytes.desde_texto(\"AB\")))",
+  "print(byte_utils.to_hex(byte_utils.from_text(\"AB\")))"
+ ],
+ "comparadores": [
+  "imprimir(comparadores.numero(2, 5))",
+  "print(comparators.number(2, 5))"
+ ],
+ "contrasenas": [
+  "imprimir(contrasenas.fuerza(\"Abcdefg1!\"))",
+  "print(password_tools.strength(\"Abcdefg1!\"))"
+ ],
+ "cronometros": [
+  "imprimir(cronometros.formato(3723))",
+  "print(stopwatches.format(3723))"
+ ],
+ "eventos": [
+  "sea e = eventos.crear()\nsea caja = {\"total\": 0}\nfuncion suma(v) { caja[\"total\"] = caja[\"total\"] + v }\neventos.escuchar(e, \"dato\", suma)\neventos.emitir(e, \"dato\", 5)\nimprimir(caja[\"total\"])",
+  "let e = events.create()\nlet caja = {\"total\": 0}\nfn suma(v) { caja[\"total\"] = caja[\"total\"] + v }\nevents.on(e, \"dato\", suma)\nevents.emit(e, \"dato\", 5)\nprint(caja[\"total\"])"
+ ],
+ "identificadores": [
+  "imprimir(identificadores.a_camel(\"hola_pana\"))",
+  "print(identifiers.to_camel(\"hola_pana\"))"
+ ],
+ "inmutables": [
+  "imprimir(inmutables.poner({\"nombre\": \"Ana\"}, \"nombre\", \"Luis\")[\"nombre\"])",
+  "print(immutables.set_in({\"nombre\": \"Ana\"}, \"nombre\", \"Luis\")[\"nombre\"])"
+ ],
+ "intervalos": [
+  "imprimir(intervalos.interseccion([1, 5], [4, 9]))",
+  "print(intervals.intersection([1, 5], [4, 9]))"
+ ],
+ "limitadores": [
+  "sea l = limitadores.crear(3, 1, 0)\nlimitadores.tomar(l, 0)\nimprimir(limitadores.disponibles(l, 0))",
+  "let l = throttlers.create(3, 1, 0)\nthrottlers.take(l, 0)\nprint(throttlers.available(l, 0))"
+ ],
+ "listas-enlazadas": [
+  "imprimir(listas_enlazadas.a_lista(listas_enlazadas.desde_lista([1, 2, 3])))",
+  "print(linked_lists.to_array(linked_lists.from_array([1, 2, 3])))"
+ ],
+ "memoizacion": [
+  "sea m = memoizacion.memoizar()\nmemoizacion.aplicar_memo(m, 5, 25)\nimprimir(memoizacion.aplicar_memo(m, 5, 999))",
+  "let m = memoization.memoize()\nmemoization.apply(m, 5, 25)\nprint(memoization.apply(m, 5, 999))"
+ ],
+ "monticulos": [
+  "sea m = monticulos.crear()\nmonticulos.insertar(m, 5)\nmonticulos.insertar(m, 1)\nimprimir(monticulos.cima(m))",
+  "let m = heaps.create()\nheaps.insert(m, 5)\nheaps.insert(m, 1)\nprint(heaps.peek(m))"
+ ],
+ "muestreo": [
+  "imprimir(muestreo.cada_n([1, 2, 3, 4, 5, 6], 2))",
+  "print(sampling.every_nth([1, 2, 3, 4, 5, 6], 2))"
+ ],
+ "observadores": [
+  "sea o = observadores.crear(10)\nobservadores.poner(o, 20)\nimprimir(observadores.obtener(o))",
+  "let o = observers.create(10)\nobservers.set(o, 20)\nprint(observers.get(o))"
+ ],
+ "ordenamiento": [
+  "imprimir(ordenamiento.rapido([5, 2, 9, 1]))",
+  "print(sorting.quick_sort([5, 2, 9, 1]))"
+ ],
+ "rangos": [
+  "imprimir(rangos.crear(1, 5, 1))",
+  "print(ranges.create(1, 5, 1))"
+ ],
+ "reintentos": [
+  "imprimir(reintentos.plan(3, 50))",
+  "print(retries.plan(3, 50))"
+ ],
+ "tamanos": [
+  "imprimir(tamanos.formatear(1536))",
+  "print(sizes.format(1536))"
+ ],
+ "temporizadores": [
+  "sea t = temporizadores.crear(60, 100)\nimprimir(temporizadores.restante(t, 130))",
+  "let t = timers.create(60, 100)\nprint(timers.remaining(t, 130))"
+ ],
+ "uuid": [
+  "imprimir(uuid.es_valido(uuid.generar(42)))",
+  "print(uuid_tools.is_valid(uuid_tools.generate(42)))"
+ ],
+ "zonas-horarias": [
+  "imprimir(zonas_horarias.convertir_hora(12, -4, 1))",
+  "print(time_zones.convert_hour(12, -4, 1))"
+ ]
+}

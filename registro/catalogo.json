@@ -43,7 +43,7 @@
  ],
  "dueno": "Israel Requena Arzuaga, de Juncos, Puerto Rico",
  "meta": 1506,
- "nota": "Fuente de verdad del Registro Brakvo. generar.mjs valida y parte en shards estaticos para docs/registro/. Estado real hoy: 25 modulos listos (los del editor, usar \"x\" / use \"x\"); meta 1,506 en construccion. Estado 'listo' = existe y se puede usar hoy. Estado 'en-camino' = plan publico, todavia no se puede usar. Catalogo: 1,514 entradas unicas (25 listas + 1,489 en camino).",
+ "nota": "Fuente de verdad del Registro Brakvo. generar.mjs valida y parte en shards estaticos para docs/registro/. Estado real hoy: 175 modulos listos (usar \"x\" / use \"x\"); meta 1,506 en construccion. Estado 'listo' = existe y se puede usar hoy. Estado 'en-camino' = plan publico, todavia no se puede usar. Catalogo: 1,514 entradas unicas (175 listas + 1,339 en camino).",
  "paquetes": [
   {
    "categoria": "nucleo",
@@ -1088,7 +1088,7 @@
    "descEs": "Presupuesto: restante, porcentaje usado y alerta.",
    "en": "budgets",
    "es": "presupuestos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "restante/remaining",
     "porcentaje/percent_used",
@@ -1105,7 +1105,7 @@
    "descEs": "Citas: choque de horarios y huecos libres.",
    "en": "appointments",
    "es": "citas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "choca/conflicts",
     "hay_choque/has_conflict",
@@ -1120,7 +1120,7 @@
    "descEs": "Envíos: costo por peso/zona y días estimados.",
    "en": "shipping",
    "es": "envios",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "costo/cost",
     "dias/days",
@@ -1135,7 +1135,7 @@
    "descEs": "Inventario: stock bajo, valor total y reorden.",
    "en": "inventory",
    "es": "inventario",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "bajo_stock/low_stock",
     "valor/value",
@@ -1150,7 +1150,7 @@
    "descEs": "Animación: interpolación, easing y fotogramas.",
    "en": "animation",
    "es": "animacion",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "interpolar/lerp",
     "suave/ease_in_out",
@@ -1166,7 +1166,7 @@
    "descEs": "Partículas por fórmulas: crear, paso y vida.",
    "en": "particles",
    "es": "particulas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "paso/step"
@@ -1180,7 +1180,7 @@
    "descEs": "Cámara orbital: posición, mirar a y zoom.",
    "en": "camera",
    "es": "camara",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "orbital/orbit",
     "zoom",
@@ -1195,7 +1195,7 @@
    "descEs": "Luz: intensidad por distancia, mezcla y sombra suave.",
    "en": "lighting",
    "es": "iluminacion",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "intensidad/intensity",
     "mezclar/blend",
@@ -1210,7 +1210,7 @@
    "descEs": "Materiales PBR simples: rugosidad, metal y fresnel.",
    "en": "materials",
    "es": "materiales",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "fresnel",
@@ -1225,7 +1225,7 @@
    "descEs": "Texturas procedurales: damero, rayas y ruido por píxel.",
    "en": "textures",
    "es": "texturas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "damero/checker",
     "rayas/stripes",
@@ -1240,7 +1240,7 @@
    "descEs": "Curvas Bézier y Catmull-Rom por fórmulas.",
    "en": "curves",
    "es": "curvas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "bezier",
     "puntos/points"
@@ -1254,7 +1254,7 @@
    "descEs": "Iconos SVG por código: círculo, estrella y corazón.",
    "en": "icons",
    "es": "iconos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "circulo/circle",
     "estrella/star"
@@ -1268,7 +1268,7 @@
    "descEs": "Degradados CSS y mezcla de colores hex.",
    "en": "gradients",
    "es": "degradados",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "css",
     "mezclar/blend"
@@ -1282,7 +1282,7 @@
    "descEs": "Ruido con semilla 1D/2D y fbm para mundos.",
    "en": "noise",
    "es": "ruido",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "valor/value",
     "suave/smooth",
@@ -1297,7 +1297,7 @@
    "descEs": "Colisiones AABB, círculo y punto en caja.",
    "en": "collisions",
    "es": "colisiones",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "cajas/aabb",
     "circulos/circles",
@@ -1312,7 +1312,7 @@
    "descEs": "Niveles: experiencia necesaria, nivel por XP y progreso.",
    "en": "levels",
    "es": "niveles",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "xp_necesaria/xp_needed",
     "nivel/level_from_xp",
@@ -1327,7 +1327,7 @@
    "descEs": "Enemigos: vida/escala por nivel y daño con defensa.",
    "en": "enemies",
    "es": "enemigos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "dano/damage",
@@ -1342,7 +1342,7 @@
    "descEs": "Misiones: progreso, completar y recompensa.",
    "en": "quests",
    "es": "misiones",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "avanzar/advance",
@@ -1358,7 +1358,7 @@
    "descEs": "Puntuación: combos, multiplicador y récord.",
    "en": "scoring",
    "es": "puntuacion",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "sumar/add",
@@ -1373,7 +1373,7 @@
    "descEs": "Controles: teclas a dirección y joystick normalizado.",
    "en": "controls",
    "es": "controles",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "direccion/direction",
     "joystick"
@@ -1387,7 +1387,7 @@
    "descEs": "Guardado de partida con versión y suma de control.",
    "en": "save-game",
    "es": "guardado",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "guardar/save",
     "cargar/load"
@@ -1401,7 +1401,7 @@
    "descEs": "Diálogos: líneas, opciones y siguiente.",
    "en": "dialogues",
    "es": "dialogos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "actual/current",
@@ -1417,7 +1417,7 @@
    "descEs": "Mochila de juego: agregar, usar, peso y capacidad.",
    "en": "backpack",
    "es": "mochila",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "agregar/add",
@@ -1433,7 +1433,7 @@
    "descEs": "Cuestionarios: corregir, nota y porcentaje.",
    "en": "quizzes",
    "es": "cuestionarios",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "corregir/grade",
     "nota/letter",
@@ -1451,7 +1451,7 @@
    "descEs": "Tarjetas de estudio con repetición espaciada simple.",
    "en": "flashcards",
    "es": "tarjetas-estudio",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "acertar/pass",
@@ -1467,7 +1467,7 @@
    "descEs": "Idiomas: saludos ES/EN y traducir palabras básicas.",
    "en": "languages",
    "es": "idiomas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "saludo/greeting",
     "Hello",
@@ -1484,7 +1484,7 @@
    "descEs": "Geografía PR: municipios, distancia y rumbo.",
    "en": "geography",
    "es": "geografia",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "municipios/towns",
     "rumbo/bearing"
@@ -1498,7 +1498,7 @@
    "descEs": "Música: escala mayor, acordes y tempo.",
    "en": "music-theory",
    "es": "musica",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "escala_mayor/major_scale",
     "acorde/chord",
@@ -1513,7 +1513,7 @@
    "descEs": "Despliegue: versión, canal y checklist de salida.",
    "en": "deployment",
    "es": "despliegue",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "siguiente_version/next_version",
     "checklist",
@@ -1529,7 +1529,7 @@
    "descEs": "Monitoreo: promedio de latencia, errores y salud.",
    "en": "monitoring",
    "es": "monitoreo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "promedio/average",
     "tasa_error/error_rate",
@@ -1545,7 +1545,7 @@
    "descEs": "Registros: línea con nivel/fecha y filtrar errores.",
    "en": "logging",
    "es": "registros",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "linea/line",
     "errores/errors",
@@ -1560,7 +1560,7 @@
    "descEs": "Límites de uso: ventana, restante y permitir.",
    "en": "rate-limits",
    "es": "limites",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "permitir/allow",
@@ -1575,7 +1575,7 @@
    "descEs": "Copias de respaldo: nombre con fecha y rotación.",
    "en": "backups",
    "es": "copias",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "nombre/name",
     "rotar/rotate",
@@ -1590,7 +1590,7 @@
    "descEs": "Números primos: prueba, criba, siguiente y factores.",
    "en": "prime-numbers",
    "es": "numeros-primos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "es_primo/is_prime",
     "hasta/up_to",
@@ -1607,7 +1607,7 @@
    "descEs": "Factorial, combinaciones, permutaciones y Catalan.",
    "en": "combinatorics",
    "es": "combinatoria",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "factorial/factorial",
     "combinaciones/combinations",
@@ -1623,7 +1623,7 @@
    "descEs": "Probabilidad binomial, esperanza y varianza.",
    "en": "probability",
    "es": "probabilidad",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "binomial/binomial_pmf",
     "esperanza/expected_value",
@@ -1640,7 +1640,7 @@
    "descEs": "Aritmética de números complejos en pares [real, imaginario].",
    "en": "complex-numbers",
    "es": "numeros-complejos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "suma/add",
     "multiplicar/multiply",
@@ -1657,7 +1657,7 @@
    "descEs": "Evaluar, derivar y sumar polinomios por coeficientes.",
    "en": "polynomials",
    "es": "polinomios",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "evaluar/evaluate",
     "derivada/derivative",
@@ -1673,7 +1673,7 @@
    "descEs": "Interpolación lineal, bilineal y suave.",
    "en": "interpolation",
    "es": "interpolacion",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "lineal/linear",
     "bilineal/bilinear",
@@ -1689,7 +1689,7 @@
    "descEs": "Ecuaciones cuadráticas, lineales, bisección y Newton.",
    "en": "equations",
    "es": "ecuaciones",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "cuadratica/quadratic",
     "lineal/linear",
@@ -1705,7 +1705,7 @@
    "descEs": "Logaritmos en cualquier base y conteo de dígitos.",
    "en": "logarithms",
    "es": "logaritmos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "base/log_base",
     "log2/log2",
@@ -1722,7 +1722,7 @@
    "descEs": "Trigonometría en grados y conversión de ángulos.",
    "en": "trigonometry",
    "es": "trigonometria",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "grados_radianes/deg_to_rad",
     "radianes_grados/rad_to_deg",
@@ -1739,7 +1739,7 @@
    "descEs": "Módulo, potencia modular, MCD e inverso modular.",
    "en": "modular-arithmetic",
    "es": "aritmetica-modular",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "mod/mod",
     "suma_mod/add_mod",
@@ -1756,7 +1756,7 @@
    "descEs": "Detectar palíndromos y el palíndromo más largo.",
    "en": "palindromes",
    "es": "palindromos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "limpiar/clean",
     "es_palindromo/is_palindrome",
@@ -1772,7 +1772,7 @@
    "descEs": "Anagramas: firma, comparación y agrupación.",
    "en": "anagrams",
    "es": "anagramas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "firma/signature",
     "es_anagrama/is_anagram",
@@ -1788,7 +1788,7 @@
    "descEs": "Distancias Levenshtein y Hamming, similitud de texto.",
    "en": "text-distance",
    "es": "distancia-texto",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "levenshtein/levenshtein",
     "hamming/hamming",
@@ -1804,7 +1804,7 @@
    "descEs": "Crear y validar slugs para URLs.",
    "en": "slugs",
    "es": "slug",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/make",
     "es_valido/is_valid",
@@ -1820,7 +1820,7 @@
    "descEs": "Plantillas de texto con {{variables}}.",
    "en": "text-templates",
    "es": "plantillas-texto",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "rellenar/fill",
     "rellenar_seguro/fill_safe",
@@ -1836,7 +1836,7 @@
    "descEs": "Fechas relativas: hace cuánto, sumar días, es hoy.",
    "en": "relative-dates",
    "es": "fechas-relativas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "diferencia_dias/days_between",
     "sumar_dias/add_days",
@@ -1852,7 +1852,7 @@
    "descEs": "Calendario: bisiestos, días del mes y semanas del año.",
    "en": "calendars",
    "es": "calendarios",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "es_bisiesto/is_leap",
     "dias_en_mes/days_in_month",
@@ -1868,7 +1868,7 @@
    "descEs": "Conversión de horas entre desplazamientos UTC.",
    "en": "time-zones",
    "es": "zonas-horarias",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "convertir_hora/convert_hour",
     "formato_offset/format_offset",
@@ -1884,7 +1884,7 @@
    "descEs": "Cronómetro con pausa, reanudar y formato.",
    "en": "stopwatches",
    "es": "cronometros",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "transcurrido/elapsed",
@@ -1901,7 +1901,7 @@
    "descEs": "Temporizador: restante, progreso y extender.",
    "en": "timers",
    "es": "temporizadores",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "restante/remaining",
@@ -1918,7 +1918,7 @@
    "descEs": "Eventos: escuchar, emitir, apagar y una vez.",
    "en": "events",
    "es": "eventos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "escuchar/on",
@@ -1935,7 +1935,7 @@
    "descEs": "Valor observable con suscriptores.",
    "en": "observers",
    "es": "observadores",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "suscribir/subscribe",
@@ -1951,7 +1951,7 @@
    "descEs": "Reintentos con espera exponencial.",
    "en": "retries",
    "es": "reintentos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "intentar/try_sync",
     "espera_ms/backoff_ms",
@@ -1967,7 +1967,7 @@
    "descEs": "Limitador de cubeta de fichas (token bucket).",
    "en": "throttlers",
    "es": "limitadores",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "disponibles/available",
@@ -1983,7 +1983,7 @@
    "descEs": "Memoización de funciones con caché y aciertos.",
    "en": "memoization",
    "es": "memoizacion",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "memoizar/memoize",
     "limpiar/clear",
@@ -1999,7 +1999,7 @@
    "descEs": "Copias profundas, congelar y poner sin mutar.",
    "en": "immutables",
    "es": "inmutables",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "copiar_profundo/deep_clone",
     "congelar_profundo/deep_freeze",
@@ -2015,7 +2015,7 @@
    "descEs": "Comparadores para ordenar por campo o en cadena.",
    "en": "comparators",
    "es": "comparadores",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "numero/number",
     "texto/text",
@@ -2032,7 +2032,7 @@
    "descEs": "Ordenamientos burbuja, inserción, mezcla y rápido.",
    "en": "sorting",
    "es": "ordenamiento",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "burbuja/bubble",
     "insercion/insertion",
@@ -2049,7 +2049,7 @@
    "descEs": "Rangos numéricos, suma, mapeo y límites.",
    "en": "ranges",
    "es": "rangos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "suma/sum",
@@ -2065,7 +2065,7 @@
    "descEs": "Intervalos: solape, intersección y unión.",
    "en": "intervals",
    "es": "intervalos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "solapan/overlap",
     "interseccion/intersection",
@@ -2082,7 +2082,7 @@
    "descEs": "Árboles: altura, conteo, recorrido y búsqueda.",
    "en": "trees",
    "es": "arboles",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "nodo/node",
     "altura/height",
@@ -2099,7 +2099,7 @@
    "descEs": "Montículo mínimo (min-heap).",
    "en": "heaps",
    "es": "monticulos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "insertar/insert",
@@ -2116,7 +2116,7 @@
    "descEs": "Listas enlazadas simples.",
    "en": "linked-lists",
    "es": "listas-enlazadas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "desde_lista/from_array",
     "a_lista/to_array",
@@ -2133,7 +2133,7 @@
    "descEs": "Operaciones de bits.",
    "en": "bitwise",
    "es": "bits",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "contar_unos/count_ones",
     "poner_bit/set_bit",
@@ -2150,7 +2150,7 @@
    "descEs": "Bytes: texto, hex e inversión.",
    "en": "byte-utils",
    "es": "bytes",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "desde_texto/from_text",
     "a_texto/to_text",
@@ -2167,7 +2167,7 @@
    "descEs": "Tamaños en bytes: formatear, parsear y comparar.",
    "en": "sizes",
    "es": "tamanos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "formatear/format",
     "a_bytes/to_bytes",
@@ -2183,7 +2183,7 @@
    "descEs": "Identificadores: camel, snake y kebab.",
    "en": "identifiers",
    "es": "identificadores",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "es_valido/is_valid",
     "a_camel/to_camel",
@@ -2199,7 +2199,7 @@
    "descEs": "Generar y validar UUID v4.",
    "en": "uuid-tools",
    "es": "uuid",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "generar/generate",
     "es_valido/is_valid",
@@ -2215,7 +2215,7 @@
    "descEs": "Generar contraseñas y medir su fuerza.",
    "en": "password-tools",
    "es": "contrasenas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "generar/generate",
     "fuerza/strength",
@@ -2231,7 +2231,7 @@
    "descEs": "Aleatorio reproducible con semilla.",
    "en": "seeded-random",
    "es": "aleatorio-semilla",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "entero/int",
@@ -2248,7 +2248,7 @@
    "descEs": "Barajar, entrelazar y rotar listas.",
    "en": "shuffling",
    "es": "barajar",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "barajar/shuffle",
     "entrelazar/interleave",
@@ -2264,7 +2264,7 @@
    "descEs": "Muestreo con y sin reemplazo, ponderado.",
    "en": "sampling",
    "es": "muestreo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "sin_reemplazo/without_replacement",
     "con_reemplazo/with_replacement",
@@ -2280,7 +2280,7 @@
    "descEs": "Permutaciones: todas, conteo y siguiente.",
    "en": "permutations",
    "es": "permutaciones",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "todas/all",
     "contar/count",
@@ -2296,7 +2296,7 @@
    "descEs": "Subconjuntos y conjunto potencia.",
    "en": "subsets",
    "es": "subconjuntos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "todos/all",
     "de_tamano/of_size",
@@ -2312,7 +2312,7 @@
    "descEs": "Lógica booleana: y, o, no, xor, implica.",
    "en": "logic",
    "es": "logica",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "y/and",
     "o/or",
@@ -2329,7 +2329,7 @@
    "descEs": "Booleanos: desde texto, mayoría, todos, alguno.",
    "en": "booleans",
    "es": "booleanos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "a_numero/to_number",
     "desde_texto/from_text",
@@ -2346,7 +2346,7 @@
    "descEs": "Comprobación de tipos.",
    "en": "type-checks",
    "es": "tipos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "tipo/type_of",
     "es_numero/is_number",
@@ -2363,7 +2363,7 @@
    "descEs": "Crear, detectar y envolver errores.",
    "en": "error-tools",
    "es": "errores",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "es_error/is_error",
@@ -2379,7 +2379,7 @@
    "descEs": "Tipo Resultado: ok/error con mapeo y cadena.",
    "en": "results",
    "es": "resultados",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "ok/ok",
     "error/err",
@@ -2396,7 +2396,7 @@
    "descEs": "Tipo Opción: alguna/ninguna con mapeo.",
    "en": "options",
    "es": "opciones",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "alguna/some",
     "ninguna/none",
@@ -2413,7 +2413,7 @@
    "descEs": "Leer y escribir YAML plano clave: valor.",
    "en": "yaml-tools",
    "es": "yaml",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "leer/parse",
     "escribir/stringify",
@@ -2428,7 +2428,7 @@
    "descEs": "Leer y escribir TOML básico con secciones.",
    "en": "toml-tools",
    "es": "toml",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "leer/parse",
     "escribir/stringify",
@@ -2443,7 +2443,7 @@
    "descEs": "Leer y escribir archivos INI con secciones.",
    "en": "ini-tools",
    "es": "ini",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "leer/parse",
     "escribir/stringify",
@@ -2458,7 +2458,7 @@
    "descEs": "Leer archivos .env y detectar faltantes.",
    "en": "env-files",
    "es": "env-datos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "leer/parse",
     "escribir/stringify",
@@ -2473,7 +2473,7 @@
    "descEs": "TSV: leer, mapas, escribir y pasar a CSV.",
    "en": "tsv-tools",
    "es": "tsv",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "leer/parse",
     "mapas/to_maps",
@@ -2489,7 +2489,7 @@
    "descEs": "JSON por líneas (JSONL).",
    "en": "json-lines",
    "es": "json-lineas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "leer/parse",
     "escribir/stringify",
@@ -2505,7 +2505,7 @@
    "descEs": "Conversiones binario, decimal y hex.",
    "en": "binary-data",
    "es": "binario",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "a_binario/to_binary",
     "desde_binario/from_binary",
@@ -2522,7 +2522,7 @@
    "descEs": "Flotantes: redondeo y comparación segura.",
    "en": "floats",
    "es": "flotantes",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "redondear/round",
     "casi_igual/almost_equal",
@@ -2539,7 +2539,7 @@
    "descEs": "Enteros: paridad, dígitos e inversión.",
    "en": "integers",
    "es": "enteros",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "es_par/is_even",
     "es_impar/is_odd",
@@ -2556,7 +2556,7 @@
    "descEs": "Fechas ISO: validar, partes y día de semana.",
    "en": "iso-dates",
    "es": "fechas-iso",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "es_valida/is_valid",
     "partes/parts",
@@ -2573,7 +2573,7 @@
    "descEs": "Duraciones ISO 8601 (P1DT2H).",
    "en": "iso-durations",
    "es": "duraciones-iso",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "leer/parse",
     "escribir/stringify",
@@ -2588,7 +2588,7 @@
    "descEs": "Monedas: símbolo, formato y decimales.",
    "en": "currency-data",
    "es": "monedas-datos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "simbolo/symbol",
     "formatear/format",
@@ -2604,7 +2604,7 @@
    "descEs": "Países por código ISO de 2 letras.",
    "en": "countries",
    "es": "paises",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "nombre/name",
     "codigo/code",
@@ -2620,7 +2620,7 @@
    "descEs": "Idiomas por código y dirección de escritura.",
    "en": "language-data",
    "es": "idiomas-datos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "nombre/name",
     "es_valido/is_valid",
@@ -2636,7 +2636,7 @@
    "descEs": "Códigos postales de Puerto Rico y su región.",
    "en": "pr-zip-codes",
    "es": "codigos-postales-pr",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "es_valido/is_valid",
     "normalizar/normalize",
@@ -2652,7 +2652,7 @@
    "descEs": "Teléfonos: formato, validez y área PR 787/939.",
    "en": "phone-data",
    "es": "telefonos-datos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "digitos/digits",
     "formatear/format",
@@ -2668,7 +2668,7 @@
    "descEs": "Correos: validar, usuario, dominio y normalizar.",
    "en": "email-data",
    "es": "correos-datos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "es_valido/is_valid",
     "usuario/user",

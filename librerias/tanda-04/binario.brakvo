@@ -1,0 +1,92 @@
+// brakvo:es
+// modulo: binario | binary-data | funciones: a_binario=to_binary,desde_binario=from_binary,rellenar=pad,a_hex=to_hex,desde_hex=from_hex
+// Conversiones entre decimal, binario y hexadecimal.
+
+funcion a_binario(n) {
+    sea valor = absoluto(n)
+    si valor == 0 { retorna "0" }
+    sea salida = ""
+    mientras valor > 0 {
+        salida = texto(valor % 2) + salida
+        valor = (valor - valor % 2) / 2
+    }
+    si n < 0 { retorna "-" + salida }
+    retorna salida
+}
+
+funcion desde_binario(t) {
+    sea inicio = 0
+    sea negativo = falso
+    si largo(t) > 0 && t[0] == "-" { negativo = verdadero; inicio = 1 }
+    sea valor = 0
+    para i en inicio..largo(t) {
+        valor = valor * 2
+        si t[i] == "1" { valor = valor + 1 }
+    }
+    si negativo { retorna 0 - valor }
+    retorna valor
+}
+
+funcion rellenar(t, ancho, relleno) {
+    sea salida = texto(t)
+    mientras largo(salida) < ancho { salida = relleno + salida }
+    retorna salida
+}
+
+funcion _digito_hex(d) {
+    sea digitos = "0123456789abcdef"
+    retorna digitos[d]
+}
+
+funcion a_hex(n) {
+    sea valor = absoluto(n)
+    si valor == 0 { retorna "0" }
+    sea salida = ""
+    mientras valor > 0 {
+        salida = _digito_hex(valor % 16) + salida
+        valor = (valor - valor % 16) / 16
+    }
+    si n < 0 { retorna "-" + salida }
+    retorna salida
+}
+
+funcion _valor_hex(letra) {
+    sea digitos = "0123456789abcdef"
+    sea mayusculas = "0123456789ABCDEF"
+    para i en 0..16 {
+        si digitos[i] == letra || mayusculas[i] == letra { retorna i }
+    }
+    retorna 0
+}
+
+funcion desde_hex(t) {
+    sea inicio = 0
+    sea negativo = falso
+    si largo(t) > 0 && t[0] == "-" { negativo = verdadero; inicio = 1 }
+    sea valor = 0
+    para i en inicio..largo(t) { valor = valor * 16 + _valor_hex(t[i]) }
+    si negativo { retorna 0 - valor }
+    retorna valor
+}
+
+sea to_binary = a_binario
+sea from_binary = desde_binario
+sea pad = rellenar
+sea to_hex = a_hex
+sea from_hex = desde_hex
+
+prueba "binario" {
+    afirma a_binario(5) == "101"
+    afirma a_binario(0) == "0"
+    afirma a_binario(255) == "11111111"
+    afirma desde_binario("101") == 5
+    afirma desde_binario(a_binario(42)) == 42
+    afirma rellenar("101", 8, "0") == "00000101"
+    afirma a_hex(255) == "ff"
+    afirma a_hex(16) == "10"
+    afirma desde_hex("ff") == 255
+    afirma desde_hex("FF") == 255
+    afirma desde_hex(a_hex(1234)) == 1234
+    afirma to_binary(3) == "11"
+    afirma pad("7", 3, "0") == "007"
+}

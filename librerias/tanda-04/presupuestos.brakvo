@@ -1,0 +1,49 @@
+// brakvo:es
+// modulo: presupuestos | budgets | funciones: restante=remaining,porcentaje=percent_used,alerta=alert,excedido=is_over,cuidado=is_warning
+// Presupuesto: cuanto queda, porcentaje usado y alerta al pasar el 80%.
+
+funcion restante(total, gastado) {
+    retorna total - gastado
+}
+
+funcion porcentaje(total, gastado) {
+    si total <= 0 { retorna 0 }
+    retorna gastado / total * 100
+}
+
+funcion excedido(total, gastado) {
+    retorna gastado > total
+}
+
+funcion cuidado(total, gastado) {
+    retorna porcentaje(total, gastado) >= 80 && !excedido(total, gastado)
+}
+
+funcion alerta(total, gastado) {
+    si excedido(total, gastado) { retorna "excedido" }
+    si cuidado(total, gastado) { retorna "cuidado" }
+    retorna "bien"
+}
+
+sea remaining = restante
+sea percent_used = porcentaje
+sea alert = alerta
+sea is_over = excedido
+sea is_warning = cuidado
+
+prueba "presupuestos" {
+    afirma restante(100, 30) == 70
+    afirma restante(100, 120) == -20
+    afirma porcentaje(200, 50) == 25
+    afirma porcentaje(0, 50) == 0
+    afirma excedido(100, 101) == verdadero
+    afirma excedido(100, 100) == falso
+    afirma cuidado(100, 80) == verdadero
+    afirma cuidado(100, 79) == falso
+    afirma cuidado(100, 150) == falso
+    afirma alerta(100, 50) == "bien"
+    afirma alerta(100, 90) == "cuidado"
+    afirma alerta(100, 101) == "excedido"
+    afirma remaining(50, 20) == 30
+    afirma alert(50, 60) == "excedido"
+}

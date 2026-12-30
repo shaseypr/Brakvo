@@ -1,0 +1,49 @@
+// brakvo:es
+// modulo: errores | error-tools | funciones: crear=create,es_error=is_error,envolver=wrap,mensaje=message
+// Errores como datos: crear, detectar, envolver con contexto y leer mensaje.
+
+funcion _tiene(mapa, clave) {
+    para k en claves(mapa) { si k == clave { retorna verdadero } }
+    retorna falso
+}
+
+funcion crear(mensaje_texto) {
+    retorna {"__error": verdadero, "mensaje": texto(mensaje_texto), "causa": nulo}
+}
+
+funcion es_error(v) {
+    si v == nulo || v == verdadero || v == falso { retorna falso }
+    si v == texto(v) { retorna falso }
+    si texto(v)[0] != "{" { retorna falso }
+    retorna _tiene(v, "__error") && v["__error"] == verdadero
+}
+
+funcion envolver(err, contexto) {
+    sea base = err
+    si !es_error(base) { base = crear(texto(base)) }
+    retorna {"__error": verdadero, "mensaje": texto(contexto) + ": " + base["mensaje"], "causa": base}
+}
+
+funcion mensaje(err) {
+    si es_error(err) { retorna err["mensaje"] }
+    retorna texto(err)
+}
+
+sea create = crear
+sea is_error = es_error
+sea wrap = envolver
+sea message = mensaje
+
+prueba "errores" {
+    sea e = crear("fallo la red")
+    afirma es_error(e) == verdadero
+    afirma es_error({"a": 1}) == falso
+    afirma es_error("fallo") == falso
+    afirma es_error(5) == falso
+    afirma mensaje(e) == "fallo la red"
+    sea envuelto = envolver(e, "guardando")
+    afirma mensaje(envuelto) == "guardando: fallo la red"
+    afirma mensaje(envuelto["causa"]) == "fallo la red"
+    afirma is_error(create("x")) == verdadero
+    afirma message(wrap(create("y"), "ctx")) == "ctx: y"
+}

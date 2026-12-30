@@ -1,0 +1,56 @@
+// brakvo:es
+// modulo: puntuacion | scoring | funciones: crear=create,sumar=add,romper_combo=break_combo,es_record=is_record
+// Puntuacion: combos que suben el multiplicador cada 3 aciertos, hasta x5.
+
+funcion crear() {
+    retorna {"puntos": 0, "combo": 0, "mejor_combo": 0, "multiplicador": 1}
+}
+
+funcion sumar(estado, puntos) {
+    estado["combo"] = estado["combo"] + 1
+    si estado["combo"] > estado["mejor_combo"] {
+        estado["mejor_combo"] = estado["combo"]
+    }
+    sea mult = 1 + (estado["combo"] - estado["combo"] % 3) / 3
+    estado["multiplicador"] = minimo(5, mult)
+    estado["puntos"] = estado["puntos"] + puntos * estado["multiplicador"]
+    retorna estado
+}
+
+funcion romper_combo(estado) {
+    estado["combo"] = 0
+    estado["multiplicador"] = 1
+    retorna estado
+}
+
+funcion es_record(estado, record) {
+    retorna estado["puntos"] > record
+}
+
+sea create = crear
+sea add = sumar
+sea break_combo = romper_combo
+sea is_record = es_record
+
+prueba "puntuacion" {
+    sea e = crear()
+    afirma e["puntos"] == 0
+    sumar(e, 100)
+    afirma e["puntos"] == 100
+    afirma e["multiplicador"] == 1
+    sumar(e, 100)
+    sumar(e, 100)
+    afirma e["combo"] == 3
+    afirma e["multiplicador"] == 2
+    afirma e["puntos"] == 400
+    afirma e["mejor_combo"] == 3
+    romper_combo(e)
+    afirma e["combo"] == 0
+    afirma e["multiplicador"] == 1
+    sumar(e, 50)
+    afirma e["puntos"] == 450
+    afirma es_record(e, 400) == verdadero
+    afirma es_record(e, 450) == falso
+    afirma create()["combo"] == 0
+    afirma is_record(e, 449) == verdadero
+}

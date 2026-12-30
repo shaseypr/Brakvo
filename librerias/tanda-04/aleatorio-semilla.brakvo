@@ -1,0 +1,60 @@
+// brakvo:es
+// modulo: aleatorio-semilla | seeded-random | funciones: crear=create,entero=int,flotante=float,elegir=choice,booleano=boolean
+// Aleatorio reproducible con semilla (Park-Miller): misma semilla, misma serie.
+
+funcion crear(semilla) {
+    sea estado = semilla % 2147483647
+    si estado <= 0 { estado = estado + 2147483646 }
+    retorna {"estado": estado}
+}
+
+funcion _siguiente(azar) {
+    azar["estado"] = (azar["estado"] * 48271) % 2147483647
+    retorna azar["estado"]
+}
+
+funcion flotante(azar) {
+    retorna _siguiente(azar) / 2147483647
+}
+
+funcion entero(azar, minimo_valor, maximo_valor) {
+    sea rango = maximo_valor - minimo_valor + 1
+    si rango <= 0 { retorna minimo_valor }
+    retorna minimo_valor + _siguiente(azar) % rango
+}
+
+funcion elegir(azar, lista) {
+    si largo(lista) == 0 { retorna nulo }
+    retorna lista[_siguiente(azar) % largo(lista)]
+}
+
+funcion booleano(azar) {
+    retorna _siguiente(azar) % 2 == 0
+}
+
+sea create = crear
+sea int = entero
+sea float = flotante
+sea choice = elegir
+sea boolean = booleano
+
+prueba "aleatorio-semilla" {
+    sea a = crear(42)
+    sea b = crear(42)
+    afirma entero(a, 1, 100) == entero(b, 1, 100)
+    afirma flotante(a) == flotante(b)
+    sea c = crear(7)
+    para i en 0..20 {
+        sea valor = entero(c, 5, 10)
+        afirma valor >= 5 && valor <= 10
+    }
+    sea d = crear(1)
+    sea f = flotante(d)
+    afirma f > 0 && f < 1
+    afirma elegir(crear(3), ["solo"]) == "solo"
+    afirma elegir(crear(3), []) == nulo
+    sea e = crear(42)
+    sea g = create(42)
+    afirma boolean(e) == booleano(g)
+    afirma int(create(9), 1, 6) >= 1
+}

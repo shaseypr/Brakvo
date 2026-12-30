@@ -1,0 +1,45 @@
+// brakvo:es
+// modulo: materiales | materials | funciones: crear=create,fresnel=fresnel,brillo=shininess,es_metal=is_metal
+// Materiales PBR simples: rugosidad, metal, fresnel y brillo especular.
+
+funcion _limitar01(v) {
+    retorna minimo(1, maximo(0, v))
+}
+
+funcion crear(rugosidad, metal) {
+    retorna {"rugosidad": _limitar01(rugosidad), "metal": _limitar01(metal)}
+}
+
+funcion fresnel(cos_angulo) {
+    sea c = _limitar01(cos_angulo)
+    sea f = 1 - c
+    retorna 0.04 + 0.96 * f * f * f * f * f
+}
+
+funcion brillo(rugosidad) {
+    retorna (1 - _limitar01(rugosidad)) * 128
+}
+
+funcion es_metal(material) {
+    retorna material["metal"] > 0.5
+}
+
+sea create = crear
+sea shininess = brillo
+sea is_metal = es_metal
+
+prueba "materiales" {
+    sea m = crear(0.5, 1)
+    afirma m == {"rugosidad": 0.5, "metal": 1}
+    afirma crear(2, -1) == {"rugosidad": 1, "metal": 0}
+    afirma fresnel(1) == 0.04
+    afirma fresnel(0) == 1
+    afirma fresnel(0.5) > 0.04 && fresnel(0.5) < 0.1
+    afirma brillo(0) == 128
+    afirma brillo(1) == 0
+    afirma brillo(0.5) == 64
+    afirma es_metal(m) == verdadero
+    afirma es_metal(crear(0.2, 0.5)) == falso
+    afirma create(0, 0)["metal"] == 0
+    afirma shininess(0.25) == 96
+}

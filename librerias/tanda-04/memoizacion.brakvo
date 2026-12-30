@@ -1,0 +1,52 @@
+// brakvo:es
+// modulo: memoizacion | memoization | funciones: memoizar=memoize,aplicar_memo=apply,limpiar=clear,tamano=size,aciertos=hits
+// Memoizacion: guarda resultados por clave; si la clave ya estaba,
+// devuelve el guardado y cuenta un acierto (no recalcula).
+
+funcion memoizar() {
+    retorna {"guardados": {}, "aciertos": 0}
+}
+
+funcion aplicar_memo(memo, clave, valor) {
+    sea guardados = memo["guardados"]
+    sea llave = texto(clave)
+    si llave en guardados {
+        memo["aciertos"] = memo["aciertos"] + 1
+        retorna guardados[llave]
+    }
+    guardados[llave] = valor
+    retorna valor
+}
+
+funcion limpiar(memo) {
+    memo["guardados"] = {}
+    memo["aciertos"] = 0
+    retorna memo
+}
+
+funcion tamano(memo) {
+    retorna largo(claves(memo["guardados"]))
+}
+
+funcion aciertos(memo) {
+    retorna memo["aciertos"]
+}
+
+sea memoize = memoizar
+sea apply = aplicar_memo
+sea clear = limpiar
+sea size = tamano
+sea hits = aciertos
+
+prueba "memoizacion" {
+    sea m = memoizar()
+    afirma aplicar_memo(m, 5, 25) == 25
+    afirma aplicar_memo(m, 5, 999) == 25
+    afirma aciertos(m) == 1
+    afirma aplicar_memo(m, 3, 9) == 9
+    afirma tamano(m) == 2
+    limpiar(m)
+    afirma tamano(m) == 0
+    afirma aciertos(m) == 0
+    afirma aplicar_memo(m, 5, 25) == 25
+}

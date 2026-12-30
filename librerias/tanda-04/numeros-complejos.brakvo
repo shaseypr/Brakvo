@@ -1,0 +1,79 @@
+// brakvo:es
+// modulo: numeros-complejos | complex-numbers | funciones: suma=add,multiplicar=multiply,magnitud=magnitude,conjugado=conjugate,polar=to_polar
+// Aritmetica de numeros complejos en pares [real, imaginario].
+usar "matematicas"
+
+funcion suma(a, b) {
+    retorna [a[0] + b[0], a[1] + b[1]]
+}
+
+funcion multiplicar(a, b) {
+    retorna [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]]
+}
+
+funcion magnitud(a) {
+    retorna matematicas.raiz(a[0] * a[0] + a[1] * a[1])
+}
+
+funcion conjugado(a) {
+    retorna [a[0], -a[1]]
+}
+
+funcion _angulo_grados(a) {
+    si a[0] == 0 {
+        si a[1] > 0 { retorna 90 }
+        si a[1] < 0 { retorna -90 }
+        retorna 0
+    }
+    sea t = a[1] / a[0]
+    sea x = t
+    si x > 1 || x < -1 { x = 1 / t }
+    sea factor = 1
+    para paso en 0..2 {
+        x = x / (1 + matematicas.raiz(1 + x * x))
+        factor = factor * 2
+    }
+    sea termino = x
+    sea total = x
+    sea x2 = x * x
+    para n en 1..8 {
+        termino = -termino * x2
+        total = total + termino / (2 * n + 1)
+    }
+    sea radianes = total * factor
+    si t > 1 || t < -1 {
+        si t > 0 { radianes = matematicas.pi / 2 - total }
+        si t < 0 { radianes = -matematicas.pi / 2 - total }
+    }
+    sea grados = radianes * 180 / matematicas.pi
+    si a[0] < 0 && a[1] >= 0 { grados = grados + 180 }
+    si a[0] < 0 && a[1] < 0 { grados = grados - 180 }
+    retorna grados
+}
+
+funcion polar(a) {
+    retorna [magnitud(a), _angulo_grados(a)]
+}
+
+sea add = suma
+sea multiply = multiplicar
+sea magnitude = magnitud
+sea conjugate = conjugado
+sea to_polar = polar
+
+prueba "numeros-complejos" {
+    afirma suma([1, 2], [3, 4]) == [4, 6]
+    afirma suma([1, -2], [0, 2]) == [1, 0]
+    afirma multiplicar([1, 2], [3, 4]) == [-5, 10]
+    afirma multiplicar([0, 1], [0, 1]) == [-1, 0]
+    afirma magnitud([3, 4]) == 5
+    afirma magnitud([0, 0]) == 0
+    afirma conjugado([3, -4]) == [3, 4]
+    afirma polar([1, 0])[0] == 1
+    afirma absoluto(polar([1, 0])[1]) < 0.001
+    afirma absoluto(polar([0, 1])[1] - 90) < 0.001
+    afirma absoluto(polar([1, 1])[1] - 45) < 0.01
+    afirma absoluto(polar([-1, 0])[1] - 180) < 0.01
+    afirma add([2, 3], [1, 1]) == [3, 4]
+    afirma magnitude([6, 8]) == 10
+}

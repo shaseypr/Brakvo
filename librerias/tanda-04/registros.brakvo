@@ -1,0 +1,72 @@
+// brakvo:es
+// modulo: registros | logging | funciones: linea=line,errores=errors,contar=count_by_level,es_error=is_error
+// Registros: linea con nivel/fecha y filtrar errores.
+
+funcion _mayusculas(t) {
+    sea salida = ""
+    sea minus = "abcdefghijklmnopqrstuvwxyz"
+    sea mayus = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    para i en 0..largo(t) {
+        sea c = t[i]
+        sea puesta = falso
+        para j en 0..largo(minus) {
+            si c == minus[j] {
+                salida = salida + mayus[j]
+                puesta = verdadero
+            }
+        }
+        si !puesta { salida = salida + c }
+    }
+    retorna salida
+}
+
+funcion _empieza(t, prefijo) {
+    si largo(t) < largo(prefijo) { retorna falso }
+    retorna t[0..largo(prefijo)] == prefijo
+}
+
+funcion linea(nivel, fecha, mensaje) {
+    retorna "[" + _mayusculas(nivel) + "] " + fecha + " " + mensaje
+}
+
+funcion es_error(registro) {
+    retorna _empieza(registro, "[ERROR]")
+}
+
+funcion errores(registros) {
+    sea salida = []
+    para r en registros {
+        si es_error(r) { agregar(salida, r) }
+    }
+    retorna salida
+}
+
+funcion contar(registros, nivel) {
+    sea prefijo = "[" + _mayusculas(nivel) + "]"
+    sea total = 0
+    para r en registros {
+        si _empieza(r, prefijo) { total = total + 1 }
+    }
+    retorna total
+}
+
+sea line = linea
+sea errors = errores
+sea count_by_level = contar
+sea is_error = es_error
+
+prueba "registros" {
+    afirma linea("info", "2026-12-30", "arranque") == "[INFO] 2026-12-30 arranque"
+    afirma linea("error", "2026-12-30", "fallo") == "[ERROR] 2026-12-30 fallo"
+    sea regs = [linea("info", "f", "ok"), linea("error", "f", "mal"),
+        linea("error", "f", "peor"), linea("aviso", "f", "ojo")]
+    afirma largo(errores(regs)) == 2
+    afirma errores(regs)[0] == "[ERROR] f mal"
+    afirma contar(regs, "error") == 2
+    afirma contar(regs, "info") == 1
+    afirma contar(regs, "debug") == 0
+    afirma es_error(regs[1]) == verdadero
+    afirma es_error(regs[0]) == falso
+    afirma line("aviso", "f", "x") == "[AVISO] f x"
+    afirma count_by_level(regs, "aviso") == 1
+}

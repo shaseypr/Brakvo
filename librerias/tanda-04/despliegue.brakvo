@@ -1,0 +1,88 @@
+// brakvo:es
+// modulo: despliegue | deployment | funciones: siguiente_version=next_version,canal=channel,checklist=checklist,es_produccion=is_production
+// Despliegue: version, canal y checklist de salida.
+
+funcion _partes(t, separador) {
+    sea salida = []
+    sea actual = ""
+    para i en 0..largo(t) {
+        si t[i] == separador {
+            agregar(salida, actual)
+            actual = ""
+        } sino {
+            actual = actual + t[i]
+        }
+    }
+    agregar(salida, actual)
+    retorna salida
+}
+
+funcion _contiene(t, busca) {
+    sea limite = largo(t) - largo(busca)
+    sea i = 0
+    mientras i <= limite {
+        si t[i..i + largo(busca)] == busca { retorna verdadero }
+        i = i + 1
+    }
+    retorna falso
+}
+
+funcion siguiente_version(version, parte) {
+    sea p = _partes(version, ".")
+    mientras largo(p) < 3 { agregar(p, "0") }
+    sea mayor = entero(p[0])
+    sea menor = entero(p[1])
+    sea parche = entero(p[2])
+    si parte == "mayor" {
+        mayor = mayor + 1
+        menor = 0
+        parche = 0
+    } sino si parte == "menor" {
+        menor = menor + 1
+        parche = 0
+    } sino {
+        parche = parche + 1
+    }
+    retorna texto(mayor) + "." + texto(menor) + "." + texto(parche)
+}
+
+funcion canal(version) {
+    si _contiene(version, "-beta") { retorna "beta" }
+    si _contiene(version, "-alpha") { retorna "alpha" }
+    si _contiene(version, "-rc") { retorna "candidata" }
+    retorna "estable"
+}
+
+funcion checklist(ambiente) {
+    sea pasos = ["pruebas pasan", "respaldo hecho", "notas de version"]
+    si ambiente == "produccion" {
+        agregar(pasos, "avisar usuarios")
+        agregar(pasos, "monitorear errores")
+    }
+    retorna pasos
+}
+
+funcion es_produccion(ambiente) {
+    retorna ambiente == "produccion"
+}
+
+sea next_version = siguiente_version
+sea channel = canal
+sea is_production = es_produccion
+
+prueba "despliegue" {
+    afirma siguiente_version("1.2.3", "parche") == "1.2.4"
+    afirma siguiente_version("1.2.3", "menor") == "1.3.0"
+    afirma siguiente_version("1.2.3", "mayor") == "2.0.0"
+    afirma siguiente_version("0.4", "parche") == "0.4.1"
+    afirma canal("1.0.0") == "estable"
+    afirma canal("1.0.0-beta") == "beta"
+    afirma canal("2.0.0-rc1") == "candidata"
+    afirma canal("0.1.0-alpha") == "alpha"
+    afirma largo(checklist("pruebas")) == 3
+    afirma largo(checklist("produccion")) == 5
+    afirma es_produccion("produccion") == verdadero
+    afirma es_produccion("pruebas") == falso
+    afirma next_version("3.0.0", "mayor") == "4.0.0"
+    afirma channel("1.0.0") == "estable"
+}

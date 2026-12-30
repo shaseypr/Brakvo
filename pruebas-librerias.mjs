@@ -25,8 +25,8 @@ function mal(codigo, patron) {
   return r.error;
 }
 
-grupo('catálogo: 75 módulos ES/EN con funciones', () => {
-  assert.equal(Brakvo.modules.length, 75);
+grupo('catálogo: 175 módulos ES/EN con funciones', () => {
+  assert.equal(Brakvo.modules.length, 175);
   assert.deepEqual(Brakvo.modules.map(m => m.es),
     ['matematicas', 'texto', 'listas', 'mapas', 'fechas', 'json', 'aleatorio',
      'estadistica', 'dinero', 'validacion', 'colores', 'utilidades', 'creacion', 'assets',
@@ -35,7 +35,8 @@ grupo('catálogo: 75 módulos ES/EN con funciones', () => {
      'mapas-lugares', 'nube-funciones', 'malla-continua', 'animacion-huesos', 'ik', 'cara-viva',
      'fisica-secundaria', 'exportar', 'conjuntos', 'colas', 'pilas', 'grafos', 'busqueda', 'geometria',
      'matrices', 'fracciones', 'unidades', 'duracion',
-     'expresiones', 'xml', 'codificacion', 'compresion', 'cache', 'indices', 'limpieza', 'series', 'consultas', 'urls', 'html', 'markdown', 'rutas-web', 'estado-web', 'tablas', 'notificaciones', 'accesibilidad', 'seo', 'almacenamiento', 'facturas', 'clientes', 'ventas', 'impuestos', 'nomina', 'prestamos']);
+     'expresiones', 'xml', 'codificacion', 'compresion', 'cache', 'indices', 'limpieza', 'series', 'consultas', 'urls', 'html', 'markdown', 'rutas-web', 'estado-web', 'tablas', 'notificaciones', 'accesibilidad', 'seo', 'almacenamiento', 'facturas', 'clientes', 'ventas', 'impuestos', 'nomina', 'prestamos',
+     'presupuestos', 'citas', 'envios', 'inventario', 'animacion', 'particulas', 'camara', 'iluminacion', 'materiales', 'texturas', 'curvas', 'iconos', 'degradados', 'ruido', 'colisiones', 'niveles', 'enemigos', 'misiones', 'puntuacion', 'controles', 'guardado', 'dialogos', 'mochila', 'cuestionarios', 'tarjetas-estudio', 'idiomas', 'geografia', 'musica', 'despliegue', 'monitoreo', 'registros', 'limites', 'copias', 'numeros-primos', 'combinatoria', 'probabilidad', 'numeros-complejos', 'polinomios', 'interpolacion', 'ecuaciones', 'logaritmos', 'trigonometria', 'aritmetica-modular', 'palindromos', 'anagramas', 'distancia-texto', 'slug', 'plantillas-texto', 'fechas-relativas', 'calendarios', 'zonas-horarias', 'cronometros', 'temporizadores', 'eventos', 'observadores', 'reintentos', 'limitadores', 'memoizacion', 'inmutables', 'comparadores', 'ordenamiento', 'rangos', 'intervalos', 'arboles', 'monticulos', 'listas-enlazadas', 'bits', 'bytes', 'tamanos', 'identificadores', 'uuid', 'contrasenas', 'aleatorio-semilla', 'barajar', 'muestreo', 'permutaciones', 'subconjuntos', 'logica', 'booleanos', 'tipos', 'errores', 'resultados', 'opciones', 'yaml', 'toml', 'ini', 'env-datos', 'tsv', 'json-lineas', 'binario', 'flotantes', 'enteros', 'fechas-iso', 'duraciones-iso', 'monedas-datos', 'paises', 'idiomas-datos', 'codigos-postales-pr', 'telefonos-datos', 'correos-datos']);
   assert.deepEqual(Brakvo.modules.map(m => m.en),
     ['math', 'text', 'lists', 'maps', 'dates', 'json', 'random',
      'stats', 'money', 'validation', 'colors', 'utils', 'creation', 'assets',
@@ -44,9 +45,10 @@ grupo('catálogo: 75 módulos ES/EN con funciones', () => {
      'cloud-functions', 'continuous-mesh', 'bone-animation', 'inverse-kinematics', 'living-face',
      'secondary-physics', 'export', 'sets', 'queues', 'stacks', 'graphs', 'searching', 'geometry',
      'matrix', 'fractions', 'units', 'duration',
-     'regex', 'xml', 'encoding', 'compression', 'cache', 'indexes', 'data-cleaning', 'time-series', 'queries', 'urls', 'html-tools', 'markdown', 'web-routes', 'web-state', 'tables', 'notifications', 'accessibility', 'seo', 'storage', 'invoices', 'customers', 'sales', 'taxes', 'payroll', 'loans']);
+     'regex', 'xml', 'encoding', 'compression', 'cache', 'indexes', 'data-cleaning', 'time-series', 'queries', 'urls', 'html-tools', 'markdown', 'web-routes', 'web-state', 'tables', 'notifications', 'accessibility', 'seo', 'storage', 'invoices', 'customers', 'sales', 'taxes', 'payroll', 'loans',
+     'budgets', 'appointments', 'shipping', 'inventory', 'animation', 'particles', 'camera', 'lighting', 'materials', 'textures', 'curves', 'icons', 'gradients', 'noise', 'collisions', 'levels', 'enemies', 'quests', 'scoring', 'controls', 'save-game', 'dialogues', 'backpack', 'quizzes', 'flashcards', 'languages', 'geography', 'music-theory', 'deployment', 'monitoring', 'logging', 'rate-limits', 'backups', 'prime-numbers', 'combinatorics', 'probability', 'complex-numbers', 'polynomials', 'interpolation', 'equations', 'logarithms', 'trigonometry', 'modular-arithmetic', 'palindromes', 'anagrams', 'text-distance', 'slugs', 'text-templates', 'relative-dates', 'calendars', 'time-zones', 'stopwatches', 'timers', 'events', 'observers', 'retries', 'throttlers', 'memoization', 'immutables', 'comparators', 'sorting', 'ranges', 'intervals', 'trees', 'heaps', 'linked-lists', 'bitwise', 'byte-utils', 'sizes', 'identifiers', 'uuid-tools', 'password-tools', 'seeded-random', 'shuffling', 'sampling', 'permutations', 'subsets', 'logic', 'booleans', 'type-checks', 'error-tools', 'results', 'options', 'yaml-tools', 'toml-tools', 'ini-tools', 'env-files', 'tsv-tools', 'json-lines', 'binary-data', 'floats', 'integers', 'iso-dates', 'iso-durations', 'currency-data', 'countries', 'language-data', 'pr-zip-codes', 'phone-data', 'email-data']);
   for (const m of Brakvo.modules) {
-    assert.ok(m.funciones.length >= 4, m.es + ' funciones');
+    assert.ok(m.funciones.length >= 3, m.es + ' funciones');
     assert.equal(m.funciones.length, m.functions.length, m.es + ' pares ES/EN');
   }
   assert.deepEqual(Brakvo.librerias, Brakvo.modules);

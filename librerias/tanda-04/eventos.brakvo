@@ -1,0 +1,78 @@
+// brakvo:es
+// modulo: eventos | events | funciones: crear=create,escuchar=on,emitir=emit,apagar=off,una_vez=once
+// Eventos: escuchar, emitir, apagar y una vez. Cada oyente recibe un valor.
+
+funcion crear() {
+    retorna {"oyentes": {}}
+}
+
+funcion _agregar(eventos, nombre, funcion_oyente, una) {
+    sea oyentes = eventos["oyentes"]
+    si nombre en oyentes {
+        sea lista = oyentes[nombre]
+        agregar(lista, {"f": funcion_oyente, "una": una})
+        oyentes[nombre] = lista
+    } sino {
+        oyentes[nombre] = [{"f": funcion_oyente, "una": una}]
+    }
+    retorna eventos
+}
+
+funcion escuchar(eventos, nombre, funcion_oyente) {
+    retorna _agregar(eventos, nombre, funcion_oyente, falso)
+}
+
+funcion una_vez(eventos, nombre, funcion_oyente) {
+    retorna _agregar(eventos, nombre, funcion_oyente, verdadero)
+}
+
+funcion emitir(eventos, nombre, valor) {
+    sea oyentes = eventos["oyentes"]
+    si nombre en oyentes {
+        sea lista = oyentes[nombre]
+        sea quedan = []
+        sea llamados = 0
+        para oyente en lista {
+            sea f = oyente["f"]
+            f(valor)
+            llamados = llamados + 1
+            si oyente["una"] == falso { agregar(quedan, oyente) }
+        }
+        oyentes[nombre] = quedan
+        retorna llamados
+    }
+    retorna 0
+}
+
+funcion apagar(eventos, nombre) {
+    sea oyentes = eventos["oyentes"]
+    si nombre en oyentes {
+        sea cantidad = largo(oyentes[nombre])
+        oyentes[nombre] = []
+        retorna cantidad
+    }
+    retorna 0
+}
+
+sea create = crear
+sea on = escuchar
+sea emit = emitir
+sea off = apagar
+sea once = una_vez
+
+prueba "eventos" {
+    sea e = crear()
+    sea caja = {"total": 0, "veces": 0}
+    sea suma = funcion(v) { caja["total"] = caja["total"] + v }
+    sea cuenta = funcion(v) { caja["veces"] = caja["veces"] + 1 }
+    escuchar(e, "dato", suma)
+    una_vez(e, "dato", cuenta)
+    afirma emitir(e, "dato", 5) == 2
+    afirma emitir(e, "dato", 7) == 1
+    afirma caja["total"] == 12
+    afirma caja["veces"] == 1
+    afirma emitir(e, "nada", 1) == 0
+    afirma apagar(e, "dato") == 1
+    afirma emitir(e, "dato", 100) == 0
+    afirma caja["total"] == 12
+}

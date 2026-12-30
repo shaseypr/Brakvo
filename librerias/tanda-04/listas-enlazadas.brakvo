@@ -1,0 +1,67 @@
+// brakvo:es
+// modulo: listas-enlazadas | linked-lists | funciones: desde_lista=from_array,a_lista=to_array,insertar_frente=prepend,invertir=reverse,longitud=length
+// Listas enlazadas simples: cada nodo es {"valor": x, "siguiente": nodo o nulo}.
+
+funcion desde_lista(lista) {
+    sea cabeza = nulo
+    sea i = largo(lista) - 1
+    mientras i >= 0 {
+        cabeza = {"valor": lista[i], "siguiente": cabeza}
+        i = i - 1
+    }
+    retorna cabeza
+}
+
+funcion a_lista(cabeza) {
+    sea salida = []
+    sea actual = cabeza
+    mientras actual != nulo {
+        agregar(salida, actual["valor"])
+        actual = actual["siguiente"]
+    }
+    retorna salida
+}
+
+funcion insertar_frente(cabeza, valor) {
+    retorna {"valor": valor, "siguiente": cabeza}
+}
+
+funcion invertir(cabeza) {
+    sea anterior = nulo
+    sea actual = cabeza
+    mientras actual != nulo {
+        sea siguiente = actual["siguiente"]
+        actual["siguiente"] = anterior
+        anterior = actual
+        actual = siguiente
+    }
+    retorna anterior
+}
+
+funcion longitud(cabeza) {
+    sea total = 0
+    sea actual = cabeza
+    mientras actual != nulo {
+        total = total + 1
+        actual = actual["siguiente"]
+    }
+    retorna total
+}
+
+sea from_array = desde_lista
+sea to_array = a_lista
+sea prepend = insertar_frente
+sea reverse = invertir
+sea length = longitud
+
+prueba "listas-enlazadas" {
+    sea lista = desde_lista([1, 2, 3])
+    afirma a_lista(lista) == [1, 2, 3]
+    afirma longitud(lista) == 3
+    afirma a_lista(insertar_frente(lista, 0)) == [0, 1, 2, 3]
+    afirma a_lista(invertir(desde_lista([1, 2, 3]))) == [3, 2, 1]
+    afirma desde_lista([]) == nulo
+    afirma a_lista(nulo) == []
+    afirma longitud(nulo) == 0
+    afirma to_array(prepend(from_array([2]), 1)) == [1, 2]
+}

@@ -1,0 +1,64 @@
+// brakvo:es
+// modulo: animacion | animation | funciones: interpolar=lerp,suave=ease_in_out,fotograma=frame,rebote=bounce_out
+// Animacion: interpolacion lineal, easing suave, fotogramas y rebote.
+
+funcion _limitar01(t) {
+    retorna minimo(1, maximo(0, t))
+}
+
+funcion interpolar(a, b, t) {
+    retorna a + (b - a) * _limitar01(t)
+}
+
+funcion suave(t) {
+    sea x = _limitar01(t)
+    retorna x * x * (3 - 2 * x)
+}
+
+funcion fotograma(tiempo, fps, total) {
+    si total <= 0 || fps <= 0 { retorna 0 }
+    sea paso = tiempo * fps
+    sea entero = paso - paso % 1
+    si paso < 0 { entero = 0 }
+    retorna entero % total
+}
+
+funcion rebote(t) {
+    sea x = _limitar01(t)
+    si x < 1 / 2.75 { retorna 7.5625 * x * x }
+    si x < 2 / 2.75 {
+        sea y = x - 1.5 / 2.75
+        retorna 7.5625 * y * y + 0.75
+    }
+    si x < 2.5 / 2.75 {
+        sea y = x - 2.25 / 2.75
+        retorna 7.5625 * y * y + 0.9375
+    }
+    sea y = x - 2.625 / 2.75
+    retorna 7.5625 * y * y + 0.984375
+}
+
+sea lerp = interpolar
+sea ease_in_out = suave
+sea frame = fotograma
+sea bounce_out = rebote
+
+prueba "animacion" {
+    afirma interpolar(0, 100, 0.25) == 25
+    afirma interpolar(10, 20, 0) == 10
+    afirma interpolar(10, 20, 2) == 20
+    afirma interpolar(10, 20, -1) == 10
+    afirma suave(0) == 0
+    afirma suave(0.5) == 0.5
+    afirma suave(1) == 1
+    afirma suave(0.25) < 0.25
+    afirma fotograma(0, 10, 4) == 0
+    afirma fotograma(0.25, 10, 4) == 2
+    afirma fotograma(1, 10, 4) == 2
+    afirma fotograma(5, 10, 0) == 0
+    afirma rebote(0) == 0
+    afirma absoluto(rebote(1) - 1) < 0.001
+    afirma absoluto(rebote(0.5) - 0.765625) < 0.001
+    afirma lerp(0, 10, 0.5) == 5
+    afirma ease_in_out(0.5) == 0.5
+}

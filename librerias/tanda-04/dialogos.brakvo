@@ -1,0 +1,52 @@
+// brakvo:es
+// modulo: dialogos | dialogues | funciones: crear=create,actual=current,siguiente=next,terminado=done,reiniciar=restart
+// Dialogos: lista de lineas, linea actual, avanzar y saber si termino.
+
+funcion crear(lineas) {
+    retorna {"lineas": lineas, "indice": 0}
+}
+
+funcion terminado(dialogo) {
+    retorna dialogo["indice"] >= largo(dialogo["lineas"])
+}
+
+funcion actual(dialogo) {
+    si terminado(dialogo) { retorna nulo }
+    retorna dialogo["lineas"][dialogo["indice"]]
+}
+
+funcion siguiente(dialogo) {
+    si !terminado(dialogo) {
+        dialogo["indice"] = dialogo["indice"] + 1
+    }
+    retorna actual(dialogo)
+}
+
+funcion reiniciar(dialogo) {
+    dialogo["indice"] = 0
+    retorna dialogo
+}
+
+sea create = crear
+sea current = actual
+sea next = siguiente
+sea done = terminado
+sea restart = reiniciar
+
+prueba "dialogos" {
+    sea d = crear(["hola", "como estas", "adios"])
+    afirma actual(d) == "hola"
+    afirma terminado(d) == falso
+    afirma siguiente(d) == "como estas"
+    afirma siguiente(d) == "adios"
+    afirma siguiente(d) == nulo
+    afirma terminado(d) == verdadero
+    afirma actual(d) == nulo
+    reiniciar(d)
+    afirma actual(d) == "hola"
+    afirma terminado(crear([])) == verdadero
+    afirma actual(crear([])) == nulo
+    afirma create(["x"])["indice"] == 0
+    afirma current(d) == "hola"
+    afirma done(d) == falso
+}

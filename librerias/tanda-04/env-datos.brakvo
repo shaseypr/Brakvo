@@ -1,0 +1,101 @@
+// brakvo:es
+// modulo: env-datos | env-files | funciones: leer=parse,escribir=stringify,faltantes=missing
+// Archivos .env: CLAVE=valor, comentarios #, export opcional y comillas.
+
+funcion _recortar(t) {
+    sea inicio = 0
+    sea fin = largo(t)
+    mientras inicio < fin && (t[inicio] == " " || t[inicio] == "\t") { inicio = inicio + 1 }
+    mientras fin > inicio && (t[fin - 1] == " " || t[fin - 1] == "\t" || t[fin - 1] == "\r") { fin = fin - 1 }
+    sea salida = ""
+    para i en inicio..fin { salida = salida + t[i] }
+    retorna salida
+}
+
+funcion _lineas(t) {
+    sea salida = []
+    sea actual = ""
+    para i en 0..largo(t) {
+        si t[i] == "\n" { agregar(salida, actual); actual = "" }
+        sino { actual = actual + t[i] }
+    }
+    si largo(actual) > 0 { agregar(salida, actual) }
+    retorna salida
+}
+
+funcion _posicion(t, buscado) {
+    para i en 0..largo(t) { si t[i] == buscado { retorna i } }
+    retorna 0 - 1
+}
+
+funcion _desde(t, inicio) {
+    sea salida = ""
+    para i en inicio..largo(t) { salida = salida + t[i] }
+    retorna salida
+}
+
+funcion _hasta(t, fin) {
+    sea salida = ""
+    para i en 0..fin { salida = salida + t[i] }
+    retorna salida
+}
+
+funcion _empieza(t, prefijo) {
+    si largo(t) < largo(prefijo) { retorna falso }
+    para i en 0..largo(prefijo) { si t[i] != prefijo[i] { retorna falso } }
+    retorna verdadero
+}
+
+funcion _tiene(mapa, clave) {
+    para k en claves(mapa) { si k == clave { retorna verdadero } }
+    retorna falso
+}
+
+funcion leer(texto_env) {
+    sea salida = {}
+    para linea en _lineas(texto_env) {
+        sea limpia = _recortar(linea)
+        si _empieza(limpia, "export ") { limpia = _recortar(_desde(limpia, 7)) }
+        si largo(limpia) > 0 && limpia[0] != "#" {
+            sea pos = _posicion(limpia, "=")
+            si pos > 0 {
+                sea valor = _recortar(_desde(limpia, pos + 1))
+                si largo(valor) >= 2 && (valor[0] == "\"" || valor[0] == "'") && valor[largo(valor) - 1] == valor[0] {
+                    valor = _hasta(_desde(valor, 1), largo(valor) - 2)
+                }
+                salida[_recortar(_hasta(limpia, pos))] = valor
+            }
+        }
+    }
+    retorna salida
+}
+
+funcion escribir(mapa) {
+    sea salida = ""
+    para k en claves(mapa) { salida = salida + k + "=" + texto(mapa[k]) + "\n" }
+    retorna salida
+}
+
+funcion faltantes(mapa, requeridas) {
+    sea salida = []
+    para clave en requeridas {
+        si !_tiene(mapa, clave) || mapa[clave] == "" { agregar(salida, clave) }
+    }
+    retorna salida
+}
+
+sea parse = leer
+sea stringify = escribir
+sea missing = faltantes
+
+prueba "env-datos" {
+    sea datos = leer("# nota\nPUERTO=8080\nexport NOMBRE=\"Brakvo\"\nVACIO=\n")
+    afirma datos["PUERTO"] == "8080"
+    afirma datos["NOMBRE"] == "Brakvo"
+    afirma faltantes(datos, ["PUERTO", "CLAVE"]) == ["CLAVE"]
+    afirma faltantes(datos, ["VACIO"]) == ["VACIO"]
+    afirma escribir({"A": "1"}) == "A=1\n"
+    afirma leer(escribir({"X": "y"}))["X"] == "y"
+    afirma parse("K=v")["K"] == "v"
+    afirma missing({}, ["A", "B"]) == ["A", "B"]
+}

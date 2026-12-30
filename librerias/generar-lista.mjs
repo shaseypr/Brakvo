@@ -51,7 +51,7 @@ const tanda01 = editor.map((m, i) => {
 });
 
 /* Resto: entradas del catálogo que no son módulo del editor, en el orden
-   del catálogo (núcleo primero, variantes al final), en tandas de 25.
+   del catálogo (núcleo primero, variantes al final), en tandas (25, 25, 25 y luego 100).
    Tanda-02 (prioridad 26-50): implementada en Brakvo puro
    (librerias/tanda-02/*.brakvo, embebida en CLI/web/compilado) solo si
    su archivo fuente existe; evidencia en tanda-02/pruebas.mjs. */
@@ -61,6 +61,7 @@ const nombresEditor = new Set(editor.map(m => m.es));
 function carpetaTanda(prioridad) {
   if (prioridad <= 50) return 'tanda-02';
   if (prioridad <= 75) return 'tanda-03';
+  if (prioridad <= 175) return 'tanda-04';
   return null;
 }
 function estadoTanda(prioridad, es) {
@@ -78,7 +79,7 @@ const pendientes = catalogo.paquetes
   .filter(p => !nombresEditor.has(p.es))
   .map((p, i) => ({
     prioridad: 25 + i + 1,
-    tanda: `tanda-${String(2 + Math.floor(i / 25)).padStart(2, '0')}`,
+    tanda: (25+i+1) <= 175 ? ((25+i+1) <= 50 ? 'tanda-02' : (25+i+1) <= 75 ? 'tanda-03' : 'tanda-04') : `tanda-${String(5 + Math.floor((25+i+1-176) / 100)).padStart(2, '0')}`,
     es: p.es,
     en: p.en,
     categoria: p.categoria,
@@ -100,6 +101,7 @@ const resumen = {
   implementadas_editor_tanda01: tanda01.length,
   implementadas_tanda02: pendientes.filter(m => m.estado_real === 'implementada-tanda-02').length,
   implementadas_tanda03: pendientes.filter(m => m.estado_real === 'implementada-tanda-03').length,
+  implementadas_tanda04: pendientes.filter(m => m.estado_real === 'implementada-tanda-04').length,
   implementadas_total: tanda01.length + pendientes.filter(m => m.estado_real !== 'pendiente').length,
   solape_editor_en_catalogo: tanda01.filter(m => m.en_catalogo).length,
   editor_fuera_de_catalogo: tanda01.filter(m => !m.en_catalogo).map(m => m.es),
@@ -107,12 +109,12 @@ const resumen = {
   total_entradas_unicas: lista.length,
   nota: 'La meta anunciada es 1,506; el registro (registro/catalogo.json) tiene 1,514 entradas ' +
     'porque la tanda-01 añadió los 8 módulos reales del editor que faltaban en el catálogo. ' +
-    '75 implementadas (25 tanda-01 + 25 tanda-02 + 25 tanda-03 en Brakvo puro) + 1,439 pendientes. Ninguna pendiente se marca implementada.',
+    '175 implementadas (25 tanda-01 + 25 tanda-02 + 25 tanda-03 + 100 tanda-04 en Brakvo puro) + 1,339 pendientes. Ninguna pendiente se marca implementada.',
 };
 
 const salida = {
   generado_desde: ['registro/catalogo.json', 'docs/librerias.html#datos-librerias'],
-  criterio_prioridad: '1) 25 módulos del editor (tanda-01, orden del editor). 2) Resto del catálogo en su orden original, en tandas de 25.',
+  criterio_prioridad: '1) 25 módulos del editor (tanda-01, orden del editor). 2) Resto del catálogo en su orden original, en tandas (25, 25, 25 y luego 100).',
   resumen,
   lista,
 };
@@ -133,18 +135,18 @@ const filas = lista.map(m =>
   `| ${m.prioridad} | \`${m.es}\` | \`${m.en}\` | ${esc(m.categoria_es)} | ${esc(m.para_que_es)} | ${m.estado_real} | ${m.tanda} | ${m.posicion_catalogo ?? '—'} |`);
 const md = `# Lista priorizada de librerías Brakvo (claim 1,506)
 
-> **Estado real: ${resumen.implementadas_total} implementadas** (25 del editor tanda-01 + ${resumen.implementadas_tanda02} tanda-02 + ${resumen.implementadas_tanda03} tanda-03 en Brakvo puro).
+> **Estado real: ${resumen.implementadas_total} implementadas** (25 del editor tanda-01 + ${resumen.implementadas_tanda02} tanda-02 + ${resumen.implementadas_tanda03} tanda-03 + ${resumen.implementadas_tanda04} tanda-04 en Brakvo puro).
 > Todo lo demás está **pendiente**, aunque \`registro/catalogo.json\` diga
 > \`estado: "listo"\` en sus 1,506 entradas: ese campo no prueba que el
 > módulo exista en el editor.
 
 - Catálogo (\`registro/catalogo.json\`): **${resumen.catalogo_total}** entradas.
-- Implementadas: **${resumen.implementadas_total}** (tanda-01 editor 25 + tanda-02 Brakvo ${resumen.implementadas_tanda02} + tanda-03 Brakvo ${resumen.implementadas_tanda03}), todas en el catálogo.
+- Implementadas: **${resumen.implementadas_total}** (tanda-01 editor 25 + tanda-02 Brakvo ${resumen.implementadas_tanda02} + tanda-03 Brakvo ${resumen.implementadas_tanda03} + tanda-04 Brakvo ${resumen.implementadas_tanda04}), todas en el catálogo.
 - Pendientes del catálogo: **${resumen.pendientes_del_catalogo}**.
 - Filas únicas en esta lista: **${resumen.total_entradas_unicas}**
   (${resumen.implementadas_total} + ${resumen.pendientes_del_catalogo}); la meta anunciada sigue siendo 1,506.
 - Prioridad: primero la tanda-01 en orden del editor; después el resto
-  del catálogo en su orden original, agrupado en tandas de 25.
+  del catálogo en su orden original, agrupado en tandas (25, 25, 25 y luego 100).
 - Regenerar: \`node librerias/generar-lista.mjs\` · Datos: \`LISTA-1506.json\`
   · Auditoría de claims: \`AUDITORIA-CLAIMS-1506.md\`
 

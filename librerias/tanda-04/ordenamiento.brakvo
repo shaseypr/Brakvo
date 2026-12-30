@@ -1,0 +1,114 @@
+// brakvo:es
+// modulo: ordenamiento | sorting | funciones: burbuja=bubble,insercion=insertion,mezcla=merge_sort,rapido=quick_sort,esta_ordenado=is_sorted
+// Ordenamientos que retornan una lista nueva sin tocar la original.
+
+funcion _copia(lista) {
+    sea salida = []
+    para x en lista { agregar(salida, x) }
+    retorna salida
+}
+
+funcion burbuja(lista) {
+    sea salida = _copia(lista)
+    sea n = largo(salida)
+    para i en 0..n {
+        para j en 0..n - 1 - i {
+            si salida[j] > salida[j + 1] {
+                sea temporal = salida[j]
+                salida[j] = salida[j + 1]
+                salida[j + 1] = temporal
+            }
+        }
+    }
+    retorna salida
+}
+
+funcion insercion(lista) {
+    sea salida = []
+    para x en lista {
+        sea i = largo(salida)
+        agregar(salida, x)
+        mientras i > 0 && salida[i - 1] > x {
+            salida[i] = salida[i - 1]
+            i = i - 1
+        }
+        salida[i] = x
+    }
+    retorna salida
+}
+
+funcion _unir(a, b) {
+    sea salida = []
+    sea i = 0
+    sea j = 0
+    mientras i < largo(a) && j < largo(b) {
+        si a[i] <= b[j] {
+            agregar(salida, a[i])
+            i = i + 1
+        } sino {
+            agregar(salida, b[j])
+            j = j + 1
+        }
+    }
+    mientras i < largo(a) {
+        agregar(salida, a[i])
+        i = i + 1
+    }
+    mientras j < largo(b) {
+        agregar(salida, b[j])
+        j = j + 1
+    }
+    retorna salida
+}
+
+funcion mezcla(lista) {
+    si largo(lista) <= 1 { retorna _copia(lista) }
+    sea mitad = entero(largo(lista) / 2)
+    retorna _unir(mezcla(lista[0..mitad]), mezcla(lista[mitad..largo(lista)]))
+}
+
+funcion rapido(lista) {
+    si largo(lista) <= 1 { retorna _copia(lista) }
+    sea pivote = lista[0]
+    sea menores = []
+    sea mayores = []
+    para i en 1..largo(lista) {
+        si lista[i] < pivote {
+            agregar(menores, lista[i])
+        } sino {
+            agregar(mayores, lista[i])
+        }
+    }
+    sea salida = rapido(menores)
+    agregar(salida, pivote)
+    para x en rapido(mayores) { agregar(salida, x) }
+    retorna salida
+}
+
+funcion esta_ordenado(lista) {
+    para i en 1..largo(lista) {
+        si lista[i] < lista[i - 1] { retorna falso }
+    }
+    retorna verdadero
+}
+
+sea bubble = burbuja
+sea insertion = insercion
+sea merge_sort = mezcla
+sea quick_sort = rapido
+sea is_sorted = esta_ordenado
+
+prueba "ordenamiento" {
+    sea datos = [5, 2, 9, 1, 7, 2]
+    afirma burbuja(datos) == [1, 2, 2, 5, 7, 9]
+    afirma insercion(datos) == [1, 2, 2, 5, 7, 9]
+    afirma mezcla(datos) == [1, 2, 2, 5, 7, 9]
+    afirma rapido(datos) == [1, 2, 2, 5, 7, 9]
+    afirma datos == [5, 2, 9, 1, 7, 2]
+    afirma burbuja([]) == []
+    afirma mezcla([3]) == [3]
+    afirma rapido([3, 3, 1]) == [1, 3, 3]
+    afirma esta_ordenado([1, 2, 2, 9]) == verdadero
+    afirma esta_ordenado([1, 9, 2]) == falso
+    afirma bubble([2, 1]) == [1, 2]
+}

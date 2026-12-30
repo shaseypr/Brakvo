@@ -1,0 +1,66 @@
+// brakvo:es
+// modulo: codigos-postales-pr | pr-zip-codes | funciones: es_valido=is_valid,normalizar=normalize,region=region,con_mas4=with_plus4
+// Codigos postales de Puerto Rico: 006xx a 009xx, con region aproximada.
+
+funcion _digitos(t) {
+    sea salida = ""
+    para i en 0..largo(t) {
+        si t[i] >= "0" && t[i] <= "9" { salida = salida + t[i] }
+    }
+    retorna salida
+}
+
+funcion normalizar(codigo) {
+    sea d = _digitos(texto(codigo))
+    si largo(d) > 5 {
+        sea salida = ""
+        para i en 0..5 { salida = salida + d[i] }
+        retorna salida
+    }
+    retorna d
+}
+
+funcion es_valido(codigo) {
+    sea d = _digitos(texto(codigo))
+    si largo(d) != 5 && largo(d) != 9 { retorna falso }
+    retorna d[0] == "0" && d[1] == "0" && d[2] >= "6" && d[2] <= "9"
+}
+
+funcion region(codigo) {
+    si !es_valido(codigo) { retorna nulo }
+    sea d = normalizar(codigo)
+    si d[2] == "6" { retorna "oeste" }
+    si d[2] == "7" { retorna "este" }
+    si d[2] == "8" { retorna "islas" }
+    retorna "metro"
+}
+
+funcion con_mas4(codigo, mas4) {
+    sea base = normalizar(codigo)
+    sea extra = _digitos(texto(mas4))
+    mientras largo(extra) < 4 { extra = "0" + extra }
+    sea salida = base + "-"
+    para i en 0..4 { salida = salida + extra[i] }
+    retorna salida
+}
+
+sea is_valid = es_valido
+sea normalize = normalizar
+sea with_plus4 = con_mas4
+
+prueba "codigos-postales-pr" {
+    afirma es_valido("00777") == verdadero
+    afirma es_valido("00901") == verdadero
+    afirma es_valido("10001") == falso
+    afirma es_valido("0077") == falso
+    afirma es_valido("00777-1234") == verdadero
+    afirma normalizar("00777-1234") == "00777"
+    afirma normalizar(" 009 01 ") == "00901"
+    afirma region("00601") == "oeste"
+    afirma region("00777") == "este"
+    afirma region("00901") == "metro"
+    afirma region("10001") == nulo
+    afirma con_mas4("00777", "123") == "00777-0123"
+    afirma is_valid("00683") == verdadero
+    afirma with_plus4("00901", 4567) == "00901-4567"
+}

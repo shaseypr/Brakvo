@@ -1,0 +1,62 @@
+// brakvo:es
+// modulo: inmutables | immutables | funciones: copiar_profundo=deep_clone,congelar_profundo=deep_freeze,poner=set_in,actualizar=update_in
+// Copias profundas y poner/actualizar sin mutar el original.
+
+funcion copiar_profundo(valor) {
+    si tipo(valor) == "lista" {
+        sea salida = []
+        para x en valor {
+            agregar(salida, copiar_profundo(x))
+        }
+        retorna salida
+    }
+    si tipo(valor) == "mapa" {
+        sea salida = {}
+        para k en claves(valor) {
+            salida[k] = copiar_profundo(valor[k])
+        }
+        retorna salida
+    }
+    retorna valor
+}
+
+funcion congelar_profundo(valor) {
+    // Copia profunda separada: tocarla nunca toca el original.
+    retorna copiar_profundo(valor)
+}
+
+funcion poner(datos, clave, valor) {
+    sea copia = copiar_profundo(datos)
+    copia[clave] = copiar_profundo(valor)
+    retorna copia
+}
+
+funcion actualizar(datos, clave, funcion_cambio) {
+    sea copia = copiar_profundo(datos)
+    copia[clave] = funcion_cambio(copia[clave])
+    retorna copia
+}
+
+sea deep_clone = copiar_profundo
+sea deep_freeze = congelar_profundo
+sea set_in = poner
+sea update_in = actualizar
+
+prueba "inmutables" {
+    sea original = {"nombre": "Ana", "notas": [1, 2]}
+    sea copia = copiar_profundo(original)
+    copia["notas"][0] = 99
+    afirma original["notas"][0] == 1
+    afirma copia["notas"][0] == 99
+    sea cambiado = poner(original, "nombre", "Luis")
+    afirma cambiado["nombre"] == "Luis"
+    afirma original["nombre"] == "Ana"
+    sea mas_uno = funcion(x) { retorna x + 1 }
+    sea lista = [10, 20]
+    afirma actualizar(lista, 1, mas_uno) == [10, 21]
+    afirma lista == [10, 20]
+    sea congelado = congelar_profundo(original)
+    congelado["nombre"] = "Otro"
+    afirma original["nombre"] == "Ana"
+    afirma deep_clone([1, [2]]) == [1, [2]]
+}

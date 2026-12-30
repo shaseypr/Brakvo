@@ -1,0 +1,60 @@
+// brakvo:es
+// modulo: flotantes | floats | funciones: redondear=round,casi_igual=almost_equal,parte_entera=int_part,parte_decimal=frac_part,es_entero=is_integer
+// Flotantes: redondeo a decimales y comparacion segura.
+
+funcion _potencia10(n) {
+    sea total = 1.0
+    para i en 0..n { total = total * 10 }
+    retorna total
+}
+
+funcion parte_entera(x) {
+    sea valor = absoluto(x)
+    sea entero = 0
+    mientras entero + 1 <= valor { entero = entero + 1 }
+    si x < 0 { retorna 0 - entero }
+    retorna entero
+}
+
+funcion redondear(x, decimales) {
+    sea factor = _potencia10(decimales)
+    sea escalado = absoluto(x) * factor
+    sea entero = parte_entera(escalado + 0.5)
+    sea valor = entero * 1.0 / factor
+    si x < 0 { retorna 0 - valor }
+    retorna valor
+}
+
+funcion casi_igual(a, b, epsilon) {
+    retorna absoluto(a - b) <= epsilon
+}
+
+funcion parte_decimal(x) {
+    retorna x - parte_entera(x)
+}
+
+funcion es_entero(x) {
+    retorna x == parte_entera(x)
+}
+
+sea round = redondear
+sea almost_equal = casi_igual
+sea int_part = parte_entera
+sea frac_part = parte_decimal
+sea is_integer = es_entero
+
+prueba "flotantes" {
+    afirma redondear(1.567, 2) == 1.57
+    afirma redondear(1.5, 0) == 2
+    afirma redondear(2.4, 0) == 2
+    afirma redondear(0 - 1.567, 2) == 0 - 1.57
+    afirma casi_igual(0.1 + 0.2, 0.3, 0.001) == verdadero
+    afirma casi_igual(1, 2, 0.001) == falso
+    afirma parte_entera(3.9) == 3
+    afirma parte_entera(0 - 3.9) == 0 - 3
+    afirma casi_igual(parte_decimal(3.25), 0.25, 0.0001) == verdadero
+    afirma es_entero(4.0) == verdadero
+    afirma es_entero(4.5) == falso
+    afirma round(9.99, 1) == 10
+    afirma is_integer(7) == verdadero
+}

@@ -1,0 +1,55 @@
+// brakvo:es
+// modulo: reintentos | retries | funciones: intentar=try_sync,espera_ms=backoff_ms,plan=plan,es_reintentable=is_retryable
+// Reintentos con espera exponencial; intentar corre una funcion sincrona
+// que recibe el numero de intento y retorna verdadero si salio bien.
+
+funcion espera_ms(intento, base) {
+    sea espera = base
+    para i en 1..intento {
+        espera = espera * 2
+    }
+    retorna espera
+}
+
+funcion plan(veces, base) {
+    sea salida = []
+    para i en 1..veces + 1 {
+        agregar(salida, espera_ms(i, base))
+    }
+    retorna salida
+}
+
+funcion intentar(funcion_intento, veces) {
+    para i en 1..veces + 1 {
+        si funcion_intento(i) { retorna i }
+    }
+    retorna -1
+}
+
+funcion es_reintentable(codigo) {
+    retorna codigo == 408 || codigo == 429 || codigo == 500 ||
+        codigo == 502 || codigo == 503 || codigo == 504
+}
+
+sea try_sync = intentar
+sea backoff_ms = espera_ms
+sea is_retryable = es_reintentable
+
+prueba "reintentos" {
+    afirma espera_ms(1, 100) == 100
+    afirma espera_ms(2, 100) == 200
+    afirma espera_ms(4, 100) == 800
+    afirma plan(3, 50) == [50, 100, 200]
+    sea caja = {"n": 0}
+    sea a_la_tercera = funcion(i) {
+        caja["n"] = caja["n"] + 1
+        retorna caja["n"] >= 3
+    }
+    afirma intentar(a_la_tercera, 5) == 3
+    sea nunca = funcion(i) { retorna falso }
+    afirma intentar(nunca, 2) == -1
+    afirma es_reintentable(503) == verdadero
+    afirma es_reintentable(429) == verdadero
+    afirma es_reintentable(404) == falso
+    afirma backoff_ms(3, 10) == 40
+}

@@ -731,8 +731,408 @@ Todos los errores llevan línea y columna, en español o inglés (`--lang`).
 - Funciones ES: cuota_mensual, interes_total, total_pagado, tabla_corta
 - Functions EN: monthly_payment, total_interest, total_paid, short_schedule
 
+## usar "presupuestos" / use "budgets"
+- Funciones ES: restante, porcentaje, alerta, excedido, cuidado
+- Functions EN: remaining, percent_used, alert, is_over, is_warning
 
-# Registro de paquetes (75 módulos listos hoy; meta 1506 en construcción; 1514 entradas catalogadas, 1439 en camino)
+## usar "citas" / use "appointments"
+- Funciones ES: choca, hay_choque, ordenar, huecos
+- Functions EN: conflicts, has_conflict, sort, free_slots
+
+## usar "envios" / use "shipping"
+- Funciones ES: costo, dias, gratis, estimado
+- Functions EN: cost, days, free_over, estimate
+
+## usar "inventario" / use "inventory"
+- Funciones ES: bajo_stock, valor, reordenar, total_unidades
+- Functions EN: low_stock, value, reorder_qty, total_units
+
+## usar "animacion" / use "animation"
+- Funciones ES: interpolar, suave, fotograma, rebote
+- Functions EN: lerp, ease_in_out, frame, bounce_out
+
+## usar "particulas" / use "particles"
+- Funciones ES: crear, paso, vivas, paso_todas
+- Functions EN: create, step, alive_count, step_all
+
+## usar "camara" / use "camera"
+- Funciones ES: orbital, zoom, fov, mirar_a
+- Functions EN: orbit, zoom, fov, look_at
+
+## usar "iluminacion" / use "lighting"
+- Funciones ES: intensidad, mezclar, sombra, luz_total
+- Functions EN: intensity, blend, shadow_alpha, total_light
+
+## usar "materiales" / use "materials"
+- Funciones ES: crear, fresnel, brillo, es_metal
+- Functions EN: create, fresnel, shininess, is_metal
+
+## usar "texturas" / use "textures"
+- Funciones ES: damero, rayas, ruido, ladrillo
+- Functions EN: checker, stripes, noise, brick
+
+## usar "curvas" / use "curves"
+- Funciones ES: bezier, puntos, catmull, longitud
+- Functions EN: bezier, points, catmull_rom, length
+
+## usar "iconos" / use "icons"
+- Funciones ES: circulo, estrella, corazon
+- Functions EN: circle, star, heart
+
+## usar "degradados" / use "gradients"
+- Funciones ES: css, mezclar, lineal, radial
+- Functions EN: css, blend, linear, radial
+
+## usar "ruido" / use "noise"
+- Funciones ES: valor, suave, fbm, valor2d
+- Functions EN: value, smooth, fbm, value_2d
+
+## usar "colisiones" / use "collisions"
+- Funciones ES: cajas, circulos, punto, circulo_caja
+- Functions EN: aabb, circles, point_in_box, circle_box
+
+## usar "niveles" / use "levels"
+- Funciones ES: xp_necesaria, nivel, progreso
+- Functions EN: xp_needed, level_from_xp, progress
+
+## usar "enemigos" / use "enemies"
+- Funciones ES: crear, dano, escala, vivo, recibir
+- Functions EN: create, damage, scale, is_alive, take_damage
+
+## usar "misiones" / use "quests"
+- Funciones ES: crear, avanzar, completa, porcentaje, reclamar
+- Functions EN: create, advance, is_complete, percent, claim
+
+## usar "puntuacion" / use "scoring"
+- Funciones ES: crear, sumar, romper_combo, es_record
+- Functions EN: create, add, break_combo, is_record
+
+## usar "controles" / use "controls"
+- Funciones ES: direccion, joystick, zona_muerta, boton
+- Functions EN: direction, joystick, deadzone, button
+
+## usar "guardado" / use "save-game"
+- Funciones ES: guardar, cargar, version_de, valido
+- Functions EN: save, load, version_of, is_valid
+
+## usar "dialogos" / use "dialogues"
+- Funciones ES: crear, actual, siguiente, terminado, reiniciar
+- Functions EN: create, current, next, done, restart
+
+## usar "mochila" / use "backpack"
+- Funciones ES: crear, agregar_item, usar_item, cantidad, peso
+- Functions EN: create, add, use_item, count, weight
+
+## usar "cuestionarios" / use "quizzes"
+- Funciones ES: corregir, nota, porcentaje, aprobo
+- Functions EN: grade, letter, percent, passed
+
+## usar "tarjetas-estudio" / use "flashcards"
+- Funciones ES: crear, acertar, fallar, dias, vencida
+- Functions EN: create, mark_pass, mark_fail, days_until_review, is_due
+
+## usar "idiomas" / use "languages"
+- Funciones ES: saludo, despedida, traducir, tiene_traduccion
+- Functions EN: greeting, goodbye, translate, has_translation
+
+## usar "geografia" / use "geography"
+- Funciones ES: municipios, es_municipio, distancia, rumbo
+- Functions EN: towns, is_town, distance, bearing
+
+## usar "musica" / use "music-theory"
+- Funciones ES: escala_mayor, acorde, bpm_a_ms, ms_a_bpm
+- Functions EN: major_scale, chord, bpm_to_ms, ms_to_bpm
+
+## usar "despliegue" / use "deployment"
+- Funciones ES: siguiente_version, canal, checklist, es_produccion
+- Functions EN: next_version, channel, checklist, is_production
+
+## usar "monitoreo" / use "monitoring"
+- Funciones ES: promedio, tasa_error, salud, esta_bien
+- Functions EN: average, error_rate, health, is_healthy
+
+## usar "registros" / use "logging"
+- Funciones ES: linea, errores, contar, es_error
+- Functions EN: line, errors, count_by_level, is_error
+
+## usar "limites" / use "rate-limits"
+- Funciones ES: crear, permitir, restante, reiniciar
+- Functions EN: create, allow, remaining, reset
+
+## usar "copias" / use "backups"
+- Funciones ES: nombre, rotar, es_reciente, antiguedad_dias
+- Functions EN: name, rotate, is_recent, age_days
+
+## usar "numeros-primos" / use "prime-numbers"
+- Funciones ES: es_primo, hasta, siguiente, factores, contar_hasta
+- Functions EN: is_prime, up_to, next, factors, count_up_to
+
+## usar "combinatoria" / use "combinatorics"
+- Funciones ES: factorial, combinaciones, permutaciones, catalan
+- Functions EN: factorial, combinations, permutations_count, catalan
+
+## usar "probabilidad" / use "probability"
+- Funciones ES: binomial, esperanza, varianza, complemento, ambos
+- Functions EN: binomial_pmf, expected_value, variance, complement, both
+
+## usar "numeros-complejos" / use "complex-numbers"
+- Funciones ES: suma, multiplicar, magnitud, conjugado, polar
+- Functions EN: add, multiply, magnitude, conjugate, to_polar
+
+## usar "polinomios" / use "polynomials"
+- Funciones ES: evaluar, derivada, suma, grado, multiplicar
+- Functions EN: evaluate, derivative, add, degree, multiply
+
+## usar "interpolacion" / use "interpolation"
+- Funciones ES: lineal, bilineal, suave, escalon, inversa
+- Functions EN: linear, bilinear, smoothstep, step, inverse_lerp
+
+## usar "ecuaciones" / use "equations"
+- Funciones ES: cuadratica, lineal, biseccion, newton
+- Functions EN: quadratic, linear, bisection, newton
+
+## usar "logaritmos" / use "logarithms"
+- Funciones ES: base, log2, log10, es_potencia_de, digitos
+- Functions EN: log_base, log2, log10, is_power_of, digits
+
+## usar "trigonometria" / use "trigonometry"
+- Funciones ES: grados_radianes, radianes_grados, seno_grados, coseno_grados, tangente_grados
+- Functions EN: deg_to_rad, rad_to_deg, sin_deg, cos_deg, tan_deg
+
+## usar "aritmetica-modular" / use "modular-arithmetic"
+- Funciones ES: mod, suma_mod, multiplicar_mod, potencia_mod, mcd, inverso
+- Functions EN: mod, add_mod, mul_mod, pow_mod, gcd, inverse
+
+## usar "palindromos" / use "palindromes"
+- Funciones ES: limpiar, es_palindromo, casi_palindromo, mas_largo
+- Functions EN: clean, is_palindrome, almost, longest
+
+## usar "anagramas" / use "anagrams"
+- Funciones ES: firma, es_anagrama, agrupar, buscar
+- Functions EN: signature, is_anagram, group, find_in
+
+## usar "distancia-texto" / use "text-distance"
+- Funciones ES: levenshtein, hamming, similitud, prefijo_comun
+- Functions EN: levenshtein, hamming, similarity, common_prefix
+
+## usar "slug" / use "slugs"
+- Funciones ES: crear, es_valido, con_sufijo, limitar
+- Functions EN: make, is_valid, with_suffix, limit_length
+
+## usar "plantillas-texto" / use "text-templates"
+- Funciones ES: rellenar, rellenar_seguro, claves_de, contar_variables
+- Functions EN: fill, fill_safe, keys, count_vars
+
+## usar "fechas-relativas" / use "relative-dates"
+- Funciones ES: diferencia_dias, sumar_dias, es_hoy, hace
+- Functions EN: days_between, add_days, is_today, time_ago
+
+## usar "calendarios" / use "calendars"
+- Funciones ES: es_bisiesto, dias_en_mes, primer_dia, semanas_en_ano, dias_en_ano
+- Functions EN: is_leap, days_in_month, first_weekday, weeks_in_year, days_in_year
+
+## usar "zonas-horarias" / use "time-zones"
+- Funciones ES: convertir_hora, formato_offset, es_valido_offset, desplazar
+- Functions EN: convert_hour, format_offset, is_valid_offset, shift_hours
+
+## usar "cronometros" / use "stopwatches"
+- Funciones ES: crear, transcurrido, pausar, reanudar, formato
+- Functions EN: create, elapsed, pause, resume, format
+
+## usar "temporizadores" / use "timers"
+- Funciones ES: crear, restante, terminado, progreso, extender
+- Functions EN: create, remaining, is_done, progress, extend
+
+## usar "eventos" / use "events"
+- Funciones ES: crear, escuchar, emitir, apagar, una_vez
+- Functions EN: create, on, emit, off, once
+
+## usar "observadores" / use "observers"
+- Funciones ES: crear, suscribir, poner, obtener
+- Functions EN: create, subscribe, set, get
+
+## usar "reintentos" / use "retries"
+- Funciones ES: intentar, espera_ms, plan, es_reintentable
+- Functions EN: try_sync, backoff_ms, plan, is_retryable
+
+## usar "limitadores" / use "throttlers"
+- Funciones ES: crear, disponibles, tomar, reiniciar
+- Functions EN: create, available, take, reset
+
+## usar "memoizacion" / use "memoization"
+- Funciones ES: memoizar, aplicar_memo, limpiar, tamano, aciertos
+- Functions EN: memoize, apply, clear, size, hits
+
+## usar "inmutables" / use "immutables"
+- Funciones ES: copiar_profundo, congelar_profundo, poner, actualizar
+- Functions EN: deep_clone, deep_freeze, set_in, update_in
+
+## usar "comparadores" / use "comparators"
+- Funciones ES: numero, texto, por_campo, invertido, cadena
+- Functions EN: number, text, by_field, reverse, chain
+
+## usar "ordenamiento" / use "sorting"
+- Funciones ES: burbuja, insercion, mezcla, rapido, esta_ordenado
+- Functions EN: bubble, insertion, merge_sort, quick_sort, is_sorted
+
+## usar "rangos" / use "ranges"
+- Funciones ES: crear, suma, mapear, limitar
+- Functions EN: create, sum, map_range, clamp
+
+## usar "intervalos" / use "intervals"
+- Funciones ES: solapan, interseccion, union, contiene, longitud
+- Functions EN: overlap, intersection, union, contains, length
+
+## usar "arboles" / use "trees"
+- Funciones ES: nodo, altura, contar, recorrer, buscar
+- Functions EN: node, height, count, traverse, find
+
+## usar "monticulos" / use "heaps"
+- Funciones ES: crear, insertar, extraer, cima, tamano
+- Functions EN: create, insert, extract_min, peek, size
+
+## usar "listas-enlazadas" / use "linked-lists"
+- Funciones ES: desde_lista, a_lista, insertar_frente, invertir, longitud
+- Functions EN: from_array, to_array, prepend, reverse, length
+
+## usar "bits" / use "bitwise"
+- Funciones ES: contar_unos, poner_bit, quitar_bit, alternar_bit, es_potencia_dos
+- Functions EN: count_ones, set_bit, clear_bit, toggle_bit, is_power_of_two
+
+## usar "bytes" / use "byte-utils"
+- Funciones ES: desde_texto, a_texto, a_hex, desde_hex, invertir
+- Functions EN: from_text, to_text, to_hex, from_hex, reverse_bytes
+
+## usar "tamanos" / use "sizes"
+- Funciones ES: formatear, a_bytes, parsear, es_mayor
+- Functions EN: format, to_bytes, parse, is_larger
+
+## usar "identificadores" / use "identifiers"
+- Funciones ES: es_valido, a_camel, a_serpiente, a_kebab
+- Functions EN: is_valid, to_camel, to_snake, to_kebab
+
+## usar "uuid" / use "uuid-tools"
+- Funciones ES: generar, es_valido, version, nulo_uuid
+- Functions EN: generate, is_valid, version_of, nil
+
+## usar "contrasenas" / use "password-tools"
+- Funciones ES: generar, fuerza, entropia, es_fuerte
+- Functions EN: generate, strength, entropy_bits, is_strong
+
+## usar "aleatorio-semilla" / use "seeded-random"
+- Funciones ES: crear, entero, flotante, elegir, booleano
+- Functions EN: create, int, float, choice, boolean
+
+## usar "barajar" / use "shuffling"
+- Funciones ES: barajar, entrelazar, rotar, invertir_parcial
+- Functions EN: shuffle, interleave, rotate, reverse_slice
+
+## usar "muestreo" / use "sampling"
+- Funciones ES: sin_reemplazo, con_reemplazo, ponderado, cada_n
+- Functions EN: without_replacement, with_replacement, weighted, every_nth
+
+## usar "permutaciones" / use "permutations"
+- Funciones ES: todas, contar, es_permutacion, siguiente
+- Functions EN: all, count, is_permutation, next
+
+## usar "subconjuntos" / use "subsets"
+- Funciones ES: todos, de_tamano, contar, desde_mascara
+- Functions EN: all, of_size, count, from_mask
+
+## usar "logica" / use "logic"
+- Funciones ES: conjuncion, disyuncion, negacion, xor, implica
+- Functions EN: and_, or_, not_, xor, implies
+
+## usar "booleanos" / use "booleans"
+- Funciones ES: a_numero, desde_texto, mayoria, todos, alguno
+- Functions EN: to_number, from_text, majority, all_true, any_true
+
+## usar "tipos" / use "type-checks"
+- Funciones ES: tipo, es_numero, es_texto, es_lista, es_objeto
+- Functions EN: type_of, is_number, is_string, is_array, is_object
+
+## usar "errores" / use "error-tools"
+- Funciones ES: crear, es_error, envolver, mensaje
+- Functions EN: create, is_error, wrap, message
+
+## usar "resultados" / use "results"
+- Funciones ES: ok, error, mapear, encadenar, valor_o
+- Functions EN: ok, err, map, and_then, value_or
+
+## usar "opciones" / use "options"
+- Funciones ES: alguna, ninguna, mapear, valor_o, es_alguna
+- Functions EN: some, none, map, value_or, is_some
+
+## usar "yaml" / use "yaml-tools"
+- Funciones ES: leer, escribir, es_valido
+- Functions EN: parse, stringify, is_valid
+
+## usar "toml" / use "toml-tools"
+- Funciones ES: leer, escribir, secciones
+- Functions EN: parse, stringify, sections
+
+## usar "ini" / use "ini-tools"
+- Funciones ES: leer, escribir, obtener
+- Functions EN: parse, stringify, get
+
+## usar "env-datos" / use "env-files"
+- Funciones ES: leer, escribir, faltantes
+- Functions EN: parse, stringify, missing
+
+## usar "tsv" / use "tsv-tools"
+- Funciones ES: leer, mapas, escribir, a_csv
+- Functions EN: parse, to_maps, stringify, to_csv
+
+## usar "json-lineas" / use "json-lines"
+- Funciones ES: leer, escribir, contar, validas
+- Functions EN: parse, stringify, count, valid_lines
+
+## usar "binario" / use "binary-data"
+- Funciones ES: a_binario, desde_binario, rellenar, a_hex, desde_hex
+- Functions EN: to_binary, from_binary, pad, to_hex, from_hex
+
+## usar "flotantes" / use "floats"
+- Funciones ES: redondear, casi_igual, parte_entera, parte_decimal, es_entero
+- Functions EN: round, almost_equal, int_part, frac_part, is_integer
+
+## usar "enteros" / use "integers"
+- Funciones ES: es_par, es_impar, digitos, suma_digitos, invertir
+- Functions EN: is_even, is_odd, digits, digit_sum, reverse
+
+## usar "fechas-iso" / use "iso-dates"
+- Funciones ES: es_valida, partes, a_iso, dia_semana, comparar
+- Functions EN: is_valid, parts, to_iso, weekday, compare
+
+## usar "duraciones-iso" / use "iso-durations"
+- Funciones ES: leer, escribir, es_valida
+- Functions EN: parse, stringify, is_valid
+
+## usar "monedas-datos" / use "currency-data"
+- Funciones ES: simbolo, formatear, decimales, es_conocida
+- Functions EN: symbol, format, decimals, is_known
+
+## usar "paises" / use "countries"
+- Funciones ES: nombre, codigo, es_valido, lista
+- Functions EN: name, code, is_valid, list
+
+## usar "idiomas-datos" / use "language-data"
+- Funciones ES: nombre, es_valido, direccion, lista
+- Functions EN: name, is_valid, direction, list
+
+## usar "codigos-postales-pr" / use "pr-zip-codes"
+- Funciones ES: es_valido, normalizar, region, con_mas4
+- Functions EN: is_valid, normalize, region, with_plus4
+
+## usar "telefonos-datos" / use "phone-data"
+- Funciones ES: digitos, formatear, es_valido, es_pr
+- Functions EN: digits, format, is_valid, is_pr
+
+## usar "correos-datos" / use "email-data"
+- Funciones ES: es_valido, usuario, dominio, normalizar
+- Functions EN: is_valid, user, domain, normalize
+
+
+# Registro de paquetes (175 módulos listos hoy; meta 1506 en construcción; 1514 entradas catalogadas, 1339 en camino)
 
 Índice: https://brakvo.pages.dev/registro/indice.json
 

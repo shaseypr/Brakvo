@@ -1,0 +1,52 @@
+// brakvo:es
+// modulo: intervalos | intervals | funciones: solapan=overlap,interseccion=intersection,union=union,contiene=contains,longitud=length
+// Intervalos como listas [desde, hasta]: solape, interseccion y union.
+
+funcion _desde(intervalo) { retorna minimo(intervalo[0], intervalo[1]) }
+funcion _hasta(intervalo) { retorna maximo(intervalo[0], intervalo[1]) }
+
+funcion solapan(a, b) {
+    retorna _desde(a) <= _hasta(b) && _desde(b) <= _hasta(a)
+}
+
+funcion interseccion(a, b) {
+    sea desde = maximo(_desde(a), _desde(b))
+    sea hasta = minimo(_hasta(a), _hasta(b))
+    si desde > hasta { retorna nulo }
+    retorna [desde, hasta]
+}
+
+funcion union(a, b) {
+    si solapan(a, b) {
+        retorna [[minimo(_desde(a), _desde(b)), maximo(_hasta(a), _hasta(b))]]
+    }
+    si _desde(a) <= _desde(b) { retorna [a, b] }
+    retorna [b, a]
+}
+
+funcion contiene(intervalo, valor) {
+    retorna valor >= _desde(intervalo) && valor <= _hasta(intervalo)
+}
+
+funcion longitud(intervalo) {
+    retorna _hasta(intervalo) - _desde(intervalo)
+}
+
+sea overlap = solapan
+sea intersection = interseccion
+sea contains = contiene
+sea length = longitud
+
+prueba "intervalos" {
+    afirma solapan([1, 5], [4, 9]) == verdadero
+    afirma solapan([1, 5], [6, 9]) == falso
+    afirma solapan([1, 5], [5, 9]) == verdadero
+    afirma interseccion([1, 5], [4, 9]) == [4, 5]
+    afirma interseccion([1, 5], [6, 9]) == nulo
+    afirma union([1, 5], [4, 9]) == [[1, 9]]
+    afirma union([6, 9], [1, 5]) == [[1, 5], [6, 9]]
+    afirma contiene([1, 5], 5) == verdadero
+    afirma contiene([1, 5], 6) == falso
+    afirma longitud([1, 5]) == 4
+    afirma overlap([0, 1], [2, 3]) == falso
+}

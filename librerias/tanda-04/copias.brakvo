@@ -1,0 +1,80 @@
+// brakvo:es
+// modulo: copias | backups | funciones: nombre=name,rotar=rotate,es_reciente=is_recent,antiguedad_dias=age_days
+// Copias de respaldo: nombre con fecha y rotacion.
+
+funcion _piso_div(a, b) {
+    sea q = entero(a / b)
+    si a % b != 0 && ((a < 0) != (b < 0)) { q = q - 1 }
+    retorna q
+}
+
+funcion _dias(fecha) {
+    sea ano = entero(fecha[0..4])
+    sea mes = entero(fecha[5..7])
+    sea dia = entero(fecha[8..10])
+    sea y = ano
+    si mes <= 2 { y = y - 1 }
+    sea era = _piso_div(y, 400)
+    sea yoe = y - era * 400
+    sea mp = mes - 3
+    si mes <= 2 { mp = mes + 9 }
+    sea doy = _piso_div(153 * mp + 2, 5) + dia - 1
+    sea doe = yoe * 365 + _piso_div(yoe, 4) - _piso_div(yoe, 100) + doy
+    retorna era * 146097 + doe - 719468
+}
+
+funcion nombre(base, fecha) {
+    retorna base + "-" + fecha + ".bak"
+}
+
+funcion antiguedad_dias(fecha_copia, hoy) {
+    retorna _dias(hoy) - _dias(fecha_copia)
+}
+
+funcion es_reciente(fecha_copia, hoy, dias) {
+    sea edad = antiguedad_dias(fecha_copia, hoy)
+    retorna edad >= 0 && edad <= dias
+}
+
+funcion rotar(nombres, mantener) {
+    sea ordenados = []
+    para n en nombres { agregar(ordenados, n) }
+    si largo(ordenados) >= 2 {
+    para i en 0..largo(ordenados) {
+        para j en 0..largo(ordenados) - 1 {
+            si ordenados[j] > ordenados[j + 1] {
+                sea tmp = ordenados[j]
+                ordenados[j] = ordenados[j + 1]
+                ordenados[j + 1] = tmp
+            }
+        }
+    }
+    }
+    sea borrar = []
+    sea sobran = largo(ordenados) - mantener
+    si sobran <= 0 { retorna borrar }
+    para i en 0..sobran {
+        si i < largo(ordenados) { agregar(borrar, ordenados[i]) }
+    }
+    retorna borrar
+}
+
+sea name = nombre
+sea rotate = rotar
+sea is_recent = es_reciente
+sea age_days = antiguedad_dias
+
+prueba "copias" {
+    afirma nombre("brakvo", "2026-12-30") == "brakvo-2026-12-30.bak"
+    afirma antiguedad_dias("2026-12-30", "2026-12-30") == 0
+    afirma antiguedad_dias("2026-12-23", "2026-12-30") == 7
+    afirma antiguedad_dias("2025-12-30", "2026-12-30") == 365
+    afirma es_reciente("2026-12-28", "2026-12-30", 7) == verdadero
+    afirma es_reciente("2026-12-01", "2026-12-30", 7) == falso
+    sea copias = ["b-2026-12-29.bak", "b-2026-12-27.bak", "b-2026-12-30.bak", "b-2026-12-28.bak"]
+    afirma rotar(copias, 2) == ["b-2026-12-27.bak", "b-2026-12-28.bak"]
+    afirma rotar(copias, 4) == []
+    afirma rotar(copias, 10) == []
+    afirma name("x", "2026-01-01") == "x-2026-01-01.bak"
+    afirma is_recent("2026-12-30", "2026-12-30", 0) == verdadero
+}

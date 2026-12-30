@@ -1,0 +1,111 @@
+// brakvo:es
+// modulo: identificadores | identifiers | funciones: es_valido=is_valid,a_camel=to_camel,a_serpiente=to_snake,a_kebab=to_kebab
+// Identificadores: validar y pasar entre camel, snake y kebab.
+
+funcion _en(c, conjunto) {
+    para i en 0..largo(conjunto) {
+        si conjunto[i] == c { retorna verdadero }
+    }
+    retorna falso
+}
+
+funcion _es_letra(c) {
+    retorna _en(c, "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ")
+}
+
+funcion _es_mayuscula(c) {
+    retorna _en(c, "ABCDEFGHIJKLMNOPQRSTUVWXYZ")
+}
+
+funcion _a_mayuscula(c) {
+    sea minusculas = "abcdefghijklmnopqrstuvwxyz"
+    sea mayusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    para i en 0..26 {
+        si minusculas[i] == c { retorna mayusculas[i] }
+    }
+    retorna c
+}
+
+funcion _a_minuscula(c) {
+    sea minusculas = "abcdefghijklmnopqrstuvwxyz"
+    sea mayusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    para i en 0..26 {
+        si mayusculas[i] == c { retorna minusculas[i] }
+    }
+    retorna c
+}
+
+funcion es_valido(nombre) {
+    si largo(nombre) == 0 { retorna falso }
+    si _es_letra(nombre[0]) == falso && nombre[0] != "_" { retorna falso }
+    para i en 1..largo(nombre) {
+        sea c = nombre[i]
+        si _es_letra(c) == falso && _en(c, "0123456789") == falso && c != "_" {
+            retorna falso
+        }
+    }
+    retorna verdadero
+}
+
+funcion a_camel(nombre) {
+    sea salida = ""
+    sea subir = falso
+    para i en 0..largo(nombre) {
+        sea c = nombre[i]
+        si c == "_" || c == "-" || c == " " {
+            subir = verdadero
+        } sino {
+            si subir {
+                salida = salida + _a_mayuscula(c)
+                subir = falso
+            } sino {
+                salida = salida + c
+            }
+        }
+    }
+    retorna salida
+}
+
+funcion _con_separador(nombre, separador) {
+    sea salida = ""
+    para i en 0..largo(nombre) {
+        sea c = nombre[i]
+        si c == "_" || c == "-" || c == " " {
+            si largo(salida) > 0 { salida = salida + separador }
+        } sino {
+            si _es_mayuscula(c) && i > 0 {
+                salida = salida + separador
+            }
+            salida = salida + _a_minuscula(c)
+        }
+    }
+    retorna salida
+}
+
+funcion a_serpiente(nombre) {
+    retorna _con_separador(nombre, "_")
+}
+
+funcion a_kebab(nombre) {
+    retorna _con_separador(nombre, "-")
+}
+
+sea is_valid = es_valido
+sea to_camel = a_camel
+sea to_snake = a_serpiente
+sea to_kebab = a_kebab
+
+prueba "identificadores" {
+    afirma es_valido("hola_pana") == verdadero
+    afirma es_valido("_privado1") == verdadero
+    afirma es_valido("1malo") == falso
+    afirma es_valido("con-guion") == falso
+    afirma es_valido("") == falso
+    afirma a_camel("hola_pana") == "holaPana"
+    afirma a_camel("mi-nombre-largo") == "miNombreLargo"
+    afirma a_serpiente("holaPana") == "hola_pana"
+    afirma a_serpiente("hola-pana") == "hola_pana"
+    afirma a_kebab("holaPana") == "hola-pana"
+    afirma a_kebab("hola_pana") == "hola-pana"
+    afirma to_camel("a_b") == "aB"
+}

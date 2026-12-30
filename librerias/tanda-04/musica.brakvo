@@ -1,0 +1,68 @@
+// brakvo:es
+// modulo: musica | music-theory | funciones: escala_mayor=major_scale,acorde=chord,bpm_a_ms=bpm_to_ms,ms_a_bpm=ms_to_bpm
+// Musica: escala mayor, acordes y tempo.
+
+funcion _notas() {
+    retorna ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
+}
+
+funcion _indice_nota(nota) {
+    sea notas = _notas()
+    para i en 0..largo(notas) {
+        si notas[i] == nota { retorna i }
+    }
+    retorna -1
+}
+
+funcion _desde_intervalos(raiz, intervalos) {
+    sea base = _indice_nota(raiz)
+    si base < 0 { retorna [] }
+    sea notas = _notas()
+    sea salida = []
+    para paso en intervalos {
+        agregar(salida, notas[(base + paso) % 12])
+    }
+    retorna salida
+}
+
+funcion escala_mayor(raiz) {
+    retorna _desde_intervalos(raiz, [0, 2, 4, 5, 7, 9, 11])
+}
+
+funcion acorde(raiz, tipo) {
+    si tipo == "menor" { retorna _desde_intervalos(raiz, [0, 3, 7]) }
+    si tipo == "septima" { retorna _desde_intervalos(raiz, [0, 4, 7, 10]) }
+    si tipo == "disminuido" { retorna _desde_intervalos(raiz, [0, 3, 6]) }
+    retorna _desde_intervalos(raiz, [0, 4, 7])
+}
+
+funcion bpm_a_ms(bpm) {
+    si bpm <= 0 { retorna 0 }
+    retorna 60000 / bpm
+}
+
+funcion ms_a_bpm(ms) {
+    si ms <= 0 { retorna 0 }
+    retorna 60000 / ms
+}
+
+sea major_scale = escala_mayor
+sea chord = acorde
+sea bpm_to_ms = bpm_a_ms
+sea ms_to_bpm = ms_a_bpm
+
+prueba "musica" {
+    afirma escala_mayor("C") == ["C", "D", "E", "F", "G", "A", "B"]
+    afirma escala_mayor("G") == ["G", "A", "B", "C", "D", "E", "F#"]
+    afirma escala_mayor("X") == []
+    afirma acorde("C", "mayor") == ["C", "E", "G"]
+    afirma acorde("A", "menor") == ["A", "C", "E"]
+    afirma acorde("G", "septima") == ["G", "B", "D", "F"]
+    afirma acorde("B", "disminuido") == ["B", "D", "F"]
+    afirma bpm_a_ms(120) == 500
+    afirma bpm_a_ms(60) == 1000
+    afirma bpm_a_ms(0) == 0
+    afirma ms_a_bpm(500) == 120
+    afirma major_scale("D") == ["D", "E", "F#", "G", "A", "B", "C#"]
+    afirma chord("F", "mayor") == ["F", "A", "C"]
+}

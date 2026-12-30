@@ -1,0 +1,53 @@
+// brakvo:es
+// modulo: envios | shipping | funciones: costo=cost,dias=days,gratis=free_over,estimado=estimate
+// Envios: costo por peso y zona, dias estimados y envio gratis desde un minimo.
+
+funcion _tarifas(zona) {
+    si zona == "local" { retorna [3.99, 2] }
+    si zona == "pr" { retorna [5.99, 3] }
+    si zona == "us" { retorna [9.99, 5] }
+    retorna [24.99, 12]
+}
+
+funcion costo(peso_kg, zona) {
+    sea t = _tarifas(zona)
+    sea peso = maximo(peso_kg, 0)
+    retorna t[0] + peso * t[1]
+}
+
+funcion dias(zona) {
+    si zona == "local" { retorna 1 }
+    si zona == "pr" { retorna 3 }
+    si zona == "us" { retorna 5 }
+    retorna 12
+}
+
+funcion gratis(total_compra, minimo_compra) {
+    retorna total_compra >= minimo_compra
+}
+
+funcion estimado(peso_kg, zona) {
+    retorna {"costo": costo(peso_kg, zona), "dias": dias(zona), "zona": zona}
+}
+
+sea cost = costo
+sea days = dias
+sea free_over = gratis
+sea estimate = estimado
+
+prueba "envios" {
+    afirma absoluto(costo(2, "local") - 7.99) < 0.001
+    afirma absoluto(costo(1, "pr") - 8.99) < 0.001
+    afirma absoluto(costo(0, "us") - 9.99) < 0.001
+    afirma costo(3, "local") > costo(1, "local")
+    afirma dias("local") == 1
+    afirma dias("us") == 5
+    afirma dias("intl") == 12
+    afirma gratis(50, 50) == verdadero
+    afirma gratis(49, 50) == falso
+    sea e = estimado(2, "pr")
+    afirma e["dias"] == 3
+    afirma absoluto(e["costo"] - 11.99) < 0.001
+    afirma cost(2, "local") == costo(2, "local")
+    afirma free_over(100, 75) == verdadero
+}

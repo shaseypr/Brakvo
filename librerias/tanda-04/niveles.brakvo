@@ -1,0 +1,45 @@
+// brakvo:es
+// modulo: niveles | levels | funciones: xp_necesaria=xp_needed,nivel=level_from_xp,progreso=progress
+// Niveles: XP total para llegar a un nivel, nivel segun XP y progreso al siguiente.
+
+funcion xp_necesaria(nivel) {
+    sea n = maximo(nivel, 1)
+    retorna 100 * (n - 1) * (n - 1)
+}
+
+funcion nivel(xp) {
+    sea actual = 1
+    mientras xp_necesaria(actual + 1) <= xp {
+        actual = actual + 1
+    }
+    retorna actual
+}
+
+funcion progreso(xp) {
+    sea actual = nivel(xp)
+    sea base = xp_necesaria(actual)
+    sea siguiente = xp_necesaria(actual + 1)
+    retorna (xp - base) / (siguiente - base)
+}
+
+sea xp_needed = xp_necesaria
+sea level_from_xp = nivel
+sea progress = progreso
+
+prueba "niveles" {
+    afirma xp_necesaria(1) == 0
+    afirma xp_necesaria(2) == 100
+    afirma xp_necesaria(3) == 400
+    afirma xp_necesaria(11) == 10000
+    afirma nivel(0) == 1
+    afirma nivel(99) == 1
+    afirma nivel(100) == 2
+    afirma nivel(399) == 2
+    afirma nivel(400) == 3
+    afirma progreso(0) == 0
+    afirma progreso(250) == 0.5
+    afirma progreso(100) == 0
+    afirma xp_needed(2) == 100
+    afirma level_from_xp(400) == 3
+    afirma progress(250) == 0.5
+}

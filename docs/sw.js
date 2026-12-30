@@ -3,7 +3,7 @@
    v82 velocidad: precache solo la cáscara (home/motor/editor); cada página
    visitada se guarda al momento y queda disponible sin internet. */
 'use strict';
-var CACHE = 'brakvo-v160-librerias-tanda3';
+var CACHE = 'brakvo-v161-librerias-tanda4';
 var ESTATICOS = [
   '/', '/index.html', '/gate.js', '/brakvo-engine.js', '/stats.js', '/organizado.css', '/organizado.js', '/compartir-afiliado.js', '/tienda.html',
   '/inicio.html', '/club.html', '/editor.html', '/generar-apk.js', '/assets-numeros.js', '/compatibilidad.js', '/librerias-vivas.js', '/plataformas-vivas.js', '/persona-humana.js', '/cuenta.html', '/perfil.html', '/apps.html', '/plataformas.html',

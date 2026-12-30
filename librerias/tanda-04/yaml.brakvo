@@ -1,0 +1,148 @@
+// brakvo:es
+// modulo: yaml | yaml-tools | funciones: leer=parse,escribir=stringify,es_valido=is_valid
+// YAML plano clave: valor. Valores: texto, numero, verdadero/falso, nulo.
+
+funcion _recortar(t) {
+    sea inicio = 0
+    sea fin = largo(t)
+    mientras inicio < fin && (t[inicio] == " " || t[inicio] == "\t") { inicio = inicio + 1 }
+    mientras fin > inicio && (t[fin - 1] == " " || t[fin - 1] == "\t" || t[fin - 1] == "\r") { fin = fin - 1 }
+    sea salida = ""
+    para i en inicio..fin { salida = salida + t[i] }
+    retorna salida
+}
+
+funcion _lineas(t) {
+    sea salida = []
+    sea actual = ""
+    para i en 0..largo(t) {
+        si t[i] == "\n" {
+            agregar(salida, actual)
+            actual = ""
+        } sino { actual = actual + t[i] }
+    }
+    si largo(actual) > 0 { agregar(salida, actual) }
+    retorna salida
+}
+
+funcion _posicion(t, buscado) {
+    para i en 0..largo(t) { si t[i] == buscado { retorna i } }
+    retorna 0 - 1
+}
+
+funcion _desde(t, inicio) {
+    sea salida = ""
+    para i en inicio..largo(t) { salida = salida + t[i] }
+    retorna salida
+}
+
+funcion _hasta(t, fin) {
+    sea salida = ""
+    para i en 0..fin { salida = salida + t[i] }
+    retorna salida
+}
+
+funcion _es_numero(t) {
+    si largo(t) == 0 { retorna falso }
+    sea inicio = 0
+    si t[0] == "-" { inicio = 1 }
+    si inicio >= largo(t) { retorna falso }
+    sea puntos = 0
+    para i en inicio..largo(t) {
+        si t[i] == "." { puntos = puntos + 1 }
+        sino si t[i] < "0" || t[i] > "9" { retorna falso }
+    }
+    retorna puntos <= 1
+}
+
+funcion _a_numero(t) {
+    sea negativo = falso
+    sea inicio = 0
+    si largo(t) > 0 && t[0] == "-" { negativo = verdadero; inicio = 1 }
+    sea entero = 0
+    sea fraccion = 0.0
+    sea divisor = 10.0
+    sea en_fraccion = falso
+    para i en inicio..largo(t) {
+        si t[i] == "." { en_fraccion = verdadero }
+        sino {
+            sea digito = 0
+            para d en 0..10 { si texto(d) == t[i] { digito = d } }
+            si en_fraccion {
+                fraccion = fraccion + digito / divisor
+                divisor = divisor * 10
+            } sino { entero = entero * 10 + digito }
+        }
+    }
+    sea valor = entero
+    si fraccion > 0 { valor = entero + fraccion }
+    si negativo { retorna 0 - valor }
+    retorna valor
+}
+
+funcion _valor(t) {
+    sea s = _recortar(t)
+    si s == "verdadero" || s == "true" { retorna verdadero }
+    si s == "falso" || s == "false" { retorna falso }
+    si s == "nulo" || s == "null" || s == "~" || s == "" { retorna nulo }
+    si largo(s) >= 2 && s[0] == "\"" && s[largo(s) - 1] == "\"" {
+        retorna _hasta(_desde(s, 1), largo(s) - 2)
+    }
+    si _es_numero(s) { retorna _a_numero(s) }
+    retorna s
+}
+
+funcion leer(texto_yaml) {
+    sea salida = {}
+    para linea en _lineas(texto_yaml) {
+        sea limpia = _recortar(linea)
+        si largo(limpia) > 0 && limpia[0] != "#" {
+            sea pos = _posicion(limpia, ":")
+            si pos > 0 {
+                salida[_recortar(_hasta(limpia, pos))] = _valor(_desde(limpia, pos + 1))
+            }
+        }
+    }
+    retorna salida
+}
+
+funcion escribir(mapa) {
+    sea salida = ""
+    para k en claves(mapa) {
+        sea v = mapa[k]
+        si v == nulo { salida = salida + k + ": nulo\n" }
+        sino si v == verdadero { salida = salida + k + ": verdadero\n" }
+        sino si v == falso { salida = salida + k + ": falso\n" }
+        sino { salida = salida + k + ": " + texto(v) + "\n" }
+    }
+    retorna salida
+}
+
+funcion es_valido(texto_yaml) {
+    para linea en _lineas(texto_yaml) {
+        sea limpia = _recortar(linea)
+        si largo(limpia) > 0 && limpia[0] != "#" {
+            si _posicion(limpia, ":") <= 0 { retorna falso }
+        }
+    }
+    retorna verdadero
+}
+
+sea parse = leer
+sea stringify = escribir
+sea is_valid = es_valido
+
+prueba "yaml" {
+    sea datos = leer("nombre: Israel\nedad: 30\nactivo: verdadero\nnota: 1.5\n")
+    afirma datos["nombre"] == "Israel"
+    afirma datos["edad"] == 30
+    afirma datos["activo"] == verdadero
+    afirma datos["nota"] == 1.5
+    afirma leer("# comentario\nciudad: Juncos")["ciudad"] == "Juncos"
+    afirma escribir({"nombre": "Ana", "edad": 20}) == "edad: 20\nnombre: Ana\n"
+    afirma leer(escribir({"x": 7}))["x"] == 7
+    afirma es_valido("a: 1\nb: 2") == verdadero
+    afirma es_valido("sin dos puntos") == falso
+    afirma parse("k: v")["k"] == "v"
+    afirma is_valid("k: v") == verdadero
+}

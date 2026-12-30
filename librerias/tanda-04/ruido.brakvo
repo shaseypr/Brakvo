@@ -1,0 +1,61 @@
+// brakvo:es
+// modulo: ruido | noise | funciones: valor=value,suave=smooth,fbm=fbm,valor2d=value_2d
+// Ruido con semilla 1D/2D y fbm para mundos: mismo numero, mismo resultado.
+usar "matematicas"
+
+funcion valor(x, semilla) {
+    sea h = (x * 73 + semilla * 149) % 1000
+    si h < 0 { h = h + 1000 }
+    retorna h / 1000
+}
+
+funcion valor2d(x, y, semilla) {
+    sea h = (x * 73 + y * 149 + semilla * 31) % 1000
+    si h < 0 { h = h + 1000 }
+    retorna h / 1000
+}
+
+funcion suave(x, semilla) {
+    sea entero = matematicas.piso(x)
+    sea f = x - entero
+    sea s = f * f * (3 - 2 * f)
+    sea a = valor(entero, semilla)
+    sea b = valor(entero + 1, semilla)
+    retorna a + (b - a) * s
+}
+
+funcion fbm(x, semilla, octavas) {
+    si octavas < 1 { retorna suave(x, semilla) }
+    sea total = 0
+    sea amplitud = 1
+    sea suma_amp = 0
+    sea frecuencia = 1
+    para i en 0..octavas {
+        total = total + suave(x * frecuencia, semilla + i) * amplitud
+        suma_amp = suma_amp + amplitud
+        amplitud = amplitud / 2
+        frecuencia = frecuencia * 2
+    }
+    retorna total / suma_amp
+}
+
+sea value = valor
+sea smooth = suave
+sea value_2d = valor2d
+
+prueba "ruido" {
+    afirma valor(0, 0) == 0
+    afirma valor(1, 0) == 0.073
+    afirma valor(5, 3) == valor(5, 3)
+    afirma valor(5, 3) >= 0 && valor(5, 3) < 1
+    afirma valor2d(1, 0, 0) == 0.073
+    afirma valor2d(0, 1, 0) == 0.149
+    afirma suave(3, 7) == valor(3, 7)
+    afirma suave(3.5, 7) >= 0 && suave(3.5, 7) < 1
+    sea f = fbm(2.5, 9, 4)
+    afirma f >= 0 && f < 1
+    afirma fbm(2.5, 9, 4) == f
+    afirma fbm(2.5, 9, 0) == suave(2.5, 9)
+    afirma value(1, 0) == 0.073
+    afirma smooth(3, 7) == valor(3, 7)
+}

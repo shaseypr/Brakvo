@@ -1,0 +1,53 @@
+// brakvo:es
+// modulo: cuestionarios | quizzes | funciones: corregir=grade,nota=letter,porcentaje=percent,aprobo=passed
+// Cuestionarios: corregir respuestas, porcentaje, nota de letra y si aprobo.
+
+funcion corregir(respuestas, correctas) {
+    sea aciertos = 0
+    sea n = minimo(largo(respuestas), largo(correctas))
+    para i en 0..n {
+        si respuestas[i] == correctas[i] { aciertos = aciertos + 1 }
+    }
+    retorna aciertos
+}
+
+funcion porcentaje(respuestas, correctas) {
+    si largo(correctas) == 0 { retorna 0 }
+    retorna corregir(respuestas, correctas) / largo(correctas) * 100
+}
+
+funcion nota(porcentaje_nota) {
+    si porcentaje_nota >= 90 { retorna "A" }
+    si porcentaje_nota >= 80 { retorna "B" }
+    si porcentaje_nota >= 70 { retorna "C" }
+    si porcentaje_nota >= 60 { retorna "D" }
+    retorna "F"
+}
+
+funcion aprobo(porcentaje_nota) {
+    retorna porcentaje_nota >= 60
+}
+
+sea grade = corregir
+sea letter = nota
+sea percent = porcentaje
+sea passed = aprobo
+
+prueba "cuestionarios" {
+    sea correctas = ["a", "b", "c", "d"]
+    afirma corregir(["a", "b", "x", "d"], correctas) == 3
+    afirma corregir(correctas, correctas) == 4
+    afirma corregir([], correctas) == 0
+    afirma porcentaje(["a", "b", "x", "d"], correctas) == 75
+    afirma porcentaje([], []) == 0
+    afirma nota(95) == "A"
+    afirma nota(90) == "A"
+    afirma nota(85) == "B"
+    afirma nota(70) == "C"
+    afirma nota(60) == "D"
+    afirma nota(59) == "F"
+    afirma aprobo(60) == verdadero
+    afirma aprobo(59) == falso
+    afirma grade(correctas, correctas) == 4
+    afirma letter(100) == "A"
+}

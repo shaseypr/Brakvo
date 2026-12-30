@@ -1,0 +1,79 @@
+// brakvo:es
+// modulo: polinomios | polynomials | funciones: evaluar=evaluate,derivada=derivative,suma=add,grado=degree,multiplicar=multiply
+// Evaluar, derivar y sumar polinomios por coeficientes [c0, c1, ...].
+
+funcion evaluar(coeficientes, x) {
+    sea total = 0
+    sea i = largo(coeficientes) - 1
+    mientras i >= 0 {
+        total = total * x + coeficientes[i]
+        i = i - 1
+    }
+    retorna total
+}
+
+funcion derivada(coeficientes) {
+    sea salida = []
+    si largo(coeficientes) < 2 { retorna [0] }
+    para i en 1..largo(coeficientes) {
+        agregar(salida, coeficientes[i] * i)
+    }
+    si largo(salida) == 0 { agregar(salida, 0) }
+    retorna salida
+}
+
+funcion suma(a, b) {
+    sea n = maximo(largo(a), largo(b))
+    sea salida = []
+    para i en 0..n {
+        sea va = 0
+        sea vb = 0
+        si i < largo(a) { va = a[i] }
+        si i < largo(b) { vb = b[i] }
+        agregar(salida, va + vb)
+    }
+    retorna salida
+}
+
+funcion multiplicar(a, b) {
+    sea salida = []
+    si largo(a) == 0 || largo(b) == 0 { retorna salida }
+    para i en 0..largo(a) + largo(b) - 1 {
+        agregar(salida, 0)
+    }
+    para i en 0..largo(a) {
+        para j en 0..largo(b) {
+            salida[i + j] = salida[i + j] + a[i] * b[j]
+        }
+    }
+    retorna salida
+}
+
+funcion grado(coeficientes) {
+    sea i = largo(coeficientes) - 1
+    mientras i > 0 && coeficientes[i] == 0 {
+        i = i - 1
+    }
+    retorna i
+}
+
+sea evaluate = evaluar
+sea derivative = derivada
+sea add = suma
+sea degree = grado
+sea multiply = multiplicar
+
+prueba "polinomios" {
+    afirma evaluar([1, 2, 3], 2) == 17
+    afirma evaluar([5], 99) == 5
+    afirma evaluar([0, 0, 1], 3) == 9
+    afirma derivada([1, 2, 3]) == [2, 6]
+    afirma derivada([7]) == [0]
+    afirma suma([1, 2], [10, 20, 30]) == [11, 22, 30]
+    afirma multiplicar([1, 1], [1, 1]) == [1, 2, 1]
+    afirma multiplicar([2], [3, 4]) == [6, 8]
+    afirma grado([1, 2, 3]) == 2
+    afirma grado([1, 0, 0]) == 0
+    afirma evaluate([0, 1], 7) == 7
+    afirma degree([0, 0, 5]) == 2
+}

@@ -1,0 +1,61 @@
+// brakvo:es
+// modulo: combinatoria | combinatorics | funciones: factorial=factorial,combinaciones=combinations,permutaciones=permutations_count,catalan=catalan
+// Factorial, combinaciones, permutaciones y Catalan.
+
+funcion factorial(n) {
+    si n < 0 { retorna 0 }
+    si n < 2 { retorna 1 }
+    sea salida = 1
+    para i en 2..n + 1 {
+        salida = salida * i
+    }
+    retorna salida
+}
+
+funcion combinaciones(n, k) {
+    si k < 0 || k > n { retorna 0 }
+    sea kk = k
+    si kk > n - k { kk = n - k }
+    si kk == 0 { retorna 1 }
+    sea salida = 1
+    para i en 1..kk + 1 {
+        salida = salida * (n - kk + i) / i
+    }
+    retorna salida
+}
+
+funcion permutaciones(n, k) {
+    si k < 0 || k > n { retorna 0 }
+    si k == 0 { retorna 1 }
+    sea salida = 1
+    para i en 0..k {
+        salida = salida * (n - i)
+    }
+    retorna salida
+}
+
+funcion catalan(n) {
+    si n < 0 { retorna 0 }
+    retorna combinaciones(2 * n, n) / (n + 1)
+}
+
+sea combinations = combinaciones
+sea permutations_count = permutaciones
+
+prueba "combinatoria" {
+    afirma factorial(0) == 1
+    afirma factorial(5) == 120
+    afirma factorial(1) == 1
+    afirma combinaciones(5, 2) == 10
+    afirma combinaciones(10, 3) == 120
+    afirma combinaciones(5, 0) == 1
+    afirma combinaciones(5, 9) == 0
+    afirma permutaciones(5, 2) == 20
+    afirma permutaciones(5, 5) == 120
+    afirma permutaciones(5, 0) == 1
+    afirma catalan(0) == 1
+    afirma catalan(3) == 5
+    afirma catalan(5) == 42
+    afirma combinations(6, 2) == 15
+    afirma permutations_count(4, 2) == 12
+}

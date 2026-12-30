@@ -1,0 +1,53 @@
+// brakvo:es
+// modulo: colisiones | collisions | funciones: cajas=aabb,circulos=circles,punto=point_in_box,circulo_caja=circle_box
+// Colisiones AABB, circulo contra circulo, punto en caja y circulo en caja.
+usar "matematicas"
+
+funcion cajas(a, b) {
+    retorna a["x"] < b["x"] + b["ancho"] && b["x"] < a["x"] + a["ancho"] &&
+        a["y"] < b["y"] + b["alto"] && b["y"] < a["y"] + a["alto"]
+}
+
+funcion circulos(x1, y1, r1, x2, y2, r2) {
+    sea dx = x2 - x1
+    sea dy = y2 - y1
+    sea suma = r1 + r2
+    retorna dx * dx + dy * dy <= suma * suma
+}
+
+funcion punto(px, py, caja) {
+    retorna px >= caja["x"] && px <= caja["x"] + caja["ancho"] &&
+        py >= caja["y"] && py <= caja["y"] + caja["alto"]
+}
+
+funcion circulo_caja(cx, cy, r, caja) {
+    sea cerca_x = minimo(maximo(cx, caja["x"]), caja["x"] + caja["ancho"])
+    sea cerca_y = minimo(maximo(cy, caja["y"]), caja["y"] + caja["alto"])
+    sea dx = cx - cerca_x
+    sea dy = cy - cerca_y
+    retorna dx * dx + dy * dy <= r * r
+}
+
+sea aabb = cajas
+sea circles = circulos
+sea point_in_box = punto
+sea circle_box = circulo_caja
+
+prueba "colisiones" {
+    sea a = {"x": 0, "y": 0, "ancho": 10, "alto": 10}
+    sea b = {"x": 5, "y": 5, "ancho": 10, "alto": 10}
+    sea c = {"x": 10, "y": 0, "ancho": 10, "alto": 10}
+    afirma cajas(a, b) == verdadero
+    afirma cajas(a, c) == falso
+    afirma circulos(0, 0, 5, 8, 0, 5) == verdadero
+    afirma circulos(0, 0, 5, 11, 0, 5) == falso
+    afirma circulos(0, 0, 5, 10, 0, 5) == verdadero
+    afirma punto(5, 5, a) == verdadero
+    afirma punto(10, 10, a) == verdadero
+    afirma punto(11, 5, a) == falso
+    afirma circulo_caja(12, 5, 3, a) == verdadero
+    afirma circulo_caja(15, 5, 3, a) == falso
+    afirma circulo_caja(5, 5, 1, a) == verdadero
+    afirma aabb(a, b) == verdadero
+    afirma point_in_box(5, 5, a) == verdadero
+}

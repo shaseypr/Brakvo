@@ -1,0 +1,214 @@
+// brakvo:es
+// modulo: json-lineas | json-lines | funciones: leer=parse,escribir=stringify,contar=count,validas=valid_lines
+// JSON por lineas (JSONL) con lector JSON propio: objetos, listas, texto,
+// numeros, verdadero/falso (true/false) y nulo (null).
+
+funcion _lineas(t) {
+    sea salida = []
+    sea actual = ""
+    para i en 0..largo(t) {
+        si t[i] == "\n" {
+            si largo(actual) > 0 { agregar(salida, actual) }
+            actual = ""
+        } sino { actual = actual + t[i] }
+    }
+    si largo(actual) > 0 { agregar(salida, actual) }
+    retorna salida
+}
+
+funcion _saltar(t, i) {
+    mientras i < largo(t) && (t[i] == " " || t[i] == "\t" || t[i] == "\r") { i = i + 1 }
+    retorna i
+}
+
+funcion _empieza(t, i, palabra) {
+    si i + largo(palabra) > largo(t) { retorna falso }
+    para j en 0..largo(palabra) { si t[i + j] != palabra[j] { retorna falso } }
+    retorna verdadero
+}
+
+// Cada lector devuelve [ok, valor, siguiente_indice].
+funcion _leer_texto(t, i) {
+    sea salida = ""
+    sea j = i + 1
+    mientras j < largo(t) && t[j] != "\"" {
+        si t[j] == "\\" && j + 1 < largo(t) {
+            sea esc = t[j + 1]
+            si esc == "n" { salida = salida + "\n" }
+            sino si esc == "t" { salida = salida + "\t" }
+            sino { salida = salida + esc }
+            j = j + 2
+        } sino {
+            salida = salida + t[j]
+            j = j + 1
+        }
+    }
+    si j >= largo(t) { retorna [falso, nulo, j] }
+    retorna [verdadero, salida, j + 1]
+}
+
+funcion _leer_numero(t, i) {
+    sea j = i
+    sea negativo = falso
+    si j < largo(t) && t[j] == "-" { negativo = verdadero; j = j + 1 }
+    sea entero = 0
+    sea digitos = 0
+    mientras j < largo(t) && t[j] >= "0" && t[j] <= "9" {
+        sea d = 0
+        para k en 0..10 { si texto(k) == t[j] { d = k } }
+        entero = entero * 10 + d
+        digitos = digitos + 1
+        j = j + 1
+    }
+    sea fraccion = 0.0
+    sea con_punto = falso
+    si j < largo(t) && t[j] == "." {
+        con_punto = verdadero
+        j = j + 1
+        sea divisor = 10.0
+        mientras j < largo(t) && t[j] >= "0" && t[j] <= "9" {
+            sea d = 0
+            para k en 0..10 { si texto(k) == t[j] { d = k } }
+            fraccion = fraccion + d / divisor
+            divisor = divisor * 10
+            digitos = digitos + 1
+            j = j + 1
+        }
+    }
+    si digitos == 0 { retorna [falso, nulo, i] }
+    sea valor = entero
+    si con_punto { valor = entero + fraccion }
+    si negativo { valor = 0 - valor }
+    retorna [verdadero, valor, j]
+}
+
+funcion _leer_valor(t, i) {
+    sea j = _saltar(t, i)
+    si j >= largo(t) { retorna [falso, nulo, j] }
+    si t[j] == "\"" { retorna _leer_texto(t, j) }
+    si t[j] == "{" {
+        sea mapa = {}
+        j = _saltar(t, j + 1)
+        si j < largo(t) && t[j] == "}" { retorna [verdadero, mapa, j + 1] }
+        sea seguir = verdadero
+        mientras seguir {
+            j = _saltar(t, j)
+            si j >= largo(t) || t[j] != "\"" { retorna [falso, nulo, j] }
+            sea clave = _leer_texto(t, j)
+            si !clave[0] { retorna clave }
+            j = _saltar(t, clave[2])
+            si j >= largo(t) || t[j] != ":" { retorna [falso, nulo, j] }
+            sea valor = _leer_valor(t, j + 1)
+            si !valor[0] { retorna valor }
+            mapa[clave[1]] = valor[1]
+            j = _saltar(t, valor[2])
+            si j < largo(t) && t[j] == "," { j = j + 1 }
+            sino si j < largo(t) && t[j] == "}" { retorna [verdadero, mapa, j + 1] }
+            sino { retorna [falso, nulo, j] }
+        }
+    }
+    si t[j] == "[" {
+        sea lista = []
+        j = _saltar(t, j + 1)
+        si j < largo(t) && t[j] == "]" { retorna [verdadero, lista, j + 1] }
+        sea seguir = verdadero
+        mientras seguir {
+            sea valor = _leer_valor(t, j)
+            si !valor[0] { retorna valor }
+            agregar(lista, valor[1])
+            j = _saltar(t, valor[2])
+            si j < largo(t) && t[j] == "," { j = j + 1 }
+            sino si j < largo(t) && t[j] == "]" { retorna [verdadero, lista, j + 1] }
+            sino { retorna [falso, nulo, j] }
+        }
+    }
+    si _empieza(t, j, "true") { retorna [verdadero, verdadero, j + 4] }
+    si _empieza(t, j, "false") { retorna [verdadero, falso, j + 5] }
+    si _empieza(t, j, "null") { retorna [verdadero, nulo, j + 4] }
+    retorna _leer_numero(t, j)
+}
+
+funcion _una_linea(linea) {
+    sea r = _leer_valor(linea, 0)
+    si !r[0] { retorna r }
+    si _saltar(linea, r[2]) != largo(linea) { retorna [falso, nulo, r[2]] }
+    retorna r
+}
+
+funcion leer(texto_jsonl) {
+    sea salida = []
+    para linea en _lineas(texto_jsonl) {
+        sea r = _una_linea(linea)
+        si r[0] { agregar(salida, r[1]) }
+    }
+    retorna salida
+}
+
+funcion contar(texto_jsonl) { retorna largo(_lineas(texto_jsonl)) }
+
+funcion validas(texto_jsonl) {
+    sea total = 0
+    para linea en _lineas(texto_jsonl) {
+        si _una_linea(linea)[0] { total = total + 1 }
+    }
+    retorna total
+}
+
+funcion _escapar(t) {
+    sea salida = ""
+    para i en 0..largo(t) {
+        si t[i] == "\"" { salida = salida + "\\\"" }
+        sino si t[i] == "\\" { salida = salida + "\\\\" }
+        sino si t[i] == "\n" { salida = salida + "\\n" }
+        sino { salida = salida + t[i] }
+    }
+    retorna salida
+}
+
+funcion _a_json(v) {
+    si v == nulo { retorna "null" }
+    si v == verdadero { retorna "true" }
+    si v == falso { retorna "false" }
+    si v == texto(v) { retorna "\"" + _escapar(v) + "\"" }
+    si texto(v)[0] != "[" && texto(v)[0] != "{" { retorna texto(v) }
+    si texto(v)[0] == "[" {
+        sea salida = "["
+        para i en 0..largo(v) {
+            si i > 0 { salida = salida + "," }
+            salida = salida + _a_json(v[i])
+        }
+        retorna salida + "]"
+    }
+    sea salida = "{"
+    sea ks = claves(v)
+    para i en 0..largo(ks) {
+        si i > 0 { salida = salida + "," }
+        salida = salida + "\"" + _escapar(ks[i]) + "\":" + _a_json(v[ks[i]])
+    }
+    retorna salida + "}"
+}
+
+funcion escribir(lista) {
+    sea salida = ""
+    para v en lista { salida = salida + _a_json(v) + "\n" }
+    retorna salida
+}
+
+sea parse = leer
+sea stringify = escribir
+sea count = contar
+sea valid_lines = validas
+
+prueba "json-lineas" {
+    sea datos = leer("{\"nombre\": \"Ana\", \"edad\": 20}\n{\"nombre\": \"Luis\", \"edad\": 30}\n")
+    afirma largo(datos) == 2
+    afirma datos[0]["nombre"] == "Ana"
+    afirma datos[1]["edad"] == 30
+    afirma leer("[1, 2.5, true, null]")[0] == [1, 2.5, verdadero, nulo]
+    afirma contar("1\n2\n3") == 3
+    afirma validas("{\"a\": 1}\nno es json\n[1]") == 2
+    afirma escribir([{"a": 1}, [1, 2]]) == "{\"a\":1}\n[1,2]\n"
+    afirma leer(escribir([{"x": "y"}]))[0]["x"] == "y"
+    afirma count("1\n2") == 2
+    afirma valid_lines("true\nmal") == 1
+}

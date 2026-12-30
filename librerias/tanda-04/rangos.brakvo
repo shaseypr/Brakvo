@@ -1,0 +1,62 @@
+// brakvo:es
+// modulo: rangos | ranges | funciones: crear=create,suma=sum,mapear=map_range,limitar=clamp
+// Rangos numericos inclusivos, suma, mapeo entre rangos y limites.
+
+funcion crear(desde, hasta, paso) {
+    sea salida = []
+    si paso == 0 { retorna salida }
+    sea valor = desde
+    si paso > 0 {
+        mientras valor <= hasta {
+            agregar(salida, valor)
+            valor = valor + paso
+        }
+    } sino {
+        mientras valor >= hasta {
+            agregar(salida, valor)
+            valor = valor + paso
+        }
+    }
+    retorna salida
+}
+
+funcion suma(desde, hasta) {
+    sea total = 0
+    para valor en crear(desde, hasta, 1) {
+        total = total + valor
+    }
+    retorna total
+}
+
+funcion mapear(valor, desde1, hasta1, desde2, hasta2) {
+    si hasta1 == desde1 { retorna desde2 }
+    sea parte = (valor - desde1) / (hasta1 - desde1)
+    retorna desde2 + parte * (hasta2 - desde2)
+}
+
+funcion limitar(valor, minimo_valor, maximo_valor) {
+    si valor < minimo_valor { retorna minimo_valor }
+    si valor > maximo_valor { retorna maximo_valor }
+    retorna valor
+}
+
+sea create = crear
+sea sum = suma
+sea map_range = mapear
+sea clamp = limitar
+
+prueba "rangos" {
+    afirma crear(1, 5, 1) == [1, 2, 3, 4, 5]
+    afirma crear(0, 10, 3) == [0, 3, 6, 9]
+    afirma crear(5, 1, -2) == [5, 3, 1]
+    afirma crear(1, 5, 0) == []
+    afirma suma(1, 100) == 5050
+    afirma suma(5, 5) == 5
+    afirma mapear(50, 0, 100, 0, 10) == 5
+    afirma mapear(0, 0, 100, 32, 212) == 32
+    afirma mapear(100, 0, 100, 32, 212) == 212
+    afirma limitar(150, 0, 100) == 100
+    afirma limitar(-5, 0, 100) == 0
+    afirma limitar(50, 0, 100) == 50
+    afirma create(1, 3, 1) == [1, 2, 3]
+}

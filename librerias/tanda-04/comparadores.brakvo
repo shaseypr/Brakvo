@@ -1,0 +1,60 @@
+// brakvo:es
+// modulo: comparadores | comparators | funciones: numero=number,texto=text,por_campo=by_field,invertido=reverse,cadena=chain
+// Comparadores que retornan -1, 0 o 1, para ordenar por campo o en cadena.
+
+funcion numero(a, b) {
+    si a < b { retorna -1 }
+    si a > b { retorna 1 }
+    retorna 0
+}
+
+funcion texto(a, b) {
+    si a < b { retorna -1 }
+    si a > b { retorna 1 }
+    retorna 0
+}
+
+funcion por_campo(campo) {
+    retorna funcion(a, b) {
+        si a[campo] < b[campo] { retorna -1 }
+        si a[campo] > b[campo] { retorna 1 }
+        retorna 0
+    }
+}
+
+funcion invertido(comparador) {
+    retorna funcion(a, b) {
+        retorna -comparador(a, b)
+    }
+}
+
+funcion cadena(primero, segundo) {
+    retorna funcion(a, b) {
+        sea resultado = primero(a, b)
+        si resultado != 0 { retorna resultado }
+        retorna segundo(a, b)
+    }
+}
+
+sea number = numero
+sea text = texto
+sea by_field = por_campo
+sea reverse = invertido
+sea chain = cadena
+
+prueba "comparadores" {
+    afirma numero(2, 5) == -1
+    afirma numero(5, 2) == 1
+    afirma numero(5, 5) == 0
+    afirma texto("ana", "luis") == -1
+    afirma texto("luis", "ana") == 1
+    sea por_edad = por_campo("edad")
+    afirma por_edad({"edad": 20}, {"edad": 30}) == -1
+    afirma por_edad({"edad": 30}, {"edad": 30}) == 0
+    sea al_reves = invertido(numero)
+    afirma al_reves(2, 5) == 1
+    sea por_apellido = cadena(por_campo("apellido"), por_campo("nombre"))
+    afirma por_apellido({"apellido": "Rey", "nombre": "Ana"}, {"apellido": "Rey", "nombre": "Luis"}) == -1
+    afirma por_apellido({"apellido": "Rey", "nombre": "Ana"}, {"apellido": "Paz", "nombre": "Zoe"}) == 1
+    afirma number(1, 1) == 0
+}

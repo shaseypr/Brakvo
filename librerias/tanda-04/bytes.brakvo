@@ -1,0 +1,97 @@
+// brakvo:es
+// modulo: bytes | byte-utils | funciones: desde_texto=from_text,a_texto=to_text,a_hex=to_hex,desde_hex=from_hex,invertir=reverse_bytes
+// Bytes como lista de numeros 0..255, para texto ASCII imprimible.
+
+funcion _imprimibles() {
+    retorna " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"
+}
+
+funcion _codigo(c) {
+    sea tabla = _imprimibles()
+    para i en 0..largo(tabla) {
+        si tabla[i] == c { retorna i + 32 }
+    }
+    retorna 63
+}
+
+funcion _caracter(codigo) {
+    sea tabla = _imprimibles()
+    si codigo < 32 || codigo > 126 { retorna "?" }
+    retorna tabla[codigo - 32]
+}
+
+funcion desde_texto(texto_entrada) {
+    sea salida = []
+    para i en 0..largo(texto_entrada) {
+        agregar(salida, _codigo(texto_entrada[i]))
+    }
+    retorna salida
+}
+
+funcion a_texto(bytes) {
+    sea salida = ""
+    para b en bytes {
+        salida = salida + _caracter(b)
+    }
+    retorna salida
+}
+
+funcion a_hex(bytes) {
+    sea digitos = "0123456789ABCDEF"
+    sea salida = ""
+    para b en bytes {
+        sea valor = b % 256
+        salida = salida + digitos[entero(valor / 16)] + digitos[valor % 16]
+    }
+    retorna salida
+}
+
+funcion _valor_hex(c) {
+    sea digitos = "0123456789ABCDEF"
+    para i en 0..largo(digitos) {
+        si digitos[i] == c { retorna i }
+    }
+    sea minusculas = "abcdef"
+    para i en 0..largo(minusculas) {
+        si minusculas[i] == c { retorna i + 10 }
+    }
+    retorna 0
+}
+
+funcion desde_hex(hex) {
+    sea salida = []
+    sea i = 0
+    mientras i + 1 < largo(hex) {
+        agregar(salida, _valor_hex(hex[i]) * 16 + _valor_hex(hex[i + 1]))
+        i = i + 2
+    }
+    retorna salida
+}
+
+funcion invertir(bytes) {
+    sea salida = []
+    sea i = largo(bytes) - 1
+    mientras i >= 0 {
+        agregar(salida, bytes[i])
+        i = i - 1
+    }
+    retorna salida
+}
+
+sea from_text = desde_texto
+sea to_text = a_texto
+sea to_hex = a_hex
+sea from_hex = desde_hex
+sea reverse_bytes = invertir
+
+prueba "bytes" {
+    afirma desde_texto("AB") == [65, 66]
+    afirma a_texto([72, 111, 108, 97]) == "Hola"
+    afirma a_texto(desde_texto("Brakvo")) == "Brakvo"
+    afirma a_hex([65, 66]) == "4142"
+    afirma desde_hex("4142") == [65, 66]
+    afirma desde_hex("ff") == [255]
+    afirma a_texto(desde_hex(a_hex(desde_texto("PR")))) == "PR"
+    afirma invertir([1, 2, 3]) == [3, 2, 1]
+    afirma to_hex(from_text("A")) == "41"
+}

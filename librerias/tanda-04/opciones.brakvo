@@ -1,0 +1,36 @@
+// brakvo:es
+// modulo: opciones | options | funciones: alguna=some,ninguna=none,mapear=map,valor_o=value_or,es_alguna=is_some
+// Tipo Opcion: alguna/ninguna con mapeo, sin usar nulo como sorpresa.
+
+funcion alguna(valor) { retorna {"tiene": verdadero, "valor": valor} }
+funcion ninguna() { retorna {"tiene": falso, "valor": nulo} }
+
+funcion es_alguna(opcion) { retorna opcion["tiene"] == verdadero }
+
+funcion mapear(opcion, f) {
+    si es_alguna(opcion) { retorna alguna(f(opcion["valor"])) }
+    retorna ninguna()
+}
+
+funcion valor_o(opcion, defecto) {
+    si es_alguna(opcion) { retorna opcion["valor"] }
+    retorna defecto
+}
+
+sea some = alguna
+sea none = ninguna
+sea map = mapear
+sea value_or = valor_o
+sea is_some = es_alguna
+
+prueba "opciones" {
+    afirma es_alguna(alguna(5)) == verdadero
+    afirma es_alguna(ninguna()) == falso
+    afirma valor_o(alguna(5), 0) == 5
+    afirma valor_o(ninguna(), 42) == 42
+    sea mas_uno = funcion(x) { retorna x + 1 }
+    afirma valor_o(mapear(alguna(5), mas_uno), 0) == 6
+    afirma valor_o(mapear(ninguna(), mas_uno), 8) == 8
+    afirma is_some(some(1)) == verdadero
+    afirma value_or(none(), 3) == 3
+}

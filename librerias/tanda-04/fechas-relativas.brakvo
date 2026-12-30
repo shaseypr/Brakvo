@@ -1,0 +1,90 @@
+// brakvo:es
+// modulo: fechas-relativas | relative-dates | funciones: diferencia_dias=days_between,sumar_dias=add_days,es_hoy=is_today,hace=time_ago
+// Fechas relativas: hace cuanto, sumar dias, es hoy.
+
+funcion _piso_div(a, b) {
+    sea q = entero(a / b)
+    si a % b != 0 && ((a < 0) != (b < 0)) { q = q - 1 }
+    retorna q
+}
+
+funcion _dias(fecha) {
+    sea ano = entero(fecha[0..4])
+    sea mes = entero(fecha[5..7])
+    sea dia = entero(fecha[8..10])
+    sea y = ano
+    si mes <= 2 { y = y - 1 }
+    sea era = _piso_div(y, 400)
+    sea yoe = y - era * 400
+    sea mp = mes - 3
+    si mes <= 2 { mp = mes + 9 }
+    sea doy = _piso_div(153 * mp + 2, 5) + dia - 1
+    sea doe = yoe * 365 + _piso_div(yoe, 4) - _piso_div(yoe, 100) + doy
+    retorna era * 146097 + doe - 719468
+}
+
+funcion _rellenar(numero, ancho) {
+    sea s = texto(numero)
+    mientras largo(s) < ancho { s = "0" + s }
+    retorna s
+}
+
+funcion _fecha_de_dias(z) {
+    sea zz = z + 719468
+    sea era = _piso_div(zz, 146097)
+    sea doe = zz - era * 146097
+    sea yoe = _piso_div(doe - _piso_div(doe, 1460) + _piso_div(doe, 36524) -
+        _piso_div(doe, 146096), 365)
+    sea y = yoe + era * 400
+    sea doy = doe - (365 * yoe + _piso_div(yoe, 4) - _piso_div(yoe, 100))
+    sea mp = _piso_div(5 * doy + 2, 153)
+    sea dia = doy - _piso_div(153 * mp + 2, 5) + 1
+    sea mes = mp + 3
+    si mp >= 10 { mes = mp - 9 }
+    si mes <= 2 { y = y + 1 }
+    retorna _rellenar(y, 4) + "-" + _rellenar(mes, 2) + "-" + _rellenar(dia, 2)
+}
+
+funcion diferencia_dias(desde, hasta) {
+    retorna _dias(hasta) - _dias(desde)
+}
+
+funcion sumar_dias(fecha, dias) {
+    retorna _fecha_de_dias(_dias(fecha) + dias)
+}
+
+funcion es_hoy(fecha, hoy) {
+    retorna fecha == hoy
+}
+
+funcion hace(fecha, hoy) {
+    sea d = diferencia_dias(fecha, hoy)
+    si d == 0 { retorna "hoy" }
+    si d == 1 { retorna "ayer" }
+    si d > 1 { retorna "hace " + texto(d) + " dias" }
+    si d == -1 { retorna "manana" }
+    retorna "en " + texto(-d) + " dias"
+}
+
+sea days_between = diferencia_dias
+sea add_days = sumar_dias
+sea is_today = es_hoy
+sea time_ago = hace
+
+prueba "fechas-relativas" {
+    afirma diferencia_dias("2026-12-01", "2026-12-30") == 29
+    afirma diferencia_dias("2026-12-30", "2026-12-01") == -29
+    afirma diferencia_dias("2024-02-28", "2024-03-01") == 2
+    afirma sumar_dias("2026-12-30", 2) == "2027-01-01"
+    afirma sumar_dias("2026-01-01", -1) == "2025-12-31"
+    afirma sumar_dias("2024-02-28", 1) == "2024-02-29"
+    afirma sumar_dias("2026-12-30", 0) == "2026-12-30"
+    afirma es_hoy("2026-12-30", "2026-12-30") == verdadero
+    afirma es_hoy("2026-12-29", "2026-12-30") == falso
+    afirma hace("2026-12-30", "2026-12-30") == "hoy"
+    afirma hace("2026-12-29", "2026-12-30") == "ayer"
+    afirma hace("2026-12-20", "2026-12-30") == "hace 10 dias"
+    afirma hace("2027-01-05", "2026-12-30") == "en 6 dias"
+    afirma add_days("2026-06-15", 30) == "2026-07-15"
+    afirma days_between("2026-01-01", "2027-01-01") == 365
+}

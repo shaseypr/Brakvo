@@ -1,0 +1,45 @@
+// brakvo:es
+// modulo: resultados | results | funciones: ok=ok,error=err,mapear=map,encadenar=and_then,valor_o=value_or
+// Tipo Resultado: ok/error con mapeo y cadena. Las funciones que recibe
+// mapear/encadenar son funciones Brakvo normales.
+
+funcion ok(valor) { retorna {"ok": verdadero, "valor": valor, "error": nulo} }
+funcion error(mensaje) { retorna {"ok": falso, "valor": nulo, "error": mensaje} }
+
+funcion mapear(resultado, f) {
+    si resultado["ok"] { retorna ok(f(resultado["valor"])) }
+    retorna resultado
+}
+
+funcion encadenar(resultado, f) {
+    si resultado["ok"] { retorna f(resultado["valor"]) }
+    retorna resultado
+}
+
+funcion valor_o(resultado, defecto) {
+    si resultado["ok"] { retorna resultado["valor"] }
+    retorna defecto
+}
+
+sea err = error
+sea map = mapear
+sea and_then = encadenar
+sea value_or = valor_o
+
+prueba "resultados" {
+    sea bueno = ok(20)
+    afirma bueno["ok"] == verdadero
+    afirma valor_o(bueno, 0) == 20
+    afirma valor_o(error("mal"), 7) == 7
+    sea doble = funcion(x) { retorna x * 2 }
+    afirma valor_o(mapear(bueno, doble), 0) == 40
+    afirma valor_o(mapear(error("mal"), doble), 9) == 9
+    sea mitad = funcion(x) {
+        si x % 2 == 0 { retorna ok(x / 2) }
+        retorna error("impar")
+    }
+    afirma valor_o(encadenar(bueno, mitad), 0) == 10
+    afirma encadenar(ok(3), mitad)["error"] == "impar"
+    afirma value_or(map(ok(5), doble), 0) == 10
+    afirma err("x")["ok"] == falso
+}

@@ -1,0 +1,93 @@
+// brakvo:es
+// modulo: fechas-iso | iso-dates | funciones: es_valida=is_valid,partes=parts,a_iso=to_iso,dia_semana=weekday,comparar=compare
+// Fechas ISO AAAA-MM-DD: validar, partes, dia de semana (0=domingo) y comparar.
+
+funcion _numero(t, inicio, cantidad) {
+    sea valor = 0
+    para i en inicio..inicio + cantidad {
+        sea d = 0
+        para k en 0..10 { si texto(k) == t[i] { d = k } }
+        valor = valor * 10 + d
+    }
+    retorna valor
+}
+
+funcion _es_digito(letra) { retorna letra >= "0" && letra <= "9" }
+
+funcion _bisiesto(ano) {
+    si ano % 400 == 0 { retorna verdadero }
+    si ano % 100 == 0 { retorna falso }
+    retorna ano % 4 == 0
+}
+
+funcion _dias_mes(ano, mes) {
+    sea dias = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+    si mes == 2 && _bisiesto(ano) { retorna 29 }
+    retorna dias[mes - 1]
+}
+
+funcion partes(fecha) {
+    si largo(fecha) != 10 { retorna nulo }
+    retorna {"ano": _numero(fecha, 0, 4), "mes": _numero(fecha, 5, 2), "dia": _numero(fecha, 8, 2)}
+}
+
+funcion es_valida(fecha) {
+    si largo(fecha) != 10 || fecha[4] != "-" || fecha[7] != "-" { retorna falso }
+    para i en 0..10 {
+        si i != 4 && i != 7 && !_es_digito(fecha[i]) { retorna falso }
+    }
+    sea p = partes(fecha)
+    si p["mes"] < 1 || p["mes"] > 12 { retorna falso }
+    retorna p["dia"] >= 1 && p["dia"] <= _dias_mes(p["ano"], p["mes"])
+}
+
+funcion _rellenar(n, ancho) {
+    sea salida = texto(n)
+    mientras largo(salida) < ancho { salida = "0" + salida }
+    retorna salida
+}
+
+funcion a_iso(ano, mes, dia) {
+    retorna _rellenar(ano, 4) + "-" + _rellenar(mes, 2) + "-" + _rellenar(dia, 2)
+}
+
+funcion dia_semana(fecha) {
+    sea p = partes(fecha)
+    sea ano = p["ano"]
+    sea mes = p["mes"]
+    si mes < 3 { mes = mes + 12; ano = ano - 1 }
+    sea k = ano % 100
+    sea j = (ano - ano % 100) / 100
+    sea t1 = 13 * (mes + 1)
+    sea h = (p["dia"] + (t1 - t1 % 5) / 5 + k + (k - k % 4) / 4 + (j - j % 4) / 4 + 5 * j) % 7
+    retorna (h + 6) % 7
+}
+
+funcion comparar(a, b) {
+    si a < b { retorna 0 - 1 }
+    si a > b { retorna 1 }
+    retorna 0
+}
+
+sea is_valid = es_valida
+sea parts = partes
+sea to_iso = a_iso
+sea weekday = dia_semana
+sea compare = comparar
+
+prueba "fechas-iso" {
+    afirma es_valida("2026-12-30") == verdadero
+    afirma es_valida("2026-02-29") == falso
+    afirma es_valida("2024-02-29") == verdadero
+    afirma es_valida("30/12/2026") == falso
+    afirma partes("2026-12-30")["ano"] == 2026
+    afirma partes("2026-12-30")["mes"] == 12
+    afirma partes("2026-12-30")["dia"] == 30
+    afirma a_iso(2026, 1, 5) == "2026-01-05"
+    afirma dia_semana("2026-12-30") == 3
+    afirma dia_semana("2000-01-01") == 6
+    afirma comparar("2026-01-01", "2026-12-30") == 0 - 1
+    afirma comparar("2026-12-30", "2026-12-30") == 0
+    afirma is_valid("2026-13-01") == falso
+    afirma weekday("2024-02-29") == 4
+}

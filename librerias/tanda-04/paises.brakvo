@@ -1,0 +1,84 @@
+// brakvo:es
+// modulo: paises | countries | funciones: nombre=name,codigo=code,es_valido=is_valid,lista=list
+// Paises por codigo ISO de 2 letras (tabla comun, ampliable).
+
+funcion _tabla() {
+    retorna {
+        "PR": "Puerto Rico", "US": "Estados Unidos", "DO": "Republica Dominicana",
+        "MX": "Mexico", "ES": "Espana", "CO": "Colombia", "AR": "Argentina",
+        "CL": "Chile", "PE": "Peru", "VE": "Venezuela", "CU": "Cuba",
+        "PA": "Panama", "GT": "Guatemala", "CR": "Costa Rica", "HN": "Honduras",
+        "SV": "El Salvador", "NI": "Nicaragua", "EC": "Ecuador", "BO": "Bolivia",
+        "PY": "Paraguay", "UY": "Uruguay", "BR": "Brasil", "CA": "Canada",
+        "FR": "Francia", "DE": "Alemania", "IT": "Italia", "GB": "Reino Unido",
+        "PT": "Portugal", "JP": "Japon", "CN": "China", "KR": "Corea del Sur",
+        "IN": "India", "AU": "Australia"
+    }
+}
+
+funcion _mayusculas(t) {
+    sea minusculas = "abcdefghijklmnopqrstuvwxyz"
+    sea mayusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    sea salida = ""
+    para i en 0..largo(t) {
+        sea letra = t[i]
+        para j en 0..26 { si minusculas[j] == letra { letra = mayusculas[j] } }
+        salida = salida + letra
+    }
+    retorna salida
+}
+
+funcion _minusculas(t) {
+    sea mayusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    sea minusculas = "abcdefghijklmnopqrstuvwxyz"
+    sea salida = ""
+    para i en 0..largo(t) {
+        sea letra = t[i]
+        para j en 0..26 { si mayusculas[j] == letra { letra = minusculas[j] } }
+        salida = salida + letra
+    }
+    retorna salida
+}
+
+funcion _tiene(mapa, clave) {
+    para k en claves(mapa) { si k == clave { retorna verdadero } }
+    retorna falso
+}
+
+funcion es_valido(codigo) { retorna _tiene(_tabla(), _mayusculas(texto(codigo))) }
+
+funcion nombre(codigo) {
+    sea clave = _mayusculas(texto(codigo))
+    si _tiene(_tabla(), clave) { retorna _tabla()[clave] }
+    retorna nulo
+}
+
+funcion codigo(nombre_pais) {
+    sea buscado = _minusculas(texto(nombre_pais))
+    para k en claves(_tabla()) {
+        si _minusculas(_tabla()[k]) == buscado { retorna k }
+    }
+    retorna nulo
+}
+
+funcion lista() { retorna claves(_tabla()) }
+
+sea name = nombre
+sea code = codigo
+sea is_valid = es_valido
+sea list = lista
+
+prueba "paises" {
+    afirma nombre("PR") == "Puerto Rico"
+    afirma nombre("do") == "Republica Dominicana"
+    afirma nombre("XX") == nulo
+    afirma codigo("Puerto Rico") == "PR"
+    afirma codigo("mexico") == "MX"
+    afirma codigo("Atlantida") == nulo
+    afirma es_valido("US") == verdadero
+    afirma es_valido("ZZ") == falso
+    afirma largo(lista()) >= 30
+    afirma name("ES") == "Espana"
+    afirma code("Brasil") == "BR"
+    afirma is_valid("pr") == verdadero
+}

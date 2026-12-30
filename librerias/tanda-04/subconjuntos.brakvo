@@ -1,0 +1,52 @@
+// brakvo:es
+// modulo: subconjuntos | subsets | funciones: todos=all,de_tamano=of_size,contar=count,desde_mascara=from_mask
+// Subconjuntos y conjunto potencia de una lista.
+
+funcion desde_mascara(lista, mascara) {
+    sea salida = []
+    sea m = mascara
+    para i en 0..largo(lista) {
+        si m % 2 == 1 { agregar(salida, lista[i]) }
+        m = (m - m % 2) / 2
+    }
+    retorna salida
+}
+
+funcion contar(lista) {
+    sea total = 1
+    para i en 0..largo(lista) { total = total * 2 }
+    retorna total
+}
+
+funcion todos(lista) {
+    sea salida = []
+    para mascara en 0..contar(lista) {
+        agregar(salida, desde_mascara(lista, mascara))
+    }
+    retorna salida
+}
+
+funcion de_tamano(lista, tamano) {
+    sea salida = []
+    para subconjunto en todos(lista) {
+        si largo(subconjunto) == tamano { agregar(salida, subconjunto) }
+    }
+    retorna salida
+}
+
+sea all = todos
+sea of_size = de_tamano
+sea count = contar
+sea from_mask = desde_mascara
+
+prueba "subconjuntos" {
+    afirma contar([1, 2, 3]) == 8
+    afirma largo(todos([1, 2])) == 4
+    afirma todos([1, 2])[3] == [1, 2]
+    afirma de_tamano([1, 2, 3], 2)[2] == [2, 3]
+    afirma de_tamano([1, 2], 5) == []
+    afirma desde_mascara([10, 20, 30], 5) == [10, 30]
+    afirma desde_mascara([10, 20], 0) == []
+    afirma count([1]) == 2
+    afirma from_mask([7, 8], 2) == [8]
+}

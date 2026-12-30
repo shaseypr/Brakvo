@@ -1,0 +1,91 @@
+// brakvo:es
+// modulo: plantillas-texto | text-templates | funciones: rellenar=fill,rellenar_seguro=fill_safe,claves_de=keys,contar_variables=count_vars
+// Plantillas de texto con {{variables}}.
+
+funcion _buscar(t, busca, desde) {
+    sea limite = largo(t) - largo(busca)
+    sea i = desde
+    mientras i <= limite {
+        si t[i..i + largo(busca)] == busca { retorna i }
+        i = i + 1
+    }
+    retorna -1
+}
+
+funcion _rellenar(plantilla, datos, seguro) {
+    sea salida = ""
+    sea i = 0
+    mientras i < largo(plantilla) {
+        sea abre = _buscar(plantilla, "{{", i)
+        si abre < 0 {
+            salida = salida + plantilla[i..largo(plantilla)]
+            i = largo(plantilla)
+        } sino {
+            sea cierra = _buscar(plantilla, "}}", abre + 2)
+            si cierra < 0 {
+                salida = salida + plantilla[i..largo(plantilla)]
+                i = largo(plantilla)
+            } sino {
+                salida = salida + plantilla[i..abre]
+                sea clave = plantilla[abre + 2..cierra]
+                si clave en datos {
+                    salida = salida + texto(datos[clave])
+                } sino si seguro {
+                    salida = salida + "{{" + clave + "}}"
+                }
+                i = cierra + 2
+            }
+        }
+    }
+    retorna salida
+}
+
+funcion rellenar(plantilla, datos) {
+    retorna _rellenar(plantilla, datos, falso)
+}
+
+funcion rellenar_seguro(plantilla, datos) {
+    retorna _rellenar(plantilla, datos, verdadero)
+}
+
+funcion claves_de(plantilla) {
+    sea salida = []
+    sea i = 0
+    mientras i < largo(plantilla) {
+        sea abre = _buscar(plantilla, "{{", i)
+        si abre < 0 { retorna salida }
+        sea cierra = _buscar(plantilla, "}}", abre + 2)
+        si cierra < 0 { retorna salida }
+        sea clave = plantilla[abre + 2..cierra]
+        sea ya = falso
+        para c en salida {
+            si c == clave { ya = verdadero }
+        }
+        si !ya { agregar(salida, clave) }
+        i = cierra + 2
+    }
+    retorna salida
+}
+
+funcion contar_variables(plantilla) {
+    retorna largo(claves_de(plantilla))
+}
+
+sea fill = rellenar
+sea fill_safe = rellenar_seguro
+sea keys = claves_de
+sea count_vars = contar_variables
+
+prueba "plantillas-texto" {
+    afirma rellenar("Hola {{nombre}}", {"nombre": "Israel"}) == "Hola Israel"
+    afirma rellenar("{{a}} + {{b}} = {{c}}", {"a": 1, "b": 2, "c": 3}) == "1 + 2 = 3"
+    afirma rellenar("Hola {{nombre}}", {}) == "Hola "
+    afirma rellenar_seguro("Hola {{nombre}}", {}) == "Hola {{nombre}}"
+    afirma rellenar("sin variables", {"a": 1}) == "sin variables"
+    afirma claves_de("{{a}} {{b}} {{a}}") == ["a", "b"]
+    afirma claves_de("nada") == []
+    afirma contar_variables("{{a}} {{b}} {{a}}") == 2
+    afirma contar_variables("nada") == 0
+    afirma fill("Precio: {{precio}}", {"precio": 10}) == "Precio: 10"
+    afirma count_vars("{{x}}") == 1
+}

@@ -1,0 +1,98 @@
+// brakvo:es
+// modulo: palindromos | palindromes | funciones: limpiar=clean,es_palindromo=is_palindrome,casi_palindromo=almost,mas_largo=longest
+// Detectar palindromos y el palindromo mas largo.
+
+funcion limpiar(t) {
+    sea salida = ""
+    sea mayus = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    sea minus = "abcdefghijklmnopqrstuvwxyz"
+    sea acentos = "áéíóúüñÁÉÍÓÚÜÑ"
+    sea planos = "aeiouunaeiouun"
+    para i en 0..largo(t) {
+        sea c = t[i]
+        sea puesta = falso
+        para j en 0..largo(mayus) {
+            si c == mayus[j] {
+                salida = salida + minus[j]
+                puesta = verdadero
+            }
+        }
+        para j en 0..largo(acentos) {
+            si c == acentos[j] {
+                salida = salida + planos[j]
+                puesta = verdadero
+            }
+        }
+        si !puesta {
+            si c en minus || c en "0123456789" {
+                salida = salida + c
+            }
+        }
+    }
+    retorna salida
+}
+
+funcion _es_palindromo_limpio(s) {
+    sea i = 0
+    sea j = largo(s) - 1
+    mientras i < j {
+        si s[i] != s[j] { retorna falso }
+        i = i + 1
+        j = j - 1
+    }
+    retorna verdadero
+}
+
+funcion es_palindromo(t) {
+    sea s = limpiar(t)
+    si largo(s) == 0 { retorna falso }
+    retorna _es_palindromo_limpio(s)
+}
+
+funcion casi_palindromo(t) {
+    sea s = limpiar(t)
+    si largo(s) == 0 { retorna falso }
+    si _es_palindromo_limpio(s) { retorna verdadero }
+    para i en 0..largo(s) {
+        sea sin = s[0..i] + s[i + 1..largo(s)]
+        si _es_palindromo_limpio(sin) { retorna verdadero }
+    }
+    retorna falso
+}
+
+funcion mas_largo(t) {
+    sea s = limpiar(t)
+    sea mejor = ""
+    si largo(s) == 0 { retorna mejor }
+    para i en 0..largo(s) {
+        para j en i + 1..largo(s) + 1 {
+            sea parte = s[i..j]
+            si largo(parte) > largo(mejor) && _es_palindromo_limpio(parte) {
+                mejor = parte
+            }
+        }
+    }
+    retorna mejor
+}
+
+sea clean = limpiar
+sea is_palindrome = es_palindromo
+sea almost = casi_palindromo
+sea longest = mas_largo
+
+prueba "palindromos" {
+    afirma limpiar("¡Anita, lava la tina!") == "anitalavalatina"
+    afirma limpiar("Árbol") == "arbol"
+    afirma es_palindromo("reconocer") == verdadero
+    afirma es_palindromo("Anita lava la tina") == verdadero
+    afirma es_palindromo("hola") == falso
+    afirma es_palindromo("") == falso
+    afirma casi_palindromo("abca") == verdadero
+    afirma casi_palindromo("abcd") == falso
+    afirma casi_palindromo("oso") == verdadero
+    afirma mas_largo("xbabad") == "bab"
+    afirma mas_largo("hola") == "h"
+    afirma mas_largo("reconocer") == "reconocer"
+    afirma is_palindrome("oso") == verdadero
+    afirma longest("cbbd") == "bb"
+}

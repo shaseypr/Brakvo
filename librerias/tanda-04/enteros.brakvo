@@ -1,0 +1,62 @@
+// brakvo:es
+// modulo: enteros | integers | funciones: es_par=is_even,es_impar=is_odd,digitos=digits,suma_digitos=digit_sum,invertir=reverse
+// Enteros: paridad, digitos, suma de digitos e inversion.
+
+funcion es_par(n) { retorna absoluto(n) % 2 == 0 }
+funcion es_impar(n) { retorna absoluto(n) % 2 == 1 }
+
+funcion digitos(n) {
+    sea valor = absoluto(n)
+    si valor == 0 { retorna [0] }
+    sea al_reves = []
+    mientras valor > 0 {
+        agregar(al_reves, valor % 10)
+        valor = (valor - valor % 10) / 10
+    }
+    sea salida = []
+    sea i = largo(al_reves) - 1
+    mientras i >= 0 {
+        agregar(salida, al_reves[i])
+        i = i - 1
+    }
+    retorna salida
+}
+
+funcion suma_digitos(n) {
+    sea total = 0
+    para d en digitos(n) { total = total + d }
+    retorna total
+}
+
+funcion invertir(n) {
+    sea valor = absoluto(n)
+    sea salida = 0
+    mientras valor > 0 {
+        salida = salida * 10 + valor % 10
+        valor = (valor - valor % 10) / 10
+    }
+    si n < 0 { retorna 0 - salida }
+    retorna salida
+}
+
+sea is_even = es_par
+sea is_odd = es_impar
+sea digits = digitos
+sea digit_sum = suma_digitos
+sea reverse = invertir
+
+prueba "enteros" {
+    afirma es_par(4) == verdadero
+    afirma es_par(7) == falso
+    afirma es_impar(7) == verdadero
+    afirma digitos(123) == [1, 2, 3]
+    afirma digitos(0) == [0]
+    afirma suma_digitos(123) == 6
+    afirma suma_digitos(999) == 27
+    afirma invertir(123) == 321
+    afirma invertir(120) == 21
+    afirma invertir(0 - 45) == 0 - 54
+    afirma is_even(10) == verdadero
+    afirma digit_sum(100) == 1
+    afirma reverse(908) == 809
+}

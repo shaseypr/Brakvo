@@ -1,0 +1,55 @@
+// brakvo:es
+// modulo: interpolacion | interpolation | funciones: lineal=linear,bilineal=bilinear,suave=smoothstep,escalon=step,inversa=inverse_lerp
+// Interpolacion lineal, bilineal y suave.
+
+funcion lineal(a, b, t) {
+    retorna a + (b - a) * t
+}
+
+funcion bilineal(q00, q10, q01, q11, tx, ty) {
+    sea abajo = lineal(q00, q10, tx)
+    sea arriba = lineal(q01, q11, tx)
+    retorna lineal(abajo, arriba, ty)
+}
+
+funcion suave(borde0, borde1, x) {
+    si borde0 == borde1 { retorna 0 }
+    sea t = (x - borde0) / (borde1 - borde0)
+    si t < 0 { t = 0 }
+    si t > 1 { t = 1 }
+    retorna t * t * (3 - 2 * t)
+}
+
+funcion escalon(borde, x) {
+    si x < borde { retorna 0 }
+    retorna 1
+}
+
+funcion inversa(a, b, valor) {
+    si a == b { retorna 0 }
+    retorna (valor - a) / (b - a)
+}
+
+sea linear = lineal
+sea bilinear = bilineal
+sea smoothstep = suave
+sea step = escalon
+sea inverse_lerp = inversa
+
+prueba "interpolacion" {
+    afirma lineal(0, 10, 0.5) == 5
+    afirma lineal(10, 20, 0) == 10
+    afirma lineal(10, 20, 1) == 20
+    afirma bilineal(0, 10, 20, 30, 0.5, 0.5) == 15
+    afirma bilineal(0, 10, 20, 30, 0, 0) == 0
+    afirma bilineal(0, 10, 20, 30, 1, 1) == 30
+    afirma suave(0, 1, 0) == 0
+    afirma suave(0, 1, 1) == 1
+    afirma suave(0, 1, 0.5) == 0.5
+    afirma suave(0, 10, -5) == 0
+    afirma escalon(5, 3) == 0
+    afirma escalon(5, 5) == 1
+    afirma inversa(0, 10, 2.5) == 0.25
+    afirma linear(0, 100, 0.25) == 25
+    afirma smoothstep(0, 2, 1) == 0.5
+}

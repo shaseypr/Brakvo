@@ -1,0 +1,74 @@
+// brakvo:es
+// modulo: numeros-primos | prime-numbers | funciones: es_primo=is_prime,hasta=up_to,siguiente=next,factores=factors,contar_hasta=count_up_to
+// Numeros primos: prueba, criba, siguiente y factores.
+
+funcion es_primo(n) {
+    si n < 2 { retorna falso }
+    sea d = 2
+    mientras d * d <= n {
+        si n % d == 0 { retorna falso }
+        d = d + 1
+    }
+    retorna verdadero
+}
+
+funcion hasta(n) {
+    sea salida = []
+    si n < 2 { retorna salida }
+    para i en 2..n + 1 {
+        si es_primo(i) { agregar(salida, i) }
+    }
+    retorna salida
+}
+
+funcion siguiente(n) {
+    sea candidato = n + 1
+    si candidato < 2 { candidato = 2 }
+    mientras !es_primo(candidato) {
+        candidato = candidato + 1
+    }
+    retorna candidato
+}
+
+funcion factores(n) {
+    sea salida = []
+    sea resto = n
+    sea d = 2
+    mientras d * d <= resto {
+        mientras resto % d == 0 {
+            agregar(salida, d)
+            resto = resto / d
+        }
+        d = d + 1
+    }
+    si resto > 1 { agregar(salida, resto) }
+    retorna salida
+}
+
+funcion contar_hasta(n) {
+    retorna largo(hasta(n))
+}
+
+sea is_prime = es_primo
+sea up_to = hasta
+sea next = siguiente
+sea factors = factores
+sea count_up_to = contar_hasta
+
+prueba "numeros-primos" {
+    afirma es_primo(2) == verdadero
+    afirma es_primo(7) == verdadero
+    afirma es_primo(9) == falso
+    afirma es_primo(1) == falso
+    afirma es_primo(97) == verdadero
+    afirma hasta(10) == [2, 3, 5, 7]
+    afirma hasta(2) == [2]
+    afirma siguiente(10) == 11
+    afirma siguiente(13) == 17
+    afirma factores(60) == [2, 2, 3, 5]
+    afirma factores(13) == [13]
+    afirma factores(1) == []
+    afirma contar_hasta(100) == 25
+    afirma is_prime(11) == verdadero
+    afirma up_to(5) == [2, 3, 5]
+}

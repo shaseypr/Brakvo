@@ -1,0 +1,80 @@
+// brakvo:es
+// modulo: calendarios | calendars | funciones: es_bisiesto=is_leap,dias_en_mes=days_in_month,primer_dia=first_weekday,semanas_en_ano=weeks_in_year,dias_en_ano=days_in_year
+// Calendario: bisiestos, dias del mes y semanas del ano.
+
+funcion es_bisiesto(ano) {
+    si ano % 400 == 0 { retorna verdadero }
+    si ano % 100 == 0 { retorna falso }
+    retorna ano % 4 == 0
+}
+
+funcion dias_en_mes(ano, mes) {
+    sea dias = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+    si mes < 1 || mes > 12 { retorna 0 }
+    si mes == 2 && es_bisiesto(ano) { retorna 29 }
+    retorna dias[mes - 1]
+}
+
+funcion dias_en_ano(ano) {
+    si es_bisiesto(ano) { retorna 366 }
+    retorna 365
+}
+
+funcion _piso_div(a, b) {
+    sea q = entero(a / b)
+    si a % b != 0 && ((a < 0) != (b < 0)) { q = q - 1 }
+    retorna q
+}
+
+funcion _dias(ano, mes, dia) {
+    sea y = ano
+    si mes <= 2 { y = y - 1 }
+    sea era = _piso_div(y, 400)
+    sea yoe = y - era * 400
+    sea mp = mes - 3
+    si mes <= 2 { mp = mes + 9 }
+    sea doy = _piso_div(153 * mp + 2, 5) + dia - 1
+    sea doe = yoe * 365 + _piso_div(yoe, 4) - _piso_div(yoe, 100) + doy
+    retorna era * 146097 + doe - 719468
+}
+
+funcion primer_dia(ano, mes) {
+    sea d = _dias(ano, mes, 1)
+    sea r = (d + 4) % 7
+    si r < 0 { r = r + 7 }
+    retorna r
+}
+
+funcion semanas_en_ano(ano) {
+    sea primero = primer_dia(ano, 1)
+    si primero == 4 { retorna 53 }
+    si primero == 3 && es_bisiesto(ano) { retorna 53 }
+    retorna 52
+}
+
+sea is_leap = es_bisiesto
+sea days_in_month = dias_en_mes
+sea first_weekday = primer_dia
+sea weeks_in_year = semanas_en_ano
+sea days_in_year = dias_en_ano
+
+prueba "calendarios" {
+    afirma es_bisiesto(2024) == verdadero
+    afirma es_bisiesto(2026) == falso
+    afirma es_bisiesto(2000) == verdadero
+    afirma es_bisiesto(1900) == falso
+    afirma dias_en_mes(2026, 1) == 31
+    afirma dias_en_mes(2026, 2) == 28
+    afirma dias_en_mes(2024, 2) == 29
+    afirma dias_en_mes(2026, 4) == 30
+    afirma dias_en_mes(2026, 13) == 0
+    afirma dias_en_ano(2024) == 366
+    afirma dias_en_ano(2026) == 365
+    afirma primer_dia(1970, 1) == 4
+    afirma primer_dia(2026, 1) == 4
+    afirma primer_dia(2026, 12) == 2
+    afirma semanas_en_ano(2026) == 53
+    afirma semanas_en_ano(2025) == 52
+    afirma is_leap(2028) == verdadero
+    afirma days_in_month(2026, 12) == 31
+}

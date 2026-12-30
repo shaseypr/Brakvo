@@ -1,0 +1,64 @@
+// brakvo:es
+// modulo: mochila | backpack | funciones: crear=create,agregar_item=add,usar_item=use_item,cantidad=count,peso=weight
+// Mochila de juego: agregar hasta la capacidad de peso, usar y contar objetos.
+
+funcion crear(capacidad) {
+    retorna {"capacidad": capacidad, "objetos": {}, "peso_total": 0}
+}
+
+funcion agregar_item(mochila, nombre, cantidad_nueva, peso_unitario) {
+    sea peso_extra = cantidad_nueva * peso_unitario
+    si mochila["peso_total"] + peso_extra > mochila["capacidad"] {
+        retorna falso
+    }
+    sea objetos = mochila["objetos"]
+    si nombre en objetos {
+        objetos[nombre]["cantidad"] = objetos[nombre]["cantidad"] + cantidad_nueva
+    } sino {
+        objetos[nombre] = {"cantidad": cantidad_nueva, "peso": peso_unitario}
+    }
+    mochila["objetos"] = objetos
+    mochila["peso_total"] = mochila["peso_total"] + peso_extra
+    retorna verdadero
+}
+
+funcion cantidad(mochila, nombre) {
+    si !(nombre en mochila["objetos"]) { retorna 0 }
+    retorna mochila["objetos"][nombre]["cantidad"]
+}
+
+funcion peso(mochila) {
+    retorna mochila["peso_total"]
+}
+
+funcion usar_item(mochila, nombre) {
+    si cantidad(mochila, nombre) <= 0 { retorna falso }
+    sea objeto = mochila["objetos"][nombre]
+    objeto["cantidad"] = objeto["cantidad"] - 1
+    mochila["peso_total"] = mochila["peso_total"] - objeto["peso"]
+    retorna verdadero
+}
+
+sea create = crear
+sea add = agregar_item
+sea use_item = usar_item
+sea count = cantidad
+sea weight = peso
+
+prueba "mochila" {
+    sea m = crear(10)
+    afirma agregar_item(m, "pocion", 2, 1) == verdadero
+    afirma cantidad(m, "pocion") == 2
+    afirma peso(m) == 2
+    afirma agregar_item(m, "espada", 1, 9) == falso
+    afirma cantidad(m, "espada") == 0
+    afirma agregar_item(m, "pocion", 1, 1) == verdadero
+    afirma cantidad(m, "pocion") == 3
+    afirma usar_item(m, "pocion") == verdadero
+    afirma cantidad(m, "pocion") == 2
+    afirma peso(m) == 2
+    afirma usar_item(m, "nada") == falso
+    afirma create(5)["capacidad"] == 5
+    afirma count(m, "pocion") == 2
+    afirma weight(m) == 2
+}

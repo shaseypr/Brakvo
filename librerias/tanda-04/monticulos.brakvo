@@ -1,0 +1,97 @@
+// brakvo:es
+// modulo: monticulos | heaps | funciones: crear=create,insertar=insert,extraer=extract_min,cima=peek,tamano=size
+// Monticulo minimo (min-heap): la cima siempre es el menor.
+
+funcion crear() {
+    retorna {"datos": []}
+}
+
+funcion _intercambiar(datos, i, j) {
+    sea temporal = datos[i]
+    datos[i] = datos[j]
+    datos[j] = temporal
+}
+
+funcion insertar(monticulo, valor) {
+    sea datos = monticulo["datos"]
+    agregar(datos, valor)
+    monticulo["datos"] = datos
+    sea i = largo(datos) - 1
+    mientras i > 0 {
+        sea padre = entero((i - 1) / 2)
+        si datos[i] < datos[padre] {
+            _intercambiar(datos, i, padre)
+            i = padre
+        } sino {
+            i = 0
+        }
+    }
+    retorna monticulo
+}
+
+funcion cima(monticulo) {
+    si largo(monticulo["datos"]) == 0 { retorna nulo }
+    retorna monticulo["datos"][0]
+}
+
+funcion tamano(monticulo) {
+    retorna largo(monticulo["datos"])
+}
+
+funcion extraer(monticulo) {
+    sea datos = monticulo["datos"]
+    si largo(datos) == 0 { retorna nulo }
+    sea menor = datos[0]
+    sea ultimo = datos[largo(datos) - 1]
+    monticulo["datos"] = datos[0..largo(datos) - 1]
+    datos = monticulo["datos"]
+    si largo(datos) > 0 {
+        datos[0] = ultimo
+        sea i = 0
+        sea seguir = verdadero
+        mientras seguir {
+            sea izquierdo = i * 2 + 1
+            sea derecho = i * 2 + 2
+            sea menor_i = i
+            si izquierdo < largo(datos) && datos[izquierdo] < datos[menor_i] {
+                menor_i = izquierdo
+            }
+            si derecho < largo(datos) && datos[derecho] < datos[menor_i] {
+                menor_i = derecho
+            }
+            si menor_i == i {
+                seguir = falso
+            } sino {
+                _intercambiar(datos, i, menor_i)
+                i = menor_i
+            }
+        }
+    }
+    retorna menor
+}
+
+sea create = crear
+sea insert = insertar
+sea extract_min = extraer
+sea peek = cima
+sea size = tamano
+
+prueba "monticulos" {
+    sea m = crear()
+    afirma cima(m) == nulo
+    afirma extraer(m) == nulo
+    para valor en [5, 2, 9, 1, 7] { insertar(m, valor) }
+    afirma tamano(m) == 5
+    afirma cima(m) == 1
+    afirma extraer(m) == 1
+    afirma extraer(m) == 2
+    afirma extraer(m) == 5
+    afirma cima(m) == 7
+    afirma tamano(m) == 2
+    sea n = create()
+    insert(n, 3)
+    insert(n, 1)
+    afirma peek(n) == 1
+    afirma extract_min(n) == 1
+    afirma size(n) == 1
+}

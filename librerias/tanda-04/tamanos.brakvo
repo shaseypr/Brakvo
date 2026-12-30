@@ -1,0 +1,104 @@
+// brakvo:es
+// modulo: tamanos | sizes | funciones: formatear=format,a_bytes=to_bytes,parsear=parse,es_mayor=is_larger
+// Tamanos en bytes con unidades de 1024: formatear, parsear y comparar.
+
+funcion _unidades() {
+    retorna ["B", "KB", "MB", "GB", "TB"]
+}
+
+funcion _factor(unidad) {
+    sea unidades = _unidades()
+    sea factor = 1
+    para i en 0..largo(unidades) {
+        si unidades[i] == unidad { retorna factor }
+        factor = factor * 1024
+    }
+    retorna 1
+}
+
+funcion a_bytes(cantidad, unidad) {
+    retorna cantidad * _factor(unidad)
+}
+
+funcion formatear(bytes) {
+    sea unidades = _unidades()
+    sea valor = bytes
+    sea i = 0
+    mientras valor >= 1024 && i < largo(unidades) - 1 {
+        valor = valor / 1024
+        i = i + 1
+    }
+    sea redondeado = entero(valor * 10 + 0.5) / 10
+    si redondeado == entero(redondeado) {
+        retorna texto(entero(redondeado)) + " " + unidades[i]
+    }
+    retorna texto(redondeado) + " " + unidades[i]
+}
+
+funcion _mayusculas(texto_entrada) {
+    sea minusculas = "abcdefghijklmnopqrstuvwxyz"
+    sea mayusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    sea salida = ""
+    para i en 0..largo(texto_entrada) {
+        sea c = texto_entrada[i]
+        para j en 0..largo(minusculas) {
+            si minusculas[j] == c { c = mayusculas[j] }
+        }
+        salida = salida + c
+    }
+    retorna salida
+}
+
+funcion parsear(texto_entrada) {
+    sea digitos = "0123456789"
+    sea numero = 0
+    sea decimales = 0
+    sea divisor = 1
+    sea unidad = ""
+    para i en 0..largo(texto_entrada) {
+        sea c = texto_entrada[i]
+        sea es_digito = falso
+        para j en 0..largo(digitos) {
+            si digitos[j] == c {
+                es_digito = verdadero
+                si decimales == 1 {
+                    divisor = divisor * 10
+                    numero = numero + j / divisor
+                } sino {
+                    numero = numero * 10 + j
+                }
+            }
+        }
+        si c == "." { decimales = 1 }
+        si es_digito == falso && c != "." && c != " " {
+            unidad = unidad + c
+        }
+    }
+    si unidad == "" { unidad = "B" }
+    retorna a_bytes(numero, _mayusculas(unidad))
+}
+
+funcion es_mayor(a, b) {
+    retorna a > b
+}
+
+sea format = formatear
+sea to_bytes = a_bytes
+sea parse = parsear
+sea is_larger = es_mayor
+
+prueba "tamanos" {
+    afirma formatear(500) == "500 B"
+    afirma formatear(1024) == "1 KB"
+    afirma formatear(1536) == "1.5 KB"
+    afirma formatear(1048576) == "1 MB"
+    afirma a_bytes(2, "KB") == 2048
+    afirma a_bytes(1, "MB") == 1048576
+    afirma parsear("2 KB") == 2048
+    afirma parsear("1.5 KB") == 1536
+    afirma parsear("500") == 500
+    afirma parsear("1mb") == 1048576
+    afirma es_mayor(2048, 1024) == verdadero
+    afirma es_mayor(10, 10) == falso
+    afirma format(2048) == "2 KB"
+}

@@ -1,0 +1,96 @@
+// brakvo:es
+// modulo: contrasenas | password-tools | funciones: generar=generate,fuerza=strength,entropia=entropy_bits,es_fuerte=is_strong
+// Generar contrasenas desde una semilla y medir su fuerza.
+
+funcion _siguiente(estado) {
+    sea s = estado % 2147483647
+    si s <= 0 { s = s + 2147483646 }
+    retorna (s * 48271) % 2147483647
+}
+
+funcion generar(semilla, largo_clave) {
+    sea alfabeto = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%&*?"
+    sea estado = semilla
+    sea salida = ""
+    para i en 0..largo_clave {
+        estado = _siguiente(estado)
+        salida = salida + alfabeto[estado % largo(alfabeto)]
+    }
+    retorna salida
+}
+
+funcion _tiene(clave, conjunto) {
+    para i en 0..largo(clave) {
+        para j en 0..largo(conjunto) {
+            si clave[i] == conjunto[j] { retorna verdadero }
+        }
+    }
+    retorna falso
+}
+
+funcion fuerza(clave) {
+    sea puntos = 0
+    si largo(clave) >= 8 { puntos = puntos + 1 }
+    si _tiene(clave, "abcdefghijklmnopqrstuvwxyz") &&
+        _tiene(clave, "ABCDEFGHIJKLMNOPQRSTUVWXYZ") {
+        puntos = puntos + 1
+    }
+    si _tiene(clave, "0123456789") { puntos = puntos + 1 }
+    si _tiene(clave, "!@#$%&*?._-") { puntos = puntos + 1 }
+    retorna puntos
+}
+
+funcion _log2(numero) {
+    sea resultado = 0
+    sea valor = numero
+    mientras valor >= 2 {
+        valor = valor / 2
+        resultado = resultado + 1
+    }
+    sea fraccion = 0.5
+    para i en 0..10 {
+        valor = valor * valor
+        si valor >= 2 {
+            valor = valor / 2
+            resultado = resultado + fraccion
+        }
+        fraccion = fraccion / 2
+    }
+    retorna resultado
+}
+
+funcion entropia(clave) {
+    sea conjunto = 0
+    si _tiene(clave, "abcdefghijklmnopqrstuvwxyz") { conjunto = conjunto + 26 }
+    si _tiene(clave, "ABCDEFGHIJKLMNOPQRSTUVWXYZ") { conjunto = conjunto + 26 }
+    si _tiene(clave, "0123456789") { conjunto = conjunto + 10 }
+    si _tiene(clave, "!@#$%&*?._-") { conjunto = conjunto + 11 }
+    si conjunto == 0 { retorna 0 }
+    sea bits = largo(clave) * _log2(conjunto)
+    retorna entero(bits * 10 + 0.5) / 10
+}
+
+funcion es_fuerte(clave) {
+    retorna largo(clave) >= 10 && fuerza(clave) >= 3
+}
+
+sea generate = generar
+sea strength = fuerza
+sea entropy_bits = entropia
+sea is_strong = es_fuerte
+
+prueba "contrasenas" {
+    sea clave = generar(99, 16)
+    afirma largo(clave) == 16
+    afirma generar(99, 16) == clave
+    afirma generar(100, 16) != clave
+    afirma fuerza("abc") == 0
+    afirma fuerza("abcdefgh") == 1
+    afirma fuerza("Abcdefg1") == 3
+    afirma fuerza("Abcdefg1!") == 4
+    afirma entropia("") == 0
+    afirma entropia("Abcdefg1!xyz") > 70
+    afirma es_fuerte("Abcdefg1!xyz") == verdadero
+    afirma es_fuerte("abc123") == falso
+    afirma strength("Abcdefg1!") == 4
+}

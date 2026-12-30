@@ -1,0 +1,102 @@
+{
+ "presupuestos": [
+  "imprimir(presupuestos.alerta(100, 90))",
+  "print(budgets.alert(100, 90))"
+ ],
+ "citas": [
+  "imprimir(citas.hay_choque([{\"inicio\": 9, \"fin\": 10}], {\"inicio\": 9.5, \"fin\": 11}))",
+  "print(appointments.has_conflict([{\"inicio\": 9, \"fin\": 10}], {\"inicio\": 9.5, \"fin\": 11}))"
+ ],
+ "envios": [
+  "imprimir(envios.dias(\"pr\"))",
+  "print(shipping.days(\"pr\"))"
+ ],
+ "inventario": [
+  "imprimir(inventario.valor([{\"nombre\": \"a\", \"cantidad\": 2, \"precio\": 3, \"minimo\": 1}]))",
+  "print(inventory.value([{\"nombre\": \"a\", \"cantidad\": 2, \"precio\": 3, \"minimo\": 1}]))"
+ ],
+ "animacion": [
+  "imprimir(animacion.interpolar(0, 100, 0.25))",
+  "print(animation.lerp(0, 100, 0.25))"
+ ],
+ "particulas": [
+  "sea p = particulas.crear(0, 0, 10, 0, 2)\nimprimir(particulas.paso(p, 0.5, 0)[\"x\"])",
+  "let p = particles.create(0, 0, 10, 0, 2)\nprint(particles.step(p, 0.5, 0)[\"x\"])"
+ ],
+ "camara": [
+  "imprimir(camara.zoom(20, 2))",
+  "print(camera.zoom(20, 2))"
+ ],
+ "iluminacion": [
+  "imprimir(iluminacion.intensidad(1, 1))",
+  "print(lighting.intensity(1, 1))"
+ ],
+ "materiales": [
+  "imprimir(materiales.brillo(0.5))",
+  "print(materials.shininess(0.5))"
+ ],
+ "texturas": [
+  "imprimir(texturas.damero(10, 0, 10))",
+  "print(textures.checker(10, 0, 10))"
+ ],
+ "curvas": [
+  "imprimir(curvas.bezier([0, 0], [1, 0], [2, 0], [3, 0], 0.5))",
+  "print(curves.bezier([0, 0], [1, 0], [2, 0], [3, 0], 0.5))"
+ ],
+ "iconos": [
+  "imprimir(iconos.circulo(50, 50, 20, \"red\"))",
+  "print(icons.circle(50, 50, 20, \"red\"))"
+ ],
+ "degradados": [
+  "imprimir(degradados.mezclar(\"#000000\", \"#FFFFFF\", 0.5))",
+  "print(gradients.blend(\"#000000\", \"#FFFFFF\", 0.5))"
+ ],
+ "ruido": [
+  "imprimir(ruido.valor(1, 0))",
+  "print(noise.value(1, 0))"
+ ],
+ "colisiones": [
+  "imprimir(colisiones.circulos(0, 0, 5, 8, 0, 5))",
+  "print(collisions.circles(0, 0, 5, 8, 0, 5))"
+ ],
+ "niveles": [
+  "imprimir(niveles.nivel(400))",
+  "print(levels.level_from_xp(400))"
+ ],
+ "enemigos": [
+  "imprimir(enemigos.crear(\"goblin\", 5)[\"vida\"])",
+  "print(enemies.create(\"goblin\", 5)[\"vida\"])"
+ ],
+ "misiones": [
+  "sea m = misiones.crear(\"slimes\", 10, 250)\nmisiones.avanzar(m, 4)\nimprimir(misiones.porcentaje(m))",
+  "let m = quests.create(\"slimes\", 10, 250)\nquests.advance(m, 4)\nprint(quests.percent(m))"
+ ],
+ "puntuacion": [
+  "sea e = puntuacion.crear()\npuntuacion.sumar(e, 100)\nimprimir(e[\"puntos\"])",
+  "let e = scoring.create()\nscoring.add(e, 100)\nprint(e[\"puntos\"])"
+ ],
+ "controles": [
+  "imprimir(controles.direccion([\"derecha\"])[\"dx\"])",
+  "print(controls.direction([\"derecha\"])[\"dx\"])"
+ ],
+ "guardado": [
+  "imprimir(guardado.cargar(guardado.guardar(\"nivel=3\", 1)))",
+  "print(save_game.load(save_game.save(\"nivel=3\", 1)))"
+ ],
+ "dialogos": [
+  "sea d = dialogos.crear([\"hola\", \"adios\"])\nimprimir(dialogos.siguiente(d))",
+  "let d = dialogues.create([\"hola\", \"adios\"])\nprint(dialogues.next(d))"
+ ],
+ "mochila": [
+  "sea m = mochila.crear(10)\nmochila.agregar_item(m, \"pocion\", 2, 1)\nimprimir(mochila.cantidad(m, \"pocion\"))",
+  "let m = backpack.create(10)\nbackpack.add(m, \"pocion\", 2, 1)\nprint(backpack.count(m, \"pocion\"))"
+ ],
+ "cuestionarios": [
+  "imprimir(cuestionarios.nota(85))",
+  "print(quizzes.letter(85))"
+ ],
+ "tarjetas-estudio": [
+  "sea t = tarjetas_estudio.crear(\"hola\", \"hello\")\ntarjetas_estudio.acertar(t)\ntarjetas_estudio.acertar(t)\nimprimir(tarjetas_estudio.dias(t))",
+  "let t = flashcards.create(\"hola\", \"hello\")\nflashcards.mark_pass(t)\nflashcards.mark_pass(t)\nprint(flashcards.days_until_review(t))"
+ ]
+}

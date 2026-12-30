@@ -1,0 +1,61 @@
+// brakvo:es
+// modulo: enemigos | enemies | funciones: crear=create,dano=damage,escala=scale,vivo=is_alive,recibir=take_damage
+// Enemigos: vida y ataque escalan por nivel; el dano siempre entra al menos 1.
+
+funcion crear(nombre, nivel) {
+    sea n = maximo(nivel, 1)
+    retorna {
+        "nombre": nombre,
+        "nivel": n,
+        "vida": 50 + 25 * (n - 1),
+        "ataque": 5 + 2 * (n - 1),
+        "defensa": n - 1
+    }
+}
+
+funcion dano(ataque, defensa) {
+    retorna maximo(1, ataque - defensa)
+}
+
+funcion escala(base, nivel) {
+    sea n = maximo(nivel, 1)
+    retorna base * (1 + 0.25 * (n - 1))
+}
+
+funcion vivo(enemigo) {
+    retorna enemigo["vida"] > 0
+}
+
+funcion recibir(enemigo, cantidad) {
+    enemigo["vida"] = maximo(0, enemigo["vida"] - maximo(cantidad, 0))
+    retorna enemigo
+}
+
+sea create = crear
+sea damage = dano
+sea scale = escala
+sea is_alive = vivo
+sea take_damage = recibir
+
+prueba "enemigos" {
+    sea e = crear("goblin", 1)
+    afirma e["vida"] == 50
+    afirma e["ataque"] == 5
+    afirma e["defensa"] == 0
+    sea jefe = crear("jefe", 5)
+    afirma jefe["vida"] == 150
+    afirma jefe["ataque"] == 13
+    afirma jefe["defensa"] == 4
+    afirma dano(10, 3) == 7
+    afirma dano(2, 9) == 1
+    afirma escala(100, 1) == 100
+    afirma escala(100, 5) == 200
+    afirma vivo(e) == verdadero
+    recibir(e, 30)
+    afirma e["vida"] == 20
+    recibir(e, 999)
+    afirma e["vida"] == 0
+    afirma vivo(e) == falso
+    afirma create("x", 2)["vida"] == 75
+    afirma damage(10, 3) == 7
+}

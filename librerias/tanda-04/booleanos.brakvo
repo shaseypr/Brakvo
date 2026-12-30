@@ -1,0 +1,73 @@
+// brakvo:es
+// modulo: booleanos | booleans | funciones: a_numero=to_number,desde_texto=from_text,mayoria=majority,todos=all_true,alguno=any_true
+// Booleanos: desde texto, mayoria, todos y alguno.
+
+funcion _cierto(v) { retorna v == verdadero }
+
+funcion _minusculas(t) {
+    sea mayusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    sea minusculas = "abcdefghijklmnopqrstuvwxyz"
+    sea salida = ""
+    para i en 0..largo(t) {
+        sea letra = t[i]
+        para j en 0..largo(mayusculas) {
+            si mayusculas[j] == letra { letra = minusculas[j] }
+        }
+        salida = salida + letra
+    }
+    retorna salida
+}
+
+funcion a_numero(v) {
+    si _cierto(v) { retorna 1 }
+    retorna 0
+}
+
+funcion desde_texto(t) {
+    sea s = _minusculas(texto(t))
+    si s == "verdadero" || s == "true" || s == "si" || s == "1" { retorna verdadero }
+    retorna falso
+}
+
+funcion _cuantos(lista) {
+    sea total = 0
+    para v en lista { si _cierto(v) { total = total + 1 } }
+    retorna total
+}
+
+funcion mayoria(lista) {
+    si largo(lista) == 0 { retorna falso }
+    retorna _cuantos(lista) * 2 > largo(lista)
+}
+
+funcion todos(lista) {
+    para v en lista { si !_cierto(v) { retorna falso } }
+    retorna verdadero
+}
+
+funcion alguno(lista) {
+    para v en lista { si _cierto(v) { retorna verdadero } }
+    retorna falso
+}
+
+sea to_number = a_numero
+sea from_text = desde_texto
+sea majority = mayoria
+sea all_true = todos
+sea any_true = alguno
+
+prueba "booleanos" {
+    afirma a_numero(verdadero) == 1
+    afirma a_numero(falso) == 0
+    afirma desde_texto("Verdadero") == verdadero
+    afirma desde_texto("true") == verdadero
+    afirma desde_texto("no") == falso
+    afirma mayoria([verdadero, verdadero, falso]) == verdadero
+    afirma mayoria([verdadero, falso]) == falso
+    afirma todos([verdadero, verdadero]) == verdadero
+    afirma todos([verdadero, falso]) == falso
+    afirma alguno([falso, verdadero]) == verdadero
+    afirma alguno([]) == falso
+    afirma from_text("SI") == verdadero
+    afirma majority([verdadero, verdadero, verdadero, falso]) == verdadero
+}

@@ -1,0 +1,116 @@
+// brakvo:es
+// modulo: ini | ini-tools | funciones: leer=parse,escribir=stringify,obtener=get
+// Archivos INI con secciones [nombre], clave=valor y comentarios ; o #.
+
+funcion _recortar(t) {
+    sea inicio = 0
+    sea fin = largo(t)
+    mientras inicio < fin && (t[inicio] == " " || t[inicio] == "\t") { inicio = inicio + 1 }
+    mientras fin > inicio && (t[fin - 1] == " " || t[fin - 1] == "\t" || t[fin - 1] == "\r") { fin = fin - 1 }
+    sea salida = ""
+    para i en inicio..fin { salida = salida + t[i] }
+    retorna salida
+}
+
+funcion _lineas(t) {
+    sea salida = []
+    sea actual = ""
+    para i en 0..largo(t) {
+        si t[i] == "\n" { agregar(salida, actual); actual = "" }
+        sino { actual = actual + t[i] }
+    }
+    si largo(actual) > 0 { agregar(salida, actual) }
+    retorna salida
+}
+
+funcion _posicion(t, buscado) {
+    para i en 0..largo(t) { si t[i] == buscado { retorna i } }
+    retorna 0 - 1
+}
+
+funcion _desde(t, inicio) {
+    sea salida = ""
+    para i en inicio..largo(t) { salida = salida + t[i] }
+    retorna salida
+}
+
+funcion _hasta(t, fin) {
+    sea salida = ""
+    para i en 0..fin { salida = salida + t[i] }
+    retorna salida
+}
+
+funcion _tiene(mapa, clave) {
+    para k en claves(mapa) { si k == clave { retorna verdadero } }
+    retorna falso
+}
+
+funcion leer(texto_ini) {
+    sea salida = {}
+    sea actual = salida
+    para linea en _lineas(texto_ini) {
+        sea limpia = _recortar(linea)
+        si largo(limpia) > 0 && limpia[0] != ";" && limpia[0] != "#" {
+            si limpia[0] == "[" && limpia[largo(limpia) - 1] == "]" {
+                sea nombre = _recortar(_hasta(_desde(limpia, 1), largo(limpia) - 2))
+                salida[nombre] = {}
+                actual = salida[nombre]
+            } sino {
+                sea pos = _posicion(limpia, "=")
+                si pos > 0 {
+                    actual[_recortar(_hasta(limpia, pos))] = _recortar(_desde(limpia, pos + 1))
+                }
+            }
+        }
+    }
+    retorna salida
+}
+
+funcion _es_mapa(v) {
+    si v == nulo || v == verdadero || v == falso { retorna falso }
+    si v == texto(v) { retorna falso }
+    retorna texto(v)[0] == "{"
+}
+
+funcion escribir(mapa) {
+    sea salida = ""
+    para k en claves(mapa) {
+        si !_es_mapa(mapa[k]) { salida = salida + k + "=" + texto(mapa[k]) + "\n" }
+    }
+    para k en claves(mapa) {
+        si _es_mapa(mapa[k]) {
+            salida = salida + "[" + k + "]\n"
+            para sub en claves(mapa[k]) {
+                salida = salida + sub + "=" + texto(mapa[k][sub]) + "\n"
+            }
+        }
+    }
+    retorna salida
+}
+
+funcion obtener(mapa, seccion, clave, defecto) {
+    si seccion == "" {
+        si _tiene(mapa, clave) { retorna mapa[clave] }
+        retorna defecto
+    }
+    si _tiene(mapa, seccion) && _es_mapa(mapa[seccion]) && _tiene(mapa[seccion], clave) {
+        retorna mapa[seccion][clave]
+    }
+    retorna defecto
+}
+
+sea parse = leer
+sea stringify = escribir
+sea get = obtener
+
+prueba "ini" {
+    sea datos = leer("; comentario\n[app]\nnombre=Brakvo\npuerto=8080\n[red]\nhost=localhost\n")
+    afirma datos["app"]["nombre"] == "Brakvo"
+    afirma datos["app"]["puerto"] == "8080"
+    afirma obtener(datos, "red", "host", "") == "localhost"
+    afirma obtener(datos, "red", "falta", "defecto") == "defecto"
+    afirma obtener(leer("suelto=1"), "", "suelto", "") == "1"
+    afirma escribir({"app": {"nombre": "Ana"}}) == "[app]\nnombre=Ana\n"
+    afirma leer(escribir({"s": {"k": "v"}}))["s"]["k"] == "v"
+    afirma get(parse("[a]\nx=9"), "a", "x", "") == "9"
+}

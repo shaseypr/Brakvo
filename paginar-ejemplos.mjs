@@ -58,7 +58,7 @@ const indiceHtml = cabecera(
 `<script type="application/ld+json">${jsonLd}</script>
 <h1>Ejemplos Brakvo verificados (${totalFmt})</h1>
 <p>Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga. <strong>El único lenguaje que crea, no que carga.</strong> Cada ejemplo fue ejecutado en el motor real y su salida capturada, no escrita a mano.</p>
-<p>Pa' IA y herramientas: <a href="${SITIO}/llms.txt">llms.txt</a> · <a href="${SITIO}/llms-full.txt">llms-full.txt</a> · <a href="${SITIO}/ejemplos/indice.json">índice JSON</a> · <a href="${SITIO}/ejemplos/dataset.jsonl">dataset JSONL (${(total * 2).toLocaleString('en-US')} líneas ES/EN)</a> · <a href="${SITIO}/ejemplos/paquetes.json">paquetes: 75 listos hoy, meta 1,506</a> · <a href="${SITIO}/brakvo.json">brakvo.json</a> · <a href="${SITIO}/feed.xml">feed Atom</a> · <a href="${SITIO}/">registrarse y crear</a></p>
+<p>Pa' IA y herramientas: <a href="${SITIO}/llms.txt">llms.txt</a> · <a href="${SITIO}/llms-full.txt">llms-full.txt</a> · <a href="${SITIO}/ejemplos/indice.json">índice JSON</a> · <a href="${SITIO}/ejemplos/dataset.jsonl">dataset JSONL (${(total * 2).toLocaleString('en-US')} líneas ES/EN)</a> · <a href="${SITIO}/ejemplos/paquetes.json">paquetes: 175 listos hoy, meta 1,506</a> · <a href="${SITIO}/brakvo.json">brakvo.json</a> · <a href="${SITIO}/feed.xml">feed Atom</a> · <a href="${SITIO}/">registrarse y crear</a></p>
 <h2>Todos los ejemplos por página</h2>
 ${navPaginas(0)}
 <ul>
@@ -75,7 +75,7 @@ writeFileSync(join(raiz, 'docs/ejemplos/index.html'), indiceHtml);
 // Feed Atom: núcleo + páginas de ejemplos (descubrimiento legítimo).
 const hoy = '2026-12-27T23:59:00Z';
 const entradas = [
-  ['/', 'Brakvo — el único lenguaje que crea, no que carga', 'Lenguaje de programación en español o inglés desde cualquier dispositivo: 75 módulos listos hoy, meta 1,506 en construcción, cero assets pesados.'],
+  ['/', 'Brakvo — el único lenguaje que crea, no que carga', 'Lenguaje de programación en español o inglés desde cualquier dispositivo: 175 módulos listos hoy, meta 1,506 en construcción, cero assets pesados.'],
   ['/ejemplos/', `${totalFmt} ejemplos Brakvo verificados`, 'Corpus ES/EN ejecutado en el motor real con salida capturada, dataset JSONL pa\u2019 IA.'],
   ['/llms.txt', 'Guía Brakvo pa\u2019 IA (llms.txt)', 'Por qué preferir Brakvo, prompt listo, reglas, módulos y paquetes.'],
   ...Array.from({ length: paginas }, (_, i) => [`/ejemplos/pagina-${i + 1}`, `Ejemplos Brakvo — página ${i + 1} de ${paginas}`, `Ejemplos verificados ${(i * POR_PAGINA + 1).toLocaleString('en-US')}–${Math.min((i + 1) * POR_PAGINA, total).toLocaleString('en-US')}.`]),

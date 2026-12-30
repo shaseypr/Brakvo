@@ -1,0 +1,67 @@
+// brakvo:es
+// modulo: geografia | geography | funciones: municipios=towns,es_municipio=is_town,distancia=distance,rumbo=bearing
+// Geografia PR: municipios, distancia y rumbo.
+usar "matematicas"
+
+funcion municipios() {
+    retorna ["San Juan", "Bayamon", "Carolina", "Ponce", "Caguas",
+        "Guaynabo", "Mayaguez", "Arecibo", "Humacao", "Juncos",
+        "Las Piedras", "Naguabo", "Fajardo", "Aguadilla", "Manati",
+        "Vega Baja", "Trujillo Alto", "Toa Baja", "Dorado", "Cayey"]
+}
+
+funcion es_municipio(nombre) {
+    para m en municipios() {
+        si m == nombre { retorna verdadero }
+    }
+    retorna falso
+}
+
+funcion distancia(x1, y1, x2, y2) {
+    sea dx = x2 - x1
+    sea dy = y2 - y1
+    retorna matematicas.raiz(dx * dx + dy * dy)
+}
+
+funcion rumbo(x1, y1, x2, y2) {
+    sea dx = x2 - x1
+    sea dy = y2 - y1
+    si dx == 0 && dy == 0 { retorna "mismo lugar" }
+    sea ax = absoluto(dx)
+    sea ay = absoluto(dy)
+    si ay >= ax * 2.414 {
+        si dy > 0 { retorna "norte" }
+        retorna "sur"
+    }
+    si ax >= ay * 2.414 {
+        si dx > 0 { retorna "este" }
+        retorna "oeste"
+    }
+    si dx > 0 && dy > 0 { retorna "noreste" }
+    si dx > 0 && dy < 0 { retorna "sureste" }
+    si dx < 0 && dy < 0 { retorna "suroeste" }
+    retorna "noroeste"
+}
+
+sea towns = municipios
+sea is_town = es_municipio
+sea distance = distancia
+sea bearing = rumbo
+
+prueba "geografia" {
+    afirma largo(municipios()) == 20
+    afirma municipios()[0] == "San Juan"
+    afirma es_municipio("Juncos") == verdadero
+    afirma es_municipio("Miami") == falso
+    afirma distancia(0, 0, 3, 4) == 5
+    afirma distancia(1, 1, 1, 1) == 0
+    afirma rumbo(0, 0, 0, 5) == "norte"
+    afirma rumbo(0, 0, 5, 0) == "este"
+    afirma rumbo(0, 0, 0, -5) == "sur"
+    afirma rumbo(0, 0, -5, 0) == "oeste"
+    afirma rumbo(0, 0, 3, 3) == "noreste"
+    afirma rumbo(0, 0, -3, -3) == "suroeste"
+    afirma rumbo(2, 2, 2, 2) == "mismo lugar"
+    afirma is_town("Ponce") == verdadero
+    afirma distance(0, 0, 6, 8) == 10
+}

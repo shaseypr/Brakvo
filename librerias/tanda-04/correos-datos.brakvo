@@ -1,0 +1,94 @@
+// brakvo:es
+// modulo: correos-datos | email-data | funciones: es_valido=is_valid,usuario=user,dominio=domain,normalizar=normalize
+// Correos: validar, usuario, dominio y normalizar a minusculas.
+
+funcion _recortar(t) {
+    sea inicio = 0
+    sea fin = largo(t)
+    mientras inicio < fin && t[inicio] == " " { inicio = inicio + 1 }
+    mientras fin > inicio && t[fin - 1] == " " { fin = fin - 1 }
+    sea salida = ""
+    para i en inicio..fin { salida = salida + t[i] }
+    retorna salida
+}
+
+funcion _minusculas(t) {
+    sea mayusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    sea minusculas = "abcdefghijklmnopqrstuvwxyz"
+    sea salida = ""
+    para i en 0..largo(t) {
+        sea letra = t[i]
+        para j en 0..26 { si mayusculas[j] == letra { letra = minusculas[j] } }
+        salida = salida + letra
+    }
+    retorna salida
+}
+
+funcion _posicion(t, buscado) {
+    para i en 0..largo(t) { si t[i] == buscado { retorna i } }
+    retorna 0 - 1
+}
+
+funcion _desde(t, inicio) {
+    sea salida = ""
+    para i en inicio..largo(t) { salida = salida + t[i] }
+    retorna salida
+}
+
+funcion _hasta(t, fin) {
+    sea salida = ""
+    para i en 0..fin { salida = salida + t[i] }
+    retorna salida
+}
+
+funcion normalizar(correo) {
+    retorna _minusculas(_recortar(texto(correo)))
+}
+
+funcion usuario(correo) {
+    sea s = normalizar(correo)
+    sea pos = _posicion(s, "@")
+    si pos <= 0 { retorna nulo }
+    retorna _hasta(s, pos)
+}
+
+funcion dominio(correo) {
+    sea s = normalizar(correo)
+    sea pos = _posicion(s, "@")
+    si pos < 0 || pos >= largo(s) - 1 { retorna nulo }
+    retorna _desde(s, pos + 1)
+}
+
+funcion es_valido(correo) {
+    sea s = normalizar(correo)
+    sea arroba = _posicion(s, "@")
+    si arroba <= 0 || arroba >= largo(s) - 1 { retorna falso }
+    sea punto = 0 - 1
+    para i en 0..largo(s) {
+        si s[i] == " " { retorna falso }
+        si s[i] == "@" && i != arroba { retorna falso }
+        si s[i] == "." && i > arroba { punto = i }
+    }
+    retorna punto > arroba + 1 && punto < largo(s) - 1
+}
+
+sea is_valid = es_valido
+sea user = usuario
+sea domain = dominio
+sea normalize = normalizar
+
+prueba "correos-datos" {
+    afirma es_valido("isrrraelreydelosplaylists@gmail.com") == verdadero
+    afirma es_valido("sin-arroba.com") == falso
+    afirma es_valido("a@b") == falso
+    afirma es_valido("a b@c.com") == falso
+    afirma es_valido("a@@c.com") == falso
+    afirma usuario("Israel@Gmail.com") == "israel"
+    afirma dominio("Israel@Gmail.com") == "gmail.com"
+    afirma normalizar("  Ana@Ejemplo.COM ") == "ana@ejemplo.com"
+    afirma usuario("sin-arroba") == nulo
+    afirma is_valid("ana@ejemplo.com") == verdadero
+    afirma user("ana@ejemplo.com") == "ana"
+    afirma domain("ana@ejemplo.com") == "ejemplo.com"
+    afirma normalize("ANA@EJEMPLO.COM") == "ana@ejemplo.com"
+}

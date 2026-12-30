@@ -1,0 +1,67 @@
+// brakvo:es
+// modulo: arboles | trees | funciones: nodo=node,altura=height,contar=count,recorrer=traverse,buscar=find
+// Arboles: altura, conteo, recorrido en preorden y busqueda.
+
+funcion nodo(valor, hijos) {
+    retorna {"valor": valor, "hijos": hijos}
+}
+
+funcion altura(arbol) {
+    si arbol == nulo { retorna 0 }
+    sea mayor = 0
+    para hijo en arbol["hijos"] {
+        sea h = altura(hijo)
+        si h > mayor { mayor = h }
+    }
+    retorna mayor + 1
+}
+
+funcion contar(arbol) {
+    si arbol == nulo { retorna 0 }
+    sea total = 1
+    para hijo en arbol["hijos"] {
+        total = total + contar(hijo)
+    }
+    retorna total
+}
+
+funcion recorrer(arbol) {
+    si arbol == nulo { retorna [] }
+    sea salida = [arbol["valor"]]
+    para hijo en arbol["hijos"] {
+        para valor en recorrer(hijo) {
+            agregar(salida, valor)
+        }
+    }
+    retorna salida
+}
+
+funcion buscar(arbol, valor) {
+    si arbol == nulo { retorna falso }
+    si arbol["valor"] == valor { retorna verdadero }
+    para hijo en arbol["hijos"] {
+        si buscar(hijo, valor) { retorna verdadero }
+    }
+    retorna falso
+}
+
+sea node = nodo
+sea height = altura
+sea count = contar
+sea traverse = recorrer
+sea find = buscar
+
+prueba "arboles" {
+    sea arbol = nodo("raiz", [
+        nodo("a", [nodo("a1", []), nodo("a2", [])]),
+        nodo("b", [])
+    ])
+    afirma altura(arbol) == 3
+    afirma altura(nodo("solo", [])) == 1
+    afirma altura(nulo) == 0
+    afirma contar(arbol) == 5
+    afirma recorrer(arbol) == ["raiz", "a", "a1", "a2", "b"]
+    afirma buscar(arbol, "a2") == verdadero
+    afirma buscar(arbol, "zzz") == falso
+    afirma height(node(1, [node(2, [])])) == 2
+}

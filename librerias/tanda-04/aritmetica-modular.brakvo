@@ -1,0 +1,84 @@
+// brakvo:es
+// modulo: aritmetica-modular | modular-arithmetic | funciones: mod=mod,suma_mod=add_mod,multiplicar_mod=mul_mod,potencia_mod=pow_mod,mcd=gcd,inverso=inverse
+// Modulo, potencia modular, MCD e inverso modular.
+
+funcion mod(a, n) {
+    si n == 0 { retorna 0 }
+    sea r = a % n
+    si r < 0 { r = r + absoluto(n) }
+    retorna r
+}
+
+funcion suma_mod(a, b, n) {
+    retorna mod(a + b, n)
+}
+
+funcion multiplicar_mod(a, b, n) {
+    retorna mod(a * b, n)
+}
+
+funcion potencia_mod(base, exponente, n) {
+    si n == 1 { retorna 0 }
+    sea resultado = 1
+    sea b = mod(base, n)
+    sea e = exponente
+    mientras e > 0 {
+        si e % 2 == 1 { resultado = mod(resultado * b, n) }
+        e = entero(e / 2)
+        b = mod(b * b, n)
+    }
+    retorna resultado
+}
+
+funcion mcd(a, b) {
+    sea x = absoluto(a)
+    sea yy = absoluto(b)
+    mientras yy != 0 {
+        sea r = x % yy
+        x = yy
+        yy = r
+    }
+    retorna x
+}
+
+funcion inverso(a, n) {
+    sea t = 0
+    sea nuevo_t = 1
+    sea r = n
+    sea nuevo_r = mod(a, n)
+    mientras nuevo_r != 0 {
+        sea cociente = entero(r / nuevo_r)
+        sea tmp_t = t - cociente * nuevo_t
+        t = nuevo_t
+        nuevo_t = tmp_t
+        sea tmp_r = r - cociente * nuevo_r
+        r = nuevo_r
+        nuevo_r = tmp_r
+    }
+    si r > 1 { retorna -1 }
+    retorna mod(t, n)
+}
+
+sea add_mod = suma_mod
+sea mul_mod = multiplicar_mod
+sea pow_mod = potencia_mod
+sea gcd = mcd
+sea inverse = inverso
+
+prueba "aritmetica-modular" {
+    afirma mod(7, 3) == 1
+    afirma mod(-7, 3) == 2
+    afirma mod(10, 5) == 0
+    afirma suma_mod(8, 5, 12) == 1
+    afirma multiplicar_mod(7, 6, 10) == 2
+    afirma potencia_mod(2, 10, 1000) == 24
+    afirma potencia_mod(3, 0, 7) == 1
+    afirma potencia_mod(5, 3, 13) == 8
+    afirma mcd(48, 36) == 12
+    afirma mcd(7, 13) == 1
+    afirma inverso(3, 11) == 4
+    afirma inverso(7, 26) == 15
+    afirma inverso(2, 4) == -1
+    afirma pow_mod(2, 5, 32) == 0
+    afirma gcd(100, 75) == 25
+}

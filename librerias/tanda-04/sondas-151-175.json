@@ -1,0 +1,102 @@
+{
+ "permutaciones": [
+  "imprimir(permutaciones.contar([1, 2, 3, 4]))",
+  "print(permutations.count([1, 2, 3, 4]))"
+ ],
+ "subconjuntos": [
+  "imprimir(subconjuntos.contar([1, 2, 3]))",
+  "print(subsets.count([1, 2, 3]))"
+ ],
+ "logica": [
+  "imprimir(logica.implica(verdadero, falso))",
+  "print(logic.implies(true, false))"
+ ],
+ "booleanos": [
+  "imprimir(booleanos.mayoria([verdadero, verdadero, falso]))",
+  "print(booleans.majority([true, true, false]))"
+ ],
+ "tipos": [
+  "imprimir(tipos.tipo([1, 2]))",
+  "print(type_checks.type_of([1, 2]))"
+ ],
+ "errores": [
+  "imprimir(errores.mensaje(errores.crear(\"fallo\")))",
+  "print(error_tools.message(error_tools.create(\"fallo\")))"
+ ],
+ "resultados": [
+  "imprimir(resultados.valor_o(resultados.ok(20), 0))",
+  "print(results.value_or(results.ok(20), 0))"
+ ],
+ "opciones": [
+  "imprimir(opciones.valor_o(opciones.ninguna(), 42))",
+  "print(options.value_or(options.none(), 42))"
+ ],
+ "yaml": [
+  "imprimir(yaml.leer(\"edad: 30\")[\"edad\"])",
+  "print(yaml_tools.parse(\"edad: 30\")[\"edad\"])"
+ ],
+ "toml": [
+  "imprimir(toml.leer(\"[app]\\npuerto = 8080\")[\"app\"][\"puerto\"])",
+  "print(toml_tools.parse(\"[app]\\npuerto = 8080\")[\"app\"][\"puerto\"])"
+ ],
+ "ini": [
+  "imprimir(ini.obtener(ini.leer(\"[app]\\nnombre=Brakvo\"), \"app\", \"nombre\", \"\"))",
+  "print(ini_tools.get(ini_tools.parse(\"[app]\\nnombre=Brakvo\"), \"app\", \"nombre\", \"\"))"
+ ],
+ "env-datos": [
+  "imprimir(env_datos.leer(\"PUERTO=8080\")[\"PUERTO\"])",
+  "print(env_files.parse(\"PUERTO=8080\")[\"PUERTO\"])"
+ ],
+ "tsv": [
+  "imprimir(tsv.mapas(\"nombre\\tedad\\nAna\\t20\")[0][\"nombre\"])",
+  "print(tsv_tools.to_maps(\"nombre\\tedad\\nAna\\t20\")[0][\"nombre\"])"
+ ],
+ "json-lineas": [
+  "imprimir(json_lineas.contar(\"{\\\"a\\\": 1}\\n{\\\"a\\\": 2}\"))",
+  "print(json_lines.count(\"{\\\"a\\\": 1}\\n{\\\"a\\\": 2}\"))"
+ ],
+ "binario": [
+  "imprimir(binario.a_binario(5))",
+  "print(binary_data.to_binary(5))"
+ ],
+ "flotantes": [
+  "imprimir(flotantes.redondear(1.567, 2))",
+  "print(floats.round(1.567, 2))"
+ ],
+ "enteros": [
+  "imprimir(enteros.suma_digitos(123))",
+  "print(integers.digit_sum(123))"
+ ],
+ "fechas-iso": [
+  "imprimir(fechas_iso.dia_semana(\"2026-12-30\"))",
+  "print(iso_dates.weekday(\"2026-12-30\"))"
+ ],
+ "duraciones-iso": [
+  "imprimir(duraciones_iso.leer(\"P1DT2H\")[\"total_segundos\"])",
+  "print(iso_durations.parse(\"P1DT2H\")[\"total_segundos\"])"
+ ],
+ "monedas-datos": [
+  "imprimir(monedas_datos.formatear(\"USD\", 1234.5))",
+  "print(currency_data.format(\"USD\", 1234.5))"
+ ],
+ "paises": [
+  "imprimir(paises.nombre(\"PR\"))",
+  "print(countries.name(\"PR\"))"
+ ],
+ "idiomas-datos": [
+  "imprimir(idiomas_datos.direccion(\"ar\"))",
+  "print(language_data.direction(\"ar\"))"
+ ],
+ "codigos-postales-pr": [
+  "imprimir(codigos_postales_pr.region(\"00777\"))",
+  "print(pr_zip_codes.region(\"00777\"))"
+ ],
+ "telefonos-datos": [
+  "imprimir(telefonos_datos.formatear(\"7879148153\"))",
+  "print(phone_data.format(\"7879148153\"))"
+ ],
+ "correos-datos": [
+  "imprimir(correos_datos.dominio(\"ana@ejemplo.com\"))",
+  "print(email_data.domain(\"ana@ejemplo.com\"))"
+ ]
+}

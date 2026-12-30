@@ -1,0 +1,53 @@
+// brakvo:es
+// modulo: observadores | observers | funciones: crear=create,suscribir=subscribe,poner=set,obtener=get
+// Valor observable: al poner un valor nuevo avisa a los suscriptores.
+
+funcion crear(valor) {
+    retorna {"valor": valor, "suscriptores": []}
+}
+
+funcion suscribir(observador, funcion_oyente) {
+    sea lista = observador["suscriptores"]
+    agregar(lista, funcion_oyente)
+    observador["suscriptores"] = lista
+    retorna largo(lista)
+}
+
+funcion poner(observador, valor) {
+    si valor == observador["valor"] { retorna valor }
+    observador["valor"] = valor
+    para f en observador["suscriptores"] {
+        f(valor)
+    }
+    retorna valor
+}
+
+funcion obtener(observador) {
+    retorna observador["valor"]
+}
+
+sea create = crear
+sea subscribe = suscribir
+sea set = poner
+sea get = obtener
+
+prueba "observadores" {
+    sea o = crear(10)
+    sea caja = {"ultimo": 0, "avisos": 0}
+    sea anota = funcion(v) {
+        caja["ultimo"] = v
+        caja["avisos"] = caja["avisos"] + 1
+    }
+    afirma suscribir(o, anota) == 1
+    afirma obtener(o) == 10
+    poner(o, 20)
+    afirma obtener(o) == 20
+    afirma caja["ultimo"] == 20
+    afirma caja["avisos"] == 1
+    poner(o, 20)
+    afirma caja["avisos"] == 1
+    sea p = create("a")
+    afirma get(p) == "a"
+    set(p, "b")
+    afirma get(p) == "b"
+}

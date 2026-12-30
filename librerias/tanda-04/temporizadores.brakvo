@@ -1,0 +1,52 @@
+// brakvo:es
+// modulo: temporizadores | timers | funciones: crear=create,restante=remaining,terminado=is_done,progreso=progress,extender=extend
+// Temporizador: restante, progreso y extender; "ahora" lo pasa quien llama.
+
+funcion crear(duracion, ahora) {
+    sea total = maximo(0, duracion)
+    retorna {"duracion": total, "inicio": ahora}
+}
+
+funcion restante(temporizador, ahora) {
+    sea pasado = maximo(0, ahora - temporizador["inicio"])
+    retorna maximo(0, temporizador["duracion"] - pasado)
+}
+
+funcion terminado(temporizador, ahora) {
+    retorna restante(temporizador, ahora) <= 0
+}
+
+funcion progreso(temporizador, ahora) {
+    si temporizador["duracion"] <= 0 { retorna 1 }
+    sea pasado = maximo(0, ahora - temporizador["inicio"])
+    sea parte = pasado / temporizador["duracion"]
+    si parte > 1 { retorna 1 }
+    retorna parte
+}
+
+funcion extender(temporizador, extra) {
+    temporizador["duracion"] = temporizador["duracion"] + maximo(0, extra)
+    retorna temporizador
+}
+
+sea create = crear
+sea remaining = restante
+sea is_done = terminado
+sea progress = progreso
+sea extend = extender
+
+prueba "temporizadores" {
+    sea t = crear(60, 100)
+    afirma restante(t, 130) == 30
+    afirma restante(t, 500) == 0
+    afirma terminado(t, 159) == falso
+    afirma terminado(t, 160) == verdadero
+    afirma progreso(t, 130) == 0.5
+    afirma progreso(t, 500) == 1
+    extender(t, 60)
+    afirma restante(t, 160) == 60
+    afirma terminado(t, 160) == falso
+    sea u = create(10, 0)
+    afirma remaining(u, 4) == 6
+    afirma progress(u, 5) == 0.5
+}

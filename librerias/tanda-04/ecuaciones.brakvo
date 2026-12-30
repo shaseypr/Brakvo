@@ -1,0 +1,89 @@
+// brakvo:es
+// modulo: ecuaciones | equations | funciones: cuadratica=quadratic,lineal=linear,biseccion=bisection,newton=newton
+// Ecuaciones cuadraticas, lineales, biseccion y Newton por coeficientes.
+usar "matematicas"
+
+funcion cuadratica(a, b, c) {
+    si a == 0 {
+        si b == 0 { retorna [] }
+        retorna [-c / b]
+    }
+    sea discriminante = b * b - 4 * a * c
+    si discriminante < 0 { retorna [] }
+    sea raiz_d = matematicas.raiz(discriminante)
+    si discriminante == 0 { retorna [-b / (2 * a)] }
+    retorna [(-b - raiz_d) / (2 * a), (-b + raiz_d) / (2 * a)]
+}
+
+funcion lineal(a, b) {
+    si a == 0 { retorna nulo }
+    retorna -b / a
+}
+
+funcion _evaluar(coeficientes, x) {
+    sea total = 0
+    sea i = largo(coeficientes) - 1
+    mientras i >= 0 {
+        total = total * x + coeficientes[i]
+        i = i - 1
+    }
+    retorna total
+}
+
+funcion biseccion(coeficientes, a, b) {
+    sea fa = _evaluar(coeficientes, a)
+    sea fb = _evaluar(coeficientes, b)
+    si fa == 0 { retorna a }
+    si fb == 0 { retorna b }
+    si (fa > 0 && fb > 0) || (fa < 0 && fb < 0) { retorna nulo }
+    sea bajo = a
+    sea alto = b
+    para i en 0..60 {
+        sea medio = (bajo + alto) / 2
+        sea fm = _evaluar(coeficientes, medio)
+        si (fa > 0 && fm > 0) || (fa < 0 && fm < 0) {
+            bajo = medio
+            fa = fm
+        } sino {
+            alto = medio
+        }
+    }
+    retorna (bajo + alto) / 2
+}
+
+funcion newton(coeficientes, x0) {
+    sea derivada = [0]
+    si largo(coeficientes) >= 2 {
+    derivada = []
+    para i en 1..largo(coeficientes) {
+        agregar(derivada, coeficientes[i] * i)
+    }
+    }
+    sea x = x0
+    para i en 0..50 {
+        sea d = _evaluar(derivada, x)
+        si d == 0 { retorna x }
+        x = x - _evaluar(coeficientes, x) / d
+    }
+    retorna x
+}
+
+sea quadratic = cuadratica
+sea linear = lineal
+sea bisection = biseccion
+
+prueba "ecuaciones" {
+    afirma cuadratica(1, -5, 6) == [2, 3]
+    afirma cuadratica(1, 0, -4) == [-2, 2]
+    afirma cuadratica(1, 2, 1) == [-1]
+    afirma cuadratica(1, 0, 1) == []
+    afirma cuadratica(0, 2, -6) == [3]
+    afirma lineal(2, -6) == 3
+    afirma lineal(0, 5) == nulo
+    afirma absoluto(biseccion([-2, 0, 1], 0, 2) - 1.41421356) < 0.0001
+    afirma biseccion([1, 0, 1], -1, 1) == nulo
+    afirma absoluto(newton([-2, 0, 1], 1) - 1.41421356) < 0.0001
+    afirma absoluto(newton([-8, 0, 0, 1], 3) - 2) < 0.0001
+    afirma quadratic(1, -3, 2) == [1, 2]
+    afirma linear(4, -8) == 2
+}

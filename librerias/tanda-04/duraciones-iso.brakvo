@@ -1,0 +1,94 @@
+// brakvo:es
+// modulo: duraciones-iso | iso-durations | funciones: leer=parse,escribir=stringify,es_valida=is_valid
+// Duraciones ISO 8601: P1DT2H30M15S (dias, horas, minutos, segundos).
+
+funcion leer(texto_duracion) {
+    sea dias = 0
+    sea horas = 0
+    sea minutos = 0
+    sea segundos = 0
+    sea en_tiempo = falso
+    sea actual = 0
+    sea hay_numero = falso
+    para i en 1..largo(texto_duracion) {
+        sea letra = texto_duracion[i]
+        si letra == "T" { en_tiempo = verdadero }
+        sino si letra >= "0" && letra <= "9" {
+            sea d = 0
+            para k en 0..10 { si texto(k) == letra { d = k } }
+            actual = actual * 10 + d
+            hay_numero = verdadero
+        } sino {
+            si letra == "D" { dias = actual }
+            sino si letra == "H" { horas = actual }
+            sino si letra == "M" && en_tiempo { minutos = actual }
+            sino si letra == "S" { segundos = actual }
+            actual = 0
+            hay_numero = falso
+        }
+    }
+    retorna {"dias": dias, "horas": horas, "minutos": minutos, "segundos": segundos,
+        "total_segundos": dias * 86400 + horas * 3600 + minutos * 60 + segundos}
+}
+
+funcion es_valida(texto_duracion) {
+    si largo(texto_duracion) < 2 || texto_duracion[0] != "P" { retorna falso }
+    sea en_tiempo = falso
+    sea hay_numero = falso
+    sea hay_parte = falso
+    para i en 1..largo(texto_duracion) {
+        sea letra = texto_duracion[i]
+        si letra == "T" {
+            si en_tiempo { retorna falso }
+            en_tiempo = verdadero
+        } sino si letra >= "0" && letra <= "9" { hay_numero = verdadero }
+        sino si letra == "D" && !en_tiempo && hay_numero { hay_parte = verdadero; hay_numero = falso }
+        sino si (letra == "H" || letra == "M" || letra == "S") && en_tiempo && hay_numero {
+            hay_parte = verdadero
+            hay_numero = falso
+        } sino { retorna falso }
+    }
+    retorna hay_parte && !hay_numero
+}
+
+funcion escribir(total_segundos) {
+    sea resto = absoluto(total_segundos)
+    sea dias = (resto - resto % 86400) / 86400
+    resto = resto % 86400
+    sea horas = (resto - resto % 3600) / 3600
+    resto = resto % 3600
+    sea minutos = (resto - resto % 60) / 60
+    sea segundos = resto % 60
+    sea salida = "P"
+    si dias > 0 { salida = salida + texto(dias) + "D" }
+    si horas > 0 || minutos > 0 || segundos > 0 || dias == 0 {
+        salida = salida + "T"
+        si horas > 0 { salida = salida + texto(horas) + "H" }
+        si minutos > 0 { salida = salida + texto(minutos) + "M" }
+        si segundos > 0 || (horas == 0 && minutos == 0) { salida = salida + texto(segundos) + "S" }
+    }
+    retorna salida
+}
+
+sea parse = leer
+sea stringify = escribir
+sea is_valid = es_valida
+
+prueba "duraciones-iso" {
+    sea d = leer("P1DT2H30M15S")
+    afirma d["dias"] == 1
+    afirma d["horas"] == 2
+    afirma d["minutos"] == 30
+    afirma d["segundos"] == 15
+    afirma d["total_segundos"] == 95415
+    afirma leer("PT45M")["total_segundos"] == 2700
+    afirma escribir(95415) == "P1DT2H30M15S"
+    afirma escribir(0) == "PT0S"
+    afirma escribir(86400) == "P1D"
+    afirma leer(escribir(3661))["total_segundos"] == 3661
+    afirma es_valida("P1DT2H") == verdadero
+    afirma es_valida("1 dia") == falso
+    afirma es_valida("PT") == falso
+    afirma parse("PT1H")["horas"] == 1
+    afirma is_valid("P7D") == verdadero
+}

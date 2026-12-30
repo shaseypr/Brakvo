@@ -1,0 +1,56 @@
+// brakvo:es
+// modulo: iconos | icons | funciones: circulo=circle,estrella=star,corazon=heart
+// Iconos SVG por codigo: circulo, estrella de 5 puntas y corazon.
+usar "matematicas"
+
+funcion _num(v) {
+    retorna texto(matematicas.redondear(v, 1))
+}
+
+funcion circulo(cx, cy, r, color) {
+    retorna "<circle cx=\"" + _num(cx) + "\" cy=\"" + _num(cy) +
+        "\" r=\"" + _num(r) + "\" fill=\"" + color + "\"/>"
+}
+
+funcion estrella(cx, cy, r, color) {
+    sea puntos = ""
+    para i en 0..10 {
+        sea radio = r
+        si i % 2 == 1 { radio = r * 0.5 }
+        sea angulo = (-90 + i * 36) * matematicas.pi / 180
+        sea x = cx + radio * matematicas.coseno(angulo)
+        sea y = cy + radio * matematicas.seno(angulo)
+        si i > 0 { puntos = puntos + " " }
+        puntos = puntos + _num(x) + "," + _num(y)
+    }
+    retorna "<polygon points=\"" + puntos + "\" fill=\"" + color + "\"/>"
+}
+
+funcion corazon(cx, cy, tamano, color) {
+    sea s = tamano
+    retorna "<path d=\"M " + _num(cx) + " " + _num(cy + s * 0.9) +
+        " C " + _num(cx - s * 1.4) + " " + _num(cy) +
+        " " + _num(cx - s * 0.7) + " " + _num(cy - s) +
+        " " + _num(cx) + " " + _num(cy - s * 0.3) +
+        " C " + _num(cx + s * 0.7) + " " + _num(cy - s) +
+        " " + _num(cx + s * 1.4) + " " + _num(cy) +
+        " " + _num(cx) + " " + _num(cy + s * 0.9) +
+        " Z\" fill=\"" + color + "\"/>"
+}
+
+sea circle = circulo
+sea star = estrella
+sea heart = corazon
+
+prueba "iconos" {
+    afirma circulo(50, 50, 20, "red") == "<circle cx=\"50\" cy=\"50\" r=\"20\" fill=\"red\"/>"
+    sea e = estrella(50, 50, 40, "gold")
+    afirma e[0..8] == "<polygon"
+    afirma largo(e) > 80
+    sea cor = corazon(50, 50, 20, "pink")
+    afirma cor[0..5] == "<path"
+    afirma largo(cor) > 60
+    afirma circle(0, 0, 5, "blue")[0..7] == "<circle"
+    afirma star(50, 50, 40, "gold") == e
+    afirma heart(50, 50, 20, "pink") == cor
+}

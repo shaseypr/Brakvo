@@ -1,0 +1,46 @@
+// brakvo:es
+// modulo: tipos | type-checks | funciones: tipo=type_of,es_numero=is_number,es_texto=is_string,es_lista=is_array,es_objeto=is_object
+// Comprobacion de tipos sin puentes: nulo, booleano, texto, entero,
+// decimal, lista y mapa (objeto).
+
+funcion tipo(v) {
+    si v == nulo { retorna "nulo" }
+    si v == verdadero || v == falso { retorna "booleano" }
+    si v == texto(v) { retorna "texto" }
+    si texto(v)[0] == "[" { retorna "lista" }
+    si texto(v)[0] == "{" { retorna "mapa" }
+    si v % 1 == 0 { retorna "entero" }
+    retorna "decimal"
+}
+
+funcion es_numero(v) {
+    sea t = tipo(v)
+    retorna t == "entero" || t == "decimal"
+}
+
+funcion es_texto(v) { retorna tipo(v) == "texto" }
+funcion es_lista(v) { retorna tipo(v) == "lista" }
+funcion es_objeto(v) { retorna tipo(v) == "mapa" }
+
+sea type_of = tipo
+sea is_number = es_numero
+sea is_string = es_texto
+sea is_array = es_lista
+sea is_object = es_objeto
+
+prueba "tipos" {
+    afirma tipo(5) == "entero"
+    afirma tipo(1.5) == "decimal"
+    afirma tipo("hola") == "texto"
+    afirma tipo([1, 2]) == "lista"
+    afirma tipo({"a": 1}) == "mapa"
+    afirma tipo(verdadero) == "booleano"
+    afirma tipo(nulo) == "nulo"
+    afirma es_numero(3) == verdadero
+    afirma es_numero("3") == falso
+    afirma es_texto("x") == verdadero
+    afirma es_lista([]) == verdadero
+    afirma es_objeto({}) == verdadero
+    afirma type_of(2.5) == "decimal"
+    afirma is_number(2.5) == verdadero
+}

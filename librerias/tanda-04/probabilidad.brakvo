@@ -1,0 +1,69 @@
+// brakvo:es
+// modulo: probabilidad | probability | funciones: binomial=binomial_pmf,esperanza=expected_value,varianza=variance,complemento=complement,ambos=both
+// Probabilidad binomial, esperanza y varianza.
+usar "matematicas"
+
+funcion _combinaciones(n, k) {
+    si k < 0 || k > n { retorna 0 }
+    sea kk = k
+    si kk > n - k { kk = n - k }
+    si kk == 0 { retorna 1 }
+    sea salida = 1
+    para i en 1..kk + 1 {
+        salida = salida * (n - kk + i) / i
+    }
+    retorna salida
+}
+
+funcion binomial(n, k, p) {
+    retorna _combinaciones(n, k) * matematicas.potencia(p, k) *
+        matematicas.potencia(1 - p, n - k)
+}
+
+funcion esperanza(valores, probabilidades) {
+    sea total = 0
+    si largo(valores) == 0 { retorna 0 }
+    para i en 0..largo(valores) {
+        total = total + valores[i] * probabilidades[i]
+    }
+    retorna total
+}
+
+funcion varianza(valores, probabilidades) {
+    sea media = esperanza(valores, probabilidades)
+    sea total = 0
+    si largo(valores) == 0 { retorna 0 }
+    para i en 0..largo(valores) {
+        sea d = valores[i] - media
+        total = total + probabilidades[i] * d * d
+    }
+    retorna total
+}
+
+funcion complemento(p) {
+    retorna 1 - p
+}
+
+funcion ambos(p, q) {
+    retorna p * q
+}
+
+sea binomial_pmf = binomial
+sea expected_value = esperanza
+sea variance = varianza
+sea complement = complemento
+sea both = ambos
+
+prueba "probabilidad" {
+    afirma absoluto(binomial(2, 1, 0.5) - 0.5) < 0.000001
+    afirma absoluto(binomial(4, 4, 0.5) - 0.0625) < 0.000001
+    afirma absoluto(binomial(4, 0, 0.5) - 0.0625) < 0.000001
+    afirma esperanza([0, 10], [0.5, 0.5]) == 5
+    afirma esperanza([1, 2, 3], [0.25, 0.5, 0.25]) == 2
+    afirma varianza([0, 10], [0.5, 0.5]) == 25
+    afirma varianza([5, 5], [0.5, 0.5]) == 0
+    afirma complemento(0.3) == 0.7
+    afirma ambos(0.5, 0.5) == 0.25
+    afirma expected_value([2, 4], [0.5, 0.5]) == 3
+    afirma complement(1) == 0
+}

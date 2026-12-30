@@ -1,0 +1,65 @@
+// brakvo:es
+// modulo: telefonos-datos | phone-data | funciones: digitos=digits,formatear=format,es_valido=is_valid,es_pr=is_pr
+// Telefonos: digitos, formato (787) 914-8153, validez y area PR 787/939.
+
+funcion _solo_digitos(t) {
+    sea salida = ""
+    para i en 0..largo(t) {
+        si t[i] >= "0" && t[i] <= "9" { salida = salida + t[i] }
+    }
+    retorna salida
+}
+
+funcion digitos(telefono) {
+    sea d = _solo_digitos(texto(telefono))
+    si largo(d) == 11 && d[0] == "1" {
+        sea salida = ""
+        para i en 1..11 { salida = salida + d[i] }
+        retorna salida
+    }
+    retorna d
+}
+
+funcion _parte(t, inicio, cantidad) {
+    sea salida = ""
+    para i en inicio..inicio + cantidad { salida = salida + t[i] }
+    retorna salida
+}
+
+funcion es_valido(telefono) {
+    sea d = digitos(telefono)
+    retorna largo(d) == 10 && d[0] != "0" && d[0] != "1"
+}
+
+funcion formatear(telefono) {
+    sea d = digitos(telefono)
+    si largo(d) != 10 { retorna texto(telefono) }
+    retorna "(" + _parte(d, 0, 3) + ") " + _parte(d, 3, 3) + "-" + _parte(d, 6, 4)
+}
+
+funcion es_pr(telefono) {
+    sea d = digitos(telefono)
+    si largo(d) != 10 { retorna falso }
+    sea area = _parte(d, 0, 3)
+    retorna area == "787" || area == "939"
+}
+
+sea digits = digitos
+sea format = formatear
+sea is_valid = es_valido
+sea is_pr = es_pr
+
+prueba "telefonos-datos" {
+    afirma digitos("(787) 914-8153") == "7879148153"
+    afirma digitos("+1 939 555 0100") == "9395550100"
+    afirma formatear("7879148153") == "(787) 914-8153"
+    afirma formatear("123") == "123"
+    afirma es_valido("787-914-8153") == verdadero
+    afirma es_valido("12345") == falso
+    afirma es_pr("7879148153") == verdadero
+    afirma es_pr("9395550100") == verdadero
+    afirma es_pr("2125550100") == falso
+    afirma digits("787.914.8153") == "7879148153"
+    afirma format("9395550100") == "(939) 555-0100"
+    afirma is_pr("7879148153") == verdadero
+}

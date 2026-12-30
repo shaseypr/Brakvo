@@ -1,0 +1,88 @@
+// brakvo:es
+// modulo: guardado | save-game | funciones: guardar=save,cargar=load,version_de=version_of,valido=is_valid
+// Guardado de partida como texto "v<version>:<suma>:<datos>" con suma de control.
+
+funcion _suma(datos) {
+    sea alfabeto = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 :;,.|/-_=+()[]{}"
+    sea total = 0
+    para i en 0..largo(datos) {
+        sea valor = 7
+        para j en 0..largo(alfabeto) {
+            si alfabeto[j] == datos[i] { valor = j + 1 }
+        }
+        total = (total + valor * (i + 1)) % 9973
+    }
+    retorna total
+}
+
+funcion guardar(datos, version) {
+    retorna "v" + texto(version) + ":" + texto(_suma(datos)) + ":" + datos
+}
+
+funcion _partes(texto_guardado) {
+    sea primero = -1
+    sea segundo = -1
+    para i en 0..largo(texto_guardado) {
+        si texto_guardado[i] == ":" && primero == -1 {
+            primero = i
+        } sino si texto_guardado[i] == ":" && segundo == -1 {
+            segundo = i
+        }
+    }
+    si primero == -1 || segundo == -1 { retorna nulo }
+    retorna [primero, segundo]
+}
+
+funcion version_de(texto_guardado) {
+    sea partes = _partes(texto_guardado)
+    si partes == nulo { retorna nulo }
+    si largo(texto_guardado) == 0 || texto_guardado[0] != "v" { retorna nulo }
+    sea digitos = texto_guardado[1..partes[0]]
+    sea valor = 0
+    para i en 0..largo(digitos) {
+        sea d = -1
+        para j en 0..10 {
+            si "0123456789"[j] == digitos[i] { d = j }
+        }
+        si d == -1 { retorna nulo }
+        valor = valor * 10 + d
+    }
+    retorna valor
+}
+
+funcion cargar(texto_guardado) {
+    sea partes = _partes(texto_guardado)
+    si partes == nulo { retorna nulo }
+    si version_de(texto_guardado) == nulo { retorna nulo }
+    sea suma_texto = texto_guardado[partes[0] + 1..partes[1]]
+    sea datos = texto_guardado[partes[1] + 1..largo(texto_guardado)]
+    si texto(_suma(datos)) != suma_texto { retorna nulo }
+    retorna datos
+}
+
+funcion valido(texto_guardado) {
+    retorna cargar(texto_guardado) != nulo
+}
+
+sea save = guardar
+sea load = cargar
+sea version_of = version_de
+sea is_valid = valido
+
+prueba "guardado" {
+    sea g = guardar("nivel=3|monedas=50", 1)
+    afirma g[0..3] == "v1:"
+    afirma cargar(g) == "nivel=3|monedas=50"
+    afirma version_de(g) == 1
+    afirma valido(g) == verdadero
+    sea g2 = guardar("hola", 12)
+    afirma version_de(g2) == 12
+    afirma cargar(g2) == "hola"
+    afirma cargar("v1:0:datos alterados") == nulo
+    afirma valido("basura") == falso
+    afirma cargar("basura") == nulo
+    afirma version_de("basura") == nulo
+    afirma save("x=1", 2) == guardar("x=1", 2)
+    afirma load(g) == "nivel=3|monedas=50"
+    afirma is_valid(g) == verdadero
+}

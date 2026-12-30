@@ -1,0 +1,87 @@
+// brakvo:es
+// modulo: muestreo | sampling | funciones: sin_reemplazo=without_replacement,con_reemplazo=with_replacement,ponderado=weighted,cada_n=every_nth
+// Muestreo reproducible con semilla, con y sin reemplazo y ponderado.
+
+funcion _siguiente(estado) {
+    sea s = estado % 2147483647
+    si s <= 0 { s = s + 2147483646 }
+    retorna (s * 48271) % 2147483647
+}
+
+funcion sin_reemplazo(lista, cantidad, semilla) {
+    sea copia = []
+    para x en lista { agregar(copia, x) }
+    sea estado = semilla
+    sea i = largo(copia) - 1
+    mientras i > 0 {
+        estado = _siguiente(estado)
+        sea j = estado % (i + 1)
+        sea temporal = copia[i]
+        copia[i] = copia[j]
+        copia[j] = temporal
+        i = i - 1
+    }
+    sea tomar = minimo(cantidad, largo(copia))
+    si tomar < 0 { tomar = 0 }
+    retorna copia[0..tomar]
+}
+
+funcion con_reemplazo(lista, cantidad, semilla) {
+    sea salida = []
+    si largo(lista) == 0 { retorna salida }
+    sea estado = semilla
+    para i en 0..cantidad {
+        estado = _siguiente(estado)
+        agregar(salida, lista[estado % largo(lista)])
+    }
+    retorna salida
+}
+
+funcion ponderado(lista, pesos, semilla) {
+    sea total = 0
+    para peso en pesos { total = total + peso }
+    si total <= 0 || largo(lista) == 0 { retorna nulo }
+    sea estado = _siguiente(semilla)
+    sea punto = (estado / 2147483647) * total
+    sea acumulado = 0
+    para i en 0..largo(lista) {
+        acumulado = acumulado + pesos[i]
+        si punto < acumulado { retorna lista[i] }
+    }
+    retorna lista[largo(lista) - 1]
+}
+
+funcion cada_n(lista, n) {
+    sea salida = []
+    si n <= 0 { retorna salida }
+    sea i = 0
+    mientras i < largo(lista) {
+        agregar(salida, lista[i])
+        i = i + n
+    }
+    retorna salida
+}
+
+sea without_replacement = sin_reemplazo
+sea with_replacement = con_reemplazo
+sea weighted = ponderado
+sea every_nth = cada_n
+
+prueba "muestreo" {
+    sea datos = [10, 20, 30, 40, 50]
+    sea muestra = sin_reemplazo(datos, 3, 42)
+    afirma largo(muestra) == 3
+    afirma sin_reemplazo(datos, 3, 42) == muestra
+    afirma largo(sin_reemplazo(datos, 99, 1)) == 5
+    sea repetida = con_reemplazo(datos, 4, 42)
+    afirma largo(repetida) == 4
+    afirma con_reemplazo(datos, 4, 42) == repetida
+    afirma con_reemplazo([], 3, 1) == []
+    afirma ponderado(["a", "b"], [0, 10], 5) == "b"
+    afirma ponderado(["a", "b"], [10, 0], 5) == "a"
+    afirma ponderado([], [], 5) == nulo
+    afirma cada_n([1, 2, 3, 4, 5, 6], 2) == [1, 3, 5]
+    afirma cada_n([1, 2, 3], 1) == [1, 2, 3]
+    afirma cada_n([1, 2, 3], 0) == []
+    afirma every_nth([1, 2, 3, 4], 3) == [1, 4]
+}

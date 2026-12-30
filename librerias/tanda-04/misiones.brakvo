@@ -1,0 +1,58 @@
+// brakvo:es
+// modulo: misiones | quests | funciones: crear=create,avanzar=advance,completa=is_complete,porcentaje=percent,reclamar=claim
+// Misiones: progreso hacia una meta, completar y reclamar la recompensa una vez.
+
+funcion crear(nombre, meta, recompensa) {
+    retorna {
+        "nombre": nombre,
+        "meta": maximo(meta, 1),
+        "progreso": 0,
+        "recompensa": recompensa,
+        "reclamada": falso
+    }
+}
+
+funcion avanzar(mision, cantidad) {
+    sea nuevo = mision["progreso"] + maximo(cantidad, 0)
+    mision["progreso"] = minimo(nuevo, mision["meta"])
+    retorna mision
+}
+
+funcion completa(mision) {
+    retorna mision["progreso"] >= mision["meta"]
+}
+
+funcion porcentaje(mision) {
+    retorna mision["progreso"] / mision["meta"] * 100
+}
+
+funcion reclamar(mision) {
+    si !completa(mision) || mision["reclamada"] { retorna 0 }
+    mision["reclamada"] = verdadero
+    retorna mision["recompensa"]
+}
+
+sea create = crear
+sea advance = avanzar
+sea is_complete = completa
+sea percent = porcentaje
+sea claim = reclamar
+
+prueba "misiones" {
+    sea m = crear("derrota slimes", 10, 250)
+    afirma completa(m) == falso
+    afirma porcentaje(m) == 0
+    avanzar(m, 4)
+    afirma m["progreso"] == 4
+    afirma porcentaje(m) == 40
+    afirma reclamar(m) == 0
+    avanzar(m, 99)
+    afirma m["progreso"] == 10
+    afirma completa(m) == verdadero
+    afirma porcentaje(m) == 100
+    afirma reclamar(m) == 250
+    afirma reclamar(m) == 0
+    afirma create("x", 5, 10)["meta"] == 5
+    afirma is_complete(m) == verdadero
+    afirma percent(m) == 100
+}

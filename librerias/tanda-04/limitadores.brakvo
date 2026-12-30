@@ -1,0 +1,60 @@
+// brakvo:es
+// modulo: limitadores | throttlers | funciones: crear=create,disponibles=available,tomar=take,reiniciar=reset
+// Limitador de cubeta de fichas: se rellena con el tiempo que pasa quien llama.
+
+funcion crear(capacidad, por_segundo, ahora) {
+    retorna {"capacidad": capacidad, "por_segundo": por_segundo,
+        "fichas": capacidad, "ultimo": ahora}
+}
+
+funcion _rellenar(limitador, ahora) {
+    sea pasado = maximo(0, ahora - limitador["ultimo"])
+    sea fichas = limitador["fichas"] + pasado * limitador["por_segundo"]
+    si fichas > limitador["capacidad"] { fichas = limitador["capacidad"] }
+    limitador["fichas"] = fichas
+    limitador["ultimo"] = ahora
+    retorna limitador
+}
+
+funcion disponibles(limitador, ahora) {
+    _rellenar(limitador, ahora)
+    retorna entero(limitador["fichas"])
+}
+
+funcion tomar(limitador, ahora) {
+    _rellenar(limitador, ahora)
+    si limitador["fichas"] >= 1 {
+        limitador["fichas"] = limitador["fichas"] - 1
+        retorna verdadero
+    }
+    retorna falso
+}
+
+funcion reiniciar(limitador, ahora) {
+    limitador["fichas"] = limitador["capacidad"]
+    limitador["ultimo"] = ahora
+    retorna limitador
+}
+
+sea create = crear
+sea available = disponibles
+sea take = tomar
+sea reset = reiniciar
+
+prueba "limitadores" {
+    sea l = crear(3, 1, 0)
+    afirma disponibles(l, 0) == 3
+    afirma tomar(l, 0) == verdadero
+    afirma tomar(l, 0) == verdadero
+    afirma tomar(l, 0) == verdadero
+    afirma tomar(l, 0) == falso
+    afirma disponibles(l, 2) == 2
+    afirma tomar(l, 2) == verdadero
+    afirma disponibles(l, 100) == 3
+    tomar(l, 100)
+    reiniciar(l, 100)
+    afirma disponibles(l, 100) == 3
+    sea m = create(1, 10, 0)
+    afirma take(m, 0) == verdadero
+    afirma take(m, 0) == falso
+}

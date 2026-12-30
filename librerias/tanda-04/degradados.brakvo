@@ -1,0 +1,73 @@
+// brakvo:es
+// modulo: degradados | gradients | funciones: css=css,mezclar=blend,lineal=linear,radial=radial
+// Degradados CSS y mezcla de colores hex #RRGGBB.
+usar "matematicas"
+
+funcion _valor_hex(c) {
+    sea digitos = "0123456789abcdef"
+    sea mayus = "ABCDEF"
+    para i en 0..16 {
+        si digitos[i] == c { retorna i }
+    }
+    para i en 0..6 {
+        si mayus[i] == c { retorna i + 10 }
+    }
+    retorna 0
+}
+
+funcion _canal(hex, posicion) {
+    retorna _valor_hex(hex[posicion]) * 16 + _valor_hex(hex[posicion + 1])
+}
+
+funcion _hex2(valor) {
+    sea digitos = "0123456789ABCDEF"
+    sea v = minimo(255, maximo(0, matematicas.redondear(valor, 0)))
+    sea alto = matematicas.piso(v / 16)
+    sea bajo = v - alto * 16
+    retorna digitos[alto] + digitos[bajo]
+}
+
+funcion _limpio(hex) {
+    si largo(hex) > 0 && hex[0] == "#" { retorna hex[1..largo(hex)] }
+    retorna hex
+}
+
+funcion mezclar(color_a, color_b, t) {
+    sea a = _limpio(color_a)
+    sea b = _limpio(color_b)
+    sea f = minimo(1, maximo(0, t))
+    sea salida = "#"
+    para canal en 0..3 {
+        sea va = _canal(a, canal * 2)
+        sea vb = _canal(b, canal * 2)
+        salida = salida + _hex2(va + (vb - va) * f)
+    }
+    retorna salida
+}
+
+funcion lineal(angulo, color_a, color_b) {
+    retorna "linear-gradient(" + texto(angulo) + "deg, " + color_a + ", " + color_b + ")"
+}
+
+funcion css(color_a, color_b) {
+    retorna lineal(90, color_a, color_b)
+}
+
+funcion radial(color_a, color_b) {
+    retorna "radial-gradient(circle, " + color_a + ", " + color_b + ")"
+}
+
+sea blend = mezclar
+sea linear = lineal
+
+prueba "degradados" {
+    afirma mezclar("#000000", "#FFFFFF", 0) == "#000000"
+    afirma mezclar("#000000", "#FFFFFF", 1) == "#FFFFFF"
+    afirma mezclar("#000000", "#FFFFFF", 0.5) == "#808080"
+    afirma mezclar("#FF0000", "#0000FF", 0.5) == "#800080"
+    afirma css("#000000", "#FFFFFF") == "linear-gradient(90deg, #000000, #FFFFFF)"
+    afirma lineal(45, "red", "blue") == "linear-gradient(45deg, red, blue)"
+    afirma radial("red", "blue") == "radial-gradient(circle, red, blue)"
+    afirma blend("#000000", "#FFFFFF", 0.5) == "#808080"
+    afirma linear(0, "a", "b") == "linear-gradient(0deg, a, b)"
+}

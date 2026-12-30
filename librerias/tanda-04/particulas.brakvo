@@ -1,0 +1,56 @@
+// brakvo:es
+// modulo: particulas | particles | funciones: crear=create,paso=step,vivas=alive_count,paso_todas=step_all
+// Particulas por formulas: crear, avanzar con gravedad y contar las vivas.
+
+funcion crear(x, y, vx, vy, vida) {
+    retorna {"x": x, "y": y, "vx": vx, "vy": vy, "vida": vida}
+}
+
+funcion paso(particula, dt, gravedad) {
+    sea vy = particula["vy"] + gravedad * dt
+    retorna {
+        "x": particula["x"] + particula["vx"] * dt,
+        "y": particula["y"] + vy * dt,
+        "vx": particula["vx"],
+        "vy": vy,
+        "vida": particula["vida"] - dt
+    }
+}
+
+funcion vivas(particulas) {
+    sea total = 0
+    para p en particulas {
+        si p["vida"] > 0 { total = total + 1 }
+    }
+    retorna total
+}
+
+funcion paso_todas(particulas, dt, gravedad) {
+    sea salida = []
+    para p en particulas {
+        sea nueva = paso(p, dt, gravedad)
+        si nueva["vida"] > 0 { agregar(salida, nueva) }
+    }
+    retorna salida
+}
+
+sea create = crear
+sea step = paso
+sea alive_count = vivas
+sea step_all = paso_todas
+
+prueba "particulas" {
+    sea p = crear(0, 0, 10, 0, 2)
+    sea q = paso(p, 0.5, 10)
+    afirma q["x"] == 5
+    afirma q["vy"] == 5
+    afirma q["y"] == 2.5
+    afirma q["vida"] == 1.5
+    afirma p["x"] == 0
+    afirma vivas([p, crear(0, 0, 0, 0, 0), crear(0, 0, 0, 0, -1)]) == 1
+    sea resto = paso_todas([p, crear(0, 0, 0, 0, 0.25)], 0.5, 0)
+    afirma largo(resto) == 1
+    afirma resto[0]["x"] == 5
+    afirma create(1, 2, 3, 4, 5)["vy"] == 4
+    afirma alive_count([p]) == 1
+}

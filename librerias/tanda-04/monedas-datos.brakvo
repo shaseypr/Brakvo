@@ -1,0 +1,99 @@
+// brakvo:es
+// modulo: monedas-datos | currency-data | funciones: simbolo=symbol,formatear=format,decimales=decimals,es_conocida=is_known
+// Monedas comunes: simbolo, decimales y formato con miles.
+usar "matematicas"
+
+funcion _tabla() {
+    retorna {
+        "USD": {"simbolo": "$", "decimales": 2},
+        "EUR": {"simbolo": "€", "decimales": 2},
+        "GBP": {"simbolo": "£", "decimales": 2},
+        "JPY": {"simbolo": "¥", "decimales": 0},
+        "MXN": {"simbolo": "$", "decimales": 2},
+        "DOP": {"simbolo": "RD$", "decimales": 2},
+        "CAD": {"simbolo": "$", "decimales": 2},
+        "BRL": {"simbolo": "R$", "decimales": 2},
+        "CHF": {"simbolo": "CHF ", "decimales": 2},
+        "CNY": {"simbolo": "¥", "decimales": 2}
+    }
+}
+
+funcion _mayusculas(t) {
+    sea minusculas = "abcdefghijklmnopqrstuvwxyz"
+    sea mayusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    sea salida = ""
+    para i en 0..largo(t) {
+        sea letra = t[i]
+        para j en 0..26 { si minusculas[j] == letra { letra = mayusculas[j] } }
+        salida = salida + letra
+    }
+    retorna salida
+}
+
+funcion _tiene(mapa, clave) {
+    para k en claves(mapa) { si k == clave { retorna verdadero } }
+    retorna falso
+}
+
+funcion es_conocida(codigo) { retorna _tiene(_tabla(), _mayusculas(texto(codigo))) }
+
+funcion simbolo(codigo) {
+    sea clave = _mayusculas(texto(codigo))
+    si _tiene(_tabla(), clave) { retorna _tabla()[clave]["simbolo"] }
+    retorna clave + " "
+}
+
+funcion decimales(codigo) {
+    sea clave = _mayusculas(texto(codigo))
+    si _tiene(_tabla(), clave) { retorna _tabla()[clave]["decimales"] }
+    retorna 2
+}
+
+funcion _miles(entero) {
+    sea digitos = texto(entero)
+    sea salida = ""
+    para i en 0..largo(digitos) {
+        si i > 0 && (largo(digitos) - i) % 3 == 0 { salida = salida + "," }
+        salida = salida + digitos[i]
+    }
+    retorna salida
+}
+
+funcion formatear(codigo, monto) {
+    sea dec = decimales(codigo)
+    sea factor = 1
+    para i en 0..dec { factor = factor * 10 }
+    sea centavos = absoluto(monto) * factor + 0.5
+    sea total = matematicas.piso(centavos)
+    sea entero = matematicas.piso(total / factor)
+    sea resto = total % factor
+    sea salida = simbolo(codigo) + _miles(entero)
+    si dec > 0 {
+        sea fraccion = texto(resto)
+        mientras largo(fraccion) < dec { fraccion = "0" + fraccion }
+        salida = salida + "." + fraccion
+    }
+    si monto < 0 { retorna "-" + salida }
+    retorna salida
+}
+
+sea symbol = simbolo
+sea format = formatear
+sea decimals = decimales
+sea is_known = es_conocida
+
+prueba "monedas-datos" {
+    afirma simbolo("USD") == "$"
+    afirma simbolo("eur") == "€"
+    afirma decimales("JPY") == 0
+    afirma decimales("USD") == 2
+    afirma es_conocida("DOP") == verdadero
+    afirma es_conocida("XXX") == falso
+    afirma formatear("USD", 1234.5) == "$1,234.50"
+    afirma formatear("USD", 10) == "$10.00"
+    afirma formatear("JPY", 1500) == "¥1,500"
+    afirma formatear("USD", 0 - 5.25) == "-$5.25"
+    afirma symbol("GBP") == "£"
+    afirma format("EUR", 99.9) == "€99.90"
+    afirma is_known("MXN") == verdadero
+}

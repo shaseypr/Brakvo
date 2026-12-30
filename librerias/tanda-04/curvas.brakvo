@@ -1,0 +1,78 @@
+// brakvo:es
+// modulo: curvas | curves | funciones: bezier=bezier,puntos=points,catmull=catmull_rom,longitud=length
+// Curvas Bezier cubica y Catmull-Rom por formulas; puntos son listas [x, y].
+usar "matematicas"
+
+funcion _limitar01(t) {
+    retorna minimo(1, maximo(0, t))
+}
+
+funcion bezier(p0, p1, p2, p3, t) {
+    sea u = _limitar01(t)
+    sea v = 1 - u
+    sea a = v * v * v
+    sea b = 3 * v * v * u
+    sea c = 3 * v * u * u
+    sea d = u * u * u
+    retorna [
+        a * p0[0] + b * p1[0] + c * p2[0] + d * p3[0],
+        a * p0[1] + b * p1[1] + c * p2[1] + d * p3[1]
+    ]
+}
+
+funcion puntos(p0, p1, p2, p3, n) {
+    sea salida = []
+    si n < 1 { retorna [p0] }
+    para i en 0..n + 1 {
+        agregar(salida, bezier(p0, p1, p2, p3, i / n))
+    }
+    retorna salida
+}
+
+funcion catmull(p0, p1, p2, p3, t) {
+    sea u = _limitar01(t)
+    sea u2 = u * u
+    sea u3 = u2 * u
+    sea salida = []
+    para eje en 0..2 {
+        sea valor = 0.5 * ((2 * p1[eje]) + (-p0[eje] + p2[eje]) * u +
+            (2 * p0[eje] - 5 * p1[eje] + 4 * p2[eje] - p3[eje]) * u2 +
+            (-p0[eje] + 3 * p1[eje] - 3 * p2[eje] + p3[eje]) * u3)
+        agregar(salida, valor)
+    }
+    retorna salida
+}
+
+funcion longitud(p0, p1, p2, p3, n) {
+    sea lista = puntos(p0, p1, p2, p3, n)
+    sea total = 0
+    para i en 1..largo(lista) {
+        sea dx = lista[i][0] - lista[i - 1][0]
+        sea dy = lista[i][1] - lista[i - 1][1]
+        total = total + matematicas.raiz(dx * dx + dy * dy)
+    }
+    retorna total
+}
+
+sea points = puntos
+sea catmull_rom = catmull
+sea length = longitud
+
+prueba "curvas" {
+    sea a = [0, 0]
+    sea b = [1, 0]
+    sea c = [2, 0]
+    sea d = [3, 0]
+    afirma bezier(a, b, c, d, 0)[0] == 0
+    afirma bezier(a, b, c, d, 1)[0] == 3
+    afirma bezier(a, b, c, d, 0.5)[0] == 1.5
+    sea lista = puntos(a, b, c, d, 4)
+    afirma largo(lista) == 5
+    afirma lista[2][0] == 1.5
+    afirma catmull(a, b, c, d, 0)[0] == 1
+    afirma catmull(a, b, c, d, 1)[0] == 2
+    afirma catmull(a, b, c, d, 0.5)[0] == 1.5
+    afirma absoluto(longitud(a, b, c, d, 10) - 3) < 0.001
+    afirma points(a, b, c, d, 2)[1][0] == 1.5
+    afirma length(a, b, c, d, 10) > 2.9
+}

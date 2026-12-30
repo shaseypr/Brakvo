@@ -1,0 +1,53 @@
+// brakvo:es
+// modulo: texturas | textures | funciones: damero=checker,rayas=stripes,ruido=noise,ladrillo=brick
+// Texturas procedurales por pixel: damero, rayas, ruido con semilla y ladrillo.
+usar "matematicas"
+
+funcion _celda(valor, tamano) {
+    si tamano <= 0 { retorna 0 }
+    retorna matematicas.piso(valor / tamano)
+}
+
+funcion damero(x, y, tamano) {
+    sea suma = _celda(x, tamano) + _celda(y, tamano)
+    retorna suma % 2 == 0
+}
+
+funcion rayas(x, ancho) {
+    retorna _celda(x, ancho) % 2 == 0
+}
+
+funcion ruido(x, y, semilla) {
+    sea h = (x * 73 + y * 149 + semilla * 31) % 1000
+    si h < 0 { h = h + 1000 }
+    retorna h / 1000
+}
+
+funcion ladrillo(x, y, ancho, alto) {
+    si ancho <= 0 || alto <= 0 { retorna falso }
+    retorna x % ancho == 0 || y % alto == 0
+}
+
+sea checker = damero
+sea stripes = rayas
+sea noise = ruido
+sea brick = ladrillo
+
+prueba "texturas" {
+    afirma damero(0, 0, 10) == verdadero
+    afirma damero(10, 0, 10) == falso
+    afirma damero(10, 10, 10) == verdadero
+    afirma damero(5, 15, 10) == falso
+    afirma rayas(0, 8) == verdadero
+    afirma rayas(8, 8) == falso
+    afirma rayas(16, 8) == verdadero
+    afirma ruido(0, 0, 0) == 0
+    afirma ruido(1, 0, 0) == 0.073
+    afirma ruido(3, 4, 7) == ruido(3, 4, 7)
+    afirma ruido(3, 4, 7) >= 0 && ruido(3, 4, 7) < 1
+    afirma ladrillo(0, 5, 20, 10) == verdadero
+    afirma ladrillo(5, 10, 20, 10) == verdadero
+    afirma ladrillo(5, 5, 20, 10) == falso
+    afirma checker(0, 0, 4) == verdadero
+    afirma noise(1, 0, 0) == 0.073
+}

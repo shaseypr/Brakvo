@@ -1,0 +1,74 @@
+// brakvo:es
+// modulo: distancia-texto | text-distance | funciones: levenshtein=levenshtein,hamming=hamming,similitud=similarity,prefijo_comun=common_prefix
+// Distancias Levenshtein y Hamming, similitud de texto.
+
+funcion levenshtein(a, b) {
+    sea fila = []
+    para j en 0..largo(b) + 1 {
+        agregar(fila, j)
+    }
+    si largo(a) == 0 { retorna largo(b) }
+    para i en 1..largo(a) + 1 {
+        sea anterior = fila[0]
+        fila[0] = i
+        si largo(b) >= 1 {
+        para j en 1..largo(b) + 1 {
+            sea guardado = fila[j]
+            sea costo = 1
+            si a[i - 1] == b[j - 1] { costo = 0 }
+            sea mejor = fila[j] + 1
+            si fila[j - 1] + 1 < mejor { mejor = fila[j - 1] + 1 }
+            si anterior + costo < mejor { mejor = anterior + costo }
+            fila[j] = mejor
+            anterior = guardado
+        }
+        }
+    }
+    retorna fila[largo(b)]
+}
+
+funcion hamming(a, b) {
+    si largo(a) != largo(b) { retorna -1 }
+    sea total = 0
+    si largo(a) == 0 { retorna 0 }
+    para i en 0..largo(a) {
+        si a[i] != b[i] { total = total + 1 }
+    }
+    retorna total
+}
+
+funcion similitud(a, b) {
+    sea mayor = maximo(largo(a), largo(b))
+    si mayor == 0 { retorna 100 }
+    retorna (1 - levenshtein(a, b) / mayor) * 100
+}
+
+funcion prefijo_comun(a, b) {
+    sea limite = minimo(largo(a), largo(b))
+    sea i = 0
+    mientras i < limite && a[i] == b[i] {
+        i = i + 1
+    }
+    retorna a[0..i]
+}
+
+sea similarity = similitud
+sea common_prefix = prefijo_comun
+
+prueba "distancia-texto" {
+    afirma levenshtein("casa", "casa") == 0
+    afirma levenshtein("casa", "caza") == 1
+    afirma levenshtein("kitten", "sitting") == 3
+    afirma levenshtein("", "abc") == 3
+    afirma levenshtein("abc", "") == 3
+    afirma hamming("casa", "caza") == 1
+    afirma hamming("abc", "abc") == 0
+    afirma hamming("abc", "abcd") == -1
+    afirma similitud("casa", "casa") == 100
+    afirma similitud("", "") == 100
+    afirma absoluto(similitud("casa", "caza") - 75) < 0.001
+    afirma prefijo_comun("brakvo", "bravo") == "bra"
+    afirma prefijo_comun("hola", "adios") == ""
+    afirma similarity("abc", "abc") == 100
+    afirma common_prefix("playlists", "playa") == "play"
+}

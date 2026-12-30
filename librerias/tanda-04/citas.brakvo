@@ -1,0 +1,71 @@
+// brakvo:es
+// modulo: citas | appointments | funciones: choca=conflicts,hay_choque=has_conflict,ordenar=sort,huecos=free_slots
+// Citas con inicio/fin en horas: choque de horarios y huecos libres.
+
+funcion choca(a, b) {
+    retorna a["inicio"] < b["fin"] && b["inicio"] < a["fin"]
+}
+
+funcion hay_choque(citas, nueva) {
+    para c en citas {
+        si choca(c, nueva) { retorna verdadero }
+    }
+    retorna falso
+}
+
+funcion ordenar(citas) {
+    sea salida = []
+    para c en citas { agregar(salida, c) }
+    sea n = largo(salida)
+    para i en 0..n {
+        para j en 0..n - 1 {
+            si salida[j]["inicio"] > salida[j + 1]["inicio"] {
+                sea tmp = salida[j]
+                salida[j] = salida[j + 1]
+                salida[j + 1] = tmp
+            }
+        }
+    }
+    retorna salida
+}
+
+funcion huecos(citas, dia_inicio, dia_fin) {
+    sea ordenadas = ordenar(citas)
+    sea salida = []
+    sea cursor = dia_inicio
+    para c en ordenadas {
+        si c["inicio"] > cursor {
+            agregar(salida, {"inicio": cursor, "fin": minimo(c["inicio"], dia_fin)})
+        }
+        si c["fin"] > cursor { cursor = c["fin"] }
+    }
+    si cursor < dia_fin {
+        agregar(salida, {"inicio": cursor, "fin": dia_fin})
+    }
+    retorna salida
+}
+
+sea conflicts = choca
+sea has_conflict = hay_choque
+sea sort = ordenar
+sea free_slots = huecos
+
+prueba "citas" {
+    sea a = {"inicio": 9, "fin": 10}
+    sea b = {"inicio": 10, "fin": 11}
+    sea c = {"inicio": 9.5, "fin": 10.5}
+    afirma choca(a, b) == falso
+    afirma choca(a, c) == verdadero
+    afirma hay_choque([a, b], c) == verdadero
+    afirma hay_choque([a], b) == falso
+    sea ordenadas = ordenar([b, a])
+    afirma ordenadas[0]["inicio"] == 9
+    afirma ordenadas[1]["inicio"] == 10
+    sea libres = huecos([a, b], 8, 12)
+    afirma largo(libres) == 2
+    afirma libres[0] == {"inicio": 8, "fin": 9}
+    afirma libres[1] == {"inicio": 11, "fin": 12}
+    afirma huecos([], 8, 12) == [{"inicio": 8, "fin": 12}]
+    afirma conflicts(a, c) == verdadero
+    afirma sort([b, a])[0]["inicio"] == 9
+}

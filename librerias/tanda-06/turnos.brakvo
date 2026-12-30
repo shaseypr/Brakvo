@@ -1,0 +1,46 @@
+// brakvo:es
+// modulo: turnos | shifts | funciones: horas=shift_hours,es_nocturno=is_night_shift,solape_horas=overlap_hours,horas_semanales=weekly_hours,pago_turno=shift_pay
+// Turnos: horas incluyendo nocturnos que cruzan medianoche y solape.
+
+funcion horas(inicio, fin) {
+    si fin > inicio { retorna fin - inicio }
+    retorna fin + 24 - inicio
+}
+
+funcion es_nocturno(inicio, fin) {
+    retorna inicio >= 18 || inicio < 6
+}
+
+funcion solape_horas(inicio1, fin1, inicio2, fin2) {
+    sea desde = maximo(inicio1, inicio2)
+    sea hasta = minimo(fin1, fin2)
+    retorna maximo(0, hasta - desde)
+}
+
+funcion horas_semanales(horas_dia, dias) {
+    retorna horas_dia * dias
+}
+
+funcion pago_turno(inicio, fin, tarifa_hora) {
+    retorna horas(inicio, fin) * tarifa_hora
+}
+
+sea shift_hours = horas
+sea is_night_shift = es_nocturno
+sea overlap_hours = solape_horas
+sea weekly_hours = horas_semanales
+sea shift_pay = pago_turno
+
+prueba "turnos" {
+    afirma horas(9, 17) == 8
+    afirma horas(22, 6) == 8
+    afirma horas(14, 23) == 9
+    afirma es_nocturno(22, 6) == verdadero
+    afirma es_nocturno(9, 17) == falso
+    afirma solape_horas(9, 17, 12, 20) == 5
+    afirma solape_horas(9, 12, 13, 17) == 0
+    afirma horas_semanales(8, 5) == 40
+    afirma pago_turno(22, 6, 15) == 120
+    afirma shift_hours(6, 14) == 8
+    afirma overlap_hours(8, 16, 8, 16) == 8
+}

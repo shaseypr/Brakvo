@@ -1,0 +1,57 @@
+// brakvo:es
+// modulo: vehiculos-3d | vehicles-3d | funciones: posicion_ruedas=wheel_positions,inclinacion_lateral=lean,compresion_suspension=suspension_compression,alcance_faros=headlight_range,altura_suspension=ride_height,angulo_direccion=steering_angle
+// Vehiculos 3D: ruedas, inclinacion en curva, suspension y faros.
+usar "matematicas"
+
+funcion posicion_ruedas(ancho, distancia_ejes) {
+    sea mitad_ancho = ancho / 2
+    sea mitad_ejes = distancia_ejes / 2
+    retorna [[-mitad_ancho, mitad_ejes], [mitad_ancho, mitad_ejes], [-mitad_ancho, -mitad_ejes], [mitad_ancho, -mitad_ejes]]
+}
+
+funcion inclinacion_lateral(velocidad, radio_curva) {
+    si radio_curva == 0 { retorna 0 }
+    retorna velocidad * velocidad / radio_curva
+}
+
+funcion compresion_suspension(carga, rigidez) {
+    si rigidez == 0 { retorna 0 }
+    retorna carga / rigidez
+}
+
+funcion alcance_faros(intensidad, atenuacion) {
+    si atenuacion <= 0 || intensidad < 0 { retorna 0 }
+    retorna matematicas.raiz(intensidad / atenuacion)
+}
+
+funcion altura_suspension(altura_libre, compresion) {
+    retorna maximo(0, altura_libre - compresion)
+}
+
+funcion angulo_direccion(angulo_volante, relacion) {
+    si relacion == 0 { retorna 0 }
+    retorna angulo_volante / relacion
+}
+
+sea wheel_positions = posicion_ruedas
+sea lean = inclinacion_lateral
+sea suspension_compression = compresion_suspension
+sea headlight_range = alcance_faros
+sea ride_height = altura_suspension
+sea steering_angle = angulo_direccion
+
+prueba "vehiculos-3d" {
+    sea ruedas = posicion_ruedas(2, 3)
+    afirma largo(ruedas) == 4
+    afirma ruedas[0][0] == -1 && ruedas[0][1] == 1.5
+    afirma ruedas[3][0] == 1 && ruedas[3][1] == -1.5
+    afirma inclinacion_lateral(10, 50) == 2
+    afirma inclinacion_lateral(10, 0) == 0
+    afirma compresion_suspension(400, 100) == 4
+    afirma alcance_faros(10000, 100) == 10
+    afirma altura_suspension(15, 4) == 11
+    afirma altura_suspension(3, 9) == 0
+    afirma angulo_direccion(360, 12) == 30
+    afirma wheel_positions(2, 4)[1][0] == 1 && wheel_positions(2, 4)[1][1] == 2
+    afirma headlight_range(400, 1) == 20
+}

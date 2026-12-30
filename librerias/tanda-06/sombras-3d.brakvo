@@ -1,0 +1,109 @@
+// brakvo:es
+// modulo: sombras-3d | shadows-3d | funciones: longitud_sombra=shadow_length,direccion_sombra=shadow_direction,opacidad=opacity,desplazamiento=offset,suavidad=softness
+// Sombras 3D: longitud, direccion, opacidad y desplazamiento.
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea g = x / 2
+    si g < 1 { g = 1 }
+    para i en 0..30 { g = (g + x / g) / 2 }
+    retorna g
+}
+funcion _ln(x) {
+    si x <= 0 { retorna 0 }
+    sea m = x
+    sea k = 0
+    mientras m >= 2 { m = m / 2; k = k + 1 }
+    mientras m < 0.5 { m = m * 2; k = k - 1 }
+    sea y = (m - 1) / (m + 1)
+    sea y2 = y * y
+    sea termino = y
+    sea suma = 0
+    para i en 0..20 {
+        suma = suma + termino / (2 * i + 1)
+        termino = termino * y2
+    }
+    retorna 2 * suma + k * 0.6931471805599453
+}
+funcion _exp(x) {
+    sea v = maximo(-20, minimo(20, x)) / 16
+    sea termino = 1
+    sea suma = 1
+    para i en 1..20 {
+        termino = termino * v / i
+        suma = suma + termino
+    }
+    para i en 0..4 { suma = suma * suma }
+    retorna suma
+}
+funcion _pot(a, b) {
+    si a <= 0 { retorna 0 }
+    retorna _exp(b * _ln(a))
+}
+funcion _sen(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = v
+    sea suma = v
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i) * (2 * i + 1))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _cos(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = 1
+    sea suma = 1
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i - 1) * (2 * i))
+        suma = suma + termino
+    }
+    retorna suma
+}
+
+funcion longitud_sombra(altura, elevacion_grados) {
+    sea e = maximo(1, minimo(89, elevacion_grados)) * 3.141592653589793 / 180
+    retorna maximo(0, altura) / (_sen(e) / _cos(e))
+}
+funcion direccion_sombra(azimut_grados) {
+    sea a = azimut_grados + 180
+    mientras a >= 360 { a = a - 360 }
+    mientras a < 0 { a = a + 360 }
+    retorna a
+}
+funcion opacidad(distancia, radio_luz) {
+    si radio_luz <= 0 { retorna 0 }
+    retorna maximo(0, minimo(1, 1 - distancia / (radio_luz * 2)))
+}
+funcion desplazamiento(altura, elevacion_grados, azimut_grados) {
+    sea largo_s = longitud_sombra(altura, elevacion_grados)
+    sea a = direccion_sombra(azimut_grados) * 3.141592653589793 / 180
+    retorna [largo_s * _sen(a), largo_s * _cos(a)]
+}
+funcion suavidad(distancia, tamano_luz) {
+    si distancia <= 0 { retorna 0 }
+    retorna maximo(0, minimo(1, tamano_luz / distancia))
+}
+sea shadow_length = longitud_sombra
+sea shadow_direction = direccion_sombra
+sea opacity = opacidad
+sea offset = desplazamiento
+sea softness = suavidad
+prueba "sombras-3d" {
+    afirma absoluto(longitud_sombra(10, 45) - 10) < 0.001
+    afirma longitud_sombra(0, 45) == 0
+    afirma direccion_sombra(0) == 180
+    afirma direccion_sombra(270) == 90
+    afirma opacidad(0, 10) == 1
+    afirma opacidad(10, 10) == 0.5
+    afirma opacidad(30, 10) == 0
+    sea d = desplazamiento(10, 45, 0)
+    afirma absoluto(d[0]) < 0.001
+    afirma absoluto(d[1] + 10) < 0.001
+    afirma suavidad(10, 5) == 0.5
+    afirma shadow_direction(180) == 0
+}

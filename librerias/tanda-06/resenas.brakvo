@@ -1,0 +1,48 @@
+// brakvo:es
+// modulo: resenas | reviews | funciones: promedio=average,distribucion=distribution,porcentaje_positivas=positive_percent,porcentaje_negativas=negative_percent,resumen=summary
+// Resenas: promedio, distribucion por estrellas y resumen.
+funcion promedio(estrellas) {
+    si largo(estrellas) == 0 { retorna 0 }
+    sea s = 0
+    para e en estrellas { s = s + maximo(1, minimo(5, e)) }
+    retorna s / largo(estrellas)
+}
+funcion distribucion(estrellas) {
+    sea d = [0, 0, 0, 0, 0]
+    para e en estrellas {
+        sea v = entero(maximo(1, minimo(5, e)))
+        d[v - 1] = d[v - 1] + 1
+    }
+    retorna d
+}
+funcion porcentaje_positivas(estrellas) {
+    si largo(estrellas) == 0 { retorna 0 }
+    sea c = 0
+    para e en estrellas { si e >= 4 { c = c + 1 } }
+    retorna c * 100 / largo(estrellas)
+}
+funcion porcentaje_negativas(estrellas) {
+    si largo(estrellas) == 0 { retorna 0 }
+    sea c = 0
+    para e en estrellas { si e <= 2 { c = c + 1 } }
+    retorna c * 100 / largo(estrellas)
+}
+funcion resumen(estrellas) {
+    retorna {"total": largo(estrellas), "promedio": promedio(estrellas), "positivas": porcentaje_positivas(estrellas), "negativas": porcentaje_negativas(estrellas), "distribucion": distribucion(estrellas)}
+}
+sea average = promedio
+sea distribution = distribucion
+sea positive_percent = porcentaje_positivas
+sea negative_percent = porcentaje_negativas
+sea summary = resumen
+prueba "resenas" {
+    afirma promedio([5, 4, 3]) == 4
+    afirma promedio([]) == 0
+    afirma distribucion([5, 5, 4, 1, 3]) == [1, 0, 1, 1, 2]
+    afirma porcentaje_positivas([5, 4, 3, 2]) == 50
+    afirma porcentaje_negativas([5, 4, 3, 2, 1]) == 40
+    afirma resumen([5, 5])["promedio"] == 5
+    afirma resumen([5, 5])["total"] == 2
+    afirma average([2, 4]) == 3
+    afirma distribution([1, 1]) == [2, 0, 0, 0, 0]
+}

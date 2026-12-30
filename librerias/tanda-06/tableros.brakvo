@@ -1,0 +1,62 @@
+// brakvo:es
+// modulo: tableros | boards | funciones: indice_celda=cell_index,coordenadas=coordinates,vecinos=neighbors,es_borde=is_edge,esta_dentro=is_inside,distancia_manhattan=manhattan_distance
+// Tableros: indice, coordenadas, vecinos ortogonales y borde.
+
+funcion indice_celda(fila, columna, columnas) {
+    retorna fila * columnas + columna
+}
+
+funcion coordenadas(indice, columnas) {
+    si columnas <= 0 { retorna [0, 0] }
+    retorna [entero(indice / columnas), indice % columnas]
+}
+
+funcion esta_dentro(fila, columna, filas, columnas) {
+    retorna fila >= 0 && fila < filas && columna >= 0 && columna < columnas
+}
+
+funcion vecinos(fila, columna, filas, columnas) {
+    sea salida = []
+    sea direcciones = [[-1, 0], [1, 0], [0, -1], [0, 1]]
+    para direccion en direcciones {
+        sea nueva_fila = fila + direccion[0]
+        sea nueva_columna = columna + direccion[1]
+        si esta_dentro(nueva_fila, nueva_columna, filas, columnas) {
+            agregar(salida, [nueva_fila, nueva_columna])
+        }
+    }
+    retorna salida
+}
+
+funcion es_borde(fila, columna, filas, columnas) {
+    si !esta_dentro(fila, columna, filas, columnas) { retorna falso }
+    retorna fila == 0 || columna == 0 || fila == filas - 1 || columna == columnas - 1
+}
+
+funcion distancia_manhattan(fila_a, columna_a, fila_b, columna_b) {
+    retorna absoluto(fila_b - fila_a) + absoluto(columna_b - columna_a)
+}
+
+sea cell_index = indice_celda
+sea coordinates = coordenadas
+sea neighbors = vecinos
+sea is_edge = es_borde
+sea is_inside = esta_dentro
+sea manhattan_distance = distancia_manhattan
+
+prueba "tableros" {
+    afirma indice_celda(2, 3, 8) == 19
+    afirma coordenadas(19, 8) == [2, 3]
+    afirma coordenadas(0, 8) == [0, 0]
+    afirma largo(vecinos(1, 1, 3, 3)) == 4
+    afirma largo(vecinos(0, 0, 3, 3)) == 2
+    afirma vecinos(0, 0, 3, 3) == [[1, 0], [0, 1]]
+    afirma es_borde(0, 1, 3, 3) == verdadero
+    afirma es_borde(1, 1, 3, 3) == falso
+    afirma es_borde(9, 9, 3, 3) == falso
+    afirma esta_dentro(2, 2, 3, 3) == verdadero
+    afirma esta_dentro(3, 0, 3, 3) == falso
+    afirma distancia_manhattan(0, 0, 2, 3) == 5
+    afirma cell_index(1, 1, 3) == 4
+    afirma neighbors(1, 1, 3, 3)[0] == [0, 1]
+}

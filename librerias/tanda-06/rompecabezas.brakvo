@@ -1,0 +1,65 @@
+// brakvo:es
+// modulo: rompecabezas | puzzles | funciones: cantidad_piezas=piece_count,dificultad=difficulty,tiempo_estimado=estimated_time,piezas_borde=edge_pieces,avance=progress,restantes=remaining
+// Rompecabezas: piezas segun tamano, dificultad y tiempo estimado.
+
+funcion _techo_division(a, b) {
+    si b <= 0 { retorna 0 }
+    retorna entero((a + b - 1) / b)
+}
+
+funcion cantidad_piezas(ancho, alto, tamano_pieza) {
+    si tamano_pieza <= 0 { retorna 0 }
+    retorna _techo_division(ancho, tamano_pieza) * _techo_division(alto, tamano_pieza)
+}
+
+funcion dificultad(piezas) {
+    si piezas < 100 { retorna "facil" }
+    si piezas < 500 { retorna "media" }
+    si piezas < 1000 { retorna "dificil" }
+    retorna "experto"
+}
+
+funcion tiempo_estimado(piezas, piezas_por_hora) {
+    si piezas_por_hora <= 0 { retorna 0 }
+    retorna piezas / piezas_por_hora
+}
+
+funcion piezas_borde(piezas_ancho, piezas_alto) {
+    si piezas_ancho < 2 || piezas_alto < 2 { retorna piezas_ancho * piezas_alto }
+    retorna 2 * piezas_ancho + 2 * piezas_alto - 4
+}
+
+funcion avance(colocadas, total) {
+    si total <= 0 { retorna 0 }
+    retorna maximo(0, minimo(1, colocadas / total))
+}
+
+funcion restantes(colocadas, total) {
+    retorna maximo(0, total - colocadas)
+}
+
+sea piece_count = cantidad_piezas
+sea difficulty = dificultad
+sea estimated_time = tiempo_estimado
+sea edge_pieces = piezas_borde
+sea progress = avance
+sea remaining = restantes
+
+prueba "rompecabezas" {
+    afirma cantidad_piezas(100, 60, 10) == 60
+    afirma cantidad_piezas(90, 50, 20) == 15
+    afirma cantidad_piezas(100, 60, 0) == 0
+    afirma dificultad(50) == "facil"
+    afirma dificultad(300) == "media"
+    afirma dificultad(750) == "dificil"
+    afirma dificultad(2000) == "experto"
+    afirma tiempo_estimado(500, 100) == 5
+    afirma tiempo_estimado(500, 0) == 0
+    afirma piezas_borde(10, 6) == 28
+    afirma avance(25, 100) == 0.25
+    afirma avance(150, 100) == 1
+    afirma restantes(30, 100) == 70
+    afirma restantes(120, 100) == 0
+    afirma piece_count(50, 50, 10) == 25
+    afirma difficulty(100) == "media"
+}

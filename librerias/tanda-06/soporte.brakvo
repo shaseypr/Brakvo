@@ -1,0 +1,47 @@
+// brakvo:es
+// modulo: soporte | support | funciones: nivel_urgencia=urgency_level,horas_sla=sla_hours,cumple_sla=meets_sla,satisfaccion=satisfaction,promedio_respuesta=avg_response
+// Soporte: urgencia, SLA y satisfaccion.
+funcion nivel_urgencia(impacto, clientes) {
+    sea p = impacto * 20 + minimo(40, clientes)
+    si p >= 90 { retorna "critica" }
+    si p >= 65 { retorna "alta" }
+    si p >= 40 { retorna "media" }
+    retorna "baja"
+}
+funcion horas_sla(urgencia) {
+    si urgencia == "critica" { retorna 1 }
+    si urgencia == "alta" { retorna 4 }
+    si urgencia == "media" { retorna 24 }
+    retorna 72
+}
+funcion cumple_sla(urgencia, horas) {
+    retorna horas <= horas_sla(urgencia)
+}
+funcion satisfaccion(buenas, total) {
+    si total <= 0 { retorna 0 }
+    retorna maximo(0, minimo(100, buenas * 100 / total))
+}
+funcion promedio_respuesta(horas_lista) {
+    si largo(horas_lista) == 0 { retorna 0 }
+    sea s = 0
+    para h en horas_lista { s = s + maximo(0, h) }
+    retorna s / largo(horas_lista)
+}
+sea urgency_level = nivel_urgencia
+sea sla_hours = horas_sla
+sea meets_sla = cumple_sla
+sea satisfaction = satisfaccion
+sea avg_response = promedio_respuesta
+prueba "soporte" {
+    afirma nivel_urgencia(3, 30) == "critica"
+    afirma nivel_urgencia(2, 10) == "media"
+    afirma nivel_urgencia(1, 0) == "baja"
+    afirma horas_sla("alta") == 4
+    afirma horas_sla("otra") == 72
+    afirma cumple_sla("media", 24) == verdadero
+    afirma cumple_sla("critica", 2) == falso
+    afirma satisfaccion(9, 10) == 90
+    afirma promedio_respuesta([2, 4, 6]) == 4
+    afirma sla_hours("critica") == 1
+    afirma satisfaction(0, 0) == 0
+}

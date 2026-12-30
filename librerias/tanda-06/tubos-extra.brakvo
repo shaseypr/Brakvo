@@ -1,0 +1,150 @@
+// brakvo:es
+// modulo: tubos-extra | extra-tubes | funciones: longitud_curva=curve_length,punto_curva=curve_point,marco_tubo=tube_frame,volumen_tubo=tube_volume,superficie_tubo=tube_surface
+// Tubos sobre curvas: longitud, punto, marco, volumen y superficie.
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea g = x / 2
+    si g < 1 { g = 1 }
+    para i en 0..40 { g = (g + x / g) / 2 }
+    sea r = entero(g + 0.5)
+    si r * r == x { retorna r }
+    retorna g
+}
+funcion _seno(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = v
+    sea suma = v
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i) * (2 * i + 1))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _coseno(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = 1
+    sea suma = 1
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i - 1) * (2 * i))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _tangente(x) {
+    sea c = _coseno(x)
+    si absoluto(c) < 0.000000000001 { retorna 0 }
+    retorna _seno(x) / c
+}
+funcion _hipotenusa(a, b) { retorna _raiz(a * a + b * b) }
+funcion _exp(x) {
+    sea v = maximo(-20, minimo(20, x)) / 16
+    sea termino = 1
+    sea suma = 1
+    para i en 1..15 {
+        termino = termino * v / i
+        suma = suma + termino
+    }
+    para i en 0..4 { suma = suma * suma }
+    retorna suma
+}
+funcion _ln(x) {
+    si x <= 0 { retorna 0 }
+    sea m = x
+    sea k = 0
+    mientras m >= 2 { m = m / 2; k = k + 1 }
+    mientras m < 0.5 { m = m * 2; k = k - 1 }
+    sea y = (m - 1) / (m + 1)
+    sea y2 = y * y
+    sea termino = y
+    sea suma = 0
+    para i en 0..20 {
+        suma = suma + termino / (2 * i + 1)
+        termino = termino * y2
+    }
+    retorna 2 * suma + k * 0.6931471805599453
+}
+
+
+funcion _distancia(a, b) {
+    sea dx = b[0] - a[0]
+    sea dy = b[1] - a[1]
+    sea dz = b[2] - a[2]
+    retorna _raiz(dx * dx + dy * dy + dz * dz)
+}
+
+funcion longitud_curva(puntos) {
+    sea n = largo(puntos)
+    si n < 2 { retorna 0 }
+    sea suma = 0
+    para i en 0..(n - 1) {
+        suma = suma + _distancia(puntos[i], puntos[i + 1])
+    }
+    retorna suma
+}
+
+funcion punto_curva(puntos, t) {
+    sea n = largo(puntos)
+    si n == 0 { retorna [0, 0, 0] }
+    si n == 1 { retorna puntos[0] }
+    sea f = minimo(1, maximo(0, t)) * (n - 1)
+    sea i = minimo(n - 2, entero(f))
+    sea local = f - i
+    sea a = puntos[i]
+    sea b = puntos[i + 1]
+    retorna [a[0] + (b[0] - a[0]) * local, a[1] + (b[1] - a[1]) * local, a[2] + (b[2] - a[2]) * local]
+}
+
+funcion _cruce(a, b) {
+    retorna [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
+}
+
+funcion _normalizar(v) {
+    sea m = _raiz(v[0] * v[0] + v[1] * v[1] + v[2] * v[2])
+    si m == 0 { retorna [0, 0, 0] }
+    retorna [v[0] / m, v[1] / m, v[2] / m]
+}
+
+funcion marco_tubo(direccion) {
+    sea d = _normalizar(direccion)
+    sea eje = [0, 1, 0]
+    si absoluto(d[1]) >= 0.9 { eje = [1, 0, 0] }
+    sea normal = _normalizar(_cruce(d, eje))
+    sea binormal = _cruce(d, normal)
+    retorna {"normal": normal, "binormal": binormal}
+}
+
+funcion volumen_tubo(radio, longitud) {
+    si radio <= 0 || longitud <= 0 { retorna 0 }
+    retorna 3.141592653589793 * radio * radio * longitud
+}
+
+funcion superficie_tubo(radio, longitud) {
+    si radio <= 0 || longitud <= 0 { retorna 0 }
+    retorna 2 * 3.141592653589793 * radio * longitud
+}
+
+sea curve_length = longitud_curva
+sea curve_point = punto_curva
+sea tube_frame = marco_tubo
+sea tube_volume = volumen_tubo
+sea tube_surface = superficie_tubo
+
+prueba "tubos-extra" {
+    afirma longitud_curva([[0, 0, 0], [3, 0, 0], [3, 4, 0]]) == 7
+    afirma longitud_curva([[0, 0, 0]]) == 0
+    afirma punto_curva([[0, 0, 0], [10, 0, 0]], 0.5)[0] == 5
+    afirma punto_curva([[0, 0, 0], [10, 0, 0]], 1)[0] == 10
+    afirma punto_curva([], 0.5)[0] == 0
+    sea marco = marco_tubo([0, 0, 1])
+    afirma marco["normal"][0] == -1 && marco["normal"][1] == 0
+    afirma marco["binormal"][0] == 0 && marco["binormal"][1] == -1
+    afirma absoluto(volumen_tubo(1, 2) - 6.283185307179586) < 0.01
+    afirma absoluto(superficie_tubo(1, 2) - 12.566370614359172) < 0.01
+    afirma curve_length([[0, 0, 0], [0, 3, 4]]) == 5
+    afirma tube_frame([0, 0, 2])["normal"][0] == -1
+}

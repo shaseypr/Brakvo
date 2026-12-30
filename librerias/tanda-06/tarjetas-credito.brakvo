@@ -1,0 +1,56 @@
+// brakvo:es
+// modulo: tarjetas-credito | credit-cards | funciones: uso=utilization,pago_minimo=minimum_payment,meses_a_saldar=months_to_payoff,credito_disponible=available_credit,es_saludable=is_healthy
+// Tarjetas de credito: uso del limite, pago minimo y meses a saldar.
+
+funcion _techo_div(a, b) {
+    sea q = entero(a / b)
+    si q * b < a { q = q + 1 }
+    retorna q
+}
+
+funcion uso(saldo, limite) {
+    si limite <= 0 { retorna 0 }
+    retorna saldo / limite * 100
+}
+
+funcion pago_minimo(saldo, pct) {
+    si saldo <= 0 { retorna 0 }
+    retorna minimo(saldo, maximo(25, saldo * pct / 100))
+}
+
+funcion meses_a_saldar(saldo, pago_mensual) {
+    si saldo <= 0 { retorna 0 }
+    si pago_mensual <= 0 { retorna 0 }
+    retorna _techo_div(saldo, pago_mensual)
+}
+
+funcion credito_disponible(limite, saldo) {
+    retorna maximo(0, limite - saldo)
+}
+
+funcion es_saludable(saldo, limite) {
+    retorna uso(saldo, limite) < 30
+}
+
+sea utilization = uso
+sea minimum_payment = pago_minimo
+sea months_to_payoff = meses_a_saldar
+sea available_credit = credito_disponible
+sea is_healthy = es_saludable
+
+prueba "tarjetas-credito" {
+    afirma uso(300, 1000) == 30
+    afirma uso(300, 0) == 0
+    afirma pago_minimo(1000, 3) == 30
+    afirma pago_minimo(100, 3) == 25
+    afirma pago_minimo(10, 3) == 10
+    afirma pago_minimo(0, 3) == 0
+    afirma meses_a_saldar(900, 300) == 3
+    afirma meses_a_saldar(1000, 300) == 4
+    afirma credito_disponible(1000, 300) == 700
+    afirma credito_disponible(1000, 1500) == 0
+    afirma es_saludable(200, 1000) == verdadero
+    afirma es_saludable(500, 1000) == falso
+    afirma utilization(500, 1000) == 50
+    afirma available_credit(2000, 500) == 1500
+}

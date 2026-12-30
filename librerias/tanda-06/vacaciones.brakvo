@@ -1,0 +1,44 @@
+// brakvo:es
+// modulo: vacaciones | vacations | funciones: acumulacion=accrual,disponibles=available_days,es_elegible=is_eligible,pago=vacation_pay,porcentaje_usado=percent_used
+// Vacaciones: acumulacion, dias disponibles, elegibilidad y pago.
+
+funcion acumulacion(meses, dias_por_mes) {
+    retorna maximo(0, meses) * dias_por_mes
+}
+
+funcion disponibles(dias_acumulados, dias_usados) {
+    retorna maximo(0, dias_acumulados - dias_usados)
+}
+
+funcion es_elegible(meses_trabajados, meses_minimos) {
+    retorna meses_trabajados >= meses_minimos
+}
+
+funcion pago(salario_diario, dias) {
+    retorna salario_diario * dias
+}
+
+funcion porcentaje_usado(dias_usados, dias_acumulados) {
+    si dias_acumulados <= 0 { retorna 0 }
+    retorna dias_usados / dias_acumulados * 100
+}
+
+sea accrual = acumulacion
+sea available_days = disponibles
+sea is_eligible = es_elegible
+sea vacation_pay = pago
+sea percent_used = porcentaje_usado
+
+prueba "vacaciones" {
+    afirma acumulacion(12, 1.25) == 15
+    afirma acumulacion(0, 1.25) == 0
+    afirma disponibles(15, 5) == 10
+    afirma disponibles(15, 20) == 0
+    afirma es_elegible(12, 12) == verdadero
+    afirma es_elegible(6, 12) == falso
+    afirma pago(100, 5) == 500
+    afirma porcentaje_usado(5, 20) == 25
+    afirma porcentaje_usado(5, 0) == 0
+    afirma accrual(6, 2) == 12
+    afirma available_days(20, 20) == 0
+}

@@ -1,0 +1,126 @@
+// brakvo:es
+// modulo: refraccion | refraction | funciones: seno_refractado=refracted_sine,angulo_refractado=refracted_angle,angulo_critico=critical_angle,reflexion_total=total_reflection,velocidad_en_medio=speed_in_medium
+// Refraccion: ley de Snell, angulo critico e indices. Angulos en grados.
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea g = x / 2
+    si g < 1 { g = 1 }
+    para i en 0..30 { g = (g + x / g) / 2 }
+    retorna g
+}
+funcion _ln(x) {
+    si x <= 0 { retorna 0 }
+    sea m = x
+    sea k = 0
+    mientras m >= 2 { m = m / 2; k = k + 1 }
+    mientras m < 0.5 { m = m * 2; k = k - 1 }
+    sea y = (m - 1) / (m + 1)
+    sea y2 = y * y
+    sea termino = y
+    sea suma = 0
+    para i en 0..20 {
+        suma = suma + termino / (2 * i + 1)
+        termino = termino * y2
+    }
+    retorna 2 * suma + k * 0.6931471805599453
+}
+funcion _exp(x) {
+    sea v = maximo(-20, minimo(20, x)) / 16
+    sea termino = 1
+    sea suma = 1
+    para i en 1..20 {
+        termino = termino * v / i
+        suma = suma + termino
+    }
+    para i en 0..4 { suma = suma * suma }
+    retorna suma
+}
+funcion _pot(a, b) {
+    si a <= 0 { retorna 0 }
+    retorna _exp(b * _ln(a))
+}
+funcion _sen(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = v
+    sea suma = v
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i) * (2 * i + 1))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _cos(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = 1
+    sea suma = 1
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i - 1) * (2 * i))
+        suma = suma + termino
+    }
+    retorna suma
+}
+
+funcion _atan(x) {
+    sea v = x
+    sea factor = 1
+    para i en 0..4 {
+        v = v / (1 + _raiz(1 + v * v))
+        factor = factor * 2
+    }
+    sea v2 = v * v
+    sea termino = v
+    sea suma = 0
+    para i en 0..12 {
+        si i - 2 * entero(i / 2) == 0 { suma = suma + termino / (2 * i + 1) }
+        sino { suma = suma - termino / (2 * i + 1) }
+        termino = termino * v2
+    }
+    retorna factor * suma
+}
+funcion _asin_grados(y) {
+    sea v = maximo(-1, minimo(1, y))
+    si absoluto(v) >= 1 { retorna 90 * v }
+    retorna _atan(v / _raiz(1 - v * v)) * 180 / 3.141592653589793
+}
+funcion seno_refractado(n1, n2, angulo_grados) {
+    si n2 <= 0 { retorna 0 }
+    retorna n1 * _sen(angulo_grados * 3.141592653589793 / 180) / n2
+}
+funcion angulo_refractado(n1, n2, angulo_grados) {
+    sea s = seno_refractado(n1, n2, angulo_grados)
+    si s > 1 { retorna -1 }
+    retorna _asin_grados(s)
+}
+funcion angulo_critico(n1, n2) {
+    si n1 <= n2 || n1 <= 0 { retorna -1 }
+    retorna _asin_grados(n2 / n1)
+}
+funcion reflexion_total(n1, n2, angulo_grados) {
+    retorna seno_refractado(n1, n2, angulo_grados) > 1
+}
+funcion velocidad_en_medio(indice) {
+    si indice <= 0 { retorna 0 }
+    retorna 299792458 / indice
+}
+sea refracted_sine = seno_refractado
+sea refracted_angle = angulo_refractado
+sea critical_angle = angulo_critico
+sea total_reflection = reflexion_total
+sea speed_in_medium = velocidad_en_medio
+prueba "refraccion" {
+    afirma absoluto(seno_refractado(1, 1, 30) - 0.5) < 0.001
+    afirma absoluto(angulo_refractado(1, 1, 30) - 30) < 0.001
+    afirma absoluto(angulo_refractado(1, 1.5, 0)) < 0.001
+    afirma angulo_refractado(1.5, 1, 60) == -1
+    afirma reflexion_total(1.5, 1, 60) == verdadero
+    afirma reflexion_total(1, 1.5, 60) == falso
+    afirma absoluto(angulo_critico(1.41421356, 1) - 45) < 0.01
+    afirma angulo_critico(1, 1.5) == -1
+    afirma velocidad_en_medio(1) == 299792458
+    afirma absoluto(critical_angle(2, 1) - 30) < 0.001
+}

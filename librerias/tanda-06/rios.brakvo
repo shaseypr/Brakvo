@@ -1,0 +1,118 @@
+// brakvo:es
+// modulo: rios | rivers | funciones: caudal=flow,velocidad_manning=manning_velocity,radio_hidraulico=hydraulic_radius,erosion=erosion,tiempo_viaje=travel_time
+// Rios: caudal, velocidad de Manning, radio hidraulico y erosion.
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea g = x / 2
+    si g < 1 { g = 1 }
+    para i en 0..40 { g = (g + x / g) / 2 }
+    sea r = entero(g + 0.5)
+    si r * r == x { retorna r }
+    retorna g
+}
+funcion _seno(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = v
+    sea suma = v
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i) * (2 * i + 1))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _coseno(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = 1
+    sea suma = 1
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i - 1) * (2 * i))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _tangente(x) {
+    sea c = _coseno(x)
+    si absoluto(c) < 0.000000000001 { retorna 0 }
+    retorna _seno(x) / c
+}
+funcion _hipotenusa(a, b) { retorna _raiz(a * a + b * b) }
+funcion _exp(x) {
+    sea v = maximo(-20, minimo(20, x)) / 16
+    sea termino = 1
+    sea suma = 1
+    para i en 1..15 {
+        termino = termino * v / i
+        suma = suma + termino
+    }
+    para i en 0..4 { suma = suma * suma }
+    retorna suma
+}
+funcion _ln(x) {
+    si x <= 0 { retorna 0 }
+    sea m = x
+    sea k = 0
+    mientras m >= 2 { m = m / 2; k = k + 1 }
+    mientras m < 0.5 { m = m * 2; k = k - 1 }
+    sea y = (m - 1) / (m + 1)
+    sea y2 = y * y
+    sea termino = y
+    sea suma = 0
+    para i en 0..20 {
+        suma = suma + termino / (2 * i + 1)
+        termino = termino * y2
+    }
+    retorna 2 * suma + k * 0.6931471805599453
+}
+
+
+funcion caudal(ancho, profundidad, velocidad) {
+    si ancho <= 0 || profundidad <= 0 || velocidad <= 0 { retorna 0 }
+    retorna ancho * profundidad * velocidad
+}
+
+funcion velocidad_manning(radio, pendiente, rugosidad) {
+    si radio <= 0 || pendiente <= 0 || rugosidad <= 0 { retorna 0 }
+    sea factor_radio = _exp((2 / 3) * _ln(radio))
+    retorna (1 / rugosidad) * factor_radio * _raiz(pendiente)
+}
+
+funcion radio_hidraulico(area, perimetro_mojado) {
+    si area <= 0 || perimetro_mojado <= 0 { retorna 0 }
+    retorna area / perimetro_mojado
+}
+
+funcion erosion(velocidad, pendiente, factor) {
+    si velocidad <= 0 || pendiente <= 0 || factor <= 0 { retorna 0 }
+    retorna factor * velocidad * velocidad * pendiente
+}
+
+funcion tiempo_viaje(distancia, velocidad) {
+    si distancia <= 0 || velocidad <= 0 { retorna 0 }
+    retorna distancia / velocidad
+}
+
+sea flow = caudal
+sea manning_velocity = velocidad_manning
+sea hydraulic_radius = radio_hidraulico
+sea travel_time = tiempo_viaje
+
+prueba "rios" {
+    afirma caudal(10, 2, 1.5) == 30
+    afirma caudal(0, 2, 1) == 0
+    afirma absoluto(velocidad_manning(1, 0.01, 0.05) - 2) < 0.001
+    afirma velocidad_manning(1, 0, 0.05) == 0
+    afirma radio_hidraulico(20, 14) == 20 / 14
+    afirma radio_hidraulico(20, 0) == 0
+    afirma absoluto(erosion(2, 0.5, 0.1) - 0.2) < 0.001
+    afirma erosion(0, 0.5, 0.1) == 0
+    afirma tiempo_viaje(100, 2) == 50
+    afirma flow(5, 2, 2) == 20
+    afirma absoluto(manning_velocity(1, 0.04, 0.1) - 2) < 0.001
+    afirma hydraulic_radius(9, 3) == 3
+    afirma travel_time(30, 3) == 10
+}

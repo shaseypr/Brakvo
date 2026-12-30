@@ -1,0 +1,165 @@
+// brakvo:es
+// modulo: terrenos-extra | extra-terrains | funciones: altura_terreno=terrain_height,bioma=biome,pendiente_terreno=terrain_slope,erosion_termica=thermal_erosion,color_bioma=biome_color
+// Terrenos por semilla: altura, bioma, pendiente y erosion termica.
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea g = x / 2
+    si g < 1 { g = 1 }
+    para i en 0..40 { g = (g + x / g) / 2 }
+    sea r = entero(g + 0.5)
+    si r * r == x { retorna r }
+    retorna g
+}
+funcion _seno(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = v
+    sea suma = v
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i) * (2 * i + 1))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _coseno(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = 1
+    sea suma = 1
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i - 1) * (2 * i))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _tangente(x) {
+    sea c = _coseno(x)
+    si absoluto(c) < 0.000000000001 { retorna 0 }
+    retorna _seno(x) / c
+}
+funcion _hipotenusa(a, b) { retorna _raiz(a * a + b * b) }
+funcion _exp(x) {
+    sea v = maximo(-20, minimo(20, x)) / 16
+    sea termino = 1
+    sea suma = 1
+    para i en 1..15 {
+        termino = termino * v / i
+        suma = suma + termino
+    }
+    para i en 0..4 { suma = suma * suma }
+    retorna suma
+}
+funcion _ln(x) {
+    si x <= 0 { retorna 0 }
+    sea m = x
+    sea k = 0
+    mientras m >= 2 { m = m / 2; k = k + 1 }
+    mientras m < 0.5 { m = m * 2; k = k - 1 }
+    sea y = (m - 1) / (m + 1)
+    sea y2 = y * y
+    sea termino = y
+    sea suma = 0
+    para i en 0..20 {
+        suma = suma + termino / (2 * i + 1)
+        termino = termino * y2
+    }
+    retorna 2 * suma + k * 0.6931471805599453
+}
+
+
+funcion _hash(semilla, ix, iy) {
+    sea v = absoluto(_seno(semilla * 12.9898 + ix * 78.233 + iy * 37.719) * 43758.5453)
+    retorna v - entero(v)
+}
+
+funcion _piso(v) {
+    sea e = entero(v)
+    si v < 0 && e != v { e = e - 1 }
+    retorna e
+}
+
+funcion _ruido(semilla, x, y) {
+    sea ix = _piso(x)
+    sea iy = _piso(y)
+    sea fx = x - ix
+    sea fy = y - iy
+    sea sx = fx * fx * (3 - 2 * fx)
+    sea sy = fy * fy * (3 - 2 * fy)
+    sea a = _hash(semilla, ix, iy)
+    sea b = _hash(semilla, ix + 1, iy)
+    sea c = _hash(semilla, ix, iy + 1)
+    sea d = _hash(semilla, ix + 1, iy + 1)
+    retorna a + (b - a) * sx + (c - a) * sy + (a - b - c + d) * sx * sy
+}
+
+funcion altura_terreno(semilla, x, y, altura_max) {
+    si altura_max <= 0 { retorna 0 }
+    sea n = _ruido(semilla, x, y) * 0.7 + _ruido(semilla + 31, x * 2, y * 2) * 0.3
+    retorna n * altura_max
+}
+
+funcion bioma(altura_valor, humedad) {
+    si altura_valor < 0 { retorna "agua" }
+    si altura_valor < 5 { retorna "playa" }
+    si altura_valor > 80 { retorna "nieve" }
+    si humedad > 0.6 { retorna "bosque" }
+    si humedad < 0.25 { retorna "desierto" }
+    retorna "pradera"
+}
+
+funcion pendiente_terreno(semilla, x, y, altura_max, paso) {
+    si paso <= 0 { retorna 0 }
+    sea dx = (altura_terreno(semilla, x + paso, y, altura_max) - altura_terreno(semilla, x - paso, y, altura_max)) / (2 * paso)
+    sea dy = (altura_terreno(semilla, x, y + paso, altura_max) - altura_terreno(semilla, x, y - paso, altura_max)) / (2 * paso)
+    retorna _raiz(dx * dx + dy * dy)
+}
+
+funcion erosion_termica(altura_valor, pendiente, factor) {
+    si factor <= 0 { retorna altura_valor }
+    retorna altura_valor - factor * maximo(0, pendiente - 0.5)
+}
+
+funcion color_bioma(nombre) {
+    sea tabla = {
+        "agua": {"r": 40, "g": 100, "b": 200},
+        "playa": {"r": 235, "g": 215, "b": 160},
+        "nieve": {"r": 245, "g": 248, "b": 255},
+        "bosque": {"r": 40, "g": 120, "b": 60},
+        "desierto": {"r": 220, "g": 180, "b": 100},
+        "pradera": {"r": 110, "g": 190, "b": 90}
+    }
+    para clave en claves(tabla) {
+        si clave == nombre { retorna tabla[clave] }
+    }
+    retorna {"r": 128, "g": 128, "b": 128}
+}
+
+sea terrain_height = altura_terreno
+sea biome = bioma
+sea terrain_slope = pendiente_terreno
+sea thermal_erosion = erosion_termica
+sea biome_color = color_bioma
+
+prueba "terrenos-extra" {
+    afirma altura_terreno(9, 1.5, 2.5, 0) == 0
+    afirma altura_terreno(9, 1.5, 2.5, 100) >= 0
+    afirma altura_terreno(9, 1.5, 2.5, 100) <= 100
+    afirma altura_terreno(9, 1.5, 2.5, 100) == altura_terreno(9, 1.5, 2.5, 100)
+    afirma bioma(-1, 0.5) == "agua"
+    afirma bioma(2, 0.5) == "playa"
+    afirma bioma(90, 0.5) == "nieve"
+    afirma bioma(30, 0.8) == "bosque"
+    afirma bioma(30, 0.1) == "desierto"
+    afirma bioma(30, 0.4) == "pradera"
+    afirma pendiente_terreno(9, 1, 1, 100, 0) == 0
+    afirma pendiente_terreno(9, 1, 1, 100, 0.1) >= 0
+    afirma erosion_termica(10, 0.5, 2) == 10
+    afirma erosion_termica(10, 1.5, 2) == 8
+    afirma color_bioma("agua") == {"r": 40, "g": 100, "b": 200}
+    afirma biome(30, 0.8) == "bosque"
+    afirma thermal_erosion(10, 1.5, 2) == 8
+    afirma biome_color("nieve")["r"] == 245
+}

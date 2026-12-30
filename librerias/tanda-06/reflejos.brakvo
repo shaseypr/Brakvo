@@ -1,0 +1,110 @@
+// brakvo:es
+// modulo: reflejos | reflections | funciones: reflejar_vector=reflect_vector,normalizar=normalize,brillo_especular=specular,fresnel=fresnel,mezclar_color=mix_color
+// Reflejos: vector reflejado, brillo especular y fresnel. Vectores [x,y,z].
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea g = x / 2
+    si g < 1 { g = 1 }
+    para i en 0..30 { g = (g + x / g) / 2 }
+    retorna g
+}
+funcion _ln(x) {
+    si x <= 0 { retorna 0 }
+    sea m = x
+    sea k = 0
+    mientras m >= 2 { m = m / 2; k = k + 1 }
+    mientras m < 0.5 { m = m * 2; k = k - 1 }
+    sea y = (m - 1) / (m + 1)
+    sea y2 = y * y
+    sea termino = y
+    sea suma = 0
+    para i en 0..20 {
+        suma = suma + termino / (2 * i + 1)
+        termino = termino * y2
+    }
+    retorna 2 * suma + k * 0.6931471805599453
+}
+funcion _exp(x) {
+    sea v = maximo(-20, minimo(20, x)) / 16
+    sea termino = 1
+    sea suma = 1
+    para i en 1..20 {
+        termino = termino * v / i
+        suma = suma + termino
+    }
+    para i en 0..4 { suma = suma * suma }
+    retorna suma
+}
+funcion _pot(a, b) {
+    si a <= 0 { retorna 0 }
+    retorna _exp(b * _ln(a))
+}
+funcion _sen(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = v
+    sea suma = v
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i) * (2 * i + 1))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _cos(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = 1
+    sea suma = 1
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i - 1) * (2 * i))
+        suma = suma + termino
+    }
+    retorna suma
+}
+
+funcion _punto(a, b) { retorna a[0] * b[0] + a[1] * b[1] + a[2] * b[2] }
+funcion normalizar(v) {
+    sea m = _raiz(_punto(v, v))
+    si m == 0 { retorna [0, 0, 0] }
+    retorna [v[0] / m, v[1] / m, v[2] / m]
+}
+funcion reflejar_vector(incidente, normal) {
+    sea n = normalizar(normal)
+    sea d = 2 * _punto(incidente, n)
+    retorna [incidente[0] - d * n[0], incidente[1] - d * n[1], incidente[2] - d * n[2]]
+}
+funcion brillo_especular(vista, luz, normal, exponente) {
+    sea reflejado = normalizar(reflejar_vector([-luz[0], -luz[1], -luz[2]], normal))
+    sea v = normalizar(vista)
+    sea base = maximo(0, _punto(reflejado, v))
+    si base == 0 { retorna 0 }
+    retorna _pot(base, maximo(0, exponente))
+}
+funcion fresnel(coseno_angulo, f0) {
+    sea c = maximo(0, minimo(1, coseno_angulo))
+    sea t = 1 - c
+    retorna f0 + (1 - f0) * t * t * t * t * t
+}
+funcion mezclar_color(a, b, factor) {
+    sea f = maximo(0, minimo(1, factor))
+    retorna [entero(a[0] + (b[0] - a[0]) * f + 0.5), entero(a[1] + (b[1] - a[1]) * f + 0.5), entero(a[2] + (b[2] - a[2]) * f + 0.5)]
+}
+sea reflect_vector = reflejar_vector
+sea normalize = normalizar
+sea specular = brillo_especular
+sea mix_color = mezclar_color
+prueba "reflejos" {
+    afirma reflejar_vector([1, -1, 0], [0, 1, 0]) == [1, 1, 0]
+    afirma absoluto(normalizar([0, 3, 4])[1] - 0.6) < 0.001
+    afirma absoluto(normalizar([0, 3, 4])[2] - 0.8) < 0.001
+    afirma normalizar([0, 0, 0]) == [0, 0, 0]
+    afirma absoluto(brillo_especular([0, 1, 0], [0, 1, 0], [0, 1, 0], 32) - 1) < 0.001
+    afirma fresnel(1, 0.04) == 0.04
+    afirma fresnel(0, 0.04) == 1
+    afirma mezclar_color([0, 0, 0], [255, 255, 255], 0.5) == [128, 128, 128]
+    afirma reflect_vector([0, -1, 0], [0, 1, 0]) == [0, 1, 0]
+    afirma normalize([2, 0, 0]) == [1, 0, 0]
+}

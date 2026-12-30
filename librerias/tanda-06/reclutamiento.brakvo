@@ -1,0 +1,45 @@
+// brakvo:es
+// modulo: reclutamiento | recruiting | funciones: puntaje=candidate_score,es_apto=is_qualified,conversion=conversion_rate,dias_a_contratar=days_to_hire,costo_por_contratacion=cost_per_hire
+// Reclutamiento: puntaje de candidato, aptitud, conversion y costo.
+
+funcion puntaje(experiencia_anios, prueba_pct) {
+    retorna minimo(maximo(0, experiencia_anios), 10) * 5 + prueba_pct * 0.5
+}
+
+funcion es_apto(puntaje_candidato, minimo_requerido) {
+    retorna puntaje_candidato >= minimo_requerido
+}
+
+funcion conversion(contratados, candidatos) {
+    si candidatos <= 0 { retorna 0 }
+    retorna contratados / candidatos * 100
+}
+
+funcion dias_a_contratar(dia_inicio, dia_fin) {
+    retorna maximo(0, dia_fin - dia_inicio)
+}
+
+funcion costo_por_contratacion(costo_total, contratados) {
+    si contratados <= 0 { retorna 0 }
+    retorna costo_total / contratados
+}
+
+sea candidate_score = puntaje
+sea is_qualified = es_apto
+sea conversion_rate = conversion
+sea days_to_hire = dias_a_contratar
+sea cost_per_hire = costo_por_contratacion
+
+prueba "reclutamiento" {
+    afirma puntaje(10, 80) == 90
+    afirma puntaje(20, 100) == 100
+    afirma puntaje(0, 0) == 0
+    afirma es_apto(90, 70) == verdadero
+    afirma es_apto(50, 70) == falso
+    afirma conversion(5, 100) == 5
+    afirma conversion(5, 0) == 0
+    afirma dias_a_contratar(1, 31) == 30
+    afirma costo_por_contratacion(10000, 5) == 2000
+    afirma candidate_score(4, 60) == 50
+    afirma cost_per_hire(9000, 0) == 0
+}

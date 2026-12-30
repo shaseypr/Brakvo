@@ -12,7 +12,7 @@ import (
 
 func TestLibreriasTanda5Paridad(t *testing.T) {
 	registerLibs()
-	if len(libDefs) != 275 {
+	if len(libDefs) != 375 {
 		t.Fatalf("catálogo: %d módulos, quiero 175 (25 tanda-01 + 25 tanda-02 + 25 tanda-03 + 100 tanda-05)", len(libDefs))
 	}
 	casos := []struct{ es, en, codigoES, codigoEN, esperado string }{

@@ -1,0 +1,48 @@
+// brakvo:es
+// modulo: repartos | deliveries | funciones: costo_distancia=delivery_cost,tiempo_estimado=estimated_time,zona=zone,costo_total=total_cost,es_gratis=is_free
+// Repartos: costo por distancia y peso, tiempo estimado y zona de entrega.
+
+funcion costo_distancia(distancia_km, base, por_km) {
+    retorna base + maximo(0, distancia_km) * por_km
+}
+
+funcion tiempo_estimado(distancia_km, velocidad_kmh) {
+    si velocidad_kmh <= 0 { retorna 0 }
+    retorna distancia_km / velocidad_kmh * 60
+}
+
+funcion zona(distancia_km) {
+    si distancia_km <= 5 { retorna "cercana" }
+    si distancia_km <= 15 { retorna "media" }
+    retorna "lejana"
+}
+
+funcion costo_total(distancia_km, base, por_km, peso_kg, por_kg) {
+    retorna costo_distancia(distancia_km, base, por_km) + maximo(0, peso_kg) * por_kg
+}
+
+funcion es_gratis(monto_compra, minimo_gratis) {
+    retorna monto_compra >= minimo_gratis
+}
+
+sea delivery_cost = costo_distancia
+sea estimated_time = tiempo_estimado
+sea zone = zona
+sea total_cost = costo_total
+sea is_free = es_gratis
+
+prueba "repartos" {
+    afirma costo_distancia(10, 3, 0.5) == 8
+    afirma costo_distancia(0, 3, 0.5) == 3
+    afirma tiempo_estimado(30, 60) == 30
+    afirma tiempo_estimado(10, 0) == 0
+    afirma zona(3) == "cercana"
+    afirma zona(10) == "media"
+    afirma zona(40) == "lejana"
+    afirma costo_total(10, 3, 0.5, 4, 1) == 12
+    afirma es_gratis(50, 50) == verdadero
+    afirma es_gratis(20, 50) == falso
+    afirma delivery_cost(2, 1, 2) == 5
+    afirma zone(5) == "cercana"
+    afirma is_free(100, 50) == verdadero
+}

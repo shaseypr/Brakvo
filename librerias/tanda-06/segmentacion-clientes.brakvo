@@ -1,0 +1,54 @@
+// brakvo:es
+// modulo: segmentacion-clientes | customer-segments | funciones: segmento=segment,conteo_por_segmento=count_by_segment,valor_vida=lifetime_value,es_vip=is_vip,promedio_gasto=average_spend
+// Segmentacion de clientes por gasto, valor de vida y VIP.
+
+funcion segmento(gasto_total) {
+    si gasto_total >= 1000 { retorna "VIP" }
+    si gasto_total >= 500 { retorna "frecuente" }
+    si gasto_total >= 100 { retorna "regular" }
+    retorna "nuevo"
+}
+
+funcion conteo_por_segmento(gastos, segmento_buscado) {
+    sea cuenta = 0
+    para g en gastos {
+        si segmento(g) == segmento_buscado { cuenta = cuenta + 1 }
+    }
+    retorna cuenta
+}
+
+funcion valor_vida(gasto_mensual, meses) {
+    retorna gasto_mensual * meses
+}
+
+funcion es_vip(gasto_total) {
+    retorna segmento(gasto_total) == "VIP"
+}
+
+funcion promedio_gasto(gastos) {
+    si largo(gastos) == 0 { retorna 0 }
+    sea suma = 0
+    para g en gastos { suma = suma + g }
+    retorna suma / largo(gastos)
+}
+
+sea segment = segmento
+sea count_by_segment = conteo_por_segmento
+sea lifetime_value = valor_vida
+sea is_vip = es_vip
+sea average_spend = promedio_gasto
+
+prueba "segmentacion-clientes" {
+    afirma segmento(1500) == "VIP"
+    afirma segmento(700) == "frecuente"
+    afirma segmento(200) == "regular"
+    afirma segmento(50) == "nuevo"
+    afirma conteo_por_segmento([1500, 2000, 200, 50], "VIP") == 2
+    afirma conteo_por_segmento([1500, 200], "frecuente") == 0
+    afirma valor_vida(50, 24) == 1200
+    afirma es_vip(1000) == verdadero
+    afirma es_vip(999) == falso
+    afirma promedio_gasto([100, 200, 300]) == 200
+    afirma segment(500) == "frecuente"
+    afirma lifetime_value(10, 12) == 120
+}

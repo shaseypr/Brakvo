@@ -1,0 +1,123 @@
+// brakvo:es
+// modulo: superficies | surfaces | funciones: altura_superficie=surface_height,normal_superficie=surface_normal,pendiente_superficie=surface_slope,punto_superficie=surface_point
+// Superficies matematicas: altura, normal numerica y pendiente.
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea g = x / 2
+    si g < 1 { g = 1 }
+    para i en 0..40 { g = (g + x / g) / 2 }
+    sea r = entero(g + 0.5)
+    si r * r == x { retorna r }
+    retorna g
+}
+funcion _seno(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = v
+    sea suma = v
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i) * (2 * i + 1))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _coseno(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = 1
+    sea suma = 1
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i - 1) * (2 * i))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _tangente(x) {
+    sea c = _coseno(x)
+    si absoluto(c) < 0.000000000001 { retorna 0 }
+    retorna _seno(x) / c
+}
+funcion _hipotenusa(a, b) { retorna _raiz(a * a + b * b) }
+funcion _exp(x) {
+    sea v = maximo(-20, minimo(20, x)) / 16
+    sea termino = 1
+    sea suma = 1
+    para i en 1..15 {
+        termino = termino * v / i
+        suma = suma + termino
+    }
+    para i en 0..4 { suma = suma * suma }
+    retorna suma
+}
+funcion _ln(x) {
+    si x <= 0 { retorna 0 }
+    sea m = x
+    sea k = 0
+    mientras m >= 2 { m = m / 2; k = k + 1 }
+    mientras m < 0.5 { m = m * 2; k = k - 1 }
+    sea y = (m - 1) / (m + 1)
+    sea y2 = y * y
+    sea termino = y
+    sea suma = 0
+    para i en 0..20 {
+        suma = suma + termino / (2 * i + 1)
+        termino = termino * y2
+    }
+    retorna 2 * suma + k * 0.6931471805599453
+}
+
+
+funcion altura_superficie(tipo, x, y) {
+    si tipo == "paraboloide" { retorna x * x + y * y }
+    si tipo == "silla" { retorna x * x - y * y }
+    si tipo == "onda" { retorna _seno(x) * _coseno(y) }
+    retorna 0
+}
+
+funcion _gradiente(tipo, x, y, paso) {
+    sea p = paso
+    si p <= 0 { p = 0.001 }
+    sea dzdx = (altura_superficie(tipo, x + p, y) - altura_superficie(tipo, x - p, y)) / (2 * p)
+    sea dzdy = (altura_superficie(tipo, x, y + p) - altura_superficie(tipo, x, y - p)) / (2 * p)
+    retorna [dzdx, dzdy]
+}
+
+funcion normal_superficie(tipo, x, y, paso) {
+    sea g = _gradiente(tipo, x, y, paso)
+    sea m = _raiz(g[0] * g[0] + g[1] * g[1] + 1)
+    retorna [-g[0] / m, -g[1] / m, 1 / m]
+}
+
+funcion pendiente_superficie(tipo, x, y, paso) {
+    sea g = _gradiente(tipo, x, y, paso)
+    retorna _raiz(g[0] * g[0] + g[1] * g[1])
+}
+
+funcion punto_superficie(tipo, x, y) {
+    retorna [x, y, altura_superficie(tipo, x, y)]
+}
+
+sea surface_height = altura_superficie
+sea surface_normal = normal_superficie
+sea surface_slope = pendiente_superficie
+sea surface_point = punto_superficie
+
+prueba "superficies" {
+    afirma altura_superficie("plano", 5, 5) == 0
+    afirma altura_superficie("paraboloide", 3, 4) == 25
+    afirma altura_superficie("silla", 3, 4) == -7
+    afirma altura_superficie("onda", 0, 0) == 0
+    sea np = normal_superficie("plano", 1, 1, 0.01)
+    afirma np[0] == 0 && np[1] == 0 && np[2] == 1
+    sea n = normal_superficie("paraboloide", 0, 0, 0.01)
+    afirma absoluto(n[0]) < 0.001
+    afirma absoluto(n[2] - 1) < 0.001
+    afirma pendiente_superficie("plano", 1, 1, 0.01) == 0
+    afirma absoluto(pendiente_superficie("paraboloide", 1, 0, 0.001) - 2) < 0.01
+    afirma punto_superficie("paraboloide", 3, 4)[2] == 25
+    afirma surface_height("silla", 2, 1) == 3
+    afirma surface_point("plano", 2, 3)[2] == 0
+}

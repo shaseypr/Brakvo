@@ -1,0 +1,45 @@
+// brakvo:es
+// modulo: roi | roi-tools | funciones: porcentaje=roi_percent,recuperacion_meses=payback_months,anualizado=annualized,valor_final=final_value,es_positivo=is_positive
+// ROI: porcentaje de retorno, meses de recuperacion y retorno anualizado.
+
+funcion porcentaje(ganancia, inversion) {
+    si inversion <= 0 { retorna 0 }
+    retorna ganancia / inversion * 100
+}
+
+funcion recuperacion_meses(inversion, flujo_mensual) {
+    si flujo_mensual <= 0 { retorna 0 }
+    retorna inversion / flujo_mensual
+}
+
+funcion anualizado(roi_pct, meses) {
+    si meses <= 0 { retorna 0 }
+    retorna roi_pct * 12 / meses
+}
+
+funcion valor_final(inversion, roi_pct) {
+    retorna inversion * (1 + roi_pct / 100)
+}
+
+funcion es_positivo(ganancia, inversion) {
+    retorna porcentaje(ganancia, inversion) > 0
+}
+
+sea roi_percent = porcentaje
+sea payback_months = recuperacion_meses
+sea annualized = anualizado
+sea final_value = valor_final
+sea is_positive = es_positivo
+
+prueba "roi" {
+    afirma porcentaje(500, 1000) == 50
+    afirma porcentaje(500, 0) == 0
+    afirma recuperacion_meses(1000, 100) == 10
+    afirma recuperacion_meses(1000, 0) == 0
+    afirma anualizado(50, 6) == 100
+    afirma valor_final(1000, 50) == 1500
+    afirma es_positivo(500, 1000) == verdadero
+    afirma es_positivo(-100, 1000) == falso
+    afirma roi_percent(250, 1000) == 25
+    afirma final_value(2000, -50) == 1000
+}

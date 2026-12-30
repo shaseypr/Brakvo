@@ -1,0 +1,73 @@
+// brakvo:es
+// modulo: tragamonedas-util | slot-machine-utils | funciones: giro=spin,premio=prize,es_jackpot=is_jackpot,retorno_esperado=expected_return,probabilidad_jackpot=jackpot_probability
+// Tragamonedas: giro con semilla, premios, jackpot y retorno esperado.
+
+funcion _siguiente(estado) {
+    retorna (estado * 1664525 + 1013904223) % 4294967296
+}
+
+funcion giro(semilla, simbolos) {
+    sea salida = []
+    sea estado = semilla
+    para i en 0..3 {
+        estado = _siguiente(estado)
+        si simbolos < 1 { agregar(salida, 0) } sino { agregar(salida, estado % simbolos) }
+    }
+    retorna salida
+}
+
+funcion premio(rodillos, tabla_pagos, premio_par) {
+    si largo(rodillos) != 3 { retorna 0 }
+    si rodillos[0] == rodillos[1] && rodillos[1] == rodillos[2] {
+        si rodillos[0] >= 0 && rodillos[0] < largo(tabla_pagos) {
+            retorna tabla_pagos[rodillos[0]]
+        }
+        retorna 0
+    }
+    si rodillos[0] == rodillos[1] || rodillos[1] == rodillos[2] || rodillos[0] == rodillos[2] {
+        retorna premio_par
+    }
+    retorna 0
+}
+
+funcion es_jackpot(rodillos, simbolo_jackpot) {
+    si largo(rodillos) != 3 { retorna falso }
+    retorna rodillos[0] == simbolo_jackpot && rodillos[1] == simbolo_jackpot && rodillos[2] == simbolo_jackpot
+}
+
+funcion retorno_esperado(tabla_pagos, simbolos, premio_par) {
+    si simbolos < 1 { retorna 0 }
+    sea suma_tabla = 0
+    para pago_simbolo en tabla_pagos { suma_tabla = suma_tabla + pago_simbolo }
+    sea combinaciones = simbolos * simbolos * simbolos
+    sea triples = suma_tabla / combinaciones
+    sea pares = 3 * simbolos * (simbolos - 1) / combinaciones * premio_par
+    retorna triples + pares
+}
+
+funcion probabilidad_jackpot(simbolos) {
+    si simbolos < 1 { retorna 0 }
+    retorna 1 / (simbolos * simbolos * simbolos)
+}
+
+sea spin = giro
+sea prize = premio
+sea is_jackpot = es_jackpot
+sea expected_return = retorno_esperado
+sea jackpot_probability = probabilidad_jackpot
+
+prueba "tragamonedas-util" {
+    afirma giro(42, 6) == [1, 4, 5]
+    afirma largo(giro(1, 10)) == 3
+    afirma premio([2, 2, 2], [10, 20, 50], 2) == 50
+    afirma premio([1, 1, 0], [10, 20, 50], 2) == 2
+    afirma premio([0, 1, 2], [10, 20, 50], 2) == 0
+    afirma es_jackpot([5, 5, 5], 5) == verdadero
+    afirma es_jackpot([5, 5, 4], 5) == falso
+    afirma retorno_esperado([8, 8], 2, 0) == 2
+    afirma retorno_esperado([0, 0], 2, 1) == 0.75
+    afirma probabilidad_jackpot(10) == 0.001
+    afirma probabilidad_jackpot(2) == 0.125
+    afirma spin(42, 6) == [1, 4, 5]
+    afirma prize([0, 0, 0], [100], 2) == 100
+}

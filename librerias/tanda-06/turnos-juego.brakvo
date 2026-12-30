@@ -1,0 +1,61 @@
+// brakvo:es
+// modulo: turnos-juego | game-turns | funciones: siguiente=next_player,numero_ronda=round_number,jugador_en_turno=player_at_turn,orden_iniciativa=initiative_order,turnos_restantes=turns_remaining
+// Turnos de juego: siguiente jugador, ronda e iniciativa por velocidad.
+
+funcion siguiente(actual, cantidad) {
+    si cantidad <= 0 { retorna 0 }
+    retorna (actual + 1) % cantidad
+}
+
+funcion numero_ronda(turno_total, cantidad) {
+    si cantidad <= 0 { retorna 1 }
+    retorna entero(turno_total / cantidad) + 1
+}
+
+funcion jugador_en_turno(turno_total, cantidad) {
+    si cantidad <= 0 { retorna 0 }
+    retorna turno_total % cantidad
+}
+
+funcion orden_iniciativa(velocidades) {
+    sea indices = []
+    para i en 0..largo(velocidades) { agregar(indices, i) }
+    si largo(indices) >= 2 {
+        para i en 0..largo(indices) {
+            para j en 0..largo(indices) - 1 - i {
+                si velocidades[indices[j]] < velocidades[indices[j + 1]] {
+                    sea temporal = indices[j]
+                    indices[j] = indices[j + 1]
+                    indices[j + 1] = temporal
+                }
+            }
+        }
+    }
+    retorna indices
+}
+
+funcion turnos_restantes(turno_actual, rondas_totales, cantidad) {
+    retorna maximo(0, rondas_totales * cantidad - turno_actual)
+}
+
+sea next_player = siguiente
+sea round_number = numero_ronda
+sea player_at_turn = jugador_en_turno
+sea initiative_order = orden_iniciativa
+sea turns_remaining = turnos_restantes
+
+prueba "turnos-juego" {
+    afirma siguiente(0, 3) == 1
+    afirma siguiente(2, 3) == 0
+    afirma siguiente(0, 0) == 0
+    afirma numero_ronda(0, 4) == 1
+    afirma numero_ronda(4, 4) == 2
+    afirma numero_ronda(7, 4) == 2
+    afirma jugador_en_turno(7, 4) == 3
+    afirma orden_iniciativa([10, 30, 20]) == [1, 2, 0]
+    afirma orden_iniciativa([]) == []
+    afirma turnos_restantes(3, 2, 4) == 5
+    afirma turnos_restantes(99, 2, 4) == 0
+    afirma next_player(1, 2) == 0
+    afirma initiative_order([5, 5, 9]) == [2, 0, 1]
+}

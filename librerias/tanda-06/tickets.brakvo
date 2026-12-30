@@ -1,0 +1,54 @@
+// brakvo:es
+// modulo: tickets | support-tickets | funciones: es_vencido=is_overdue,puntaje_prioridad=priority_score,cantidad_abiertos=open_count,cantidad_vencidos=overdue_count,ordenar_prioridad=sort_by_priority
+// Tickets: vencidos, prioridad y conteos. Ticket: {"prioridad":1-5,"edad_horas":h,"sla_horas":h,"abierto":bool}
+funcion es_vencido(ticket) {
+    retorna ticket["abierto"] && ticket["edad_horas"] > ticket["sla_horas"]
+}
+funcion puntaje_prioridad(ticket) {
+    sea p = ticket["prioridad"] * 20
+    si es_vencido(ticket) { p = p + 30 }
+    si ticket["sla_horas"] > 0 { p = p + minimo(20, ticket["edad_horas"] * 20 / ticket["sla_horas"]) }
+    retorna p
+}
+funcion cantidad_abiertos(tickets) {
+    sea c = 0
+    para t en tickets { si t["abierto"] { c = c + 1 } }
+    retorna c
+}
+funcion cantidad_vencidos(tickets) {
+    sea c = 0
+    para t en tickets { si es_vencido(t) { c = c + 1 } }
+    retorna c
+}
+funcion ordenar_prioridad(tickets) {
+    sea salida = []
+    para t en tickets { agregar(salida, t) }
+    para i en 0..largo(salida) {
+        para j en 0..maximo(0, largo(salida) - 1 - i) {
+            si puntaje_prioridad(salida[j]) < puntaje_prioridad(salida[j + 1]) {
+                sea tmp = salida[j]
+                salida[j] = salida[j + 1]
+                salida[j + 1] = tmp
+            }
+        }
+    }
+    retorna salida
+}
+sea is_overdue = es_vencido
+sea priority_score = puntaje_prioridad
+sea open_count = cantidad_abiertos
+sea overdue_count = cantidad_vencidos
+sea sort_by_priority = ordenar_prioridad
+prueba "tickets" {
+    sea a = {"prioridad": 5, "edad_horas": 10, "sla_horas": 4, "abierto": verdadero}
+    sea b = {"prioridad": 1, "edad_horas": 1, "sla_horas": 72, "abierto": verdadero}
+    sea c = {"prioridad": 3, "edad_horas": 99, "sla_horas": 4, "abierto": falso}
+    afirma es_vencido(a) == verdadero
+    afirma es_vencido(c) == falso
+    afirma puntaje_prioridad(a) == 150
+    afirma cantidad_abiertos([a, b, c]) == 2
+    afirma cantidad_vencidos([a, b, c]) == 1
+    afirma ordenar_prioridad([b, a])[0]["prioridad"] == 5
+    afirma open_count([b]) == 1
+    afirma is_overdue(b) == falso
+}

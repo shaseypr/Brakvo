@@ -1,0 +1,98 @@
+// brakvo:es
+// modulo: sopa-letras | word-search | funciones: generar=generate,colocar=place,buscar=find,contiene=contains,cabe=fits
+// Sopa de letras: generar con semilla, colocar y buscar palabras.
+
+funcion _siguiente(estado) {
+    retorna (estado * 1664525 + 1013904223) % 4294967296
+}
+
+funcion generar(filas, columnas, semilla) {
+    sea letras = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    sea estado = semilla
+    sea salida = []
+    para f en 0..maximo(0, filas) {
+        sea fila = ""
+        para c en 0..maximo(0, columnas) {
+            estado = _siguiente(estado)
+            fila = fila + letras[estado % 26]
+        }
+        agregar(salida, fila)
+    }
+    retorna salida
+}
+
+funcion colocar(cuadricula, palabra, fila, columna, vertical) {
+    sea salida = []
+    para f en 0..largo(cuadricula) {
+        sea nueva_fila = ""
+        para c en 0..largo(cuadricula[f]) {
+            sea letra = cuadricula[f][c]
+            si vertical {
+                si c == columna && f >= fila && f - fila < largo(palabra) {
+                    letra = palabra[f - fila]
+                }
+            } sino {
+                si f == fila && c >= columna && c - columna < largo(palabra) {
+                    letra = palabra[c - columna]
+                }
+            }
+            nueva_fila = nueva_fila + letra
+        }
+        agregar(salida, nueva_fila)
+    }
+    retorna salida
+}
+
+funcion buscar(cuadricula, palabra) {
+    si largo(palabra) == 0 { retorna [-1, -1, ""] }
+    para f en 0..largo(cuadricula) {
+        para c en 0..largo(cuadricula[f]) {
+            sea horizontal = verdadero
+            sea vertical = verdadero
+            para i en 0..largo(palabra) {
+                si c + i >= largo(cuadricula[f]) || cuadricula[f][c + i] != palabra[i] {
+                    horizontal = falso
+                }
+                si f + i >= largo(cuadricula) || c >= largo(cuadricula[f + i]) || cuadricula[f + i][c] != palabra[i] {
+                    vertical = falso
+                }
+            }
+            si horizontal { retorna [f, c, "horizontal"] }
+            si vertical { retorna [f, c, "vertical"] }
+        }
+    }
+    retorna [-1, -1, ""]
+}
+
+funcion contiene(cuadricula, palabra) {
+    retorna buscar(cuadricula, palabra)[0] >= 0
+}
+
+funcion cabe(palabra, filas, columnas, vertical) {
+    si vertical { retorna largo(palabra) <= filas }
+    retorna largo(palabra) <= columnas
+}
+
+sea generate = generar
+sea place = colocar
+sea find = buscar
+sea contains = contiene
+sea fits = cabe
+
+prueba "sopa-letras" {
+    sea cuadricula = generar(2, 4, 42)
+    afirma cuadricula == ["JUFW", "JKFK"]
+    afirma largo(generar(3, 5, 1)) == 3
+    afirma largo(generar(3, 5, 1)[0]) == 5
+    afirma colocar(["....", "...."], "SOL", 0, 1, falso) == [".SOL", "...."]
+    afirma colocar(["..", "..", ".."], "SOL", 0, 1, verdadero) == [".S", ".O", ".L"]
+    afirma buscar([".SOL", "...."], "SOL") == [0, 1, "horizontal"]
+    afirma buscar(["S.", "O.", "L."], "SOL") == [0, 0, "vertical"]
+    afirma buscar(["ABC"], "XYZ") == [-1, -1, ""]
+    afirma contiene([".SOL"], "SOL") == verdadero
+    afirma contiene(["ABC"], "XYZ") == falso
+    afirma cabe("SOL", 2, 4, falso) == verdadero
+    afirma cabe("SOL", 2, 4, verdadero) == falso
+    afirma generate(2, 4, 42)[0] == "JUFW"
+    afirma find([".SOL"], "SOL") == [0, 1, "horizontal"]
+}

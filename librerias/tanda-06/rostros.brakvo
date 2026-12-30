@@ -1,0 +1,58 @@
+// brakvo:es
+// modulo: rostros | faces | funciones: proporcion_ancho_alto=width_height_ratio,simetria=symmetry,distancia=distance,posicion_tercio=third_position,ancho_boca_sugerido=suggested_mouth_width,es_simetrico=is_symmetric
+// Rostros: proporciones, simetria y distancias entre rasgos.
+usar "matematicas"
+
+funcion _hipotenusa(a, b) {
+    retorna matematicas.raiz(a * a + b * b)
+}
+
+funcion proporcion_ancho_alto(ancho, alto) {
+    si alto == 0 { retorna 0 }
+    retorna ancho / alto
+}
+
+funcion simetria(izquierda, derecha) {
+    sea mayor = maximo(izquierda, derecha)
+    si mayor == 0 { retorna 1 }
+    retorna 1 - absoluto(izquierda - derecha) / mayor
+}
+
+funcion distancia(punto_a, punto_b) {
+    retorna _hipotenusa(punto_b[0] - punto_a[0], punto_b[1] - punto_a[1])
+}
+
+funcion posicion_tercio(alto_total, tercio) {
+    retorna alto_total * tercio / 3
+}
+
+funcion ancho_boca_sugerido(distancia_ojos) {
+    retorna distancia_ojos * 1.5
+}
+
+funcion es_simetrico(izquierda, derecha, tolerancia) {
+    retorna absoluto(izquierda - derecha) <= tolerancia
+}
+
+sea width_height_ratio = proporcion_ancho_alto
+sea symmetry = simetria
+sea distance = distancia
+sea third_position = posicion_tercio
+sea suggested_mouth_width = ancho_boca_sugerido
+sea is_symmetric = es_simetrico
+
+prueba "rostros" {
+    afirma proporcion_ancho_alto(15, 20) == 0.75
+    afirma proporcion_ancho_alto(15, 0) == 0
+    afirma simetria(10, 10) == 1
+    afirma simetria(10, 5) == 0.5
+    afirma simetria(0, 0) == 1
+    afirma distancia([0, 0], [3, 4]) == 5
+    afirma posicion_tercio(21, 1) == 7
+    afirma posicion_tercio(21, 2) == 14
+    afirma ancho_boca_sugerido(6) == 9
+    afirma es_simetrico(10, 10.4, 0.5) == verdadero
+    afirma es_simetrico(10, 11, 0.5) == falso
+    afirma symmetry(8, 8) == 1
+    afirma distance([1, 1], [1, 5]) == 4
+}

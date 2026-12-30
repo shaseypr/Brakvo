@@ -1,0 +1,117 @@
+// brakvo:es
+// modulo: tela-material | cloth-material | funciones: tejido=weave,caida=drape,arrugas=wrinkles,color_tela=cloth_color
+// Material de tela: tejido, caida, arrugas y color.
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea g = x / 2
+    si g < 1 { g = 1 }
+    para i en 0..40 { g = (g + x / g) / 2 }
+    sea r = entero(g + 0.5)
+    si r * r == x { retorna r }
+    retorna g
+}
+funcion _seno(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = v
+    sea suma = v
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i) * (2 * i + 1))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _coseno(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = 1
+    sea suma = 1
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i - 1) * (2 * i))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _tangente(x) {
+    sea c = _coseno(x)
+    si absoluto(c) < 0.000000000001 { retorna 0 }
+    retorna _seno(x) / c
+}
+funcion _hipotenusa(a, b) { retorna _raiz(a * a + b * b) }
+funcion _exp(x) {
+    sea v = maximo(-20, minimo(20, x)) / 16
+    sea termino = 1
+    sea suma = 1
+    para i en 1..15 {
+        termino = termino * v / i
+        suma = suma + termino
+    }
+    para i en 0..4 { suma = suma * suma }
+    retorna suma
+}
+funcion _ln(x) {
+    si x <= 0 { retorna 0 }
+    sea m = x
+    sea k = 0
+    mientras m >= 2 { m = m / 2; k = k + 1 }
+    mientras m < 0.5 { m = m * 2; k = k - 1 }
+    sea y = (m - 1) / (m + 1)
+    sea y2 = y * y
+    sea termino = y
+    sea suma = 0
+    para i en 0..20 {
+        suma = suma + termino / (2 * i + 1)
+        termino = termino * y2
+    }
+    retorna 2 * suma + k * 0.6931471805599453
+}
+
+
+funcion tejido(u, v, escala) {
+    si escala <= 0 { retorna 0 }
+    sea suma = entero(absoluto(u * escala)) + entero(absoluto(v * escala))
+    retorna suma % 2
+}
+
+funcion caida(rigidez, longitud) {
+    si longitud <= 0 { retorna 0 }
+    retorna longitud / (1 + maximo(0, rigidez))
+}
+
+funcion arrugas(semilla, x, y, amplitud) {
+    si amplitud <= 0 { retorna 0 }
+    sea fase = semilla * 1.7
+    retorna _seno(x * 3 + fase) * _coseno(y * 2 + fase) * amplitud
+}
+
+funcion color_tela(color, tejido_valor) {
+    sea factor = 1
+    si tejido_valor == 0 { factor = 0.85 }
+    retorna {"r": entero(color["r"] * factor), "g": entero(color["g"] * factor), "b": entero(color["b"] * factor)}
+}
+
+sea weave = tejido
+sea drape = caida
+sea wrinkles = arrugas
+sea cloth_color = color_tela
+
+prueba "tela-material" {
+    afirma tejido(0, 0, 10) == 0
+    afirma tejido(0.15, 0, 10) == 1
+    afirma tejido(0.15, 0.15, 10) == 0
+    afirma tejido(1, 1, 0) == 0
+    afirma caida(0, 2) == 2
+    afirma caida(1, 2) == 1
+    afirma caida(3, 2) == 0.5
+    afirma arrugas(1, 0, 0, 0) == 0
+    afirma absoluto(arrugas(2, 1, 1, 0.5)) <= 0.5
+    afirma arrugas(2, 1, 1, 0.5) == arrugas(2, 1, 1, 0.5)
+    afirma color_tela({"r": 200, "g": 100, "b": 50}, 1) == {"r": 200, "g": 100, "b": 50}
+    afirma color_tela({"r": 200, "g": 100, "b": 50}, 0)["r"] == 170
+    afirma weave(0.15, 0, 10) == 1
+    afirma drape(1, 4) == 2
+    afirma cloth_color({"r": 100, "g": 100, "b": 100}, 1)["g"] == 100
+}

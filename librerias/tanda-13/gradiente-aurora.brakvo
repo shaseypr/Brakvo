@@ -1,0 +1,72 @@
+// brakvo:es
+// modulo: gradiente-aurora | aurora-gradient | funciones: css=css,color_en=color_at,paradas=stops,svg=svg
+// Gradiente aurora con 3 paradas (#0b3d5c -> #00c896 -> #a6ffcb): css(), color_en(t) RGB interpolado con t 0..1, paradas()=[[posicion,hex]...] y svg(ancho,alto).
+
+funcion _fmt(v) {
+    sea r = entero(absoluto(v) * 100 + 0.5)
+    sea ent = entero(r / 100)
+    sea dec = r - ent * 100
+    sea signo = ""
+    si v < 0 && r > 0 { signo = "-" }
+    sea ds = "" + dec
+    si dec < 10 { ds = "0" + ds }
+    retorna signo + ent + "." + ds
+}
+funcion _contiene(s, sub) {
+    si largo(sub) == 0 { retorna verdadero }
+    para i en 0..largo(s) - largo(sub) + 1 {
+        sea igual = verdadero
+        para j en 0..largo(sub) { si s[i + j] != sub[j] { igual = falso } }
+        si igual { retorna verdadero }
+    }
+    retorna falso
+}
+
+funcion _valor_hex(c) {
+    sea d = "0123456789abcdef"
+    para i en 0..16 { si d[i] == c { retorna i } }
+    retorna 0
+}
+funcion _rgb_de_hex(h) {
+    retorna [_valor_hex(h[1]) * 16 + _valor_hex(h[2]), _valor_hex(h[3]) * 16 + _valor_hex(h[4]), _valor_hex(h[5]) * 16 + _valor_hex(h[6])]
+}
+funcion _mezcla(a, b, t) {
+    retorna [entero(a[0] + (b[0] - a[0]) * t + 0.5), entero(a[1] + (b[1] - a[1]) * t + 0.5), entero(a[2] + (b[2] - a[2]) * t + 0.5)]
+}
+
+funcion paradas() { retorna [[0, "#0b3d5c"], [0.5, "#00c896"], [1, "#a6ffcb"]] }
+funcion color_en(t) {
+    sea u = maximo(0, minimo(1, t))
+    sea p = paradas()
+    si u <= 0.5 { retorna _mezcla(_rgb_de_hex(p[0][1]), _rgb_de_hex(p[1][1]), u * 2) }
+    retorna _mezcla(_rgb_de_hex(p[1][1]), _rgb_de_hex(p[2][1]), (u - 0.5) * 2)
+}
+funcion css() {
+    sea p = paradas()
+    retorna "background: linear-gradient(90deg, " + p[0][1] + " 0%, " + p[1][1] + " 50%, " + p[2][1] + " 100%);"
+}
+funcion svg(ancho, alto) {
+    si ancho <= 0 || alto <= 0 { retorna "" }
+    sea p = paradas()
+    retorna "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"" + _fmt(ancho) + "\" height=\"" + _fmt(alto) + "\"><defs><linearGradient id=\"gradiente\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0%\" stop-color=\"" + p[0][1] + "\"/><stop offset=\"50%\" stop-color=\"" + p[1][1] + "\"/><stop offset=\"100%\" stop-color=\"" + p[2][1] + "\"/></linearGradient></defs><rect width=\"" + _fmt(ancho) + "\" height=\"" + _fmt(alto) + "\" fill=\"url(#gradiente)\"/></svg>"
+}
+sea color_at = color_en
+sea stops = paradas
+
+prueba "gradiente-aurora" {
+    afirma largo(paradas()) == 3
+    afirma paradas()[0] == [0, "#0b3d5c"]
+    afirma paradas()[2] == [1, "#a6ffcb"]
+    afirma color_en(0) == [11, 61, 92]
+    afirma color_en(0.5) == [0, 200, 150]
+    afirma color_en(1) == [166, 255, 203]
+    afirma color_en(-1) == color_en(0)
+    afirma color_en(2) == color_en(1)
+    afirma _contiene(css(), "linear-gradient")
+    afirma _contiene(css(), "#00c896")
+    afirma _contiene(svg(200, 100), "linearGradient")
+    afirma _contiene(svg(200, 100), "url(#gradiente)")
+    afirma svg(0, 100) == ""
+    afirma color_at(0.25) == color_en(0.25)
+    afirma stops() == paradas()
+}

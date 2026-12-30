@@ -1,0 +1,31 @@
+// brakvo:es
+// modulo: pocion-mana | mana-potion | funciones: efecto=effect,duracion=duration,precio=price,puede_usar=can_use
+// Pocion de mana: efecto(nivel) = mana que devuelve repartido en duracion() segundos; precio(nivel) en oro; puede_usar(segundos_desde_uso) = verdadero cuando ya paso la recarga de 30 segundos.
+funcion _nivel(nivel) { retorna maximo(1, entero(nivel)) }
+funcion efecto(nivel) { retorna 40 + 20 * (_nivel(nivel) - 1) }
+funcion duracion() { retorna 5 }
+funcion precio(nivel) { retorna 18 + 7 * (_nivel(nivel) - 1) }
+funcion puede_usar(segundos_desde_uso) { retorna segundos_desde_uso >= 30 }
+
+sea effect = efecto
+sea duration = duracion
+sea price = precio
+sea can_use = puede_usar
+
+prueba "pocion-mana" {
+    afirma efecto(1) == 40
+    afirma efecto(5) == 120
+    afirma efecto(5) > efecto(1)
+    afirma efecto(0) == efecto(1)
+    afirma duracion() == 5
+    afirma precio(1) == 18
+    afirma precio(5) == 46
+    afirma precio(5) > precio(1)
+    afirma puede_usar(30) == verdadero
+    afirma puede_usar(29) == falso
+    afirma puede_usar(-1) == falso
+    afirma effect(1) == efecto(1)
+    afirma duration() == duracion()
+    afirma price(1) == precio(1)
+    afirma can_use(30) == puede_usar(30)
+}

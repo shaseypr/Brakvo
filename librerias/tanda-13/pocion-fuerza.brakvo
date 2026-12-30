@@ -1,0 +1,31 @@
+// brakvo:es
+// modulo: pocion-fuerza | strength-potion | funciones: efecto=effect,duracion=duration,precio=price,puede_usar=can_use
+// Pocion de fuerza: efecto(nivel) = % de dano extra durante duracion() segundos; precio(nivel) en oro; puede_usar(segundos_desde_uso) = verdadero cuando ya paso la recarga de 60 segundos.
+funcion _nivel(nivel) { retorna maximo(1, entero(nivel)) }
+funcion efecto(nivel) { retorna 10 + 2 * (_nivel(nivel) - 1) }
+funcion duracion() { retorna 30 }
+funcion precio(nivel) { retorna 30 + 10 * (_nivel(nivel) - 1) }
+funcion puede_usar(segundos_desde_uso) { retorna segundos_desde_uso >= 60 }
+
+sea effect = efecto
+sea duration = duracion
+sea price = precio
+sea can_use = puede_usar
+
+prueba "pocion-fuerza" {
+    afirma efecto(1) == 10
+    afirma efecto(5) == 18
+    afirma efecto(5) > efecto(1)
+    afirma efecto(0) == efecto(1)
+    afirma duracion() == 30
+    afirma precio(1) == 30
+    afirma precio(5) == 70
+    afirma precio(5) > precio(1)
+    afirma puede_usar(60) == verdadero
+    afirma puede_usar(59) == falso
+    afirma puede_usar(-1) == falso
+    afirma effect(1) == efecto(1)
+    afirma duration() == duracion()
+    afirma price(1) == precio(1)
+    afirma can_use(60) == puede_usar(60)
+}

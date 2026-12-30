@@ -1,0 +1,71 @@
+// brakvo:es
+// modulo: jefe-rey-salitre | saltpeter-king-boss | funciones: estadisticas=stats,fase=phase,ataque_especial=special_attack,recompensa=reward
+// Jefe original rey-salitre (salitre): estadisticas(nivel) escala por nivel; fase(vida_restante, vida_maxima) = 1 si queda mas de 65%, 2 si mas de 35%, 3 si queda algo, 0 si cayo; ataque_especial(nivel, fase) devuelve nombre/dano/enfriamiento de esa fase.
+funcion _nivel(nivel) { retorna maximo(1, entero(nivel)) }
+funcion _vida(nivel) { retorna 800 + 220 * (_nivel(nivel) - 1) }
+funcion _dano(nivel) { retorna 26 + 6 * (_nivel(nivel) - 1) }
+funcion recompensa(nivel) { retorna 520 + 150 * (_nivel(nivel) - 1) }
+funcion estadisticas(nivel) {
+    sea n = _nivel(nivel)
+    retorna {
+        "nombre": "rey-salitre",
+        "nivel": n,
+        "vida": _vida(n),
+        "dano": _dano(n),
+        "defensa": 12 + entero((n - 1) / 2),
+        "velocidad": 8,
+        "recompensa": recompensa(n),
+        "elemento": "salitre",
+        "fases": 3
+    }
+}
+funcion fase(vida_restante, vida_maxima) {
+    si vida_maxima <= 0 || vida_restante <= 0 { retorna 0 }
+    sea pct = vida_restante * 100 / vida_maxima
+    si pct > 65 { retorna 1 }
+    si pct > 35 { retorna 2 }
+    retorna 3
+}
+funcion ataque_especial(nivel, fase_actual) {
+    sea f = maximo(1, minimo(3, entero(fase_actual)))
+    sea nombre_especial = "Costra de sal"
+    sea enfriamiento = 14
+    si f == 2 { nombre_especial = "Marea salobre"  enfriamiento = 11 }
+    si f == 3 { nombre_especial = "Trono de salitre"  enfriamiento = 8 }
+    retorna {
+        "nombre": nombre_especial,
+        "dano": entero(_dano(nivel) * (1.5 + 0.5 * (f - 1)) + 0.5),
+        "enfriamiento": enfriamiento,
+        "fase": f
+    }
+}
+
+sea stats = estadisticas
+sea phase = fase
+sea special_attack = ataque_especial
+sea reward = recompensa
+
+prueba "jefe-rey-salitre" {
+    afirma estadisticas(1)["vida"] == 800
+    afirma estadisticas(1)["dano"] == 26
+    afirma estadisticas(1)["fases"] == 3
+    afirma estadisticas(5)["vida"] == 1680
+    afirma estadisticas(5)["vida"] > estadisticas(1)["vida"]
+    afirma recompensa(1) == 520
+    afirma recompensa(5) == 1120
+    afirma fase(100, 100) == 1
+    afirma fase(65, 100) == 2
+    afirma fase(35, 100) == 3
+    afirma fase(1, 100) == 3
+    afirma fase(0, 100) == 0
+    afirma fase(50, 0) == 0
+    afirma ataque_especial(1, 1)["nombre"] == "Costra de sal"
+    afirma ataque_especial(1, 3)["nombre"] == "Trono de salitre"
+    afirma ataque_especial(1, 3)["dano"] > ataque_especial(1, 1)["dano"]
+    afirma ataque_especial(1, 3)["enfriamiento"] < ataque_especial(1, 1)["enfriamiento"]
+    afirma ataque_especial(1, 99)["fase"] == 3
+    afirma stats(1)["vida"] == estadisticas(1)["vida"]
+    afirma phase(100, 100) == fase(100, 100)
+    afirma special_attack(1, 2)["nombre"] == ataque_especial(1, 2)["nombre"]
+    afirma reward(5) == recompensa(5)
+}

@@ -1,0 +1,69 @@
+// brakvo:es
+// modulo: material-cobre | copper-material | funciones: propiedades=properties, css=css, fresnel=fresnel, brillo=shine, atenuacion=attenuation
+// Material PBR cobre: color #b87333, rugosidad 0.3, metalicidad 1, Fresnel y brillo. Fresnel Schlick y brillo GGX por formula.
+
+funcion _contiene(s, sub) {
+    si largo(sub) == 0 { retorna verdadero }
+    para i en 0..largo(s) - largo(sub) + 1 {
+        sea igual = verdadero
+        para j en 0..largo(sub) { si s[i + j] != sub[j] { igual = falso } }
+        si igual { retorna verdadero }
+    }
+    retorna falso
+}
+funcion _exp(x) {
+    sea v = maximo(-20, minimo(20, x)) / 16
+    sea termino = 1
+    sea suma = 1
+    para i en 1..15 {
+        termino = termino * v / i
+        suma = suma + termino
+    }
+    para i en 0..4 { suma = suma * suma }
+    retorna suma
+}
+funcion propiedades() {
+    retorna {"color": "#b87333", "rugosidad": 0.3, "metalicidad": 1, "f0": [0.722, 0.451, 0.2]}
+}
+funcion css() {
+    retorna "background: linear-gradient(135deg, #653f1c 0%, #b87333 35%, #e6ceb8 50%, #b87333 65%, #653f1c 100%);"
+}
+funcion fresnel(coseno) {
+    sea c = maximo(0, minimo(1, coseno))
+    sea m = 1 - c
+    sea p = m * m * m * m * m
+    sea f0 = [0.722, 0.451, 0.2]
+    retorna [f0[0] + (1 - f0[0]) * p, f0[1] + (1 - f0[1]) * p, f0[2] + (1 - f0[2]) * p]
+}
+funcion brillo(coseno_medio) {
+    sea c = maximo(0, minimo(1, coseno_medio))
+    sea alfa = 0.3 * 0.3
+    sea a2 = alfa * alfa
+    sea d = c * c * (a2 - 1) + 1
+    retorna a2 / (3.141592653589793 * d * d)
+}
+funcion atenuacion(distancia, coeficiente) {
+    si distancia <= 0 { retorna 1 }
+    retorna _exp(-maximo(0, coeficiente) * distancia)
+}
+sea properties = propiedades
+sea shine = brillo
+sea attenuation = atenuacion
+
+prueba "material-cobre" {
+    afirma propiedades()["color"] == "#b87333"
+    afirma propiedades()["rugosidad"] == 0.3
+    afirma propiedades()["metalicidad"] == 1
+    afirma propiedades()["f0"] == [0.722, 0.451, 0.2]
+    afirma _contiene(css(), "#b87333")
+    afirma absoluto(fresnel(1)[0] - 0.722) < 0.000001 && absoluto(fresnel(1)[2] - 0.2) < 0.000001
+    afirma absoluto(fresnel(0)[0] - 1) < 0.000001 && absoluto(fresnel(0)[2] - 1) < 0.000001
+    afirma fresnel(0.5)[0] > 0.722 && fresnel(0.5)[0] < 1
+    afirma brillo(1) >= brillo(0.5)
+    afirma absoluto(brillo(1) - 39.297517) < 0.01
+    afirma atenuacion(0, 0.5) == 1
+    afirma absoluto(atenuacion(2, 0.5) - 0.36787944117144233) < 0.001
+    afirma properties()["color"] == "#b87333"
+    afirma shine(1) == brillo(1)
+    afirma attenuation(0, 1) == 1
+}

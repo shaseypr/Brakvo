@@ -1,0 +1,31 @@
+// brakvo:es
+// modulo: pocion-velocidad | speed-potion | funciones: efecto=effect,duracion=duration,precio=price,puede_usar=can_use
+// Pocion de velocidad: efecto(nivel) = % de velocidad extra durante duracion() segundos; precio(nivel) en oro; puede_usar(segundos_desde_uso) = verdadero cuando ya paso la recarga de 45 segundos.
+funcion _nivel(nivel) { retorna maximo(1, entero(nivel)) }
+funcion efecto(nivel) { retorna 15 + 2 * (_nivel(nivel) - 1) }
+funcion duracion() { retorna 20 }
+funcion precio(nivel) { retorna 25 + 9 * (_nivel(nivel) - 1) }
+funcion puede_usar(segundos_desde_uso) { retorna segundos_desde_uso >= 45 }
+
+sea effect = efecto
+sea duration = duracion
+sea price = precio
+sea can_use = puede_usar
+
+prueba "pocion-velocidad" {
+    afirma efecto(1) == 15
+    afirma efecto(5) == 23
+    afirma efecto(5) > efecto(1)
+    afirma efecto(0) == efecto(1)
+    afirma duracion() == 20
+    afirma precio(1) == 25
+    afirma precio(5) == 61
+    afirma precio(5) > precio(1)
+    afirma puede_usar(45) == verdadero
+    afirma puede_usar(44) == falso
+    afirma puede_usar(-1) == falso
+    afirma effect(1) == efecto(1)
+    afirma duration() == duracion()
+    afirma price(1) == precio(1)
+    afirma can_use(45) == puede_usar(45)
+}

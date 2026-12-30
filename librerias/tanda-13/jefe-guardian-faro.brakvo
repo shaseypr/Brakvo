@@ -1,0 +1,75 @@
+// brakvo:es
+// modulo: jefe-guardian-faro | lighthouse-keeper-boss | funciones: estadisticas=stats,fase=phase,ataque_especial=special_attack,recompensa=reward
+// Jefe original guardian-faro (luz): guardian del faro que ciega con su haz y quema en su ultima fase. estadisticas(nivel) escala por nivel; fase(vida_restante, vida_maxima) = 1 si queda mas de 70%, 2 si mas de 40%, 3 si queda algo, 0 si cayo; ataque_especial(nivel, fase) devuelve nombre/dano/enfriamiento de esa fase; recompensa(nivel) = oro al vencerlo.
+funcion _nivel(nivel) { retorna maximo(1, entero(nivel)) }
+funcion _vida(nivel) { retorna 800 + 200 * (_nivel(nivel) - 1) }
+funcion _dano(nivel) { retorna 26 + 6 * (_nivel(nivel) - 1) }
+funcion recompensa(nivel) { retorna 500 + 140 * (_nivel(nivel) - 1) }
+funcion estadisticas(nivel) {
+    sea n = _nivel(nivel)
+    retorna {
+        "nombre": "guardian-faro",
+        "nivel": n,
+        "vida": _vida(n),
+        "dano": _dano(n),
+        "defensa": 10 + entero((n - 1) / 2),
+        "velocidad": 10,
+        "recompensa": recompensa(n),
+        "elemento": "luz",
+        "fases": 3
+    }
+}
+funcion fase(vida_restante, vida_maxima) {
+    si vida_maxima <= 0 || vida_restante <= 0 { retorna 0 }
+    sea pct = vida_restante * 100 / vida_maxima
+    si pct > 70 { retorna 1 }
+    si pct > 40 { retorna 2 }
+    retorna 3
+}
+funcion ataque_especial(nivel, fase_actual) {
+    sea f = maximo(1, minimo(3, entero(fase_actual)))
+    sea nombre_especial = "Haz cegador"
+    sea enfriamiento = 12
+    si f == 2 { nombre_especial = "Giro de lente"  enfriamiento = 9 }
+    si f == 3 { nombre_especial = "Faro en llamas"  enfriamiento = 6 }
+    retorna {
+        "nombre": nombre_especial,
+        "dano": entero(_dano(nivel) * (1.6 + 0.5 * (f - 1)) + 0.5),
+        "enfriamiento": enfriamiento,
+        "fase": f
+    }
+}
+
+sea stats = estadisticas
+sea phase = fase
+sea special_attack = ataque_especial
+sea reward = recompensa
+
+prueba "jefe-guardian-faro" {
+    afirma estadisticas(1)["nombre"] == "guardian-faro"
+    afirma estadisticas(1)["vida"] == 800
+    afirma estadisticas(1)["dano"] == 26
+    afirma estadisticas(1)["defensa"] == 10
+    afirma estadisticas(1)["elemento"] == "luz"
+    afirma estadisticas(1)["fases"] == 3
+    afirma estadisticas(5)["vida"] == 1600
+    afirma estadisticas(5)["vida"] > estadisticas(1)["vida"]
+    afirma estadisticas(0)["nivel"] == 1
+    afirma recompensa(1) == 500
+    afirma recompensa(5) == 1060
+    afirma fase(100, 100) == 1
+    afirma fase(70, 100) == 2
+    afirma fase(40, 100) == 3
+    afirma fase(1, 100) == 3
+    afirma fase(0, 100) == 0
+    afirma fase(50, 0) == 0
+    afirma ataque_especial(1, 1)["nombre"] == "Haz cegador"
+    afirma ataque_especial(1, 3)["nombre"] == "Faro en llamas"
+    afirma ataque_especial(1, 3)["dano"] > ataque_especial(1, 1)["dano"]
+    afirma ataque_especial(1, 3)["enfriamiento"] < ataque_especial(1, 1)["enfriamiento"]
+    afirma ataque_especial(1, 99)["fase"] == 3
+    afirma stats(1)["vida"] == estadisticas(1)["vida"]
+    afirma phase(100, 100) == fase(100, 100)
+    afirma special_attack(1, 2)["nombre"] == ataque_especial(1, 2)["nombre"]
+    afirma reward(5) == recompensa(5)
+}

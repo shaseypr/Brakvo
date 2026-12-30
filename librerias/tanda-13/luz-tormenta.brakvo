@@ -1,0 +1,58 @@
+// brakvo:es
+// modulo: luz-tormenta | storm-light | funciones: color=color, rgb=rgb, css=css, intensidad_hora=intensity_at_hour, atenuacion=attenuation
+// Luz de tormenta (#8fa3b8): intensidad segun la hora, RGB, CSS y atenuacion por distancia. Pico a las 14 h, ancho 6 h, intensidad maxima 0.55.
+
+funcion _contiene(s, sub) {
+    si largo(sub) == 0 { retorna verdadero }
+    para i en 0..largo(s) - largo(sub) + 1 {
+        sea igual = verdadero
+        para j en 0..largo(sub) { si s[i + j] != sub[j] { igual = falso } }
+        si igual { retorna verdadero }
+    }
+    retorna falso
+}
+funcion _seno(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = v
+    sea suma = v
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i) * (2 * i + 1))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion color() { retorna "#8fa3b8" }
+funcion rgb() { retorna [143, 163, 184] }
+funcion css() {
+    retorna "background: radial-gradient(circle, #8fa3b8 0%, transparent 70%);"
+}
+funcion intensidad_hora(hora) {
+    sea h = hora
+    mientras h >= 24 { h = h - 24 }
+    mientras h < 0 { h = h + 24 }
+    sea d = absoluto(h - 14)
+    si d > 12 { d = 24 - d }
+    retorna 0.55 * maximo(0, 1 - (d / 6) * (d / 6)) * (0.8 + 0.2 * _seno(h * 7))
+}
+funcion atenuacion(distancia) {
+    sea d = maximo(0, distancia)
+    retorna 1.0 / (1 + d * d)
+}
+sea intensity_at_hour = intensidad_hora
+sea attenuation = atenuacion
+
+prueba "luz-tormenta" {
+    afirma color() == "#8fa3b8"
+    afirma rgb() == [143, 163, 184]
+    afirma _contiene(css(), "#8fa3b8")
+    afirma intensidad_hora(14) > 0.25 && intensidad_hora(14) <= 0.55
+    afirma intensidad_hora(2) == 0
+    afirma intensidad_hora(14 + 24) == intensidad_hora(14)
+    afirma atenuacion(0) == 1
+    afirma absoluto(atenuacion(1) - 0.5) < 0.000001
+    afirma absoluto(atenuacion(3) - 0.1) < 0.000001
+    afirma intensity_at_hour(14) == intensidad_hora(14)
+    afirma attenuation(0) == 1
+}

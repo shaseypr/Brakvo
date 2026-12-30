@@ -1,0 +1,46 @@
+// brakvo:es
+// modulo: luz-mediodia | noon-light | funciones: color=color, rgb=rgb, css=css, intensidad_hora=intensity_at_hour, atenuacion=attenuation
+// Luz de mediodia (#ffffff): intensidad segun la hora, RGB, CSS y atenuacion por distancia. Pico a las 12.5 h, ancho 4 h, intensidad maxima 1.
+
+funcion _contiene(s, sub) {
+    si largo(sub) == 0 { retorna verdadero }
+    para i en 0..largo(s) - largo(sub) + 1 {
+        sea igual = verdadero
+        para j en 0..largo(sub) { si s[i + j] != sub[j] { igual = falso } }
+        si igual { retorna verdadero }
+    }
+    retorna falso
+}
+funcion color() { retorna "#ffffff" }
+funcion rgb() { retorna [255, 255, 255] }
+funcion css() {
+    retorna "background: radial-gradient(circle, #ffffff 0%, transparent 70%);"
+}
+funcion intensidad_hora(hora) {
+    sea h = hora
+    mientras h >= 24 { h = h - 24 }
+    mientras h < 0 { h = h + 24 }
+    sea d = absoluto(h - 12.5)
+    si d > 12 { d = 24 - d }
+    retorna 1 * maximo(0, 1 - (d / 4) * (d / 4))
+}
+funcion atenuacion(distancia) {
+    sea d = maximo(0, distancia)
+    retorna 1.0 / (1 + d * d)
+}
+sea intensity_at_hour = intensidad_hora
+sea attenuation = atenuacion
+
+prueba "luz-mediodia" {
+    afirma color() == "#ffffff"
+    afirma rgb() == [255, 255, 255]
+    afirma _contiene(css(), "#ffffff")
+    afirma absoluto(intensidad_hora(12.5) - 1) < 0.000001
+    afirma intensidad_hora(2) == 0
+    afirma intensidad_hora(12.5 + 24) == intensidad_hora(12.5)
+    afirma atenuacion(0) == 1
+    afirma absoluto(atenuacion(1) - 0.5) < 0.000001
+    afirma absoluto(atenuacion(3) - 0.1) < 0.000001
+    afirma intensity_at_hour(12.5) == intensidad_hora(12.5)
+    afirma attenuation(0) == 1
+}

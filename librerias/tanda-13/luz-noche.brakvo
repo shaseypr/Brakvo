@@ -1,0 +1,46 @@
+// brakvo:es
+// modulo: luz-noche | night-light | funciones: color=color, rgb=rgb, css=css, intensidad_hora=intensity_at_hour, atenuacion=attenuation
+// Luz de noche (#33406e): intensidad segun la hora, RGB, CSS y atenuacion por distancia. Pico a las 0 h, ancho 5 h, intensidad maxima 0.35.
+
+funcion _contiene(s, sub) {
+    si largo(sub) == 0 { retorna verdadero }
+    para i en 0..largo(s) - largo(sub) + 1 {
+        sea igual = verdadero
+        para j en 0..largo(sub) { si s[i + j] != sub[j] { igual = falso } }
+        si igual { retorna verdadero }
+    }
+    retorna falso
+}
+funcion color() { retorna "#33406e" }
+funcion rgb() { retorna [51, 64, 110] }
+funcion css() {
+    retorna "background: radial-gradient(circle, #33406e 0%, transparent 70%);"
+}
+funcion intensidad_hora(hora) {
+    sea h = hora
+    mientras h >= 24 { h = h - 24 }
+    mientras h < 0 { h = h + 24 }
+    sea d = absoluto(h - 0)
+    si d > 12 { d = 24 - d }
+    retorna 0.35 * maximo(0, 1 - (d / 5) * (d / 5))
+}
+funcion atenuacion(distancia) {
+    sea d = maximo(0, distancia)
+    retorna 1.0 / (1 + d * d)
+}
+sea intensity_at_hour = intensidad_hora
+sea attenuation = atenuacion
+
+prueba "luz-noche" {
+    afirma color() == "#33406e"
+    afirma rgb() == [51, 64, 110]
+    afirma _contiene(css(), "#33406e")
+    afirma absoluto(intensidad_hora(0) - 0.35) < 0.000001
+    afirma intensidad_hora(12) == 0
+    afirma intensidad_hora(0 + 24) == intensidad_hora(0)
+    afirma atenuacion(0) == 1
+    afirma absoluto(atenuacion(1) - 0.5) < 0.000001
+    afirma absoluto(atenuacion(3) - 0.1) < 0.000001
+    afirma intensity_at_hour(0) == intensidad_hora(0)
+    afirma attenuation(0) == 1
+}

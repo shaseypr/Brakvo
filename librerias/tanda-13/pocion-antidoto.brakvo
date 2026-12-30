@@ -1,0 +1,31 @@
+// brakvo:es
+// modulo: pocion-antidoto | antidote-potion | funciones: efecto=effect,duracion=duration,precio=price,puede_usar=can_use
+// Pocion de antidoto: efecto(nivel) = veneno que limpia y bloquea durante duracion() segundos; precio(nivel) en oro; puede_usar(segundos_desde_uso) = verdadero cuando ya paso la recarga de 20 segundos.
+funcion _nivel(nivel) { retorna maximo(1, entero(nivel)) }
+funcion efecto(nivel) { retorna 30 + 15 * (_nivel(nivel) - 1) }
+funcion duracion() { retorna 10 }
+funcion precio(nivel) { retorna 22 + 8 * (_nivel(nivel) - 1) }
+funcion puede_usar(segundos_desde_uso) { retorna segundos_desde_uso >= 20 }
+
+sea effect = efecto
+sea duration = duracion
+sea price = precio
+sea can_use = puede_usar
+
+prueba "pocion-antidoto" {
+    afirma efecto(1) == 30
+    afirma efecto(5) == 90
+    afirma efecto(5) > efecto(1)
+    afirma efecto(0) == efecto(1)
+    afirma duracion() == 10
+    afirma precio(1) == 22
+    afirma precio(5) == 54
+    afirma precio(5) > precio(1)
+    afirma puede_usar(20) == verdadero
+    afirma puede_usar(19) == falso
+    afirma puede_usar(-1) == falso
+    afirma effect(1) == efecto(1)
+    afirma duration() == duracion()
+    afirma price(1) == precio(1)
+    afirma can_use(20) == puede_usar(20)
+}

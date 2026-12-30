@@ -1,0 +1,56 @@
+// brakvo:es
+// modulo: opiniones-clientes-web | web-customer-reviews | funciones: promedio=average, distribucion=distribution, porcentaje_positivas=positive_percent, estrellas_texto=stars_text
+// Opiniones de clientes (estrellas 1-5): promedio(estrellas) media; distribucion(estrellas) mapa "5".."1" con conteos; porcentaje_positivas(estrellas) % con 4-5 estrellas; estrellas_texto(promedio) dibuja 5 estrellas redondeando, ej. "★★★★☆".
+funcion promedio(estrellas) {
+    si largo(estrellas) == 0 { retorna 0 }
+    sea suma = 0
+    para i en 0..largo(estrellas) { suma = suma + estrellas[i] }
+    retorna suma / largo(estrellas)
+}
+funcion distribucion(estrellas) {
+    sea conteo = {"5": 0, "4": 0, "3": 0, "2": 0, "1": 0}
+    para i en 0..largo(estrellas) {
+        sea clave = texto(entero(estrellas[i]))
+        conteo[clave] = conteo[clave] + 1
+    }
+    retorna conteo
+}
+funcion porcentaje_positivas(estrellas) {
+    si largo(estrellas) == 0 { retorna 0 }
+    sea buenas = 0
+    para i en 0..largo(estrellas) {
+        si estrellas[i] >= 4 { buenas = buenas + 1 }
+    }
+    retorna buenas * 100.0 / largo(estrellas)
+}
+funcion estrellas_texto(prom) {
+    sea llenas = entero(prom + 0.5)
+    si llenas > 5 { llenas = 5 }
+    si llenas < 0 { llenas = 0 }
+    sea resultado = ""
+    para i en 0..5 {
+        si i < llenas { resultado = resultado + "★" } sino { resultado = resultado + "☆" }
+    }
+    retorna resultado
+}
+sea average = promedio
+sea distribution = distribucion
+sea positive_percent = porcentaje_positivas
+sea stars_text = estrellas_texto
+prueba "opiniones-clientes-web" {
+    afirma absoluto(promedio([5, 4, 5, 3]) - 4.25) < 0.001
+    afirma promedio([]) == 0
+    afirma distribucion([5, 5, 4, 1])["5"] == 2
+    afirma distribucion([5, 5, 4, 1])["4"] == 1
+    afirma distribucion([5, 5, 4, 1])["3"] == 0
+    afirma absoluto(porcentaje_positivas([5, 4, 3, 2]) - 50.0) < 0.001
+    afirma absoluto(porcentaje_positivas([5, 5, 5]) - 100.0) < 0.001
+    afirma estrellas_texto(4.25) == "★★★★☆"
+    afirma estrellas_texto(5) == "★★★★★"
+    afirma estrellas_texto(0) == "☆☆☆☆☆"
+    afirma estrellas_texto(3.6) == "★★★★☆"
+    afirma absoluto(average([2, 4]) - 3) < 0.001
+    afirma distribution([1, 1])["1"] == 2
+    afirma absoluto(positive_percent([4, 1]) - 50.0) < 0.001
+    afirma stars_text(2.4) == "★★☆☆☆"
+}

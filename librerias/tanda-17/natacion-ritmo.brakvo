@@ -1,0 +1,34 @@
+// brakvo:es
+// modulo: natacion-ritmo | swimming-pace | funciones: ritmo_100m=pace_100m, tiempo_total=total_seconds, brazadas_por_minuto=strokes_per_minute, distancia_por_brazada=distance_per_stroke
+// Natacion: ritmo_100m = segundos/metros*100 (segundos por cada 100 m). tiempo_total = ritmo*metros/100 en segundos. brazadas_por_minuto = brazadas/segundos*60. distancia_por_brazada = metros/brazadas.
+funcion ritmo_100m(segundos, metros) {
+    si metros <= 0 { retorna 0 }
+    retorna segundos / metros * 100
+}
+funcion tiempo_total(ritmo, metros) { retorna ritmo * metros / 100 }
+funcion brazadas_por_minuto(brazadas, segundos) {
+    si segundos <= 0 { retorna 0 }
+    retorna brazadas / segundos * 60
+}
+funcion distancia_por_brazada(metros, brazadas) {
+    si brazadas <= 0 { retorna 0 }
+    retorna metros / brazadas
+}
+sea pace_100m = ritmo_100m
+sea total_seconds = tiempo_total
+sea strokes_per_minute = brazadas_por_minuto
+sea distance_per_stroke = distancia_por_brazada
+prueba "natacion-ritmo" {
+    afirma ritmo_100m(120, 100) == 120
+    afirma ritmo_100m(90, 50) == 180
+    afirma ritmo_100m(90, 0) == 0
+    afirma tiempo_total(120, 1500) == 1800
+    afirma tiempo_total(90, 400) == 360
+    afirma brazadas_por_minuto(30, 60) == 30
+    afirma brazadas_por_minuto(20, 40) == 30
+    afirma distancia_por_brazada(25, 20) == 1.25
+    afirma distancia_por_brazada(50, 25) == 2
+    afirma pace_100m(120, 100) == 120
+    afirma total_seconds(120, 1500) == 1800
+    afirma distance_per_stroke(25, 20) == 1.25
+}

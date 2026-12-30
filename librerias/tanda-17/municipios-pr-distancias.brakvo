@@ -1,0 +1,99 @@
+// brakvo:es
+// modulo: municipios-pr-distancias | pr-municipality-distances | funciones: km_entre_municipios=km_between_towns, millas_entre_municipios=miles_between_towns, minutos_manejo_aprox=approx_drive_minutes, mas_cercano=nearest_town
+// Distancias en linea recta entre municipios de PR con haversine (radio terrestre 6371 km) y coordenadas aproximadas de centros urbanos. minutos_manejo_aprox multiplica la distancia recta por 1.3 de factor de carretera y divide entre la velocidad: es un estimado, no una ruta real.
+funcion _rad(grados) { retorna grados * 3.141592653589793 / 180.0 }
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea g = x / 2.0 + 0.5
+    para i en 0..40 { g = (g + x / g) / 2.0 }
+    retorna g
+}
+funcion _seno(x) {
+    sea t = x
+    sea s = x
+    para n en 1..14 { t = t * (0.0 - x * x) / ((2 * n) * (2 * n + 1)) s = s + t }
+    retorna s
+}
+funcion _coseno(x) {
+    sea t = 1.0
+    sea s = 1.0
+    para n en 1..14 { t = t * (0.0 - x * x) / ((2 * n - 1) * (2 * n)) s = s + t }
+    retorna s
+}
+funcion _atan(x) {
+    si x < 0 { retorna 0.0 - _atan(0.0 - x) }
+    si x > 1 { retorna 3.141592653589793 / 2.0 - _atan(1.0 / x) }
+    sea factor = 1.0
+    sea v = x
+    para i en 0..3 { v = v / (1.0 + _raiz(1.0 + v * v)) factor = factor * 2.0 }
+    sea s = v
+    sea t = v
+    para n en 1..12 { t = t * (0.0 - v * v) s = s + t / (2 * n + 1) }
+    retorna factor * s
+}
+funcion _coords(nombre) {
+    si nombre == "san juan" { retorna [18.4655, -66.1057] }
+    si nombre == "bayamon" { retorna [18.3985, -66.1615] }
+    si nombre == "carolina" { retorna [18.3808, -65.9574] }
+    si nombre == "caguas" { retorna [18.2341, -66.0485] }
+    si nombre == "juncos" { retorna [18.2278, -65.9209] }
+    si nombre == "humacao" { retorna [18.1497, -65.8274] }
+    si nombre == "fajardo" { retorna [18.3258, -65.6525] }
+    si nombre == "ponce" { retorna [17.9849, -66.6139] }
+    si nombre == "mayaguez" { retorna [18.2013, -67.1452] }
+    si nombre == "arecibo" { retorna [18.4725, -66.7157] }
+    retorna []
+}
+funcion km_entre_municipios(a, b) {
+    sea ca = _coords(a)
+    sea cb = _coords(b)
+    si largo(ca) == 0 || largo(cb) == 0 { retorna -1 }
+    sea dlat = _rad(cb[0] - ca[0])
+    sea dlon = _rad(cb[1] - ca[1])
+    sea s1 = _seno(dlat / 2.0)
+    sea s2 = _seno(dlon / 2.0)
+    sea h = s1 * s1 + _coseno(_rad(ca[0])) * _coseno(_rad(cb[0])) * s2 * s2
+    si h > 1 { h = 1 }
+    retorna 2.0 * 6371.0 * _atan(_raiz(h) / _raiz(1.0 - h))
+}
+funcion millas_entre_municipios(a, b) {
+    sea km = km_entre_municipios(a, b)
+    si km < 0 { retorna -1 }
+    retorna km / 1.609344
+}
+funcion minutos_manejo_aprox(a, b, velocidad_kmh) {
+    sea km = km_entre_municipios(a, b)
+    si km < 0 || velocidad_kmh <= 0 { retorna -1 }
+    retorna km * 1.3 / velocidad_kmh * 60.0
+}
+funcion mas_cercano(nombre, candidatos) {
+    sea mejor = ""
+    sea mejor_km = -1.0
+    para i en 0..largo(candidatos) {
+        sea km = km_entre_municipios(nombre, candidatos[i])
+        si km >= 0 && (mejor_km < 0 || km < mejor_km) {
+            mejor = candidatos[i]
+            mejor_km = km
+        }
+    }
+    retorna mejor
+}
+sea km_between_towns = km_entre_municipios
+sea miles_between_towns = millas_entre_municipios
+sea approx_drive_minutes = minutos_manejo_aprox
+sea nearest_town = mas_cercano
+prueba "municipios-pr-distancias" {
+    afirma km_entre_municipios("san juan", "san juan") == 0
+    afirma km_entre_municipios("san juan", "carolina") > 15
+    afirma km_entre_municipios("san juan", "carolina") < 22
+    afirma km_entre_municipios("san juan", "ponce") > 65
+    afirma km_entre_municipios("san juan", "ponce") < 85
+    afirma km_entre_municipios("juncos", "humacao") > 10
+    afirma km_entre_municipios("juncos", "humacao") < 17
+    afirma km_entre_municipios("san juan", "narnia") == -1
+    afirma millas_entre_municipios("san juan", "carolina") < km_entre_municipios("san juan", "carolina")
+    afirma minutos_manejo_aprox("san juan", "carolina", 60) > 18
+    afirma mas_cercano("juncos", ["ponce", "humacao", "mayaguez"]) == "humacao"
+    afirma km_between_towns("san juan", "carolina") > 15
+    afirma nearest_town("juncos", ["ponce", "humacao"]) == "humacao"
+}

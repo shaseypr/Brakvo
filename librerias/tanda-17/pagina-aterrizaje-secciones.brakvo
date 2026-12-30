@@ -1,0 +1,66 @@
+// brakvo:es
+// modulo: pagina-aterrizaje-secciones | landing-page-sections | funciones: secciones_recomendadas=recommended_sections, puntaje_pagina=page_score, faltan=missing_sections, orden_valido=valid_order
+// Secciones de una pagina de aterrizaje que vende: encabezado, beneficios, prueba social, oferta, preguntas frecuentes, llamada a la accion y pie. puntaje_pagina(presentes) da el porcentaje de secciones recomendadas que ya tienes; faltan(presentes) lista las que faltan; orden_valido(presentes) verifica que vayan en el orden recomendado.
+funcion secciones_recomendadas() {
+    retorna ["encabezado", "beneficios", "prueba-social", "oferta", "preguntas-frecuentes", "llamada-accion", "pie"]
+}
+funcion _esta_en(lista, valor) {
+    para i en 0..largo(lista) {
+        si lista[i] == valor { retorna verdadero }
+    }
+    retorna falso
+}
+funcion _indice(lista, valor) {
+    para i en 0..largo(lista) {
+        si lista[i] == valor { retorna i }
+    }
+    retorna -1
+}
+funcion puntaje_pagina(presentes) {
+    sea rec = secciones_recomendadas()
+    sea c = 0
+    para i en 0..largo(rec) {
+        si _esta_en(presentes, rec[i]) { c = c + 1 }
+    }
+    retorna c * 100.0 / largo(rec)
+}
+funcion faltan(presentes) {
+    sea rec = secciones_recomendadas()
+    sea resultado = []
+    para i en 0..largo(rec) {
+        si _esta_en(presentes, rec[i]) == falso { agregar(resultado, rec[i]) }
+    }
+    retorna resultado
+}
+funcion orden_valido(presentes) {
+    sea rec = secciones_recomendadas()
+    sea ultimo = -1
+    para i en 0..largo(presentes) {
+        sea pos = _indice(rec, presentes[i])
+        si pos >= 0 {
+            si pos < ultimo { retorna falso }
+            ultimo = pos
+        }
+    }
+    retorna verdadero
+}
+sea recommended_sections = secciones_recomendadas
+sea page_score = puntaje_pagina
+sea missing_sections = faltan
+sea valid_order = orden_valido
+prueba "pagina-aterrizaje-secciones" {
+    afirma largo(secciones_recomendadas()) == 7
+    afirma absoluto(puntaje_pagina(secciones_recomendadas()) - 100.0) < 0.001
+    afirma puntaje_pagina([]) == 0.0
+    afirma absoluto(puntaje_pagina(["encabezado", "oferta", "pie", "beneficios"]) - 57.1428) < 0.001
+    afirma largo(faltan(["encabezado", "pie"])) == 5
+    afirma faltan(["encabezado", "pie"])[0] == "beneficios"
+    afirma largo(faltan(secciones_recomendadas())) == 0
+    afirma orden_valido(["encabezado", "beneficios", "oferta", "pie"])
+    afirma orden_valido(["oferta", "encabezado"]) == falso
+    afirma orden_valido([])
+    afirma largo(recommended_sections()) == 7
+    afirma page_score([]) == 0.0
+    afirma missing_sections(["pie"])[0] == "encabezado"
+    afirma valid_order(["pie", "encabezado"]) == falso
+}

@@ -1,0 +1,42 @@
+// brakvo:es
+// modulo: montanas-pr-datos | pr-mountain-data | funciones: altura_m=height_meters, altura_pies=height_feet, montanas=mountains, mas_alta=highest, diferencia_altura=height_difference
+// Montanas altas de Puerto Rico con alturas aproximadas en metros sobre el nivel del mar: el Cerro de Punta (1338 m, entre Jayuya y Ponce) es el punto mas alto de la isla. Nombres en minuscula sin acentos.
+funcion altura_m(nombre) {
+    si nombre == "cerro de punta" { retorna 1338 }
+    si nombre == "monte jayuya" { retorna 1295 }
+    si nombre == "cerro rosa" { retorna 1263 }
+    si nombre == "monte guilarte" { retorna 1204 }
+    si nombre == "el toro" { retorna 1074 }
+    si nombre == "pico del este" { retorna 1051 }
+    retorna 0
+}
+funcion altura_pies(nombre) { retorna altura_m(nombre) * 3.28084 }
+funcion montanas() {
+    retorna ["cerro de punta", "monte jayuya", "cerro rosa", "monte guilarte", "el toro", "pico del este"]
+}
+funcion mas_alta() {
+    sea lista = montanas()
+    sea mejor = lista[0]
+    para i en 0..largo(lista) {
+        si altura_m(lista[i]) > altura_m(mejor) { mejor = lista[i] }
+    }
+    retorna mejor
+}
+funcion diferencia_altura(a, b) { retorna altura_m(a) - altura_m(b) }
+sea height_meters = altura_m
+sea height_feet = altura_pies
+sea mountains = montanas
+sea highest = mas_alta
+sea height_difference = diferencia_altura
+prueba "montanas-pr-datos" {
+    afirma altura_m("cerro de punta") == 1338
+    afirma altura_m("el toro") == 1074
+    afirma altura_m("narnia") == 0
+    afirma absoluto(altura_pies("cerro de punta") - 4390) < 2
+    afirma largo(montanas()) == 6
+    afirma mas_alta() == "cerro de punta"
+    afirma diferencia_altura("cerro de punta", "el toro") == 264
+    afirma diferencia_altura("el toro", "cerro de punta") == -264
+    afirma height_meters("monte jayuya") == 1295
+    afirma highest() == "cerro de punta"
+}

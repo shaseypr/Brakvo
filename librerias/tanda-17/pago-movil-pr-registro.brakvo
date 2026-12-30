@@ -1,0 +1,45 @@
+// brakvo:es
+// modulo: pago-movil-pr-registro | pr-mobile-payment-records | funciones: registro=make_record, total_registros=records_total, total_por_persona=total_by_person, conteo=record_count, promedio_pago=average_payment
+// Registro de pagos moviles (ATH Movil y similares) para el negocio: registro(fecha, nombre, monto, nota) crea el apunte; total_registros(registros) suma todo lo cobrado; total_por_persona(registros, nombre) suma de un cliente; conteo(registros) cuantos pagos; promedio_pago(registros) pago promedio.
+funcion registro(fecha, nombre, monto, nota) {
+    retorna {"fecha": fecha, "nombre": nombre, "monto": monto, "nota": nota}
+}
+funcion total_registros(registros) {
+    sea suma = 0
+    para i en 0..largo(registros) { suma = suma + registros[i]["monto"] }
+    retorna suma
+}
+funcion total_por_persona(registros, nombre) {
+    sea suma = 0
+    para i en 0..largo(registros) {
+        si registros[i]["nombre"] == nombre { suma = suma + registros[i]["monto"] }
+    }
+    retorna suma
+}
+funcion conteo(registros) { retorna largo(registros) }
+funcion promedio_pago(registros) {
+    si largo(registros) == 0 { retorna 0 }
+    retorna total_registros(registros) / largo(registros)
+}
+sea make_record = registro
+sea records_total = total_registros
+sea total_by_person = total_por_persona
+sea record_count = conteo
+sea average_payment = promedio_pago
+prueba "pago-movil-pr-registro" {
+    sea pagos = [registro("2026-12-01", "Ana", 25, "pagina web"), registro("2026-12-02", "Luis", 40, "logo"), registro("2026-12-03", "Ana", 15, "mantenimiento")]
+    afirma pagos[0]["nombre"] == "Ana"
+    afirma pagos[1]["monto"] == 40
+    afirma total_registros(pagos) == 80
+    afirma total_registros([]) == 0
+    afirma total_por_persona(pagos, "Ana") == 40
+    afirma total_por_persona(pagos, "Maria") == 0
+    afirma conteo(pagos) == 3
+    afirma absoluto(promedio_pago(pagos) - 26.6666) < 0.001
+    afirma promedio_pago([]) == 0
+    afirma make_record("2026-12-04", "Ana", 10, "")["fecha"] == "2026-12-04"
+    afirma records_total(pagos) == 80
+    afirma total_by_person(pagos, "Luis") == 40
+    afirma record_count(pagos) == 3
+    afirma absoluto(average_payment([registro("2026-12-01", "Ana", 30, "")]) - 30) < 0.001
+}

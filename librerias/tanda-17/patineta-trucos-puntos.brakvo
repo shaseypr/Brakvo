@@ -1,0 +1,40 @@
+// brakvo:es
+// modulo: patineta-trucos-puntos | skateboard-trick-points | funciones: puntos_truco=trick_points, total_ronda=run_total, promedio_truco=trick_average, nivel_puntos=points_level
+// Patineta: puntos_truco da 50% extra si el truco cae limpio. total_ronda suma la lista de trucos. promedio_truco = total/trucos. nivel_puntos: menos de 100 principiante, menos de 300 intermedio, si no avanzado.
+funcion puntos_truco(base, limpio) {
+    si limpio { retorna base * 1.5 }
+    retorna base
+}
+funcion total_ronda(puntos) {
+    sea total = 0
+    sea i = 0
+    mientras i < largo(puntos) { total = total + puntos[i] i = i + 1 }
+    retorna total
+}
+funcion promedio_truco(total, trucos) {
+    si trucos <= 0 { retorna 0 }
+    retorna total / trucos
+}
+funcion nivel_puntos(total) {
+    si total < 100 { retorna "principiante" }
+    si total < 300 { retorna "intermedio" }
+    retorna "avanzado"
+}
+sea trick_points = puntos_truco
+sea run_total = total_ronda
+sea trick_average = promedio_truco
+sea points_level = nivel_puntos
+prueba "patineta-trucos-puntos" {
+    afirma puntos_truco(100, verdadero) == 150
+    afirma puntos_truco(100, falso) == 100
+    afirma total_ronda([50, 80, 120]) == 250
+    afirma total_ronda([]) == 0
+    afirma promedio_truco(250, 5) == 50
+    afirma promedio_truco(250, 0) == 0
+    afirma nivel_puntos(50) == "principiante"
+    afirma nivel_puntos(250) == "intermedio"
+    afirma nivel_puntos(400) == "avanzado"
+    afirma trick_points(100, verdadero) == 150
+    afirma run_total([50, 80, 120]) == 250
+    afirma points_level(400) == "avanzado"
+}

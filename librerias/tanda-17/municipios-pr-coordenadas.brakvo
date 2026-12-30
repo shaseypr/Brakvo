@@ -1,0 +1,47 @@
+// brakvo:es
+// modulo: municipios-pr-coordenadas | pr-municipality-coordinates | funciones: coordenadas=coordinates, latitud=latitude, longitud=longitude, municipios=municipalities
+// Coordenadas APROXIMADAS del centro urbano de 12 municipios de Puerto Rico, en grados decimales [latitud, longitud]. Nombres en minuscula y sin acentos. Municipio desconocido devuelve lista vacia y latitud/longitud 0.
+funcion coordenadas(nombre) {
+    si nombre == "san juan" { retorna [18.4655, -66.1057] }
+    si nombre == "bayamon" { retorna [18.3985, -66.1615] }
+    si nombre == "carolina" { retorna [18.3808, -65.9574] }
+    si nombre == "caguas" { retorna [18.2341, -66.0485] }
+    si nombre == "juncos" { retorna [18.2278, -65.9209] }
+    si nombre == "humacao" { retorna [18.1497, -65.8274] }
+    si nombre == "fajardo" { retorna [18.3258, -65.6525] }
+    si nombre == "ponce" { retorna [17.9849, -66.6139] }
+    si nombre == "guayama" { retorna [17.9842, -66.1136] }
+    si nombre == "mayaguez" { retorna [18.2013, -67.1452] }
+    si nombre == "aguadilla" { retorna [18.4275, -67.1541] }
+    si nombre == "arecibo" { retorna [18.4725, -66.7157] }
+    retorna []
+}
+funcion latitud(nombre) {
+    sea c = coordenadas(nombre)
+    si largo(c) == 0 { retorna 0 }
+    retorna c[0]
+}
+funcion longitud(nombre) {
+    sea c = coordenadas(nombre)
+    si largo(c) == 0 { retorna 0 }
+    retorna c[1]
+}
+funcion municipios() {
+    retorna ["san juan", "bayamon", "carolina", "caguas", "juncos", "humacao", "fajardo", "ponce", "guayama", "mayaguez", "aguadilla", "arecibo"]
+}
+sea coordinates = coordenadas
+sea latitude = latitud
+sea longitude = longitud
+sea municipalities = municipios
+prueba "municipios-pr-coordenadas" {
+    afirma largo(municipios()) == 12
+    afirma absoluto(latitud("san juan") - 18.4655) < 0.001
+    afirma absoluto(longitud("ponce") + 66.6139) < 0.001
+    afirma absoluto(latitud("juncos") - 18.2278) < 0.001
+    afirma largo(coordenadas("narnia")) == 0
+    afirma latitud("narnia") == 0
+    afirma latitud("mayaguez") > 18
+    afirma longitud("aguadilla") < longitud("fajardo")
+    afirma absoluto(latitude("arecibo") - 18.4725) < 0.001
+    afirma largo(municipalities()) == 12
+}

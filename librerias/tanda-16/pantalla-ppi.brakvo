@@ -1,0 +1,24 @@
+// brakvo:es
+// modulo: pantalla-ppi | screen-ppi | funciones: ppi=ppi, diagonal_pixeles=diagonal_pixels, tamano_punto_mm=dot_pitch_mm, es_retina=is_retina_like
+// PPI = diagonal en pixeles / diagonal en pulgadas, diagonal_pixeles = raiz(ancho^2+alto^2). Tamano de punto = 25.4 mm / PPI. es_retina: 300 PPI o mas (a esa densidad no se distingue el pixel a distancia normal).
+funcion _raiz(x) { si x <= 0 { retorna 0 } sea g = x / 2 si g < 1 { g = 1 } para i en 0..40 { g = (g + x / g) / 2 } retorna g }
+funcion diagonal_pixeles(ancho, alto) { retorna _raiz(ancho * ancho + alto * alto) }
+funcion ppi(ancho, alto, diagonal_pulgadas) { retorna diagonal_pixeles(ancho, alto) / diagonal_pulgadas }
+funcion tamano_punto_mm(ancho, alto, diagonal_pulgadas) { retorna 25.4 / ppi(ancho, alto, diagonal_pulgadas) }
+funcion es_retina(ppi_entrada) { retorna ppi_entrada >= 300 }
+sea diagonal_pixels = diagonal_pixeles
+sea dot_pitch_mm = tamano_punto_mm
+sea is_retina_like = es_retina
+prueba "pantalla-ppi" {
+    afirma absoluto(diagonal_pixeles(1920, 1080) - 2202.9) < 0.1
+    afirma absoluto(diagonal_pixeles(3, 4) - 5) < 0.001
+    afirma absoluto(ppi(1920, 1080, 24) - 91.79) < 0.01
+    afirma absoluto(ppi(1170, 2532, 6.1) - 457.3) < 0.5
+    afirma absoluto(tamano_punto_mm(1920, 1080, 24) - 0.2767) < 0.001
+    afirma es_retina(326)
+    afirma es_retina(300)
+    afirma es_retina(92) == falso
+    afirma absoluto(ppi(2560, 1440, 27) - 108.79) < 0.01
+    afirma absoluto(dot_pitch_mm(1920, 1080, 24) - tamano_punto_mm(1920, 1080, 24)) < 0.0001
+    afirma is_retina_like(460)
+}

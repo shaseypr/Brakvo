@@ -1,0 +1,42 @@
+// brakvo:es
+// modulo: presupuesto-mensual-nube | monthly-cloud-budget | funciones: porcentaje_usado=percent_used, nivel_alerta=alert_level, proyeccion_fin_mes=month_end_projection, gasto_diario_permitido=allowed_daily_spend
+// Presupuesto mensual de nube con alerta principal al 80%: nivel_alerta(gasto, presupuesto) = critico si >=100%, alerta si >=80%, aviso si >=50%, normal si no. proyeccion_fin_mes(gasto, dia_actual, dias_mes) = gasto/dia_actual x dias_mes (ritmo lineal). porcentaje_usado(gasto, presupuesto) = gasto/presupuesto x 100; gasto_diario_permitido(gasto, presupuesto, dia_actual, dias_mes) = max(0, (presupuesto - gasto) / max(1, dias_mes - dia_actual)).
+funcion porcentaje_usado(gasto, presupuesto) {
+    si presupuesto <= 0 { retorna 0.0 }
+    retorna maximo(0, gasto) * 100.0 / presupuesto
+}
+funcion nivel_alerta(gasto, presupuesto) {
+    sea p = porcentaje_usado(gasto, presupuesto)
+    si p >= 100 { retorna "critico" }
+    si p >= 80 { retorna "alerta" }
+    si p >= 50 { retorna "aviso" }
+    retorna "normal"
+}
+funcion proyeccion_fin_mes(gasto, dia_actual, dias_mes) {
+    si dia_actual <= 0 { retorna 0.0 }
+    retorna gasto * dias_mes / dia_actual
+}
+funcion gasto_diario_permitido(gasto, presupuesto, dia_actual, dias_mes) {
+    retorna maximo(0.0, (presupuesto - gasto) / maximo(1, dias_mes - dia_actual))
+}
+sea percent_used = porcentaje_usado
+sea alert_level = nivel_alerta
+sea month_end_projection = proyeccion_fin_mes
+sea allowed_daily_spend = gasto_diario_permitido
+prueba "presupuesto-mensual-nube" {
+    afirma absoluto(porcentaje_usado(250, 1000) - 25.0) < 0.001
+    afirma porcentaje_usado(0, 1000) == 0.0
+    afirma porcentaje_usado(100, 0) == 0.0
+    afirma nivel_alerta(850, 1000) == "alerta"
+    afirma nivel_alerta(1000, 1000) == "critico"
+    afirma nivel_alerta(600, 1000) == "aviso"
+    afirma nivel_alerta(100, 1000) == "normal"
+    afirma absoluto(proyeccion_fin_mes(300, 10, 30) - 900.0) < 0.001
+    afirma proyeccion_fin_mes(300, 0, 30) == 0.0
+    afirma alert_level(850, 1000) == "alerta"
+    afirma absoluto(month_end_projection(300, 10, 30) - 900.0) < 0.001
+    afirma absoluto(gasto_diario_permitido(400, 1000, 10, 30) - 30.0) < 0.001
+    afirma gasto_diario_permitido(1200, 1000, 10, 30) == 0.0
+    afirma absoluto(percent_used(250, 1000) - 25.0) < 0.001
+    afirma absoluto(allowed_daily_spend(400, 1000, 10, 30) - 30.0) < 0.001
+}

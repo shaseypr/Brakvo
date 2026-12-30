@@ -1,0 +1,26 @@
+// brakvo:es
+// modulo: pasos-actividad | step-activity | funciones: km=km, pasos_para_km=steps_for_km, calorias_aprox=approx_calories, meta_pct=goal_percent
+// Actividad por pasos: paso medio 0.762 m (2.5 pies); calorias aprox 0.04 kcal por paso (varia con peso y ritmo); meta_pct es porcentaje de la meta sin tope.
+funcion km(pasos) { retorna pasos * 0.762 / 1000.0 }
+funcion pasos_para_km(distancia_km) { retorna entero(distancia_km * 1000 / 0.762 + 0.5) }
+funcion calorias_aprox(pasos) { retorna pasos * 0.04 }
+funcion meta_pct(pasos, meta) {
+    si meta <= 0 { retorna 0 }
+    retorna 100.0 * pasos / meta
+}
+sea steps_for_km = pasos_para_km
+sea approx_calories = calorias_aprox
+sea goal_percent = meta_pct
+prueba "pasos-actividad" {
+    afirma absoluto(km(10000) - 7.62) < 0.0001
+    afirma km(0) == 0
+    afirma pasos_para_km(7.62) == 10000
+    afirma pasos_para_km(1) == 1312
+    afirma calorias_aprox(10000) == 400
+    afirma calorias_aprox(2500) == 100
+    afirma meta_pct(5000, 10000) == 50
+    afirma meta_pct(10000, 10000) == 100
+    afirma meta_pct(100, 0) == 0
+    afirma steps_for_km(7.62) == 10000
+    afirma approx_calories(10000) == 400
+}

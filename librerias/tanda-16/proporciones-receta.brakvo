@@ -1,0 +1,31 @@
+// brakvo:es
+// modulo: proporciones-receta | recipe-ratios | funciones: factor=factor, escalar=scale, por_persona=per_person, faltante=missing
+// Escalar recetas: factor = porciones_nuevas/porciones_base; escalar multiplica la cantidad por el factor; por_persona reparte; faltante = lo que falta comprar, nunca negativo.
+funcion factor(porciones_base, porciones_nuevas) {
+    si porciones_base <= 0 { retorna 0 }
+    retorna porciones_nuevas / porciones_base
+}
+funcion escalar(cantidad, porciones_base, porciones_nuevas) {
+    retorna cantidad * factor(porciones_base, porciones_nuevas)
+}
+funcion por_persona(cantidad, porciones) {
+    si porciones <= 0 { retorna 0 }
+    retorna cantidad / porciones
+}
+funcion faltante(tengo, necesito) { retorna maximo(0, necesito - tengo) }
+sea scale = escalar
+sea per_person = por_persona
+sea missing = faltante
+prueba "proporciones-receta" {
+    afirma factor(4, 8) == 2
+    afirma factor(4, 2) == 0.5
+    afirma factor(0, 8) == 0
+    afirma escalar(200, 4, 8) == 400
+    afirma escalar(200, 4, 6) == 300
+    afirma por_persona(400, 8) == 50
+    afirma por_persona(400, 0) == 0
+    afirma faltante(100, 300) == 200
+    afirma faltante(500, 300) == 0
+    afirma scale(200, 4, 8) == 400
+    afirma missing(100, 300) == 200
+}

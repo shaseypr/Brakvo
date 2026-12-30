@@ -1,0 +1,49 @@
+// brakvo:es
+// modulo: presion-atmosferica | air-pressure | funciones: hpa_a_inhg=hpa_to_inhg, inhg_a_hpa=inhg_to_hpa, altitud_aprox_m=approx_altitude_m, normal=is_normal
+// Presion: 1 inHg = 33.8639 hPa; nivel del mar 1013.25 hPa = 29.921 inHg. Altitud barometrica aprox = 44330*(1-(P/1013.25)^0.1903) metros; normal entre 970 y 1050 hPa.
+
+funcion _ln(x) {
+    si x <= 0 { retorna 0 }
+    sea k = 0
+    mientras x > 1.41421356237 { x = x / 2.0 k = k + 1 }
+    mientras x < 0.70710678118 { x = x * 2.0 k = k - 1 }
+    sea yy = (x - 1) / (x + 1)
+    sea y2 = yy * yy
+    sea t = yy
+    sea s = yy
+    para i en 1..12 { t = t * y2 s = s + t / (2 * i + 1) }
+    retorna k * 0.6931471805599453 + 2 * s
+}
+funcion _exp(x) {
+    sea k = entero(x / 0.6931471805599453)
+    sea r = x - k * 0.6931471805599453
+    sea t = 1.0
+    sea s = 1.0
+    para i en 1..14 { t = t * r / i s = s + t }
+    mientras k > 0 { s = s * 2.0 k = k - 1 }
+    mientras k < 0 { s = s / 2.0 k = k + 1 }
+    retorna s
+}
+funcion _potencia_real(x, e) { si x <= 0 { retorna 0 } retorna _exp(e * _ln(x)) }
+
+funcion hpa_a_inhg(hpa) { retorna hpa / 33.8639 }
+funcion inhg_a_hpa(inhg) { retorna inhg * 33.8639 }
+funcion altitud_aprox_m(hpa) { retorna 44330 * (1 - _potencia_real(maximo(1, hpa) / 1013.25, 0.1903)) }
+funcion normal(hpa) { retorna hpa >= 970 && hpa <= 1050 }
+sea hpa_to_inhg = hpa_a_inhg
+sea inhg_to_hpa = inhg_a_hpa
+sea approx_altitude_m = altitud_aprox_m
+sea is_normal = normal
+prueba "presion-atmosferica" {
+    afirma absoluto(hpa_a_inhg(1013.25) - 29.921) < 0.01
+    afirma absoluto(inhg_a_hpa(29.921) - 1013.25) < 0.1
+    afirma absoluto(inhg_a_hpa(hpa_a_inhg(1000)) - 1000) < 0.001
+    afirma absoluto(altitud_aprox_m(1013.25) - 0) < 1
+    afirma altitud_aprox_m(900) > 900
+    afirma altitud_aprox_m(900) < 1100
+    afirma altitud_aprox_m(700) > altitud_aprox_m(900)
+    afirma normal(1013) == verdadero
+    afirma normal(900) == falso
+    afirma absoluto(hpa_to_inhg(1013.25) - 29.921) < 0.01
+    afirma absoluto(approx_altitude_m(1013.25)) < 1
+}

@@ -1,0 +1,32 @@
+// brakvo:es
+// modulo: porcentajes-cotidianos | everyday-percents | funciones: parte_de=percent_of, que_porcentaje=what_percent, cambio=change_percent, con_aumento=with_increase, con_rebaja=with_discount
+// Porcentajes de diario: parte = total*pct/100; que_porcentaje = parte/total*100; cambio = (nuevo-viejo)/viejo*100; aumento y rebaja ajustan el valor por el porciento.
+funcion parte_de(porcentaje, total) { retorna total * porcentaje / 100.0 }
+funcion que_porcentaje(parte, total) {
+    si total == 0 { retorna 0 }
+    retorna parte / total * 100.0
+}
+funcion cambio(viejo, nuevo) {
+    si viejo == 0 { retorna 0 }
+    retorna (nuevo - viejo) / viejo * 100.0
+}
+funcion con_aumento(valor, porcentaje) { retorna valor * (1.0 + porcentaje / 100.0) }
+funcion con_rebaja(valor, porcentaje) { retorna valor * (1.0 - porcentaje / 100.0) }
+sea percent_of = parte_de
+sea what_percent = que_porcentaje
+sea change_percent = cambio
+sea with_increase = con_aumento
+sea with_discount = con_rebaja
+prueba "porcentajes-cotidianos" {
+    afirma parte_de(20, 200) == 40
+    afirma parte_de(50, 90) == 45
+    afirma que_porcentaje(40, 200) == 20
+    afirma que_porcentaje(1, 0) == 0
+    afirma cambio(100, 120) == 20
+    afirma cambio(100, 80) == -20
+    afirma absoluto(con_aumento(100, 10) - 110) < 0.001
+    afirma absoluto(con_rebaja(100, 25) - 75) < 0.001
+    afirma con_rebaja(80, 50) == 40
+    afirma percent_of(20, 200) == 40
+    afirma absoluto(with_discount(100, 25) - 75) < 0.001
+}

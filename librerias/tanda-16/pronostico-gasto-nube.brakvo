@@ -1,0 +1,49 @@
+// brakvo:es
+// modulo: pronostico-gasto-nube | cloud-spend-forecast | funciones: porcentaje_usado=percent_used, nivel_alerta=alert_level, proyeccion_fin_mes=month_end_projection, gasto_diario_permitido=allowed_daily_spend
+// Pronostico de gasto de nube segun ritmo diario con crecimiento: proyeccion_fin_mes(gasto, dia_actual, dias_mes, crecimiento_diario_pct) suma el gasto ya hecho mas cada dia restante con gasto diario = gasto/dia_actual creciendo ese % diario (compuesto dia a dia); nivel_alerta(gasto, presupuesto, dia_actual, dias_mes) compara la proyeccion lineal contra el presupuesto: riesgo-sobrepaso si proyeccion > presupuesto, riesgo si proyeccion > 90% del presupuesto, en-ritmo si no. porcentaje_usado(gasto, presupuesto) = gasto/presupuesto x 100; gasto_diario_permitido(gasto, presupuesto, dia_actual, dias_mes) = max(0, (presupuesto - gasto) / max(1, dias_mes - dia_actual)).
+funcion porcentaje_usado(gasto, presupuesto) {
+    si presupuesto <= 0 { retorna 0.0 }
+    retorna maximo(0, gasto) * 100.0 / presupuesto
+}
+funcion nivel_alerta(gasto, presupuesto, dia_actual, dias_mes) {
+    si dia_actual <= 0 || presupuesto <= 0 { retorna "en-ritmo" }
+    sea proy = gasto * dias_mes / dia_actual
+    si proy > presupuesto { retorna "riesgo-sobrepaso" }
+    si proy > presupuesto * 0.9 { retorna "riesgo" }
+    retorna "en-ritmo"
+}
+funcion proyeccion_fin_mes(gasto, dia_actual, dias_mes, crecimiento_diario_pct) {
+    si dia_actual <= 0 { retorna 0.0 }
+    sea diario = gasto / dia_actual
+    sea total = gasto * 1.0
+    para d en dia_actual..dias_mes {
+        diario = diario * (1 + crecimiento_diario_pct / 100.0)
+        total = total + diario
+    }
+    retorna total
+}
+funcion gasto_diario_permitido(gasto, presupuesto, dia_actual, dias_mes) {
+    retorna maximo(0.0, (presupuesto - gasto) / maximo(1, dias_mes - dia_actual))
+}
+sea percent_used = porcentaje_usado
+sea alert_level = nivel_alerta
+sea month_end_projection = proyeccion_fin_mes
+sea allowed_daily_spend = gasto_diario_permitido
+prueba "pronostico-gasto-nube" {
+    afirma absoluto(porcentaje_usado(250, 1000) - 25.0) < 0.001
+    afirma porcentaje_usado(0, 1000) == 0.0
+    afirma porcentaje_usado(100, 0) == 0.0
+    afirma nivel_alerta(400, 1000, 10, 30) == "riesgo-sobrepaso"
+    afirma nivel_alerta(320, 1000, 10, 30) == "riesgo"
+    afirma nivel_alerta(200, 1000, 10, 30) == "en-ritmo"
+    afirma nivel_alerta(0, 1000, 0, 30) == "en-ritmo"
+    afirma absoluto(proyeccion_fin_mes(300, 10, 30, 0) - 900.0) < 0.001
+    afirma proyeccion_fin_mes(300, 10, 30, 5) > 900.0
+    afirma proyeccion_fin_mes(300, 0, 30, 5) == 0.0
+    afirma alert_level(400, 1000, 10, 30) == "riesgo-sobrepaso"
+    afirma absoluto(month_end_projection(300, 10, 30, 0) - 900.0) < 0.001
+    afirma absoluto(gasto_diario_permitido(400, 1000, 10, 30) - 30.0) < 0.001
+    afirma gasto_diario_permitido(1200, 1000, 10, 30) == 0.0
+    afirma absoluto(percent_used(250, 1000) - 25.0) < 0.001
+    afirma absoluto(allowed_daily_spend(400, 1000, 10, 30) - 30.0) < 0.001
+}

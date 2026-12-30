@@ -1,0 +1,47 @@
+// brakvo:es
+// modulo: politica-contrasenas | password-policy | funciones: evaluar=evaluate, es_fuerte=is_strong, largo_minimo=min_length, requisitos=requirements
+// Politica de contrasenas: evaluar(clave) puntua 0-100 (largo: 12+ = 30, 8+ = 20, 6+ = 10; mayuscula 20; minuscula 15; numero 20; simbolo 15). es_fuerte(clave) si evaluar >= 80 y largo >= 12. largo_minimo() = 12.
+funcion evaluar(clave) {
+    sea puntos = 0
+    si largo(clave) >= 12 { puntos = puntos + 30 } sino si largo(clave) >= 8 { puntos = puntos + 20 } sino si largo(clave) >= 6 { puntos = puntos + 10 }
+    sea mayus = falso
+    sea minus = falso
+    sea numero = falso
+    sea simbolo = falso
+    para i en 0..largo(clave) {
+        sea c = clave[i]
+        si c >= "A" && c <= "Z" { mayus = verdadero }
+        si c >= "a" && c <= "z" { minus = verdadero }
+        si c >= "0" && c <= "9" { numero = verdadero }
+        si (c >= "A" && c <= "Z") == falso && (c >= "a" && c <= "z") == falso && (c >= "0" && c <= "9") == falso { simbolo = verdadero }
+    }
+    si mayus { puntos = puntos + 20 }
+    si minus { puntos = puntos + 15 }
+    si numero { puntos = puntos + 20 }
+    si simbolo { puntos = puntos + 15 }
+    retorna puntos
+}
+funcion largo_minimo() { retorna 12 }
+funcion es_fuerte(clave) { retorna evaluar(clave) >= 80 && largo(clave) >= largo_minimo() }
+funcion requisitos() {
+    retorna ["minimo 12 caracteres", "al menos una mayuscula", "al menos una minuscula", "al menos un numero", "al menos un simbolo"]
+}
+sea evaluate = evaluar
+sea is_strong = es_fuerte
+sea min_length = largo_minimo
+sea requirements = requisitos
+prueba "politica-contrasenas" {
+    afirma evaluar("ClaveSegura123!") == 100
+    afirma evaluar("abc") == 15
+    afirma evaluar("abcdefgh") == 35
+    afirma evaluar("ABCDEFGH") == 40
+    afirma evaluar("") == 0
+    afirma es_fuerte("ClaveSegura123!")
+    afirma es_fuerte("abc123") == falso
+    afirma es_fuerte("solominusculaslargas") == falso
+    afirma largo_minimo() == 12
+    afirma largo(requisitos()) == 5
+    afirma evaluate("ClaveSegura123!") == 100
+    afirma is_strong("ClaveSegura123!") && min_length() == 12
+    afirma largo(requirements()) == 5
+}

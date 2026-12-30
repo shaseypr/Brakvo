@@ -14,7 +14,7 @@ const lista = JSON.parse(readFileSync(new URL('../LISTA-1506.json', import.meta.
 
 /* 1) El manifiesto es exactamente el catálogo vivo del motor: 25, mismo orden ES/EN. */
 assert.equal(manifiesto.total, 25);
-assert.equal(Brakvo.modules.length, 275); // 25 tanda-01 + 25 tanda-02 + 25 tanda-03
+assert.equal(Brakvo.modules.length, 375); // 25 tanda-01 + 25 tanda-02 + 25 tanda-03
 assert.deepEqual(manifiesto.modulos.map(m => m.es), Brakvo.modules.slice(0, 25).map(m => m.es));
 assert.deepEqual(manifiesto.modulos.map(m => m.en), Brakvo.modules.slice(0, 25).map(m => m.en));
 
@@ -25,9 +25,9 @@ assert.ok(lista.lista.slice(25, 50).every(m => m.estado_real === 'implementada-t
 assert.ok(lista.lista.slice(50, 75).every(m => m.estado_real === 'implementada-tanda-03'));
 assert.ok(lista.lista.slice(75, 175).every(m => m.estado_real === 'implementada-tanda-04'));
 assert.ok(lista.lista.slice(175, 275).every(m => m.estado_real === 'implementada-tanda-05'));
-assert.ok(lista.lista.slice(275).every(m => m.estado_real === 'pendiente'));
+assert.ok(lista.lista.slice(275, 375).every(m => m.estado_real === 'implementada-tanda-06') && lista.lista.slice(375).every(m => m.estado_real === 'pendiente'));
 assert.equal(lista.resumen.catalogo_total, 1514);
-assert.equal(lista.resumen.pendientes_del_catalogo, 1239);
+assert.equal(lista.resumen.pendientes_del_catalogo, 1139);
 assert.equal(lista.lista.length, 1514);
 
 /* 3) Ejemplo de referencia de cada módulo corre en ES y en EN,

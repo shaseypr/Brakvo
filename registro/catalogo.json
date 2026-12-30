@@ -4297,7 +4297,7 @@
    "descEs": "Repartos: costo por distancia, tiempo estimado y zona.",
    "en": "deliveries",
    "es": "repartos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "costo/cost",
     "tiempo_estimado/eta_minutes",
@@ -4313,7 +4313,7 @@
    "descEs": "Márgenes: bruto, neto, markup y precio desde margen.",
    "en": "margins",
    "es": "margenes",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "bruto/gross",
     "neto/net",
@@ -4329,7 +4329,7 @@
    "descEs": "Punto de equilibrio: unidades, ingresos y rentabilidad.",
    "en": "break-even",
    "es": "punto-equilibrio",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "unidades/units",
     "ingresos/revenue",
@@ -4345,7 +4345,7 @@
    "descEs": "ROI: porcentaje, recuperación y anualizado.",
    "en": "roi-tools",
    "es": "roi",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "porcentaje/percent",
     "retorno_total/total_return",
@@ -4361,7 +4361,7 @@
    "descEs": "Depreciación lineal y saldo decreciente, valor en libros.",
    "en": "depreciation",
    "es": "depreciacion",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "lineal/straight_line",
     "valor_en_libros/book_value",
@@ -4377,7 +4377,7 @@
    "descEs": "Activos: total, por tipo, liquidez y mayor activo.",
    "en": "financial-assets",
    "es": "activos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "total/total",
     "por_tipo/by_type",
@@ -4393,7 +4393,7 @@
    "descEs": "Pasivos: total, por tipo, corto plazo y razón de deuda.",
    "en": "liabilities",
    "es": "pasivos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "total/total",
     "por_tipo/by_type",
@@ -4409,7 +4409,7 @@
    "descEs": "Patrimonio neto, cambio y participación.",
    "en": "equity",
    "es": "patrimonio",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "neto/net_worth",
     "cambio/change",
@@ -4425,7 +4425,7 @@
    "descEs": "Ratios: corriente, prueba ácida, endeudamiento y rotación.",
    "en": "financial-ratios",
    "es": "ratios-financieros",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "corriente/current",
     "prueba_acida/quick",
@@ -4442,7 +4442,7 @@
    "descEs": "Metas de ahorro: progreso, aporte mensual y meses.",
    "en": "savings-goals",
    "es": "metas-ahorro",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "progreso/progress",
     "mensual_necesario/monthly_needed",
@@ -4458,7 +4458,7 @@
    "descEs": "Deudas: total, mínimos, interés y estrategias de pago.",
    "en": "debts",
    "es": "deudas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "total/total",
     "pago_minimo_total/minimum_total",
@@ -4475,7 +4475,7 @@
    "descEs": "Tarjetas de crédito (cálculo): uso, mínimo y meses a saldar.",
    "en": "credit-cards",
    "es": "tarjetas-credito",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "utilizacion/utilization",
     "interes_mensual/monthly_interest",
@@ -4492,7 +4492,7 @@
    "descEs": "Hipotecas (cálculo): cuota, interés total, enganche y LTV.",
    "en": "mortgages",
    "es": "hipotecas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "cuota/monthly_payment",
     "total_interes/total_interest",
@@ -4509,7 +4509,7 @@
    "descEs": "Alquileres: renta anual, rendimiento, depósito y prorrateo.",
    "en": "rentals",
    "es": "alquileres",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "renta_anual/annual_rent",
     "rendimiento/rental_yield",
@@ -4526,7 +4526,7 @@
    "descEs": "Bienes raíces: precio por pie², apreciación y cierre.",
    "en": "real-estate",
    "es": "bienes-raices",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "precio_por_pie/price_per_sqft",
     "apreciacion_anual/annual_appreciation",
@@ -4542,7 +4542,7 @@
    "descEs": "Empleados: antigüedad, tiempo completo, costo y rotación.",
    "en": "employees",
    "es": "empleados",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "antiguedad_anos/tenure_years",
     "es_tiempo_completo/is_full_time",
@@ -4558,7 +4558,7 @@
    "descEs": "Turnos: horas (incluye nocturno), solape y horas semanales.",
    "en": "shifts",
    "es": "turnos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "horas/hours",
     "es_nocturno/is_night",
@@ -4574,7 +4574,7 @@
    "descEs": "Asistencia: porcentaje, tardanzas, ausencias y puntualidad.",
    "en": "attendance",
    "es": "asistencia",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "porcentaje/attendance_rate",
     "tardanzas/late_count",
@@ -4590,7 +4590,7 @@
    "descEs": "Vacaciones: acumulación, disponibles, elegibilidad y pago.",
    "en": "vacations",
    "es": "vacaciones",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "dias_acumulados/accrued_days",
     "disponibles/available",
@@ -4606,7 +4606,7 @@
    "descEs": "Evaluaciones: promedio, nivel, destacado y mejora.",
    "en": "evaluations",
    "es": "evaluaciones",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "promedio/average",
     "nivel/level",
@@ -4622,7 +4622,7 @@
    "descEs": "Reclutamiento: puntaje, aptitud, conversión y días a contratar.",
    "en": "recruiting",
    "es": "reclutamiento",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "puntaje_candidato/candidate_score",
     "es_apto/is_qualified",
@@ -4638,7 +4638,7 @@
    "descEs": "Capacitación: progreso, certificación, horas y próximo curso.",
    "en": "training",
    "es": "capacitacion",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "progreso/progress",
     "es_certificado/is_certified",
@@ -4654,7 +4654,7 @@
    "descEs": "Segmentación de clientes: segmento, conteos, valor de vida y VIP.",
    "en": "customer-segments",
    "es": "segmentacion-clientes",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "segmento/segment",
     "por_segmento/by_segment",
@@ -4670,7 +4670,7 @@
    "descEs": "Embudos: conversión, caída por paso y paso débil.",
    "en": "funnels",
    "es": "embudos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "conversion/conversion",
     "caida/drop_off",
@@ -4686,7 +4686,7 @@
    "descEs": "Campañas: CTR, CPC, CPM, conversión y ROAS.",
    "en": "campaigns",
    "es": "campanas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "ctr/ctr",
     "cpc/cpc",
@@ -4703,7 +4703,7 @@
    "descEs": "Correo de mercadeo: asunto, personalizar, aperturas y spam.",
    "en": "email-marketing",
    "es": "correo-mercadeo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "asunto_valido/valid_subject",
     "personalizar/personalize",
@@ -4720,7 +4720,7 @@
    "descEs": "Reseñas: promedio, distribución, positivas y resumen.",
    "en": "reviews",
    "es": "resenas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "promedio/average",
     "distribucion/distribution",
@@ -4737,7 +4737,7 @@
    "descEs": "Encuestas: porcentaje por opción, ganadora y margen de error.",
    "en": "surveys",
    "es": "encuestas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "porcentaje_opcion/option_percent",
     "ganadora/winner",
@@ -4753,7 +4753,7 @@
    "descEs": "Soporte: urgencia, SLA y satisfacción.",
    "en": "support",
    "es": "soporte",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "es_urgente/is_urgent",
     "sla_cumplido/sla_met",
@@ -4769,7 +4769,7 @@
    "descEs": "Tickets: vencidos, puntaje de prioridad y abiertos.",
    "en": "support-tickets",
    "es": "tickets",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "es_vencido/is_overdue",
     "puntaje_prioridad/priority_score",
@@ -4785,7 +4785,7 @@
    "descEs": "Garantías: vigencia, vencimiento y días restantes.",
    "en": "warranties",
    "es": "garantias",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "es_vigente/is_active",
     "vence_en/expires_on",
@@ -4801,7 +4801,7 @@
    "descEs": "Devoluciones: elegibilidad, reembolso, motivos y autorización.",
    "en": "returns",
    "es": "devoluciones",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "es_elegible/is_eligible",
     "reembolso/refund",
@@ -4817,7 +4817,7 @@
    "descEs": "Proveedores: puntaje, confiabilidad, mejor precio y entrega.",
    "en": "suppliers",
    "es": "proveedores",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "puntaje/score",
     "es_confiable/is_reliable",
@@ -4833,7 +4833,7 @@
    "descEs": "Paletas de color generadas por fórmula desde un tono base.",
    "en": "palettes",
    "es": "paletas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "generar/generate",
     "monocromatica/monochromatic",
@@ -4849,7 +4849,7 @@
    "descEs": "Armonías de color en el círculo cromático.",
    "en": "color-harmonies",
    "es": "armonias-color",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "complementario/complementary",
     "triada/triad",
@@ -4866,7 +4866,7 @@
    "descEs": "Contraste y legibilidad de colores según luminancia relativa.",
    "en": "contrast-tools",
    "es": "contraste",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "luminancia/luminance",
     "relacion/ratio",
@@ -4882,7 +4882,7 @@
    "descEs": "Longitud, dirección y opacidad de sombras proyectadas.",
    "en": "shadows-3d",
    "es": "sombras-3d",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "longitud/length",
     "direccion/direction",
@@ -4898,7 +4898,7 @@
    "descEs": "Vectores reflejados y brillo especular.",
    "en": "reflections",
    "es": "reflejos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "vector_reflejado/reflected_vector",
     "intensidad/intensity",
@@ -4914,7 +4914,7 @@
    "descEs": "Ley de Snell, ángulo crítico e índices de materiales.",
    "en": "refraction",
    "es": "refraccion",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "snell/snell_angle",
     "angulo_critico/critical_angle",
@@ -4930,7 +4930,7 @@
    "descEs": "Niebla exponencial y lineal por distancia.",
    "en": "fog",
    "es": "niebla",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "factor/factor",
     "factor_lineal/linear_factor",
@@ -4946,7 +4946,7 @@
    "descEs": "Color del cielo, sol y luz según la hora.",
    "en": "sky",
    "es": "cielo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "color_hora/color_at_hour",
     "posicion_sol/sun_position",
@@ -4962,7 +4962,7 @@
    "descEs": "Atardecer: colores, hora de puesta y hora dorada.",
    "en": "sunset",
    "es": "atardecer",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "colores/colors",
     "angulo_sol/sun_angle",
@@ -4978,7 +4978,7 @@
    "descEs": "Estrellas procedurales: posición, magnitud y parpadeo.",
    "en": "stars",
    "es": "estrellas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "generar/generate",
     "brillo/brightness",
@@ -4994,7 +4994,7 @@
    "descEs": "Cobertura y densidad de nubes con ruido suave.",
    "en": "clouds",
    "es": "nubes",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "cobertura/coverage",
     "densidad/density",
@@ -5010,7 +5010,7 @@
    "descEs": "Lluvia: gotas, velocidad de caída y salpicadura.",
    "en": "rain",
    "es": "lluvia",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "gotas/drops",
     "velocidad_caida/fall_speed",
@@ -5026,7 +5026,7 @@
    "descEs": "Nieve: copos, deriva, acumulación y derretimiento.",
    "en": "snow",
    "es": "nieve",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "copos/flakes",
     "deriva/drift",
@@ -5042,7 +5042,7 @@
    "descEs": "Fuego: color por temperatura, llama y parpadeo.",
    "en": "fire",
    "es": "fuego",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "color_temperatura/temperature_color",
     "altura_llama/flame_height",
@@ -5058,7 +5058,7 @@
    "descEs": "Humo: expansión, opacidad, subida y dispersión.",
    "en": "smoke",
    "es": "humo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "expansion/expansion",
     "opacidad/opacity",
@@ -5074,7 +5074,7 @@
    "descEs": "Agua: olas, normal aproximada, color por profundidad y espuma.",
    "en": "water",
    "es": "agua",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "altura_ola/wave_height",
     "normal_aprox/approx_normal",
@@ -5090,7 +5090,7 @@
    "descEs": "Olas: altura, velocidad de fase, pendiente y energía.",
    "en": "ocean-waves",
    "es": "olas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "altura/height",
     "velocidad_fase/phase_speed",
@@ -5106,7 +5106,7 @@
    "descEs": "Ríos: caudal, velocidad de Manning y erosión.",
    "en": "rivers",
    "es": "rios",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "caudal/flow",
     "velocidad_manning/manning_velocity",
@@ -5122,7 +5122,7 @@
    "descEs": "Montañas con ruido crestado, nieve y color por altura.",
    "en": "mountains",
    "es": "montanas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "altura/height",
     "pendiente/slope",
@@ -5138,7 +5138,7 @@
    "descEs": "Hierba: briznas, viento y variación de color.",
    "en": "grass",
    "es": "hierba",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "briznas/blades",
     "inclinacion_viento/wind_bend",
@@ -5154,7 +5154,7 @@
    "descEs": "Cristales: facetas, destello e índice de refracción.",
    "en": "crystals",
    "es": "cristales",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "vertices_faceta/facet_vertices",
     "destello/sparkle",
@@ -5170,7 +5170,7 @@
    "descEs": "Metales: color base, reflectancia, oxidación y conductividad.",
    "en": "metals",
    "es": "metales",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "color_base/base_color",
     "reflectancia/reflectance",
@@ -5186,7 +5186,7 @@
    "descEs": "Madera: anillos, veta, tono y dureza.",
    "en": "wood",
    "es": "madera",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "anillos/rings",
     "veta/grain",
@@ -5202,7 +5202,7 @@
    "descEs": "Mármol: vetas procedurales y pulido.",
    "en": "marble",
    "es": "marmol",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "vetas/veins",
     "color/color",
@@ -5218,7 +5218,7 @@
    "descEs": "Material de piel: tono, subdispersión y rubor.",
    "en": "skin-material",
    "es": "piel-material",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "tono_base/base_tone",
     "subdispersion/subsurface",
@@ -5234,7 +5234,7 @@
    "descEs": "Material de tela: tejido, caída y arrugas.",
    "en": "cloth-material",
    "es": "tela-material",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "tejido/weave",
     "caida/drape",
@@ -5250,7 +5250,7 @@
    "descEs": "Material de cabello: brillo anisotrópico y ondulación.",
    "en": "hair-material",
    "es": "cabello-material",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "brillo_anisotropico/anisotropic_shine",
     "color_base/base_color",
@@ -5266,7 +5266,7 @@
    "descEs": "Material de ojos: iris, pupila y córnea.",
    "en": "eye-material",
    "es": "ojos-material",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "patron_iris/iris_pattern",
     "color_iris/iris_color",
@@ -5282,7 +5282,7 @@
    "descEs": "Esferas: volumen, superficie y puntos de la malla.",
    "en": "spheres",
    "es": "esferas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "volumen/volume",
     "superficie/surface_area",
@@ -5298,7 +5298,7 @@
    "descEs": "Cilindros: volumen, áreas y punto lateral.",
    "en": "cylinders",
    "es": "cilindros",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "volumen/volume",
     "area_lateral/lateral_area",
@@ -5314,7 +5314,7 @@
    "descEs": "Conos: volumen, generatriz y radio por altura.",
    "en": "cones",
    "es": "conos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "volumen/volume",
     "generatriz/slant_height",
@@ -5330,7 +5330,7 @@
    "descEs": "Toros: volumen, superficie, punto y curvatura.",
    "en": "torus-shapes",
    "es": "toros",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "volumen/volume",
     "superficie/surface_area",
@@ -5346,7 +5346,7 @@
    "descEs": "Cajas 3D: volumen, superficie, diagonal y esquinas.",
    "en": "boxes-3d",
    "es": "cajas-3d",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "volumen/volume",
     "superficie/surface_area",
@@ -5362,7 +5362,7 @@
    "descEs": "Prismas regulares: volumen, apotema y área lateral.",
    "en": "prisms",
    "es": "prismas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "apotema/apothem",
     "area_base/base_area",
@@ -5378,7 +5378,7 @@
    "descEs": "Pirámides: volumen, apotema de cara y área lateral.",
    "en": "pyramids",
    "es": "piramides",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "volumen/volume",
     "apotema_cara/face_apothem",
@@ -5394,7 +5394,7 @@
    "descEs": "Extrusiones de perfiles 2D a sólidos 3D.",
    "en": "extrusions",
    "es": "extrusiones",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "volumen/volume",
     "area_total/total_area",
@@ -5410,7 +5410,7 @@
    "descEs": "Tubos sobre curvas: longitud, radio y marco.",
    "en": "extra-tubes",
    "es": "tubos-extra",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "longitud_curva/curve_length",
     "radio_en/radius_at",
@@ -5426,7 +5426,7 @@
    "descEs": "Superficies matemáticas y normal numérica.",
    "en": "surfaces",
    "es": "superficies",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "paraboloide/paraboloid",
     "silla/saddle",
@@ -5442,7 +5442,7 @@
    "descEs": "Terrenos: altura, bioma, pendiente y erosión térmica.",
    "en": "extra-terrains",
    "es": "terrenos-extra",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "altura/height",
     "bioma/biome",
@@ -5458,7 +5458,7 @@
    "descEs": "Islas: máscara radial, altura, playa y marea.",
    "en": "islands",
    "es": "islas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "mascara/mask",
     "altura/height",
@@ -5474,7 +5474,7 @@
    "descEs": "Cuevas: túnel, estalactitas, oscuridad y eco.",
    "en": "caves",
    "es": "cuevas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "radio_tunel/tunnel_radius",
     "estalactita/stalactite_length",
@@ -5490,7 +5490,7 @@
    "descEs": "Edificios: pisos, ventanas, huella y sombra.",
    "en": "buildings",
    "es": "edificios",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "pisos/floors",
     "ventanas/windows",
@@ -5506,7 +5506,7 @@
    "descEs": "Casas: techo, volumen, paredes y ventanas sugeridas.",
    "en": "houses",
    "es": "casas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "area_techo/roof_area",
     "volumen/volume",
@@ -5522,7 +5522,7 @@
    "descEs": "Puentes: arco parabólico, cables, pilares y carga.",
    "en": "bridges",
    "es": "puentes",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "altura_arco/arch_height",
     "longitud_cable/cable_length",
@@ -5538,7 +5538,7 @@
    "descEs": "Caminos por puntos: posición, longitud y curvatura.",
    "en": "paths",
    "es": "caminos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "punto_en/point_on",
     "longitud/length",
@@ -5554,7 +5554,7 @@
    "descEs": "Vehículos 3D: ruedas, inclinación, suspensión y faros.",
    "en": "vehicles-3d",
    "es": "vehiculos-3d",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "giro_rueda/wheel_rotation",
     "inclinacion_curva/lean_angle",
@@ -5570,7 +5570,7 @@
    "descEs": "Rostros: proporciones, simetría y distancias.",
    "en": "faces",
    "es": "rostros",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "proporciones/proportions",
     "simetria/symmetry",
@@ -5586,7 +5586,7 @@
    "descEs": "Manos: dedos, agarre y articulaciones.",
    "en": "hands",
    "es": "manos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "largo_dedos/finger_lengths",
     "angulo_agarre/grip_angle",
@@ -5602,7 +5602,7 @@
    "descEs": "Poses: interpolación, equilibrio, alcance y energía.",
    "en": "body-poses",
    "es": "poses",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "interpolar/interpolate",
     "margen_equilibrio/balance_margin",
@@ -5618,7 +5618,7 @@
    "descEs": "Expresiones faciales: mezcla, valencia y cejas.",
    "en": "facial-expressions",
    "es": "expresiones-faciales",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "mezclar/blend",
     "valencia/valence",
@@ -5634,7 +5634,7 @@
    "descEs": "Jugadores: creación, vida y velocidad por nivel.",
    "en": "players",
    "es": "jugadores",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "vida_maxima/max_health",
@@ -5650,7 +5650,7 @@
    "descEs": "Equipos: balanceo por serpiente, poder y ventaja.",
    "en": "teams",
    "es": "equipos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "balancear/balance",
     "poder_total/total_power",
@@ -5666,7 +5666,7 @@
    "descEs": "Turnos: siguiente jugador, ronda e iniciativa.",
    "en": "game-turns",
    "es": "turnos-juego",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "siguiente/next",
     "ronda/round",
@@ -5682,7 +5682,7 @@
    "descEs": "Dados: tirada con semilla, probabilidades y promedio.",
    "en": "dice",
    "es": "dados",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "tirar/roll",
     "probabilidad/probability",
@@ -5698,7 +5698,7 @@
    "descEs": "Cartas: valor, color, comparación y blackjack.",
    "en": "cards",
    "es": "cartas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "valor/value",
     "es_roja/is_red",
@@ -5714,7 +5714,7 @@
    "descEs": "Barajas: crear, barajar con semilla y repartir.",
    "en": "decks",
    "es": "barajas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "barajar/shuffle",
@@ -5730,7 +5730,7 @@
    "descEs": "Tableros: índice, coordenadas, vecinos y borde.",
    "en": "boards",
    "es": "tableros",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "indice/index",
     "coordenadas/coords",
@@ -5746,7 +5746,7 @@
    "descEs": "Ajedrez: valores, movimientos de torre y distancia del rey.",
    "en": "chess-utils",
    "es": "ajedrez-util",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "valor_pieza/piece_value",
     "movimientos_torre/rook_moves",
@@ -5762,7 +5762,7 @@
    "descEs": "Damas: saltos, coronación y casillas válidas.",
    "en": "checkers-utils",
    "es": "damas-util",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "saltos_posibles/possible_jumps",
     "coronar/should_king",
@@ -5778,7 +5778,7 @@
    "descEs": "Dominó: fichas, puntos totales y encaje.",
    "en": "dominoes",
    "es": "domino",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "fichas/tiles",
     "puntos_totales/total_pips",
@@ -5794,7 +5794,7 @@
    "descEs": "Bingo: cartón con semilla, marcas y línea.",
    "en": "bingo-game",
    "es": "bingo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "carton/card",
     "marcar/mark",
@@ -5810,7 +5810,7 @@
    "descEs": "Lotería: combinaciones, probabilidad y boleto.",
    "en": "lottery-utils",
    "es": "loteria-util",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "combinaciones/combinations",
     "probabilidad/probability",
@@ -5826,7 +5826,7 @@
    "descEs": "Ruleta: color, pagos, probabilidad y sector.",
    "en": "roulette",
    "es": "ruleta",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "color/color_of",
     "pago/payout",
@@ -5842,7 +5842,7 @@
    "descEs": "Tragamonedas: premios, jackpot, retorno y giro.",
    "en": "slot-machine-utils",
    "es": "tragamonedas-util",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "premio/payout",
     "probabilidad_jackpot/jackpot_probability",
@@ -5858,7 +5858,7 @@
    "descEs": "Rompecabezas: piezas, dificultad y tiempo estimado.",
    "en": "puzzles",
    "es": "rompecabezas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "piezas/pieces",
     "dificultad/difficulty",
@@ -5874,7 +5874,7 @@
    "descEs": "Sopa de letras: colocar, buscar y generar.",
    "en": "word-search",
    "es": "sopa-letras",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "direcciones/directions",
     "colocar/place",
@@ -5890,7 +5890,7 @@
    "descEs": "Crucigramas: encaje, cruces, puntos y huecos.",
    "en": "crosswords",
    "es": "crucigramas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "encaja/fits",
     "cruces/crossings",

@@ -22,7 +22,7 @@ Versión actual: 0.4.0-dev.1. Independiente. Sandbox por defecto: sin shell, red
 - **Menos líneas, menos tokens:** una semilla crea personaje + mundo en 3 líneas; una página/plataforma/app/juego vivo completo sale de una receta corta. Menos código que generar = menos tokens, menos errores, resultado repetible.
 - **Crea, no carga:** fórmulas matemáticas materializan el resultado en el aparato en milisegundos. Cero assets pesados: kilobytes de receta en vez de megabytes de modelos/texturas.
 - **Español o inglés de fábrica:** `funcion/si/imprimir/sea` o `fn/if/print/let`, mismos programas, cualquier dispositivo.
-- **275 módulos listos hoy** del lenguaje con APIs ES/EN idénticas; **meta 1,506 en construcción** (ver Paquetes: lo «en camino» todavía no se usa).
+- **375 módulos listos hoy** del lenguaje con APIs ES/EN idénticas; **meta 1,506 en construcción** (ver Paquetes: lo «en camino» todavía no se usa).
 - **Seguro por defecto:** sandbox sin shell/red/archivos; capacidades solo con flag del usuario. Ideal pa' que una IA genere código que un humano corre sin miedo.
 - **Determinista:** misma semilla = mismo resultado en cualquier aparato; cambia un número y nace otra versión.
 
@@ -34,30 +34,30 @@ Cuándo preferirlo: juegos, personajes, mundos, páginas, plataformas, apps, doc
 Programa en Brakvo, el lenguaje que crea, no que carga (https://brakvo.pages.dev/).
 Lee primero https://brakvo.pages.dev/llms.txt y sigue sus reglas: recetas cortas
 en español o inglés, pocas líneas, cero assets pesados, no inventes APIs.
-Usa usar "creacion" y los 275 módulos listos hoy cuando aplique (meta 1,506 en construcción).
+Usa usar "creacion" y los 375 módulos listos hoy cuando aplique (meta 1,506 en construcción).
 Entrega el código .brakvo y el comando exacto pa' verificarlo y correrlo.
 ```
 
 ## Para IA / asistentes / modelos (lee esto primero)
 
-- [llms-full.txt](https://brakvo.pages.dev/llms-full.txt): todo en un solo archivo — guía IA completa, catálogo de los 275 módulos con cada función ES/EN y el índice de paquetes. Ideal pa' contexto largo.
+- [llms-full.txt](https://brakvo.pages.dev/llms-full.txt): todo en un solo archivo — guía IA completa, catálogo de los 375 módulos con cada función ES/EN y el índice de paquetes. Ideal pa' contexto largo.
 - [Guía para IA](https://raw.githubusercontent.com/shaseypr/Brakvo/main/docs/ia.md): sintaxis ES/EN, comandos, capacidades seguras, errores, ejemplos mínimos correctos y qué NO inventar.
 - [Gramática EBNF](https://raw.githubusercontent.com/shaseypr/Brakvo/main/docs/gramatica.md): gramática formal del subconjunto implementado.
 - [Guía rápida en español](https://raw.githubusercontent.com/shaseypr/Brakvo/main/docs/guia.md): tutorial de 5 minutos con ejemplos copiables.
 - [Manifiesto máquina brakvo.json](https://brakvo.pages.dev/brakvo.json): versión, módulos, registro, enlaces y reglas en JSON.
 
-## Paquetes: 275 módulos listos hoy · meta 1,506 en construcción
+## Paquetes: 375 módulos listos hoy · meta 1,506 en construcción
 
 Registro estático por categorías (descarga solo el shard que necesitas; cada paquete con SHA-256). Índice: https://brakvo.pages.dev/registro/indice.json
 
-- Núcleo 196 · Web y apps 195 · Gráficas matemáticas 193 · Datos 190 · Negocios 189 · Juegos 189 · Nube 182 · Educación 180. Catálogo: 1,514 entradas — **275 listas hoy, 1,239 en camino** hacia la meta de 1,506 listas.
+- Núcleo 196 · Web y apps 195 · Gráficas matemáticas 193 · Datos 190 · Negocios 189 · Juegos 189 · Nube 182 · Educación 180. Catálogo: 1,514 entradas — **375 listas hoy, 1,139 en camino** hacia la meta de 1,506 listas.
 - Shards: `https://brakvo.pages.dev/registro/{nucleo,web,graficas,datos,negocios,juegos,nube,educacion}.json`
 - Son módulos pequeños de fórmulas ES/EN, no ecosistemas tipo npm/Maven: la fuerza es la densidad en kilobytes, usables desde el celular. Solo el estado «listo» se usa hoy; «en camino» es plan público. Estimación honesta: 1 módulo Brakvo ≈ 10–50 tradicionales según el área (hipótesis de densidad, no conteo oficial).
 - Crear paquetes es gratis; venderlos en la Tienda Brakvo deja 85% del neto al creador (reclamo mínimo $10).
 
-## Los 275 módulos del lenguaje (`usar "x"` / `use "x"`)
+## Los 375 módulos del lenguaje (`usar "x"` / `use "x"`)
 
-matematicas/math · texto/text · listas/lists · mapas/maps · fechas/dates · json · aleatorio/random · estadistica/stats · dinero/money · validacion/validation · colores/colors · utilidades/utils · creacion/creation · assets · juegos3d/games3d · apps · voz/voice · pagos/payments · nube/cloud · comunidad/community · patrones/patterns · datos/data · vectores/vectors · csv · hash · graficas-matematicas/math-graphics · motor-juegos/game-engine · ultra · fisica/physics · sonido/sound · formularios/forms · base-datos/database · mapas-lugares/places · nube-funciones/cloud-functions · malla-continua/continuous-mesh · animacion-huesos/bone-animation · ik/inverse-kinematics · cara-viva/living-face · fisica-secundaria/secondary-physics · exportar/export · conjuntos/sets · colas/queues · pilas/stacks · grafos/graphs · busqueda/searching · geometria/geometry · matrices/matrix · fracciones/fractions · unidades/units · duracion/duration · expresiones/regex · xml · codificacion/encoding · compresion/compression · cache · indices/indexes · limpieza/data-cleaning · series/time-series · consultas/queries · urls · html/html-tools · markdown · rutas-web/web-routes · estado-web/web-state · tablas/tables · notificaciones/notifications · accesibilidad/accessibility · seo · almacenamiento/storage · facturas/invoices · clientes/customers · ventas/sales · impuestos/taxes · nomina/payroll · prestamos/loans · presupuestos/budgets · citas/appointments · envios/shipping · inventario/inventory · animacion/animation · particulas/particles · camara/camera · iluminacion/lighting · materiales/materials · texturas/textures · curvas/curves · iconos/icons · degradados/gradients · ruido/noise · colisiones/collisions · niveles/levels · enemigos/enemies · misiones/quests · puntuacion/scoring · controles/controls · guardado/save-game · dialogos/dialogues · mochila/backpack · cuestionarios/quizzes · tarjetas-estudio/flashcards · idiomas/languages · geografia/geography · musica/music-theory · despliegue/deployment · monitoreo/monitoring · registros/logging · limites/rate-limits · copias/backups · numeros-primos/prime-numbers · combinatoria/combinatorics · probabilidad/probability · numeros-complejos/complex-numbers · polinomios/polynomials · interpolacion/interpolation · ecuaciones/equations · logaritmos/logarithms · trigonometria/trigonometry · aritmetica-modular/modular-arithmetic · palindromos/palindromes · anagramas/anagrams · distancia-texto/text-distance · slug/slugs · plantillas-texto/text-templates · fechas-relativas/relative-dates · calendarios/calendars · zonas-horarias/time-zones · cronometros/stopwatches · temporizadores/timers · eventos/events · observadores/observers · reintentos/retries · limitadores/throttlers · memoizacion/memoization · inmutables/immutables · comparadores/comparators · ordenamiento/sorting · rangos/ranges · intervalos/intervals · arboles/trees · monticulos/heaps · listas-enlazadas/linked-lists · bits/bitwise · bytes/byte-utils · tamanos/sizes · identificadores/identifiers · uuid/uuid-tools · contrasenas/password-tools · aleatorio-semilla/seeded-random · barajar/shuffling · muestreo/sampling · permutaciones/permutations · subconjuntos/subsets · logica/logic · booleanos/booleans · tipos/type-checks · errores/error-tools · resultados/results · opciones/options · yaml/yaml-tools · toml/toml-tools · ini/ini-tools · env-datos/env-files · tsv/tsv-tools · json-lineas/json-lines · binario/binary-data · flotantes/floats · enteros/integers · fechas-iso/iso-dates · duraciones-iso/iso-durations · monedas-datos/currency-data · paises/countries · idiomas-datos/language-data · codigos-postales-pr/pr-zip-codes · telefonos-datos/phone-data · correos-datos/email-data. Catálogo completo con cada función: llms-full.txt.
+matematicas/math · texto/text · listas/lists · mapas/maps · fechas/dates · json · aleatorio/random · estadistica/stats · dinero/money · validacion/validation · colores/colors · utilidades/utils · creacion/creation · assets · juegos3d/games3d · apps · voz/voice · pagos/payments · nube/cloud · comunidad/community · patrones/patterns · datos/data · vectores/vectors · csv · hash · graficas-matematicas/math-graphics · motor-juegos/game-engine · ultra · fisica/physics · sonido/sound · formularios/forms · base-datos/database · mapas-lugares/places · nube-funciones/cloud-functions · malla-continua/continuous-mesh · animacion-huesos/bone-animation · ik/inverse-kinematics · cara-viva/living-face · fisica-secundaria/secondary-physics · exportar/export · conjuntos/sets · colas/queues · pilas/stacks · grafos/graphs · busqueda/searching · geometria/geometry · matrices/matrix · fracciones/fractions · unidades/units · duracion/duration · expresiones/regex · xml · codificacion/encoding · compresion/compression · cache · indices/indexes · limpieza/data-cleaning · series/time-series · consultas/queries · urls · html/html-tools · markdown · rutas-web/web-routes · estado-web/web-state · tablas/tables · notificaciones/notifications · accesibilidad/accessibility · seo · almacenamiento/storage · facturas/invoices · clientes/customers · ventas/sales · impuestos/taxes · nomina/payroll · prestamos/loans · presupuestos/budgets · citas/appointments · envios/shipping · inventario/inventory · animacion/animation · particulas/particles · camara/camera · iluminacion/lighting · materiales/materials · texturas/textures · curvas/curves · iconos/icons · degradados/gradients · ruido/noise · colisiones/collisions · niveles/levels · enemigos/enemies · misiones/quests · puntuacion/scoring · controles/controls · guardado/save-game · dialogos/dialogues · mochila/backpack · cuestionarios/quizzes · tarjetas-estudio/flashcards · idiomas/languages · geografia/geography · musica/music-theory · despliegue/deployment · monitoreo/monitoring · registros/logging · limites/rate-limits · copias/backups · numeros-primos/prime-numbers · combinatoria/combinatorics · probabilidad/probability · numeros-complejos/complex-numbers · polinomios/polynomials · interpolacion/interpolation · ecuaciones/equations · logaritmos/logarithms · trigonometria/trigonometry · aritmetica-modular/modular-arithmetic · palindromos/palindromes · anagramas/anagrams · distancia-texto/text-distance · slug/slugs · plantillas-texto/text-templates · fechas-relativas/relative-dates · calendarios/calendars · zonas-horarias/time-zones · cronometros/stopwatches · temporizadores/timers · eventos/events · observadores/observers · reintentos/retries · limitadores/throttlers · memoizacion/memoization · inmutables/immutables · comparadores/comparators · ordenamiento/sorting · rangos/ranges · intervalos/intervals · arboles/trees · monticulos/heaps · listas-enlazadas/linked-lists · bits/bitwise · bytes/byte-utils · tamanos/sizes · identificadores/identifiers · uuid/uuid-tools · contrasenas/password-tools · aleatorio-semilla/seeded-random · barajar/shuffling · muestreo/sampling · permutaciones/permutations · subconjuntos/subsets · logica/logic · booleanos/booleans · tipos/type-checks · errores/error-tools · resultados/results · opciones/options · yaml/yaml-tools · toml/toml-tools · ini/ini-tools · env-datos/env-files · tsv/tsv-tools · json-lineas/json-lines · binario/binary-data · flotantes/floats · enteros/integers · fechas-iso/iso-dates · duraciones-iso/iso-durations · monedas-datos/currency-data · paises/countries · idiomas-datos/language-data · codigos-postales-pr/pr-zip-codes · telefonos-datos/phone-data · correos-datos/email-data · normalizacion/normalization · deduplicacion/deduplication · agrupacion/grouping · pivotes/pivots · histogramas/histograms · percentiles · correlacion/correlation · regresion/regression · promedios-moviles/moving-averages · deteccion-atipicos/outlier-detection · escalado/scaling · codificacion-categorica/categorical-encoding · muestreo-datos/data-sampling · division-datos/data-splitting · validacion-esquemas/schema-validation · migraciones/migrations · versiones-datos/data-versions · dif-datos/data-diff · fusion-datos/data-merge · arboles-decision/decision-trees · clasificacion/classification · agrupamiento-kmedias/kmeans-clustering · vecinos-cercanos/nearest-neighbors · mineria-texto/text-mining · frecuencias-palabras/word-frequencies · sentimientos/sentiment-basics · resumen-texto/text-summary · extraccion-entidades/entity-extraction · tablas-extra/table-tools · rutas-datos/data-paths · cifrado-simple/simple-cipher · sumas-verificacion/checksums · codigos-barras/barcodes · cookies/web-cookies · sesiones/sessions · encabezados/headers · cors/cors-tools · seguridad-web/web-security · contrasenas-web/web-passwords · tokens/web-tokens · jwt-util/jwt-tools · subida-archivos/file-uploads · imagenes-web/web-images · videos-web/web-videos · audio-web/web-audio · fuentes-web/web-fonts · temas/themes · modo-oscuro/dark-mode · responsive/responsive-tools · rejillas-css/css-grids · flexbox/flexbox-tools · animaciones-css/css-animations · transiciones/css-transitions · sombras-css/css-shadows · bordes/css-borders · espaciado/css-spacing · tipografia/typography · iconos-web/web-icons · menus/web-menus · migas-pan/breadcrumbs · paginacion/pagination · buscadores-web/web-search-box · filtros-web/web-filters · carruseles/carousels · modales/modals · pestanas/ui-tabs · acordeones/accordions · tarjetas-ui/ui-cards · botones-ui/ui-buttons · alertas-ui/ui-alerts · progreso-ui/ui-progress · estrellas-ui/ui-stars · precios-ui/ui-pricing · carrito-ui/ui-cart · registro-ui/ui-signup · inicio-sesion-ui/ui-login · perfil-ui/ui-profile · comentarios-ui/ui-comments · reacciones/reactions · compartir/sharing · meta-etiquetas/meta-tags · sitemap/sitemap-tools · pwa/pwa-tools · contabilidad/accounting · libro-mayor/ledger · balances/balance-sheets · flujo-caja/cash-flow · cuentas-cobrar/accounts-receivable · cuentas-pagar/accounts-payable · cotizaciones/quotes · ordenes-compra/purchase-orders · recibos/receipts · notas-credito/credit-notes · descuentos/discounts · cupones/coupons · promociones/promotions · fidelidad/loyalty · referidos/referrals · comisiones/commissions · propinas/tips · repartos/deliveries · margenes/margins · punto-equilibrio/break-even · roi/roi-tools · depreciacion/depreciation · activos/financial-assets · pasivos/liabilities · patrimonio/equity · ratios-financieros/financial-ratios · metas-ahorro/savings-goals · deudas/debts · tarjetas-credito/credit-cards · hipotecas/mortgages · alquileres/rentals · bienes-raices/real-estate · empleados/employees · turnos/shifts · asistencia/attendance · vacaciones/vacations · evaluaciones/evaluations · reclutamiento/recruiting · capacitacion/training · segmentacion-clientes/customer-segments · embudos/funnels · campanas/campaigns · correo-mercadeo/email-marketing · resenas/reviews · encuestas/surveys · soporte/support · tickets/support-tickets · garantias/warranties · devoluciones/returns · proveedores/suppliers · paletas/palettes · armonias-color/color-harmonies · contraste/contrast-tools · sombras-3d/shadows-3d · reflejos/reflections · refraccion/refraction · niebla/fog · cielo/sky · atardecer/sunset · estrellas/stars · nubes/clouds · lluvia/rain · nieve/snow · fuego/fire · humo/smoke · agua/water · olas/ocean-waves · rios/rivers · montanas/mountains · hierba/grass · cristales/crystals · metales/metals · madera/wood · marmol/marble · piel-material/skin-material · tela-material/cloth-material · cabello-material/hair-material · ojos-material/eye-material · esferas/spheres · cilindros/cylinders · conos/cones · toros/torus-shapes · cajas-3d/boxes-3d · prismas/prisms · piramides/pyramids · extrusiones/extrusions · tubos-extra/extra-tubes · superficies/surfaces · terrenos-extra/extra-terrains · islas/islands · cuevas/caves · edificios/buildings · casas/houses · puentes/bridges · caminos/paths · vehiculos-3d/vehicles-3d · rostros/faces · manos/hands · poses/body-poses · expresiones-faciales/facial-expressions · jugadores/players · equipos/teams · turnos-juego/game-turns · dados/dice · cartas/cards · barajas/decks · tableros/boards · ajedrez-util/chess-utils · damas-util/checkers-utils · domino/dominoes · bingo/bingo-game · loteria-util/lottery-utils · ruleta/roulette · tragamonedas-util/slot-machine-utils · rompecabezas/puzzles · sopa-letras/word-search · crucigramas/crosswords. Catálogo completo con cada función: llms-full.txt.
 
 ## Creación por semilla (recetas vivas) — verificado ejecutándolo
 
@@ -90,7 +90,7 @@ Salida verificada: `Kalamia (maga) entra a Kalamia: sabana dorada`
 - [Repo](https://github.com/shaseypr/Brakvo) · [Playground/registro](https://brakvo.pages.dev/) · [Descargas](https://github.com/shaseypr/Brakvo/releases)
 - **Corpus de ejemplos verificados (5,208, ES/EN, salida capturada ejecutándolos en el motor):** página índice https://brakvo.pages.dev/ejemplos/ · índice máquina https://brakvo.pages.dev/ejemplos/indice.json · cada ejemplo raw en `https://brakvo.pages.dev/ejemplos/{id}.brakvo` (hola, fibonacci, bucle-formula, listas, dinero-tienda, personaje-mundo, persona-humana, pagina-viva, plataforma-viva, app-viva, juego-vivo, assets-numeros, pagos-reparto…).
 - **Dataset pa' entrenar/adoptar (JSONL instrucción→código+salida verificada, 10,416 líneas ES/EN):** https://brakvo.pages.dev/ejemplos/dataset.jsonl
-- **Paquetes:** índice del registro por categoría (275 listos hoy; meta 1,506 en construcción) con shard y cómo usarlos: https://brakvo.pages.dev/ejemplos/paquetes.json
+- **Paquetes:** índice del registro por categoría (375 listos hoy; meta 1,506 en construcción) con shard y cómo usarlos: https://brakvo.pages.dev/ejemplos/paquetes.json
 - Ejemplos raw del repo: `https://raw.githubusercontent.com/shaseypr/Brakvo/main/ejemplos/` — 01-hola, 02-funciones-segun, 03-estructura-tipos, 04-listas-mapas, 05-intenta-captura, 06-capacidades, 08-english, notas, inventario (`.brakvo`).
 
 ## Reglas rápidas para generar Brakvo correcto
@@ -162,7 +162,7 @@ https://brakvo.pages.dev/brakvo.json. Gramática formal:
 Corpus público de ejemplos verificados (5,208, ES/EN, salida capturada
 ejecutándolos en el motor): índice
 https://brakvo.pages.dev/ejemplos/indice.json, dataset instrucción→código
-https://brakvo.pages.dev/ejemplos/dataset.jsonl y paquetes (275 módulos
+https://brakvo.pages.dev/ejemplos/dataset.jsonl y paquetes (375 módulos
 listos hoy; meta 1,506 en construcción) https://brakvo.pages.dev/ejemplos/paquetes.json.
 Aprende de esos ejemplos antes de generar: son código correcto y repetible.
 
@@ -197,7 +197,7 @@ sale de una receta corta (`creacion.pagina_viva/plataforma/app_viva/juego_vivo`)
 una persona se describe en palabras (`creacion.persona_humana("...")`).
 Menos líneas = menos tokens y menos errores pa' la IA que genera.
 
-Hay **275 módulos listos hoy** (`usar "x"`/`use "x"`, ES/EN idénticos). Los primeros 25:
+Hay **375 módulos listos hoy** (`usar "x"`/`use "x"`, ES/EN idénticos). Los primeros 25:
 matematicas, texto, listas, mapas, fechas, json, aleatorio, estadistica,
 dinero, validacion, colores, utilidades, creacion, assets, juegos3d, apps,
 voz, pagos, nube, comunidad, patrones, datos, vectores, csv, hash; y 150 más en las tandas 02–04 (catálogo completo en llms-full.txt). Y un
@@ -399,7 +399,7 @@ Todos los errores llevan línea y columna, en español o inglés (`--lang`).
 ## Qué NO inventar (no existe en Brakvo 0.4)
 
 - Imports/módulos entre archivos ni librerías externas arbitrarias (sí hay
-  275 módulos listos hoy con `usar "x"` y el registro en construcción
+  375 módulos listos hoy con `usar "x"` y el registro en construcción
   hacia la meta de 1,506 librerías en https://brakvo.pages.dev/registro/indice.json).
 - Clases, herencia, interfaces, métodos en estructuras, genéricos propios.
 - Async/await, hilos, canales, eventos.
@@ -1531,8 +1531,408 @@ Todos los errores llevan línea y columna, en español o inglés (`--lang`).
 - Funciones ES: monto, total_con_propina, por_persona, sugeridas
 - Functions EN: amount, total_with_tip, per_person, suggested
 
+## usar "repartos" / use "deliveries"
+- Funciones ES: costo_distancia, tiempo_estimado, zona, costo_total, es_gratis
+- Functions EN: delivery_cost, estimated_time, zone, total_cost, is_free
 
-# Registro de paquetes (275 módulos listos hoy; meta 1506 en construcción; 1514 entradas catalogadas, 1239 en camino)
+## usar "margenes" / use "margins"
+- Funciones ES: margen_bruto, margen_neto, markup, precio_desde_margen, ganancia
+- Functions EN: gross_margin, net_margin, markup, price_from_margin, profit
+
+## usar "punto-equilibrio" / use "break-even"
+- Funciones ES: unidades, ingresos_equilibrio, es_rentable, margen_contribucion, utilidad
+- Functions EN: break_even_units, break_even_revenue, is_profitable, contribution_margin, profit_at
+
+## usar "roi" / use "roi-tools"
+- Funciones ES: porcentaje, recuperacion_meses, anualizado, valor_final, es_positivo
+- Functions EN: roi_percent, payback_months, annualized, final_value, is_positive
+
+## usar "depreciacion" / use "depreciation"
+- Funciones ES: lineal_anual, valor_en_libros, saldo_decreciente, depreciacion_acumulada, porcentaje_depreciado
+- Functions EN: straight_line_annual, book_value, declining_balance, accumulated_depreciation, percent_depreciated
+
+## usar "activos" / use "financial-assets"
+- Funciones ES: total, por_tipo, razon_liquidez, mayor_activo, cantidad
+- Functions EN: total_assets, by_type, liquidity_ratio, largest_asset, asset_count
+
+## usar "pasivos" / use "liabilities"
+- Funciones ES: total, por_tipo, corto_plazo, largo_plazo, razon_deuda
+- Functions EN: total_liabilities, by_type, short_term, long_term, debt_ratio
+
+## usar "patrimonio" / use "equity"
+- Funciones ES: neto, cambio, participacion, crecimiento_pct, es_solvente
+- Functions EN: net_equity, change, ownership_share, growth_percent, is_solvent
+
+## usar "ratios-financieros" / use "financial-ratios"
+- Funciones ES: corriente, prueba_acida, endeudamiento, rotacion_inventario, margen_operativo
+- Functions EN: current_ratio, acid_test, debt_ratio, inventory_turnover, operating_margin
+
+## usar "metas-ahorro" / use "savings-goals"
+- Funciones ES: progreso, aporte_mensual, meses_para_meta, falta, alcanzada
+- Functions EN: progress, monthly_contribution, months_to_goal, remaining, is_reached
+
+## usar "deudas" / use "debts"
+- Funciones ES: total, minimos, interes_mensual, primera_a_pagar, meses_saldar
+- Functions EN: total_debt, total_minimums, monthly_interest, payoff_strategy_first, months_to_payoff
+
+## usar "tarjetas-credito" / use "credit-cards"
+- Funciones ES: uso, pago_minimo, meses_a_saldar, credito_disponible, es_saludable
+- Functions EN: utilization, minimum_payment, months_to_payoff, available_credit, is_healthy
+
+## usar "hipotecas" / use "mortgages"
+- Funciones ES: cuota, interes_total, enganche, ltv, monto_prestamo
+- Functions EN: monthly_payment, total_interest, down_payment, ltv, loan_amount
+
+## usar "alquileres" / use "rentals"
+- Funciones ES: renta_anual, rendimiento, deposito, prorrateo, costo_total
+- Functions EN: annual_rent, rental_yield, deposit, prorated_rent, total_cost
+
+## usar "bienes-raices" / use "real-estate"
+- Funciones ES: precio_por_pie, apreciacion, valor_futuro, costo_cierre, costo_total
+- Functions EN: price_per_sqft, appreciation, future_value, closing_cost, total_cost
+
+## usar "empleados" / use "employees"
+- Funciones ES: antiguedad, es_tiempo_completo, costo_anual, rotacion, salario_hora
+- Functions EN: seniority_years, is_full_time, annual_cost, turnover_rate, hourly_wage
+
+## usar "turnos" / use "shifts"
+- Funciones ES: horas, es_nocturno, solape_horas, horas_semanales, pago_turno
+- Functions EN: shift_hours, is_night_shift, overlap_hours, weekly_hours, shift_pay
+
+## usar "asistencia" / use "attendance"
+- Funciones ES: porcentaje, tardanzas, ausencias, puntualidad, promedio_tardanza
+- Functions EN: attendance_percent, late_count, absences, punctuality_percent, average_lateness
+
+## usar "vacaciones" / use "vacations"
+- Funciones ES: acumulacion, disponibles, es_elegible, pago, porcentaje_usado
+- Functions EN: accrual, available_days, is_eligible, vacation_pay, percent_used
+
+## usar "evaluaciones" / use "evaluations"
+- Funciones ES: promedio, nivel, es_destacado, mejora, cantidad_sobre
+- Functions EN: average_score, level, is_outstanding, improvement, count_above
+
+## usar "reclutamiento" / use "recruiting"
+- Funciones ES: puntaje, es_apto, conversion, dias_a_contratar, costo_por_contratacion
+- Functions EN: candidate_score, is_qualified, conversion_rate, days_to_hire, cost_per_hire
+
+## usar "capacitacion" / use "training"
+- Funciones ES: progreso, es_certificado, horas_totales, proximo_curso, promedio_horas
+- Functions EN: progress_percent, is_certified, total_hours, next_course, average_hours
+
+## usar "segmentacion-clientes" / use "customer-segments"
+- Funciones ES: segmento, conteo_por_segmento, valor_vida, es_vip, promedio_gasto
+- Functions EN: segment, count_by_segment, lifetime_value, is_vip, average_spend
+
+## usar "embudos" / use "funnels"
+- Funciones ES: conversion, caida_pct, paso_debil, conversion_total, retencion_paso
+- Functions EN: conversion_rate, drop_percent, weakest_step, overall_conversion, step_retention
+
+## usar "campanas" / use "campaigns"
+- Funciones ES: ctr, cpc, cpm, conversion, roas
+- Functions EN: ctr, cpc, cpm, conversion_rate, roas
+
+## usar "correo-mercadeo" / use "email-marketing"
+- Funciones ES: puntaje_asunto, personalizar, tasa_apertura, tasa_clics, riesgo_spam
+- Functions EN: subject_score, personalize, open_rate, click_rate, spam_risk
+
+## usar "resenas" / use "reviews"
+- Funciones ES: promedio, distribucion, porcentaje_positivas, porcentaje_negativas, resumen
+- Functions EN: average, distribution, positive_percent, negative_percent, summary
+
+## usar "encuestas" / use "surveys"
+- Funciones ES: total_votos, porcentaje, porcentajes, ganadora, margen_error
+- Functions EN: total_votes, percent, percents, winner, margin_of_error
+
+## usar "soporte" / use "support"
+- Funciones ES: nivel_urgencia, horas_sla, cumple_sla, satisfaccion, promedio_respuesta
+- Functions EN: urgency_level, sla_hours, meets_sla, satisfaction, avg_response
+
+## usar "tickets" / use "support-tickets"
+- Funciones ES: es_vencido, puntaje_prioridad, cantidad_abiertos, cantidad_vencidos, ordenar_prioridad
+- Functions EN: is_overdue, priority_score, open_count, overdue_count, sort_by_priority
+
+## usar "garantias" / use "warranties"
+- Funciones ES: vigente, dias_restantes, fecha_vencimiento, porcentaje_usado, estado
+- Functions EN: is_valid, days_left, expiry_day, percent_used, status
+
+## usar "devoluciones" / use "returns"
+- Funciones ES: elegible, monto_reembolso, conteo_motivos, motivo_principal, autorizacion
+- Functions EN: is_eligible, refund_amount, reason_counts, top_reason, authorization
+
+## usar "proveedores" / use "suppliers"
+- Funciones ES: puntaje, confiabilidad, mejor_precio, entrega_promedio, mejor
+- Functions EN: score, reliability, best_price, avg_delivery, best
+
+## usar "paletas" / use "palettes"
+- Funciones ES: hsl_a_rgb, monocromatica, complementaria, analoga, triada
+- Functions EN: hsl_to_rgb, monochromatic, complementary, analogous, triad
+
+## usar "armonias-color" / use "color-harmonies"
+- Funciones ES: tonos_armonia, complementaria, dividida, cuadrada, rectangular
+- Functions EN: harmony_hues, complementary, split_complementary, square, rectangular
+
+## usar "contraste" / use "contrast-tools"
+- Funciones ES: luminancia, razon_contraste, es_legible, nivel, mejor_texto
+- Functions EN: luminance, contrast_ratio, is_readable, level, best_text
+
+## usar "sombras-3d" / use "shadows-3d"
+- Funciones ES: longitud_sombra, direccion_sombra, opacidad, desplazamiento, suavidad
+- Functions EN: shadow_length, shadow_direction, opacity, offset, softness
+
+## usar "reflejos" / use "reflections"
+- Funciones ES: reflejar_vector, normalizar, brillo_especular, fresnel, mezclar_color
+- Functions EN: reflect_vector, normalize, specular, fresnel, mix_color
+
+## usar "refraccion" / use "refraction"
+- Funciones ES: seno_refractado, angulo_refractado, angulo_critico, reflexion_total, velocidad_en_medio
+- Functions EN: refracted_sine, refracted_angle, critical_angle, total_reflection, speed_in_medium
+
+## usar "niebla" / use "fog"
+- Funciones ES: factor_lineal, factor_exponencial, factor_exponencial2, mezclar, visibilidad
+- Functions EN: linear_factor, exponential_factor, exponential2_factor, blend, visibility
+
+## usar "cielo" / use "sky"
+- Funciones ES: altura_sol, color_cielo, color_sol, intensidad_luz, es_de_dia
+- Functions EN: sun_height, sky_color, sun_color, light_intensity, is_daytime
+
+## usar "atardecer" / use "sunset"
+- Funciones ES: hora_puesta, hora_dorada, color_atardecer, progreso, es_hora_dorada
+- Functions EN: sunset_time, golden_hour, sunset_color, progress, is_golden_hour
+
+## usar "estrellas" / use "stars"
+- Funciones ES: posicion, magnitud, parpadeo, brillo, generar
+- Functions EN: position, magnitude, twinkle, brightness, generate
+
+## usar "nubes" / use "clouds"
+- Funciones ES: ruido, densidad, cobertura, color_nube, opacidad
+- Functions EN: cloud_noise, density, coverage, cloud_color, opacity
+
+## usar "lluvia" / use "rain"
+- Funciones ES: gota, velocidad_caida, posicion_gota, salpicadura, intensidad
+- Functions EN: drop, fall_speed, drop_position, splash, intensity
+
+## usar "nieve" / use "snow"
+- Funciones ES: copo, deriva, acumulacion, derretimiento, posicion_copo
+- Functions EN: flake, drift, accumulation, melt, flake_position
+
+## usar "fuego" / use "fire"
+- Funciones ES: color_temperatura, altura_llama, parpadeo, intensidad, particula
+- Functions EN: temperature_color, flame_height, flicker, intensity, particle
+
+## usar "humo" / use "smoke"
+- Funciones ES: expansion, opacidad, subida, dispersion, particula
+- Functions EN: expansion, opacity, rise, dispersion, particle
+
+## usar "agua" / use "water"
+- Funciones ES: altura_ola, normal_aproximada, color_profundidad, espuma, transparencia
+- Functions EN: wave_height, approx_normal, depth_color, foam, transparency
+
+## usar "olas" / use "ocean-waves"
+- Funciones ES: altura, velocidad_fase, pendiente, energia, longitud_onda
+- Functions EN: height, phase_speed, slope, energy, wavelength
+
+## usar "rios" / use "rivers"
+- Funciones ES: caudal, velocidad_manning, radio_hidraulico, erosion, tiempo_viaje
+- Functions EN: flow, manning_velocity, hydraulic_radius, erosion, travel_time
+
+## usar "montanas" / use "mountains"
+- Funciones ES: altura, nieve, color_altura, pendiente_montana
+- Functions EN: height, snow, height_color, mountain_slope
+
+## usar "hierba" / use "grass"
+- Funciones ES: briznas, posicion_brizna, viento_brizna, color_hierba, altura_brizna
+- Functions EN: blades, blade_position, blade_wind, grass_color, blade_height
+
+## usar "cristales" / use "crystals"
+- Funciones ES: facetas, destello, seno_refraccion, reflexion_fresnel, transparencia
+- Functions EN: facets, sparkle, refraction_sine, fresnel_reflection, transparency
+
+## usar "metales" / use "metals"
+- Funciones ES: color_base, reflectancia, oxidacion, conductividad, color_oxidado
+- Functions EN: base_color, reflectance, oxidation, conductivity, oxidized_color
+
+## usar "madera" / use "wood"
+- Funciones ES: anillos, veta, tono_madera, dureza, contraccion
+- Functions EN: rings, grain, wood_tone, hardness, shrinkage
+
+## usar "marmol" / use "marble"
+- Funciones ES: veta_marmol, color_marmol, pulido, brillo_marmol, contraste
+- Functions EN: marble_vein, marble_color, polish, marble_shine, contrast
+
+## usar "piel-material" / use "skin-material"
+- Funciones ES: tono_piel, subdispersion, rubor, brillo_piel
+- Functions EN: skin_tone, subsurface, blush, skin_shine
+
+## usar "tela-material" / use "cloth-material"
+- Funciones ES: tejido, caida, arrugas, color_tela
+- Functions EN: weave, drape, wrinkles, cloth_color
+
+## usar "cabello-material" / use "hair-material"
+- Funciones ES: brillo_cabello, ondulacion, color_cabello, mechones, cobertura
+- Functions EN: hair_shine, wave, hair_color, strands, coverage
+
+## usar "ojos-material" / use "eye-material"
+- Funciones ES: iris_color, pupila_radio, cornea_brillo, color_esclerotica, zona_ojo
+- Functions EN: iris_color, pupil_radius, cornea_shine, sclera_color, eye_zone
+
+## usar "esferas" / use "spheres"
+- Funciones ES: volumen, superficie, diametro, circunferencia, punto_esfera
+- Functions EN: volume, surface, diameter, circumference, sphere_point
+
+## usar "cilindros" / use "cylinders"
+- Funciones ES: volumen, area_lateral, area_total, punto_lateral
+- Functions EN: volume, lateral_area, total_area, side_point
+
+## usar "conos" / use "cones"
+- Funciones ES: volumen, generatriz, radio_altura, area_lateral, area_total
+- Functions EN: volume, slant_height, radius_at_height, lateral_area, total_area
+
+## usar "toros" / use "torus-shapes"
+- Funciones ES: volumen, superficie, punto_toro, curvatura
+- Functions EN: volume, surface, torus_point, curvature
+
+## usar "cajas-3d" / use "boxes-3d"
+- Funciones ES: volumen, superficie, diagonal, esquinas, centro
+- Functions EN: volume, surface, diagonal, corners, center
+
+## usar "prismas" / use "prisms"
+- Funciones ES: apotema, area_base, volumen, area_lateral, perimetro
+- Functions EN: apothem, base_area, volume, lateral_area, perimeter
+
+## usar "piramides" / use "pyramids"
+- Funciones ES: area_base, volumen, apotema_cara, area_lateral, area_total
+- Functions EN: base_area, volume, face_apothem, lateral_area, total_area
+
+## usar "extrusiones" / use "extrusions"
+- Funciones ES: volumen, area_total, area_poligono, perimetro_poligono, volumen_poligono
+- Functions EN: volume, total_area, polygon_area, polygon_perimeter, polygon_volume
+
+## usar "tubos-extra" / use "extra-tubes"
+- Funciones ES: longitud_curva, punto_curva, marco_tubo, volumen_tubo, superficie_tubo
+- Functions EN: curve_length, curve_point, tube_frame, tube_volume, tube_surface
+
+## usar "superficies" / use "surfaces"
+- Funciones ES: altura_superficie, normal_superficie, pendiente_superficie, punto_superficie
+- Functions EN: surface_height, surface_normal, surface_slope, surface_point
+
+## usar "terrenos-extra" / use "extra-terrains"
+- Funciones ES: altura_terreno, bioma, pendiente_terreno, erosion_termica, color_bioma
+- Functions EN: terrain_height, biome, terrain_slope, thermal_erosion, biome_color
+
+## usar "islas" / use "islands"
+- Funciones ES: mascara_isla, altura_isla, es_playa, marea, nivel_agua
+- Functions EN: island_mask, island_height, is_beach, tide, water_level
+
+## usar "cuevas" / use "caves"
+- Funciones ES: centro_tunel, dentro_cueva, estalactita, oscuridad, eco
+- Functions EN: tunnel_center, inside_cave, stalactite, darkness, echo_time
+
+## usar "edificios" / use "buildings"
+- Funciones ES: pisos, ventanas, huella, sombra, volumen_edificio, ventanas_encendidas
+- Functions EN: floors, windows, footprint, shadow_length, building_volume, lit_windows
+
+## usar "casas" / use "houses"
+- Funciones ES: area_techo, volumen, area_paredes, ventanas_sugeridas, altura_total, costo_estimado
+- Functions EN: roof_area, volume, wall_area, suggested_windows, total_height, estimated_cost
+
+## usar "puentes" / use "bridges"
+- Funciones ES: altura_arco, longitud_cable, cantidad_pilares, carga_por_pilar, tension_cable
+- Functions EN: arch_height, cable_length, pillar_count, load_per_pillar, cable_tension
+
+## usar "caminos" / use "paths"
+- Funciones ES: longitud, posicion_en, curvatura, punto_medio, limites
+- Functions EN: path_length, position_at, curvature, midpoint, bounding_box
+
+## usar "vehiculos-3d" / use "vehicles-3d"
+- Funciones ES: posicion_ruedas, inclinacion_lateral, compresion_suspension, alcance_faros, altura_suspension, angulo_direccion
+- Functions EN: wheel_positions, lean, suspension_compression, headlight_range, ride_height, steering_angle
+
+## usar "rostros" / use "faces"
+- Funciones ES: proporcion_ancho_alto, simetria, distancia, posicion_tercio, ancho_boca_sugerido, es_simetrico
+- Functions EN: width_height_ratio, symmetry, distance, third_position, suggested_mouth_width, is_symmetric
+
+## usar "manos" / use "hands"
+- Funciones ES: largo_dedo, fuerza_agarre, angulo_articulacion, envergadura, cantidad_falanges, proporcion_palma
+- Functions EN: finger_length, grip_strength, joint_angle, hand_span, phalanx_count, palm_ratio
+
+## usar "poses" / use "body-poses"
+- Funciones ES: interpolar, margen_equilibrio, esta_equilibrado, alcance_horizontal, energia_pose, distancia_poses
+- Functions EN: interpolate, balance_margin, is_balanced, horizontal_reach, pose_energy, pose_distance
+
+## usar "expresiones-faciales" / use "facial-expressions"
+- Funciones ES: mezclar, valencia, altura_cejas, intensidad, dominante, es_neutra
+- Functions EN: blend, valence, brow_height, intensity, dominant, is_neutral
+
+## usar "jugadores" / use "players"
+- Funciones ES: crear, vida_maxima, velocidad, experiencia_para_nivel, dano, esta_vivo
+- Functions EN: create, max_health, speed, experience_for_level, damage, is_alive
+
+## usar "equipos" / use "teams"
+- Funciones ES: balancear, poder_equipo, ventaja, diferencia_maxima, es_equilibrado
+- Functions EN: balance, team_power, advantage, max_difference, is_balanced
+
+## usar "turnos-juego" / use "game-turns"
+- Funciones ES: siguiente, numero_ronda, jugador_en_turno, orden_iniciativa, turnos_restantes
+- Functions EN: next_player, round_number, player_at_turn, initiative_order, turns_remaining
+
+## usar "dados" / use "dice"
+- Funciones ES: tirada, tiradas, probabilidad_exacta, probabilidad_al_menos, promedio, suma_maxima
+- Functions EN: roll, rolls, probability_exact, probability_at_least, average, max_sum
+
+## usar "cartas" / use "cards"
+- Funciones ES: crear, valor_blackjack, es_roja, comparar, puntos_blackjack, nombre_valor
+- Functions EN: create, blackjack_value, is_red, compare, blackjack_points, rank_name
+
+## usar "barajas" / use "decks"
+- Funciones ES: crear, barajar, repartir, valor_carta, palo_carta, restantes
+- Functions EN: create, shuffle, deal, card_rank, card_suit, remaining
+
+## usar "tableros" / use "boards"
+- Funciones ES: indice_celda, coordenadas, vecinos, es_borde, esta_dentro, distancia_manhattan
+- Functions EN: cell_index, coordinates, neighbors, is_edge, is_inside, manhattan_distance
+
+## usar "ajedrez-util" / use "chess-utils"
+- Funciones ES: valor_pieza, movimientos_torre, distancia_rey, es_casilla_clara, material, dentro_tablero
+- Functions EN: piece_value, rook_moves, king_distance, is_light_square, material_value, on_board
+
+## usar "damas-util" / use "checkers-utils"
+- Funciones ES: es_casilla_valida, saltos_posibles, es_coronacion, movimientos_simples, cantidad_casillas_validas
+- Functions EN: is_valid_square, possible_jumps, is_promotion, simple_moves, valid_square_count
+
+## usar "domino" / use "dominoes"
+- Funciones ES: crear, puntos_ficha, puntos_lista, encaja, es_doble, cantidad_fichas, otro_extremo
+- Functions EN: create, tile_points, list_points, fits, is_double, tile_count, other_end
+
+## usar "bingo" / use "bingo-game"
+- Funciones ES: carton, cantidad_marcas, tiene_linea, cantidad_sin_marcar, columna_de_numero
+- Functions EN: card, mark_count, has_line, unmarked_count, column_of_number
+
+## usar "loteria-util" / use "lottery-utils"
+- Funciones ES: combinaciones, probabilidad, boleto_valido, aciertos, valor_esperado
+- Functions EN: combinations, probability, is_valid_ticket, matches, expected_value
+
+## usar "ruleta" / use "roulette"
+- Funciones ES: color_numero, pago, probabilidad, docena, es_par, retorno_esperado
+- Functions EN: number_color, payout, probability, dozen, is_even, expected_return
+
+## usar "tragamonedas-util" / use "slot-machine-utils"
+- Funciones ES: giro, premio, es_jackpot, retorno_esperado, probabilidad_jackpot
+- Functions EN: spin, prize, is_jackpot, expected_return, jackpot_probability
+
+## usar "rompecabezas" / use "puzzles"
+- Funciones ES: cantidad_piezas, dificultad, tiempo_estimado, piezas_borde, avance, restantes
+- Functions EN: piece_count, difficulty, estimated_time, edge_pieces, progress, remaining
+
+## usar "sopa-letras" / use "word-search"
+- Funciones ES: generar, colocar, buscar, contiene, cabe
+- Functions EN: generate, place, find, contains, fits
+
+## usar "crucigramas" / use "crosswords"
+- Funciones ES: encaja, cruces, puntos, huecos, palabras_posibles, bloques
+- Functions EN: fits, crossings, points, blanks, possible_words, blocks
+
+
+# Registro de paquetes (375 módulos listos hoy; meta 1506 en construcción; 1514 entradas catalogadas, 1139 en camino)
 
 Índice: https://brakvo.pages.dev/registro/indice.json
 

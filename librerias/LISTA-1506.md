@@ -1,15 +1,15 @@
 # Lista priorizada de librerías Brakvo (claim 1,506)
 
-> **Estado real: 275 implementadas** (25 del editor tanda-01 + 25 tanda-02 + 25 tanda-03  + 100 tanda-04 + 100 tanda-05 en Brakvo puro).
+> **Estado real: 375 implementadas** (25 del editor tanda-01 + 25 tanda-02 + 25 tanda-03  + 100 tanda-04 + 100 tanda-05 + 100 tanda-06 en Brakvo puro).
 > Todo lo demás está **pendiente**, aunque `registro/catalogo.json` diga
 > `estado: "listo"` en sus 1,506 entradas: ese campo no prueba que el
 > módulo exista en el editor.
 
 - Catálogo (`registro/catalogo.json`): **1514** entradas.
-- Implementadas: **275** (tanda-01 editor 25 + tanda-02 Brakvo 25 + tanda-03 Brakvo 25 + tanda-04 Brakvo 100 + tanda-05 Brakvo 100), todas en el catálogo.
-- Pendientes del catálogo: **1239**.
+- Implementadas: **375** (tanda-01 editor 25 + tanda-02 Brakvo 25 + tanda-03 Brakvo 25 + tanda-04 Brakvo 100 + tanda-05 Brakvo 100 + tanda-06 Brakvo 100), todas en el catálogo.
+- Pendientes del catálogo: **1139**.
 - Filas únicas en esta lista: **1514**
-  (275 + 1239); la meta anunciada sigue siendo 1,506.
+  (375 + 1139); la meta anunciada sigue siendo 1,506.
 - Prioridad: primero la tanda-01 en orden del editor; después el resto
   del catálogo en su orden original, agrupado en tandas (25, 25, 25 y luego 100).
 - Regenerar: `node librerias/generar-lista.mjs` · Datos: `LISTA-1506.json`
@@ -292,106 +292,106 @@
 | 273 | `referidos` | `referrals` | Negocios | Referidos: código, validez, comisión y conversión. | implementada-tanda-05 | tanda-05 | 265 |
 | 274 | `comisiones` | `commissions` | Negocios | Comisiones: monto, escalonada marginal, neta y meta. | implementada-tanda-05 | tanda-05 | 266 |
 | 275 | `propinas` | `tips` | Negocios | Propinas: monto, total, por persona y sugeridas. | implementada-tanda-05 | tanda-05 | 267 |
-| 276 | `repartos` | `deliveries` | Negocios | Repartos: costo por distancia, tiempo estimado y zona. | pendiente | tanda-06 | 268 |
-| 277 | `margenes` | `margins` | Negocios | Márgenes: bruto, neto, markup y precio desde margen. | pendiente | tanda-06 | 269 |
-| 278 | `punto-equilibrio` | `break-even` | Negocios | Punto de equilibrio: unidades, ingresos y rentabilidad. | pendiente | tanda-06 | 270 |
-| 279 | `roi` | `roi-tools` | Negocios | ROI: porcentaje, recuperación y anualizado. | pendiente | tanda-06 | 271 |
-| 280 | `depreciacion` | `depreciation` | Negocios | Depreciación lineal y saldo decreciente, valor en libros. | pendiente | tanda-06 | 272 |
-| 281 | `activos` | `financial-assets` | Negocios | Activos: total, por tipo, liquidez y mayor activo. | pendiente | tanda-06 | 273 |
-| 282 | `pasivos` | `liabilities` | Negocios | Pasivos: total, por tipo, corto plazo y razón de deuda. | pendiente | tanda-06 | 274 |
-| 283 | `patrimonio` | `equity` | Negocios | Patrimonio neto, cambio y participación. | pendiente | tanda-06 | 275 |
-| 284 | `ratios-financieros` | `financial-ratios` | Negocios | Ratios: corriente, prueba ácida, endeudamiento y rotación. | pendiente | tanda-06 | 276 |
-| 285 | `metas-ahorro` | `savings-goals` | Negocios | Metas de ahorro: progreso, aporte mensual y meses. | pendiente | tanda-06 | 277 |
-| 286 | `deudas` | `debts` | Negocios | Deudas: total, mínimos, interés y estrategias de pago. | pendiente | tanda-06 | 278 |
-| 287 | `tarjetas-credito` | `credit-cards` | Negocios | Tarjetas de crédito (cálculo): uso, mínimo y meses a saldar. | pendiente | tanda-06 | 279 |
-| 288 | `hipotecas` | `mortgages` | Negocios | Hipotecas (cálculo): cuota, interés total, enganche y LTV. | pendiente | tanda-06 | 280 |
-| 289 | `alquileres` | `rentals` | Negocios | Alquileres: renta anual, rendimiento, depósito y prorrateo. | pendiente | tanda-06 | 281 |
-| 290 | `bienes-raices` | `real-estate` | Negocios | Bienes raíces: precio por pie², apreciación y cierre. | pendiente | tanda-06 | 282 |
-| 291 | `empleados` | `employees` | Negocios | Empleados: antigüedad, tiempo completo, costo y rotación. | pendiente | tanda-06 | 283 |
-| 292 | `turnos` | `shifts` | Negocios | Turnos: horas (incluye nocturno), solape y horas semanales. | pendiente | tanda-06 | 284 |
-| 293 | `asistencia` | `attendance` | Negocios | Asistencia: porcentaje, tardanzas, ausencias y puntualidad. | pendiente | tanda-06 | 285 |
-| 294 | `vacaciones` | `vacations` | Negocios | Vacaciones: acumulación, disponibles, elegibilidad y pago. | pendiente | tanda-06 | 286 |
-| 295 | `evaluaciones` | `evaluations` | Negocios | Evaluaciones: promedio, nivel, destacado y mejora. | pendiente | tanda-06 | 287 |
-| 296 | `reclutamiento` | `recruiting` | Negocios | Reclutamiento: puntaje, aptitud, conversión y días a contratar. | pendiente | tanda-06 | 288 |
-| 297 | `capacitacion` | `training` | Negocios | Capacitación: progreso, certificación, horas y próximo curso. | pendiente | tanda-06 | 289 |
-| 298 | `segmentacion-clientes` | `customer-segments` | Negocios | Segmentación de clientes: segmento, conteos, valor de vida y VIP. | pendiente | tanda-06 | 290 |
-| 299 | `embudos` | `funnels` | Negocios | Embudos: conversión, caída por paso y paso débil. | pendiente | tanda-06 | 291 |
-| 300 | `campanas` | `campaigns` | Negocios | Campañas: CTR, CPC, CPM, conversión y ROAS. | pendiente | tanda-06 | 292 |
-| 301 | `correo-mercadeo` | `email-marketing` | Negocios | Correo de mercadeo: asunto, personalizar, aperturas y spam. | pendiente | tanda-06 | 293 |
-| 302 | `resenas` | `reviews` | Negocios | Reseñas: promedio, distribución, positivas y resumen. | pendiente | tanda-06 | 294 |
-| 303 | `encuestas` | `surveys` | Negocios | Encuestas: porcentaje por opción, ganadora y margen de error. | pendiente | tanda-06 | 295 |
-| 304 | `soporte` | `support` | Negocios | Soporte: urgencia, SLA y satisfacción. | pendiente | tanda-06 | 296 |
-| 305 | `tickets` | `support-tickets` | Negocios | Tickets: vencidos, puntaje de prioridad y abiertos. | pendiente | tanda-06 | 297 |
-| 306 | `garantias` | `warranties` | Negocios | Garantías: vigencia, vencimiento y días restantes. | pendiente | tanda-06 | 298 |
-| 307 | `devoluciones` | `returns` | Negocios | Devoluciones: elegibilidad, reembolso, motivos y autorización. | pendiente | tanda-06 | 299 |
-| 308 | `proveedores` | `suppliers` | Negocios | Proveedores: puntaje, confiabilidad, mejor precio y entrega. | pendiente | tanda-06 | 300 |
-| 309 | `paletas` | `palettes` | Gráficas matemáticas | Paletas de color generadas por fórmula desde un tono base. | pendiente | tanda-06 | 301 |
-| 310 | `armonias-color` | `color-harmonies` | Gráficas matemáticas | Armonías de color en el círculo cromático. | pendiente | tanda-06 | 302 |
-| 311 | `contraste` | `contrast-tools` | Gráficas matemáticas | Contraste y legibilidad de colores según luminancia relativa. | pendiente | tanda-06 | 303 |
-| 312 | `sombras-3d` | `shadows-3d` | Gráficas matemáticas | Longitud, dirección y opacidad de sombras proyectadas. | pendiente | tanda-06 | 304 |
-| 313 | `reflejos` | `reflections` | Gráficas matemáticas | Vectores reflejados y brillo especular. | pendiente | tanda-06 | 305 |
-| 314 | `refraccion` | `refraction` | Gráficas matemáticas | Ley de Snell, ángulo crítico e índices de materiales. | pendiente | tanda-06 | 306 |
-| 315 | `niebla` | `fog` | Gráficas matemáticas | Niebla exponencial y lineal por distancia. | pendiente | tanda-06 | 307 |
-| 316 | `cielo` | `sky` | Gráficas matemáticas | Color del cielo, sol y luz según la hora. | pendiente | tanda-06 | 308 |
-| 317 | `atardecer` | `sunset` | Gráficas matemáticas | Atardecer: colores, hora de puesta y hora dorada. | pendiente | tanda-06 | 309 |
-| 318 | `estrellas` | `stars` | Gráficas matemáticas | Estrellas procedurales: posición, magnitud y parpadeo. | pendiente | tanda-06 | 310 |
-| 319 | `nubes` | `clouds` | Gráficas matemáticas | Cobertura y densidad de nubes con ruido suave. | pendiente | tanda-06 | 311 |
-| 320 | `lluvia` | `rain` | Gráficas matemáticas | Lluvia: gotas, velocidad de caída y salpicadura. | pendiente | tanda-06 | 312 |
-| 321 | `nieve` | `snow` | Gráficas matemáticas | Nieve: copos, deriva, acumulación y derretimiento. | pendiente | tanda-06 | 313 |
-| 322 | `fuego` | `fire` | Gráficas matemáticas | Fuego: color por temperatura, llama y parpadeo. | pendiente | tanda-06 | 314 |
-| 323 | `humo` | `smoke` | Gráficas matemáticas | Humo: expansión, opacidad, subida y dispersión. | pendiente | tanda-06 | 315 |
-| 324 | `agua` | `water` | Gráficas matemáticas | Agua: olas, normal aproximada, color por profundidad y espuma. | pendiente | tanda-06 | 316 |
-| 325 | `olas` | `ocean-waves` | Gráficas matemáticas | Olas: altura, velocidad de fase, pendiente y energía. | pendiente | tanda-06 | 317 |
-| 326 | `rios` | `rivers` | Gráficas matemáticas | Ríos: caudal, velocidad de Manning y erosión. | pendiente | tanda-06 | 318 |
-| 327 | `montanas` | `mountains` | Gráficas matemáticas | Montañas con ruido crestado, nieve y color por altura. | pendiente | tanda-06 | 319 |
-| 328 | `hierba` | `grass` | Gráficas matemáticas | Hierba: briznas, viento y variación de color. | pendiente | tanda-06 | 320 |
-| 329 | `cristales` | `crystals` | Gráficas matemáticas | Cristales: facetas, destello e índice de refracción. | pendiente | tanda-06 | 321 |
-| 330 | `metales` | `metals` | Gráficas matemáticas | Metales: color base, reflectancia, oxidación y conductividad. | pendiente | tanda-06 | 322 |
-| 331 | `madera` | `wood` | Gráficas matemáticas | Madera: anillos, veta, tono y dureza. | pendiente | tanda-06 | 323 |
-| 332 | `marmol` | `marble` | Gráficas matemáticas | Mármol: vetas procedurales y pulido. | pendiente | tanda-06 | 324 |
-| 333 | `piel-material` | `skin-material` | Gráficas matemáticas | Material de piel: tono, subdispersión y rubor. | pendiente | tanda-06 | 325 |
-| 334 | `tela-material` | `cloth-material` | Gráficas matemáticas | Material de tela: tejido, caída y arrugas. | pendiente | tanda-06 | 326 |
-| 335 | `cabello-material` | `hair-material` | Gráficas matemáticas | Material de cabello: brillo anisotrópico y ondulación. | pendiente | tanda-06 | 327 |
-| 336 | `ojos-material` | `eye-material` | Gráficas matemáticas | Material de ojos: iris, pupila y córnea. | pendiente | tanda-06 | 328 |
-| 337 | `esferas` | `spheres` | Gráficas matemáticas | Esferas: volumen, superficie y puntos de la malla. | pendiente | tanda-06 | 329 |
-| 338 | `cilindros` | `cylinders` | Gráficas matemáticas | Cilindros: volumen, áreas y punto lateral. | pendiente | tanda-06 | 330 |
-| 339 | `conos` | `cones` | Gráficas matemáticas | Conos: volumen, generatriz y radio por altura. | pendiente | tanda-06 | 331 |
-| 340 | `toros` | `torus-shapes` | Gráficas matemáticas | Toros: volumen, superficie, punto y curvatura. | pendiente | tanda-06 | 332 |
-| 341 | `cajas-3d` | `boxes-3d` | Gráficas matemáticas | Cajas 3D: volumen, superficie, diagonal y esquinas. | pendiente | tanda-06 | 333 |
-| 342 | `prismas` | `prisms` | Gráficas matemáticas | Prismas regulares: volumen, apotema y área lateral. | pendiente | tanda-06 | 334 |
-| 343 | `piramides` | `pyramids` | Gráficas matemáticas | Pirámides: volumen, apotema de cara y área lateral. | pendiente | tanda-06 | 335 |
-| 344 | `extrusiones` | `extrusions` | Gráficas matemáticas | Extrusiones de perfiles 2D a sólidos 3D. | pendiente | tanda-06 | 336 |
-| 345 | `tubos-extra` | `extra-tubes` | Gráficas matemáticas | Tubos sobre curvas: longitud, radio y marco. | pendiente | tanda-06 | 337 |
-| 346 | `superficies` | `surfaces` | Gráficas matemáticas | Superficies matemáticas y normal numérica. | pendiente | tanda-06 | 338 |
-| 347 | `terrenos-extra` | `extra-terrains` | Gráficas matemáticas | Terrenos: altura, bioma, pendiente y erosión térmica. | pendiente | tanda-06 | 339 |
-| 348 | `islas` | `islands` | Gráficas matemáticas | Islas: máscara radial, altura, playa y marea. | pendiente | tanda-06 | 340 |
-| 349 | `cuevas` | `caves` | Gráficas matemáticas | Cuevas: túnel, estalactitas, oscuridad y eco. | pendiente | tanda-06 | 341 |
-| 350 | `edificios` | `buildings` | Gráficas matemáticas | Edificios: pisos, ventanas, huella y sombra. | pendiente | tanda-06 | 342 |
-| 351 | `casas` | `houses` | Gráficas matemáticas | Casas: techo, volumen, paredes y ventanas sugeridas. | pendiente | tanda-06 | 343 |
-| 352 | `puentes` | `bridges` | Gráficas matemáticas | Puentes: arco parabólico, cables, pilares y carga. | pendiente | tanda-06 | 344 |
-| 353 | `caminos` | `paths` | Gráficas matemáticas | Caminos por puntos: posición, longitud y curvatura. | pendiente | tanda-06 | 345 |
-| 354 | `vehiculos-3d` | `vehicles-3d` | Gráficas matemáticas | Vehículos 3D: ruedas, inclinación, suspensión y faros. | pendiente | tanda-06 | 346 |
-| 355 | `rostros` | `faces` | Gráficas matemáticas | Rostros: proporciones, simetría y distancias. | pendiente | tanda-06 | 347 |
-| 356 | `manos` | `hands` | Gráficas matemáticas | Manos: dedos, agarre y articulaciones. | pendiente | tanda-06 | 348 |
-| 357 | `poses` | `body-poses` | Gráficas matemáticas | Poses: interpolación, equilibrio, alcance y energía. | pendiente | tanda-06 | 349 |
-| 358 | `expresiones-faciales` | `facial-expressions` | Gráficas matemáticas | Expresiones faciales: mezcla, valencia y cejas. | pendiente | tanda-06 | 350 |
-| 359 | `jugadores` | `players` | Juegos | Jugadores: creación, vida y velocidad por nivel. | pendiente | tanda-06 | 351 |
-| 360 | `equipos` | `teams` | Juegos | Equipos: balanceo por serpiente, poder y ventaja. | pendiente | tanda-06 | 352 |
-| 361 | `turnos-juego` | `game-turns` | Juegos | Turnos: siguiente jugador, ronda e iniciativa. | pendiente | tanda-06 | 353 |
-| 362 | `dados` | `dice` | Juegos | Dados: tirada con semilla, probabilidades y promedio. | pendiente | tanda-06 | 354 |
-| 363 | `cartas` | `cards` | Juegos | Cartas: valor, color, comparación y blackjack. | pendiente | tanda-06 | 355 |
-| 364 | `barajas` | `decks` | Juegos | Barajas: crear, barajar con semilla y repartir. | pendiente | tanda-06 | 356 |
-| 365 | `tableros` | `boards` | Juegos | Tableros: índice, coordenadas, vecinos y borde. | pendiente | tanda-06 | 357 |
-| 366 | `ajedrez-util` | `chess-utils` | Juegos | Ajedrez: valores, movimientos de torre y distancia del rey. | pendiente | tanda-06 | 358 |
-| 367 | `damas-util` | `checkers-utils` | Juegos | Damas: saltos, coronación y casillas válidas. | pendiente | tanda-06 | 359 |
-| 368 | `domino` | `dominoes` | Juegos | Dominó: fichas, puntos totales y encaje. | pendiente | tanda-06 | 360 |
-| 369 | `bingo` | `bingo-game` | Juegos | Bingo: cartón con semilla, marcas y línea. | pendiente | tanda-06 | 361 |
-| 370 | `loteria-util` | `lottery-utils` | Juegos | Lotería: combinaciones, probabilidad y boleto. | pendiente | tanda-06 | 362 |
-| 371 | `ruleta` | `roulette` | Juegos | Ruleta: color, pagos, probabilidad y sector. | pendiente | tanda-06 | 363 |
-| 372 | `tragamonedas-util` | `slot-machine-utils` | Juegos | Tragamonedas: premios, jackpot, retorno y giro. | pendiente | tanda-06 | 364 |
-| 373 | `rompecabezas` | `puzzles` | Juegos | Rompecabezas: piezas, dificultad y tiempo estimado. | pendiente | tanda-06 | 365 |
-| 374 | `sopa-letras` | `word-search` | Juegos | Sopa de letras: colocar, buscar y generar. | pendiente | tanda-06 | 366 |
-| 375 | `crucigramas` | `crosswords` | Juegos | Crucigramas: encaje, cruces, puntos y huecos. | pendiente | tanda-06 | 367 |
+| 276 | `repartos` | `deliveries` | Negocios | Repartos: costo por distancia, tiempo estimado y zona. | implementada-tanda-06 | tanda-06 | 268 |
+| 277 | `margenes` | `margins` | Negocios | Márgenes: bruto, neto, markup y precio desde margen. | implementada-tanda-06 | tanda-06 | 269 |
+| 278 | `punto-equilibrio` | `break-even` | Negocios | Punto de equilibrio: unidades, ingresos y rentabilidad. | implementada-tanda-06 | tanda-06 | 270 |
+| 279 | `roi` | `roi-tools` | Negocios | ROI: porcentaje, recuperación y anualizado. | implementada-tanda-06 | tanda-06 | 271 |
+| 280 | `depreciacion` | `depreciation` | Negocios | Depreciación lineal y saldo decreciente, valor en libros. | implementada-tanda-06 | tanda-06 | 272 |
+| 281 | `activos` | `financial-assets` | Negocios | Activos: total, por tipo, liquidez y mayor activo. | implementada-tanda-06 | tanda-06 | 273 |
+| 282 | `pasivos` | `liabilities` | Negocios | Pasivos: total, por tipo, corto plazo y razón de deuda. | implementada-tanda-06 | tanda-06 | 274 |
+| 283 | `patrimonio` | `equity` | Negocios | Patrimonio neto, cambio y participación. | implementada-tanda-06 | tanda-06 | 275 |
+| 284 | `ratios-financieros` | `financial-ratios` | Negocios | Ratios: corriente, prueba ácida, endeudamiento y rotación. | implementada-tanda-06 | tanda-06 | 276 |
+| 285 | `metas-ahorro` | `savings-goals` | Negocios | Metas de ahorro: progreso, aporte mensual y meses. | implementada-tanda-06 | tanda-06 | 277 |
+| 286 | `deudas` | `debts` | Negocios | Deudas: total, mínimos, interés y estrategias de pago. | implementada-tanda-06 | tanda-06 | 278 |
+| 287 | `tarjetas-credito` | `credit-cards` | Negocios | Tarjetas de crédito (cálculo): uso, mínimo y meses a saldar. | implementada-tanda-06 | tanda-06 | 279 |
+| 288 | `hipotecas` | `mortgages` | Negocios | Hipotecas (cálculo): cuota, interés total, enganche y LTV. | implementada-tanda-06 | tanda-06 | 280 |
+| 289 | `alquileres` | `rentals` | Negocios | Alquileres: renta anual, rendimiento, depósito y prorrateo. | implementada-tanda-06 | tanda-06 | 281 |
+| 290 | `bienes-raices` | `real-estate` | Negocios | Bienes raíces: precio por pie², apreciación y cierre. | implementada-tanda-06 | tanda-06 | 282 |
+| 291 | `empleados` | `employees` | Negocios | Empleados: antigüedad, tiempo completo, costo y rotación. | implementada-tanda-06 | tanda-06 | 283 |
+| 292 | `turnos` | `shifts` | Negocios | Turnos: horas (incluye nocturno), solape y horas semanales. | implementada-tanda-06 | tanda-06 | 284 |
+| 293 | `asistencia` | `attendance` | Negocios | Asistencia: porcentaje, tardanzas, ausencias y puntualidad. | implementada-tanda-06 | tanda-06 | 285 |
+| 294 | `vacaciones` | `vacations` | Negocios | Vacaciones: acumulación, disponibles, elegibilidad y pago. | implementada-tanda-06 | tanda-06 | 286 |
+| 295 | `evaluaciones` | `evaluations` | Negocios | Evaluaciones: promedio, nivel, destacado y mejora. | implementada-tanda-06 | tanda-06 | 287 |
+| 296 | `reclutamiento` | `recruiting` | Negocios | Reclutamiento: puntaje, aptitud, conversión y días a contratar. | implementada-tanda-06 | tanda-06 | 288 |
+| 297 | `capacitacion` | `training` | Negocios | Capacitación: progreso, certificación, horas y próximo curso. | implementada-tanda-06 | tanda-06 | 289 |
+| 298 | `segmentacion-clientes` | `customer-segments` | Negocios | Segmentación de clientes: segmento, conteos, valor de vida y VIP. | implementada-tanda-06 | tanda-06 | 290 |
+| 299 | `embudos` | `funnels` | Negocios | Embudos: conversión, caída por paso y paso débil. | implementada-tanda-06 | tanda-06 | 291 |
+| 300 | `campanas` | `campaigns` | Negocios | Campañas: CTR, CPC, CPM, conversión y ROAS. | implementada-tanda-06 | tanda-06 | 292 |
+| 301 | `correo-mercadeo` | `email-marketing` | Negocios | Correo de mercadeo: asunto, personalizar, aperturas y spam. | implementada-tanda-06 | tanda-06 | 293 |
+| 302 | `resenas` | `reviews` | Negocios | Reseñas: promedio, distribución, positivas y resumen. | implementada-tanda-06 | tanda-06 | 294 |
+| 303 | `encuestas` | `surveys` | Negocios | Encuestas: porcentaje por opción, ganadora y margen de error. | implementada-tanda-06 | tanda-06 | 295 |
+| 304 | `soporte` | `support` | Negocios | Soporte: urgencia, SLA y satisfacción. | implementada-tanda-06 | tanda-06 | 296 |
+| 305 | `tickets` | `support-tickets` | Negocios | Tickets: vencidos, puntaje de prioridad y abiertos. | implementada-tanda-06 | tanda-06 | 297 |
+| 306 | `garantias` | `warranties` | Negocios | Garantías: vigencia, vencimiento y días restantes. | implementada-tanda-06 | tanda-06 | 298 |
+| 307 | `devoluciones` | `returns` | Negocios | Devoluciones: elegibilidad, reembolso, motivos y autorización. | implementada-tanda-06 | tanda-06 | 299 |
+| 308 | `proveedores` | `suppliers` | Negocios | Proveedores: puntaje, confiabilidad, mejor precio y entrega. | implementada-tanda-06 | tanda-06 | 300 |
+| 309 | `paletas` | `palettes` | Gráficas matemáticas | Paletas de color generadas por fórmula desde un tono base. | implementada-tanda-06 | tanda-06 | 301 |
+| 310 | `armonias-color` | `color-harmonies` | Gráficas matemáticas | Armonías de color en el círculo cromático. | implementada-tanda-06 | tanda-06 | 302 |
+| 311 | `contraste` | `contrast-tools` | Gráficas matemáticas | Contraste y legibilidad de colores según luminancia relativa. | implementada-tanda-06 | tanda-06 | 303 |
+| 312 | `sombras-3d` | `shadows-3d` | Gráficas matemáticas | Longitud, dirección y opacidad de sombras proyectadas. | implementada-tanda-06 | tanda-06 | 304 |
+| 313 | `reflejos` | `reflections` | Gráficas matemáticas | Vectores reflejados y brillo especular. | implementada-tanda-06 | tanda-06 | 305 |
+| 314 | `refraccion` | `refraction` | Gráficas matemáticas | Ley de Snell, ángulo crítico e índices de materiales. | implementada-tanda-06 | tanda-06 | 306 |
+| 315 | `niebla` | `fog` | Gráficas matemáticas | Niebla exponencial y lineal por distancia. | implementada-tanda-06 | tanda-06 | 307 |
+| 316 | `cielo` | `sky` | Gráficas matemáticas | Color del cielo, sol y luz según la hora. | implementada-tanda-06 | tanda-06 | 308 |
+| 317 | `atardecer` | `sunset` | Gráficas matemáticas | Atardecer: colores, hora de puesta y hora dorada. | implementada-tanda-06 | tanda-06 | 309 |
+| 318 | `estrellas` | `stars` | Gráficas matemáticas | Estrellas procedurales: posición, magnitud y parpadeo. | implementada-tanda-06 | tanda-06 | 310 |
+| 319 | `nubes` | `clouds` | Gráficas matemáticas | Cobertura y densidad de nubes con ruido suave. | implementada-tanda-06 | tanda-06 | 311 |
+| 320 | `lluvia` | `rain` | Gráficas matemáticas | Lluvia: gotas, velocidad de caída y salpicadura. | implementada-tanda-06 | tanda-06 | 312 |
+| 321 | `nieve` | `snow` | Gráficas matemáticas | Nieve: copos, deriva, acumulación y derretimiento. | implementada-tanda-06 | tanda-06 | 313 |
+| 322 | `fuego` | `fire` | Gráficas matemáticas | Fuego: color por temperatura, llama y parpadeo. | implementada-tanda-06 | tanda-06 | 314 |
+| 323 | `humo` | `smoke` | Gráficas matemáticas | Humo: expansión, opacidad, subida y dispersión. | implementada-tanda-06 | tanda-06 | 315 |
+| 324 | `agua` | `water` | Gráficas matemáticas | Agua: olas, normal aproximada, color por profundidad y espuma. | implementada-tanda-06 | tanda-06 | 316 |
+| 325 | `olas` | `ocean-waves` | Gráficas matemáticas | Olas: altura, velocidad de fase, pendiente y energía. | implementada-tanda-06 | tanda-06 | 317 |
+| 326 | `rios` | `rivers` | Gráficas matemáticas | Ríos: caudal, velocidad de Manning y erosión. | implementada-tanda-06 | tanda-06 | 318 |
+| 327 | `montanas` | `mountains` | Gráficas matemáticas | Montañas con ruido crestado, nieve y color por altura. | implementada-tanda-06 | tanda-06 | 319 |
+| 328 | `hierba` | `grass` | Gráficas matemáticas | Hierba: briznas, viento y variación de color. | implementada-tanda-06 | tanda-06 | 320 |
+| 329 | `cristales` | `crystals` | Gráficas matemáticas | Cristales: facetas, destello e índice de refracción. | implementada-tanda-06 | tanda-06 | 321 |
+| 330 | `metales` | `metals` | Gráficas matemáticas | Metales: color base, reflectancia, oxidación y conductividad. | implementada-tanda-06 | tanda-06 | 322 |
+| 331 | `madera` | `wood` | Gráficas matemáticas | Madera: anillos, veta, tono y dureza. | implementada-tanda-06 | tanda-06 | 323 |
+| 332 | `marmol` | `marble` | Gráficas matemáticas | Mármol: vetas procedurales y pulido. | implementada-tanda-06 | tanda-06 | 324 |
+| 333 | `piel-material` | `skin-material` | Gráficas matemáticas | Material de piel: tono, subdispersión y rubor. | implementada-tanda-06 | tanda-06 | 325 |
+| 334 | `tela-material` | `cloth-material` | Gráficas matemáticas | Material de tela: tejido, caída y arrugas. | implementada-tanda-06 | tanda-06 | 326 |
+| 335 | `cabello-material` | `hair-material` | Gráficas matemáticas | Material de cabello: brillo anisotrópico y ondulación. | implementada-tanda-06 | tanda-06 | 327 |
+| 336 | `ojos-material` | `eye-material` | Gráficas matemáticas | Material de ojos: iris, pupila y córnea. | implementada-tanda-06 | tanda-06 | 328 |
+| 337 | `esferas` | `spheres` | Gráficas matemáticas | Esferas: volumen, superficie y puntos de la malla. | implementada-tanda-06 | tanda-06 | 329 |
+| 338 | `cilindros` | `cylinders` | Gráficas matemáticas | Cilindros: volumen, áreas y punto lateral. | implementada-tanda-06 | tanda-06 | 330 |
+| 339 | `conos` | `cones` | Gráficas matemáticas | Conos: volumen, generatriz y radio por altura. | implementada-tanda-06 | tanda-06 | 331 |
+| 340 | `toros` | `torus-shapes` | Gráficas matemáticas | Toros: volumen, superficie, punto y curvatura. | implementada-tanda-06 | tanda-06 | 332 |
+| 341 | `cajas-3d` | `boxes-3d` | Gráficas matemáticas | Cajas 3D: volumen, superficie, diagonal y esquinas. | implementada-tanda-06 | tanda-06 | 333 |
+| 342 | `prismas` | `prisms` | Gráficas matemáticas | Prismas regulares: volumen, apotema y área lateral. | implementada-tanda-06 | tanda-06 | 334 |
+| 343 | `piramides` | `pyramids` | Gráficas matemáticas | Pirámides: volumen, apotema de cara y área lateral. | implementada-tanda-06 | tanda-06 | 335 |
+| 344 | `extrusiones` | `extrusions` | Gráficas matemáticas | Extrusiones de perfiles 2D a sólidos 3D. | implementada-tanda-06 | tanda-06 | 336 |
+| 345 | `tubos-extra` | `extra-tubes` | Gráficas matemáticas | Tubos sobre curvas: longitud, radio y marco. | implementada-tanda-06 | tanda-06 | 337 |
+| 346 | `superficies` | `surfaces` | Gráficas matemáticas | Superficies matemáticas y normal numérica. | implementada-tanda-06 | tanda-06 | 338 |
+| 347 | `terrenos-extra` | `extra-terrains` | Gráficas matemáticas | Terrenos: altura, bioma, pendiente y erosión térmica. | implementada-tanda-06 | tanda-06 | 339 |
+| 348 | `islas` | `islands` | Gráficas matemáticas | Islas: máscara radial, altura, playa y marea. | implementada-tanda-06 | tanda-06 | 340 |
+| 349 | `cuevas` | `caves` | Gráficas matemáticas | Cuevas: túnel, estalactitas, oscuridad y eco. | implementada-tanda-06 | tanda-06 | 341 |
+| 350 | `edificios` | `buildings` | Gráficas matemáticas | Edificios: pisos, ventanas, huella y sombra. | implementada-tanda-06 | tanda-06 | 342 |
+| 351 | `casas` | `houses` | Gráficas matemáticas | Casas: techo, volumen, paredes y ventanas sugeridas. | implementada-tanda-06 | tanda-06 | 343 |
+| 352 | `puentes` | `bridges` | Gráficas matemáticas | Puentes: arco parabólico, cables, pilares y carga. | implementada-tanda-06 | tanda-06 | 344 |
+| 353 | `caminos` | `paths` | Gráficas matemáticas | Caminos por puntos: posición, longitud y curvatura. | implementada-tanda-06 | tanda-06 | 345 |
+| 354 | `vehiculos-3d` | `vehicles-3d` | Gráficas matemáticas | Vehículos 3D: ruedas, inclinación, suspensión y faros. | implementada-tanda-06 | tanda-06 | 346 |
+| 355 | `rostros` | `faces` | Gráficas matemáticas | Rostros: proporciones, simetría y distancias. | implementada-tanda-06 | tanda-06 | 347 |
+| 356 | `manos` | `hands` | Gráficas matemáticas | Manos: dedos, agarre y articulaciones. | implementada-tanda-06 | tanda-06 | 348 |
+| 357 | `poses` | `body-poses` | Gráficas matemáticas | Poses: interpolación, equilibrio, alcance y energía. | implementada-tanda-06 | tanda-06 | 349 |
+| 358 | `expresiones-faciales` | `facial-expressions` | Gráficas matemáticas | Expresiones faciales: mezcla, valencia y cejas. | implementada-tanda-06 | tanda-06 | 350 |
+| 359 | `jugadores` | `players` | Juegos | Jugadores: creación, vida y velocidad por nivel. | implementada-tanda-06 | tanda-06 | 351 |
+| 360 | `equipos` | `teams` | Juegos | Equipos: balanceo por serpiente, poder y ventaja. | implementada-tanda-06 | tanda-06 | 352 |
+| 361 | `turnos-juego` | `game-turns` | Juegos | Turnos: siguiente jugador, ronda e iniciativa. | implementada-tanda-06 | tanda-06 | 353 |
+| 362 | `dados` | `dice` | Juegos | Dados: tirada con semilla, probabilidades y promedio. | implementada-tanda-06 | tanda-06 | 354 |
+| 363 | `cartas` | `cards` | Juegos | Cartas: valor, color, comparación y blackjack. | implementada-tanda-06 | tanda-06 | 355 |
+| 364 | `barajas` | `decks` | Juegos | Barajas: crear, barajar con semilla y repartir. | implementada-tanda-06 | tanda-06 | 356 |
+| 365 | `tableros` | `boards` | Juegos | Tableros: índice, coordenadas, vecinos y borde. | implementada-tanda-06 | tanda-06 | 357 |
+| 366 | `ajedrez-util` | `chess-utils` | Juegos | Ajedrez: valores, movimientos de torre y distancia del rey. | implementada-tanda-06 | tanda-06 | 358 |
+| 367 | `damas-util` | `checkers-utils` | Juegos | Damas: saltos, coronación y casillas válidas. | implementada-tanda-06 | tanda-06 | 359 |
+| 368 | `domino` | `dominoes` | Juegos | Dominó: fichas, puntos totales y encaje. | implementada-tanda-06 | tanda-06 | 360 |
+| 369 | `bingo` | `bingo-game` | Juegos | Bingo: cartón con semilla, marcas y línea. | implementada-tanda-06 | tanda-06 | 361 |
+| 370 | `loteria-util` | `lottery-utils` | Juegos | Lotería: combinaciones, probabilidad y boleto. | implementada-tanda-06 | tanda-06 | 362 |
+| 371 | `ruleta` | `roulette` | Juegos | Ruleta: color, pagos, probabilidad y sector. | implementada-tanda-06 | tanda-06 | 363 |
+| 372 | `tragamonedas-util` | `slot-machine-utils` | Juegos | Tragamonedas: premios, jackpot, retorno y giro. | implementada-tanda-06 | tanda-06 | 364 |
+| 373 | `rompecabezas` | `puzzles` | Juegos | Rompecabezas: piezas, dificultad y tiempo estimado. | implementada-tanda-06 | tanda-06 | 365 |
+| 374 | `sopa-letras` | `word-search` | Juegos | Sopa de letras: colocar, buscar y generar. | implementada-tanda-06 | tanda-06 | 366 |
+| 375 | `crucigramas` | `crosswords` | Juegos | Crucigramas: encaje, cruces, puntos y huecos. | implementada-tanda-06 | tanda-06 | 367 |
 | 376 | `memoria-juego` | `memory-game` | Juegos | Juego de memoria: parejas, aciertos y puntuación. | pendiente | tanda-07 | 368 |
 | 377 | `trivia-juego` | `trivia-game` | Juegos | Trivia: puntos por tiempo, racha y dificultad. | pendiente | tanda-07 | 369 |
 | 378 | `plataformas-util` | `platformer-utils` | Juegos | Plataformas: salto, tiempo en aire y coyote time. | pendiente | tanda-07 | 370 |

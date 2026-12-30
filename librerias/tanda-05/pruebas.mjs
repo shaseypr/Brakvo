@@ -1,6 +1,6 @@
 /* Pruebas tanda-05: 25 librerías escritas en Brakvo puro
    (librerias/tanda-05/*.brakvo), embebidas en web/CLI/compilado.
-   Verifica catálogo (275 módulos), que cada módulo importa en ES y EN
+   Verifica catálogo (375 módulos), que cada módulo importa en ES y EN
    y que una sonda real da el mismo resultado en ambos idiomas.
    Las pruebas de cada librería viven en su .brakvo: brakvo probar. */
 import assert from 'node:assert';
@@ -13,7 +13,7 @@ const raiz = join(aqui, '..', '..');
 await import(join(raiz, 'docs/brakvo-engine.js'));
 const Brakvo = globalThis.BrakvoPlayground;
 
-assert.equal(Brakvo.modules.length, 275, 'catálogo: 25 tanda-01 + 25 tanda-02 + 25 tanda-05');
+assert.equal(Brakvo.modules.length, 375, 'catálogo: 25 tanda-01 + 25 tanda-02 + 25 tanda-05');
 
 // Sonda por módulo: [código ES, código EN] con el mismo resultado.
 const SONDAS = {
@@ -444,4 +444,4 @@ for (const archivo of archivos) {
   assert.ok(rEs.output.trim().length > 0, es + ' sonda con salida');
   console.log('OK ' + es + ' / ' + en + ' -> ' + rEs.output.trim());
 }
-console.log('100/100 librerías tanda-05 OK (ES+EN, web) · ' + funciones + ' funciones · catálogo total 275');
+console.log('100/100 librerías tanda-05 OK (ES+EN, web) · ' + funciones + ' funciones · catálogo total 375');

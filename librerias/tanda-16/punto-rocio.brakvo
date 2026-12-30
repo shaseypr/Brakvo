@@ -1,0 +1,59 @@
+// brakvo:es
+// modulo: punto-rocio | dew-point | funciones: rocio_c=dew_point_c, humedad_desde_rocio=humidity_from_dew, riesgo_condensacion=condensation_risk, margen=margin
+// Punto de rocio Magnus (a=17.27, b=237.7 C): alfa=ln(HR/100)+aT/(b+T), rocio=b*alfa/(a-alfa). Humedad inversa con exponencial de la diferencia Magnus; riesgo por margen T-rocio.
+
+funcion _ln(x) {
+    si x <= 0 { retorna 0 }
+    sea k = 0
+    mientras x > 1.41421356237 { x = x / 2.0 k = k + 1 }
+    mientras x < 0.70710678118 { x = x * 2.0 k = k - 1 }
+    sea yy = (x - 1) / (x + 1)
+    sea y2 = yy * yy
+    sea t = yy
+    sea s = yy
+    para i en 1..12 { t = t * y2 s = s + t / (2 * i + 1) }
+    retorna k * 0.6931471805599453 + 2 * s
+}
+funcion _exp(x) {
+    sea k = entero(x / 0.6931471805599453)
+    sea r = x - k * 0.6931471805599453
+    sea t = 1.0
+    sea s = 1.0
+    para i en 1..14 { t = t * r / i s = s + t }
+    mientras k > 0 { s = s * 2.0 k = k - 1 }
+    mientras k < 0 { s = s / 2.0 k = k + 1 }
+    retorna s
+}
+funcion _potencia_real(x, e) { si x <= 0 { retorna 0 } retorna _exp(e * _ln(x)) }
+
+funcion rocio_c(temp_c, humedad) {
+    sea alfa = _ln(maximo(0.1, humedad) / 100.0) + 17.27 * temp_c / (237.7 + temp_c)
+    retorna 237.7 * alfa / (17.27 - alfa)
+}
+funcion humedad_desde_rocio(temp_c, rocio) {
+    retorna 100 * _exp(17.27 * rocio / (237.7 + rocio) - 17.27 * temp_c / (237.7 + temp_c))
+}
+funcion margen(temp_c, rocio) { retorna temp_c - rocio }
+funcion riesgo_condensacion(temp_c, rocio) {
+    sea m = margen(temp_c, rocio)
+    si m <= 2 { retorna "alto" }
+    si m <= 5 { retorna "medio" }
+    retorna "bajo"
+}
+sea dew_point_c = rocio_c
+sea humidity_from_dew = humedad_desde_rocio
+sea condensation_risk = riesgo_condensacion
+sea margin = margen
+prueba "punto-rocio" {
+    afirma absoluto(rocio_c(30, 50) - 18.4) < 0.3
+    afirma absoluto(rocio_c(20, 100) - 20) < 0.01
+    afirma absoluto(rocio_c(25, 65) - 18.0) < 0.3
+    afirma absoluto(humedad_desde_rocio(30, rocio_c(30, 50)) - 50) < 0.5
+    afirma absoluto(humedad_desde_rocio(20, 20) - 100) < 0.1
+    afirma margen(30, 18) == 12
+    afirma riesgo_condensacion(20, 19) == "alto"
+    afirma riesgo_condensacion(20, 16) == "medio"
+    afirma riesgo_condensacion(30, 18) == "bajo"
+    afirma absoluto(dew_point_c(30, 50) - rocio_c(30, 50)) < 0.0001
+    afirma condensation_risk(20, 19) == "alto"
+}

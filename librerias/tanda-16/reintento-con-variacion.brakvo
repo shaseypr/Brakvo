@@ -1,0 +1,31 @@
+// brakvo:es
+// modulo: reintento-con-variacion | jitter-retry | funciones: espera_en_intento=wait_for_attempt_ms, espera_total=total_wait_ms, max_intentos=max_attempts
+// Exponencial con jitter determinista: base 100*2^(n-1) ms mas variacion 0..49 ms de la semilla: (|semilla|*37 + n*17) % 50. Misma semilla, misma espera; maximo 5 intentos.
+funcion max_intentos() { retorna 5 }
+funcion espera_en_intento(intento, semilla) {
+    si intento < 1 || intento > max_intentos() { retorna 0 }
+    sea base = 100
+    para i en 1..entero(intento) { base = base * 2 }
+    sea variacion = (entero(absoluto(semilla)) * 37 + entero(intento) * 17) % 50
+    retorna base + variacion
+}
+funcion espera_total(semilla) {
+    sea total = 0
+    para i en 1..6 { total = total + espera_en_intento(i, semilla) }
+    retorna total
+}
+sea wait_for_attempt_ms = espera_en_intento
+sea total_wait_ms = espera_total
+sea max_attempts = max_intentos
+prueba "reintento-con-variacion" {
+    afirma espera_en_intento(2, 7) == 243
+    afirma espera_en_intento(1, 0) == 117
+    afirma espera_en_intento(1, 7) == espera_en_intento(1, 7)
+    afirma espera_en_intento(3, 7) >= 400 && espera_en_intento(3, 7) < 450
+    afirma espera_en_intento(5, 7) >= 1600 && espera_en_intento(5, 7) < 1650
+    afirma espera_en_intento(6, 7) == 0
+    afirma espera_total(7) > 3100 && espera_total(7) < 3350
+    afirma max_intentos() == 5
+    afirma wait_for_attempt_ms(2, 7) == 243
+    afirma total_wait_ms(7) == espera_total(7)
+}

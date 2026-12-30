@@ -20761,7 +20761,7 @@
    "descEs": "Cola publicación-suscripción: encolar, desencolar y ordenar mensajes de forma pura.",
    "en": "pub-sub-queue",
    "es": "cola-publicacion-suscripcion",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "encolar/enqueue",
     "desencolar/dequeue",
@@ -20777,7 +20777,7 @@
    "descEs": "Cola por lotes: encolar, desencolar y ordenar mensajes de forma pura.",
    "en": "batch-queue",
    "es": "cola-por-lotes",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "encolar/enqueue",
     "desencolar/dequeue",
@@ -20793,7 +20793,7 @@
    "descEs": "Límite de peticiones por minuto: 100 por ventana de 60 segundos, restantes y reinicio.",
    "en": "per-minute-limit",
    "es": "limite-por-minuto",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "permitido/allowed",
     "restantes/remaining",
@@ -20810,7 +20810,7 @@
    "descEs": "Límite de peticiones por hora: 1000 por ventana de 3600 segundos, restantes y reinicio.",
    "en": "per-hour-limit",
    "es": "limite-por-hora",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "permitido/allowed",
     "restantes/remaining",
@@ -20827,7 +20827,7 @@
    "descEs": "Límite de peticiones por día: 10000 por ventana de 86400 segundos, restantes y reinicio.",
    "en": "per-day-limit",
    "es": "limite-por-dia",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "permitido/allowed",
     "restantes/remaining",
@@ -20844,7 +20844,7 @@
    "descEs": "Límite de peticiones de ventana deslizante: 100 por ventana de 60 segundos, restantes y reinicio.",
    "en": "sliding-window-limit",
    "es": "limite-ventana-deslizante",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "permitido/allowed",
     "restantes/remaining",
@@ -20861,7 +20861,7 @@
    "descEs": "Límite de peticiones de cubeta de tokens: 50 por ventana de 60 segundos, restantes y reinicio.",
    "en": "token-bucket-limit",
    "es": "limite-cubeta-tokens",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "permitido/allowed",
     "restantes/remaining",
@@ -20878,7 +20878,7 @@
    "descEs": "Límite de peticiones de cubeta con fugas: 20 por ventana de 60 segundos, restantes y reinicio.",
    "en": "leaky-bucket-limit",
    "es": "limite-cubeta-fugas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "permitido/allowed",
     "restantes/remaining",
@@ -20895,7 +20895,7 @@
    "descEs": "Región norte genérica: 3 zonas y latencia estimada por distancia.",
    "en": "north-cloud-region",
    "es": "region-norte-nube",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "zonas/zones",
     "latencia_estimada/estimated_latency_ms",
@@ -20911,7 +20911,7 @@
    "descEs": "Región sur genérica: 2 zonas y latencia estimada por distancia.",
    "en": "south-cloud-region",
    "es": "region-sur-nube",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "zonas/zones",
     "latencia_estimada/estimated_latency_ms",
@@ -20927,7 +20927,7 @@
    "descEs": "Región este genérica: 3 zonas y latencia estimada por distancia.",
    "en": "east-cloud-region",
    "es": "region-este-nube",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "zonas/zones",
     "latencia_estimada/estimated_latency_ms",
@@ -20943,7 +20943,7 @@
    "descEs": "Región oeste genérica: 3 zonas y latencia estimada por distancia.",
    "en": "west-cloud-region",
    "es": "region-oeste-nube",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "zonas/zones",
     "latencia_estimada/estimated_latency_ms",
@@ -20959,7 +20959,7 @@
    "descEs": "Región central genérica: 2 zonas y latencia estimada por distancia.",
    "en": "central-cloud-region",
    "es": "region-central-nube",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "zonas/zones",
     "latencia_estimada/estimated_latency_ms",
@@ -20975,7 +20975,7 @@
    "descEs": "Despliegue multirregión: 9 zonas entre regiones y latencia estimada por distancia.",
    "en": "multi-region-setup",
    "es": "multirregion",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "zonas/zones",
     "latencia_estimada/estimated_latency_ms",
@@ -20991,7 +20991,7 @@
    "descEs": "Cabeceras de seguridad HTTP recomendadas y puntaje de un conjunto dado.",
    "en": "security-headers",
    "es": "cabeceras-seguridad",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "cabeceras/headers",
     "recomendadas/recommended",
@@ -21007,7 +21007,7 @@
    "descEs": "Política de contraseñas: evaluar largo, mayúsculas, números y símbolos.",
    "en": "password-policy",
    "es": "politica-contrasenas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "evaluar/evaluate",
     "es_fuerte/is_strong",
@@ -21023,7 +21023,7 @@
    "descEs": "Expiración de tokens: vigencia, tiempo restante y cuándo renovar.",
    "en": "token-expiration",
    "es": "expiracion-tokens",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "vigente/is_valid",
     "restante/remaining_seconds",
@@ -21039,7 +21039,7 @@
    "descEs": "Rotación de claves: cuándo rotar según días desde la última rotación.",
    "en": "key-rotation",
    "es": "rotacion-claves",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "debe_rotar/should_rotate",
     "dias_restantes/days_remaining",
@@ -21055,7 +21055,7 @@
    "descEs": "Cifrado en tránsito: URLs seguras, TLS mínimo y puertos seguros por servicio.",
    "en": "encryption-in-transit",
    "es": "cifrado-en-transito",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "es_seguro/is_secure_url",
     "version_tls_minima/min_tls_version",
@@ -21071,7 +21071,7 @@
    "descEs": "Lista de IPs permitidas: verificar, agregar y quitar direcciones o prefijos.",
    "en": "ip-allowlist",
    "es": "lista-permitidos-ip",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "permitida/is_allowed",
     "agregar/add",
@@ -21087,7 +21087,7 @@
    "descEs": "Presupuesto mensual de nube con alerta al 80% y proyección a fin de mes.",
    "en": "monthly-cloud-budget",
    "es": "presupuesto-mensual-nube",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "porcentaje_usado/percent_used",
     "nivel_alerta/alert_level",
@@ -21103,7 +21103,7 @@
    "descEs": "Alerta de gasto al llegar al 50% del presupuesto.",
    "en": "spend-alert-50-percent",
    "es": "alerta-gasto-50-porciento",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "porcentaje_usado/percent_used",
     "nivel_alerta/alert_level",
@@ -21119,7 +21119,7 @@
    "descEs": "Alerta de gasto al llegar al 80% del presupuesto.",
    "en": "spend-alert-80-percent",
    "es": "alerta-gasto-80-porciento",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "porcentaje_usado/percent_used",
     "nivel_alerta/alert_level",
@@ -21135,7 +21135,7 @@
    "descEs": "Alerta de gasto al llegar al 100% del presupuesto.",
    "en": "spend-alert-100-percent",
    "es": "alerta-gasto-100-porciento",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "porcentaje_usado/percent_used",
     "nivel_alerta/alert_level",
@@ -21151,7 +21151,7 @@
    "descEs": "Pronóstico de gasto de nube según el ritmo diario del mes.",
    "en": "cloud-spend-forecast",
    "es": "pronostico-gasto-nube",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "porcentaje_usado/percent_used",
     "nivel_alerta/alert_level",
@@ -21167,7 +21167,7 @@
    "descEs": "Alerta de anomalía: gasto contra el promedio, aviso al 120% y crítico al 150%.",
    "en": "cost-anomaly-alert",
    "es": "alerta-anomalia-costo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "porcentaje_usado/percent_used",
     "nivel_alerta/alert_level",
@@ -21183,7 +21183,7 @@
    "descEs": "Reintentos con espera exponencial: espera por intento y espera total en milisegundos.",
    "en": "exponential-retry",
    "es": "reintento-exponencial",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "espera_en_intento/wait_for_attempt_ms",
     "espera_total/total_wait_ms",
@@ -21198,7 +21198,7 @@
    "descEs": "Reintentos con espera lineal: espera por intento y espera total en milisegundos.",
    "en": "linear-retry",
    "es": "reintento-lineal",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "espera_en_intento/wait_for_attempt_ms",
     "espera_total/total_wait_ms",
@@ -21213,7 +21213,7 @@
    "descEs": "Reintentos con espera fijo: espera por intento y espera total en milisegundos.",
    "en": "fixed-retry",
    "es": "reintento-fijo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "espera_en_intento/wait_for_attempt_ms",
     "espera_total/total_wait_ms",
@@ -21228,7 +21228,7 @@
    "descEs": "Reintentos con espera exponencial con variación (jitter): espera por intento y espera total en milisegundos.",
    "en": "jitter-retry",
    "es": "reintento-con-variacion",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "espera_en_intento/wait_for_attempt_ms",
     "espera_total/total_wait_ms",
@@ -21243,7 +21243,7 @@
    "descEs": "Cortocircuito: abrir cuando la tasa de fallos supera el umbral y tiempo de enfriamiento.",
    "en": "circuit-breaker",
    "es": "cortocircuito",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "debe_abrir/should_open",
     "estado/state",
@@ -21258,7 +21258,7 @@
    "descEs": "Tiempo de espera de servicio: límite recomendado desde el p95 y presupuesto total.",
    "en": "service-timeout",
    "es": "tiempo-espera-servicio",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "recomendado_ms/recommended_ms",
     "excede/exceeds",
@@ -21273,7 +21273,7 @@
    "descEs": "Chequeo de salud: evaluar dependencias, listar las que fallan y puntaje.",
    "en": "health-check",
    "es": "chequeo-salud",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "evaluar/evaluate",
     "fallando/failing",
@@ -21288,7 +21288,7 @@
    "descEs": "Sonda de listo: dependencias y migraciones listas antes de recibir tráfico.",
    "en": "readiness-probe",
    "es": "sonda-listo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "listo/is_ready",
     "intervalo_segundos/interval_seconds",
@@ -21303,7 +21303,7 @@
    "descEs": "Sonda de vivo: el proceso responde y no está atascado.",
    "en": "liveness-probe",
    "es": "sonda-vivo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "vivo/is_alive",
     "intervalo_segundos/interval_seconds",
@@ -21318,7 +21318,7 @@
    "descEs": "Drenaje de conexiones: tiempo para vaciar conexiones antes de apagar.",
    "en": "connection-draining",
    "es": "drenaje-conexiones",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "tiempo_espera/wait_seconds",
     "completo/is_complete",
@@ -21333,7 +21333,7 @@
    "descEs": "Apagado ordenado: pasos correctos y tiempo máximo de gracia.",
    "en": "graceful-shutdown",
    "es": "apagado-ordenado",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "pasos/steps",
     "tiempo_maximo/max_seconds",
@@ -21348,7 +21348,7 @@
    "descEs": "Versionado de API por URL: extraer y construir rutas /vN/.",
    "en": "url-api-versioning",
    "es": "versionado-api-url",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "extraer_version/extract_version",
     "ruta_con_version/versioned_path",
@@ -21363,7 +21363,7 @@
    "descEs": "Versionado de API por cabecera Accept-Version.",
    "en": "header-api-versioning",
    "es": "versionado-api-cabecera",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "cabecera/header_name",
     "valor/header_value",
@@ -21378,7 +21378,7 @@
    "descEs": "Deprecación de API: días restantes hasta el retiro y aviso para clientes.",
    "en": "api-deprecation",
    "es": "deprecacion-api",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "dias_restantes/days_remaining",
     "esta_deprecada/is_deprecated",
@@ -21393,7 +21393,7 @@
    "descEs": "Cocina: tazas, cucharadas y mililitros.",
    "en": "kitchen-measures",
    "es": "medidas-cocina",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "tazas_a_ml/cups_to_ml",
     "ml_a_tazas/ml_to_cups",
@@ -21410,7 +21410,7 @@
    "descEs": "Hogar: pies, pulgadas, yardas y metros.",
    "en": "home-measures",
    "es": "medidas-hogar",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "pies_a_metros/feet_to_meters",
     "metros_a_pies/meters_to_feet",
@@ -21427,7 +21427,7 @@
    "descEs": "Temperatura diaria y de horno entre Celsius y Fahrenheit.",
    "en": "everyday-temperature",
    "es": "temperatura-cotidiana",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "c_a_f/c_to_f",
     "f_a_c/f_to_c",
@@ -21443,7 +21443,7 @@
    "descEs": "Tiempos de cocina: minutos, horas y cocción por libra.",
    "en": "cooking-time",
    "es": "tiempo-cocina",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "minutos_a_horas/minutes_to_hours",
     "por_libra/per_pound",
@@ -21459,7 +21459,7 @@
    "descEs": "Porcentajes de todos los días: parte, total y cambio.",
    "en": "everyday-percents",
    "es": "porcentajes-cotidianos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "parte_de/percent_of",
     "que_porcentaje/what_percent",
@@ -21476,7 +21476,7 @@
    "descEs": "Escalar recetas por porciones sin perder la proporción.",
    "en": "recipe-ratios",
    "es": "proporciones-receta",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "factor/factor",
     "escalar/scale",
@@ -21492,7 +21492,7 @@
    "descEs": "Velocidad y tiempo de viaje en carretera.",
    "en": "travel-speed",
    "es": "velocidad-viaje",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "kmh_a_mph/kmh_to_mph",
     "mph_a_kmh/mph_to_kmh",
@@ -21508,7 +21508,7 @@
    "descEs": "Consumo de gasolina: millas por galón y costo del viaje.",
    "en": "fuel-consumption",
    "es": "consumo-gasolina",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "mpg/mpg",
     "galones_para/gallons_for",
@@ -21524,7 +21524,7 @@
    "descEs": "Distancia y rumbo entre dos puntos del mapa.",
    "en": "map-distances",
    "es": "distancias-mapa",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "km_entre/km_between",
     "millas_entre/miles_between",
@@ -21541,7 +21541,7 @@
    "descEs": "Coordenadas GPS: decimal, grados-minutos-segundos y validez.",
    "en": "gps-coordinates",
    "es": "coordenadas-gps",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "a_dms/to_dms",
     "desde_dms/from_dms",
@@ -21557,7 +21557,7 @@
    "descEs": "Reloj de 12 y 24 horas y diferencia entre horas.",
    "en": "clock-24h",
    "es": "reloj-24h",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "a_24h/to_24h",
     "a_12h/to_12h",
@@ -21573,7 +21573,7 @@
    "descEs": "Luna práctica: edad, fase e iluminación aproximadas.",
    "en": "practical-lunar-calendar",
    "es": "calendario-lunar-practico",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "edad_dias/age_days",
     "iluminacion/illumination",
@@ -21589,7 +21589,7 @@
    "descEs": "Estimación solar: declinación, duración del día y mediodía.",
    "en": "sunrise-sunset-estimates",
    "es": "amanecer-atardecer",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "declinacion/declination",
     "duracion_dia/day_length_hours",
@@ -21605,7 +21605,7 @@
    "descEs": "Índice de calor educativo según temperatura y humedad.",
    "en": "heat-index",
    "es": "indice-calor",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "fahrenheit/heat_index_f",
     "celsius/heat_index_c",
@@ -21621,7 +21621,7 @@
    "descEs": "Sensación de frío por viento, fórmula general.",
    "en": "wind-chill",
    "es": "sensacion-frio",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "fahrenheit/wind_chill_f",
     "celsius/wind_chill_c",
@@ -21637,7 +21637,7 @@
    "descEs": "Punto de rocío y humedad relativa con fórmula de Magnus.",
    "en": "dew-point",
    "es": "punto-rocio",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "rocio_c/dew_point_c",
     "humedad_desde_rocio/humidity_from_dew",
@@ -21653,7 +21653,7 @@
    "descEs": "Lluvia: pulgadas, milímetros y volumen recogido en un techo.",
    "en": "rain-measures",
    "es": "lluvia-medidas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "pulgadas_a_mm/inches_to_mm",
     "mm_a_pulgadas/mm_to_inches",
@@ -21669,7 +21669,7 @@
    "descEs": "Viento: escala Beaufort y conversión de nudos.",
    "en": "wind-scale",
    "es": "viento-escala",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "nudos_a_mph/knots_to_mph",
     "mph_a_nudos/mph_to_knots",
@@ -21685,7 +21685,7 @@
    "descEs": "Presión atmosférica: hPa, pulgadas de mercurio y altitud.",
    "en": "air-pressure",
    "es": "presion-atmosferica",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "hpa_a_inhg/hpa_to_inhg",
     "inhg_a_hpa/inhg_to_hpa",
@@ -21701,7 +21701,7 @@
    "descEs": "Mareas con la regla de los doceavos entre pleamar y bajamar.",
    "en": "practical-tides",
    "es": "mareas-practicas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "subida_hora/rise_in_hour",
     "fraccion/fraction",
@@ -21717,7 +21717,7 @@
    "descEs": "Ciclos de sueño de 90 minutos para planificar despertar.",
    "en": "sleep-cycles",
    "es": "fases-sueno",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "ciclos/cycles",
     "horas_para_ciclos/hours_for_cycles",
@@ -21733,7 +21733,7 @@
    "descEs": "Hidratación general educativa: mililitros por peso y vasos.",
    "en": "daily-hydration",
    "es": "hidratacion-diaria",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "ml_por_kg/ml_by_kg",
     "vasos/glasses",
@@ -21749,7 +21749,7 @@
    "descEs": "Pasos diarios: distancia y calorías aproximadas al caminar.",
    "en": "step-activity",
    "es": "pasos-actividad",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "km/km",
     "pasos_para_km/steps_for_km",
@@ -21765,7 +21765,7 @@
    "descEs": "Ritmo de corredor: paso por kilómetro y tiempo meta.",
    "en": "running-pace",
    "es": "ritmo-corredor",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "paso_min_km/pace_min_km",
     "tiempo_meta/goal_time_min",
@@ -21781,7 +21781,7 @@
    "descEs": "Energía del hogar: kWh, costo mensual y vatios.",
    "en": "home-energy",
    "es": "energia-hogar",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "kwh/kwh",
     "costo/cost",
@@ -21797,7 +21797,7 @@
    "descEs": "Exposición fotográfica: valor EV y pasos de luz.",
    "en": "photo-exposure",
    "es": "foto-exposicion",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "ev/ev",
     "pasos_entre/stops_between",
@@ -21813,7 +21813,7 @@
    "descEs": "Distancia focal: ángulo de visión y factor de recorte.",
    "en": "focal-length",
    "es": "foto-distancia-focal",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "angulo_grados/angle_degrees",
     "equivalente_35mm/equivalent_35mm",
@@ -21829,7 +21829,7 @@
    "descEs": "Profundidad de campo e hiperfocal aproximadas.",
    "en": "depth-of-field",
    "es": "foto-profundidad-campo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "hiperfocal_m/hyperfocal_m",
     "cerca_m/near_m",
@@ -21845,7 +21845,7 @@
    "descEs": "Resolución para imprimir fotos en pulgadas y DPI.",
    "en": "print-resolution",
    "es": "foto-resolucion-impresion",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "pixeles_para/pixels_for",
     "dpi_real/actual_dpi",
@@ -21861,7 +21861,7 @@
    "descEs": "Video: tasa de bits, tamaño por minuto y tiempo de subida.",
    "en": "video-bitrate",
    "es": "video-tasa-bits",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "mb_por_minuto/mb_per_minute",
     "tamano_mb/size_mb",
@@ -21877,7 +21877,7 @@
    "descEs": "Resoluciones de video comunes: píxeles y relación de aspecto.",
    "en": "video-resolutions",
    "es": "video-resoluciones",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "pixeles/pixels",
     "megapixeles/megapixels",
@@ -21893,7 +21893,7 @@
    "descEs": "Relación de aspecto de pantallas y videos.",
    "en": "screen-aspect",
    "es": "pantalla-aspecto",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "alto_desde_ancho/height_from_width",
     "ancho_desde_alto/width_from_height",
@@ -21909,7 +21909,7 @@
    "descEs": "Color práctico entre RGB, HSL y hexadecimal.",
    "en": "practical-rgb-hsl",
    "es": "color-rgb-hsl-practico",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "rgb_a_hex/rgb_to_hex",
     "hex_a_rgb/hex_to_rgb",
@@ -21925,7 +21925,7 @@
    "descEs": "Legibilidad de texto sobre fondo con contraste WCAG.",
    "en": "text-on-background",
    "es": "texto-sobre-fondo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "luminancia/luminance",
     "contraste/contrast",
@@ -21941,7 +21941,7 @@
    "descEs": "Temperatura de color en kelvin para foto y hogar.",
    "en": "color-temperature",
    "es": "paleta-foto-temperatura",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "descripcion/description",
     "mired/mired",
@@ -21957,7 +21957,7 @@
    "descEs": "Papel de impresión: tamaños comunes y área útil.",
    "en": "paper-printing",
    "es": "impresion-papel",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "tamano/size",
     "area/area",
@@ -21973,7 +21973,7 @@
    "descEs": "Tamaños de imagen genéricos para redes sociales.",
    "en": "social-photo-sizes",
    "es": "foto-tamanos-redes",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "cuadrada/square",
     "vertical/vertical",
@@ -21990,7 +21990,7 @@
    "descEs": "Miniaturas de video: tamaño, escala y zona segura.",
    "en": "video-thumbnails",
    "es": "miniatura-video",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "tamano/size",
     "escalar/scale",
@@ -22006,7 +22006,7 @@
    "descEs": "Niveles de audio en decibeles y ganancia.",
    "en": "audio-levels-db",
    "es": "audio-niveles-db",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "db_a_amplitud/db_to_amplitude",
     "amplitud_a_db/amplitude_to_db",
@@ -22022,7 +22022,7 @@
    "descEs": "Frecuencia de notas musicales desde La 440 Hz.",
    "en": "note-frequencies",
    "es": "audio-frecuencias-notas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "midi_a_hz/midi_to_hz",
     "hz_a_midi/hz_to_midi",
@@ -22038,7 +22038,7 @@
    "descEs": "Audio digital: tamaño WAV y tasa de bits.",
    "en": "audio-sampling",
    "es": "audio-muestreo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "kbps/kbps",
     "mb_por_minuto/mb_per_minute",
@@ -22054,7 +22054,7 @@
    "descEs": "Iluminación del hogar: lúmenes por cuarto y LED equivalente.",
    "en": "home-lumens",
    "es": "luz-lumenes-hogar",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "lumenes_cuarto/room_lumens",
     "vatios_led/led_watts",
@@ -22070,7 +22070,7 @@
    "descEs": "Largo de sombra según altura y ángulo del sol.",
    "en": "solar-shadow",
    "es": "sombra-solar",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "largo/length",
     "angulo_desde/angle_from",
@@ -22086,7 +22086,7 @@
    "descEs": "Tamaño de letras de cartel según distancia de lectura.",
    "en": "sign-lettering",
    "es": "cartel-letras",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "altura_cm/height_cm",
     "distancia_max_m/max_distance_m",
@@ -22102,7 +22102,7 @@
    "descEs": "Encuadre por tercios: puntos y líneas guía.",
    "en": "rule-of-thirds-framing",
    "es": "foto-encuadre-tercios",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "puntos/points",
     "lineas_x/lines_x",
@@ -22118,7 +22118,7 @@
    "descEs": "Cuadros por segundo, duración y cámara lenta.",
    "en": "video-frame-rates",
    "es": "video-cuadros-segundo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "cuadros/frames",
     "segundos/seconds",
@@ -22134,7 +22134,7 @@
    "descEs": "Peso estimado de imágenes según megapíxeles y formato.",
    "en": "image-file-size",
    "es": "imagen-peso-archivo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "megapixeles/megapixels",
     "jpg_mb_aprox/approx_jpg_mb",
@@ -22150,7 +22150,7 @@
    "descEs": "Color de imprenta: RGB a CMYK en porcentajes.",
    "en": "print-cmyk",
    "es": "color-imprenta-cmyk",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "rgb_a_cmyk/rgb_to_cmyk",
     "cmyk_a_rgb/cmyk_to_rgb",
@@ -22166,7 +22166,7 @@
    "descEs": "Densidad de pantalla en píxeles por pulgada.",
    "en": "screen-ppi",
    "es": "pantalla-ppi",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "ppi/ppi",
     "diagonal_pixeles/diagonal_pixels",
@@ -22182,7 +22182,7 @@
    "descEs": "Regla Sunny 16 para exponer a pleno sol sin fotómetro.",
    "en": "sunny-16-rule",
    "es": "foto-regla-sunny16",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "velocidad/shutter",
     "apertura_para/aperture_for",
@@ -22198,7 +22198,7 @@
    "descEs": "Béisbol: promedio, embasado y slugging.",
    "en": "baseball-stats",
    "es": "beisbol-estadisticas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "promedio/average",
     "embasado/on_base",
@@ -22215,7 +22215,7 @@
    "descEs": "Baloncesto: porcentaje de tiros y tiro efectivo.",
    "en": "basketball-shooting",
    "es": "baloncesto-tiros",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "porcentaje/percent",
     "efectivo/effective",
@@ -22231,7 +22231,7 @@
    "descEs": "Liga de fútbol: puntos, diferencia de goles y forma.",
    "en": "soccer-league-points",
    "es": "futbol-puntos-liga",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "puntos/points",
     "diferencia_goles/goal_difference",
@@ -22247,7 +22247,7 @@
    "descEs": "Voleibol: sets, puntos para ganar y rotación.",
    "en": "volleyball-score",
    "es": "voleibol-marcador",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "gana_set/wins_set",
     "faltan/points_needed",
@@ -22263,7 +22263,7 @@
    "descEs": "Tenis: puntos del juego, sets y tiebreak.",
    "en": "tennis-score",
    "es": "tenis-marcador",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "nombre_punto/point_name",
     "gana_juego/wins_game",
@@ -22280,7 +22280,7 @@
    "descEs": "Golf práctico: golpes netos y diferencial.",
    "en": "practical-golf-handicap",
    "es": "golf-handicap-practico",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "neto/net_score",
     "diferencial/differential",
@@ -22296,7 +22296,7 @@
    "descEs": "Boliche: puntuación completa por frames.",
    "en": "bowling-score",
    "es": "boliche-puntuacion",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "total/total",
     "es_chuza/is_strike",
@@ -22312,7 +22312,7 @@
    "descEs": "Dominó en parejas estilo PR: puntos de la mano y meta.",
    "en": "pr-domino-pairs",
    "es": "domino-parejas-pr",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "puntos_mano/hand_points",
     "gana_mano/wins_hand",
@@ -22329,7 +22329,7 @@
    "descEs": "Baraja española: puntos de brisca por carta.",
    "en": "spanish-deck-points",
    "es": "baraja-espanola-puntos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "puntos_carta/card_points",
     "puntos_mano/hand_points",
@@ -22345,7 +22345,7 @@
    "descEs": "Reloj de ajedrez: tiempo por jugada e incremento.",
    "en": "chess-clock",
    "es": "ajedrez-reloj",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "segundos_por_jugada/seconds_per_move",
     "tiempo_total_min/total_minutes",

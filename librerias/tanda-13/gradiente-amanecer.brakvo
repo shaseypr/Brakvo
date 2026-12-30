@@ -1,0 +1,48 @@
+// brakvo:es
+// modulo: gradiente-amanecer | sunrise-gradient | funciones: css=css, color_en=color_at, paradas=stops, svg=svg
+// Gradiente amanecer con 3 paradas: CSS, color en t, paradas y SVG. Paradas #2b1055, #ff7e5f y #feb47b; color_en interpola RGB por tramos.
+
+funcion _contiene(s, sub) {
+    si largo(sub) == 0 { retorna verdadero }
+    para i en 0..largo(s) - largo(sub) + 1 {
+        sea igual = verdadero
+        para j en 0..largo(sub) { si s[i + j] != sub[j] { igual = falso } }
+        si igual { retorna verdadero }
+    }
+    retorna falso
+}
+funcion _mezcla(a, b, f) {
+    retorna [entero(a[0] + (b[0] - a[0]) * f + 0.5), entero(a[1] + (b[1] - a[1]) * f + 0.5), entero(a[2] + (b[2] - a[2]) * f + 0.5)]
+}
+funcion paradas() {
+    retorna [[0, "#2b1055"], [0.5, "#ff7e5f"], [1, "#feb47b"]]
+}
+funcion css() {
+    retorna "background: linear-gradient(90deg, #2b1055 0%, #ff7e5f 50%, #feb47b 100%);"
+}
+funcion color_en(t) {
+    sea v = maximo(0, minimo(1, t))
+    si v < 0.5 { retorna _mezcla([43, 16, 85], [255, 126, 95], v * 2) }
+    retorna _mezcla([255, 126, 95], [254, 180, 123], (v - 0.5) * 2)
+}
+funcion svg() {
+    retorna "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><defs><linearGradient id=\"gradiente-amanecer\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0%\" stop-color=\"#2b1055\"/><stop offset=\"50%\" stop-color=\"#ff7e5f\"/><stop offset=\"100%\" stop-color=\"#feb47b\"/></linearGradient></defs><rect width=\"100\" height=\"100\" fill=\"url(#gradiente-amanecer)\"/></svg>"
+}
+sea color_at = color_en
+sea stops = paradas
+
+prueba "gradiente-amanecer" {
+    afirma largo(paradas()) == 3
+    afirma paradas()[0] == [0, "#2b1055"]
+    afirma paradas()[1][1] == "#ff7e5f"
+    afirma paradas()[2][0] == 1
+    afirma _contiene(css(), "#ff7e5f")
+    afirma color_en(0) == [43, 16, 85]
+    afirma color_en(0.25) == [149, 71, 90]
+    afirma color_en(0.5) == [255, 126, 95]
+    afirma color_en(1) == [254, 180, 123]
+    afirma color_en(-1) == [43, 16, 85] && color_en(2) == [254, 180, 123]
+    afirma _contiene(svg(), "#2b1055") && _contiene(svg(), "linearGradient")
+    afirma color_at(0.5) == [255, 126, 95]
+    afirma stops()[2][1] == "#feb47b"
+}

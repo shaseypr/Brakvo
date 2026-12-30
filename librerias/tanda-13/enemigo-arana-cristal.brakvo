@@ -1,0 +1,48 @@
+// brakvo:es
+// modulo: enemigo-arana-cristal | crystal-spider-enemy | funciones: estadisticas=stats,vida=health,dano=damage,recompensa=reward
+// Enemigo original arana-cristal (cristal, telarana cortante): vida/dano/recompensa lineales por nivel (nivel minimo 1); estadisticas(nivel) trae todo junto con defensa y velocidad.
+funcion _nivel(nivel) { retorna maximo(1, entero(nivel)) }
+funcion vida(nivel) { retorna 48 + 12 * (_nivel(nivel) - 1) }
+funcion dano(nivel) { retorna 9 + 2 * (_nivel(nivel) - 1) }
+funcion recompensa(nivel) { retorna 26 + 10 * (_nivel(nivel) - 1) }
+funcion estadisticas(nivel) {
+    sea n = _nivel(nivel)
+    retorna {
+        "nombre": "arana-cristal",
+        "nivel": n,
+        "vida": vida(n),
+        "dano": dano(n),
+        "defensa": 3 + entero((n - 1) / 4),
+        "velocidad": 12,
+        "recompensa": recompensa(n),
+        "elemento": "cristal",
+        "rasgo": "telarana cortante"
+    }
+}
+
+sea stats = estadisticas
+sea health = vida
+sea damage = dano
+sea reward = recompensa
+
+prueba "enemigo-arana-cristal" {
+    afirma vida(1) == 48
+    afirma dano(1) == 9
+    afirma recompensa(1) == 26
+    afirma vida(5) == 96
+    afirma dano(5) == 17
+    afirma recompensa(5) == 66
+    afirma vida(0) == vida(1)
+    afirma vida(10) > vida(5)
+    afirma estadisticas(1)["nombre"] == "arana-cristal"
+    afirma estadisticas(1)["elemento"] == "cristal"
+    afirma estadisticas(1)["velocidad"] == 12
+    afirma estadisticas(5)["vida"] == vida(5)
+    afirma estadisticas(5)["dano"] == dano(5)
+    afirma estadisticas(5)["recompensa"] == recompensa(5)
+    afirma estadisticas(5)["defensa"] >= estadisticas(1)["defensa"]
+    afirma health(5) == vida(5)
+    afirma damage(5) == dano(5)
+    afirma reward(5) == recompensa(5)
+    afirma stats(5)["vida"] == estadisticas(5)["vida"]
+}

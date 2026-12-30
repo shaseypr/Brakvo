@@ -1,0 +1,40 @@
+// brakvo:es
+// modulo: dado-d12 | d12-die | funciones: probabilidad=probability,al_menos=at_least,media=mean,varianza=variance,rango=range
+// Dado de 12 caras (1..12): probabilidad(k) exacta de sacar k, al_menos(k) de sacar k o mas, media, varianza y rango=[1,12].
+
+funcion probabilidad(k) {
+    si k != entero(k) || k < 1 || k > 12 { retorna 0 }
+    retorna 1 / 12
+}
+funcion al_menos(k) {
+    si k <= 1 { retorna 1 }
+    si k > 12 { retorna 0 }
+    retorna (12 - entero(k) + 1) / 12
+}
+funcion media() { retorna 6.5 }
+funcion varianza() { retorna 11.916666666666666 }
+funcion rango() { retorna [1, 12] }
+sea probability = probabilidad
+sea at_least = al_menos
+sea mean = media
+sea variance = varianza
+sea range = rango
+
+prueba "dado-d12" {
+    afirma absoluto(probabilidad(1) - 1 / 12) < 0.000000001
+    afirma absoluto(probabilidad(12) - 1 / 12) < 0.000000001
+    afirma probabilidad(0) == 0
+    afirma probabilidad(13) == 0
+    afirma probabilidad(1.5) == 0
+    afirma al_menos(1) == 1
+    afirma absoluto(al_menos(12) - 1 / 12) < 0.000000001
+    afirma al_menos(13) == 0
+    afirma media() == 6.5
+    afirma absoluto(varianza() - 11.916666666666666) < 0.000000001
+    afirma rango() == [1, 12]
+    afirma probability(1) == probabilidad(1)
+    afirma at_least(2) == al_menos(2)
+    afirma mean() == media()
+    afirma variance() == varianza()
+    afirma range() == rango()
+}

@@ -1,0 +1,48 @@
+// brakvo:es
+// modulo: enemigo-tortuga-coraza | shell-turtle-enemy | funciones: estadisticas=stats,vida=health,dano=damage,recompensa=reward
+// Enemigo original tortuga-coraza (tierra, coraza impenetrable): vida/dano/recompensa lineales por nivel (nivel minimo 1); estadisticas(nivel) trae todo junto con defensa y velocidad.
+funcion _nivel(nivel) { retorna maximo(1, entero(nivel)) }
+funcion vida(nivel) { retorna 110 + 30 * (_nivel(nivel) - 1) }
+funcion dano(nivel) { retorna 8 + 2 * (_nivel(nivel) - 1) }
+funcion recompensa(nivel) { retorna 32 + 11 * (_nivel(nivel) - 1) }
+funcion estadisticas(nivel) {
+    sea n = _nivel(nivel)
+    retorna {
+        "nombre": "tortuga-coraza",
+        "nivel": n,
+        "vida": vida(n),
+        "dano": dano(n),
+        "defensa": 8 + entero((n - 1) / 2),
+        "velocidad": 4,
+        "recompensa": recompensa(n),
+        "elemento": "tierra",
+        "rasgo": "coraza impenetrable"
+    }
+}
+
+sea stats = estadisticas
+sea health = vida
+sea damage = dano
+sea reward = recompensa
+
+prueba "enemigo-tortuga-coraza" {
+    afirma vida(1) == 110
+    afirma dano(1) == 8
+    afirma recompensa(1) == 32
+    afirma vida(5) == 230
+    afirma dano(5) == 16
+    afirma recompensa(5) == 76
+    afirma vida(0) == vida(1)
+    afirma vida(10) > vida(5)
+    afirma estadisticas(1)["nombre"] == "tortuga-coraza"
+    afirma estadisticas(1)["elemento"] == "tierra"
+    afirma estadisticas(1)["velocidad"] == 4
+    afirma estadisticas(5)["vida"] == vida(5)
+    afirma estadisticas(5)["dano"] == dano(5)
+    afirma estadisticas(5)["recompensa"] == recompensa(5)
+    afirma estadisticas(5)["defensa"] >= estadisticas(1)["defensa"]
+    afirma health(5) == vida(5)
+    afirma damage(5) == dano(5)
+    afirma reward(5) == recompensa(5)
+    afirma stats(5)["vida"] == estadisticas(5)["vida"]
+}

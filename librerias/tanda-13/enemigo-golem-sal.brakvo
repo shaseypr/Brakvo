@@ -1,0 +1,48 @@
+// brakvo:es
+// modulo: enemigo-golem-sal | salt-golem-enemy | funciones: estadisticas=stats,vida=health,dano=damage,recompensa=reward
+// Enemigo original golem-sal (sal, coraza salina): vida/dano/recompensa lineales por nivel (nivel minimo 1); estadisticas(nivel) trae todo junto con defensa y velocidad.
+funcion _nivel(nivel) { retorna maximo(1, entero(nivel)) }
+funcion vida(nivel) { retorna 95 + 26 * (_nivel(nivel) - 1) }
+funcion dano(nivel) { retorna 11 + 3 * (_nivel(nivel) - 1) }
+funcion recompensa(nivel) { retorna 30 + 11 * (_nivel(nivel) - 1) }
+funcion estadisticas(nivel) {
+    sea n = _nivel(nivel)
+    retorna {
+        "nombre": "golem-sal",
+        "nivel": n,
+        "vida": vida(n),
+        "dano": dano(n),
+        "defensa": 6 + entero((n - 1) / 2),
+        "velocidad": 5,
+        "recompensa": recompensa(n),
+        "elemento": "sal",
+        "rasgo": "coraza salina"
+    }
+}
+
+sea stats = estadisticas
+sea health = vida
+sea damage = dano
+sea reward = recompensa
+
+prueba "enemigo-golem-sal" {
+    afirma vida(1) == 95
+    afirma dano(1) == 11
+    afirma recompensa(1) == 30
+    afirma vida(5) == 199
+    afirma dano(5) == 23
+    afirma recompensa(5) == 74
+    afirma vida(0) == vida(1)
+    afirma vida(10) > vida(5)
+    afirma estadisticas(1)["nombre"] == "golem-sal"
+    afirma estadisticas(1)["elemento"] == "sal"
+    afirma estadisticas(1)["velocidad"] == 5
+    afirma estadisticas(5)["vida"] == vida(5)
+    afirma estadisticas(5)["dano"] == dano(5)
+    afirma estadisticas(5)["recompensa"] == recompensa(5)
+    afirma estadisticas(5)["defensa"] >= estadisticas(1)["defensa"]
+    afirma health(5) == vida(5)
+    afirma damage(5) == dano(5)
+    afirma reward(5) == recompensa(5)
+    afirma stats(5)["vida"] == estadisticas(5)["vida"]
+}

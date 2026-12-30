@@ -1,0 +1,45 @@
+// brakvo:es
+// modulo: armadura-tela | cloth-armor | funciones: defensa=defense,reduccion=reduction,dano_recibido=damage_taken,peso=weight,vida_extra=extra_health
+// Armadura de tela: ligerisima, para quien no quiere peso encima. defensa(nivel) escala por nivel; reduccion(nivel) = fraccion del dano que quita (0 a 1); dano_recibido(entrante, nivel) = lo que de verdad entra (minimo 1 si el golpe es mayor que 0); peso() en kg; vida_extra(nivel) = vida que suma al llevarla.
+funcion _nivel(nivel) { retorna maximo(1, entero(nivel)) }
+funcion _r2(v) { retorna entero(v * 100 + 0.5) / 100.0 }
+funcion defensa(nivel) { retorna _r2(4 + 1 * (_nivel(nivel) - 1)) }
+funcion reduccion(nivel) {
+    sea d = defensa(nivel)
+    retorna entero(d / (d + 50) * 10000 + 0.5) / 10000.0
+}
+funcion dano_recibido(entrante, nivel) {
+    si entrante <= 0 { retorna 0 }
+    sea d = defensa(nivel)
+    retorna maximo(1, _r2(entrante * 50 / (d + 50)))
+}
+funcion peso() { retorna 2 }
+funcion vida_extra(nivel) { retorna 10 + 2 * (_nivel(nivel) - 1) }
+
+sea defense = defensa
+sea reduction = reduccion
+sea damage_taken = dano_recibido
+sea weight = peso
+sea extra_health = vida_extra
+
+prueba "armadura-tela" {
+    afirma defensa(1) == 4
+    afirma defensa(5) > defensa(1)
+    afirma defensa(0) == defensa(1)
+    afirma reduccion(1) == 0.0741
+    afirma reduccion(1) > 0 && reduccion(1) < 1
+    afirma reduccion(10) > reduccion(1)
+    afirma dano_recibido(100, 1) == 92.59
+    afirma dano_recibido(100, 1) < 100
+    afirma dano_recibido(100, 10) < dano_recibido(100, 1)
+    afirma dano_recibido(0, 1) == 0
+    afirma dano_recibido(1, 99) == 1
+    afirma peso() == 2
+    afirma vida_extra(1) == 10
+    afirma vida_extra(5) > vida_extra(1)
+    afirma defense(1) == defensa(1)
+    afirma reduction(1) == reduccion(1)
+    afirma damage_taken(100, 1) == dano_recibido(100, 1)
+    afirma weight() == peso()
+    afirma extra_health(1) == vida_extra(1)
+}

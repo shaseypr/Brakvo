@@ -1,0 +1,36 @@
+// brakvo:es
+// modulo: arma-lanza | spear-weapon | funciones: dano=damage,dps=dps,dano_critico=critical_damage,esperado=expected,alcance=range
+// Arma lanza: pincha desde lejos sin entrar en el cuerpo a cuerpo. dano(nivel, defensa) = dano bruto del nivel menos defensa (minimo 1); dps = dano por segundo; dano_critico = dano si sale critico; esperado = dano medio por golpe contando la probabilidad de critico (0.08); alcance() en metros.
+funcion _nivel(nivel) { retorna maximo(1, entero(nivel)) }
+funcion _r2(v) { retorna entero(v * 100 + 0.5) / 100.0 }
+funcion dano(nivel, defensa) {
+    sea bruto = 22 + 3.5 * (_nivel(nivel) - 1)
+    retorna maximo(1, _r2(bruto - maximo(0, defensa)))
+}
+funcion dps(nivel, defensa) { retorna _r2(dano(nivel, defensa) * 0.9) }
+funcion dano_critico(nivel, defensa) { retorna _r2(dano(nivel, defensa) * 1.5) }
+funcion esperado(nivel, defensa) { retorna _r2(dano(nivel, defensa) * (1 + 0.08 * (1.5 - 1))) }
+funcion alcance() { retorna 2.4 }
+
+sea damage = dano
+sea critical_damage = dano_critico
+sea expected = esperado
+sea range = alcance
+
+prueba "arma-lanza" {
+    afirma dano(1, 0) == 22
+    afirma dano(1, 5) == 17
+    afirma dano(1, 999) == 1
+    afirma dano(5, 0) > dano(1, 0)
+    afirma dano(0, 0) == dano(1, 0)
+    afirma dps(1, 0) == 19.8
+    afirma dano_critico(1, 0) == 33
+    afirma dano_critico(1, 0) > dano(1, 0)
+    afirma esperado(1, 0) > dano(1, 0)
+    afirma esperado(1, 0) < dano_critico(1, 0)
+    afirma alcance() == 2.4
+    afirma damage(1, 0) == dano(1, 0)
+    afirma critical_damage(1, 0) == dano_critico(1, 0)
+    afirma expected(1, 0) == esperado(1, 0)
+    afirma range() == alcance()
+}

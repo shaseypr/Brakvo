@@ -1,0 +1,48 @@
+// brakvo:es
+// modulo: enemigo-espectro-faro | lighthouse-wraith-enemy | funciones: estadisticas=stats,vida=health,dano=damage,recompensa=reward
+// Enemigo original espectro-faro (luz, destello cegador): vida/dano/recompensa lineales por nivel (nivel minimo 1); estadisticas(nivel) trae todo junto con defensa y velocidad.
+funcion _nivel(nivel) { retorna maximo(1, entero(nivel)) }
+funcion vida(nivel) { retorna 60 + 16 * (_nivel(nivel) - 1) }
+funcion dano(nivel) { retorna 13 + 4 * (_nivel(nivel) - 1) }
+funcion recompensa(nivel) { retorna 34 + 13 * (_nivel(nivel) - 1) }
+funcion estadisticas(nivel) {
+    sea n = _nivel(nivel)
+    retorna {
+        "nombre": "espectro-faro",
+        "nivel": n,
+        "vida": vida(n),
+        "dano": dano(n),
+        "defensa": 2 + entero((n - 1) / 4),
+        "velocidad": 11,
+        "recompensa": recompensa(n),
+        "elemento": "luz",
+        "rasgo": "destello cegador"
+    }
+}
+
+sea stats = estadisticas
+sea health = vida
+sea damage = dano
+sea reward = recompensa
+
+prueba "enemigo-espectro-faro" {
+    afirma vida(1) == 60
+    afirma dano(1) == 13
+    afirma recompensa(1) == 34
+    afirma vida(5) == 124
+    afirma dano(5) == 29
+    afirma recompensa(5) == 86
+    afirma vida(0) == vida(1)
+    afirma vida(10) > vida(5)
+    afirma estadisticas(1)["nombre"] == "espectro-faro"
+    afirma estadisticas(1)["elemento"] == "luz"
+    afirma estadisticas(1)["velocidad"] == 11
+    afirma estadisticas(5)["vida"] == vida(5)
+    afirma estadisticas(5)["dano"] == dano(5)
+    afirma estadisticas(5)["recompensa"] == recompensa(5)
+    afirma estadisticas(5)["defensa"] >= estadisticas(1)["defensa"]
+    afirma health(5) == vida(5)
+    afirma damage(5) == dano(5)
+    afirma reward(5) == recompensa(5)
+    afirma stats(5)["vida"] == estadisticas(5)["vida"]
+}

@@ -1,0 +1,48 @@
+// brakvo:es
+// modulo: enemigo-sapo-lava | lava-toad-enemy | funciones: estadisticas=stats,vida=health,dano=damage,recompensa=reward
+// Enemigo original sapo-lava (lava, salto de magma): vida/dano/recompensa lineales por nivel (nivel minimo 1); estadisticas(nivel) trae todo junto con defensa y velocidad.
+funcion _nivel(nivel) { retorna maximo(1, entero(nivel)) }
+funcion vida(nivel) { retorna 70 + 19 * (_nivel(nivel) - 1) }
+funcion dano(nivel) { retorna 12 + 3 * (_nivel(nivel) - 1) }
+funcion recompensa(nivel) { retorna 28 + 10 * (_nivel(nivel) - 1) }
+funcion estadisticas(nivel) {
+    sea n = _nivel(nivel)
+    retorna {
+        "nombre": "sapo-lava",
+        "nivel": n,
+        "vida": vida(n),
+        "dano": dano(n),
+        "defensa": 4 + entero((n - 1) / 3),
+        "velocidad": 7,
+        "recompensa": recompensa(n),
+        "elemento": "lava",
+        "rasgo": "salto de magma"
+    }
+}
+
+sea stats = estadisticas
+sea health = vida
+sea damage = dano
+sea reward = recompensa
+
+prueba "enemigo-sapo-lava" {
+    afirma vida(1) == 70
+    afirma dano(1) == 12
+    afirma recompensa(1) == 28
+    afirma vida(5) == 146
+    afirma dano(5) == 24
+    afirma recompensa(5) == 68
+    afirma vida(0) == vida(1)
+    afirma vida(10) > vida(5)
+    afirma estadisticas(1)["nombre"] == "sapo-lava"
+    afirma estadisticas(1)["elemento"] == "lava"
+    afirma estadisticas(1)["velocidad"] == 7
+    afirma estadisticas(5)["vida"] == vida(5)
+    afirma estadisticas(5)["dano"] == dano(5)
+    afirma estadisticas(5)["recompensa"] == recompensa(5)
+    afirma estadisticas(5)["defensa"] >= estadisticas(1)["defensa"]
+    afirma health(5) == vida(5)
+    afirma damage(5) == dano(5)
+    afirma reward(5) == recompensa(5)
+    afirma stats(5)["vida"] == estadisticas(5)["vida"]
+}

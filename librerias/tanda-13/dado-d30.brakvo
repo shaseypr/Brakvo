@@ -1,0 +1,40 @@
+// brakvo:es
+// modulo: dado-d30 | d30-die | funciones: probabilidad=probability,al_menos=at_least,media=mean,varianza=variance,rango=range
+// Dado de 30 caras (1..30): probabilidad(k) exacta de sacar k, al_menos(k) de sacar k o mas, media, varianza y rango=[1,30].
+
+funcion probabilidad(k) {
+    si k != entero(k) || k < 1 || k > 30 { retorna 0 }
+    retorna 1 / 30
+}
+funcion al_menos(k) {
+    si k <= 1 { retorna 1 }
+    si k > 30 { retorna 0 }
+    retorna (30 - entero(k) + 1) / 30
+}
+funcion media() { retorna 15.5 }
+funcion varianza() { retorna 74.91666666666667 }
+funcion rango() { retorna [1, 30] }
+sea probability = probabilidad
+sea at_least = al_menos
+sea mean = media
+sea variance = varianza
+sea range = rango
+
+prueba "dado-d30" {
+    afirma absoluto(probabilidad(1) - 1 / 30) < 0.000000001
+    afirma absoluto(probabilidad(30) - 1 / 30) < 0.000000001
+    afirma probabilidad(0) == 0
+    afirma probabilidad(31) == 0
+    afirma probabilidad(1.5) == 0
+    afirma al_menos(1) == 1
+    afirma absoluto(al_menos(30) - 1 / 30) < 0.000000001
+    afirma al_menos(31) == 0
+    afirma media() == 15.5
+    afirma absoluto(varianza() - 74.91666666666667) < 0.000000001
+    afirma rango() == [1, 30]
+    afirma probability(1) == probabilidad(1)
+    afirma at_least(2) == al_menos(2)
+    afirma mean() == media()
+    afirma variance() == varianza()
+    afirma range() == rango()
+}

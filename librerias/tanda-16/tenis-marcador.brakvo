@@ -1,0 +1,40 @@
+// brakvo:es
+// modulo: tenis-marcador | tennis-score | funciones: nombre_punto=point_name, gana_juego=wins_game, gana_set=wins_set, es_tiebreak=is_tiebreak, gana_tiebreak=wins_tiebreak
+// Tenis: puntos del juego 0, 15, 30, 40 y ventaja; el juego se gana con 4+ puntos y 2 de diferencia. El set se gana con 6+ juegos y 2 de diferencia, o 7-6 tras tiebreak. Hay tiebreak en 6-6 y se gana con 7+ puntos y 2 de diferencia.
+funcion nombre_punto(puntos) {
+    si puntos == 0 { retorna "0" }
+    si puntos == 1 { retorna "15" }
+    si puntos == 2 { retorna "30" }
+    si puntos == 3 { retorna "40" }
+    retorna "ventaja"
+}
+funcion gana_juego(puntos_mios, puntos_rival) { retorna puntos_mios >= 4 && puntos_mios - puntos_rival >= 2 }
+funcion gana_set(juegos_mios, juegos_rival) {
+    retorna (juegos_mios >= 6 && juegos_mios - juegos_rival >= 2) || juegos_mios == 7
+}
+funcion es_tiebreak(juegos_mios, juegos_rival) { retorna juegos_mios == 6 && juegos_rival == 6 }
+funcion gana_tiebreak(puntos_mios, puntos_rival) { retorna puntos_mios >= 7 && puntos_mios - puntos_rival >= 2 }
+sea point_name = nombre_punto
+sea wins_game = gana_juego
+sea wins_set = gana_set
+sea is_tiebreak = es_tiebreak
+sea wins_tiebreak = gana_tiebreak
+prueba "tenis-marcador" {
+    afirma nombre_punto(0) == "0"
+    afirma nombre_punto(1) == "15"
+    afirma nombre_punto(2) == "30"
+    afirma nombre_punto(3) == "40"
+    afirma nombre_punto(4) == "ventaja"
+    afirma gana_juego(4, 2)
+    afirma gana_juego(4, 3) == falso
+    afirma gana_juego(5, 3)
+    afirma gana_set(6, 4)
+    afirma gana_set(6, 5) == falso
+    afirma gana_set(7, 6)
+    afirma es_tiebreak(6, 6)
+    afirma es_tiebreak(6, 5) == falso
+    afirma gana_tiebreak(7, 5)
+    afirma gana_tiebreak(7, 6) == falso
+    afirma point_name(3) == "40"
+    afirma wins_game(4, 1)
+}

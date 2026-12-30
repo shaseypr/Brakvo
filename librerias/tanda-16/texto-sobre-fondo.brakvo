@@ -1,0 +1,58 @@
+// brakvo:es
+// modulo: texto-sobre-fondo | text-on-background | funciones: luminancia=luminance, contraste=contrast, cumple_aa=meets_aa, mejor_texto=best_text
+// Contraste WCAG: canal lineal = c/12.92 si c<=0.03928, si no ((c+0.055)/1.055)^2.4 con c=valor/255; luminancia=0.2126R+0.7152G+0.0722B; contraste=(L1+0.05)/(L2+0.05); AA texto normal exige 4.5.
+
+funcion _ln(x) {
+    si x <= 0 { retorna 0 }
+    sea k = 0
+    mientras x > 1.41421356237 { x = x / 2.0 k = k + 1 }
+    mientras x < 0.70710678118 { x = x * 2.0 k = k - 1 }
+    sea yy = (x - 1) / (x + 1)
+    sea y2 = yy * yy
+    sea t = yy
+    sea s = yy
+    para i en 1..12 { t = t * y2 s = s + t / (2 * i + 1) }
+    retorna k * 0.6931471805599453 + 2 * s
+}
+funcion _exp(x) {
+    sea k = entero(x / 0.6931471805599453)
+    sea r = x - k * 0.6931471805599453
+    sea t = 1.0
+    sea s = 1.0
+    para i en 1..14 { t = t * r / i s = s + t }
+    mientras k > 0 { s = s * 2.0 k = k - 1 }
+    mientras k < 0 { s = s / 2.0 k = k + 1 }
+    retorna s
+}
+funcion _potencia_real(x, e) { si x <= 0 { retorna 0 } retorna _exp(e * _ln(x)) }
+
+funcion _lineal(v) {
+    sea c = maximo(0, minimo(255, v)) / 255.0
+    si c <= 0.03928 { retorna c / 12.92 }
+    retorna _potencia_real((c + 0.055) / 1.055, 2.4)
+}
+funcion luminancia(r, g, b) { retorna 0.2126 * _lineal(r) + 0.7152 * _lineal(g) + 0.0722 * _lineal(b) }
+funcion contraste(l1, l2) { retorna (maximo(l1, l2) + 0.05) / (minimo(l1, l2) + 0.05) }
+funcion cumple_aa(razon) { retorna razon >= 4.5 }
+funcion mejor_texto(r, g, b) {
+    sea l = luminancia(r, g, b)
+    si contraste(l, 0) >= contraste(l, 1) { retorna "negro" }
+    retorna "blanco"
+}
+sea luminance = luminancia
+sea contrast = contraste
+sea meets_aa = cumple_aa
+sea best_text = mejor_texto
+prueba "texto-sobre-fondo" {
+    afirma absoluto(luminancia(255, 255, 255) - 1) < 0.001
+    afirma absoluto(luminancia(0, 0, 0) - 0) < 0.0001
+    afirma absoluto(contraste(1, 0) - 21) < 0.01
+    afirma absoluto(contraste(0.5, 0.5) - 1) < 0.0001
+    afirma cumple_aa(4.5) == verdadero
+    afirma cumple_aa(4.4) == falso
+    afirma mejor_texto(255, 255, 255) == "negro"
+    afirma mejor_texto(0, 0, 0) == "blanco"
+    afirma mejor_texto(255, 255, 0) == "negro"
+    afirma absoluto(luminance(255, 255, 255) - 1) < 0.001
+    afirma best_text(0, 0, 0) == "blanco"
+}

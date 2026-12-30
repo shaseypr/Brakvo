@@ -1,0 +1,25 @@
+// brakvo:es
+// modulo: temperatura-cotidiana | everyday-temperature | funciones: c_a_f=c_to_f, f_a_c=f_to_c, horno_moderado=moderate_oven, diferencia=difference
+// Celsius/Fahrenheit: F = C*9/5+32, C = (F-32)*5/9. Horno moderado = 350 F, unos 177 C. Diferencia = distancia absoluta entre dos temperaturas.
+funcion c_a_f(celsius) { retorna celsius * 9.0 / 5.0 + 32.0 }
+funcion f_a_c(fahrenheit) { retorna (fahrenheit - 32.0) * 5.0 / 9.0 }
+funcion horno_moderado() { retorna {"fahrenheit": 350, "celsius": 177} }
+funcion diferencia(a, b) { retorna absoluto(a - b) }
+sea c_to_f = c_a_f
+sea f_to_c = f_a_c
+sea moderate_oven = horno_moderado
+sea difference = diferencia
+prueba "temperatura-cotidiana" {
+    afirma c_a_f(0) == 32
+    afirma c_a_f(100) == 212
+    afirma c_a_f(-40) == -40
+    afirma f_a_c(32) == 0
+    afirma f_a_c(212) == 100
+    afirma absoluto(f_a_c(c_a_f(37)) - 37) < 0.001
+    afirma horno_moderado()["fahrenheit"] == 350
+    afirma absoluto(f_a_c(350) - horno_moderado()["celsius"]) < 1
+    afirma diferencia(30, 25) == 5
+    afirma diferencia(25, 30) == 5
+    afirma c_to_f(100) == 212
+    afirma moderate_oven()["celsius"] == 177
+}

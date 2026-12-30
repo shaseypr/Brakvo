@@ -1,0 +1,24 @@
+// brakvo:es
+// modulo: tiempo-espera-servicio | service-timeout | funciones: recomendado_ms=recommended_ms, excede=exceeds, presupuesto_total=total_budget_ms
+// Timeout recomendado = p95 x 2. Excede si la duracion pasa ese recomendado. Presupuesto total = recomendado x numero de llamadas en cadena.
+funcion recomendado_ms(p95) { retorna maximo(0, p95) * 2 }
+funcion excede(duracion_ms, p95) { retorna duracion_ms > recomendado_ms(p95) }
+funcion presupuesto_total(p95, llamadas) {
+    retorna recomendado_ms(p95) * maximo(0, entero(llamadas))
+}
+sea recommended_ms = recomendado_ms
+sea exceeds = excede
+sea total_budget_ms = presupuesto_total
+prueba "tiempo-espera-servicio" {
+    afirma recomendado_ms(200) == 400
+    afirma recomendado_ms(0) == 0
+    afirma recomendado_ms(75) == 150
+    afirma excede(401, 200)
+    afirma excede(400, 200) == falso
+    afirma excede(100, 200) == falso
+    afirma presupuesto_total(200, 3) == 1200
+    afirma presupuesto_total(200, 1) == recomendado_ms(200)
+    afirma presupuesto_total(200, 0) == 0
+    afirma recommended_ms(200) == 400
+    afirma total_budget_ms(200, 3) == 1200
+}

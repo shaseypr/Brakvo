@@ -1,0 +1,27 @@
+// brakvo:es
+// modulo: velocidad-viaje | travel-speed | funciones: kmh_a_mph=kmh_to_mph, mph_a_kmh=mph_to_kmh, tiempo_horas=time_hours, distancia=distance
+// Velocidad de viaje: 1 milla = 1.609344 km. Tiempo = distancia/velocidad; distancia = velocidad x horas.
+funcion kmh_a_mph(kmh) { retorna kmh / 1.609344 }
+funcion mph_a_kmh(mph) { retorna mph * 1.609344 }
+funcion tiempo_horas(distancia_km, velocidad_kmh) {
+    si velocidad_kmh <= 0 { retorna 0 }
+    retorna distancia_km / velocidad_kmh
+}
+funcion distancia(velocidad_kmh, horas) { retorna velocidad_kmh * horas }
+sea kmh_to_mph = kmh_a_mph
+sea mph_to_kmh = mph_a_kmh
+sea time_hours = tiempo_horas
+sea distance = distancia
+prueba "velocidad-viaje" {
+    afirma absoluto(kmh_a_mph(1.609344) - 1) < 0.001
+    afirma absoluto(mph_a_kmh(60) - 96.56064) < 0.001
+    afirma absoluto(kmh_a_mph(mph_a_kmh(55)) - 55) < 0.001
+    afirma absoluto(kmh_a_mph(100) - 62.137) < 0.001
+    afirma tiempo_horas(200, 50) == 4
+    afirma tiempo_horas(200, 0) == 0
+    afirma distancia(50, 4) == 200
+    afirma distancia(80, 1.5) == 120
+    afirma tiempo_horas(distancia(60, 2), 60) == 2
+    afirma kmh_to_mph(1.609344) == kmh_a_mph(1.609344)
+    afirma distance(50, 4) == 200
+}

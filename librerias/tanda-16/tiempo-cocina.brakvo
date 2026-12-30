@@ -1,0 +1,35 @@
+// brakvo:es
+// modulo: tiempo-cocina | cooking-time | funciones: minutos_a_horas=minutes_to_hours, por_libra=per_pound, descanso_recomendado=rest_minutes, formato=format
+// Tiempo de cocina: minutos a horas; coccion por libra = libras x minutos_por_libra; descanso 5 min por libra entre 10 y 30; formato h:mm con minutos a dos digitos.
+funcion minutos_a_horas(minutos) { retorna minutos / 60.0 }
+funcion por_libra(libras, minutos_por_libra) {
+    retorna maximo(0, libras) * maximo(0, minutos_por_libra)
+}
+funcion descanso_recomendado(libras) {
+    retorna minimo(30, maximo(10, maximo(0, libras) * 5))
+}
+funcion formato(minutos) {
+    sea total = entero(maximo(0, minutos))
+    sea horas = entero(total / 60)
+    sea resto = total % 60
+    si resto < 10 { retorna texto(horas) + ":0" + texto(resto) }
+    retorna texto(horas) + ":" + texto(resto)
+}
+sea minutes_to_hours = minutos_a_horas
+sea per_pound = por_libra
+sea rest_minutes = descanso_recomendado
+sea format = formato
+prueba "tiempo-cocina" {
+    afirma minutos_a_horas(60) == 1
+    afirma minutos_a_horas(90) == 1.5
+    afirma por_libra(4, 20) == 80
+    afirma por_libra(2.5, 20) == 50
+    afirma descanso_recomendado(1) == 10
+    afirma descanso_recomendado(4) == 20
+    afirma descanso_recomendado(10) == 30
+    afirma formato(90) == "1:30"
+    afirma formato(65) == "1:05"
+    afirma formato(45) == "0:45"
+    afirma minutes_to_hours(120) == 2
+    afirma format(90) == "1:30"
+}

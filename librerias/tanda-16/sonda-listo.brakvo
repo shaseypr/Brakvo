@@ -1,0 +1,21 @@
+// brakvo:es
+// modulo: sonda-listo | readiness-probe | funciones: listo=is_ready, intervalo_segundos=interval_seconds, fallos_para_no_listo=failures_before_not_ready
+// Sonda de listo: listo solo si dependencias y migraciones estan bien. Se revisa cada 5 s y hacen falta 3 fallos seguidos para marcar no listo.
+funcion listo(dependencias_ok, migraciones_ok) { retorna dependencias_ok && migraciones_ok }
+funcion intervalo_segundos() { retorna 5 }
+funcion fallos_para_no_listo() { retorna 3 }
+sea is_ready = listo
+sea interval_seconds = intervalo_segundos
+sea failures_before_not_ready = fallos_para_no_listo
+prueba "sonda-listo" {
+    afirma listo(verdadero, verdadero)
+    afirma listo(verdadero, falso) == falso
+    afirma listo(falso, verdadero) == falso
+    afirma listo(falso, falso) == falso
+    afirma intervalo_segundos() == 5
+    afirma fallos_para_no_listo() == 3
+    afirma intervalo_segundos() * fallos_para_no_listo() == 15
+    afirma is_ready(verdadero, verdadero)
+    afirma interval_seconds() == 5
+    afirma failures_before_not_ready() == 3
+}

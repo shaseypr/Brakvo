@@ -1,0 +1,23 @@
+// brakvo:es
+// modulo: sonda-vivo | liveness-probe | funciones: vivo=is_alive, intervalo_segundos=interval_seconds, fallos_para_reiniciar=failures_before_restart
+// Sonda de vivo: vivo si responde y el latido es reciente (<= 30 s = 3 intervalos de 10 s). Tras 3 fallos seguidos se reinicia.
+funcion intervalo_segundos() { retorna 10 }
+funcion fallos_para_reiniciar() { retorna 3 }
+funcion vivo(responde, segundos_desde_latido) {
+    retorna responde && segundos_desde_latido <= intervalo_segundos() * fallos_para_reiniciar()
+}
+sea is_alive = vivo
+sea interval_seconds = intervalo_segundos
+sea failures_before_restart = fallos_para_reiniciar
+prueba "sonda-vivo" {
+    afirma vivo(verdadero, 0)
+    afirma vivo(verdadero, 30)
+    afirma vivo(verdadero, 31) == falso
+    afirma vivo(falso, 0) == falso
+    afirma vivo(falso, 100) == falso
+    afirma intervalo_segundos() == 10
+    afirma fallos_para_reiniciar() == 3
+    afirma intervalo_segundos() * fallos_para_reiniciar() == 30
+    afirma is_alive(verdadero, 5)
+    afirma interval_seconds() == 10
+}

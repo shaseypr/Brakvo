@@ -5,8 +5,8 @@
  "generado": "2026-12-30",
  "meta": 1506,
  "total": 1514,
- "listos": 775,
- "en_camino": 739,
+ "listos": 875,
+ "en_camino": 639,
  "limite_shard": 500,
  "categorias": [
   {
@@ -35,14 +35,14 @@
    "es": "Web y apps",
    "id": "web",
    "total": 195,
-   "listos": 127
+   "listos": 170
   },
   {
    "en": "Business",
    "es": "Negocios",
    "id": "negocios",
    "total": 189,
-   "listos": 65
+   "listos": 122
   },
   {
    "en": "Data",

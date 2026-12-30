@@ -1,0 +1,51 @@
+// brakvo:es
+// modulo: escala-sol-mayor | g-major-scale | funciones: notas=notes,notas_ingles=english_notes,frecuencias=frequencies,intervalos=intervals,transportar=transpose
+// Escala de Sol mayor (octava 4, La4=440 Hz): 7 notas, frecuencias por fórmula 440*2^((midi-69)/12) vía tabla de semitonos 2^(s/12), intervalos en semitonos y transporte por semitonos.
+
+funcion _tabla() { retorna [1.0, 1.0594630943592953, 1.122462048309373, 1.189207115002721, 1.2599210498948732, 1.3348398541700344, 1.4142135623730951, 1.4983070768766815, 1.5874010519681994, 1.681792830507429, 1.7817974362806785, 1.8877486253633868] }
+funcion _factor(semitonos) {
+    sea s = entero(semitonos)
+    sea f = 1.0
+    mientras s >= 12 { f = f * 2.0
+        s = s - 12 }
+    mientras s < 0 { f = f / 2.0
+        s = s + 12 }
+    retorna f * _tabla()[s]
+}
+funcion notas() { retorna ["Sol", "La", "Si", "Do", "Re", "Mi", "Fa sostenido"] }
+funcion notas_ingles() { retorna ["G", "A", "B", "C", "D", "E", "F#"] }
+funcion intervalos() { retorna [0, 2, 4, 5, 7, 9, 11] }
+funcion frecuencias() {
+    sea r = []
+    para s en intervalos() { r = agregar(r, 391.99543598174927 * _tabla()[s]) }
+    retorna r
+}
+funcion transportar(semitonos) {
+    sea r = []
+    para f en frecuencias() { r = agregar(r, f * _factor(semitonos)) }
+    retorna r
+}
+
+sea notes = notas
+sea english_notes = notas_ingles
+sea frequencies = frecuencias
+sea intervals = intervalos
+sea transpose = transportar
+
+prueba "escala-sol-mayor" {
+    afirma largo(notas()) == 7 && largo(notas_ingles()) == 7 && largo(frecuencias()) == 7
+    afirma notas()[0] == "Sol" && notas()[3] == "Do" && notas()[6] == "Fa sostenido"
+    afirma notas_ingles()[0] == "G" && notas_ingles()[3] == "C" && notas_ingles()[6] == "F#"
+    afirma intervalos() == [0, 2, 4, 5, 7, 9, 11]
+    afirma absoluto(frecuencias()[0] - 392.00) < 0.01
+    afirma absoluto(frecuencias()[6] - 739.99) < 0.01
+    afirma frecuencias()[1] > frecuencias()[0] && frecuencias()[6] > frecuencias()[5]
+    afirma absoluto(frecuencias()[6] / frecuencias()[0] - 1.8877486253633868) < 0.000001
+    afirma transportar(0) == frecuencias()
+    afirma absoluto(transportar(12)[0] - 2 * frecuencias()[0]) < 0.000001
+    afirma absoluto(transportar(-12)[0] - frecuencias()[0] / 2) < 0.000001
+    afirma absoluto(transportar(2)[0] - frecuencias()[1]) < 0.000001
+    afirma notes() == notas() && english_notes() == notas_ingles()
+    afirma intervals() == intervalos() && frequencies() == frecuencias()
+    afirma transpose(12)[0] == transportar(12)[0]
+}

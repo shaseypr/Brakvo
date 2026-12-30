@@ -1,0 +1,91 @@
+// brakvo:es
+// modulo: vcard-contacto | contact-vcard | funciones: vcard=make_vcard, nombre_archivo=file_name, telefono_formato=phone_format, correo_valido=valid_email
+// Tarjeta de contacto vCard (.vcf) para guardar en el telefono: vcard(nombre, telefono, correo, negocio) texto vCard 3.0 listo; nombre_archivo(nombre) "ana-perez.vcf"; telefono_formato(numero) "(787) 555-0100" desde 10 digitos; correo_valido(correo) chequeo basico con @ y punto despues.
+funcion _solo_digitos(texto_base) {
+    sea resultado = ""
+    para i en 0..largo(texto_base) {
+        sea c = texto_base[i]
+        si c >= "0" && c <= "9" { resultado = resultado + c }
+    }
+    retorna resultado
+}
+funcion vcard(nombre, telefono, correo, negocio) {
+    sea digitos = _solo_digitos(telefono)
+    si largo(digitos) == 10 { digitos = "1" + digitos }
+    sea lineas = "BEGIN:VCARD\nVERSION:3.0\nFN:" + nombre
+    si largo(negocio) > 0 { lineas = lineas + "\nORG:" + negocio }
+    lineas = lineas + "\nTEL;TYPE=CELL:+" + digitos
+    si largo(correo) > 0 { lineas = lineas + "\nEMAIL:" + correo }
+    retorna lineas + "\nEND:VCARD"
+}
+funcion nombre_archivo(nombre) {
+    sea resultado = ""
+    sea guion_pendiente = falso
+    para i en 0..largo(nombre) {
+        sea c = nombre[i]
+        sea mayus = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+        sea minus = "abcdefghijklmnopqrstuvwxyz"
+        para j en 0..26 {
+            si c == mayus[j] { c = minus[j] }
+        }
+        si c == "á" { c = "a" }
+        si c == "é" { c = "e" }
+        si c == "í" { c = "i" }
+        si c == "ó" { c = "o" }
+        si c == "ú" { c = "u" }
+        si c == "ñ" { c = "n" }
+        si (c >= "a" && c <= "z") || (c >= "0" && c <= "9") {
+            si guion_pendiente && largo(resultado) > 0 { resultado = resultado + "-" }
+            guion_pendiente = falso
+            resultado = resultado + c
+        } sino {
+            guion_pendiente = verdadero
+        }
+    }
+    retorna resultado + ".vcf"
+}
+funcion telefono_formato(numero) {
+    sea digitos = _solo_digitos(numero)
+    si largo(digitos) == 11 && digitos[0] == "1" {
+        sea recortado = ""
+        para i en 1..11 { recortado = recortado + digitos[i] }
+        digitos = recortado
+    }
+    si largo(digitos) != 10 { retorna numero }
+    sea area = digitos[0] + digitos[1] + digitos[2]
+    sea medio = digitos[3] + digitos[4] + digitos[5]
+    sea fin = digitos[6] + digitos[7] + digitos[8] + digitos[9]
+    retorna "(" + area + ") " + medio + "-" + fin
+}
+funcion correo_valido(correo) {
+    sea arroba = -1
+    para i en 0..largo(correo) {
+        si correo[i] == "@" { arroba = i }
+    }
+    si arroba <= 0 { retorna falso }
+    sea punto = falso
+    para i en (arroba + 1)..largo(correo) {
+        si correo[i] == "." && i > arroba + 1 && i < largo(correo) - 1 { punto = verdadero }
+    }
+    retorna punto
+}
+sea make_vcard = vcard
+sea file_name = nombre_archivo
+sea phone_format = telefono_formato
+sea valid_email = correo_valido
+prueba "vcard-contacto" {
+    afirma vcard("Ana Perez", "787-555-0100", "ana@ejemplo.com", "Tienda Ana") == "BEGIN:VCARD\nVERSION:3.0\nFN:Ana Perez\nORG:Tienda Ana\nTEL;TYPE=CELL:+17875550100\nEMAIL:ana@ejemplo.com\nEND:VCARD"
+    afirma vcard("Luis", "9395550101", "", "") == "BEGIN:VCARD\nVERSION:3.0\nFN:Luis\nTEL;TYPE=CELL:+19395550101\nEND:VCARD"
+    afirma nombre_archivo("Ana Pérez") == "ana-perez.vcf"
+    afirma nombre_archivo("José Luis") == "jose-luis.vcf"
+    afirma telefono_formato("7875550100") == "(787) 555-0100"
+    afirma telefono_formato("+1 (939) 555-0101") == "(939) 555-0101"
+    afirma correo_valido("ana@ejemplo.com")
+    afirma correo_valido("anaejemplo.com") == falso
+    afirma correo_valido("ana@ejemplo") == falso
+    afirma correo_valido("@ejemplo.com") == falso
+    afirma file_name("María") == "maria.vcf"
+    afirma phone_format("7875550100") == "(787) 555-0100"
+    afirma valid_email("a@b.co")
+    afirma make_vcard("Ana", "7875550100", "", "") == "BEGIN:VCARD\nVERSION:3.0\nFN:Ana\nTEL;TYPE=CELL:+17875550100\nEND:VCARD"
+}

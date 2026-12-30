@@ -1,0 +1,36 @@
+// brakvo:es
+// modulo: viajes-equipaje-peso | luggage-weight | funciones: kg_a_libras=kg_to_pounds, libras_a_kg=pounds_to_kg, exceso_kg=excess_kg, cabe_en_limite=within_limit, cargo_exceso=excess_fee
+// Peso de equipaje: conversion kg/libras (1 kg = 2.20462 lb), exceso sobre el limite de la aerolinea, si cabe en el limite y cargo estimado por kilo extra. Verifica siempre el limite real de tu vuelo.
+funcion kg_a_libras(kg) {
+    retorna kg * 2.20462
+}
+funcion libras_a_kg(libras) {
+    retorna libras / 2.20462
+}
+funcion exceso_kg(peso_kg, limite_kg) {
+    si peso_kg <= limite_kg { retorna 0 }
+    retorna peso_kg - limite_kg
+}
+funcion cabe_en_limite(peso_kg, limite_kg) {
+    retorna peso_kg <= limite_kg
+}
+funcion cargo_exceso(peso_kg, limite_kg, precio_por_kg) {
+    retorna exceso_kg(peso_kg, limite_kg) * precio_por_kg
+}
+sea kg_to_pounds = kg_a_libras
+sea pounds_to_kg = libras_a_kg
+sea excess_kg = exceso_kg
+sea within_limit = cabe_en_limite
+sea excess_fee = cargo_exceso
+prueba "viajes-equipaje-peso" {
+    afirma absoluto(kg_a_libras(23) - 50.7063) < 0.001
+    afirma absoluto(libras_a_kg(50) - 22.6796) < 0.001
+    afirma exceso_kg(25, 23) == 2
+    afirma exceso_kg(20, 23) == 0
+    afirma cabe_en_limite(23, 23)
+    afirma cabe_en_limite(24, 23) == falso
+    afirma cargo_exceso(25, 23, 10) == 20
+    afirma cargo_exceso(20, 23, 10) == 0
+    afirma absoluto(kg_to_pounds(10) - 22.0462) < 0.001
+    afirma within_limit(7, 10)
+}

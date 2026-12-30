@@ -1,0 +1,32 @@
+// brakvo:es
+// modulo: viajes-presupuesto-diario | daily-travel-budget | funciones: presupuesto_por_dia=budget_per_day, gasto_promedio_diario=average_daily_spend, restante_por_dia=remaining_per_day, estado_presupuesto=budget_status
+// Presupuesto de viaje por dia: reparto del total entre los dias, promedio gastado, cuanto queda por dia restante, y estado comparando lo gastado con lo esperado a esta altura (en_ruta, justo si te pasas hasta 10%, excedido si mas).
+funcion presupuesto_por_dia(total, dias) {
+    retorna total / dias
+}
+funcion gasto_promedio_diario(gastado, dias_transcurridos) {
+    retorna gastado / dias_transcurridos
+}
+funcion restante_por_dia(total, gastado, dias_restantes) {
+    retorna (total - gastado) / dias_restantes
+}
+funcion estado_presupuesto(total, gastado, dias_total, dias_transcurridos) {
+    sea esperado = total * dias_transcurridos / dias_total
+    si gastado <= esperado { retorna "en_ruta" }
+    si gastado <= esperado * 1.1 { retorna "justo" }
+    retorna "excedido"
+}
+sea budget_per_day = presupuesto_por_dia
+sea average_daily_spend = gasto_promedio_diario
+sea remaining_per_day = restante_por_dia
+sea budget_status = estado_presupuesto
+prueba "viajes-presupuesto-diario" {
+    afirma absoluto(presupuesto_por_dia(1000, 10) - 100) < 0.001
+    afirma absoluto(gasto_promedio_diario(450, 5) - 90) < 0.001
+    afirma absoluto(restante_por_dia(1000, 400, 5) - 120) < 0.001
+    afirma estado_presupuesto(1000, 400, 10, 5) == "en_ruta"
+    afirma estado_presupuesto(1000, 540, 10, 5) == "justo"
+    afirma estado_presupuesto(1000, 600, 10, 5) == "excedido"
+    afirma absoluto(budget_per_day(700, 7) - 100) < 0.001
+    afirma budget_status(1000, 500, 10, 5) == "en_ruta"
+}

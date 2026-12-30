@@ -1,0 +1,42 @@
+// brakvo:es
+// modulo: texto-redes-limites | social-text-limits | funciones: limite_plataforma=platform_limit, cabe=fits, restantes=characters_left, porcentaje_usado=percent_used
+// Limites de texto por plataforma (caracteres): x 280, threads 500, instagram 2200, tiktok 2200, facebook 63206; desconocida 0. cabe compara el largo del texto con el limite. restantes = limite - largo. porcentaje_usado = largo/limite*100.
+funcion limite_plataforma(plataforma) {
+    si plataforma == "x" { retorna 280 }
+    si plataforma == "threads" { retorna 500 }
+    si plataforma == "instagram" { retorna 2200 }
+    si plataforma == "tiktok" { retorna 2200 }
+    si plataforma == "facebook" { retorna 63206 }
+    retorna 0
+}
+funcion cabe(texto_pub, plataforma) {
+    sea limite = limite_plataforma(plataforma)
+    retorna limite > 0 && largo(texto_pub) <= limite
+}
+funcion restantes(texto_pub, plataforma) {
+    retorna limite_plataforma(plataforma) - largo(texto_pub)
+}
+funcion porcentaje_usado(texto_pub, plataforma) {
+    sea limite = limite_plataforma(plataforma)
+    si limite <= 0 { retorna 0 }
+    retorna largo(texto_pub) / limite * 100
+}
+sea platform_limit = limite_plataforma
+sea fits = cabe
+sea characters_left = restantes
+sea percent_used = porcentaje_usado
+prueba "texto-redes-limites" {
+    afirma limite_plataforma("x") == 280
+    afirma limite_plataforma("threads") == 500
+    afirma limite_plataforma("instagram") == 2200
+    afirma limite_plataforma("otra_red") == 0
+    afirma cabe("hola", "x") == verdadero
+    afirma cabe("hola", "otra_red") == falso
+    afirma restantes("hola", "x") == 276
+    afirma restantes("hola", "threads") == 496
+    afirma absoluto(porcentaje_usado("hola", "x") - 1.4286) < 0.001
+    afirma porcentaje_usado("hola", "otra_red") == 0
+    afirma platform_limit("x") == 280
+    afirma fits("hola", "x") == verdadero
+    afirma characters_left("hola", "x") == 276
+}

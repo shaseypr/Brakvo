@@ -1,0 +1,31 @@
+// brakvo:es
+// modulo: salud-proteina-diaria | daily-protein | funciones: proteina_gramos=protein_grams, proteina_por_comida=protein_per_meal, gramos_por_kg_objetivo=grams_per_kg_for_goal, calorias_proteina=protein_calories
+// Proteina diaria con fines educativos, sin diagnostico: gramos = peso kg por gramos por kg. Referencias generales: mantener 0.8, activo 1.6, fuerza 2.0 g/kg. Cada gramo de proteina aporta unas 4 calorias. Consulta a un profesional para tu caso.
+funcion proteina_gramos(peso_kg, gramos_por_kg) {
+    retorna peso_kg * gramos_por_kg
+}
+funcion proteina_por_comida(total_gramos, comidas) {
+    retorna total_gramos / comidas
+}
+funcion gramos_por_kg_objetivo(objetivo) {
+    si objetivo == "activo" { retorna 1.6 }
+    si objetivo == "fuerza" { retorna 2.0 }
+    retorna 0.8
+}
+funcion calorias_proteina(gramos) {
+    retorna gramos * 4
+}
+sea protein_grams = proteina_gramos
+sea protein_per_meal = proteina_por_comida
+sea grams_per_kg_for_goal = gramos_por_kg_objetivo
+sea protein_calories = calorias_proteina
+prueba "salud-proteina-diaria" {
+    afirma absoluto(proteina_gramos(80, 1.6) - 128) < 0.001
+    afirma absoluto(proteina_gramos(70, 0.8) - 56) < 0.001
+    afirma absoluto(proteina_por_comida(128, 4) - 32) < 0.001
+    afirma absoluto(gramos_por_kg_objetivo("fuerza") - 2.0) < 0.001
+    afirma absoluto(gramos_por_kg_objetivo("mantener") - 0.8) < 0.001
+    afirma calorias_proteina(128) == 512
+    afirma absoluto(protein_grams(80, grams_per_kg_for_goal("activo")) - 128) < 0.001
+    afirma protein_calories(50) == 200
+}

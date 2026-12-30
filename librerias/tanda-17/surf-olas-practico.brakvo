@@ -1,0 +1,36 @@
+// brakvo:es
+// modulo: surf-olas-practico | practical-surf-waves | funciones: altura_pies=height_feet, calidad_periodo=period_quality, energia_relativa=relative_energy, tabla_recomendada=recommended_board
+// Surf practico: altura en pies = metros*3.28084. calidad_periodo: menos de 6 s flojo, menos de 10 bueno, si no excelente. energia_relativa = altura^2 x periodo (comparar dias). tabla_recomendada segun altura: menos de 0.6 m longboard, menos de 1.5 funboard, si no shortboard.
+funcion altura_pies(metros) { retorna metros * 3.28084 }
+funcion calidad_periodo(segundos) {
+    si segundos < 6 { retorna "flojo" }
+    si segundos < 10 { retorna "bueno" }
+    retorna "excelente"
+}
+funcion energia_relativa(altura_m, periodo_seg) {
+    retorna altura_m * altura_m * periodo_seg
+}
+funcion tabla_recomendada(altura_m) {
+    si altura_m < 0.6 { retorna "longboard" }
+    si altura_m < 1.5 { retorna "funboard" }
+    retorna "shortboard"
+}
+sea height_feet = altura_pies
+sea period_quality = calidad_periodo
+sea relative_energy = energia_relativa
+sea recommended_board = tabla_recomendada
+prueba "surf-olas-practico" {
+    afirma absoluto(altura_pies(1) - 3.28084) < 0.001
+    afirma absoluto(altura_pies(2) - 6.56168) < 0.001
+    afirma calidad_periodo(5) == "flojo"
+    afirma calidad_periodo(8) == "bueno"
+    afirma calidad_periodo(12) == "excelente"
+    afirma energia_relativa(2, 10) == 40
+    afirma energia_relativa(1, 8) == 8
+    afirma tabla_recomendada(0.4) == "longboard"
+    afirma tabla_recomendada(1) == "funboard"
+    afirma tabla_recomendada(2) == "shortboard"
+    afirma absoluto(height_feet(1) - 3.28084) < 0.001
+    afirma period_quality(12) == "excelente"
+    afirma recommended_board(2) == "shortboard"
+}

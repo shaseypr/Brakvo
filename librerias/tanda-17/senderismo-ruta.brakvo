@@ -1,0 +1,34 @@
+// brakvo:es
+// modulo: senderismo-ruta | hiking-route | funciones: tiempo_horas=hours_needed, ritmo_min_km=pace_min_km, agua_litros=water_liters, dificultad=difficulty
+// Senderismo: tiempo_horas usa la regla de Naismith (km/5 + desnivel_m/600). ritmo_min_km = minutos/km. agua_litros = horas x litros por hora. dificultad suma km + desnivel/100: menos de 10 facil, menos de 20 moderada, si no dificil.
+funcion tiempo_horas(km, desnivel_m) { retorna km / 5 + desnivel_m / 600 }
+funcion ritmo_min_km(km, minutos) {
+    si km <= 0 { retorna 0 }
+    retorna minutos / km
+}
+funcion agua_litros(horas, litros_por_hora) { retorna horas * litros_por_hora }
+funcion dificultad(km, desnivel_m) {
+    sea puntaje = km + desnivel_m / 100
+    si puntaje < 10 { retorna "facil" }
+    si puntaje < 20 { retorna "moderada" }
+    retorna "dificil"
+}
+sea hours_needed = tiempo_horas
+sea pace_min_km = ritmo_min_km
+sea water_liters = agua_litros
+sea difficulty = dificultad
+prueba "senderismo-ruta" {
+    afirma tiempo_horas(10, 600) == 3
+    afirma tiempo_horas(5, 0) == 1
+    afirma tiempo_horas(0, 0) == 0
+    afirma ritmo_min_km(10, 120) == 12
+    afirma ritmo_min_km(0, 120) == 0
+    afirma agua_litros(3, 0.5) == 1.5
+    afirma agua_litros(4, 0.75) == 3
+    afirma dificultad(5, 200) == "facil"
+    afirma dificultad(12, 500) == "moderada"
+    afirma dificultad(20, 1000) == "dificil"
+    afirma hours_needed(10, 600) == 3
+    afirma water_liters(3, 0.5) == 1.5
+    afirma difficulty(5, 200) == "facil"
+}

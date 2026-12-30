@@ -1,0 +1,39 @@
+// brakvo:es
+// modulo: salud-imc-educativo | educational-bmi | funciones: imc=bmi, rango_educativo=educational_range, peso_para_imc=weight_for_bmi, libras_a_kg=pounds_to_kg, pulgadas_a_metros=inches_to_meters
+// Indice de masa corporal con fines educativos, sin diagnostico: imc = kg / m^2. rango_educativo usa los cortes de referencia comunes en adultos (18.5, 25, 30) solo como referencia general; no dice nada de tu salud individual. Consulta a un profesional de salud.
+funcion imc(peso_kg, altura_m) {
+    retorna peso_kg / (altura_m * altura_m)
+}
+funcion rango_educativo(valor_imc) {
+    si valor_imc < 18.5 { retorna "bajo_referencia" }
+    si valor_imc < 25 { retorna "en_referencia" }
+    si valor_imc < 30 { retorna "sobre_referencia" }
+    retorna "muy_sobre_referencia"
+}
+funcion peso_para_imc(imc_objetivo, altura_m) {
+    retorna imc_objetivo * altura_m * altura_m
+}
+funcion libras_a_kg(libras) {
+    retorna libras / 2.20462
+}
+funcion pulgadas_a_metros(pulgadas) {
+    retorna pulgadas * 0.0254
+}
+sea bmi = imc
+sea educational_range = rango_educativo
+sea weight_for_bmi = peso_para_imc
+sea pounds_to_kg = libras_a_kg
+sea inches_to_meters = pulgadas_a_metros
+prueba "salud-imc-educativo" {
+    afirma absoluto(imc(70, 1.75) - 22.8571) < 0.001
+    afirma absoluto(imc(90, 1.8) - 27.7778) < 0.001
+    afirma rango_educativo(17) == "bajo_referencia"
+    afirma rango_educativo(22) == "en_referencia"
+    afirma rango_educativo(27) == "sobre_referencia"
+    afirma rango_educativo(32) == "muy_sobre_referencia"
+    afirma absoluto(peso_para_imc(22, 1.75) - 67.375) < 0.001
+    afirma absoluto(libras_a_kg(154) - 69.8532) < 0.001
+    afirma absoluto(pulgadas_a_metros(69) - 1.7526) < 0.001
+    afirma absoluto(bmi(70, 1.75) - imc(70, 1.75)) < 0.001
+    afirma educational_range(24.9) == "en_referencia"
+}

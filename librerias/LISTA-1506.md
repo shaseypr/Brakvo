@@ -1,15 +1,15 @@
 # Lista priorizada de librerías Brakvo (claim 1,506)
 
-> **Estado real: 1075 implementadas** (25 del editor tanda-01 + 25 tanda-02 + 25 tanda-03  + 100 tanda-04 + 100 tanda-05 + 100 tanda-06 + 100 tanda-07  + 100 tanda-08 + 100 tanda-09 + 100 tanda-10 + 100 tanda-11 + 100 tanda-12 + 100 tanda-13 en Brakvo puro).
+> **Estado real: 1175 implementadas** (25 del editor tanda-01 + 25 tanda-02 + 25 tanda-03  + 100 tanda-04 + 100 tanda-05 + 100 tanda-06 + 100 tanda-07  + 100 tanda-08 + 100 tanda-09 + 100 tanda-10 + 100 tanda-11 + 100 tanda-12 + 100 tanda-13 + 100 tanda-14 en Brakvo puro).
 > Todo lo demás está **pendiente**, aunque `registro/catalogo.json` diga
 > `estado: "listo"` en sus 1,506 entradas: ese campo no prueba que el
 > módulo exista en el editor.
 
 - Catálogo (`registro/catalogo.json`): **1514** entradas.
-- Implementadas: **1075** (tanda-01 editor 25 + tanda-02 Brakvo 25 + tanda-03 Brakvo 25 + tanda-04 Brakvo 100 + tanda-05 Brakvo 100 + tanda-06 Brakvo 100 + tanda-07 Brakvo 100 + tanda-08 Brakvo 100 + tanda-09 Brakvo 100 + tanda-10 Brakvo 100 + tanda-11 Brakvo 100 + tanda-12 Brakvo 100 + tanda-13 Brakvo 100), todas en el catálogo.
-- Pendientes del catálogo: **439**.
+- Implementadas: **1175** (tanda-01 editor 25 + tanda-02 Brakvo 25 + tanda-03 Brakvo 25 + tanda-04 Brakvo 100 + tanda-05 Brakvo 100 + tanda-06 Brakvo 100 + tanda-07 Brakvo 100 + tanda-08 Brakvo 100 + tanda-09 Brakvo 100 + tanda-10 Brakvo 100 + tanda-11 Brakvo 100 + tanda-12 Brakvo 100 + tanda-13 Brakvo 100 + tanda-14 Brakvo 100), todas en el catálogo.
+- Pendientes del catálogo: **339**.
 - Filas únicas en esta lista: **1514**
-  (1075 + 439); la meta anunciada sigue siendo 1,506.
+  (1175 + 339); la meta anunciada sigue siendo 1,506.
 - Prioridad: primero la tanda-01 en orden del editor; después el resto
   del catálogo en su orden original, agrupado en tandas (25, 25, 25 y luego 100).
 - Regenerar: `node librerias/generar-lista.mjs` · Datos: `LISTA-1506.json`
@@ -1092,106 +1092,106 @@
 | 1073 | `pocion-fuerza` | `strength-potion` | Juegos | Pocion de fuerza: efecto y precio por nivel, duracion y cuando puede reusarse. | implementada-tanda-13 | tanda-13 | 1065 |
 | 1074 | `pocion-escudo` | `shield-potion` | Juegos | Pocion de escudo: efecto y precio por nivel, duracion y cuando puede reusarse. | implementada-tanda-13 | tanda-13 | 1066 |
 | 1075 | `pocion-antidoto` | `antidote-potion` | Juegos | Pocion de antidoto: efecto y precio por nivel, duracion y cuando puede reusarse. | implementada-tanda-13 | tanda-13 | 1067 |
-| 1076 | `hechizo-fuego` | `fire-spell` | Juegos | Hechizo de fuego: dano por nivel contra resistencia, costo de mana y DPS con efecto continuo. | pendiente | tanda-14 | 1068 |
-| 1077 | `hechizo-hielo` | `ice-spell` | Juegos | Hechizo de hielo: dano por nivel contra resistencia, costo de mana y DPS con efecto continuo. | pendiente | tanda-14 | 1069 |
-| 1078 | `hechizo-rayo` | `lightning-spell` | Juegos | Hechizo de rayo: dano por nivel contra resistencia, costo de mana y DPS con efecto continuo. | pendiente | tanda-14 | 1070 |
-| 1079 | `hechizo-tierra` | `earth-spell` | Juegos | Hechizo de tierra: dano por nivel contra resistencia, costo de mana y DPS con efecto continuo. | pendiente | tanda-14 | 1071 |
-| 1080 | `hechizo-agua` | `water-spell` | Juegos | Hechizo de agua: dano por nivel contra resistencia, costo de mana y DPS con efecto continuo. | pendiente | tanda-14 | 1072 |
-| 1081 | `hechizo-viento` | `wind-spell` | Juegos | Hechizo de viento: dano por nivel contra resistencia, costo de mana y DPS con efecto continuo. | pendiente | tanda-14 | 1073 |
-| 1082 | `hechizo-luz` | `light-spell` | Juegos | Hechizo de luz: dano por nivel contra resistencia, costo de mana y DPS con efecto continuo. | pendiente | tanda-14 | 1074 |
-| 1083 | `hechizo-sombra` | `shadow-spell` | Juegos | Hechizo de sombra: dano por nivel contra resistencia, costo de mana y DPS con efecto continuo. | pendiente | tanda-14 | 1075 |
-| 1084 | `rareza-comun` | `common-rarity` | Juegos | Rareza comun: probabilidad 0.55, multiplicadores de estadisticas y precio, y color. | pendiente | tanda-14 | 1076 |
-| 1085 | `rareza-poco-comun` | `uncommon-rarity` | Juegos | Rareza poco-comun: probabilidad 0.25, multiplicadores de estadisticas y precio, y color. | pendiente | tanda-14 | 1077 |
-| 1086 | `rareza-rara` | `rare-rarity` | Juegos | Rareza rara: probabilidad 0.12, multiplicadores de estadisticas y precio, y color. | pendiente | tanda-14 | 1078 |
-| 1087 | `rareza-epica` | `epic-rarity` | Juegos | Rareza epica: probabilidad 0.055, multiplicadores de estadisticas y precio, y color. | pendiente | tanda-14 | 1079 |
-| 1088 | `rareza-legendaria` | `legendary-rarity` | Juegos | Rareza legendaria: probabilidad 0.02, multiplicadores de estadisticas y precio, y color. | pendiente | tanda-14 | 1080 |
-| 1089 | `rareza-mitica` | `mythic-rarity` | Juegos | Rareza mitica: probabilidad 0.005, multiplicadores de estadisticas y precio, y color. | pendiente | tanda-14 | 1081 |
-| 1090 | `botin-cofre` | `chest-loot` | Juegos | Tabla de botin de cofre por pesos: probabilidad de cada premio y valor esperado. | pendiente | tanda-14 | 1082 |
-| 1091 | `botin-jefe` | `boss-loot` | Juegos | Tabla de botin de jefe por pesos: probabilidad de cada premio y valor esperado. | pendiente | tanda-14 | 1083 |
-| 1092 | `botin-mazmorra` | `dungeon-loot` | Juegos | Tabla de botin de mazmorra por pesos: probabilidad de cada premio y valor esperado. | pendiente | tanda-14 | 1084 |
-| 1093 | `mision-caza` | `hunt-quest` | Juegos | Mision de caza: objetivo, recompensa y progreso segun nivel del jugador. | pendiente | tanda-14 | 1085 |
-| 1094 | `mision-recoleccion` | `gathering-quest` | Juegos | Mision de recoleccion: objetivo, recompensa y progreso segun nivel del jugador. | pendiente | tanda-14 | 1086 |
-| 1095 | `mision-escolta` | `escort-quest` | Juegos | Mision de escolta: objetivo, recompensa y progreso segun nivel del jugador. | pendiente | tanda-14 | 1087 |
-| 1096 | `mision-entrega` | `delivery-quest` | Juegos | Mision de entrega: objetivo, recompensa y progreso segun nivel del jugador. | pendiente | tanda-14 | 1088 |
-| 1097 | `mision-exploracion` | `exploration-quest` | Juegos | Mision de exploracion: objetivo, recompensa y progreso segun nivel del jugador. | pendiente | tanda-14 | 1089 |
-| 1098 | `mision-defensa` | `defense-quest` | Juegos | Mision de defensa: objetivo, recompensa y progreso segun nivel del jugador. | pendiente | tanda-14 | 1090 |
-| 1099 | `logro-combate` | `combat-achievement` | Juegos | Logros de combate por umbrales [10, 50, 200, 1000]: nivel alcanzado, siguiente meta y puntos. | pendiente | tanda-14 | 1091 |
-| 1100 | `logro-exploracion` | `exploration-achievement` | Juegos | Logros de exploracion por umbrales [5, 25, 100, 300]: nivel alcanzado, siguiente meta y puntos. | pendiente | tanda-14 | 1092 |
-| 1101 | `logro-coleccion` | `collection-achievement` | Juegos | Logros de coleccion por umbrales [10, 40, 120, 400]: nivel alcanzado, siguiente meta y puntos. | pendiente | tanda-14 | 1093 |
-| 1102 | `logro-velocidad` | `speed-achievement` | Juegos | Logros de velocidad por umbrales [1, 5, 20, 60]: nivel alcanzado, siguiente meta y puntos. | pendiente | tanda-14 | 1094 |
-| 1103 | `logro-artesania` | `crafting-achievement` | Juegos | Logros de artesania por umbrales [5, 30, 150, 600]: nivel alcanzado, siguiente meta y puntos. | pendiente | tanda-14 | 1095 |
-| 1104 | `puntuacion-beisbol` | `baseball-scoring` | Juegos | Puntuacion de beisbol: puntos por eventos ['carrera', 'jonron', 'ponche'], ganador, diferencia y empate. | pendiente | tanda-14 | 1096 |
-| 1105 | `puntuacion-tenis` | `tennis-scoring` | Juegos | Puntuacion de tenis: puntos por eventos ['juego', 'set', 'ace'], ganador, diferencia y empate. | pendiente | tanda-14 | 1097 |
-| 1106 | `puntuacion-voleibol` | `volleyball-scoring` | Juegos | Puntuacion de voleibol: puntos por eventos ['punto', 'bloqueo', 'saque_directo'], ganador, diferencia y empate. | pendiente | tanda-14 | 1098 |
-| 1107 | `puntuacion-poker` | `poker-scoring` | Juegos | Puntuacion de poker: puntos por eventos ['pareja', 'trio', 'escalera', 'color', 'full', 'poker'], ganador, diferencia y empate. | pendiente | tanda-14 | 1099 |
-| 1108 | `puntuacion-blackjack` | `blackjack-scoring` | Juegos | Puntuacion de blackjack: puntos por eventos ['natural', 'ganada', 'empate'], ganador, diferencia y empate. | pendiente | tanda-14 | 1100 |
-| 1109 | `puntuacion-bolos` | `bowling-scoring` | Juegos | Puntuacion de bolos: puntos por eventos ['chuza', 'semipleno', 'tiro'], ganador, diferencia y empate. | pendiente | tanda-14 | 1101 |
-| 1110 | `generador-nivel-bosque` | `forest-level-generator` | Juegos | Generador de niveles de bosque con semilla: mapa reproducible, conteos, dificultad y recursos. | pendiente | tanda-14 | 1102 |
-| 1111 | `generador-nivel-desierto` | `desert-level-generator` | Juegos | Generador de niveles de desierto con semilla: mapa reproducible, conteos, dificultad y recursos. | pendiente | tanda-14 | 1103 |
-| 1112 | `generador-nivel-nieve` | `snow-level-generator` | Juegos | Generador de niveles de nieve con semilla: mapa reproducible, conteos, dificultad y recursos. | pendiente | tanda-14 | 1104 |
-| 1113 | `generador-nivel-volcan` | `volcano-level-generator` | Juegos | Generador de niveles de volcan con semilla: mapa reproducible, conteos, dificultad y recursos. | pendiente | tanda-14 | 1105 |
-| 1114 | `generador-nivel-playa` | `beach-level-generator` | Juegos | Generador de niveles de playa con semilla: mapa reproducible, conteos, dificultad y recursos. | pendiente | tanda-14 | 1106 |
-| 1115 | `generador-nivel-cueva` | `cave-level-generator` | Juegos | Generador de niveles de cueva con semilla: mapa reproducible, conteos, dificultad y recursos. | pendiente | tanda-14 | 1107 |
-| 1116 | `generador-nivel-pantano` | `swamp-level-generator` | Juegos | Generador de niveles de pantano con semilla: mapa reproducible, conteos, dificultad y recursos. | pendiente | tanda-14 | 1108 |
-| 1117 | `palabras-animales-domesticos` | `domestic-animals-words` | Educación | Vocabulario español-inglés de animales domésticos: 10 palabras, traducción y quiz con semilla. | pendiente | tanda-14 | 1109 |
-| 1118 | `palabras-animales-salvajes` | `wild-animals-words` | Educación | Vocabulario español-inglés de animales salvajes: 10 palabras, traducción y quiz con semilla. | pendiente | tanda-14 | 1110 |
-| 1119 | `palabras-aves` | `birds-words` | Educación | Vocabulario español-inglés de aves: 10 palabras, traducción y quiz con semilla. | pendiente | tanda-14 | 1111 |
-| 1120 | `palabras-peces` | `fish-words` | Educación | Vocabulario español-inglés de peces: 10 palabras, traducción y quiz con semilla. | pendiente | tanda-14 | 1112 |
-| 1121 | `palabras-insectos` | `insects-words` | Educación | Vocabulario español-inglés de insectos: 10 palabras, traducción y quiz con semilla. | pendiente | tanda-14 | 1113 |
-| 1122 | `palabras-frutas` | `fruits-words` | Educación | Vocabulario español-inglés de frutas: 10 palabras, traducción y quiz con semilla. | pendiente | tanda-14 | 1114 |
-| 1123 | `palabras-vegetales` | `vegetables-words` | Educación | Vocabulario español-inglés de vegetales: 10 palabras, traducción y quiz con semilla. | pendiente | tanda-14 | 1115 |
-| 1124 | `palabras-comidas` | `foods-words` | Educación | Vocabulario español-inglés de comidas: 10 palabras, traducción y quiz con semilla. | pendiente | tanda-14 | 1116 |
-| 1125 | `palabras-bebidas` | `drinks-words` | Educación | Vocabulario español-inglés de bebidas: 10 palabras, traducción y quiz con semilla. | pendiente | tanda-14 | 1117 |
-| 1126 | `palabras-cuerpo` | `body-words` | Educación | Vocabulario español-inglés de partes del cuerpo: 10 palabras, traducción y quiz con semilla. | pendiente | tanda-14 | 1118 |
-| 1127 | `palabras-ropa` | `clothing-words` | Educación | Vocabulario español-inglés de ropa: 10 palabras, traducción y quiz con semilla. | pendiente | tanda-14 | 1119 |
-| 1128 | `palabras-habitaciones-casa` | `house-rooms-words` | Educación | Vocabulario español-inglés de habitaciones de la casa: 10 palabras, traducción y quiz con semilla. | pendiente | tanda-14 | 1120 |
-| 1129 | `palabras-utiles-escuela` | `school-supplies-words` | Educación | Vocabulario español-inglés de útiles de la escuela: 10 palabras, traducción y quiz con semilla. | pendiente | tanda-14 | 1121 |
-| 1130 | `palabras-transporte` | `transportation-words` | Educación | Vocabulario español-inglés de transporte: 10 palabras, traducción y quiz con semilla. | pendiente | tanda-14 | 1122 |
-| 1131 | `palabras-profesiones` | `professions-words` | Educación | Vocabulario español-inglés de profesiones: 10 palabras, traducción y quiz con semilla. | pendiente | tanda-14 | 1123 |
-| 1132 | `palabras-clima` | `weather-words` | Educación | Vocabulario español-inglés de clima: 10 palabras, traducción y quiz con semilla. | pendiente | tanda-14 | 1124 |
-| 1133 | `palabras-naturaleza` | `nature-words` | Educación | Vocabulario español-inglés de naturaleza: 10 palabras, traducción y quiz con semilla. | pendiente | tanda-14 | 1125 |
-| 1134 | `palabras-deportes` | `sports-words` | Educación | Vocabulario español-inglés de deportes: 10 palabras, traducción y quiz con semilla. | pendiente | tanda-14 | 1126 |
-| 1135 | `palabras-instrumentos` | `instruments-words` | Educación | Vocabulario español-inglés de instrumentos musicales: 10 palabras, traducción y quiz con semilla. | pendiente | tanda-14 | 1127 |
-| 1136 | `palabras-tecnologia-basica` | `basic-technology-words` | Educación | Vocabulario español-inglés de tecnología básica: 10 palabras, traducción y quiz con semilla. | pendiente | tanda-14 | 1128 |
-| 1137 | `palabras-emociones` | `emotions-words` | Educación | Vocabulario español-inglés de emociones: 10 palabras, traducción y quiz con semilla. | pendiente | tanda-14 | 1129 |
-| 1138 | `palabras-familia` | `family-words` | Educación | Vocabulario español-inglés de familia: 10 palabras, traducción y quiz con semilla. | pendiente | tanda-14 | 1130 |
-| 1139 | `palabras-dias-y-meses` | `days-and-months-words` | Educación | Vocabulario español-inglés de días y meses: 10 palabras, traducción y quiz con semilla. | pendiente | tanda-14 | 1131 |
-| 1140 | `palabras-herramientas` | `tools-words` | Educación | Vocabulario español-inglés de herramientas: 10 palabras, traducción y quiz con semilla. | pendiente | tanda-14 | 1132 |
-| 1141 | `palabras-mar-y-playa` | `sea-and-beach-words` | Educación | Vocabulario español-inglés de mar y playa: 10 palabras, traducción y quiz con semilla. | pendiente | tanda-14 | 1133 |
-| 1142 | `palabras-granja` | `farm-words` | Educación | Vocabulario español-inglés de granja: 10 palabras, traducción y quiz con semilla. | pendiente | tanda-14 | 1134 |
-| 1143 | `palabras-espacio` | `space-words` | Educación | Vocabulario español-inglés de espacio: 10 palabras, traducción y quiz con semilla. | pendiente | tanda-14 | 1135 |
-| 1144 | `palabras-colores-basicos` | `basic-colors-words` | Educación | Vocabulario español-inglés de colores básicos: 10 palabras, traducción y quiz con semilla. | pendiente | tanda-14 | 1136 |
-| 1145 | `verbos-irregulares-ingles` | `irregular-english-verbs` | Educación | Pasado irregular en inglés: 10 verbos comunes con traducción y quiz con semilla. | pendiente | tanda-14 | 1137 |
-| 1146 | `antonimos` | `antonyms` | Educación | Antónimos en español: 10 pares opuestos con quiz con semilla. | pendiente | tanda-14 | 1138 |
-| 1147 | `tabla-del-2` | `times-table-2` | Educación | Tabla de multiplicar del 2: filas, múltiplos y quiz con semilla. | pendiente | tanda-14 | 1139 |
-| 1148 | `tabla-del-3` | `times-table-3` | Educación | Tabla de multiplicar del 3: filas, múltiplos y quiz con semilla. | pendiente | tanda-14 | 1140 |
-| 1149 | `tabla-del-4` | `times-table-4` | Educación | Tabla de multiplicar del 4: filas, múltiplos y quiz con semilla. | pendiente | tanda-14 | 1141 |
-| 1150 | `tabla-del-5` | `times-table-5` | Educación | Tabla de multiplicar del 5: filas, múltiplos y quiz con semilla. | pendiente | tanda-14 | 1142 |
-| 1151 | `tabla-del-6` | `times-table-6` | Educación | Tabla de multiplicar del 6: filas, múltiplos y quiz con semilla. | pendiente | tanda-14 | 1143 |
-| 1152 | `tabla-del-7` | `times-table-7` | Educación | Tabla de multiplicar del 7: filas, múltiplos y quiz con semilla. | pendiente | tanda-14 | 1144 |
-| 1153 | `tabla-del-8` | `times-table-8` | Educación | Tabla de multiplicar del 8: filas, múltiplos y quiz con semilla. | pendiente | tanda-14 | 1145 |
-| 1154 | `tabla-del-9` | `times-table-9` | Educación | Tabla de multiplicar del 9: filas, múltiplos y quiz con semilla. | pendiente | tanda-14 | 1146 |
-| 1155 | `tabla-del-10` | `times-table-10` | Educación | Tabla de multiplicar del 10: filas, múltiplos y quiz con semilla. | pendiente | tanda-14 | 1147 |
-| 1156 | `planeta-mercurio` | `planet-mercury` | Educación | Datos reales de Mercurio: distancia, radio, lunas, período y peso según su gravedad. | pendiente | tanda-14 | 1148 |
-| 1157 | `planeta-venus` | `planet-venus` | Educación | Datos reales de Venus: distancia, radio, lunas, período y peso según su gravedad. | pendiente | tanda-14 | 1149 |
-| 1158 | `planeta-tierra` | `planet-earth` | Educación | Datos reales de Tierra: distancia, radio, lunas, período y peso según su gravedad. | pendiente | tanda-14 | 1150 |
-| 1159 | `planeta-marte` | `planet-mars` | Educación | Datos reales de Marte: distancia, radio, lunas, período y peso según su gravedad. | pendiente | tanda-14 | 1151 |
-| 1160 | `planeta-jupiter` | `planet-jupiter` | Educación | Datos reales de Júpiter: distancia, radio, lunas, período y peso según su gravedad. | pendiente | tanda-14 | 1152 |
-| 1161 | `planeta-saturno` | `planet-saturn` | Educación | Datos reales de Saturno: distancia, radio, lunas, período y peso según su gravedad. | pendiente | tanda-14 | 1153 |
-| 1162 | `planeta-urano` | `planet-uranus` | Educación | Datos reales de Urano: distancia, radio, lunas, período y peso según su gravedad. | pendiente | tanda-14 | 1154 |
-| 1163 | `planeta-neptuno` | `planet-neptune` | Educación | Datos reales de Neptuno: distancia, radio, lunas, período y peso según su gravedad. | pendiente | tanda-14 | 1155 |
-| 1164 | `capitales-caribe` | `caribbean-capitals` | Educación | Capitales de el Caribe: 10 países con su capital y quiz con semilla. | pendiente | tanda-14 | 1156 |
-| 1165 | `capitales-norte-y-centroamerica` | `north-and-central-america-capitals` | Educación | Capitales de Norte y Centroamérica: 10 países con su capital y quiz con semilla. | pendiente | tanda-14 | 1157 |
-| 1166 | `capitales-america-del-sur` | `south-america-capitals` | Educación | Capitales de América del Sur: 10 países con su capital y quiz con semilla. | pendiente | tanda-14 | 1158 |
-| 1167 | `capitales-europa` | `europe-capitals` | Educación | Capitales de Europa: 10 países con su capital y quiz con semilla. | pendiente | tanda-14 | 1159 |
-| 1168 | `capitales-asia` | `asia-capitals` | Educación | Capitales de Asia: 10 países con su capital y quiz con semilla. | pendiente | tanda-14 | 1160 |
-| 1169 | `capitales-africa` | `africa-capitals` | Educación | Capitales de África: 10 países con su capital y quiz con semilla. | pendiente | tanda-14 | 1161 |
-| 1170 | `municipios-metro-pr` | `metro-pr-municipalities` | Educación | Municipios de la región metro de Puerto Rico: lista real, búsqueda y quiz con semilla. | pendiente | tanda-14 | 1162 |
-| 1171 | `municipios-norte-pr` | `north-pr-municipalities` | Educación | Municipios de la región norte de Puerto Rico: lista real, búsqueda y quiz con semilla. | pendiente | tanda-14 | 1163 |
-| 1172 | `municipios-oeste-pr` | `west-pr-municipalities` | Educación | Municipios de la región oeste de Puerto Rico: lista real, búsqueda y quiz con semilla. | pendiente | tanda-14 | 1164 |
-| 1173 | `municipios-sur-pr` | `south-pr-municipalities` | Educación | Municipios de la región sur de Puerto Rico: lista real, búsqueda y quiz con semilla. | pendiente | tanda-14 | 1165 |
-| 1174 | `municipios-este-pr` | `east-pr-municipalities` | Educación | Municipios de la región este de Puerto Rico: lista real, búsqueda y quiz con semilla. | pendiente | tanda-14 | 1166 |
-| 1175 | `municipios-centro-pr` | `central-pr-municipalities` | Educación | Municipios de la región centro de Puerto Rico: lista real, búsqueda y quiz con semilla. | pendiente | tanda-14 | 1167 |
+| 1076 | `hechizo-fuego` | `fire-spell` | Juegos | Hechizo de fuego: dano por nivel contra resistencia, costo de mana y DPS con efecto continuo. | implementada-tanda-14 | tanda-14 | 1068 |
+| 1077 | `hechizo-hielo` | `ice-spell` | Juegos | Hechizo de hielo: dano por nivel contra resistencia, costo de mana y DPS con efecto continuo. | implementada-tanda-14 | tanda-14 | 1069 |
+| 1078 | `hechizo-rayo` | `lightning-spell` | Juegos | Hechizo de rayo: dano por nivel contra resistencia, costo de mana y DPS con efecto continuo. | implementada-tanda-14 | tanda-14 | 1070 |
+| 1079 | `hechizo-tierra` | `earth-spell` | Juegos | Hechizo de tierra: dano por nivel contra resistencia, costo de mana y DPS con efecto continuo. | implementada-tanda-14 | tanda-14 | 1071 |
+| 1080 | `hechizo-agua` | `water-spell` | Juegos | Hechizo de agua: dano por nivel contra resistencia, costo de mana y DPS con efecto continuo. | implementada-tanda-14 | tanda-14 | 1072 |
+| 1081 | `hechizo-viento` | `wind-spell` | Juegos | Hechizo de viento: dano por nivel contra resistencia, costo de mana y DPS con efecto continuo. | implementada-tanda-14 | tanda-14 | 1073 |
+| 1082 | `hechizo-luz` | `light-spell` | Juegos | Hechizo de luz: dano por nivel contra resistencia, costo de mana y DPS con efecto continuo. | implementada-tanda-14 | tanda-14 | 1074 |
+| 1083 | `hechizo-sombra` | `shadow-spell` | Juegos | Hechizo de sombra: dano por nivel contra resistencia, costo de mana y DPS con efecto continuo. | implementada-tanda-14 | tanda-14 | 1075 |
+| 1084 | `rareza-comun` | `common-rarity` | Juegos | Rareza comun: probabilidad 0.55, multiplicadores de estadisticas y precio, y color. | implementada-tanda-14 | tanda-14 | 1076 |
+| 1085 | `rareza-poco-comun` | `uncommon-rarity` | Juegos | Rareza poco-comun: probabilidad 0.25, multiplicadores de estadisticas y precio, y color. | implementada-tanda-14 | tanda-14 | 1077 |
+| 1086 | `rareza-rara` | `rare-rarity` | Juegos | Rareza rara: probabilidad 0.12, multiplicadores de estadisticas y precio, y color. | implementada-tanda-14 | tanda-14 | 1078 |
+| 1087 | `rareza-epica` | `epic-rarity` | Juegos | Rareza epica: probabilidad 0.055, multiplicadores de estadisticas y precio, y color. | implementada-tanda-14 | tanda-14 | 1079 |
+| 1088 | `rareza-legendaria` | `legendary-rarity` | Juegos | Rareza legendaria: probabilidad 0.02, multiplicadores de estadisticas y precio, y color. | implementada-tanda-14 | tanda-14 | 1080 |
+| 1089 | `rareza-mitica` | `mythic-rarity` | Juegos | Rareza mitica: probabilidad 0.005, multiplicadores de estadisticas y precio, y color. | implementada-tanda-14 | tanda-14 | 1081 |
+| 1090 | `botin-cofre` | `chest-loot` | Juegos | Tabla de botin de cofre por pesos: probabilidad de cada premio y valor esperado. | implementada-tanda-14 | tanda-14 | 1082 |
+| 1091 | `botin-jefe` | `boss-loot` | Juegos | Tabla de botin de jefe por pesos: probabilidad de cada premio y valor esperado. | implementada-tanda-14 | tanda-14 | 1083 |
+| 1092 | `botin-mazmorra` | `dungeon-loot` | Juegos | Tabla de botin de mazmorra por pesos: probabilidad de cada premio y valor esperado. | implementada-tanda-14 | tanda-14 | 1084 |
+| 1093 | `mision-caza` | `hunt-quest` | Juegos | Mision de caza: objetivo, recompensa y progreso segun nivel del jugador. | implementada-tanda-14 | tanda-14 | 1085 |
+| 1094 | `mision-recoleccion` | `gathering-quest` | Juegos | Mision de recoleccion: objetivo, recompensa y progreso segun nivel del jugador. | implementada-tanda-14 | tanda-14 | 1086 |
+| 1095 | `mision-escolta` | `escort-quest` | Juegos | Mision de escolta: objetivo, recompensa y progreso segun nivel del jugador. | implementada-tanda-14 | tanda-14 | 1087 |
+| 1096 | `mision-entrega` | `delivery-quest` | Juegos | Mision de entrega: objetivo, recompensa y progreso segun nivel del jugador. | implementada-tanda-14 | tanda-14 | 1088 |
+| 1097 | `mision-exploracion` | `exploration-quest` | Juegos | Mision de exploracion: objetivo, recompensa y progreso segun nivel del jugador. | implementada-tanda-14 | tanda-14 | 1089 |
+| 1098 | `mision-defensa` | `defense-quest` | Juegos | Mision de defensa: objetivo, recompensa y progreso segun nivel del jugador. | implementada-tanda-14 | tanda-14 | 1090 |
+| 1099 | `logro-combate` | `combat-achievement` | Juegos | Logros de combate por umbrales [10, 50, 200, 1000]: nivel alcanzado, siguiente meta y puntos. | implementada-tanda-14 | tanda-14 | 1091 |
+| 1100 | `logro-exploracion` | `exploration-achievement` | Juegos | Logros de exploracion por umbrales [5, 25, 100, 300]: nivel alcanzado, siguiente meta y puntos. | implementada-tanda-14 | tanda-14 | 1092 |
+| 1101 | `logro-coleccion` | `collection-achievement` | Juegos | Logros de coleccion por umbrales [10, 40, 120, 400]: nivel alcanzado, siguiente meta y puntos. | implementada-tanda-14 | tanda-14 | 1093 |
+| 1102 | `logro-velocidad` | `speed-achievement` | Juegos | Logros de velocidad por umbrales [1, 5, 20, 60]: nivel alcanzado, siguiente meta y puntos. | implementada-tanda-14 | tanda-14 | 1094 |
+| 1103 | `logro-artesania` | `crafting-achievement` | Juegos | Logros de artesania por umbrales [5, 30, 150, 600]: nivel alcanzado, siguiente meta y puntos. | implementada-tanda-14 | tanda-14 | 1095 |
+| 1104 | `puntuacion-beisbol` | `baseball-scoring` | Juegos | Puntuacion de beisbol: puntos por eventos ['carrera', 'jonron', 'ponche'], ganador, diferencia y empate. | implementada-tanda-14 | tanda-14 | 1096 |
+| 1105 | `puntuacion-tenis` | `tennis-scoring` | Juegos | Puntuacion de tenis: puntos por eventos ['juego', 'set', 'ace'], ganador, diferencia y empate. | implementada-tanda-14 | tanda-14 | 1097 |
+| 1106 | `puntuacion-voleibol` | `volleyball-scoring` | Juegos | Puntuacion de voleibol: puntos por eventos ['punto', 'bloqueo', 'saque_directo'], ganador, diferencia y empate. | implementada-tanda-14 | tanda-14 | 1098 |
+| 1107 | `puntuacion-poker` | `poker-scoring` | Juegos | Puntuacion de poker: puntos por eventos ['pareja', 'trio', 'escalera', 'color', 'full', 'poker'], ganador, diferencia y empate. | implementada-tanda-14 | tanda-14 | 1099 |
+| 1108 | `puntuacion-blackjack` | `blackjack-scoring` | Juegos | Puntuacion de blackjack: puntos por eventos ['natural', 'ganada', 'empate'], ganador, diferencia y empate. | implementada-tanda-14 | tanda-14 | 1100 |
+| 1109 | `puntuacion-bolos` | `bowling-scoring` | Juegos | Puntuacion de bolos: puntos por eventos ['chuza', 'semipleno', 'tiro'], ganador, diferencia y empate. | implementada-tanda-14 | tanda-14 | 1101 |
+| 1110 | `generador-nivel-bosque` | `forest-level-generator` | Juegos | Generador de niveles de bosque con semilla: mapa reproducible, conteos, dificultad y recursos. | implementada-tanda-14 | tanda-14 | 1102 |
+| 1111 | `generador-nivel-desierto` | `desert-level-generator` | Juegos | Generador de niveles de desierto con semilla: mapa reproducible, conteos, dificultad y recursos. | implementada-tanda-14 | tanda-14 | 1103 |
+| 1112 | `generador-nivel-nieve` | `snow-level-generator` | Juegos | Generador de niveles de nieve con semilla: mapa reproducible, conteos, dificultad y recursos. | implementada-tanda-14 | tanda-14 | 1104 |
+| 1113 | `generador-nivel-volcan` | `volcano-level-generator` | Juegos | Generador de niveles de volcan con semilla: mapa reproducible, conteos, dificultad y recursos. | implementada-tanda-14 | tanda-14 | 1105 |
+| 1114 | `generador-nivel-playa` | `beach-level-generator` | Juegos | Generador de niveles de playa con semilla: mapa reproducible, conteos, dificultad y recursos. | implementada-tanda-14 | tanda-14 | 1106 |
+| 1115 | `generador-nivel-cueva` | `cave-level-generator` | Juegos | Generador de niveles de cueva con semilla: mapa reproducible, conteos, dificultad y recursos. | implementada-tanda-14 | tanda-14 | 1107 |
+| 1116 | `generador-nivel-pantano` | `swamp-level-generator` | Juegos | Generador de niveles de pantano con semilla: mapa reproducible, conteos, dificultad y recursos. | implementada-tanda-14 | tanda-14 | 1108 |
+| 1117 | `palabras-animales-domesticos` | `domestic-animals-words` | Educación | Vocabulario español-inglés de animales domésticos: 10 palabras, traducción y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1109 |
+| 1118 | `palabras-animales-salvajes` | `wild-animals-words` | Educación | Vocabulario español-inglés de animales salvajes: 10 palabras, traducción y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1110 |
+| 1119 | `palabras-aves` | `birds-words` | Educación | Vocabulario español-inglés de aves: 10 palabras, traducción y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1111 |
+| 1120 | `palabras-peces` | `fish-words` | Educación | Vocabulario español-inglés de peces: 10 palabras, traducción y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1112 |
+| 1121 | `palabras-insectos` | `insects-words` | Educación | Vocabulario español-inglés de insectos: 10 palabras, traducción y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1113 |
+| 1122 | `palabras-frutas` | `fruits-words` | Educación | Vocabulario español-inglés de frutas: 10 palabras, traducción y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1114 |
+| 1123 | `palabras-vegetales` | `vegetables-words` | Educación | Vocabulario español-inglés de vegetales: 10 palabras, traducción y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1115 |
+| 1124 | `palabras-comidas` | `foods-words` | Educación | Vocabulario español-inglés de comidas: 10 palabras, traducción y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1116 |
+| 1125 | `palabras-bebidas` | `drinks-words` | Educación | Vocabulario español-inglés de bebidas: 10 palabras, traducción y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1117 |
+| 1126 | `palabras-cuerpo` | `body-words` | Educación | Vocabulario español-inglés de partes del cuerpo: 10 palabras, traducción y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1118 |
+| 1127 | `palabras-ropa` | `clothing-words` | Educación | Vocabulario español-inglés de ropa: 10 palabras, traducción y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1119 |
+| 1128 | `palabras-habitaciones-casa` | `house-rooms-words` | Educación | Vocabulario español-inglés de habitaciones de la casa: 10 palabras, traducción y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1120 |
+| 1129 | `palabras-utiles-escuela` | `school-supplies-words` | Educación | Vocabulario español-inglés de útiles de la escuela: 10 palabras, traducción y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1121 |
+| 1130 | `palabras-transporte` | `transportation-words` | Educación | Vocabulario español-inglés de transporte: 10 palabras, traducción y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1122 |
+| 1131 | `palabras-profesiones` | `professions-words` | Educación | Vocabulario español-inglés de profesiones: 10 palabras, traducción y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1123 |
+| 1132 | `palabras-clima` | `weather-words` | Educación | Vocabulario español-inglés de clima: 10 palabras, traducción y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1124 |
+| 1133 | `palabras-naturaleza` | `nature-words` | Educación | Vocabulario español-inglés de naturaleza: 10 palabras, traducción y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1125 |
+| 1134 | `palabras-deportes` | `sports-words` | Educación | Vocabulario español-inglés de deportes: 10 palabras, traducción y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1126 |
+| 1135 | `palabras-instrumentos` | `instruments-words` | Educación | Vocabulario español-inglés de instrumentos musicales: 10 palabras, traducción y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1127 |
+| 1136 | `palabras-tecnologia-basica` | `basic-technology-words` | Educación | Vocabulario español-inglés de tecnología básica: 10 palabras, traducción y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1128 |
+| 1137 | `palabras-emociones` | `emotions-words` | Educación | Vocabulario español-inglés de emociones: 10 palabras, traducción y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1129 |
+| 1138 | `palabras-familia` | `family-words` | Educación | Vocabulario español-inglés de familia: 10 palabras, traducción y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1130 |
+| 1139 | `palabras-dias-y-meses` | `days-and-months-words` | Educación | Vocabulario español-inglés de días y meses: 10 palabras, traducción y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1131 |
+| 1140 | `palabras-herramientas` | `tools-words` | Educación | Vocabulario español-inglés de herramientas: 10 palabras, traducción y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1132 |
+| 1141 | `palabras-mar-y-playa` | `sea-and-beach-words` | Educación | Vocabulario español-inglés de mar y playa: 10 palabras, traducción y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1133 |
+| 1142 | `palabras-granja` | `farm-words` | Educación | Vocabulario español-inglés de granja: 10 palabras, traducción y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1134 |
+| 1143 | `palabras-espacio` | `space-words` | Educación | Vocabulario español-inglés de espacio: 10 palabras, traducción y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1135 |
+| 1144 | `palabras-colores-basicos` | `basic-colors-words` | Educación | Vocabulario español-inglés de colores básicos: 10 palabras, traducción y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1136 |
+| 1145 | `verbos-irregulares-ingles` | `irregular-english-verbs` | Educación | Pasado irregular en inglés: 10 verbos comunes con traducción y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1137 |
+| 1146 | `antonimos` | `antonyms` | Educación | Antónimos en español: 10 pares opuestos con quiz con semilla. | implementada-tanda-14 | tanda-14 | 1138 |
+| 1147 | `tabla-del-2` | `times-table-2` | Educación | Tabla de multiplicar del 2: filas, múltiplos y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1139 |
+| 1148 | `tabla-del-3` | `times-table-3` | Educación | Tabla de multiplicar del 3: filas, múltiplos y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1140 |
+| 1149 | `tabla-del-4` | `times-table-4` | Educación | Tabla de multiplicar del 4: filas, múltiplos y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1141 |
+| 1150 | `tabla-del-5` | `times-table-5` | Educación | Tabla de multiplicar del 5: filas, múltiplos y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1142 |
+| 1151 | `tabla-del-6` | `times-table-6` | Educación | Tabla de multiplicar del 6: filas, múltiplos y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1143 |
+| 1152 | `tabla-del-7` | `times-table-7` | Educación | Tabla de multiplicar del 7: filas, múltiplos y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1144 |
+| 1153 | `tabla-del-8` | `times-table-8` | Educación | Tabla de multiplicar del 8: filas, múltiplos y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1145 |
+| 1154 | `tabla-del-9` | `times-table-9` | Educación | Tabla de multiplicar del 9: filas, múltiplos y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1146 |
+| 1155 | `tabla-del-10` | `times-table-10` | Educación | Tabla de multiplicar del 10: filas, múltiplos y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1147 |
+| 1156 | `planeta-mercurio` | `planet-mercury` | Educación | Datos reales de Mercurio: distancia, radio, lunas, período y peso según su gravedad. | implementada-tanda-14 | tanda-14 | 1148 |
+| 1157 | `planeta-venus` | `planet-venus` | Educación | Datos reales de Venus: distancia, radio, lunas, período y peso según su gravedad. | implementada-tanda-14 | tanda-14 | 1149 |
+| 1158 | `planeta-tierra` | `planet-earth` | Educación | Datos reales de Tierra: distancia, radio, lunas, período y peso según su gravedad. | implementada-tanda-14 | tanda-14 | 1150 |
+| 1159 | `planeta-marte` | `planet-mars` | Educación | Datos reales de Marte: distancia, radio, lunas, período y peso según su gravedad. | implementada-tanda-14 | tanda-14 | 1151 |
+| 1160 | `planeta-jupiter` | `planet-jupiter` | Educación | Datos reales de Júpiter: distancia, radio, lunas, período y peso según su gravedad. | implementada-tanda-14 | tanda-14 | 1152 |
+| 1161 | `planeta-saturno` | `planet-saturn` | Educación | Datos reales de Saturno: distancia, radio, lunas, período y peso según su gravedad. | implementada-tanda-14 | tanda-14 | 1153 |
+| 1162 | `planeta-urano` | `planet-uranus` | Educación | Datos reales de Urano: distancia, radio, lunas, período y peso según su gravedad. | implementada-tanda-14 | tanda-14 | 1154 |
+| 1163 | `planeta-neptuno` | `planet-neptune` | Educación | Datos reales de Neptuno: distancia, radio, lunas, período y peso según su gravedad. | implementada-tanda-14 | tanda-14 | 1155 |
+| 1164 | `capitales-caribe` | `caribbean-capitals` | Educación | Capitales de el Caribe: 10 países con su capital y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1156 |
+| 1165 | `capitales-norte-y-centroamerica` | `north-and-central-america-capitals` | Educación | Capitales de Norte y Centroamérica: 10 países con su capital y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1157 |
+| 1166 | `capitales-america-del-sur` | `south-america-capitals` | Educación | Capitales de América del Sur: 10 países con su capital y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1158 |
+| 1167 | `capitales-europa` | `europe-capitals` | Educación | Capitales de Europa: 10 países con su capital y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1159 |
+| 1168 | `capitales-asia` | `asia-capitals` | Educación | Capitales de Asia: 10 países con su capital y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1160 |
+| 1169 | `capitales-africa` | `africa-capitals` | Educación | Capitales de África: 10 países con su capital y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1161 |
+| 1170 | `municipios-metro-pr` | `metro-pr-municipalities` | Educación | Municipios de la región metro de Puerto Rico: lista real, búsqueda y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1162 |
+| 1171 | `municipios-norte-pr` | `north-pr-municipalities` | Educación | Municipios de la región norte de Puerto Rico: lista real, búsqueda y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1163 |
+| 1172 | `municipios-oeste-pr` | `west-pr-municipalities` | Educación | Municipios de la región oeste de Puerto Rico: lista real, búsqueda y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1164 |
+| 1173 | `municipios-sur-pr` | `south-pr-municipalities` | Educación | Municipios de la región sur de Puerto Rico: lista real, búsqueda y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1165 |
+| 1174 | `municipios-este-pr` | `east-pr-municipalities` | Educación | Municipios de la región este de Puerto Rico: lista real, búsqueda y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1166 |
+| 1175 | `municipios-centro-pr` | `central-pr-municipalities` | Educación | Municipios de la región centro de Puerto Rico: lista real, búsqueda y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1167 |
 | 1176 | `elementos-ligeros` | `light-elements` | Educación | Elementos químicos ligeros: símbolo y número atómico correctos, con quiz con semilla. | pendiente | tanda-15 | 1168 |
 | 1177 | `elementos-comunes` | `common-elements` | Educación | Elementos químicos comunes: símbolo y número atómico correctos, con quiz con semilla. | pendiente | tanda-15 | 1169 |
 | 1178 | `elementos-metales-conocidos` | `well-known-metals` | Educación | Elementos químicos metales conocidos: símbolo y número atómico correctos, con quiz con semilla. | pendiente | tanda-15 | 1170 |

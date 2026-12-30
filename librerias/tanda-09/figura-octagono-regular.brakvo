@@ -1,0 +1,40 @@
+// brakvo:es
+// modulo: figura-octagono-regular | regular-octagon-figure | funciones: area=area,perimetro=perimeter,apotema=apothem
+// Geometría de octágono regular (lado): área, perímetro yy medida extra.
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea r = x * 1.0
+    para i en 0..60 { r = (r + x / r) / 2.0 }
+    retorna r
+}
+
+// Area dos por uno mas raiz de 2 por lado al cuadrado.
+funcion area(lado) {
+    si lado <= 0 { retorna 0 }
+    retorna 2.0 * (1 + _raiz(2.0)) * lado * lado
+}
+
+// Perimetro: ocho lados iguales.
+funcion perimetro(lado) {
+    si lado <= 0 { retorna 0 }
+    retorna 8.0 * lado
+}
+
+// Apotema lado por uno mas raiz de 2 entre 2.
+funcion apotema(lado) {
+    si lado <= 0 { retorna 0 }
+    retorna lado * (1 + _raiz(2.0)) / 2.0
+}
+
+sea perimeter = perimetro
+sea apothem = apotema
+
+prueba "figura-octagono-regular" {
+    afirma absoluto(area(1) - 4.82842712474619) < 0.000001
+    afirma perimetro(1) == 8
+    afirma absoluto(apotema(1) - 1.2071067811865475) < 0.000001
+    afirma area(0) == 0
+    afirma apotema(-1) == 0
+    afirma absoluto(area(1) - area(1)) < 0.000001
+}

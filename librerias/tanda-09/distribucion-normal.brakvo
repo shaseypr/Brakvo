@@ -1,0 +1,107 @@
+// brakvo:es
+// modulo: distribucion-normal | normal-distribution | funciones: densidad=pdf,acumulada=cdf,media=mean,varianza=variance
+// Distribución normal (centro, desviación): densidad, acumulada (con erf aproximada), media y varianza.
+
+// Logaritmo natural: reduccion por potencias de 2 y serie de atanh.
+funcion _ln(x) {
+    si x <= 0 { retorna 0 }
+    sea k = 0
+    sea m = x * 1.0
+    mientras m >= 1.5 {
+        m = m / 2.0
+        k = k + 1
+    }
+    mientras m < 0.75 {
+        m = m * 2.0
+        k = k - 1
+    }
+    sea z = (m - 1.0) / (m + 1.0)
+    sea z2 = z * z
+    sea termino_serie = z
+    sea total = 0.0
+    para i en 0..40 {
+        total = total + termino_serie / (2 * i + 1)
+        termino_serie = termino_serie * z2
+    }
+    retorna k * 0.6931471805599453 + 2.0 * total
+}
+// Exponencial por serie con reduccion de rango (cuadrados sucesivos).
+funcion _exp(entrada) {
+    sea veces = 0
+    sea reducido = entrada * 1.0
+    mientras absoluto(reducido) > 0.5 {
+        reducido = reducido / 2.0
+        veces = veces + 1
+    }
+    sea total = 1.0
+    sea termino_serie = 1.0
+    para i en 1..30 {
+        termino_serie = termino_serie * reducido / i
+        total = total + termino_serie
+    }
+    para i en 0..veces { total = total * total }
+    retorna total
+}
+// Raiz cuadrada por Newton.
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea r = x * 1.0
+    si r < 1 { r = 1.0 }
+    para i en 0..60 { r = (r + x / r) / 2 }
+    retorna r
+}
+// Funcion error erf por la aproximacion racional de Abramowitz y Stegun 7.1.26.
+funcion _erf(x) {
+    sea signo = 1
+    sea v = x * 1.0
+    si v < 0 {
+        signo = -1
+        v = -v
+    }
+    sea t = 1.0 / (1.0 + 0.3275911 * v)
+    sea polinomio = t * (0.254829592 + t * (-0.284496736 + t * (1.421413741 + t * (-1.453152027 + t * 1.061405429))))
+    retorna signo * (1.0 - polinomio * _exp(-v * v))
+}
+
+// Normal de centro mu y desviacion sigma > 0.
+funcion densidad(x, centro, desviacion) {
+    si desviacion <= 0 { retorna 0 }
+    sea z = (x - centro) * 1.0 / desviacion
+    retorna _exp(-0.5 * z * z) / (desviacion * 2.5066282746310002)
+}
+
+funcion acumulada(x, centro, desviacion) {
+    si desviacion <= 0 { retorna 0 }
+    sea z = (x - centro) * 1.0 / (desviacion * 1.4142135623730951)
+    retorna 0.5 * (1.0 + _erf(z))
+}
+
+funcion media(centro, desviacion) {
+    retorna centro
+}
+
+funcion varianza(centro, desviacion) {
+    retorna desviacion * desviacion
+}
+
+sea pdf = densidad
+sea cdf = acumulada
+sea mean = media
+sea variance = varianza
+
+prueba "distribucion-normal" {
+    afirma absoluto(densidad(0, 0, 1) - 0.3989422804014327) < 0.000001
+    afirma absoluto(densidad(1, 0, 1) - 0.24197072451914337) < 0.000001
+    afirma absoluto(densidad(5, 5, 2) - 0.19947114020071635) < 0.000001
+    afirma absoluto(acumulada(0, 0, 1) - 0.5) < 0.000001
+    afirma absoluto(acumulada(1, 0, 1) - 0.8413447460685429) < 0.000001
+    afirma absoluto(acumulada(-1.96, 0, 1) - 0.02499789514822043) < 0.000001
+    afirma absoluto(acumulada(10, 10, 3) - 0.5) < 0.000001
+    afirma media(10, 3) == 10
+    afirma varianza(10, 3) == 9
+    afirma densidad(0, 0, 0) == 0
+    afirma absoluto(pdf(0, 0, 1) - densidad(0, 0, 1)) < 0.000000000001
+    afirma absoluto(cdf(1, 0, 1) - acumulada(1, 0, 1)) < 0.000000000001
+    afirma mean(2, 5) == 2
+    afirma variance(2, 5) == 25
+}

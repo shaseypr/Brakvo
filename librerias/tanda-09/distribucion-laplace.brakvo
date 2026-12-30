@@ -1,0 +1,62 @@
+// brakvo:es
+// modulo: distribucion-laplace | laplace-distribution | funciones: densidad=pdf,acumulada=cdf,media=mean,varianza=variance
+// Distribución Laplace (posición, escala): densidad, acumulada, media y varianza.
+
+// Exponencial por serie con reduccion de rango (cuadrados sucesivos).
+funcion _exp(entrada) {
+    sea veces = 0
+    sea reducido = entrada * 1.0
+    mientras absoluto(reducido) > 0.5 {
+        reducido = reducido / 2.0
+        veces = veces + 1
+    }
+    sea total = 1.0
+    sea termino_serie = 1.0
+    para i en 1..30 {
+        termino_serie = termino_serie * reducido / i
+        total = total + termino_serie
+    }
+    para i en 0..veces { total = total * total }
+    retorna total
+}
+
+// Laplace de posicion mu y escala b > 0.
+funcion densidad(x, posicion, escala) {
+    si escala <= 0 { retorna 0 }
+    retorna _exp(-absoluto(x - posicion) * 1.0 / escala) / (2.0 * escala)
+}
+
+funcion acumulada(x, posicion, escala) {
+    si escala <= 0 { retorna 0 }
+    si x < posicion { retorna 0.5 * _exp((x - posicion) * 1.0 / escala) }
+    retorna 1.0 - 0.5 * _exp(-(x - posicion) * 1.0 / escala)
+}
+
+funcion media(posicion, escala) {
+    retorna posicion
+}
+
+funcion varianza(posicion, escala) {
+    retorna 2.0 * escala * escala
+}
+
+sea pdf = densidad
+sea cdf = acumulada
+sea mean = media
+sea variance = varianza
+
+prueba "distribucion-laplace" {
+    afirma absoluto(densidad(0, 0, 1) - 0.5) < 0.000001
+    afirma absoluto(densidad(1, 0, 1) - 0.18393972058572117) < 0.000001
+    afirma absoluto(acumulada(0, 0, 1) - 0.5) < 0.000001
+    afirma absoluto(acumulada(-1, 0, 1) - 0.18393972058572117) < 0.000001
+    afirma absoluto(acumulada(1, 0, 1) - 0.8160602794142788) < 0.000001
+    afirma absoluto(acumulada(3, 3, 2) - 0.5) < 0.000001
+    afirma media(3, 2) == 3
+    afirma varianza(3, 2) == 8
+    afirma varianza(0, 1) == 2
+    afirma absoluto(pdf(1, 0, 1) - densidad(1, 0, 1)) < 0.000000000001
+    afirma absoluto(cdf(-1, 0, 1) - acumulada(-1, 0, 1)) < 0.000000000001
+    afirma mean(3, 2) == 3
+    afirma variance(3, 2) == 8
+}

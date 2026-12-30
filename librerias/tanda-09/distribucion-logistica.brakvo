@@ -1,0 +1,63 @@
+// brakvo:es
+// modulo: distribucion-logistica | logistic-distribution | funciones: densidad=pdf,acumulada=cdf,media=mean,varianza=variance
+// Distribución logística (posición, escala): densidad, acumulada, media y varianza.
+
+// Exponencial por serie con reduccion de rango (cuadrados sucesivos).
+funcion _exp(entrada) {
+    sea veces = 0
+    sea reducido = entrada * 1.0
+    mientras absoluto(reducido) > 0.5 {
+        reducido = reducido / 2.0
+        veces = veces + 1
+    }
+    sea total = 1.0
+    sea termino_serie = 1.0
+    para i en 1..30 {
+        termino_serie = termino_serie * reducido / i
+        total = total + termino_serie
+    }
+    para i en 0..veces { total = total * total }
+    retorna total
+}
+
+// Logistica de posicion mu y escala s > 0.
+funcion densidad(x, posicion, escala) {
+    si escala <= 0 { retorna 0 }
+    sea z = (x - posicion) * 1.0 / escala
+    sea e = _exp(-z)
+    retorna e / (escala * (1.0 + e) * (1.0 + e))
+}
+
+funcion acumulada(x, posicion, escala) {
+    si escala <= 0 { retorna 0 }
+    retorna 1.0 / (1.0 + _exp(-(x - posicion) * 1.0 / escala))
+}
+
+funcion media(posicion, escala) {
+    retorna posicion
+}
+
+funcion varianza(posicion, escala) {
+    retorna 3.141592653589793 * 3.141592653589793 * escala * escala / 3.0
+}
+
+sea pdf = densidad
+sea cdf = acumulada
+sea mean = media
+sea variance = varianza
+
+prueba "distribucion-logistica" {
+    afirma absoluto(densidad(0, 0, 1) - 0.25) < 0.000001
+    afirma absoluto(densidad(1, 0, 1) - 0.19661193324148188) < 0.000001
+    afirma absoluto(acumulada(0, 0, 1) - 0.5) < 0.000001
+    afirma absoluto(acumulada(1, 0, 1) - 0.7310585786300049) < 0.000001
+    afirma absoluto(acumulada(-1, 0, 1) - 0.2689414213699951) < 0.000001
+    afirma absoluto(acumulada(5, 5, 2) - 0.5) < 0.000001
+    afirma media(5, 2) == 5
+    afirma absoluto(varianza(0, 1) - 3.289868133696453) < 0.000001
+    afirma absoluto(varianza(5, 2) - 13.159472534785811) < 0.000001
+    afirma absoluto(pdf(1, 0, 1) - densidad(1, 0, 1)) < 0.000000000001
+    afirma absoluto(cdf(1, 0, 1) - acumulada(1, 0, 1)) < 0.000000000001
+    afirma mean(5, 2) == 5
+    afirma variance(5, 2) == varianza(5, 2)
+}

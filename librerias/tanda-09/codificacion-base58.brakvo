@@ -1,0 +1,119 @@
+// brakvo:es
+// modulo: codificacion-base58 | base58-encoding | funciones: codificar=encode,decodificar=decode,es_valido=is_valid
+// Base58 alfabeto Bitcoin: codificar, decodificar y validar. Entrada ASCII imprimible.
+
+
+funcion _tabla() {
+    retorna " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"
+}
+
+funcion _codigo(c) {
+    sea tabla = _tabla()
+    para i en 0..largo(tabla) { si tabla[i] == c { retorna i + 32 } }
+    retorna -1
+}
+
+funcion _caracter(codigo) {
+    si codigo < 32 || codigo > 126 { retorna "?" }
+    retorna _tabla()[codigo - 32]
+}
+
+funcion _indice(alfabeto, c) {
+    para i en 0..largo(alfabeto) { si alfabeto[i] == c { retorna i } }
+    retorna -1
+}
+
+funcion _alfabeto() {
+    retorna "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
+}
+
+// Codifica texto ASCII imprimible como numero en base 58; vacio retorna "".
+funcion codificar(texto_entrada) {
+    sea alfabeto = _alfabeto()
+    sea digitos = [0]
+    para c en texto_entrada {
+        sea codigo = _codigo(c)
+        si codigo < 0 { retorna "" }
+        sea acarreo = codigo
+        para j en 0..largo(digitos) {
+            sea total = digitos[j] * 256 + acarreo
+            digitos[j] = total % 58
+            acarreo = entero(total / 58)
+        }
+        mientras acarreo > 0 {
+            digitos = agregar(digitos, acarreo % 58)
+            acarreo = entero(acarreo / 58)
+        }
+    }
+    si largo(texto_entrada) == 0 { retorna "" }
+    sea salida = ""
+    sea j = largo(digitos) - 1
+    mientras j >= 0 {
+        salida = salida + alfabeto[digitos[j]]
+        j = j - 1
+    }
+    retorna salida
+}
+
+funcion es_valido(texto_entrada) {
+    si largo(texto_entrada) == 0 { retorna falso }
+    sea alfabeto = _alfabeto()
+    para c en texto_entrada {
+        si _indice(alfabeto, c) < 0 { retorna falso }
+    }
+    retorna verdadero
+}
+
+// Decodifica; invalido retorna "". Ceros iniciales son bytes 0 y salen como "?".
+funcion decodificar(texto_entrada) {
+    si !es_valido(texto_entrada) { retorna "" }
+    sea alfabeto = _alfabeto()
+    sea ceros = 0
+    mientras ceros < largo(texto_entrada) && texto_entrada[ceros] == alfabeto[0] { ceros = ceros + 1 }
+    sea bytes = [0]
+    para i en ceros..largo(texto_entrada) {
+        sea acarreo = _indice(alfabeto, texto_entrada[i])
+        para j en 0..largo(bytes) {
+            sea total = bytes[j] * 58 + acarreo
+            bytes[j] = total % 256
+            acarreo = entero(total / 256)
+        }
+        mientras acarreo > 0 {
+            bytes = agregar(bytes, acarreo % 256)
+            acarreo = entero(acarreo / 256)
+        }
+    }
+    sea salida = ""
+    para i en 0..ceros { salida = salida + "?" }
+    si ceros < largo(texto_entrada) {
+        sea j = largo(bytes) - 1
+        mientras j >= 0 {
+            salida = salida + _caracter(bytes[j])
+            j = j - 1
+        }
+    }
+    retorna salida
+}
+
+sea encode = codificar
+sea decode = decodificar
+sea is_valid = es_valido
+
+prueba "codificacion-base58" {
+    afirma codificar("Hola") == "2rPXzY"
+    afirma decodificar("2rPXzY") == "Hola"
+    afirma codificar("Hello World!") == "2NEpo7TZRRrLZSi2U"
+    afirma decodificar("2NEpo7TZRRrLZSi2U") == "Hello World!"
+    afirma codificar("a") == "2g"
+    afirma decodificar("2g") == "a"
+    afirma codificar("Brakvo 2026") == "HUg6ZTMsTe7NNqT"
+    afirma decodificar("HUg6ZTMsTe7NNqT") == "Brakvo 2026"
+    afirma codificar("") == ""
+    afirma es_valido("2rPXzY")
+    afirma !es_valido("")
+    afirma !es_valido("0abc")
+    afirma decodificar("0") == ""
+    afirma encode("Hola") == "2rPXzY"
+    afirma decode("2rPXzY") == "Hola"
+    afirma is_valid("abc")
+}

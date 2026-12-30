@@ -1,0 +1,56 @@
+// brakvo:es
+// modulo: cifrado-cesar-6 | caesar-cipher-6 | funciones: cifrar=encrypt,descifrar=decrypt,aplicar_veces=apply_times
+// Cifrado César con desplazamiento fijo de 6: cifrar, descifrar y aplicar varias veces.
+
+// Cifrado Cesar educativo con desplazamiento fijo de 6. No es seguro para secretos reales.
+// Solo desplaza letras a-z y A-Z conservando mayusculas; lo demas queda igual.
+funcion _desplazar_letra(c, desplazamiento) {
+    sea minusculas = "abcdefghijklmnopqrstuvwxyz"
+    sea mayusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    sea d = desplazamiento % 26
+    si d < 0 { d = d + 26 }
+    para i en 0..26 {
+        si minusculas[i] == c { retorna minusculas[(i + d) % 26] }
+        si mayusculas[i] == c { retorna mayusculas[(i + d) % 26] }
+    }
+    retorna c
+}
+
+funcion _desplazar(entrada, desplazamiento) {
+    sea salida = ""
+    para i en 0..largo(entrada) { salida = salida + _desplazar_letra(entrada[i], desplazamiento) }
+    retorna salida
+}
+
+funcion cifrar(entrada) {
+    retorna _desplazar(entrada, 6)
+}
+
+funcion descifrar(entrada) {
+    retorna _desplazar(entrada, -6)
+}
+
+// Aplica cifrar la cantidad de veces indicada (negativo descifra).
+funcion aplicar_veces(entrada, veces) {
+    retorna _desplazar(entrada, 6 * veces)
+}
+
+sea encrypt = cifrar
+sea decrypt = descifrar
+sea apply_times = aplicar_veces
+
+prueba "cifrado-cesar-6" {
+    afirma cifrar("Hola") == "Nurg"
+    afirma cifrar("abc XYZ") == "ghi DEF"
+    afirma cifrar("zZ9!") == "fF9!"
+    afirma descifrar(cifrar("Brakvo PR 123")) == "Brakvo PR 123"
+    afirma descifrar("Nurg") == "Hola"
+    afirma cifrar("") == ""
+    afirma aplicar_veces("Hola", 1) == cifrar("Hola")
+    afirma aplicar_veces("Hola", 2) == "Taxm"
+    afirma aplicar_veces("Hola", 0) == "Hola"
+    afirma aplicar_veces(cifrar("Hola"), -1) == "Hola"
+    afirma encrypt("Hola") == cifrar("Hola")
+    afirma decrypt(encrypt("Hola")) == "Hola"
+    afirma apply_times("Hola", 2) == aplicar_veces("Hola", 2)
+}

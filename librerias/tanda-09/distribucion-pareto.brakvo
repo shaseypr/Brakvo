@@ -1,0 +1,93 @@
+// brakvo:es
+// modulo: distribucion-pareto | pareto-distribution | funciones: densidad=pdf,acumulada=cdf,media=mean,varianza=variance
+// Distribución Pareto (mínimo xm, forma α): densidad, acumulada, media y varianza (nulo si no están definidas).
+
+// Logaritmo natural: reduccion por potencias de 2 y serie de atanh.
+funcion _ln(x) {
+    si x <= 0 { retorna 0 }
+    sea k = 0
+    sea m = x * 1.0
+    mientras m >= 1.5 {
+        m = m / 2.0
+        k = k + 1
+    }
+    mientras m < 0.75 {
+        m = m * 2.0
+        k = k - 1
+    }
+    sea z = (m - 1.0) / (m + 1.0)
+    sea z2 = z * z
+    sea termino_serie = z
+    sea total = 0.0
+    para i en 0..40 {
+        total = total + termino_serie / (2 * i + 1)
+        termino_serie = termino_serie * z2
+    }
+    retorna k * 0.6931471805599453 + 2.0 * total
+}
+// Exponencial por serie con reduccion de rango (cuadrados sucesivos).
+funcion _exp(entrada) {
+    sea veces = 0
+    sea reducido = entrada * 1.0
+    mientras absoluto(reducido) > 0.5 {
+        reducido = reducido / 2.0
+        veces = veces + 1
+    }
+    sea total = 1.0
+    sea termino_serie = 1.0
+    para i en 1..30 {
+        termino_serie = termino_serie * reducido / i
+        total = total + termino_serie
+    }
+    para i en 0..veces { total = total * total }
+    retorna total
+}
+// Potencia real base^exponente = exp(exponente * ln(base)), base > 0.
+funcion _potencia(base, exponente) {
+    si base <= 0 { retorna 0 }
+    retorna _exp(exponente * _ln(base))
+}
+
+// Pareto de minimo xm > 0 y forma alfa > 0, soporte x >= xm.
+// Media definida solo si alfa > 1 y varianza solo si alfa > 2; si no, nulo.
+funcion densidad(x, minimo, alfa) {
+    si minimo <= 0 || alfa <= 0 || x < minimo { retorna 0 }
+    retorna alfa * _potencia(minimo, alfa) / _potencia(x, alfa + 1.0)
+}
+
+funcion acumulada(x, minimo, alfa) {
+    si minimo <= 0 || alfa <= 0 || x < minimo { retorna 0 }
+    retorna 1.0 - _potencia(minimo * 1.0 / x, alfa)
+}
+
+funcion media(minimo, alfa) {
+    si alfa <= 1 { retorna nulo }
+    retorna alfa * minimo / (alfa - 1.0)
+}
+
+funcion varianza(minimo, alfa) {
+    si alfa <= 2 { retorna nulo }
+    sea d = alfa - 1.0
+    retorna alfa * minimo * minimo / (d * d * (alfa - 2.0))
+}
+
+sea pdf = densidad
+sea cdf = acumulada
+sea mean = media
+sea variance = varianza
+
+prueba "distribucion-pareto" {
+    afirma absoluto(densidad(1, 1, 3) - 3) < 0.000001
+    afirma absoluto(densidad(2, 1, 3) - 0.1875) < 0.000001
+    afirma absoluto(acumulada(2, 1, 3) - 0.875) < 0.000001
+    afirma absoluto(acumulada(1, 1, 3) - 0) < 0.000001
+    afirma densidad(0.5, 1, 3) == 0
+    afirma absoluto(media(1, 3) - 1.5) < 0.000001
+    afirma absoluto(varianza(1, 3) - 0.75) < 0.000001
+    afirma media(1, 1) == nulo
+    afirma varianza(1, 2) == nulo
+    afirma absoluto(pdf(2, 1, 3) - densidad(2, 1, 3)) < 0.000000000001
+    afirma absoluto(cdf(2, 1, 3) - acumulada(2, 1, 3)) < 0.000000000001
+    afirma absoluto(mean(1, 3) - media(1, 3)) < 0.000000000001
+    afirma absoluto(variance(1, 3) - varianza(1, 3)) < 0.000000000001
+}

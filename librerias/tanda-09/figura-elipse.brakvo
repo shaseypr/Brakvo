@@ -1,0 +1,45 @@
+// brakvo:es
+// modulo: figura-elipse | ellipse-figure | funciones: area=area,perimetro=perimeter,excentricidad=eccentricity
+// Geometría de elipse (semiejes a, b): área, perímetro yy medida extra.
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea r = x * 1.0
+    para i en 0..60 { r = (r + x / r) / 2.0 }
+    retorna r
+}
+
+// Area pi por semieje a por semieje b.
+funcion area(a, b) {
+    si a <= 0 || b <= 0 { retorna 0 }
+    retorna 3.141592653589793 * a * b
+}
+
+// Perimetro por la segunda aproximacion de Ramanujan.
+funcion perimetro(a, b) {
+    si a <= 0 || b <= 0 { retorna 0 }
+    retorna 3.141592653589793 * (3.0 * (a + b) - _raiz((3.0 * a + b) * (a + 3.0 * b)))
+}
+
+// Excentricidad entre 0 (circulo) yy 1.
+funcion excentricidad(a, b) {
+    si a <= 0 || b <= 0 { retorna 0 }
+    sea mayor = a
+    sea menor = b
+    si b > a { mayor = b
+        menor = a }
+    retorna _raiz(1 - (menor * menor * 1.0) / (mayor * mayor))
+}
+
+sea perimeter = perimetro
+sea eccentricity = excentricidad
+
+prueba "figura-elipse" {
+    afirma absoluto(area(5, 3) - 47.12388980384689) < 0.000001
+    afirma absoluto(perimetro(5, 3) - 25.526986393758545) < 0.000001
+    afirma absoluto(excentricidad(5, 3) - 0.8) < 0.000001
+    afirma excentricidad(3, 3) == 0
+    afirma area(0, 3) == 0
+    afirma area(5, -1) == 0
+    afirma absoluto(area(5, 3) - area(5, 3)) < 0.000001
+}

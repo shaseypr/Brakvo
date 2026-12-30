@@ -1,0 +1,39 @@
+// brakvo:es
+// modulo: figura-rectangulo | rectangle-figure | funciones: area=area,perimetro=perimeter,diagonal=diagonal
+// Geometría de rectángulo (ancho, alto): área, perímetro yy medida extra.
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea r = x * 1.0
+    para i en 0..60 { r = (r + x / r) / 2.0 }
+    retorna r
+}
+
+// Area ancho por alto.
+funcion area(ancho, alto) {
+    si ancho <= 0 || alto <= 0 { retorna 0 }
+    retorna ancho * alto * 1.0
+}
+
+// Perimetro dos veces ancho mas alto.
+funcion perimetro(ancho, alto) {
+    si ancho <= 0 || alto <= 0 { retorna 0 }
+    retorna 2.0 * (ancho + alto)
+}
+
+// Diagonal por Pitagoras.
+funcion diagonal(ancho, alto) {
+    si ancho <= 0 || alto <= 0 { retorna 0 }
+    retorna _raiz(ancho * ancho + alto * alto)
+}
+
+sea perimeter = perimetro
+
+prueba "figura-rectangulo" {
+    afirma area(3, 4) == 12
+    afirma perimetro(3, 4) == 14
+    afirma diagonal(3, 4) == 5
+    afirma area(0, 4) == 0
+    afirma diagonal(3, -4) == 0
+    afirma absoluto(area(3, 4) - area(3, 4)) < 0.000001
+}

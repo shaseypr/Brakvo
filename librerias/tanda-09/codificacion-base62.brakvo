@@ -1,0 +1,119 @@
+// brakvo:es
+// modulo: codificacion-base62 | base62-encoding | funciones: codificar=encode,decodificar=decode,es_valido=is_valid
+// Base62 alfabeto 0-9A-Za-z: codificar, decodificar y validar. Entrada ASCII imprimible.
+
+
+funcion _tabla() {
+    retorna " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"
+}
+
+funcion _codigo(c) {
+    sea tabla = _tabla()
+    para i en 0..largo(tabla) { si tabla[i] == c { retorna i + 32 } }
+    retorna -1
+}
+
+funcion _caracter(codigo) {
+    si codigo < 32 || codigo > 126 { retorna "?" }
+    retorna _tabla()[codigo - 32]
+}
+
+funcion _indice(alfabeto, c) {
+    para i en 0..largo(alfabeto) { si alfabeto[i] == c { retorna i } }
+    retorna -1
+}
+
+funcion _alfabeto() {
+    retorna "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+}
+
+// Codifica texto ASCII imprimible como numero en base 62; vacio retorna "".
+funcion codificar(texto_entrada) {
+    sea alfabeto = _alfabeto()
+    sea digitos = [0]
+    para c en texto_entrada {
+        sea codigo = _codigo(c)
+        si codigo < 0 { retorna "" }
+        sea acarreo = codigo
+        para j en 0..largo(digitos) {
+            sea total = digitos[j] * 256 + acarreo
+            digitos[j] = total % 62
+            acarreo = entero(total / 62)
+        }
+        mientras acarreo > 0 {
+            digitos = agregar(digitos, acarreo % 62)
+            acarreo = entero(acarreo / 62)
+        }
+    }
+    si largo(texto_entrada) == 0 { retorna "" }
+    sea salida = ""
+    sea j = largo(digitos) - 1
+    mientras j >= 0 {
+        salida = salida + alfabeto[digitos[j]]
+        j = j - 1
+    }
+    retorna salida
+}
+
+funcion es_valido(texto_entrada) {
+    si largo(texto_entrada) == 0 { retorna falso }
+    sea alfabeto = _alfabeto()
+    para c en texto_entrada {
+        si _indice(alfabeto, c) < 0 { retorna falso }
+    }
+    retorna verdadero
+}
+
+// Decodifica; invalido retorna "". Ceros iniciales son bytes 0 y salen como "?".
+funcion decodificar(texto_entrada) {
+    si !es_valido(texto_entrada) { retorna "" }
+    sea alfabeto = _alfabeto()
+    sea ceros = 0
+    mientras ceros < largo(texto_entrada) && texto_entrada[ceros] == alfabeto[0] { ceros = ceros + 1 }
+    sea bytes = [0]
+    para i en ceros..largo(texto_entrada) {
+        sea acarreo = _indice(alfabeto, texto_entrada[i])
+        para j en 0..largo(bytes) {
+            sea total = bytes[j] * 62 + acarreo
+            bytes[j] = total % 256
+            acarreo = entero(total / 256)
+        }
+        mientras acarreo > 0 {
+            bytes = agregar(bytes, acarreo % 256)
+            acarreo = entero(acarreo / 256)
+        }
+    }
+    sea salida = ""
+    para i en 0..ceros { salida = salida + "?" }
+    si ceros < largo(texto_entrada) {
+        sea j = largo(bytes) - 1
+        mientras j >= 0 {
+            salida = salida + _caracter(bytes[j])
+            j = j - 1
+        }
+    }
+    retorna salida
+}
+
+sea encode = codificar
+sea decode = decodificar
+sea is_valid = es_valido
+
+prueba "codificacion-base62" {
+    afirma codificar("Hola") == "1KF76f"
+    afirma decodificar("1KF76f") == "Hola"
+    afirma codificar("Hello World!") == "T8dgcjRGkZ3aysdN"
+    afirma decodificar("T8dgcjRGkZ3aysdN") == "Hello World!"
+    afirma codificar("a") == "1Z"
+    afirma decodificar("1Z") == "a"
+    afirma codificar("Brakvo 2026") == "6TaVv9Qg22DEUPG"
+    afirma decodificar("6TaVv9Qg22DEUPG") == "Brakvo 2026"
+    afirma codificar("") == ""
+    afirma es_valido("1KF76f")
+    afirma !es_valido("")
+    afirma !es_valido("-abc")
+    afirma decodificar("-") == ""
+    afirma encode("Hola") == "1KF76f"
+    afirma decode("1KF76f") == "Hola"
+    afirma is_valid("abc")
+}

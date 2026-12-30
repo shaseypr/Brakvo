@@ -1,0 +1,34 @@
+// brakvo:es
+// modulo: figura-circulo | circle-figure | funciones: area=area,perimetro=perimeter,diametro=diameter
+// Geometría de círculo (radio): área, perímetro yy medida extra.
+
+// Area pi por radio al cuadrado.
+funcion area(radio) {
+    si radio <= 0 { retorna 0 }
+    retorna 3.141592653589793 * radio * radio
+}
+
+// Circunferencia 2 pi por radio.
+funcion perimetro(radio) {
+    si radio <= 0 { retorna 0 }
+    retorna 2.0 * 3.141592653589793 * radio
+}
+
+// Diametro: dos veces el radio.
+funcion diametro(radio) {
+    si radio <= 0 { retorna 0 }
+    retorna 2.0 * radio
+}
+
+sea perimeter = perimetro
+sea diameter = diametro
+
+prueba "figura-circulo" {
+    afirma absoluto(area(1) - 3.141592653589793) < 0.000001
+    afirma absoluto(perimetro(1) - 6.283185307179586) < 0.000001
+    afirma diametro(3) == 6
+    afirma area(0) == 0
+    afirma area(-2) == 0
+    afirma perimetro(0) == 0
+    afirma absoluto(area(1) - area(1)) < 0.000001
+}

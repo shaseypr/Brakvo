@@ -1,0 +1,156 @@
+// brakvo:es
+// modulo: distribucion-gamma | gamma-distribution | funciones: densidad=pdf,acumulada=cdf,media=mean,varianza=variance
+// Distribución gamma (forma k, escala θ): densidad, acumulada (gamma incompleta numérica), media y varianza.
+
+// Logaritmo natural: reduccion por potencias de 2 y serie de atanh.
+funcion _ln(x) {
+    si x <= 0 { retorna 0 }
+    sea k = 0
+    sea m = x * 1.0
+    mientras m >= 1.5 {
+        m = m / 2.0
+        k = k + 1
+    }
+    mientras m < 0.75 {
+        m = m * 2.0
+        k = k - 1
+    }
+    sea z = (m - 1.0) / (m + 1.0)
+    sea z2 = z * z
+    sea termino_serie = z
+    sea total = 0.0
+    para i en 0..40 {
+        total = total + termino_serie / (2 * i + 1)
+        termino_serie = termino_serie * z2
+    }
+    retorna k * 0.6931471805599453 + 2.0 * total
+}
+// Exponencial por serie con reduccion de rango (cuadrados sucesivos).
+funcion _exp(entrada) {
+    sea veces = 0
+    sea reducido = entrada * 1.0
+    mientras absoluto(reducido) > 0.5 {
+        reducido = reducido / 2.0
+        veces = veces + 1
+    }
+    sea total = 1.0
+    sea termino_serie = 1.0
+    para i en 1..30 {
+        termino_serie = termino_serie * reducido / i
+        total = total + termino_serie
+    }
+    para i en 0..veces { total = total * total }
+    retorna total
+}
+// Potencia real base^exponente = exp(exponente * ln(base)), base > 0.
+funcion _potencia(base, exponente) {
+    si base <= 0 { retorna 0 }
+    retorna _exp(exponente * _ln(base))
+}
+// ln de la funcion gamma por Lanczos (g = 7), con recurrencia para x < 2.
+funcion _ln_gamma(x) {
+    si x <= 0 { retorna 0 }
+    sea z = x * 1.0
+    sea acumulado = 0.0
+    mientras z < 2.0 {
+        acumulado = acumulado - _ln(z)
+        z = z + 1.0
+    }
+    sea w = z - 1.0
+    sea suma = 0.99999999999980993
+    suma = suma + 676.5203681218851 / (w + 1.0)
+    suma = suma - 1259.1392167224028 / (w + 2.0)
+    suma = suma + 771.32342877765313 / (w + 3.0)
+    suma = suma - 176.61502916214059 / (w + 4.0)
+    suma = suma + 12.507343278686905 / (w + 5.0)
+    suma = suma - 0.13857109526572012 / (w + 6.0)
+    suma = suma + 0.0000099843695780195716 / (w + 7.0)
+    suma = suma + 0.00000015056327351493116 / (w + 8.0)
+    sea t = w + 7.5
+    retorna acumulado + 0.9189385332046727 + (w + 0.5) * _ln(t) - t + _ln(suma)
+}
+
+funcion _gamma(x) {
+    retorna _exp(_ln_gamma(x))
+}
+// Gamma incompleta regularizada inferior P(a, x): serie o fraccion continua.
+funcion _gamma_incompleta(a, x) {
+    si x <= 0 { retorna 0 }
+    si x < a + 1.0 {
+        sea ap = a * 1.0
+        sea suma = 1.0 / a
+        sea delta = suma
+        sea i = 0
+        mientras i < 500 && absoluto(delta) > absoluto(suma) * 0.000000000001 {
+            ap = ap + 1.0
+            delta = delta * x / ap
+            suma = suma + delta
+            i = i + 1
+        }
+        retorna suma * _exp(-x + a * _ln(x) - _ln_gamma(a))
+    }
+    sea diminuto = 0.000000000000000000000000000001
+    sea b = x + 1.0 - a
+    sea c = 1.0 / diminuto
+    sea d = 1.0 / b
+    sea h = d
+    sea i = 1
+    sea delta = 0.0
+    mientras i < 500 && absoluto(delta - 1.0) > 0.000000000001 {
+        sea an = -i * (i - a)
+        b = b + 2.0
+        d = an * d + b
+        si absoluto(d) < diminuto { d = diminuto }
+        c = b + an / c
+        si absoluto(c) < diminuto { c = diminuto }
+        d = 1.0 / d
+        delta = d * c
+        h = h * delta
+        i = i + 1
+    }
+    retorna 1.0 - _exp(-x + a * _ln(x) - _ln_gamma(a)) * h
+}
+
+// Gamma de forma k > 0 y escala theta > 0, soporte x >= 0.
+funcion densidad(x, forma, escala) {
+    si forma <= 0 || escala <= 0 || x < 0 { retorna 0 }
+    si x == 0 {
+        si forma == 1 { retorna 1.0 / escala }
+        retorna 0
+    }
+    retorna _exp((forma - 1.0) * _ln(x) - x * 1.0 / escala - _ln_gamma(forma) - forma * _ln(escala))
+}
+
+funcion acumulada(x, forma, escala) {
+    si forma <= 0 || escala <= 0 || x <= 0 { retorna 0 }
+    retorna _gamma_incompleta(forma, x * 1.0 / escala)
+}
+
+funcion media(forma, escala) {
+    retorna forma * escala
+}
+
+funcion varianza(forma, escala) {
+    retorna forma * escala * escala
+}
+
+sea pdf = densidad
+sea cdf = acumulada
+sea mean = media
+sea variance = varianza
+
+prueba "distribucion-gamma" {
+    afirma absoluto(densidad(1, 2, 1) - 0.36787944117144233) < 0.000001
+    afirma absoluto(densidad(1, 1, 1) - 0.36787944117144233) < 0.000001
+    afirma absoluto(densidad(2, 3, 1) - 0.2706705664732254) < 0.000001
+    afirma absoluto(acumulada(1, 2, 1) - 0.26424111765711533) < 0.000001
+    afirma absoluto(acumulada(1, 1, 1) - 0.6321205588285577) < 0.000001
+    afirma absoluto(acumulada(2, 2, 1) - 0.5939941502901619) < 0.000001
+    afirma absoluto(acumulada(5, 2, 1) - 0.9595723180054871) < 0.000001
+    afirma media(2, 3) == 6
+    afirma varianza(2, 3) == 18
+    afirma absoluto(pdf(1, 2, 1) - densidad(1, 2, 1)) < 0.000000000001
+    afirma absoluto(cdf(1, 2, 1) - acumulada(1, 2, 1)) < 0.000000000001
+    afirma mean(2, 3) == 6
+    afirma variance(2, 3) == 18
+}

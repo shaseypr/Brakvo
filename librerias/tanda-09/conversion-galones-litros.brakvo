@@ -1,0 +1,39 @@
+// brakvo:es
+// modulo: conversion-galones-litros | gallons-to-liters | funciones: convertir=convert,inverso=inverse,tabla=table
+// Conversión de galones estadounidenses a litros: convertir, inverso y tabla de valores.
+
+// 1 galón estadounidense = 3.785411784 L exactos.
+funcion convertir(valor) {
+    retorna valor * 3.785411784
+}
+
+funcion inverso(valor) {
+    retorna valor / 3.785411784
+}
+
+// Tabla de pares [valor, convertido] para 0, 1, ..., cantidad - 1.
+funcion tabla(cantidad) {
+    sea salida = []
+    para i en 0..cantidad { salida = agregar(salida, [i, convertir(i)]) }
+    retorna salida
+}
+
+sea convert = convertir
+sea inverse = inverso
+sea table = tabla
+
+prueba "conversion-galones-litros" {
+    afirma convertir(0) == 0
+    afirma absoluto(convertir(1) - 3.785411784) < 0.000000000001
+    afirma absoluto(convertir(10) - 37.85411784) < 0.000000000001
+    afirma absoluto(convertir(2.5) - 9.46352946) < 0.000000000001
+    afirma absoluto(inverso(convertir(7)) - 7) < 0.000000000001
+    afirma absoluto(inverso(3.785411784) - 1) < 0.000000000001
+    afirma largo(tabla(5)) == 5
+    afirma tabla(5)[0][0] == 0
+    afirma absoluto(tabla(5)[1][1] - 3.785411784) < 0.000000000001
+    afirma absoluto(tabla(3)[2][1] - 7.570823568) < 0.000000000001
+    afirma absoluto(convert(3) - convertir(3)) < 0.000000000001
+    afirma absoluto(inverse(3) - inverso(3)) < 0.000000000001
+    afirma largo(table(4)) == 4
+}

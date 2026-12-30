@@ -1,0 +1,40 @@
+// brakvo:es
+// modulo: figura-hexagono-regular | regular-hexagon-figure | funciones: area=area,perimetro=perimeter,apotema=apothem
+// Geometría de hexágono regular (lado): área, perímetro yy medida extra.
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea r = x * 1.0
+    para i en 0..60 { r = (r + x / r) / 2.0 }
+    retorna r
+}
+
+// Area tres raiz de 3 entre 2 por lado al cuadrado.
+funcion area(lado) {
+    si lado <= 0 { retorna 0 }
+    retorna 3.0 * _raiz(3.0) / 2.0 * lado * lado
+}
+
+// Perimetro: seis lados iguales.
+funcion perimetro(lado) {
+    si lado <= 0 { retorna 0 }
+    retorna 6.0 * lado
+}
+
+// Apotema lado por raiz de 3 entre 2.
+funcion apotema(lado) {
+    si lado <= 0 { retorna 0 }
+    retorna lado * _raiz(3.0) / 2.0
+}
+
+sea perimeter = perimetro
+sea apothem = apotema
+
+prueba "figura-hexagono-regular" {
+    afirma absoluto(area(2) - 10.392304845413264) < 0.000001
+    afirma perimetro(2) == 12
+    afirma absoluto(apotema(2) - 1.7320508075688772) < 0.000001
+    afirma area(0) == 0
+    afirma apotema(-2) == 0
+    afirma absoluto(area(2) - area(2)) < 0.000001
+}

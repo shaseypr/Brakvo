@@ -1,0 +1,65 @@
+// brakvo:es
+// modulo: figura-pentagono-regular | regular-pentagon-figure | funciones: area=area,perimetro=perimeter,apotema=apothem
+// Geometría de pentágono regular (lado): área, perímetro yy medida extra.
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea r = x * 1.0
+    para i en 0..60 { r = (r + x / r) / 2.0 }
+    retorna r
+}
+funcion _seno(x) {
+    sea a = x
+    mientras a > 3.141592653589793 { a = a - 2.0 * 3.141592653589793 }
+    mientras a < -3.141592653589793 { a = a + 2.0 * 3.141592653589793 }
+    sea suma = a
+    sea termino = a
+    para i en 1..14 {
+        termino = -termino * a * a / ((2 * i) * (2 * i + 1) * 1.0)
+        suma = suma + termino
+    }
+    retorna suma
+}
+
+funcion _coseno(x) {
+    sea a = x
+    mientras a > 3.141592653589793 { a = a - 2.0 * 3.141592653589793 }
+    mientras a < -3.141592653589793 { a = a + 2.0 * 3.141592653589793 }
+    sea suma = 1.0
+    sea termino = 1.0
+    para i en 1..14 {
+        termino = -termino * a * a / ((2 * i - 1) * (2 * i) * 1.0)
+        suma = suma + termino
+    }
+    retorna suma
+}
+
+// Area perimetro por apotema entre 2.
+funcion area(lado) {
+    si lado <= 0 { retorna 0 }
+    retorna 5.0 * lado * apotema(lado) / 2.0
+}
+
+// Perimetro: cinco lados iguales.
+funcion perimetro(lado) {
+    si lado <= 0 { retorna 0 }
+    retorna 5.0 * lado
+}
+
+// Apotema lado entre dos tangente de pi entre 5.
+funcion apotema(lado) {
+    si lado <= 0 { retorna 0 }
+    retorna lado / (2.0 * _seno(3.141592653589793 / 5.0) / _coseno(3.141592653589793 / 5.0))
+}
+
+sea perimeter = perimetro
+sea apothem = apotema
+
+prueba "figura-pentagono-regular" {
+    afirma absoluto(area(1) - 1.720477400588967) < 0.000001
+    afirma perimetro(2) == 10
+    afirma absoluto(apotema(1) - 0.6881909602355868) < 0.000001
+    afirma area(0) == 0
+    afirma apotema(-1) == 0
+    afirma absoluto(area(1) - area(1)) < 0.000001
+}

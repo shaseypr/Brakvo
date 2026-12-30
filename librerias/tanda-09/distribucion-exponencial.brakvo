@@ -1,0 +1,63 @@
+// brakvo:es
+// modulo: distribucion-exponencial | exponential-distribution | funciones: densidad=pdf,acumulada=cdf,media=mean,varianza=variance
+// Distribución exponencial (tasa λ): densidad, acumulada, media y varianza.
+
+// Exponencial por serie con reduccion de rango (cuadrados sucesivos).
+funcion _exp(entrada) {
+    sea veces = 0
+    sea reducido = entrada * 1.0
+    mientras absoluto(reducido) > 0.5 {
+        reducido = reducido / 2.0
+        veces = veces + 1
+    }
+    sea total = 1.0
+    sea termino_serie = 1.0
+    para i en 1..30 {
+        termino_serie = termino_serie * reducido / i
+        total = total + termino_serie
+    }
+    para i en 0..veces { total = total * total }
+    retorna total
+}
+
+// Exponencial de tasa lambda > 0, soporte x >= 0.
+funcion densidad(x, tasa) {
+    si tasa <= 0 || x < 0 { retorna 0 }
+    retorna tasa * _exp(-tasa * x)
+}
+
+funcion acumulada(x, tasa) {
+    si tasa <= 0 || x <= 0 { retorna 0 }
+    retorna 1.0 - _exp(-tasa * x)
+}
+
+funcion media(tasa) {
+    si tasa <= 0 { retorna 0 }
+    retorna 1.0 / tasa
+}
+
+funcion varianza(tasa) {
+    si tasa <= 0 { retorna 0 }
+    retorna 1.0 / (tasa * tasa)
+}
+
+sea pdf = densidad
+sea cdf = acumulada
+sea mean = media
+sea variance = varianza
+
+prueba "distribucion-exponencial" {
+    afirma densidad(0, 2) == 2
+    afirma absoluto(densidad(0.5, 2) - 0.7357588823428847) < 0.000001
+    afirma absoluto(acumulada(0.5, 2) - 0.6321205588285577) < 0.000001
+    afirma absoluto(acumulada(1, 1) - 0.6321205588285577) < 0.000001
+    afirma acumulada(0, 2) == 0
+    afirma densidad(-1, 2) == 0
+    afirma absoluto(media(2) - 0.5) < 0.000000000001
+    afirma absoluto(varianza(2) - 0.25) < 0.000000000001
+    afirma absoluto(media(4) - 0.25) < 0.000000000001
+    afirma absoluto(pdf(0.5, 2) - densidad(0.5, 2)) < 0.000000000001
+    afirma absoluto(cdf(0.5, 2) - acumulada(0.5, 2)) < 0.000000000001
+    afirma mean(2) == media(2)
+    afirma variance(2) == varianza(2)
+}

@@ -1,0 +1,34 @@
+// brakvo:es
+// modulo: solido-esfera | sphere-solid | funciones: volumen=volume,superficie=surface_area,diametro=diameter
+// Geometría de esfera (radio): volumen, superficie yy medida extra.
+
+// Volumen cuatro tercios de pi por radio al cubo.
+funcion volumen(radio) {
+    si radio <= 0 { retorna 0 }
+    retorna 4.0 / 3.0 * 3.141592653589793 * radio * radio * radio
+}
+
+// Superficie cuatro pi por radio al cuadrado.
+funcion superficie(radio) {
+    si radio <= 0 { retorna 0 }
+    retorna 4.0 * 3.141592653589793 * radio * radio
+}
+
+// Diametro: dos veces el radio.
+funcion diametro(radio) {
+    si radio <= 0 { retorna 0 }
+    retorna 2.0 * radio
+}
+
+sea volume = volumen
+sea surface_area = superficie
+sea diameter = diametro
+
+prueba "solido-esfera" {
+    afirma absoluto(volumen(3) - 113.09733552923255) < 0.000001
+    afirma absoluto(superficie(3) - 113.09733552923255) < 0.000001
+    afirma diametro(3) == 6
+    afirma volumen(0) == 0
+    afirma superficie(-1) == 0
+    afirma absoluto(volume(3) - volumen(3)) < 0.000001
+}

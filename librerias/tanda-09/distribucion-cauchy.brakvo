@@ -1,0 +1,80 @@
+// brakvo:es
+// modulo: distribucion-cauchy | cauchy-distribution | funciones: densidad=pdf,acumulada=cdf,media=mean,varianza=variance
+// Distribución Cauchy (posición, escala; media y varianza no definidas: nulo): densidad, acumulada, media y varianza.
+
+// Raiz cuadrada por Newton.
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea r = x * 1.0
+    si r < 1 { r = 1.0 }
+    para i en 0..60 { r = (r + x / r) / 2 }
+    retorna r
+}
+// Arcotangente: reduccion por angulo mitad y serie de Taylor.
+funcion _atan(x) {
+    sea signo = 1
+    sea v = x * 1.0
+    si v < 0 {
+        signo = -1
+        v = -v
+    }
+    sea invertido = falso
+    si v > 1 {
+        v = 1.0 / v
+        invertido = verdadero
+    }
+    para i en 0..4 { v = v / (1.0 + _raiz(1.0 + v * v)) }
+    sea v2 = v * v
+    sea termino_serie = v
+    sea signo_serie = 1
+    sea total = 0.0
+    para i en 0..20 {
+        total = total + signo_serie * termino_serie / (2 * i + 1)
+        termino_serie = termino_serie * v2
+        signo_serie = -signo_serie
+    }
+    sea resultado = total * 16.0
+    si invertido { resultado = 1.5707963267948966 - resultado }
+    retorna signo * resultado
+}
+
+// Cauchy de posicion x0 y escala gamma > 0. Media y varianza no definidas: nulo.
+funcion densidad(x, posicion, escala) {
+    si escala <= 0 { retorna 0 }
+    sea d = x - posicion
+    retorna escala / (3.141592653589793 * (d * d + escala * escala))
+}
+
+funcion acumulada(x, posicion, escala) {
+    si escala <= 0 { retorna 0 }
+    retorna 0.5 + _atan((x - posicion) * 1.0 / escala) / 3.141592653589793
+}
+
+funcion media(posicion, escala) {
+    retorna nulo
+}
+
+funcion varianza(posicion, escala) {
+    retorna nulo
+}
+
+sea pdf = densidad
+sea cdf = acumulada
+sea mean = media
+sea variance = varianza
+
+prueba "distribucion-cauchy" {
+    afirma absoluto(densidad(0, 0, 1) - 0.3183098861837907) < 0.000001
+    afirma absoluto(densidad(1, 0, 1) - 0.15915494309189535) < 0.000001
+    afirma absoluto(acumulada(0, 0, 1) - 0.5) < 0.000001
+    afirma absoluto(acumulada(1, 0, 1) - 0.75) < 0.000001
+    afirma absoluto(acumulada(-1, 0, 1) - 0.25) < 0.000001
+    afirma absoluto(acumulada(2, 2, 3) - 0.5) < 0.000001
+    afirma media(0, 1) == nulo
+    afirma varianza(0, 1) == nulo
+    afirma media(5, 2) == nulo
+    afirma absoluto(pdf(0, 0, 1) - densidad(0, 0, 1)) < 0.000000000001
+    afirma absoluto(cdf(1, 0, 1) - acumulada(1, 0, 1)) < 0.000000000001
+    afirma mean(0, 1) == nulo
+    afirma variance(0, 1) == nulo
+}

@@ -1,0 +1,59 @@
+// brakvo:es
+// modulo: cifrado-cesar-12 | caesar-cipher-12 | funciones: cifrar=encrypt,descifrar=decrypt,aplicar_veces=apply_times
+// Cifrado Cesar con desplazamiento fijo de 12: cifrar, descifrar y aplicar varias veces. Texto ASCII.
+
+
+funcion _indice(alfabeto, c) {
+    para i en 0..largo(alfabeto) { si alfabeto[i] == c { retorna i } }
+    retorna -1
+}
+
+funcion _desplazar(texto_entrada, desplazamiento) {
+    sea minusculas = "abcdefghijklmnopqrstuvwxyz"
+    sea mayusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    sea salida = ""
+    para c en texto_entrada {
+        sea i = _indice(minusculas, c)
+        si i >= 0 {
+            salida = salida + minusculas[(i + desplazamiento) % 26]
+        } sino {
+            i = _indice(mayusculas, c)
+            si i >= 0 { salida = salida + mayusculas[(i + desplazamiento) % 26] } sino { salida = salida + c }
+        }
+    }
+    retorna salida
+}
+
+// Cifra letras ASCII con desplazamiento fijo de 12; conserva mayusculas y deja igual lo demas.
+funcion cifrar(texto_entrada) {
+    retorna _desplazar(texto_entrada, 12)
+}
+
+funcion descifrar(texto_entrada) {
+    retorna _desplazar(texto_entrada, 14)
+}
+
+// Aplica el cifrado varias veces; veces negativo descifra.
+funcion aplicar_veces(texto_entrada, veces) {
+    sea vueltas = veces % 26
+    si vueltas < 0 { vueltas = vueltas + 26 }
+    retorna _desplazar(texto_entrada, (12 * vueltas) % 26)
+}
+
+sea encrypt = cifrar
+sea decrypt = descifrar
+sea apply_times = aplicar_veces
+
+prueba "cifrado-cesar-12" {
+    afirma cifrar("Hola") == "Taxm"
+    afirma cifrar("ABC xyz") == "MNO jkl"
+    afirma descifrar("Taxm") == "Hola"
+    afirma descifrar(cifrar("Puerto Rico 2026!")) == "Puerto Rico 2026!"
+    afirma aplicar_veces("Hola", 2) == "Fmjy"
+    afirma aplicar_veces("Hola", 0) == "Hola"
+    afirma aplicar_veces(cifrar("Hola"), -1) == "Hola"
+    afirma cifrar("") == ""
+    afirma encrypt("Hola") == "Taxm"
+    afirma decrypt("Taxm") == "Hola"
+    afirma apply_times("Hola", 3) == "Ryvk"
+}

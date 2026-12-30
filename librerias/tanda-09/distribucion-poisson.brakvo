@@ -1,0 +1,92 @@
+// brakvo:es
+// modulo: distribucion-poisson | poisson-distribution | funciones: densidad=pdf,acumulada=cdf,media=mean,varianza=variance
+// Distribución Poisson (λ): densidad (probabilidad de k), acumulada, media y varianza.
+
+// Logaritmo natural: reduccion por potencias de 2 y serie de atanh.
+funcion _ln(x) {
+    si x <= 0 { retorna 0 }
+    sea k = 0
+    sea m = x * 1.0
+    mientras m >= 1.5 {
+        m = m / 2.0
+        k = k + 1
+    }
+    mientras m < 0.75 {
+        m = m * 2.0
+        k = k - 1
+    }
+    sea z = (m - 1.0) / (m + 1.0)
+    sea z2 = z * z
+    sea termino_serie = z
+    sea total = 0.0
+    para i en 0..40 {
+        total = total + termino_serie / (2 * i + 1)
+        termino_serie = termino_serie * z2
+    }
+    retorna k * 0.6931471805599453 + 2.0 * total
+}
+// Exponencial por serie con reduccion de rango (cuadrados sucesivos).
+funcion _exp(entrada) {
+    sea veces = 0
+    sea reducido = entrada * 1.0
+    mientras absoluto(reducido) > 0.5 {
+        reducido = reducido / 2.0
+        veces = veces + 1
+    }
+    sea total = 1.0
+    sea termino_serie = 1.0
+    para i en 1..30 {
+        termino_serie = termino_serie * reducido / i
+        total = total + termino_serie
+    }
+    para i en 0..veces { total = total * total }
+    retorna total
+}
+
+// Poisson de media lambda > 0: probabilidad de k eventos (k entero >= 0).
+funcion _ln_factorial(k) {
+    sea total = 0.0
+    para i en 2..k + 1 { total = total + _ln(i) }
+    retorna total
+}
+
+funcion densidad(k, lambda_) {
+    si lambda_ <= 0 || k < 0 { retorna 0 }
+    retorna _exp(k * _ln(lambda_) - lambda_ - _ln_factorial(k))
+}
+
+funcion acumulada(k, lambda_) {
+    si lambda_ <= 0 || k < 0 { retorna 0 }
+    sea total = 0.0
+    para i en 0..k + 1 { total = total + densidad(i, lambda_) }
+    retorna total
+}
+
+funcion media(lambda_) {
+    retorna lambda_
+}
+
+funcion varianza(lambda_) {
+    retorna lambda_
+}
+
+sea pdf = densidad
+sea cdf = acumulada
+sea mean = media
+sea variance = varianza
+
+prueba "distribucion-poisson" {
+    afirma absoluto(densidad(0, 2) - 0.1353352832366127) < 0.000001
+    afirma absoluto(densidad(2, 2) - 0.2706705664732254) < 0.000001
+    afirma absoluto(densidad(3, 1) - 0.06131324019524039) < 0.000001
+    afirma absoluto(acumulada(1, 2) - 0.4060058497098381) < 0.000001
+    afirma absoluto(acumulada(0, 1) - 0.36787944117144233) < 0.000001
+    afirma absoluto(acumulada(10, 2) - 0.9999916917756316) < 0.000001
+    afirma media(2) == 2
+    afirma varianza(2) == 2
+    afirma densidad(-1, 2) == 0
+    afirma absoluto(pdf(2, 2) - densidad(2, 2)) < 0.000000000001
+    afirma absoluto(cdf(1, 2) - acumulada(1, 2)) < 0.000000000001
+    afirma mean(3) == 3
+    afirma variance(3) == 3
+}

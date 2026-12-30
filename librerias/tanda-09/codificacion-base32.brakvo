@@ -1,0 +1,130 @@
+// brakvo:es
+// modulo: codificacion-base32 | base32-encoding | funciones: codificar=encode,decodificar=decode,es_valido=is_valid
+// Base32 RFC 4648 con relleno =: codificar, decodificar y validar. Entrada ASCII imprimible.
+
+
+funcion _tabla() {
+    retorna " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"
+}
+
+funcion _codigo(c) {
+    sea tabla = _tabla()
+    para i en 0..largo(tabla) { si tabla[i] == c { retorna i + 32 } }
+    retorna -1
+}
+
+funcion _caracter(codigo) {
+    si codigo < 32 || codigo > 126 { retorna "?" }
+    retorna _tabla()[codigo - 32]
+}
+
+funcion _indice(alfabeto, c) {
+    para i en 0..largo(alfabeto) { si alfabeto[i] == c { retorna i } }
+    retorna -1
+}
+
+funcion _alfabeto() {
+    retorna "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567"
+}
+
+funcion _potencia(base, exponente) {
+    sea resultado = 1
+    para i en 0..exponente { resultado = resultado * base }
+    retorna resultado
+}
+
+// Codifica texto ASCII imprimible; caracter fuera de rango retorna "".
+funcion codificar(texto_entrada) {
+    sea alfabeto = _alfabeto()
+    sea salida = ""
+    sea acumulado = 0
+    sea bits = 0
+    para c en texto_entrada {
+        sea codigo = _codigo(c)
+        si codigo < 0 { retorna "" }
+        acumulado = acumulado * 256 + codigo
+        bits = bits + 8
+        mientras bits >= 5 {
+            bits = bits - 5
+            salida = salida + alfabeto[entero(acumulado / _potencia(2, bits)) % 32]
+            acumulado = acumulado % _potencia(2, bits)
+        }
+    }
+    si bits > 0 {
+        salida = salida + alfabeto[(acumulado * _potencia(2, 5 - bits)) % 32]
+    }
+    mientras largo(salida) % 8 != 0 { salida = salida + "=" }
+    retorna salida
+}
+
+funcion es_valido(texto_entrada) {
+    sea alfabeto = _alfabeto()
+    sea n = largo(texto_entrada)
+    si n == 0 { retorna verdadero }
+    si n % 8 != 0 { retorna falso }
+    sea relleno = 0
+    mientras relleno < n && texto_entrada[n - 1 - relleno] == "=" { relleno = relleno + 1 }
+    si !(relleno == 0 || relleno == 1 || relleno == 3 || relleno == 4 || relleno == 6) { retorna falso }
+    para i en 0..n - relleno {
+        si _indice(alfabeto, texto_entrada[i]) < 0 { retorna falso }
+    }
+    si relleno == 6 && _indice(alfabeto, texto_entrada[n - relleno - 1]) % 4 != 0 { retorna falso }
+    si relleno == 4 && _indice(alfabeto, texto_entrada[n - relleno - 1]) % 16 != 0 { retorna falso }
+    si relleno == 3 && _indice(alfabeto, texto_entrada[n - relleno - 1]) % 2 != 0 { retorna falso }
+    si relleno == 1 && _indice(alfabeto, texto_entrada[n - relleno - 1]) % 8 != 0 { retorna falso }
+    retorna verdadero
+}
+
+// Decodifica; texto invalido retorna "". Bytes no imprimibles salen como "?".
+funcion decodificar(texto_entrada) {
+    si !es_valido(texto_entrada) { retorna "" }
+    sea alfabeto = _alfabeto()
+    sea salida = ""
+    sea acumulado = 0
+    sea bits = 0
+    para c en texto_entrada {
+        si c != "=" {
+            acumulado = acumulado * 32 + _indice(alfabeto, c)
+            bits = bits + 5
+            si bits >= 8 {
+                bits = bits - 8
+                salida = salida + _caracter(entero(acumulado / _potencia(2, bits)) % 256)
+                acumulado = acumulado % _potencia(2, bits)
+            }
+        }
+    }
+    retorna salida
+}
+
+sea encode = codificar
+sea decode = decodificar
+sea is_valid = es_valido
+
+prueba "codificacion-base32" {
+    afirma codificar("f") == "MY======"
+    afirma decodificar("MY======") == "f"
+    afirma codificar("fo") == "MZXQ===="
+    afirma decodificar("MZXQ====") == "fo"
+    afirma codificar("foo") == "MZXW6==="
+    afirma decodificar("MZXW6===") == "foo"
+    afirma codificar("foob") == "MZXW6YQ="
+    afirma decodificar("MZXW6YQ=") == "foob"
+    afirma codificar("fooba") == "MZXW6YTB"
+    afirma decodificar("MZXW6YTB") == "fooba"
+    afirma codificar("foobar") == "MZXW6YTBOI======"
+    afirma decodificar("MZXW6YTBOI======") == "foobar"
+    afirma codificar("Hola") == "JBXWYYI="
+    afirma decodificar("JBXWYYI=") == "Hola"
+    afirma codificar("") == ""
+    afirma decodificar("") == ""
+    afirma es_valido("MY======")
+    afirma es_valido("")
+    afirma !es_valido("MY=====")
+    afirma !es_valido("MZ======")
+    afirma !es_valido("MZXW6YQ")
+    afirma !es_valido("hola====")
+    afirma decodificar("!!!") == ""
+    afirma encode("Hola") == "JBXWYYI="
+    afirma decode("JBXWYYI=") == "Hola"
+    afirma is_valid("JBXWYYI=")
+}

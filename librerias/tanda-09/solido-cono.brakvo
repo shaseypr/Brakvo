@@ -1,0 +1,41 @@
+// brakvo:es
+// modulo: solido-cono | cone-solid | funciones: volumen=volume,superficie=surface_area,generatriz=slant_height
+// Geometría de cono (radio, altura): volumen, superficie yy medida extra.
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea r = x * 1.0
+    para i en 0..60 { r = (r + x / r) / 2.0 }
+    retorna r
+}
+
+// Volumen un tercio del cilindro de igual base yy altura.
+funcion volumen(radio, altura) {
+    si radio <= 0 || altura <= 0 { retorna 0 }
+    retorna 3.141592653589793 * radio * radio * altura / 3.0
+}
+
+// Superficie total con la base.
+funcion superficie(radio, altura) {
+    si radio <= 0 || altura <= 0 { retorna 0 }
+    retorna 3.141592653589793 * radio * (radio + generatriz(radio, altura))
+}
+
+// Generatriz por Pitagoras.
+funcion generatriz(radio, altura) {
+    si radio <= 0 || altura <= 0 { retorna 0 }
+    retorna _raiz(radio * radio + altura * altura)
+}
+
+sea volume = volumen
+sea surface_area = superficie
+sea slant_height = generatriz
+
+prueba "solido-cono" {
+    afirma absoluto(volumen(3, 4) - 37.69911184307752) < 0.000001
+    afirma absoluto(superficie(3, 4) - 75.39822368615503) < 0.000001
+    afirma generatriz(3, 4) == 5
+    afirma volumen(0, 4) == 0
+    afirma generatriz(3, -4) == 0
+    afirma absoluto(volume(3, 4) - volumen(3, 4)) < 0.000001
+}

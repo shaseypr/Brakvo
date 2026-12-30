@@ -1,0 +1,155 @@
+// brakvo:es
+// modulo: codificacion-base85 | base85-encoding | funciones: codificar=encode,decodificar=decode,es_valido=is_valid
+// Base85 Ascii85 con abreviatura z: codificar, decodificar y validar. Entrada ASCII imprimible.
+
+
+funcion _tabla() {
+    retorna " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"
+}
+
+funcion _codigo(c) {
+    sea tabla = _tabla()
+    para i en 0..largo(tabla) { si tabla[i] == c { retorna i + 32 } }
+    retorna -1
+}
+
+funcion _caracter(codigo) {
+    si codigo < 32 || codigo > 126 { retorna "?" }
+    retorna _tabla()[codigo - 32]
+}
+
+funcion _indice(alfabeto, c) {
+    para i en 0..largo(alfabeto) { si alfabeto[i] == c { retorna i } }
+    retorna -1
+}
+
+// Grupo de 4 bytes -> 5 caracteres de ! a u; grupo de ceros se abrevia z.
+funcion _grupo85(valor) {
+    sea salida = ""
+    sea divisor = 52200625
+    mientras divisor >= 1 {
+        salida = salida + _caracter(entero(valor / divisor) % 85 + 33)
+        divisor = entero(divisor / 85)
+    }
+    retorna salida
+}
+
+funcion codificar(texto_entrada) {
+    sea salida = ""
+    sea i = 0
+    mientras i < largo(texto_entrada) {
+        sea quedan = largo(texto_entrada) - i
+        si quedan > 4 { quedan = 4 }
+        sea valor = 0
+        para j en 0..4 {
+            sea codigo = 0
+            si j < quedan {
+                codigo = _codigo(texto_entrada[i + j])
+                si codigo < 0 { retorna "" }
+            }
+            valor = valor * 256 + codigo
+        }
+        si quedan == 4 && valor == 0 {
+            salida = salida + "z"
+        } sino {
+            sea grupo = _grupo85(valor)
+            para j en 0..quedan + 1 { salida = salida + grupo[j] }
+        }
+        i = i + quedan
+    }
+    retorna salida
+}
+
+funcion _valor_grupo(grupo) {
+    sea valor = 0
+    para c en grupo { valor = valor * 85 + _codigo(c) - 33 }
+    retorna valor
+}
+
+funcion es_valido(texto_entrada) {
+    sea grupo = ""
+    para c en texto_entrada {
+        si c == "z" {
+            si largo(grupo) > 0 { retorna falso }
+        } sino {
+            sea codigo = _codigo(c)
+            si codigo < 33 || codigo > 117 { retorna falso }
+            grupo = grupo + c
+            si largo(grupo) == 5 {
+                si _valor_grupo(grupo) > 4294967295 { retorna falso }
+                grupo = ""
+            }
+        }
+    }
+    si largo(grupo) == 1 { retorna falso }
+    si largo(grupo) > 1 {
+        mientras largo(grupo) < 5 { grupo = grupo + "u" }
+        si _valor_grupo(grupo) > 4294967295 { retorna falso }
+    }
+    retorna verdadero
+}
+
+funcion _bytes_de(valor, cantidad) {
+    sea salida = ""
+    sea divisor = 16777216
+    para j en 0..cantidad {
+        salida = salida + _caracter(entero(valor / divisor) % 256)
+        divisor = entero(divisor / 256)
+    }
+    retorna salida
+}
+
+// Decodifica; invalido retorna "". Bytes no imprimibles salen como "?".
+funcion decodificar(texto_entrada) {
+    si !es_valido(texto_entrada) { retorna "" }
+    sea salida = ""
+    sea grupo = ""
+    para c en texto_entrada {
+        si c == "z" {
+            salida = salida + "????"
+        } sino {
+            grupo = grupo + c
+            si largo(grupo) == 5 {
+                salida = salida + _bytes_de(_valor_grupo(grupo), 4)
+                grupo = ""
+            }
+        }
+    }
+    si largo(grupo) > 1 {
+        sea cantidad = largo(grupo) - 1
+        mientras largo(grupo) < 5 { grupo = grupo + "u" }
+        salida = salida + _bytes_de(_valor_grupo(grupo), cantidad)
+    }
+    retorna salida
+}
+
+sea encode = codificar
+sea decode = decodificar
+sea is_valid = es_valido
+
+prueba "codificacion-base85" {
+    afirma codificar("f") == "Ac"
+    afirma decodificar("Ac") == "f"
+    afirma codificar("fo") == "Ao@"
+    afirma decodificar("Ao@") == "fo"
+    afirma codificar("foo") == "AoDS"
+    afirma decodificar("AoDS") == "foo"
+    afirma codificar("foob") == "AoDTs"
+    afirma decodificar("AoDTs") == "foob"
+    afirma codificar("Hola") == "88i<Q"
+    afirma decodificar("88i<Q") == "Hola"
+    afirma codificar("Man ") == "9jqo^"
+    afirma decodificar("9jqo^") == "Man "
+    afirma codificar("") == ""
+    afirma decodificar("") == ""
+    afirma decodificar("z") == "????"
+    afirma es_valido("88i<Q")
+    afirma !es_valido("8")
+    afirma !es_valido("uuuuu")
+    afirma !es_valido("8z8")
+    afirma !es_valido("88i< v")
+    afirma decodificar("uuuuu") == ""
+    afirma encode("Hola") == "88i<Q"
+    afirma decode("88i<Q") == "Hola"
+    afirma is_valid("z")
+}

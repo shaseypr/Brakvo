@@ -1,0 +1,47 @@
+// brakvo:es
+// modulo: distribucion-uniforme | uniform-distribution | funciones: densidad=pdf,acumulada=cdf,media=mean,varianza=variance
+// Distribución uniforme continua (a, b): densidad, acumulada, media y varianza.
+
+// Uniforme continua en [a, b], con a < b.
+funcion densidad(x, a, b) {
+    si b <= a || x < a || x > b { retorna 0 }
+    retorna 1.0 / (b - a)
+}
+
+funcion acumulada(x, a, b) {
+    si b <= a { retorna 0 }
+    si x <= a { retorna 0 }
+    si x >= b { retorna 1 }
+    retorna (x - a) * 1.0 / (b - a)
+}
+
+funcion media(a, b) {
+    retorna (a + b) * 1.0 / 2.0
+}
+
+funcion varianza(a, b) {
+    sea ancho = b - a
+    retorna ancho * ancho / 12.0
+}
+
+sea pdf = densidad
+sea cdf = acumulada
+sea mean = media
+sea variance = varianza
+
+prueba "distribucion-uniforme" {
+    afirma absoluto(densidad(4, 2, 6) - 0.25) < 0.000000000001
+    afirma densidad(1, 2, 6) == 0
+    afirma densidad(7, 2, 6) == 0
+    afirma absoluto(acumulada(4, 2, 6) - 0.5) < 0.000000000001
+    afirma acumulada(2, 2, 6) == 0
+    afirma acumulada(6, 2, 6) == 1
+    afirma absoluto(acumulada(3, 2, 6) - 0.25) < 0.000000000001
+    afirma media(2, 6) == 4
+    afirma absoluto(varianza(2, 6) - 1.3333333333333333) < 0.000000000001
+    afirma absoluto(varianza(0, 1) - 0.08333333333333333) < 0.000000000001
+    afirma absoluto(pdf(4, 2, 6) - densidad(4, 2, 6)) < 0.000000000001
+    afirma absoluto(cdf(4, 2, 6) - acumulada(4, 2, 6)) < 0.000000000001
+    afirma mean(2, 6) == 4
+    afirma variance(2, 6) == varianza(2, 6)
+}

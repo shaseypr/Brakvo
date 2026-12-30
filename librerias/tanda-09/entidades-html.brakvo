@@ -1,0 +1,146 @@
+// brakvo:es
+// modulo: entidades-html | html-entities | funciones: codificar=encode,decodificar=decode,es_valido=is_valid
+// Entidades HTML: codificar, decodificar y validar. Entrada ASCII imprimible.
+
+
+funcion _tabla() {
+    retorna " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"
+}
+
+funcion _codigo(c) {
+    sea tabla = _tabla()
+    para i en 0..largo(tabla) { si tabla[i] == c { retorna i + 32 } }
+    retorna -1
+}
+
+funcion _caracter(codigo) {
+    si codigo < 32 || codigo > 126 { retorna "?" }
+    retorna _tabla()[codigo - 32]
+}
+
+funcion _indice(alfabeto, c) {
+    para i en 0..largo(alfabeto) { si alfabeto[i] == c { retorna i } }
+    retorna -1
+}
+
+// Codifica & < > " y comilla simple como entidades HTML.
+funcion codificar(texto_entrada) {
+    sea salida = ""
+    para c en texto_entrada {
+        si c == "&" { salida = salida + "&amp;" }
+        sino si c == "<" { salida = salida + "&lt;" }
+        sino si c == ">" { salida = salida + "&gt;" }
+        sino si c == "\"" { salida = salida + "&quot;" }
+        sino si c == "'" { salida = salida + "&#39;" }
+        sino { salida = salida + c }
+    }
+    retorna salida
+}
+
+funcion _valor_hex(c) {
+    sea d = _indice("0123456789abcdef", c)
+    si d >= 0 { retorna d }
+    d = _indice("ABCDEF", c)
+    si d >= 0 { retorna d + 10 }
+    retorna -1
+}
+
+// Nombre entre & y ; a caracter, o "" si no es entidad conocida.
+funcion _entidad(nombre) {
+    si nombre == "amp" { retorna "&" }
+    si nombre == "lt" { retorna "<" }
+    si nombre == "gt" { retorna ">" }
+    si nombre == "quot" { retorna "\"" }
+    si nombre == "apos" { retorna "'" }
+    si largo(nombre) > 1 && nombre[0] == "#" {
+        sea valor = 0
+        si largo(nombre) > 2 && (nombre[1] == "x" || nombre[1] == "X") {
+            para i en 2..largo(nombre) {
+                sea d = _valor_hex(nombre[i])
+                si d < 0 { retorna "" }
+                valor = valor * 16 + d
+            }
+        } sino {
+            para i en 1..largo(nombre) {
+                sea d = _indice("0123456789", nombre[i])
+                si d < 0 { retorna "" }
+                valor = valor * 10 + d
+            }
+        }
+        si valor < 32 || valor > 126 { retorna "" }
+        retorna _caracter(valor)
+    }
+    retorna ""
+}
+
+funcion _fin_entidad(texto_entrada, inicio) {
+    sea i = inicio + 1
+    mientras i < largo(texto_entrada) && i <= inicio + 10 {
+        si texto_entrada[i] == ";" { retorna i }
+        i = i + 1
+    }
+    retorna -1
+}
+
+funcion _recorte(texto_entrada, desde, hasta) {
+    sea salida = ""
+    para i en desde..hasta { salida = salida + texto_entrada[i] }
+    retorna salida
+}
+
+funcion es_valido(texto_entrada) {
+    sea i = 0
+    mientras i < largo(texto_entrada) {
+        si texto_entrada[i] == "&" {
+            sea fin = _fin_entidad(texto_entrada, i)
+            si fin < 0 { retorna falso }
+            si _entidad(_recorte(texto_entrada, i + 1, fin)) == "" { retorna falso }
+            i = fin + 1
+        } sino { i = i + 1 }
+    }
+    retorna verdadero
+}
+
+// Decodifica entidades nombradas y numericas; entidad desconocida queda literal.
+funcion decodificar(texto_entrada) {
+    sea salida = ""
+    sea i = 0
+    mientras i < largo(texto_entrada) {
+        si texto_entrada[i] == "&" {
+            sea fin = _fin_entidad(texto_entrada, i)
+            sea convertido = ""
+            si fin >= 0 { convertido = _entidad(_recorte(texto_entrada, i + 1, fin)) }
+            si convertido != "" {
+                salida = salida + convertido
+                i = fin + 1
+            } sino {
+                salida = salida + texto_entrada[i]
+                i = i + 1
+            }
+        } sino {
+            salida = salida + texto_entrada[i]
+            i = i + 1
+        }
+    }
+    retorna salida
+}
+
+sea encode = codificar
+sea decode = decodificar
+sea is_valid = es_valido
+
+prueba "entidades-html" {
+    afirma codificar("<b>Hola</b>") == "&lt;b&gt;Hola&lt;/b&gt;"
+    afirma codificar("pan & vino") == "pan &amp; vino"
+    afirma decodificar("&lt;b&gt;Hola&lt;/b&gt;") == "<b>Hola</b>"
+    afirma decodificar("&quot;Hola&quot; &#39;PR&#39;") == "\"Hola\" 'PR'"
+    afirma decodificar("&#72;&#x6f;la") == "Hola"
+    afirma decodificar(codificar("<Hola & tu>")) == "<Hola & tu>"
+    afirma es_valido("&amp; &lt; &#65;")
+    afirma es_valido("sin entidades")
+    afirma !es_valido("pan & vino")
+    afirma !es_valido("&inventada;")
+    afirma encode("<") == "&lt;"
+    afirma decode("&gt;") == ">"
+    afirma is_valid("&quot;")
+}

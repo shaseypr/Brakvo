@@ -1,0 +1,93 @@
+// brakvo:es
+// modulo: distribucion-geometrica | geometric-distribution | funciones: densidad=pdf,acumulada=cdf,media=mean,varianza=variance
+// Distribución geométrica (p; intentos hasta el primer éxito): densidad, acumulada, media y varianza.
+
+// Logaritmo natural: reduccion por potencias de 2 y serie de atanh.
+funcion _ln(x) {
+    si x <= 0 { retorna 0 }
+    sea k = 0
+    sea m = x * 1.0
+    mientras m >= 1.5 {
+        m = m / 2.0
+        k = k + 1
+    }
+    mientras m < 0.75 {
+        m = m * 2.0
+        k = k - 1
+    }
+    sea z = (m - 1.0) / (m + 1.0)
+    sea z2 = z * z
+    sea termino_serie = z
+    sea total = 0.0
+    para i en 0..40 {
+        total = total + termino_serie / (2 * i + 1)
+        termino_serie = termino_serie * z2
+    }
+    retorna k * 0.6931471805599453 + 2.0 * total
+}
+// Exponencial por serie con reduccion de rango (cuadrados sucesivos).
+funcion _exp(entrada) {
+    sea veces = 0
+    sea reducido = entrada * 1.0
+    mientras absoluto(reducido) > 0.5 {
+        reducido = reducido / 2.0
+        veces = veces + 1
+    }
+    sea total = 1.0
+    sea termino_serie = 1.0
+    para i en 1..30 {
+        termino_serie = termino_serie * reducido / i
+        total = total + termino_serie
+    }
+    para i en 0..veces { total = total * total }
+    retorna total
+}
+// Potencia real base^exponente = exp(exponente * ln(base)), base > 0.
+funcion _potencia(base, exponente) {
+    si base <= 0 { retorna 0 }
+    retorna _exp(exponente * _ln(base))
+}
+
+// Geometrica: intentos k >= 1 hasta el primer exito, probabilidad p en (0, 1].
+funcion densidad(k, p) {
+    si p <= 0 || p > 1 || k < 1 { retorna 0 }
+    si k == 1 { retorna p }
+    retorna _potencia(1.0 - p, k - 1.0) * p
+}
+
+funcion acumulada(k, p) {
+    si p <= 0 || p > 1 || k < 1 { retorna 0 }
+    retorna 1.0 - _potencia(1.0 - p, k)
+}
+
+funcion media(p) {
+    si p <= 0 { retorna 0 }
+    retorna 1.0 / p
+}
+
+funcion varianza(p) {
+    si p <= 0 { retorna 0 }
+    retorna (1.0 - p) / (p * p)
+}
+
+sea pdf = densidad
+sea cdf = acumulada
+sea mean = media
+sea variance = varianza
+
+prueba "distribucion-geometrica" {
+    afirma absoluto(densidad(1, 0.5) - 0.5) < 0.000000000001
+    afirma absoluto(densidad(3, 0.5) - 0.125) < 0.000001
+    afirma absoluto(densidad(2, 0.25) - 0.1875) < 0.000001
+    afirma absoluto(acumulada(3, 0.5) - 0.875) < 0.000001
+    afirma absoluto(acumulada(1, 0.5) - 0.5) < 0.000001
+    afirma densidad(0, 0.5) == 0
+    afirma absoluto(media(0.5) - 2) < 0.000000000001
+    afirma absoluto(varianza(0.5) - 2) < 0.000000000001
+    afirma absoluto(media(0.25) - 4) < 0.000000000001
+    afirma absoluto(varianza(0.25) - 12) < 0.000000000001
+    afirma absoluto(pdf(3, 0.5) - densidad(3, 0.5)) < 0.000000000001
+    afirma absoluto(cdf(3, 0.5) - acumulada(3, 0.5)) < 0.000000000001
+    afirma mean(0.5) == 2
+    afirma variance(0.5) == 2
+}

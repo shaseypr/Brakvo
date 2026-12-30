@@ -1,0 +1,106 @@
+// brakvo:es
+// modulo: codificacion-url | url-encoding | funciones: codificar=encode,decodificar=decode,es_valido=is_valid
+// Codificacion porcentual de URL RFC 3986: codificar, decodificar y validar. Entrada ASCII imprimible.
+
+
+funcion _tabla() {
+    retorna " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"
+}
+
+funcion _codigo(c) {
+    sea tabla = _tabla()
+    para i en 0..largo(tabla) { si tabla[i] == c { retorna i + 32 } }
+    retorna -1
+}
+
+funcion _caracter(codigo) {
+    si codigo < 32 || codigo > 126 { retorna "?" }
+    retorna _tabla()[codigo - 32]
+}
+
+funcion _indice(alfabeto, c) {
+    para i en 0..largo(alfabeto) { si alfabeto[i] == c { retorna i } }
+    retorna -1
+}
+
+funcion _es_seguro(c) {
+    retorna _indice("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_.~", c) >= 0
+}
+
+funcion _valor_hex(c) {
+    sea d = _indice("0123456789abcdef", c)
+    si d >= 0 { retorna d }
+    d = _indice("ABCDEF", c)
+    si d >= 0 { retorna d + 10 }
+    retorna -1
+}
+
+// Porcentual RFC 3986: deja A-Za-z0-9-_.~ y codifica el resto como %XX; espacio es %20.
+funcion codificar(texto_entrada) {
+    sea hexadecimales = "0123456789ABCDEF"
+    sea salida = ""
+    para c en texto_entrada {
+        si _es_seguro(c) {
+            salida = salida + c
+        } sino {
+            sea codigo = _codigo(c)
+            si codigo < 0 { retorna "" }
+            salida = salida + "%" + hexadecimales[entero(codigo / 16)] + hexadecimales[codigo % 16]
+        }
+    }
+    retorna salida
+}
+
+funcion es_valido(texto_entrada) {
+    sea i = 0
+    mientras i < largo(texto_entrada) {
+        si texto_entrada[i] == "%" {
+            si i + 2 >= largo(texto_entrada) { retorna falso }
+            si _valor_hex(texto_entrada[i + 1]) < 0 || _valor_hex(texto_entrada[i + 2]) < 0 { retorna falso }
+            i = i + 3
+        } sino { i = i + 1 }
+    }
+    retorna verdadero
+}
+
+// Decodifica %XX y tambien + como espacio; % invalido queda literal.
+funcion decodificar(texto_entrada) {
+    sea salida = ""
+    sea i = 0
+    mientras i < largo(texto_entrada) {
+        sea c = texto_entrada[i]
+        si c == "%" && i + 2 < largo(texto_entrada) && _valor_hex(texto_entrada[i + 1]) >= 0 && _valor_hex(texto_entrada[i + 2]) >= 0 {
+            salida = salida + _caracter(_valor_hex(texto_entrada[i + 1]) * 16 + _valor_hex(texto_entrada[i + 2]))
+            i = i + 3
+        } sino si c == "+" {
+            salida = salida + " "
+            i = i + 1
+        } sino {
+            salida = salida + c
+            i = i + 1
+        }
+    }
+    retorna salida
+}
+
+sea encode = codificar
+sea decode = decodificar
+sea is_valid = es_valido
+
+prueba "codificacion-url" {
+    afirma codificar("hola mundo") == "hola%20mundo"
+    afirma codificar("a+b&c=d") == "a%2Bb%26c%3Dd"
+    afirma codificar("abc-_.~XYZ09") == "abc-_.~XYZ09"
+    afirma codificar("100%") == "100%25"
+    afirma decodificar("hola%20mundo") == "hola mundo"
+    afirma decodificar("a%2Bb") == "a+b"
+    afirma decodificar("hola+mundo") == "hola mundo"
+    afirma decodificar(codificar("Puerto Rico!")) == "Puerto Rico!"
+    afirma es_valido("hola%20mundo")
+    afirma es_valido("")
+    afirma !es_valido("hola%2")
+    afirma !es_valido("hola%zz")
+    afirma encode("hola mundo") == "hola%20mundo"
+    afirma decode("hola%20mundo") == "hola mundo"
+    afirma is_valid("%41")
+}

@@ -1,0 +1,64 @@
+// brakvo:es
+// modulo: cifrado-rot47 | rot47-cipher | funciones: codificar=encode,decodificar=decode,es_valido=is_valid
+// ROT47 sobre imprimibles ASCII: codificar, decodificar y validar.
+
+
+funcion _tabla() {
+    retorna " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"
+}
+
+funcion _codigo(c) {
+    sea tabla = _tabla()
+    para i en 0..largo(tabla) { si tabla[i] == c { retorna i + 32 } }
+    retorna -1
+}
+
+funcion _caracter(codigo) {
+    si codigo < 32 || codigo > 126 { retorna "?" }
+    retorna _tabla()[codigo - 32]
+}
+
+funcion _indice(alfabeto, c) {
+    para i en 0..largo(alfabeto) { si alfabeto[i] == c { retorna i } }
+    retorna -1
+}
+
+// Rota 47 posiciones los imprimibles ASCII de ! a ~; el espacio queda igual.
+funcion codificar(texto_entrada) {
+    sea salida = ""
+    para c en texto_entrada {
+        sea codigo = _codigo(c)
+        si codigo >= 33 { salida = salida + _caracter((codigo - 33 + 47) % 94 + 33) }
+        sino { salida = salida + c }
+    }
+    retorna salida
+}
+
+// ROT47 es su propio inverso.
+funcion decodificar(texto_entrada) {
+    retorna codificar(texto_entrada)
+}
+
+funcion es_valido(texto_entrada) {
+    para c en texto_entrada {
+        si _codigo(c) < 0 { retorna falso }
+    }
+    retorna verdadero
+}
+
+sea encode = codificar
+sea decode = decodificar
+sea is_valid = es_valido
+
+prueba "cifrado-rot47" {
+    afirma codificar("Hola") == "w@=2"
+    afirma codificar("Hola PR!") == "w@=2 !#P"
+    afirma decodificar(codificar("Hola PR!")) == "Hola PR!"
+    afirma codificar(" ") == " "
+    afirma codificar("") == ""
+    afirma es_valido("Hola!")
+    afirma es_valido("")
+    afirma encode("Hola") == "w@=2"
+    afirma decode("w@=2") == "Hola"
+    afirma is_valid("abc")
+}

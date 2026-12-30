@@ -1,0 +1,39 @@
+// brakvo:es
+// modulo: conversion-millas-kilometros | miles-to-kilometers | funciones: convertir=convert,inverso=inverse,tabla=table
+// Conversión de millas a kilómetros: convertir, inverso y tabla de valores.
+
+// 1 milla = 1.609344 km exactos (definición internacional).
+funcion convertir(valor) {
+    retorna valor * 1.609344
+}
+
+funcion inverso(valor) {
+    retorna valor / 1.609344
+}
+
+// Tabla de pares [valor, convertido] para 0, 1, ..., cantidad - 1.
+funcion tabla(cantidad) {
+    sea salida = []
+    para i en 0..cantidad { salida = agregar(salida, [i, convertir(i)]) }
+    retorna salida
+}
+
+sea convert = convertir
+sea inverse = inverso
+sea table = tabla
+
+prueba "conversion-millas-kilometros" {
+    afirma convertir(0) == 0
+    afirma absoluto(convertir(1) - 1.609344) < 0.000000000001
+    afirma absoluto(convertir(10) - 16.09344) < 0.000000000001
+    afirma absoluto(convertir(2.5) - 4.02336) < 0.000000000001
+    afirma absoluto(inverso(convertir(7)) - 7) < 0.000000000001
+    afirma absoluto(inverso(1.609344) - 1) < 0.000000000001
+    afirma largo(tabla(5)) == 5
+    afirma tabla(5)[0][0] == 0
+    afirma absoluto(tabla(5)[1][1] - 1.609344) < 0.000000000001
+    afirma absoluto(tabla(3)[2][1] - 3.218688) < 0.000000000001
+    afirma absoluto(convert(3) - convertir(3)) < 0.000000000001
+    afirma absoluto(inverse(3) - inverso(3)) < 0.000000000001
+    afirma largo(table(4)) == 4
+}

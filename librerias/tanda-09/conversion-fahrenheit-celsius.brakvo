@@ -1,0 +1,39 @@
+// brakvo:es
+// modulo: conversion-fahrenheit-celsius | fahrenheit-to-celsius | funciones: convertir=convert,inverso=inverse,tabla=table
+// Conversión de grados Fahrenheit a Celsius: convertir, inverso y tabla de valores.
+
+// Celsius = (Fahrenheit - 32) * 5 / 9; inverso: Fahrenheit = Celsius * 9 / 5 + 32.
+funcion convertir(valor) {
+    retorna (valor - 32.0) * 5.0 / 9.0
+}
+
+funcion inverso(valor) {
+    retorna valor * 9.0 / 5.0 + 32.0
+}
+
+// Tabla de pares [fahrenheit, celsius] para 0, 1, ..., cantidad - 1.
+funcion tabla(cantidad) {
+    sea salida = []
+    para i en 0..cantidad { salida = agregar(salida, [i, convertir(i)]) }
+    retorna salida
+}
+
+sea convert = convertir
+sea inverse = inverso
+sea table = tabla
+
+prueba "conversion-fahrenheit-celsius" {
+    afirma absoluto(convertir(32) - 0) < 0.000000000001
+    afirma absoluto(convertir(212) - 100) < 0.000000000001
+    afirma absoluto(convertir(-40) - -40) < 0.000000000001
+    afirma absoluto(convertir(98.6) - 37) < 0.000001
+    afirma absoluto(inverso(0) - 32) < 0.000000000001
+    afirma absoluto(inverso(100) - 212) < 0.000000000001
+    afirma absoluto(inverso(convertir(77)) - 77) < 0.000000000001
+    afirma largo(tabla(5)) == 5
+    afirma tabla(33)[32][0] == 32
+    afirma absoluto(tabla(33)[32][1] - 0) < 0.000000000001
+    afirma absoluto(convert(212) - convertir(212)) < 0.000000000001
+    afirma absoluto(inverse(100) - inverso(100)) < 0.000000000001
+    afirma largo(table(4)) == 4
+}

@@ -1,0 +1,39 @@
+// brakvo:es
+// modulo: figura-sector-circular | circular-sector-figure | funciones: area=area,perimetro=perimeter,arco=arc_length
+// Geometría de sector circular (radio, grados): área, perímetro yy medida extra.
+
+// Area fraccion g entre 360 del circulo completo.
+funcion area(radio, grados) {
+    si radio <= 0 || grados < 0 { retorna 0 }
+    sea g = grados
+    si g > 360 { g = 360.0 }
+    retorna 3.141592653589793 * radio * radio * g / 360.0
+}
+
+// Perimetro dos radios mas el arco.
+funcion perimetro(radio, grados) {
+    si radio <= 0 || grados < 0 { retorna 0 }
+    retorna 2.0 * radio + arco(radio, grados)
+}
+
+// Longitud de arco fraccion g entre 360 de la circunferencia.
+funcion arco(radio, grados) {
+    si radio <= 0 || grados < 0 { retorna 0 }
+    sea g = grados
+    si g > 360 { g = 360.0 }
+    retorna 2.0 * 3.141592653589793 * radio * g / 360.0
+}
+
+sea perimeter = perimetro
+sea arc_length = arco
+
+prueba "figura-sector-circular" {
+    afirma absoluto(area(2, 90) - 3.141592653589793) < 0.000001
+    afirma absoluto(arco(2, 90) - 3.141592653589793) < 0.000001
+    afirma absoluto(perimetro(2, 90) - 7.141592653589793) < 0.000001
+    afirma absoluto(area(2, 360) - 12.566370614359172) < 0.000001
+    afirma area(2, 0) == 0
+    afirma area(-2, 90) == 0
+    afirma arco(2, -90) == 0
+    afirma absoluto(area(2, 90) - area(2, 90)) < 0.000001
+}

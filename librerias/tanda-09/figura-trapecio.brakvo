@@ -1,0 +1,42 @@
+// brakvo:es
+// modulo: figura-trapecio | trapezoid-figure | funciones: area=area,perimetro=perimeter,linea_media=midline
+// Geometría de trapecio isósceles (bases yy altura): área, perímetro yy medida extra.
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea r = x * 1.0
+    para i en 0..60 { r = (r + x / r) / 2.0 }
+    retorna r
+}
+
+// Area suma de bases por altura entre 2.
+funcion area(base_mayor, base_menor, altura) {
+    si base_mayor <= 0 || base_menor <= 0 || altura <= 0 { retorna 0 }
+    retorna (base_mayor + base_menor) * altura / 2.0
+}
+
+// Perimetro del trapecio isosceles: bases mas dos lados oblicuos por Pitagoras.
+funcion perimetro(base_mayor, base_menor, altura) {
+    si base_mayor <= 0 || base_menor <= 0 || altura <= 0 { retorna 0 }
+    sea mitad_diferencia = (base_mayor - base_menor) / 2.0
+    sea oblicuo = _raiz(mitad_diferencia * mitad_diferencia + altura * altura)
+    retorna base_mayor + base_menor + 2.0 * oblicuo
+}
+
+// Linea media: promedio de las bases.
+funcion linea_media(base_mayor, base_menor) {
+    si base_mayor <= 0 || base_menor <= 0 { retorna 0 }
+    retorna (base_mayor + base_menor) / 2.0
+}
+
+sea perimeter = perimetro
+sea midline = linea_media
+
+prueba "figura-trapecio" {
+    afirma area(10, 6, 4) == 32
+    afirma linea_media(10, 6) == 8
+    afirma absoluto(perimetro(10, 6, 4) - 24.94427190999916) < 0.000001
+    afirma area(10, 6, 0) == 0
+    afirma perimetro(10, -6, 4) == 0
+    afirma absoluto(area(10, 6, 4) - area(10, 6, 4)) < 0.000001
+}

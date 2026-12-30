@@ -1,0 +1,40 @@
+// brakvo:es
+// modulo: solido-cubo | cube-solid | funciones: volumen=volume,superficie=surface_area,diagonal=diagonal
+// Geometría de cubo (lado): volumen, superficie yy medida extra.
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea r = x * 1.0
+    para i en 0..60 { r = (r + x / r) / 2.0 }
+    retorna r
+}
+
+// Volumen lado al cubo.
+funcion volumen(lado) {
+    si lado <= 0 { retorna 0 }
+    retorna lado * lado * lado * 1.0
+}
+
+// Superficie seis caras cuadradas.
+funcion superficie(lado) {
+    si lado <= 0 { retorna 0 }
+    retorna 6.0 * lado * lado
+}
+
+// Diagonal espacial lado por raiz de 3.
+funcion diagonal(lado) {
+    si lado <= 0 { retorna 0 }
+    retorna lado * _raiz(3.0)
+}
+
+sea volume = volumen
+sea surface_area = superficie
+
+prueba "solido-cubo" {
+    afirma volumen(2) == 8
+    afirma superficie(2) == 24
+    afirma absoluto(diagonal(2) - 3.4641016151377544) < 0.000001
+    afirma volumen(0) == 0
+    afirma diagonal(-2) == 0
+    afirma absoluto(volume(2) - volumen(2)) < 0.000001
+}

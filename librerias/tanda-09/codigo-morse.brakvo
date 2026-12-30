@@ -1,0 +1,104 @@
+// brakvo:es
+// modulo: codigo-morse | morse-code | funciones: codificar=encode,decodificar=decode,es_valido=is_valid
+// Codigo Morse internacional: codificar, decodificar y validar. Entrada ASCII.
+
+
+funcion _indice(alfabeto, c) {
+    para i en 0..largo(alfabeto) { si alfabeto[i] == c { retorna i } }
+    retorna -1
+}
+
+funcion _letras() {
+    retorna "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,?'!/()&:;=+-_\"$@"
+}
+
+funcion _codigos() {
+    retorna [".-", "-...", "-.-.", "-..", ".", "..-.", "--.", "....", "..", ".---", "-.-", ".-..", "--", "-.", "---", ".--.", "--.-", ".-.", "...", "-", "..-", "...-", ".--", "-..-", "-.--", "--..", "-----", ".----", "..---", "...--", "....-", ".....", "-....", "--...", "---..", "----.", ".-.-.-", "--..--", "..--..", ".----.", "-.-.--", "-..-.", "-.--.", "-.--.-", ".-...", "---...", "-.-.-.", "-...-", ".-.-.", "-....-", "..--.-", ".-..-.", "...-..-", ".--.-."]
+}
+
+funcion _separar(texto_entrada) {
+    sea partes = []
+    sea actual = ""
+    para c en texto_entrada {
+        si c == " " {
+            si largo(actual) > 0 { partes = agregar(partes, actual) }
+            actual = ""
+        } sino { actual = actual + c }
+    }
+    si largo(actual) > 0 { partes = agregar(partes, actual) }
+    retorna partes
+}
+
+// Letras, digitos y puntuacion; palabras separadas con " / ". Caracter sin codigo se omite.
+funcion codificar(texto_entrada) {
+    sea letras = _letras()
+    sea codigos = _codigos()
+    sea salida = ""
+    para c en texto_entrada {
+        si c == " " {
+            si largo(salida) > 0 { salida = salida + " / " }
+        } sino {
+            sea i = _indice(letras, c)
+            si i < 0 { i = _indice("abcdefghijklmnopqrstuvwxyz", c) }
+            si i >= 0 {
+                si largo(salida) > 0 && salida[largo(salida) - 1] != " " { salida = salida + " " }
+                salida = salida + codigos[i]
+            }
+        }
+    }
+    retorna salida
+}
+
+funcion es_valido(texto_entrada) {
+    si largo(texto_entrada) == 0 { retorna falso }
+    sea codigos = _codigos()
+    sea partes = _separar(texto_entrada)
+    si largo(partes) == 0 { retorna falso }
+    para parte en partes {
+        si parte != "/" {
+            sea encontrado = falso
+            para codigo_morse en codigos { si codigo_morse == parte { encontrado = verdadero } }
+            si !encontrado { retorna falso }
+        }
+    }
+    retorna verdadero
+}
+
+// Decodifica a mayusculas; invalido retorna "".
+funcion decodificar(texto_entrada) {
+    si !es_valido(texto_entrada) { retorna "" }
+    sea letras = _letras()
+    sea codigos = _codigos()
+    sea salida = ""
+    para parte en _separar(texto_entrada) {
+        si parte == "/" {
+            salida = salida + " "
+        } sino {
+            para i en 0..largo(codigos) {
+                si codigos[i] == parte { salida = salida + letras[i] }
+            }
+        }
+    }
+    retorna salida
+}
+
+sea encode = codificar
+sea decode = decodificar
+sea is_valid = es_valido
+
+prueba "codigo-morse" {
+    afirma codificar("SOS") == "... --- ..."
+    afirma codificar("Hola") == ".... --- .-.. .-"
+    afirma codificar("Hola PR") == ".... --- .-.. .- / .--. .-."
+    afirma codificar("2026") == "..--- ----- ..--- -...."
+    afirma decodificar("... --- ...") == "SOS"
+    afirma decodificar(".... --- .-.. .- / .--. .-." ) == "HOLA PR"
+    afirma es_valido("... --- ...")
+    afirma !es_valido("")
+    afirma !es_valido("... abc")
+    afirma !es_valido("......")
+    afirma decodificar("abc") == ""
+    afirma encode("SOS") == "... --- ..."
+    afirma decode("... --- ...") == "SOS"
+    afirma is_valid("-.-")
+}

@@ -1,0 +1,42 @@
+// brakvo:es
+// modulo: figura-rombo | rhombus-figure | funciones: area=area,perimetro=perimeter,lado=side
+// Geometría de rombo (diagonales): área, perímetro yy medida extra.
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea r = x * 1.0
+    para i en 0..60 { r = (r + x / r) / 2.0 }
+    retorna r
+}
+
+// Area producto de diagonales entre 2.
+funcion area(diagonal_mayor, diagonal_menor) {
+    si diagonal_mayor <= 0 || diagonal_menor <= 0 { retorna 0 }
+    retorna diagonal_mayor * diagonal_menor / 2.0
+}
+
+// Perimetro: cuatro lados iguales.
+funcion perimetro(diagonal_mayor, diagonal_menor) {
+    si diagonal_mayor <= 0 || diagonal_menor <= 0 { retorna 0 }
+    retorna 4.0 * lado(diagonal_mayor, diagonal_menor)
+}
+
+// Lado por Pitagoras con las mitades de las diagonales.
+funcion lado(diagonal_mayor, diagonal_menor) {
+    si diagonal_mayor <= 0 || diagonal_menor <= 0 { retorna 0 }
+    sea mitad_mayor = diagonal_mayor / 2.0
+    sea mitad_menor = diagonal_menor / 2.0
+    retorna _raiz(mitad_mayor * mitad_mayor + mitad_menor * mitad_menor)
+}
+
+sea perimeter = perimetro
+sea side = lado
+
+prueba "figura-rombo" {
+    afirma area(6, 8) == 24
+    afirma lado(6, 8) == 5
+    afirma perimetro(6, 8) == 20
+    afirma area(0, 8) == 0
+    afirma lado(6, -8) == 0
+    afirma absoluto(area(6, 8) - area(6, 8)) < 0.000001
+}

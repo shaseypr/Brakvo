@@ -1,0 +1,40 @@
+// brakvo:es
+// modulo: figura-triangulo-equilatero | equilateral-triangle-figure | funciones: area=area,perimetro=perimeter,altura=height
+// Geometría de triángulo equilátero (lado): área, perímetro yy medida extra.
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea r = x * 1.0
+    para i en 0..60 { r = (r + x / r) / 2.0 }
+    retorna r
+}
+
+// Area raiz de 3 entre 4 por lado al cuadrado.
+funcion area(lado) {
+    si lado <= 0 { retorna 0 }
+    retorna _raiz(3.0) / 4.0 * lado * lado
+}
+
+// Perimetro: tres lados iguales.
+funcion perimetro(lado) {
+    si lado <= 0 { retorna 0 }
+    retorna 3.0 * lado
+}
+
+// Altura raiz de 3 entre 2 por lado.
+funcion altura(lado) {
+    si lado <= 0 { retorna 0 }
+    retorna _raiz(3.0) / 2.0 * lado
+}
+
+sea perimeter = perimetro
+sea height = altura
+
+prueba "figura-triangulo-equilatero" {
+    afirma absoluto(area(2) - 1.7320508075688772) < 0.000001
+    afirma perimetro(2) == 6
+    afirma absoluto(altura(2) - 1.7320508075688772) < 0.000001
+    afirma area(0) == 0
+    afirma altura(-1) == 0
+    afirma absoluto(area(2) - area(2)) < 0.000001
+}

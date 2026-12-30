@@ -1,0 +1,42 @@
+// brakvo:es
+// modulo: ajedrez-reloj | chess-clock | funciones: segundos_por_jugada=seconds_per_move, tiempo_total_min=total_minutes, formato=format, ritmo=pace_name
+// Reloj de ajedrez con incremento por jugada: tiempo total = base + incremento*jugadas; segundos por jugada = base*60/jugadas + incremento. formato pasa segundos a "mm:ss". ritmo estima la partida a 40 jugadas (base + 40*incremento): menos de 3 min bala, menos de 10 blitz, menos de 60 rapida, si no clasica.
+funcion segundos_por_jugada(minutos_base, jugadas, incremento_seg) {
+    retorna minutos_base * 60 / jugadas + incremento_seg
+}
+funcion tiempo_total_min(minutos_base, jugadas, incremento_seg) {
+    retorna (minutos_base * 60 + incremento_seg * jugadas) / 60
+}
+funcion _dos(n) { si n < 10 { retorna "0" + texto(n) } retorna texto(n) }
+funcion formato(segundos) {
+    sea s = entero(segundos)
+    retorna _dos(entero(s / 60)) + ":" + _dos(s % 60)
+}
+funcion ritmo(minutos_base, incremento_seg) {
+    sea estimado = minutos_base + 40 * incremento_seg / 60
+    si estimado < 3 { retorna "bala" }
+    si estimado < 10 { retorna "blitz" }
+    si estimado < 60 { retorna "rapida" }
+    retorna "clasica"
+}
+sea seconds_per_move = segundos_por_jugada
+sea total_minutes = tiempo_total_min
+sea format = formato
+sea pace_name = ritmo
+prueba "ajedrez-reloj" {
+    afirma absoluto(segundos_por_jugada(10, 40, 0) - 15) < 0.001
+    afirma absoluto(segundos_por_jugada(10, 40, 5) - 20) < 0.001
+    afirma absoluto(tiempo_total_min(10, 40, 5) - 13.3333) < 0.001
+    afirma absoluto(tiempo_total_min(5, 40, 0) - 5) < 0.001
+    afirma formato(65) == "01:05"
+    afirma formato(600) == "10:00"
+    afirma formato(9) == "00:09"
+    afirma formato(0) == "00:00"
+    afirma ritmo(1, 0) == "bala"
+    afirma ritmo(5, 3) == "blitz"
+    afirma ritmo(15, 10) == "rapida"
+    afirma ritmo(90, 30) == "clasica"
+    afirma absoluto(seconds_per_move(10, 40, 5) - 20) < 0.001
+    afirma format(65) == "01:05"
+    afirma pace_name(3, 2) == "blitz"
+}

@@ -1,0 +1,39 @@
+// brakvo:es
+// modulo: alerta-anomalia-costo | cost-anomaly-alert | funciones: porcentaje_usado=percent_used, nivel_alerta=alert_level, proyeccion_fin_mes=month_end_projection, gasto_diario_permitido=allowed_daily_spend
+// Gasto contra promedio historico: porcentaje = gasto/promedio*100; aviso desde 120%, critico desde 150%. Proyeccion = gasto/dia_actual*dias_mes; permitido diario = (presupuesto-gasto)/dias_restantes, nunca negativo.
+funcion porcentaje_usado(gasto, promedio) {
+    si promedio <= 0 { retorna 0 }
+    retorna maximo(0, gasto) / promedio * 100.0
+}
+funcion nivel_alerta(gasto, promedio) {
+    sea p = porcentaje_usado(gasto, promedio)
+    si p >= 150 { retorna "critico" }
+    si p >= 120 { retorna "aviso" }
+    retorna "normal"
+}
+funcion proyeccion_fin_mes(gasto, dia_actual, dias_mes) {
+    si dia_actual <= 0 { retorna maximo(0, gasto) }
+    retorna maximo(0, gasto) / dia_actual * dias_mes
+}
+funcion gasto_diario_permitido(presupuesto, gasto, dias_restantes) {
+    si dias_restantes <= 0 { retorna 0 }
+    retorna maximo(0, presupuesto - gasto) / dias_restantes
+}
+sea percent_used = porcentaje_usado
+sea alert_level = nivel_alerta
+sea month_end_projection = proyeccion_fin_mes
+sea allowed_daily_spend = gasto_diario_permitido
+prueba "alerta-anomalia-costo" {
+    afirma porcentaje_usado(100, 100) == 100
+    afirma porcentaje_usado(150, 100) == 150
+    afirma porcentaje_usado(50, 0) == 0
+    afirma nivel_alerta(110, 100) == "normal"
+    afirma nivel_alerta(120, 100) == "aviso"
+    afirma nivel_alerta(149, 100) == "aviso"
+    afirma nivel_alerta(150, 100) == "critico"
+    afirma proyeccion_fin_mes(300, 10, 30) == 900
+    afirma gasto_diario_permitido(1000, 400, 10) == 60
+    afirma gasto_diario_permitido(1000, 1200, 10) == 0
+    afirma percent_used(150, 100) == 150
+    afirma alert_level(200, 100) == "critico"
+}

@@ -1,0 +1,74 @@
+// brakvo:es
+// modulo: amanecer-atardecer | sunrise-sunset-estimates | funciones: declinacion=declination, duracion_dia=day_length_hours, amanecer_aprox=sunrise_approx, atardecer_aprox=sunset_approx
+// Aproximacion solar: declinacion = -23.44*cos(360/365*(dia+10)) grados; cos(H)=-tan(lat)*tan(decl), duracion=2H/15 horas. Amanecer/atardecer en hora solar (mediodia=12), sin ecuacion del tiempo ni zona horaria.
+
+funcion _seno(x) {
+    mientras x > 3.141592653589793 { x = x - 6.283185307179586 }
+    mientras x < -3.141592653589793 { x = x + 6.283185307179586 }
+    sea t = x
+    sea s = x
+    para i en 1..10 { t = -t * x * x / ((2 * i) * (2 * i + 1)) s = s + t }
+    retorna s
+}
+funcion _coseno(x) {
+    mientras x > 3.141592653589793 { x = x - 6.283185307179586 }
+    mientras x < -3.141592653589793 { x = x + 6.283185307179586 }
+    sea t = 1.0
+    sea s = 1.0
+    para i en 1..10 { t = -t * x * x / ((2 * i - 1) * (2 * i)) s = s + t }
+    retorna s
+}
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea g = x / 2.0
+    si g < 1 { g = 1.0 }
+    para i en 0..40 { g = (g + x / g) / 2.0 }
+    retorna g
+}
+
+funcion _atan(x) {
+    si x > 1 { retorna 1.5707963267948966 - _atan(1.0 / x) }
+    si x < -1 { retorna -1.5707963267948966 - _atan(1.0 / x) }
+    sea z = x / (1 + _raiz(1 + x * x))
+    z = z / (1 + _raiz(1 + z * z))
+    sea t = z
+    sea s = z
+    para i en 1..10 { t = -t * z * z s = s + t / (2 * i + 1) }
+    retorna 4 * s
+}
+funcion _acos(x) {
+    si x > 1 { x = 1.0 }
+    si x < -1 { x = -1.0 }
+    si x == 0 { retorna 1.5707963267948966 }
+    si x > 0 { retorna _atan(_raiz(1 - x * x) / x) }
+    retorna 3.141592653589793 - _atan(_raiz(1 - x * x) / absoluto(x))
+}
+
+funcion declinacion(dia_anio) { retorna -23.44 * _coseno(6.283185307179586 * (dia_anio + 10) / 365.0) }
+funcion duracion_dia(latitud, dia_anio) {
+    sea lat = latitud * 3.141592653589793 / 180.0
+    sea dec = declinacion(dia_anio) * 3.141592653589793 / 180.0
+    sea c = -(_seno(lat) / _coseno(lat)) * (_seno(dec) / _coseno(dec))
+    si c <= -1 { retorna 24.0 }
+    si c >= 1 { retorna 0.0 }
+    retorna 2 * _acos(c) * 180.0 / 3.141592653589793 / 15.0
+}
+funcion amanecer_aprox(latitud, dia_anio) { retorna 12 - duracion_dia(latitud, dia_anio) / 2.0 }
+funcion atardecer_aprox(latitud, dia_anio) { retorna 12 + duracion_dia(latitud, dia_anio) / 2.0 }
+sea declination = declinacion
+sea day_length_hours = duracion_dia
+sea sunrise_approx = amanecer_aprox
+sea sunset_approx = atardecer_aprox
+prueba "amanecer-atardecer" {
+    afirma absoluto(declinacion(355) - (-23.44)) < 0.01
+    afirma absoluto(declinacion(172) - 23.44) < 0.1
+    afirma absoluto(duracion_dia(0, 80) - 12) < 0.05
+    afirma duracion_dia(18.2, 172) > 13.0
+    afirma duracion_dia(18.2, 355) < 11.2
+    afirma absoluto(amanecer_aprox(0, 80) - 6) < 0.05
+    afirma absoluto(atardecer_aprox(0, 80) - 18) < 0.05
+    afirma absoluto((atardecer_aprox(18.2, 172) - amanecer_aprox(18.2, 172)) - duracion_dia(18.2, 172)) < 0.0001
+    afirma day_length_hours(0, 80) > 11.9
+    afirma absoluto(sunrise_approx(0, 80) - 6) < 0.05
+}

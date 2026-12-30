@@ -1,0 +1,24 @@
+// brakvo:es
+// modulo: apagado-ordenado | graceful-shutdown | funciones: pasos=steps, tiempo_maximo=max_seconds, orden_valido=valid_order
+// Apagado ordenado: dejar de aceptar, terminar peticiones en curso, cerrar conexiones y salir, con gracia maxima de 30 s. orden_valido exige esa secuencia exacta.
+funcion pasos() {
+    retorna ["dejar_de_aceptar", "terminar_peticiones", "cerrar_conexiones", "salir"]
+}
+funcion tiempo_maximo() { retorna 30 }
+funcion orden_valido(secuencia) { retorna secuencia == pasos() }
+sea steps = pasos
+sea max_seconds = tiempo_maximo
+sea valid_order = orden_valido
+prueba "apagado-ordenado" {
+    afirma largo(pasos()) == 4
+    afirma pasos()[0] == "dejar_de_aceptar"
+    afirma pasos()[3] == "salir"
+    afirma tiempo_maximo() == 30
+    afirma orden_valido(pasos())
+    afirma orden_valido(["salir", "cerrar_conexiones", "terminar_peticiones", "dejar_de_aceptar"]) == falso
+    afirma orden_valido(["dejar_de_aceptar", "salir"]) == falso
+    afirma orden_valido([]) == falso
+    afirma steps() == pasos()
+    afirma max_seconds() == 30
+    afirma valid_order(pasos())
+}

@@ -49,6 +49,11 @@ func valueType(v any) string {
 		return "mapa"
 	case *structVal:
 		return x.typeName
+	case *resultVal:
+		if x.err != nil {
+			return "resultado"
+		}
+		return valueType(x.v) + "!"
 	case *moduleNS:
 		return "libreria"
 	default:
@@ -65,10 +70,24 @@ func typeCompatible(declared, actual string) bool {
 	if declared == actual {
 		return true
 	}
+	// texto? acepta texto y nulo; texto NO acepta nulo (nulo seguro)
+	if strings.HasSuffix(declared, "?") {
+		base := strings.TrimSuffix(declared, "?")
+		return actual == "nulo" || typeCompatible(base, actual)
+	}
+	// entero! acepta entero (el retorno dentro de la función) y entero!
+	if strings.HasSuffix(declared, "!") {
+		base := strings.TrimSuffix(declared, "!")
+		return typeCompatible(base, actual) || typeCompatible(base, strings.TrimSuffix(actual, "!"))
+	}
 	if declared == "decimal" && actual == "entero" {
 		return true
 	}
 	return false
+}
+func stripOptional(t string) string {
+	t = strings.TrimSuffix(t, "?")
+	return strings.TrimSuffix(t, "!")
 }
 
 func checkValueType(declared string, v any) bool {
@@ -333,6 +352,16 @@ func (c *checker) checkStmt(s stmt, scope *typeScope) error {
 					return err
 				}
 			}
+			if mc.pat {
+				child := &typeScope{vars: map[string]string{}, parent: scope}
+				for _, f := range mc.patFields {
+					child.vars[f.bind] = ""
+				}
+				if err := c.checkBlock(mc.body, child); err != nil {
+					return err
+				}
+				continue
+			}
 			if err := c.childBlock(mc.body, scope); err != nil {
 				return err
 			}
@@ -360,10 +389,23 @@ func (c *checker) checkStmt(s stmt, scope *typeScope) error {
 
 func (c *checker) binaryType(op, l, r string, p pos) (string, error) {
 	known := func(t string) bool { return t != "" && t != "desconocido" }
+	if op == "?:" {
+		if l == "nulo" {
+			return r, nil
+		}
+		base := stripOptional(l)
+		if base != "" && r != "" && r != "nulo" && !typeCompatible(base, r) && !typeCompatible(r, base) {
+			return "", errfAt(p, "?: mezcla %s con %s; la alternativa debe ser del mismo tipo", "?: mixes %s with %s; the fallback must be the same type", l, r)
+		}
+		return base, nil
+	}
+	if (strings.HasSuffix(l, "?") || strings.HasSuffix(r, "?")) && op != "==" && op != "!=" {
+		return "", errfAt(p, "valor que puede faltar (%s) en operación %s; usa ?: para dar una alternativa primero", "possibly-missing value (%s) in %s operation; use ?: to provide a fallback first", l, op)
+	}
 	switch op {
 	case "&&", "||":
 		return "booleano", nil
-	case "==", "!=":
+	case "==", "!=", "in":
 		return "booleano", nil
 	case "<", ">", "<=", ">=":
 		if known(l) && known(r) && !((isNumber(l) && isNumber(r)) || (l == "texto" && r == "texto")) {
@@ -408,6 +450,7 @@ var builtinReturnTypes = map[string]string{
 	"entero": "entero", "int": "entero", "decimal": "decimal", "float": "decimal",
 	"tipo": "texto", "type": "texto", "agregar": "lista", "push": "lista",
 	"claves": "lista", "keys": "lista", "rango": "lista", "range": "lista",
+	"filtrar": "lista", "filter": "lista", "mapear": "lista", "map": "lista",
 }
 
 func (c *checker) infer(x expr, scope *typeScope) (string, error) {
@@ -458,6 +501,20 @@ func (c *checker) infer(x expr, scope *typeScope) (string, error) {
 			return "", err
 		}
 		return "lista", nil
+	case *comprExpr:
+		if _, err := c.infer(ex.iter, scope); err != nil {
+			return "", err
+		}
+		child := &typeScope{vars: map[string]string{ex.name: ""}, parent: scope}
+		if ex.cond != nil {
+			if _, err := c.infer(ex.cond, child); err != nil {
+				return "", err
+			}
+		}
+		if _, err := c.infer(ex.elem, child); err != nil {
+			return "", err
+		}
+		return "lista", nil
 	case *arrayExpr:
 		for _, e := range ex.elems {
 			if _, err := c.infer(e, scope); err != nil {
@@ -503,6 +560,31 @@ func (c *checker) infer(x expr, scope *typeScope) (string, error) {
 			}
 		}
 		return ex.name, nil
+	case *tryExpr:
+		t, err := c.infer(ex.x, scope)
+		if err != nil {
+			return "", err
+		}
+		return stripOptional(t), nil
+	case *awaitExpr:
+		// esperar tarea da el tipo del resultado (desconocido aquí);
+		// se revisa la expresión de adentro.
+		if _, err := c.infer(ex.x, scope); err != nil {
+			return "", err
+		}
+		return "", nil
+	case *spawnExpr:
+		if ex.call != nil {
+			if _, err := c.infer(ex.call, scope); err != nil {
+				return "", err
+			}
+		}
+		if ex.body != nil {
+			if err := c.childBlock(ex.body, scope); err != nil {
+				return "", err
+			}
+		}
+		return "tarea", nil
 	case *indexExpr:
 		ot, err := c.infer(ex.x, scope)
 		if err != nil {
@@ -511,7 +593,10 @@ func (c *checker) infer(x expr, scope *typeScope) (string, error) {
 		if _, err := c.infer(ex.idx, scope); err != nil {
 			return "", err
 		}
-		if ot == "texto" {
+		if ot == "texto" || ot == "texto?" {
+			if ex.safe {
+				return "texto?", nil
+			}
 			return "texto", nil
 		}
 		return "", nil
@@ -520,15 +605,25 @@ func (c *checker) infer(x expr, scope *typeScope) (string, error) {
 		if err != nil {
 			return "", err
 		}
-		if sd := c.prog.structs[ot]; sd != nil {
+		if sd := c.prog.structs[strings.TrimSuffix(ot, "?")]; sd != nil {
 			for _, f := range sd.fields {
 				if f.name == ex.name {
+					if ex.safe && f.typ != "" && !strings.HasSuffix(f.typ, "?") {
+						return f.typ + "?", nil
+					}
 					return f.typ, nil
 				}
 			}
-			return "", errfAt(ex.p, "%s no tiene el campo %q", "%s has no field %q", ot, ex.name)
+			var names []string
+			for _, f := range sd.fields {
+				names = append(names, f.name)
+			}
+			return "", errfAt(ex.p, "%s no tiene el campo %q%s", "%s has no field %q%s", ot, ex.name, suggestSuffix(ex.name, names))
 		}
 		if ex.name == "largo" || ex.name == "len" || ex.name == "length" {
+			if ex.safe {
+				return "entero?", nil
+			}
 			return "entero", nil
 		}
 		return "", nil

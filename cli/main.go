@@ -13,24 +13,31 @@ import (
 
 const huellaOrigen = "brakvo-38e0e7e31f90"
 
-const version = "Brakvo 0.4.0-dev.1 (independiente, compila nativo/WASM, sin Blood)\n" +
+const version = "Brakvo 0.4.0-dev.2 (independiente, compila nativo/WASM, sin Blood)\n" +
 	"Origen: Juncos, Puerto Rico · Huella: " + huellaOrigen + "\n" +
 	"© 2026 Israel Requena Arzuaga. Todos los derechos reservados."
 
 const help = `Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico.
 Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.
 
+  brakvo consola                         (pantalla negra: CMD/PowerShell en Windows,
+                                          Terminal en macOS/Linux, Termux en Android)
+  brakvo sistema                         (tu sistema operativo y cómo usarlo)
   brakvo ejecutar archivo.brakvo [capacidades] [-- argumentos]
   brakvo verificar archivo.brakvo        (incluye chequeo de tipos gradual)
   brakvo probar archivo.brakvo [capacidades]
   brakvo compilar archivo.brakvo -o programa
   brakvo compilar archivo.brakvo --wasm -o programa.wasm      (WASI: Node/wasmtime)
   brakvo compilar archivo.brakvo --wasm-web -o programa.wasm  (navegador: +HTML)
+  brakvo compilar archivo.brakvo --todo [-o carpeta]
+    (un botón: Windows/Mac Intel+ARM/Linux/Android/WASM de una vez;
+     iOS/TV van por PWA/WASM en el navegador, firma Apple no es gratis)
   brakvo compilar archivo.brakvo -o programa.exe --os=windows --arch=amd64
     (transpila Brakvo->Go cuando puede: tu propio código compilado, sin
      sandbox de pasos/capacidades; baterías/estructuras/clausuras van por
      la ruta embebida con sandbox. --sin-transpilar fuerza la embebida)
   brakvo formatear archivo.brakvo [--escribir]
+  brakvo exportar archivo.brakvo --a=go|web [-o salida]  (domina Go y la web)
   brakvo traducir archivo.brakvo   (legado: sintaxis tipo Blood, opcional)
   brakvo --version | --lang=en --help
 
@@ -42,8 +49,8 @@ Capacidades (apagadas por defecto; sin flag, archivos/http/bd/ui fallan):
 
 Módulos: usar "matematicas", "dinero" · usar "aleatorio" como azar ·
   usar "./mi_modulo.brakvo" (local, confinado a la carpeta del programa).
-  12 librerías puras: matematicas texto listas mapas fechas json aleatorio
-  estadistica dinero validacion colores utilidades (use "math" en inglés).
+  13 librerías puras: matematicas texto listas mapas fechas json aleatorio
+  estadistica dinero validacion colores utilidades creacion (use "math" en inglés).
 Español con // brakvo:es en la primera línea; inglés sin encabezado.
 Independiente: no necesita Blood ni BRAKVO_BLOOD. El ejecutable compilado
 corre sin Brakvo, sin Blood y sin Go en la máquina destino.
@@ -53,6 +60,9 @@ Sandbox por defecto: sin shell, red, entorno ni archivos.
 const helpEN = `Brakvo — a super-safe language created in Juncos, Puerto Rico.
 Owner: Israel Requena Arzuaga, from Juncos, Puerto Rico.
 
+  brakvo console                         (black screen: CMD/PowerShell on Windows,
+                                          Terminal on macOS/Linux, Termux on Android)
+  brakvo system                          (your operating system and how to use it)
   brakvo run file.brakvo [capabilities] [-- arguments]
   brakvo check file.brakvo            (includes gradual type checking)
   brakvo test file.brakvo [capabilities]
@@ -60,6 +70,9 @@ Owner: Israel Requena Arzuaga, from Juncos, Puerto Rico.
     (transpiles Brakvo->Go when it can: your own compiled code, no
      step/capability sandbox; batteries/structs/closures use the embedded
      sandboxed route. --no-transpile forces the embedded route)
+  brakvo build file.brakvo --all [-o folder]
+    (one button: Windows/Mac Intel+ARM/Linux/Android/WASM at once;
+     iOS/TV use PWA/WASM in the browser, Apple signing is not free)
   brakvo build file.brakvo --wasm -o program.wasm      (WASI: Node/wasmtime)
   brakvo build file.brakvo --wasm-web -o program.wasm  (browser: +HTML)
   brakvo format file.brakvo [--write]
@@ -74,8 +87,8 @@ Capabilities (off by default; without a flag files/http/db/ui fail):
 
 Modules: use "math", "money" · use "random" as rand ·
   use "./my_module.brakvo" (local, confined to the program folder).
-  12 pure libraries: math text lists maps dates json random stats money
-  validation colors utils (usar "matematicas" in Spanish).
+  13 pure libraries: math text lists maps dates json random stats money
+  validation colors utils creation (usar "matematicas" in Spanish).
 Spanish with // brakvo:es on line one; English with no header.
 Independent: no Blood and no BRAKVO_BLOOD required. Compiled executables
 run without Brakvo, Blood or Go on the target machine.
@@ -171,16 +184,23 @@ func run(args []string) int {
 		fmt.Println(version)
 		return 0
 	}
+	if args[0] == "consola" || args[0] == "console" || args[0] == "repl" || args[0] == "terminal" {
+		return runConsola()
+	}
+	if args[0] == "sistema" || args[0] == "system" {
+		imprimirSistema(os.Stdout)
+		return 0
+	}
 	op := args[0]
 	if translated, ok := map[string]string{
 		"run": "ejecutar", "check": "verificar", "test": "probar",
 		"translate": "traducir", "build": "compilar", "compile": "compilar",
-		"format": "formatear", "fmt": "formatear",
+		"format": "formatear", "fmt": "formatear", "export": "exportar",
 	}[op]; ok {
 		op = translated
 	}
 	switch op {
-	case "ejecutar", "verificar", "probar", "traducir", "compilar", "formatear":
+	case "ejecutar", "verificar", "probar", "traducir", "compilar", "formatear", "exportar":
 	default:
 		return fail(lang("comando desconocido %q; usa --help", "unknown command %q; see --help"), args[0])
 	}
@@ -191,6 +211,9 @@ func run(args []string) int {
 	rest := args[2:]
 	if op == "compilar" {
 		return runCompile(src, rest)
+	}
+	if op == "exportar" {
+		return runExportar(src, rest)
 	}
 	if op == "formatear" {
 		return runFormat(src, rest)
@@ -248,8 +271,68 @@ func run(args []string) int {
 	}
 }
 
+// runCompileTodo: `brakvo compilar archivo.brakvo --todo [-o carpeta]`
+// compila el mismo programa para todas las plataformas de una vez.
+// iOS/TV no entran: Apple exige firma de pago; ahí va PWA/WASM web.
+func runCompileTodo(src, outDir string, noTranspile bool) int {
+	raw, err := readSource(src)
+	if err != nil {
+		return fail("%v", err)
+	}
+	base := strings.TrimSuffix(filepath.Base(src), ".brakvo")
+	if outDir == "" {
+		outDir = base + "-todo"
+	}
+	baseDir, mainName := "", ""
+	if abs, err := filepath.Abs(src); err == nil {
+		baseDir, mainName = filepath.Dir(abs), filepath.Base(abs)
+	}
+	targets := []struct {
+		label  string
+		suffix string
+		opts   compileOptions
+	}{
+		{"Windows (64-bit)", "-windows-amd64.exe", compileOptions{goos: "windows", goarch: "amd64"}},
+		{"Windows ARM", "-windows-arm64.exe", compileOptions{goos: "windows", goarch: "arm64"}},
+		{"macOS Intel", "-macos-intel", compileOptions{goos: "darwin", goarch: "amd64"}},
+		{"macOS Apple Silicon", "-macos-arm64", compileOptions{goos: "darwin", goarch: "arm64"}},
+		{"Linux (64-bit)", "-linux-amd64", compileOptions{goos: "linux", goarch: "amd64"}},
+		{"Linux ARM64", "-linux-arm64", compileOptions{goos: "linux", goarch: "arm64"}},
+		{"Android ARM64 (Termux/adb, no APK)", "-android-arm64", compileOptions{goos: "android", goarch: "arm64"}},
+		{"WASM WASI", "-wasi.wasm", compileOptions{wasm: true}},
+		{"WASM web (+HTML)", "-web.wasm", compileOptions{wasmWeb: true}},
+	}
+	failed := 0
+	for _, t := range targets {
+		t.opts.noTranspile = noTranspile
+		out := filepath.Join(outDir, base+t.suffix)
+		if _, err := compileProgramBase(raw, out, t.opts, baseDir, mainName); err != nil {
+			fmt.Fprintf(os.Stderr, "Brakvo: ✗ %s: %v\n", t.label, err)
+			failed++
+			continue
+		}
+		fmt.Printf("Brakvo: ✓ %s -> %s\n", t.label, out)
+	}
+	if failed > 0 {
+		return fail(lang("%d de %d plataformas fallaron (¿falta el toolchain de Go?)",
+			"%d of %d platforms failed (is the Go toolchain missing?)"), failed, len(targets))
+	}
+	fmt.Printf(lang("Brakvo: %s compilado para %d plataformas en %s. iOS/TV: usa el WASM web como PWA.\n",
+		"Brakvo: %s built for %d platforms in %s. iOS/TV: use the web WASM as a PWA.\n"),
+		filepath.Base(src), len(targets), outDir)
+	return 0
+}
+
 func runCompile(src string, rest []string) int {
+	// Acepta también `brakvo compilar --todo archivo.brakvo`.
+	if src == "--todo" || src == "--all" {
+		if len(rest) == 0 {
+			return fail("%s", lang("falta indicar el archivo fuente", "missing source file"))
+		}
+		src, rest = rest[0], append([]string{"--todo"}, rest[1:]...)
+	}
 	var opts compileOptions
+	todo := false
 	out := ""
 	for i := 0; i < len(rest); i++ {
 		a := rest[i]
@@ -272,9 +355,14 @@ func runCompile(src string, rest []string) int {
 			opts.goarch = strings.TrimPrefix(a, "--arch=")
 		case a == "--sin-transpilar" || a == "--no-transpile":
 			opts.noTranspile = true
+		case a == "--todo" || a == "--all":
+			todo = true
 		default:
 			return fail(lang("opción de compilar desconocida %q; usa --help", "unknown build option %q; see --help"), a)
 		}
+	}
+	if todo {
+		return runCompileTodo(src, out, opts.noTranspile)
 	}
 	if out == "" {
 		base := strings.TrimSuffix(filepath.Base(src), ".brakvo")

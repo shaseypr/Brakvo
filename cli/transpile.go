@@ -270,6 +270,10 @@ func (a *analyzer) analyze() {
 	sort.Strings(a.funcOrder)
 	for _, name := range a.funcOrder {
 		fd := a.prog.funcs[name]
+		if fd.isAsync {
+			a.fail("función asíncrona (concurrencia): " + name)
+			return
+		}
 		a.seq++
 		tf := &tFunc{decl: fd, goName: fmt.Sprintf("bkFn_%s_%d", sanitizeIdent(name), a.seq), ret: tBottom}
 		if !blockReturns(fd.body) {
@@ -475,6 +479,12 @@ func (a *analyzer) walkStmt(s stmt, scope *tScope, fn *tFunc, loopDepth int, top
 	case *failStmt:
 		a.walkExpr(st.x, scope, fn)
 	case *matchStmt:
+		for _, c := range st.cases {
+			if c.pat {
+				a.fail("desestructuración en segun/match")
+				return
+			}
+		}
 		a.walkExpr(st.subject, scope, fn)
 		for _, c := range st.cases {
 			for _, v := range c.vals {
@@ -511,6 +521,10 @@ func (a *analyzer) walkExpr(x expr, scope *tScope, fn *tFunc) {
 		a.resolveVar(ex, scope, fn)
 	case *fnExpr:
 		a.fail("funcion anonima (clausura)")
+	case *awaitExpr:
+		a.fail("esperar/await (concurrencia)")
+	case *spawnExpr:
+		a.fail("lanzar/spawn (concurrencia)")
 	case *structExpr:
 		a.fail("estructura: " + ex.name)
 	case *callExpr:
@@ -695,7 +709,7 @@ func (a *analyzer) inferExpr(x expr) bkType {
 		lt := a.inferExpr(ex.l)
 		rt := a.inferExpr(ex.r)
 		switch ex.op {
-		case "&&", "||", "==", "!=", "<", ">", "<=", ">=":
+		case "&&", "||", "==", "!=", "<", ">", "<=", ">=", "in":
 			return tBool
 		}
 		return binaryResultType(ex.op, lt, rt)
@@ -763,7 +777,7 @@ func (a *analyzer) exprType(x expr) bkType {
 		return t
 	case *binaryExpr:
 		switch ex.op {
-		case "&&", "||", "==", "!=", "<", ">", "<=", ">=":
+		case "&&", "||", "==", "!=", "<", ">", "<=", ">=", "in":
 			return tBool
 		}
 		t := binaryResultType(ex.op, a.exprType(ex.l), a.exprType(ex.r))
@@ -810,10 +824,11 @@ func (a *analyzer) exprType(x expr) bkType {
 // ---------- Generación de código Go ----------
 
 type generator struct {
-	a      *analyzer
-	sb     strings.Builder
-	indent int
-	tmpSeq int
+	a        *analyzer
+	sb       strings.Builder
+	indent   int
+	tmpSeq   int
+	usesMath bool // el cuerpo generado usa math. (Abs/Mod): import exacto
 }
 
 func (g *generator) line(s string) {
@@ -862,26 +877,10 @@ func boolCode(code string, t bkType) string {
 
 func (a *analyzer) generate() string {
 	g := &generator{a: a}
-	g.sb.WriteString(`// Generado por brakvo compilar (transpilado Brakvo -> Go, solo stdlib).
-// Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico.
-// Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.
-// Este binario es tu propio programa compilado: no lleva intérprete ni
-// sandbox de pasos/capacidades (eso protege al ejecutar .brakvo ajeno con
-// el intérprete; las baterías archivos/http/bd/ui compilan por la ruta
-// embebida con sandbox). Corre sin Brakvo, sin Blood y sin Go en destino.
-package main
-
-import (
-	"fmt"
-	"math"
-	"os"
-	"sort"
-	"strconv"
-	"strings"
-	"unicode/utf8"
-)
-
-`)
+	// El encabezado/imports se arman al final: solo viajan los helpers
+	// bk* que el programa usa de verdad (ver helpersUsados), así el Go
+	// generado es más corto y compila más rápido. Antes iban los ~14 KB
+	// completos en cada programa, usados o no.
 	for _, name := range a.globalOrd {
 		d := a.globals[name]
 		g.line(fmt.Sprintf("var %s %s // %s", d.goName, d.typ.goName(), d.name))
@@ -937,8 +936,130 @@ import (
 		g.sb.WriteString("\treturn 0\n")
 	}
 	g.sb.WriteString("}\n\n")
-	g.sb.WriteString(bkRuntimeHelpers)
-	return g.sb.String()
+	body := g.sb.String()
+	helpers, imports := helpersUsados(body, g.usesMath)
+	var out strings.Builder
+	out.WriteString(`// Generado por brakvo compilar (transpilado Brakvo -> Go, solo stdlib).
+// Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico.
+// Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.
+// Este binario es tu propio programa compilado: no lleva intérprete ni
+// sandbox de pasos/capacidades (eso protege al ejecutar .brakvo ajeno con
+// el intérprete; las baterías archivos/http/bd/ui compilan por la ruta
+// embebida con sandbox). Corre sin Brakvo, sin Blood y sin Go en destino.
+package main
+
+import (
+`)
+	for _, imp := range imports {
+		out.WriteString("\t" + strconv.Quote(imp) + "\n")
+	}
+	out.WriteString(")\n\n")
+	out.WriteString(body)
+	out.WriteString(helpers)
+	return out.String()
+}
+
+// helpersUsados recorta bkRuntimeHelpers a las funciones/tipos bk* que
+// body referencia, cerrando por dependencias entre helpers (bkPrint usa
+// bkFormat, bkAdd usa bkArith, etc.), y devuelve también los imports
+// exactos: fmt/os del bkRun, math solo si el cuerpo lo usa, y los que
+// pidan los helpers incluidos. Un nombre bk* dentro de un texto del
+// usuario puede incluir un helper de más: inofensivo, nunca de menos.
+func helpersUsados(body string, bodyUsesMath bool) (string, []string) {
+	type chunk struct{ name, code string }
+	var preamble strings.Builder
+	var chunks []chunk
+	var cur *chunk
+	for _, line := range strings.SplitAfter(bkRuntimeHelpers, "\n") {
+		if strings.HasPrefix(line, "func bk") || strings.HasPrefix(line, "type bk") {
+			name := strings.Fields(line)[1]
+			name = strings.TrimSuffix(name, "(")
+			if i := strings.IndexByte(name, '('); i >= 0 {
+				name = name[:i]
+			}
+			chunks = append(chunks, chunk{name: name})
+			cur = &chunks[len(chunks)-1]
+		}
+		if cur == nil {
+			preamble.WriteString(line)
+		} else {
+			cur.code += line
+		}
+	}
+	byName := map[string]*chunk{}
+	for i := range chunks {
+		byName[chunks[i].name] = &chunks[i]
+	}
+	used := map[string]bool{}
+	queue := []string{}
+	for name := range bkIdents(body) {
+		if _, ok := byName[name]; ok && !used[name] {
+			used[name] = true
+			queue = append(queue, name)
+		}
+	}
+	for len(queue) > 0 {
+		name := queue[0]
+		queue = queue[1:]
+		for dep := range bkIdents(byName[name].code) {
+			if _, ok := byName[dep]; ok && !used[dep] {
+				used[dep] = true
+				queue = append(queue, dep)
+			}
+		}
+	}
+	imports := map[string]bool{"fmt": true, "os": true}
+	if bodyUsesMath {
+		imports["math"] = true
+	}
+	pkgs := map[string]string{
+		"fmt.": "fmt", "math.": "math", "os.": "os", "sort.": "sort",
+		"strconv.": "strconv", "strings.": "strings", "utf8.": "unicode/utf8",
+	}
+	var out strings.Builder
+	out.WriteString(preamble.String())
+	for i := range chunks {
+		if !used[chunks[i].name] {
+			continue
+		}
+		out.WriteString(chunks[i].code)
+		for prefix, imp := range pkgs {
+			if strings.Contains(chunks[i].code, prefix) {
+				imports[imp] = true
+			}
+		}
+	}
+	list := make([]string, 0, len(imports))
+	for imp := range imports {
+		list = append(list, imp)
+	}
+	sort.Strings(list)
+	return out.String(), list
+}
+
+// bkIdents recoge los identificadores bk* que aparecen en código Go.
+func bkIdents(code string) map[string]bool {
+	found := map[string]bool{}
+	for i := 0; i < len(code); {
+		c := code[i]
+		if c == '_' || ('a' <= c && c <= 'z') || ('A' <= c && c <= 'Z') {
+			j := i + 1
+			for j < len(code) {
+				d := code[j]
+				if d != '_' && !('a' <= d && d <= 'z') && !('A' <= d && d <= 'Z') && !('0' <= d && d <= '9') {
+					break
+				}
+				j++
+			}
+			if strings.HasPrefix(code[i:j], "bk") {
+				found[code[i:j]] = true
+			}
+			i = j
+		} else {
+			i++
+		}
+	}
+	return found
 }
 
 func (g *generator) block(body []stmt, fn *tFunc, topLevel bool) {
@@ -1210,6 +1331,9 @@ func (g *generator) matchStmt(st *matchStmt, fn *tFunc) {
 
 // binaryCode genera una operación binaria ya evaluados ambos lados.
 func (g *generator) binaryCode(op, lc string, lt bkType, rc string, rt bkType) (string, bkType) {
+	if op == "in" {
+		return "bkContains(" + lc + ", " + rc + ")", tBool
+	}
 	switch op {
 	case "&&":
 		return "(" + boolCode(lc, lt) + " && " + boolCode(rc, rt) + ")", tBool
@@ -1276,6 +1400,7 @@ func (g *generator) binaryCode(op, lc string, lt bkType, rc string, rt bkType) (
 		case "/":
 			return "bkDivFloat(" + l + ", " + r + ")", tFloat
 		case "%":
+			g.usesMath = true
 			return "math.Mod(" + l + ", " + r + ")", tFloat
 		}
 		return "(" + l + " " + op + " " + r + ")", tFloat
@@ -1348,6 +1473,15 @@ func (g *generator) expr(x expr) (string, bkType) {
 		return g.callExpr(ex)
 	case *indexExpr:
 		oc, _ := g.expr(ex.x)
+		if re, isRange := ex.idx.(*rangeExpr); isRange {
+			lc, _ := g.expr(re.lo)
+			hc, _ := g.expr(re.hi)
+			incl := "false"
+			if re.inclusive {
+				incl = "true"
+			}
+			return "bkSliceRange(" + oc + ", " + lc + ", " + hc + ", " + incl + ")", tAny
+		}
 		ic, _ := g.expr(ex.idx)
 		return "bkIndex(" + oc + ", " + ic + ")", tAny
 	case *memberExpr:
@@ -1428,6 +1562,7 @@ func (g *generator) callExpr(ex *callExpr) (string, bkType) {
 		case tInt:
 			return "bkAbsInt(" + joined + ")", tInt
 		case tFloat:
+			g.usesMath = true
 			return "math.Abs(" + joined + ")", tFloat
 		}
 		return "bkAbs(" + joined + ")", tAny
@@ -1965,6 +2100,89 @@ func bkRangeBuiltin(args ...any) any {
 		out[i-lo] = i
 	}
 	return out
+}
+
+func bkContains(l, r any) bool {
+	switch c := r.(type) {
+	case []any:
+		for _, item := range c {
+			if bkEqual(l, item) {
+				return true
+			}
+		}
+		return false
+	case map[string]any:
+		k, ok := l.(string)
+		if !ok {
+			return false
+		}
+		_, ok = c[k]
+		return ok
+	case string:
+		s, ok := l.(string)
+		if !ok {
+			panic(bkError{msg: "a la izquierda de en/in con un texto va un texto"})
+		}
+		return strings.Contains(c, s)
+	}
+	panic(bkError{msg: "no se puede usar en/in dentro de " + bkTypeName(r)})
+}
+
+func bkSliceRange(obj, loV, hiV any, inclusive bool) any {
+	lo, ok1 := loV.(int64)
+	hi, ok2 := hiV.(int64)
+	if !ok1 || !ok2 {
+		panic(bkError{msg: "la rebanada necesita enteros, ej. lista[1..3]"})
+	}
+	norm := func(i, n int64) int64 {
+		if i < 0 {
+			i += n
+		}
+		if i < 0 {
+			i = 0
+		}
+		if i > n {
+			i = n
+		}
+		return i
+	}
+	switch o := obj.(type) {
+	case []any:
+		n := int64(len(o))
+		a, b := norm(lo, n), norm(hi, n)
+		if inclusive && b < n {
+			b++
+		}
+		if a <= b {
+			out := make([]any, b-a)
+			copy(out, o[a:b])
+			return out
+		}
+		end := b
+		if inclusive {
+			end--
+		}
+		out := []any{}
+		for i := a; i > end && i >= 0; i-- {
+			if i < n {
+				out = append(out, o[i])
+			}
+		}
+		return out
+	case string:
+		runes := []rune(o)
+		parts := make([]any, len(runes))
+		for i, r := range runes {
+			parts[i] = string(r)
+		}
+		v := bkSliceRange(parts, lo, hi, inclusive).([]any)
+		var sb strings.Builder
+		for _, part := range v {
+			sb.WriteString(part.(string))
+		}
+		return sb.String()
+	}
+	panic(bkError{msg: "solo se puede rebanar una lista o un texto"})
 }
 
 func bkIndex(obj, idx any) any {

@@ -27,5 +27,8 @@
   "captura": "catch",
   "cuando": "case",
   "caso": "case",
-  "defecto": "default"
+  "defecto": "default",
+  "asincrono": "async",
+  "esperar": "await",
+  "lanzar": "spawn"
 }

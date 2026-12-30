@@ -1,0 +1,61 @@
+// brakvo:es
+// modulo: puntuacion-bolos | bowling-scoring | funciones: puntos_evento=event_points, total=total_score, ganador=winner, diferencia=difference, es_empate=is_tie
+// Puntuacion de bolos: chuza vale 10, semipleno 5 y tiro 1 punto de juego, sin bonificaciones; total suma una lista de eventos, ganador compara dos marcadores.
+
+funcion puntos_evento(evento) {
+    si evento == "chuza" { retorna 10 }
+    si evento == "semipleno" { retorna 5 }
+    si evento == "tiro" { retorna 1 }
+    retorna 0
+}
+
+funcion total(eventos) {
+    sea suma = 0
+    para evento en eventos {
+        suma = suma + puntos_evento(evento)
+    }
+    retorna suma
+}
+
+funcion ganador(primero, segundo) {
+    si primero > segundo { retorna "primero" }
+    si segundo > primero { retorna "segundo" }
+    retorna "empate"
+}
+
+funcion diferencia(primero, segundo) {
+    retorna absoluto(primero - segundo)
+}
+
+funcion es_empate(primero, segundo) {
+    retorna primero == segundo
+}
+
+sea event_points = puntos_evento
+sea total_score = total
+sea winner = ganador
+sea difference = diferencia
+sea is_tie = es_empate
+
+prueba "puntuacion-bolos" {
+    afirma puntos_evento("chuza") == 10
+    afirma puntos_evento("semipleno") == 5
+    afirma puntos_evento("tiro") == 1
+    afirma puntos_evento("desconocido") == 0
+    afirma total(["chuza", "semipleno", "tiro"]) == 16
+    afirma total([]) == 0
+    afirma total(["chuza", "chuza"]) == 20
+    afirma ganador(10, 7) == "primero"
+    afirma ganador(7, 10) == "segundo"
+    afirma ganador(8, 8) == "empate"
+    afirma diferencia(10, 7) == 3
+    afirma diferencia(7, 10) == 3
+    afirma diferencia(8, 8) == 0
+    afirma es_empate(8, 8) == verdadero
+    afirma es_empate(8, 9) == falso
+    afirma event_points("chuza") == 10
+    afirma total_score(["chuza", "semipleno", "tiro"]) == 16
+    afirma winner(1, 2) == "segundo"
+    afirma difference(1, 2) == 1
+    afirma is_tie(2, 2) == verdadero
+}

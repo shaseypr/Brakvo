@@ -1,0 +1,46 @@
+// brakvo:es
+// modulo: tabla-del-6 | times-table-6 | funciones: filas=rows,multiplos=multiples,producto=product,quiz=quiz
+// Tabla de multiplicar del 6: filas del 1 al 12, multiplos, producto(n) = 6 x n y quiz determinista con semilla.
+
+funcion _indice(semilla, n) {
+    sea s = entero(absoluto(semilla))
+    retorna (s * 37 + 11) % n
+}
+funcion filas() {
+    retorna ["6 x 1 = 6", "6 x 2 = 12", "6 x 3 = 18", "6 x 4 = 24", "6 x 5 = 30", "6 x 6 = 36", "6 x 7 = 42", "6 x 8 = 48", "6 x 9 = 54", "6 x 10 = 60", "6 x 11 = 66", "6 x 12 = 72"]
+}
+funcion multiplos() {
+    retorna [6, 12, 18, 24, 30, 36, 42, 48, 54, 60, 66, 72]
+}
+funcion producto(n) {
+    retorna 6 * n
+}
+funcion quiz(semilla) {
+    sea n = _indice(semilla, 12) + 1
+    sea r = 6 * n
+    sea pos = entero(absoluto(semilla)) % 3
+    sea opciones = [r + 6, r - 6, r + 1]
+    opciones[pos] = r
+    retorna {"pregunta": "¿Cuánto es 6 x " + n + "?", "respuesta": r, "opciones": opciones}
+}
+sea rows = filas
+sea multiples = multiplos
+sea product = producto
+
+prueba "tabla-del-6" {
+    afirma largo(filas()) == 12
+    afirma filas()[0] == "6 x 1 = 6"
+    afirma filas()[11] == "6 x 12 = 72"
+    afirma multiplos() == [6, 12, 18, 24, 30, 36, 42, 48, 54, 60, 66, 72]
+    afirma producto(1) == 6
+    afirma producto(7) == 42
+    afirma producto(12) == 72
+    afirma producto(0) == 0
+    afirma quiz(7)["respuesta"] == 42
+    afirma quiz(7)["pregunta"] == "¿Cuánto es 6 x 7?"
+    afirma quiz(7)["opciones"][1] == 42
+    afirma quiz(7) == quiz(7)
+    afirma rows() == filas()
+    afirma multiples() == multiplos()
+    afirma product(9) == 54
+}

@@ -1,0 +1,43 @@
+// brakvo:es
+// modulo: rareza-legendaria | legendary-rarity | funciones: probabilidad=probability, multiplicador_estadisticas=stat_multiplier, multiplicador_precio=price_multiplier, color=color, aplicar_estadistica=apply_stat, precio=price, esperados_en=expected_in, intentos_para_uno=attempts_for_one, orden=rank
+// Rareza legendaria (naranja): probabilidad 0.02 de salir, multiplicadores de estadisticas y precio sobre el objeto base, y su color.
+funcion _r2(v) { retorna entero(v * 100 + 0.5) / 100.0 }
+funcion probabilidad() { retorna 0.02 }
+funcion multiplicador_estadisticas() { retorna 2.1 }
+funcion multiplicador_precio() { retorna 20 }
+funcion color() { retorna "#ff9800" }
+funcion aplicar_estadistica(base) { retorna _r2(maximo(0, base) * 2.1) }
+funcion precio(base) { retorna _r2(maximo(0, base) * 20) }
+funcion esperados_en(intentos) { retorna _r2(maximo(0, intentos) * 0.02) }
+funcion intentos_para_uno() { retorna _r2(1 / 0.02) }
+funcion orden() { retorna 5 }
+
+sea probability = probabilidad
+sea stat_multiplier = multiplicador_estadisticas
+sea price_multiplier = multiplicador_precio
+sea apply_stat = aplicar_estadistica
+sea price = precio
+sea expected_in = esperados_en
+sea attempts_for_one = intentos_para_uno
+sea rank = orden
+
+prueba "rareza-legendaria" {
+    afirma probabilidad() == 0.02
+    afirma multiplicador_estadisticas() == 2.1
+    afirma multiplicador_precio() == 20
+    afirma color() == "#ff9800"
+    afirma aplicar_estadistica(100) == 210
+    afirma aplicar_estadistica(0) == 0
+    afirma precio(10) == 200
+    afirma esperados_en(1000) == 20
+    afirma intentos_para_uno() == 50
+    afirma orden() == 5
+    afirma probability() == probabilidad()
+    afirma stat_multiplier() == multiplicador_estadisticas()
+    afirma price_multiplier() == multiplicador_precio()
+    afirma apply_stat(100) == aplicar_estadistica(100)
+    afirma price(10) == precio(10)
+    afirma expected_in(1000) == esperados_en(1000)
+    afirma attempts_for_one() == intentos_para_uno()
+    afirma rank() == orden()
+}

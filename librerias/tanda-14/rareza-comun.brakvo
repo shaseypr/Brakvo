@@ -1,0 +1,43 @@
+// brakvo:es
+// modulo: rareza-comun | common-rarity | funciones: probabilidad=probability, multiplicador_estadisticas=stat_multiplier, multiplicador_precio=price_multiplier, color=color, aplicar_estadistica=apply_stat, precio=price, esperados_en=expected_in, intentos_para_uno=attempts_for_one, orden=rank
+// Rareza comun (gris): probabilidad 0.55 de salir, multiplicadores de estadisticas y precio sobre el objeto base, y su color.
+funcion _r2(v) { retorna entero(v * 100 + 0.5) / 100.0 }
+funcion probabilidad() { retorna 0.55 }
+funcion multiplicador_estadisticas() { retorna 1 }
+funcion multiplicador_precio() { retorna 1 }
+funcion color() { retorna "#9e9e9e" }
+funcion aplicar_estadistica(base) { retorna _r2(maximo(0, base) * 1) }
+funcion precio(base) { retorna _r2(maximo(0, base) * 1) }
+funcion esperados_en(intentos) { retorna _r2(maximo(0, intentos) * 0.55) }
+funcion intentos_para_uno() { retorna _r2(1 / 0.55) }
+funcion orden() { retorna 1 }
+
+sea probability = probabilidad
+sea stat_multiplier = multiplicador_estadisticas
+sea price_multiplier = multiplicador_precio
+sea apply_stat = aplicar_estadistica
+sea price = precio
+sea expected_in = esperados_en
+sea attempts_for_one = intentos_para_uno
+sea rank = orden
+
+prueba "rareza-comun" {
+    afirma probabilidad() == 0.55
+    afirma multiplicador_estadisticas() == 1
+    afirma multiplicador_precio() == 1
+    afirma color() == "#9e9e9e"
+    afirma aplicar_estadistica(100) == 100
+    afirma aplicar_estadistica(0) == 0
+    afirma precio(10) == 10
+    afirma esperados_en(1000) == 550
+    afirma intentos_para_uno() == 1.82
+    afirma orden() == 1
+    afirma probability() == probabilidad()
+    afirma stat_multiplier() == multiplicador_estadisticas()
+    afirma price_multiplier() == multiplicador_precio()
+    afirma apply_stat(100) == aplicar_estadistica(100)
+    afirma price(10) == precio(10)
+    afirma expected_in(1000) == esperados_en(1000)
+    afirma attempts_for_one() == intentos_para_uno()
+    afirma rank() == orden()
+}

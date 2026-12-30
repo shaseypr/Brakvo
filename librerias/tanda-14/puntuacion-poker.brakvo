@@ -1,0 +1,67 @@
+// brakvo:es
+// modulo: puntuacion-poker | poker-scoring | funciones: puntos_evento=event_points, total=total_score, ganador=winner, diferencia=difference, es_empate=is_tie
+// Puntuacion de poker: fuerza de la mano segun su rango clasico (pareja 1, trio 3, escalera 4, color 5, full 6, poker 7); total suma una lista de eventos, ganador compara dos marcadores.
+
+funcion puntos_evento(evento) {
+    si evento == "pareja" { retorna 1 }
+    si evento == "trio" { retorna 3 }
+    si evento == "escalera" { retorna 4 }
+    si evento == "color" { retorna 5 }
+    si evento == "full" { retorna 6 }
+    si evento == "poker" { retorna 7 }
+    retorna 0
+}
+
+funcion total(eventos) {
+    sea suma = 0
+    para evento en eventos {
+        suma = suma + puntos_evento(evento)
+    }
+    retorna suma
+}
+
+funcion ganador(primero, segundo) {
+    si primero > segundo { retorna "primero" }
+    si segundo > primero { retorna "segundo" }
+    retorna "empate"
+}
+
+funcion diferencia(primero, segundo) {
+    retorna absoluto(primero - segundo)
+}
+
+funcion es_empate(primero, segundo) {
+    retorna primero == segundo
+}
+
+sea event_points = puntos_evento
+sea total_score = total
+sea winner = ganador
+sea difference = diferencia
+sea is_tie = es_empate
+
+prueba "puntuacion-poker" {
+    afirma puntos_evento("pareja") == 1
+    afirma puntos_evento("trio") == 3
+    afirma puntos_evento("escalera") == 4
+    afirma puntos_evento("color") == 5
+    afirma puntos_evento("full") == 6
+    afirma puntos_evento("poker") == 7
+    afirma puntos_evento("desconocido") == 0
+    afirma total(["pareja", "trio", "escalera", "color", "full", "poker"]) == 26
+    afirma total([]) == 0
+    afirma total(["pareja", "pareja"]) == 2
+    afirma ganador(10, 7) == "primero"
+    afirma ganador(7, 10) == "segundo"
+    afirma ganador(8, 8) == "empate"
+    afirma diferencia(10, 7) == 3
+    afirma diferencia(7, 10) == 3
+    afirma diferencia(8, 8) == 0
+    afirma es_empate(8, 8) == verdadero
+    afirma es_empate(8, 9) == falso
+    afirma event_points("pareja") == 1
+    afirma total_score(["pareja", "trio", "escalera", "color", "full", "poker"]) == 26
+    afirma winner(1, 2) == "segundo"
+    afirma difference(1, 2) == 1
+    afirma is_tie(2, 2) == verdadero
+}

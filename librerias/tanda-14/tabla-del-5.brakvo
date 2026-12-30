@@ -1,0 +1,44 @@
+// brakvo:es
+// modulo: tabla-del-5 | times-table-5 | funciones: filas=rows, multiplo=multiple, es_multiplo=is_multiple, quiz=quiz, verificar=check
+// Tabla de multiplicar del 5: filas del 1 al 10, múltiplos por fórmula y quiz determinista con semilla.
+
+funcion filas() {
+    sea resultado = []
+    para i en 1..11 {
+        resultado = agregar(resultado, [5, i, 5 * i])
+    }
+    retorna resultado
+}
+funcion multiplo(factor) {
+    retorna 5 * entero(factor)
+}
+funcion es_multiplo(numero) {
+    retorna entero(numero) % 5 == 0
+}
+funcion quiz(semilla) {
+    sea factor = ((entero(semilla) * 7 + 3) % 10 + 10) % 10 + 1
+    retorna {"pregunta": [5, factor], "respuesta": 5 * factor, "opciones": [5 * factor, 5 * factor + 5, 5 * factor + 10]}
+}
+funcion verificar(semilla, respuesta) {
+    retorna quiz(semilla)["respuesta"] == respuesta
+}
+sea rows = filas
+sea multiple = multiplo
+sea is_multiple = es_multiplo
+sea check = verificar
+
+prueba "tabla-del-5" {
+    afirma largo(filas()) == 10
+    afirma filas()[0] == [5, 1, 5]
+    afirma filas()[4] == [5, 5, 25]
+    afirma filas()[9] == [5, 10, 50]
+    afirma multiplo(1) == 5 && multiplo(7) == 35 && multiplo(12) == 60 && multiplo(0) == 0
+    afirma es_multiplo(20) && es_multiplo(21) == falso && es_multiplo(0)
+    afirma quiz(5)["respuesta"] == 5 * quiz(5)["pregunta"][1]
+    afirma quiz(5)["pregunta"][0] == 5 && quiz(5)["pregunta"][1] >= 1 && quiz(5)["pregunta"][1] <= 10
+    afirma largo(quiz(5)["opciones"]) == 3 && quiz(5)["opciones"][0] == quiz(5)["respuesta"]
+    afirma quiz(5)["opciones"][1] != quiz(5)["respuesta"] && quiz(5)["opciones"][2] != quiz(5)["respuesta"]
+    afirma verificar(5, quiz(5)["respuesta"]) && verificar(5, quiz(5)["respuesta"] + 1) == falso
+    afirma quiz(-3)["respuesta"] == 5 * quiz(-3)["pregunta"][1]
+    afirma largo(rows()) == 10 && multiple(3) == 15 && is_multiple(15) && check(5, quiz(5)["respuesta"])
+}

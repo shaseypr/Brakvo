@@ -1,0 +1,61 @@
+// brakvo:es
+// modulo: puntuacion-tenis | tennis-scoring | funciones: puntos_evento=event_points, total=total_score, ganador=winner, diferencia=difference, es_empate=is_tie
+// Puntuacion de tenis: ace vale 1, juego 3 y set 10 puntos de juego; total suma una lista de eventos, ganador compara dos marcadores.
+
+funcion puntos_evento(evento) {
+    si evento == "juego" { retorna 3 }
+    si evento == "set" { retorna 10 }
+    si evento == "ace" { retorna 1 }
+    retorna 0
+}
+
+funcion total(eventos) {
+    sea suma = 0
+    para evento en eventos {
+        suma = suma + puntos_evento(evento)
+    }
+    retorna suma
+}
+
+funcion ganador(primero, segundo) {
+    si primero > segundo { retorna "primero" }
+    si segundo > primero { retorna "segundo" }
+    retorna "empate"
+}
+
+funcion diferencia(primero, segundo) {
+    retorna absoluto(primero - segundo)
+}
+
+funcion es_empate(primero, segundo) {
+    retorna primero == segundo
+}
+
+sea event_points = puntos_evento
+sea total_score = total
+sea winner = ganador
+sea difference = diferencia
+sea is_tie = es_empate
+
+prueba "puntuacion-tenis" {
+    afirma puntos_evento("juego") == 3
+    afirma puntos_evento("set") == 10
+    afirma puntos_evento("ace") == 1
+    afirma puntos_evento("desconocido") == 0
+    afirma total(["juego", "set", "ace"]) == 14
+    afirma total([]) == 0
+    afirma total(["juego", "juego"]) == 6
+    afirma ganador(10, 7) == "primero"
+    afirma ganador(7, 10) == "segundo"
+    afirma ganador(8, 8) == "empate"
+    afirma diferencia(10, 7) == 3
+    afirma diferencia(7, 10) == 3
+    afirma diferencia(8, 8) == 0
+    afirma es_empate(8, 8) == verdadero
+    afirma es_empate(8, 9) == falso
+    afirma event_points("juego") == 3
+    afirma total_score(["juego", "set", "ace"]) == 14
+    afirma winner(1, 2) == "segundo"
+    afirma difference(1, 2) == 1
+    afirma is_tie(2, 2) == verdadero
+}

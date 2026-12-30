@@ -1,0 +1,43 @@
+// brakvo:es
+// modulo: rareza-mitica | mythic-rarity | funciones: probabilidad=probability, multiplicador_estadisticas=stat_multiplier, multiplicador_precio=price_multiplier, color=color, aplicar_estadistica=apply_stat, precio=price, esperados_en=expected_in, intentos_para_uno=attempts_for_one, orden=rank
+// Rareza mitica (rojo): probabilidad 0.005 de salir, multiplicadores de estadisticas y precio sobre el objeto base, y su color.
+funcion _r2(v) { retorna entero(v * 100 + 0.5) / 100.0 }
+funcion probabilidad() { retorna 0.005 }
+funcion multiplicador_estadisticas() { retorna 2.8 }
+funcion multiplicador_precio() { retorna 60 }
+funcion color() { retorna "#f44336" }
+funcion aplicar_estadistica(base) { retorna _r2(maximo(0, base) * 2.8) }
+funcion precio(base) { retorna _r2(maximo(0, base) * 60) }
+funcion esperados_en(intentos) { retorna _r2(maximo(0, intentos) * 0.005) }
+funcion intentos_para_uno() { retorna _r2(1 / 0.005) }
+funcion orden() { retorna 6 }
+
+sea probability = probabilidad
+sea stat_multiplier = multiplicador_estadisticas
+sea price_multiplier = multiplicador_precio
+sea apply_stat = aplicar_estadistica
+sea price = precio
+sea expected_in = esperados_en
+sea attempts_for_one = intentos_para_uno
+sea rank = orden
+
+prueba "rareza-mitica" {
+    afirma probabilidad() == 0.005
+    afirma multiplicador_estadisticas() == 2.8
+    afirma multiplicador_precio() == 60
+    afirma color() == "#f44336"
+    afirma aplicar_estadistica(100) == 280
+    afirma aplicar_estadistica(0) == 0
+    afirma precio(10) == 600
+    afirma esperados_en(1000) == 5
+    afirma intentos_para_uno() == 200
+    afirma orden() == 6
+    afirma probability() == probabilidad()
+    afirma stat_multiplier() == multiplicador_estadisticas()
+    afirma price_multiplier() == multiplicador_precio()
+    afirma apply_stat(100) == aplicar_estadistica(100)
+    afirma price(10) == precio(10)
+    afirma expected_in(1000) == esperados_en(1000)
+    afirma attempts_for_one() == intentos_para_uno()
+    afirma rank() == orden()
+}

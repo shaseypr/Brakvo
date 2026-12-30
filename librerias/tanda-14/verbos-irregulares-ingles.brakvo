@@ -1,0 +1,50 @@
+// brakvo:es
+// modulo: verbos-irregulares-ingles | irregular-english-verbs | funciones: verbos=verbs, pasado=past, traduccion=translation, quiz=quiz, verificar=check
+// Pasado irregular en inglés: 10 verbos comunes reales [base, pasado, español], consulta y quiz determinista con semilla.
+
+funcion verbos() {
+    retorna [["go", "went", "ir"], ["see", "saw", "ver"], ["eat", "ate", "comer"], ["drink", "drank", "beber"], ["write", "wrote", "escribir"], ["read", "read", "leer"], ["speak", "spoke", "hablar"], ["buy", "bought", "comprar"], ["think", "thought", "pensar"], ["run", "ran", "correr"]]
+}
+funcion pasado(verbo) {
+    sea lista = verbos()
+    para i en 0..largo(lista) {
+        si lista[i][0] == verbo { retorna lista[i][1] }
+    }
+    retorna ""
+}
+funcion traduccion(verbo) {
+    sea lista = verbos()
+    para i en 0..largo(lista) {
+        si lista[i][0] == verbo { retorna lista[i][2] }
+    }
+    retorna ""
+}
+funcion quiz(semilla) {
+    sea lista = verbos()
+    sea i = ((entero(semilla) * 7 + 3) % 10 + 10) % 10
+    retorna {"pregunta": lista[i][0], "respuesta": lista[i][1], "opciones": [lista[i][1], lista[(i + 3) % 10][1], lista[(i + 6) % 10][1]]}
+}
+funcion verificar(semilla, respuesta) {
+    retorna quiz(semilla)["respuesta"] == respuesta
+}
+sea verbs = verbos
+sea past = pasado
+sea translation = traduccion
+sea check = verificar
+
+prueba "verbos-irregulares-ingles" {
+    afirma largo(verbos()) == 10
+    afirma verbos()[0] == ["go", "went", "ir"]
+    afirma verbos()[9] == ["run", "ran", "correr"]
+    afirma pasado("go") == "went" && pasado("see") == "saw" && pasado("eat") == "ate"
+    afirma pasado("write") == "wrote" && pasado("buy") == "bought" && pasado("think") == "thought"
+    afirma pasado("xyz") == ""
+    afirma traduccion("drink") == "beber" && traduccion("speak") == "hablar" && traduccion("xyz") == ""
+    afirma quiz(5)["respuesta"] == pasado(quiz(5)["pregunta"])
+    afirma largo(quiz(5)["opciones"]) == 3 && quiz(5)["opciones"][0] == quiz(5)["respuesta"]
+    afirma quiz(5)["opciones"][1] != quiz(5)["respuesta"] && quiz(5)["opciones"][2] != quiz(5)["respuesta"]
+    afirma verificar(5, quiz(5)["respuesta"]) && verificar(5, "xyz") == falso
+    afirma quiz(-3)["respuesta"] == pasado(quiz(-3)["pregunta"])
+    afirma largo(verbs()) == 10 && past("run") == "ran" && translation("run") == "correr"
+    afirma check(5, quiz(5)["respuesta"])
+}

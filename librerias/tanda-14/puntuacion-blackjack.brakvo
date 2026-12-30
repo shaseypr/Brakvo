@@ -1,0 +1,61 @@
+// brakvo:es
+// modulo: puntuacion-blackjack | blackjack-scoring | funciones: puntos_evento=event_points, total=total_score, ganador=winner, diferencia=difference, es_empate=is_tie
+// Puntuacion de blackjack: pago por unidad apostada (natural 3:2 = 1.5, ganada 1, empate 0); total suma una lista de eventos, ganador compara dos marcadores.
+
+funcion puntos_evento(evento) {
+    si evento == "natural" { retorna 1.5 }
+    si evento == "ganada" { retorna 1 }
+    si evento == "empate" { retorna 0 }
+    retorna 0
+}
+
+funcion total(eventos) {
+    sea suma = 0
+    para evento en eventos {
+        suma = suma + puntos_evento(evento)
+    }
+    retorna suma
+}
+
+funcion ganador(primero, segundo) {
+    si primero > segundo { retorna "primero" }
+    si segundo > primero { retorna "segundo" }
+    retorna "empate"
+}
+
+funcion diferencia(primero, segundo) {
+    retorna absoluto(primero - segundo)
+}
+
+funcion es_empate(primero, segundo) {
+    retorna primero == segundo
+}
+
+sea event_points = puntos_evento
+sea total_score = total
+sea winner = ganador
+sea difference = diferencia
+sea is_tie = es_empate
+
+prueba "puntuacion-blackjack" {
+    afirma puntos_evento("natural") == 1.5
+    afirma puntos_evento("ganada") == 1
+    afirma puntos_evento("empate") == 0
+    afirma puntos_evento("desconocido") == 0
+    afirma total(["natural", "ganada", "empate"]) == 2.5
+    afirma total([]) == 0
+    afirma total(["natural", "natural"]) == 3.0
+    afirma ganador(10, 7) == "primero"
+    afirma ganador(7, 10) == "segundo"
+    afirma ganador(8, 8) == "empate"
+    afirma diferencia(10, 7) == 3
+    afirma diferencia(7, 10) == 3
+    afirma diferencia(8, 8) == 0
+    afirma es_empate(8, 8) == verdadero
+    afirma es_empate(8, 9) == falso
+    afirma event_points("natural") == 1.5
+    afirma total_score(["natural", "ganada", "empate"]) == 2.5
+    afirma winner(1, 2) == "segundo"
+    afirma difference(1, 2) == 1
+    afirma is_tie(2, 2) == verdadero
+}

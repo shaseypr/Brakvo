@@ -10,8 +10,8 @@ import (
 
 func TestLibreriasTanda12Paridad(t *testing.T) {
 	registerLibs()
-	if len(libDefs) != 1075 {
-		t.Fatalf("catálogo: %d módulos, quiero 1075", len(libDefs))
+	if len(libDefs) != 1175 {
+		t.Fatalf("catálogo: %d módulos, quiero 1175", len(libDefs))
 	}
 	casos := []struct{ es, en, codigoES, codigoEN, esperado string }{
 		{"ahorro-6-meses", "6-month-savings", "imprimir(ahorro_6_meses.deposito_mensual(600, 0))", "print(month_savings_6.monthly_deposit(600, 0))", "100"},

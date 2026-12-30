@@ -1,0 +1,115 @@
+// brakvo:es
+// modulo: correos-nube | cloud-email | funciones: plantilla=template,asunto=subject,valido=is_valid_email,dominio=domain_of
+// Correos en nube: plantillas con {clave}, asuntos, validacion y dominio.
+
+funcion _minusculas(texto_entrada) {
+    sea salida = ""
+    para c en texto_entrada {
+        sea i = 0
+        sea convertido = c
+        para m en "ABCDEFGHIJKLMNOPQRSTUVWXYZ" {
+            si c == m { convertido = "abcdefghijklmnopqrstuvwxyz"[i] }
+            i = i + 1
+        }
+        salida = salida + convertido
+    }
+    retorna salida
+}
+
+funcion plantilla(texto_plantilla, datos) {
+    sea salida = ""
+    sea i = 0
+    mientras i < largo(texto_plantilla) {
+        si texto_plantilla[i] == "{" {
+            sea clave = ""
+            sea j = i + 1
+            mientras j < largo(texto_plantilla) && texto_plantilla[j] != "}" {
+                clave = clave + texto_plantilla[j]
+                j = j + 1
+            }
+            si j < largo(texto_plantilla) {
+                sea encontrado = falso
+                para k en datos {
+                    si k == clave {
+                        salida = salida + texto(datos[k])
+                        encontrado = verdadero
+                    }
+                }
+                si !encontrado { salida = salida + "{" + clave + "}" }
+                i = j + 1
+            } sino {
+                salida = salida + texto_plantilla[i]
+                i = i + 1
+            }
+        } sino {
+            salida = salida + texto_plantilla[i]
+            i = i + 1
+        }
+    }
+    retorna salida
+}
+
+funcion asunto(tipo, dato) {
+    sea t = _minusculas(tipo)
+    si t == "bienvenida" { retorna "Bienvenido a " + dato }
+    si t == "recuperacion" { retorna "Recupera tu cuenta de " + dato }
+    si t == "recibo" { retorna "Tu recibo de " + dato }
+    si t == "confirmacion" { retorna "Confirma tu correo en " + dato }
+    retorna dato
+}
+
+funcion dominio(correo) {
+    sea corte = -1
+    para i en 0..largo(correo) { si correo[i] == "@" { corte = i } }
+    si corte < 0 { retorna "" }
+    sea salida = ""
+    para i en (corte + 1)..largo(correo) { salida = salida + correo[i] }
+    retorna _minusculas(salida)
+}
+
+funcion valido(correo) {
+    sea arrobas = 0
+    sea corte = -1
+    para i en 0..largo(correo) {
+        si correo[i] == "@" { arrobas = arrobas + 1; corte = i }
+        si correo[i] == " " { retorna falso }
+    }
+    si arrobas != 1 || corte < 1 { retorna falso }
+    sea dom = dominio(correo)
+    sea punto = -1
+    para i en 0..largo(dom) { si dom[i] == "." { punto = i } }
+    si punto < 1 { retorna falso }
+    si largo(dom) - punto - 1 < 2 { retorna falso }
+    para c en dom {
+        sea ok = falso
+        para l en "abcdefghijklmnopqrstuvwxyz0123456789.-" {
+            si c == l { ok = verdadero }
+        }
+        si !ok { retorna falso }
+    }
+    retorna verdadero
+}
+
+sea template = plantilla
+sea subject = asunto
+sea is_valid_email = valido
+sea domain_of = dominio
+
+prueba "correos-nube" {
+    afirma plantilla("Hola {nombre}, tu codigo es {codigo}.", {"nombre": "Israel", "codigo": 1234}) == "Hola Israel, tu codigo es 1234."
+    afirma plantilla("Hola {nombre}", {}) == "Hola {nombre}"
+    afirma plantilla("Sin claves", {"a": 1}) == "Sin claves"
+    afirma asunto("bienvenida", "Tirale PR") == "Bienvenido a Tirale PR"
+    afirma asunto("recibo", "Brakvo") == "Tu recibo de Brakvo"
+    afirma asunto("otro", "Aviso") == "Aviso"
+    afirma valido("israel@ejemplo.com")
+    afirma valido("a.b@sub.dominio.pr")
+    afirma !valido("sin-arroba.com")
+    afirma !valido("doble@@ejemplo.com")
+    afirma !valido("a@ejemplo")
+    afirma !valido("a@ejemplo.c")
+    afirma !valido("con espacio@ejemplo.com")
+    afirma dominio("Israel@Ejemplo.COM") == "ejemplo.com"
+    afirma dominio("sin-arroba") == ""
+    afirma is_valid_email("hola@brakvo.dev")
+}

@@ -1,0 +1,51 @@
+// brakvo:es
+// modulo: concurrencia | concurrency | funciones: canal=channel,mutex=mutex,contexto=context,intentar=try_value,tarea=task
+// Concurrencia: estructuras de canal, mutex, contexto, error-como-valor y tarea.
+
+funcion canal(capacidad, mensajes) {
+    sea guardados = []
+    para m en mensajes {
+        si largo(guardados) < capacidad { guardados = agregar(guardados, m) }
+    }
+    retorna {"capacidad": capacidad, "mensajes": guardados, "lleno": largo(guardados) >= capacidad}
+}
+
+funcion mutex(dueno) {
+    retorna {"ocupado": largo(texto(dueno)) > 0, "dueno": dueno}
+}
+
+funcion contexto(nombre, limite_ms) {
+    retorna {"nombre": nombre, "limite_ms": limite_ms, "cancelado": falso}
+}
+
+funcion intentar(valor, error) {
+    retorna {"ok": error == "", "valor": valor, "error": error}
+}
+
+funcion tarea(nombre, prioridad) {
+    retorna {"nombre": nombre, "prioridad": prioridad, "estado": "pendiente"}
+}
+
+sea channel = canal
+sea context = contexto
+sea try_value = intentar
+sea task = tarea
+
+prueba "concurrencia" {
+    afirma canal(2, ["a", "b", "c"])["mensajes"] == ["a", "b"]
+    afirma canal(2, ["a", "b"])["lleno"]
+    afirma !canal(3, ["a"])["lleno"]
+    afirma canal(0, ["a"])["mensajes"] == []
+    afirma mutex("hilo-1")["ocupado"]
+    afirma mutex("hilo-1")["dueno"] == "hilo-1"
+    afirma !mutex("")["ocupado"]
+    afirma contexto("peticion", 5000)["limite_ms"] == 5000
+    afirma !contexto("peticion", 5000)["cancelado"]
+    afirma intentar(42, "")["ok"]
+    afirma intentar(42, "")["valor"] == 42
+    afirma !intentar(0, "fallo")["ok"]
+    afirma intentar(0, "fallo")["error"] == "fallo"
+    afirma tarea("enviar", 1)["estado"] == "pendiente"
+    afirma channel(1, ["x"])["capacidad"] == 1
+    afirma try_value(7, "")["valor"] == 7
+}

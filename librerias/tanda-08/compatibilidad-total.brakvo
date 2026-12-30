@@ -1,0 +1,68 @@
+// brakvo:es
+// modulo: compatibilidad-total | total-compatibility | funciones: crear_sitio=create_site,etiqueta_html=html_tag,paleta=palette,estado=state,servidor=server
+// Compatibilidad: genera HTML/CSS como texto y estructuras de estado/servidor en Brakvo puro, sin puentes.
+// Nota: "html.*" del catalogo se adapta a la funcion valida etiqueta_html.
+
+funcion _escapar(s) {
+    sea salida = ""
+    para c en texto(s) {
+        si c == "&" { salida = salida + "&amp;" }
+        sino si c == "<" { salida = salida + "&lt;" }
+        sino si c == ">" { salida = salida + "&gt;" }
+        sino { salida = salida + c }
+    }
+    retorna salida
+}
+
+funcion etiqueta_html(nombre, contenido) {
+    retorna "<" + nombre + ">" + _escapar(contenido) + "</" + nombre + ">"
+}
+
+funcion crear_sitio(titulo, contenido) {
+    retorna "<!DOCTYPE html>\n<html lang=\"es\">\n<head><meta charset=\"utf-8\"><title>" + _escapar(titulo) + "</title></head>\n<body>\n<h1>" + _escapar(titulo) + "</h1>\n<p>" + _escapar(contenido) + "</p>\n</body>\n</html>"
+}
+
+funcion paleta(tono_base) {
+    sea salida = []
+    para i en 0..5 {
+        sea tono = (tono_base + i * 65) % 360
+        salida = agregar(salida, "hsl(" + texto(tono) + ", 70%, 50%)")
+    }
+    retorna salida
+}
+
+funcion estado(clave, valor) {
+    retorna {"clave": clave, "valor": valor, "version": 1}
+}
+
+funcion servidor(puerto, rutas) {
+    retorna {"puerto": puerto, "rutas": rutas, "url": "http://localhost:" + texto(puerto)}
+}
+
+sea create_site = crear_sitio
+sea html_tag = etiqueta_html
+sea palette = paleta
+sea state = estado
+sea server = servidor
+
+prueba "compatibilidad-total" {
+    afirma etiqueta_html("p", "Hola <b>") == "<p>Hola &lt;b&gt;</p>"
+    sea sitio = crear_sitio("Mi Sitio", "Bienvenido")
+    afirma largo(sitio) > 50
+    sea tiene_titulo = falso
+    para i en 0..largo(sitio) - 9 {
+        sea trozo = ""
+        para j en 0..10 { trozo = trozo + sitio[i + j] }
+        si trozo == "<title>Mi " { tiene_titulo = verdadero }
+    }
+    afirma tiene_titulo
+    afirma largo(paleta(0)) == 5
+    afirma paleta(0)[0] == "hsl(0, 70%, 50%)"
+    afirma paleta(350)[1] == "hsl(55, 70%, 50%)"
+    afirma estado("tema", "oscuro")["valor"] == "oscuro"
+    afirma estado("tema", "oscuro")["version"] == 1
+    afirma servidor(8080, ["/", "/api"])["url"] == "http://localhost:8080"
+    afirma largo(servidor(80, ["/"])["rutas"]) == 1
+    afirma html_tag("h1", "Hola") == "<h1>Hola</h1>"
+    afirma palette(10)[0] == "hsl(10, 70%, 50%)"
+}

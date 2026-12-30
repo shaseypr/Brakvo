@@ -1,0 +1,99 @@
+// brakvo:es
+// modulo: cdn-util | cdn-tools | funciones: url=url_for,cacheable=is_cacheable,cabecera_cache=cache_header,purga=purge_paths
+// CDN: URLs, archivos cacheables, cabecera de cache y rutas de purga.
+
+funcion _minusculas(texto_entrada) {
+    sea salida = ""
+    para c en texto_entrada {
+        sea i = 0
+        sea convertido = c
+        para m en "ABCDEFGHIJKLMNOPQRSTUVWXYZ" {
+            si c == m { convertido = "abcdefghijklmnopqrstuvwxyz"[i] }
+            i = i + 1
+        }
+        salida = salida + convertido
+    }
+    retorna salida
+}
+
+funcion _empieza(texto_entrada, prefijo) {
+    si largo(texto_entrada) < largo(prefijo) { retorna falso }
+    para i en 0..largo(prefijo) {
+        si texto_entrada[i] != prefijo[i] { retorna falso }
+    }
+    retorna verdadero
+}
+
+funcion url(dominio, ruta) {
+    sea d = dominio
+    si _empieza(d, "https://") {
+        sea resto = ""
+        para i en 8..largo(d) { resto = resto + d[i] }
+        d = resto
+    }
+    si largo(ruta) == 0 { retorna "https://" + d + "/" }
+    si ruta[0] == "/" { retorna "https://" + d + ruta }
+    retorna "https://" + d + "/" + ruta
+}
+
+funcion cacheable(ruta) {
+    sea limpia = ""
+    para c en ruta {
+        si c == "?" { retorna _extension_cacheable(limpia) }
+        limpia = limpia + c
+    }
+    retorna _extension_cacheable(limpia)
+}
+
+funcion _extension_cacheable(ruta) {
+    sea corte = -1
+    para i en 0..largo(ruta) { si ruta[i] == "." { corte = i } }
+    si corte < 0 || corte == largo(ruta) - 1 { retorna falso }
+    sea extension = ""
+    para i en (corte + 1)..largo(ruta) { extension = extension + ruta[i] }
+    extension = _minusculas(extension)
+    para e en ["css", "js", "png", "jpg", "jpeg", "gif", "svg", "webp", "ico", "woff", "woff2", "mp4", "pdf"] {
+        si extension == e { retorna verdadero }
+    }
+    retorna falso
+}
+
+funcion cabecera_cache(segundos, es_publico) {
+    sea visibilidad = "private"
+    si es_publico { visibilidad = "public" }
+    sea seg = segundos
+    si seg < 0 { seg = 0 }
+    retorna visibilidad + ", max-age=" + texto(seg)
+}
+
+funcion purga(rutas) {
+    sea salida = []
+    para r en rutas {
+        si largo(r) > 0 && r[0] == "/" {
+            salida = agregar(salida, r)
+        } sino {
+            salida = agregar(salida, "/" + r)
+        }
+    }
+    retorna salida
+}
+
+sea url_for = url
+sea is_cacheable = cacheable
+sea cache_header = cabecera_cache
+sea purge_paths = purga
+
+prueba "cdn-util" {
+    afirma url("cdn.ejemplo.com", "img/logo.png") == "https://cdn.ejemplo.com/img/logo.png"
+    afirma url("cdn.ejemplo.com", "/css/app.css") == "https://cdn.ejemplo.com/css/app.css"
+    afirma url("https://cdn.ejemplo.com", "a.js") == "https://cdn.ejemplo.com/a.js"
+    afirma url("cdn.ejemplo.com", "") == "https://cdn.ejemplo.com/"
+    afirma cacheable("/img/foto.JPG?v=2")
+    afirma cacheable("app.css")
+    afirma !cacheable("/api/usuarios")
+    afirma !cacheable("/pagina.html")
+    afirma cabecera_cache(3600, verdadero) == "public, max-age=3600"
+    afirma cabecera_cache(60, falso) == "private, max-age=60"
+    afirma purga(["img/a.png", "/css/b.css"]) == ["/img/a.png", "/css/b.css"]
+    afirma is_cacheable("video.mp4")
+}

@@ -1,0 +1,69 @@
+// brakvo:es
+// modulo: copias-extra | extra-backups | funciones: nombre=name,tamano_estimado_mb=estimated_size_mb,retener=keep,edad_dias=age_days
+// Copias de seguridad: nombre con fecha, tamano estimado, retencion yy edad.
+// Fechas en formato "AAAA-MM-DD".
+
+funcion _redondear2(x) {
+    retorna entero(x * 100 + 0.5) / 100.0
+}
+
+funcion nombre(base, fecha) {
+    retorna base + "-" + fecha + ".bak"
+}
+
+funcion tamano_estimado_mb(mb_original, compresion_percent) {
+    sea p = compresion_percent
+    si p < 0 { p = 0 }
+    si p > 95 { p = 95 }
+    retorna _redondear2(mb_original * (100 - p) / 100.0)
+}
+
+funcion retener(edad, retencion_dias) {
+    retorna edad >= 0 && edad <= retencion_dias
+}
+
+funcion _dias_desde_civil(anio, mes, dia) {
+    sea yy = anio
+    si mes <= 2 { yy = yy - 1 }
+    sea era = entero(yy / 400)
+    sea yoe = yy - era * 400
+    sea mp = mes - 3
+    si mes <= 2 { mp = mes + 9 }
+    sea doy = entero((153 * mp + 2) / 5) + dia - 1
+    sea doe = yoe * 365 + entero(yoe / 4) - entero(yoe / 100) + doy
+    retorna era * 146097 + doe
+}
+
+funcion _numero_fecha(fecha) {
+    sea anio = entero(fecha[0] + fecha[1] + fecha[2] + fecha[3])
+    sea mes = entero(fecha[5] + fecha[6])
+    sea dia = entero(fecha[8] + fecha[9])
+    retorna _dias_desde_civil(anio, mes, dia)
+}
+
+funcion edad_dias(fecha_copia, hoy) {
+    sea diferencia = _numero_fecha(hoy) - _numero_fecha(fecha_copia)
+    si diferencia < 0 { retorna 0 }
+    retorna diferencia
+}
+
+sea name = nombre
+sea estimated_size_mb = tamano_estimado_mb
+sea keep = retener
+sea age_days = edad_dias
+
+prueba "copias-extra" {
+    afirma nombre("base-datos", "2026-12-30") == "base-datos-2026-12-30.bak"
+    afirma tamano_estimado_mb(200, 50) == 100
+    afirma tamano_estimado_mb(100, 0) == 100
+    afirma tamano_estimado_mb(100, 99) == 5
+    afirma tamano_estimado_mb(333, 10) == 299.7
+    afirma retener(7, 30)
+    afirma retener(30, 30)
+    afirma !retener(31, 30)
+    afirma edad_dias("2026-12-01", "2026-12-30") == 29
+    afirma edad_dias("2026-12-30", "2027-01-02") == 3
+    afirma edad_dias("2024-02-28", "2024-03-01") == 2
+    afirma edad_dias("2027-01-02", "2026-12-30") == 0
+    afirma age_days("2026-01-01", "2027-01-01") == 365
+}

@@ -1,0 +1,50 @@
+// brakvo:es
+// modulo: constante-de-apery | apery-constant | funciones: valor=value,multiplo=multiple,fraccion=fraction,potencia=power
+// Constante matemática de Apéry (ζ(3)): valor, múltiplos, fracciones y potencias.
+
+// Valor de la constante de Apery, zeta(3).
+funcion valor() {
+    retorna 1.2020569031595942
+}
+
+funcion multiplo(n) {
+    retorna valor() * n
+}
+
+funcion fraccion(numerador, denominador) {
+    si denominador == 0 { retorna 0 }
+    retorna valor() * numerador / denominador
+}
+
+// Potencia entera: exponente positivo, cero o negativo.
+funcion potencia(exponente) {
+    sea resultado = 1.0
+    sea veces = exponente
+    si veces < 0 { veces = -veces }
+    para i en 0..veces { resultado = resultado * valor() }
+    si exponente < 0 { retorna 1.0 / resultado }
+    retorna resultado
+}
+
+sea value = valor
+sea multiple = multiplo
+sea fraction = fraccion
+sea power = potencia
+
+prueba "constante-de-apery" {
+    afirma absoluto(valor() - 1.2020569031595942) < 0.000000000001
+    afirma multiplo(0) == 0
+    afirma absoluto(multiplo(2) - 2 * valor()) < 0.000000000001
+    afirma absoluto(multiplo(-3) + 3 * valor()) < 0.000000000001
+    afirma absoluto(fraccion(1, 2) - valor() / 2) < 0.000000000001
+    afirma absoluto(fraccion(3, 4) - valor() * 0.75) < 0.000000000001
+    afirma fraccion(1, 0) == 0
+    afirma potencia(0) == 1
+    afirma absoluto(potencia(1) - valor()) < 0.000000000001
+    afirma absoluto(potencia(2) - valor() * valor()) < 0.000000000001
+    afirma absoluto(potencia(-1) * valor() - 1) < 0.000000000001
+    afirma absoluto(value() - valor()) < 0.000000000001
+    afirma absoluto(multiple(5) - multiplo(5)) < 0.000000000001
+    afirma absoluto(fraction(1, 4) - fraccion(1, 4)) < 0.000000000001
+    afirma absoluto(power(3) - potencia(3)) < 0.000000000001
+}

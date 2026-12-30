@@ -1,0 +1,83 @@
+// brakvo:es
+// modulo: bases-nube | cloud-databases | funciones: conexion=connection_string,puerto_defecto=default_port,tamano_fila_bytes=row_size_bytes,filas_para_mb=rows_for_mb
+// Bases de datos en nube: conexion, puerto por motor y tamano de filas.
+
+funcion _minusculas(texto_entrada) {
+    sea salida = ""
+    para c en texto_entrada {
+        sea i = 0
+        sea convertido = c
+        para m en "ABCDEFGHIJKLMNOPQRSTUVWXYZ" {
+            si c == m { convertido = "abcdefghijklmnopqrstuvwxyz"[i] }
+            i = i + 1
+        }
+        salida = salida + convertido
+    }
+    retorna salida
+}
+
+funcion puerto_defecto(motor) {
+    sea m = _minusculas(motor)
+    si m == "postgres" || m == "postgresql" { retorna 5432 }
+    si m == "mysql" || m == "mariadb" { retorna 3306 }
+    si m == "mongodb" { retorna 27017 }
+    si m == "redis" { retorna 6379 }
+    si m == "sqlserver" { retorna 1433 }
+    retorna 0
+}
+
+funcion conexion(motor, host, puerto, base) {
+    sea p = puerto
+    si p <= 0 { p = puerto_defecto(motor) }
+    si p > 0 { retorna _minusculas(motor) + "://" + host + ":" + texto(p) + "/" + base }
+    retorna _minusculas(motor) + "://" + host + "/" + base
+}
+
+funcion _bytes_tipo(tipo) {
+    sea t = _minusculas(tipo)
+    si t == "bool" { retorna 1 }
+    si t == "int" { retorna 4 }
+    si t == "bigint" || t == "fecha" { retorna 8 }
+    si t == "decimal" || t == "uuid" { retorna 16 }
+    si t == "texto" { retorna 100 }
+    sea corte = -1
+    para i en 0..largo(t) { si t[i] == ":" { corte = i } }
+    si corte > 0 {
+        sea numero = ""
+        para i en (corte + 1)..largo(t) { numero = numero + t[i] }
+        retorna entero(numero)
+    }
+    retorna 8
+}
+
+funcion tamano_fila_bytes(columnas) {
+    sea total = 0
+    para c en columnas { total = total + _bytes_tipo(c) }
+    retorna total
+}
+
+funcion filas_para_mb(mb, bytes_fila) {
+    si bytes_fila <= 0 || mb <= 0 { retorna 0 }
+    retorna entero(mb * 1024 * 1024 / bytes_fila)
+}
+
+sea connection_string = conexion
+sea default_port = puerto_defecto
+sea row_size_bytes = tamano_fila_bytes
+sea rows_for_mb = filas_para_mb
+
+prueba "bases-nube" {
+    afirma puerto_defecto("Postgres") == 5432
+    afirma puerto_defecto("mysql") == 3306
+    afirma puerto_defecto("mongodb") == 27017
+    afirma puerto_defecto("sqlite") == 0
+    afirma conexion("postgres", "db.ejemplo.com", 0, "tienda") == "postgres://db.ejemplo.com:5432/tienda"
+    afirma conexion("mysql", "localhost", 3307, "app") == "mysql://localhost:3307/app"
+    afirma conexion("sqlite", "local", 0, "app.db") == "sqlite://local/app.db"
+    afirma tamano_fila_bytes(["int", "texto:50", "bool", "fecha"]) == 63
+    afirma tamano_fila_bytes(["uuid", "decimal"]) == 32
+    afirma tamano_fila_bytes([]) == 0
+    afirma filas_para_mb(1, 1024) == 1024
+    afirma filas_para_mb(10, 0) == 0
+    afirma default_port("redis") == 6379
+}

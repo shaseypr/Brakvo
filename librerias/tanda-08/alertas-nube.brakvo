@@ -1,0 +1,54 @@
+// brakvo:es
+// modulo: alertas-nube | cloud-alerts | funciones: nivel=level_for,debe_alertar=should_alert,mensaje=message
+// Alertas en nube: nivel segun umbrales, decision y mensaje.
+
+funcion nivel(valor, umbral_aviso, umbral_critico) {
+    si valor >= umbral_critico { retorna "critico" }
+    si valor >= umbral_aviso { retorna "aviso" }
+    retorna "normal"
+}
+
+funcion debe_alertar(valor, umbral_aviso, umbral_critico, silenciado) {
+    si silenciado { retorna falso }
+    retorna nivel(valor, umbral_aviso, umbral_critico) != "normal"
+}
+
+funcion _formato(x) {
+    sea t = texto(x)
+    sea n = largo(t)
+    si n >= 2 && t[n - 2] == "." && t[n - 1] == "0" {
+        sea salida = ""
+        para i en 0..(n - 2) { salida = salida + t[i] }
+        retorna salida
+    }
+    retorna t
+}
+
+funcion mensaje(nombre, valor, umbral_aviso, umbral_critico) {
+    sea n = nivel(valor, umbral_aviso, umbral_critico)
+    si n == "critico" {
+        retorna "[CRITICO] " + nombre + ": " + _formato(valor) + " (limite " + _formato(umbral_critico) + ")"
+    }
+    si n == "aviso" {
+        retorna "[AVISO] " + nombre + ": " + _formato(valor) + " (limite " + _formato(umbral_aviso) + ")"
+    }
+    retorna "[OK] " + nombre + ": " + _formato(valor)
+}
+
+sea level_for = nivel
+sea should_alert = debe_alertar
+sea message = mensaje
+
+prueba "alertas-nube" {
+    afirma nivel(95, 80, 90) == "critico"
+    afirma nivel(90, 80, 90) == "critico"
+    afirma nivel(85, 80, 90) == "aviso"
+    afirma nivel(50, 80, 90) == "normal"
+    afirma debe_alertar(85, 80, 90, falso)
+    afirma !debe_alertar(85, 80, 90, verdadero)
+    afirma !debe_alertar(50, 80, 90, falso)
+    afirma mensaje("CPU", 95, 80, 90) == "[CRITICO] CPU: 95 (limite 90)"
+    afirma mensaje("CPU", 85, 80, 90) == "[AVISO] CPU: 85 (limite 80)"
+    afirma mensaje("CPU", 50, 80, 90) == "[OK] CPU: 50"
+    afirma level_for(99, 80, 90) == "critico"
+}

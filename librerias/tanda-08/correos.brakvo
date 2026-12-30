@@ -1,0 +1,69 @@
+// brakvo:es
+// modulo: correos | emails | funciones: crear_email=create_email,plantilla_email=email_template,estructurar_email=structure_email,modificar_email=modify_email,email_a_eml=email_to_eml,email_a_html=email_to_html
+// Correos: crear, plantilla HTML, estructurar, modificar y exportar .eml/HTML como texto.
+
+funcion _escapar(s) {
+    sea salida = ""
+    para c en texto(s) {
+        si c == "&" { salida = salida + "&amp;" }
+        sino si c == "<" { salida = salida + "&lt;" }
+        sino si c == ">" { salida = salida + "&gt;" }
+        sino si c == "\"" { salida = salida + "&quot;" }
+        sino { salida = salida + c }
+    }
+    retorna salida
+}
+
+funcion crear_email(de, para_quien, asunto, cuerpo) {
+    retorna {"de": de, "para": para_quien, "asunto": asunto, "cuerpo": cuerpo}
+}
+
+funcion plantilla_email(titulo, mensaje, boton_texto, boton_url) {
+    sea salida = "<div class=\"correo\"><h1>" + _escapar(titulo) + "</h1><p>" + _escapar(mensaje) + "</p>"
+    si largo(boton_texto) > 0 {
+        salida = salida + "<a href=\"" + _escapar(boton_url) + "\">" + _escapar(boton_texto) + "</a>"
+    }
+    retorna salida + "</div>"
+}
+
+funcion estructurar_email(asunto, cuerpo, firma) {
+    retorna {"asunto": asunto, "secciones": [cuerpo], "firma": firma}
+}
+
+funcion modificar_email(correo, campo, valor) {
+    sea salida = {}
+    para k en claves(correo) { salida[k] = correo[k] }
+    salida[campo] = valor
+    retorna salida
+}
+
+funcion email_a_eml(correo) {
+    retorna "From: " + correo["de"] + "\nTo: " + correo["para"] + "\nSubject: " + correo["asunto"] + "\nContent-Type: text/plain; charset=utf-8\n\n" + correo["cuerpo"]
+}
+
+funcion email_a_html(correo) {
+    retorna "<div class=\"correo\"><h1>" + _escapar(correo["asunto"]) + "</h1><p>" + _escapar(correo["cuerpo"]) + "</p></div>"
+}
+
+sea create_email = crear_email
+sea email_template = plantilla_email
+sea structure_email = estructurar_email
+sea modify_email = modificar_email
+sea email_to_eml = email_a_eml
+sea email_to_html = email_a_html
+
+prueba "correos" {
+    sea correo = crear_email("a@ejemplo.com", "b@ejemplo.com", "Hola", "Cuerpo")
+    afirma correo["asunto"] == "Hola"
+    afirma plantilla_email("Titulo", "Mensaje", "Abrir", "https://ejemplo.com") == "<div class=\"correo\"><h1>Titulo</h1><p>Mensaje</p><a href=\"https://ejemplo.com\">Abrir</a></div>"
+    afirma plantilla_email("T", "M", "", "") == "<div class=\"correo\"><h1>T</h1><p>M</p></div>"
+    afirma estructurar_email("A", "C", "Israel")["firma"] == "Israel"
+    afirma estructurar_email("A", "C", "Israel")["secciones"] == ["C"]
+    sea cambiado = modificar_email(correo, "asunto", "Nuevo")
+    afirma cambiado["asunto"] == "Nuevo"
+    afirma correo["asunto"] == "Hola"
+    afirma email_a_eml(correo) == "From: a@ejemplo.com\nTo: b@ejemplo.com\nSubject: Hola\nContent-Type: text/plain; charset=utf-8\n\nCuerpo"
+    afirma email_a_html(correo) == "<div class=\"correo\"><h1>Hola</h1><p>Cuerpo</p></div>"
+    afirma create_email("x", "y", "z", "w")["para"] == "y"
+    afirma email_to_html(correo) == email_a_html(correo)
+}

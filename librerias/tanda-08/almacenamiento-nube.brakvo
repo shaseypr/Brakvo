@@ -1,0 +1,86 @@
+// brakvo:es
+// modulo: almacenamiento-nube | cloud-storage | funciones: a_bytes=to_bytes,legible=human_size,costo_mensual=monthly_cost,uso_percent=usage_percent
+// Almacenamiento: convertir a bytes, tamano legible, costo y uso.
+// Unidades binarias: 1 KB = 1024 B, 1 MB = 1024 KB, etc.
+
+funcion _minusculas(texto_entrada) {
+    sea salida = ""
+    para c en texto_entrada {
+        sea i = 0
+        sea convertido = c
+        para m en "ABCDEFGHIJKLMNOPQRSTUVWXYZ" {
+            si c == m { convertido = "abcdefghijklmnopqrstuvwxyz"[i] }
+            i = i + 1
+        }
+        salida = salida + convertido
+    }
+    retorna salida
+}
+
+funcion _redondear(x, decimales) {
+    sea factor = 1
+    para i en 0..decimales { factor = factor * 10 }
+    retorna entero(x * factor + 0.5) / (1.0 * factor)
+}
+
+funcion _formato(x) {
+    sea t = texto(_redondear(x, 1))
+    sea n = largo(t)
+    si n >= 2 && t[n - 2] == "." && t[n - 1] == "0" {
+        sea salida = ""
+        para i en 0..(n - 2) { salida = salida + t[i] }
+        retorna salida
+    }
+    retorna t
+}
+
+funcion a_bytes(cantidad, unidad) {
+    sea u = _minusculas(unidad)
+    sea factor = 1
+    si u == "kb" { factor = 1024 }
+    si u == "mb" { factor = 1048576 }
+    si u == "gb" { factor = 1073741824 }
+    si u == "tb" { factor = 1099511627776 }
+    retorna cantidad * factor
+}
+
+funcion legible(bytes) {
+    si bytes < 1024 { retorna _formato(bytes) + " B" }
+    si bytes < 1048576 { retorna _formato(bytes / 1024.0) + " KB" }
+    si bytes < 1073741824 { retorna _formato(bytes / 1048576.0) + " MB" }
+    si bytes < 1099511627776 { retorna _formato(bytes / 1073741824.0) + " GB" }
+    retorna _formato(bytes / 1099511627776.0) + " TB"
+}
+
+funcion costo_mensual(gb, precio_por_gb) {
+    si gb <= 0 || precio_por_gb <= 0 { retorna 0 }
+    retorna _redondear(gb * precio_por_gb, 2)
+}
+
+funcion uso_percent(usado, total) {
+    si total <= 0 || usado <= 0 { retorna 0 }
+    retorna _redondear(usado * 100.0 / total, 1)
+}
+
+sea to_bytes = a_bytes
+sea human_size = legible
+sea monthly_cost = costo_mensual
+sea usage_percent = uso_percent
+
+prueba "almacenamiento-nube" {
+    afirma a_bytes(1, "KB") == 1024
+    afirma a_bytes(2, "mb") == 2097152
+    afirma a_bytes(1, "GB") == 1073741824
+    afirma a_bytes(500, "B") == 500
+    afirma legible(500) == "500 B"
+    afirma legible(1536) == "1.5 KB"
+    afirma legible(1048576) == "1 MB"
+    afirma legible(1610612736) == "1.5 GB"
+    afirma legible(2199023255552) == "2 TB"
+    afirma costo_mensual(100, 0.02) == 2
+    afirma costo_mensual(50, 0.023) == 1.15
+    afirma uso_percent(75, 100) == 75
+    afirma uso_percent(1, 3) == 33.3
+    afirma uso_percent(10, 0) == 0
+    afirma human_size(2048) == "2 KB"
+}

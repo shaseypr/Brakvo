@@ -1,0 +1,105 @@
+// brakvo:es
+// modulo: archivos-nube | cloud-files | funciones: extension=extension_of,categoria=category_of,nombre_seguro=safe_name,es_imagen=is_image
+// Archivos en nube: extension, categoria, nombre seguro yy si es imagen.
+
+funcion _minusculas(texto_entrada) {
+    sea salida = ""
+    para c en texto_entrada {
+        sea i = 0
+        sea convertido = c
+        para m en "ABCDEFGHIJKLMNOPQRSTUVWXYZ" {
+            si c == m { convertido = "abcdefghijklmnopqrstuvwxyz"[i] }
+            i = i + 1
+        }
+        salida = salida + convertido
+    }
+    retorna salida
+}
+
+funcion extension(nombre) {
+    sea corte = -1
+    para i en 0..largo(nombre) { si nombre[i] == "." { corte = i } }
+    si corte <= 0 || corte == largo(nombre) - 1 { retorna "" }
+    sea salida = ""
+    para i en (corte + 1)..largo(nombre) { salida = salida + nombre[i] }
+    retorna _minusculas(salida)
+}
+
+funcion _en_lista(lista, valor) {
+    para x en lista { si x == valor { retorna verdadero } }
+    retorna falso
+}
+
+funcion categoria(nombre) {
+    sea ee = extension(nombre)
+    si _en_lista(["png", "jpg", "jpeg", "gif", "svg", "webp", "ico"], ee) { retorna "imagen" }
+    si _en_lista(["mp4", "mov", "webm", "mkv"], ee) { retorna "video" }
+    si _en_lista(["mp3", "wav", "ogg", "m4a"], ee) { retorna "audio" }
+    si _en_lista(["pdf", "doc", "docx", "txt", "md", "xls", "xlsx", "ppt", "pptx"], ee) { retorna "documento" }
+    si _en_lista(["zip", "rar", "7z", "tar", "gz"], ee) { retorna "comprimido" }
+    si _en_lista(["js", "py", "go", "html", "css", "brakvo", "json"], ee) { retorna "codigo" }
+    retorna "otro"
+}
+
+funcion es_imagen(nombre) {
+    retorna categoria(nombre) == "imagen"
+}
+
+funcion nombre_seguro(nombre) {
+    sea minuscula = _minusculas(nombre)
+    sea salida = ""
+    para c en minuscula {
+        sea valido = falso
+        para l en "abcdefghijklmnopqrstuvwxyz0123456789._-" {
+            si c == l { valido = verdadero }
+        }
+        si valido {
+            salida = salida + c
+        } sino si largo(salida) > 0 && salida[largo(salida) - 1] != "-" {
+            salida = salida + "-"
+        }
+    }
+    mientras largo(salida) > 0 && salida[0] == "-" {
+        sea resto = ""
+        para i en 1..largo(salida) { resto = resto + salida[i] }
+        salida = resto
+    }
+    mientras largo(salida) > 0 && salida[largo(salida) - 1] == "-" {
+        sea resto = ""
+        para i en 0..(largo(salida) - 1) { resto = resto + salida[i] }
+        salida = resto
+    }
+    sea limpia = ""
+    para i en 0..largo(salida) {
+        si salida[i] == "-" && i + 1 < largo(salida) && salida[i + 1] == "." {
+            // se salta el guion pegado al punto de la extension
+        } sino {
+            limpia = limpia + salida[i]
+        }
+    }
+    retorna limpia
+}
+
+sea extension_of = extension
+sea category_of = categoria
+sea safe_name = nombre_seguro
+sea is_image = es_imagen
+
+prueba "archivos-nube" {
+    afirma extension("Foto.PNG") == "png"
+    afirma extension("respaldo.tar.gz") == "gz"
+    afirma extension("sinextension") == ""
+    afirma extension(".oculto") == ""
+    afirma categoria("foto.jpg") == "imagen"
+    afirma categoria("video.mp4") == "video"
+    afirma categoria("cancion.mp3") == "audio"
+    afirma categoria("informe.pdf") == "documento"
+    afirma categoria("paquete.zip") == "comprimido"
+    afirma categoria("app.brakvo") == "codigo"
+    afirma categoria("raro.xyz") == "otro"
+    afirma es_imagen("logo.svg")
+    afirma !es_imagen("doc.pdf")
+    afirma nombre_seguro("Mi Foto Final!.PNG") == "mi-foto-final.png"
+    afirma nombre_seguro("  hola   mundo.txt ") == "hola-mundo.txt"
+    afirma safe_name("Informe 2026.pdf") == "informe-2026.pdf"
+}

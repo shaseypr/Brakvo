@@ -1,0 +1,43 @@
+// brakvo:es
+// modulo: cache-nube | cloud-cache | funciones: clave=key,ttl_restante_seg=ttl_left_sec,tasa_aciertos=hit_rate,debe_refrescar=should_refresh
+// Cache en nube: claves, TTL restante, tasa de aciertos y refresco.
+
+funcion clave(prefijo, id) {
+    si largo(prefijo) == 0 { retorna texto(id) }
+    retorna prefijo + ":" + texto(id)
+}
+
+funcion ttl_restante_seg(guardado_en, ttl, ahora) {
+    sea restante = guardado_en + ttl - ahora
+    si restante < 0 { retorna 0 }
+    retorna restante
+}
+
+funcion tasa_aciertos(aciertos, fallos) {
+    sea total = aciertos + fallos
+    si total <= 0 { retorna 0 }
+    retorna entero(aciertos * 1000.0 / total + 0.5) / 10.0
+}
+
+funcion debe_refrescar(guardado_en, ttl, ahora, margen_seg) {
+    retorna ttl_restante_seg(guardado_en, ttl, ahora) <= margen_seg
+}
+
+sea key = clave
+sea ttl_left_sec = ttl_restante_seg
+sea hit_rate = tasa_aciertos
+sea should_refresh = debe_refrescar
+
+prueba "cache-nube" {
+    afirma clave("usuario", 42) == "usuario:42"
+    afirma clave("", "abc") == "abc"
+    afirma ttl_restante_seg(1000, 300, 1100) == 200
+    afirma ttl_restante_seg(1000, 300, 2000) == 0
+    afirma tasa_aciertos(90, 10) == 90
+    afirma tasa_aciertos(1, 3) == 25
+    afirma tasa_aciertos(2, 3) == 40
+    afirma tasa_aciertos(0, 0) == 0
+    afirma debe_refrescar(1000, 300, 1280, 30)
+    afirma !debe_refrescar(1000, 300, 1100, 30)
+    afirma hit_rate(3, 1) == 75
+}

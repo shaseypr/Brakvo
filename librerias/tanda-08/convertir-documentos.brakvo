@@ -1,0 +1,102 @@
+// brakvo:es
+// modulo: convertir-documentos | convert-documents | funciones: importar=import_file,estructurar_documento=structure_document,documento_a_html=document_to_html,documento_a_markdown=document_to_markdown
+// Convertir documentos: una estructura Brakvo (titulo + bloques) desde texto/markdown/csv y hacia HTML/markdown como texto.
+
+funcion _escapar(s) {
+    sea salida = ""
+    para c en texto(s) {
+        si c == "&" { salida = salida + "&amp;" }
+        sino si c == "<" { salida = salida + "&lt;" }
+        sino si c == ">" { salida = salida + "&gt;" }
+        sino { salida = salida + c }
+    }
+    retorna salida
+}
+
+funcion _lineas(texto_doc) {
+    sea salida = []
+    sea actual = ""
+    para c en texto_doc {
+        si c == "\n" { salida = agregar(salida, actual); actual = "" } sino si c != "\r" { actual = actual + c }
+    }
+    salida = agregar(salida, actual)
+    retorna salida
+}
+
+funcion _sin_prefijo(s, cantidad) {
+    sea salida = ""
+    para i en cantidad..largo(s) { salida = salida + s[i] }
+    retorna salida
+}
+
+funcion estructurar_documento(titulo, lineas) {
+    sea bloques = [{"tipo": "titulo", "texto": titulo}]
+    para linea en lineas {
+        si largo(linea) > 0 { bloques = agregar(bloques, {"tipo": "parrafo", "texto": linea}) }
+    }
+    retorna {"tipo": "documento", "titulo": titulo, "bloques": bloques}
+}
+
+funcion importar(texto_doc, formato) {
+    sea bloques = []
+    sea titulo = ""
+    para linea en _lineas(texto_doc) {
+        si largo(linea) > 0 {
+            si formato == "markdown" && largo(linea) > 2 && linea[0] == "#" && linea[1] == " " {
+                sea texto_titulo = _sin_prefijo(linea, 2)
+                si largo(titulo) == 0 { titulo = texto_titulo }
+                bloques = agregar(bloques, {"tipo": "titulo", "texto": texto_titulo})
+            } sino {
+                si largo(titulo) == 0 { titulo = linea }
+                bloques = agregar(bloques, {"tipo": "parrafo", "texto": linea})
+            }
+        }
+    }
+    retorna {"tipo": "documento", "formato": formato, "titulo": titulo, "bloques": bloques}
+}
+
+funcion documento_a_html(documento) {
+    sea salida = ""
+    para bloque en documento["bloques"] {
+        si largo(salida) > 0 { salida = salida + "\n" }
+        si bloque["tipo"] == "titulo" {
+            salida = salida + "<h1>" + _escapar(bloque["texto"]) + "</h1>"
+        } sino {
+            salida = salida + "<p>" + _escapar(bloque["texto"]) + "</p>"
+        }
+    }
+    retorna salida
+}
+
+funcion documento_a_markdown(documento) {
+    sea salida = ""
+    para bloque en documento["bloques"] {
+        si largo(salida) > 0 { salida = salida + "\n\n" }
+        si bloque["tipo"] == "titulo" {
+            salida = salida + "# " + bloque["texto"]
+        } sino {
+            salida = salida + bloque["texto"]
+        }
+    }
+    retorna salida
+}
+
+sea import_file = importar
+sea structure_document = estructurar_documento
+sea document_to_html = documento_a_html
+sea document_to_markdown = documento_a_markdown
+
+prueba "convertir-documentos" {
+    sea doc = importar("# Titulo\n\nPrimer parrafo\nSegundo", "markdown")
+    afirma doc["titulo"] == "Titulo"
+    afirma largo(doc["bloques"]) == 3
+    afirma doc["formato"] == "markdown"
+    afirma documento_a_html(doc) == "<h1>Titulo</h1>\n<p>Primer parrafo</p>\n<p>Segundo</p>"
+    afirma documento_a_markdown(doc) == "# Titulo\n\nPrimer parrafo\n\nSegundo"
+    sea doc2 = estructurar_documento("Hola", ["Uno", "", "Dos"])
+    afirma largo(doc2["bloques"]) == 3
+    afirma documento_a_markdown(doc2) == "# Hola\n\nUno\n\nDos"
+    afirma importar("a,b\n1,2", "csv")["bloques"][1]["texto"] == "1,2"
+    afirma document_to_html(doc2) == "<h1>Hola</h1>\n<p>Uno</p>\n<p>Dos</p>"
+    afirma import_file("# X", "markdown")["titulo"] == "X"
+}

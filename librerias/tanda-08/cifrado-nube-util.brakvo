@@ -1,0 +1,121 @@
+// brakvo:es
+// modulo: cifrado-nube-util | cloud-encryption-tools | funciones: xor=xor_cipher,descifrar=decrypt,rot13=rot13,huella=fingerprint
+// Cifrado simple: XOR a hexadecimal, ROT13 y huella de texto.
+// Para textos ASCII imprimibles; la clave se repite.
+
+funcion _tabla() {
+    retorna " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"
+}
+
+funcion _codigo(c) {
+    sea tabla = _tabla()
+    para i en 0..largo(tabla) { si tabla[i] == c { retorna i + 32 } }
+    retorna 63
+}
+
+funcion _caracter(codigo) {
+    si codigo < 32 || codigo > 126 { retorna "?" }
+    retorna _tabla()[codigo - 32]
+}
+
+funcion _hex2(n) {
+    sea digitos = "0123456789abcdef"
+    retorna digitos[entero(n / 16)] + digitos[n % 16]
+}
+
+funcion _desde_hex(par) {
+    sea digitos = "0123456789abcdef"
+    sea valor = 0
+    para c en par {
+        sea i = 0
+        para d en digitos {
+            si c == d { valor = valor * 16 + i }
+            i = i + 1
+        }
+    }
+    retorna valor
+}
+
+funcion _xor_bytes(a, b) {
+    sea salida = 0
+    sea bit = 1
+    para i en 0..8 {
+        si (entero(a / bit) % 2) != (entero(b / bit) % 2) { salida = salida + bit }
+        bit = bit * 2
+    }
+    retorna salida
+}
+
+funcion xor(texto_entrada, clave) {
+    si largo(clave) == 0 { retorna "" }
+    sea salida = ""
+    para i en 0..largo(texto_entrada) {
+        salida = salida + _hex2(_xor_bytes(_codigo(texto_entrada[i]), _codigo(clave[i % largo(clave)])))
+    }
+    retorna salida
+}
+
+funcion descifrar(hexadecimal, clave) {
+    si largo(clave) == 0 { retorna "" }
+    sea salida = ""
+    sea i = 0
+    sea posicion = 0
+    mientras i + 1 < largo(hexadecimal) {
+        sea par = hexadecimal[i] + hexadecimal[i + 1]
+        salida = salida + _caracter(_xor_bytes(_desde_hex(par), _codigo(clave[posicion % largo(clave)])))
+        i = i + 2
+        posicion = posicion + 1
+    }
+    retorna salida
+}
+
+funcion rot13(texto_entrada) {
+    sea salida = ""
+    para c en texto_entrada {
+        sea convertido = c
+        sea i = 0
+        para l en "abcdefghijklmnopqrstuvwxyz" {
+            si c == l { convertido = "abcdefghijklmnopqrstuvwxyz"[(i + 13) % 26] }
+            i = i + 1
+        }
+        sea j = 0
+        para l en "ABCDEFGHIJKLMNOPQRSTUVWXYZ" {
+            si c == l { convertido = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[(j + 13) % 26] }
+            j = j + 1
+        }
+        salida = salida + convertido
+    }
+    retorna salida
+}
+
+funcion huella(texto_entrada) {
+    sea h = 5381
+    para c en texto_entrada {
+        h = (h * 33 + _codigo(c)) % 4294967296
+    }
+    sea digitos = "0123456789abcdef"
+    sea salida = ""
+    para i en 0..8 {
+        salida = digitos[h % 16] + salida
+        h = entero(h / 16)
+    }
+    retorna salida
+}
+
+sea xor_cipher = xor
+sea rot13 = rot13
+sea decrypt = descifrar
+sea fingerprint = huella
+
+prueba "cifrado-nube-util" {
+    afirma descifrar(xor("Hola PR 2026!", "clave"), "clave") == "Hola PR 2026!"
+    afirma xor("A", "A") == "00"
+    afirma xor("hola", "") == ""
+    afirma descifrar(xor("secreto", "k"), "k") == "secreto"
+    afirma rot13("Hola") == "Ubyn"
+    afirma rot13(rot13("Brakvo 123")) == "Brakvo 123"
+    afirma largo(huella("brakvo")) == 8
+    afirma huella("brakvo") == huella("brakvo")
+    afirma huella("brakvo") != huella("Brakvo")
+    afirma decrypt(xor_cipher("nube", "sol"), "sol") == "nube"
+}

@@ -1,0 +1,60 @@
+// brakvo:es
+// modulo: componentes | components | funciones: componente=component,tarjeta=card,formulario=form,tabla=table
+// Componentes: HTML como texto (componente, tarjeta, formulario yy tabla) por formulas.
+
+funcion _escapar(s) {
+    sea salida = ""
+    para c en texto(s) {
+        si c == "&" { salida = salida + "&amp;" }
+        sino si c == "<" { salida = salida + "&lt;" }
+        sino si c == ">" { salida = salida + "&gt;" }
+        sino si c == "\"" { salida = salida + "&quot;" }
+        sino { salida = salida + c }
+    }
+    retorna salida
+}
+
+funcion componente(nombre, contenido) {
+    retorna "<section class=\"" + _escapar(nombre) + "\">" + _escapar(contenido) + "</section>"
+}
+
+funcion tarjeta(titulo, texto_tarjeta) {
+    retorna "<article class=\"tarjeta\"><h3>" + _escapar(titulo) + "</h3><p>" + _escapar(texto_tarjeta) + "</p></article>"
+}
+
+funcion formulario(campos) {
+    sea salida = "<form>"
+    para campo en campos {
+        salida = salida + "<label>" + _escapar(campo) + "<input name=\"" + _escapar(campo) + "\"></label>"
+    }
+    retorna salida + "<button type=\"submit\">Enviar</button></form>"
+}
+
+funcion tabla(encabezados, filas) {
+    sea salida = "<table><thead><tr>"
+    para ee en encabezados { salida = salida + "<th>" + _escapar(ee) + "</th>" }
+    salida = salida + "</tr></thead><tbody>"
+    para fila en filas {
+        salida = salida + "<tr>"
+        para celda en fila { salida = salida + "<td>" + _escapar(celda) + "</td>" }
+        salida = salida + "</tr>"
+    }
+    retorna salida + "</tbody></table>"
+}
+
+sea component = componente
+sea card = tarjeta
+sea form = formulario
+sea table = tabla
+
+prueba "componentes" {
+    afirma componente("hero", "Hola") == "<section class=\"hero\">Hola</section>"
+    afirma tarjeta("Titulo", "Texto") == "<article class=\"tarjeta\"><h3>Titulo</h3><p>Texto</p></article>"
+    afirma tarjeta("<x>", "a & b") == "<article class=\"tarjeta\"><h3>&lt;x&gt;</h3><p>a &amp; b</p></article>"
+    afirma formulario(["nombre"]) == "<form><label>nombre<input name=\"nombre\"></label><button type=\"submit\">Enviar</button></form>"
+    afirma formulario([]) == "<form><button type=\"submit\">Enviar</button></form>"
+    afirma tabla(["A", "B"], [[1, 2], [3, 4]]) == "<table><thead><tr><th>A</th><th>B</th></tr></thead><tbody><tr><td>1</td><td>2</td></tr><tr><td>3</td><td>4</td></tr></tbody></table>"
+    afirma tabla([], []) == "<table><thead><tr></tr></thead><tbody></tbody></table>"
+    afirma card("T", "X") == tarjeta("T", "X")
+    afirma table(["A"], [["1"]]) == tabla(["A"], [["1"]])
+}

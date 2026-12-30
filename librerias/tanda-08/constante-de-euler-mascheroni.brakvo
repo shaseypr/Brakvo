@@ -1,0 +1,76 @@
+// brakvo:es
+// modulo: constante-de-euler-mascheroni | euler-mascheroni-constant | funciones: valor=value,multiplo=multiple,fraccion=fraction,potencia=power
+// Constante matemática de Euler-Mascheroni (γ): valor, múltiplos, fracciones yy potencias (exponente real).
+
+funcion valor() {
+    retorna 0.5772156649015329
+}
+
+funcion multiplo(n) {
+    retorna valor() * n
+}
+
+funcion fraccion(numerador, denominador) {
+    si denominador == 0 { retorna 0 }
+    retorna valor() * numerador / denominador
+}
+
+// Logaritmo natural por serie de atanh: ln(x) = 2(z + z^3/3 + z^5/5 + ...), z=(x-1)/(x+1).
+funcion _ln(x) {
+    sea z = (x - 1.0) / (x + 1.0)
+    sea z2 = z * z
+    sea termino_serie = z
+    sea total = 0.0
+    para i en 0..80 {
+        total = total + termino_serie / (2 * i + 1)
+        termino_serie = termino_serie * z2
+    }
+    retorna 2.0 * total
+}
+
+// Exponencial por serie con reducción de rango (cuadrados sucesivos).
+funcion _exp(yy) {
+    sea veces = 0
+    sea reducido = yy
+    mientras absoluto(reducido) > 0.5 {
+        reducido = reducido / 2.0
+        veces = veces + 1
+    }
+    sea total = 1.0
+    sea termino_serie = 1.0
+    para i en 1..30 {
+        termino_serie = termino_serie * reducido / i
+        total = total + termino_serie
+    }
+    para i en 0..veces { total = total * total }
+    retorna total
+}
+
+// Potencia real: valor()^exponente = exp(exponente * ln(valor())).
+funcion potencia(exponente) {
+    retorna _exp(exponente * _ln(valor()))
+}
+
+sea value = valor
+sea multiple = multiplo
+sea fraction = fraccion
+sea power = potencia
+
+prueba "constante-de-euler-mascheroni" {
+    afirma absoluto(valor() - 0.5772156649015329) < 0.000000000001
+    afirma multiplo(0) == 0
+    afirma absoluto(multiplo(2) - 1.1544313298030657) < 0.000000000001
+    afirma absoluto(multiplo(-3) - -1.7316469947045987) < 0.000000000001
+    afirma absoluto(fraccion(1, 2) - 0.28860783245076643) < 0.000000000001
+    afirma absoluto(fraccion(3, 4) - 0.4329117486761497) < 0.000000000001
+    afirma fraccion(1, 0) == 0
+    afirma potencia(0) == 1
+    afirma absoluto(potencia(1) - 0.5772156649015329) < 0.000000001
+    afirma absoluto(potencia(2) - 0.33317792380771866) < 0.000000001
+    afirma absoluto(potencia(-1) - 1.7324547146006335) < 0.000000001
+    afirma absoluto(potencia(0.5) - 0.7597471058855919) < 0.000000001
+    afirma absoluto(value() - valor()) < 0.000000000001
+    afirma absoluto(multiple(5) - multiplo(5)) < 0.000000000001
+    afirma absoluto(fraction(1, 4) - fraccion(1, 4)) < 0.000000000001
+    afirma absoluto(power(3) - potencia(3)) < 0.000000001
+}

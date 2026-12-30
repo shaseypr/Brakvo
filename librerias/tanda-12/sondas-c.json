@@ -1,0 +1,102 @@
+{
+ "paleta-tono-violeta": [
+  "imprimir(paleta_tono_violeta.hex(2))",
+  "print(violet_tone_palette.hex(2))"
+ ],
+ "paleta-tono-magenta": [
+  "imprimir(paleta_tono_magenta.hex(2))",
+  "print(magenta_tone_palette.hex(2))"
+ ],
+ "paleta-complementaria": [
+  "imprimir(paleta_complementaria.hexes(0, 1, 0.5))",
+  "print(complementary_palette.hexes(0, 1, 0.5))"
+ ],
+ "paleta-analoga": [
+  "imprimir(paleta_analoga.hexes(0, 1, 0.5))",
+  "print(analogous_palette.hexes(0, 1, 0.5))"
+ ],
+ "paleta-triadica": [
+  "imprimir(paleta_triadica.hexes(0, 1, 0.5))",
+  "print(triadic_palette.hexes(0, 1, 0.5))"
+ ],
+ "paleta-tetradica": [
+  "imprimir(paleta_tetradica.hexes(0, 1, 0.5))",
+  "print(tetradic_palette.hexes(0, 1, 0.5))"
+ ],
+ "paleta-dividida": [
+  "imprimir(paleta_dividida.hexes(0, 1, 0.5))",
+  "print(split_complementary_palette.hexes(0, 1, 0.5))"
+ ],
+ "paleta-monocromatica": [
+  "imprimir(paleta_monocromatica.hexes(0, 1, 0.5))",
+  "print(monochromatic_palette.hexes(0, 1, 0.5))"
+ ],
+ "paleta-cuadrada": [
+  "imprimir(paleta_cuadrada.hexes(0, 1, 0.5))",
+  "print(square_harmony_palette.hexes(0, 1, 0.5))"
+ ],
+ "paleta-doble-complementaria": [
+  "imprimir(paleta_doble_complementaria.hexes(0, 1, 0.5))",
+  "print(double_complementary_palette.hexes(0, 1, 0.5))"
+ ],
+ "suavizado-cuadratica-entrada": [
+  "imprimir(suavizado_cuadratica_entrada.aplicar(0.5))",
+  "print(easing_quad_in.apply(0.5))"
+ ],
+ "suavizado-cuadratica-salida": [
+  "imprimir(suavizado_cuadratica_salida.aplicar(0.5))",
+  "print(easing_quad_out.apply(0.5))"
+ ],
+ "suavizado-cuadratica-ambas": [
+  "imprimir(suavizado_cuadratica_ambas.aplicar(0.5))",
+  "print(easing_quad_in_out.apply(0.5))"
+ ],
+ "suavizado-cubica-entrada": [
+  "imprimir(suavizado_cubica_entrada.aplicar(0.5))",
+  "print(easing_cubic_in.apply(0.5))"
+ ],
+ "suavizado-cubica-salida": [
+  "imprimir(suavizado_cubica_salida.aplicar(0.5))",
+  "print(easing_cubic_out.apply(0.5))"
+ ],
+ "suavizado-cubica-ambas": [
+  "imprimir(suavizado_cubica_ambas.aplicar(0.5))",
+  "print(easing_cubic_in_out.apply(0.5))"
+ ],
+ "efecto-seno-entrada": [
+  "imprimir(efecto_seno_entrada.aplicar(0.5))",
+  "print(easing_sine_in.apply(0.5))"
+ ],
+ "efecto-seno-salida": [
+  "imprimir(efecto_seno_salida.aplicar(0.5))",
+  "print(easing_sine_out.apply(0.5))"
+ ],
+ "suavizado-seno-ambas": [
+  "imprimir(suavizado_seno_ambas.aplicar(0.5))",
+  "print(easing_sine_in_out.apply(0.5))"
+ ],
+ "suavizado-exponencial-entrada": [
+  "imprimir(suavizado_exponencial_entrada.aplicar(0.5))",
+  "print(easing_expo_in.apply(0.5))"
+ ],
+ "efecto-exponencial-salida": [
+  "imprimir(efecto_exponencial_salida.aplicar(0.5))",
+  "print(easing_expo_out.apply(0.5))"
+ ],
+ "efecto-circular-salida": [
+  "imprimir(efecto_circular_salida.aplicar(0.5))",
+  "print(easing_circ_out.apply(0.5))"
+ ],
+ "efecto-retroceso-salida": [
+  "imprimir(efecto_retroceso_salida.aplicar(0.5))",
+  "print(easing_back_out.apply(0.5))"
+ ],
+ "efecto-rebote-salida": [
+  "imprimir(efecto_rebote_salida.aplicar(0.5))",
+  "print(easing_bounce_out.apply(0.5))"
+ ],
+ "suavizado-elastica-salida": [
+  "imprimir(suavizado_elastica_salida.aplicar(0.5))",
+  "print(easing_elastic_out.apply(0.5))"
+ ]
+}

@@ -1,0 +1,74 @@
+// brakvo:es
+// modulo: suavizado-cuadratica-salida | easing-quad-out | funciones: aplicar=apply,puntos=points,inversa=inverse,css=css,nombre=name
+// Curva de suavizado cuadratica-salida: aplicar en 0..1, puntos de muestreo e inversa numerica (principal, el menor t que alcanza el valor).
+funcion _limitar(x) {
+    si x < 0 { retorna 0 }
+    si x > 1 { retorna 1 }
+    retorna x
+}
+
+funcion aplicar(t) {
+    sea x = _limitar(t)
+    sea u = 1 - x
+    retorna 1 - u * u
+}
+funcion puntos(n) {
+    si n <= 0 { retorna [] }
+    si n == 1 { retorna [aplicar(0)] }
+    sea salida = []
+    para i en 0..n { salida = agregar(salida, aplicar(i * 1.0 / (n - 1))) }
+    retorna salida
+}
+funcion inversa(entrada) {
+    sea valor = _limitar(entrada)
+    si valor <= 0 { retorna 0 }
+    sea prev_t = 0.0
+    sea prev_v = aplicar(0)
+    para i en 1..401 {
+        sea t = i * 1.0 / 400
+        sea v = aplicar(t)
+        si prev_v < valor && v >= valor {
+            sea bajo = prev_t
+            sea alto = t
+            para j en 0..50 {
+                sea medio = (bajo + alto) / 2.0
+                si aplicar(medio) < valor { bajo = medio } sino { alto = medio }
+            }
+            retorna (bajo + alto) / 2.0
+        }
+        prev_t = t
+        prev_v = v
+    }
+    retorna 1
+}
+// Aproximacion cubic-bezier de la curva para CSS.
+funcion css() { retorna "cubic-bezier(0.5, 1, 0.89, 1)" }
+funcion nombre() { retorna "cuadratica-salida" }
+
+sea apply = aplicar
+sea points = puntos
+sea inverse = inversa
+sea name = nombre
+
+prueba "suavizado-cuadratica-salida" {
+    afirma absoluto(aplicar(0)) < 0.000001
+    afirma absoluto(aplicar(1) - 1) < 0.000001
+    afirma absoluto(aplicar(0.5) - (0.7500000000)) < 0.0001
+    afirma absoluto(aplicar(0.25) - (0.4375000000)) < 0.0001
+    afirma absoluto(aplicar(-1)) < 0.000001
+    afirma absoluto(aplicar(2) - 1) < 0.000001
+    afirma puntos(0) == []
+    afirma largo(puntos(5)) == 5
+    afirma absoluto(puntos(5)[0]) < 0.000001
+    afirma absoluto(puntos(5)[4] - 1) < 0.000001
+    afirma absoluto(puntos(3)[1] - aplicar(0.5)) < 0.000001
+    afirma absoluto(inversa(0)) < 0.000001
+    afirma absoluto(inversa(aplicar(0.3)) - 0.3) < 0.001
+    afirma absoluto(inversa(aplicar(0.8)) - 0.8) < 0.001
+    afirma css() == "cubic-bezier(0.5, 1, 0.89, 1)"
+    afirma nombre() == "cuadratica-salida"
+    afirma name() == nombre()
+    afirma absoluto(apply(0.5) - aplicar(0.5)) < 0.000001
+    afirma largo(points(4)) == 4
+    afirma absoluto(inverse(0.5) - inversa(0.5)) < 0.000001
+}

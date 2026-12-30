@@ -1,0 +1,102 @@
+{
+ "forma-estrella": [
+  "imprimir(entero(forma_estrella.perimetro(0, 0, 10, 5) * 1000 + 0.5) / 1000.0)",
+  "print(int(star_shape.perimeter(0, 0, 10, 5) * 1000 + 0.5) / 1000.0)"
+ ],
+ "forma-corazon": [
+  "imprimir(entero(forma_corazon.perimetro(0, 0, 10, 36) * 1000 + 0.5) / 1000.0)",
+  "print(int(heart_shape.perimeter(0, 0, 10, 36) * 1000 + 0.5) / 1000.0)"
+ ],
+ "forma-poligono-regular": [
+  "imprimir(entero(forma_poligono_regular.perimetro(0, 0, 10, 6) * 1000 + 0.5) / 1000.0)",
+  "print(int(regular_polygon_shape.perimeter(0, 0, 10, 6) * 1000 + 0.5) / 1000.0)"
+ ],
+ "forma-engranaje": [
+  "imprimir(entero(forma_engranaje.perimetro(0, 0, 10, 8) * 1000 + 0.5) / 1000.0)",
+  "print(int(gear_shape.perimeter(0, 0, 10, 8) * 1000 + 0.5) / 1000.0)"
+ ],
+ "forma-flecha": [
+  "imprimir(entero(forma_flecha.perimetro(0, 0, 10, 0) * 1000 + 0.5) / 1000.0)",
+  "print(int(arrow_shape.perimeter(0, 0, 10, 0) * 1000 + 0.5) / 1000.0)"
+ ],
+ "forma-rayo": [
+  "imprimir(entero(forma_rayo.perimetro(0, 0, 10, 0) * 1000 + 0.5) / 1000.0)",
+  "print(int(lightning_bolt_shape.perimeter(0, 0, 10, 0) * 1000 + 0.5) / 1000.0)"
+ ],
+ "forma-gota": [
+  "imprimir(entero(forma_gota.perimetro(0, 0, 10, 36) * 1000 + 0.5) / 1000.0)",
+  "print(int(droplet_shape.perimeter(0, 0, 10, 36) * 1000 + 0.5) / 1000.0)"
+ ],
+ "forma-luna-creciente": [
+  "imprimir(entero(forma_luna_creciente.perimetro(0, 0, 10, 12) * 1000 + 0.5) / 1000.0)",
+  "print(int(crescent_moon_shape.perimeter(0, 0, 10, 12) * 1000 + 0.5) / 1000.0)"
+ ],
+ "forma-flor": [
+  "imprimir(entero(forma_flor.perimetro(0, 0, 10, 6) * 1000 + 0.5) / 1000.0)",
+  "print(int(flower_shape.perimeter(0, 0, 10, 6) * 1000 + 0.5) / 1000.0)"
+ ],
+ "forma-hoja": [
+  "imprimir(entero(forma_hoja.perimetro(0, 0, 10, 12) * 1000 + 0.5) / 1000.0)",
+  "print(int(leaf_shape.perimeter(0, 0, 10, 12) * 1000 + 0.5) / 1000.0)"
+ ],
+ "forma-escudo": [
+  "imprimir(entero(forma_escudo.perimetro(0, 0, 10, 10) * 1000 + 0.5) / 1000.0)",
+  "print(int(shield_shape.perimeter(0, 0, 10, 10) * 1000 + 0.5) / 1000.0)"
+ ],
+ "forma-corona": [
+  "imprimir(entero(forma_corona.perimetro(0, 0, 10, 3) * 1000 + 0.5) / 1000.0)",
+  "print(int(crown_shape.perimeter(0, 0, 10, 3) * 1000 + 0.5) / 1000.0)"
+ ],
+ "forma-diamante": [
+  "imprimir(entero(forma_diamante.perimetro(0, 0, 10, 0) * 1000 + 0.5) / 1000.0)",
+  "print(int(diamond_shape.perimeter(0, 0, 10, 0) * 1000 + 0.5) / 1000.0)"
+ ],
+ "forma-espiral": [
+  "imprimir(entero(forma_espiral.perimetro(0, 0, 10, 3) * 1000 + 0.5) / 1000.0)",
+  "print(int(spiral_shape.perimeter(0, 0, 10, 3) * 1000 + 0.5) / 1000.0)"
+ ],
+ "patron-puntos": [
+  "imprimir(largo(patron_puntos.css(24, \"#d4af37\", \"#111111\")))",
+  "print(len(dots_pattern.css(24, \"#d4af37\", \"#111111\")))"
+ ],
+ "patron-rayas": [
+  "imprimir(largo(patron_rayas.css(24, \"#d4af37\", \"#111111\")))",
+  "print(len(stripes_pattern.css(24, \"#d4af37\", \"#111111\")))"
+ ],
+ "patron-cuadricula": [
+  "imprimir(largo(patron_cuadricula.css(24, \"#d4af37\", \"#111111\")))",
+  "print(len(grid_pattern.css(24, \"#d4af37\", \"#111111\")))"
+ ],
+ "patron-rombos": [
+  "imprimir(largo(patron_rombos.css(24, \"#d4af37\", \"#111111\")))",
+  "print(len(diamonds_pattern.css(24, \"#d4af37\", \"#111111\")))"
+ ],
+ "patron-hexagonos": [
+  "imprimir(largo(patron_hexagonos.css(24, \"#d4af37\", \"#111111\")))",
+  "print(len(hexagons_pattern.css(24, \"#d4af37\", \"#111111\")))"
+ ],
+ "patron-ladrillos": [
+  "imprimir(largo(patron_ladrillos.css(24, \"#d4af37\", \"#111111\")))",
+  "print(len(bricks_pattern.css(24, \"#d4af37\", \"#111111\")))"
+ ],
+ "patron-chevron": [
+  "imprimir(largo(patron_chevron.css(24, \"#d4af37\", \"#111111\")))",
+  "print(len(chevron_pattern.css(24, \"#d4af37\", \"#111111\")))"
+ ],
+ "patron-ondas": [
+  "imprimir(largo(patron_ondas.css(24, \"#d4af37\", \"#111111\")))",
+  "print(len(waves_pattern.css(24, \"#d4af37\", \"#111111\")))"
+ ],
+ "patron-cruces": [
+  "imprimir(largo(patron_cruces.css(24, \"#d4af37\", \"#111111\")))",
+  "print(len(crosses_pattern.css(24, \"#d4af37\", \"#111111\")))"
+ ],
+ "patron-triangulos": [
+  "imprimir(largo(patron_triangulos.css(24, \"#d4af37\", \"#111111\")))",
+  "print(len(triangles_pattern.css(24, \"#d4af37\", \"#111111\")))"
+ ],
+ "material-oro": [
+  "imprimir(entero(material_oro.brillo(1) * 1000 + 0.5) / 1000.0)",
+  "print(int(gold_material.shine(1) * 1000 + 0.5) / 1000.0)"
+ ]
+}

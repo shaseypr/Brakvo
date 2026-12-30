@@ -1,0 +1,102 @@
+{
+ "inventario-oficina": [
+  "imprimir(inventario_oficina.valor(10, 5))",
+  "print(office_supplies_inventory.stock_value(10, 5))"
+ ],
+ "inventario-bebidas": [
+  "imprimir(inventario_bebidas.valor(10, 5))",
+  "print(beverages_inventory.stock_value(10, 5))"
+ ],
+ "inventario-cosmeticos": [
+  "imprimir(inventario_cosmeticos.valor(10, 5))",
+  "print(cosmetics_inventory.stock_value(10, 5))"
+ ],
+ "inventario-repuestos": [
+  "imprimir(inventario_repuestos.valor(10, 5))",
+  "print(spare_parts_inventory.stock_value(10, 5))"
+ ],
+ "inventario-mascotas": [
+  "imprimir(inventario_mascotas.valor(10, 5))",
+  "print(pet_supplies_inventory.stock_value(10, 5))"
+ ],
+ "nomina-semanal": [
+  "imprimir(nomina_semanal.pago_periodo(52000))",
+  "print(weekly_payroll.period_pay(52000))"
+ ],
+ "nomina-quincenal": [
+  "imprimir(nomina_quincenal.pago_periodo(52000))",
+  "print(biweekly_payroll.period_pay(52000))"
+ ],
+ "nomina-mensual": [
+  "imprimir(nomina_mensual.pago_periodo(60000))",
+  "print(monthly_payroll.period_pay(60000))"
+ ],
+ "horas-extra": [
+  "imprimir(horas_extra.pago(20, 5, 1.5))",
+  "print(overtime_pay.pay(20, 5, 1.5))"
+ ],
+ "precio-99": [
+  "imprimir(precio_99.ajustar(20))",
+  "print(charm_pricing_99.adjust(20))"
+ ],
+ "precio-redondo": [
+  "imprimir(precio_redondo.ajustar(19.6))",
+  "print(round_pricing.adjust(19.6))"
+ ],
+ "precio-ancla": [
+  "imprimir(precio_ancla.ajustar(80, 20))",
+  "print(anchor_pricing.adjust(80, 20))"
+ ],
+ "precio-premium": [
+  "imprimir(precio_premium.ajustar(100, 25))",
+  "print(premium_pricing.adjust(100, 25))"
+ ],
+ "embudo-correo": [
+  "imprimir(embudo_correo.clientes(1000))",
+  "print(email_funnel.customers(1000))"
+ ],
+ "embudo-redes": [
+  "imprimir(embudo_redes.clientes(1000))",
+  "print(social_funnel.customers(1000))"
+ ],
+ "embudo-tienda": [
+  "imprimir(embudo_tienda.clientes(1000))",
+  "print(store_funnel.customers(1000))"
+ ],
+ "embudo-llamadas": [
+  "imprimir(embudo_llamadas.clientes(1000))",
+  "print(call_funnel.customers(1000))"
+ ],
+ "paleta-tono-rojo": [
+  "imprimir(paleta_tono_rojo.hex(1, 0.5))",
+  "print(red_tone_palette.hex(1, 0.5))"
+ ],
+ "paleta-tono-naranja": [
+  "imprimir(paleta_tono_naranja.hex(1, 0.5))",
+  "print(orange_tone_palette.hex(1, 0.5))"
+ ],
+ "paleta-tono-amarillo": [
+  "imprimir(paleta_tono_amarillo.hex(1, 0.5))",
+  "print(yellow_tone_palette.hex(1, 0.5))"
+ ],
+ "paleta-tono-lima": [
+  "imprimir(paleta_tono_lima.hex(1, 0.5))",
+  "print(lime_tone_palette.hex(1, 0.5))"
+ ],
+ "paleta-tono-verde": [
+  "imprimir(paleta_tono_verde.hex(1, 0.5))",
+  "print(green_tone_palette.hex(1, 0.5))"
+ ],
+ "paleta-tono-turquesa": [
+  "imprimir(paleta_tono_turquesa.hex(1, 0.5))",
+  "print(turquoise_tone_palette.hex(1, 0.5))"
+ ],
+ "paleta-tono-cian": [
+  "imprimir(paleta_tono_cian.hex(1, 0.5))",
+  "print(cyan_tone_palette.hex(1, 0.5))"
+ ],
+ "paleta-tono-azul": [
+  "imprimir(paleta_tono_azul.hex(1, 0.5))",
+  "print(blue_tone_palette.hex(1, 0.5))"
+ ]
+}

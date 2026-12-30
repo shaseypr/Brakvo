@@ -1,0 +1,41 @@
+// brakvo:es
+// modulo: hogar-lista-compra | grocery-list-tools | funciones: total_articulos=total_items, costo_total=total_cost, faltan_por_comprar=remaining_to_buy, presupuesto_alcanza=fits_budget
+// Lista de compra con mapas producto -> cantidad y producto -> precio por unidad. costo_total multiplica precio por cantidad de cada producto; faltan_por_comprar suma lo que falta entre lo que tienes y lo que necesitas (ambos mapas con las mismas claves).
+funcion total_articulos(cantidades) {
+    sea suma = 0
+    sea ks = claves(cantidades)
+    para i en 0..largo(ks) { suma = suma + cantidades[ks[i]] }
+    retorna suma
+}
+funcion costo_total(precios, cantidades) {
+    sea suma = 0
+    sea ks = claves(cantidades)
+    para i en 0..largo(ks) { suma = suma + precios[ks[i]] * cantidades[ks[i]] }
+    retorna suma
+}
+funcion faltan_por_comprar(tengo, necesito) {
+    sea suma = 0
+    sea ks = claves(necesito)
+    para i en 0..largo(ks) {
+        sea falta = necesito[ks[i]] - tengo[ks[i]]
+        si falta > 0 { suma = suma + falta }
+    }
+    retorna suma
+}
+funcion presupuesto_alcanza(costo, presupuesto) {
+    retorna costo <= presupuesto
+}
+sea total_items = total_articulos
+sea total_cost = costo_total
+sea remaining_to_buy = faltan_por_comprar
+sea fits_budget = presupuesto_alcanza
+prueba "hogar-lista-compra" {
+    afirma total_articulos({"leche": 2, "pan": 1, "huevos": 12}) == 15
+    afirma absoluto(costo_total({"leche": 3.5, "pan": 2}, {"leche": 2, "pan": 1}) - 9) < 0.001
+    afirma faltan_por_comprar({"leche": 1, "pan": 3}, {"leche": 2, "pan": 3}) == 1
+    afirma faltan_por_comprar({"leche": 5}, {"leche": 2}) == 0
+    afirma presupuesto_alcanza(45, 50)
+    afirma presupuesto_alcanza(55, 50) == falso
+    afirma total_items({"pan": 3}) == 3
+    afirma fits_budget(50, 50)
+}

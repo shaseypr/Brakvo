@@ -1,0 +1,43 @@
+// brakvo:es
+// modulo: hogar-mascotas-edad | pet-age | funciones: edad_humana_perro=dog_human_years, edad_humana_gato=cat_human_years, etapa_perro=dog_life_stage, etapa_gato=cat_life_stage
+// Edad de mascotas en anos humanos, aproximacion educativa muy usada: el primer ano vale 15, el segundo suma 9 (24), y luego cada ano suma 5 en perros y 4 en gatos. No es exacto: depende de raza, tamano y salud; el veterinario manda.
+funcion _edad_humana(anos, suma_anual) {
+    si anos <= 0 { retorna 0 }
+    si anos == 1 { retorna 15 }
+    retorna 24 + (anos - 2) * suma_anual
+}
+funcion edad_humana_perro(anos) {
+    retorna _edad_humana(anos, 5)
+}
+funcion edad_humana_gato(anos) {
+    retorna _edad_humana(anos, 4)
+}
+funcion etapa_perro(anos) {
+    si anos < 1 { retorna "cachorro" }
+    si anos <= 7 { retorna "adulto" }
+    retorna "senior"
+}
+funcion etapa_gato(anos) {
+    si anos < 1 { retorna "gatito" }
+    si anos <= 10 { retorna "adulto" }
+    retorna "senior"
+}
+sea dog_human_years = edad_humana_perro
+sea cat_human_years = edad_humana_gato
+sea dog_life_stage = etapa_perro
+sea cat_life_stage = etapa_gato
+prueba "hogar-mascotas-edad" {
+    afirma edad_humana_perro(1) == 15
+    afirma edad_humana_perro(2) == 24
+    afirma edad_humana_perro(5) == 39
+    afirma edad_humana_perro(0) == 0
+    afirma edad_humana_gato(1) == 15
+    afirma edad_humana_gato(5) == 36
+    afirma edad_humana_gato(10) == 56
+    afirma etapa_perro(0) == "cachorro"
+    afirma etapa_perro(4) == "adulto"
+    afirma etapa_perro(9) == "senior"
+    afirma etapa_gato(12) == "senior"
+    afirma dog_human_years(3) == 29
+    afirma cat_life_stage(2) == "adulto"
+}

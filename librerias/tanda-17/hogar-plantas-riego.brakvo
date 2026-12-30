@@ -1,0 +1,37 @@
+// brakvo:es
+// modulo: hogar-plantas-riego | plant-watering | funciones: toca_regar=needs_watering, litros_por_semana=liters_per_week, proximo_riego=next_watering_day, intervalo_ajustado=heat_adjusted_interval
+// Riego de plantas: toca_regar segun dias desde el ultimo riego; litros_por_semana reparte el riego en 7 dias; proximo_riego da el dia que toca; intervalo_ajustado acorta el intervalo 1 dia con calor fuerte (32C o mas, minimo 1) y lo alarga 1 con frio (15C o menos).
+funcion toca_regar(dias_desde_ultimo, cada_dias) {
+    retorna dias_desde_ultimo >= cada_dias
+}
+funcion litros_por_semana(litros_por_riego, cada_dias) {
+    retorna litros_por_riego * 7 / cada_dias
+}
+funcion proximo_riego(ultimo_dia, cada_dias) {
+    retorna ultimo_dia + cada_dias
+}
+funcion intervalo_ajustado(cada_dias, temperatura_c) {
+    si temperatura_c >= 32 {
+        si cada_dias - 1 < 1 { retorna 1 }
+        retorna cada_dias - 1
+    }
+    si temperatura_c <= 15 { retorna cada_dias + 1 }
+    retorna cada_dias
+}
+sea needs_watering = toca_regar
+sea liters_per_week = litros_por_semana
+sea next_watering_day = proximo_riego
+sea heat_adjusted_interval = intervalo_ajustado
+prueba "hogar-plantas-riego" {
+    afirma toca_regar(3, 3)
+    afirma toca_regar(2, 3) == falso
+    afirma absoluto(litros_por_semana(2, 2) - 7) < 0.001
+    afirma absoluto(litros_por_semana(1, 7) - 1) < 0.001
+    afirma proximo_riego(10, 3) == 13
+    afirma intervalo_ajustado(3, 35) == 2
+    afirma intervalo_ajustado(1, 35) == 1
+    afirma intervalo_ajustado(3, 10) == 4
+    afirma intervalo_ajustado(3, 25) == 3
+    afirma needs_watering(5, 4)
+    afirma heat_adjusted_interval(4, 32) == 3
+}

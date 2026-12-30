@@ -1,0 +1,28 @@
+// brakvo:es
+// modulo: hogar-mascotas-comida | pet-food-portions | funciones: gramos_diarios=daily_grams, gramos_por_comida=grams_per_meal, dias_por_bolsa=days_per_bag, costo_diario=daily_cost
+// Porciones de comida de mascota: gramos al dia segun peso y gramos por kilo que indique la etiqueta, reparto por comida, cuanto dura una bolsa y costo diario. Orientativo: sigue la etiqueta del alimento y al veterinario.
+funcion gramos_diarios(peso_kg, gramos_por_kg) {
+    retorna peso_kg * gramos_por_kg
+}
+funcion gramos_por_comida(gramos_dia, comidas) {
+    retorna gramos_dia / comidas
+}
+funcion dias_por_bolsa(kg_bolsa, gramos_dia) {
+    retorna kg_bolsa * 1000 / gramos_dia
+}
+funcion costo_diario(precio_bolsa, dias_bolsa) {
+    retorna precio_bolsa / dias_bolsa
+}
+sea daily_grams = gramos_diarios
+sea grams_per_meal = gramos_por_comida
+sea days_per_bag = dias_por_bolsa
+sea daily_cost = costo_diario
+prueba "hogar-mascotas-comida" {
+    afirma gramos_diarios(10, 20) == 200
+    afirma gramos_por_comida(200, 2) == 100
+    afirma absoluto(dias_por_bolsa(10, 200) - 50) < 0.001
+    afirma absoluto(costo_diario(50, 50) - 1) < 0.001
+    afirma absoluto(gramos_diarios(4, 25) - 100) < 0.001
+    afirma daily_grams(10, 20) == 200
+    afirma absoluto(days_per_bag(15, 300) - 50) < 0.001
+}

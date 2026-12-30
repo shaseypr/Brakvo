@@ -1,0 +1,50 @@
+// brakvo:es
+// modulo: hogar-despensa-caducidad | pantry-expiration | funciones: vencidos=expired_items, por_vencer=expiring_soon, mas_urgente=most_urgent, estado_producto=item_status
+// Despensa como mapa producto -> dias que le quedan (negativo si ya caduco). vencidos y por_vencer listan productos; mas_urgente nombra el de menos dias; estado_producto clasifica un producto solo. Guia casera: ante duda de olor o aspecto, no lo consumas.
+funcion vencidos(despensa) {
+    sea r = []
+    sea ks = claves(despensa)
+    para i en 0..largo(ks) {
+        si despensa[ks[i]] < 0 { r = agregar(r, ks[i]) }
+    }
+    retorna r
+}
+funcion por_vencer(despensa, limite_dias) {
+    sea r = []
+    sea ks = claves(despensa)
+    para i en 0..largo(ks) {
+        si despensa[ks[i]] >= 0 && despensa[ks[i]] <= limite_dias { r = agregar(r, ks[i]) }
+    }
+    retorna r
+}
+funcion mas_urgente(despensa) {
+    sea ks = claves(despensa)
+    si largo(ks) == 0 { retorna "ninguno" }
+    sea mejor = ks[0]
+    para i en 1..largo(ks) {
+        si despensa[ks[i]] < despensa[mejor] { mejor = ks[i] }
+    }
+    retorna mejor
+}
+funcion estado_producto(dias) {
+    si dias < 0 { retorna "vencido" }
+    si dias == 0 { retorna "usar_hoy" }
+    si dias <= 7 { retorna "usar_pronto" }
+    retorna "bien"
+}
+sea expired_items = vencidos
+sea expiring_soon = por_vencer
+sea most_urgent = mas_urgente
+sea item_status = estado_producto
+prueba "hogar-despensa-caducidad" {
+    afirma vencidos({"leche": -2, "arroz": 90}) == ["leche"]
+    afirma por_vencer({"leche": 2, "arroz": 90, "pan": 0}, 7) == ["leche", "pan"]
+    afirma mas_urgente({"leche": 2, "pan": 0, "arroz": 90}) == "pan"
+    afirma mas_urgente({}) == "ninguno"
+    afirma estado_producto(-1) == "vencido"
+    afirma estado_producto(0) == "usar_hoy"
+    afirma estado_producto(7) == "usar_pronto"
+    afirma estado_producto(8) == "bien"
+    afirma expired_items({"queso": -1}) == ["queso"]
+    afirma item_status(3) == "usar_pronto"
+}

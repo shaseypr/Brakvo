@@ -1,0 +1,44 @@
+// brakvo:es
+// modulo: horario-negocio-semana | shop-weekly-hours | funciones: horas_dia=day_hours, horas_semana=week_hours, abierto_en=is_open_at, dias_abiertos=open_days
+// Horario de negocio en horas decimales (9.5 = 9:30 AM). Si el cierre es menor o igual que la apertura se entiende que cierra de madrugada (ej. 18 a 2 = 8 horas). La semana es lista de pares [apertura, cierre]; cerrado se marca [0, 0].
+funcion horas_dia(apertura, cierre) {
+    si apertura == cierre { retorna 0 }
+    si cierre > apertura { retorna cierre - apertura }
+    retorna cierre + 24 - apertura
+}
+funcion horas_semana(semana) {
+    sea total = 0.0
+    para i en 0..largo(semana) { total = total + horas_dia(semana[i][0], semana[i][1]) }
+    retorna total
+}
+funcion abierto_en(apertura, cierre, hora) {
+    si apertura == cierre { retorna falso }
+    si cierre > apertura { retorna hora >= apertura && hora < cierre }
+    retorna hora >= apertura || hora < cierre
+}
+funcion dias_abiertos(semana) {
+    sea n = 0
+    para i en 0..largo(semana) {
+        si horas_dia(semana[i][0], semana[i][1]) > 0 { n = n + 1 }
+    }
+    retorna n
+}
+sea day_hours = horas_dia
+sea week_hours = horas_semana
+sea is_open_at = abierto_en
+sea open_days = dias_abiertos
+prueba "horario-negocio-semana" {
+    afirma horas_dia(9, 17) == 8
+    afirma horas_dia(18, 2) == 8
+    afirma horas_dia(0, 0) == 0
+    afirma horas_dia(9.5, 17.5) == 8
+    afirma horas_semana([[9, 17], [9, 17], [0, 0]]) == 16
+    afirma abierto_en(9, 17, 12)
+    afirma abierto_en(9, 17, 17) == falso
+    afirma abierto_en(18, 2, 23)
+    afirma abierto_en(18, 2, 1)
+    afirma abierto_en(18, 2, 12) == falso
+    afirma dias_abiertos([[9, 17], [0, 0], [10, 14]]) == 2
+    afirma week_hours([[9, 17], [9, 17]]) == 16
+    afirma is_open_at(9, 17, 12)
+}

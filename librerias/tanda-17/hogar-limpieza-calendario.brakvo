@@ -1,0 +1,35 @@
+// brakvo:es
+// modulo: hogar-limpieza-calendario | cleaning-schedule | funciones: toca_hoy=due_today, proxima_limpieza=next_cleaning_day, dias_atraso=days_overdue, tarea_del_dia=task_for_weekday
+// Calendario de limpieza contando dias como numeros: toca_hoy si ya paso el intervalo desde la ultima vez; proxima_limpieza suma el intervalo; dias_atraso cuenta cuanto te pasaste (0 si vas a tiempo); tarea_del_dia reparte una tarea por dia de semana (0 lunes a 6 domingo).
+funcion toca_hoy(dia_actual, ultimo_dia, cada_dias) {
+    retorna dia_actual - ultimo_dia >= cada_dias
+}
+funcion proxima_limpieza(ultimo_dia, cada_dias) {
+    retorna ultimo_dia + cada_dias
+}
+funcion dias_atraso(dia_actual, ultimo_dia, cada_dias) {
+    sea atraso = dia_actual - (ultimo_dia + cada_dias)
+    si atraso < 0 { retorna 0 }
+    retorna atraso
+}
+funcion tarea_del_dia(dia_semana) {
+    sea tareas = ["cocina", "banos", "pisos", "polvo", "ropa", "patio", "descanso"]
+    si dia_semana < 0 || dia_semana > 6 { retorna "invalido" }
+    retorna tareas[entero(dia_semana)]
+}
+sea due_today = toca_hoy
+sea next_cleaning_day = proxima_limpieza
+sea days_overdue = dias_atraso
+sea task_for_weekday = tarea_del_dia
+prueba "hogar-limpieza-calendario" {
+    afirma toca_hoy(17, 10, 7)
+    afirma toca_hoy(16, 10, 7) == falso
+    afirma proxima_limpieza(10, 7) == 17
+    afirma dias_atraso(20, 10, 7) == 3
+    afirma dias_atraso(15, 10, 7) == 0
+    afirma tarea_del_dia(0) == "cocina"
+    afirma tarea_del_dia(6) == "descanso"
+    afirma tarea_del_dia(9) == "invalido"
+    afirma due_today(30, 1, 30) == falso
+    afirma task_for_weekday(2) == "pisos"
+}

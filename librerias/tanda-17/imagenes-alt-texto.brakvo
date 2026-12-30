@@ -1,0 +1,50 @@
+// brakvo:es
+// modulo: imagenes-alt-texto | image-alt-text | funciones: es_valido=is_valid, puntaje=score, necesita_alt=needs_alt, porcentaje_con_alt=percent_with_alt
+// Texto alt de imagenes: es_valido pide de 5 a 125 caracteres y que no empiece con "imagen" (redundante para lectores de pantalla). puntaje: 0 vacio, 30 muy corto, 100 bueno, 60 muy largo, menos 20 si empieza con "imagen". necesita_alt: solo si no es decorativa. porcentaje_con_alt = con alt/total*100.
+funcion _empieza_con_imagen(alt) {
+    si largo(alt) < 6 { retorna falso }
+    sea palabra = "imagen"
+    sea i = 0
+    mientras i < 6 {
+        si alt[i] != palabra[i] { retorna falso }
+        i = i + 1
+    }
+    retorna verdadero
+}
+funcion es_valido(alt) {
+    retorna largo(alt) >= 5 && largo(alt) <= 125 && _empieza_con_imagen(alt) == falso
+}
+funcion puntaje(alt) {
+    si largo(alt) == 0 { retorna 0 }
+    sea puntos = 100
+    si largo(alt) < 5 { puntos = 30 }
+    si largo(alt) > 125 { puntos = 60 }
+    si _empieza_con_imagen(alt) { puntos = puntos - 20 }
+    retorna puntos
+}
+funcion necesita_alt(decorativa) { retorna decorativa == falso }
+funcion porcentaje_con_alt(con_alt, total) {
+    si total <= 0 { retorna 0 }
+    retorna con_alt / total * 100
+}
+sea is_valid = es_valido
+sea score = puntaje
+sea needs_alt = necesita_alt
+sea percent_with_alt = porcentaje_con_alt
+prueba "imagenes-alt-texto" {
+    afirma es_valido("Perro corriendo en la playa") == verdadero
+    afirma es_valido("") == falso
+    afirma es_valido("foto") == falso
+    afirma es_valido("imagen de un perro") == falso
+    afirma puntaje("Perro corriendo en la playa") == 100
+    afirma puntaje("") == 0
+    afirma puntaje("foto") == 30
+    afirma puntaje("imagen de un perro") == 80
+    afirma necesita_alt(falso) == verdadero
+    afirma necesita_alt(verdadero) == falso
+    afirma porcentaje_con_alt(9, 10) == 90
+    afirma porcentaje_con_alt(0, 0) == 0
+    afirma is_valid("Perro corriendo en la playa") == verdadero
+    afirma score("") == 0
+    afirma needs_alt(falso) == verdadero
+}

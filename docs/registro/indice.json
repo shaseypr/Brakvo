@@ -5,8 +5,8 @@
  "generado": "2026-12-30",
  "meta": 1506,
  "total": 1514,
- "listos": 1175,
- "en_camino": 339,
+ "listos": 1275,
+ "en_camino": 239,
  "limite_shard": 500,
  "categorias": [
   {
@@ -21,14 +21,14 @@
    "es": "Gráficas matemáticas",
    "id": "graficas",
    "total": 193,
-   "listos": 126
+   "listos": 168
   },
   {
    "en": "Games",
    "es": "Juegos",
    "id": "juegos",
    "total": 189,
-   "listos": 65
+   "listos": 164
   },
   {
    "en": "Web and apps",
@@ -56,14 +56,14 @@
    "es": "Educación",
    "id": "educacion",
    "total": 180,
-   "listos": 56
+   "listos": 156
   },
   {
    "en": "Cloud",
    "es": "Nube",
    "id": "nube",
    "total": 182,
-   "listos": 58
+   "listos": 117
   }
  ],
  "shards": {

@@ -1,0 +1,40 @@
+// brakvo:es
+// modulo: costo-funciones-sin-servidor | serverless-functions-cost | funciones: precio_base=base_price, unidad=unit, costo_mensual=monthly_cost, costo_anual=yearly_cost, estimar=estimate
+// Costo de funciones sin servidor: precio de ejemplo de 0.20 USD por millon de invocaciones, primer millon gratis, 20% de descuento sobre 10 millones facturables y 8% anual.
+funcion _r2(v) { retorna entero(v * 100 + 0.5) / 100.0 }
+funcion precio_base() { retorna 0.2 }
+funcion unidad() { retorna "millon-invocaciones-mes" }
+funcion _con_precio(cantidad, precio) {
+    sea facturable = maximo(0, cantidad - 1)
+    sea base = minimo(facturable, 10)
+    sea extra = maximo(0, facturable - 10)
+    retorna _r2((base + extra * 0.8) * maximo(0, precio))
+}
+funcion costo_mensual(cantidad) { retorna _con_precio(cantidad, precio_base()) }
+funcion costo_anual(cantidad) { retorna _r2(costo_mensual(cantidad) * 12 * 0.92) }
+funcion estimar(cantidad, precio) { retorna _con_precio(cantidad, precio) }
+
+sea base_price = precio_base
+sea unit = unidad
+sea monthly_cost = costo_mensual
+sea yearly_cost = costo_anual
+sea estimate = estimar
+
+prueba "costo-funciones-sin-servidor" {
+    afirma precio_base() == 0.2
+    afirma unidad() == "millon-invocaciones-mes"
+    afirma costo_mensual(1) == 0
+    afirma costo_mensual(11) == 2
+    afirma costo_mensual(31) == 5.2
+    afirma costo_mensual(31) > costo_mensual(11)
+    afirma costo_mensual(-5) == 0
+    afirma costo_anual(11) == 22.08
+    afirma costo_anual(11) < costo_mensual(11) * 12
+    afirma estimar(11, 0.4) == 4
+    afirma estimar(11, precio_base()) == costo_mensual(11)
+    afirma base_price() == precio_base()
+    afirma unit() == unidad()
+    afirma monthly_cost(11) == costo_mensual(11)
+    afirma yearly_cost(11) == costo_anual(11)
+    afirma estimate(11, precio_base()) == estimar(11, precio_base())
+}

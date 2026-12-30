@@ -1,0 +1,40 @@
+// brakvo:es
+// modulo: costo-transferencia-salida | egress-cost | funciones: precio_base=base_price, unidad=unit, costo_mensual=monthly_cost, costo_anual=yearly_cost, estimar=estimate
+// Costo de transferencia de salida (egress): precio de ejemplo de 0.09 USD por GB, primeros 100 GB gratis, 20% de descuento sobre 1000 GB facturables y 8% anual.
+funcion _r2(v) { retorna entero(v * 100 + 0.5) / 100.0 }
+funcion precio_base() { retorna 0.09 }
+funcion unidad() { retorna "GB-salida" }
+funcion _con_precio(cantidad, precio) {
+    sea facturable = maximo(0, cantidad - 100)
+    sea base = minimo(facturable, 1000)
+    sea extra = maximo(0, facturable - 1000)
+    retorna _r2((base + extra * 0.8) * maximo(0, precio))
+}
+funcion costo_mensual(cantidad) { retorna _con_precio(cantidad, precio_base()) }
+funcion costo_anual(cantidad) { retorna _r2(costo_mensual(cantidad) * 12 * 0.92) }
+funcion estimar(cantidad, precio) { retorna _con_precio(cantidad, precio) }
+
+sea base_price = precio_base
+sea unit = unidad
+sea monthly_cost = costo_mensual
+sea yearly_cost = costo_anual
+sea estimate = estimar
+
+prueba "costo-transferencia-salida" {
+    afirma precio_base() == 0.09
+    afirma unidad() == "GB-salida"
+    afirma costo_mensual(100) == 0
+    afirma costo_mensual(1100) == 90
+    afirma costo_mensual(3100) == 234
+    afirma costo_mensual(3100) > costo_mensual(1100)
+    afirma costo_mensual(-5) == 0
+    afirma costo_anual(1100) == 993.6
+    afirma costo_anual(1100) < costo_mensual(1100) * 12
+    afirma estimar(1100, 0.18) == 180
+    afirma estimar(1100, precio_base()) == costo_mensual(1100)
+    afirma base_price() == precio_base()
+    afirma unit() == unidad()
+    afirma monthly_cost(1100) == costo_mensual(1100)
+    afirma yearly_cost(1100) == costo_anual(1100)
+    afirma estimate(1100, precio_base()) == estimar(1100, precio_base())
+}

@@ -1,0 +1,33 @@
+// brakvo:es
+// modulo: costo-servidor-grande | large-server-cost | funciones: precio_base=base_price,unidad=unit,costo_mensual=monthly_cost,costo_anual=yearly_cost,estimar=estimate
+// Costo de servidor grande: precio_base de ejemplo 80 USD/mes parametrizable vía estimar(cantidad, meses, precio_mensual); costo_mensual(cantidad) y costo_anual(cantidad) usan el precio base. Cantidades negativas cuentan como 0.
+
+funcion _r2(v) { retorna entero(v * 100 + 0.5) / 100.0 }
+funcion _n(cantidad) { retorna maximo(0, cantidad) }
+funcion precio_base() { retorna 80 }
+funcion unidad() { retorna "USD/mes" }
+funcion costo_mensual(cantidad) { retorna _r2(_n(cantidad) * precio_base()) }
+funcion costo_anual(cantidad) { retorna _r2(costo_mensual(cantidad) * 12) }
+funcion estimar(cantidad, meses, precio_mensual) { retorna _r2(_n(cantidad) * _n(meses) * _n(precio_mensual)) }
+
+sea base_price = precio_base
+sea unit = unidad
+sea monthly_cost = costo_mensual
+sea yearly_cost = costo_anual
+sea estimate = estimar
+
+prueba "costo-servidor-grande" {
+    afirma precio_base() == 80 && unidad() == "USD/mes"
+    afirma costo_mensual(1) == 80
+    afirma costo_mensual(3) == 240
+    afirma costo_mensual(0) == 0 && costo_mensual(-2) == 0
+    afirma costo_anual(1) == 960
+    afirma costo_anual(2) == costo_mensual(2) * 12
+    afirma estimar(2, 6, 10) == 120
+    afirma estimar(1, 12, precio_base()) == costo_anual(1)
+    afirma estimar(4, 3, 2.5) == 30
+    afirma estimar(-1, 6, 10) == 0 && estimar(2, -6, 10) == 0
+    afirma base_price() == precio_base() && unit() == unidad()
+    afirma monthly_cost(1) == costo_mensual(1) && yearly_cost(1) == costo_anual(1)
+    afirma estimate(2, 6, 10) == 120
+}

@@ -1,0 +1,34 @@
+// brakvo:es
+// modulo: despliegue-azul-verde | blue-green-deployment | funciones: pasos=steps, trafico_en_paso=traffic_at_step, pasos_total=total_steps, riesgo=risk_level, duracion_estimada=estimated_minutes
+// Despliegue azul-verde: se prepara el entorno verde sin trafico y se cambia el 100% de golpe; riesgo medio, vuelta atras cambiando de nuevo.
+funcion pasos() { retorna [0, 100] }
+funcion pasos_total() { retorna largo(pasos()) }
+funcion trafico_en_paso(paso) {
+    sea i = maximo(0, minimo(pasos_total() - 1, entero(paso)))
+    retorna pasos()[i]
+}
+funcion riesgo() { retorna "medio" }
+funcion duracion_estimada(minutos_por_paso) { retorna pasos_total() * maximo(1, minutos_por_paso) + 10 }
+
+sea steps = pasos
+sea traffic_at_step = trafico_en_paso
+sea total_steps = pasos_total
+sea risk_level = riesgo
+sea estimated_minutes = duracion_estimada
+
+prueba "despliegue-azul-verde" {
+    afirma pasos() == [0, 100]
+    afirma pasos_total() == 2
+    afirma trafico_en_paso(0) == 0
+    afirma trafico_en_paso(1) == 100
+    afirma trafico_en_paso(999) == 100
+    afirma trafico_en_paso(-1) == 0
+    afirma riesgo() == "medio"
+    afirma duracion_estimada(10) == 30
+    afirma duracion_estimada(0) == 12
+    afirma steps() == pasos()
+    afirma traffic_at_step(0) == trafico_en_paso(0)
+    afirma total_steps() == pasos_total()
+    afirma risk_level() == riesgo()
+    afirma estimated_minutes(10) == duracion_estimada(10)
+}

@@ -1,0 +1,40 @@
+// brakvo:es
+// modulo: costo-base-datos | database-cost | funciones: precio_base=base_price, unidad=unit, costo_mensual=monthly_cost, costo_anual=yearly_cost, estimar=estimate
+// Costo de base de datos administrada: precio de ejemplo de 15 USD por instancia-mes, 10% de descuento en instancias extra sobre 5 y 8% anual por compromiso.
+funcion _r2(v) { retorna entero(v * 100 + 0.5) / 100.0 }
+funcion precio_base() { retorna 15 }
+funcion unidad() { retorna "instancia-mes" }
+funcion _con_precio(cantidad, precio) {
+    sea facturable = maximo(0, cantidad - 0)
+    sea base = minimo(facturable, 5)
+    sea extra = maximo(0, facturable - 5)
+    retorna _r2((base + extra * 0.9) * maximo(0, precio))
+}
+funcion costo_mensual(cantidad) { retorna _con_precio(cantidad, precio_base()) }
+funcion costo_anual(cantidad) { retorna _r2(costo_mensual(cantidad) * 12 * 0.92) }
+funcion estimar(cantidad, precio) { retorna _con_precio(cantidad, precio) }
+
+sea base_price = precio_base
+sea unit = unidad
+sea monthly_cost = costo_mensual
+sea yearly_cost = costo_anual
+sea estimate = estimar
+
+prueba "costo-base-datos" {
+    afirma precio_base() == 15
+    afirma unidad() == "instancia-mes"
+    afirma costo_mensual(0) == 0
+    afirma costo_mensual(5) == 75
+    afirma costo_mensual(15) == 210
+    afirma costo_mensual(15) > costo_mensual(5)
+    afirma costo_mensual(-5) == 0
+    afirma costo_anual(5) == 828
+    afirma costo_anual(5) < costo_mensual(5) * 12
+    afirma estimar(5, 30) == 150
+    afirma estimar(5, precio_base()) == costo_mensual(5)
+    afirma base_price() == precio_base()
+    afirma unit() == unidad()
+    afirma monthly_cost(5) == costo_mensual(5)
+    afirma yearly_cost(5) == costo_anual(5)
+    afirma estimate(5, precio_base()) == estimar(5, precio_base())
+}

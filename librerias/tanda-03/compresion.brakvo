@@ -1,0 +1,75 @@
+// brakvo:es
+// modulo: compresion | compression | funciones: comprimir=compress,descomprimir=decompress,relacion=ratio,conviene=is_worthwhile
+// Compresion RLE propia: cada racha se guarda como cantidad#caracter,
+// asi el texto con digitos o # tambien viaja sin ambiguedad.
+
+funcion comprimir(t) {
+    si largo(t) == 0 { retorna "" }
+    sea salida = ""
+    sea actual = t[0]
+    sea cantidad = 1
+    para i en 1..largo(t) {
+        si t[i] == actual {
+            cantidad = cantidad + 1
+        } sino {
+            salida = salida + texto(cantidad) + "#" + actual
+            actual = t[i]
+            cantidad = 1
+        }
+    }
+    retorna salida + texto(cantidad) + "#" + actual
+}
+
+funcion descomprimir(t) {
+    sea salida = ""
+    sea i = 0
+    mientras i < largo(t) {
+        sea numero_texto = ""
+        mientras i < largo(t) && t[i] >= "0" && t[i] <= "9" {
+            numero_texto = numero_texto + t[i]
+            i = i + 1
+        }
+        si i >= largo(t) || t[i] != "#" || numero_texto == "" {
+            retorna salida
+        }
+        i = i + 1
+        si i >= largo(t) { retorna salida }
+        sea caracter = t[i]
+        i = i + 1
+        sea cantidad = entero(numero_texto)
+        para j en 0..cantidad {
+            salida = salida + caracter
+        }
+    }
+    retorna salida
+}
+
+funcion relacion(t) {
+    si largo(t) == 0 { retorna 1 }
+    retorna largo(comprimir(t)) / largo(t)
+}
+
+funcion conviene(t) {
+    retorna largo(comprimir(t)) < largo(t)
+}
+
+sea compress = comprimir
+sea decompress = descomprimir
+sea ratio = relacion
+sea is_worthwhile = conviene
+
+prueba "compresion" {
+    afirma comprimir("aaabbc") == "3#a2#b1#c"
+    afirma comprimir("") == ""
+    afirma comprimir("a") == "1#a"
+    afirma descomprimir("3#a2#b1#c") == "aaabbc"
+    afirma descomprimir(comprimir("111222#")) == "111222#"
+    afirma descomprimir(comprimir("hola pana")) == "hola pana"
+    afirma descomprimir("") == ""
+    afirma relacion("aaaaaaaaaa") == 0.4
+    afirma relacion("") == 1
+    afirma conviene("aaaaaaaaaa") == verdadero
+    afirma conviene("abc") == falso
+    afirma compress("zz") == "2#z"
+    afirma decompress("2#z") == "zz"
+}

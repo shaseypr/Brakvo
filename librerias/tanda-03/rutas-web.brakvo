@@ -1,0 +1,84 @@
+// brakvo:es
+// modulo: rutas-web | web-routes | funciones: coincidir=matches,es_parametro=is_param,parametros_de=params_of,construir=build
+// Rutas web con parametros: /usuario/:id casa con /usuario/7.
+
+funcion _segmentos(ruta) {
+    sea salida = []
+    sea actual = ""
+    para i en 0..largo(ruta) {
+        si ruta[i] == "/" {
+            si actual != "" {
+                agregar(salida, actual)
+                actual = ""
+            }
+        } sino {
+            actual = actual + ruta[i]
+        }
+    }
+    si actual != "" { agregar(salida, actual) }
+    retorna salida
+}
+
+funcion es_parametro(segmento) {
+    retorna largo(segmento) > 1 && segmento[0] == ":"
+}
+
+funcion parametros_de(patron, ruta) {
+    sea partes_patron = _segmentos(patron)
+    sea partes_ruta = _segmentos(ruta)
+    si largo(partes_patron) != largo(partes_ruta) { retorna nulo }
+    sea salida = {}
+    para i en 0..largo(partes_patron) {
+        si es_parametro(partes_patron[i]) {
+            salida[partes_patron[i][1..largo(partes_patron[i])]] = partes_ruta[i]
+        } sino si partes_patron[i] != partes_ruta[i] {
+            retorna nulo
+        }
+    }
+    retorna salida
+}
+
+funcion coincidir(patron, ruta) {
+    retorna parametros_de(patron, ruta) != nulo
+}
+
+funcion construir(patron, params) {
+    sea salida = ""
+    para segmento en _segmentos(patron) {
+        si es_parametro(segmento) {
+            sea nombre = segmento[1..largo(segmento)]
+            si nombre en params {
+                salida = salida + "/" + texto(params[nombre])
+            } sino {
+                salida = salida + "/" + segmento
+            }
+        } sino {
+            salida = salida + "/" + segmento
+        }
+    }
+    si salida == "" { retorna "/" }
+    retorna salida
+}
+
+sea matches = coincidir
+sea is_param = es_parametro
+sea params_of = parametros_de
+sea build = construir
+
+prueba "rutas-web" {
+    afirma coincidir("/usuario/:id", "/usuario/7") == verdadero
+    afirma coincidir("/usuario/:id", "/producto/7") == falso
+    afirma coincidir("/tienda", "/tienda") == verdadero
+    afirma coincidir("/a/:b/c", "/a/x") == falso
+    afirma parametros_de("/usuario/:id", "/usuario/7")["id"] == "7"
+    sea p = parametros_de("/juego/:nombre/nivel/:n", "/juego/kairo/nivel/50")
+    afirma p["nombre"] == "kairo"
+    afirma p["n"] == "50"
+    afirma parametros_de("/a", "/b") == nulo
+    afirma es_parametro(":id") == verdadero
+    afirma es_parametro("id") == falso
+    afirma construir("/usuario/:id", {"id": 7}) == "/usuario/7"
+    afirma construir("/tienda", {}) == "/tienda"
+    afirma matches("/x/:y", "/x/1") == verdadero
+    afirma params_of("/x/:y", "/x/1")["y"] == "1"
+}

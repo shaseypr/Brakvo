@@ -1,0 +1,73 @@
+// brakvo:es
+// modulo: seo | seo | funciones: slug=slug,meta_descripcion=meta_description,meta_titulo=meta_title,recortar_descripcion=trim_description
+// SEO basico: slug limpio, meta tags seguros y descripcion recortada.
+usar "html"
+
+funcion slug(titulo) {
+    sea mayusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZÁÉÍÓÚÜÑ"
+    sea minusculas = "abcdefghijklmnopqrstuvwxyzáéíóúüñ"
+    sea con_acento = "áéíóúüñ"
+    sea sin_acento = "aeiouun"
+    sea salida = ""
+    sea guion_pendiente = falso
+    para i en 0..largo(titulo) {
+        sea c = titulo[i]
+        para j en 0..largo(mayusculas) {
+            si mayusculas[j] == c { c = minusculas[j] }
+        }
+        para j en 0..largo(con_acento) {
+            si con_acento[j] == c { c = sin_acento[j] }
+        }
+        si (c >= "a" && c <= "z") || (c >= "0" && c <= "9") {
+            si guion_pendiente && largo(salida) > 0 {
+                salida = salida + "-"
+            }
+            guion_pendiente = falso
+            salida = salida + c
+        } sino {
+            guion_pendiente = verdadero
+        }
+    }
+    retorna salida
+}
+
+funcion recortar_descripcion(texto_entrada, maximo) {
+    si largo(texto_entrada) <= maximo { retorna texto_entrada }
+    sea corte = maximo - 3
+    si corte < 0 { corte = 0 }
+    mientras corte > 0 && texto_entrada[corte] != " " {
+        corte = corte - 1
+    }
+    si corte == 0 { corte = maximo - 3 }
+    retorna texto_entrada[0..corte] + "..."
+}
+
+funcion meta_descripcion(descripcion) {
+    retorna "<meta name=\"description\" content=\"" +
+        html.escapar(recortar_descripcion(descripcion, 160)) + "\">"
+}
+
+funcion meta_titulo(titulo) {
+    retorna "<title>" + html.escapar(titulo) + "</title>"
+}
+
+sea meta_description = meta_descripcion
+sea meta_title = meta_titulo
+sea trim_description = recortar_descripcion
+
+prueba "seo" {
+    afirma slug("Brakvo: el lenguaje de Puerto Rico") ==
+        "brakvo-el-lenguaje-de-puerto-rico"
+    afirma slug("¡Camión Rápido!") == "camion-rapido"
+    afirma slug("  hola   pana  ") == "hola-pana"
+    afirma slug("KAIRO 50 partes") == "kairo-50-partes"
+    afirma recortar_descripcion("corto", 160) == "corto"
+    afirma recortar_descripcion("una descripcion larga de verdad", 18) ==
+        "una descripcion..."
+    afirma meta_titulo("Brakvo") == "<title>Brakvo</title>"
+    afirma meta_titulo("a<b") == "<title>a&lt;b</title>"
+    afirma meta_descripcion("Hola") ==
+        "<meta name=\"description\" content=\"Hola\">"
+    afirma trim_description("abc def ghi", 7) == "abc..."
+    afirma meta_title("X") == "<title>X</title>"
+}

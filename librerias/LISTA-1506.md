@@ -1,15 +1,15 @@
 # Lista priorizada de librerías Brakvo (claim 1,506)
 
-> **Estado real: 50 implementadas** (25 del editor tanda-01 + 25 en Brakvo puro tanda-02).
+> **Estado real: 75 implementadas** (25 del editor tanda-01 + 25 tanda-02 + 25 tanda-03 en Brakvo puro).
 > Todo lo demás está **pendiente**, aunque `registro/catalogo.json` diga
 > `estado: "listo"` en sus 1,506 entradas: ese campo no prueba que el
 > módulo exista en el editor.
 
 - Catálogo (`registro/catalogo.json`): **1514** entradas.
-- Implementadas: **50** (tanda-01 editor 25 + tanda-02 Brakvo 25), todas en el catálogo.
-- Pendientes del catálogo: **1464**.
+- Implementadas: **75** (tanda-01 editor 25 + tanda-02 Brakvo 25 + tanda-03 Brakvo 25), todas en el catálogo.
+- Pendientes del catálogo: **1439**.
 - Filas únicas en esta lista: **1514**
-  (50 + 1464); la meta anunciada sigue siendo 1,506.
+  (75 + 1439); la meta anunciada sigue siendo 1,506.
 - Prioridad: primero la tanda-01 en orden del editor; después el resto
   del catálogo en su orden original, agrupado en tandas de 25.
 - Regenerar: `node librerias/generar-lista.mjs` · Datos: `LISTA-1506.json`
@@ -67,31 +67,31 @@
 | 48 | `fracciones` | `fractions` | Núcleo | Fracciones simplificadas, suma y a decimal. | implementada-tanda-02 | tanda-02 | 38 |
 | 49 | `unidades` | `units` | Núcleo | Conversiones: km/millas, kg/lb, °C/°F y metros/pies. | implementada-tanda-02 | tanda-02 | 39 |
 | 50 | `duracion` | `duration` | Núcleo | Duraciones: segundos a texto, minutos y formato reloj. | implementada-tanda-02 | tanda-02 | 40 |
-| 51 | `expresiones` | `regex` | Núcleo | Expresiones regulares seguras: probar, extraer y reemplazar. | pendiente | tanda-03 | 41 |
-| 52 | `xml` | `xml` | Datos | XML simple: escapar, etiqueta y extraer texto. | pendiente | tanda-03 | 43 |
-| 53 | `codificacion` | `encoding` | Datos | Base64, hexadecimal y URL codificar/decodificar. | pendiente | tanda-03 | 44 |
-| 54 | `compresion` | `compression` | Datos | Compresión RLE de texto repetido y descompresión. | pendiente | tanda-03 | 46 |
-| 55 | `cache` | `cache` | Datos | Caché LRU pequeña con límite y expiración por uso. | pendiente | tanda-03 | 47 |
-| 56 | `indices` | `indexes` | Datos | Índice invertido de texto para buscar rápido. | pendiente | tanda-03 | 48 |
-| 57 | `limpieza` | `data-cleaning` | Datos | Limpiar datos: nulos, espacios, números y duplicados. | pendiente | tanda-03 | 49 |
-| 58 | `series` | `time-series` | Datos | Series de tiempo: promedio móvil, tendencia y picos. | pendiente | tanda-03 | 50 |
-| 59 | `consultas` | `queries` | Datos | Consultas sobre listas de mapas: donde, ordena, limita, agrupa. | pendiente | tanda-03 | 51 |
-| 60 | `urls` | `urls` | Web y apps | URLs: parámetros, construir y dominio. | pendiente | tanda-03 | 52 |
-| 61 | `html` | `html-tools` | Web y apps | HTML seguro: escapar, etiqueta, lista y enlace. | pendiente | tanda-03 | 53 |
-| 62 | `markdown` | `markdown` | Web y apps | Markdown mínimo a HTML seguro: títulos, negrita, listas. | pendiente | tanda-03 | 54 |
-| 63 | `rutas-web` | `web-routes` | Web y apps | Rutas web con parámetros tipo /usuario/:id. | pendiente | tanda-03 | 55 |
-| 64 | `estado-web` | `web-state` | Web y apps | Estado reactivo simple con suscriptores. | pendiente | tanda-03 | 56 |
-| 65 | `tablas` | `tables` | Web y apps | Tablas HTML desde mapas, con escape seguro. | pendiente | tanda-03 | 57 |
-| 66 | `notificaciones` | `notifications` | Web y apps | Notificaciones en cola con tipos y lectura. | pendiente | tanda-03 | 58 |
-| 67 | `accesibilidad` | `accessibility` | Web y apps | Accesibilidad: contraste WCAG y texto alternativo. | pendiente | tanda-03 | 59 |
-| 68 | `seo` | `seo` | Web y apps | SEO: meta tags, slug y descripción recortada. | pendiente | tanda-03 | 60 |
-| 69 | `almacenamiento` | `storage` | Web y apps | Almacenamiento local seguro con JSON y respaldo en memoria. | pendiente | tanda-03 | 61 |
-| 70 | `facturas` | `invoices` | Negocios | Facturas: subtotal, impuesto, total y número. | pendiente | tanda-03 | 62 |
-| 71 | `clientes` | `customers` | Negocios | Clientes: buscar, ordenar por compras y nivel. | pendiente | tanda-03 | 63 |
-| 72 | `ventas` | `sales` | Negocios | Ventas: total del día, promedio y mejor producto. | pendiente | tanda-03 | 64 |
-| 73 | `impuestos` | `taxes` | Negocios | Impuestos: IVU PR, precio con/sin impuesto. | pendiente | tanda-03 | 65 |
-| 74 | `nomina` | `payroll` | Negocios | Nómina: pago por horas, overtime y neto simple. | pendiente | tanda-03 | 66 |
-| 75 | `prestamos` | `loans` | Negocios | Préstamos: cuota mensual, interés total y tabla corta. | pendiente | tanda-03 | 67 |
+| 51 | `expresiones` | `regex` | Núcleo | Expresiones regulares seguras: probar, extraer y reemplazar. | implementada-tanda-03 | tanda-03 | 41 |
+| 52 | `xml` | `xml` | Datos | XML simple: escapar, etiqueta y extraer texto. | implementada-tanda-03 | tanda-03 | 43 |
+| 53 | `codificacion` | `encoding` | Datos | Base64, hexadecimal y URL codificar/decodificar. | implementada-tanda-03 | tanda-03 | 44 |
+| 54 | `compresion` | `compression` | Datos | Compresión RLE de texto repetido y descompresión. | implementada-tanda-03 | tanda-03 | 46 |
+| 55 | `cache` | `cache` | Datos | Caché LRU pequeña con límite y expiración por uso. | implementada-tanda-03 | tanda-03 | 47 |
+| 56 | `indices` | `indexes` | Datos | Índice invertido de texto para buscar rápido. | implementada-tanda-03 | tanda-03 | 48 |
+| 57 | `limpieza` | `data-cleaning` | Datos | Limpiar datos: nulos, espacios, números y duplicados. | implementada-tanda-03 | tanda-03 | 49 |
+| 58 | `series` | `time-series` | Datos | Series de tiempo: promedio móvil, tendencia y picos. | implementada-tanda-03 | tanda-03 | 50 |
+| 59 | `consultas` | `queries` | Datos | Consultas sobre listas de mapas: donde, ordena, limita, agrupa. | implementada-tanda-03 | tanda-03 | 51 |
+| 60 | `urls` | `urls` | Web y apps | URLs: parámetros, construir y dominio. | implementada-tanda-03 | tanda-03 | 52 |
+| 61 | `html` | `html-tools` | Web y apps | HTML seguro: escapar, etiqueta, lista y enlace. | implementada-tanda-03 | tanda-03 | 53 |
+| 62 | `markdown` | `markdown` | Web y apps | Markdown mínimo a HTML seguro: títulos, negrita, listas. | implementada-tanda-03 | tanda-03 | 54 |
+| 63 | `rutas-web` | `web-routes` | Web y apps | Rutas web con parámetros tipo /usuario/:id. | implementada-tanda-03 | tanda-03 | 55 |
+| 64 | `estado-web` | `web-state` | Web y apps | Estado reactivo simple con suscriptores. | implementada-tanda-03 | tanda-03 | 56 |
+| 65 | `tablas` | `tables` | Web y apps | Tablas HTML desde mapas, con escape seguro. | implementada-tanda-03 | tanda-03 | 57 |
+| 66 | `notificaciones` | `notifications` | Web y apps | Notificaciones en cola con tipos y lectura. | implementada-tanda-03 | tanda-03 | 58 |
+| 67 | `accesibilidad` | `accessibility` | Web y apps | Accesibilidad: contraste WCAG y texto alternativo. | implementada-tanda-03 | tanda-03 | 59 |
+| 68 | `seo` | `seo` | Web y apps | SEO: meta tags, slug y descripción recortada. | implementada-tanda-03 | tanda-03 | 60 |
+| 69 | `almacenamiento` | `storage` | Web y apps | Almacenamiento local seguro con JSON y respaldo en memoria. | implementada-tanda-03 | tanda-03 | 61 |
+| 70 | `facturas` | `invoices` | Negocios | Facturas: subtotal, impuesto, total y número. | implementada-tanda-03 | tanda-03 | 62 |
+| 71 | `clientes` | `customers` | Negocios | Clientes: buscar, ordenar por compras y nivel. | implementada-tanda-03 | tanda-03 | 63 |
+| 72 | `ventas` | `sales` | Negocios | Ventas: total del día, promedio y mejor producto. | implementada-tanda-03 | tanda-03 | 64 |
+| 73 | `impuestos` | `taxes` | Negocios | Impuestos: IVU PR, precio con/sin impuesto. | implementada-tanda-03 | tanda-03 | 65 |
+| 74 | `nomina` | `payroll` | Negocios | Nómina: pago por horas, overtime y neto simple. | implementada-tanda-03 | tanda-03 | 66 |
+| 75 | `prestamos` | `loans` | Negocios | Préstamos: cuota mensual, interés total y tabla corta. | implementada-tanda-03 | tanda-03 | 67 |
 | 76 | `presupuestos` | `budgets` | Negocios | Presupuesto: restante, porcentaje usado y alerta. | pendiente | tanda-04 | 68 |
 | 77 | `citas` | `appointments` | Negocios | Citas: choque de horarios y huecos libres. | pendiente | tanda-04 | 69 |
 | 78 | `envios` | `shipping` | Negocios | Envíos: costo por peso/zona y días estimados. | pendiente | tanda-04 | 70 |

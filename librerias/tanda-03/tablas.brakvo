@@ -1,0 +1,59 @@
+// brakvo:es
+// modulo: tablas | tables | funciones: tabla_html=html_table,encabezados=headers,fila_html=row_html,celda=cell
+// Tablas HTML desde listas de mapas, con escape seguro.
+usar "html"
+
+funcion encabezados(filas) {
+    si largo(filas) == 0 { retorna [] }
+    retorna claves(filas[0])
+}
+
+funcion celda(valor) {
+    retorna "<td>" + html.escapar(valor) + "</td>"
+}
+
+funcion fila_html(fila, columnas) {
+    sea salida = "<tr>"
+    para columna en columnas {
+        si columna en fila {
+            salida = salida + celda(fila[columna])
+        } sino {
+            salida = salida + "<td></td>"
+        }
+    }
+    retorna salida + "</tr>"
+}
+
+funcion tabla_html(filas) {
+    si largo(filas) == 0 { retorna "<table></table>" }
+    sea columnas = encabezados(filas)
+    sea salida = "<table><thead><tr>"
+    para columna en columnas {
+        salida = salida + "<th>" + html.escapar(columna) + "</th>"
+    }
+    salida = salida + "</tr></thead><tbody>"
+    para fila en filas {
+        salida = salida + fila_html(fila, columnas)
+    }
+    retorna salida + "</tbody></table>"
+}
+
+sea html_table = tabla_html
+sea headers = encabezados
+sea row_html = fila_html
+sea cell = celda
+
+prueba "tablas" {
+    sea filas = [{"nombre": "Ana", "edad": 30}, {"nombre": "Luis", "edad": 25}]
+    afirma largo(encabezados(filas)) == 2
+    afirma celda("x") == "<td>x</td>"
+    afirma celda("<b>") == "<td>&lt;b&gt;</td>"
+    afirma fila_html({"nombre": "Ana"}, ["nombre", "edad"]) ==
+        "<tr><td>Ana</td><td></td></tr>"
+    sea tabla = tabla_html(filas)
+    afirma largo(tabla) > 50
+    afirma tabla_html([]) == "<table></table>"
+    afirma html_table([{"a": 1}]) ==
+        "<table><thead><tr><th>a</th></tr></thead><tbody><tr><td>1</td></tr></tbody></table>"
+    afirma cell(7) == "<td>7</td>"
+}

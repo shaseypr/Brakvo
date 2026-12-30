@@ -279,9 +279,9 @@ func registerLibs() {
 			funcs: libNubeFuncs},
 		{es: "comunidad", en: "community", aliases: []string{"social", "perfiles"},
 			funcs: libComunidadFuncs},
-		{es: "patrones", en: "patterns", aliases: []string{"patron", "pattern", "regex"},
+		{es: "patrones", en: "patterns", aliases: []string{"patron", "pattern"},
 			funcs: libPatronesFuncs},
-		{es: "datos", en: "data", aliases: []string{"consultas", "queries", "tablas", "tables"},
+		{es: "datos", en: "data", aliases: []string{},
 			funcs: libDatosFuncs},
 		{es: "vectores", en: "vectors", aliases: []string{"vector"},
 			funcs: libVectoresFuncs},
@@ -290,6 +290,7 @@ func registerLibs() {
 			funcs: libHashFuncs},
 	}
 	libDefs = append(libDefs, tanda2LibDefs...)
+	libDefs = append(libDefs, tanda3LibDefs...)
 	libByName = map[string]*libDef{}
 	for _, def := range libDefs {
 		for _, name := range append([]string{def.es, def.en}, def.aliases...) {

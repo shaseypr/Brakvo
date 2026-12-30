@@ -1,0 +1,49 @@
+// brakvo:es
+// modulo: html | html-tools | funciones: escapar=escape,etiqueta=tag,enlace=link,lista=list,imagen=image
+// HTML seguro: todo texto de usuario se escapa antes de entrar.
+usar "xml"
+
+funcion escapar(t) {
+    retorna xml.escapar(texto(t))
+}
+
+funcion etiqueta(nombre, contenido) {
+    retorna "<" + nombre + ">" + escapar(contenido) + "</" + nombre + ">"
+}
+
+funcion enlace(url, texto_enlace) {
+    retorna "<a href=\"" + escapar(url) + "\">" + escapar(texto_enlace) + "</a>"
+}
+
+funcion lista(elementos) {
+    sea salida = "<ul>"
+    para elemento en elementos {
+        salida = salida + "<li>" + escapar(elemento) + "</li>"
+    }
+    retorna salida + "</ul>"
+}
+
+funcion imagen(url, alternativo) {
+    retorna "<img src=\"" + escapar(url) + "\" alt=\"" + escapar(alternativo) + "\">"
+}
+
+sea escape = escapar
+sea tag = etiqueta
+sea link = enlace
+sea list = lista
+sea image = imagen
+
+prueba "html" {
+    afirma escapar("<b>&") == "&lt;b&gt;&amp;"
+    afirma etiqueta("p", "Hola") == "<p>Hola</p>"
+    afirma etiqueta("p", "<script>") == "<p>&lt;script&gt;</p>"
+    afirma enlace("https://brakvo.pages.dev", "Brakvo") ==
+        "<a href=\"https://brakvo.pages.dev\">Brakvo</a>"
+    afirma enlace("https://x.com/?a=1&b=2", "ir") ==
+        "<a href=\"https://x.com/?a=1&amp;b=2\">ir</a>"
+    afirma lista(["uno", "dos"]) == "<ul><li>uno</li><li>dos</li></ul>"
+    afirma lista([]) == "<ul></ul>"
+    afirma imagen("foto.png", "La foto") == "<img src=\"foto.png\" alt=\"La foto\">"
+    afirma tag("h1", "Titulo") == "<h1>Titulo</h1>"
+    afirma link("https://x.com", "X") == "<a href=\"https://x.com\">X</a>"
+}

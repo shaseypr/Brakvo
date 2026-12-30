@@ -1,0 +1,96 @@
+// brakvo:es
+// modulo: xml | xml | funciones: escapar=escape,desescapar=unescape,etiqueta=tag,atributo=attribute,extraer_texto=extract_text,es_valido_simple=is_simple_valid
+// XML simple y seguro: escapar siempre antes de meter texto de usuario.
+
+funcion escapar(t) {
+    sea salida = ""
+    para i en 0..largo(t) {
+        si t[i] == "&" { salida = salida + "&amp;" }
+        sino si t[i] == "<" { salida = salida + "&lt;" }
+        sino si t[i] == ">" { salida = salida + "&gt;" }
+        sino si t[i] == "\"" { salida = salida + "&quot;" }
+        sino si t[i] == "'" { salida = salida + "&apos;" }
+        sino { salida = salida + t[i] }
+    }
+    retorna salida
+}
+
+funcion _empieza(t, i, prefijo) {
+    si i + largo(prefijo) > largo(t) { retorna falso }
+    retorna t[i..i + largo(prefijo)] == prefijo
+}
+
+funcion desescapar(t) {
+    sea salida = ""
+    sea i = 0
+    mientras i < largo(t) {
+        si _empieza(t, i, "&lt;") { salida = salida + "<"  i = i + 4 }
+        sino si _empieza(t, i, "&gt;") { salida = salida + ">"  i = i + 4 }
+        sino si _empieza(t, i, "&quot;") { salida = salida + "\""  i = i + 6 }
+        sino si _empieza(t, i, "&apos;") { salida = salida + "'"  i = i + 6 }
+        sino si _empieza(t, i, "&amp;") { salida = salida + "&"  i = i + 5 }
+        sino { salida = salida + t[i]  i = i + 1 }
+    }
+    retorna salida
+}
+
+funcion atributo(nombre, valor) {
+    retorna nombre + "=\"" + escapar(texto(valor)) + "\""
+}
+
+funcion etiqueta(nombre, contenido) {
+    retorna "<" + nombre + ">" + escapar(texto(contenido)) + "</" + nombre + ">"
+}
+
+funcion _posicion(t, buscado, desde) {
+    sea limite = largo(t) - largo(buscado)
+    sea i = desde
+    mientras i <= limite {
+        si t[i..i + largo(buscado)] == buscado { retorna i }
+        i = i + 1
+    }
+    retorna -1
+}
+
+// Texto dentro de la primera <nombre>...</nombre>, ya desescapado.
+funcion extraer_texto(t, nombre) {
+    sea abre = _posicion(t, "<" + nombre + ">", 0)
+    si abre < 0 { retorna "" }
+    sea inicio = abre + largo(nombre) + 2
+    sea cierra = _posicion(t, "</" + nombre + ">", inicio)
+    si cierra < 0 { retorna "" }
+    retorna desescapar(t[inicio..cierra])
+}
+
+// Valido simple: una raiz <nombre>...</nombre> que cubre todo el texto.
+funcion es_valido_simple(t, nombre) {
+    sea abre = "<" + nombre + ">"
+    sea cierra = "</" + nombre + ">"
+    si largo(t) < largo(abre) + largo(cierra) { retorna falso }
+    si t[0..largo(abre)] != abre { retorna falso }
+    retorna t[largo(t) - largo(cierra)..largo(t)] == cierra
+}
+
+sea escape = escapar
+sea unescape = desescapar
+sea tag = etiqueta
+sea attribute = atributo
+sea extract_text = extraer_texto
+sea is_simple_valid = es_valido_simple
+
+prueba "xml" {
+    afirma escapar("a<b & c>d") == "a&lt;b &amp; c&gt;d"
+    afirma escapar("\"comillas\"") == "&quot;comillas&quot;"
+    afirma desescapar("&lt;b&gt; &amp; mas") == "<b> & mas"
+    afirma desescapar(escapar("5 > 3 & 2 < 4")) == "5 > 3 & 2 < 4"
+    afirma etiqueta("nombre", "Israel") == "<nombre>Israel</nombre>"
+    afirma etiqueta("nota", "<script>") == "<nota>&lt;script&gt;</nota>"
+    afirma atributo("id", 7) == "id=\"7\""
+    afirma extraer_texto("<raiz><ciudad>Juncos</ciudad></raiz>", "ciudad") == "Juncos"
+    afirma extraer_texto("<a>x &amp; y</a>", "a") == "x & y"
+    afirma extraer_texto("<a>x</a>", "b") == ""
+    afirma es_valido_simple("<raiz>hola</raiz>", "raiz") == verdadero
+    afirma es_valido_simple("<raiz>hola", "raiz") == falso
+    afirma tag("precio", 10) == "<precio>10</precio>"
+    afirma extract_text("<n>Ana</n>", "n") == "Ana"
+}

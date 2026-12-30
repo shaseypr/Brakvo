@@ -1,0 +1,186 @@
+// brakvo:es
+// modulo: expresiones | regex | funciones: probar=test,extraer=extract,reemplazar=replace,contar=count
+// Expresiones regulares seguras hechas en Brakvo: literal, ., *, +, ?,
+// ^, $, clases [a-z] [^0-9] y escapes \d \w \s. Sin retroceso infinito:
+// cada intento avanza o termina.
+
+funcion _es_digito(c) {
+    retorna c >= "0" && c <= "9"
+}
+
+funcion _es_palabra(c) {
+    retorna _es_digito(c) || (c >= "a" && c <= "z") || (c >= "A" && c <= "Z") || c == "_"
+}
+
+funcion _fin_atomo(p, i) {
+    si p[i] == "\\" {
+        retorna i + 2
+    }
+    si p[i] == "[" {
+        sea j = i + 1
+        si j < largo(p) && p[j] == "^" { j = j + 1 }
+        mientras j < largo(p) && p[j] != "]" { j = j + 1 }
+        retorna j + 1
+    }
+    retorna i + 1
+}
+
+funcion _atomo_ok(p, i, c) {
+    si p[i] == "." {
+        retorna verdadero
+    }
+    si p[i] == "\\" {
+        si i + 1 >= largo(p) { retorna c == "\\" }
+        si p[i + 1] == "d" { retorna _es_digito(c) }
+        si p[i + 1] == "w" { retorna _es_palabra(c) }
+        si p[i + 1] == "s" { retorna c == " " || c == "\t" }
+        retorna c == p[i + 1]
+    }
+    si p[i] == "[" {
+        sea j = i + 1
+        sea negado = falso
+        si j < largo(p) && p[j] == "^" {
+            negado = verdadero
+            j = j + 1
+        }
+        sea dentro = falso
+        mientras j < largo(p) && p[j] != "]" {
+            si j + 2 < largo(p) && p[j + 1] == "-" && p[j + 2] != "]" {
+                si c >= p[j] && c <= p[j + 2] { dentro = verdadero }
+                j = j + 3
+            } sino {
+                si c == p[j] { dentro = verdadero }
+                j = j + 1
+            }
+        }
+        si negado { retorna !dentro }
+        retorna dentro
+    }
+    retorna c == p[i]
+}
+
+// Devuelve la posicion final en t si el patron casa desde pi/ti, o -1.
+funcion _casa(p, pi, t, ti) {
+    si pi >= largo(p) {
+        retorna ti
+    }
+    si p[pi] == "$" && pi == largo(p) - 1 {
+        si ti == largo(t) { retorna ti }
+        retorna -1
+    }
+    sea fin = _fin_atomo(p, pi)
+    si fin < largo(p) && (p[fin] == "*" || p[fin] == "+" || p[fin] == "?") {
+        sea minimo = 0
+        si p[fin] == "+" { minimo = 1 }
+        sea maximo = 0
+        mientras ti + maximo < largo(t) && _atomo_ok(p, pi, t[ti + maximo]) {
+            maximo = maximo + 1
+            si p[fin] == "?" && maximo >= 1 { retorna _probar_cantidad(p, fin, t, ti, maximo, minimo) }
+        }
+        retorna _probar_cantidad(p, fin, t, ti, maximo, minimo)
+    }
+    si ti < largo(t) && _atomo_ok(p, pi, t[ti]) {
+        retorna _casa(p, fin, t, ti + 1)
+    }
+    retorna -1
+}
+
+funcion _probar_cantidad(p, fin, t, ti, maximo, minimo) {
+    sea cantidad = maximo
+    mientras cantidad >= minimo {
+        sea r = _casa(p, fin + 1, t, ti + cantidad)
+        si r >= 0 { retorna r }
+        cantidad = cantidad - 1
+    }
+    retorna -1
+}
+
+// Primera coincidencia como mapa {"inicio","fin","texto"} o nulo.
+funcion _buscar(p, t, desde) {
+    sea anclado = largo(p) > 0 && p[0] == "^"
+    sea patron = p
+    si anclado { patron = p[1..largo(p)] }
+    sea inicio = desde
+    mientras inicio <= largo(t) {
+        sea fin = _casa(patron, 0, t, inicio)
+        si fin >= 0 {
+            retorna {"inicio": inicio, "fin": fin, "texto": t[inicio..fin]}
+        }
+        si anclado { retorna nulo }
+        inicio = inicio + 1
+    }
+    retorna nulo
+}
+
+funcion probar(patron, texto_entrada) {
+    retorna _buscar(patron, texto_entrada, 0) != nulo
+}
+
+funcion extraer(patron, texto_entrada) {
+    sea m = _buscar(patron, texto_entrada, 0)
+    si m == nulo { retorna "" }
+    retorna m["texto"]
+}
+
+funcion contar(patron, texto_entrada) {
+    sea total = 0
+    sea desde = 0
+    mientras desde <= largo(texto_entrada) {
+        sea m = _buscar(patron, texto_entrada, desde)
+        si m == nulo { retorna total }
+        total = total + 1
+        si m["fin"] > m["inicio"] {
+            desde = m["fin"]
+        } sino {
+            desde = m["fin"] + 1
+        }
+    }
+    retorna total
+}
+
+funcion reemplazar(patron, texto_entrada, nuevo) {
+    sea salida = ""
+    sea desde = 0
+    mientras desde <= largo(texto_entrada) {
+        sea m = _buscar(patron, texto_entrada, desde)
+        si m == nulo {
+            retorna salida + texto_entrada[desde..largo(texto_entrada)]
+        }
+        salida = salida + texto_entrada[desde..m["inicio"]] + nuevo
+        si m["fin"] > m["inicio"] {
+            desde = m["fin"]
+        } sino {
+            si m["fin"] < largo(texto_entrada) {
+                salida = salida + texto_entrada[m["fin"]]
+            }
+            desde = m["fin"] + 1
+        }
+    }
+    retorna salida
+}
+
+sea test = probar
+sea extract = extraer
+sea replace = reemplazar
+sea count = contar
+
+prueba "expresiones" {
+    afirma probar("hola", "di hola pana") == verdadero
+    afirma probar("^hola", "di hola") == falso
+    afirma probar("pana$", "hola pana") == verdadero
+    afirma extraer("[0-9]+", "hay 123 monedas") == "123"
+    afirma extraer("[a-z]+@[a-z]+", "escribe a isrrra@ejemplo.com hoy") == "isrrra@ejemplo"
+    afirma extraer("\\d+", "sin numeros") == ""
+    afirma probar("colou?r", "color") == verdadero
+    afirma probar("colou?r", "colour") == verdadero
+    afirma probar("a.c", "abc") == verdadero
+    afirma probar("[^0-9]+", "123a") == verdadero
+    afirma probar("^\\d+$", "12345") == verdadero
+    afirma probar("^\\d+$", "123a") == falso
+    afirma contar("[0-9]+", "a1 b22 c333") == 3
+    afirma contar("x", "abc") == 0
+    afirma reemplazar("[0-9]+", "a1 b22", "#") == "a# b#"
+    afirma reemplazar("pana", "hola pana", "amigo") == "hola amigo"
+    afirma extract("[A-Z][a-z]+", "vive en Juncos PR") == "Juncos"
+    afirma test("\\w+", "  hola") == verdadero
+}

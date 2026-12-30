@@ -25,8 +25,8 @@ function mal(codigo, patron) {
   return r.error;
 }
 
-grupo('catálogo: 50 módulos ES/EN con funciones', () => {
-  assert.equal(Brakvo.modules.length, 50);
+grupo('catálogo: 75 módulos ES/EN con funciones', () => {
+  assert.equal(Brakvo.modules.length, 75);
   assert.deepEqual(Brakvo.modules.map(m => m.es),
     ['matematicas', 'texto', 'listas', 'mapas', 'fechas', 'json', 'aleatorio',
      'estadistica', 'dinero', 'validacion', 'colores', 'utilidades', 'creacion', 'assets',
@@ -34,7 +34,8 @@ grupo('catálogo: 50 módulos ES/EN con funciones', () => {
      'graficas-matematicas', 'motor-juegos', 'ultra', 'fisica', 'sonido', 'formularios', 'base-datos',
      'mapas-lugares', 'nube-funciones', 'malla-continua', 'animacion-huesos', 'ik', 'cara-viva',
      'fisica-secundaria', 'exportar', 'conjuntos', 'colas', 'pilas', 'grafos', 'busqueda', 'geometria',
-     'matrices', 'fracciones', 'unidades', 'duracion']);
+     'matrices', 'fracciones', 'unidades', 'duracion',
+     'expresiones', 'xml', 'codificacion', 'compresion', 'cache', 'indices', 'limpieza', 'series', 'consultas', 'urls', 'html', 'markdown', 'rutas-web', 'estado-web', 'tablas', 'notificaciones', 'accesibilidad', 'seo', 'almacenamiento', 'facturas', 'clientes', 'ventas', 'impuestos', 'nomina', 'prestamos']);
   assert.deepEqual(Brakvo.modules.map(m => m.en),
     ['math', 'text', 'lists', 'maps', 'dates', 'json', 'random',
      'stats', 'money', 'validation', 'colors', 'utils', 'creation', 'assets',
@@ -42,7 +43,8 @@ grupo('catálogo: 50 módulos ES/EN con funciones', () => {
      'math-graphics', 'game-engine', 'ultra', 'physics', 'sound', 'forms', 'database', 'places',
      'cloud-functions', 'continuous-mesh', 'bone-animation', 'inverse-kinematics', 'living-face',
      'secondary-physics', 'export', 'sets', 'queues', 'stacks', 'graphs', 'searching', 'geometry',
-     'matrix', 'fractions', 'units', 'duration']);
+     'matrix', 'fractions', 'units', 'duration',
+     'regex', 'xml', 'encoding', 'compression', 'cache', 'indexes', 'data-cleaning', 'time-series', 'queries', 'urls', 'html-tools', 'markdown', 'web-routes', 'web-state', 'tables', 'notifications', 'accessibility', 'seo', 'storage', 'invoices', 'customers', 'sales', 'taxes', 'payroll', 'loans']);
   for (const m of Brakvo.modules) {
     assert.ok(m.funciones.length >= 4, m.es + ' funciones');
     assert.equal(m.funciones.length, m.functions.length, m.es + ' pares ES/EN');

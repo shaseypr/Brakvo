@@ -1,0 +1,72 @@
+// brakvo:es
+// modulo: series | time-series | funciones: promedio_movil=moving_average,tendencia=trend,picos=peaks,cambio_porcentual=percent_change,suavizar=smooth
+// Series de tiempo: promedios moviles, tendencia y picos.
+
+funcion promedio_movil(serie, ventana) {
+    si ventana < 1 || ventana > largo(serie) { retorna [] }
+    sea salida = []
+    para i en 0..largo(serie) - ventana + 1 {
+        sea total = 0
+        para j en 0..ventana {
+            total = total + serie[i + j]
+        }
+        agregar(salida, total / ventana)
+    }
+    retorna salida
+}
+
+funcion tendencia(serie) {
+    si largo(serie) < 2 { retorna "plana" }
+    sea primero = serie[0]
+    sea ultimo = serie[largo(serie) - 1]
+    si ultimo > primero { retorna "sube" }
+    si ultimo < primero { retorna "baja" }
+    retorna "plana"
+}
+
+funcion picos(serie) {
+    sea salida = []
+    para i en 1..largo(serie) - 1 {
+        si serie[i] > serie[i - 1] && serie[i] > serie[i + 1] {
+            agregar(salida, i)
+        }
+    }
+    retorna salida
+}
+
+funcion cambio_porcentual(serie) {
+    si largo(serie) < 2 || serie[0] == 0 { retorna 0 }
+    retorna (serie[largo(serie) - 1] - serie[0]) / absoluto(serie[0]) * 100
+}
+
+funcion suavizar(serie) {
+    si largo(serie) < 3 { retorna serie }
+    sea salida = [serie[0]]
+    para i en 1..largo(serie) - 1 {
+        agregar(salida, (serie[i - 1] + serie[i] + serie[i + 1]) / 3)
+    }
+    agregar(salida, serie[largo(serie) - 1])
+    retorna salida
+}
+
+sea moving_average = promedio_movil
+sea trend = tendencia
+sea peaks = picos
+sea percent_change = cambio_porcentual
+sea smooth = suavizar
+
+prueba "series" {
+    afirma promedio_movil([1, 2, 3, 4], 2) == [1.5, 2.5, 3.5]
+    afirma promedio_movil([2, 4, 6], 3) == [4]
+    afirma promedio_movil([1], 5) == []
+    afirma tendencia([1, 5, 9]) == "sube"
+    afirma tendencia([9, 5, 1]) == "baja"
+    afirma tendencia([3, 3]) == "plana"
+    afirma picos([1, 3, 2, 5, 4]) == [1, 3]
+    afirma picos([1, 2, 3]) == []
+    afirma cambio_porcentual([100, 150]) == 50
+    afirma cambio_porcentual([200, 100]) == -50
+    afirma suavizar([0, 3, 0]) == [0, 1, 0]
+    afirma moving_average([10, 20], 2) == [15]
+    afirma trend([1, 2]) == "sube"
+}

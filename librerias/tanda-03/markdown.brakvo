@@ -1,0 +1,112 @@
+// brakvo:es
+// modulo: markdown | markdown | funciones: a_html=to_html,titulo=heading,negrita=bold,enlace=link
+// Markdown minimo a HTML seguro: titulos #, ##, negrita **, listas -
+// y parrafos. El texto se escapa primero; nada de HTML crudo.
+usar "html"
+
+funcion _lineas(t) {
+    sea salida = []
+    sea actual = ""
+    para i en 0..largo(t) {
+        si t[i] == "\n" {
+            agregar(salida, actual)
+            actual = ""
+        } sino {
+            actual = actual + t[i]
+        }
+    }
+    agregar(salida, actual)
+    retorna salida
+}
+
+funcion _negritas(linea) {
+    sea salida = ""
+    sea i = 0
+    mientras i < largo(linea) {
+        si i + 1 < largo(linea) && linea[i] == "*" && linea[i + 1] == "*" {
+            sea cierre = -1
+            sea j = i + 2
+            mientras j + 1 < largo(linea) {
+                si linea[j] == "*" && linea[j + 1] == "*" {
+                    cierre = j
+                    j = largo(linea)
+                } sino {
+                    j = j + 1
+                }
+            }
+            si cierre > i + 2 {
+                salida = salida + "<strong>" + linea[i + 2..cierre] + "</strong>"
+                i = cierre + 2
+            } sino {
+                salida = salida + linea[i]
+                i = i + 1
+            }
+        } sino {
+            salida = salida + linea[i]
+            i = i + 1
+        }
+    }
+    retorna salida
+}
+
+funcion titulo(nivel, texto_titulo) {
+    sea n = nivel
+    si n < 1 { n = 1 }
+    si n > 6 { n = 6 }
+    sea marca = "h" + texto(n)
+    retorna "<" + marca + ">" + html.escapar(texto_titulo) + "</" + marca + ">"
+}
+
+funcion negrita(t) {
+    retorna "**" + t + "**"
+}
+
+funcion enlace(texto_enlace, url) {
+    retorna "[" + texto_enlace + "](" + url + ")"
+}
+
+funcion a_html(t) {
+    sea salida = ""
+    sea en_lista = falso
+    para linea_cruda en _lineas(t) {
+        sea linea = html.escapar(linea_cruda)
+        si largo(linea) > 3 && linea[0..3] == "## " {
+            si en_lista { salida = salida + "</ul>"  en_lista = falso }
+            salida = salida + "<h2>" + _negritas(linea[3..largo(linea)]) + "</h2>"
+        } sino si largo(linea) > 2 && linea[0..2] == "# " {
+            si en_lista { salida = salida + "</ul>"  en_lista = falso }
+            salida = salida + "<h1>" + _negritas(linea[2..largo(linea)]) + "</h1>"
+        } sino si largo(linea) > 2 && linea[0..2] == "- " {
+            si !en_lista { salida = salida + "<ul>"  en_lista = verdadero }
+            salida = salida + "<li>" + _negritas(linea[2..largo(linea)]) + "</li>"
+        } sino si linea == "" {
+            si en_lista { salida = salida + "</ul>"  en_lista = falso }
+        } sino {
+            si en_lista { salida = salida + "</ul>"  en_lista = falso }
+            salida = salida + "<p>" + _negritas(linea) + "</p>"
+        }
+    }
+    si en_lista { salida = salida + "</ul>" }
+    retorna salida
+}
+
+sea to_html = a_html
+sea heading = titulo
+sea bold = negrita
+sea link = enlace
+
+prueba "markdown" {
+    afirma a_html("# Hola") == "<h1>Hola</h1>"
+    afirma a_html("## Seccion") == "<h2>Seccion</h2>"
+    afirma a_html("texto **fuerte** aqui") == "<p>texto <strong>fuerte</strong> aqui</p>"
+    afirma a_html("- uno\n- dos") == "<ul><li>uno</li><li>dos</li></ul>"
+    afirma a_html("# Titulo\n\nparrafo") == "<h1>Titulo</h1><p>parrafo</p>"
+    afirma a_html("<script>") == "<p>&lt;script&gt;</p>"
+    afirma titulo(2, "Hola") == "<h2>Hola</h2>"
+    afirma titulo(9, "Hola") == "<h6>Hola</h6>"
+    afirma negrita("pana") == "**pana**"
+    afirma enlace("Brakvo", "https://brakvo.pages.dev") ==
+        "[Brakvo](https://brakvo.pages.dev)"
+    afirma to_html("hola") == "<p>hola</p>"
+    afirma heading(1, "X") == "<h1>X</h1>"
+}

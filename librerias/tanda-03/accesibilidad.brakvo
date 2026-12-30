@@ -1,0 +1,80 @@
+// brakvo:es
+// modulo: accesibilidad | accessibility | funciones: luminancia=luminance,contraste=contrast,cumple_wcag=meets_wcag,texto_alternativo=alt_text
+// Accesibilidad: contraste WCAG entre colores #RRGGBB y texto
+// alternativo seguro.
+usar "matematicas"
+
+funcion _valor_hex(c) {
+    sea digitos = "0123456789abcdef"
+    sea mayusculas = "ABCDEF"
+    para i en 0..largo(digitos) {
+        si digitos[i] == c { retorna i }
+    }
+    para i en 0..largo(mayusculas) {
+        si mayusculas[i] == c { retorna i + 10 }
+    }
+    retorna 0
+}
+
+funcion _canal(hex, posicion) {
+    sea valor = _valor_hex(hex[posicion]) * 16 + _valor_hex(hex[posicion + 1])
+    sea s = valor / 255
+    si s <= 0.03928 {
+        retorna s / 12.92
+    }
+    retorna matematicas.potencia((s + 0.055) / 1.055, 2.4)
+}
+
+funcion luminancia(hex) {
+    sea limpio = hex
+    si largo(limpio) > 0 && limpio[0] == "#" {
+        limpio = limpio[1..largo(limpio)]
+    }
+    si largo(limpio) != 6 { retorna 0 }
+    retorna 0.2126 * _canal(limpio, 0) + 0.7152 * _canal(limpio, 2) +
+        0.0722 * _canal(limpio, 4)
+}
+
+funcion contraste(color_a, color_b) {
+    sea la = luminancia(color_a)
+    sea lb = luminancia(color_b)
+    sea mayor = la
+    sea menor = lb
+    si lb > la {
+        mayor = lb
+        menor = la
+    }
+    retorna (mayor + 0.05) / (menor + 0.05)
+}
+
+funcion cumple_wcag(texto_color, fondo, texto_grande) {
+    sea minimo = 4.5
+    si texto_grande { minimo = 3 }
+    retorna contraste(texto_color, fondo) >= minimo
+}
+
+funcion texto_alternativo(descripcion, decorativa) {
+    si decorativa { retorna "" }
+    si descripcion == "" { retorna "Imagen sin descripcion" }
+    retorna descripcion
+}
+
+sea luminance = luminancia
+sea contrast = contraste
+sea meets_wcag = cumple_wcag
+sea alt_text = texto_alternativo
+
+prueba "accesibilidad" {
+    afirma luminancia("#000000") == 0
+    afirma luminancia("#FFFFFF") > 0.99
+    afirma contraste("#000000", "#FFFFFF") > 20
+    afirma contraste("#FFFFFF", "#FFFFFF") == 1
+    afirma cumple_wcag("#000000", "#FFFFFF", falso) == verdadero
+    afirma cumple_wcag("#777777", "#888888", falso) == falso
+    afirma cumple_wcag("#000000", "#FFFFFF", verdadero) == verdadero
+    afirma texto_alternativo("Logo Brakvo", falso) == "Logo Brakvo"
+    afirma texto_alternativo("adorno", verdadero) == ""
+    afirma texto_alternativo("", falso) == "Imagen sin descripcion"
+    afirma contrast("#000", "#fff") == 1
+    afirma alt_text("Foto", falso) == "Foto"
+}

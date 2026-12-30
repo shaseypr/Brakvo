@@ -1,0 +1,60 @@
+// brakvo:es
+// modulo: facturas | invoices | funciones: subtotal=subtotal,impuesto=tax,total=total,numero_factura=invoice_number,resumen=summary
+// Facturas: lineas {"descripcion","cantidad","precio"}, impuesto en
+// porcentaje y total redondeado a centavos.
+usar "matematicas"
+
+funcion _centavos(valor) {
+    retorna matematicas.redondear(valor, 2)
+}
+
+funcion subtotal(lineas) {
+    sea total_lineas = 0
+    para linea en lineas {
+        total_lineas = total_lineas + linea["cantidad"] * linea["precio"]
+    }
+    retorna _centavos(total_lineas)
+}
+
+funcion impuesto(lineas, porcentaje) {
+    retorna _centavos(subtotal(lineas) * porcentaje / 100)
+}
+
+funcion total(lineas, porcentaje) {
+    retorna _centavos(subtotal(lineas) + impuesto(lineas, porcentaje))
+}
+
+funcion numero_factura(serie, consecutivo) {
+    sea numero = texto(consecutivo)
+    mientras largo(numero) < 4 {
+        numero = "0" + numero
+    }
+    retorna serie + "-" + numero
+}
+
+funcion resumen(lineas, porcentaje) {
+    retorna "Subtotal $" + texto(subtotal(lineas)) +
+        " + impuesto $" + texto(impuesto(lineas, porcentaje)) +
+        " = $" + texto(total(lineas, porcentaje))
+}
+
+sea tax = impuesto
+sea invoice_number = numero_factura
+sea summary = resumen
+
+prueba "facturas" {
+    sea lineas = [
+        {"descripcion": "Pagina web", "cantidad": 1, "precio": 150},
+        {"descripcion": "Mantenimiento", "cantidad": 2, "precio": 25}
+    ]
+    afirma subtotal(lineas) == 200
+    afirma impuesto(lineas, 11.5) == 23
+    afirma total(lineas, 11.5) == 223
+    afirma total(lineas, 0) == 200
+    afirma subtotal([]) == 0
+    afirma numero_factura("BRAKVO", 7) == "BRAKVO-0007"
+    afirma numero_factura("F", 12345) == "F-12345"
+    afirma resumen(lineas, 10) == "Subtotal $200 + impuesto $20 = $220"
+    afirma tax(lineas, 10) == 20
+    afirma invoice_number("X", 1) == "X-0001"
+}

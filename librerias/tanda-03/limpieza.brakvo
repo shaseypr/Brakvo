@@ -1,0 +1,114 @@
+// brakvo:es
+// modulo: limpieza | data-cleaning | funciones: sin_nulos=remove_nulls,recortar_todos=trim_all,a_numeros=to_numbers,sin_duplicados=remove_duplicates,limpiar_texto=clean_text
+// Limpiar datos sucios antes de usarlos: nulos, espacios y duplicados.
+
+funcion sin_nulos(lista) {
+    sea salida = []
+    para x en lista {
+        si x != nulo { agregar(salida, x) }
+    }
+    retorna salida
+}
+
+funcion limpiar_texto(t) {
+    sea s = texto(t)
+    sea salida = ""
+    sea espacio_pendiente = falso
+    para i en 0..largo(s) {
+        si s[i] == " " || s[i] == "\t" {
+            si largo(salida) > 0 { espacio_pendiente = verdadero }
+        } sino {
+            si espacio_pendiente {
+                salida = salida + " "
+                espacio_pendiente = falso
+            }
+            salida = salida + s[i]
+        }
+    }
+    retorna salida
+}
+
+funcion recortar_todos(lista) {
+    sea salida = []
+    para x en lista {
+        agregar(salida, limpiar_texto(x))
+    }
+    retorna salida
+}
+
+funcion _es_numero_texto(t) {
+    si largo(t) == 0 { retorna falso }
+    sea puntos = 0
+    sea digitos = 0
+    para i en 0..largo(t) {
+        si t[i] >= "0" && t[i] <= "9" {
+            digitos = digitos + 1
+        } sino si t[i] == "." {
+            puntos = puntos + 1
+            si puntos > 1 { retorna falso }
+        } sino si t[i] == "-" && i == 0 {
+            digitos = digitos
+        } sino {
+            retorna falso
+        }
+    }
+    retorna digitos > 0
+}
+
+funcion _contiene_punto(t) {
+    para i en 0..largo(t) {
+        si t[i] == "." { retorna verdadero }
+    }
+    retorna falso
+}
+
+funcion a_numeros(lista) {
+    sea salida = []
+    para x en lista {
+        si tipo(x) == "numero" || tipo(x) == "entero" || tipo(x) == "decimal" {
+            agregar(salida, x)
+        } sino {
+            sea limpio = limpiar_texto(x)
+            si _es_numero_texto(limpio) {
+                si _contiene_punto(limpio) {
+                    agregar(salida, decimal(limpio))
+                } sino {
+                    agregar(salida, entero(limpio))
+                }
+            }
+        }
+    }
+    retorna salida
+}
+
+funcion sin_duplicados(lista) {
+    sea salida = []
+    para x en lista {
+        sea visto = falso
+        para y en salida {
+            si y == x { visto = verdadero }
+        }
+        si !visto { agregar(salida, x) }
+    }
+    retorna salida
+}
+
+sea remove_nulls = sin_nulos
+sea trim_all = recortar_todos
+sea to_numbers = a_numeros
+sea remove_duplicates = sin_duplicados
+sea clean_text = limpiar_texto
+
+prueba "limpieza" {
+    afirma sin_nulos([1, nulo, 2, nulo, 3]) == [1, 2, 3]
+    afirma sin_nulos([]) == []
+    afirma limpiar_texto("  hola   pana  ") == "hola pana"
+    afirma limpiar_texto("sin") == "sin"
+    afirma recortar_todos([" a ", "b  c"]) == ["a", "b c"]
+    afirma a_numeros(["10", " 2.5 ", "malo", 7, "-3"]) == [10, 2.5, 7, -3]
+    afirma a_numeros(["x", ""]) == []
+    afirma sin_duplicados([1, 2, 2, 3, 1]) == [1, 2, 3]
+    afirma sin_duplicados(["a", "a", "b"]) == ["a", "b"]
+    afirma remove_nulls([nulo, "x"]) == ["x"]
+    afirma clean_text("  a   b ") == "a b"
+}

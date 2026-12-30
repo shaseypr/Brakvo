@@ -1,0 +1,42 @@
+// brakvo:es
+// modulo: impuestos | taxes | funciones: ivu_pr=pr_sales_tax,con_impuesto=with_tax,sin_impuesto=without_tax,impuesto_de=tax_amount
+// Impuestos: IVU de Puerto Rico 11.5% y precio con/sin impuesto.
+usar "matematicas"
+
+funcion ivu_pr() {
+    retorna 11.5
+}
+
+funcion _centavos(valor) {
+    retorna matematicas.redondear(valor, 2)
+}
+
+funcion impuesto_de(precio, porcentaje) {
+    retorna _centavos(precio * porcentaje / 100)
+}
+
+funcion con_impuesto(precio, porcentaje) {
+    retorna _centavos(precio + impuesto_de(precio, porcentaje))
+}
+
+funcion sin_impuesto(precio_con, porcentaje) {
+    retorna _centavos(precio_con / (1 + porcentaje / 100))
+}
+
+sea pr_sales_tax = ivu_pr
+sea with_tax = con_impuesto
+sea without_tax = sin_impuesto
+sea tax_amount = impuesto_de
+
+prueba "impuestos" {
+    afirma ivu_pr() == 11.5
+    afirma impuesto_de(100, ivu_pr()) == 11.5
+    afirma con_impuesto(100, 11.5) == 111.5
+    afirma sin_impuesto(111.5, 11.5) == 100
+    afirma con_impuesto(200, 0) == 200
+    afirma impuesto_de(50, 10) == 5
+    afirma sin_impuesto(110, 10) == 100
+    afirma pr_sales_tax() == 11.5
+    afirma with_tax(100, 11.5) == 111.5
+    afirma without_tax(111.5, 11.5) == 100
+}

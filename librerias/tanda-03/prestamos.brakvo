@@ -1,0 +1,62 @@
+// brakvo:es
+// modulo: prestamos | loans | funciones: cuota_mensual=monthly_payment,interes_total=total_interest,total_pagado=total_paid,tabla_corta=short_schedule
+// Prestamos: cuota mensual con interes anual y tabla corta de saldos.
+usar "matematicas"
+
+funcion _centavos(valor) {
+    retorna matematicas.redondear(valor, 2)
+}
+
+funcion cuota_mensual(principal, interes_anual, meses) {
+    si meses <= 0 { retorna 0 }
+    si interes_anual == 0 {
+        retorna _centavos(principal / meses)
+    }
+    sea r = interes_anual / 100 / 12
+    sea factor = matematicas.potencia(1 + r, meses)
+    retorna _centavos(principal * r * factor / (factor - 1))
+}
+
+funcion total_pagado(principal, interes_anual, meses) {
+    retorna _centavos(cuota_mensual(principal, interes_anual, meses) * meses)
+}
+
+funcion interes_total(principal, interes_anual, meses) {
+    retorna _centavos(total_pagado(principal, interes_anual, meses) - principal)
+}
+
+funcion tabla_corta(principal, interes_anual, meses, filas) {
+    sea cuota = cuota_mensual(principal, interes_anual, meses)
+    sea r = interes_anual / 100 / 12
+    sea saldo = principal
+    sea salida = []
+    sea tope = filas
+    si tope > meses { tope = meses }
+    para mes en 1..tope + 1 {
+        sea interes = _centavos(saldo * r)
+        saldo = _centavos(saldo + interes - cuota)
+        si saldo < 0 { saldo = 0 }
+        agregar(salida, {"mes": mes, "cuota": cuota, "interes": interes, "saldo": saldo})
+    }
+    retorna salida
+}
+
+sea monthly_payment = cuota_mensual
+sea total_interest = interes_total
+sea total_paid = total_pagado
+sea short_schedule = tabla_corta
+
+prueba "prestamos" {
+    afirma cuota_mensual(1200, 0, 12) == 100
+    afirma cuota_mensual(10000, 12, 12) == 888.49
+    afirma total_pagado(1200, 0, 12) == 1200
+    afirma interes_total(1200, 0, 12) == 0
+    afirma interes_total(10000, 12, 12) == 661.88
+    sea tabla = tabla_corta(1200, 0, 12, 3)
+    afirma largo(tabla) == 3
+    afirma tabla[0]["saldo"] == 1100
+    afirma tabla[2]["saldo"] == 900
+    afirma cuota_mensual(100, 10, 0) == 0
+    afirma monthly_payment(1200, 0, 12) == 100
+    afirma total_interest(1200, 0, 12) == 0
+}

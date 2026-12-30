@@ -1,0 +1,95 @@
+{
+ "registro": "Brakvo",
+ "version_formato": 1,
+ "dueno": "Israel Requena Arzuaga, de Juncos, Puerto Rico",
+ "generado": "2026-12-30",
+ "meta": 1506,
+ "total": 1514,
+ "listos": 75,
+ "en_camino": 1439,
+ "limite_shard": 500,
+ "categorias": [
+  {
+   "en": "Core",
+   "es": "Núcleo",
+   "id": "nucleo",
+   "total": 196,
+   "listos": 20
+  },
+  {
+   "en": "Math graphics",
+   "es": "Gráficas matemáticas",
+   "id": "graficas",
+   "total": 193,
+   "listos": 8
+  },
+  {
+   "en": "Games",
+   "es": "Juegos",
+   "id": "juegos",
+   "total": 189,
+   "listos": 6
+  },
+  {
+   "en": "Web and apps",
+   "es": "Web y apps",
+   "id": "web",
+   "total": 195,
+   "listos": 16
+  },
+  {
+   "en": "Business",
+   "es": "Negocios",
+   "id": "negocios",
+   "total": 189,
+   "listos": 8
+  },
+  {
+   "en": "Data",
+   "es": "Datos",
+   "id": "datos",
+   "total": 190,
+   "listos": 14
+  },
+  {
+   "en": "Education",
+   "es": "Educación",
+   "id": "educacion",
+   "total": 180,
+   "listos": 1
+  },
+  {
+   "en": "Cloud",
+   "es": "Nube",
+   "id": "nube",
+   "total": 182,
+   "listos": 2
+  }
+ ],
+ "shards": {
+  "nucleo": [
+   "nucleo.json"
+  ],
+  "graficas": [
+   "graficas.json"
+  ],
+  "juegos": [
+   "juegos.json"
+  ],
+  "web": [
+   "web.json"
+  ],
+  "negocios": [
+   "negocios.json"
+  ],
+  "datos": [
+   "datos.json"
+  ],
+  "educacion": [
+   "educacion.json"
+  ],
+  "nube": [
+   "nube.json"
+  ]
+ }
+}

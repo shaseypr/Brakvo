@@ -28,19 +28,21 @@ func runModBase(t *testing.T, src, baseDir, baseFile string) (string, error) {
 	return out.String(), err
 }
 
-// Catálogo idéntico al del motor JS (docs/brakvo-engine.js): 50 módulos,
+// Catálogo idéntico al del motor JS (docs/brakvo-engine.js): 75 módulos,
 // mismos nombres ES/EN y mismo conjunto de funciones por módulo.
 func TestModulosCatalogoParidadJS(t *testing.T) {
 	registerLibs()
-	if len(libDefs) != 50 {
-		t.Fatalf("módulos=%d, esperaba 50", len(libDefs))
+	if len(libDefs) != 75 {
+		t.Fatalf("módulos=%d, esperaba 75", len(libDefs))
 	}
 	esperadoES := []string{"matematicas", "texto", "listas", "mapas", "fechas", "json",
 		"aleatorio", "estadistica", "dinero", "validacion", "colores", "utilidades", "creacion", "assets", "juegos3d", "apps", "voz", "pagos", "nube", "comunidad", "patrones", "datos", "vectores", "csv", "hash",
-		"graficas-matematicas", "motor-juegos", "ultra", "fisica", "sonido", "formularios", "base-datos", "mapas-lugares", "nube-funciones", "malla-continua", "animacion-huesos", "ik", "cara-viva", "fisica-secundaria", "exportar", "conjuntos", "colas", "pilas", "grafos", "busqueda", "geometria", "matrices", "fracciones", "unidades", "duracion"}
+		"graficas-matematicas", "motor-juegos", "ultra", "fisica", "sonido", "formularios", "base-datos", "mapas-lugares", "nube-funciones", "malla-continua", "animacion-huesos", "ik", "cara-viva", "fisica-secundaria", "exportar", "conjuntos", "colas", "pilas", "grafos", "busqueda", "geometria", "matrices", "fracciones", "unidades", "duracion",
+		"expresiones", "xml", "codificacion", "compresion", "cache", "indices", "limpieza", "series", "consultas", "urls", "html", "markdown", "rutas-web", "estado-web", "tablas", "notificaciones", "accesibilidad", "seo", "almacenamiento", "facturas", "clientes", "ventas", "impuestos", "nomina", "prestamos"}
 	esperadoEN := []string{"math", "text", "lists", "maps", "dates", "json",
 		"random", "stats", "money", "validation", "colors", "utils", "creation", "assets", "games3d", "apps", "voice", "payments", "cloud", "community", "patterns", "data", "vectors", "csv", "hash",
-		"math-graphics", "game-engine", "ultra", "physics", "sound", "forms", "database", "places", "cloud-functions", "continuous-mesh", "bone-animation", "inverse-kinematics", "living-face", "secondary-physics", "export", "sets", "queues", "stacks", "graphs", "searching", "geometry", "matrix", "fractions", "units", "duration"}
+		"math-graphics", "game-engine", "ultra", "physics", "sound", "forms", "database", "places", "cloud-functions", "continuous-mesh", "bone-animation", "inverse-kinematics", "living-face", "secondary-physics", "export", "sets", "queues", "stacks", "graphs", "searching", "geometry", "matrix", "fractions", "units", "duration",
+		"regex", "xml", "encoding", "compression", "cache", "indexes", "data-cleaning", "time-series", "queries", "urls", "html-tools", "markdown", "web-routes", "web-state", "tables", "notifications", "accessibility", "seo", "storage", "invoices", "customers", "sales", "taxes", "payroll", "loans"}
 	funcionesES := map[string][]string{
 		"matematicas":          {"absoluto", "raiz", "raiz_cuadrada", "potencia", "redondear", "piso", "techo", "truncar", "minimo", "maximo", "limitar", "signo", "es_par", "es_impar", "factorial", "mcd", "mcm", "porcentaje", "hipotenusa", "seno", "coseno", "tangente", "logaritmo", "exponencial", "grados_a_radianes", "radianes_a_grados"},
 		"texto":                {"mayusculas", "minusculas", "capitalizar", "titulo", "recortar", "contiene", "empieza_con", "termina_con", "reemplazar", "dividir", "unir", "repetir", "invertir", "largo", "rellenar_izquierda", "rellenar_derecha", "subtexto", "indice_de", "contar", "quitar_acentos", "es_vacio", "a_lista"},
@@ -187,7 +189,7 @@ func TestModulosSintaxisAliasAmbito(t *testing.T) {
 		{"funcion area(r) {\n  usar \"matematicas\"\n  retorna matematicas.redondear(matematicas.pi * r * r, 2)\n}\nimprimir(area(1))", "3.14\n"},
 		{"si verdadero {\n  usar \"texto\"\n  imprimir(texto.mayusculas(\"dentro\"))\n}", "DENTRO\n"},
 		{"usar \"utilidades\"\nimprimir(tipo(utilidades), utilidades, utilidades.version_librerias())", "librería <librería utilidades> 1.0\n"},
-		{"usar \"utilidades\"\nimprimir(utilidades.listar_modulos())", "[matematicas, texto, listas, mapas, fechas, json, aleatorio, estadistica, dinero, validacion, colores, utilidades, creacion, assets, juegos3d, apps, voz, pagos, nube, comunidad, patrones, datos, vectores, csv, hash, graficas-matematicas, motor-juegos, ultra, fisica, sonido, formularios, base-datos, mapas-lugares, nube-funciones, malla-continua, animacion-huesos, ik, cara-viva, fisica-secundaria, exportar, conjuntos, colas, pilas, grafos, busqueda, geometria, matrices, fracciones, unidades, duracion]\n"},
+		{"usar \"utilidades\"\nimprimir(utilidades.listar_modulos())", "[matematicas, texto, listas, mapas, fechas, json, aleatorio, estadistica, dinero, validacion, colores, utilidades, creacion, assets, juegos3d, apps, voz, pagos, nube, comunidad, patrones, datos, vectores, csv, hash, graficas-matematicas, motor-juegos, ultra, fisica, sonido, formularios, base-datos, mapas-lugares, nube-funciones, malla-continua, animacion-huesos, ik, cara-viva, fisica-secundaria, exportar, conjuntos, colas, pilas, grafos, busqueda, geometria, matrices, fracciones, unidades, duracion, expresiones, xml, codificacion, compresion, cache, indices, limpieza, series, consultas, urls, html, markdown, rutas-web, estado-web, tablas, notificaciones, accesibilidad, seo, almacenamiento, facturas, clientes, ventas, impuestos, nomina, prestamos]\n"},
 		// texto/aleatorio llamables como en el JS; builtins intactos.
 		{"usar \"texto\"\nimprimir(texto(42), texto.mayusculas(\"juncos\"))", "42 JUNCOS\n"},
 		{"usar \"aleatorio\"\naleatorio.sembrar(42)\nimprimir(aleatorio(1, 6))", "4\n"},

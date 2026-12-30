@@ -1,0 +1,63 @@
+// brakvo:es
+// modulo: estado-web | web-state | funciones: estado_nuevo=new_state,obtener=get,poner=set,suscribir=subscribe,notificar=notify
+// Estado reactivo simple: al poner un valor nuevo avisa a suscriptores
+// (funciones tuyas que reciben el valor).
+
+funcion estado_nuevo(inicial) {
+    retorna {"valor": inicial, "suscriptores": []}
+}
+
+funcion obtener(estado) {
+    retorna estado["valor"]
+}
+
+funcion suscribir(estado, funcion_aviso) {
+    sea lista = estado["suscriptores"]
+    agregar(lista, funcion_aviso)
+    estado["suscriptores"] = lista
+    retorna largo(lista)
+}
+
+funcion notificar(estado) {
+    sea avisados = 0
+    para aviso en estado["suscriptores"] {
+        aviso(estado["valor"])
+        avisados = avisados + 1
+    }
+    retorna avisados
+}
+
+funcion poner(estado, nuevo) {
+    si estado["valor"] == nuevo {
+        retorna 0
+    }
+    estado["valor"] = nuevo
+    retorna notificar(estado)
+}
+
+sea new_state = estado_nuevo
+sea get = obtener
+sea set = poner
+sea subscribe = suscribir
+sea notify = notificar
+
+prueba "estado-web" {
+    sea contador = estado_nuevo(0)
+    afirma obtener(contador) == 0
+    sea vistos = []
+    suscribir(contador, funcion(v) { agregar(vistos, v) })
+    afirma poner(contador, 1) == 1
+    afirma obtener(contador) == 1
+    afirma vistos == [1]
+    afirma poner(contador, 1) == 0
+    afirma vistos == [1]
+    sea otros = []
+    suscribir(contador, funcion(v) { agregar(otros, v * 10) })
+    afirma poner(contador, 2) == 2
+    afirma vistos == [1, 2]
+    afirma otros == [20]
+    sea nombre = new_state("Ana")
+    afirma get(nombre) == "Ana"
+    afirma set(nombre, "Luis") == 0
+    afirma get(nombre) == "Luis"
+}

@@ -1,0 +1,87 @@
+// brakvo:es
+// modulo: consultas | queries | funciones: donde=where,ordenar_por=order_by,limitar=limit,agrupar_contar=group_count,seleccionar=select_fields
+// Consultas sobre listas de mapas: filtrar, ordenar, limitar, agrupar.
+
+funcion donde(filas, campo, valor) {
+    sea salida = []
+    para fila en filas {
+        si campo en fila && fila[campo] == valor {
+            agregar(salida, fila)
+        }
+    }
+    retorna salida
+}
+
+funcion ordenar_por(filas, campo) {
+    sea salida = []
+    para fila en filas { agregar(salida, fila) }
+    sea n = largo(salida)
+    para i en 0..n {
+        para j en 0..n - 1 - i {
+            si salida[j][campo] > salida[j + 1][campo] {
+                sea tmp = salida[j]
+                salida[j] = salida[j + 1]
+                salida[j + 1] = tmp
+            }
+        }
+    }
+    retorna salida
+}
+
+funcion limitar(filas, cantidad) {
+    sea salida = []
+    sea tope = cantidad
+    si tope > largo(filas) { tope = largo(filas) }
+    para i en 0..tope {
+        agregar(salida, filas[i])
+    }
+    retorna salida
+}
+
+funcion agrupar_contar(filas, campo) {
+    sea conteo = {}
+    para fila en filas {
+        si campo en fila {
+            sea clave = texto(fila[campo])
+            si clave en conteo {
+                conteo[clave] = conteo[clave] + 1
+            } sino {
+                conteo[clave] = 1
+            }
+        }
+    }
+    retorna conteo
+}
+
+funcion seleccionar(filas, campo) {
+    sea salida = []
+    para fila en filas {
+        si campo en fila { agregar(salida, fila[campo]) }
+    }
+    retorna salida
+}
+
+sea where = donde
+sea order_by = ordenar_por
+sea limit = limitar
+sea group_count = agrupar_contar
+sea select_fields = seleccionar
+
+prueba "consultas" {
+    sea gente = [
+        {"nombre": "Ana", "ciudad": "Juncos", "edad": 30},
+        {"nombre": "Luis", "ciudad": "Caguas", "edad": 25},
+        {"nombre": "Eva", "ciudad": "Juncos", "edad": 40}
+    ]
+    afirma largo(donde(gente, "ciudad", "Juncos")) == 2
+    afirma donde(gente, "ciudad", "Ponce") == []
+    afirma seleccionar(ordenar_por(gente, "edad"), "nombre") == ["Luis", "Ana", "Eva"]
+    afirma seleccionar(gente, "nombre") == ["Ana", "Luis", "Eva"]
+    afirma largo(limitar(gente, 2)) == 2
+    afirma largo(limitar(gente, 99)) == 3
+    sea conteo = agrupar_contar(gente, "ciudad")
+    afirma conteo["Juncos"] == 2
+    afirma conteo["Caguas"] == 1
+    afirma largo(where(gente, "nombre", "Ana")) == 1
+    afirma select_fields(gente, "edad") == [30, 25, 40]
+}

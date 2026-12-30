@@ -1,0 +1,76 @@
+// brakvo:es
+// modulo: clientes | customers | funciones: buscar=find,ordenar_por_compras=sort_by_purchases,nivel=level,total_compras=total_purchases
+// Clientes como mapas {"nombre","compras"}: buscar y clasificar.
+
+funcion _contiene_texto(t, busca) {
+    sea limite = largo(t) - largo(busca)
+    para i en 0..limite + 1 {
+        si t[i..i + largo(busca)] == busca { retorna verdadero }
+    }
+    retorna falso
+}
+
+funcion buscar(clientes, texto_busca) {
+    sea salida = []
+    para cliente en clientes {
+        si _contiene_texto(cliente["nombre"], texto_busca) {
+            agregar(salida, cliente)
+        }
+    }
+    retorna salida
+}
+
+funcion ordenar_por_compras(clientes) {
+    sea salida = []
+    para cliente en clientes { agregar(salida, cliente) }
+    sea n = largo(salida)
+    para i en 0..n {
+        para j en 0..n - 1 - i {
+            si salida[j]["compras"] < salida[j + 1]["compras"] {
+                sea tmp = salida[j]
+                salida[j] = salida[j + 1]
+                salida[j + 1] = tmp
+            }
+        }
+    }
+    retorna salida
+}
+
+funcion nivel(cliente) {
+    si cliente["compras"] >= 1000 { retorna "oro" }
+    si cliente["compras"] >= 250 { retorna "plata" }
+    si cliente["compras"] > 0 { retorna "bronce" }
+    retorna "nuevo"
+}
+
+funcion total_compras(clientes) {
+    sea total = 0
+    para cliente en clientes {
+        total = total + cliente["compras"]
+    }
+    retorna total
+}
+
+sea find = buscar
+sea sort_by_purchases = ordenar_por_compras
+sea level = nivel
+sea total_purchases = total_compras
+
+prueba "clientes" {
+    sea lista = [
+        {"nombre": "Ana Perez", "compras": 300},
+        {"nombre": "Luis Ana", "compras": 1200},
+        {"nombre": "Eva", "compras": 0}
+    ]
+    afirma largo(buscar(lista, "Ana")) == 2
+    afirma buscar(lista, "Zoe") == []
+    afirma ordenar_por_compras(lista)[0]["nombre"] == "Luis Ana"
+    afirma ordenar_por_compras(lista)[2]["nombre"] == "Eva"
+    afirma nivel(lista[0]) == "plata"
+    afirma nivel(lista[1]) == "oro"
+    afirma nivel(lista[2]) == "nuevo"
+    afirma nivel({"nombre": "X", "compras": 10}) == "bronce"
+    afirma total_compras(lista) == 1500
+    afirma level(lista[1]) == "oro"
+    afirma total_purchases(lista) == 1500
+}

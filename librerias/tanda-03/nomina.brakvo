@@ -1,0 +1,45 @@
+// brakvo:es
+// modulo: nomina | payroll | funciones: pago_bruto=gross_pay,horas_extra=overtime_hours,neto_simple=net_simple,pago_semanal=weekly_pay
+// Nomina simple: horas hasta 40 a tarifa normal, extra a tiempo y medio.
+usar "matematicas"
+
+funcion _centavos(valor) {
+    retorna matematicas.redondear(valor, 2)
+}
+
+funcion horas_extra(horas) {
+    si horas > 40 { retorna horas - 40 }
+    retorna 0
+}
+
+funcion pago_bruto(horas, tarifa) {
+    sea normales = horas
+    si normales > 40 { normales = 40 }
+    retorna _centavos(normales * tarifa + horas_extra(horas) * tarifa * 1.5)
+}
+
+funcion neto_simple(bruto, porcentaje_descuento) {
+    retorna _centavos(bruto * (1 - porcentaje_descuento / 100))
+}
+
+funcion pago_semanal(horas, tarifa, porcentaje_descuento) {
+    retorna neto_simple(pago_bruto(horas, tarifa), porcentaje_descuento)
+}
+
+sea gross_pay = pago_bruto
+sea overtime_hours = horas_extra
+sea net_simple = neto_simple
+sea weekly_pay = pago_semanal
+
+prueba "nomina" {
+    afirma horas_extra(38) == 0
+    afirma horas_extra(45) == 5
+    afirma pago_bruto(40, 10.75) == 430
+    afirma pago_bruto(45, 10) == 475
+    afirma pago_bruto(20, 10) == 200
+    afirma neto_simple(1000, 10) == 900
+    afirma pago_semanal(40, 10, 10) == 360
+    afirma gross_pay(40, 10) == 400
+    afirma overtime_hours(42) == 2
+    afirma weekly_pay(40, 10, 0) == 400
+}

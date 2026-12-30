@@ -1,0 +1,124 @@
+// brakvo:es
+// modulo: urls | urls | funciones: parametros=params,construir=build,dominio=domain,ruta=path,sin_consulta=without_query
+// URLs: leer parametros, construir con consulta y sacar dominio/ruta.
+usar "codificacion"
+
+funcion _posicion(t, buscado, desde) {
+    sea limite = largo(t) - largo(buscado)
+    sea i = desde
+    mientras i <= limite {
+        si t[i..i + largo(buscado)] == buscado { retorna i }
+        i = i + 1
+    }
+    retorna -1
+}
+
+funcion parametros(url) {
+    sea salida = {}
+    sea signo = _posicion(url, "?", 0)
+    si signo < 0 { retorna salida }
+    sea consulta = url[signo + 1..largo(url)]
+    sea almohadilla = _posicion(consulta, "#", 0)
+    si almohadilla >= 0 {
+        consulta = consulta[0..almohadilla]
+    }
+    sea pares = []
+    sea actual = ""
+    para i en 0..largo(consulta) {
+        si consulta[i] == "&" {
+            agregar(pares, actual)
+            actual = ""
+        } sino {
+            actual = actual + consulta[i]
+        }
+    }
+    si actual != "" { agregar(pares, actual) }
+    para par en pares {
+        sea igual = _posicion(par, "=", 0)
+        si igual >= 0 {
+            salida[codificacion.url_decodificar(par[0..igual])] =
+                codificacion.url_decodificar(par[igual + 1..largo(par)])
+        } sino {
+            salida[codificacion.url_decodificar(par)] = ""
+        }
+    }
+    retorna salida
+}
+
+funcion construir(base, params) {
+    sea salida = base
+    sea primero = verdadero
+    para clave en claves(params) {
+        si primero {
+            salida = salida + "?"
+            primero = falso
+        } sino {
+            salida = salida + "&"
+        }
+        salida = salida + codificacion.url_codificar(clave) + "=" +
+            codificacion.url_codificar(texto(params[clave]))
+    }
+    retorna salida
+}
+
+funcion dominio(url) {
+    sea inicio = _posicion(url, "://", 0)
+    si inicio >= 0 {
+        inicio = inicio + 3
+    } sino {
+        inicio = 0
+    }
+    sea resto = url[inicio..largo(url)]
+    sea barra = _posicion(resto, "/", 0)
+    si barra >= 0 {
+        retorna resto[0..barra]
+    }
+    retorna resto
+}
+
+funcion ruta(url) {
+    sea inicio = _posicion(url, "://", 0)
+    si inicio >= 0 {
+        inicio = inicio + 3
+    } sino {
+        inicio = 0
+    }
+    sea resto = url[inicio..largo(url)]
+    sea barra = _posicion(resto, "/", 0)
+    si barra < 0 { retorna "/" }
+    sea camino = resto[barra..largo(resto)]
+    sea signo = _posicion(camino, "?", 0)
+    si signo >= 0 {
+        camino = camino[0..signo]
+    }
+    retorna camino
+}
+
+funcion sin_consulta(url) {
+    sea signo = _posicion(url, "?", 0)
+    si signo < 0 { retorna url }
+    retorna url[0..signo]
+}
+
+sea params = parametros
+sea build = construir
+sea domain = dominio
+sea path = ruta
+sea without_query = sin_consulta
+
+prueba "urls" {
+    sea p = parametros("https://brakvo.pages.dev/tienda?producto=kairo&precio=2")
+    afirma p["producto"] == "kairo"
+    afirma p["precio"] == "2"
+    afirma parametros("https://ejemplo.com/sin") == {}
+    afirma parametros("https://x.com/?q=hola%20pana")["q"] == "hola pana"
+    afirma construir("https://x.com/buscar", {"q": "hola pana"}) ==
+        "https://x.com/buscar?q=hola%20pana"
+    afirma dominio("https://brakvo.pages.dev/tienda") == "brakvo.pages.dev"
+    afirma dominio("https://tiralepr.com") == "tiralepr.com"
+    afirma ruta("https://brakvo.pages.dev/tienda?x=1") == "/tienda"
+    afirma ruta("https://tiralepr.com") == "/"
+    afirma sin_consulta("https://x.com/a?b=1") == "https://x.com/a"
+    afirma domain("https://x.com/a") == "x.com"
+    afirma path("https://x.com/a/b") == "/a/b"
+}

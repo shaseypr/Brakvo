@@ -1,0 +1,59 @@
+// brakvo:es
+// modulo: almacenamiento | storage | funciones: almacen_nuevo=new_store,guardar=save,leer=load,borrar=remove,exportar_json=export_json
+// Almacenamiento en memoria con exportacion JSON segura: el mismo
+// codigo sirve en web, CLI y compilado sin tocar disco sin permiso.
+usar "json"
+
+funcion almacen_nuevo() {
+    retorna {"datos": {}}
+}
+
+funcion guardar(almacen, clave, valor) {
+    almacen["datos"][clave] = valor
+    retorna almacen
+}
+
+funcion leer(almacen, clave, defecto) {
+    si clave en almacen["datos"] {
+        retorna almacen["datos"][clave]
+    }
+    retorna defecto
+}
+
+funcion borrar(almacen, clave) {
+    si !(clave en almacen["datos"]) { retorna falso }
+    sea nuevos = {}
+    para k en claves(almacen["datos"]) {
+        si k != clave { nuevos[k] = almacen["datos"][k] }
+    }
+    almacen["datos"] = nuevos
+    retorna verdadero
+}
+
+funcion exportar_json(almacen) {
+    retorna json.codificar(almacen["datos"])
+}
+
+sea new_store = almacen_nuevo
+sea save = guardar
+sea load = leer
+sea remove = borrar
+sea export_json = exportar_json
+
+prueba "almacenamiento" {
+    sea a = almacen_nuevo()
+    afirma leer(a, "nombre", "sin") == "sin"
+    guardar(a, "nombre", "Israel")
+    guardar(a, "nivel", 50)
+    afirma leer(a, "nombre", "sin") == "Israel"
+    afirma leer(a, "nivel", 0) == 50
+    sea texto_json = exportar_json(a)
+    afirma largo(texto_json) > 10
+    afirma borrar(a, "nivel") == verdadero
+    afirma leer(a, "nivel", 0) == 0
+    afirma borrar(a, "nivel") == falso
+    sea b = new_store()
+    save(b, "x", 1)
+    afirma load(b, "x", 0) == 1
+    afirma remove(b, "x") == verdadero
+}

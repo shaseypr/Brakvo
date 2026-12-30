@@ -1,261 +1,273 @@
 <!doctype html>
-<!-- Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico. © 2026 Israel Requena Arzuaga. Todos los derechos reservados. Licencia Propietaria Brakvo: usa el playground y escribe tus programas; no copies ni redistribuyas este código sin permiso escrito del dueño. -->
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
-<meta name="description" content="Playground de Brakvo en JavaScript puro: escribe y ejecuta código Brakvo en español o inglés, directo en el navegador.">
-<title>Brakvo | Playground</title>
+<!-- Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico. © 2026 Israel Requena Arzuaga. Todos los derechos reservados. -->
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="jWHwFbycwFKi0AFGGf6sNvRnSPPQkZIDdxd7Hw6O3Jg">
+<link rel="canonical" href="https://brakvo.pages.dev/">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#070b12">
+<meta name="description" content="Brakvo: la revolución de la programación. El único lenguaje que crea, no que carga. Crea juegos, páginas, plataformas y apps en español o inglés, sin assets pesados. Brakvo creates complete games, websites, platforms and apps in Spanish or English with no heavy assets.">
+<meta name="keywords" content="Brakvo, lenguaje de programación en español, Spanish programming language, crear juego sin assets, create a game with no assets, programación por fórmulas, formula-based programming, lightweight programming language">
+<meta property="og:title" content="Brakvo | El único lenguaje que crea, no que carga">
+<meta property="og:description" content="Personajes, juegos, páginas, plataformas y apps completas creadas por números en milisegundos y kilobytes. 75 módulos listos hoy, meta 1,506 en construcción, español o inglés, cualquier dispositivo.">
+<meta property="og:image" content="https://brakvo.pages.dev/logo.png">
+<meta property="og:url" content="https://brakvo.pages.dev/">
+<link rel="alternate" hreflang="es" href="https://brakvo.pages.dev/">
+<link rel="alternate" hreflang="en" href="https://brakvo.pages.dev/">
+<link rel="alternate" hreflang="x-default" href="https://brakvo.pages.dev/">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Brakvo para IA / Brakvo for AI (llms.txt)">
+<link rel="alternate" type="text/plain" href="/llms-full.txt" title="Brakvo completo para IA / Full Brakvo for AI">
+<link rel="alternate" type="application/json" href="/brakvo.json" title="Manifiesto Brakvo / Brakvo manifest">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Brakvo — novedades y ejemplos">
+<link rel="alternate" type="text/html" href="/ejemplos/" title="Ejemplos Brakvo verificados / Verified Brakvo examples">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Brakvo","alternateName":"Brakvo — El único lenguaje que crea, no que carga / The only language that creates, it doesn't load","inLanguage":["es","en"],"keywords":"lenguaje de programación en español, Spanish programming language, crear juego sin assets, create a game with no assets, programación por fórmulas, formula-based programming","applicationCategory":"DeveloperApplication","operatingSystem":"Web, Windows (CMD/PowerShell), macOS (Terminal), Linux (Terminal), Android (Termux)","description":"El único lenguaje que crea, no que carga: programación en español o inglés que crea personajes, juegos, páginas, plataformas y apps con fórmulas matemáticas, sin assets pesados.","url":"https://brakvo.pages.dev/","author":{"@type":"Person","name":"Israel Requena Arzuaga","address":{"@type":"PostalAddress","addressLocality":"Juncos","addressRegion":"PR"}},"license":"https://brakvo.pages.dev/licencia.html","copyrightHolder":{"@type":"Person","name":"Israel Requena Arzuaga"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<title>Brakvo — Lenguaje de programación en español e inglés que crea, no carga</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="favicon.ico" sizes="any">
 <style>
-:root{color-scheme:dark;--bg:#0e1218;--panel:#171e28;--panel2:#10161f;--line:#35424f;--text:#f4f7fa;--muted:#c2cdd8;--accent:#afff59;--accent-ink:#16210d;--error-bg:#2b1712;--error-line:#8a4a38;--error-text:#ffc9b8;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{width:min(1180px,calc(100% - 40px));margin:auto;padding:28px 0 44px}
-.brand{display:flex;gap:14px;align-items:center;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid var(--line)}
-.name{font-weight:800;font-size:24px;letter-spacing:-.04em}
-.chip,.kicker{font:700 12px/1.4 var(--mono);letter-spacing:.09em;color:var(--accent)}
-.chip{border:1px solid #567849;padding:6px 9px;border-radius:5px;white-space:nowrap}
-.brand nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.brand nav a{color:var(--muted);text-decoration:none;font-weight:700;font-size:14.5px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel2)}
-.brand nav a:hover,.brand nav a:focus-visible{color:var(--accent);border-color:#567849}
-footer a{color:var(--accent)}
-.hero{margin:34px 0 22px}
-.kicker{margin:0 0 10px}
-h1{font-size:clamp(2rem,5.5vw,3.6rem);line-height:1.04;letter-spacing:-.05em;margin:0}
-.hero p{max-width:68ch;margin:14px 0 0;color:var(--muted)}
-.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:0 0 14px}
-.field{display:grid;gap:5px}
-.field label{font-size:13px;font-weight:700;color:var(--muted)}
-select,button{font:inherit;border-radius:7px}
-select{background:var(--panel2);color:var(--text);border:1px solid #5b6b7a;padding:9px 11px;min-height:44px}
-button{border:1px solid #5b6b7a;background:var(--panel);color:var(--text);padding:9px 16px;min-height:44px;font-weight:700;cursor:pointer}
-button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-button:hover{filter:brightness(1.12)}
-button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.hint{color:var(--muted);font-size:13.5px;margin:0 0 14px}
-.hint kbd{font:700 12px var(--mono);background:var(--panel);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:1px 5px}
-.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:start}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:0}
-.card h2{font:700 13px/1.5 var(--mono);letter-spacing:.03em;margin:0;padding:12px 16px;border-bottom:1px solid var(--line);background:#1d2632}
-.card h2 label{cursor:pointer}
-textarea{display:block;width:100%;min-height:440px;resize:vertical;border:0;background:var(--panel2);color:#e8eff7;padding:16px;font:14.5px/1.65 var(--mono);tab-size:2}
-pre.out{margin:0;padding:16px;min-height:440px;max-height:70vh;overflow:auto;background:var(--panel2);color:#e8eff7;font:14.5px/1.65 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
-pre.out:empty::before{content:"(sin salida todavía)";color:var(--muted)}
-.error{display:none;margin:14px 0 0;padding:12px 16px;border:1px solid var(--error-line);border-radius:9px;background:var(--error-bg);color:var(--error-text);font:600 14.5px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
-.error.show{display:block}
-.status{margin:10px 0 0;color:var(--muted);font:600 13px var(--mono);min-height:1.4em}
-.notes{margin-top:22px;color:var(--muted);font-size:14.5px;max-width:78ch}
-.notes strong{color:var(--text)}
-footer{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted)}
-@media(max-width:760px){
-  main{width:calc(100% - 28px);padding:20px 0 32px}
-  .hero{margin:24px 0 18px}
-  .grid{grid-template-columns:1fr}
-  textarea{min-height:320px;font-size:13.5px}
-  pre.out{min-height:180px;font-size:13.5px}
-  .controls .field{flex:1 1 100%}
-  .controls select{width:100%}
-  .controls button{flex:1}
-}
-.logo-nombre{display:inline-flex;align-items:center;gap:9px}.logo-brakvo{width:42px;height:42px;border-radius:10px;background:#fff;object-fit:contain;flex:none}.logo-brakvo.grande{width:56px;height:56px;border-radius:13px}
-</style>
-<meta name="theme-color" content="#0e1218">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<style id="brakvo-compacto">
-/* Páginas cortas estilo Tienda + botón Atrás (orden de Israel) */
-main{width:min(880px,calc(100% - 24px))!important;padding:12px 0 24px!important}
-.brakvo-backbar{display:flex;align-items:center;gap:10px;margin:0 0 10px}
-.brakvo-back{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px!important;border-radius:999px!important;border:1px solid var(--line,#35424f)!important;background:var(--panel,#171e28)!important;color:var(--text,#f4f7fa)!important;font:800 .95rem system-ui,sans-serif!important;cursor:pointer;text-decoration:none}
-.brakvo-back:hover{filter:brightness(1.15)}
-.brakvo-backbar .brakvo-marca{font-weight:900;font-size:1.05rem}
-header,.brand{flex-wrap:wrap!important;gap:8px!important;padding-bottom:8px!important}
-header img,.logo-brakvo{width:38px!important;height:38px!important;border-radius:10px!important}
-header nav,.brand nav,nav[aria-label]{flex-wrap:nowrap!important;overflow-x:auto;max-width:100%;scrollbar-width:none;padding-bottom:2px}
-header nav::-webkit-scrollbar,.brand nav::-webkit-scrollbar{display:none}
-header nav a,.brand nav a,nav[aria-label] a{flex:none;white-space:nowrap}
-header nav a:nth-of-type(n+6),.brand nav a:nth-of-type(n+6){display:none!important}
-h1{font-size:clamp(1.5rem,6vw,2.15rem)!important;line-height:1.08!important}
-h2{font-size:1.15rem!important;margin:18px 0 8px!important}
-.hero{margin:12px 0 10px!important}
-.hero p,.intro,.sub,.lema{margin:6px 0!important}
-.owner{font-size:.82rem!important}
-.card,.panel,section.panel,.tarjeta{padding:14px!important;border-radius:14px!important}
-.rejilla,.grid,.versiones,.planes,.cloud-grid,.faq{gap:10px!important}
-.tarjeta .emoji{font-size:1.5rem!important;line-height:1.1}
-.tarjeta p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-details.bacc{background:var(--panel,#171e28);border:1px solid var(--line,#35424f);border-radius:14px;padding:0 14px;margin-top:12px}
-details.bacc>summary{cursor:pointer;font-weight:900;font-size:1.05rem;padding:13px 0;list-style:none}
-details.bacc>summary::-webkit-details-marker{display:none}
-details.bacc>summary::after{content:" ▸";opacity:.75}
-details.bacc[open]>summary::after{content:" ▾"}
-details.bacc>*:last-child{margin-bottom:14px}
-footer{margin-top:18px!important;padding:12px 0!important;font-size:.82rem!important}
-pre{padding:11px!important}
-@media(max-width:640px){main{width:calc(100% - 20px)!important}.tarjeta p{-webkit-line-clamp:2}}
-</style>
-<style id="brakvo-logo-centrado">
-.brakvo-top{position:relative;display:flex;justify-content:center;align-items:center;min-height:76px;max-width:920px;margin:0 auto 8px;padding:8px 92px;box-sizing:border-box}
-.brakvo-home-logo{display:flex;justify-content:center;align-items:center;text-decoration:none;line-height:0}
-.brakvo-home-logo img{width:auto!important;height:62px!important;max-width:150px;object-fit:contain;border-radius:14px!important;background:transparent!important}
-.brakvo-back-top{position:absolute;left:0;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.08);color:inherit;border:1px solid rgba(201,168,76,.65);border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
-.brakvo-back-top:hover{border-color:#c9a84c}
-header,.brand,.barra{justify-content:center!important;text-align:center!important}
-header nav,.brand nav,.barra .derecha{justify-content:center!important;margin-left:0!important;margin-right:0!important}
-@media(max-width:560px){.brakvo-top{padding:8px 78px;min-height:68px}.brakvo-home-logo img{height:54px!important}.brakvo-back-top{padding:6px 10px;font-size:13px}}
-</style>
-</head>
-<body>
+:root{color-scheme:dark;--bg:#070b12;--panel:#101826;--line:#26374d;--text:#f4f7fa;--muted:#b9c7d8;--accent:#afff59;--gold:#ffc94d;--ink:#16210d}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:22px 14px;
+background:radial-gradient(900px 480px at 50% -120px,#16324f 0%,var(--bg) 60%);color:var(--text);
+font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(460px,100%);text-align:center}
+.logo{display:inline-flex;line-height:0}.logo img{height:70px;width:auto;max-width:190px;object-fit:contain;border-radius:16px;filter:drop-shadow(0 8px 24px rgba(255,201,77,.25))}
+.eyebrow{margin:16px 0 6px;color:#67e8f9;font-size:.78rem;font-weight:950;letter-spacing:.16em;text-transform:uppercase}
+h1{font-size:clamp(2.15rem,9vw,3.15rem);line-height:.98;letter-spacing:-.045em;margin:0;text-wrap:balance}
+h1 .revolucion{background:linear-gradient(92deg,#fff 0%,var(--gold) 48%,var(--accent) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 18px rgba(255,201,77,.22))}
+.sub{color:var(--muted);margin:13px auto 14px;max-width:410px;font-size:1.02rem;text-wrap:balance}
+.sub b{color:var(--text)}
+.pruebas{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:0 0 17px}
+.pruebas span{border:1px solid rgba(175,255,89,.35);background:rgba(175,255,89,.08);color:#dcffb8;border-radius:999px;padding:5px 10px;font-size:.82rem;font-weight:900}
+.comparativa{margin:0 0 17px;border:1px solid rgba(255,201,77,.45);background:linear-gradient(160deg,rgba(255,201,77,.13),rgba(175,255,89,.07));border-radius:18px;padding:15px;text-align:left}
+.comparativa h2{margin:0 0 4px;font-size:1.05rem;line-height:1.25}.comparativa p{margin:0;color:var(--muted);font-size:.9rem}
+.pesos{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}.peso{border:1px solid var(--line);border-radius:14px;padding:11px;background:rgba(6,11,19,.55)}
+.peso b{display:block;font-size:1.35rem;line-height:1.1}.peso span{color:var(--muted);font-size:.82rem}.peso.brakvo{border-color:rgba(175,255,89,.65)}.peso.brakvo b{color:var(--accent)}
+.comparativa .cierre{color:var(--text);font-weight:900}.comparativa small{display:block;margin-top:7px;color:var(--muted);font-size:.75rem;line-height:1.4}
+.tarjeta{background:linear-gradient(160deg,var(--panel),#0b1220);border:1px solid var(--line);border-radius:20px;padding:20px 18px;text-align:left}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.tabs button{min-height:46px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-weight:900;cursor:pointer}
+.tabs button.activo{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+label{display:block;font-weight:800;font-size:.92rem;margin:12px 0 5px}
+input{width:100%;min-height:52px;border-radius:13px;border:1px solid var(--line);background:#060b13;color:var(--text);padding:12px 14px;font-size:1rem}
+input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.primario{width:100%;min-height:54px;margin-top:18px;border:0;border-radius:999px;background:var(--accent);color:var(--ink);font-weight:950;font-size:1.05rem;cursor:pointer}
+.primario:disabled{opacity:.55}
+.inicio-botones{display:grid;gap:10px}.inicio-botones .primario{margin-top:0}.secundario{width:100%;min-height:54px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text);font-weight:950;font-size:1.05rem;cursor:pointer}
+.google{width:100%;min-height:52px;margin-top:10px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#1f2937;font-weight:900;cursor:pointer}
+.o{display:flex;align-items:center;gap:12px;color:var(--muted);margin:16px 0 2px;font-size:.9rem}
+.o:before,.o:after{content:"";flex:1;border-top:1px solid var(--line)}
+.enlace{display:block;width:100%;margin-top:14px;background:none;border:0;color:var(--accent);font-weight:800;cursor:pointer;text-align:center}
+#estado{min-height:1.5em;margin:14px 0 0;text-align:center;font-weight:800;color:var(--gold)}
+#estado.ok{color:var(--accent)}
+.nota{color:var(--muted);font-size:.86rem;text-align:center;margin:14px 0 0}
+.oculto{display:none!important}
+#reg-google{display:flex;justify-content:center;margin-top:10px}
+</style><link rel="stylesheet" href="organizado.css"></head><body>
 <main>
-<div class="brakvo-top"><a class="brakvo-home-logo" href="./" aria-label="Brakvo — página principal"><img src="logo-mini.webp" alt="Logo oficial de Brakvo"></a></div>
+<span class="logo" aria-label="Brakvo"><img src="logo.png" alt="Brakvo"></span>
+<p class="eyebrow">El único lenguaje que crea, no que carga</p>
+<h1>La <span class="revolucion">revolución</span> de la programación</h1>
+<p class="sub">Los números crean personajes y juegos completos <b>hasta 8× más livianos</b>. En español o inglés, desde cualquier dispositivo.</p>
+<div class="pruebas" aria-label="Ventajas de Brakvo"><span>75 módulos listos hoy</span><span>Cero assets pesados</span><span>Empieza gratis</span></div>
+<section class="comparativa" aria-label="Comparación de peso Brakvo y Java">
+<h2>Un personaje completo. El mismo resultado final. Otro peso.</h2>
+<p>Creado por números, vivo por dentro y sin assets:</p>
+<div class="pesos">
+<div class="peso brakvo"><span>BRAKVO</span><b>0.066 MB</b><span>66 KB · abre en tu navegador</span></div>
+<div class="peso"><span>JAVA</span><b>~37 MB</b><span>solo su máquina virtual mínima</span></div>
+</div>
+<p class="cierre">≈1,600× menos peso pa’ bajar y verlo. Brakvo crea; Java carga.</p>
+<p class="cierre" style="margin-top:9px;color:var(--gold);font-size:1.08rem">🔥 Esto va a cambiar la programación para siempre.</p>
+<small>Comparación de descarga: personaje Brakvo medido contra runtime Java mínimo. Si Java ya está instalado, la ventaja medida en assets fue 8×.</small>
+</section>
+<section class="comparativa" aria-label="Brakvo en CMD, PowerShell y Terminal">
+<h2>⌨️ También en la pantalla negra: CMD, PowerShell y Terminal</h2>
+<p><b>Windows:</b> CMD y PowerShell · <b>macOS y Linux:</b> Terminal · <b>Android:</b> Termux · y en el navegador, sin instalar nada.</p>
+<p style="margin-top:9px"><code>brakvo consola</code> — escribe Brakvo línea a línea<br><code>brakvo ejecutar hola.brakvo</code> — corre tu programa<br><code>brakvo sistema</code> — tu sistema operativo y cómo usarlo</p>
+<p class="cierre" style="margin-top:9px">El mismo Brakvo en todos los sistemas operativos. 🔥</p>
+</section>
+<section class="tarjeta" aria-label="Registro Brakvo">
+<div class="inicio-botones" id="inicio-botones">
+<button type="button" class="primario" id="btn-crear">Crear mi perfil gratis</button>
+<button type="button" class="secundario" id="btn-entrar">Entrar</button>
+<a class="secundario" href="inicio.html" style="display:block;line-height:54px;text-align:center;text-decoration:none">👀 Ver Brakvo libre</a>
+<p class="nota" style="margin:2px 0 0">👀 Todo libre sin registro. Perfil gratis solo pa’ comprar y vender.</p>
+</div>
+<div class="tabs oculto" id="tabs" role="tablist">
+<button type="button" id="tab-registro" class="activo">Crear cuenta</button>
+<button type="button" id="tab-entrar">Entrar</button>
+</div>
 
-  <header class="brand">
-    <nav aria-label="Enlaces de Brakvo">
-      <a href="aprende.html">Aprende gratis</a>
-      <a href="juegos.html">🎮 Juegos</a>
-      <a href="consola.html">🕹️ Consola</a>
-      <a href="librerias.html">📚 Librerías</a>
-      <a href="tienda.html">🛒 Tienda 85/15</a>
-      <a href="precios.html">Precios</a>
-      <a href="cloud.html">Cloud</a>
-      <a href="descargar.html">Descargar</a>
-      <a href="https://github.com/shaseypr/Brakvo">GitHub</a>
-      <span class="chip">0.4.0-dev.1 · playground JS</span>
-    </nav>
-  </header>
+<form id="form-registro" class="oculto" novalidate>
+<label for="r-nombre">Tu nombre</label>
+<input id="r-nombre" autocomplete="name" maxlength="120" placeholder="Tu nombre" required>
+<label for="r-email">Tu email</label>
+<input id="r-email" type="email" autocomplete="email" maxlength="160" placeholder="tu@email.com" required>
+<label for="r-clave">Crea tu clave</label>
+<input id="r-clave" type="password" autocomplete="new-password" minlength="6" maxlength="128" placeholder="Mínimo 6 caracteres" required>
+<input id="r-web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+<button class="primario" id="r-enviar" type="submit">Crear mi cuenta gratis</button>
 
-  <section class="hero">
-    <p class="kicker">PLAYGROUND / SIN SERVIDOR</p>
-    <h1>Programa en español o inglés.<br>Ejecuta aquí mismo.</h1>
-    <p>Edita el código, escoge un ejemplo y dale a <strong>Ejecutar</strong>. Sin instalar nada.</p>
-  </section>
+</form>
 
-  <div class="controls">
-    <div class="field">
-      <label for="example">Ejemplo</label>
-      <select id="example"></select>
-    </div>
-    <button type="button" class="primary" id="run">▶ Ejecutar</button>
-    <button type="button" id="clear">Limpiar salida</button>
-  </div>
-  <details class="bacc"><summary>Sintaxis y atajo</summary><p class="hint" id="editor-hint">Atajo: <kbd>Ctrl</kbd> + <kbd>Enter</kbd> (o <kbd>⌘</kbd> + <kbd>Enter</kbd>) para ejecutar. Soporta <code>funcion/fn</code>, <code>sea/let</code>, <code>si/if</code>, <code>para/for x en/in a..=b</code>, <code>segun/match</code>, <code>estructura/struct</code>, listas, mapas, interpolación <code>${...}</code>, <code>intenta/captura</code> y más.</p></details>
+<form id="form-entrar" class="oculto" novalidate>
+<label for="e-email">Tu email</label>
+<input id="e-email" type="email" autocomplete="email" maxlength="160" placeholder="tu@email.com" required>
+<label for="e-clave">Tu clave</label>
+<input id="e-clave" type="password" autocomplete="current-password" maxlength="128" placeholder="Tu clave" required>
+<button class="primario" id="e-enviar" type="submit">Entrar a Brakvo</button>
+<button class="enlace" type="button" id="ir-recuperar">¿Olvidaste tu clave?</button>
+</form>
 
-  <div class="grid">
-    <section class="card" aria-labelledby="editor-title">
-      <h2 id="editor-title"><label for="editor">codigo.brakvo</label></h2>
-      <textarea id="editor" aria-describedby="editor-hint" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off">// brakvo:es
-estructura Persona {
-  nombre: texto,
-  edad: entero
-}
+<form id="form-recuperar" class="oculto" novalidate>
+<label for="p-email">Tu email</label>
+<input id="p-email" type="email" autocomplete="email" maxlength="160" placeholder="tu@email.com" required>
+<button class="primario" id="p-enviar" type="submit">Enviarme el enlace</button>
+<button class="enlace" type="button" id="volver-entrar">← Volver a entrar</button>
+</form>
 
-funcion fib(n) {
-  si n &lt; 2 { retorna n }
-  retorna fib(n - 1) + fib(n - 2)
-}
+<form id="form-nueva" class="oculto" novalidate>
+<label for="n-clave">Tu clave nueva</label>
+<input id="n-clave" type="password" autocomplete="new-password" minlength="6" maxlength="128" placeholder="Mínimo 6 caracteres" required>
+<button class="primario" id="n-enviar" type="submit">Guardar clave y entrar</button>
+</form>
 
-sea ana = Persona{ nombre: "Ana", edad: 30 }
-imprimir("Hola ${ana.nombre}, tienes ${ana.edad} años")
-imprimir("fib(10) = ${fib(10)}")
+<div id="bloque-google">
+<div class="o"><span>o, si quieres</span></div>
+<div id="reg-google"></div>
+<button class="google" type="button" id="btn-google">G&nbsp;&nbsp;Continuar con Google</button>
+</div>
+<p id="estado" role="status" aria-live="polite"></p>
+</section>
 
-segun fib(6) {
-  cuando 8 { imprimir("segun: ocho") }
-  sino { imprimir("segun: otro") }
-}
-
-para i en 1..=3 {
-  imprimir("vuelta ${i}")
-}</textarea>
-    </section>
-
-    <section class="card" aria-labelledby="output-title">
-      <h2 id="output-title">Salida</h2>
-      <pre class="out" id="output" aria-live="polite" aria-label="Salida del programa"></pre>
-    </section>
-  </div>
-
-  <p class="error" id="error" role="alert"></p>
-  <p class="status" id="status" role="status"></p>
-
-  <details class="bacc"><summary>Alcance honesto del playground</summary>
-    <p><strong>Alcance honesto:</strong> esto es un intérprete JavaScript de un subconjunto de Brakvo para probar código al instante. No aplica los tipos estáticos ni todas las reglas de seguridad de la CLI en Go, que sigue siendo la referencia completa del lenguaje; por ejemplo, aquí <code>7/2</code> da <code>3.5</code> (usa <code>entero(7/2)</code> para truncar). Por seguridad del navegador corre con límites de pasos, recursión y tamaño de salida, y sin acceso a archivos ni red.</p>
-  </details>
-
-  <footer>Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico. © 2026 Israel Requena Arzuaga. Todos los derechos reservados. <a href="precios.html">Precios: gratis para personas, Cloud por uso</a> · <a href="landing.html">🚀 Landing generada por Brakvo</a>.</footer>
-</main>
-<noscript><p style="padding:0 20px">Este playground necesita JavaScript para ejecutar código Brakvo en el navegador.</p></noscript>
-
-<script src="brakvo-engine.js"></script>
-
+<nav id="ejemplos-verificados" aria-label="Ejemplos y guía Brakvo" style="text-align:center;font-size:.85rem;opacity:.85;margin:1rem 0 .5rem">
+<a href="/ejemplos/">5,208 ejemplos Brakvo verificados</a> · <a href="/llms.txt">Guía pa' IA (llms.txt)</a> · <a href="/ejemplos/dataset.jsonl">Dataset ES/EN</a>
+</nav>
+<footer style="text-align:center;font-size:.82rem;color:var(--muted);margin:.5rem 0 0">© 2026 Israel Requena Arzuaga · <a href="/licencia.html" style="color:var(--accent)">Licencia Propietaria Brakvo</a> — no es MIT ni código abierto. Uso gratis pa’ crear y vender tus programas EN Brakvo.</footer>
+<nav aria-label="Brakvo" style="margin:18px auto 0;max-width:460px;font-size:.9rem;line-height:2"><a href="/que-es-brakvo.html" style="color:#afff59">¿Qué es Brakvo?</a> · <a href="/programar-en-espanol.html" style="color:#afff59">Programar en español</a> · <a href="/crear-juego-sin-assets.html" style="color:#afff59">Crear juego sin assets</a> · <a href="/benchmark.html" style="color:#afff59">Benchmark</a> · <a href="/prensa.html" style="color:#afff59">Prensa</a></nav></main>
 <script>
 'use strict';
-(function () {
-  if (typeof document === 'undefined') return;
-  var playground = globalThis.BrakvoPlayground;
-  var editor = document.getElementById('editor');
-  var output = document.getElementById('output');
-  var errorBox = document.getElementById('error');
-  var status = document.getElementById('status');
-  var select = document.getElementById('example');
-  var runButton = document.getElementById('run');
-  var clearButton = document.getElementById('clear');
-  if (!playground || !editor || !output || !select) return;
-
-  playground.examples.forEach(function (example) {
-    var option = document.createElement('option');
-    option.value = example.id;
-    option.textContent = example.label;
-    select.appendChild(option);
-  });
-  editor.value = playground.examples[0].code;
-
-  function run() {
-    var started = performance.now();
-    var result = playground.runBrakvo(editor.value);
-    var elapsed = Math.max(0, Math.round(performance.now() - started));
-    output.textContent = result.output;
-    if (result.error) {
-      errorBox.textContent = 'Error: ' + result.error;
-      errorBox.classList.add('show');
-      status.textContent = 'Terminó con error en ' + elapsed + ' ms.';
-    } else {
-      errorBox.textContent = '';
-      errorBox.classList.remove('show');
-      status.textContent = 'Listo en ' + elapsed + ' ms · ' +
-        (result.output ? result.output.replace(/\n$/, '').split('\n').length + ' línea(s) de salida.' : 'sin salida.');
-    }
-  }
-
-  select.addEventListener('change', function () {
-    var chosen = playground.examples.find(function (example) { return example.id === select.value; });
-    if (chosen) {
-      editor.value = chosen.code;
-      run();
-      editor.focus();
-    }
-  });
-  runButton.addEventListener('click', run);
-  clearButton.addEventListener('click', function () {
-    output.textContent = '';
-    errorBox.textContent = '';
-    errorBox.classList.remove('show');
-    status.textContent = '';
-    editor.focus();
-  });
-  editor.addEventListener('keydown', function (event) {
-    if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
-      event.preventDefault();
-      run();
-    }
-  });
-
-  run();
-})();
+var API='https://brakvo-cloud.shaseytheproducer.workers.dev';
+var estado=document.getElementById('estado');
+function decir(t,ok){estado.textContent=t;estado.className=ok?'ok':'';}
+function mostrar(id){
+ document.getElementById('inicio-botones').classList.add('oculto');
+ document.getElementById('tabs').classList.remove('oculto');
+ ['form-registro','form-entrar','form-recuperar','form-nueva'].forEach(function(f){
+  document.getElementById(f).classList.toggle('oculto',f!==id);});
+ document.getElementById('tab-registro').classList.toggle('activo',id==='form-registro');
+ document.getElementById('tab-entrar').classList.toggle('activo',id!=='form-registro');
+ document.getElementById('bloque-google').classList.toggle('oculto',id==='form-nueva');
+}
+function cuentaGuardada(){try{return JSON.parse(localStorage.getItem('brakvo_cuenta')||'null');}catch(e){return null;}}
+function pintarSesion(){
+ var c=cuentaGuardada();
+ if(!(c&&(c.sesion||c.email||c.proveedor==='vip'||c.proveedor==='google')))return;
+ var nombre=String(c.nombre||c.email||'').trim().split(/\s+/)[0];
+ var caja=document.getElementById('inicio-botones');
+ caja.innerHTML='<p class="nota" style="margin:0;font-size:1rem;color:var(--text);font-weight:900">👋 Hola'+(nombre?', '+nombre.replace(/[&<>"]/g,''):'')+'. Ya entraste.</p>'+
+  '<a class="primario" href="perfil.html" style="display:block;line-height:54px;text-align:center;text-decoration:none">👤 Mi panel</a>'+
+  '<a class="secundario" href="inicio.html" style="display:block;line-height:54px;text-align:center;text-decoration:none">👀 Ver Brakvo</a>'+
+  '<button type="button" class="secundario" id="btn-salir">Salir</button>';
+ document.getElementById('bloque-google').classList.add('oculto');
+ document.getElementById('btn-salir').onclick=function(){
+  try{localStorage.removeItem('brakvo_cuenta');sessionStorage.removeItem('brakvo_ver_libre');}catch(e){}
+  location.reload();
+ };
+}
+pintarSesion();
+var _bc=document.getElementById('btn-crear');if(_bc)_bc.onclick=function(){mostrar('form-registro');decir('');document.getElementById('r-nombre').focus();};
+var _be=document.getElementById('btn-entrar');if(_be)_be.onclick=function(){mostrar('form-entrar');decir('');document.getElementById('e-email').focus();};
+document.getElementById('tab-registro').onclick=function(){mostrar('form-registro');decir('');};
+document.getElementById('tab-entrar').onclick=function(){mostrar('form-entrar');decir('');};
+document.getElementById('ir-recuperar').onclick=function(){mostrar('form-recuperar');decir('');};
+document.getElementById('volver-entrar').onclick=function(){mostrar('form-entrar');decir('');};
+function guardar(j,proveedor){
+ try{localStorage.setItem('brakvo_cuenta',JSON.stringify({nombre:j.nombre||'',email:j.email||'',proveedor:proveedor||'normal',sesion:j.sesion||'',desde:new Date().toISOString()}));}catch(e){}
+}
+function entrarSegunda(j,proveedor){
+ guardar(j,proveedor);decir('✅ Entrando…',true);
+ var volver=new URLSearchParams(location.search).get('volver')||'';
+ if(!/^\/[a-z0-9._\/-]*(\?[^#]*)?$/i.test(volver)||volver.indexOf('//')===0)volver='inicio.html';
+ setTimeout(function(){location.href=volver;},700);
+}
+function post(ruta,datos){
+ return fetch(API+ruta,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(datos)})
+  .then(function(r){return r.json();});
+}
+function conectar(formId,btnId,fn){
+ document.getElementById(formId).addEventListener('submit',function(ev){
+  ev.preventDefault();var btn=document.getElementById(btnId);btn.disabled=true;
+  fn().then(function(j){btn.disabled=false;return j;})
+   .catch(function(){btn.disabled=false;decir('Sin conexión con Brakvo Cloud. Intenta otra vez.');});
+ });
+}
+conectar('form-registro','r-enviar',function(){
+ var nombre=document.getElementById('r-nombre').value.trim();
+ var email=document.getElementById('r-email').value.trim().toLowerCase();
+ var clave=document.getElementById('r-clave').value;
+ if(nombre.length<2){decir('Pon tu nombre.');return Promise.resolve();}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){decir('Pon un email válido.');return Promise.resolve();}
+ if(clave.length<6){decir('Tu clave debe tener mínimo 6 caracteres.');return Promise.resolve();}
+ decir('Creando tu cuenta…',true);
+ return post('/cuenta/registro',{nombre:nombre,email:email,clave:clave,sitio_web:document.getElementById('r-web').value})
+  .then(function(j){if(j&&j.ok)entrarSegunda(j,'normal');else decir((j&&j.error)||'No se pudo registrar.');});
+});
+conectar('form-entrar','e-enviar',function(){
+ decir('Entrando…',true);
+ return post('/cuenta/entrar',{email:document.getElementById('e-email').value.trim().toLowerCase(),
+  clave:document.getElementById('e-clave').value})
+  .then(function(j){if(j&&j.ok)entrarSegunda(j,'normal');else decir((j&&j.error)||'Email o clave incorrecta.');});
+});
+conectar('form-recuperar','p-enviar',function(){
+ decir('Enviando…',true);
+ return post('/cuenta/recuperar',{email:document.getElementById('p-email').value.trim().toLowerCase()})
+  .then(function(j){decir('✅ '+((j&&j.aviso)||'Revisa tu email.'),true);});
+});
+var params=new URLSearchParams(location.search);
+var tokenRecuperar=params.get('recuperar')||'';
+if(tokenRecuperar){mostrar('form-nueva');decir('Crea tu clave nueva.',true);}
+conectar('form-nueva','n-enviar',function(){
+ var clave=document.getElementById('n-clave').value;
+ if(clave.length<6){decir('Tu clave nueva debe tener mínimo 6 caracteres.');return Promise.resolve();}
+ return post('/cuenta/restablecer',{token:tokenRecuperar,clave:clave})
+  .then(function(j){if(j&&j.ok)entrarSegunda(j,'normal');else decir((j&&j.error)||'Enlace vencido.');});
+});
+// VIP del dueño: enlace privado sin clave. El token se manda una vez al
+// servidor, se borra de la barra de direcciones y nunca se guarda en claro.
+var tokenVip=params.get('vip')||'';
+if(tokenVip){
+ decir('👑 Entrando VIP…',true);
+ try{history.replaceState(null,'',location.pathname);}catch(e){}
+ post('/cuenta/vip',{token:tokenVip}).then(function(j){
+  if(j&&j.ok)entrarSegunda(j,'vip');else decir((j&&j.error)||'Enlace VIP inválido.');
+ }).catch(function(){decir('Sin conexión. Intenta otra vez con tu enlace VIP.');});
+}
+var tokenVerificar=params.get('verificar')||'';
+if(tokenVerificar){
+ decir('Confirmando tu email…',true);
+ post('/cuenta/verificar',{token:tokenVerificar}).then(function(j){
+  if(j&&j.ok)entrarSegunda(j,'normal');else decir((j&&j.error)||'Enlace vencido. Entra con tu clave.');
+ }).catch(function(){decir('Sin conexión. Entra con tu clave.');});
+}
+// Google (Gmail): botón oficial solo si el servidor tiene GOOGLE_CLIENT_ID.
+var btnGoogle=document.getElementById('btn-google');
+btnGoogle.onclick=function(){decir('Google todavía no está activado en Brakvo. Regístrate normal arriba: toma 10 segundos.');};
+fetch(API+'/tienda/registro-config').then(function(r){return r.json();}).then(function(cfg){
+ if(!cfg||!cfg.google_client_id)return;
+ var s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;
+ s.onload=function(){
+  if(!window.google||!google.accounts)return;
+  google.accounts.id.initialize({client_id:cfg.google_client_id,callback:function(resp){
+   decir('Verificando tu cuenta de Google…',true);
+   post('/tienda/registro-google',{credencial:resp.credential}).then(function(j){
+    if(j&&j.ok)entrarSegunda(j,'google');else decir((j&&j.error)||'No se pudo entrar con Google.');
+   }).catch(function(){decir('Sin conexión. Regístrate normal.');});
+  }});
+  btnGoogle.style.display='none';
+  google.accounts.id.renderButton(document.getElementById('reg-google'),
+   {theme:'filled_black',size:'large',text:'continue_with',shape:'pill',locale:'es',width:320});
+ };
+ document.head.appendChild(s);
+}).catch(function(){});
 </script>
-<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(function(){});</script>
-<p style="text-align:center;font-size:.8rem;opacity:.75;padding:10px 16px;margin:0">Conteo anónimo agregado: contamos visitas y ejecuciones en la web, sin datos personales ni rastreo oculto.</p><script src="stats.js" defer></script>
-</body>
-</html>
+<script src="stats.js" defer></script>
+<script src="organizado.js" defer></script></body></html>

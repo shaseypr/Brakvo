@@ -1,0 +1,86 @@
+// brakvo:es
+// modulo: cache | cache | funciones: cache_nueva=new_cache,poner=put,obtener=get,tiene=has,tamano=size,claves_orden=keys_in_order
+// Cache LRU pequena: al pasar el limite sale la clave menos usada.
+
+funcion cache_nueva(limite) {
+    sea maximo = limite
+    si maximo < 1 { maximo = 1 }
+    retorna {"limite": maximo, "orden": [], "datos": {}}
+}
+
+funcion _sin_clave(lista, clave) {
+    sea salida = []
+    para x en lista {
+        si x != clave { agregar(salida, x) }
+    }
+    retorna salida
+}
+
+funcion poner(cache, clave, valor) {
+    sea datos = cache["datos"]
+    datos[clave] = valor
+    sea orden = _sin_clave(cache["orden"], clave)
+    agregar(orden, clave)
+    mientras largo(orden) > cache["limite"] {
+        sea vieja = orden[0]
+        orden = orden[1..largo(orden)]
+        sea nuevos = {}
+        para k en claves(datos) {
+            si k != vieja { nuevos[k] = datos[k] }
+        }
+        datos = nuevos
+    }
+    cache["orden"] = orden
+    cache["datos"] = datos
+    retorna cache
+}
+
+funcion obtener(cache, clave) {
+    si !(clave en cache["datos"]) { retorna nulo }
+    sea orden = _sin_clave(cache["orden"], clave)
+    agregar(orden, clave)
+    cache["orden"] = orden
+    retorna cache["datos"][clave]
+}
+
+funcion tiene(cache, clave) {
+    retorna clave en cache["datos"]
+}
+
+funcion tamano(cache) {
+    retorna largo(cache["orden"])
+}
+
+funcion claves_orden(cache) {
+    retorna cache["orden"]
+}
+
+sea new_cache = cache_nueva
+sea put = poner
+sea get = obtener
+sea has = tiene
+sea size = tamano
+sea keys_in_order = claves_orden
+
+prueba "cache" {
+    sea c = cache_nueva(2)
+    poner(c, "a", 1)
+    poner(c, "b", 2)
+    afirma obtener(c, "a") == 1
+    poner(c, "c", 3)
+    afirma tiene(c, "b") == falso
+    afirma tiene(c, "a") == verdadero
+    afirma obtener(c, "c") == 3
+    afirma obtener(c, "zzz") == nulo
+    afirma tamano(c) == 2
+    afirma claves_orden(c) == ["a", "c"]
+    poner(c, "a", 10)
+    afirma obtener(c, "a") == 10
+    afirma tamano(c) == 2
+    sea d = new_cache(1)
+    put(d, "x", 5)
+    put(d, "y", 6)
+    afirma has(d, "x") == falso
+    afirma get(d, "y") == 6
+    afirma size(d) == 1
+}

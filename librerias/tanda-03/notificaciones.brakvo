@@ -1,0 +1,65 @@
+// brakvo:es
+// modulo: notificaciones | notifications | funciones: cola_nueva=new_queue,avisar=notify,sin_leer=unread,marcar_leidas=mark_read,resumen=summary
+// Notificaciones en cola con tipo y estado de lectura.
+
+funcion cola_nueva() {
+    retorna {"avisos": []}
+}
+
+funcion avisar(cola, tipo, mensaje) {
+    sea lista = cola["avisos"]
+    agregar(lista, {"tipo": tipo, "mensaje": mensaje, "leida": falso})
+    cola["avisos"] = lista
+    retorna largo(lista)
+}
+
+funcion sin_leer(cola) {
+    sea total = 0
+    para aviso en cola["avisos"] {
+        si !aviso["leida"] { total = total + 1 }
+    }
+    retorna total
+}
+
+funcion marcar_leidas(cola) {
+    sea marcadas = 0
+    para aviso en cola["avisos"] {
+        si !aviso["leida"] {
+            aviso["leida"] = verdadero
+            marcadas = marcadas + 1
+        }
+    }
+    retorna marcadas
+}
+
+funcion resumen(cola) {
+    sea pendientes = sin_leer(cola)
+    si pendientes == 0 {
+        retorna "Sin notificaciones nuevas"
+    }
+    retorna texto(pendientes) + " notificacion(es) sin leer"
+}
+
+sea new_queue = cola_nueva
+sea notify = avisar
+sea unread = sin_leer
+sea mark_read = marcar_leidas
+sea summary = resumen
+
+prueba "notificaciones" {
+    sea cola = cola_nueva()
+    afirma sin_leer(cola) == 0
+    afirma resumen(cola) == "Sin notificaciones nuevas"
+    avisar(cola, "venta", "Vendiste KAIRO")
+    avisar(cola, "sistema", "Actualizacion lista")
+    afirma sin_leer(cola) == 2
+    afirma resumen(cola) == "2 notificacion(es) sin leer"
+    afirma marcar_leidas(cola) == 2
+    afirma sin_leer(cola) == 0
+    afirma marcar_leidas(cola) == 0
+    sea q = new_queue()
+    notify(q, "info", "hola")
+    afirma unread(q) == 1
+    afirma mark_read(q) == 1
+    afirma summary(q) == "Sin notificaciones nuevas"
+}

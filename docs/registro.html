@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="es">
+<head>
+<script src="gate.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brakvo Registro — librerías que crean con matemáticas</title>
+<meta name="description" content="Registro Brakvo: catálogo escalable de librerías en español o inglés, generador de paquetes y núcleo de gráficas matemáticas sin assets. Brakvo crea, no carga.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#081c34">
+<style>
+:root{--bg:#07182b;--panel:#0d2440;--text:#f2f7ff;--muted:#b9d6ee;--accent:#35d3ff;--gold:#f5b921;--green:#22c55e;--line:#1d4d79}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#07182b,#030910);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(920px,calc(100% - 24px));margin:auto;padding:16px 0 40px}
+.logo{display:block;margin:0 auto;width:110px}.logo img{width:110px;height:110px;object-fit:contain}
+h1{text-align:center;margin:6px 0 2px;font-size:clamp(1.6rem,5vw,2.4rem)}
+.lema{text-align:center;color:var(--gold);font-weight:800;margin:0 0 6px}
+.atras{color:var(--accent);font-weight:700;text-decoration:none}
+section{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:16px}
+h2{margin:0 0 8px}code{background:#04101f;border-radius:6px;padding:1px 6px;color:#9be7ff}
+pre{background:#04101f;border-radius:12px;padding:12px;overflow:auto;color:#d8f3ff}
+.muted{color:var(--muted)}.oro{color:var(--gold);font-weight:800}
+input,select,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:#04101f;color:var(--text);margin:4px 0 10px;font:inherit}
+button{background:var(--gold);color:#231600;border:0;border-radius:12px;padding:12px 18px;font-weight:900;cursor:pointer;font:inherit}
+button.sec{background:var(--panel);color:var(--accent);border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tarjeta{background:#081c34;border:1px solid var(--line);border-radius:14px;padding:12px}
+.tarjeta b{font-size:1.05rem}.chip{display:inline-block;border-radius:999px;padding:1px 9px;font-size:.78rem;font-weight:800}
+.listo{background:#14532d;color:#bbf7d0}.camino{background:#3b2f08;color:#fde68a}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+canvas{width:100%;border-radius:14px;border:1px solid var(--line);background:linear-gradient(180deg,#f7b267,#7ec8e3 55%,#2e6b34)}
+footer{text-align:center;color:var(--muted);margin-top:22px;font-size:.92rem}
+</style>
+<link rel="canonical" href="https://brakvo.pages.dev/registro.html">
+<link rel="stylesheet" href="organizado.css"></head>
+<body>
+<main>
+<a class="atras" href="inicio.html">← Atrás</a>
+<a class="logo" href="inicio.html"><img src="logo.png" alt="Brakvo"></a>
+<h1>Registro Brakvo</h1>
+<p class="lema">El lenguaje que crea, no que carga.</p>
+<p class="muted" style="text-align:center">Librerías en español o inglés, gráficas con fórmulas matemáticas y paquetes que nacen con un generador. Sin assets pesados. Sin servidores caros.</p>
+
+<section>
+<h2>🎯 75 módulos listos hoy · meta 1,506 en construcción</h2>
+<p><b>75 módulos listos hoy</b> en español o inglés, con <code>usar "x"</code> / <code>use "x"</code>. La <b>meta de 1,506 librerías propias está en construcción</b>: el catálogo de abajo marca «listo» solo lo que se usa hoy y «en camino» lo que todavía no. Calidad y poder por encima de cantidad: cada módulo nuestro crea el resultado completo al momento, sin cargar paquetes pesados.</p>
+<p>Superar en librerías a JavaScript y en creación gráfica a los motores pesados — <b>a nuestra manera</b>: ellos cargan modelos, texturas y animaciones de megabytes; <b>Brakvo los crea al momento con fórmulas</b>. Miles y millones de librerías sin gastar en servidores: el registro es JSON estático partido en shards, el navegador descarga solo el pedazo que necesita.</p>
+<div class="grid">
+<div class="tarjeta"><b>1 · Registro escalable</b><p class="muted">Índice pequeño siempre. Shards por categoría; si una pasa de 500 paquetes, se parte por letra. Hash sha256 por paquete.</p></div>
+<div class="tarjeta"><b>2 · Generador de paquetes</b><p class="muted">Nombre, categoría y funciones → manifiesto, módulo <code>.brakvo</code>, README y entrada del registro, en segundos.</p></div>
+<div class="tarjeta"><b>3 · Gráficas matemáticas</b><p class="muted">Terreno, árboles, rocas, tubos y cuerpos nacen de fórmulas con semilla. Mismo código, mismo mundo, cero assets.</p></div>
+<div class="tarjeta"><b>4 · Todo en uno</b><p class="muted">Juegos, apps, web, negocios, educación y nube con un solo lenguaje, en español o inglés, desde el celular.</p></div>
+</div>
+</section>
+
+<section>
+<h2>🌄 Demo viva: mundo creado con fórmulas</h2>
+<canvas id="lienzo" width="880" height="460"></canvas>
+<p id="demo-info" class="muted">Generando…</p>
+<button id="btn-mundo">🌍 Crear otro mundo (otra semilla)</button>
+<pre>usar "graficas-matematicas"
+sea mundo = graficas.terreno(semilla: 7)
+sea arbol = graficas.arbol(semilla: 3)
+sea roca  = graficas.roca(semilla: 5)
+// Sin descargar ni un solo asset.</pre>
+</section>
+
+<section>
+<h2>📚 Catálogo <span id="conteo" class="oro"></span></h2>
+<input id="buscar" type="search" placeholder="Buscar librería… ej. dinero, graficas, math">
+<div id="catalogo" class="grid"><p class="muted">Cargando registro…</p></div>
+<p class="muted">Estado <span class="chip listo">listo</span> = existe y se usa hoy. <span class="chip camino">en camino</span> = plan público, todavía no. Nada de humo.</p>
+</section>
+
+<section>
+<h2>⚖️ Brakvo vs JavaScript / motores pesados</h2>
+<table>
+<tr><th></th><th>Brakvo</th><th>JavaScript / motor pesado</th></tr>
+<tr><td><b>Personaje 3D completo</b></td><td>50 líneas, página de ~59 KB, se crea con fórmulas</td><td>Modelo + texturas + animaciones: ejemplo típico 20–200 MB que hay que descargar y cargar</td></tr>
+<tr><td><b>Idioma</b></td><td>Español o inglés, el mismo código</td><td>Inglés; traducir es trabajo aparte</td></tr>
+<tr><td><b>Librerías</b></td><td>Registro estático por shards, $0 de servidor, crece a millones</td><td>npm: millones de paquetes, pero servidor central y descargas pesadas</td></tr>
+<tr><td><b>Seguridad</b></td><td>Sandbox por defecto, permisos claros</td><td>El paquete corre con tus permisos</td></tr>
+<tr><td><b>Dónde corre</b></td><td>Celular, web, computadora, TV y nube: un solo lenguaje</td><td>Piezas distintas pa' cada sitio</td></tr>
+<tr><td><b>Arranque medido</b></td><td>Compilado: arranca y termina fib(25)+bucle de 1M en <b>4.2 ms</b>, sin runtime que cargar</td><td>Node: 86.9 ms el proceso completo (~75 ms solo arrancando); su cómputo caliente es más rápido que el intérprete Brakvo</td></tr>
+<tr><td><b>Líneas pa' lo mismo</b></td><td>Estadística completa: <b>12 líneas</b> · Tienda/dinero: <b>17</b></td><td>JavaScript sin librerías: 19 y 20 líneas pa' la misma salida</td></tr>
+</table>
+<p class="muted">Medido 2026-12-26 en la misma máquina, mediana de 7 corridas, salida idéntica verificada. La fila del personaje compara contra un ejemplo típico de asset en motor pesado, no una cifra oficial de ningún motor. Honesto completo: en cómputo puro caliente el JIT de JavaScript gana al intérprete; Brakvo gana en arranque, tamaño, idioma y líneas donde su librería hace el trabajo. Pa' cómputo pesado, Brakvo se compila.</p>
+</section>
+
+<section>
+<h2>🛠️ Crea tu paquete</h2>
+<label>Nombre en español<input id="p-es" placeholder="mi-libreria"></label>
+<label>Name in English<input id="p-en" placeholder="my-library"></label>
+<label>Categoría<select id="p-cat">
+<option value="nucleo">Núcleo</option><option value="graficas">Gráficas matemáticas</option>
+<option value="juegos">Juegos</option><option value="web">Web y apps</option>
+<option value="negocios">Negocios</option><option value="datos">Datos</option>
+<option value="educacion">Educación</option><option value="nube">Nube</option></select></label>
+<label>Descripción<input id="p-desc" placeholder="Qué hace tu librería"></label>
+<label>Funciones (es/en, separadas por coma)<input id="p-fn" placeholder="saludar/greet, sumar/add"></label>
+<button id="btn-paquete">📦 Generar paquete</button>
+<pre id="salida-paquete" hidden></pre>
+</section>
+
+<footer>Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.<br>
+Un solo lenguaje para crear cualquier cosa. Hasta juegos 3D.</footer>
+</main>
+<script src="graficas-matematicas.js"></script>
+<script src="stats.js"></script>
+<script>
+(function(){
+'use strict';
+// ---- Demo mundo procedural ----
+var semillaActual=7;
+function dibujarMundo(semilla){
+  var t0=performance.now(),G=window.BrakvoGraficas;
+  var piezas=[
+    {m:G.terreno({semilla:semilla,resolucion:44,tamano:22,altura:2.1}),color:[86,150,74],dx:0,dy:0,dz:0},
+    {m:G.arbol({semilla:semilla+2,alto:1.7}),color:[34,96,44],dx:-4.5,dy:1.1,dz:-2},
+    {m:G.arbol({semilla:semilla+9,alto:1.3}),color:[44,120,52],dx:4.8,dy:0.9,dz:-3.5},
+    {m:G.roca({semilla:semilla+4,radio:1.1}),color:[128,124,118],dx:2.6,dy:0.7,dz:2.8},
+    {m:G.roca({semilla:semilla+6,radio:0.7}),color:[110,106,100],dx:-3.2,dy:0.5,dz:3.4},
+    {m:G.revolucion([[0.01,0],[0.55,0.25],[0.42,1.1],[0.6,1.7],[0.01,2.0]],26),color:[196,140,84],dx:0.4,dy:0.8,dz:-4.6}
+  ];
+  var tris=[];
+  piezas.forEach(function(p){var pos=p.m.posiciones,nor=p.m.normales,idx=p.m.indices;
+    for(var i=0;i<idx.length;i+=3){var pts=[],prof=0,luz=0;
+      for(var k=0;k<3;k++){var v=idx[i+k]*3;
+        var x=pos[v]+p.dx,y=pos[v+1]+p.dy,z=pos[v+2]+p.dz;
+        var sx=440+(x-z)*26, sy=330-(y*30)-((x+z)*11);
+        pts.push([sx,sy]);prof+=x+z;luz+=nor[v]*-0.4+nor[v+1]*0.85+nor[v+2]*0.3;}
+      tris.push({pts:pts,prof:prof/3,luz:Math.max(0.25,Math.min(1.15,0.55+luz/3)),color:p.color});}});
+  tris.sort(function(a,b){return b.prof-a.prof});
+  var cv=document.getElementById('lienzo'),ctx=cv.getContext('2d');
+  var cielo=ctx.createLinearGradient(0,0,0,460);
+  cielo.addColorStop(0,'#f7b267');cielo.addColorStop(0.55,'#a8d8ea');cielo.addColorStop(1,'#dff3e4');
+  ctx.fillStyle=cielo;ctx.fillRect(0,0,880,460);
+  ctx.fillStyle='#fff3b0';ctx.beginPath();ctx.arc(760,80,42,0,7);ctx.fill();
+  tris.forEach(function(t){ctx.fillStyle='rgb('+t.color.map(function(c){return Math.min(255,Math.round(c*t.luz))}).join(',')+')';
+    ctx.beginPath();ctx.moveTo(t.pts[0][0],t.pts[0][1]);ctx.lineTo(t.pts[1][0],t.pts[1][1]);ctx.lineTo(t.pts[2][0],t.pts[2][1]);ctx.closePath();ctx.fill();});
+  var total=piezas.reduce(function(s,p){return s+p.m.triangulos},0);
+  var ms=Math.round(performance.now()-t0);
+  document.getElementById('demo-info').textContent=
+    'Semilla '+semilla+': terreno + 2 árboles + 2 rocas + vasija de revolución = '+total.toLocaleString()+
+    ' triángulos creados con fórmulas en '+ms+' ms. Assets descargados: 0.';
+  window.__brakvoRegistro={triangulos:total,ms:ms,semilla:semilla};
+}
+dibujarMundo(semillaActual);
+document.getElementById('btn-mundo').addEventListener('click',function(){semillaActual+=13;dibujarMundo(semillaActual)});
+
+// ---- Catálogo desde shards ----
+var todos=[];
+function pintar(filtro){
+  var caja=document.getElementById('catalogo');caja.innerHTML='';
+  var f=(filtro||'').toLowerCase();
+  var lista=todos.filter(function(p){return !f||p._buscar.indexOf(f)!==-1});
+  if(!lista.length){caja.innerHTML='<p class="muted">Nada con ese nombre todavía. Créala con el generador de abajo. 👇</p>';return}
+  // Render con tope: todas las tarjetas de golpe frenan cualquier celular.
+  var visibles=lista.slice(0,60);
+  visibles.forEach(function(p){var d=document.createElement('div');d.className='tarjeta';
+    d.innerHTML='<b>'+p.es+'</b> <span class="muted">/ '+p.en+'</span> '+
+      '<span class="chip '+(p.estado==='listo'?'listo':'camino')+'">'+p.estado+'</span>'+
+      '<p class="muted">'+p.descEs+'</p>'+(p.estado==='listo'?'<code>'+p.instalar+'</code> ':'<span class="muted">todavía no se usa</span> ')+
+      '<span class="muted">v'+p.version+(p.bytes?' · '+(p.bytes/1024).toFixed(1)+' KB':'')+'</span>';
+    caja.appendChild(d);});
+  if(lista.length>visibles.length){var nota=document.createElement('p');nota.className='muted';
+    nota.textContent='Mostrando '+visibles.length+' de '+lista.length+' librerías. Busca por nombre o tema pa\' ver las demás.';
+    caja.appendChild(nota);}
+}
+fetch('registro/indice.json').then(function(r){return r.json()}).then(function(indice){
+  document.getElementById('conteo').textContent='— '+indice.listos+' listas hoy, '+indice.en_camino+' en camino';
+  var pedidos=Object.values(indice.shards).flat().map(function(a){
+    return fetch('registro/'+a).then(function(r){return r.json()}).then(function(s){todos=todos.concat(s.paquetes)})});
+  return Promise.all(pedidos);
+}).then(function(){todos.sort(function(a,b){return a.es.localeCompare(b.es)});
+  todos.forEach(function(p){p._buscar=(p.es+' '+p.en+' '+p.descEs+' '+p.categoria).toLowerCase()});
+  pintar('')})
+.catch(function(){document.getElementById('catalogo').innerHTML='<p class="muted">No cargó el registro. Recarga la página.</p>'});
+document.getElementById('buscar').addEventListener('input',function(e){pintar(e.target.value.trim())});
+
+// ---- Generador de paquetes ----
+document.getElementById('btn-paquete').addEventListener('click',function(){
+  var es=document.getElementById('p-es').value.trim().toLowerCase()||'mi-libreria';
+  var en=document.getElementById('p-en').value.trim().toLowerCase()||'my-library';
+  var cat=document.getElementById('p-cat').value;
+  var desc=document.getElementById('p-desc').value.trim()||'Librería Brakvo nueva';
+  var fn=(document.getElementById('p-fn').value.trim()||'saludar/greet').split(',').map(function(s){return s.trim()}).filter(Boolean);
+  var manifiesto={nombre:es,name:en,version:'0.1.0',categoria:cat,descripcion:desc,funciones:fn,entrada:es+'.brakvo',
+    dueno:'Israel Requena Arzuaga, de Juncos, Puerto Rico'};
+  var modulo='// '+es+' — '+desc+'\n// Uso: usar "'+es+'"  /  use "'+en+'"\n\n'+
+    fn.map(function(f){return 'funcion '+f.split('/')[0].replace(/-/g,'_')+'(valor) {\n    retorna valor\n}'}).join('\n\n')+'\n';
+  var entrada={es:es,en:en,categoria:cat,version:'0.1.0',estado:'listo',descEs:desc,descEn:desc,funciones:fn};
+  var salida=document.getElementById('salida-paquete');salida.hidden=false;
+  salida.textContent='brakvo.json\n'+JSON.stringify(manifiesto,null,1)+'\n\n'+es+'.brakvo\n'+modulo+
+    '\nentrada-registro.json\n'+JSON.stringify(entrada,null,1);
+  [['brakvo.json',JSON.stringify(manifiesto,null,1)],[es+'.brakvo',modulo],
+   ['entrada-registro.json',JSON.stringify(entrada,null,1)]].forEach(function(par){
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([par[1]],{type:'text/plain'}));a.download=par[0];a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},4000);});
+});
+})();
+</script>
+<script src="organizado.js" defer></script></body>
+</html>

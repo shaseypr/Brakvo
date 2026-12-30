@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<script src="gate.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brakvo Studio — editor inteligente ES/EN, exporta a web</title>
+<meta name="description" content="Editor inteligente de Brakvo: autocompletado, traduce español/inglés, ejecuta en vivo, librerías vivas y exporta tu programa a página web. Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.">
+<link rel="icon" href="favicon.ico"><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#07131f;color:#eaf2f8}
+.top{position:relative;display:flex;justify-content:center;padding:10px 90px}.top img{height:58px}
+.back{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#fff;border:1px solid #c9a84c;border-radius:999px;padding:7px 14px;text-decoration:none;font-weight:700}
+main{max-width:920px;margin:0 auto;padding:0 14px 40px}h1{text-align:center;font-size:clamp(24px,5vw,38px);margin:6px 0}
+.sub{text-align:center;color:#b9cbdc;margin:0 0 14px}.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+button,select{background:#0e2a42;color:#fff;border:1px solid #2b5878;border-radius:999px;padding:9px 15px;font:inherit;font-weight:700;cursor:pointer}
+button.gold{background:#c9a84c;color:#07131f;border-color:#c9a84c}button:hover{filter:brightness(1.2)}
+textarea{width:100%;min-height:260px;background:#0a1d2e;color:#d8f3dc;border:1px solid #2b5878;border-radius:14px;padding:14px;font:15px/1.5 ui-monospace,monospace}
+#salida{background:#04101b;border:1px solid #1d415e;border-radius:14px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:100%;overflow:hidden;min-height:70px;font:14px/1.5 ui-monospace,monospace}
+.enlace-caja{display:block;width:100%;max-width:100%;box-sizing:border-box;min-height:64px;max-height:96px;resize:none;overflow:auto;overflow-wrap:anywhere;word-break:break-all;white-space:pre-wrap;background:#07131f;color:#ffd76a;border:1px solid #c9a84c;border-radius:10px;padding:10px;font:12px/1.45 ui-monospace,monospace;margin:8px 0}
+#sug{display:none;position:absolute;background:#0e2a42;border:1px solid #c9a84c;border-radius:10px;overflow:hidden;z-index:5}
+#sug div{padding:8px 14px;cursor:pointer;max-width:340px}#sug div:hover,#sug div.sel{background:#17405f}#sug small{display:block;color:#b9cbdc;font-size:12px}
+.chip{background:#0a1d2e;border:1px dashed #c9a84c;color:#ffd76a;border-radius:999px;padding:7px 13px;font:inherit;font-weight:700;cursor:pointer}.chip:hover{background:#17405f}
+#ayuda{text-align:center;color:#ffd76a;min-height:1.4em;margin:2px 0 8px;font-size:14px}.wrap{position:relative}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+.card{background:#0a1d2e;border:1px solid #1d415e;border-radius:14px;padding:12px}.card b{color:#ffd76a}.card p{margin:6px 0;color:#b9cbdc;font-size:14px}
+footer{text-align:center;color:#8fa9bd;margin-top:22px;font-size:13px}
+details{background:#0a1d2e;border:1px solid #1d415e;border-radius:14px;padding:10px 12px;margin:10px 0}
+summary{cursor:pointer;font-weight:800;color:#ffd76a;padding:4px 2px;list-style:none}
+summary::-webkit-details-marker{display:none}
+#ejecutar{flex:1;font-size:19px;padding:14px;border-radius:14px}
+#generar-apk{font-size:16px;padding:14px;border-radius:14px;white-space:nowrap}
+#apk-panel{display:none;background:#0a1d2e;border:1px solid #c9a84c;border-radius:14px;padding:14px;margin:10px 0}
+#apk-panel label{font-weight:800;color:#ffd76a}
+#apk-nombre{width:100%;margin:8px 0;padding:12px;border-radius:10px;border:1px solid #2b5878;background:#04101b;color:#fff;font:inherit}
+#apk-panel .opciones{display:none;gap:8px;flex-wrap:wrap;margin-top:10px}
+#apk-panel .opciones a,#apk-panel .opciones button{flex:1;text-align:center;text-decoration:none;background:#c9a84c;color:#07131f;border:1px solid #c9a84c;border-radius:12px;padding:13px 10px;font-weight:900;white-space:nowrap}
+#apk-estado{color:#b9cbdc;margin:8px 0 0}
+.acciones{display:flex;gap:8px;margin:10px 0}
+h1{font-size:22px!important}.sub{font-size:14px;margin-bottom:6px}
+.top{padding:6px 90px}.top img{height:44px}
+textarea{min-height:230px}
+</style><link rel="canonical" href="https://brakvo.pages.dev/editor.html">
+</head><body>
+<div class="top"><a class="back" href="inicio.html">← Atrás</a><a href="inicio.html"><img src="logo-mini.webp" alt="Logo oficial de Brakvo"></a></div>
+<main>
+<h1>🛠️ Brakvo Studio</h1>
+<p class="sub">Escribe, ejecuta y mira tu producto final. Gratis, sin registro.</p>
+<details id="menu-herramientas"><summary>☰ Más herramientas</summary>
+<div class="row">
+<select id="plantilla"><option value="hola">Plantilla: Hola</option><option value="tienda">Plantilla: Tienda/dinero</option><option value="datos">Plantilla: Datos/estadística</option><option value="sitio">Plantilla: Sitio total (3 líneas)</option></select>
+<button id="traducir">🌐 Traducir ES ⇄ EN</button>
+<button id="exportar">🌍 Exportar a web</button>
+<button id="descargar">⬇ Descargar .brakvo</button><button id="formatear">✨ Formatear</button><button id="compartir">🔗 Compartir</button><button id="exp-py">🐍 Exportar Python</button><button id="exp-go">🐹 Exportar Go</button><button id="exp-js">🟨 Exportar JS</button><button id="arreglar">🔧 Arreglar error</button><button id="depurar">🐞 Depurar paso a paso</button>
+</div>
+<div class="row" id="recetas" aria-label="Recetas de 3 líneas"><span style="align-self:center;color:#b9cbdc;font-weight:700">⚡ Recetas 3 líneas:</span></div>
+<div class="row" id="paquetes" aria-label="Paquetes de un toque"><span style="align-self:center;color:#b9cbdc;font-weight:700">📦 Paquetes de un toque:</span></div>
+<div class="row" id="assets-fila" aria-label="Sprites y assets como números"><span style="align-self:center;color:#b9cbdc;font-weight:700">🎨 Sprites/assets → números:</span>
+<button class="chip" id="subir-asset" type="button">⬆ Subir mi sprite/asset</button>
+<input type="file" id="archivo-asset" accept="image/*,.obj" style="display:none" aria-label="Subir sprite o asset">
+<button class="chip" id="crear-asset" type="button">✨ Crear asset de números</button>
+<button class="chip" id="asset-ejemplo" type="button">👾 Ejemplo: sprite en 1 línea</button></div>
+<div id="asset-panel" style="display:none;background:#0a1d2e;border:1px solid #c9a84c;border-radius:14px;padding:14px;margin:10px 0"></div>
+<p class="sub" style="margin:0">Escribe y te sugiero según lo que buscas (prueba <b>tien</b>, <b>prom</b> o <b>usar "</b>). Acepta con <b>Tab</b> o clic · ↑↓ elige · Esc cierra · <b>Ctrl+Enter</b> ejecuta · <b>Ctrl+S</b> descarga · se guarda solo en tu navegador.</p>
+</details>
+<div class="wrap"><textarea id="codigo" spellcheck="false" aria-label="Código Brakvo"></textarea><div id="sug" role="listbox"></div></div>
+<p id="ayuda" role="status"></p><div class="acciones"><button class="gold" id="ejecutar">▶ Ejecutar</button></div><p class="sub" id="conteo" style="margin:0;font-size:12px"></p>
+<div id="salida">Dale a Ejecutar 👆</div>
+<div id="vista-final" style="display:none;margin-top:10px;background:#04101b;border:1px solid #c9a84c;border-radius:14px;padding:10px"><b style="color:#ffd76a">🏙️ Producto final</b><canvas id="lienzo-final" width="860" height="620" style="width:100%;height:auto;display:block;border-radius:10px;margin-top:8px"></canvas></div>
+<div class="acciones" id="fila-generar" style="display:none"><button class="gold" id="generar-apk" style="flex:1;font-size:18px;padding:14px;border-radius:14px">📱 Generar APK</button></div>
+<section id="apk-panel" aria-label="Generar APK"><label for="apk-nombre">Nombre de tu app</label><input id="apk-nombre" maxlength="60" value="Mi App Brakvo"><button class="gold" id="apk-generar" style="width:100%;padding:13px;border-radius:12px;font-size:17px">📱 Generar APK</button><p id="apk-estado"></p><div class="opciones" id="apk-opciones"><a id="apk-descargar" href="#" download>⬇ Descargar APK</a><button id="apk-store" type="button">🏪 Enviar a Brakvo Store</button></div></section>
+<div id="depurador" style="display:none;background:#0a1d2e;border:1px solid #c9a84c;border-radius:14px;padding:14px;margin-top:10px"></div>
+<details id="menu-demos"><summary>⚡ Demos y ventajas</summary><div class="row" id="demos"></div>
+<div class="cards">
+<div class="card"><b>⚡ Velocidad</b><p>Motor más rápido: bucles y funciones medidos hasta 1.7×. Aquí ejecutas al instante, sin servidor, y te digo los ms.</p></div>
+<div class="card"><b>🧮 Matemáticas vivas</b><p>Gráficas, sonido y física se crean con fórmulas, sin assets pesados.</p></div>
+<div class="card"><b>🔒 Seguridad</b><p>Sandbox: sin red, sin archivos, sin shell. Tu código no puede dañar nada.</p></div>
+<div class="card"><b>📦 Paquetes</b><p>75 módulos listos hoy en el <a href="registro.html" style="color:#ffd76a">Registro</a>; meta 1,506 en construcción.</p></div>
+<div class="card"><b>🎨 Assets → números</b><p>Sube tu sprite o asset 3D (.obj): Brakvo lo convierte en números, viaja liviano y se reconstruye idéntico. Y de una semilla nace un asset nuevo: <b>usar "assets"</b>.</p></div>
+<div class="card"><b>🌍 Todo en uno</b><p>Web, celular, tienda y nube: un solo lenguaje ES/EN.</p></div>
+<div class="card"><b>⬇ Exportar</b><p>Tu programa sale como página web lista pa' compartir o archivo .brakvo.</p></div>
+</div></details>
+<footer>Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.</footer>
+</main>
+<script src="brakvo-engine.js"></script><script src="generar-apk.js"></script><script src="assets-numeros.js"></script><script src="compatibilidad.js"></script><script src="librerias-vivas.js"></script><script src="plataformas-vivas.js"></script><script src="persona-humana.js"></script><script src="stats.js"></script>
+<script>
+var PLANTILLAS={
+hola:'// brakvo:es\nfuncion saludar(nombre) {\n  retorna "Hola ${nombre}, desde Juncos"\n}\nimprimir(saludar("mundo"))\npara i en 1..=3 { imprimir("vuelta ${i}") }',
+
+tienda:'// brakvo:es\nusar "dinero"\nsea precio = 150\nsea total = precio + precio * 0.115\nimprimir("Total con impuesto: ${total}")\nimprimir("En 4 cuotas: ${total / 4}")',
+sitio:'// brakvo:es\nusar "compatibilidad"\nsitio = crear_sitio({nombre:"Jon Z", rubro:"trap · música urbana"})\nmostrar sitio',
+datos:'// brakvo:es\nusar "estadistica"\nsea ventas = [120, 300, 90, 450, 210]\nimprimir("promedio=${estadistica.promedio(ventas)} maximo=${estadistica.maximo(ventas)}")'};
+var cod=document.getElementById('codigo'),sal=document.getElementById('salida');
+function poner(t){cod.value=PLANTILLAS[t];contar()}
+function contar(){var ls=cod.value.split('\n'),n=ls.filter(function(l){return l.trim()}).length;document.getElementById('conteo').textContent=n+' líneas · '+cod.value.length+' caracteres';revisar()}
+document.getElementById('plantilla').onchange=function(){poner(this.value)};
+cod.oninput=function(){document.getElementById('fila-generar').style.display='none';document.getElementById('apk-panel').style.display='none';contar();sugerir();try{localStorage.setItem('brakvo-studio-codigo',cod.value)}catch(e){}};
+cod.onkeydown=function(ev){if(sug.style.display==='block'&&sugLista.length){if(ev.key==='ArrowDown'||ev.key==='ArrowUp'){ev.preventDefault();sugSel=(sugSel+(ev.key==='ArrowDown'?1:-1)+sugLista.length)%sugLista.length;pintarSug();return}if(ev.key==='Tab'){ev.preventDefault();aceptarSug(sugSel);return}if(ev.key==='Escape'){sug.style.display='none';return}}if(ev.key==='Tab'){ev.preventDefault();insertar('  ')}};
+function ejecutar(){
+  var t0=performance.now();
+  var r=BrakvoPlayground.runBrakvo(cod.value);
+  var ms=Math.max(0.1,performance.now()-t0);
+  if(!r.error){sal.textContent=((r.output||'').replace(/EDIFICIO3D\|[^\n]*\n?/,'')||'(sin salida — agrega imprimir(...) pa\' ver algo)')+'\n⏱️ '+ms.toFixed(1)+' ms';dibujarFinal(r.output||'');document.getElementById('fila-generar').style.display='flex';return}
+  if(/crear_sitio\s*\(/.test(cod.value)&&typeof BrakvoCompat!=='undefined'){
+    var nom=(cod.value.match(/nombre\s*:\s*"([^"]+)"/)||[])[1]||'Mi Sitio';
+    var rub=(cod.value.match(/rubro\s*:\s*"([^"]+)"/)||[])[1]||'creado con Brakvo';
+    BrakvoCompat.crear_sitio({nombre:nom,rubro:rub});
+    sal.textContent='✅ Sitio creado: '+nom+' ('+rub+') en 3 líneas.\n🌍 Dale «Exportar a web» pa\' bajarlo, o 🐍/🐹/🟨 pa\' exportarlo a Python/Go/JS.';
+    return}
+  document.getElementById('fila-generar').style.display='none';document.getElementById('apk-panel').style.display='none';sal.textContent=explicarError(r.error);
+}
+
+function dibujarFinal(salida){
+  var m=salida.match(/EDIFICIO3D\|pisos=(\d+)\|ancho=(\d+)\|fondo=(\d+)\|semilla=(\d+)/);
+  var caja=document.getElementById('vista-final');
+  if(!m){caja.style.display='none';return}
+  caja.style.display='block';
+  var pisos=+m[1],ancho=+m[2],fondo=+m[3],semilla=+m[4];
+  var cv=document.getElementById('lienzo-final'),x=cv.getContext('2d');
+  var cielo=x.createLinearGradient(0,0,0,620);cielo.addColorStop(0,'#071b38');cielo.addColorStop(.65,'#17617d');cielo.addColorStop(1,'#f2b866');
+  x.fillStyle=cielo;x.fillRect(0,0,860,620);
+  x.fillStyle='#ffe9a8';x.beginPath();x.arc(735,92,38,0,7);x.fill();
+  x.fillStyle='rgba(255,255,255,.75)';
+  for(var i=0;i<28;i++){x.fillRect((i*97+semilla*13)%860,(i*53)%210,2,2)}
+  x.fillStyle='#123524';x.beginPath();x.moveTo(0,520);x.lineTo(300,455);x.lineTo(620,520);x.lineTo(860,470);x.lineTo(860,620);x.lineTo(0,620);x.fill();
+  var cx=430,base=535,alto=Math.min(430,pisos*29),w=ancho*25,d=fondo*19;
+  var frente=[[cx-w/2,base],[cx+w/2,base],[cx+w/2,base-alto],[cx-w/2,base-alto]];
+  var lado=[[cx+w/2,base],[cx+w/2+d,base-d*.55],[cx+w/2+d,base-d*.55-alto],[cx+w/2,base-alto]];
+  var techo=[[cx-w/2,base-alto],[cx+w/2,base-alto],[cx+w/2+d,base-d*.55-alto],[cx-w/2+d,base-d*.55-alto]];
+  function poli(p,color){x.fillStyle=color;x.beginPath();x.moveTo(p[0][0],p[0][1]);for(var j=1;j<p.length;j++)x.lineTo(p[j][0],p[j][1]);x.closePath();x.fill();x.strokeStyle='rgba(255,215,106,.8)';x.lineWidth=2;x.stroke()}
+  poli(lado,'#173d5c');poli(frente,'#245b7d');poli(techo,'#0c2438');
+  for(var f=0;f<pisos;f++)for(var c=0;c<ancho;c++){
+    var encendida=((f*17+c*31+semilla*7)%5)!==0;
+    x.fillStyle=encendida?'#ffd76a':'#102b42';
+    x.fillRect(cx-w/2+14+c*25,base-alto+13+f*(alto/pisos),14,Math.max(9,alto/pisos-9));
+  }
+  for(var f2=0;f2<pisos;f2++)for(var c2=0;c2<fondo;c2++){
+    x.fillStyle=((f2*13+c2*19+semilla)%4)?'#9ee7ff':'#102b42';
+    x.beginPath();
+    var px=cx+w/2+8+c2*19,py=base-d*.55-alto+13+f2*(alto/pisos)+c2*4;
+    x.moveTo(px,py);x.lineTo(px+11,py-6);x.lineTo(px+11,py+8);x.lineTo(px,py+14);x.fill();
+  }
+  x.fillStyle='#07131f';x.fillRect(cx-24,base-58,48,58);
+  x.strokeStyle='#ffd76a';x.lineWidth=3;x.strokeRect(cx-24,base-58,48,58);
+  x.beginPath();x.moveTo(cx+d/2,base-d*.28-alto);x.lineTo(cx+d/2,base-d*.28-alto-62);x.stroke();
+  x.fillStyle='#ff4d6d';x.beginPath();x.arc(cx+d/2,base-d*.28-alto-66,7,0,7);x.fill();
+  x.fillStyle='#fff';x.font='bold 28px system-ui';x.textAlign='center';
+  x.fillText('EDIFICIO BRAKVO · '+pisos+' PISOS',430,52);
+  x.font='18px system-ui';x.fillStyle='#ffe9a8';
+  x.fillText(ancho+' × '+fondo+' · creado solo con números',430,82);
+}
+
+document.getElementById('ejecutar').onclick=ejecutar;
+function explicarError(err){
+  var m=String(err||''),linea=(m.match(/Línea (\d+)/)||[])[1],pista='';
+  var nom=(m.match(/Nombre no definido: '([^']+)'/)||[])[1];
+  var mod=(m.match(/Módulo desconocido: "([^"]+)"/)||[])[1];
+  if(nom)pista='«'+nom+'» todavía no existe. Decláralo antes con sea '+nom+' = … , revisa que esté bien escrito, o si es de una librería úsalo con su módulo (ej. estadistica.promedio).';
+  else if(mod)pista='La librería «'+mod+'» no está en el sandbox. Usa una de: matematicas, texto, listas, mapas, fechas, json, aleatorio, estadistica, dinero, validacion, colores, utilidades, creacion, assets, juegos3d, apps, voz, pagos, nube, comunidad, patrones, datos, vectores, csv, hash, graficas-matematicas, motor-juegos, ultra, fisica, sonido, formularios, base-datos, mapas-lugares, nube-funciones, malla-continua, animacion-huesos, ik, cara-viva, fisica-secundaria, exportar, conjuntos, colas, pilas, grafos, busqueda, geometria, matrices, fracciones, unidades, duracion, expresiones, xml, codificacion, compresion, cache, indices, limpieza, series, consultas, urls, html, markdown, rutas-web, estado-web, tablas, notificaciones, accesibilidad, seo, almacenamiento, facturas, clientes, ventas, impuestos, nomina, prestamos — así: usar "'+mod+'" solo si existe; mira el Registro: 75 módulos listos hoy, meta 1,506 en construcción.';
+  else if(/Se esperaba/.test(m))pista='Falta o sobra un símbolo ahí. Revisa paréntesis ( ), llaves { } y comillas " " en esa línea; cada apertura necesita su cierre.';
+  else if(/final del código|inesperada/i.test(m))pista='El código se acabó a mitad de una idea: falta un valor después del = o cerrar un paréntesis/llave.';
+  else if(/fuera de una función/.test(m))pista='retorna solo va dentro de una funcion { … }. Si quieres mostrar algo suelto, usa imprimir(...).';
+  else if(/fuera de un bucle/.test(m))pista='romper/continua solo van dentro de un para/mientras { … }.';
+  else if(/cero/i.test(m))pista='No se puede dividir entre cero. Revisa el número que divide.';
+  else pista='Revisa esa línea: nombre bien escrito, comillas cerradas y llaves { } en pares.';
+  return '⚠️ '+(linea?'Línea '+linea+': ':'')+m.replace(/^Línea \d+:\s*/,'')+'\n💡 Qué pasó: '+pista+(linea?'\n👉 Mira la línea '+linea+' y corrígela; luego Ejecutar otra vez.':'');
+}
+function revisar(){
+  var t=cod.value.replace(/"[^"\n]*"/g,'""'),a=document.getElementById('ayuda'),msg='';
+  var pares=[['{','}','llaves { }'],['(',')','paréntesis ( )'],['[',']','corchetes [ ]']];
+  for(var i=0;i<pares.length&&!msg;i++){var d=t.split(pares[i][0]).length-t.split(pares[i][1]).length;
+    if(d>0)msg='⚠️ Te falta cerrar '+d+' '+pares[i][2]+' — el editor te avisa antes de ejecutar.';
+    else if(d<0)msg='⚠️ Sobran '+(-d)+' cierres de '+pares[i][2]+'.';}
+  if(!msg&&(cod.value.match(/"/g)||[]).length%2)msg='⚠️ Hay una comilla " sin cerrar: el texto necesita su pareja.';
+  a.textContent=msg;
+}
+var ES_EN={funcion:'fn',retorna:'return',sea:'let',si:'if',sino:'else',para:'for',en:'in',imprimir:'print',verdadero:'true',falso:'false',estructura:'struct',segun:'match',cuando:'case',intenta:'try',captura:'catch',falla:'fail',usar:'use'};
+var EN_ES={};Object.keys(ES_EN).forEach(function(k){EN_ES[ES_EN[k]]=k});
+document.getElementById('traducir').onclick=function(){
+  var es=cod.value.indexOf('brakvo:en')===-1,mapa=es?ES_EN:EN_ES;
+  var cuerpo=cod.value.replace(/^\/\/ brakvo:(es|en)\n?/,'');
+  cod.value='// brakvo:'+(es?'en':'es')+'\n'+cuerpo.replace(/[A-Za-z_]+/g,function(w){return mapa[w]||w});
+  contar();sal.textContent=es?'🌐 Ahora en inglés. Dale Ejecutar: corre igual.':'🌐 Ahora en español. Dale Ejecutar: corre igual.';
+};
+function bajar(nombre,texto,tipo){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([texto],{type:tipo}));a.download=nombre;a.click()}
+document.getElementById('descargar').onclick=function(){bajar('programa.brakvo',cod.value,'text/plain')};
+document.getElementById('exportar').onclick=function(){
+  var html='<!DOCTYPE html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mi programa Brakvo</title><body style="font-family:system-ui;background:#07131f;color:#fff;padding:24px"><h1>Mi programa Brakvo</h1><pre id="s"></pre><script src="https://brakvo.pages.dev/brakvo-engine.js"><\/script><script>var r=BrakvoPlayground.runBrakvo('+JSON.stringify(cod.value)+');document.getElementById("s").textContent=r.error||r.output;<\/script>';
+  bajar('mi-programa-brakvo.html',html,'text/html');
+  sal.textContent='🌍 Exportado: abre mi-programa-brakvo.html en cualquier navegador y tu programa corre.';
+};
+// Sugerencias inteligentes: por prefijo, contexto (usar "…" / modulo.) e intención
+var RECETAS={
+tienda:'usar "dinero"\nsea total = 150 + 150 * 0.115\nimprimir("Total: ${total} · 4 cuotas de ${total / 4}")',
+
+datos:'usar "estadistica"\nsea ventas = [120, 300, 90, 450]\nimprimir("promedio=${estadistica.promedio(ventas)} maximo=${estadistica.maximo(ventas)}")',
+saludo:'funcion saludar(nombre) { retorna "Hola ${nombre}" }\nimprimir(saludar("Juncos"))\npara i en 1..=3 { imprimir("vuelta ${i}") }',
+lista:'sea productos = ["café", "pan", "leche"]\npara p en productos { imprimir("• ${p}") }\nimprimir("total: ${largo(productos)}")',
+sitio:'usar "compatibilidad"\nsitio = crear_sitio({nombre:"Mi Negocio", rubro:"servicios"})\nmostrar sitio',
+creacion:'usar "creacion"\nsea heroe = creacion.personaje(7), mundo = creacion.mundo(7)\nimprimir(heroe.nombre + " (" + heroe.clase + ") entra a " + mundo.nombre + ": " + mundo.bioma)'};
+/* Catálogo real desde el motor: los 75 módulos y TODAS sus funciones
+   sugieren solas; si mañana nace un módulo, el editor ya lo conoce. */
+var MODULOS=[],METODOS={};
+(BrakvoPlayground.modules||[]).forEach(function(m){MODULOS.push(m.es);METODOS[m.es]=m.funciones;METODOS[m.en]=m.functions;});
+// [insertar, explicación, intención] — | = dónde queda el cursor
+var CATALOGO=[
+['funcion nombre(|) {\n  retorna \n}','crear una función','funcion crear reutilizar'],
+['fn name(|) {\n  return \n}','create a function','function'],
+['sea nombre = |','crear una variable','variable guardar dato'],
+['let name = |','create a variable','variable'],
+['si | {\n  \n}','decidir: si pasa esto…','si condicion decision'],
+['sino {\n  \n}','si no pasa lo anterior…','sino else'],
+['para i en 1..=| { imprimir(i) }','repetir contando','para bucle repetir contar'],
+['para x en lista { imprimir(x) }','recorrer una lista','para lista recorrer'],
+['imprimir("|")','mostrar en pantalla','imprimir mostrar pantalla print'],
+['print("|")','show on screen','print show'],
+['retorna |','devolver un valor','retorna return devolver'],
+['estructura Nombre { campo }','crear un tipo de dato','estructura struct tipo'],
+['segun | {\n  cuando 1 { }\n  sino { }\n}','elegir según el valor','segun match elegir'],
+['intenta {\n  |\n} captura error { imprimir(error) }','probar sin que explote','intenta error captura try'],
+['usar "|"','traer una librería','usar libreria modulo importar'],
+['estadistica.promedio(|)','promedio de una lista','promedio ventas datos media'],
+['estadistica.maximo(|)','el mayor de una lista','maximo mayor datos'],
+['largo(|)','cuántos elementos hay','largo cantidad contar'],
+['agregar(|, )','añadir a una lista','agregar lista anadir'],
+['verdadero','sí / true','verdadero true si'],
+['falso','no / false','falso false no']];
+Object.keys(RECETAS).forEach(function(k){CATALOGO.push([RECETAS[k],'⚡ receta 3 líneas: '+k,k+' receta crear quiero'])});
+var sug=document.getElementById('sug'),sugLista=[],sugSel=0,sugDesde=0;
+function sinAcentos(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function insertar(txt){var i=cod.selectionStart,j=cod.selectionEnd;
+  cod.value=cod.value.slice(0,i)+txt+cod.value.slice(j);
+  var p=txt.indexOf('|');if(p>=0){cod.value=cod.value.slice(0,i+p)+cod.value.slice(i+p+1);cod.selectionStart=cod.selectionEnd=i+p}
+  else cod.selectionStart=cod.selectionEnd=i+txt.length;
+  cod.focus();contar()}
+function pintarSug(){sug.innerHTML=sugLista.map(function(s,i){
+  return '<div role="option" class="'+(i===sugSel?'sel':'')+'"><b>'+s[0].split('\n')[0].replace(/</g,'&lt;')+'</b><small>'+s[1]+'</small></div>'}).join('');
+  Array.prototype.forEach.call(sug.children,function(el,i){el.onmousedown=function(ev){ev.preventDefault();aceptarSug(i)}})}
+function aceptarSug(i){var s=sugLista[i];if(!s)return;sug.style.display='none';
+  cod.selectionStart=sugDesde;cod.selectionEnd=aceptarFin;insertar(s[0])}
+var aceptarFin=0;
+function sugerir(){
+  var pos=cod.selectionStart,antes=cod.value.slice(0,pos),lista=[],desde=pos;
+  var mUsar=antes.match(/(?:usar|use)\s+"([A-Za-z-]*)$/);
+  var mPunto=antes.match(/([A-Za-z_]+)\.([A-Za-z_]*)$/);
+  var mPal=antes.match(/[A-Za-z_áéíóúñ]{2,}$/i);
+  if(mUsar){desde=pos-mUsar[1].length;
+    lista=MODULOS.filter(function(m){return m.indexOf(mUsar[1])===0}).map(function(m){return [m,'librería del sandbox']});}
+  else if(mPunto&&METODOS[mPunto[1]]){desde=pos-mPunto[2].length;
+    lista=METODOS[mPunto[1]].filter(function(m){return m.indexOf(mPunto[2])===0}).map(function(m){return [m,mPunto[1]+'.'+m+'(…)']});}
+  else if(mPal){desde=pos-mPal[0].length;var q=sinAcentos(mPal[0]);
+    var vars=[];cod.value.replace(/(?:sea|let|funcion|fn)\s+([A-Za-z_][A-Za-z0-9_]*)/g,function(_,v){if(vars.indexOf(v)<0)vars.push(v)});
+    lista=CATALOGO.filter(function(c){return sinAcentos(c[0]).indexOf(q)===0||sinAcentos(c[2]).split(' ').some(function(w){return w.indexOf(q)===0})})
+      .concat(vars.filter(function(v){return v.indexOf(mPal[0])===0&&v!==mPal[0]}).map(function(v){return [v,'tu variable/función']}));
+    lista.sort(function(a,b){return (sinAcentos(b[0]).indexOf(q)===0)-(sinAcentos(a[0]).indexOf(q)===0)});}
+  sugLista=lista.slice(0,6);sugSel=0;sugDesde=desde;aceptarFin=pos;
+  if(!sugLista.length){sug.style.display='none';return}
+  pintarSug();sug.style.display='block';sug.style.left='14px';
+  sug.style.top=Math.min(46+22*(antes.split('\n').length-1),230)+'px';
+}
+// Recetas 3 líneas: un toque y quedan en el editor
+var filaRec=document.getElementById('recetas');
+Object.keys(RECETAS).forEach(function(k){var b=document.createElement('button');b.className='chip';b.type='button';
+  b.textContent='⚡ '+k;b.title='Insertar receta de 3 líneas: '+k;
+  b.onclick=function(){cod.value='// brakvo:es\n'+RECETAS[k];contar();sug.style.display='none';
+    sal.textContent='⚡ Receta «'+k+'» en 3 líneas. Dale ▶ Ejecutar y cámbiala a tu manera.';cod.focus()};
+  filaRec.appendChild(b)});
+// Demos de las 8 librerías vivas
+var V=BrakvoVivas,DEMOS=[
+['🏃 Física',function(){return 'Salto a 9.8 m/s sube '+V.fisica.altura_salto(9.8).toFixed(1)+' m — fórmulas, sin motor pesado.'}],
+['🎵 Sonido',function(){V.sonido.tocar('sol',0.6);return 'Nota sol = '+V.sonido.frecuencia('sol')+' Hz, creada con una fórmula. 🔊'}],
+['📝 Formulario',function(){var r=V.formularios.validar({correo:'mal'},{correo:{correo:1}});return 'Correo "mal" → '+(r.ok?'válido':'❌ '+r.errores.correo)}],
+['💳 Pagos',function(){var t=V.pagos.total(150,11.5,0);return '$150 + impuesto = $'+t.total+' · 4 cuotas de $'+V.pagos.cuotas(t.total,4)[0]}],
+['🗄️ Base de datos',function(){var bd=V.base_datos.crear('studio');bd.poner('visitas',(bd.obtener('visitas',0)+1));return 'Guardado en tu navegador. Visitas a este demo: '+bd.obtener('visitas')}],
+['🗺️ Mapas',function(){return 'Juncos → Humacao: '+V.mapas.distancia_km(V.mapas.lugares.juncos,V.mapas.lugares.humacao)+' km por fórmula.'}],
+['🗣️ Voz',function(){return V.voz.hablar('Brakvo, el lenguaje que crea, no que carga.')?'Hablando… 🔊':'Tu navegador no dejó hablar.'}],
+['☁️ Nube',function(){return 'Función lista pa\' la nube: doble(21) corre local hoy, mismo código mañana en Brakvo Cloud.'}]];
+var demos=document.getElementById('demos');
+DEMOS.forEach(function(d){var b=document.createElement('button');b.textContent=d[0];b.onclick=function(){sal.textContent=d[1]()};demos.appendChild(b)});
+function sitioDemo(){return BrakvoCompat.crear_sitio({nombre:'Jon Z',rubro:'trap · música urbana',servicios:['Música nueva','Shows y giras','Fan / VIP / Backstage']})}
+document.getElementById('exp-py').onclick=function(){bajar('sitio-brakvo.py',BrakvoCompat.exportar_python(sitioDemo()),'text/x-python');sal.textContent='🐍 Exportado a Python: corre sitio-brakvo.py y el mismo sitio sirve en :8000.'};
+document.getElementById('exp-go').onclick=function(){bajar('sitio-brakvo.go',BrakvoCompat.exportar_go(sitioDemo()),'text/x-go');sal.textContent='🐹 Exportado a Go: go run sitio-brakvo.go y el mismo sitio sirve en :8000.'};
+document.getElementById('exp-js').onclick=function(){bajar('sitio-brakvo.js',BrakvoCompat.exportar_js(sitioDemo()),'text/javascript');sal.textContent='🟨 Exportado a JavaScript: node sitio-brakvo.js y el mismo sitio sirve en :8000.'};
+document.getElementById('formatear').onclick=function(){
+  /* Formateo seguro: solo sangría por llaves y espacios; no toca textos
+     entre comillas ni cambia el significado. */
+  var nivel=0,lineas=cod.value.split('\n').map(function(l){
+    var t=l.trim();if(!t)return '';
+    var sinTexto=t.replace(/"[^"\n]*"/g,'""');
+    var cierra=(sinTexto.match(/^[}\])]/)||[]).length;
+    var sangria='  '.repeat(Math.max(0,nivel-cierra));
+    nivel+=((sinTexto.match(/[{\[(]/g)||[]).length-(sinTexto.match(/[}\])]/g)||[]).length);
+    if(nivel<0)nivel=0;
+    return sangria+t;});
+  cod.value=lineas.join('\n');contar();
+  sal.textContent='✨ Formateado: sangría por llaves, mismo programa.';cod.focus();};
+function mostrarEnlace(titulo,enlace,extra){
+  sal.innerHTML='';
+  var t=document.createElement('div');t.textContent=titulo;sal.appendChild(t);
+  var caja=document.createElement('textarea');caja.className='enlace-caja';caja.readOnly=true;caja.value=enlace;caja.setAttribute('aria-label','Enlace copiable');sal.appendChild(caja);
+  var b=document.createElement('button');b.className='gold';b.type='button';b.textContent='📋 Copiar enlace';
+  b.onclick=function(){caja.focus();caja.select();
+    function ok(){b.textContent='✅ Copiado'}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(enlace).then(ok,function(){try{document.execCommand('copy')}catch(e){}ok()})}
+    else{try{document.execCommand('copy')}catch(e){}ok()}};
+  sal.appendChild(b);
+  if(extra){var d=document.createElement('div');d.style.marginTop='10px';d.innerHTML=extra;sal.appendChild(d)}
+  sal.scrollIntoView({behavior:'smooth',block:'nearest'});}
+document.getElementById('compartir').onclick=function(){
+  var enlace=location.origin+location.pathname+'#c='+btoa(unescape(encodeURIComponent(cod.value)));
+  function listo(){mostrarEnlace('🔗 Enlace listo pa\' compartir:',enlace)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(enlace).then(listo,listo)}else listo();};
+document.addEventListener('keydown',function(ev){
+  if((ev.ctrlKey||ev.metaKey)&&ev.key==='Enter'){ev.preventDefault();ejecutar()}
+  else if((ev.ctrlKey||ev.metaKey)&&(ev.key==='s'||ev.key==='S')){ev.preventDefault();document.getElementById('descargar').click()}});
+/* Al abrir: primero un enlace compartido (#c=…), si no, tu último código
+   guardado solo, y si no hay nada, la plantilla Hola. */
+(function(){
+  var m=location.hash.match(/#c=([A-Za-z0-9+/=]+)/);
+  if(m){try{cod.value=decodeURIComponent(escape(atob(m[1])));contar();
+    ejecutar();return}catch(e){}}
+  var guardado=null;try{guardado=localStorage.getItem('brakvo-studio-codigo')}catch(e){}
+  if(guardado&&guardado.trim()){cod.value=guardado;contar();
+    sal.textContent='💾 Tu último código, guardado solo en este navegador. Dale ▶ Ejecutar.';return}
+  poner('hola');})();
+
+// 📦 Paquetes de un toque: tocas, se inserta la receta completa y corre.
+var PAQUETES={
+'🧍 Personaje':'usar "creacion"\nsea heroe = creacion.personaje(7)\nimprimir(heroe.nombre + " (" + heroe.clase + ") nivel " + heroe.nivel + " vida " + heroe.vida)',
+'🏪 Tienda':'usar "dinero"\nsea precio = 150\nsea total = precio + precio * 0.115\nimprimir("Total: ${total} · 4 cuotas de ${total / 4}")',
+'🎵 Música':'usar "creacion"\nsea melodia = creacion.melodia(7)\nimprimir("Melodía creada con números: " + melodia)',
+'🎮 Juego':'usar "creacion"\nsea mundo = creacion.mundo(7), jefe = creacion.enemigo(7)\nimprimir(mundo.nombre + " (" + mundo.bioma + ") · jefe: " + jefe.nombre + ", debilidad: " + jefe.debilidad)',
+'🌐 Página':'usar "compatibilidad"\nsitio = crear_sitio({nombre:"Mi Negocio", rubro:"servicios"})\nmostrar sitio',
+'🎲 Juegos 3D':'usar "juegos3d"\nsea nivel = juegos3d.nivel(7)\nimprimir(nivel.nombre + " · " + largo(nivel.plataformas) + " plataformas")',
+'📱 Apps':'usar "apps"\nsea pantalla = apps.pantalla("Mi App", 7)\nimprimir(pantalla.titulo + " · " + pantalla.botones)',
+'🎙️ Voz':'usar "voz"\nimprimir("Melodía: " + voz.melodia(7))',
+'💳 Pagos':'usar "pagos"\nsea reparto = pagos.reparto(9.99)\nimprimir("Creador 85%: $" + reparto.creador_85 + " · reclamo desde $10")',
+'☁️ Nube':'usar "nube"\nsea plan = nube.plan(5000)\nimprimir("Plan " + plan.plan + ": $" + plan.precio)',
+'👥 Comunidad':'usar "comunidad"\nimprimir("Reto de hoy: " + comunidad.reto(7))',
+'🚀 Plataforma':'usar "creacion"\nsea p = creacion.plataforma("Mi Plataforma", "neon")\nimprimir(p.nombre + " · " + p.estilo + " · interactiva: " + p.interactiva)',
+'🌐 Página viva':'usar "creacion"\nsea p = creacion.pagina_viva("Mi Negocio", "oro")\nimprimir(p.nombre + " · arte " + p.estilo + " · cero assets")',
+'📱 App viva':'usar "creacion"\nsea a = creacion.app_viva("Mi App", "aurora")\nimprimir(a.nombre + " · panel, tareas y ajustes")',
+'👑 Juego vivo':'usar "creacion"\nsea j = creacion.juego_vivo(7)\nimprimir(j.mundo + " · jefe " + j.jefe + " · " + j.niveles + " niveles")',
+'🧑 Persona humana':'usar "creacion"\nsea p = creacion.persona_humana("hombre trigueño, 42 años, ojos marrones, cabello negro corto ondulado, barba corta, sonrisa leve")\nimprimir(p.piel + " · ojos " + p.ojos + " · cabello " + p.cabello)',
+'📄 Documento':'usar "texto"\nsea titulo = texto.mayusculas("mi documento Brakvo")\nimprimir(titulo)\nimprimir("Creado con números, listo pa\' exportar.")'};
+var filaPaq=document.getElementById('paquetes');
+Object.keys(PAQUETES).forEach(function(k){var b=document.createElement('button');b.className='chip';b.type='button';
+  b.textContent=k;b.title='Paquete de un toque: '+k;
+  b.onclick=function(){cod.value='// brakvo:es\n'+PAQUETES[k];contar();sug.style.display='none';ejecutar();cod.focus()};
+  filaPaq.appendChild(b)});
+// 🔧 Arreglar error: cierra comillas/paréntesis/llaves y corrige nombres parecidos.
+function distancia(a,b){var m=[];for(var i=0;i<=b.length;i++)m[i]=[i];
+  for(var j=0;j<=a.length;j++)m[0][j]=j;
+  for(i=1;i<=b.length;i++)for(j=1;j<=a.length;j++)
+    m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[j-1]===b[i-1]?0:1));
+  return m[b.length][a.length]}
+document.getElementById('arreglar').onclick=function(){
+  var cambios=[],t=cod.value;
+  if((t.match(/"/g)||[]).length%2){t+='"';cambios.push('cerré la comilla " que faltaba');}
+  var sinTexto0=t.replace(/"[^"\n]*"/g,'""');
+  [['(',')'],['[',']'],['{','}']].forEach(function(par){
+    var d=sinTexto0.split(par[0]).length-sinTexto0.split(par[1]).length;
+    if(d>0){t+='\n'+par[1].repeat(d);cambios.push('cerré '+d+' '+par[0]+par[1]+' que faltaban');}});
+  var r=BrakvoPlayground.runBrakvo(t);
+  var nom=r.error&&(String(r.error).match(/Nombre no definido: '([^']+)'/)||[])[1];
+  if(nom){var cand=[];t.replace(/(?:sea|let|funcion|fn)\s+([A-Za-z_][A-Za-z0-9_]*)/g,function(_,v){cand.push(v)});
+    cand=cand.concat(['imprimir','largo','agregar','verdadero','falso']);
+    var mejor=null,bd=99;cand.forEach(function(c){var d=distancia(nom,c);if(d<bd){bd=d;mejor=c}});
+    if(mejor&&bd<=2&&mejor!==nom){t=t.replace(new RegExp('\\b'+nom+'\\b','g'),mejor);
+      cambios.push('«'+nom+'» → «'+mejor+'» (nombre parecido)');}}
+  if(!cambios.length){sal.textContent=r.error?explicarError(r.error)+'\n🔧 No encontré arreglo automático seguro; sigue la pista de arriba.':'✅ Sin errores: tu programa ya corre. Dale ▶ Ejecutar.';return}
+  cod.value=t;contar();
+  sal.textContent='🔧 Arreglado: '+cambios.join(' · ')+'\nCorriendo otra vez…';
+  setTimeout(ejecutar,50);};
+// 🐞 Depurador visual: paso a paso por bloque, con variables vivas.
+var dep={bloques:[],paso:0};
+function bloquesDe(t){var ls=t.split('\n'),out=[],cur=[],prof=0;
+  ls.forEach(function(l){cur.push(l);var st=l.replace(/"[^"\n]*"/g,'""');
+    prof+=(st.match(/[{\[(]/g)||[]).length-(st.match(/[}\])]/g)||[]).length;
+    if(prof<=0&&l.trim()){out.push(cur.join('\n'));cur=[];prof=0}});
+  if(cur.join('').trim())out.push(cur.join('\n'));
+  return out.filter(function(b){return b.trim()&&!/^\/\/ brakvo:/.test(b.trim())})}
+function pintarDep(){
+  var caja=document.getElementById('depurador');caja.style.display='block';
+  var hasta=dep.bloques.slice(0,dep.paso).join('\n');
+  var vars=[];hasta.replace(/(?:sea|let)\s+([A-Za-z_][A-Za-z0-9_]*)/g,function(_,v){if(vars.indexOf(v)<0)vars.push(v)});
+  var sonda=vars.length?'\nimprimir("— variables: '+vars.map(function(v){return v+'=${'+v+'}'}).join(' · ')+'")':'';
+  var r=dep.paso?BrakvoPlayground.runBrakvo('// brakvo:es\n'+hasta+sonda):{output:'',error:null};
+  caja.innerHTML='<b style="color:#ffd76a">🐞 Depurador — paso '+dep.paso+' de '+dep.bloques.length+'</b>'+
+    dep.bloques.map(function(b,i){return '<pre style="margin:6px 0;padding:8px;border-radius:8px;white-space:pre-wrap;'+
+      (i===dep.paso-1?'background:#17405f;border:1px solid #c9a84c':'background:#04101b;opacity:.75')+'">'+
+      b.replace(/</g,'&lt;')+'</pre>'}).join('')+
+    '<pre style="white-space:pre-wrap;background:#04101b;padding:8px;border-radius:8px">'+
+    ((r.error?explicarError(r.error):(r.output||'(sin salida todavía)')).replace(/</g,'&lt;'))+'</pre>'+
+    '<div class="row"><button id="dep-atras">⬅ Paso atrás</button>'+
+    '<button class="gold" id="dep-sig">'+(dep.paso>=dep.bloques.length?'↺ Empezar de nuevo':'▶ Paso siguiente')+'</button>'+
+    '<button id="dep-cerrar">Cerrar depurador</button></div>';
+  document.getElementById('dep-sig').onclick=function(){
+    dep.paso=dep.paso>=dep.bloques.length?0:dep.paso+1;pintarDep()};
+  document.getElementById('dep-atras').onclick=function(){if(dep.paso>0)dep.paso--;pintarDep()};
+  document.getElementById('dep-cerrar').onclick=function(){caja.style.display='none'};}
+document.getElementById('depurar').onclick=function(){
+  dep.bloques=bloquesDe(cod.value);dep.paso=0;
+  if(!dep.bloques.length){sal.textContent='🐞 Escribe algo primero y depuramos paso a paso.';return}
+  pintarDep();sal.textContent='🐞 Depurador abierto abajo: dale «Paso siguiente» y mira cada bloque y tus variables.'};
+// 📱 Generar APK: nombre -> APK firmado en tu navegador -> Descargar o Brakvo Store.
+var apkPanel=document.getElementById('apk-panel'),apkNombre=document.getElementById('apk-nombre'),
+    apkEstado=document.getElementById('apk-estado'),apkOpciones=document.getElementById('apk-opciones'),
+    apkDescargar=document.getElementById('apk-descargar'),apkGenerado=null,apkUrl=null;
+function nombreAppSugerido(){
+  var m=cod.value.match(/(?:nombre|titulo|title)\s*[:=]\s*"([^"]{2,60})"/i);
+  return m?m[1]:'Mi App Brakvo';}
+function codigoValido(){
+  var r=BrakvoPlayground.runBrakvo(cod.value);
+  if(r.error&&!/crear_sitio\s*\(/.test(cod.value)){
+    sal.textContent='📱 Antes de generar tu APK, arregla esto:\n'+explicarError(r.error)+'\n🔧 O dale «Arreglar error» en Más herramientas.';
+    return false;}
+  return true;}
+document.getElementById('generar-apk').onclick=function(){
+  if(!codigoValido())return;
+  if(apkNombre.value==='Mi App Brakvo')apkNombre.value=nombreAppSugerido();
+  apkPanel.style.display='block';
+  apkPanel.scrollIntoView({behavior:'smooth',block:'nearest'});
+  apkNombre.focus();apkNombre.select();};
+document.getElementById('apk-generar').onclick=async function(){
+  if(!codigoValido())return;
+  var boton=this;boton.disabled=true;apkOpciones.style.display='none';
+  apkEstado.textContent='⏳ Generando y firmando tu APK aquí mismo…';
+  try{
+    apkGenerado=await BrakvoAPK.generar({nombre:apkNombre.value,codigo:cod.value});
+    if(apkUrl)URL.revokeObjectURL(apkUrl);
+    apkUrl=URL.createObjectURL(apkGenerado.blob);
+    apkDescargar.href=apkUrl;apkDescargar.download=apkGenerado.nombreArchivo;
+    apkEstado.textContent='✅ APK listo: '+apkGenerado.nombreArchivo+' · '+
+      Math.round(apkGenerado.bytes.length/1024)+' KB · firmado en tu navegador. Elige:';
+    apkOpciones.style.display='flex';
+  }catch(e){apkEstado.textContent='⚠️ No se pudo generar: '+e.message}
+  boton.disabled=false;};
+document.getElementById('apk-store').onclick=function(){
+  var enlace=location.origin+location.pathname+'#c='+btoa(unescape(encodeURIComponent(cod.value)));
+  try{localStorage.setItem('brakvo-publicar',JSON.stringify({
+    codigo:cod.value,enlace:enlace,nombre:apkNombre.value.trim(),
+    apk:apkGenerado?apkGenerado.nombreArchivo:'',paquete:apkGenerado?apkGenerado.paquete:''}))}catch(e){}
+  location.href='vender.html';};
+// 🎨 Sprites/assets → números: subes el tuyo, Brakvo lo convierte en código,
+// viaja liviano y se reconstruye idéntico. Y de números nace un asset nuevo.
+var assetPanel=document.getElementById('asset-panel');
+function mostrarAsset(titulo,canvasOriginal,canvasReconstruido,info,codigo,nombrePng){
+  assetPanel.style.display='block';
+  assetPanel.innerHTML='<b style="color:#ffd76a">'+titulo+'</b>'+
+    '<div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin:10px 0;text-align:center">'+
+    '<figure style="margin:0"><figcaption style="color:#b9cbdc;font-size:13px">Original</figcaption></figure>'+
+    '<figure style="margin:0"><figcaption style="color:#b9cbdc;font-size:13px">Reconstruido de números</figcaption></figure></div>'+
+    '<p style="color:#b9cbdc;margin:6px 0">'+info+'</p>'+
+    '<div class="row"><button class="gold" id="asset-usar">📝 Poner el código en el editor</button>'+
+    '<button id="asset-copiar">🔗 Copiar código</button>'+
+    (nombrePng?'<button id="asset-bajar">⬇ Bajar reconstruido (PNG)</button>':'')+
+    '<button id="asset-cerrar">Cerrar</button></div>';
+  var figs=assetPanel.querySelectorAll('figure');
+  [canvasOriginal,canvasReconstruido].forEach(function(cv,i){
+    cv.style.cssText='width:160px;height:160px;image-rendering:pixelated;background:repeating-conic-gradient(#123 0% 25%,#0a1d2e 0% 50%) 0 0/20px 20px;border:1px solid #2b5878;border-radius:10px';
+    figs[i].appendChild(cv);});
+  document.getElementById('asset-usar').onclick=function(){
+    cod.value=codigo;contar();sug.style.display='none';ejecutar();
+    sal.textContent+='\n🎨 Código en el editor: guárdalo, compártelo o publícalo. Viaja como números y nace idéntico.';
+    cod.focus();};
+  document.getElementById('asset-copiar').onclick=function(){
+    function listo(){sal.textContent='🔗 Código de números copiado ('+codigo.length+' caracteres). Pégalo donde quieras: se reconstruye idéntico.'}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(codigo).then(listo,listo)}else listo();};
+  if(nombrePng)document.getElementById('asset-bajar').onclick=function(){
+    canvasReconstruido.toBlob(function(b){var a=document.createElement('a');
+      a.href=URL.createObjectURL(b);a.download=nombrePng;a.click()});};
+  document.getElementById('asset-cerrar').onclick=function(){assetPanel.style.display='none'};
+  assetPanel.scrollIntoView({behavior:'smooth',block:'nearest'});}
+function canvasDe(img){
+  var cv=document.createElement('canvas');cv.width=img.width;cv.height=img.height;
+  cv.getContext('2d').putImageData(img,0,0);return cv;}
+document.getElementById('subir-asset').onclick=function(){
+  document.getElementById('archivo-asset').click();};
+document.getElementById('archivo-asset').onchange=function(){
+  var archivo=this.files&&this.files[0];this.value='';
+  if(!archivo)return;
+  var t0=performance.now();
+  var nombre=archivo.name.replace(/\.[^.]+$/,'');
+  if(/\.obj$/i.test(archivo.name)){
+    archivo.text().then(function(texto){
+      try{
+        var n=BrakvoAssets.mallaANumeros(texto);
+        var m=BrakvoAssets.numerosAMalla(n);
+        var codigo=BrakvoAssets.mallaACodigo(n,nombre);
+        function dibujar(){
+          var cv=document.createElement('canvas');cv.width=200;cv.height=200;
+          var g=cv.getContext('2d');g.strokeStyle='#ffd76a';g.lineWidth=1;
+          var xs=[],ys=[];for(var i=0;i<m.puntos.length;i+=3){xs.push(m.puntos[i]);ys.push(m.puntos[i+1])}
+          var minX=Math.min.apply(null,xs),maxX=Math.max.apply(null,xs),
+              minY=Math.min.apply(null,ys),maxY=Math.max.apply(null,ys);
+          var esc=170/Math.max(maxX-minX,maxY-minY,0.0001);
+          function px(i){return [15+(m.puntos[i*3]-minX)*esc,185-(m.puntos[i*3+1]-minY)*esc]}
+          for(var c=0;c<m.indices.length;c+=m.lados){
+            g.beginPath();
+            for(var k=0;k<m.lados;k++){var p=px(m.indices[c+k]);
+              if(k===0)g.moveTo(p[0],p[1]);else g.lineTo(p[0],p[1]);}
+            g.closePath();g.stroke();}
+          return cv;}
+        mostrarAsset('🧊 Asset 3D → números: '+archivo.name,dibujar(),dibujar(),
+          n.vertices+' vértices · '+n.caras+' caras · archivo '+archivo.size+' B → código de números '+
+          codigo.length+' caracteres · convertido y reconstruido en '+(performance.now()-t0).toFixed(0)+' ms. ✅ Misma geometría.',
+          codigo,null);
+      }catch(e){sal.textContent='⚠️ '+e.message}
+    });
+    return;}
+  var url=URL.createObjectURL(archivo);
+  var imagen=new Image();
+  imagen.onload=function(){
+    URL.revokeObjectURL(url);
+    var cv=document.createElement('canvas');
+    cv.width=imagen.naturalWidth;cv.height=imagen.naturalHeight;
+    var g=cv.getContext('2d',{willReadFrequently:true});
+    g.drawImage(imagen,0,0);
+    var original=g.getImageData(0,0,cv.width,cv.height);
+    var numeros=BrakvoAssets.spriteANumeros(original);
+    var reconstruido=BrakvoAssets.numerosASprite(numeros);
+    var igual=BrakvoAssets.identicos(original,reconstruido);
+    var codigo=BrakvoAssets.spriteACodigo(numeros,nombre);
+    mostrarAsset('🎨 Sprite → números: '+archivo.name,canvasDe(original),canvasDe(reconstruido),
+      cv.width+'x'+cv.height+' · '+numeros.paleta.length+' colores · archivo '+archivo.size+' B → código de números '+
+      codigo.length+' caracteres · convertido y reconstruido en '+(performance.now()-t0).toFixed(0)+' ms. '+
+      (igual?'✅ Idéntico pixel a pixel.':'⚠️ No quedó idéntico: avísanos.'),
+      codigo,nombre+'-reconstruido.png');
+  };
+  imagen.onerror=function(){URL.revokeObjectURL(url);
+    sal.textContent='⚠️ Ese archivo no se pudo leer como imagen. Sube un PNG/JPG/WebP o un asset .obj.';};
+  imagen.src=url;};
+document.getElementById('crear-asset').onclick=function(){
+  var semilla=1+Math.floor(Math.random()*99999);
+  var t0=performance.now();
+  var img=BrakvoAssets.spriteDeSemilla(semilla,24,24);
+  var numeros=BrakvoAssets.spriteANumeros(img);
+  var reconstruido=BrakvoAssets.numerosASprite(numeros);
+  var codigo='// brakvo:es\n// Asset nacido de números: cambia la semilla y nace otro.\nusar "assets"\n'+
+    'sea mi_asset = assets.sprite('+semilla+')\n'+
+    'imprimir("Asset de la semilla '+semilla+': " + mi_asset.ancho + "x" + mi_asset.alto + " · " + mi_asset.pixeles + " pixeles creados con números")';
+  mostrarAsset('✨ Asset creado de números (semilla '+semilla+')',canvasDe(img),canvasDe(reconstruido),
+    'Nació de un solo número en '+(performance.now()-t0).toFixed(1)+' ms, sin archivo. '+
+    (BrakvoAssets.identicos(img,reconstruido)?'✅ Y sus números lo reconstruyen idéntico.':'')+
+    ' En el lenguaje: <b>assets.sprite('+semilla+')</b> — cambia el número, nace otro asset.',
+    codigo,'asset-semilla-'+semilla+'.png');};
+document.getElementById('asset-ejemplo').onclick=function(){
+  cod.value='// brakvo:es\nusar "assets"\nsea heroe = assets.sprite(7)\n'+
+    'imprimir("Sprite nacido de números: " + heroe.ancho + "x" + heroe.alto + " · " + heroe.pixeles + " pixeles")\n'+
+    'imprimir("Su código en números:")\nimprimir(assets.codigo_sprite(7))';
+  contar();sug.style.display='none';ejecutar();cod.focus();};
+</script></body></html>

@@ -1,0 +1,110 @@
+// brakvo:es
+// modulo: indices | indexes | funciones: indice_nuevo=new_index,agregar_documento=add_document,buscar=search,contar_palabra=count_word,palabras=words
+// Indice invertido: palabra -> documentos donde aparece, sin acentos
+// ni mayusculas, pa buscar rapido sin recorrer todo.
+
+funcion _normalizar(t) {
+    sea mayusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZÁÉÍÓÚÜÑ"
+    sea minusculas = "abcdefghijklmnopqrstuvwxyzáéíóúüñ"
+    sea sin_acento = "aeiouun"
+    sea con_acento = "áéíóúüñ"
+    sea salida = ""
+    para i en 0..largo(t) {
+        sea c = t[i]
+        para j en 0..largo(mayusculas) {
+            si mayusculas[j] == c { c = minusculas[j] }
+        }
+        para j en 0..largo(con_acento) {
+            si con_acento[j] == c { c = sin_acento[j] }
+        }
+        salida = salida + c
+    }
+    retorna salida
+}
+
+funcion _es_letra(c) {
+    retorna (c >= "a" && c <= "z") || (c >= "0" && c <= "9")
+}
+
+funcion _palabras_de(t) {
+    sea normal = _normalizar(t)
+    sea salida = []
+    sea actual = ""
+    para i en 0..largo(normal) {
+        si _es_letra(normal[i]) {
+            actual = actual + normal[i]
+        } sino {
+            si actual != "" {
+                agregar(salida, actual)
+                actual = ""
+            }
+        }
+    }
+    si actual != "" { agregar(salida, actual) }
+    retorna salida
+}
+
+funcion indice_nuevo() {
+    retorna {"mapa": {}, "documentos": 0}
+}
+
+funcion _contiene(lista, valor) {
+    para x en lista {
+        si x == valor { retorna verdadero }
+    }
+    retorna falso
+}
+
+funcion agregar_documento(indice, id, texto_entrada) {
+    sea mapa = indice["mapa"]
+    para palabra en _palabras_de(texto_entrada) {
+        si !(palabra en mapa) { mapa[palabra] = [] }
+        sea ids = mapa[palabra]
+        si !_contiene(ids, id) {
+            agregar(ids, id)
+            mapa[palabra] = ids
+        }
+    }
+    indice["documentos"] = indice["documentos"] + 1
+    retorna indice
+}
+
+funcion buscar(indice, palabra) {
+    sea clave = _normalizar(palabra)
+    si clave en indice["mapa"] {
+        retorna indice["mapa"][clave]
+    }
+    retorna []
+}
+
+funcion contar_palabra(indice, palabra) {
+    retorna largo(buscar(indice, palabra))
+}
+
+funcion palabras(indice) {
+    retorna claves(indice["mapa"])
+}
+
+sea new_index = indice_nuevo
+sea add_document = agregar_documento
+sea search = buscar
+sea count_word = contar_palabra
+sea words = palabras
+
+prueba "indices" {
+    sea idx = indice_nuevo()
+    agregar_documento(idx, 1, "El camión rojo de Juncos")
+    agregar_documento(idx, 2, "Un camion azul y un carro rojo")
+    agregar_documento(idx, 3, "La casa de la playa")
+    afirma buscar(idx, "camion") == [1, 2]
+    afirma buscar(idx, "CAMIÓN") == [1, 2]
+    afirma buscar(idx, "rojo") == [1, 2]
+    afirma buscar(idx, "playa") == [3]
+    afirma buscar(idx, "avion") == []
+    afirma contar_palabra(idx, "de") == 2
+    afirma largo(palabras(idx)) > 5
+    sea idx2 = new_index()
+    add_document(idx2, "a", "hola pana hola")
+    afirma search(idx2, "hola") == ["a"]
+    afirma count_word(idx2, "pana") == 1
+}

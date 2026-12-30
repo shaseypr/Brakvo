@@ -1,0 +1,66 @@
+// brakvo:es
+// modulo: ventas | sales | funciones: total_dia=day_total,promedio=average,mejor_producto=best_product,por_producto=by_product
+// Ventas como mapas {"producto","monto"}: totales y mejor producto.
+usar "matematicas"
+
+funcion total_dia(ventas) {
+    sea total = 0
+    para venta en ventas {
+        total = total + venta["monto"]
+    }
+    retorna matematicas.redondear(total, 2)
+}
+
+funcion promedio(ventas) {
+    si largo(ventas) == 0 { retorna 0 }
+    retorna matematicas.redondear(total_dia(ventas) / largo(ventas), 2)
+}
+
+funcion por_producto(ventas) {
+    sea totales = {}
+    para venta en ventas {
+        sea producto = venta["producto"]
+        si producto en totales {
+            totales[producto] = totales[producto] + venta["monto"]
+        } sino {
+            totales[producto] = venta["monto"]
+        }
+    }
+    retorna totales
+}
+
+funcion mejor_producto(ventas) {
+    si largo(ventas) == 0 { retorna "" }
+    sea totales = por_producto(ventas)
+    sea mejor = ""
+    sea mayor = -1
+    para producto en claves(totales) {
+        si totales[producto] > mayor {
+            mayor = totales[producto]
+            mejor = producto
+        }
+    }
+    retorna mejor
+}
+
+sea day_total = total_dia
+sea average = promedio
+sea best_product = mejor_producto
+sea by_product = por_producto
+
+prueba "ventas" {
+    sea ventas = [
+        {"producto": "KAIRO", "monto": 1.99},
+        {"producto": "Club", "monto": 10},
+        {"producto": "KAIRO", "monto": 1.99}
+    ]
+    afirma total_dia(ventas) == 13.98
+    afirma promedio(ventas) == 4.66
+    afirma mejor_producto(ventas) == "Club"
+    afirma por_producto(ventas)["KAIRO"] == 3.98
+    afirma total_dia([]) == 0
+    afirma promedio([]) == 0
+    afirma mejor_producto([]) == ""
+    afirma day_total(ventas) == 13.98
+    afirma best_product(ventas) == "Club"
+}

@@ -2,6 +2,7 @@
 <!-- Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico. © 2026 Israel Requena Arzuaga. Todos los derechos reservados. Licencia Propietaria Brakvo. -->
 <html lang="es">
 <head>
+<script src="gate.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
@@ -89,16 +90,17 @@ header,.brand,.barra{justify-content:center!important;text-align:center!importan
 header nav,.brand nav,.barra .derecha{justify-content:center!important;margin-left:0!important;margin-right:0!important}
 @media(max-width:560px){.brakvo-top{padding:8px 78px;min-height:68px}.brakvo-home-logo img{height:54px!important}.brakvo-back-top{padding:6px 10px;font-size:13px}}
 </style>
-</head>
+<link rel="canonical" href="https://brakvo.pages.dev/descargar.html">
+<link rel="stylesheet" href="organizado.css"></head>
 <body>
 <main>
-<div class="brakvo-top"><button type="button" class="brakvo-back-top" data-brakvo-back onclick="if(history.length>1){history.back()}else{location.href='./'}" aria-label="Retroceder a la página anterior">← Atrás</button><a class="brakvo-home-logo" href="./" aria-label="Brakvo — página principal"><img src="logo-mini.webp" alt="Logo oficial de Brakvo"></a></div>
+<div class="brakvo-top"><button type="button" class="brakvo-back-top" data-brakvo-back onclick="if(history.length>1){history.back()}else{location.href='inicio.html'}" aria-label="Retroceder a la página anterior">← Atrás</button><a class="brakvo-home-logo" href="inicio.html" aria-label="Brakvo — página principal"><img src="logo-mini.webp" alt="Logo oficial de Brakvo"></a></div>
 
   <div class="brand">
     <nav aria-label="Enlaces de Brakvo">
-      <a href="./">Playground</a>
+      <a href="inicio.html">Playground</a>
       <a href="aprende.html">Aprende gratis</a>
-      <a href="juego-pelota.html">⚾ Jugar pelota</a>
+      
       <a href="descargar.html" aria-current="page">Descargar</a>
       <a href="precios.html">Precios</a>
       <a href="cloud.html">Cloud</a>
@@ -133,7 +135,7 @@ header nav,.brand nav,.barra .derecha{justify-content:center!important;margin-le
     <a href="descargas/Brakvo-macOS-Intel.zip">Mac Intel</a> ·
     <a href="descargas/Brakvo-Linux.zip">Linux</a> ·
     <a href="#celular">Android / iPhone</a> ·
-    <a href="https://github.com/shaseypr/Brakvo/releases/tag/v0.4.0-dev.1">ZIP completo de binarios</a>
+    <a href="https://github.com/shaseypr/Brakvo/releases/tag/v0.4.0-dev.2">ZIP completo de binarios</a>
   </p>
 
   <details class="bacc" open><summary id="pasos-titulo">Instalar en 3 pasos</summary>
@@ -153,7 +155,7 @@ imprimir("Hola desde Brakvo")</pre>
     <button type="button" class="cta" id="btn-instalar-app">📲 Instalar app Brakvo</button>
     <p><strong>Android:</strong> toca el botón de arriba si aparece, o el menú <strong>⋮</strong> del navegador → <strong>Instalar app</strong> (o «Añadir a pantalla de inicio»).</p>
     <p><strong>iPhone / iPad:</strong> abre esta página en Safari, toca <strong>Compartir</strong> (el cuadrito con la flecha) → <strong>Añadir a pantalla de inicio</strong> → <strong>Añadir</strong>.</p>
-    <p>Avanzado en Android: con Termux puedes correr el binario ARM64 del <a href="https://github.com/shaseypr/Brakvo/releases/tag/v0.4.0-dev.1">ZIP completo de binarios</a>. Para la mayoría, la app instalable y <a href="facil.html">Brakvo Fácil en el navegador</a> es lo más simple.</p>
+    <p>Avanzado en Android: con Termux puedes correr el binario ARM64 del <a href="https://github.com/shaseypr/Brakvo/releases/tag/v0.4.0-dev.2">ZIP completo de binarios</a>. Para la mayoría, la app instalable y <a href="facil.html">Brakvo Fácil en el navegador</a> es lo más simple.</p>
   </details>
 
   <details class="bacc"><summary>⚠️ Aviso honesto: firma digital</summary><p class="aviso"> Brakvo todavía no tiene firma digital, así que Windows SmartScreen o macOS pueden pedirte confirmar la primera vez («Más información» → «Ejecutar de todas formas» en Windows; clic derecho → «Abrir» en Mac). Es normal en programas nuevos. El paquete trae su licencia y el ejemplo <code>hola.brakvo</code> para probar al instante.</p></details>
@@ -216,7 +218,7 @@ imprimir("Hola desde Brakvo")</pre>
       lista.innerHTML =
         '<li>Descarga el paquete de tu sistema y descomprímelo.</li>' +
         '<li>Abre <strong>Instalar-Brakvo</strong> con doble clic (en Linux: <code>bash instalar.sh</code>). Instala el comando <code>brakvo</code> y asocia los archivos <code>.brakvo</code>.</li>' +
-        '<li>Abre una terminal nueva y corre tu programa: <code>brakvo ejecutar hola.brakvo</code></li>';
+        '<li>Abre la pantalla negra de tu sistema — <strong>CMD o PowerShell</strong> en Windows, <strong>Terminal</strong> en Mac y Linux — y escribe <code>brakvo consola</code> pa\' programar línea a línea, o corre tu programa: <code>brakvo ejecutar hola.brakvo</code></li>';
       extra.innerHTML = 'Compila a ejecutable con <code>brakvo compilar hola.brakvo -o programa</code>. Extensión de VS Code y código en <a href="https://github.com/shaseypr/Brakvo">GitHub</a>; API en <a href="cloud.html">Brakvo Cloud</a>.';
     }
   }
@@ -243,5 +245,5 @@ imprimir("Hola desde Brakvo")</pre>
 })();
 </script>
 <script src="stats.js" defer></script>
-</body>
+<script src="organizado.js" defer></script></body>
 </html>

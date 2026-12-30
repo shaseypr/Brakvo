@@ -127,6 +127,7 @@ print(rand.dice())</pre>
   <input class="buscar" id="buscar" type="search" autocomplete="off"
     placeholder="Buscar módulo o función… ej. promedio, dinero, color"
     aria-label="Buscar módulo o función">
+  <p id="conteo" aria-live="polite"></p>
   <div class="rejilla" id="rejilla"></div>
   <p class="sin-resultados" id="sin-resultados" hidden></p>
 
@@ -360,9 +361,12 @@ print(rand.dice())</pre>
   "codeEn": "use \"hash\"\nprint(len(hash.sha256(\"brakvo\")))"
  }
 ]</script>
+<script src="librerias-catalogo.js?v=175"></script>
 <script>
 var idioma = 'es';
 var datos = JSON.parse(document.getElementById('datos-librerias').textContent);
+datos.forEach(function(m){m.detalle=true;});
+datos = datos.concat(window.BRAKVO_CATALOGO || []);
 var rejilla = document.getElementById('rejilla');
 var buscar = document.getElementById('buscar');
 var sinResultados = document.getElementById('sin-resultados');
@@ -423,12 +427,13 @@ function render() {
     acciones.appendChild(copiar);
     acciones.appendChild(probar);
     tarjeta.appendChild(titulo);
-    tarjeta.appendChild(desc);
+    if (mod.detalle) tarjeta.appendChild(desc);
     tarjeta.appendChild(funciones);
     tarjeta.appendChild(codigo);
-    tarjeta.appendChild(acciones);
+    if (mod.detalle) tarjeta.appendChild(acciones);
     rejilla.appendChild(tarjeta);
   });
+  document.getElementById('conteo').textContent = texto(visibles + ' de ' + datos.length + ' módulos', visibles + ' of ' + datos.length + ' modules');
   sinResultados.hidden = visibles > 0;
   sinResultados.textContent = texto(
     'Ningún módulo coincide con esa búsqueda. Prueba: promedio, dinero, fecha, color…',

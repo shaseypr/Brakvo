@@ -1,0 +1,33 @@
+/* Brakvo — páginas organizadas y recogidas (móvil primero).
+   Solo presentación: no cambia funciones, precios ni ventas. */
+main,.wrap,.contenedor,.container{max-width:780px;margin-inline:auto}
+main{padding-inline:16px}
+section{margin:10px 0!important;padding:14px!important;border-radius:16px;border:1px solid rgba(212,175,55,.18);background:rgba(255,255,255,.03)}
+h1{font-size:clamp(1.55rem,6vw,2.3rem)!important;line-height:1.15!important;margin:.45em 0 .35em!important;text-wrap:balance}
+h2{font-size:1.18rem!important;line-height:1.25!important;margin:.2em 0 .45em!important;text-wrap:balance}
+h3{font-size:1.02rem!important;margin:.7em 0 .35em!important}
+p,li{line-height:1.55!important}
+p{margin:.55em 0!important}
+ul,ol{margin:.5em 0!important;padding-left:1.25em}
+li{margin:.3em 0!important}
+pre{max-width:100%;overflow:auto;font-size:.82rem!important;line-height:1.45!important;border-radius:12px;padding:12px!important}
+code{overflow-wrap:anywhere}
+table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse}
+img,video,canvas{max-width:100%;height:auto}
+details.org{margin:10px 0;border:1px solid rgba(212,175,55,.22);border-radius:14px;background:rgba(255,255,255,.03);overflow:hidden}
+details.org>summary{cursor:pointer;list-style:none;padding:14px 44px 14px 16px;position:relative;font-weight:700;min-height:24px}
+details.org>summary::-webkit-details-marker{display:none}
+details.org>summary::after{content:"▾";position:absolute;right:16px;top:12px;color:#d4af37;font-size:1.1rem;transition:transform .2s}
+details.org[open]>summary::after{transform:rotate(180deg)}
+details.org>summary h2{display:inline;margin:0!important}
+.org-cuerpo{padding:0 16px 14px}
+.org-cuerpo>:first-child{margin-top:0!important}
+footer{font-size:.85rem;line-height:1.5}
+#rejilla{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+#rejilla>*{margin:0!important;padding:12px!important;border-radius:14px}
+@media(max-width:560px){
+  main{padding-inline:12px}
+  section{padding:14px!important;border-radius:14px}
+  details.org>summary{padding:13px 40px 13px 14px}
+  .org-cuerpo{padding:0 14px 12px}
+}

@@ -1,15 +1,15 @@
 # Lista priorizada de librerías Brakvo (claim 1,506)
 
-> **Estado real: 1275 implementadas** (25 del editor tanda-01 + 25 tanda-02 + 25 tanda-03  + 100 tanda-04 + 100 tanda-05 + 100 tanda-06 + 100 tanda-07  + 100 tanda-08 + 100 tanda-09 + 100 tanda-10 + 100 tanda-11 + 100 tanda-12 + 100 tanda-13 + 100 tanda-14 + 100 tanda-15 en Brakvo puro).
+> **Estado real: 1375 implementadas** (25 del editor tanda-01 + 25 tanda-02 + 25 tanda-03  + 100 tanda-04 + 100 tanda-05 + 100 tanda-06 + 100 tanda-07  + 100 tanda-08 + 100 tanda-09 + 100 tanda-10 + 100 tanda-11 + 100 tanda-12 + 100 tanda-13 + 100 tanda-14 + 100 tanda-15 + 100 tanda-16 en Brakvo puro).
 > Todo lo demás está **pendiente**, aunque `registro/catalogo.json` diga
 > `estado: "listo"` en sus 1,506 entradas: ese campo no prueba que el
 > módulo exista en el editor.
 
 - Catálogo (`registro/catalogo.json`): **1514** entradas.
-- Implementadas: **1275** (tanda-01 editor 25 + tanda-02 Brakvo 25 + tanda-03 Brakvo 25 + tanda-04 Brakvo 100 + tanda-05 Brakvo 100 + tanda-06 Brakvo 100 + tanda-07 Brakvo 100 + tanda-08 Brakvo 100 + tanda-09 Brakvo 100 + tanda-10 Brakvo 100 + tanda-11 Brakvo 100 + tanda-12 Brakvo 100 + tanda-13 Brakvo 100 + tanda-14 Brakvo 100 + tanda-15 Brakvo 100), todas en el catálogo.
-- Pendientes del catálogo: **239**.
+- Implementadas: **1375** (tanda-01 editor 25 + tanda-02 Brakvo 25 + tanda-03 Brakvo 25 + tanda-04 Brakvo 100 + tanda-05 Brakvo 100 + tanda-06 Brakvo 100 + tanda-07 Brakvo 100 + tanda-08 Brakvo 100 + tanda-09 Brakvo 100 + tanda-10 Brakvo 100 + tanda-11 Brakvo 100 + tanda-12 Brakvo 100 + tanda-13 Brakvo 100 + tanda-14 Brakvo 100 + tanda-15 Brakvo 100 + tanda-16 Brakvo 100), todas en el catálogo.
+- Pendientes del catálogo: **139**.
 - Filas únicas en esta lista: **1514**
-  (1275 + 239); la meta anunciada sigue siendo 1,506.
+  (1375 + 139); la meta anunciada sigue siendo 1,506.
 - Prioridad: primero la tanda-01 en orden del editor; después el resto
   del catálogo en su orden original, agrupado en tandas (25, 25, 25 y luego 100).
 - Regenerar: `node librerias/generar-lista.mjs` · Datos: `LISTA-1506.json`
@@ -1292,106 +1292,106 @@
 | 1273 | `cola-de-prioridad` | `priority-queue` | Nube | Cola de prioridad: encolar, desencolar y ordenar mensajes de forma pura. | implementada-tanda-15 | tanda-15 | 1265 |
 | 1274 | `cola-con-retraso` | `delay-queue` | Nube | Cola con retraso: encolar, desencolar y ordenar mensajes de forma pura. | implementada-tanda-15 | tanda-15 | 1266 |
 | 1275 | `cola-de-muertos` | `dead-letter-queue` | Nube | Cola de mensajes muertos: encolar, desencolar y ordenar mensajes de forma pura. | implementada-tanda-15 | tanda-15 | 1267 |
-| 1276 | `cola-publicacion-suscripcion` | `pub-sub-queue` | Nube | Cola publicación-suscripción: encolar, desencolar y ordenar mensajes de forma pura. | pendiente | tanda-16 | 1268 |
-| 1277 | `cola-por-lotes` | `batch-queue` | Nube | Cola por lotes: encolar, desencolar y ordenar mensajes de forma pura. | pendiente | tanda-16 | 1269 |
-| 1278 | `limite-por-minuto` | `per-minute-limit` | Nube | Límite de peticiones por minuto: 100 por ventana de 60 segundos, restantes y reinicio. | pendiente | tanda-16 | 1270 |
-| 1279 | `limite-por-hora` | `per-hour-limit` | Nube | Límite de peticiones por hora: 1000 por ventana de 3600 segundos, restantes y reinicio. | pendiente | tanda-16 | 1271 |
-| 1280 | `limite-por-dia` | `per-day-limit` | Nube | Límite de peticiones por día: 10000 por ventana de 86400 segundos, restantes y reinicio. | pendiente | tanda-16 | 1272 |
-| 1281 | `limite-ventana-deslizante` | `sliding-window-limit` | Nube | Límite de peticiones de ventana deslizante: 100 por ventana de 60 segundos, restantes y reinicio. | pendiente | tanda-16 | 1273 |
-| 1282 | `limite-cubeta-tokens` | `token-bucket-limit` | Nube | Límite de peticiones de cubeta de tokens: 50 por ventana de 60 segundos, restantes y reinicio. | pendiente | tanda-16 | 1274 |
-| 1283 | `limite-cubeta-fugas` | `leaky-bucket-limit` | Nube | Límite de peticiones de cubeta con fugas: 20 por ventana de 60 segundos, restantes y reinicio. | pendiente | tanda-16 | 1275 |
-| 1284 | `region-norte-nube` | `north-cloud-region` | Nube | Región norte genérica: 3 zonas y latencia estimada por distancia. | pendiente | tanda-16 | 1276 |
-| 1285 | `region-sur-nube` | `south-cloud-region` | Nube | Región sur genérica: 2 zonas y latencia estimada por distancia. | pendiente | tanda-16 | 1277 |
-| 1286 | `region-este-nube` | `east-cloud-region` | Nube | Región este genérica: 3 zonas y latencia estimada por distancia. | pendiente | tanda-16 | 1278 |
-| 1287 | `region-oeste-nube` | `west-cloud-region` | Nube | Región oeste genérica: 3 zonas y latencia estimada por distancia. | pendiente | tanda-16 | 1279 |
-| 1288 | `region-central-nube` | `central-cloud-region` | Nube | Región central genérica: 2 zonas y latencia estimada por distancia. | pendiente | tanda-16 | 1280 |
-| 1289 | `multirregion` | `multi-region-setup` | Nube | Despliegue multirregión: 9 zonas entre regiones y latencia estimada por distancia. | pendiente | tanda-16 | 1281 |
-| 1290 | `cabeceras-seguridad` | `security-headers` | Nube | Cabeceras de seguridad HTTP recomendadas y puntaje de un conjunto dado. | pendiente | tanda-16 | 1282 |
-| 1291 | `politica-contrasenas` | `password-policy` | Nube | Política de contraseñas: evaluar largo, mayúsculas, números y símbolos. | pendiente | tanda-16 | 1283 |
-| 1292 | `expiracion-tokens` | `token-expiration` | Nube | Expiración de tokens: vigencia, tiempo restante y cuándo renovar. | pendiente | tanda-16 | 1284 |
-| 1293 | `rotacion-claves` | `key-rotation` | Nube | Rotación de claves: cuándo rotar según días desde la última rotación. | pendiente | tanda-16 | 1285 |
-| 1294 | `cifrado-en-transito` | `encryption-in-transit` | Nube | Cifrado en tránsito: URLs seguras, TLS mínimo y puertos seguros por servicio. | pendiente | tanda-16 | 1286 |
-| 1295 | `lista-permitidos-ip` | `ip-allowlist` | Nube | Lista de IPs permitidas: verificar, agregar y quitar direcciones o prefijos. | pendiente | tanda-16 | 1287 |
-| 1296 | `presupuesto-mensual-nube` | `monthly-cloud-budget` | Nube | Presupuesto mensual de nube con alerta al 80% y proyección a fin de mes. | pendiente | tanda-16 | 1288 |
-| 1297 | `alerta-gasto-50-porciento` | `spend-alert-50-percent` | Nube | Alerta de gasto al llegar al 50% del presupuesto. | pendiente | tanda-16 | 1289 |
-| 1298 | `alerta-gasto-80-porciento` | `spend-alert-80-percent` | Nube | Alerta de gasto al llegar al 80% del presupuesto. | pendiente | tanda-16 | 1290 |
-| 1299 | `alerta-gasto-100-porciento` | `spend-alert-100-percent` | Nube | Alerta de gasto al llegar al 100% del presupuesto. | pendiente | tanda-16 | 1291 |
-| 1300 | `pronostico-gasto-nube` | `cloud-spend-forecast` | Nube | Pronóstico de gasto de nube según el ritmo diario del mes. | pendiente | tanda-16 | 1292 |
-| 1301 | `alerta-anomalia-costo` | `cost-anomaly-alert` | Nube | Alerta de anomalía: gasto contra el promedio, aviso al 120% y crítico al 150%. | pendiente | tanda-16 | 1293 |
-| 1302 | `reintento-exponencial` | `exponential-retry` | Nube | Reintentos con espera exponencial: espera por intento y espera total en milisegundos. | pendiente | tanda-16 | 1294 |
-| 1303 | `reintento-lineal` | `linear-retry` | Nube | Reintentos con espera lineal: espera por intento y espera total en milisegundos. | pendiente | tanda-16 | 1295 |
-| 1304 | `reintento-fijo` | `fixed-retry` | Nube | Reintentos con espera fijo: espera por intento y espera total en milisegundos. | pendiente | tanda-16 | 1296 |
-| 1305 | `reintento-con-variacion` | `jitter-retry` | Nube | Reintentos con espera exponencial con variación (jitter): espera por intento y espera total en milisegundos. | pendiente | tanda-16 | 1297 |
-| 1306 | `cortocircuito` | `circuit-breaker` | Nube | Cortocircuito: abrir cuando la tasa de fallos supera el umbral y tiempo de enfriamiento. | pendiente | tanda-16 | 1298 |
-| 1307 | `tiempo-espera-servicio` | `service-timeout` | Nube | Tiempo de espera de servicio: límite recomendado desde el p95 y presupuesto total. | pendiente | tanda-16 | 1299 |
-| 1308 | `chequeo-salud` | `health-check` | Nube | Chequeo de salud: evaluar dependencias, listar las que fallan y puntaje. | pendiente | tanda-16 | 1300 |
-| 1309 | `sonda-listo` | `readiness-probe` | Nube | Sonda de listo: dependencias y migraciones listas antes de recibir tráfico. | pendiente | tanda-16 | 1301 |
-| 1310 | `sonda-vivo` | `liveness-probe` | Nube | Sonda de vivo: el proceso responde y no está atascado. | pendiente | tanda-16 | 1302 |
-| 1311 | `drenaje-conexiones` | `connection-draining` | Nube | Drenaje de conexiones: tiempo para vaciar conexiones antes de apagar. | pendiente | tanda-16 | 1303 |
-| 1312 | `apagado-ordenado` | `graceful-shutdown` | Nube | Apagado ordenado: pasos correctos y tiempo máximo de gracia. | pendiente | tanda-16 | 1304 |
-| 1313 | `versionado-api-url` | `url-api-versioning` | Nube | Versionado de API por URL: extraer y construir rutas /vN/. | pendiente | tanda-16 | 1305 |
-| 1314 | `versionado-api-cabecera` | `header-api-versioning` | Nube | Versionado de API por cabecera Accept-Version. | pendiente | tanda-16 | 1306 |
-| 1315 | `deprecacion-api` | `api-deprecation` | Nube | Deprecación de API: días restantes hasta el retiro y aviso para clientes. | pendiente | tanda-16 | 1307 |
-| 1316 | `medidas-cocina` | `kitchen-measures` | Núcleo | Cocina: tazas, cucharadas y mililitros. | pendiente | tanda-16 | 1308 |
-| 1317 | `medidas-hogar` | `home-measures` | Núcleo | Hogar: pies, pulgadas, yardas y metros. | pendiente | tanda-16 | 1309 |
-| 1318 | `temperatura-cotidiana` | `everyday-temperature` | Núcleo | Temperatura diaria y de horno entre Celsius y Fahrenheit. | pendiente | tanda-16 | 1310 |
-| 1319 | `tiempo-cocina` | `cooking-time` | Núcleo | Tiempos de cocina: minutos, horas y cocción por libra. | pendiente | tanda-16 | 1311 |
-| 1320 | `porcentajes-cotidianos` | `everyday-percents` | Núcleo | Porcentajes de todos los días: parte, total y cambio. | pendiente | tanda-16 | 1312 |
-| 1321 | `proporciones-receta` | `recipe-ratios` | Núcleo | Escalar recetas por porciones sin perder la proporción. | pendiente | tanda-16 | 1313 |
-| 1322 | `velocidad-viaje` | `travel-speed` | Núcleo | Velocidad y tiempo de viaje en carretera. | pendiente | tanda-16 | 1314 |
-| 1323 | `consumo-gasolina` | `fuel-consumption` | Núcleo | Consumo de gasolina: millas por galón y costo del viaje. | pendiente | tanda-16 | 1315 |
-| 1324 | `distancias-mapa` | `map-distances` | Núcleo | Distancia y rumbo entre dos puntos del mapa. | pendiente | tanda-16 | 1316 |
-| 1325 | `coordenadas-gps` | `gps-coordinates` | Núcleo | Coordenadas GPS: decimal, grados-minutos-segundos y validez. | pendiente | tanda-16 | 1317 |
-| 1326 | `reloj-24h` | `clock-24h` | Núcleo | Reloj de 12 y 24 horas y diferencia entre horas. | pendiente | tanda-16 | 1318 |
-| 1327 | `calendario-lunar-practico` | `practical-lunar-calendar` | Núcleo | Luna práctica: edad, fase e iluminación aproximadas. | pendiente | tanda-16 | 1319 |
-| 1328 | `amanecer-atardecer` | `sunrise-sunset-estimates` | Núcleo | Estimación solar: declinación, duración del día y mediodía. | pendiente | tanda-16 | 1320 |
-| 1329 | `indice-calor` | `heat-index` | Núcleo | Índice de calor educativo según temperatura y humedad. | pendiente | tanda-16 | 1321 |
-| 1330 | `sensacion-frio` | `wind-chill` | Núcleo | Sensación de frío por viento, fórmula general. | pendiente | tanda-16 | 1322 |
-| 1331 | `punto-rocio` | `dew-point` | Núcleo | Punto de rocío y humedad relativa con fórmula de Magnus. | pendiente | tanda-16 | 1323 |
-| 1332 | `lluvia-medidas` | `rain-measures` | Núcleo | Lluvia: pulgadas, milímetros y volumen recogido en un techo. | pendiente | tanda-16 | 1324 |
-| 1333 | `viento-escala` | `wind-scale` | Núcleo | Viento: escala Beaufort y conversión de nudos. | pendiente | tanda-16 | 1325 |
-| 1334 | `presion-atmosferica` | `air-pressure` | Núcleo | Presión atmosférica: hPa, pulgadas de mercurio y altitud. | pendiente | tanda-16 | 1326 |
-| 1335 | `mareas-practicas` | `practical-tides` | Núcleo | Mareas con la regla de los doceavos entre pleamar y bajamar. | pendiente | tanda-16 | 1327 |
-| 1336 | `fases-sueno` | `sleep-cycles` | Núcleo | Ciclos de sueño de 90 minutos para planificar despertar. | pendiente | tanda-16 | 1328 |
-| 1337 | `hidratacion-diaria` | `daily-hydration` | Núcleo | Hidratación general educativa: mililitros por peso y vasos. | pendiente | tanda-16 | 1329 |
-| 1338 | `pasos-actividad` | `step-activity` | Núcleo | Pasos diarios: distancia y calorías aproximadas al caminar. | pendiente | tanda-16 | 1330 |
-| 1339 | `ritmo-corredor` | `running-pace` | Núcleo | Ritmo de corredor: paso por kilómetro y tiempo meta. | pendiente | tanda-16 | 1331 |
-| 1340 | `energia-hogar` | `home-energy` | Núcleo | Energía del hogar: kWh, costo mensual y vatios. | pendiente | tanda-16 | 1332 |
-| 1341 | `foto-exposicion` | `photo-exposure` | Gráficas matemáticas | Exposición fotográfica: valor EV y pasos de luz. | pendiente | tanda-16 | 1333 |
-| 1342 | `foto-distancia-focal` | `focal-length` | Gráficas matemáticas | Distancia focal: ángulo de visión y factor de recorte. | pendiente | tanda-16 | 1334 |
-| 1343 | `foto-profundidad-campo` | `depth-of-field` | Gráficas matemáticas | Profundidad de campo e hiperfocal aproximadas. | pendiente | tanda-16 | 1335 |
-| 1344 | `foto-resolucion-impresion` | `print-resolution` | Gráficas matemáticas | Resolución para imprimir fotos en pulgadas y DPI. | pendiente | tanda-16 | 1336 |
-| 1345 | `video-tasa-bits` | `video-bitrate` | Gráficas matemáticas | Video: tasa de bits, tamaño por minuto y tiempo de subida. | pendiente | tanda-16 | 1337 |
-| 1346 | `video-resoluciones` | `video-resolutions` | Gráficas matemáticas | Resoluciones de video comunes: píxeles y relación de aspecto. | pendiente | tanda-16 | 1338 |
-| 1347 | `pantalla-aspecto` | `screen-aspect` | Gráficas matemáticas | Relación de aspecto de pantallas y videos. | pendiente | tanda-16 | 1339 |
-| 1348 | `color-rgb-hsl-practico` | `practical-rgb-hsl` | Gráficas matemáticas | Color práctico entre RGB, HSL y hexadecimal. | pendiente | tanda-16 | 1340 |
-| 1349 | `texto-sobre-fondo` | `text-on-background` | Gráficas matemáticas | Legibilidad de texto sobre fondo con contraste WCAG. | pendiente | tanda-16 | 1341 |
-| 1350 | `paleta-foto-temperatura` | `color-temperature` | Gráficas matemáticas | Temperatura de color en kelvin para foto y hogar. | pendiente | tanda-16 | 1342 |
-| 1351 | `impresion-papel` | `paper-printing` | Gráficas matemáticas | Papel de impresión: tamaños comunes y área útil. | pendiente | tanda-16 | 1343 |
-| 1352 | `foto-tamanos-redes` | `social-photo-sizes` | Gráficas matemáticas | Tamaños de imagen genéricos para redes sociales. | pendiente | tanda-16 | 1344 |
-| 1353 | `miniatura-video` | `video-thumbnails` | Gráficas matemáticas | Miniaturas de video: tamaño, escala y zona segura. | pendiente | tanda-16 | 1345 |
-| 1354 | `audio-niveles-db` | `audio-levels-db` | Gráficas matemáticas | Niveles de audio en decibeles y ganancia. | pendiente | tanda-16 | 1346 |
-| 1355 | `audio-frecuencias-notas` | `note-frequencies` | Gráficas matemáticas | Frecuencia de notas musicales desde La 440 Hz. | pendiente | tanda-16 | 1347 |
-| 1356 | `audio-muestreo` | `audio-sampling` | Gráficas matemáticas | Audio digital: tamaño WAV y tasa de bits. | pendiente | tanda-16 | 1348 |
-| 1357 | `luz-lumenes-hogar` | `home-lumens` | Gráficas matemáticas | Iluminación del hogar: lúmenes por cuarto y LED equivalente. | pendiente | tanda-16 | 1349 |
-| 1358 | `sombra-solar` | `solar-shadow` | Gráficas matemáticas | Largo de sombra según altura y ángulo del sol. | pendiente | tanda-16 | 1350 |
-| 1359 | `cartel-letras` | `sign-lettering` | Gráficas matemáticas | Tamaño de letras de cartel según distancia de lectura. | pendiente | tanda-16 | 1351 |
-| 1360 | `foto-encuadre-tercios` | `rule-of-thirds-framing` | Gráficas matemáticas | Encuadre por tercios: puntos y líneas guía. | pendiente | tanda-16 | 1352 |
-| 1361 | `video-cuadros-segundo` | `video-frame-rates` | Gráficas matemáticas | Cuadros por segundo, duración y cámara lenta. | pendiente | tanda-16 | 1353 |
-| 1362 | `imagen-peso-archivo` | `image-file-size` | Gráficas matemáticas | Peso estimado de imágenes según megapíxeles y formato. | pendiente | tanda-16 | 1354 |
-| 1363 | `color-imprenta-cmyk` | `print-cmyk` | Gráficas matemáticas | Color de imprenta: RGB a CMYK en porcentajes. | pendiente | tanda-16 | 1355 |
-| 1364 | `pantalla-ppi` | `screen-ppi` | Gráficas matemáticas | Densidad de pantalla en píxeles por pulgada. | pendiente | tanda-16 | 1356 |
-| 1365 | `foto-regla-sunny16` | `sunny-16-rule` | Gráficas matemáticas | Regla Sunny 16 para exponer a pleno sol sin fotómetro. | pendiente | tanda-16 | 1357 |
-| 1366 | `beisbol-estadisticas` | `baseball-stats` | Juegos | Béisbol: promedio, embasado y slugging. | pendiente | tanda-16 | 1358 |
-| 1367 | `baloncesto-tiros` | `basketball-shooting` | Juegos | Baloncesto: porcentaje de tiros y tiro efectivo. | pendiente | tanda-16 | 1359 |
-| 1368 | `futbol-puntos-liga` | `soccer-league-points` | Juegos | Liga de fútbol: puntos, diferencia de goles y forma. | pendiente | tanda-16 | 1360 |
-| 1369 | `voleibol-marcador` | `volleyball-score` | Juegos | Voleibol: sets, puntos para ganar y rotación. | pendiente | tanda-16 | 1361 |
-| 1370 | `tenis-marcador` | `tennis-score` | Juegos | Tenis: puntos del juego, sets y tiebreak. | pendiente | tanda-16 | 1362 |
-| 1371 | `golf-handicap-practico` | `practical-golf-handicap` | Juegos | Golf práctico: golpes netos y diferencial. | pendiente | tanda-16 | 1363 |
-| 1372 | `boliche-puntuacion` | `bowling-score` | Juegos | Boliche: puntuación completa por frames. | pendiente | tanda-16 | 1364 |
-| 1373 | `domino-parejas-pr` | `pr-domino-pairs` | Juegos | Dominó en parejas estilo PR: puntos de la mano y meta. | pendiente | tanda-16 | 1365 |
-| 1374 | `baraja-espanola-puntos` | `spanish-deck-points` | Juegos | Baraja española: puntos de brisca por carta. | pendiente | tanda-16 | 1366 |
-| 1375 | `ajedrez-reloj` | `chess-clock` | Juegos | Reloj de ajedrez: tiempo por jugada e incremento. | pendiente | tanda-16 | 1367 |
+| 1276 | `cola-publicacion-suscripcion` | `pub-sub-queue` | Nube | Cola publicación-suscripción: encolar, desencolar y ordenar mensajes de forma pura. | implementada-tanda-16 | tanda-16 | 1268 |
+| 1277 | `cola-por-lotes` | `batch-queue` | Nube | Cola por lotes: encolar, desencolar y ordenar mensajes de forma pura. | implementada-tanda-16 | tanda-16 | 1269 |
+| 1278 | `limite-por-minuto` | `per-minute-limit` | Nube | Límite de peticiones por minuto: 100 por ventana de 60 segundos, restantes y reinicio. | implementada-tanda-16 | tanda-16 | 1270 |
+| 1279 | `limite-por-hora` | `per-hour-limit` | Nube | Límite de peticiones por hora: 1000 por ventana de 3600 segundos, restantes y reinicio. | implementada-tanda-16 | tanda-16 | 1271 |
+| 1280 | `limite-por-dia` | `per-day-limit` | Nube | Límite de peticiones por día: 10000 por ventana de 86400 segundos, restantes y reinicio. | implementada-tanda-16 | tanda-16 | 1272 |
+| 1281 | `limite-ventana-deslizante` | `sliding-window-limit` | Nube | Límite de peticiones de ventana deslizante: 100 por ventana de 60 segundos, restantes y reinicio. | implementada-tanda-16 | tanda-16 | 1273 |
+| 1282 | `limite-cubeta-tokens` | `token-bucket-limit` | Nube | Límite de peticiones de cubeta de tokens: 50 por ventana de 60 segundos, restantes y reinicio. | implementada-tanda-16 | tanda-16 | 1274 |
+| 1283 | `limite-cubeta-fugas` | `leaky-bucket-limit` | Nube | Límite de peticiones de cubeta con fugas: 20 por ventana de 60 segundos, restantes y reinicio. | implementada-tanda-16 | tanda-16 | 1275 |
+| 1284 | `region-norte-nube` | `north-cloud-region` | Nube | Región norte genérica: 3 zonas y latencia estimada por distancia. | implementada-tanda-16 | tanda-16 | 1276 |
+| 1285 | `region-sur-nube` | `south-cloud-region` | Nube | Región sur genérica: 2 zonas y latencia estimada por distancia. | implementada-tanda-16 | tanda-16 | 1277 |
+| 1286 | `region-este-nube` | `east-cloud-region` | Nube | Región este genérica: 3 zonas y latencia estimada por distancia. | implementada-tanda-16 | tanda-16 | 1278 |
+| 1287 | `region-oeste-nube` | `west-cloud-region` | Nube | Región oeste genérica: 3 zonas y latencia estimada por distancia. | implementada-tanda-16 | tanda-16 | 1279 |
+| 1288 | `region-central-nube` | `central-cloud-region` | Nube | Región central genérica: 2 zonas y latencia estimada por distancia. | implementada-tanda-16 | tanda-16 | 1280 |
+| 1289 | `multirregion` | `multi-region-setup` | Nube | Despliegue multirregión: 9 zonas entre regiones y latencia estimada por distancia. | implementada-tanda-16 | tanda-16 | 1281 |
+| 1290 | `cabeceras-seguridad` | `security-headers` | Nube | Cabeceras de seguridad HTTP recomendadas y puntaje de un conjunto dado. | implementada-tanda-16 | tanda-16 | 1282 |
+| 1291 | `politica-contrasenas` | `password-policy` | Nube | Política de contraseñas: evaluar largo, mayúsculas, números y símbolos. | implementada-tanda-16 | tanda-16 | 1283 |
+| 1292 | `expiracion-tokens` | `token-expiration` | Nube | Expiración de tokens: vigencia, tiempo restante y cuándo renovar. | implementada-tanda-16 | tanda-16 | 1284 |
+| 1293 | `rotacion-claves` | `key-rotation` | Nube | Rotación de claves: cuándo rotar según días desde la última rotación. | implementada-tanda-16 | tanda-16 | 1285 |
+| 1294 | `cifrado-en-transito` | `encryption-in-transit` | Nube | Cifrado en tránsito: URLs seguras, TLS mínimo y puertos seguros por servicio. | implementada-tanda-16 | tanda-16 | 1286 |
+| 1295 | `lista-permitidos-ip` | `ip-allowlist` | Nube | Lista de IPs permitidas: verificar, agregar y quitar direcciones o prefijos. | implementada-tanda-16 | tanda-16 | 1287 |
+| 1296 | `presupuesto-mensual-nube` | `monthly-cloud-budget` | Nube | Presupuesto mensual de nube con alerta al 80% y proyección a fin de mes. | implementada-tanda-16 | tanda-16 | 1288 |
+| 1297 | `alerta-gasto-50-porciento` | `spend-alert-50-percent` | Nube | Alerta de gasto al llegar al 50% del presupuesto. | implementada-tanda-16 | tanda-16 | 1289 |
+| 1298 | `alerta-gasto-80-porciento` | `spend-alert-80-percent` | Nube | Alerta de gasto al llegar al 80% del presupuesto. | implementada-tanda-16 | tanda-16 | 1290 |
+| 1299 | `alerta-gasto-100-porciento` | `spend-alert-100-percent` | Nube | Alerta de gasto al llegar al 100% del presupuesto. | implementada-tanda-16 | tanda-16 | 1291 |
+| 1300 | `pronostico-gasto-nube` | `cloud-spend-forecast` | Nube | Pronóstico de gasto de nube según el ritmo diario del mes. | implementada-tanda-16 | tanda-16 | 1292 |
+| 1301 | `alerta-anomalia-costo` | `cost-anomaly-alert` | Nube | Alerta de anomalía: gasto contra el promedio, aviso al 120% y crítico al 150%. | implementada-tanda-16 | tanda-16 | 1293 |
+| 1302 | `reintento-exponencial` | `exponential-retry` | Nube | Reintentos con espera exponencial: espera por intento y espera total en milisegundos. | implementada-tanda-16 | tanda-16 | 1294 |
+| 1303 | `reintento-lineal` | `linear-retry` | Nube | Reintentos con espera lineal: espera por intento y espera total en milisegundos. | implementada-tanda-16 | tanda-16 | 1295 |
+| 1304 | `reintento-fijo` | `fixed-retry` | Nube | Reintentos con espera fijo: espera por intento y espera total en milisegundos. | implementada-tanda-16 | tanda-16 | 1296 |
+| 1305 | `reintento-con-variacion` | `jitter-retry` | Nube | Reintentos con espera exponencial con variación (jitter): espera por intento y espera total en milisegundos. | implementada-tanda-16 | tanda-16 | 1297 |
+| 1306 | `cortocircuito` | `circuit-breaker` | Nube | Cortocircuito: abrir cuando la tasa de fallos supera el umbral y tiempo de enfriamiento. | implementada-tanda-16 | tanda-16 | 1298 |
+| 1307 | `tiempo-espera-servicio` | `service-timeout` | Nube | Tiempo de espera de servicio: límite recomendado desde el p95 y presupuesto total. | implementada-tanda-16 | tanda-16 | 1299 |
+| 1308 | `chequeo-salud` | `health-check` | Nube | Chequeo de salud: evaluar dependencias, listar las que fallan y puntaje. | implementada-tanda-16 | tanda-16 | 1300 |
+| 1309 | `sonda-listo` | `readiness-probe` | Nube | Sonda de listo: dependencias y migraciones listas antes de recibir tráfico. | implementada-tanda-16 | tanda-16 | 1301 |
+| 1310 | `sonda-vivo` | `liveness-probe` | Nube | Sonda de vivo: el proceso responde y no está atascado. | implementada-tanda-16 | tanda-16 | 1302 |
+| 1311 | `drenaje-conexiones` | `connection-draining` | Nube | Drenaje de conexiones: tiempo para vaciar conexiones antes de apagar. | implementada-tanda-16 | tanda-16 | 1303 |
+| 1312 | `apagado-ordenado` | `graceful-shutdown` | Nube | Apagado ordenado: pasos correctos y tiempo máximo de gracia. | implementada-tanda-16 | tanda-16 | 1304 |
+| 1313 | `versionado-api-url` | `url-api-versioning` | Nube | Versionado de API por URL: extraer y construir rutas /vN/. | implementada-tanda-16 | tanda-16 | 1305 |
+| 1314 | `versionado-api-cabecera` | `header-api-versioning` | Nube | Versionado de API por cabecera Accept-Version. | implementada-tanda-16 | tanda-16 | 1306 |
+| 1315 | `deprecacion-api` | `api-deprecation` | Nube | Deprecación de API: días restantes hasta el retiro y aviso para clientes. | implementada-tanda-16 | tanda-16 | 1307 |
+| 1316 | `medidas-cocina` | `kitchen-measures` | Núcleo | Cocina: tazas, cucharadas y mililitros. | implementada-tanda-16 | tanda-16 | 1308 |
+| 1317 | `medidas-hogar` | `home-measures` | Núcleo | Hogar: pies, pulgadas, yardas y metros. | implementada-tanda-16 | tanda-16 | 1309 |
+| 1318 | `temperatura-cotidiana` | `everyday-temperature` | Núcleo | Temperatura diaria y de horno entre Celsius y Fahrenheit. | implementada-tanda-16 | tanda-16 | 1310 |
+| 1319 | `tiempo-cocina` | `cooking-time` | Núcleo | Tiempos de cocina: minutos, horas y cocción por libra. | implementada-tanda-16 | tanda-16 | 1311 |
+| 1320 | `porcentajes-cotidianos` | `everyday-percents` | Núcleo | Porcentajes de todos los días: parte, total y cambio. | implementada-tanda-16 | tanda-16 | 1312 |
+| 1321 | `proporciones-receta` | `recipe-ratios` | Núcleo | Escalar recetas por porciones sin perder la proporción. | implementada-tanda-16 | tanda-16 | 1313 |
+| 1322 | `velocidad-viaje` | `travel-speed` | Núcleo | Velocidad y tiempo de viaje en carretera. | implementada-tanda-16 | tanda-16 | 1314 |
+| 1323 | `consumo-gasolina` | `fuel-consumption` | Núcleo | Consumo de gasolina: millas por galón y costo del viaje. | implementada-tanda-16 | tanda-16 | 1315 |
+| 1324 | `distancias-mapa` | `map-distances` | Núcleo | Distancia y rumbo entre dos puntos del mapa. | implementada-tanda-16 | tanda-16 | 1316 |
+| 1325 | `coordenadas-gps` | `gps-coordinates` | Núcleo | Coordenadas GPS: decimal, grados-minutos-segundos y validez. | implementada-tanda-16 | tanda-16 | 1317 |
+| 1326 | `reloj-24h` | `clock-24h` | Núcleo | Reloj de 12 y 24 horas y diferencia entre horas. | implementada-tanda-16 | tanda-16 | 1318 |
+| 1327 | `calendario-lunar-practico` | `practical-lunar-calendar` | Núcleo | Luna práctica: edad, fase e iluminación aproximadas. | implementada-tanda-16 | tanda-16 | 1319 |
+| 1328 | `amanecer-atardecer` | `sunrise-sunset-estimates` | Núcleo | Estimación solar: declinación, duración del día y mediodía. | implementada-tanda-16 | tanda-16 | 1320 |
+| 1329 | `indice-calor` | `heat-index` | Núcleo | Índice de calor educativo según temperatura y humedad. | implementada-tanda-16 | tanda-16 | 1321 |
+| 1330 | `sensacion-frio` | `wind-chill` | Núcleo | Sensación de frío por viento, fórmula general. | implementada-tanda-16 | tanda-16 | 1322 |
+| 1331 | `punto-rocio` | `dew-point` | Núcleo | Punto de rocío y humedad relativa con fórmula de Magnus. | implementada-tanda-16 | tanda-16 | 1323 |
+| 1332 | `lluvia-medidas` | `rain-measures` | Núcleo | Lluvia: pulgadas, milímetros y volumen recogido en un techo. | implementada-tanda-16 | tanda-16 | 1324 |
+| 1333 | `viento-escala` | `wind-scale` | Núcleo | Viento: escala Beaufort y conversión de nudos. | implementada-tanda-16 | tanda-16 | 1325 |
+| 1334 | `presion-atmosferica` | `air-pressure` | Núcleo | Presión atmosférica: hPa, pulgadas de mercurio y altitud. | implementada-tanda-16 | tanda-16 | 1326 |
+| 1335 | `mareas-practicas` | `practical-tides` | Núcleo | Mareas con la regla de los doceavos entre pleamar y bajamar. | implementada-tanda-16 | tanda-16 | 1327 |
+| 1336 | `fases-sueno` | `sleep-cycles` | Núcleo | Ciclos de sueño de 90 minutos para planificar despertar. | implementada-tanda-16 | tanda-16 | 1328 |
+| 1337 | `hidratacion-diaria` | `daily-hydration` | Núcleo | Hidratación general educativa: mililitros por peso y vasos. | implementada-tanda-16 | tanda-16 | 1329 |
+| 1338 | `pasos-actividad` | `step-activity` | Núcleo | Pasos diarios: distancia y calorías aproximadas al caminar. | implementada-tanda-16 | tanda-16 | 1330 |
+| 1339 | `ritmo-corredor` | `running-pace` | Núcleo | Ritmo de corredor: paso por kilómetro y tiempo meta. | implementada-tanda-16 | tanda-16 | 1331 |
+| 1340 | `energia-hogar` | `home-energy` | Núcleo | Energía del hogar: kWh, costo mensual y vatios. | implementada-tanda-16 | tanda-16 | 1332 |
+| 1341 | `foto-exposicion` | `photo-exposure` | Gráficas matemáticas | Exposición fotográfica: valor EV y pasos de luz. | implementada-tanda-16 | tanda-16 | 1333 |
+| 1342 | `foto-distancia-focal` | `focal-length` | Gráficas matemáticas | Distancia focal: ángulo de visión y factor de recorte. | implementada-tanda-16 | tanda-16 | 1334 |
+| 1343 | `foto-profundidad-campo` | `depth-of-field` | Gráficas matemáticas | Profundidad de campo e hiperfocal aproximadas. | implementada-tanda-16 | tanda-16 | 1335 |
+| 1344 | `foto-resolucion-impresion` | `print-resolution` | Gráficas matemáticas | Resolución para imprimir fotos en pulgadas y DPI. | implementada-tanda-16 | tanda-16 | 1336 |
+| 1345 | `video-tasa-bits` | `video-bitrate` | Gráficas matemáticas | Video: tasa de bits, tamaño por minuto y tiempo de subida. | implementada-tanda-16 | tanda-16 | 1337 |
+| 1346 | `video-resoluciones` | `video-resolutions` | Gráficas matemáticas | Resoluciones de video comunes: píxeles y relación de aspecto. | implementada-tanda-16 | tanda-16 | 1338 |
+| 1347 | `pantalla-aspecto` | `screen-aspect` | Gráficas matemáticas | Relación de aspecto de pantallas y videos. | implementada-tanda-16 | tanda-16 | 1339 |
+| 1348 | `color-rgb-hsl-practico` | `practical-rgb-hsl` | Gráficas matemáticas | Color práctico entre RGB, HSL y hexadecimal. | implementada-tanda-16 | tanda-16 | 1340 |
+| 1349 | `texto-sobre-fondo` | `text-on-background` | Gráficas matemáticas | Legibilidad de texto sobre fondo con contraste WCAG. | implementada-tanda-16 | tanda-16 | 1341 |
+| 1350 | `paleta-foto-temperatura` | `color-temperature` | Gráficas matemáticas | Temperatura de color en kelvin para foto y hogar. | implementada-tanda-16 | tanda-16 | 1342 |
+| 1351 | `impresion-papel` | `paper-printing` | Gráficas matemáticas | Papel de impresión: tamaños comunes y área útil. | implementada-tanda-16 | tanda-16 | 1343 |
+| 1352 | `foto-tamanos-redes` | `social-photo-sizes` | Gráficas matemáticas | Tamaños de imagen genéricos para redes sociales. | implementada-tanda-16 | tanda-16 | 1344 |
+| 1353 | `miniatura-video` | `video-thumbnails` | Gráficas matemáticas | Miniaturas de video: tamaño, escala y zona segura. | implementada-tanda-16 | tanda-16 | 1345 |
+| 1354 | `audio-niveles-db` | `audio-levels-db` | Gráficas matemáticas | Niveles de audio en decibeles y ganancia. | implementada-tanda-16 | tanda-16 | 1346 |
+| 1355 | `audio-frecuencias-notas` | `note-frequencies` | Gráficas matemáticas | Frecuencia de notas musicales desde La 440 Hz. | implementada-tanda-16 | tanda-16 | 1347 |
+| 1356 | `audio-muestreo` | `audio-sampling` | Gráficas matemáticas | Audio digital: tamaño WAV y tasa de bits. | implementada-tanda-16 | tanda-16 | 1348 |
+| 1357 | `luz-lumenes-hogar` | `home-lumens` | Gráficas matemáticas | Iluminación del hogar: lúmenes por cuarto y LED equivalente. | implementada-tanda-16 | tanda-16 | 1349 |
+| 1358 | `sombra-solar` | `solar-shadow` | Gráficas matemáticas | Largo de sombra según altura y ángulo del sol. | implementada-tanda-16 | tanda-16 | 1350 |
+| 1359 | `cartel-letras` | `sign-lettering` | Gráficas matemáticas | Tamaño de letras de cartel según distancia de lectura. | implementada-tanda-16 | tanda-16 | 1351 |
+| 1360 | `foto-encuadre-tercios` | `rule-of-thirds-framing` | Gráficas matemáticas | Encuadre por tercios: puntos y líneas guía. | implementada-tanda-16 | tanda-16 | 1352 |
+| 1361 | `video-cuadros-segundo` | `video-frame-rates` | Gráficas matemáticas | Cuadros por segundo, duración y cámara lenta. | implementada-tanda-16 | tanda-16 | 1353 |
+| 1362 | `imagen-peso-archivo` | `image-file-size` | Gráficas matemáticas | Peso estimado de imágenes según megapíxeles y formato. | implementada-tanda-16 | tanda-16 | 1354 |
+| 1363 | `color-imprenta-cmyk` | `print-cmyk` | Gráficas matemáticas | Color de imprenta: RGB a CMYK en porcentajes. | implementada-tanda-16 | tanda-16 | 1355 |
+| 1364 | `pantalla-ppi` | `screen-ppi` | Gráficas matemáticas | Densidad de pantalla en píxeles por pulgada. | implementada-tanda-16 | tanda-16 | 1356 |
+| 1365 | `foto-regla-sunny16` | `sunny-16-rule` | Gráficas matemáticas | Regla Sunny 16 para exponer a pleno sol sin fotómetro. | implementada-tanda-16 | tanda-16 | 1357 |
+| 1366 | `beisbol-estadisticas` | `baseball-stats` | Juegos | Béisbol: promedio, embasado y slugging. | implementada-tanda-16 | tanda-16 | 1358 |
+| 1367 | `baloncesto-tiros` | `basketball-shooting` | Juegos | Baloncesto: porcentaje de tiros y tiro efectivo. | implementada-tanda-16 | tanda-16 | 1359 |
+| 1368 | `futbol-puntos-liga` | `soccer-league-points` | Juegos | Liga de fútbol: puntos, diferencia de goles y forma. | implementada-tanda-16 | tanda-16 | 1360 |
+| 1369 | `voleibol-marcador` | `volleyball-score` | Juegos | Voleibol: sets, puntos para ganar y rotación. | implementada-tanda-16 | tanda-16 | 1361 |
+| 1370 | `tenis-marcador` | `tennis-score` | Juegos | Tenis: puntos del juego, sets y tiebreak. | implementada-tanda-16 | tanda-16 | 1362 |
+| 1371 | `golf-handicap-practico` | `practical-golf-handicap` | Juegos | Golf práctico: golpes netos y diferencial. | implementada-tanda-16 | tanda-16 | 1363 |
+| 1372 | `boliche-puntuacion` | `bowling-score` | Juegos | Boliche: puntuación completa por frames. | implementada-tanda-16 | tanda-16 | 1364 |
+| 1373 | `domino-parejas-pr` | `pr-domino-pairs` | Juegos | Dominó en parejas estilo PR: puntos de la mano y meta. | implementada-tanda-16 | tanda-16 | 1365 |
+| 1374 | `baraja-espanola-puntos` | `spanish-deck-points` | Juegos | Baraja española: puntos de brisca por carta. | implementada-tanda-16 | tanda-16 | 1366 |
+| 1375 | `ajedrez-reloj` | `chess-clock` | Juegos | Reloj de ajedrez: tiempo por jugada e incremento. | implementada-tanda-16 | tanda-16 | 1367 |
 | 1376 | `carrera-5k-plan` | `5k-race-plan` | Juegos | Plan 5K: parciales por kilómetro y ritmo meta. | pendiente | tanda-17 | 1368 |
 | 1377 | `maraton-ritmos` | `marathon-pacing` | Juegos | Maratón: ritmo por milla y parciales de mitad. | pendiente | tanda-17 | 1369 |
 | 1378 | `ciclismo-velocidad` | `cycling-speed` | Juegos | Ciclismo: desarrollo, cadencia y velocidad. | pendiente | tanda-17 | 1370 |

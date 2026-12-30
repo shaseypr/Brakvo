@@ -24,9 +24,12 @@ package main
 // --sin-transpilar fuerza la ruta embebida.
 
 import (
+	"crypto/sha256"
 	_ "embed"
 	"encoding/binary"
+	"encoding/hex"
 	"fmt"
+	"io"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -60,6 +63,21 @@ var runtimeTranspile []byte
 //go:embed modulos.go
 var runtimeModulos []byte
 
+//go:embed modulos_web.go
+var runtimeModulosWeb []byte
+
+//go:embed concurrencia.go
+var runtimeConcurrencia []byte
+
+//go:embed comodidad.go
+var runtimeComodidad []byte
+
+//go:embed velocidad.go
+var runtimeVelocidad []byte
+
+//go:embed bibliotecas.go
+var runtimeBibliotecas []byte
+
 const payloadMagic = "BRAKVO-PAYLOAD-v1\n"
 
 // embeddedPayload detecta un programa .brakvo anexado a este ejecutable
@@ -69,20 +87,33 @@ func embeddedPayload() []byte {
 	if err != nil {
 		return nil
 	}
-	raw, err := os.ReadFile(exe)
-	if err != nil || len(raw) < len(payloadMagic)+8 {
+	// Solo la cola del ejecutable: antes se leía el binario entero
+	// (~13 MB) en cada arranque buscando el payload.
+	f, err := os.Open(exe)
+	if err != nil {
 		return nil
 	}
-	tail := raw[len(raw)-len(payloadMagic)-8:]
+	defer f.Close()
+	st, err := f.Stat()
+	if err != nil || st.Size() < int64(len(payloadMagic)+8) {
+		return nil
+	}
+	tail := make([]byte, len(payloadMagic)+8)
+	if _, err := f.ReadAt(tail, st.Size()-int64(len(tail))); err != nil {
+		return nil
+	}
 	if string(tail[8:]) != payloadMagic {
 		return nil
 	}
 	n := binary.LittleEndian.Uint64(tail[:8])
-	if n == 0 || n > 8<<20 || int(n) > len(raw)-len(payloadMagic)-8 {
+	if n == 0 || n > 8<<20 || int64(n) > st.Size()-int64(len(payloadMagic)+8) {
 		return nil
 	}
-	start := len(raw) - len(payloadMagic) - 8 - int(n)
-	return raw[start : start+int(n)]
+	payload := make([]byte, n)
+	if _, err := f.ReadAt(payload, st.Size()-int64(len(payloadMagic)+8)-int64(n)); err != nil {
+		return nil
+	}
+	return payload
 }
 
 func findGo() string {
@@ -220,6 +251,28 @@ func compileProgramBase(src []byte, outPath string, opts compileOptions, baseDir
 	if err := os.MkdirAll(filepath.Dir(absOut), 0o755); err != nil {
 		return "", err
 	}
+	bundle := map[string]string{}
+	if baseDir != "" {
+		bundle = collectLocalBundle(string(src), baseDir)
+	}
+	// Caché de compilación: el mismo programa (fuente + módulos locales +
+	// destino + runtime/transpilador embebidos + toolchain) ya compilado
+	// se copia tal cual, sin invocar `go build` otra vez. Recompilar sin
+	// cambios pasa de ~110 ms a unos pocos ms. BRAKVO_SIN_CACHE=1 la
+	// apaga; BRAKVO_CACHE_DIR cambia la carpeta (defecto: caché del
+	// usuario, subcarpeta brakvo/compilados).
+	cacheBin, cacheRoute := compileCachePaths(src, bundle, mainName, opts, goos, goarch, goBin)
+	if cacheBin != "" {
+		if route, ok := compileCacheHit(cacheBin, cacheRoute, absOut); ok {
+			if opts.wasmWeb {
+				if err := writeWasmWebAssets(goBin, absOut); err != nil {
+					return "", err
+				}
+			}
+			return compileMethodText(route, opts, goos, goarch) +
+				lang(" (caché: mismo programa ya compilado, sin recompilar)", " (cache: same program already compiled, no rebuild)"), nil
+		}
+	}
 	// Ruta rápida: transpilador AST -> Go directo. Si el programa usa
 	// features no soportadas, transpileProgram lo dice antes de compilar
 	// y se usa la ruta embebida; si el build transpilado fallara, también.
@@ -230,45 +283,177 @@ func compileProgramBase(src []byte, outPath string, opts compileOptions, baseDir
 				"go.mod":  []byte("module brakvo-programa\n\ngo 1.21\n"),
 			}
 			if err := buildGoProgram(goBin, files, absOut, goos, goarch); err == nil {
+				compileCacheStore(cacheBin, cacheRoute, absOut, "transpilado")
 				if opts.wasmWeb {
 					if err := writeWasmWebAssets(goBin, absOut); err != nil {
 						return "", err
 					}
-					return lang("WASM para navegador (transpilado Brakvo->Go, solo stdlib; tu propio código compilado, sin sandbox de pasos/capacidades) + HTML + wasm_exec.js", "browser WASM (transpiled Brakvo->Go, stdlib only; your own compiled code, no step/capability sandbox) + HTML + wasm_exec.js"), nil
 				}
-				if opts.wasm {
-					return lang("WASM WASI (transpilado Brakvo->Go, solo stdlib; tu propio código compilado, sin sandbox de pasos/capacidades); córrelo con Node WASI o wasmtime", "WASI WASM (transpiled Brakvo->Go, stdlib only; your own compiled code, no step/capability sandbox); run it with Node WASI or wasmtime"), nil
-				}
-				return fmt.Sprintf(lang("ejecutable nativo %s/%s (transpilado Brakvo->Go, solo stdlib; tu propio código compilado, sin sandbox de pasos/capacidades); corre sin Brakvo/Blood/Go", "native %s/%s executable (transpiled Brakvo->Go, stdlib only; your own compiled code, no step/capability sandbox); runs without Brakvo/Blood/Go"), goos, goarch), nil
+				return compileMethodText("transpilado", opts, goos, goarch), nil
 			}
 			// Build transpilado falló: fallback embebido, sin romper compilar.
 		}
 	}
-	bundle := map[string]string{}
-	if baseDir != "" {
-		bundle = collectLocalBundle(string(src), baseDir)
-	}
 	files := map[string][]byte{
-		"core.go": runtimeCore, "types.go": runtimeTypes,
+		"core.go": runtimeCore, "types.go": runtimeTypes, "concurrencia.go": runtimeConcurrencia,
+		"comodidad.go": runtimeComodidad, "velocidad.go": runtimeVelocidad, "bibliotecas.go": runtimeBibliotecas,
 		"batteries.go": runtimeBatteries, "dialect.go": runtimeDialect,
 		"compile.go": runtimeCompile, "format.go": runtimeFormat,
 		"transpile.go": runtimeTranspile, "modulos.go": runtimeModulos,
-		"main.go": []byte(generatedMain(string(src), bundle, mainName)),
-		"go.mod":  []byte("module brakvo-programa\n\ngo 1.21\n"),
+		"modulos_web.go": runtimeModulosWeb,
+		"main.go":        []byte(generatedMain(string(src), bundle, mainName)),
+		"go.mod":         []byte("module brakvo-programa\n\ngo 1.21\n"),
 	}
 	if err := buildGoProgram(goBin, files, absOut, goos, goarch); err != nil {
 		return "", err
 	}
+	compileCacheStore(cacheBin, cacheRoute, absOut, "embebido")
 	if opts.wasmWeb {
 		if err := writeWasmWebAssets(goBin, absOut); err != nil {
 			return "", err
 		}
-		return lang("WASM para navegador (runtime Brakvo embebido) + HTML + wasm_exec.js", "browser WASM (embedded Brakvo runtime) + HTML + wasm_exec.js"), nil
+	}
+	return compileMethodText("embebido", opts, goos, goarch), nil
+}
+
+// compileMethodText describe la ruta usada ("transpilado" o "embebido").
+func compileMethodText(route string, opts compileOptions, goos, goarch string) string {
+	if route == "transpilado" {
+		if opts.wasmWeb {
+			return lang("WASM para navegador (transpilado Brakvo->Go, solo stdlib; tu propio código compilado, sin sandbox de pasos/capacidades) + HTML + wasm_exec.js", "browser WASM (transpiled Brakvo->Go, stdlib only; your own compiled code, no step/capability sandbox) + HTML + wasm_exec.js")
+		}
+		if opts.wasm {
+			return lang("WASM WASI (transpilado Brakvo->Go, solo stdlib; tu propio código compilado, sin sandbox de pasos/capacidades); córrelo con Node WASI o wasmtime", "WASI WASM (transpiled Brakvo->Go, stdlib only; your own compiled code, no step/capability sandbox); run it with Node WASI or wasmtime")
+		}
+		return fmt.Sprintf(lang("ejecutable nativo %s/%s (transpilado Brakvo->Go, solo stdlib; tu propio código compilado, sin sandbox de pasos/capacidades); corre sin Brakvo/Blood/Go", "native %s/%s executable (transpiled Brakvo->Go, stdlib only; your own compiled code, no step/capability sandbox); runs without Brakvo/Blood/Go"), goos, goarch)
+	}
+	if opts.wasmWeb {
+		return lang("WASM para navegador (runtime Brakvo embebido) + HTML + wasm_exec.js", "browser WASM (embedded Brakvo runtime) + HTML + wasm_exec.js")
 	}
 	if opts.wasm {
-		return lang("WASM WASI (runtime Brakvo embebido); córrelo con Node WASI o wasmtime", "WASI WASM (embedded Brakvo runtime); run it with Node WASI or wasmtime"), nil
+		return lang("WASM WASI (runtime Brakvo embebido); córrelo con Node WASI o wasmtime", "WASI WASM (embedded Brakvo runtime); run it with Node WASI or wasmtime")
 	}
-	return fmt.Sprintf(lang("ejecutable nativo %s/%s (runtime Brakvo embebido); corre sin Brakvo/Blood/Go", "native %s/%s executable (embedded Brakvo runtime); runs without Brakvo/Blood/Go"), goos, goarch), nil
+	return fmt.Sprintf(lang("ejecutable nativo %s/%s (runtime Brakvo embebido); corre sin Brakvo/Blood/Go", "native %s/%s executable (embedded Brakvo runtime); runs without Brakvo/Blood/Go"), goos, goarch)
+}
+
+// compileCachePaths devuelve las rutas del binario y la ruta guardados en
+// caché para este programa exacto, o "" si la caché está apagada o no hay
+// carpeta de caché disponible. La clave cubre todo lo que puede cambiar
+// el binario: fuente, módulos locales empaquetados, nombre principal,
+// destino/flags, las fuentes embebidas del runtime y el transpilador
+// (si Brakvo se actualiza, la clave cambia sola) y el toolchain de Go
+// (ruta, tamaño y fecha). Sin red, sin datos del programa fuera de su
+// propia máquina.
+func compileCachePaths(src []byte, bundle map[string]string, mainName string, opts compileOptions, goos, goarch, goBin string) (string, string) {
+	if os.Getenv("BRAKVO_SIN_CACHE") == "1" {
+		return "", ""
+	}
+	dir := os.Getenv("BRAKVO_CACHE_DIR")
+	if dir == "" {
+		base, err := os.UserCacheDir()
+		if err != nil || base == "" {
+			return "", ""
+		}
+		dir = filepath.Join(base, "brakvo", "compilados")
+	}
+	h := sha256.New()
+	h.Write(src)
+	h.Write([]byte{0})
+	keys := make([]string, 0, len(bundle))
+	for k := range bundle {
+		keys = append(keys, k)
+	}
+	sort.Strings(keys)
+	for _, k := range keys {
+		h.Write([]byte(k))
+		h.Write([]byte{0})
+		h.Write([]byte(bundle[k]))
+		h.Write([]byte{0})
+	}
+	fmt.Fprintf(h, "%s|%s|%s|wasm=%v|wasmWeb=%v|sinTranspilar=%v|", mainName, goos, goarch, opts.wasm, opts.wasmWeb, opts.noTranspile)
+	for _, embedded := range [][]byte{runtimeCore, runtimeTypes, runtimeBatteries, runtimeDialect, runtimeCompile, runtimeFormat, runtimeTranspile, runtimeModulos, runtimeModulosWeb, runtimeConcurrencia, runtimeComodidad, runtimeVelocidad, runtimeBibliotecas} {
+		h.Write(embedded)
+		h.Write([]byte{0})
+	}
+	if st, err := os.Stat(goBin); err == nil {
+		fmt.Fprintf(h, "%s|%d|%d", goBin, st.Size(), st.ModTime().UnixNano())
+	}
+	key := hex.EncodeToString(h.Sum(nil))
+	return filepath.Join(dir, key+".bin"), filepath.Join(dir, key+".ruta")
+}
+
+// compileCacheHit copia el binario guardado a absOut si existe y es
+// válido; cualquier problema (no existe, vacío, ruta desconocida) es un
+// fallo de caché y se compila normal.
+func compileCacheHit(cacheBin, cacheRoute, absOut string) (string, bool) {
+	routeRaw, err := os.ReadFile(cacheRoute)
+	if err != nil {
+		return "", false
+	}
+	route := strings.TrimSpace(string(routeRaw))
+	if route != "transpilado" && route != "embebido" {
+		return "", false
+	}
+	st, err := os.Stat(cacheBin)
+	if err != nil || st.Size() == 0 {
+		return "", false
+	}
+	if err := copyFile(cacheBin, absOut, st.Mode().Perm()); err != nil {
+		return "", false
+	}
+	return route, true
+}
+
+// compileCacheStore guarda el binario recién compilado en la caché.
+// Best-effort: si falla, compilar ya tuvo éxito y no se reporta error.
+// Escritura a temporal + rename pa' no dejar binarios a medias.
+func compileCacheStore(cacheBin, cacheRoute, absOut, route string) {
+	if cacheBin == "" {
+		return
+	}
+	dir := filepath.Dir(cacheBin)
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		return
+	}
+	st, err := os.Stat(absOut)
+	if err != nil || st.Size() == 0 {
+		return
+	}
+	tmp, err := os.CreateTemp(dir, "brakvo-cache-*")
+	if err != nil {
+		return
+	}
+	tmpName := tmp.Name()
+	tmp.Close()
+	if err := copyFile(absOut, tmpName, st.Mode().Perm()); err != nil {
+		os.Remove(tmpName)
+		return
+	}
+	if err := os.Rename(tmpName, cacheBin); err != nil {
+		os.Remove(tmpName)
+		return
+	}
+	_ = os.WriteFile(cacheRoute, []byte(route+"\n"), 0o644)
+}
+
+func copyFile(from, to string, perm os.FileMode) error {
+	in, err := os.Open(from)
+	if err != nil {
+		return err
+	}
+	defer in.Close()
+	out, err := os.OpenFile(to, os.O_CREATE|os.O_TRUNC|os.O_WRONLY, perm)
+	if err != nil {
+		return err
+	}
+	if _, err := io.Copy(out, in); err != nil {
+		out.Close()
+		return err
+	}
+	if err := out.Close(); err != nil {
+		return err
+	}
+	return os.Chmod(to, perm)
 }
 
 // buildGoProgram escribe files en un temporal y compila con Go a absOut
@@ -284,11 +469,11 @@ func buildGoProgram(goBin string, files map[string][]byte, absOut, goos, goarch 
 			return err
 		}
 	}
-	cmd := exec.Command(goBin, "build", "-trimpath", "-ldflags", "-s -w", "-o", absOut, ".")
+	cmd := exec.Command(goBin, "build", "-trimpath", "-buildvcs=false", "-ldflags", "-s -w", "-o", absOut, ".")
 	cmd.Dir = tmp
 	cmd.Env = append(os.Environ(),
 		"GOOS="+goos, "GOARCH="+goarch, "CGO_ENABLED=0",
-		"GOPROXY=off", "GOFLAGS=-mod=mod", "GOTOOLCHAIN=local",
+		"GOPROXY=off", "GOFLAGS=-mod=mod", "GOTOOLCHAIN=local", "GOWORK=off",
 	)
 	out, err := cmd.CombinedOutput()
 	if err != nil {

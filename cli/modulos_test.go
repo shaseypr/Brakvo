@@ -28,23 +28,23 @@ func runModBase(t *testing.T, src, baseDir, baseFile string) (string, error) {
 	return out.String(), err
 }
 
-// Catálogo idéntico al del motor JS (docs/brakvo-engine.js): 12 módulos,
+// Catálogo idéntico al del motor JS (docs/brakvo-engine.js): 25 módulos,
 // mismos nombres ES/EN y mismo conjunto de funciones por módulo.
 func TestModulosCatalogoParidadJS(t *testing.T) {
 	registerLibs()
-	if len(libDefs) != 12 {
-		t.Fatalf("módulos=%d, esperaba 12", len(libDefs))
+	if len(libDefs) != 25 {
+		t.Fatalf("módulos=%d, esperaba 25", len(libDefs))
 	}
 	esperadoES := []string{"matematicas", "texto", "listas", "mapas", "fechas", "json",
-		"aleatorio", "estadistica", "dinero", "validacion", "colores", "utilidades"}
+		"aleatorio", "estadistica", "dinero", "validacion", "colores", "utilidades", "creacion", "assets", "juegos3d", "apps", "voz", "pagos", "nube", "comunidad", "patrones", "datos", "vectores", "csv", "hash"}
 	esperadoEN := []string{"math", "text", "lists", "maps", "dates", "json",
-		"random", "stats", "money", "validation", "colors", "utils"}
+		"random", "stats", "money", "validation", "colors", "utils", "creation", "assets", "games3d", "apps", "voice", "payments", "cloud", "community", "patterns", "data", "vectors", "csv", "hash"}
 	funcionesES := map[string][]string{
 		"matematicas": {"absoluto", "raiz", "raiz_cuadrada", "potencia", "redondear", "piso", "techo", "truncar", "minimo", "maximo", "limitar", "signo", "es_par", "es_impar", "factorial", "mcd", "mcm", "porcentaje", "hipotenusa", "seno", "coseno", "tangente", "logaritmo", "exponencial", "grados_a_radianes", "radianes_a_grados"},
 		"texto":       {"mayusculas", "minusculas", "capitalizar", "titulo", "recortar", "contiene", "empieza_con", "termina_con", "reemplazar", "dividir", "unir", "repetir", "invertir", "largo", "rellenar_izquierda", "rellenar_derecha", "subtexto", "indice_de", "contar", "quitar_acentos", "es_vacio", "a_lista"},
 		"listas":      {"largo", "agregar", "primero", "ultimo", "sacar", "invertir", "ordenar", "contiene", "indice_de", "unir", "sumar", "filtrar", "mapear", "reducir", "para_cada", "unicos", "aplanar", "trozos", "rango", "copiar", "es_vacia", "mezclar", "tomar", "saltar", "rebanar"},
 		"mapas":       {"claves", "valores", "tiene", "obtener", "poner", "quitar", "fusionar", "copiar", "largo", "es_vacio", "entradas", "de_pares", "invertir", "mapear_valores"},
-		"fechas":      {"hoy", "ahora", "fecha", "anio", "mes", "dia", "dia_semana", "nombre_dia", "nombre_mes", "sumar_dias", "sumar_meses", "diferencia_dias", "es_bisiesto", "dias_en_mes", "es_valida", "formatear", "comparar", "antes", "despues", "edad"},
+		"fechas":      {"hoy", "ahora", "en_zona", "ahora_en", "fecha", "anio", "mes", "dia", "dia_semana", "nombre_dia", "nombre_mes", "sumar_dias", "sumar_meses", "diferencia_dias", "es_bisiesto", "dias_en_mes", "es_valida", "formatear", "comparar", "antes", "despues", "edad"},
 		"json":        {"a_json", "desde_json", "es_valido", "codificar", "decodificar"},
 		"aleatorio":   {"sembrar", "numero", "entre", "decimal_entre", "elegir", "mezclar", "moneda", "dado", "muestra"},
 		"estadistica": {"suma", "promedio", "mediana", "moda", "minimo", "maximo", "rango", "varianza", "desviacion_estandar", "percentil", "conteo", "frecuencias", "resumen", "desviacion", "promedio"},
@@ -52,6 +52,19 @@ func TestModulosCatalogoParidadJS(t *testing.T) {
 		"validacion":  {"es_correo", "es_telefono", "es_numero", "es_entero", "es_texto", "es_lista", "es_mapa", "es_booleano", "no_vacio", "largo_entre", "entre", "es_url", "es_fecha", "es_codigo_postal", "solo_letras", "solo_digitos", "contrasena_fuerte"},
 		"colores":     {"rgb", "rgba", "desde_hex", "mezclar", "aclarar", "oscurecer", "invertir", "es_claro", "contraste", "aleatorio", "hsl_a_hex"},
 		"utilidades":  {"es_nulo", "por_defecto", "tipo", "copiar", "igual", "es_vacio", "a_lista", "a_texto", "a_numero", "rango", "repetir_veces", "intentar", "listar_modulos", "version_librerias"},
+		"creacion":    {"nombre", "paleta", "personaje", "enemigo", "mundo", "historia", "melodia", "nivel", "plataforma", "pagina_viva", "app_viva", "juego_vivo", "arte", "persona_humana"},
+		"assets":      {"sprite", "sprite_desde_numeros", "malla_desde_numeros", "malla", "codigo_sprite"},
+		"juegos3d":    {"camara", "distancia3d", "colision", "salto", "nivel", "luz"},
+		"apps":        {"tema", "pantalla", "formulario", "navegacion", "boton", "lista"},
+		"voz":         {"melodia", "ritmo", "duracion_texto", "tono", "nota"},
+		"pagos":       {"reparto", "puede_reclamar", "con_ivu", "cuotas", "descuento"},
+		"nube":        {"plan", "huella", "ruta", "respaldo", "restantes"},
+		"comunidad":   {"nivel", "insignia", "reto", "perfil", "siguiente_nivel"},
+		"patrones":    {"coincide", "buscar", "buscar_todos", "grupos", "reemplazar", "dividir"},
+		"datos":       {"donde", "seleccionar", "ordenar_por", "agrupar", "contar_por", "suma_por", "promedio_por", "primero"},
+		"vectores":    {"sumar", "restar", "multiplicar", "escalar", "punto", "magnitud", "normalizar", "distancia"},
+		"csv":         {"analizar", "a_mapas", "columnas", "generar", "de_mapas"},
+		"hash":        {"sha256", "sha512", "hmac_sha256", "base64", "de_base64", "igual_seguro"},
 	}
 	for i, def := range libDefs {
 		if def.es != esperadoES[i] || def.en != esperadoEN[i] {
@@ -136,7 +149,7 @@ func TestModulosSintaxisAliasAmbito(t *testing.T) {
 		{"funcion area(r) {\n  usar \"matematicas\"\n  retorna matematicas.redondear(matematicas.pi * r * r, 2)\n}\nimprimir(area(1))", "3.14\n"},
 		{"si verdadero {\n  usar \"texto\"\n  imprimir(texto.mayusculas(\"dentro\"))\n}", "DENTRO\n"},
 		{"usar \"utilidades\"\nimprimir(tipo(utilidades), utilidades, utilidades.version_librerias())", "librería <librería utilidades> 1.0\n"},
-		{"usar \"utilidades\"\nimprimir(utilidades.listar_modulos())", "[matematicas, texto, listas, mapas, fechas, json, aleatorio, estadistica, dinero, validacion, colores, utilidades]\n"},
+		{"usar \"utilidades\"\nimprimir(utilidades.listar_modulos())", "[matematicas, texto, listas, mapas, fechas, json, aleatorio, estadistica, dinero, validacion, colores, utilidades, creacion, assets, juegos3d, apps, voz, pagos, nube, comunidad, patrones, datos, vectores, csv, hash]\n"},
 		// texto/aleatorio llamables como en el JS; builtins intactos.
 		{"usar \"texto\"\nimprimir(texto(42), texto.mayusculas(\"juncos\"))", "42 JUNCOS\n"},
 		{"usar \"aleatorio\"\naleatorio.sembrar(42)\nimprimir(aleatorio(1, 6))", "4\n"},

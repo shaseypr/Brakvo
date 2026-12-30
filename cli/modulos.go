@@ -24,7 +24,7 @@ package main
 // si tras usar/use/importar/import viene un texto, un nombre o un número
 // (usar 123 da el error claro de nombre de módulo, como en el JS).
 //
-// Los 12 módulos puros no tocan red, archivos ni DOM. Fechas ISO UTC
+// Los 13 módulos puros no tocan red, archivos ni DOM. Fechas ISO UTC
 // "AAAA-MM-DD"; aleatorio determinista con semilla fija por defecto
 // (123456789, misma secuencia que el JS) y sembrar(n) para cambiarla;
 // JSON sin eval: solo datos, con detección de ciclos.
@@ -248,7 +248,7 @@ func registerLibs() {
 		{es: "mapas", en: "maps", aliases: []string{"mapa", "map", "diccionarios", "dictionaries"},
 			funcs: libMapFuncs},
 		{es: "fechas", en: "dates", aliases: []string{"fecha", "date", "tiempo", "time"},
-			funcs: libDateFuncs},
+			funcs: append(libDateFuncs, libZonaFuncs...)},
 		{es: "json", en: "json", funcs: libJSONFuncs},
 		{es: "aleatorio", en: "random", aliases: []string{"azar", "aleatorios"},
 			make: makeRandomModule},
@@ -262,6 +262,31 @@ func registerLibs() {
 			funcs: libColorFuncs, consts: libColorConsts},
 		{es: "utilidades", en: "utils", aliases: []string{"utilidad", "utilities", "util"},
 			funcs: libUtilsFuncs},
+		{es: "creacion", en: "creation", aliases: []string{"crear", "create", "recetas", "recipes"},
+			funcs: append(append([]libFunc{}, libCreacionFuncs...), libCreacionExtraFuncs...)},
+		{es: "assets", en: "assets", aliases: []string{"sprites", "asset", "recursos"},
+			funcs: libAssetsFuncs},
+		{es: "juegos3d", en: "games3d", aliases: []string{"juegos", "games", "3d"},
+			funcs: libJuegos3DFuncs},
+		{es: "apps", en: "apps", aliases: []string{"aplicaciones", "app"},
+			funcs: libAppsFuncs},
+		{es: "voz", en: "voice", aliases: []string{"audio", "sonido", "sound"},
+			funcs: libVozFuncs},
+		{es: "pagos", en: "payments", aliases: []string{"pago", "payment", "cobros"},
+			funcs: libPagosFuncs},
+		{es: "nube", en: "cloud", aliases: []string{"cloud", "servidor", "server"},
+			funcs: libNubeFuncs},
+		{es: "comunidad", en: "community", aliases: []string{"social", "perfiles"},
+			funcs: libComunidadFuncs},
+		{es: "patrones", en: "patterns", aliases: []string{"patron", "pattern", "regex"},
+			funcs: libPatronesFuncs},
+		{es: "datos", en: "data", aliases: []string{"consultas", "queries", "tablas", "tables"},
+			funcs: libDatosFuncs},
+		{es: "vectores", en: "vectors", aliases: []string{"vector"},
+			funcs: libVectoresFuncs},
+		{es: "csv", en: "csv", funcs: libCSVFuncs},
+		{es: "hash", en: "hash", aliases: []string{"cripto", "crypto"},
+			funcs: libHashFuncs},
 	}
 	libByName = map[string]*libDef{}
 	for _, def := range libDefs {
@@ -581,7 +606,7 @@ func (in *interp) loadLocalModule(spec string, use useSpec, e *env) (*moduleNS, 
 		moduleEnv.define(name, makeStructConstructor(name), true)
 	}
 	for name, fn := range prog.funcs {
-		moduleEnv.define(name, &closure{fn.params, fn.body, moduleEnv, name}, false)
+		moduleEnv.define(name, &closure{params: fn.params, body: fn.body, env: moduleEnv, name: name, retType: fn.retType, isAsync: fn.isAsync}, false)
 	}
 	in.importStack = append(in.importStack, cacheKey)
 	in.importNames = append(in.importNames, display)
@@ -3831,6 +3856,271 @@ func init() {
 				return nil, err
 			}
 			return "1.0", nil
+		}},
+	}
+}
+
+// ---------- creacion / creation ----------
+// Recetas vivas: una semilla (un número) crea nombre, paleta, personaje,
+// enemigo, mundo, historia, melodía y nivel. Misma semilla = mismo
+// resultado que el motor JS, sin archivos ni assets.
+
+func hslAHex(h, s, l float64) string {
+	h = math.Mod(h, 360)
+	if h < 0 {
+		h += 360
+	}
+	s = math.Max(0, math.Min(100, s)) / 100
+	l = math.Max(0, math.Min(100, l)) / 100
+	c := (1 - math.Abs(2*l-1)) * s
+	x := c * (1 - math.Abs(math.Mod(h/60, 2)-1))
+	m := l - c/2
+	var rgb [3]float64
+	switch {
+	case h < 60:
+		rgb = [3]float64{c, x, 0}
+	case h < 120:
+		rgb = [3]float64{x, c, 0}
+	case h < 180:
+		rgb = [3]float64{0, c, x}
+	case h < 240:
+		rgb = [3]float64{0, x, c}
+	case h < 300:
+		rgb = [3]float64{x, 0, c}
+	default:
+		rgb = [3]float64{c, 0, x}
+	}
+	for i := range rgb {
+		rgb[i] = (rgb[i] + m) * 255
+	}
+	return hexColor(rgb)
+}
+
+var creacionSilabasIni = []string{"Ka", "Mi", "Ta", "Lu", "Ra", "Se", "Ni", "Va", "Yo", "Zu", "Bre", "Co", "Dra", "Fen", "Gal", "Hor"}
+var creacionSilabasMid = []string{"la", "ri", "me", "ta", "sol", "na", "ki", "ver", "du", "sha", "lo", "mi"}
+var creacionSilabasFin = []string{"n", "ra", "th", "s", "mar", "lia", "dor", "x", "na", "bel", "ron", "mia"}
+
+func nombreDeSemilla(seed float64) string {
+	rng := newSeededRng(seed)
+	pick := func(arr []string) string { return arr[int(rng.next()*float64(len(arr)))] }
+	return pick(creacionSilabasIni) + pick(creacionSilabasMid) + pick(creacionSilabasFin)
+}
+
+func paletaDeSemilla(seed float64, n int) []any {
+	rng := newSeededRng(seed)
+	base := rng.next() * 360
+	out := make([]any, n)
+	for i := 0; i < n; i++ {
+		out[i] = hslAHex(base+float64(i)*137.508, float64(60+(i*17)%30), float64(45+(i*23)%25))
+	}
+	return out
+}
+
+func semillaDe(nombre string, args []any, p pos, max int) (float64, error) {
+	if err := needArgs(nombre, args, 0, max, p); err != nil {
+		return 0, err
+	}
+	if len(args) >= 1 {
+		return needNum(nombre, args[0], p)
+	}
+	return 123456789, nil
+}
+
+func elegirTexto(rng *seededRng, es, en []string) string {
+	if english {
+		return en[int(rng.next()*float64(len(en)))]
+	}
+	return es[int(rng.next()*float64(len(es)))]
+}
+
+var libCreacionFuncs []libFunc
+
+func init() {
+	libCreacionFuncs = []libFunc{
+		{"nombre", "name", func(in *interp, args []any, p pos) (any, error) {
+			seed, err := semillaDe("nombre/name", args, p, 1)
+			if err != nil {
+				return nil, err
+			}
+			return nombreDeSemilla(seed), nil
+		}},
+		{"paleta", "palette", func(in *interp, args []any, p pos) (any, error) {
+			seed, err := semillaDe("paleta/palette", args, p, 2)
+			if err != nil {
+				return nil, err
+			}
+			n := 5
+			if len(args) == 2 {
+				f, err := needNum("paleta/palette", args[1], p)
+				if err != nil {
+					return nil, err
+				}
+				n = int(math.Trunc(f))
+				if n < 1 || n > 64 {
+					return nil, errfAt(p, "paleta pide entre 1 y 64 colores", "palette asks for 1 to 64 colors")
+				}
+			}
+			return paletaDeSemilla(seed, n), nil
+		}},
+		{"personaje", "character", func(in *interp, args []any, p pos) (any, error) {
+			seed, err := semillaDe("personaje/character", args, p, 1)
+			if err != nil {
+				return nil, err
+			}
+			rng := newSeededRng(seed + 101)
+			nivel := 1 + int(rng.next()*20)
+			clase := elegirTexto(rng,
+				[]string{"exploradora", "guerrero", "maga", "curandera", "arquera", "bardo", "guardiana", "inventor"},
+				[]string{"explorer", "warrior", "mage", "healer", "ranger", "bard", "guardian", "inventor"})
+			vida := 80 + nivel*12 + int(rng.next()*40)
+			ataque := 8 + nivel*2 + int(rng.next()*10)
+			defensa := 4 + nivel + int(rng.next()*8)
+			velocidad := 5 + int(rng.next()*6)
+			color := paletaDeSemilla(seed, 1)[0]
+			nombre := nombreDeSemilla(seed)
+			if english {
+				return map[string]any{"name": nombre, "class": clase, "level": int64(nivel), "health": int64(vida), "attack": int64(ataque), "defense": int64(defensa), "speed": int64(velocidad), "color": color}, nil
+			}
+			return map[string]any{"nombre": nombre, "clase": clase, "nivel": int64(nivel), "vida": int64(vida), "ataque": int64(ataque), "defensa": int64(defensa), "velocidad": int64(velocidad), "color": color}, nil
+		}},
+		{"enemigo", "enemy", func(in *interp, args []any, p pos) (any, error) {
+			seed, err := semillaDe("enemigo/enemy", args, p, 1)
+			if err != nil {
+				return nil, err
+			}
+			rng := newSeededRng(seed + 202)
+			tipo := elegirTexto(rng,
+				[]string{"sombra", "esqueleto", "bestia del pantano", "robot rebelde", "murciélago de cueva", "gólem de piedra", "fantasma pirata", "baba de lava"},
+				[]string{"shadow", "skeleton", "swamp beast", "rogue robot", "cave bat", "stone golem", "pirate ghost", "lava slime"})
+			nivel := 1 + int(rng.next()*20)
+			vida := 40 + nivel*15 + int(rng.next()*60)
+			ataque := 6 + nivel*2 + int(rng.next()*12)
+			recompensa := 10 + nivel*7 + int(rng.next()*50)
+			debilidad := elegirTexto(rng,
+				[]string{"luz", "fuego", "agua", "música", "hielo", "rayo"},
+				[]string{"light", "fire", "water", "music", "ice", "lightning"})
+			nombre := nombreDeSemilla(seed)
+			if english {
+				return map[string]any{"name": nombre, "type": tipo, "level": int64(nivel), "health": int64(vida), "attack": int64(ataque), "reward": int64(recompensa), "weakness": debilidad}, nil
+			}
+			return map[string]any{"nombre": nombre, "tipo": tipo, "nivel": int64(nivel), "vida": int64(vida), "ataque": int64(ataque), "recompensa": int64(recompensa), "debilidad": debilidad}, nil
+		}},
+		{"mundo", "world", func(in *interp, args []any, p pos) (any, error) {
+			seed, err := semillaDe("mundo/world", args, p, 1)
+			if err != nil {
+				return nil, err
+			}
+			rng := newSeededRng(seed + 303)
+			bioma := elegirTexto(rng,
+				[]string{"jungla", "desierto", "picos de nieve", "costa de coral", "volcán", "ciudad de nubes", "cueva de cristal", "sabana dorada"},
+				[]string{"jungle", "desert", "snowy peaks", "coral coast", "volcano", "cloud city", "crystal cave", "golden savanna"})
+			clima := elegirTexto(rng,
+				[]string{"soleado", "lluvioso", "con niebla", "ventoso", "noche estrellada", "atardecer dorado"},
+				[]string{"sunny", "rainy", "foggy", "windy", "starry night", "golden sunset"})
+			peligro := 1 + int(rng.next()*10)
+			tesoro := elegirTexto(rng,
+				[]string{"moneda dorada", "llave antigua", "cristal de estrella", "mapa del tesoro", "semilla mágica", "caracola que canta"},
+				[]string{"golden coin", "ancient key", "star crystal", "treasure map", "magic seed", "singing shell"})
+			nombre := nombreDeSemilla(seed)
+			jefe := nombreDeSemilla(seed + 7)
+			if english {
+				return map[string]any{"name": nombre, "biome": bioma, "weather": clima, "danger": int64(peligro), "treasure": tesoro, "boss": jefe}, nil
+			}
+			return map[string]any{"nombre": nombre, "bioma": bioma, "clima": clima, "peligro": int64(peligro), "tesoro": tesoro, "jefe": jefe}, nil
+		}},
+		{"historia", "story", func(in *interp, args []any, p pos) (any, error) {
+			seed, err := semillaDe("historia/story", args, p, 1)
+			if err != nil {
+				return nil, err
+			}
+			rng := newSeededRng(seed + 404)
+			objeto := elegirTexto(rng,
+				[]string{"el último faro", "la moneda que canta", "el reloj sin agujas", "la semilla del amanecer", "el mapa de los ecos"},
+				[]string{"the last lighthouse", "the singing coin", "the clock without hands", "the seed of dawn", "the map of echoes"})
+			conflicto := elegirTexto(rng,
+				[]string{"la marea se está robando los colores", "nadie recuerda el camino a casa", "la montaña guarda la lluvia", "las estrellas se apagan una a una"},
+				[]string{"the tide is stealing the colors", "nobody remembers the way home", "the mountain keeps the rain", "the stars are going out one by one"})
+			lugar := elegirTexto(rng,
+				[]string{"un pueblo junto al mar", "los techos de la ciudad vieja", "un tren que nunca para", "el bosque de las luciérnagas"},
+				[]string{"a village by the sea", "the rooftops of the old city", "a train that never stops", "the forest of fireflies"})
+			final := elegirTexto(rng,
+				[]string{"y el amanecer volvió cantando", "y todos encontraron el camino a casa", "y la lluvia cayó como música", "y nació una estrella nueva"},
+				[]string{"and the dawn came back singing", "and everyone found the way home", "and the rain fell like music", "and a new star was born"})
+			heroe := nombreDeSemilla(seed)
+			titulo := "El cuento de " + heroe + " y " + objeto
+			if english {
+				titulo = "The tale of " + heroe + " and " + objeto
+				return map[string]any{"title": titulo, "hero": heroe, "conflict": conflicto, "place": lugar, "ending": final}, nil
+			}
+			return map[string]any{"titulo": titulo, "heroe": heroe, "conflicto": conflicto, "lugar": lugar, "final": final}, nil
+		}},
+		{"melodia", "melody", func(in *interp, args []any, p pos) (any, error) {
+			seed, err := semillaDe("melodia/melody", args, p, 2)
+			if err != nil {
+				return nil, err
+			}
+			n := 8
+			if len(args) == 2 {
+				f, err := needNum("melodia/melody", args[1], p)
+				if err != nil {
+					return nil, err
+				}
+				n = int(math.Trunc(f))
+				if n < 1 || n > 128 {
+					return nil, errfAt(p, "melodia pide entre 1 y 128 notas", "melody asks for 1 to 128 notes")
+				}
+			}
+			rng := newSeededRng(seed + 505)
+			notas := []string{"do", "re", "mi", "sol", "la"}
+			if english {
+				notas = []string{"C", "D", "E", "G", "A"}
+			}
+			out := make([]any, 0, n)
+			paso := int(rng.next() * float64(len(notas)))
+			for i := 0; i < n; i++ {
+				octava := "4"
+				if rng.next() < 0.25 {
+					octava = "5"
+				}
+				out = append(out, notas[paso]+octava)
+				paso = paso + int(rng.next()*5) - 2
+				if paso < 0 {
+					paso = 0
+				}
+				if paso > len(notas)-1 {
+					paso = len(notas) - 1
+				}
+			}
+			return out, nil
+		}},
+		{"nivel", "level", func(in *interp, args []any, p pos) (any, error) {
+			seed, err := semillaDe("nivel/level", args, p, 1)
+			if err != nil {
+				return nil, err
+			}
+			rng := newSeededRng(seed + 606)
+			out := make([]any, 0, 8)
+			x, y := 0, 0
+			for i := 0; i < 8; i++ {
+				ancho := 3 + int(rng.next()*5)
+				tipo := elegirTexto(rng,
+					[]string{"tierra", "madera", "piedra", "nube", "hielo", "oro"},
+					[]string{"ground", "wood", "stone", "cloud", "ice", "gold"})
+				if english {
+					out = append(out, map[string]any{"x": int64(x), "y": int64(y), "width": int64(ancho), "type": tipo})
+				} else {
+					out = append(out, map[string]any{"x": int64(x), "y": int64(y), "ancho": int64(ancho), "tipo": tipo})
+				}
+				x += ancho + 1 + int(rng.next()*3)
+				y = y + int(rng.next()*3) - 1
+				if y < -3 {
+					y = -3
+				}
+				if y > 3 {
+					y = 3
+				}
+			}
+			return out, nil
 		}},
 	}
 }

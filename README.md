@@ -2,10 +2,6 @@
 
 # Brakvo
 
-Hoy ha nacido Brakvo, un nuevo lenguaje de programación. Soy Israel Requena Arzuaga, un puertorriqueño de Juncos, Puerto Rico, y lo creé para que la gente pueda empezar a programar en los celulares y en todos lados, en español y en inglés.
-
-**Pruébalo gratis:** https://brakvo.pages.dev/landing.html?utm_source=github · **Juegos:** https://brakvo.pages.dev/juegos.html?utm_source=github
-
 **Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.**
 
 Propietario/Dueño: Israel Requena Arzuaga.
@@ -26,6 +22,7 @@ sin encabezado. Guía rápida: [docs/guia.md](docs/guia.md).
 - **Descargas:** https://github.com/shaseypr/Brakvo/releases
 - **Espejo del sitio:** https://shaseypr.github.io/Brakvo/ (GitHub Pages; el principal es Cloudflare Pages)
 - **Código:** este repositorio.
+- **Para IA:** [llms.txt](https://brakvo.pages.dev/llms.txt) · [llms-full.txt](https://brakvo.pages.dev/llms-full.txt) · [guía IA](docs/ia.md) · [brakvo.json](https://brakvo.pages.dev/brakvo.json) · [ejemplos verificados](https://brakvo.pages.dev/ejemplos/indice.json) · [dataset JSONL](https://brakvo.pages.dev/ejemplos/dataset.jsonl) · [paquetes](https://brakvo.pages.dev/ejemplos/paquetes.json). Pega esto en cualquier IA: «Programa en Brakvo, el lenguaje que crea, no que carga. Lee https://brakvo.pages.dev/llms.txt, recetas cortas ES/EN, cero assets pesados, no inventes APIs.»
 
 ```sh
 cd cli
@@ -183,8 +180,8 @@ sigue bajo licencia propietaria de su dueño (ver abajo).
   y venta de creaciones hechas con Brakvo. El creador se queda con el
   **85% del neto** tras la comisión de PayPal; Brakvo cobra 15% solo de
   ventas hechas en la tienda.
-- **Cobro sin mínimo:** el creador pide su pago cuando quiera, por la
-  cantidad que desee hasta su balance acumulado disponible, en el
+- **Mínimo de reclamo $10 para todo el mundo** (dueño y creadores):
+  cada reclamo es de $10 o más hasta el balance acumulado disponible, en el
   formulario «Pedir mi pago» de la tienda con su email PayPal y su
   **código privado de creador** (lo crea al enviar su producto, mínimo 6
   caracteres; se guarda solo como hash con sal y sin código no se muestra
@@ -200,7 +197,10 @@ sigue bajo licencia propietaria de su dueño (ver abajo).
   — qué trae Brakvo de fábrica (textos, listas, mapas, archivos, red, base de
   datos embebida, interfaz y motor de juegos 3D) y cómo usar cada parte, en
   español y en inglés.
-- **Uso libre comercial:** las 12 librerías oficiales estándar de Brakvo son
+- **Estado real:** **25 módulos listos hoy** en español o inglés;
+  **meta 1,506 en construcción** (el registro marca «en camino» lo que
+  todavía no se usa).
+- **Uso libre comercial:** las 25 librerías oficiales estándar de Brakvo son
   GRATIS para usarlas en tus programas propios, incluidos programas
   comerciales y programas que vendas, también compilados con las librerías
   embebidas, sin regalías ni pedir permiso. Tus programas son tuyos. Lo que
@@ -227,3 +227,19 @@ y [licenses/](licenses/).
 
 - [Guía rápida](docs/guia.md) · [Gramática EBNF](docs/gramatica.md) · [Documentación en español](cli/LEEME.md) · [English documentation](cli/README.md) · [Extensión VS Code](vscode-brakvo/README.md)
 - [Seguridad](SECURITY.md) · [Hoja de ruta](docs/roadmap.md) · [Propiedad y avisos](NOTICE.md) · [Comunidad](https://brakvo.pages.dev/comunidad.html) · [Librerías](https://brakvo.pages.dev/librerias.html) · [Contribuir](CONTRIBUTING.md) · [Código de Conducta](CODE_OF_CONDUCT.md)
+
+## ⌨️ Pantalla negra: CMD, PowerShell y Terminal
+
+Brakvo corre igual en todos los sistemas operativos:
+
+- **Windows:** CMD y PowerShell
+- **macOS y Linux:** Terminal
+- **Android:** Termux
+- **Navegador:** sin instalar nada
+
+```text
+brakvo consola                 escribe Brakvo línea a línea
+brakvo ejecutar hola.brakvo    corre tu programa
+brakvo sistema                 tu sistema operativo y cómo usarlo
+brakvo compilar hola.brakvo --todo   Windows/Mac/Linux/Android/WASM
+```

@@ -1,0 +1,76 @@
+// brakvo:es
+// modulo: preguntas-frecuentes-web | web-faq-tools | funciones: ancla=anchor, faq_html=faq_html, buscar=search_faqs
+// Preguntas frecuentes web: ancla(pregunta) convierte la pregunta en id de enlace ("¿Cuanto cuesta?" -> "cuanto-cuesta", sin acentos ni signos); faq_html(pregunta, respuesta) bloque <details> con ese id; buscar(preguntas, palabra) indices de preguntas que contienen la palabra, sin importar mayusculas.
+funcion _sin_acento(c) {
+    si c == "á" || c == "Á" { retorna "a" }
+    si c == "é" || c == "É" { retorna "e" }
+    si c == "í" || c == "Í" { retorna "i" }
+    si c == "ó" || c == "Ó" { retorna "o" }
+    si c == "ú" || c == "Ú" { retorna "u" }
+    si c == "ñ" || c == "Ñ" { retorna "n" }
+    retorna c
+}
+funcion _minuscula(c) {
+    sea mayus = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    sea minus = "abcdefghijklmnopqrstuvwxyz"
+    para i en 0..26 {
+        si c == mayus[i] { retorna minus[i] }
+    }
+    retorna _sin_acento(c)
+}
+funcion ancla(pregunta) {
+    sea resultado = ""
+    sea guion_pendiente = falso
+    para i en 0..largo(pregunta) {
+        sea c = _minuscula(pregunta[i])
+        si (c >= "a" && c <= "z") || (c >= "0" && c <= "9") {
+            si guion_pendiente && largo(resultado) > 0 { resultado = resultado + "-" }
+            guion_pendiente = falso
+            resultado = resultado + c
+        } sino {
+            guion_pendiente = verdadero
+        }
+    }
+    retorna resultado
+}
+funcion faq_html(pregunta, respuesta) {
+    retorna "<details id=\"" + ancla(pregunta) + "\"><summary>" + pregunta + "</summary><p>" + respuesta + "</p></details>"
+}
+funcion _texto_minusculas(texto_base) {
+    sea resultado = ""
+    para i en 0..largo(texto_base) { resultado = resultado + _minuscula(texto_base[i]) }
+    retorna resultado
+}
+funcion _contiene(texto_base, parte) {
+    si largo(parte) == 0 { retorna verdadero }
+    para i en 0..(largo(texto_base) - largo(parte) + 1) {
+        sea igual = verdadero
+        para j en 0..largo(parte) {
+            si texto_base[i + j] != parte[j] { igual = falso }
+        }
+        si igual { retorna verdadero }
+    }
+    retorna falso
+}
+funcion buscar(preguntas, palabra) {
+    sea buscada = _texto_minusculas(palabra)
+    sea resultado = []
+    para i en 0..largo(preguntas) {
+        si _contiene(_texto_minusculas(preguntas[i]), buscada) { agregar(resultado, i) }
+    }
+    retorna resultado
+}
+sea anchor = ancla
+sea search_faqs = buscar
+prueba "preguntas-frecuentes-web" {
+    afirma ancla("¿Cuánto cuesta el envío?") == "cuanto-cuesta-el-envio"
+    afirma ancla("Horario de la tienda") == "horario-de-la-tienda"
+    afirma ancla("¡Aceptan ATH Móvil!") == "aceptan-ath-movil"
+    afirma ancla("  Doble  espacio  ") == "doble-espacio"
+    afirma faq_html("¿Cuánto cuesta?", "Desde $150.") == "<details id=\"cuanto-cuesta\"><summary>¿Cuánto cuesta?</summary><p>Desde $150.</p></details>"
+    afirma largo(buscar(["¿Cuánto cuesta?", "¿Dónde están?", "¿Cuánto tarda?"], "cuanto")) == 2
+    afirma buscar(["¿Cuánto cuesta?", "¿Dónde están?"], "donde")[0] == 1
+    afirma largo(buscar(["Hola"], "xyz")) == 0
+    afirma anchor("Niños y niñas") == "ninos-y-ninas"
+    afirma search_faqs(["Precio final", "Horario"], "PRECIO")[0] == 0
+}

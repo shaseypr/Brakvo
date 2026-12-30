@@ -1,0 +1,74 @@
+// brakvo:es
+// modulo: qr-contenido-practico | practical-qr-content | funciones: qr_wifi=wifi_qr, qr_enlace=url_qr, qr_correo=email_qr, qr_telefono=phone_qr, cabe_en_qr=fits_qr
+// Contenido listo para generar codigos QR practicos: qr_wifi(red, clave, seguridad) conecta al WiFi al escanear (seguridad "WPA", "WEP" o "nopass"); qr_enlace(url) valida que empiece con http; qr_correo(correo, asunto) abre correo; qr_telefono(numero) llama; cabe_en_qr(texto, nivel) si el texto cabe en un QR segun nivel de correccion L/M/Q/H.
+funcion _escapar_wifi(texto_base) {
+    sea resultado = ""
+    para i en 0..largo(texto_base) {
+        sea c = texto_base[i]
+        si c == ";" || c == "," || c == ":" || c == "\"" || c == "\\" {
+            resultado = resultado + "\\" + c
+        } sino {
+            resultado = resultado + c
+        }
+    }
+    retorna resultado
+}
+funcion qr_wifi(red, clave, seguridad) {
+    si seguridad == "nopass" {
+        retorna "WIFI:T:nopass;S:" + _escapar_wifi(red) + ";;"
+    }
+    retorna "WIFI:T:" + seguridad + ";S:" + _escapar_wifi(red) + ";P:" + _escapar_wifi(clave) + ";;"
+}
+funcion _empieza_con(texto_base, prefijo) {
+    si largo(texto_base) < largo(prefijo) { retorna falso }
+    para i en 0..largo(prefijo) {
+        si texto_base[i] != prefijo[i] { retorna falso }
+    }
+    retorna verdadero
+}
+funcion qr_enlace(url) {
+    si _empieza_con(url, "https://") || _empieza_con(url, "http://") { retorna url }
+    retorna ""
+}
+funcion qr_correo(correo, asunto) {
+    si largo(asunto) == 0 { retorna "mailto:" + correo }
+    retorna "mailto:" + correo + "?subject=" + asunto
+}
+funcion qr_telefono(numero) {
+    sea digitos = ""
+    para i en 0..largo(numero) {
+        sea c = numero[i]
+        si c >= "0" && c <= "9" { digitos = digitos + c }
+    }
+    si largo(digitos) == 10 { digitos = "1" + digitos }
+    retorna "tel:+" + digitos
+}
+funcion cabe_en_qr(texto_base, nivel) {
+    sea limite = 2331
+    si nivel == "L" { limite = 2953 }
+    si nivel == "Q" { limite = 1663 }
+    si nivel == "H" { limite = 1273 }
+    retorna largo(texto_base) <= limite
+}
+sea wifi_qr = qr_wifi
+sea url_qr = qr_enlace
+sea email_qr = qr_correo
+sea phone_qr = qr_telefono
+sea fits_qr = cabe_en_qr
+prueba "qr-contenido-practico" {
+    afirma qr_wifi("MiRed", "clave123", "WPA") == "WIFI:T:WPA;S:MiRed;P:clave123;;"
+    afirma qr_wifi("Cafe;Bar", "", "nopass") == "WIFI:T:nopass;S:Cafe\\;Bar;;"
+    afirma qr_wifi("Red", "a:b", "WEP") == "WIFI:T:WEP;S:Red;P:a\\:b;;"
+    afirma qr_enlace("https://ejemplo.com") == "https://ejemplo.com"
+    afirma qr_enlace("ejemplo.com") == ""
+    afirma qr_correo("tienda@ejemplo.com", "Orden") == "mailto:tienda@ejemplo.com?subject=Orden"
+    afirma qr_correo("tienda@ejemplo.com", "") == "mailto:tienda@ejemplo.com"
+    afirma qr_telefono("(787) 555-0100") == "tel:+17875550100"
+    afirma cabe_en_qr("https://ejemplo.com", "H")
+    afirma cabe_en_qr("hola", "L")
+    afirma wifi_qr("Red", "1234", "WPA") == "WIFI:T:WPA;S:Red;P:1234;;"
+    afirma url_qr("http://ejemplo.com") == "http://ejemplo.com"
+    afirma email_qr("a@b.com", "") == "mailto:a@b.com"
+    afirma phone_qr("7875550100") == "tel:+17875550100"
+    afirma fits_qr("texto corto", "Q")
+}

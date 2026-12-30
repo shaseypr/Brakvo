@@ -1,0 +1,48 @@
+// brakvo:es
+// modulo: reservas-mesa-web | web-table-reservations | funciones: mesas_necesarias=tables_needed, quedan_libres=tables_left, deposito=deposit_amount, horario_valido=valid_time, confirmacion=confirmation_text
+// Reservas de mesa para restaurante web: mesas_necesarias(personas, capacidad) redondea hacia arriba; quedan_libres(total, reservadas) mesas disponibles; deposito(personas, por_persona) monto para asegurar grupos; horario_valido(hora, minuto) entre 11:00 y 22:00 en cuartos de hora; confirmacion(nombre, personas, hora) texto listo para enviar.
+funcion _techo(v) { si v == entero(v) { retorna entero(v) } si v > 0 { retorna entero(v) + 1 } retorna entero(v) }
+funcion mesas_necesarias(personas, capacidad_mesa) {
+    retorna _techo(personas / capacidad_mesa)
+}
+funcion quedan_libres(total_mesas, reservadas) {
+    sea libres = total_mesas - reservadas
+    si libres < 0 { retorna 0 }
+    retorna libres
+}
+funcion deposito(personas, por_persona) {
+    retorna personas * por_persona
+}
+funcion horario_valido(hora, minuto) {
+    si hora < 11 || hora > 22 { retorna falso }
+    si hora == 22 && minuto > 0 { retorna falso }
+    retorna minuto == 0 || minuto == 15 || minuto == 30 || minuto == 45
+}
+funcion confirmacion(nombre, personas, hora_texto) {
+    retorna "Reserva confirmada: " + nombre + ", " + texto(personas) + " personas, " + hora_texto + ". Te esperamos."
+}
+sea tables_needed = mesas_necesarias
+sea tables_left = quedan_libres
+sea deposit_amount = deposito
+sea valid_time = horario_valido
+sea confirmation_text = confirmacion
+prueba "reservas-mesa-web" {
+    afirma mesas_necesarias(4, 4) == 1
+    afirma mesas_necesarias(5, 4) == 2
+    afirma mesas_necesarias(9, 4) == 3
+    afirma quedan_libres(10, 7) == 3
+    afirma quedan_libres(10, 12) == 0
+    afirma deposito(8, 5) == 40
+    afirma horario_valido(19, 30)
+    afirma horario_valido(11, 0)
+    afirma horario_valido(22, 0)
+    afirma horario_valido(22, 15) == falso
+    afirma horario_valido(10, 30) == falso
+    afirma horario_valido(19, 20) == falso
+    afirma confirmacion("Ana", 4, "7:30 PM") == "Reserva confirmada: Ana, 4 personas, 7:30 PM. Te esperamos."
+    afirma tables_needed(6, 2) == 3
+    afirma tables_left(5, 5) == 0
+    afirma deposit_amount(2, 10) == 20
+    afirma valid_time(12, 45)
+    afirma confirmation_text("Luis", 2, "12:00 PM") == "Reserva confirmada: Luis, 2 personas, 12:00 PM. Te esperamos."
+}

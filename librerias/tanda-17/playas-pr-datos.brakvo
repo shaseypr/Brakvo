@@ -1,0 +1,48 @@
+// brakvo:es
+// modulo: playas-pr-datos | pr-beach-data | funciones: coordenadas_playa=beach_coordinates, municipio_playa=beach_town, playas=beaches, conocida_para_surf=known_for_surf
+// Datos APROXIMADOS de playas conocidas de Puerto Rico: coordenadas [lat, lon] redondeadas, municipio y si es conocida para surf. Nombres en minuscula sin acentos. Verifica condiciones del mar antes de entrar.
+funcion coordenadas_playa(nombre) {
+    si nombre == "flamenco" { retorna [18.328, -65.317] }
+    si nombre == "luquillo" { retorna [18.388, -65.716] }
+    si nombre == "seven seas" { retorna [18.372, -65.634] }
+    si nombre == "escambron" { retorna [18.467, -66.088] }
+    si nombre == "jobos" { retorna [18.515, -67.073] }
+    si nombre == "crash boat" { retorna [18.458, -67.165] }
+    si nombre == "boqueron" { retorna [17.971, -67.171] }
+    si nombre == "playa sucia" { retorna [17.939, -67.189] }
+    retorna []
+}
+funcion municipio_playa(nombre) {
+    si nombre == "flamenco" { retorna "culebra" }
+    si nombre == "luquillo" { retorna "luquillo" }
+    si nombre == "seven seas" { retorna "fajardo" }
+    si nombre == "escambron" { retorna "san juan" }
+    si nombre == "jobos" { retorna "isabela" }
+    si nombre == "crash boat" { retorna "aguadilla" }
+    si nombre == "boqueron" { retorna "cabo rojo" }
+    si nombre == "playa sucia" { retorna "cabo rojo" }
+    retorna ""
+}
+funcion playas() {
+    retorna ["flamenco", "luquillo", "seven seas", "escambron", "jobos", "crash boat", "boqueron", "playa sucia"]
+}
+funcion conocida_para_surf(nombre) {
+    retorna nombre == "jobos" || nombre == "crash boat"
+}
+sea beach_coordinates = coordenadas_playa
+sea beach_town = municipio_playa
+sea beaches = playas
+sea known_for_surf = conocida_para_surf
+prueba "playas-pr-datos" {
+    afirma largo(playas()) == 8
+    afirma municipio_playa("flamenco") == "culebra"
+    afirma municipio_playa("boqueron") == "cabo rojo"
+    afirma municipio_playa("narnia") == ""
+    afirma coordenadas_playa("luquillo")[0] > 18
+    afirma coordenadas_playa("boqueron")[0] < 18
+    afirma largo(coordenadas_playa("narnia")) == 0
+    afirma conocida_para_surf("jobos")
+    afirma conocida_para_surf("luquillo") == falso
+    afirma beach_town("escambron") == "san juan"
+    afirma largo(beaches()) == 8
+}

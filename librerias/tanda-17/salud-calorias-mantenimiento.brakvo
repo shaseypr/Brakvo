@@ -1,0 +1,33 @@
+// brakvo:es
+// modulo: salud-calorias-mantenimiento | maintenance-calories | funciones: metabolismo_basal_hombre=bmr_male, metabolismo_basal_mujer=bmr_female, mantenimiento=maintenance_calories, factor_actividad=activity_factor
+// Calorias de mantenimiento con fines educativos, sin diagnostico: metabolismo basal Mifflin-St Jeor (hombre 10*kg+6.25*cm-5*edad+5; mujer igual -161) por factor de actividad (sedentario 1.2, ligero 1.375, moderado 1.55, activo 1.725). Estimacion general, no consejo medico.
+funcion metabolismo_basal_hombre(peso_kg, altura_cm, edad) {
+    retorna 10 * peso_kg + 6.25 * altura_cm - 5 * edad + 5
+}
+funcion metabolismo_basal_mujer(peso_kg, altura_cm, edad) {
+    retorna 10 * peso_kg + 6.25 * altura_cm - 5 * edad - 161
+}
+funcion mantenimiento(basal, factor) {
+    retorna basal * factor
+}
+funcion factor_actividad(nivel) {
+    si nivel == "sedentario" { retorna 1.2 }
+    si nivel == "ligero" { retorna 1.375 }
+    si nivel == "moderado" { retorna 1.55 }
+    si nivel == "activo" { retorna 1.725 }
+    retorna 1.2
+}
+sea bmr_male = metabolismo_basal_hombre
+sea bmr_female = metabolismo_basal_mujer
+sea maintenance_calories = mantenimiento
+sea activity_factor = factor_actividad
+prueba "salud-calorias-mantenimiento" {
+    afirma absoluto(metabolismo_basal_hombre(80, 180, 30) - 1780) < 0.001
+    afirma absoluto(metabolismo_basal_mujer(60, 165, 30) - 1320.25) < 0.001
+    afirma absoluto(mantenimiento(1780, 1.55) - 2759) < 0.001
+    afirma absoluto(factor_actividad("sedentario") - 1.2) < 0.001
+    afirma absoluto(factor_actividad("moderado") - 1.55) < 0.001
+    afirma absoluto(factor_actividad("activo") - 1.725) < 0.001
+    afirma absoluto(bmr_male(70, 175, 25) - 1673.75) < 0.001
+    afirma absoluto(maintenance_calories(1500, activity_factor("ligero")) - 2062.5) < 0.001
+}

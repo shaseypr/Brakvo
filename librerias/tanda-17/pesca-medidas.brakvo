@@ -1,0 +1,29 @@
+// brakvo:es
+// modulo: pesca-medidas | fishing-measures | funciones: pulgadas_a_cm=inches_to_cm, cm_a_pulgadas=cm_to_inches, libras_a_kg=pounds_to_kg, peso_estimado_kg=estimated_weight_kg, es_legal=is_legal_size
+// Pesca: 1 pulgada = 2.54 cm; 1 libra = 0.453592 kg. peso_estimado_kg usa largo^3 x coeficiente de condicion (gramos) entre 1000. es_legal compara el largo con el minimo de la especie.
+funcion pulgadas_a_cm(pulgadas) { retorna pulgadas * 2.54 }
+funcion cm_a_pulgadas(cm) { retorna cm / 2.54 }
+funcion libras_a_kg(libras) { retorna libras * 0.453592 }
+funcion peso_estimado_kg(largo_cm, coeficiente) {
+    retorna largo_cm * largo_cm * largo_cm * coeficiente / 1000
+}
+funcion es_legal(largo_cm, minimo_cm) { retorna largo_cm >= minimo_cm }
+sea inches_to_cm = pulgadas_a_cm
+sea cm_to_inches = cm_a_pulgadas
+sea pounds_to_kg = libras_a_kg
+sea estimated_weight_kg = peso_estimado_kg
+sea is_legal_size = es_legal
+prueba "pesca-medidas" {
+    afirma absoluto(pulgadas_a_cm(10) - 25.4) < 0.001
+    afirma absoluto(cm_a_pulgadas(25.4) - 10) < 0.001
+    afirma absoluto(libras_a_kg(10) - 4.53592) < 0.001
+    afirma absoluto(libras_a_kg(1) - 0.453592) < 0.001
+    afirma absoluto(peso_estimado_kg(50, 0.01) - 1.25) < 0.001
+    afirma peso_estimado_kg(0, 0.01) == 0
+    afirma es_legal(30, 25) == verdadero
+    afirma es_legal(20, 25) == falso
+    afirma es_legal(25, 25) == verdadero
+    afirma absoluto(inches_to_cm(10) - 25.4) < 0.001
+    afirma absoluto(pounds_to_kg(10) - 4.53592) < 0.001
+    afirma is_legal_size(30, 25) == verdadero
+}

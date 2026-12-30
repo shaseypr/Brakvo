@@ -1,0 +1,38 @@
+// brakvo:es
+// modulo: salud-frecuencia-cardiaca-zonas | heart-rate-zones | funciones: frecuencia_maxima_estimada=estimated_max_heart_rate, rango_zona=zone_range, porcentaje_maximo=percent_of_max, zona_para_pulso=zone_for_pulse
+// Zonas de frecuencia cardiaca con fines educativos, sin diagnostico: maxima estimada = 220 - edad (aproximacion gruesa). Las zonas son % de esa maxima: muy_ligera <50, ligera <60, moderada <70, vigorosa <85, maxima el resto. No sustituye consejo medico.
+funcion frecuencia_maxima_estimada(edad) {
+    retorna 220 - edad
+}
+funcion rango_zona(edad, porcentaje_min, porcentaje_max) {
+    sea maxima = frecuencia_maxima_estimada(edad)
+    retorna [maxima * porcentaje_min / 100, maxima * porcentaje_max / 100]
+}
+funcion porcentaje_maximo(edad, pulso) {
+    retorna pulso / frecuencia_maxima_estimada(edad) * 100
+}
+funcion zona_para_pulso(edad, pulso) {
+    sea pct = porcentaje_maximo(edad, pulso)
+    si pct < 50 { retorna "muy_ligera" }
+    si pct < 60 { retorna "ligera" }
+    si pct < 70 { retorna "moderada" }
+    si pct < 85 { retorna "vigorosa" }
+    retorna "maxima"
+}
+sea estimated_max_heart_rate = frecuencia_maxima_estimada
+sea zone_range = rango_zona
+sea percent_of_max = porcentaje_maximo
+sea zone_for_pulse = zona_para_pulso
+prueba "salud-frecuencia-cardiaca-zonas" {
+    afirma frecuencia_maxima_estimada(40) == 180
+    afirma frecuencia_maxima_estimada(20) == 200
+    afirma absoluto(rango_zona(40, 60, 70)[0] - 108) < 0.001
+    afirma absoluto(rango_zona(40, 60, 70)[1] - 126) < 0.001
+    afirma absoluto(porcentaje_maximo(40, 126) - 70) < 0.001
+    afirma zona_para_pulso(40, 80) == "muy_ligera"
+    afirma zona_para_pulso(40, 108) == "moderada"
+    afirma zona_para_pulso(40, 126) == "vigorosa"
+    afirma zona_para_pulso(40, 170) == "maxima"
+    afirma estimated_max_heart_rate(30) == 190
+    afirma zone_for_pulse(40, 99) == "ligera"
+}

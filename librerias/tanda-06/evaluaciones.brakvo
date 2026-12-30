@@ -1,0 +1,54 @@
+// brakvo:es
+// modulo: evaluaciones | evaluations | funciones: promedio=average_score,nivel=level,es_destacado=is_outstanding,mejora=improvement,cantidad_sobre=count_above
+// Evaluaciones: promedio, nivel de desempeno, destacado y mejora.
+
+funcion promedio(notas) {
+    si largo(notas) == 0 { retorna 0 }
+    sea suma = 0
+    para n en notas { suma = suma + n }
+    retorna suma / largo(notas)
+}
+
+funcion nivel(promedio_nota) {
+    si promedio_nota >= 90 { retorna "excelente" }
+    si promedio_nota >= 75 { retorna "bueno" }
+    si promedio_nota >= 60 { retorna "regular" }
+    retorna "bajo"
+}
+
+funcion es_destacado(promedio_nota) {
+    retorna promedio_nota >= 90
+}
+
+funcion mejora(anterior, actual) {
+    retorna actual - anterior
+}
+
+funcion cantidad_sobre(notas, umbral) {
+    sea cuenta = 0
+    para n en notas {
+        si n >= umbral { cuenta = cuenta + 1 }
+    }
+    retorna cuenta
+}
+
+sea average_score = promedio
+sea level = nivel
+sea is_outstanding = es_destacado
+sea improvement = mejora
+sea count_above = cantidad_sobre
+
+prueba "evaluaciones" {
+    afirma promedio([80, 90, 100]) == 90
+    afirma promedio([]) == 0
+    afirma nivel(95) == "excelente"
+    afirma nivel(80) == "bueno"
+    afirma nivel(65) == "regular"
+    afirma nivel(40) == "bajo"
+    afirma es_destacado(90) == verdadero
+    afirma es_destacado(89) == falso
+    afirma mejora(70, 85) == 15
+    afirma cantidad_sobre([80, 90, 100, 60], 90) == 2
+    afirma average_score([50, 100]) == 75
+    afirma level(75) == "bueno"
+}

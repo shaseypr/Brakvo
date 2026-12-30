@@ -1,0 +1,45 @@
+// brakvo:es
+// modulo: margenes | margins | funciones: margen_bruto=gross_margin,margen_neto=net_margin,markup=markup,precio_desde_margen=price_from_margin,ganancia=profit
+// Margenes: bruto, neto, markup y precio a partir de un margen deseado.
+
+funcion margen_bruto(precio, costo) {
+    si precio <= 0 { retorna 0 }
+    retorna (precio - costo) / precio * 100
+}
+
+funcion margen_neto(ingresos, gastos) {
+    si ingresos <= 0 { retorna 0 }
+    retorna (ingresos - gastos) / ingresos * 100
+}
+
+funcion markup(costo, precio) {
+    si costo <= 0 { retorna 0 }
+    retorna (precio - costo) / costo * 100
+}
+
+funcion precio_desde_margen(costo, margen_pct) {
+    si margen_pct >= 100 { retorna 0 }
+    retorna costo / (1 - margen_pct / 100)
+}
+
+funcion ganancia(precio, costo, cantidad) {
+    retorna (precio - costo) * cantidad
+}
+
+sea gross_margin = margen_bruto
+sea net_margin = margen_neto
+sea price_from_margin = precio_desde_margen
+sea profit = ganancia
+
+prueba "margenes" {
+    afirma margen_bruto(100, 60) == 40
+    afirma margen_bruto(0, 60) == 0
+    afirma margen_neto(1000, 800) == 20
+    afirma markup(50, 75) == 50
+    afirma precio_desde_margen(60, 40) == 100
+    afirma precio_desde_margen(60, 100) == 0
+    afirma ganancia(10, 6, 25) == 100
+    afirma gross_margin(200, 50) == 75
+    afirma price_from_margin(80, 20) == 100
+    afirma profit(5, 5, 10) == 0
+}

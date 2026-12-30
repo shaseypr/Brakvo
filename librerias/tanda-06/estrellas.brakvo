@@ -1,0 +1,88 @@
+// brakvo:es
+// modulo: estrellas | stars | funciones: posicion=position,magnitud=magnitude,parpadeo=twinkle,brillo=brightness,generar=generate
+// Estrellas procedurales por semilla: posicion, magnitud y parpadeo.
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea g = x / 2
+    si g < 1 { g = 1 }
+    para i en 0..30 { g = (g + x / g) / 2 }
+    retorna g
+}
+funcion _sen(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = v
+    sea suma = v
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i) * (2 * i + 1))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _cos(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = 1
+    sea suma = 1
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i - 1) * (2 * i))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _mezcla(a, b, f) {
+    sea t = maximo(0, minimo(1, f))
+    retorna [entero(a[0] + (b[0] - a[0]) * t + 0.5), entero(a[1] + (b[1] - a[1]) * t + 0.5), entero(a[2] + (b[2] - a[2]) * t + 0.5)]
+}
+funcion _azar(semilla) {
+    sea x = entero(absoluto(semilla)) % 2147483648
+    x = (x * 1103515245 + 12345) % 2147483648
+    retorna x / 2147483648
+}
+
+funcion posicion(semilla, indice) {
+    sea base = semilla + indice * 7919
+    retorna [_azar(base), _azar(base + 104729)]
+}
+funcion magnitud(semilla, indice) {
+    retorna 1 + _azar(semilla + indice * 15485863) * 5
+}
+funcion parpadeo(semilla, indice, tiempo) {
+    sea fase = _azar(semilla + indice * 32452843) * 6.283185307179586
+    retorna 0.75 + 0.25 * _sen(tiempo * 3 + fase)
+}
+funcion brillo(semilla, indice, tiempo) {
+    sea m = magnitud(semilla, indice)
+    retorna maximo(0, minimo(1, (6 - m) / 5)) * parpadeo(semilla, indice, tiempo)
+}
+funcion generar(semilla, cantidad) {
+    sea salida = []
+    para i en 0..maximo(0, entero(cantidad)) {
+        sea p = posicion(semilla, i)
+        agregar(salida, {"x": p[0], "y": p[1], "magnitud": magnitud(semilla, i)})
+    }
+    retorna salida
+}
+sea position = posicion
+sea magnitude = magnitud
+sea twinkle = parpadeo
+sea brightness = brillo
+sea generate = generar
+prueba "estrellas" {
+    sea p = posicion(42, 0)
+    afirma p[0] >= 0 && p[0] < 1
+    afirma p[1] >= 0 && p[1] < 1
+    afirma posicion(42, 0) == p
+    afirma posicion(42, 1)[0] != p[0]
+    sea m = magnitud(42, 0)
+    afirma m >= 1 && m < 6
+    sea t = parpadeo(42, 0, 1.5)
+    afirma t >= 0.5 && t <= 1
+    afirma brillo(42, 0, 1.5) >= 0 && brillo(42, 0, 1.5) <= 1
+    afirma largo(generar(7, 10)) == 10
+    afirma generar(7, 3)[0]["x"] == posicion(7, 0)[0]
+    afirma largo(generate(7, 0)) == 0
+}

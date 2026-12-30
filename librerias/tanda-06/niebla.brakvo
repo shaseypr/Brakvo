@@ -1,0 +1,103 @@
+// brakvo:es
+// modulo: niebla | fog | funciones: factor_lineal=linear_factor,factor_exponencial=exponential_factor,factor_exponencial2=exponential2_factor,mezclar=blend,visibilidad=visibility
+// Niebla lineal y exponencial por distancia. Color [r,g,b].
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea g = x / 2
+    si g < 1 { g = 1 }
+    para i en 0..30 { g = (g + x / g) / 2 }
+    retorna g
+}
+funcion _ln(x) {
+    si x <= 0 { retorna 0 }
+    sea m = x
+    sea k = 0
+    mientras m >= 2 { m = m / 2; k = k + 1 }
+    mientras m < 0.5 { m = m * 2; k = k - 1 }
+    sea y = (m - 1) / (m + 1)
+    sea y2 = y * y
+    sea termino = y
+    sea suma = 0
+    para i en 0..20 {
+        suma = suma + termino / (2 * i + 1)
+        termino = termino * y2
+    }
+    retorna 2 * suma + k * 0.6931471805599453
+}
+funcion _exp(x) {
+    sea v = maximo(-20, minimo(20, x)) / 16
+    sea termino = 1
+    sea suma = 1
+    para i en 1..20 {
+        termino = termino * v / i
+        suma = suma + termino
+    }
+    para i en 0..4 { suma = suma * suma }
+    retorna suma
+}
+funcion _pot(a, b) {
+    si a <= 0 { retorna 0 }
+    retorna _exp(b * _ln(a))
+}
+funcion _sen(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = v
+    sea suma = v
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i) * (2 * i + 1))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _cos(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = 1
+    sea suma = 1
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i - 1) * (2 * i))
+        suma = suma + termino
+    }
+    retorna suma
+}
+
+funcion factor_lineal(distancia, inicio, fin) {
+    si fin <= inicio { retorna 1 }
+    retorna maximo(0, minimo(1, (distancia - inicio) / (fin - inicio)))
+}
+funcion factor_exponencial(distancia, densidad) {
+    retorna maximo(0, minimo(1, 1 - _exp(-maximo(0, distancia) * maximo(0, densidad))))
+}
+funcion factor_exponencial2(distancia, densidad) {
+    sea d = maximo(0, distancia) * maximo(0, densidad)
+    retorna maximo(0, minimo(1, 1 - _exp(-d * d)))
+}
+funcion mezclar(color, color_niebla, factor) {
+    sea f = maximo(0, minimo(1, factor))
+    retorna [entero(color[0] + (color_niebla[0] - color[0]) * f + 0.5), entero(color[1] + (color_niebla[1] - color[1]) * f + 0.5), entero(color[2] + (color_niebla[2] - color[2]) * f + 0.5)]
+}
+funcion visibilidad(densidad) {
+    si densidad <= 0 { retorna 100000 }
+    retorna 3.912 / densidad
+}
+sea linear_factor = factor_lineal
+sea exponential_factor = factor_exponencial
+sea exponential2_factor = factor_exponencial2
+sea blend = mezclar
+sea visibility = visibilidad
+prueba "niebla" {
+    afirma factor_lineal(0, 10, 110) == 0
+    afirma factor_lineal(60, 10, 110) == 0.5
+    afirma factor_lineal(200, 10, 110) == 1
+    afirma factor_exponencial(0, 0.1) == 0
+    afirma absoluto(factor_exponencial(10, 0.1) - 0.6321205588) < 0.001
+    afirma absoluto(factor_exponencial2(10, 0.1) - 0.6321205588) < 0.001
+    afirma mezclar([0, 0, 0], [255, 255, 255], 0.5) == [128, 128, 128]
+    afirma absoluto(visibilidad(0.01) - 391.2) < 0.001
+    afirma visibilidad(0) == 100000
+    afirma linear_factor(110, 10, 110) == 1
+}

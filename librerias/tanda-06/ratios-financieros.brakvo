@@ -1,0 +1,46 @@
+// brakvo:es
+// modulo: ratios-financieros | financial-ratios | funciones: corriente=current_ratio,prueba_acida=acid_test,endeudamiento=debt_ratio,rotacion_inventario=inventory_turnover,margen_operativo=operating_margin
+// Ratios financieros: corriente, prueba acida, endeudamiento y rotacion.
+
+funcion corriente(activos_corrientes, pasivos_corrientes) {
+    si pasivos_corrientes <= 0 { retorna 0 }
+    retorna activos_corrientes / pasivos_corrientes
+}
+
+funcion prueba_acida(activos_corrientes, inventario, pasivos_corrientes) {
+    si pasivos_corrientes <= 0 { retorna 0 }
+    retorna (activos_corrientes - inventario) / pasivos_corrientes
+}
+
+funcion endeudamiento(pasivos, activos) {
+    si activos <= 0 { retorna 0 }
+    retorna pasivos / activos * 100
+}
+
+funcion rotacion_inventario(costo_ventas, inventario_promedio) {
+    si inventario_promedio <= 0 { retorna 0 }
+    retorna costo_ventas / inventario_promedio
+}
+
+funcion margen_operativo(utilidad_operativa, ventas) {
+    si ventas <= 0 { retorna 0 }
+    retorna utilidad_operativa / ventas * 100
+}
+
+sea current_ratio = corriente
+sea acid_test = prueba_acida
+sea debt_ratio = endeudamiento
+sea inventory_turnover = rotacion_inventario
+sea operating_margin = margen_operativo
+
+prueba "ratios-financieros" {
+    afirma corriente(2000, 1000) == 2
+    afirma corriente(2000, 0) == 0
+    afirma prueba_acida(2000, 500, 1000) == 1.5
+    afirma endeudamiento(4000, 10000) == 40
+    afirma rotacion_inventario(12000, 2000) == 6
+    afirma rotacion_inventario(12000, 0) == 0
+    afirma margen_operativo(1500, 10000) == 15
+    afirma current_ratio(500, 1000) == 0.5
+    afirma acid_test(1000, 1000, 500) == 0
+}

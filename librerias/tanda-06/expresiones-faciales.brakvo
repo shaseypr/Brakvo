@@ -1,0 +1,71 @@
+// brakvo:es
+// modulo: expresiones-faciales | facial-expressions | funciones: mezclar=blend,valencia=valence,altura_cejas=brow_height,intensidad=intensity,dominante=dominant,es_neutra=is_neutral
+// Expresiones faciales: mezcla, valencia, cejas e intensidad.
+
+funcion _limitar(valor, minimo_v, maximo_v) {
+    retorna maximo(minimo_v, minimo(maximo_v, valor))
+}
+
+funcion mezclar(expresion_a, expresion_b, t) {
+    sea factor = _limitar(t, 0, 1)
+    sea salida = []
+    sea n = minimo(largo(expresion_a), largo(expresion_b))
+    para i en 0..n {
+        agregar(salida, expresion_a[i] + (expresion_b[i] - expresion_a[i]) * factor)
+    }
+    retorna salida
+}
+
+funcion valencia(alegria, tristeza, enojo) {
+    retorna _limitar(alegria - (tristeza + enojo) / 2, -1, 1)
+}
+
+funcion altura_cejas(sorpresa, enojo) {
+    retorna _limitar(sorpresa - enojo, -1, 1)
+}
+
+funcion intensidad(valores) {
+    si largo(valores) == 0 { retorna 0 }
+    sea total = 0
+    para v en valores { total = total + absoluto(v) }
+    retorna total / largo(valores)
+}
+
+funcion dominante(emociones) {
+    sea mejor = ""
+    sea mejor_valor = -1
+    para clave en claves(emociones) {
+        si emociones[clave] > mejor_valor {
+            mejor = clave
+            mejor_valor = emociones[clave]
+        }
+    }
+    retorna mejor
+}
+
+funcion es_neutra(valores, umbral) {
+    retorna intensidad(valores) <= umbral
+}
+
+sea blend = mezclar
+sea valence = valencia
+sea brow_height = altura_cejas
+sea intensity = intensidad
+sea dominant = dominante
+sea is_neutral = es_neutra
+
+prueba "expresiones-faciales" {
+    afirma mezclar([0, 1], [1, 0], 0.25) == [0.25, 0.75]
+    afirma valencia(1, 0, 0) == 1
+    afirma valencia(0, 1, 1) == -1
+    afirma valencia(0.5, 0.5, 0) == 0.25
+    afirma altura_cejas(0.8, 0.3) == 0.5
+    afirma altura_cejas(0, 2) == -1
+    afirma intensidad([0.5, -0.5]) == 0.5
+    afirma intensidad([]) == 0
+    afirma dominante({"alegria": 0.9, "enojo": 0.2}) == "alegria"
+    afirma es_neutra([0.1, -0.1], 0.2) == verdadero
+    afirma es_neutra([0.9], 0.2) == falso
+    afirma blend([0], [1], 0.5) == [0.5]
+    afirma valence(0, 0, 0) == 0
+}

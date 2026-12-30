@@ -1,0 +1,135 @@
+// brakvo:es
+// modulo: metales | metals | funciones: color_base=base_color,reflectancia=reflectance,oxidacion=oxidation,conductividad=conductivity,color_oxidado=oxidized_color
+// Metales: color base, reflectancia, oxidacion y conductividad.
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea g = x / 2
+    si g < 1 { g = 1 }
+    para i en 0..40 { g = (g + x / g) / 2 }
+    sea r = entero(g + 0.5)
+    si r * r == x { retorna r }
+    retorna g
+}
+funcion _seno(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = v
+    sea suma = v
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i) * (2 * i + 1))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _coseno(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = 1
+    sea suma = 1
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i - 1) * (2 * i))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _tangente(x) {
+    sea c = _coseno(x)
+    si absoluto(c) < 0.000000000001 { retorna 0 }
+    retorna _seno(x) / c
+}
+funcion _hipotenusa(a, b) { retorna _raiz(a * a + b * b) }
+funcion _exp(x) {
+    sea v = maximo(-20, minimo(20, x)) / 16
+    sea termino = 1
+    sea suma = 1
+    para i en 1..15 {
+        termino = termino * v / i
+        suma = suma + termino
+    }
+    para i en 0..4 { suma = suma * suma }
+    retorna suma
+}
+funcion _ln(x) {
+    si x <= 0 { retorna 0 }
+    sea m = x
+    sea k = 0
+    mientras m >= 2 { m = m / 2; k = k + 1 }
+    mientras m < 0.5 { m = m * 2; k = k - 1 }
+    sea y = (m - 1) / (m + 1)
+    sea y2 = y * y
+    sea termino = y
+    sea suma = 0
+    para i en 0..20 {
+        suma = suma + termino / (2 * i + 1)
+        termino = termino * y2
+    }
+    retorna 2 * suma + k * 0.6931471805599453
+}
+
+
+funcion _tabla() {
+    retorna {
+        "oro": {"r": 212, "g": 175, "b": 55, "ref": 0.95, "cond": 45},
+        "plata": {"r": 192, "g": 192, "b": 192, "ref": 0.97, "cond": 63},
+        "cobre": {"r": 184, "g": 115, "b": 51, "ref": 0.9, "cond": 59.6},
+        "hierro": {"r": 140, "g": 140, "b": 145, "ref": 0.7, "cond": 10}
+    }
+}
+
+funcion _buscar(nombre) {
+    sea tabla = _tabla()
+    para clave en claves(tabla) {
+        si clave == nombre { retorna tabla[clave] }
+    }
+    retorna {"r": 150, "g": 150, "b": 150, "ref": 0.5, "cond": 0}
+}
+
+funcion color_base(nombre) {
+    sea m = _buscar(nombre)
+    retorna {"r": m["r"], "g": m["g"], "b": m["b"]}
+}
+
+funcion reflectancia(nombre) {
+    retorna _buscar(nombre)["ref"]
+}
+
+funcion oxidacion(humedad, tiempo, resistencia) {
+    si humedad <= 0 || tiempo <= 0 { retorna 0 }
+    sea r = maximo(0.01, resistencia)
+    retorna minimo(1, 1 - _exp(-minimo(1, humedad) * tiempo / r))
+}
+
+funcion conductividad(nombre) {
+    retorna _buscar(nombre)["cond"]
+}
+
+funcion color_oxidado(nombre, nivel) {
+    sea c = color_base(nombre)
+    sea t = minimo(1, maximo(0, nivel))
+    retorna {"r": entero(c["r"] + (120 - c["r"]) * t), "g": entero(c["g"] + (70 - c["g"]) * t), "b": entero(c["b"] + (40 - c["b"]) * t)}
+}
+
+sea base_color = color_base
+sea reflectance = reflectancia
+sea oxidation = oxidacion
+sea conductivity = conductividad
+sea oxidized_color = color_oxidado
+
+prueba "metales" {
+    afirma color_base("oro") == {"r": 212, "g": 175, "b": 55}
+    afirma color_base("desconocido") == {"r": 150, "g": 150, "b": 150}
+    afirma reflectancia("plata") == 0.97
+    afirma oxidacion(0.8, 0, 10) == 0
+    afirma oxidacion(1, 100, 1) > 0.99
+    afirma conductividad("cobre") == 59.6
+    afirma conductividad("desconocido") == 0
+    afirma color_oxidado("hierro", 0) == color_base("hierro")
+    afirma color_oxidado("hierro", 1) == {"r": 120, "g": 70, "b": 40}
+    afirma base_color("cobre")["r"] == 184
+    afirma reflectance("oro") == 0.95
+    afirma oxidation(0, 10, 1) == 0
+    afirma conductivity("plata") == 63
+}

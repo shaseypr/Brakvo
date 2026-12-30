@@ -1,0 +1,56 @@
+// brakvo:es
+// modulo: manos | hands | funciones: largo_dedo=finger_length,fuerza_agarre=grip_strength,angulo_articulacion=joint_angle,envergadura=hand_span,cantidad_falanges=phalanx_count,proporcion_palma=palm_ratio
+// Manos: dedos, agarre, articulaciones y proporciones de la palma.
+
+funcion largo_dedo(largo_mano, dedo) {
+    sea factores = [0.45, 0.7, 0.75, 0.7, 0.55]
+    si dedo < 0 || dedo >= largo(factores) { retorna 0 }
+    retorna largo_mano * factores[dedo]
+}
+
+funcion fuerza_agarre(area_contacto, presion) {
+    retorna area_contacto * presion
+}
+
+funcion angulo_articulacion(flexion_total, articulaciones) {
+    si articulaciones <= 0 { retorna 0 }
+    retorna flexion_total / articulaciones
+}
+
+funcion envergadura(largo_mano, ancho_mano) {
+    retorna largo_mano + ancho_mano
+}
+
+funcion cantidad_falanges(dedo) {
+    si dedo < 0 || dedo > 4 { retorna 0 }
+    si dedo == 0 { retorna 2 }
+    retorna 3
+}
+
+funcion proporcion_palma(largo_mano, largo_dedo_medio) {
+    si largo_mano == 0 { retorna 0 }
+    retorna (largo_mano - largo_dedo_medio) / largo_mano
+}
+
+sea finger_length = largo_dedo
+sea grip_strength = fuerza_agarre
+sea joint_angle = angulo_articulacion
+sea hand_span = envergadura
+sea phalanx_count = cantidad_falanges
+sea palm_ratio = proporcion_palma
+
+prueba "manos" {
+    afirma largo_dedo(20, 2) == 15
+    afirma largo_dedo(20, 0) == 9
+    afirma largo_dedo(20, 9) == 0
+    afirma fuerza_agarre(50, 2) == 100
+    afirma angulo_articulacion(270, 3) == 90
+    afirma angulo_articulacion(270, 0) == 0
+    afirma envergadura(19, 9) == 28
+    afirma cantidad_falanges(0) == 2
+    afirma cantidad_falanges(2) == 3
+    afirma cantidad_falanges(7) == 0
+    afirma proporcion_palma(20, 15) == 0.25
+    afirma finger_length(20, 4) == 11
+    afirma grip_strength(10, 3) == 30
+}

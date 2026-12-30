@@ -1,0 +1,103 @@
+// brakvo:es
+// modulo: nubes | clouds | funciones: ruido=cloud_noise,densidad=density,cobertura=coverage,color_nube=cloud_color,opacidad=opacity
+// Nubes: cobertura y densidad con ruido suave por semilla.
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea g = x / 2
+    si g < 1 { g = 1 }
+    para i en 0..30 { g = (g + x / g) / 2 }
+    retorna g
+}
+funcion _sen(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = v
+    sea suma = v
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i) * (2 * i + 1))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _cos(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = 1
+    sea suma = 1
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i - 1) * (2 * i))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _mezcla(a, b, f) {
+    sea t = maximo(0, minimo(1, f))
+    retorna [entero(a[0] + (b[0] - a[0]) * t + 0.5), entero(a[1] + (b[1] - a[1]) * t + 0.5), entero(a[2] + (b[2] - a[2]) * t + 0.5)]
+}
+funcion _azar(semilla) {
+    sea x = entero(absoluto(semilla)) % 2147483648
+    x = (x * 1103515245 + 12345) % 2147483648
+    retorna x / 2147483648
+}
+
+funcion _ruido_celda(semilla, cx, cy) {
+    retorna _azar(semilla + cx * 374761393 + cy * 668265263)
+}
+funcion _suave(t) { retorna t * t * (3 - 2 * t) }
+funcion ruido(semilla, x, y) {
+    sea cx = entero(x)
+    sea cy = entero(y)
+    si x < 0 { cx = cx - 1 }
+    si y < 0 { cy = cy - 1 }
+    sea fx = _suave(x - cx)
+    sea fy = _suave(y - cy)
+    sea a = _ruido_celda(semilla, cx, cy)
+    sea b = _ruido_celda(semilla, cx + 1, cy)
+    sea c = _ruido_celda(semilla, cx, cy + 1)
+    sea d = _ruido_celda(semilla, cx + 1, cy + 1)
+    sea arriba = a + (b - a) * fx
+    sea abajo = c + (d - c) * fx
+    retorna arriba + (abajo - arriba) * fy
+}
+funcion densidad(semilla, x, y, cobertura_valor) {
+    sea n = ruido(semilla, x, y) * 0.65 + ruido(semilla + 99, x * 2, y * 2) * 0.35
+    retorna maximo(0, minimo(1, (n - (1 - cobertura_valor)) / maximo(0.01, cobertura_valor)))
+}
+funcion cobertura(semilla, muestras) {
+    si muestras <= 0 { retorna 0 }
+    sea suma = 0
+    para i en 0..entero(muestras) { suma = suma + densidad(semilla, i * 0.37, i * 0.73, 0.5) }
+    retorna suma / entero(muestras)
+}
+funcion opacidad(densidad_valor) {
+    retorna maximo(0, minimo(0.95, densidad_valor * 0.95))
+}
+funcion color_nube(densidad_valor, luz) {
+    sea base = _mezcla([200, 205, 215], [255, 255, 255], densidad_valor)
+    sea f = maximo(0, minimo(1, luz))
+    retorna [entero(base[0] * f + 0.5), entero(base[1] * f + 0.5), entero(base[2] * f + 0.5)]
+}
+sea cloud_noise = ruido
+sea density = densidad
+sea coverage = cobertura
+sea cloud_color = color_nube
+sea opacity = opacidad
+prueba "nubes" {
+    sea n = ruido(5, 1.5, 2.5)
+    afirma n >= 0 && n <= 1
+    afirma ruido(5, 1.5, 2.5) == n
+    afirma ruido(5, 3, 4) == _ruido_celda(5, 3, 4)
+    sea d = densidad(5, 1.5, 2.5, 0.5)
+    afirma d >= 0 && d <= 1
+    sea c = cobertura(5, 20)
+    afirma c >= 0 && c <= 1
+    afirma cobertura(5, 0) == 0
+    afirma opacidad(1) == 0.95
+    afirma opacidad(0) == 0
+    afirma color_nube(1, 1) == [255, 255, 255]
+    afirma color_nube(0, 0) == [0, 0, 0]
+    afirma opacity(0.5) == 0.475
+}

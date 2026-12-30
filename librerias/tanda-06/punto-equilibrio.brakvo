@@ -1,0 +1,44 @@
+// brakvo:es
+// modulo: punto-equilibrio | break-even | funciones: unidades=break_even_units,ingresos_equilibrio=break_even_revenue,es_rentable=is_profitable,margen_contribucion=contribution_margin,utilidad=profit_at
+// Punto de equilibrio: unidades e ingresos minimos para no perder.
+
+funcion margen_contribucion(precio, costo_variable) {
+    retorna precio - costo_variable
+}
+
+funcion unidades(costos_fijos, precio, costo_variable) {
+    sea margen = margen_contribucion(precio, costo_variable)
+    si margen <= 0 { retorna 0 }
+    retorna costos_fijos / margen
+}
+
+funcion ingresos_equilibrio(costos_fijos, precio, costo_variable) {
+    retorna unidades(costos_fijos, precio, costo_variable) * precio
+}
+
+funcion utilidad(unidades_vendidas, costos_fijos, precio, costo_variable) {
+    retorna unidades_vendidas * margen_contribucion(precio, costo_variable) - costos_fijos
+}
+
+funcion es_rentable(unidades_vendidas, costos_fijos, precio, costo_variable) {
+    retorna utilidad(unidades_vendidas, costos_fijos, precio, costo_variable) > 0
+}
+
+sea break_even_units = unidades
+sea break_even_revenue = ingresos_equilibrio
+sea is_profitable = es_rentable
+sea contribution_margin = margen_contribucion
+sea profit_at = utilidad
+
+prueba "punto-equilibrio" {
+    afirma margen_contribucion(50, 30) == 20
+    afirma unidades(1000, 50, 30) == 50
+    afirma unidades(1000, 30, 30) == 0
+    afirma ingresos_equilibrio(1000, 50, 30) == 2500
+    afirma utilidad(50, 1000, 50, 30) == 0
+    afirma utilidad(100, 1000, 50, 30) == 1000
+    afirma es_rentable(100, 1000, 50, 30) == verdadero
+    afirma es_rentable(10, 1000, 50, 30) == falso
+    afirma break_even_units(600, 20, 10) == 60
+    afirma is_profitable(61, 600, 20, 10) == verdadero
+}

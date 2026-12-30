@@ -1,0 +1,44 @@
+// brakvo:es
+// modulo: patrimonio | equity | funciones: neto=net_equity,cambio=change,participacion=ownership_share,crecimiento_pct=growth_percent,es_solvente=is_solvent
+// Patrimonio: valor neto, cambio, participacion y solvencia.
+
+funcion neto(activos, pasivos) {
+    retorna activos - pasivos
+}
+
+funcion cambio(inicial, final) {
+    retorna final - inicial
+}
+
+funcion participacion(parte, total) {
+    si total <= 0 { retorna 0 }
+    retorna parte / total * 100
+}
+
+funcion crecimiento_pct(inicial, final) {
+    si inicial <= 0 { retorna 0 }
+    retorna (final - inicial) / inicial * 100
+}
+
+funcion es_solvente(activos, pasivos) {
+    retorna neto(activos, pasivos) > 0
+}
+
+sea net_equity = neto
+sea change = cambio
+sea ownership_share = participacion
+sea growth_percent = crecimiento_pct
+sea is_solvent = es_solvente
+
+prueba "patrimonio" {
+    afirma neto(10000, 4000) == 6000
+    afirma cambio(5000, 6000) == 1000
+    afirma cambio(6000, 5000) == -1000
+    afirma participacion(250, 1000) == 25
+    afirma participacion(250, 0) == 0
+    afirma crecimiento_pct(5000, 6000) == 20
+    afirma es_solvente(10000, 4000) == verdadero
+    afirma es_solvente(3000, 4000) == falso
+    afirma net_equity(2000, 2000) == 0
+    afirma growth_percent(1000, 500) == -50
+}

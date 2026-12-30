@@ -1,0 +1,118 @@
+// brakvo:es
+// modulo: prismas | prisms | funciones: apotema=apothem,area_base=base_area,volumen=volume,area_lateral=lateral_area,perimetro=perimeter
+// Prismas regulares: apotema, area base, volumen y area lateral.
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea g = x / 2
+    si g < 1 { g = 1 }
+    para i en 0..40 { g = (g + x / g) / 2 }
+    sea r = entero(g + 0.5)
+    si r * r == x { retorna r }
+    retorna g
+}
+funcion _seno(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = v
+    sea suma = v
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i) * (2 * i + 1))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _coseno(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = 1
+    sea suma = 1
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i - 1) * (2 * i))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _tangente(x) {
+    sea c = _coseno(x)
+    si absoluto(c) < 0.000000000001 { retorna 0 }
+    retorna _seno(x) / c
+}
+funcion _hipotenusa(a, b) { retorna _raiz(a * a + b * b) }
+funcion _exp(x) {
+    sea v = maximo(-20, minimo(20, x)) / 16
+    sea termino = 1
+    sea suma = 1
+    para i en 1..15 {
+        termino = termino * v / i
+        suma = suma + termino
+    }
+    para i en 0..4 { suma = suma * suma }
+    retorna suma
+}
+funcion _ln(x) {
+    si x <= 0 { retorna 0 }
+    sea m = x
+    sea k = 0
+    mientras m >= 2 { m = m / 2; k = k + 1 }
+    mientras m < 0.5 { m = m * 2; k = k - 1 }
+    sea y = (m - 1) / (m + 1)
+    sea y2 = y * y
+    sea termino = y
+    sea suma = 0
+    para i en 0..20 {
+        suma = suma + termino / (2 * i + 1)
+        termino = termino * y2
+    }
+    retorna 2 * suma + k * 0.6931471805599453
+}
+
+
+funcion apotema(lados, lado) {
+    si lados < 3 || lado <= 0 { retorna 0 }
+    sea t = _tangente(3.141592653589793 / lados)
+    si t == 0 { retorna 0 }
+    retorna lado / (2 * t)
+}
+
+funcion perimetro(lados, lado) {
+    si lados < 3 || lado <= 0 { retorna 0 }
+    retorna lados * lado
+}
+
+funcion area_base(lados, lado) {
+    retorna perimetro(lados, lado) * apotema(lados, lado) / 2
+}
+
+funcion volumen(lados, lado, altura) {
+    si altura <= 0 { retorna 0 }
+    retorna area_base(lados, lado) * altura
+}
+
+funcion area_lateral(lados, lado, altura) {
+    si altura <= 0 { retorna 0 }
+    retorna perimetro(lados, lado) * altura
+}
+
+sea apothem = apotema
+sea base_area = area_base
+sea volume = volumen
+sea lateral_area = area_lateral
+sea perimeter = perimetro
+
+prueba "prismas" {
+    afirma absoluto(apotema(4, 2) - 1) < 0.01
+    afirma absoluto(apotema(6, 2) - 1.7320508075688772) < 0.01
+    afirma apotema(2, 2) == 0
+    afirma perimetro(6, 2) == 12
+    afirma absoluto(area_base(4, 2) - 4) < 0.01
+    afirma absoluto(area_base(6, 2) - 10.392304845413264) < 0.01
+    afirma absoluto(volumen(4, 2, 3) - 12) < 0.01
+    afirma area_lateral(6, 2, 3) == 36
+    afirma volumen(4, 2, 0) == 0
+    afirma perimeter(4, 3) == 12
+    afirma lateral_area(4, 2, 5) == 40
+    afirma absoluto(apothem(4, 4) - 2) < 0.01
+}

@@ -1,0 +1,52 @@
+// brakvo:es
+// modulo: pasivos | liabilities | funciones: total=total_liabilities,por_tipo=by_type,corto_plazo=short_term,largo_plazo=long_term,razon_deuda=debt_ratio
+// Pasivos: total, por tipo, corto y largo plazo, razon de deuda.
+
+funcion total(pasivos) {
+    sea suma = 0
+    para p en pasivos { suma = suma + p["monto"] }
+    retorna suma
+}
+
+funcion por_tipo(pasivos, tipo) {
+    sea suma = 0
+    para p en pasivos {
+        si p["tipo"] == tipo { suma = suma + p["monto"] }
+    }
+    retorna suma
+}
+
+funcion corto_plazo(pasivos) {
+    sea suma = 0
+    para p en pasivos {
+        si p["plazo_meses"] <= 12 { suma = suma + p["monto"] }
+    }
+    retorna suma
+}
+
+funcion largo_plazo(pasivos) {
+    retorna total(pasivos) - corto_plazo(pasivos)
+}
+
+funcion razon_deuda(pasivos_total, activos_total) {
+    si activos_total <= 0 { retorna 0 }
+    retorna pasivos_total / activos_total * 100
+}
+
+sea total_liabilities = total
+sea by_type = por_tipo
+sea short_term = corto_plazo
+sea long_term = largo_plazo
+sea debt_ratio = razon_deuda
+
+prueba "pasivos" {
+    sea lista = [{"tipo": "tarjeta", "monto": 500, "plazo_meses": 6}, {"tipo": "prestamo", "monto": 4000, "plazo_meses": 36}, {"tipo": "tarjeta", "monto": 300, "plazo_meses": 12}]
+    afirma total(lista) == 4800
+    afirma por_tipo(lista, "tarjeta") == 800
+    afirma corto_plazo(lista) == 800
+    afirma largo_plazo(lista) == 4000
+    afirma razon_deuda(4000, 10000) == 40
+    afirma razon_deuda(4000, 0) == 0
+    afirma total_liabilities([]) == 0
+    afirma debt_ratio(5000, 10000) == 50
+}

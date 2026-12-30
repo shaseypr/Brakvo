@@ -1,0 +1,140 @@
+// brakvo:es
+// modulo: montanas | mountains | funciones: altura=height,nieve=snow,color_altura=height_color,pendiente_montana=mountain_slope
+// Montanas por semilla: ruido crestado, nieve y color por altura.
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea g = x / 2
+    si g < 1 { g = 1 }
+    para i en 0..40 { g = (g + x / g) / 2 }
+    sea r = entero(g + 0.5)
+    si r * r == x { retorna r }
+    retorna g
+}
+funcion _seno(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = v
+    sea suma = v
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i) * (2 * i + 1))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _coseno(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = 1
+    sea suma = 1
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i - 1) * (2 * i))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _tangente(x) {
+    sea c = _coseno(x)
+    si absoluto(c) < 0.000000000001 { retorna 0 }
+    retorna _seno(x) / c
+}
+funcion _hipotenusa(a, b) { retorna _raiz(a * a + b * b) }
+funcion _exp(x) {
+    sea v = maximo(-20, minimo(20, x)) / 16
+    sea termino = 1
+    sea suma = 1
+    para i en 1..15 {
+        termino = termino * v / i
+        suma = suma + termino
+    }
+    para i en 0..4 { suma = suma * suma }
+    retorna suma
+}
+funcion _ln(x) {
+    si x <= 0 { retorna 0 }
+    sea m = x
+    sea k = 0
+    mientras m >= 2 { m = m / 2; k = k + 1 }
+    mientras m < 0.5 { m = m * 2; k = k - 1 }
+    sea y = (m - 1) / (m + 1)
+    sea y2 = y * y
+    sea termino = y
+    sea suma = 0
+    para i en 0..20 {
+        suma = suma + termino / (2 * i + 1)
+        termino = termino * y2
+    }
+    retorna 2 * suma + k * 0.6931471805599453
+}
+
+
+funcion _hash(semilla, ix, iy) {
+    sea v = absoluto(_seno(semilla * 12.9898 + ix * 78.233 + iy * 37.719) * 43758.5453)
+    retorna v - entero(v)
+}
+
+funcion _piso(v) {
+    sea e = entero(v)
+    si v < 0 && e != v { e = e - 1 }
+    retorna e
+}
+
+funcion _ruido(semilla, x, y) {
+    sea ix = _piso(x)
+    sea iy = _piso(y)
+    sea fx = x - ix
+    sea fy = y - iy
+    sea sx = fx * fx * (3 - 2 * fx)
+    sea sy = fy * fy * (3 - 2 * fy)
+    sea a = _hash(semilla, ix, iy)
+    sea b = _hash(semilla, ix + 1, iy)
+    sea c = _hash(semilla, ix, iy + 1)
+    sea d = _hash(semilla, ix + 1, iy + 1)
+    retorna a + (b - a) * sx + (c - a) * sy + (a - b - c + d) * sx * sy
+}
+
+funcion altura(semilla, x, y, altura_max) {
+    si altura_max <= 0 { retorna 0 }
+    sea n = _ruido(semilla, x, y)
+    sea cresta = 1 - absoluto(2 * n - 1)
+    retorna cresta * cresta * altura_max
+}
+
+funcion nieve(altura_valor, linea_nieve) {
+    retorna minimo(1, maximo(0, (altura_valor - linea_nieve) / 500))
+}
+
+funcion color_altura(altura_valor, altura_max) {
+    sea t = 0
+    si altura_max > 0 { t = minimo(1, maximo(0, altura_valor / altura_max)) }
+    retorna {"r": entero(60 + 180 * t), "g": entero(110 + 130 * t), "b": entero(50 + 190 * t)}
+}
+
+funcion pendiente_montana(semilla, x, y, altura_max, paso) {
+    si paso <= 0 { retorna 0 }
+    retorna (altura(semilla, x + paso, y, altura_max) - altura(semilla, x - paso, y, altura_max)) / (2 * paso)
+}
+
+sea height = altura
+sea snow = nieve
+sea height_color = color_altura
+sea mountain_slope = pendiente_montana
+
+prueba "montanas" {
+    afirma altura(7, 1.5, 2.5, 0) == 0
+    afirma altura(7, 1.5, 2.5, 1000) == altura(7, 1.5, 2.5, 1000)
+    afirma altura(7, 1.5, 2.5, 1000) >= 0
+    afirma altura(7, 1.5, 2.5, 1000) <= 1000
+    afirma nieve(1000, 500) == 1
+    afirma nieve(500, 500) == 0
+    afirma nieve(750, 500) == 0.5
+    afirma color_altura(0, 1000) == {"r": 60, "g": 110, "b": 50}
+    afirma color_altura(1000, 1000) == {"r": 240, "g": 240, "b": 240}
+    afirma pendiente_montana(7, 1, 1, 1000, 0) == 0
+    afirma height(3, 0.5, 0.5, 100) >= 0
+    afirma snow(250, 500) == 0
+    afirma height_color(500, 1000)["r"] == 150
+    afirma mountain_slope(3, 1, 1, 100, 0.5) == pendiente_montana(3, 1, 1, 100, 0.5)
+}

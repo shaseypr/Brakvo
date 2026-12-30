@@ -1,0 +1,54 @@
+// brakvo:es
+// modulo: metas-ahorro | savings-goals | funciones: progreso=progress,aporte_mensual=monthly_contribution,meses_para_meta=months_to_goal,falta=remaining,alcanzada=is_reached
+// Metas de ahorro: progreso, aporte mensual y meses para llegar.
+
+funcion _techo_div(a, b) {
+    sea q = entero(a / b)
+    si q * b < a { q = q + 1 }
+    retorna q
+}
+
+funcion progreso(actual, meta) {
+    si meta <= 0 { retorna 0 }
+    retorna minimo(100, actual / meta * 100)
+}
+
+funcion falta(actual, meta) {
+    retorna maximo(0, meta - actual)
+}
+
+funcion aporte_mensual(actual, meta, meses) {
+    si meses <= 0 { retorna falta(actual, meta) }
+    retorna falta(actual, meta) / meses
+}
+
+funcion meses_para_meta(actual, meta, aporte) {
+    si falta(actual, meta) == 0 { retorna 0 }
+    si aporte <= 0 { retorna 0 }
+    retorna _techo_div(falta(actual, meta), aporte)
+}
+
+funcion alcanzada(actual, meta) {
+    retorna actual >= meta
+}
+
+sea progress = progreso
+sea monthly_contribution = aporte_mensual
+sea months_to_goal = meses_para_meta
+sea remaining = falta
+sea is_reached = alcanzada
+
+prueba "metas-ahorro" {
+    afirma progreso(250, 1000) == 25
+    afirma progreso(1500, 1000) == 100
+    afirma falta(250, 1000) == 750
+    afirma falta(1500, 1000) == 0
+    afirma aporte_mensual(200, 1000, 8) == 100
+    afirma aporte_mensual(200, 1000, 0) == 800
+    afirma meses_para_meta(200, 1000, 100) == 8
+    afirma meses_para_meta(0, 1000, 300) == 4
+    afirma meses_para_meta(1000, 1000, 100) == 0
+    afirma alcanzada(1000, 1000) == verdadero
+    afirma progress(500, 1000) == 50
+    afirma is_reached(10, 1000) == falso
+}

@@ -1,0 +1,53 @@
+// brakvo:es
+// modulo: puentes | bridges | funciones: altura_arco=arch_height,longitud_cable=cable_length,cantidad_pilares=pillar_count,carga_por_pilar=load_per_pillar,tension_cable=cable_tension
+// Puentes: arco parabolico, cables, pilares y carga por pilar.
+usar "matematicas"
+
+funcion _hipotenusa(a, b) {
+    retorna matematicas.raiz(a * a + b * b)
+}
+
+funcion altura_arco(x, luz, flecha) {
+    si luz == 0 { retorna 0 }
+    retorna 4 * flecha * x * (luz - x) / (luz * luz)
+}
+
+funcion longitud_cable(dx, dy) {
+    retorna _hipotenusa(dx, dy)
+}
+
+funcion cantidad_pilares(luz, separacion) {
+    si separacion <= 0 { retorna 0 }
+    retorna entero(luz / separacion) + 1
+}
+
+funcion carga_por_pilar(carga_total, pilares) {
+    si pilares <= 0 { retorna 0 }
+    retorna carga_total / pilares
+}
+
+funcion tension_cable(carga, altura, distancia_horizontal) {
+    si altura == 0 { retorna carga }
+    retorna carga * _hipotenusa(altura, distancia_horizontal) / altura
+}
+
+sea arch_height = altura_arco
+sea cable_length = longitud_cable
+sea pillar_count = cantidad_pilares
+sea load_per_pillar = carga_por_pilar
+sea cable_tension = tension_cable
+
+prueba "puentes" {
+    afirma altura_arco(50, 100, 10) == 10
+    afirma altura_arco(0, 100, 10) == 0
+    afirma altura_arco(25, 100, 10) == 7.5
+    afirma altura_arco(10, 0, 10) == 0
+    afirma longitud_cable(3, 4) == 5
+    afirma cantidad_pilares(100, 25) == 5
+    afirma cantidad_pilares(90, 30) == 4
+    afirma carga_por_pilar(1000, 5) == 200
+    afirma carga_por_pilar(1000, 0) == 0
+    afirma absoluto(tension_cable(100, 3, 4) - 166.667) < 0.001
+    afirma arch_height(50, 100, 20) == 20
+    afirma pillar_count(50, 10) == 6
+}

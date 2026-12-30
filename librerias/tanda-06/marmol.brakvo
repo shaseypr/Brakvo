@@ -1,0 +1,136 @@
+// brakvo:es
+// modulo: marmol | marble | funciones: veta_marmol=marble_vein,color_marmol=marble_color,pulido=polish,brillo_marmol=marble_shine,contraste=contrast
+// Marmol procedural por semilla: vetas, color y pulido.
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea g = x / 2
+    si g < 1 { g = 1 }
+    para i en 0..40 { g = (g + x / g) / 2 }
+    sea r = entero(g + 0.5)
+    si r * r == x { retorna r }
+    retorna g
+}
+funcion _seno(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = v
+    sea suma = v
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i) * (2 * i + 1))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _coseno(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = 1
+    sea suma = 1
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i - 1) * (2 * i))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _tangente(x) {
+    sea c = _coseno(x)
+    si absoluto(c) < 0.000000000001 { retorna 0 }
+    retorna _seno(x) / c
+}
+funcion _hipotenusa(a, b) { retorna _raiz(a * a + b * b) }
+funcion _exp(x) {
+    sea v = maximo(-20, minimo(20, x)) / 16
+    sea termino = 1
+    sea suma = 1
+    para i en 1..15 {
+        termino = termino * v / i
+        suma = suma + termino
+    }
+    para i en 0..4 { suma = suma * suma }
+    retorna suma
+}
+funcion _ln(x) {
+    si x <= 0 { retorna 0 }
+    sea m = x
+    sea k = 0
+    mientras m >= 2 { m = m / 2; k = k + 1 }
+    mientras m < 0.5 { m = m * 2; k = k - 1 }
+    sea y = (m - 1) / (m + 1)
+    sea y2 = y * y
+    sea termino = y
+    sea suma = 0
+    para i en 0..20 {
+        suma = suma + termino / (2 * i + 1)
+        termino = termino * y2
+    }
+    retorna 2 * suma + k * 0.6931471805599453
+}
+
+
+funcion _hash(semilla, ix, iy) {
+    sea v = absoluto(_seno(semilla * 12.9898 + ix * 78.233 + iy * 37.719) * 43758.5453)
+    retorna v - entero(v)
+}
+
+funcion _ruido(semilla, x, y) {
+    sea ix = entero(x)
+    sea iy = entero(y)
+    sea fx = x - ix
+    sea fy = y - iy
+    sea a = _hash(semilla, ix, iy)
+    sea b = _hash(semilla, ix + 1, iy)
+    sea c = _hash(semilla, ix, iy + 1)
+    sea d = _hash(semilla, ix + 1, iy + 1)
+    retorna a + (b - a) * fx + (c - a) * fy + (a - b - c + d) * fx * fy
+}
+
+funcion veta_marmol(semilla, x, y, escala) {
+    sea turbulencia = _ruido(semilla, x, y) * 4
+    retorna 0.5 + 0.5 * _seno((x + y + turbulencia) * escala)
+}
+
+funcion color_marmol(semilla, x, y) {
+    sea v = veta_marmol(semilla, x, y, 3)
+    sea c = entero(245 - 150 * v * v)
+    retorna {"r": c, "g": c, "b": minimo(255, c + 5)}
+}
+
+funcion pulido(rugosidad) {
+    sea p = 1 - minimo(1, maximo(0, rugosidad))
+    retorna p * p
+}
+
+funcion brillo_marmol(rugosidad, angulo) {
+    retorna pulido(rugosidad) * maximo(0, _coseno(angulo))
+}
+
+funcion contraste(semilla, x, y) {
+    sea v = veta_marmol(semilla, x, y, 3)
+    retorna absoluto(2 * v - 1)
+}
+
+sea marble_vein = veta_marmol
+sea marble_color = color_marmol
+sea polish = pulido
+sea marble_shine = brillo_marmol
+sea contrast = contraste
+
+prueba "marmol" {
+    afirma veta_marmol(4, 1, 2, 3) >= 0 && veta_marmol(4, 1, 2, 3) <= 1
+    afirma veta_marmol(4, 1, 2, 3) == veta_marmol(4, 1, 2, 3)
+    sea c = color_marmol(4, 1, 2)
+    afirma c["r"] >= 95 && c["r"] <= 245
+    afirma c["r"] == c["g"]
+    afirma pulido(0) == 1
+    afirma pulido(1) == 0
+    afirma pulido(0.5) == 0.25
+    afirma brillo_marmol(0, 0) == 1
+    afirma absoluto(brillo_marmol(0, 3.141592653589793)) < 0.001
+    afirma contraste(4, 1, 2) >= 0 && contraste(4, 1, 2) <= 1
+    afirma polish(0.5) == 0.25
+    afirma marble_shine(0, 0) == 1
+    afirma marble_color(4, 1, 2) == c
+}

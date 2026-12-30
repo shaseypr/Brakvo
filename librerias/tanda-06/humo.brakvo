@@ -1,0 +1,95 @@
+// brakvo:es
+// modulo: humo | smoke | funciones: expansion=expansion,opacidad=opacity,subida=rise,dispersion=dispersion,particula=particle
+// Humo: expansion, opacidad, subida y dispersion con el tiempo.
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea g = x / 2
+    si g < 1 { g = 1 }
+    para i en 0..30 { g = (g + x / g) / 2 }
+    retorna g
+}
+funcion _sen(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = v
+    sea suma = v
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i) * (2 * i + 1))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _cos(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = 1
+    sea suma = 1
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i - 1) * (2 * i))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _exp(x) {
+    sea v = maximo(-20, minimo(20, x)) / 16
+    sea termino = 1
+    sea suma = 1
+    para i en 1..20 {
+        termino = termino * v / i
+        suma = suma + termino
+    }
+    para i en 0..4 { suma = suma * suma }
+    retorna suma
+}
+funcion _mezcla(a, b, f) {
+    sea t = maximo(0, minimo(1, f))
+    retorna [entero(a[0] + (b[0] - a[0]) * t + 0.5), entero(a[1] + (b[1] - a[1]) * t + 0.5), entero(a[2] + (b[2] - a[2]) * t + 0.5)]
+}
+funcion _azar(semilla) {
+    sea x = entero(absoluto(semilla)) % 2147483648
+    x = (x * 1103515245 + 12345) % 2147483648
+    retorna x / 2147483648
+}
+
+funcion expansion(edad, radio_inicial) {
+    retorna maximo(0, radio_inicial) + maximo(0, edad) * 0.4
+}
+funcion opacidad(edad, vida) {
+    si vida <= 0 || edad < 0 || edad > vida { retorna 0 }
+    sea t = edad / vida
+    si t < 0.2 { retorna t / 0.2 * 0.6 }
+    retorna 0.6 * (1 - (t - 0.2) / 0.8)
+}
+funcion subida(edad, velocidad_inicial) {
+    retorna maximo(0, velocidad_inicial) * maximo(0, edad) - 0.1 * edad * edad
+}
+funcion dispersion(edad, viento) {
+    retorna viento * maximo(0, edad) + _raiz(maximo(0, edad)) * 0.2
+}
+funcion particula(semilla, indice, tiempo, vida) {
+    sea base = semilla + indice * 668265263
+    sea edad = _azar(base) * vida + tiempo
+    edad = edad - entero(edad / vida) * vida
+    retorna {"x": dispersion(edad, 0.3) + (_azar(base + 1) - 0.5), "y": subida(edad, 1.2), "radio": expansion(edad, 0.2), "opacidad": opacidad(edad, vida)}
+}
+sea opacity = opacidad
+sea rise = subida
+sea particle = particula
+prueba "humo" {
+    afirma absoluto(expansion(5, 1) - 3) < 0.001
+    afirma expansion(0, 0.5) == 0.5
+    afirma absoluto(opacidad(1, 10) - 0.3) < 0.001
+    afirma absoluto(opacidad(2, 10) - 0.6) < 0.001
+    afirma opacidad(10, 10) == 0
+    afirma opacidad(11, 10) == 0
+    afirma absoluto(subida(2, 1.2) - 2) < 0.001
+    afirma absoluto(dispersion(4, 0.5) - 2.4) < 0.001
+    sea p = particula(4, 0, 0, 10)
+    afirma p["radio"] >= 0.2
+    afirma p["opacidad"] >= 0 && p["opacidad"] <= 0.6
+    afirma opacity(0, 10) == 0
+    afirma rise(0, 2) == 0
+}

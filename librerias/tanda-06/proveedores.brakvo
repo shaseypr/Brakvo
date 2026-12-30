@@ -1,0 +1,47 @@
+// brakvo:es
+// modulo: proveedores | suppliers | funciones: puntaje=score,confiabilidad=reliability,mejor_precio=best_price,entrega_promedio=avg_delivery,mejor=best
+// Proveedores: puntaje, confiabilidad, mejor precio y entrega. Mapa: {"nombre":..,"precio":..,"entregas_ok":..,"entregas_total":..,"dias_entrega":..}
+funcion confiabilidad(p) {
+    si p["entregas_total"] <= 0 { retorna 0 }
+    retorna maximo(0, minimo(100, p["entregas_ok"] * 100 / p["entregas_total"]))
+}
+funcion puntaje(p) {
+    sea rapidez = maximo(0, 100 - p["dias_entrega"] * 10)
+    retorna confiabilidad(p) * 0.7 + rapidez * 0.3
+}
+funcion mejor_precio(proveedores) {
+    si largo(proveedores) == 0 { retorna nulo }
+    sea mejor = proveedores[0]
+    para p en proveedores { si p["precio"] < mejor["precio"] { mejor = p } }
+    retorna mejor
+}
+funcion entrega_promedio(proveedores) {
+    si largo(proveedores) == 0 { retorna 0 }
+    sea s = 0
+    para p en proveedores { s = s + p["dias_entrega"] }
+    retorna s / largo(proveedores)
+}
+funcion mejor(proveedores) {
+    si largo(proveedores) == 0 { retorna nulo }
+    sea elegido = proveedores[0]
+    para p en proveedores { si puntaje(p) > puntaje(elegido) { elegido = p } }
+    retorna elegido
+}
+sea score = puntaje
+sea reliability = confiabilidad
+sea best_price = mejor_precio
+sea avg_delivery = entrega_promedio
+sea best = mejor
+prueba "proveedores" {
+    sea a = {"nombre": "A", "precio": 50, "entregas_ok": 9, "entregas_total": 10, "dias_entrega": 2}
+    sea b = {"nombre": "B", "precio": 40, "entregas_ok": 5, "entregas_total": 10, "dias_entrega": 5}
+    afirma confiabilidad(a) == 90
+    afirma puntaje(a) == 87
+    afirma puntaje(b) == 50
+    afirma mejor_precio([a, b])["nombre"] == "B"
+    afirma entrega_promedio([a, b]) == 3.5
+    afirma mejor([a, b])["nombre"] == "A"
+    afirma mejor([]) == nulo
+    afirma score(a) == 87
+    afirma reliability(b) == 50
+}

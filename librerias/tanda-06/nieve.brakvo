@@ -1,0 +1,102 @@
+// brakvo:es
+// modulo: nieve | snow | funciones: copo=flake,deriva=drift,acumulacion=accumulation,derretimiento=melt,posicion_copo=flake_position
+// Nieve: copos por semilla, deriva, acumulacion y derretimiento.
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea g = x / 2
+    si g < 1 { g = 1 }
+    para i en 0..30 { g = (g + x / g) / 2 }
+    retorna g
+}
+funcion _sen(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = v
+    sea suma = v
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i) * (2 * i + 1))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _cos(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = 1
+    sea suma = 1
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i - 1) * (2 * i))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _exp(x) {
+    sea v = maximo(-20, minimo(20, x)) / 16
+    sea termino = 1
+    sea suma = 1
+    para i en 1..20 {
+        termino = termino * v / i
+        suma = suma + termino
+    }
+    para i en 0..4 { suma = suma * suma }
+    retorna suma
+}
+funcion _mezcla(a, b, f) {
+    sea t = maximo(0, minimo(1, f))
+    retorna [entero(a[0] + (b[0] - a[0]) * t + 0.5), entero(a[1] + (b[1] - a[1]) * t + 0.5), entero(a[2] + (b[2] - a[2]) * t + 0.5)]
+}
+funcion _azar(semilla) {
+    sea x = entero(absoluto(semilla)) % 2147483648
+    x = (x * 1103515245 + 12345) % 2147483648
+    retorna x / 2147483648
+}
+
+funcion copo(semilla, indice) {
+    sea base = semilla + indice * 2246822519
+    sea tamano = 1 + _azar(base + 2) * 4
+    retorna {"x": _azar(base), "y": _azar(base + 1), "tamano": tamano, "velocidad": 0.5 + tamano * 0.2}
+}
+funcion deriva(tiempo, viento, fase) {
+    retorna viento * tiempo + _sen(tiempo * 2 + fase) * 0.3
+}
+funcion posicion_copo(semilla, indice, tiempo, altura, viento) {
+    sea c = copo(semilla, indice)
+    sea recorrido = c["y"] * altura + c["velocidad"] * tiempo
+    sea y = recorrido - entero(recorrido / altura) * altura
+    retorna [c["x"] + deriva(tiempo, viento, indice), y]
+}
+funcion acumulacion(horas, cm_por_hora, temperatura) {
+    si temperatura > 2 { retorna 0 }
+    sea factor = 1
+    si temperatura > 0 { factor = 0.5 }
+    retorna maximo(0, horas) * maximo(0, cm_por_hora) * factor
+}
+funcion derretimiento(cm, horas, temperatura) {
+    si temperatura <= 0 { retorna cm }
+    retorna maximo(0, cm - horas * temperatura * 0.5)
+}
+sea flake = copo
+sea drift = deriva
+sea accumulation = acumulacion
+sea melt = derretimiento
+sea flake_position = posicion_copo
+prueba "nieve" {
+    sea c = copo(3, 0)
+    afirma c["x"] >= 0 && c["x"] < 1
+    afirma c["tamano"] >= 1 && c["tamano"] < 5
+    afirma copo(3, 0)["x"] == c["x"]
+    afirma absoluto(deriva(0, 5, 0)) < 0.001
+    afirma deriva(2, 1, 0) > 1.5
+    afirma acumulacion(4, 2, -5) == 8
+    afirma acumulacion(4, 2, 1) == 4
+    afirma acumulacion(4, 2, 5) == 0
+    afirma derretimiento(10, 2, 3) == 7
+    afirma derretimiento(10, 2, -1) == 10
+    afirma derretimiento(1, 10, 5) == 0
+    sea p = posicion_copo(3, 0, 0, 10, 0)
+    afirma absoluto(p[1] - c["y"] * 10) < 0.001
+    afirma accumulation(2, 3, -1) == 6
+}

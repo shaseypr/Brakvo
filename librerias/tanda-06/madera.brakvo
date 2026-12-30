@@ -1,0 +1,136 @@
+// brakvo:es
+// modulo: madera | wood | funciones: anillos=rings,veta=grain,tono_madera=wood_tone,dureza=hardness,contraccion=shrinkage
+// Madera: anillos, veta, tono, dureza y contraccion.
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea g = x / 2
+    si g < 1 { g = 1 }
+    para i en 0..40 { g = (g + x / g) / 2 }
+    sea r = entero(g + 0.5)
+    si r * r == x { retorna r }
+    retorna g
+}
+funcion _seno(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = v
+    sea suma = v
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i) * (2 * i + 1))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _coseno(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = 1
+    sea suma = 1
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i - 1) * (2 * i))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _tangente(x) {
+    sea c = _coseno(x)
+    si absoluto(c) < 0.000000000001 { retorna 0 }
+    retorna _seno(x) / c
+}
+funcion _hipotenusa(a, b) { retorna _raiz(a * a + b * b) }
+funcion _exp(x) {
+    sea v = maximo(-20, minimo(20, x)) / 16
+    sea termino = 1
+    sea suma = 1
+    para i en 1..15 {
+        termino = termino * v / i
+        suma = suma + termino
+    }
+    para i en 0..4 { suma = suma * suma }
+    retorna suma
+}
+funcion _ln(x) {
+    si x <= 0 { retorna 0 }
+    sea m = x
+    sea k = 0
+    mientras m >= 2 { m = m / 2; k = k + 1 }
+    mientras m < 0.5 { m = m * 2; k = k - 1 }
+    sea y = (m - 1) / (m + 1)
+    sea y2 = y * y
+    sea termino = y
+    sea suma = 0
+    para i en 0..20 {
+        suma = suma + termino / (2 * i + 1)
+        termino = termino * y2
+    }
+    retorna 2 * suma + k * 0.6931471805599453
+}
+
+
+funcion _tabla() {
+    retorna {
+        "roble": {"r": 160, "g": 115, "b": 70, "dureza": 6},
+        "pino": {"r": 210, "g": 175, "b": 120, "dureza": 2.5},
+        "caoba": {"r": 130, "g": 60, "b": 40, "dureza": 4},
+        "nogal": {"r": 100, "g": 70, "b": 45, "dureza": 5}
+    }
+}
+
+funcion _buscar(nombre) {
+    sea tabla = _tabla()
+    para clave en claves(tabla) {
+        si clave == nombre { retorna tabla[clave] }
+    }
+    retorna {"r": 170, "g": 130, "b": 90, "dureza": 3}
+}
+
+funcion anillos(edad, anillos_por_ano) {
+    si edad <= 0 || anillos_por_ano <= 0 { retorna 0 }
+    retorna entero(edad * anillos_por_ano)
+}
+
+funcion veta(x, y, escala) {
+    retorna 0.5 + 0.5 * _seno((x + 0.3 * _seno(y * 2)) * escala)
+}
+
+funcion tono_madera(nombre, veta_valor) {
+    sea c = _buscar(nombre)
+    sea t = minimo(1, maximo(0, veta_valor))
+    sea factor = 0.75 + 0.25 * t
+    retorna {"r": entero(c["r"] * factor), "g": entero(c["g"] * factor), "b": entero(c["b"] * factor)}
+}
+
+funcion dureza(nombre) {
+    retorna _buscar(nombre)["dureza"]
+}
+
+funcion contraccion(humedad_inicial, humedad_final, coeficiente) {
+    si coeficiente <= 0 { retorna 0 }
+    retorna coeficiente * absoluto(humedad_inicial - humedad_final)
+}
+
+sea rings = anillos
+sea grain = veta
+sea wood_tone = tono_madera
+sea hardness = dureza
+sea shrinkage = contraccion
+
+prueba "madera" {
+    afirma anillos(20, 1) == 20
+    afirma anillos(10, 2) == 20
+    afirma anillos(0, 1) == 0
+    afirma veta(0, 0, 1) == 0.5
+    afirma veta(1, 2, 3) >= 0 && veta(1, 2, 3) <= 1
+    afirma tono_madera("roble", 1) == {"r": 160, "g": 115, "b": 70}
+    afirma tono_madera("roble", 0)["r"] == 120
+    afirma dureza("roble") == 6
+    afirma dureza("desconocida") == 3
+    afirma absoluto(contraccion(0.3, 0.1, 0.5) - 0.1) < 0.001
+    afirma rings(5, 2) == 10
+    afirma grain(0, 0, 5) == 0.5
+    afirma hardness("pino") == 2.5
+    afirma shrinkage(0.2, 0.2, 1) == 0
+}

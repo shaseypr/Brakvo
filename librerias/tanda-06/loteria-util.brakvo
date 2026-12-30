@@ -1,0 +1,70 @@
+// brakvo:es
+// modulo: loteria-util | lottery-utils | funciones: combinaciones=combinations,probabilidad=probability,boleto_valido=is_valid_ticket,aciertos=matches,valor_esperado=expected_value
+// Loteria: combinaciones, probabilidad de acierto y boleto valido.
+
+funcion combinaciones(n, k) {
+    si k < 0 || k > n { retorna 0 }
+    sea elegidos = minimo(k, n - k)
+    sea resultado = 1
+    para i en 0..elegidos {
+        resultado = resultado * (n - i) / (i + 1)
+    }
+    retorna resultado
+}
+
+funcion probabilidad(n, k) {
+    sea total = combinaciones(n, k)
+    si total == 0 { retorna 0 }
+    retorna 1 / total
+}
+
+funcion boleto_valido(boleto, maximo_numero, cantidad) {
+    si largo(boleto) != cantidad { retorna falso }
+    para i en 0..largo(boleto) {
+        si boleto[i] < 1 || boleto[i] > maximo_numero { retorna falso }
+        para j en i + 1..largo(boleto) {
+            si boleto[i] == boleto[j] { retorna falso }
+        }
+    }
+    retorna verdadero
+}
+
+funcion aciertos(boleto, ganadores) {
+    sea total = 0
+    para numero en boleto {
+        para ganador en ganadores {
+            si numero == ganador { total = total + 1 }
+        }
+    }
+    retorna total
+}
+
+funcion valor_esperado(premio, n, k) {
+    sea total = combinaciones(n, k)
+    si total == 0 { retorna 0 }
+    retorna premio / total
+}
+
+sea combinations = combinaciones
+sea probability = probabilidad
+sea is_valid_ticket = boleto_valido
+sea matches = aciertos
+sea expected_value = valor_esperado
+
+prueba "loteria-util" {
+    afirma combinaciones(10, 3) == 120
+    afirma combinaciones(49, 6) == 13983816
+    afirma combinaciones(5, 0) == 1
+    afirma combinaciones(5, 6) == 0
+    afirma combinaciones(6, 2) == 15
+    afirma absoluto(probabilidad(6, 2) - 0.066667) < 0.001
+    afirma boleto_valido([3, 11, 25, 40], 49, 4) == verdadero
+    afirma boleto_valido([3, 3, 25, 40], 49, 4) == falso
+    afirma boleto_valido([3, 50], 49, 2) == falso
+    afirma boleto_valido([3, 11], 49, 4) == falso
+    afirma aciertos([3, 11, 25, 40], [11, 40, 7]) == 2
+    afirma aciertos([1, 2], [3, 4]) == 0
+    afirma valor_esperado(1500, 10, 3) == 12.5
+    afirma combinations(10, 2) == 45
+    afirma matches([5, 6], [6]) == 1
+}

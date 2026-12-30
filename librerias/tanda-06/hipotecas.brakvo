@@ -1,0 +1,52 @@
+// brakvo:es
+// modulo: hipotecas | mortgages | funciones: cuota=monthly_payment,interes_total=total_interest,enganche=down_payment,ltv=ltv,monto_prestamo=loan_amount
+// Hipotecas: cuota mensual, interes total, enganche y LTV.
+
+funcion _potencia(base, exponente) {
+    sea resultado = 1
+    para i en 0..maximo(0, entero(exponente)) { resultado = resultado * base }
+    retorna resultado
+}
+
+funcion cuota(principal, tasa_anual_pct, meses) {
+    si meses <= 0 { retorna 0 }
+    sea r = tasa_anual_pct / 100 / 12
+    si r == 0 { retorna principal / meses }
+    sea factor = _potencia(1 + r, meses)
+    retorna principal * r * factor / (factor - 1)
+}
+
+funcion interes_total(cuota_mensual, meses, principal) {
+    retorna cuota_mensual * meses - principal
+}
+
+funcion enganche(precio, pct) {
+    retorna precio * pct / 100
+}
+
+funcion monto_prestamo(precio, enganche_monto) {
+    retorna maximo(0, precio - enganche_monto)
+}
+
+funcion ltv(prestamo, precio) {
+    si precio <= 0 { retorna 0 }
+    retorna prestamo / precio * 100
+}
+
+sea monthly_payment = cuota
+sea total_interest = interes_total
+sea down_payment = enganche
+sea loan_amount = monto_prestamo
+
+prueba "hipotecas" {
+    afirma cuota(120000, 0, 240) == 500
+    afirma cuota(120000, 0, 0) == 0
+    afirma absoluto(cuota(100000, 6, 360) - 599.55) < 0.01
+    afirma interes_total(500, 240, 120000) == 0
+    afirma enganche(200000, 20) == 40000
+    afirma monto_prestamo(200000, 40000) == 160000
+    afirma ltv(160000, 200000) == 80
+    afirma ltv(160000, 0) == 0
+    afirma down_payment(100000, 10) == 10000
+    afirma loan_amount(100000, 10000) == 90000
+}

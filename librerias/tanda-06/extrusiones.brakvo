@@ -1,0 +1,130 @@
+// brakvo:es
+// modulo: extrusiones | extrusions | funciones: volumen=volume,area_total=total_area,area_poligono=polygon_area,perimetro_poligono=polygon_perimeter,volumen_poligono=polygon_volume
+// Extrusiones: perfiles 2D a solidos 3D, volumen y area.
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea g = x / 2
+    si g < 1 { g = 1 }
+    para i en 0..40 { g = (g + x / g) / 2 }
+    sea r = entero(g + 0.5)
+    si r * r == x { retorna r }
+    retorna g
+}
+funcion _seno(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = v
+    sea suma = v
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i) * (2 * i + 1))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _coseno(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = 1
+    sea suma = 1
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i - 1) * (2 * i))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _tangente(x) {
+    sea c = _coseno(x)
+    si absoluto(c) < 0.000000000001 { retorna 0 }
+    retorna _seno(x) / c
+}
+funcion _hipotenusa(a, b) { retorna _raiz(a * a + b * b) }
+funcion _exp(x) {
+    sea v = maximo(-20, minimo(20, x)) / 16
+    sea termino = 1
+    sea suma = 1
+    para i en 1..15 {
+        termino = termino * v / i
+        suma = suma + termino
+    }
+    para i en 0..4 { suma = suma * suma }
+    retorna suma
+}
+funcion _ln(x) {
+    si x <= 0 { retorna 0 }
+    sea m = x
+    sea k = 0
+    mientras m >= 2 { m = m / 2; k = k + 1 }
+    mientras m < 0.5 { m = m * 2; k = k - 1 }
+    sea y = (m - 1) / (m + 1)
+    sea y2 = y * y
+    sea termino = y
+    sea suma = 0
+    para i en 0..20 {
+        suma = suma + termino / (2 * i + 1)
+        termino = termino * y2
+    }
+    retorna 2 * suma + k * 0.6931471805599453
+}
+
+
+funcion volumen(area_perfil, profundidad) {
+    si area_perfil <= 0 || profundidad <= 0 { retorna 0 }
+    retorna area_perfil * profundidad
+}
+
+funcion area_total(area_perfil, perimetro, profundidad) {
+    si area_perfil <= 0 || perimetro <= 0 || profundidad <= 0 { retorna 0 }
+    retorna 2 * area_perfil + perimetro * profundidad
+}
+
+funcion area_poligono(puntos) {
+    sea n = largo(puntos)
+    si n < 3 { retorna 0 }
+    sea suma = 0
+    para i en 0..n {
+        sea a = puntos[i]
+        sea b = puntos[(i + 1) % n]
+        suma = suma + a[0] * b[1] - b[0] * a[1]
+    }
+    retorna absoluto(suma) / 2
+}
+
+funcion perimetro_poligono(puntos) {
+    sea n = largo(puntos)
+    si n < 2 { retorna 0 }
+    sea suma = 0
+    para i en 0..n {
+        sea a = puntos[i]
+        sea b = puntos[(i + 1) % n]
+        suma = suma + _hipotenusa(b[0] - a[0], b[1] - a[1])
+    }
+    retorna suma
+}
+
+funcion volumen_poligono(puntos, profundidad) {
+    retorna volumen(area_poligono(puntos), profundidad)
+}
+
+sea volume = volumen
+sea total_area = area_total
+sea polygon_area = area_poligono
+sea polygon_perimeter = perimetro_poligono
+sea polygon_volume = volumen_poligono
+
+prueba "extrusiones" {
+    afirma volumen(10, 3) == 30
+    afirma volumen(10, 0) == 0
+    afirma area_total(10, 14, 3) == 62
+    sea cuadrado = [[0, 0], [2, 0], [2, 2], [0, 2]]
+    afirma area_poligono(cuadrado) == 4
+    afirma perimetro_poligono(cuadrado) == 8
+    afirma volumen_poligono(cuadrado, 3) == 12
+    afirma area_poligono([[0, 0], [4, 0], [0, 3]]) == 6
+    afirma area_poligono([[0, 0], [1, 1]]) == 0
+    afirma volume(5, 2) == 10
+    afirma total_area(4, 8, 3) == 32
+    afirma polygon_volume(cuadrado, 1) == 4
+}

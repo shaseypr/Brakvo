@@ -1,0 +1,89 @@
+// brakvo:es
+// modulo: lluvia | rain | funciones: gota=drop,velocidad_caida=fall_speed,posicion_gota=drop_position,salpicadura=splash,intensidad=intensity
+// Lluvia: gotas por semilla, velocidad de caida y salpicadura.
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea g = x / 2
+    si g < 1 { g = 1 }
+    para i en 0..30 { g = (g + x / g) / 2 }
+    retorna g
+}
+funcion _sen(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = v
+    sea suma = v
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i) * (2 * i + 1))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _cos(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = 1
+    sea suma = 1
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i - 1) * (2 * i))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _mezcla(a, b, f) {
+    sea t = maximo(0, minimo(1, f))
+    retorna [entero(a[0] + (b[0] - a[0]) * t + 0.5), entero(a[1] + (b[1] - a[1]) * t + 0.5), entero(a[2] + (b[2] - a[2]) * t + 0.5)]
+}
+funcion _azar(semilla) {
+    sea x = entero(absoluto(semilla)) % 2147483648
+    x = (x * 1103515245 + 12345) % 2147483648
+    retorna x / 2147483648
+}
+
+funcion velocidad_caida(tamano_mm) {
+    sea t = maximo(0.1, minimo(6, tamano_mm))
+    retorna 3 + t * 1.4
+}
+funcion gota(semilla, indice) {
+    sea base = semilla + indice * 2654435761
+    sea tamano = 0.5 + _azar(base + 3) * 3
+    retorna {"x": _azar(base), "y": _azar(base + 1), "tamano": tamano, "velocidad": velocidad_caida(tamano)}
+}
+funcion posicion_gota(semilla, indice, tiempo, altura) {
+    sea g = gota(semilla, indice)
+    sea recorrido = g["y"] * altura + g["velocidad"] * tiempo
+    sea y = recorrido - entero(recorrido / altura) * altura
+    retorna [g["x"], y]
+}
+funcion salpicadura(velocidad) {
+    sea v = maximo(0, velocidad)
+    retorna {"radio": v * 0.02, "altura": v * 0.05, "gotitas": entero(minimo(12, v))}
+}
+funcion intensidad(gotas_por_segundo, area_m2) {
+    si area_m2 <= 0 { retorna 0 }
+    retorna gotas_por_segundo / area_m2
+}
+sea drop = gota
+sea fall_speed = velocidad_caida
+sea drop_position = posicion_gota
+sea splash = salpicadura
+sea intensity = intensidad
+prueba "lluvia" {
+    afirma absoluto(velocidad_caida(2) - 5.8) < 0.001
+    afirma absoluto(velocidad_caida(0) - 3.14) < 0.001
+    sea g = gota(9, 0)
+    afirma g["x"] >= 0 && g["x"] < 1
+    afirma gota(9, 0)["x"] == g["x"]
+    sea p = posicion_gota(9, 0, 0, 10)
+    afirma absoluto(p[1] - g["y"] * 10) < 0.001
+    sea p2 = posicion_gota(9, 0, 100, 10)
+    afirma p2[1] >= 0 && p2[1] < 10
+    afirma absoluto(salpicadura(10)["radio"] - 0.2) < 0.001
+    afirma salpicadura(10)["gotitas"] == 10
+    afirma intensidad(100, 4) == 25
+    afirma intensidad(100, 0) == 0
+    afirma absoluto(fall_speed(5) - 10) < 0.001
+}

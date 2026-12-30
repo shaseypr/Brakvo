@@ -1,0 +1,103 @@
+// brakvo:es
+// modulo: fuego | fire | funciones: color_temperatura=temperature_color,altura_llama=flame_height,parpadeo=flicker,intensidad=intensity,particula=particle
+// Fuego: color por temperatura, llama y parpadeo por semilla.
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea g = x / 2
+    si g < 1 { g = 1 }
+    para i en 0..30 { g = (g + x / g) / 2 }
+    retorna g
+}
+funcion _sen(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = v
+    sea suma = v
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i) * (2 * i + 1))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _cos(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = 1
+    sea suma = 1
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i - 1) * (2 * i))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _exp(x) {
+    sea v = maximo(-20, minimo(20, x)) / 16
+    sea termino = 1
+    sea suma = 1
+    para i en 1..20 {
+        termino = termino * v / i
+        suma = suma + termino
+    }
+    para i en 0..4 { suma = suma * suma }
+    retorna suma
+}
+funcion _mezcla(a, b, f) {
+    sea t = maximo(0, minimo(1, f))
+    retorna [entero(a[0] + (b[0] - a[0]) * t + 0.5), entero(a[1] + (b[1] - a[1]) * t + 0.5), entero(a[2] + (b[2] - a[2]) * t + 0.5)]
+}
+funcion _azar(semilla) {
+    sea x = entero(absoluto(semilla)) % 2147483648
+    x = (x * 1103515245 + 12345) % 2147483648
+    retorna x / 2147483648
+}
+
+funcion color_temperatura(kelvin) {
+    si kelvin < 800 { retorna [40, 0, 0] }
+    si kelvin < 1200 { retorna _mezcla([120, 10, 0], [220, 60, 0], (kelvin - 800) / 400) }
+    si kelvin < 1800 { retorna _mezcla([220, 60, 0], [255, 140, 20], (kelvin - 1200) / 600) }
+    si kelvin < 2500 { retorna _mezcla([255, 140, 20], [255, 220, 120], (kelvin - 1800) / 700) }
+    retorna [255, 245, 220]
+}
+funcion altura_llama(potencia, tiempo, semilla) {
+    sea base = _raiz(maximo(0, potencia)) * 0.5
+    retorna base * (1 + 0.15 * _sen(tiempo * 9 + semilla))
+}
+funcion parpadeo(semilla, tiempo) {
+    sea fase = _azar(semilla) * 6.283185307179586
+    retorna 0.8 + 0.2 * _sen(tiempo * 11 + fase) * _sen(tiempo * 5.3 + fase * 2)
+}
+funcion intensidad(distancia, potencia) {
+    si distancia <= 0 { retorna potencia }
+    retorna potencia / (distancia * distancia)
+}
+funcion particula(semilla, indice, tiempo) {
+    sea base = semilla + indice * 3266489917
+    sea vida = _azar(base)
+    sea edad = vida + tiempo * 0.5
+    sea ciclo = edad - entero(edad)
+    retorna {"x": _azar(base + 1) - 0.5 + _sen(tiempo * 4 + indice) * 0.05, "y": ciclo, "temperatura": 1800 - ciclo * 1000, "tamano": 1 - ciclo * 0.7}
+}
+sea temperature_color = color_temperatura
+sea flame_height = altura_llama
+sea flicker = parpadeo
+sea intensity = intensidad
+sea particle = particula
+prueba "fuego" {
+    afirma color_temperatura(500) == [40, 0, 0]
+    afirma color_temperatura(1200) == [220, 60, 0]
+    afirma color_temperatura(1800) == [255, 140, 20]
+    afirma color_temperatura(3000) == [255, 245, 220]
+    afirma absoluto(altura_llama(100, 0, 0) - 5) < 0.001
+    sea p = parpadeo(8, 1.2)
+    afirma p >= 0.6 && p <= 1
+    afirma parpadeo(8, 1.2) == p
+    afirma intensidad(2, 100) == 25
+    afirma intensidad(0, 100) == 100
+    sea part = particula(8, 0, 0)
+    afirma part["y"] >= 0 && part["y"] < 1
+    afirma part["temperatura"] <= 1800
+    afirma temperature_color(2500) == [255, 245, 220]
+}

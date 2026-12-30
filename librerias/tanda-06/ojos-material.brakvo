@@ -1,0 +1,129 @@
+// brakvo:es
+// modulo: ojos-material | eye-material | funciones: iris_color=iris_color,pupila_radio=pupil_radius,cornea_brillo=cornea_shine,color_esclerotica=sclera_color,zona_ojo=eye_zone
+// Material de ojos: iris, pupila, cornea y esclerotica.
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea g = x / 2
+    si g < 1 { g = 1 }
+    para i en 0..40 { g = (g + x / g) / 2 }
+    sea r = entero(g + 0.5)
+    si r * r == x { retorna r }
+    retorna g
+}
+funcion _seno(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = v
+    sea suma = v
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i) * (2 * i + 1))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _coseno(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = 1
+    sea suma = 1
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i - 1) * (2 * i))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _tangente(x) {
+    sea c = _coseno(x)
+    si absoluto(c) < 0.000000000001 { retorna 0 }
+    retorna _seno(x) / c
+}
+funcion _hipotenusa(a, b) { retorna _raiz(a * a + b * b) }
+funcion _exp(x) {
+    sea v = maximo(-20, minimo(20, x)) / 16
+    sea termino = 1
+    sea suma = 1
+    para i en 1..15 {
+        termino = termino * v / i
+        suma = suma + termino
+    }
+    para i en 0..4 { suma = suma * suma }
+    retorna suma
+}
+funcion _ln(x) {
+    si x <= 0 { retorna 0 }
+    sea m = x
+    sea k = 0
+    mientras m >= 2 { m = m / 2; k = k + 1 }
+    mientras m < 0.5 { m = m * 2; k = k - 1 }
+    sea y = (m - 1) / (m + 1)
+    sea y2 = y * y
+    sea termino = y
+    sea suma = 0
+    para i en 0..20 {
+        suma = suma + termino / (2 * i + 1)
+        termino = termino * y2
+    }
+    retorna 2 * suma + k * 0.6931471805599453
+}
+
+
+funcion iris_color(nombre) {
+    sea tabla = {
+        "marron": {"r": 100, "g": 60, "b": 30},
+        "azul": {"r": 60, "g": 110, "b": 180},
+        "verde": {"r": 60, "g": 150, "b": 90},
+        "gris": {"r": 140, "g": 150, "b": 155}
+    }
+    para clave en claves(tabla) {
+        si clave == nombre { retorna tabla[clave] }
+    }
+    retorna {"r": 80, "g": 50, "b": 30}
+}
+
+funcion pupila_radio(luz, radio_min, radio_max) {
+    sea f = minimo(1, maximo(0, luz))
+    retorna radio_max - f * (radio_max - radio_min)
+}
+
+funcion cornea_brillo(angulo, intensidad) {
+    si intensidad <= 0 { retorna 0 }
+    sea c = maximo(0, _coseno(angulo))
+    retorna intensidad * c * c
+}
+
+funcion color_esclerotica(edad) {
+    sea t = minimo(1, maximo(0, edad / 80))
+    retorna {"r": entero(250 - 20 * t), "g": entero(248 - 28 * t), "b": entero(245 - 55 * t)}
+}
+
+funcion zona_ojo(distancia, radio_iris, radio_pupila) {
+    si distancia < radio_pupila { retorna "pupila" }
+    si distancia < radio_iris { retorna "iris" }
+    retorna "esclerotica"
+}
+
+sea pupil_radius = pupila_radio
+sea cornea_shine = cornea_brillo
+sea sclera_color = color_esclerotica
+sea eye_zone = zona_ojo
+
+prueba "ojos-material" {
+    afirma iris_color("azul") == {"r": 60, "g": 110, "b": 180}
+    afirma iris_color("desconocido")["r"] == 80
+    afirma pupila_radio(0, 1, 4) == 4
+    afirma pupila_radio(1, 1, 4) == 1
+    afirma pupila_radio(0.5, 1, 4) == 2.5
+    afirma cornea_brillo(0, 0.9) == 0.9
+    afirma absoluto(cornea_brillo(3.141592653589793, 1)) < 0.001
+    afirma color_esclerotica(0) == {"r": 250, "g": 248, "b": 245}
+    afirma color_esclerotica(80) == {"r": 230, "g": 220, "b": 190}
+    afirma zona_ojo(0.5, 6, 2) == "pupila"
+    afirma zona_ojo(4, 6, 2) == "iris"
+    afirma zona_ojo(10, 6, 2) == "esclerotica"
+    afirma pupil_radius(1, 2, 5) == 2
+    afirma cornea_shine(0, 1) == 1
+    afirma eye_zone(4, 6, 2) == "iris"
+}

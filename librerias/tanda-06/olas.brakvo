@@ -1,0 +1,100 @@
+// brakvo:es
+// modulo: olas | ocean-waves | funciones: altura=height,velocidad_fase=phase_speed,pendiente=slope,energia=energy,longitud_onda=wavelength
+// Olas del oceano: altura, velocidad de fase, pendiente y energia.
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea g = x / 2
+    si g < 1 { g = 1 }
+    para i en 0..30 { g = (g + x / g) / 2 }
+    retorna g
+}
+funcion _sen(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = v
+    sea suma = v
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i) * (2 * i + 1))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _cos(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = 1
+    sea suma = 1
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i - 1) * (2 * i))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _exp(x) {
+    sea v = maximo(-20, minimo(20, x)) / 16
+    sea termino = 1
+    sea suma = 1
+    para i en 1..20 {
+        termino = termino * v / i
+        suma = suma + termino
+    }
+    para i en 0..4 { suma = suma * suma }
+    retorna suma
+}
+funcion _mezcla(a, b, f) {
+    sea t = maximo(0, minimo(1, f))
+    retorna [entero(a[0] + (b[0] - a[0]) * t + 0.5), entero(a[1] + (b[1] - a[1]) * t + 0.5), entero(a[2] + (b[2] - a[2]) * t + 0.5)]
+}
+funcion _azar(semilla) {
+    sea x = entero(absoluto(semilla)) % 2147483648
+    x = (x * 1103515245 + 12345) % 2147483648
+    retorna x / 2147483648
+}
+
+funcion longitud_onda(periodo) {
+    sea t = maximo(0, periodo)
+    retorna 9.81 * t * t / 6.283185307179586
+}
+funcion velocidad_fase(periodo) {
+    si periodo <= 0 { retorna 0 }
+    retorna longitud_onda(periodo) / periodo
+}
+funcion altura(x, tiempo, amplitud, periodo) {
+    si periodo <= 0 { retorna 0 }
+    sea k = 6.283185307179586 / longitud_onda(periodo)
+    sea w = 6.283185307179586 / periodo
+    retorna amplitud * _sen(k * x - w * tiempo)
+}
+funcion pendiente(x, tiempo, amplitud, periodo) {
+    si periodo <= 0 { retorna 0 }
+    sea k = 6.283185307179586 / longitud_onda(periodo)
+    sea w = 6.283185307179586 / periodo
+    retorna amplitud * k * _cos(k * x - w * tiempo)
+}
+funcion energia(amplitud) {
+    sea a = maximo(0, amplitud)
+    retorna 0.5 * 1025 * 9.81 * a * a
+}
+sea height = altura
+sea phase_speed = velocidad_fase
+sea slope = pendiente
+sea energy = energia
+sea wavelength = longitud_onda
+prueba "olas" {
+    afirma absoluto(longitud_onda(6.283185307179586) - 61.646) < 0.01
+    afirma absoluto(velocidad_fase(6.283185307179586) - 9.81) < 0.001
+    afirma velocidad_fase(0) == 0
+    afirma absoluto(altura(0, 0, 2, 8)) < 0.001
+    sea h = altura(3, 1, 2, 8)
+    afirma h >= -2 && h <= 2
+    sea p = pendiente(0, 0, 1, 8)
+    afirma p > 0
+    afirma absoluto(energia(1) - 5027.625) < 0.001
+    afirma energia(0) == 0
+    afirma absoluto(energia(2) - 20110.5) < 0.001
+    afirma height(0, 0, 5, 0) == 0
+    afirma wavelength(0) == 0
+}

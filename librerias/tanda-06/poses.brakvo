@@ -1,0 +1,75 @@
+// brakvo:es
+// modulo: poses | body-poses | funciones: interpolar=interpolate,margen_equilibrio=balance_margin,esta_equilibrado=is_balanced,alcance_horizontal=horizontal_reach,energia_pose=pose_energy,distancia_poses=pose_distance
+// Poses corporales: interpolacion, equilibrio, alcance y energia.
+usar "matematicas"
+
+funcion _limitar(valor, minimo_v, maximo_v) {
+    retorna maximo(minimo_v, minimo(maximo_v, valor))
+}
+
+funcion interpolar(pose_a, pose_b, t) {
+    sea factor = _limitar(t, 0, 1)
+    sea salida = []
+    sea n = minimo(largo(pose_a), largo(pose_b))
+    para i en 0..n {
+        agregar(salida, pose_a[i] + (pose_b[i] - pose_a[i]) * factor)
+    }
+    retorna salida
+}
+
+funcion margen_equilibrio(centro_x, base_minima, base_maxima) {
+    retorna minimo(centro_x - base_minima, base_maxima - centro_x)
+}
+
+funcion esta_equilibrado(centro_x, base_minima, base_maxima) {
+    retorna margen_equilibrio(centro_x, base_minima, base_maxima) >= 0
+}
+
+funcion alcance_horizontal(largo_brazo, altura_hombro) {
+    sea diferencia = largo_brazo * largo_brazo - altura_hombro * altura_hombro
+    si diferencia < 0 { retorna 0 }
+    retorna matematicas.raiz(diferencia)
+}
+
+funcion energia_pose(angulos, pesos) {
+    sea total = 0
+    sea n = minimo(largo(angulos), largo(pesos))
+    para i en 0..n {
+        total = total + absoluto(angulos[i]) * pesos[i]
+    }
+    retorna total
+}
+
+funcion distancia_poses(pose_a, pose_b) {
+    sea suma = 0
+    sea n = minimo(largo(pose_a), largo(pose_b))
+    para i en 0..n {
+        sea diferencia = pose_b[i] - pose_a[i]
+        suma = suma + diferencia * diferencia
+    }
+    retorna matematicas.raiz(suma)
+}
+
+sea interpolate = interpolar
+sea balance_margin = margen_equilibrio
+sea is_balanced = esta_equilibrado
+sea horizontal_reach = alcance_horizontal
+sea pose_energy = energia_pose
+sea pose_distance = distancia_poses
+
+prueba "poses" {
+    afirma interpolar([0, 90], [90, 0], 0.5)[0] == 45 && interpolar([0, 90], [90, 0], 0.5)[1] == 45
+    afirma interpolar([0], [10], 2)[0] == 10
+    afirma interpolar([0], [10], -1)[0] == 0
+    afirma margen_equilibrio(5, 0, 10) == 5
+    afirma margen_equilibrio(12, 0, 10) == -2
+    afirma esta_equilibrado(5, 0, 10) == verdadero
+    afirma esta_equilibrado(12, 0, 10) == falso
+    afirma alcance_horizontal(5, 3) == 4
+    afirma alcance_horizontal(3, 5) == 0
+    afirma energia_pose([90, -90], [1, 1]) == 180
+    afirma energia_pose([10, 20], [2, 0.5]) == 30
+    afirma distancia_poses([0, 0], [3, 4]) == 5
+    afirma interpolate([0, 0], [10, 20], 0.5)[0] == 5 && interpolate([0, 0], [10, 20], 0.5)[1] == 10
+    afirma is_balanced(0, 0, 10) == verdadero
+}

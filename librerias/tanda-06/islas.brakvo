@@ -1,0 +1,130 @@
+// brakvo:es
+// modulo: islas | islands | funciones: mascara_isla=island_mask,altura_isla=island_height,es_playa=is_beach,marea=tide,nivel_agua=water_level
+// Islas por semilla: mascara radial, altura, playa y marea.
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea g = x / 2
+    si g < 1 { g = 1 }
+    para i en 0..40 { g = (g + x / g) / 2 }
+    sea r = entero(g + 0.5)
+    si r * r == x { retorna r }
+    retorna g
+}
+funcion _seno(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = v
+    sea suma = v
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i) * (2 * i + 1))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _coseno(x) {
+    sea v = x
+    mientras v > 3.141592653589793 { v = v - 6.283185307179586 }
+    mientras v < -3.141592653589793 { v = v + 6.283185307179586 }
+    sea termino = 1
+    sea suma = 1
+    para i en 1..12 {
+        termino = -termino * v * v / ((2 * i - 1) * (2 * i))
+        suma = suma + termino
+    }
+    retorna suma
+}
+funcion _tangente(x) {
+    sea c = _coseno(x)
+    si absoluto(c) < 0.000000000001 { retorna 0 }
+    retorna _seno(x) / c
+}
+funcion _hipotenusa(a, b) { retorna _raiz(a * a + b * b) }
+funcion _exp(x) {
+    sea v = maximo(-20, minimo(20, x)) / 16
+    sea termino = 1
+    sea suma = 1
+    para i en 1..15 {
+        termino = termino * v / i
+        suma = suma + termino
+    }
+    para i en 0..4 { suma = suma * suma }
+    retorna suma
+}
+funcion _ln(x) {
+    si x <= 0 { retorna 0 }
+    sea m = x
+    sea k = 0
+    mientras m >= 2 { m = m / 2; k = k + 1 }
+    mientras m < 0.5 { m = m * 2; k = k - 1 }
+    sea y = (m - 1) / (m + 1)
+    sea y2 = y * y
+    sea termino = y
+    sea suma = 0
+    para i en 0..20 {
+        suma = suma + termino / (2 * i + 1)
+        termino = termino * y2
+    }
+    retorna 2 * suma + k * 0.6931471805599453
+}
+
+
+funcion _hash(semilla, ix, iy) {
+    sea v = absoluto(_seno(semilla * 12.9898 + ix * 78.233 + iy * 37.719) * 43758.5453)
+    retorna v - entero(v)
+}
+
+funcion mascara_isla(x, y, radio) {
+    si radio <= 0 { retorna 0 }
+    sea distancia = _hipotenusa(x, y)
+    retorna minimo(1, maximo(0, 1 - distancia / radio))
+}
+
+funcion altura_isla(semilla, x, y, radio, altura_max) {
+    si altura_max <= 0 { retorna 0 }
+    sea m = mascara_isla(x, y, radio)
+    si m <= 0 { retorna 0 }
+    sea ruido = _hash(semilla, entero(x) + 50, entero(y) + 50)
+    retorna m * m * (0.6 + 0.4 * ruido) * altura_max
+}
+
+funcion es_playa(altura_valor, nivel_mar) {
+    retorna altura_valor >= nivel_mar && altura_valor < nivel_mar + 2
+}
+
+funcion marea(tiempo, amplitud, periodo) {
+    si periodo <= 0 { retorna 0 }
+    retorna amplitud * _seno(2 * 3.141592653589793 * tiempo / periodo)
+}
+
+funcion nivel_agua(tiempo, amplitud, periodo, base) {
+    retorna base + marea(tiempo, amplitud, periodo)
+}
+
+sea island_mask = mascara_isla
+sea island_height = altura_isla
+sea is_beach = es_playa
+sea tide = marea
+sea water_level = nivel_agua
+
+prueba "islas" {
+    afirma mascara_isla(0, 0, 10) == 1
+    afirma mascara_isla(10, 0, 10) == 0
+    afirma mascara_isla(20, 0, 10) == 0
+    afirma mascara_isla(5, 0, 10) == 0.5
+    afirma altura_isla(3, 20, 0, 10, 50) == 0
+    afirma altura_isla(3, 0, 0, 10, 50) > 0
+    afirma altura_isla(3, 0, 0, 10, 50) <= 50
+    afirma altura_isla(3, 0, 0, 10, 50) == altura_isla(3, 0, 0, 10, 50)
+    afirma es_playa(1, 0) == verdadero
+    afirma es_playa(5, 0) == falso
+    afirma es_playa(-1, 0) == falso
+    afirma marea(0, 2, 12) == 0
+    afirma absoluto(marea(3, 2, 12) - 2) < 0.001
+    afirma marea(3, 2, 0) == 0
+    afirma absoluto(nivel_agua(3, 2, 12, 10) - 12) < 0.001
+    afirma island_mask(0, 0, 5) == 1
+    afirma is_beach(0.5, 0) == verdadero
+    afirma absoluto(tide(3, 1, 12) - 1) < 0.001
+}

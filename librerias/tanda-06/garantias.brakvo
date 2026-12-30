@@ -1,0 +1,38 @@
+// brakvo:es
+// modulo: garantias | warranties | funciones: vigente=is_valid,dias_restantes=days_left,fecha_vencimiento=expiry_day,porcentaje_usado=percent_used,estado=status
+// Garantias en dias absolutos: vigencia, vencimiento y dias restantes.
+funcion fecha_vencimiento(dia_compra, dias_garantia) { retorna dia_compra + maximo(0, dias_garantia) }
+funcion vigente(dia_compra, dias_garantia, dia_actual) {
+    retorna dia_actual >= dia_compra && dia_actual <= fecha_vencimiento(dia_compra, dias_garantia)
+}
+funcion dias_restantes(dia_compra, dias_garantia, dia_actual) {
+    retorna maximo(0, fecha_vencimiento(dia_compra, dias_garantia) - dia_actual)
+}
+funcion porcentaje_usado(dia_compra, dias_garantia, dia_actual) {
+    si dias_garantia <= 0 { retorna 100 }
+    retorna maximo(0, minimo(100, (dia_actual - dia_compra) * 100 / dias_garantia))
+}
+funcion estado(dia_compra, dias_garantia, dia_actual) {
+    si !vigente(dia_compra, dias_garantia, dia_actual) { retorna "vencida" }
+    si dias_restantes(dia_compra, dias_garantia, dia_actual) <= 30 { retorna "por_vencer" }
+    retorna "vigente"
+}
+sea is_valid = vigente
+sea days_left = dias_restantes
+sea expiry_day = fecha_vencimiento
+sea percent_used = porcentaje_usado
+sea status = estado
+prueba "garantias" {
+    afirma fecha_vencimiento(100, 365) == 465
+    afirma vigente(100, 365, 465) == verdadero
+    afirma vigente(100, 365, 466) == falso
+    afirma dias_restantes(100, 365, 465) == 0
+    afirma dias_restantes(100, 365, 365) == 100
+    afirma porcentaje_usado(0, 200, 50) == 25
+    afirma porcentaje_usado(0, 0, 50) == 100
+    afirma estado(0, 365, 10) == "vigente"
+    afirma estado(0, 365, 350) == "por_vencer"
+    afirma estado(0, 365, 400) == "vencida"
+    afirma is_valid(0, 30, 30) == verdadero
+    afirma days_left(0, 30, 10) == 20
+}

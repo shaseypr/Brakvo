@@ -1,0 +1,54 @@
+// brakvo:es
+// modulo: jugadores | players | funciones: crear=create,vida_maxima=max_health,velocidad=speed,experiencia_para_nivel=experience_for_level,dano=damage,esta_vivo=is_alive
+// Jugadores: creacion, vida y velocidad segun el nivel.
+
+funcion vida_maxima(nivel) {
+    retorna 100 + (maximo(1, nivel) - 1) * 20
+}
+
+funcion velocidad(nivel) {
+    retorna minimo(12, 5 + maximo(1, nivel) * 0.5)
+}
+
+funcion crear(nombre, nivel) {
+    sea nivel_real = maximo(1, nivel)
+    retorna {"nombre": nombre, "nivel": nivel_real, "vida": vida_maxima(nivel_real), "velocidad": velocidad(nivel_real)}
+}
+
+funcion experiencia_para_nivel(nivel) {
+    sea base = maximo(1, nivel) - 1
+    retorna 100 * base * base
+}
+
+funcion dano(nivel, dano_base) {
+    retorna dano_base * (1 + (maximo(1, nivel) - 1) * 0.1)
+}
+
+funcion esta_vivo(jugador) {
+    retorna jugador["vida"] > 0
+}
+
+sea create = crear
+sea max_health = vida_maxima
+sea speed = velocidad
+sea experience_for_level = experiencia_para_nivel
+sea damage = dano
+sea is_alive = esta_vivo
+
+prueba "jugadores" {
+    sea jugador = crear("Ana", 1)
+    afirma jugador["vida"] == 100
+    afirma jugador["velocidad"] == 5.5
+    afirma crear("Luis", 3)["vida"] == 140
+    afirma vida_maxima(6) == 200
+    afirma velocidad(4) == 7
+    afirma velocidad(100) == 12
+    afirma experiencia_para_nivel(1) == 0
+    afirma experiencia_para_nivel(3) == 400
+    afirma dano(1, 100) == 100
+    afirma dano(11, 100) == 200
+    afirma esta_vivo(jugador) == verdadero
+    afirma esta_vivo({"vida": 0}) == falso
+    afirma create("Eva", 2)["vida"] == 120
+    afirma max_health(2) == 120
+}

@@ -1,0 +1,88 @@
+// brakvo:es
+// modulo: etiqueta-video | video-tag | funciones: crear=create,con_clase=with_class,con_id=with_id,atributos_default=default_attrs,escapar=escape,atributo=attribute,con_controles=with_controls,con_fuente=with_source
+// Componente HTML <video> con controles y <source>, escapado seguro.
+
+funcion escapar(texto_entrada) {
+    sea s = texto(texto_entrada)
+    sea salida = ""
+    para c en s {
+        si c == "&" { salida = salida + "&amp;" }
+        sino si c == "<" { salida = salida + "&lt;" }
+        sino si c == ">" { salida = salida + "&gt;" }
+        sino si c == "\"" { salida = salida + "&quot;" }
+        sino si c == "'" { salida = salida + "&#39;" }
+        sino { salida = salida + c }
+    }
+    retorna salida
+}
+
+funcion _nombre_valido(nombre) {
+    sea s = texto(nombre)
+    si largo(s) == 0 { retorna falso }
+    para c en s {
+        sea ok = falso
+        para p en "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_" {
+            si c == p { ok = verdadero }
+        }
+        si !ok { retorna falso }
+    }
+    retorna verdadero
+}
+
+// Atributo seguro: nombre validado y valor escapado; nombre invalido da "".
+funcion atributo(nombre, valor) {
+    si !_nombre_valido(nombre) { retorna "" }
+    retorna " " + texto(nombre) + "=\"" + escapar(valor) + "\""
+}
+
+funcion atributos_default() { retorna " controls" }
+
+funcion _fuente(fuente, tipo) {
+    retorna "<source" + atributo("src", fuente) + atributo("type", tipo) + ">"
+}
+
+funcion crear(fuente, tipo) {
+    retorna "<video" + atributos_default() + ">" + _fuente(fuente, tipo) + "</video>"
+}
+
+funcion con_controles(fuente, tipo) { retorna crear(fuente, tipo) }
+funcion con_fuente(fuente, tipo) { retorna crear(fuente, tipo) }
+
+funcion con_clase(fuente, tipo, clase) {
+    retorna "<video" + atributos_default() + atributo("class", clase) + ">" + _fuente(fuente, tipo) + "</video>"
+}
+
+funcion con_id(fuente, tipo, id) {
+    retorna "<video" + atributos_default() + atributo("id", id) + ">" + _fuente(fuente, tipo) + "</video>"
+}
+
+sea create = crear
+sea with_class = con_clase
+sea with_id = con_id
+sea default_attrs = atributos_default
+sea escape = escapar
+sea attribute = atributo
+sea with_controls = con_controles
+sea with_source = con_fuente
+
+prueba "etiqueta-video" {
+    afirma crear("pelicula.mp4", "video/mp4") == "<video controls><source src=\"pelicula.mp4\" type=\"video/mp4\"></video>"
+    afirma crear("x?a=1&b=2", "video/mp4") == "<video controls><source src=\"x?a=1&amp;b=2\" type=\"video/mp4\"></video>"
+    afirma crear("\"><script>", "video/mp4") == "<video controls><source src=\"&quot;&gt;&lt;script&gt;\" type=\"video/mp4\"></video>"
+    afirma con_controles("pelicula.mp4", "video/mp4") == crear("pelicula.mp4", "video/mp4")
+    afirma con_fuente("pelicula.mp4", "video/mp4") == crear("pelicula.mp4", "video/mp4")
+    afirma con_clase("pelicula.mp4", "video/mp4", "reproductor") == "<video controls class=\"reproductor\"><source src=\"pelicula.mp4\" type=\"video/mp4\"></video>"
+    afirma con_id("pelicula.mp4", "video/mp4", "media1") == "<video controls id=\"media1\"><source src=\"pelicula.mp4\" type=\"video/mp4\"></video>"
+    afirma atributos_default() == " controls"
+    afirma escapar("<&>\"'") == "&lt;&amp;&gt;&quot;&#39;"
+    afirma atributo("preload", "metadata") == " preload=\"metadata\""
+    afirma atributo("mal nombre", "x") == ""
+    afirma create("pelicula.mp4", "video/mp4") == crear("pelicula.mp4", "video/mp4")
+    afirma with_controls("pelicula.mp4", "video/mp4") == crear("pelicula.mp4", "video/mp4")
+    afirma with_source("pelicula.mp4", "video/mp4") == crear("pelicula.mp4", "video/mp4")
+    afirma with_class("pelicula.mp4", "video/mp4", "c") == con_clase("pelicula.mp4", "video/mp4", "c")
+    afirma with_id("pelicula.mp4", "video/mp4", "i") == con_id("pelicula.mp4", "video/mp4", "i")
+    afirma default_attrs() == " controls"
+    afirma escape("&") == "&amp;"
+    afirma attribute("src", "a&b") == " src=\"a&amp;b\""
+}

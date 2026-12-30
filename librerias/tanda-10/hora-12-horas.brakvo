@@ -1,0 +1,167 @@
+// brakvo:es
+// modulo: hora-12-horas | twelve-hour-time-format | funciones: formatear=format,analizar=parse,es_valida=is_valid
+// Hora de 12 horas con AM/PM: desde ISO fecha-hora da AAAA-MM-DD hh:MM:SS AM, desde HH:MM:SS da solo la hora. Formatear desde ISO, analizar de vuelta a ISO y validar; entrada invalida da "" / falso, nunca una fecha inventada.
+
+funcion _valor_digito(c) {
+    para i en 0..10 { si "0123456789"[i] == c { retorna i } }
+    retorna -1
+}
+funcion _es_digito(c) { retorna _valor_digito(c) >= 0 }
+// Numero de s[desde..hasta); el llamador ya valido que son digitos.
+funcion _numero(s, desde, hasta) {
+    sea total = 0
+    para i en desde..hasta { total = total * 10 + _valor_digito(s[i]) }
+    retorna total
+}
+funcion _digitos_en(s, desde, hasta) {
+    para i en desde..hasta { si !_es_digito(s[i]) { retorna falso } }
+    retorna verdadero
+}
+// Rellena con ceros a la izquierda hasta el ancho pedido.
+funcion _rellenar(n, ancho) {
+    sea s = texto(n)
+    mientras largo(s) < ancho { s = "0" + s }
+    retorna s
+}
+funcion _bisiesto(a) {
+    si a % 400 == 0 { retorna verdadero }
+    si a % 100 == 0 { retorna falso }
+    retorna a % 4 == 0
+}
+funcion _dias_mes(a, m) {
+    sea dias = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+    si m == 2 && _bisiesto(a) { retorna 29 }
+    retorna dias[m - 1]
+}
+// Calendario gregoriano real: ano 1..9999, mes 1..12, dia dentro del mes (bisiesto incluido).
+funcion _fecha_valida(a, m, d) {
+    si a < 1 || a > 9999 { retorna falso }
+    si m < 1 || m > 12 { retorna falso }
+    si d < 1 || d > _dias_mes(a, m) { retorna falso }
+    retorna verdadero
+}
+// ISO estricto AAAA-MM-DD a [ano, mes, dia]; invalido da lista vacia.
+funcion _partes_iso(s) {
+    si largo(s) != 10 { retorna [] }
+    si s[4] != "-" || s[7] != "-" { retorna [] }
+    si !_digitos_en(s, 0, 4) || !_digitos_en(s, 5, 7) || !_digitos_en(s, 8, 10) { retorna [] }
+    sea a = _numero(s, 0, 4)
+    sea m = _numero(s, 5, 7)
+    sea d = _numero(s, 8, 10)
+    si !_fecha_valida(a, m, d) { retorna [] }
+    retorna [a, m, d]
+}
+funcion _iso(a, m, d) {
+    retorna _rellenar(a, 4) + "-" + _rellenar(m, 2) + "-" + _rellenar(d, 2)
+}
+
+// ISO con hora: AAAA-MM-DD (medianoche) o AAAA-MM-DDTHH:MM:SS (tambien espacio).
+// Devuelve [ano, mes, dia, hora, minuto, segundo]; invalido da lista vacia.
+funcion _partes_iso_hora(s) {
+    si largo(s) == 10 {
+        sea p = _partes_iso(s)
+        si largo(p) == 0 { retorna [] }
+        retorna [p[0], p[1], p[2], 0, 0, 0]
+    }
+    si largo(s) != 19 { retorna [] }
+    si s[10] != "T" && s[10] != " " { retorna [] }
+    si s[13] != ":" || s[16] != ":" { retorna [] }
+    sea p = _partes_iso(_recorte(s, 0, 10))
+    si largo(p) == 0 { retorna [] }
+    si !_digitos_en(s, 11, 13) || !_digitos_en(s, 14, 16) || !_digitos_en(s, 17, 19) { retorna [] }
+    sea hh = _numero(s, 11, 13)
+    sea mm = _numero(s, 14, 16)
+    sea ss = _numero(s, 17, 19)
+    si hh > 23 || mm > 59 || ss > 59 { retorna [] }
+    retorna [p[0], p[1], p[2], hh, mm, ss]
+}
+funcion _recorte(s, desde, hasta) {
+    sea salida = ""
+    para i en desde..hasta { salida = salida + s[i] }
+    retorna salida
+}
+funcion _iso_hora(a, m, d, hh, mm, ss) {
+    retorna _iso(a, m, d) + "T" + _rellenar(hh, 2) + ":" + _rellenar(mm, 2) + ":" + _rellenar(ss, 2)
+}
+
+
+// Hora 24h a texto 12h hh:MM:SS AM/PM (00 y 12 son 12).
+funcion _hora12(hh, mm, ss) {
+    sea sufijo = "AM"
+    si hh >= 12 { sufijo = "PM" }
+    sea h12 = hh % 12
+    si h12 == 0 { h12 = 12 }
+    retorna _rellenar(h12, 2) + ":" + _rellenar(mm, 2) + ":" + _rellenar(ss, 2) + " " + sufijo
+}
+// Desde ISO fecha-hora conserva la fecha; desde HH:MM:SS da solo la hora 12h.
+funcion formatear(iso) {
+    si largo(iso) == 8 {
+        si iso[2] != ":" || iso[5] != ":" { retorna "" }
+        si !_digitos_en(iso, 0, 2) || !_digitos_en(iso, 3, 5) || !_digitos_en(iso, 6, 8) { retorna "" }
+        sea hh = _numero(iso, 0, 2)
+        sea mm = _numero(iso, 3, 5)
+        sea ss = _numero(iso, 6, 8)
+        si hh > 23 || mm > 59 || ss > 59 { retorna "" }
+        retorna _hora12(hh, mm, ss)
+    }
+    sea p = _partes_iso_hora(iso)
+    si largo(p) == 0 || largo(iso) != 19 { retorna "" }
+    retorna _iso(p[0], p[1], p[2]) + " " + _hora12(p[3], p[4], p[5])
+}
+// De vuelta: "AAAA-MM-DD hh:MM:SS PM" a ISO fecha-hora, "hh:MM:SS PM" a HH:MM:SS 24h.
+funcion analizar(s) {
+    sea fecha = ""
+    sea hora = s
+    si largo(s) == 22 {
+        sea p = _partes_iso(_recorte(s, 0, 10))
+        si largo(p) == 0 || s[10] != " " { retorna "" }
+        fecha = _iso(p[0], p[1], p[2])
+        hora = _recorte(s, 11, 22)
+    }
+    si largo(hora) != 11 || hora[2] != ":" || hora[5] != ":" || hora[8] != " " { retorna "" }
+    sea sufijo = _recorte(hora, 9, 11)
+    si sufijo != "AM" && sufijo != "PM" { retorna "" }
+    si !_digitos_en(hora, 0, 2) || !_digitos_en(hora, 3, 5) || !_digitos_en(hora, 6, 8) { retorna "" }
+    sea h12 = _numero(hora, 0, 2)
+    sea mm = _numero(hora, 3, 5)
+    sea ss = _numero(hora, 6, 8)
+    si h12 < 1 || h12 > 12 || mm > 59 || ss > 59 { retorna "" }
+    sea hh = h12 % 12
+    si sufijo == "PM" { hh = hh + 12 }
+    sea hora24 = _rellenar(hh, 2) + ":" + _rellenar(mm, 2) + ":" + _rellenar(ss, 2)
+    si fecha == "" { retorna hora24 }
+    retorna fecha + "T" + hora24
+}
+funcion es_valida(s) { retorna analizar(s) != "" }
+funcion es_valido(s) { retorna es_valida(s) }
+
+
+sea format = formatear
+sea parse = analizar
+sea is_valid = es_valida
+
+prueba "hora-12-horas" {
+    afirma formatear("2026-12-30T14:05:09") == "2026-12-30 02:05:09 PM"
+    afirma formatear("2026-12-30T00:00:00") == "2026-12-30 12:00:00 AM"
+    afirma formatear("2026-12-30T12:00:00") == "2026-12-30 12:00:00 PM"
+    afirma formatear("14:05:09") == "02:05:09 PM"
+    afirma formatear("00:30:00") == "12:30:00 AM"
+    afirma formatear("23:59:59") == "11:59:59 PM"
+    afirma formatear("24:00:00") == ""
+    afirma formatear("2023-02-29T10:00:00") == ""
+    afirma analizar("2026-12-30 02:05:09 PM") == "2026-12-30T14:05:09"
+    afirma analizar("02:05:09 PM") == "14:05:09"
+    afirma analizar("12:00:00 AM") == "00:00:00"
+    afirma analizar("12:00:00 PM") == "12:00:00"
+    afirma analizar(formatear("2025-06-15T08:30:45")) == "2025-06-15T08:30:45"
+    afirma es_valida("11:59:59 PM")
+    afirma !es_valida("00:30:00 AM")
+    afirma !es_valida("13:00:00 PM")
+    afirma !es_valida("02:60:00 PM")
+    afirma !es_valida("02:05:09 pm")
+    afirma !es_valida("14:05:09")
+    afirma es_valido("02:05:09 PM")
+    afirma format("14:05:09") == "02:05:09 PM"
+    afirma parse("02:05:09 PM") == "14:05:09"
+    afirma is_valid("02:05:09 PM")
+}

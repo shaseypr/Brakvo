@@ -1,0 +1,87 @@
+// brakvo:es
+// modulo: etiqueta-lienzo | canvas-tag | funciones: crear=create,con_clase=with_class,con_id=with_id,atributos_default=default_attrs,escapar=escape,atributo=attribute,con_tamano=with_size
+// Componente HTML <canvas> (lienzo) con ancho/alto y texto alternativo escapado.
+
+funcion escapar(texto_entrada) {
+    sea s = texto(texto_entrada)
+    sea salida = ""
+    para c en s {
+        si c == "&" { salida = salida + "&amp;" }
+        sino si c == "<" { salida = salida + "&lt;" }
+        sino si c == ">" { salida = salida + "&gt;" }
+        sino si c == "\"" { salida = salida + "&quot;" }
+        sino si c == "'" { salida = salida + "&#39;" }
+        sino { salida = salida + c }
+    }
+    retorna salida
+}
+
+funcion _nombre_valido(nombre) {
+    sea s = texto(nombre)
+    si largo(s) == 0 { retorna falso }
+    para c en s {
+        sea ok = falso
+        para p en "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_" {
+            si c == p { ok = verdadero }
+        }
+        si !ok { retorna falso }
+    }
+    retorna verdadero
+}
+
+// Atributo seguro: nombre validado y valor escapado; nombre invalido da "".
+funcion atributo(nombre, valor) {
+    si !_nombre_valido(nombre) { retorna "" }
+    retorna " " + texto(nombre) + "=\"" + escapar(valor) + "\""
+}
+
+funcion atributos_default() { retorna " width=\"300\" height=\"150\"" }
+
+funcion _positivo(n) {
+    si n < 1 { retorna 1 }
+    retorna n
+}
+
+funcion crear(ancho, alto, texto_alternativo) {
+    retorna "<canvas" + atributo("width", _positivo(ancho)) + atributo("height", _positivo(alto)) + ">" + escapar(texto_alternativo) + "</canvas>"
+}
+
+funcion con_tamano(ancho, alto) { retorna crear(ancho, alto, "") }
+
+funcion con_clase(ancho, alto, texto_alternativo, clase) {
+    retorna "<canvas" + atributo("width", _positivo(ancho)) + atributo("height", _positivo(alto)) + atributo("class", clase) + ">" + escapar(texto_alternativo) + "</canvas>"
+}
+
+funcion con_id(ancho, alto, texto_alternativo, id) {
+    retorna "<canvas" + atributo("width", _positivo(ancho)) + atributo("height", _positivo(alto)) + atributo("id", id) + ">" + escapar(texto_alternativo) + "</canvas>"
+}
+
+sea create = crear
+sea with_class = con_clase
+sea with_id = con_id
+sea default_attrs = atributos_default
+sea escape = escapar
+sea attribute = atributo
+sea with_size = con_tamano
+
+prueba "etiqueta-lienzo" {
+    afirma crear(640, 480, "Juego") == "<canvas width=\"640\" height=\"480\">Juego</canvas>"
+    afirma crear(300, 150, "") == "<canvas width=\"300\" height=\"150\"></canvas>"
+    afirma crear(0, -5, "x") == "<canvas width=\"1\" height=\"1\">x</canvas>"
+    afirma crear(10, 10, "<b>sin canvas</b> & tu") == "<canvas width=\"10\" height=\"10\">&lt;b&gt;sin canvas&lt;/b&gt; &amp; tu</canvas>"
+    afirma con_tamano(800, 600) == "<canvas width=\"800\" height=\"600\"></canvas>"
+    afirma con_clase(10, 20, "x", "juego") == "<canvas width=\"10\" height=\"20\" class=\"juego\">x</canvas>"
+    afirma con_clase(10, 20, "x", "\"y") == "<canvas width=\"10\" height=\"20\" class=\"&quot;y\">x</canvas>"
+    afirma con_id(10, 20, "x", "lienzo1") == "<canvas width=\"10\" height=\"20\" id=\"lienzo1\">x</canvas>"
+    afirma atributos_default() == " width=\"300\" height=\"150\""
+    afirma escapar("<&>") == "&lt;&amp;&gt;"
+    afirma atributo("width", 100) == " width=\"100\""
+    afirma atributo("mal nombre", "x") == ""
+    afirma create(2, 3, "x") == crear(2, 3, "x")
+    afirma with_size(2, 3) == con_tamano(2, 3)
+    afirma with_class(2, 3, "x", "c") == con_clase(2, 3, "x", "c")
+    afirma with_id(2, 3, "x", "i") == con_id(2, 3, "x", "i")
+    afirma default_attrs() == atributos_default()
+    afirma escape("'") == "&#39;"
+    afirma attribute("height", "a&b") == " height=\"a&amp;b\""
+}

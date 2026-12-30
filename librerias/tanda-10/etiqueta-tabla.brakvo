@@ -1,0 +1,97 @@
+// brakvo:es
+// modulo: etiqueta-tabla | table-tag | funciones: crear=create,con_clase=with_class,con_id=with_id,atributos_default=default_attrs,escapar=escape,atributo=attribute,con_encabezado=with_header
+// Componente HTML <table> (tabla desde listas de filas). Escapado seguro de texto y atributos (& < > " ').
+
+// Escapa & < > " y comilla simple: seguro para texto y para valores de atributo.
+funcion escapar(texto_entrada) {
+    sea s = texto(texto_entrada)
+    sea salida = ""
+    para c en s {
+        si c == "&" { salida = salida + "&amp;" }
+        sino si c == "<" { salida = salida + "&lt;" }
+        sino si c == ">" { salida = salida + "&gt;" }
+        sino si c == "\"" { salida = salida + "&quot;" }
+        sino si c == "'" { salida = salida + "&#39;" }
+        sino { salida = salida + c }
+    }
+    retorna salida
+}
+funcion _nombre_valido(nombre) {
+    sea s = texto(nombre)
+    si largo(s) == 0 { retorna falso }
+    para c en s {
+        sea ok = falso
+        para p en "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_" {
+            si c == p { ok = verdadero }
+        }
+        si !ok { retorna falso }
+    }
+    retorna verdadero
+}
+// Atributo seguro: nombre validado y valor escapado; nombre invalido da "".
+funcion atributo(nombre, valor) {
+    si !_nombre_valido(nombre) { retorna "" }
+    retorna " " + texto(nombre) + "=\"" + escapar(valor) + "\""
+}
+
+
+funcion atributos_default() { retorna "" }
+// Cuerpo de tabla desde lista de filas (cada fila lista de celdas escapadas).
+funcion _cuerpo(filas) {
+    sea salida = "<tbody>"
+    para fila en filas {
+        salida = salida + "<tr>"
+        para celda en fila {
+            salida = salida + "<td>" + escapar(celda) + "</td>"
+        }
+        salida = salida + "</tr>"
+    }
+    retorna salida + "</tbody>"
+}
+funcion crear(filas) {
+    retorna "<table" + atributos_default() + ">" + _cuerpo(filas) + "</table>"
+}
+funcion con_clase(filas, clase) {
+    retorna "<table" + atributo("class", clase) + ">" + _cuerpo(filas) + "</table>"
+}
+funcion con_id(filas, id) {
+    retorna "<table" + atributo("id", id) + ">" + _cuerpo(filas) + "</table>"
+}
+// Con fila de encabezados <th> en <thead> mas el cuerpo.
+funcion con_encabezado(encabezados, filas) {
+    sea salida = "<table><thead><tr>"
+    para titulo en encabezados {
+        salida = salida + "<th>" + escapar(titulo) + "</th>"
+    }
+    retorna salida + "</tr></thead>" + _cuerpo(filas) + "</table>"
+}
+
+sea create = crear
+sea with_class = con_clase
+sea with_id = con_id
+sea default_attrs = atributos_default
+sea escape = escapar
+sea attribute = atributo
+sea with_header = con_encabezado
+
+prueba "etiqueta-tabla" {
+    afirma crear([["a", "b"], ["c", "d"]]) == "<table><tbody><tr><td>a</td><td>b</td></tr><tr><td>c</td><td>d</td></tr></tbody></table>"
+    afirma crear([]) == "<table><tbody></tbody></table>"
+    afirma crear([["<script>alert(1)</script>", "pan & vino"]]) == "<table><tbody><tr><td>&lt;script&gt;alert(1)&lt;/script&gt;</td><td>pan &amp; vino</td></tr></tbody></table>"
+    afirma crear([[1, 2]]) == "<table><tbody><tr><td>1</td><td>2</td></tr></tbody></table>"
+    afirma con_clase([["a"]], "datos") == "<table class=\"datos\"><tbody><tr><td>a</td></tr></tbody></table>"
+    afirma con_clase([["a"]], "\" onclick=\"x") == "<table class=\"&quot; onclick=&quot;x\"><tbody><tr><td>a</td></tr></tbody></table>"
+    afirma con_id([["a"]], "tabla-1") == "<table id=\"tabla-1\"><tbody><tr><td>a</td></tr></tbody></table>"
+    afirma con_encabezado(["Nombre", "Edad"], [["Ana", 30]]) == "<table><thead><tr><th>Nombre</th><th>Edad</th></tr></thead><tbody><tr><td>Ana</td><td>30</td></tr></tbody></table>"
+    afirma atributos_default() == ""
+    afirma escapar("<b>&\"'") == "&lt;b&gt;&amp;&quot;&#39;"
+    afirma atributo("class", "a<b") == " class=\"a&lt;b\""
+    afirma atributo("mal nombre", "x") == ""
+    afirma create([["a"]]) == crear([["a"]])
+    afirma with_class([["a"]], "c") == con_clase([["a"]], "c")
+    afirma with_id([["a"]], "i") == con_id([["a"]], "i")
+    afirma default_attrs() == ""
+    afirma escape("<") == "&lt;"
+    afirma attribute("id", "t") == " id=\"t\""
+    afirma with_header(["N"], [["a"]]) == con_encabezado(["N"], [["a"]])
+}

@@ -1,0 +1,92 @@
+// brakvo:es
+// modulo: ordenamiento-coctel | cocktail-sort | funciones: ordenar=sort,descendente=sort_desc,esta_ordenado=is_sorted
+// Ordenamiento coctel: burbuja bidireccional que estrecha ambos extremos. Retorna lista nueva, no muta la entrada.
+
+funcion _copia(lista) {
+    sea salida = []
+    para x en lista { agregar(salida, x) }
+    retorna salida
+}
+funcion _antes(a, b, ascendente) {
+    si ascendente { retorna a < b }
+    retorna a > b
+}
+funcion _antes_o_igual(a, b, ascendente) {
+    si ascendente { retorna a <= b }
+    retorna a >= b
+}
+funcion _intercambiar(lista, i, j) {
+    sea temporal = lista[i]
+    lista[i] = lista[j]
+    lista[j] = temporal
+}
+funcion ordenar(lista) { retorna _ordenar_dir(lista, verdadero) }
+funcion descendente(lista) { retorna _ordenar_dir(lista, falso) }
+funcion esta_ordenado(lista) {
+    si largo(lista) <= 1 { retorna verdadero }
+    para i en 1..largo(lista) {
+        si lista[i] < lista[i - 1] { retorna falso }
+    }
+    retorna verdadero
+}
+funcion es_ordenado(lista) { retorna esta_ordenado(lista) }
+
+sea sort = ordenar
+sea sort_desc = descendente
+sea descending = descendente
+sea is_sorted = esta_ordenado
+
+// Coctel (cocktail shaker): pasadas de burbuja alternando direccion; cada
+// pasada fija un extremo y estrecha la ventana por ese lado.
+funcion _ordenar_dir(lista, ascendente) {
+    sea salida = _copia(lista)
+    sea inicio = 0
+    sea fin = largo(salida) - 1
+    mientras inicio < fin {
+        sea hubo_cambio = falso
+        para j en inicio..fin {
+            si _antes(salida[j + 1], salida[j], ascendente) {
+                _intercambiar(salida, j, j + 1)
+                hubo_cambio = verdadero
+            }
+        }
+        si !hubo_cambio { retorna salida }
+        fin = fin - 1
+        hubo_cambio = falso
+        sea j = fin
+        mientras j > inicio {
+            si _antes(salida[j], salida[j - 1], ascendente) {
+                _intercambiar(salida, j - 1, j)
+                hubo_cambio = verdadero
+            }
+            j = j - 1
+        }
+        si !hubo_cambio { retorna salida }
+        inicio = inicio + 1
+    }
+    retorna salida
+}
+
+prueba "ordenamiento-coctel" {
+    sea datos = [5, 2, 9, 1, 7, 2, -3, 0]
+    afirma ordenar(datos) == [-3, 0, 1, 2, 2, 5, 7, 9]
+    afirma descendente(datos) == [9, 7, 5, 2, 2, 1, 0, -3]
+    afirma datos == [5, 2, 9, 1, 7, 2, -3, 0]
+    afirma ordenar([]) == []
+    afirma descendente([]) == []
+    afirma ordenar([4]) == [4]
+    afirma ordenar([3, 3, 3]) == [3, 3, 3]
+    afirma ordenar([1, 2, 3]) == [1, 2, 3]
+    afirma ordenar([3, 2, 1]) == [1, 2, 3]
+    afirma ordenar([2.5, -1.5, 2.5, 0.25]) == [-1.5, 0.25, 2.5, 2.5]
+    afirma descendente([2.5, -1.5, 0.25]) == [2.5, 0.25, -1.5]
+    afirma esta_ordenado([1, 2, 2, 9]) == verdadero
+    afirma esta_ordenado([]) == verdadero
+    afirma esta_ordenado([1, 9, 2]) == falso
+    afirma es_ordenado([1, 2]) == verdadero
+    afirma sort([2, 1]) == [1, 2]
+    afirma sort_desc([2, 1]) == [2, 1]
+    afirma descending([2, 1]) == [2, 1]
+    afirma is_sorted([1, 2]) == verdadero
+    afirma ordenar([10, -10, 5, 5, -10, 7, 0, 3, 3, 1]) == [-10, -10, 0, 1, 3, 3, 5, 5, 7, 10]
+}

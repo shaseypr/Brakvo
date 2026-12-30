@@ -1,0 +1,117 @@
+// brakvo:es
+// modulo: jenkins | jenkins-checksum | funciones: calcular=compute,hexadecimal=hex,verificar=verify
+// Suma de verificacion Jenkins one-at-a-time de 32 bits: por byte suma, desplazamiento y XOR; mezcla final de tres pasos. Calcular, en hexadecimal y verificar. Texto ASCII imprimible; otro caracter lanza error.
+
+funcion calcular(texto_entrada) {
+    sea h = 0
+    para i en 0..largo(texto_entrada) {
+        h = _suma32(h, _byte_en(texto_entrada, i))
+        h = _suma32(h, _shl32(h, 10))
+        h = _xor32(h, entero(h / 64))
+    }
+    h = _suma32(h, _shl32(h, 3))
+    h = _xor32(h, entero(h / 2048))
+    h = _suma32(h, _shl32(h, 15))
+    retorna h
+}
+
+
+funcion _tabla_ascii() {
+    retorna " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"
+}
+funcion _codigo(c) {
+    sea tabla = _tabla_ascii()
+    para i en 0..largo(tabla) { si tabla[i] == c { retorna i + 32 } }
+    retorna -1
+}
+// Byte ASCII imprimible en la posicion i; fuera de ese rango lanza error, nunca se ignora.
+funcion _byte_en(texto_entrada, i) {
+    sea codigo = _codigo(texto_entrada[i])
+    si codigo < 0 { lanzar "jenkins: solo texto ASCII imprimible" }
+    retorna codigo
+}
+// XOR aritmetico de 32 bits (Brakvo puro, sin operadores de bits); exacto bajo 2^53.
+funcion _xor32(a, b) {
+    sea resultado = 0
+    sea potencia = 1
+    para i en 0..32 {
+        si entero(a / potencia) % 2 != entero(b / potencia) % 2 { resultado = resultado + potencia }
+        potencia = potencia * 2
+    }
+    retorna resultado
+}
+// Multiplicacion modulo 2^32 por mitades de 16 bits: ningun producto pasa de 2^33,
+// asi el resultado es exacto tambien con numeros de doble precision (JS).
+funcion _mul32(a, b) {
+    sea a_bajo = a % 65536
+    sea a_alto = entero(a / 65536)
+    sea b_bajo = b % 65536
+    sea b_alto = entero(b / 65536)
+    sea medio = (a_bajo * b_alto + a_alto * b_bajo) % 65536
+    retorna (a_bajo * b_bajo + medio * 65536) % 4294967296
+}
+funcion _suma32(a, b) { retorna (a + b) % 4294967296 }
+funcion _potencia2(n) {
+    sea r = 1
+    para i en 0..n { r = r * 2 }
+    retorna r
+}
+// Rotacion izquierda de 32 bits con aritmetica segura.
+funcion _rotl32(x, r) {
+    sea divisor = _potencia2(32 - r)
+    retorna (x % divisor) * _potencia2(r) + entero(x / divisor)
+}
+// Desplazamiento izquierdo de 32 bits (descarta lo que sale).
+funcion _shl32(x, r) {
+    retorna (x % _potencia2(32 - r)) * _potencia2(r)
+}
+funcion _hex_de(valor, digitos) {
+    sea tabla = "0123456789abcdef"
+    sea salida = ""
+    sea resto = valor
+    para i en 0..digitos {
+        salida = tabla[resto % 16] + salida
+        resto = entero(resto / 16)
+    }
+    retorna salida
+}
+funcion hexadecimal(texto_entrada) {
+    retorna _hex_de(calcular(texto_entrada), 8)
+}
+// esperado puede ser el numero o su texto hexadecimal (mayusculas o no).
+funcion verificar(texto_entrada, esperado) {
+    si tipo(esperado) == "texto" {
+        sea limpio = ""
+        para i en 0..largo(esperado) {
+            sea c = esperado[i]
+            sea pos = -1
+            para j en 0..16 { si "0123456789ABCDEF"[j] == c { pos = j } }
+            si pos >= 0 { limpio = limpio + "0123456789abcdef"[pos] } sino { limpio = limpio + c }
+        }
+        retorna hexadecimal(texto_entrada) == limpio
+    }
+    retorna calcular(texto_entrada) == esperado
+}
+
+sea compute = calcular
+sea hex = hexadecimal
+sea verify = verificar
+
+prueba "jenkins" {
+    afirma calcular("") == 0
+    afirma hexadecimal("") == "00000000"
+    afirma calcular("a") == 3392050242
+    afirma hexadecimal("a") == "ca2e9442"
+    afirma calcular("abc") == 3977453403
+    afirma hexadecimal("abc") == "ed131f5b"
+    afirma calcular("foobar") == 4182965735
+    afirma hexadecimal("hello") == "c8fd181b"
+    afirma hexadecimal("123456789") == "c66b58c5"
+    afirma verificar("abc", 3977453403)
+    afirma verificar("abc", "ED131F5B")
+    afirma !verificar("abc", 0)
+    afirma !verificar("abd", "ed131f5b")
+    afirma compute("a") == 3392050242
+    afirma hex("a") == "ca2e9442"
+    afirma verify("a", "ca2e9442")
+}

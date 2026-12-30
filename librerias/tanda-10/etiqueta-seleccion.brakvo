@@ -1,0 +1,94 @@
+// brakvo:es
+// modulo: etiqueta-seleccion | select-tag | funciones: crear=create,con_clase=with_class,con_id=with_id,atributos_default=default_attrs,escapar=escape,atributo=attribute,con_opciones=with_options
+// Componente HTML <select> (seleccion) con <option>, escapado seguro de texto y atributos.
+
+funcion escapar(texto_entrada) {
+    sea s = texto(texto_entrada)
+    sea salida = ""
+    para c en s {
+        si c == "&" { salida = salida + "&amp;" }
+        sino si c == "<" { salida = salida + "&lt;" }
+        sino si c == ">" { salida = salida + "&gt;" }
+        sino si c == "\"" { salida = salida + "&quot;" }
+        sino si c == "'" { salida = salida + "&#39;" }
+        sino { salida = salida + c }
+    }
+    retorna salida
+}
+
+funcion _nombre_valido(nombre) {
+    sea s = texto(nombre)
+    si largo(s) == 0 { retorna falso }
+    para c en s {
+        sea ok = falso
+        para p en "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_" {
+            si c == p { ok = verdadero }
+        }
+        si !ok { retorna falso }
+    }
+    retorna verdadero
+}
+
+// Atributo seguro: nombre validado y valor escapado; nombre invalido da "".
+funcion atributo(nombre, valor) {
+    si !_nombre_valido(nombre) { retorna "" }
+    retorna " " + texto(nombre) + "=\"" + escapar(valor) + "\""
+}
+
+funcion atributos_default() { retorna "" }
+
+funcion _opciones(opciones) {
+    sea salida = ""
+    para opcion en opciones {
+        salida = salida + "<option" + atributo("value", opcion) + ">" + escapar(opcion) + "</option>"
+    }
+    retorna salida
+}
+
+funcion _nombre(nombre) {
+    si texto(nombre) == "" { retorna "" }
+    retorna atributo("name", nombre)
+}
+
+funcion crear(nombre, opciones) {
+    retorna "<select" + _nombre(nombre) + ">" + _opciones(opciones) + "</select>"
+}
+
+funcion con_opciones(opciones) { retorna crear("", opciones) }
+
+funcion con_clase(nombre, opciones, clase) {
+    retorna "<select" + _nombre(nombre) + atributo("class", clase) + ">" + _opciones(opciones) + "</select>"
+}
+
+funcion con_id(nombre, opciones, id) {
+    retorna "<select" + _nombre(nombre) + atributo("id", id) + ">" + _opciones(opciones) + "</select>"
+}
+
+sea create = crear
+sea with_class = con_clase
+sea with_id = con_id
+sea default_attrs = atributos_default
+sea escape = escapar
+sea attribute = atributo
+sea with_options = con_opciones
+
+prueba "etiqueta-seleccion" {
+    afirma crear("color", ["rojo", "azul"]) == "<select name=\"color\"><option value=\"rojo\">rojo</option><option value=\"azul\">azul</option></select>"
+    afirma crear("color", []) == "<select name=\"color\"></select>"
+    afirma crear("", ["uno"]) == "<select><option value=\"uno\">uno</option></select>"
+    afirma crear("x\"y", ["<b>rojo</b>", "pan & vino"]) == "<select name=\"x&quot;y\"><option value=\"&lt;b&gt;rojo&lt;/b&gt;\">&lt;b&gt;rojo&lt;/b&gt;</option><option value=\"pan &amp; vino\">pan &amp; vino</option></select>"
+    afirma con_opciones(["uno", "dos"]) == "<select><option value=\"uno\">uno</option><option value=\"dos\">dos</option></select>"
+    afirma con_clase("color", ["rojo"], "campo") == "<select name=\"color\" class=\"campo\"><option value=\"rojo\">rojo</option></select>"
+    afirma con_id("color", ["rojo"], "sel1") == "<select name=\"color\" id=\"sel1\"><option value=\"rojo\">rojo</option></select>"
+    afirma atributos_default() == ""
+    afirma escapar("<&>\"'") == "&lt;&amp;&gt;&quot;&#39;"
+    afirma atributo("multiple", "multiple") == " multiple=\"multiple\""
+    afirma atributo("mal nombre", "x") == ""
+    afirma create("c", ["uno"]) == crear("c", ["uno"])
+    afirma with_options(["uno"]) == con_opciones(["uno"])
+    afirma with_class("c", ["uno"], "k") == con_clase("c", ["uno"], "k")
+    afirma with_id("c", ["uno"], "i") == con_id("c", ["uno"], "i")
+    afirma default_attrs() == ""
+    afirma escape(">") == "&gt;"
+    afirma attribute("name", "a&b") == " name=\"a&amp;b\""
+}

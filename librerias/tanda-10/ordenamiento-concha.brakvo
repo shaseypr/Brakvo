@@ -1,0 +1,82 @@
+// brakvo:es
+// modulo: ordenamiento-concha | shell-sort | funciones: ordenar=sort,descendente=sort_desc,esta_ordenado=is_sorted
+// Ordenamiento por concha (Shell): insercion con brechas decrecientes n/2, n/4, ..., 1. Retorna lista nueva, no muta la entrada.
+
+funcion _copia(lista) {
+    sea salida = []
+    para x en lista { agregar(salida, x) }
+    retorna salida
+}
+funcion _antes(a, b, ascendente) {
+    si ascendente { retorna a < b }
+    retorna a > b
+}
+funcion _antes_o_igual(a, b, ascendente) {
+    si ascendente { retorna a <= b }
+    retorna a >= b
+}
+funcion _intercambiar(lista, i, j) {
+    sea temporal = lista[i]
+    lista[i] = lista[j]
+    lista[j] = temporal
+}
+funcion ordenar(lista) { retorna _ordenar_dir(lista, verdadero) }
+funcion descendente(lista) { retorna _ordenar_dir(lista, falso) }
+funcion esta_ordenado(lista) {
+    si largo(lista) <= 1 { retorna verdadero }
+    para i en 1..largo(lista) {
+        si lista[i] < lista[i - 1] { retorna falso }
+    }
+    retorna verdadero
+}
+funcion es_ordenado(lista) { retorna esta_ordenado(lista) }
+
+sea sort = ordenar
+sea sort_desc = descendente
+sea descending = descendente
+sea is_sorted = esta_ordenado
+
+// Concha (Shell sort): insercion generalizada comparando elementos separados
+// por una brecha que se reduce a la mitad hasta llegar a 1.
+funcion _ordenar_dir(lista, ascendente) {
+    sea salida = _copia(lista)
+    sea n = largo(salida)
+    sea brecha = entero(n / 2)
+    mientras brecha > 0 {
+        para i en brecha..n {
+            sea clave = salida[i]
+            sea j = i
+            mientras j >= brecha && _antes(clave, salida[j - brecha], ascendente) {
+                salida[j] = salida[j - brecha]
+                j = j - brecha
+            }
+            salida[j] = clave
+        }
+        brecha = entero(brecha / 2)
+    }
+    retorna salida
+}
+
+prueba "ordenamiento-concha" {
+    sea datos = [5, 2, 9, 1, 7, 2, -3, 0]
+    afirma ordenar(datos) == [-3, 0, 1, 2, 2, 5, 7, 9]
+    afirma descendente(datos) == [9, 7, 5, 2, 2, 1, 0, -3]
+    afirma datos == [5, 2, 9, 1, 7, 2, -3, 0]
+    afirma ordenar([]) == []
+    afirma descendente([]) == []
+    afirma ordenar([4]) == [4]
+    afirma ordenar([3, 3, 3]) == [3, 3, 3]
+    afirma ordenar([1, 2, 3]) == [1, 2, 3]
+    afirma ordenar([3, 2, 1]) == [1, 2, 3]
+    afirma ordenar([2.5, -1.5, 2.5, 0.25]) == [-1.5, 0.25, 2.5, 2.5]
+    afirma descendente([2.5, -1.5, 0.25]) == [2.5, 0.25, -1.5]
+    afirma esta_ordenado([1, 2, 2, 9]) == verdadero
+    afirma esta_ordenado([]) == verdadero
+    afirma esta_ordenado([1, 9, 2]) == falso
+    afirma es_ordenado([1, 2]) == verdadero
+    afirma sort([2, 1]) == [1, 2]
+    afirma sort_desc([2, 1]) == [2, 1]
+    afirma descending([2, 1]) == [2, 1]
+    afirma is_sorted([1, 2]) == verdadero
+    afirma ordenar([10, -10, 5, 5, -10, 7, 0, 3, 3, 1]) == [-10, -10, 0, 1, 3, 3, 5, 5, 7, 10]
+}

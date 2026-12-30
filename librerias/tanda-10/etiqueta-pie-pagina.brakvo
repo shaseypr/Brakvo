@@ -1,0 +1,77 @@
+// brakvo:es
+// modulo: etiqueta-pie-pagina | page-footer-tag | funciones: crear=create,con_clase=with_class,con_id=with_id,atributos_default=default_attrs,escapar=escape,atributo=attribute
+// Componente HTML <footer> (pie de pagina) con escapado seguro de texto y atributos.
+
+funcion escapar(texto_entrada) {
+    sea s = texto(texto_entrada)
+    sea salida = ""
+    para c en s {
+        si c == "&" { salida = salida + "&amp;" }
+        sino si c == "<" { salida = salida + "&lt;" }
+        sino si c == ">" { salida = salida + "&gt;" }
+        sino si c == "\"" { salida = salida + "&quot;" }
+        sino si c == "'" { salida = salida + "&#39;" }
+        sino { salida = salida + c }
+    }
+    retorna salida
+}
+
+funcion _nombre_valido(nombre) {
+    sea s = texto(nombre)
+    si largo(s) == 0 { retorna falso }
+    para c en s {
+        sea ok = falso
+        para p en "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_" {
+            si c == p { ok = verdadero }
+        }
+        si !ok { retorna falso }
+    }
+    retorna verdadero
+}
+
+// Atributo seguro: nombre validado y valor escapado; nombre invalido da "".
+funcion atributo(nombre, valor) {
+    si !_nombre_valido(nombre) { retorna "" }
+    retorna " " + texto(nombre) + "=\"" + escapar(valor) + "\""
+}
+
+funcion atributos_default() { retorna "" }
+
+funcion crear(contenido) {
+    retorna "<footer" + atributos_default() + ">" + escapar(contenido) + "</footer>"
+}
+
+funcion con_clase(contenido, clase) {
+    retorna "<footer" + atributos_default() + atributo("class", clase) + ">" + escapar(contenido) + "</footer>"
+}
+
+funcion con_id(contenido, id) {
+    retorna "<footer" + atributos_default() + atributo("id", id) + ">" + escapar(contenido) + "</footer>"
+}
+
+sea create = crear
+sea with_class = con_clase
+sea with_id = con_id
+sea default_attrs = atributos_default
+sea escape = escapar
+sea attribute = atributo
+
+prueba "etiqueta-pie-pagina" {
+    afirma crear("Hola") == "<footer>Hola</footer>"
+    afirma crear("<script>alert(1)</script>") == "<footer>&lt;script&gt;alert(1)&lt;/script&gt;</footer>"
+    afirma crear("pan & vino") == "<footer>pan &amp; vino</footer>"
+    afirma con_clase("Hola", "principal") == "<footer class=\"principal\">Hola</footer>"
+    afirma con_clase("Hola", "\" onmouseover=\"x") == "<footer class=\"&quot; onmouseover=&quot;x\">Hola</footer>"
+    afirma con_id("Hola", "inicio") == "<footer id=\"inicio\">Hola</footer>"
+    afirma atributos_default() == ""
+    afirma escapar("<b>&\"'") == "&lt;b&gt;&amp;&quot;&#39;"
+    afirma atributo("data-valor", "a&b") == " data-valor=\"a&amp;b\""
+    afirma atributo("mal nombre", "x") == ""
+    afirma atributo("\"><script>", "x") == ""
+    afirma create("Hola") == crear("Hola")
+    afirma with_class("Hola", "c") == con_clase("Hola", "c")
+    afirma with_id("Hola", "i") == con_id("Hola", "i")
+    afirma default_attrs() == atributos_default()
+    afirma escape("<") == "&lt;"
+    afirma attribute("title", "a<b") == " title=\"a&lt;b\""
+}

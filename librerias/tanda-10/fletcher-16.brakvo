@@ -1,0 +1,115 @@
+// brakvo:es
+// modulo: fletcher-16 | fletcher16-checksum | funciones: calcular=compute,hexadecimal=hex,verificar=verify
+// Suma de verificacion Fletcher-16: dos sumas modulo 255, resultado suma2*256+suma1 (hexadecimal de 4 digitos). Calcular, en hexadecimal y verificar. Texto ASCII imprimible; otro caracter lanza error.
+
+funcion calcular(texto_entrada) {
+    sea suma1 = 0
+    sea suma2 = 0
+    para i en 0..largo(texto_entrada) {
+        suma1 = (suma1 + _byte_en(texto_entrada, i)) % 255
+        suma2 = (suma2 + suma1) % 255
+    }
+    retorna suma2 * 256 + suma1
+}
+
+
+funcion _tabla_ascii() {
+    retorna " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"
+}
+funcion _codigo(c) {
+    sea tabla = _tabla_ascii()
+    para i en 0..largo(tabla) { si tabla[i] == c { retorna i + 32 } }
+    retorna -1
+}
+// Byte ASCII imprimible en la posicion i; fuera de ese rango lanza error, nunca se ignora.
+funcion _byte_en(texto_entrada, i) {
+    sea codigo = _codigo(texto_entrada[i])
+    si codigo < 0 { lanzar "fletcher-16: solo texto ASCII imprimible" }
+    retorna codigo
+}
+// XOR aritmetico de 32 bits (Brakvo puro, sin operadores de bits); exacto bajo 2^53.
+funcion _xor32(a, b) {
+    sea resultado = 0
+    sea potencia = 1
+    para i en 0..32 {
+        si entero(a / potencia) % 2 != entero(b / potencia) % 2 { resultado = resultado + potencia }
+        potencia = potencia * 2
+    }
+    retorna resultado
+}
+// Multiplicacion modulo 2^32 por mitades de 16 bits: ningun producto pasa de 2^33,
+// asi el resultado es exacto tambien con numeros de doble precision (JS).
+funcion _mul32(a, b) {
+    sea a_bajo = a % 65536
+    sea a_alto = entero(a / 65536)
+    sea b_bajo = b % 65536
+    sea b_alto = entero(b / 65536)
+    sea medio = (a_bajo * b_alto + a_alto * b_bajo) % 65536
+    retorna (a_bajo * b_bajo + medio * 65536) % 4294967296
+}
+funcion _suma32(a, b) { retorna (a + b) % 4294967296 }
+funcion _potencia2(n) {
+    sea r = 1
+    para i en 0..n { r = r * 2 }
+    retorna r
+}
+// Rotacion izquierda de 32 bits con aritmetica segura.
+funcion _rotl32(x, r) {
+    sea divisor = _potencia2(32 - r)
+    retorna (x % divisor) * _potencia2(r) + entero(x / divisor)
+}
+// Desplazamiento izquierdo de 32 bits (descarta lo que sale).
+funcion _shl32(x, r) {
+    retorna (x % _potencia2(32 - r)) * _potencia2(r)
+}
+funcion _hex_de(valor, digitos) {
+    sea tabla = "0123456789abcdef"
+    sea salida = ""
+    sea resto = valor
+    para i en 0..digitos {
+        salida = tabla[resto % 16] + salida
+        resto = entero(resto / 16)
+    }
+    retorna salida
+}
+funcion hexadecimal(texto_entrada) {
+    retorna _hex_de(calcular(texto_entrada), 4)
+}
+// esperado puede ser el numero o su texto hexadecimal (mayusculas o no).
+funcion verificar(texto_entrada, esperado) {
+    si tipo(esperado) == "texto" {
+        sea limpio = ""
+        para i en 0..largo(esperado) {
+            sea c = esperado[i]
+            sea pos = -1
+            para j en 0..16 { si "0123456789ABCDEF"[j] == c { pos = j } }
+            si pos >= 0 { limpio = limpio + "0123456789abcdef"[pos] } sino { limpio = limpio + c }
+        }
+        retorna hexadecimal(texto_entrada) == limpio
+    }
+    retorna calcular(texto_entrada) == esperado
+}
+
+sea compute = calcular
+sea hex = hexadecimal
+sea verify = verificar
+
+prueba "fletcher-16" {
+    afirma calcular("") == 0
+    afirma hexadecimal("") == "0000"
+    afirma calcular("a") == 24929
+    afirma hexadecimal("a") == "6161"
+    afirma calcular("abcde") == 51440
+    afirma hexadecimal("abcde") == "c8f0"
+    afirma calcular("abcdef") == 8279
+    afirma hexadecimal("abcdef") == "2057"
+    afirma hexadecimal("abcdefgh") == "0627"
+    afirma hexadecimal("123456789") == "1ede"
+    afirma verificar("abcde", 51440)
+    afirma verificar("abcde", "C8F0")
+    afirma !verificar("abcde", 0)
+    afirma !verificar("abcdf", "c8f0")
+    afirma compute("a") == 24929
+    afirma hex("a") == "6161"
+    afirma verify("a", "6161")
+}

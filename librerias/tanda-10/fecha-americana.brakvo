@@ -1,0 +1,103 @@
+// brakvo:es
+// modulo: fecha-americana | american-date-format | funciones: formatear=format,analizar=parse,es_valida=is_valid
+// Fecha americana MM/DD/AAAA con ceros a la izquierda. Formatear desde ISO, analizar de vuelta a ISO y validar; entrada invalida da "" / falso, nunca una fecha inventada.
+
+funcion _valor_digito(c) {
+    para i en 0..10 { si "0123456789"[i] == c { retorna i } }
+    retorna -1
+}
+funcion _es_digito(c) { retorna _valor_digito(c) >= 0 }
+// Numero de s[desde..hasta); el llamador ya valido que son digitos.
+funcion _numero(s, desde, hasta) {
+    sea total = 0
+    para i en desde..hasta { total = total * 10 + _valor_digito(s[i]) }
+    retorna total
+}
+funcion _digitos_en(s, desde, hasta) {
+    para i en desde..hasta { si !_es_digito(s[i]) { retorna falso } }
+    retorna verdadero
+}
+// Rellena con ceros a la izquierda hasta el ancho pedido.
+funcion _rellenar(n, ancho) {
+    sea s = texto(n)
+    mientras largo(s) < ancho { s = "0" + s }
+    retorna s
+}
+funcion _bisiesto(a) {
+    si a % 400 == 0 { retorna verdadero }
+    si a % 100 == 0 { retorna falso }
+    retorna a % 4 == 0
+}
+funcion _dias_mes(a, m) {
+    sea dias = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+    si m == 2 && _bisiesto(a) { retorna 29 }
+    retorna dias[m - 1]
+}
+// Calendario gregoriano real: ano 1..9999, mes 1..12, dia dentro del mes (bisiesto incluido).
+funcion _fecha_valida(a, m, d) {
+    si a < 1 || a > 9999 { retorna falso }
+    si m < 1 || m > 12 { retorna falso }
+    si d < 1 || d > _dias_mes(a, m) { retorna falso }
+    retorna verdadero
+}
+// ISO estricto AAAA-MM-DD a [ano, mes, dia]; invalido da lista vacia.
+funcion _partes_iso(s) {
+    si largo(s) != 10 { retorna [] }
+    si s[4] != "-" || s[7] != "-" { retorna [] }
+    si !_digitos_en(s, 0, 4) || !_digitos_en(s, 5, 7) || !_digitos_en(s, 8, 10) { retorna [] }
+    sea a = _numero(s, 0, 4)
+    sea m = _numero(s, 5, 7)
+    sea d = _numero(s, 8, 10)
+    si !_fecha_valida(a, m, d) { retorna [] }
+    retorna [a, m, d]
+}
+funcion _iso(a, m, d) {
+    retorna _rellenar(a, 4) + "-" + _rellenar(m, 2) + "-" + _rellenar(d, 2)
+}
+
+
+// Desde ISO AAAA-MM-DD a MM/DD/AAAA.
+funcion formatear(iso) {
+    sea p = _partes_iso(iso)
+    si largo(p) == 0 { retorna "" }
+    retorna _rellenar(p[1], 2) + "/" + _rellenar(p[2], 2) + "/" + _rellenar(p[0], 4)
+}
+// De MM/DD/AAAA estricto de vuelta a ISO AAAA-MM-DD.
+funcion analizar(s) {
+    si largo(s) != 10 || s[2] != "/" || s[5] != "/" { retorna "" }
+    si !_digitos_en(s, 0, 2) || !_digitos_en(s, 3, 5) || !_digitos_en(s, 6, 10) { retorna "" }
+    sea m = _numero(s, 0, 2)
+    sea d = _numero(s, 3, 5)
+    sea a = _numero(s, 6, 10)
+    si !_fecha_valida(a, m, d) { retorna "" }
+    retorna _iso(a, m, d)
+}
+funcion es_valida(s) { retorna analizar(s) != "" }
+funcion es_valido(s) { retorna es_valida(s) }
+
+
+sea format = formatear
+sea parse = analizar
+sea is_valid = es_valida
+
+prueba "fecha-americana" {
+    afirma formatear("2026-12-30") == "12/30/2026"
+    afirma formatear("2024-02-29") == "02/29/2024"
+    afirma formatear("2026-01-05") == "01/05/2026"
+    afirma formatear("2023-02-29") == ""
+    afirma formatear("30/12/2026") == ""
+    afirma analizar("12/30/2026") == "2026-12-30"
+    afirma analizar("02/29/2024") == "2024-02-29"
+    afirma analizar(analizar("01/05/2026")) == ""
+    afirma analizar(formatear("1999-12-31")) == "1999-12-31"
+    afirma es_valida("02/29/2000")
+    afirma !es_valida("02/29/1900")
+    afirma !es_valida("13/01/2026")
+    afirma !es_valida("04/31/2026")
+    afirma !es_valida("1/5/2026")
+    afirma !es_valida("2026-12-30")
+    afirma es_valido("12/30/2026")
+    afirma format("2026-12-30") == "12/30/2026"
+    afirma parse("12/30/2026") == "2026-12-30"
+    afirma is_valid("02/29/2024")
+}

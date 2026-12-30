@@ -1,0 +1,177 @@
+// brakvo:es
+// modulo: fecha-larga | long-date-format | funciones: formatear=format,analizar=parse,es_valida=is_valid
+// Fecha larga en espanol con dia de semana: miercoles, 30 de diciembre de 2026. Formatear desde ISO, analizar de vuelta a ISO y validar; entrada invalida da "" / falso, nunca una fecha inventada.
+
+funcion _valor_digito(c) {
+    para i en 0..10 { si "0123456789"[i] == c { retorna i } }
+    retorna -1
+}
+funcion _es_digito(c) { retorna _valor_digito(c) >= 0 }
+// Numero de s[desde..hasta); el llamador ya valido que son digitos.
+funcion _numero(s, desde, hasta) {
+    sea total = 0
+    para i en desde..hasta { total = total * 10 + _valor_digito(s[i]) }
+    retorna total
+}
+funcion _digitos_en(s, desde, hasta) {
+    para i en desde..hasta { si !_es_digito(s[i]) { retorna falso } }
+    retorna verdadero
+}
+// Rellena con ceros a la izquierda hasta el ancho pedido.
+funcion _rellenar(n, ancho) {
+    sea s = texto(n)
+    mientras largo(s) < ancho { s = "0" + s }
+    retorna s
+}
+funcion _bisiesto(a) {
+    si a % 400 == 0 { retorna verdadero }
+    si a % 100 == 0 { retorna falso }
+    retorna a % 4 == 0
+}
+funcion _dias_mes(a, m) {
+    sea dias = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+    si m == 2 && _bisiesto(a) { retorna 29 }
+    retorna dias[m - 1]
+}
+// Calendario gregoriano real: ano 1..9999, mes 1..12, dia dentro del mes (bisiesto incluido).
+funcion _fecha_valida(a, m, d) {
+    si a < 1 || a > 9999 { retorna falso }
+    si m < 1 || m > 12 { retorna falso }
+    si d < 1 || d > _dias_mes(a, m) { retorna falso }
+    retorna verdadero
+}
+// ISO estricto AAAA-MM-DD a [ano, mes, dia]; invalido da lista vacia.
+funcion _partes_iso(s) {
+    si largo(s) != 10 { retorna [] }
+    si s[4] != "-" || s[7] != "-" { retorna [] }
+    si !_digitos_en(s, 0, 4) || !_digitos_en(s, 5, 7) || !_digitos_en(s, 8, 10) { retorna [] }
+    sea a = _numero(s, 0, 4)
+    sea m = _numero(s, 5, 7)
+    sea d = _numero(s, 8, 10)
+    si !_fecha_valida(a, m, d) { retorna [] }
+    retorna [a, m, d]
+}
+funcion _iso(a, m, d) {
+    retorna _rellenar(a, 4) + "-" + _rellenar(m, 2) + "-" + _rellenar(d, 2)
+}
+
+// Division entera hacia abajo (entero() trunca hacia cero; esto no).
+funcion _piso_div(a, b) {
+    si a >= 0 { retorna entero(a / b) }
+    retorna 0 - entero((0 - a + b - 1) / b)
+}
+// Dias desde 1970-01-01 (algoritmo civil de Hinnant, exacto en todo el rango 1..9999).
+funcion _dias_desde_civil(a, m, d) {
+    sea ano = a
+    si m <= 2 { ano = ano - 1 }
+    sea era = _piso_div(ano, 400)
+    sea yoe = ano - era * 400
+    sea mp = (m + 9) % 12
+    sea doy = entero((153 * mp + 2) / 5) + d - 1
+    sea doe = yoe * 365 + entero(yoe / 4) - entero(yoe / 100) + doy
+    retorna era * 146097 + doe - 719468
+}
+// Inverso de _dias_desde_civil: [ano, mes, dia].
+funcion _civil_desde_dias(z) {
+    sea zz = z + 719468
+    sea era = _piso_div(zz, 146097)
+    sea doe = zz - era * 146097
+    sea yoe = entero((doe - entero(doe / 1460) + entero(doe / 36524) - entero(doe / 146096)) / 365)
+    sea a = yoe + era * 400
+    sea doy = doe - (365 * yoe + entero(yoe / 4) - entero(yoe / 100))
+    sea mp = entero((5 * doy + 2) / 153)
+    sea d = doy - entero((153 * mp + 2) / 5) + 1
+    sea m = mp + 3
+    si mp >= 10 { m = mp - 9 }
+    si m <= 2 { a = a + 1 }
+    retorna [a, m, d]
+}
+// Dia de semana ISO: 1 lunes .. 7 domingo (1970-01-01 fue jueves = 4).
+funcion _dia_semana(a, m, d) {
+    sea r = _dias_desde_civil(a, m, d) % 7
+    retorna (r + 10) % 7 + 1
+}
+
+
+funcion _mes_nombre(m) {
+    sea meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
+    retorna meses[m - 1]
+}
+funcion _dia_nombre(w) {
+    sea dias = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
+    retorna dias[w - 1]
+}
+funcion _recorte(s, desde, hasta) {
+    sea salida = ""
+    para i en desde..hasta { salida = salida + s[i] }
+    retorna salida
+}
+// Posicion de sub en s desde un punto, o -1.
+funcion _buscar(s, sub, desde) {
+    sea i = desde
+    mientras i + largo(sub) <= largo(s) {
+        si _recorte(s, i, i + largo(sub)) == sub { retorna i }
+        i = i + 1
+    }
+    retorna -1
+}
+// Desde ISO AAAA-MM-DD a "dia, D de mes de AAAA" en espanol.
+funcion formatear(iso) {
+    sea p = _partes_iso(iso)
+    si largo(p) == 0 { retorna "" }
+    retorna _dia_nombre(_dia_semana(p[0], p[1], p[2])) + ", " + texto(p[2]) + " de " + _mes_nombre(p[1]) + " de " + _rellenar(p[0], 4)
+}
+// De vuelta a ISO; acepta con o sin dia de semana, pero si viene tiene que ser el real.
+funcion analizar(s) {
+    sea resto = s
+    sea dia_dicho = 0
+    sea coma = _buscar(s, ", ", 0)
+    si coma >= 0 {
+        sea nombre = _recorte(s, 0, coma)
+        para w en 1..8 { si _dia_nombre(w) == nombre { dia_dicho = w } }
+        si dia_dicho == 0 { retorna "" }
+        resto = _recorte(s, coma + 2, largo(s))
+    }
+    sea p1 = _buscar(resto, " de ", 0)
+    si p1 < 1 || p1 > 2 { retorna "" }
+    si !_digitos_en(resto, 0, p1) { retorna "" }
+    sea d = _numero(resto, 0, p1)
+    sea p2 = _buscar(resto, " de ", p1 + 4)
+    si p2 < 0 { retorna "" }
+    sea mes = 0
+    para m en 1..13 { si _mes_nombre(m) == _recorte(resto, p1 + 4, p2) { mes = m } }
+    si mes == 0 { retorna "" }
+    sea ano_texto = _recorte(resto, p2 + 4, largo(resto))
+    si largo(ano_texto) != 4 || !_digitos_en(ano_texto, 0, 4) { retorna "" }
+    sea a = _numero(ano_texto, 0, 4)
+    si !_fecha_valida(a, mes, d) { retorna "" }
+    si dia_dicho > 0 && dia_dicho != _dia_semana(a, mes, d) { retorna "" }
+    retorna _iso(a, mes, d)
+}
+funcion es_valida(s) { retorna analizar(s) != "" }
+funcion es_valido(s) { retorna es_valida(s) }
+
+
+sea format = formatear
+sea parse = analizar
+sea is_valid = es_valida
+
+prueba "fecha-larga" {
+    afirma formatear("2026-12-30") == "miércoles, 30 de diciembre de 2026"
+    afirma formatear("2024-02-29") == "jueves, 29 de febrero de 2024"
+    afirma formatear("2000-01-01") == "sábado, 1 de enero de 2000"
+    afirma formatear("2023-02-29") == ""
+    afirma analizar("miércoles, 30 de diciembre de 2026") == "2026-12-30"
+    afirma analizar("30 de diciembre de 2026") == "2026-12-30"
+    afirma analizar(formatear("2025-06-15")) == "2025-06-15"
+    afirma es_valida("jueves, 29 de febrero de 2024")
+    afirma !es_valida("viernes, 29 de febrero de 2024")
+    afirma !es_valida("29 de febrero de 1900")
+    afirma !es_valida("31 de abril de 2026")
+    afirma !es_valida("30 de decembre de 2026")
+    afirma !es_valida("2026-12-30")
+    afirma es_valido("miércoles, 30 de diciembre de 2026")
+    afirma format("2026-12-30") == "miércoles, 30 de diciembre de 2026"
+    afirma parse("miércoles, 30 de diciembre de 2026") == "2026-12-30"
+    afirma is_valid("1 de enero de 2000")
+}

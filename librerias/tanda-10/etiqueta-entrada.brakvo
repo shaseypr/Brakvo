@@ -1,0 +1,85 @@
+// brakvo:es
+// modulo: etiqueta-entrada | input-tag | funciones: crear=create,con_clase=with_class,con_id=with_id,atributos_default=default_attrs,escapar=escape,atributo=attribute,con_tipo=with_type
+// Componente HTML <input> (entrada de texto, etiqueta vacia sin cierre). Escapado seguro de texto y atributos (& < > " ').
+
+// Escapa & < > " y comilla simple: seguro para texto y para valores de atributo.
+funcion escapar(texto_entrada) {
+    sea s = texto(texto_entrada)
+    sea salida = ""
+    para c en s {
+        si c == "&" { salida = salida + "&amp;" }
+        sino si c == "<" { salida = salida + "&lt;" }
+        sino si c == ">" { salida = salida + "&gt;" }
+        sino si c == "\"" { salida = salida + "&quot;" }
+        sino si c == "'" { salida = salida + "&#39;" }
+        sino { salida = salida + c }
+    }
+    retorna salida
+}
+funcion _nombre_valido(nombre) {
+    sea s = texto(nombre)
+    si largo(s) == 0 { retorna falso }
+    para c en s {
+        sea ok = falso
+        para p en "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_" {
+            si c == p { ok = verdadero }
+        }
+        si !ok { retorna falso }
+    }
+    retorna verdadero
+}
+// Atributo seguro: nombre validado y valor escapado; nombre invalido da "".
+funcion atributo(nombre, valor) {
+    si !_nombre_valido(nombre) { retorna "" }
+    retorna " " + texto(nombre) + "=\"" + escapar(valor) + "\""
+}
+
+
+// Por defecto type="text".
+funcion atributos_default() { retorna " type=\"text\"" }
+funcion crear(nombre, valor) {
+    retorna "<input" + atributos_default() + atributo("name", nombre) + atributo("value", valor) + ">"
+}
+funcion con_clase(nombre, valor, clase) {
+    retorna "<input" + atributos_default() + atributo("name", nombre) + atributo("value", valor) + atributo("class", clase) + ">"
+}
+funcion con_id(nombre, valor, id) {
+    retorna "<input" + atributos_default() + atributo("name", nombre) + atributo("value", valor) + atributo("id", id) + ">"
+}
+// Tipo de una lista segura conocida; tipo inventado cae a text.
+funcion con_tipo(tipo_entrada, nombre, valor) {
+    sea tipos = ["text", "email", "password", "number", "tel", "url", "date", "checkbox", "hidden", "search"]
+    sea elegido = "text"
+    para t en tipos { si t == texto(tipo_entrada) { elegido = t } }
+    retorna "<input" + atributo("type", elegido) + atributo("name", nombre) + atributo("value", valor) + ">"
+}
+
+sea create = crear
+sea with_class = con_clase
+sea with_id = con_id
+sea default_attrs = atributos_default
+sea escape = escapar
+sea attribute = atributo
+sea with_type = con_tipo
+
+prueba "etiqueta-entrada" {
+    afirma crear("nombre", "Israel") == "<input type=\"text\" name=\"nombre\" value=\"Israel\">"
+    afirma crear("q", "\"><script>alert(1)</script>") == "<input type=\"text\" name=\"q\" value=\"&quot;&gt;&lt;script&gt;alert(1)&lt;/script&gt;\">"
+    afirma crear("pan", "pan & vino") == "<input type=\"text\" name=\"pan\" value=\"pan &amp; vino\">"
+    afirma con_clase("nombre", "Ana", "campo") == "<input type=\"text\" name=\"nombre\" value=\"Ana\" class=\"campo\">"
+    afirma con_id("nombre", "Ana", "campo-nombre") == "<input type=\"text\" name=\"nombre\" value=\"Ana\" id=\"campo-nombre\">"
+    afirma con_tipo("email", "correo", "a@b.com") == "<input type=\"email\" name=\"correo\" value=\"a@b.com\">"
+    afirma con_tipo("password", "clave", "") == "<input type=\"password\" name=\"clave\" value=\"\">"
+    afirma con_tipo("\"><script>", "x", "y") == "<input type=\"text\" name=\"x\" value=\"y\">"
+    afirma atributos_default() == " type=\"text\""
+    afirma escapar("<b>&\"'") == "&lt;b&gt;&amp;&quot;&#39;"
+    afirma atributo("value", "a<b") == " value=\"a&lt;b\""
+    afirma atributo("mal nombre", "x") == ""
+    afirma create("n", "v") == crear("n", "v")
+    afirma with_class("n", "v", "c") == con_clase("n", "v", "c")
+    afirma with_id("n", "v", "i") == con_id("n", "v", "i")
+    afirma default_attrs() == atributos_default()
+    afirma escape("<") == "&lt;"
+    afirma attribute("name", "n") == " name=\"n\""
+    afirma with_type("email", "c", "a@b.com") == con_tipo("email", "c", "a@b.com")
+}

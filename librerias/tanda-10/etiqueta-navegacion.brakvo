@@ -1,0 +1,77 @@
+// brakvo:es
+// modulo: etiqueta-navegacion | navigation-tag | funciones: crear=create,con_clase=with_class,con_id=with_id,atributos_default=default_attrs,escapar=escape,atributo=attribute
+// Componente HTML <nav> (navegacion) con escapado seguro de texto y atributos.
+
+funcion escapar(texto_entrada) {
+    sea s = texto(texto_entrada)
+    sea salida = ""
+    para c en s {
+        si c == "&" { salida = salida + "&amp;" }
+        sino si c == "<" { salida = salida + "&lt;" }
+        sino si c == ">" { salida = salida + "&gt;" }
+        sino si c == "\"" { salida = salida + "&quot;" }
+        sino si c == "'" { salida = salida + "&#39;" }
+        sino { salida = salida + c }
+    }
+    retorna salida
+}
+
+funcion _nombre_valido(nombre) {
+    sea s = texto(nombre)
+    si largo(s) == 0 { retorna falso }
+    para c en s {
+        sea ok = falso
+        para p en "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_" {
+            si c == p { ok = verdadero }
+        }
+        si !ok { retorna falso }
+    }
+    retorna verdadero
+}
+
+// Atributo seguro: nombre validado y valor escapado; nombre invalido da "".
+funcion atributo(nombre, valor) {
+    si !_nombre_valido(nombre) { retorna "" }
+    retorna " " + texto(nombre) + "=\"" + escapar(valor) + "\""
+}
+
+funcion atributos_default() { retorna " aria-label=\"Navegacion\"" }
+
+funcion crear(contenido) {
+    retorna "<nav" + atributos_default() + ">" + escapar(contenido) + "</nav>"
+}
+
+funcion con_clase(contenido, clase) {
+    retorna "<nav" + atributos_default() + atributo("class", clase) + ">" + escapar(contenido) + "</nav>"
+}
+
+funcion con_id(contenido, id) {
+    retorna "<nav" + atributos_default() + atributo("id", id) + ">" + escapar(contenido) + "</nav>"
+}
+
+sea create = crear
+sea with_class = con_clase
+sea with_id = con_id
+sea default_attrs = atributos_default
+sea escape = escapar
+sea attribute = atributo
+
+prueba "etiqueta-navegacion" {
+    afirma crear("Hola") == "<nav aria-label=\"Navegacion\">Hola</nav>"
+    afirma crear("<script>alert(1)</script>") == "<nav aria-label=\"Navegacion\">&lt;script&gt;alert(1)&lt;/script&gt;</nav>"
+    afirma crear("pan & vino") == "<nav aria-label=\"Navegacion\">pan &amp; vino</nav>"
+    afirma con_clase("Hola", "principal") == "<nav aria-label=\"Navegacion\" class=\"principal\">Hola</nav>"
+    afirma con_clase("Hola", "\" onmouseover=\"x") == "<nav aria-label=\"Navegacion\" class=\"&quot; onmouseover=&quot;x\">Hola</nav>"
+    afirma con_id("Hola", "inicio") == "<nav aria-label=\"Navegacion\" id=\"inicio\">Hola</nav>"
+    afirma atributos_default() == " aria-label=\"Navegacion\""
+    afirma escapar("<b>&\"'") == "&lt;b&gt;&amp;&quot;&#39;"
+    afirma atributo("data-valor", "a&b") == " data-valor=\"a&amp;b\""
+    afirma atributo("mal nombre", "x") == ""
+    afirma atributo("\"><script>", "x") == ""
+    afirma create("Hola") == crear("Hola")
+    afirma with_class("Hola", "c") == con_clase("Hola", "c")
+    afirma with_id("Hola", "i") == con_id("Hola", "i")
+    afirma default_attrs() == atributos_default()
+    afirma escape("<") == "&lt;"
+    afirma attribute("title", "a<b") == " title=\"a&lt;b\""
+}

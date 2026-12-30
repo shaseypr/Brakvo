@@ -1,0 +1,142 @@
+// brakvo:es
+// modulo: murmur3-32 | murmur3-32-checksum | funciones: calcular=compute,hexadecimal=hex,verificar=verify
+// Suma de verificacion MurmurHash3 x86 de 32 bits con semilla 0: bloques de 4 bytes little-endian, cola de 1 a 3 bytes y mezcla final fmix32. Calcular, en hexadecimal y verificar. Texto ASCII imprimible; otro caracter lanza error.
+
+// Palabra little-endian de 4 bytes desde la posicion i.
+funcion _palabra_en(texto_entrada, i) {
+    retorna _byte_en(texto_entrada, i) + _byte_en(texto_entrada, i + 1) * 256 + _byte_en(texto_entrada, i + 2) * 65536 + _byte_en(texto_entrada, i + 3) * 16777216
+}
+funcion calcular(texto_entrada) {
+    sea n = largo(texto_entrada)
+    sea h = 0
+    sea i = 0
+    mientras i + 4 <= n {
+        sea k = _palabra_en(texto_entrada, i)
+        k = _mul32(k, 3432918353)
+        k = _rotl32(k, 15)
+        k = _mul32(k, 461845907)
+        h = _xor32(h, k)
+        h = _rotl32(h, 13)
+        h = _suma32(_mul32(h, 5), 3864292196)
+        i = i + 4
+    }
+    sea resto = n - i
+    sea cola = 0
+    si resto == 3 { cola = cola + _byte_en(texto_entrada, i + 2) * 65536 }
+    si resto >= 2 { cola = cola + _byte_en(texto_entrada, i + 1) * 256 }
+    si resto >= 1 {
+        cola = cola + _byte_en(texto_entrada, i)
+        cola = _mul32(cola, 3432918353)
+        cola = _rotl32(cola, 15)
+        cola = _mul32(cola, 461845907)
+        h = _xor32(h, cola)
+    }
+    h = _xor32(h, n)
+    h = _xor32(h, entero(h / 65536))
+    h = _mul32(h, 2246822507)
+    h = _xor32(h, entero(h / 8192))
+    h = _mul32(h, 3266489909)
+    h = _xor32(h, entero(h / 65536))
+    retorna h
+}
+
+
+funcion _tabla_ascii() {
+    retorna " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"
+}
+funcion _codigo(c) {
+    sea tabla = _tabla_ascii()
+    para i en 0..largo(tabla) { si tabla[i] == c { retorna i + 32 } }
+    retorna -1
+}
+// Byte ASCII imprimible en la posicion i; fuera de ese rango lanza error, nunca se ignora.
+funcion _byte_en(texto_entrada, i) {
+    sea codigo = _codigo(texto_entrada[i])
+    si codigo < 0 { lanzar "murmur3-32: solo texto ASCII imprimible" }
+    retorna codigo
+}
+// XOR aritmetico de 32 bits (Brakvo puro, sin operadores de bits); exacto bajo 2^53.
+funcion _xor32(a, b) {
+    sea resultado = 0
+    sea potencia = 1
+    para i en 0..32 {
+        si entero(a / potencia) % 2 != entero(b / potencia) % 2 { resultado = resultado + potencia }
+        potencia = potencia * 2
+    }
+    retorna resultado
+}
+// Multiplicacion modulo 2^32 por mitades de 16 bits: ningun producto pasa de 2^33,
+// asi el resultado es exacto tambien con numeros de doble precision (JS).
+funcion _mul32(a, b) {
+    sea a_bajo = a % 65536
+    sea a_alto = entero(a / 65536)
+    sea b_bajo = b % 65536
+    sea b_alto = entero(b / 65536)
+    sea medio = (a_bajo * b_alto + a_alto * b_bajo) % 65536
+    retorna (a_bajo * b_bajo + medio * 65536) % 4294967296
+}
+funcion _suma32(a, b) { retorna (a + b) % 4294967296 }
+funcion _potencia2(n) {
+    sea r = 1
+    para i en 0..n { r = r * 2 }
+    retorna r
+}
+// Rotacion izquierda de 32 bits con aritmetica segura.
+funcion _rotl32(x, r) {
+    sea divisor = _potencia2(32 - r)
+    retorna (x % divisor) * _potencia2(r) + entero(x / divisor)
+}
+// Desplazamiento izquierdo de 32 bits (descarta lo que sale).
+funcion _shl32(x, r) {
+    retorna (x % _potencia2(32 - r)) * _potencia2(r)
+}
+funcion _hex_de(valor, digitos) {
+    sea tabla = "0123456789abcdef"
+    sea salida = ""
+    sea resto = valor
+    para i en 0..digitos {
+        salida = tabla[resto % 16] + salida
+        resto = entero(resto / 16)
+    }
+    retorna salida
+}
+funcion hexadecimal(texto_entrada) {
+    retorna _hex_de(calcular(texto_entrada), 8)
+}
+// esperado puede ser el numero o su texto hexadecimal (mayusculas o no).
+funcion verificar(texto_entrada, esperado) {
+    si tipo(esperado) == "texto" {
+        sea limpio = ""
+        para i en 0..largo(esperado) {
+            sea c = esperado[i]
+            sea pos = -1
+            para j en 0..16 { si "0123456789ABCDEF"[j] == c { pos = j } }
+            si pos >= 0 { limpio = limpio + "0123456789abcdef"[pos] } sino { limpio = limpio + c }
+        }
+        retorna hexadecimal(texto_entrada) == limpio
+    }
+    retorna calcular(texto_entrada) == esperado
+}
+
+sea compute = calcular
+sea hex = hexadecimal
+sea verify = verificar
+
+prueba "murmur3-32" {
+    afirma calcular("") == 0
+    afirma hexadecimal("") == "00000000"
+    afirma calcular("a") == 1009084850
+    afirma hexadecimal("a") == "3c2569b2"
+    afirma calcular("abc") == 3017643002
+    afirma hexadecimal("hello") == "248bfa47"
+    afirma calcular("foobar") == 2764362941
+    afirma hexadecimal("123456789") == "b4fef382"
+    afirma hexadecimal("0123456789abcdef0123") == "2822b8f5"
+    afirma verificar("hello", 613153351)
+    afirma verificar("hello", "248BFA47")
+    afirma !verificar("hello", 0)
+    afirma !verificar("hellp", "248bfa47")
+    afirma compute("a") == 1009084850
+    afirma hex("a") == "3c2569b2"
+    afirma verify("a", "3c2569b2")
+}

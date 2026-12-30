@@ -1,0 +1,84 @@
+// brakvo:es
+// modulo: etiqueta-imagen | image-tag | funciones: crear=create,con_clase=with_class,con_id=with_id,atributos_default=default_attrs,escapar=escape,atributo=attribute,con_dimensiones=with_dimensions
+// Componente HTML <img> (imagen, etiqueta vacia sin cierre). Escapado seguro de texto y atributos (& < > " ').
+
+// Escapa & < > " y comilla simple: seguro para texto y para valores de atributo.
+funcion escapar(texto_entrada) {
+    sea s = texto(texto_entrada)
+    sea salida = ""
+    para c en s {
+        si c == "&" { salida = salida + "&amp;" }
+        sino si c == "<" { salida = salida + "&lt;" }
+        sino si c == ">" { salida = salida + "&gt;" }
+        sino si c == "\"" { salida = salida + "&quot;" }
+        sino si c == "'" { salida = salida + "&#39;" }
+        sino { salida = salida + c }
+    }
+    retorna salida
+}
+funcion _nombre_valido(nombre) {
+    sea s = texto(nombre)
+    si largo(s) == 0 { retorna falso }
+    para c en s {
+        sea ok = falso
+        para p en "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_" {
+            si c == p { ok = verdadero }
+        }
+        si !ok { retorna falso }
+    }
+    retorna verdadero
+}
+// Atributo seguro: nombre validado y valor escapado; nombre invalido da "".
+funcion atributo(nombre, valor) {
+    si !_nombre_valido(nombre) { retorna "" }
+    retorna " " + texto(nombre) + "=\"" + escapar(valor) + "\""
+}
+
+
+funcion atributos_default() { retorna "" }
+// Imagen con src y texto alternativo escapados.
+funcion crear(src, alt) {
+    retorna "<img" + atributos_default() + atributo("src", src) + atributo("alt", alt) + ">"
+}
+funcion con_clase(src, alt, clase) {
+    retorna "<img" + atributo("src", src) + atributo("alt", alt) + atributo("class", clase) + ">"
+}
+funcion con_id(src, alt, id) {
+    retorna "<img" + atributo("src", src) + atributo("alt", alt) + atributo("id", id) + ">"
+}
+// Con ancho y alto; dimension no positiva se omite en vez de salir rota.
+funcion con_dimensiones(src, alt, ancho, alto) {
+    sea salida = "<img" + atributo("src", src) + atributo("alt", alt)
+    si ancho > 0 { salida = salida + atributo("width", entero(ancho)) }
+    si alto > 0 { salida = salida + atributo("height", entero(alto)) }
+    retorna salida + ">"
+}
+
+sea create = crear
+sea with_class = con_clase
+sea with_id = con_id
+sea default_attrs = atributos_default
+sea escape = escapar
+sea attribute = atributo
+sea with_dimensions = con_dimensiones
+
+prueba "etiqueta-imagen" {
+    afirma crear("foto.jpg", "Una foto") == "<img src=\"foto.jpg\" alt=\"Una foto\">"
+    afirma crear("a.jpg?x=1&y=2", "pan & vino") == "<img src=\"a.jpg?x=1&amp;y=2\" alt=\"pan &amp; vino\">"
+    afirma crear("\"><script>", "\" onerror=\"x") == "<img src=\"&quot;&gt;&lt;script&gt;\" alt=\"&quot; onerror=&quot;x\">"
+    afirma con_clase("f.jpg", "F", "redonda") == "<img src=\"f.jpg\" alt=\"F\" class=\"redonda\">"
+    afirma con_id("f.jpg", "F", "portada") == "<img src=\"f.jpg\" alt=\"F\" id=\"portada\">"
+    afirma con_dimensiones("f.jpg", "F", 640, 480) == "<img src=\"f.jpg\" alt=\"F\" width=\"640\" height=\"480\">"
+    afirma con_dimensiones("f.jpg", "F", 0, 480) == "<img src=\"f.jpg\" alt=\"F\" height=\"480\">"
+    afirma atributos_default() == ""
+    afirma escapar("<b>&\"'") == "&lt;b&gt;&amp;&quot;&#39;"
+    afirma atributo("alt", "a<b") == " alt=\"a&lt;b\""
+    afirma atributo("\"><script>", "x") == ""
+    afirma create("f.jpg", "F") == crear("f.jpg", "F")
+    afirma with_class("f.jpg", "F", "c") == con_clase("f.jpg", "F", "c")
+    afirma with_id("f.jpg", "F", "i") == con_id("f.jpg", "F", "i")
+    afirma default_attrs() == ""
+    afirma escape("<") == "&lt;"
+    afirma attribute("src", "f.jpg") == " src=\"f.jpg\""
+    afirma with_dimensions("f.jpg", "F", 10, 20) == con_dimensiones("f.jpg", "F", 10, 20)
+}

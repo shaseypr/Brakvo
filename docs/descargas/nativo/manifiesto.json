@@ -1,0 +1,18 @@
+{
+  "producto": "Brakvo CLI nativo",
+  "origen": "Juncos, Puerto Rico",
+  "generado": "2026-12-30T22:09:39Z",
+  "toolchain": "go version go1.27.5 linux/amd64",
+  "nota": "Android = ejecutable Termux/adb, no APK. iOS/TV: PWA/WASM en navegador (firma Apple no es gratis).",
+  "binarios": [
+    {"archivo": "brakvo-windows-amd64.exe", "plataforma": "Windows (64-bit)", "goos": "windows", "goarch": "amd64", "bytes": 14429184, "sha256": "b303c04d0658f2b523d5116f4d5992f40bd002738c9929d90bff9434655375cb"},
+    {"archivo": "brakvo-windows-arm64.exe", "plataforma": "Windows ARM", "goos": "windows", "goarch": "arm64", "bytes": 13571584, "sha256": "68e922eb8700e69742161fc0be301bfc11f7e897f817e1f55a205fd7a1487633"},
+    {"archivo": "brakvo-macos-intel", "plataforma": "macOS Intel", "goos": "darwin", "goarch": "amd64", "bytes": 14372032, "sha256": "c6a40e7f328775565c297601245bc67969e09b6c8c090e8ae2e4692d63774bd5"},
+    {"archivo": "brakvo-macos-arm64", "plataforma": "macOS Apple Silicon", "goos": "darwin", "goarch": "arm64", "bytes": 13749170, "sha256": "5d3ef1d779b4d79954168991ddedc20e9ba7929cb3b8e699f9886a531809f0bb"},
+    {"archivo": "brakvo-linux-amd64", "plataforma": "Linux (64-bit)", "goos": "linux", "goarch": "amd64", "bytes": 14127264, "sha256": "4d40bd1d1f0f0e43ff55c3e4615fa81b1d34029642e35c830680cba11e1b85f9"},
+    {"archivo": "brakvo-linux-arm64", "plataforma": "Linux ARM64", "goos": "linux", "goarch": "arm64", "bytes": 13435040, "sha256": "f74226874afdfb3ad72f4df23b160af7cce7dd2e0e03a5e8103a486762a07866"},
+    {"archivo": "brakvo-android-arm64", "plataforma": "Android ARM64 (Termux/adb, no APK)", "goos": "android", "goarch": "arm64", "bytes": 14614822, "sha256": "306235d1eae745ed6af8eb345adf02ee8f416aa77ead67475aebd7dff5b2aec4"},
+    {"archivo": "brakvo-wasi.wasm", "plataforma": "WASM WASI (Node/wasmtime)", "goos": "wasip1", "goarch": "wasm", "bytes": 21386068, "sha256": "9fb838897f99bb16f013aead0c6140185aaa6da81e22f8986a24d7eecf2eb839"},
+    {"archivo": "brakvo-web.wasm", "plataforma": "WASM web (navegador)", "goos": "js", "goarch": "wasm", "bytes": 21487466, "sha256": "8a5308176a2847e0368456c86119715d73d217a1576bcff1f3d09bf7151430f9"}
+  ]
+}

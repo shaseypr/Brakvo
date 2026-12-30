@@ -1,0 +1,23 @@
+// brakvo:es
+// modulo: hidratacion-diaria | daily-hydration | funciones: ml_por_kg=ml_by_kg, vasos=glasses, litros=liters, con_ejercicio=with_exercise
+// Hidratacion general educativa (no consejo medico): 35 ml por kg al dia; vaso de 240 ml; con ejercicio se suman unos 350 ml por cada 30 minutos de actividad.
+funcion ml_por_kg(kg) { retorna 35 * maximo(0, kg) }
+funcion vasos(kg) { retorna ml_por_kg(kg) / 240.0 }
+funcion litros(kg) { retorna ml_por_kg(kg) / 1000.0 }
+funcion con_ejercicio(kg, minutos) { retorna ml_por_kg(kg) + maximo(0, minutos) / 30.0 * 350 }
+sea ml_by_kg = ml_por_kg
+sea glasses = vasos
+sea liters = litros
+sea with_exercise = con_ejercicio
+prueba "hidratacion-diaria" {
+    afirma ml_por_kg(70) == 2450
+    afirma ml_por_kg(0) == 0
+    afirma absoluto(vasos(70) - 10.2083) < 0.001
+    afirma absoluto(litros(70) - 2.45) < 0.0001
+    afirma absoluto(litros(100) - 3.5) < 0.0001
+    afirma con_ejercicio(70, 0) == 2450
+    afirma con_ejercicio(70, 30) == 2800
+    afirma con_ejercicio(70, 60) == 3150
+    afirma ml_by_kg(70) == 2450
+    afirma absoluto(liters(70) - 2.45) < 0.0001
+}

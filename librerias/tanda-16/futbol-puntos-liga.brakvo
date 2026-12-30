@@ -1,0 +1,33 @@
+// brakvo:es
+// modulo: futbol-puntos-liga | soccer-league-points | funciones: puntos=points, diferencia_goles=goal_difference, puntos_por_partido=points_per_match, forma=form_points
+// Liga de futbol: victoria 3 puntos, empate 1, derrota 0. diferencia_goles = a favor - en contra. forma suma los puntos de los ultimos 5 resultados de una lista de textos "V", "E", "D".
+funcion puntos(victorias, empates, derrotas) { retorna 3 * victorias + empates }
+funcion diferencia_goles(a_favor, en_contra) { retorna a_favor - en_contra }
+funcion puntos_por_partido(puntos_totales, partidos) { si partidos == 0 { retorna 0 } retorna puntos_totales / partidos }
+funcion forma(resultados) {
+    sea inicio = maximo(0, largo(resultados) - 5)
+    sea suma = 0
+    para i en inicio..largo(resultados) {
+        si resultados[i] == "V" { suma = suma + 3 }
+        si resultados[i] == "E" { suma = suma + 1 }
+    }
+    retorna suma
+}
+sea points = puntos
+sea goal_difference = diferencia_goles
+sea points_per_match = puntos_por_partido
+sea form_points = forma
+prueba "futbol-puntos-liga" {
+    afirma puntos(10, 5, 3) == 35
+    afirma puntos(0, 0, 10) == 0
+    afirma puntos(1, 1, 1) == 4
+    afirma diferencia_goles(30, 12) == 18
+    afirma diferencia_goles(10, 15) == -5
+    afirma absoluto(puntos_por_partido(35, 18) - 1.9444) < 0.001
+    afirma puntos_por_partido(10, 0) == 0
+    afirma forma(["V", "V", "E", "D", "V"]) == 10
+    afirma forma(["D", "D", "V", "V", "E", "D", "V"]) == 10
+    afirma forma([]) == 0
+    afirma points(10, 5, 3) == 35
+    afirma form_points(["V", "E"]) == 4
+}

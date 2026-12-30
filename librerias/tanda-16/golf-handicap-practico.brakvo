@@ -1,0 +1,25 @@
+// brakvo:es
+// modulo: golf-handicap-practico | practical-golf-handicap | funciones: neto=net_score, diferencial=differential, bajo_par=under_par, promedio_hoyos=hole_average
+// Golf practico: neto = golpes brutos - handicap. Diferencial de handicap = (bruto - course rating) * 113 / slope rating (113 es el slope estandar). bajo_par = par - golpes (positivo si va bajo par). promedio_hoyos = golpes/hoyos.
+funcion neto(bruto, handicap) { retorna bruto - handicap }
+funcion diferencial(bruto, course_rating, slope) { retorna (bruto - course_rating) * 113 / slope }
+funcion bajo_par(golpes, par) { retorna par - golpes }
+funcion promedio_hoyos(golpes, hoyos) { si hoyos == 0 { retorna 0 } retorna golpes / hoyos }
+sea net_score = neto
+sea differential = diferencial
+sea under_par = bajo_par
+sea hole_average = promedio_hoyos
+prueba "golf-handicap-practico" {
+    afirma neto(90, 18) == 72
+    afirma neto(72, 0) == 72
+    afirma absoluto(diferencial(90, 72, 113) - 18) < 0.001
+    afirma absoluto(diferencial(85, 71.5, 130) - 11.7346) < 0.001
+    afirma bajo_par(70, 72) == 2
+    afirma bajo_par(75, 72) == -3
+    afirma bajo_par(72, 72) == 0
+    afirma absoluto(promedio_hoyos(90, 18) - 5) < 0.001
+    afirma absoluto(promedio_hoyos(36, 9) - 4) < 0.001
+    afirma promedio_hoyos(90, 0) == 0
+    afirma net_score(90, 18) == 72
+    afirma under_par(68, 72) == 4
+}

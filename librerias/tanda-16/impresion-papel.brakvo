@@ -1,0 +1,42 @@
+// brakvo:es
+// modulo: impresion-papel | paper-printing | funciones: tamano=size, area=area, area_util=usable_area, cabe=fits
+// Tamanos de papel en pulgadas (ancho x alto): carta 8.5x11, legal 8.5x14, A4 8.27x11.69 (210x297 mm), A5 5.83x8.27 (148x210 mm), tabloide 11x17. area en pulgadas cuadradas; area_util resta el margen en los 4 lados; cabe prueba tambien girado 90 grados.
+funcion tamano(nombre) {
+    si nombre == "carta" { retorna [8.5, 11] }
+    si nombre == "legal" { retorna [8.5, 14] }
+    si nombre == "a4" { retorna [8.27, 11.69] }
+    si nombre == "a5" { retorna [5.83, 8.27] }
+    si nombre == "tabloide" { retorna [11, 17] }
+    retorna [0, 0]
+}
+funcion area(nombre) { sea t = tamano(nombre) retorna t[0] * t[1] }
+funcion area_util(nombre, margen) {
+    sea t = tamano(nombre)
+    retorna maximo(0, t[0] - 2 * margen) * maximo(0, t[1] - 2 * margen)
+}
+funcion cabe(ancho, alto, nombre, margen) {
+    sea t = tamano(nombre)
+    sea au = t[0] - 2 * margen
+    sea hu = t[1] - 2 * margen
+    retorna (ancho <= au && alto <= hu) || (alto <= au && ancho <= hu)
+}
+sea size = tamano
+sea usable_area = area_util
+sea fits = cabe
+prueba "impresion-papel" {
+    afirma tamano("carta") == [8.5, 11]
+    afirma tamano("legal") == [8.5, 14]
+    afirma tamano("a4") == [8.27, 11.69]
+    afirma tamano("a5") == [5.83, 8.27]
+    afirma tamano("desconocido") == [0, 0]
+    afirma absoluto(area("carta") - 93.5) < 0.001
+    afirma absoluto(area("legal") - 119) < 0.001
+    afirma absoluto(area_util("carta", 0.5) - 75) < 0.001
+    afirma area_util("carta", 10) == 0
+    afirma cabe(7.5, 10, "carta", 0.5)
+    afirma cabe(10, 7.5, "carta", 0.5)
+    afirma cabe(9, 10, "carta", 0.5) == falso
+    afirma size("a4") == tamano("a4")
+    afirma absoluto(usable_area("carta", 0.5) - 75) < 0.001
+    afirma fits(7.5, 10, "carta", 0.5)
+}

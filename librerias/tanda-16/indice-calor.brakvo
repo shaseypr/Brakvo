@@ -1,0 +1,50 @@
+// brakvo:es
+// modulo: indice-calor | heat-index | funciones: fahrenheit=heat_index_f, celsius=heat_index_c, nivel=level, humedad_valida=valid_humidity
+// Indice de calor Rothfusz (NOAA): regresion en F y % humedad relativa, con ajustes de humedad baja (<13%) y alta (>85%); bajo 80 F se usa la formula simple de NOAA promediada con la temperatura.
+
+funcion _raiz(x) {
+    si x <= 0 { retorna 0 }
+    sea g = x / 2.0
+    si g < 1 { g = 1.0 }
+    para i en 0..40 { g = (g + x / g) / 2.0 }
+    retorna g
+}
+
+funcion fahrenheit(temp_f, humedad) {
+    sea t = temp_f
+    sea r = humedad
+    sea simple = 0.5 * (t + 61.0 + (t - 68.0) * 1.2 + r * 0.094)
+    si (simple + t) / 2.0 < 80 { retorna (simple + t) / 2.0 }
+    sea hi = -42.379 + 2.04901523 * t + 10.14333127 * r - 0.22475541 * t * r - 0.00683783 * t * t - 0.05481717 * r * r + 0.00122874 * t * t * r + 0.00085282 * t * r * r - 0.00000199 * t * t * r * r
+    si r < 13 && t >= 80 && t <= 112 { hi = hi - ((13 - r) / 4.0) * _raiz((17 - absoluto(t - 95.0)) / 17.0) }
+    si r > 85 && t >= 80 && t <= 87 { hi = hi + ((r - 85) / 10.0) * ((87 - t) / 5.0) }
+    retorna hi
+}
+funcion celsius(temp_c, humedad) { retorna (fahrenheit(temp_c * 9.0 / 5.0 + 32, humedad) - 32) * 5.0 / 9.0 }
+funcion nivel(indice_f) {
+    si indice_f < 80 { retorna "normal" }
+    si indice_f < 90 { retorna "precaucion" }
+    si indice_f < 103 { retorna "precaucion extrema" }
+    si indice_f < 125 { retorna "peligro" }
+    retorna "peligro extremo"
+}
+funcion humedad_valida(humedad) { retorna humedad >= 0 && humedad <= 100 }
+sea heat_index_f = fahrenheit
+sea heat_index_c = celsius
+sea level = nivel
+sea valid_humidity = humedad_valida
+prueba "indice-calor" {
+    afirma absoluto(fahrenheit(90, 70) - 105.9) < 1.0
+    afirma absoluto(fahrenheit(95, 50) - 105.2) < 1.0
+    afirma absoluto(fahrenheit(75, 50) - 74.8) < 0.5
+    afirma fahrenheit(90, 90) > fahrenheit(90, 40)
+    afirma absoluto(celsius(32.2222, 70) - 41.1) < 1.0
+    afirma nivel(85) == "precaucion"
+    afirma nivel(95) == "precaucion extrema"
+    afirma nivel(110) == "peligro"
+    afirma nivel(130) == "peligro extremo"
+    afirma humedad_valida(50) == verdadero
+    afirma humedad_valida(101) == falso
+    afirma absoluto(heat_index_f(90, 70) - fahrenheit(90, 70)) < 0.0001
+    afirma level(110) == "peligro"
+}

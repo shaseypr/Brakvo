@@ -1,0 +1,24 @@
+// brakvo:es
+// modulo: imagen-peso-archivo | image-file-size | funciones: megapixeles=megapixels, jpg_mb_aprox=approx_jpg_mb, png_mb_aprox=approx_png_mb, crudo_mb=raw_mb
+// Megapixeles = ancho*alto/1000000. Crudo RGB = 3 bytes por pixel. Estimados documentados (MB decimal): JPG foto tipica aprox 0.25 bytes/pixel (12 MP aprox 3 MB), PNG foto aprox 1.0 byte/pixel; varian mucho con el contenido y la calidad.
+funcion megapixeles(ancho, alto) { retorna ancho * alto / 1000000 }
+funcion jpg_mb_aprox(ancho, alto) { retorna ancho * alto * 0.25 / 1000000 }
+funcion png_mb_aprox(ancho, alto) { retorna ancho * alto * 1.0 / 1000000 }
+funcion crudo_mb(ancho, alto) { retorna ancho * alto * 3 / 1000000 }
+sea megapixels = megapixeles
+sea approx_jpg_mb = jpg_mb_aprox
+sea approx_png_mb = png_mb_aprox
+sea raw_mb = crudo_mb
+prueba "imagen-peso-archivo" {
+    afirma absoluto(megapixeles(4000, 3000) - 12) < 0.001
+    afirma absoluto(megapixeles(1920, 1080) - 2.0736) < 0.001
+    afirma absoluto(jpg_mb_aprox(4000, 3000) - 3) < 0.001
+    afirma absoluto(png_mb_aprox(4000, 3000) - 12) < 0.001
+    afirma absoluto(crudo_mb(4000, 3000) - 36) < 0.001
+    afirma absoluto(crudo_mb(1000, 1000) - 3) < 0.001
+    afirma jpg_mb_aprox(4000, 3000) < png_mb_aprox(4000, 3000)
+    afirma png_mb_aprox(4000, 3000) < crudo_mb(4000, 3000)
+    afirma absoluto(megapixels(4000, 3000) - 12) < 0.001
+    afirma absoluto(approx_jpg_mb(2000, 1000) - 0.5) < 0.001
+    afirma absoluto(raw_mb(1920, 1080) - 6.2208) < 0.001
+}

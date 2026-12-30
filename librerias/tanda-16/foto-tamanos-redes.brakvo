@@ -1,0 +1,25 @@
+// brakvo:es
+// modulo: foto-tamanos-redes | social-photo-sizes | funciones: cuadrada=square, vertical=vertical, historia=story, horizontal=horizontal, perfil=profile
+// Tamanos genericos recomendados en pixeles [ancho, alto]: cuadrada 1080x1080 (1:1), vertical 1080x1350 (4:5), historia 1080x1920 (9:16), horizontal 1200x628 (enlace aprox 1.91:1), perfil 400x400.
+funcion cuadrada() { retorna [1080, 1080] }
+funcion vertical() { retorna [1080, 1350] }
+funcion historia() { retorna [1080, 1920] }
+funcion horizontal() { retorna [1200, 628] }
+funcion perfil() { retorna [400, 400] }
+sea square = cuadrada
+sea story = historia
+sea profile = perfil
+prueba "foto-tamanos-redes" {
+    afirma cuadrada() == [1080, 1080]
+    afirma vertical() == [1080, 1350]
+    afirma historia() == [1080, 1920]
+    afirma horizontal() == [1200, 628]
+    afirma perfil() == [400, 400]
+    afirma cuadrada()[0] == cuadrada()[1]
+    afirma absoluto(vertical()[0] / vertical()[1] - 0.8) < 0.001
+    afirma absoluto(historia()[0] / historia()[1] - 0.5625) < 0.001
+    afirma horizontal()[0] > horizontal()[1]
+    afirma square() == cuadrada()
+    afirma story() == historia()
+    afirma profile() == perfil()
+}

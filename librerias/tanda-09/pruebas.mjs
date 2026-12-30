@@ -8,7 +8,7 @@ const aqui = dirname(fileURLToPath(import.meta.url));
 const raiz = join(aqui, '..', '..');
 await import(join(raiz, 'docs/brakvo-engine.js'));
 const Brakvo = globalThis.BrakvoPlayground;
-assert.equal(Brakvo.modules.length, 1275, 'catálogo total 1275');
+assert.equal(Brakvo.modules.length, 1375, 'catálogo total 1375');
 const SONDAS = {
  "suavizado-cubico-salida": [
   "imprimir(entero(suavizado_cubico_salida.aplicar(0.5) * 1000000 + 0.5) / 1000000.0)",
@@ -437,4 +437,4 @@ for (const archivo of archivos) {
   assert.ok(rEs.output.trim().length > 0, es + ' sonda con salida');
   console.log('OK ' + es + ' / ' + en + ' -> ' + rEs.output.trim());
 }
-console.log('100/100 librerías tanda-09 OK (ES+EN, web) · ' + funciones + ' funciones · catálogo total 1275');
+console.log('100/100 librerías tanda-09 OK (ES+EN, web) · ' + funciones + ' funciones · catálogo total 1375');

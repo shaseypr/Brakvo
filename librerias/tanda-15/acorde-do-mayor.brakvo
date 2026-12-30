@@ -1,0 +1,52 @@
+// brakvo:es
+// modulo: acorde-do-mayor | c-major-chord | funciones: notas=notes, notas_ingles=english_notes, frecuencias=frequencies, intervalos=intervals, transportar=transpose
+// Acorde de Do mayor: notas, frecuencias por fórmula e intervalos.
+
+// Acorde mayor desde MIDI 60 (octava 4): frecuencia = 440 * 2^((midi - 69) / 12), redondeada a 2 decimales.
+funcion _raiz() { retorna 60 }
+funcion _r2(v) { retorna entero(v * 100 + 0.5) / 100.0 }
+funcion _frecuencia_midi(midi) {
+    sea f = 440.0
+    sea d = entero(midi) - 69
+    mientras d > 0 { f = f * 1.0594630943592953 d = d - 1 }
+    mientras d < 0 { f = f / 1.0594630943592953 d = d + 1 }
+    retorna _r2(f)
+}
+funcion notas() { retorna ["Do", "Mi", "Sol"] }
+funcion notas_ingles() { retorna ["C", "E", "G"] }
+funcion intervalos() { retorna [0, 4, 7] }
+funcion frecuencias() {
+    sea r = []
+    para i en intervalos() { r = agregar(r, _frecuencia_midi(_raiz() + i)) }
+    retorna r
+}
+funcion transportar(semitonos) {
+    sea cromatica = ["Do", "Do#", "Re", "Re#", "Mi", "Fa", "Fa#", "Sol", "Sol#", "La", "La#", "Si"]
+    sea r = []
+    para i en intervalos() {
+        sea pc = ((_raiz() + i + entero(semitonos)) % 12 + 12) % 12
+        r = agregar(r, cromatica[pc])
+    }
+    retorna r
+}
+
+sea notes = notas
+sea english_notes = notas_ingles
+sea frequencies = frecuencias
+sea intervals = intervalos
+sea transpose = transportar
+
+prueba "acorde-do-mayor" {
+    afirma notas() == ["Do", "Mi", "Sol"]
+    afirma notas_ingles() == ["C", "E", "G"]
+    afirma largo(notas()) == 3 && largo(notas_ingles()) == 3
+    afirma intervalos() == [0, 4, 7]
+    afirma frecuencias() == [261.63, 329.63, 392.0]
+    afirma frecuencias()[0] == 261.63 && frecuencias()[2] == 392.0
+    afirma transportar(2) == ["Re", "Fa#", "La"]
+    afirma transportar(12) == transportar(0) && transportar(-12) == transportar(0)
+    afirma largo(transportar(5)) == 3
+    afirma notes() == notas() && english_notes() == notas_ingles()
+    afirma frequencies() == frecuencias() && intervals() == intervalos()
+    afirma transpose(2) == transportar(2)
+}

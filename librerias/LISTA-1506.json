@@ -17,12 +17,13 @@
   "implementadas_tanda09": 100,
   "implementadas_tanda10": 100,
   "implementadas_tanda11": 100,
-  "implementadas_total": 875,
+  "implementadas_tanda12": 100,
+  "implementadas_total": 975,
   "solape_editor_en_catalogo": 25,
   "editor_fuera_de_catalogo": [],
-  "pendientes_del_catalogo": 639,
+  "pendientes_del_catalogo": 539,
   "total_entradas_unicas": 1514,
-  "nota": "La meta anunciada es 1,506; el registro (registro/catalogo.json) tiene 1,514 entradas porque la tanda-01 añadió los 8 módulos reales del editor que faltaban en el catálogo. 875 implementadas (25 tanda-01 + 25 tanda-02 + 25 tanda-03 + 100 tanda-04 + 100 tanda-05 + 100 tanda-06 + 100 tanda-07 + 100 tanda-08 + 100 tanda-09 + 100 tanda-10 + 100 tanda-11 en Brakvo puro) + 639 pendientes. Ninguna pendiente se marca implementada."
+  "nota": "La meta anunciada es 1,506; el registro (registro/catalogo.json) tiene 1,514 entradas porque la tanda-01 añadió los 8 módulos reales del editor que faltaban en el catálogo. 975 implementadas (25 tanda-01 + 25 tanda-02 + 25 tanda-03 + 100 tanda-04 + 100 tanda-05 + 100 tanda-06 + 100 tanda-07 + 100 tanda-08 + 100 tanda-09 + 100 tanda-10 + 100 tanda-11 + 100 tanda-12 en Brakvo puro) + 539 pendientes. Ninguna pendiente se marca implementada."
  },
  "lista": [
   {
@@ -17130,12 +17131,16 @@
     "extension/extension",
     "extensiones/extensions",
     "categoria/category",
-    "es_binario/is_binary"
+    "es_binario/is_binary",
+    "es_texto/is_text",
+    "coincide_extension/matches_extension",
+    "tipo_principal/main_type",
+    "subtipo/subtype"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 768,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/tipo-mime-mp4.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -17153,12 +17158,16 @@
     "extension/extension",
     "extensiones/extensions",
     "categoria/category",
-    "es_binario/is_binary"
+    "es_binario/is_binary",
+    "es_texto/is_text",
+    "coincide_extension/matches_extension",
+    "tipo_principal/main_type",
+    "subtipo/subtype"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 769,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/tipo-mime-mp3.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -17176,12 +17185,16 @@
     "extension/extension",
     "extensiones/extensions",
     "categoria/category",
-    "es_binario/is_binary"
+    "es_binario/is_binary",
+    "es_texto/is_text",
+    "coincide_extension/matches_extension",
+    "tipo_principal/main_type",
+    "subtipo/subtype"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 770,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/tipo-mime-zip.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -17197,14 +17210,14 @@
    "funciones": [
     "nombre/name",
     "construir/build",
+    "validar/validate",
     "parsear/parse",
-    "es_valido/is_valid",
-    "direccion/direction"
+    "es_valida_linea/is_valid_line"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 771,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/cabecera-content-type.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -17220,14 +17233,14 @@
    "funciones": [
     "nombre/name",
     "construir/build",
+    "validar/validate",
     "parsear/parse",
-    "es_valido/is_valid",
-    "direccion/direction"
+    "es_valida_linea/is_valid_line"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 772,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/cabecera-cache-control.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -17243,14 +17256,14 @@
    "funciones": [
     "nombre/name",
     "construir/build",
+    "validar/validate",
     "parsear/parse",
-    "es_valido/is_valid",
-    "direccion/direction"
+    "es_valida_linea/is_valid_line"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 773,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/cabecera-accept.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -17266,14 +17279,14 @@
    "funciones": [
     "nombre/name",
     "construir/build",
+    "validar/validate",
     "parsear/parse",
-    "es_valido/is_valid",
-    "direccion/direction"
+    "es_valida_linea/is_valid_line"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 774,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/cabecera-authorization.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -17289,14 +17302,14 @@
    "funciones": [
     "nombre/name",
     "construir/build",
+    "validar/validate",
     "parsear/parse",
-    "es_valido/is_valid",
-    "direccion/direction"
+    "es_valida_linea/is_valid_line"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 775,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/cabecera-user-agent.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -17312,14 +17325,14 @@
    "funciones": [
     "nombre/name",
     "construir/build",
+    "validar/validate",
     "parsear/parse",
-    "es_valido/is_valid",
-    "direccion/direction"
+    "es_valida_linea/is_valid_line"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 776,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/cabecera-referer.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -17335,14 +17348,14 @@
    "funciones": [
     "nombre/name",
     "construir/build",
+    "validar/validate",
     "parsear/parse",
-    "es_valido/is_valid",
-    "direccion/direction"
+    "es_valida_linea/is_valid_line"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 777,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/cabecera-host.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -17358,14 +17371,14 @@
    "funciones": [
     "nombre/name",
     "construir/build",
+    "validar/validate",
     "parsear/parse",
-    "es_valido/is_valid",
-    "direccion/direction"
+    "es_valida_linea/is_valid_line"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 778,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/cabecera-origin.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -17381,14 +17394,14 @@
    "funciones": [
     "nombre/name",
     "construir/build",
+    "validar/validate",
     "parsear/parse",
-    "es_valido/is_valid",
-    "direccion/direction"
+    "es_valida_linea/is_valid_line"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 779,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/cabecera-content-length.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -17404,14 +17417,14 @@
    "funciones": [
     "nombre/name",
     "construir/build",
+    "validar/validate",
     "parsear/parse",
-    "es_valido/is_valid",
-    "direccion/direction"
+    "es_valida_linea/is_valid_line"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 780,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/cabecera-etag.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -17427,14 +17440,14 @@
    "funciones": [
     "nombre/name",
     "construir/build",
+    "validar/validate",
     "parsear/parse",
-    "es_valido/is_valid",
-    "direccion/direction"
+    "es_valida_linea/is_valid_line"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 781,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/cabecera-location.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -17450,14 +17463,14 @@
    "funciones": [
     "nombre/name",
     "construir/build",
+    "validar/validate",
     "parsear/parse",
-    "es_valido/is_valid",
-    "direccion/direction"
+    "es_valida_linea/is_valid_line"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 782,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/cabecera-set-cookie.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -17473,14 +17486,14 @@
    "funciones": [
     "nombre/name",
     "construir/build",
+    "validar/validate",
     "parsear/parse",
-    "es_valido/is_valid",
-    "direccion/direction"
+    "es_valida_linea/is_valid_line"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 783,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/cabecera-accept-language.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -17496,14 +17509,14 @@
    "funciones": [
     "nombre/name",
     "construir/build",
+    "validar/validate",
     "parsear/parse",
-    "es_valido/is_valid",
-    "direccion/direction"
+    "es_valida_linea/is_valid_line"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 784,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/cabecera-if-none-match.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -17521,12 +17534,14 @@
     "es_seguro/is_safe",
     "es_idempotente/is_idempotent",
     "lleva_cuerpo/has_body",
-    "descripcion/description"
+    "descripcion/description",
+    "puede_reintentar/can_retry",
+    "cambia_estado/changes_state"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 785,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/metodo-http-get.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -17544,12 +17559,14 @@
     "es_seguro/is_safe",
     "es_idempotente/is_idempotent",
     "lleva_cuerpo/has_body",
-    "descripcion/description"
+    "descripcion/description",
+    "puede_reintentar/can_retry",
+    "cambia_estado/changes_state"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 786,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/metodo-http-post.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -17567,12 +17584,14 @@
     "es_seguro/is_safe",
     "es_idempotente/is_idempotent",
     "lleva_cuerpo/has_body",
-    "descripcion/description"
+    "descripcion/description",
+    "puede_reintentar/can_retry",
+    "cambia_estado/changes_state"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 787,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/metodo-http-put.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -17590,12 +17609,14 @@
     "es_seguro/is_safe",
     "es_idempotente/is_idempotent",
     "lleva_cuerpo/has_body",
-    "descripcion/description"
+    "descripcion/description",
+    "puede_reintentar/can_retry",
+    "cambia_estado/changes_state"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 788,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/metodo-http-patch.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -17613,12 +17634,14 @@
     "es_seguro/is_safe",
     "es_idempotente/is_idempotent",
     "lleva_cuerpo/has_body",
-    "descripcion/description"
+    "descripcion/description",
+    "puede_reintentar/can_retry",
+    "cambia_estado/changes_state"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 789,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/metodo-http-delete.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -17636,12 +17659,14 @@
     "es_seguro/is_safe",
     "es_idempotente/is_idempotent",
     "lleva_cuerpo/has_body",
-    "descripcion/description"
+    "descripcion/description",
+    "puede_reintentar/can_retry",
+    "cambia_estado/changes_state"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 790,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/metodo-http-head.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -17659,12 +17684,14 @@
     "es_seguro/is_safe",
     "es_idempotente/is_idempotent",
     "lleva_cuerpo/has_body",
-    "descripcion/description"
+    "descripcion/description",
+    "puede_reintentar/can_retry",
+    "cambia_estado/changes_state"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 791,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/metodo-http-options.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -17682,12 +17709,14 @@
     "es_seguro/is_safe",
     "es_idempotente/is_idempotent",
     "lleva_cuerpo/has_body",
-    "descripcion/description"
+    "descripcion/description",
+    "puede_reintentar/can_retry",
+    "cambia_estado/changes_state"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 792,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/metodo-http-trace.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -17701,16 +17730,17 @@
    "para_que_es": "Propiedad CSS color: generar declaración, con selector, herencia y valores comunes.",
    "para_que_en": "CSS property color: generate a declaration, with selector, inheritance and common values.",
    "funciones": [
-    "nombre/name",
-    "generar/generate",
-    "con_selector/with_selector",
-    "es_heredada/is_inherited",
-    "valores_comunes/common_values"
+    "propiedad/property",
+    "declaracion/declaration",
+    "regla/rule",
+    "hereda/inherits",
+    "valores_comunes/common_values",
+    "es_valor_comun/is_common_value"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 793,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/propiedad-css-color.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -17724,16 +17754,17 @@
    "para_que_es": "Propiedad CSS background-color: generar declaración, con selector, herencia y valores comunes.",
    "para_que_en": "CSS property background-color: generate a declaration, with selector, inheritance and common values.",
    "funciones": [
-    "nombre/name",
-    "generar/generate",
-    "con_selector/with_selector",
-    "es_heredada/is_inherited",
-    "valores_comunes/common_values"
+    "propiedad/property",
+    "declaracion/declaration",
+    "regla/rule",
+    "hereda/inherits",
+    "valores_comunes/common_values",
+    "es_valor_comun/is_common_value"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 794,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/propiedad-css-fondo.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -17747,16 +17778,17 @@
    "para_que_es": "Propiedad CSS margin: generar declaración, con selector, herencia y valores comunes.",
    "para_que_en": "CSS property margin: generate a declaration, with selector, inheritance and common values.",
    "funciones": [
-    "nombre/name",
-    "generar/generate",
-    "con_selector/with_selector",
-    "es_heredada/is_inherited",
-    "valores_comunes/common_values"
+    "propiedad/property",
+    "declaracion/declaration",
+    "regla/rule",
+    "hereda/inherits",
+    "valores_comunes/common_values",
+    "es_valor_comun/is_common_value"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 795,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/propiedad-css-margen.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -17770,16 +17802,17 @@
    "para_que_es": "Propiedad CSS padding: generar declaración, con selector, herencia y valores comunes.",
    "para_que_en": "CSS property padding: generate a declaration, with selector, inheritance and common values.",
    "funciones": [
-    "nombre/name",
-    "generar/generate",
-    "con_selector/with_selector",
-    "es_heredada/is_inherited",
-    "valores_comunes/common_values"
+    "propiedad/property",
+    "declaracion/declaration",
+    "regla/rule",
+    "hereda/inherits",
+    "valores_comunes/common_values",
+    "es_valor_comun/is_common_value"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 796,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/propiedad-css-relleno.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -17793,16 +17826,17 @@
    "para_que_es": "Propiedad CSS width: generar declaración, con selector, herencia y valores comunes.",
    "para_que_en": "CSS property width: generate a declaration, with selector, inheritance and common values.",
    "funciones": [
-    "nombre/name",
-    "generar/generate",
-    "con_selector/with_selector",
-    "es_heredada/is_inherited",
-    "valores_comunes/common_values"
+    "propiedad/property",
+    "declaracion/declaration",
+    "regla/rule",
+    "hereda/inherits",
+    "valores_comunes/common_values",
+    "es_valor_comun/is_common_value"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 797,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/propiedad-css-ancho.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -17816,16 +17850,17 @@
    "para_que_es": "Propiedad CSS height: generar declaración, con selector, herencia y valores comunes.",
    "para_que_en": "CSS property height: generate a declaration, with selector, inheritance and common values.",
    "funciones": [
-    "nombre/name",
-    "generar/generate",
-    "con_selector/with_selector",
-    "es_heredada/is_inherited",
-    "valores_comunes/common_values"
+    "propiedad/property",
+    "declaracion/declaration",
+    "regla/rule",
+    "hereda/inherits",
+    "valores_comunes/common_values",
+    "es_valor_comun/is_common_value"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 798,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/propiedad-css-alto.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -17839,16 +17874,17 @@
    "para_que_es": "Propiedad CSS font-family: generar declaración, con selector, herencia y valores comunes.",
    "para_que_en": "CSS property font-family: generate a declaration, with selector, inheritance and common values.",
    "funciones": [
-    "nombre/name",
-    "generar/generate",
-    "con_selector/with_selector",
-    "es_heredada/is_inherited",
-    "valores_comunes/common_values"
+    "propiedad/property",
+    "declaracion/declaration",
+    "regla/rule",
+    "hereda/inherits",
+    "valores_comunes/common_values",
+    "es_valor_comun/is_common_value"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 799,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/propiedad-css-fuente.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -17862,16 +17898,17 @@
    "para_que_es": "Propiedad CSS font-size: generar declaración, con selector, herencia y valores comunes.",
    "para_que_en": "CSS property font-size: generate a declaration, with selector, inheritance and common values.",
    "funciones": [
-    "nombre/name",
-    "generar/generate",
-    "con_selector/with_selector",
-    "es_heredada/is_inherited",
-    "valores_comunes/common_values"
+    "propiedad/property",
+    "declaracion/declaration",
+    "regla/rule",
+    "hereda/inherits",
+    "valores_comunes/common_values",
+    "es_valor_comun/is_common_value"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 800,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/propiedad-css-tamano-fuente.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -17885,16 +17922,17 @@
    "para_que_es": "Propiedad CSS border-radius: generar declaración, con selector, herencia y valores comunes.",
    "para_que_en": "CSS property border-radius: generate a declaration, with selector, inheritance and common values.",
    "funciones": [
-    "nombre/name",
-    "generar/generate",
-    "con_selector/with_selector",
-    "es_heredada/is_inherited",
-    "valores_comunes/common_values"
+    "propiedad/property",
+    "declaracion/declaration",
+    "regla/rule",
+    "hereda/inherits",
+    "valores_comunes/common_values",
+    "es_valor_comun/is_common_value"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 801,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/propiedad-css-borde-redondeado.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -17908,16 +17946,17 @@
    "para_que_es": "Propiedad CSS opacity: generar declaración, con selector, herencia y valores comunes.",
    "para_que_en": "CSS property opacity: generate a declaration, with selector, inheritance and common values.",
    "funciones": [
-    "nombre/name",
-    "generar/generate",
-    "con_selector/with_selector",
-    "es_heredada/is_inherited",
-    "valores_comunes/common_values"
+    "propiedad/property",
+    "declaracion/declaration",
+    "regla/rule",
+    "hereda/inherits",
+    "valores_comunes/common_values",
+    "es_valor_comun/is_common_value"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 802,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/propiedad-css-opacidad.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -17931,15 +17970,16 @@
    "para_que_es": "Atributo aria-label: construir con escapado, validar y tipo de valor.",
    "para_que_en": "aria-label attribute: build with escaping, validate and value type.",
    "funciones": [
-    "nombre/name",
-    "construir/build",
-    "es_valido/is_valid",
-    "tipo/type"
+    "atributo/attribute",
+    "tipo_valor/value_type",
+    "descripcion_valor/value_description",
+    "validar/validate",
+    "construir/build"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 803,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/aria-etiqueta.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -17953,15 +17993,16 @@
    "para_que_es": "Atributo aria-labelledby: construir con escapado, validar y tipo de valor.",
    "para_que_en": "aria-labelledby attribute: build with escaping, validate and value type.",
    "funciones": [
-    "nombre/name",
-    "construir/build",
-    "es_valido/is_valid",
-    "tipo/type"
+    "atributo/attribute",
+    "tipo_valor/value_type",
+    "descripcion_valor/value_description",
+    "validar/validate",
+    "construir/build"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 804,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/aria-etiquetado-por.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -17975,15 +18016,16 @@
    "para_que_es": "Atributo aria-describedby: construir con escapado, validar y tipo de valor.",
    "para_que_en": "aria-describedby attribute: build with escaping, validate and value type.",
    "funciones": [
-    "nombre/name",
-    "construir/build",
-    "es_valido/is_valid",
-    "tipo/type"
+    "atributo/attribute",
+    "tipo_valor/value_type",
+    "descripcion_valor/value_description",
+    "validar/validate",
+    "construir/build"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 805,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/aria-descrito-por.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -17997,15 +18039,16 @@
    "para_que_es": "Atributo aria-hidden: construir con escapado, validar y tipo de valor.",
    "para_que_en": "aria-hidden attribute: build with escaping, validate and value type.",
    "funciones": [
-    "nombre/name",
-    "construir/build",
-    "es_valido/is_valid",
-    "tipo/type"
+    "atributo/attribute",
+    "tipo_valor/value_type",
+    "descripcion_valor/value_description",
+    "validar/validate",
+    "construir/build"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 806,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/aria-oculto.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -18019,15 +18062,16 @@
    "para_que_es": "Atributo aria-expanded: construir con escapado, validar y tipo de valor.",
    "para_que_en": "aria-expanded attribute: build with escaping, validate and value type.",
    "funciones": [
-    "nombre/name",
-    "construir/build",
-    "es_valido/is_valid",
-    "tipo/type"
+    "atributo/attribute",
+    "tipo_valor/value_type",
+    "descripcion_valor/value_description",
+    "validar/validate",
+    "construir/build"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 807,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/aria-expandido.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -18041,15 +18085,16 @@
    "para_que_es": "Atributo aria-checked: construir con escapado, validar y tipo de valor.",
    "para_que_en": "aria-checked attribute: build with escaping, validate and value type.",
    "funciones": [
-    "nombre/name",
-    "construir/build",
-    "es_valido/is_valid",
-    "tipo/type"
+    "atributo/attribute",
+    "tipo_valor/value_type",
+    "descripcion_valor/value_description",
+    "validar/validate",
+    "construir/build"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 808,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/aria-marcado.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -18063,15 +18108,16 @@
    "para_que_es": "Atributo aria-selected: construir con escapado, validar y tipo de valor.",
    "para_que_en": "aria-selected attribute: build with escaping, validate and value type.",
    "funciones": [
-    "nombre/name",
-    "construir/build",
-    "es_valido/is_valid",
-    "tipo/type"
+    "atributo/attribute",
+    "tipo_valor/value_type",
+    "descripcion_valor/value_description",
+    "validar/validate",
+    "construir/build"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 809,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/aria-seleccionado.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -18085,15 +18131,16 @@
    "para_que_es": "Atributo aria-disabled: construir con escapado, validar y tipo de valor.",
    "para_que_en": "aria-disabled attribute: build with escaping, validate and value type.",
    "funciones": [
-    "nombre/name",
-    "construir/build",
-    "es_valido/is_valid",
-    "tipo/type"
+    "atributo/attribute",
+    "tipo_valor/value_type",
+    "descripcion_valor/value_description",
+    "validar/validate",
+    "construir/build"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 810,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/aria-deshabilitado.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -18107,16 +18154,17 @@
    "para_que_es": "Cuentas de panadería: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 55%).",
    "para_que_en": "Bakery math: price from cost, unit profit and break-even (example parameters: 55% margin).",
    "funciones": [
+    "margen_ejemplo/example_margin",
     "precio_desde_costo/price_from_cost",
-    "costo_desde_precio/cost_from_price",
-    "ganancia_unidad/unit_profit",
-    "punto_equilibrio_unidades/break_even_units",
-    "parametros_ejemplo/example_params"
+    "ganancia_por_unidad/profit_per_unit",
+    "precio_con_margen/price_with_margin",
+    "punto_equilibrio/break_even_units",
+    "ganancia_mensual/monthly_profit"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 811,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/panaderia.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -18130,16 +18178,17 @@
    "para_que_es": "Cuentas de restaurante: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 65%).",
    "para_que_en": "Restaurant math: price from cost, unit profit and break-even (example parameters: 65% margin).",
    "funciones": [
+    "margen_ejemplo/example_margin",
     "precio_desde_costo/price_from_cost",
-    "costo_desde_precio/cost_from_price",
-    "ganancia_unidad/unit_profit",
-    "punto_equilibrio_unidades/break_even_units",
-    "parametros_ejemplo/example_params"
+    "ganancia_por_unidad/profit_per_unit",
+    "precio_con_margen/price_with_margin",
+    "punto_equilibrio/break_even_units",
+    "ganancia_mensual/monthly_profit"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 812,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/restaurante.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -18153,16 +18202,17 @@
    "para_que_es": "Cuentas de cafetería: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 70%).",
    "para_que_en": "Coffee shop math: price from cost, unit profit and break-even (example parameters: 70% margin).",
    "funciones": [
+    "margen_ejemplo/example_margin",
     "precio_desde_costo/price_from_cost",
-    "costo_desde_precio/cost_from_price",
-    "ganancia_unidad/unit_profit",
-    "punto_equilibrio_unidades/break_even_units",
-    "parametros_ejemplo/example_params"
+    "ganancia_por_unidad/profit_per_unit",
+    "precio_con_margen/price_with_margin",
+    "punto_equilibrio/break_even_units",
+    "ganancia_mensual/monthly_profit"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 813,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/cafeteria.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -18176,16 +18226,17 @@
    "para_que_es": "Cuentas de barbería: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 60%).",
    "para_que_en": "Barbershop math: price from cost, unit profit and break-even (example parameters: 60% margin).",
    "funciones": [
+    "margen_ejemplo/example_margin",
     "precio_desde_costo/price_from_cost",
-    "costo_desde_precio/cost_from_price",
-    "ganancia_unidad/unit_profit",
-    "punto_equilibrio_unidades/break_even_units",
-    "parametros_ejemplo/example_params"
+    "ganancia_por_unidad/profit_per_unit",
+    "precio_con_margen/price_with_margin",
+    "punto_equilibrio/break_even_units",
+    "ganancia_mensual/monthly_profit"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 814,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/barberia.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -18199,16 +18250,17 @@
    "para_que_es": "Cuentas de salón de belleza: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 60%).",
    "para_que_en": "Beauty salon math: price from cost, unit profit and break-even (example parameters: 60% margin).",
    "funciones": [
+    "margen_ejemplo/example_margin",
     "precio_desde_costo/price_from_cost",
-    "costo_desde_precio/cost_from_price",
-    "ganancia_unidad/unit_profit",
-    "punto_equilibrio_unidades/break_even_units",
-    "parametros_ejemplo/example_params"
+    "ganancia_por_unidad/profit_per_unit",
+    "precio_con_margen/price_with_margin",
+    "punto_equilibrio/break_even_units",
+    "ganancia_mensual/monthly_profit"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 815,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/salon-belleza.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -18222,16 +18274,17 @@
    "para_que_es": "Cuentas de taller mecánico: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 50%).",
    "para_que_en": "Auto shop math: price from cost, unit profit and break-even (example parameters: 50% margin).",
    "funciones": [
+    "margen_ejemplo/example_margin",
     "precio_desde_costo/price_from_cost",
-    "costo_desde_precio/cost_from_price",
-    "ganancia_unidad/unit_profit",
-    "punto_equilibrio_unidades/break_even_units",
-    "parametros_ejemplo/example_params"
+    "ganancia_por_unidad/profit_per_unit",
+    "precio_con_margen/price_with_margin",
+    "punto_equilibrio/break_even_units",
+    "ganancia_mensual/monthly_profit"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 816,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/taller-mecanico.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -18245,16 +18298,17 @@
    "para_que_es": "Cuentas de lavandería: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 45%).",
    "para_que_en": "Laundromat math: price from cost, unit profit and break-even (example parameters: 45% margin).",
    "funciones": [
+    "margen_ejemplo/example_margin",
     "precio_desde_costo/price_from_cost",
-    "costo_desde_precio/cost_from_price",
-    "ganancia_unidad/unit_profit",
-    "punto_equilibrio_unidades/break_even_units",
-    "parametros_ejemplo/example_params"
+    "ganancia_por_unidad/profit_per_unit",
+    "precio_con_margen/price_with_margin",
+    "punto_equilibrio/break_even_units",
+    "ganancia_mensual/monthly_profit"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 817,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/lavanderia.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -18268,16 +18322,17 @@
    "para_que_es": "Cuentas de farmacia: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 30%).",
    "para_que_en": "Pharmacy math: price from cost, unit profit and break-even (example parameters: 30% margin).",
    "funciones": [
+    "margen_ejemplo/example_margin",
     "precio_desde_costo/price_from_cost",
-    "costo_desde_precio/cost_from_price",
-    "ganancia_unidad/unit_profit",
-    "punto_equilibrio_unidades/break_even_units",
-    "parametros_ejemplo/example_params"
+    "ganancia_por_unidad/profit_per_unit",
+    "precio_con_margen/price_with_margin",
+    "punto_equilibrio/break_even_units",
+    "ganancia_mensual/monthly_profit"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 818,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/farmacia.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -18291,16 +18346,17 @@
    "para_que_es": "Cuentas de ferretería: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 40%).",
    "para_que_en": "Hardware store math: price from cost, unit profit and break-even (example parameters: 40% margin).",
    "funciones": [
+    "margen_ejemplo/example_margin",
     "precio_desde_costo/price_from_cost",
-    "costo_desde_precio/cost_from_price",
-    "ganancia_unidad/unit_profit",
-    "punto_equilibrio_unidades/break_even_units",
-    "parametros_ejemplo/example_params"
+    "ganancia_por_unidad/profit_per_unit",
+    "precio_con_margen/price_with_margin",
+    "punto_equilibrio/break_even_units",
+    "ganancia_mensual/monthly_profit"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 819,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/ferreteria.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -18314,16 +18370,17 @@
    "para_que_es": "Cuentas de colmado: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 25%).",
    "para_que_en": "Grocery store math: price from cost, unit profit and break-even (example parameters: 25% margin).",
    "funciones": [
+    "margen_ejemplo/example_margin",
     "precio_desde_costo/price_from_cost",
-    "costo_desde_precio/cost_from_price",
-    "ganancia_unidad/unit_profit",
-    "punto_equilibrio_unidades/break_even_units",
-    "parametros_ejemplo/example_params"
+    "ganancia_por_unidad/profit_per_unit",
+    "precio_con_margen/price_with_margin",
+    "punto_equilibrio/break_even_units",
+    "ganancia_mensual/monthly_profit"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 820,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/colmado.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -18337,16 +18394,17 @@
    "para_que_es": "Cuentas de tienda de ropa: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 55%).",
    "para_que_en": "Clothing store math: price from cost, unit profit and break-even (example parameters: 55% margin).",
    "funciones": [
+    "margen_ejemplo/example_margin",
     "precio_desde_costo/price_from_cost",
-    "costo_desde_precio/cost_from_price",
-    "ganancia_unidad/unit_profit",
-    "punto_equilibrio_unidades/break_even_units",
-    "parametros_ejemplo/example_params"
+    "ganancia_por_unidad/profit_per_unit",
+    "precio_con_margen/price_with_margin",
+    "punto_equilibrio/break_even_units",
+    "ganancia_mensual/monthly_profit"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 821,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/tienda-ropa.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -18360,16 +18418,17 @@
    "para_que_es": "Cuentas de joyería: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 50%).",
    "para_que_en": "Jewelry store math: price from cost, unit profit and break-even (example parameters: 50% margin).",
    "funciones": [
+    "margen_ejemplo/example_margin",
     "precio_desde_costo/price_from_cost",
-    "costo_desde_precio/cost_from_price",
-    "ganancia_unidad/unit_profit",
-    "punto_equilibrio_unidades/break_even_units",
-    "parametros_ejemplo/example_params"
+    "ganancia_por_unidad/profit_per_unit",
+    "precio_con_margen/price_with_margin",
+    "punto_equilibrio/break_even_units",
+    "ganancia_mensual/monthly_profit"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 822,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/joyeria.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -18383,16 +18442,17 @@
    "para_que_es": "Cuentas de florería: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 60%).",
    "para_que_en": "Flower shop math: price from cost, unit profit and break-even (example parameters: 60% margin).",
    "funciones": [
+    "margen_ejemplo/example_margin",
     "precio_desde_costo/price_from_cost",
-    "costo_desde_precio/cost_from_price",
-    "ganancia_unidad/unit_profit",
-    "punto_equilibrio_unidades/break_even_units",
-    "parametros_ejemplo/example_params"
+    "ganancia_por_unidad/profit_per_unit",
+    "precio_con_margen/price_with_margin",
+    "punto_equilibrio/break_even_units",
+    "ganancia_mensual/monthly_profit"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 823,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/floreria.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -18406,16 +18466,17 @@
    "para_que_es": "Cuentas de gimnasio: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 65%).",
    "para_que_en": "Gym math: price from cost, unit profit and break-even (example parameters: 65% margin).",
    "funciones": [
+    "margen_ejemplo/example_margin",
     "precio_desde_costo/price_from_cost",
-    "costo_desde_precio/cost_from_price",
-    "ganancia_unidad/unit_profit",
-    "punto_equilibrio_unidades/break_even_units",
-    "parametros_ejemplo/example_params"
+    "ganancia_por_unidad/profit_per_unit",
+    "precio_con_margen/price_with_margin",
+    "punto_equilibrio/break_even_units",
+    "ganancia_mensual/monthly_profit"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 824,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/gimnasio.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -18429,16 +18490,17 @@
    "para_que_es": "Cuentas de hotel pequeño: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 60%).",
    "para_que_en": "Small hotel math: price from cost, unit profit and break-even (example parameters: 60% margin).",
    "funciones": [
+    "margen_ejemplo/example_margin",
     "precio_desde_costo/price_from_cost",
-    "costo_desde_precio/cost_from_price",
-    "ganancia_unidad/unit_profit",
-    "punto_equilibrio_unidades/break_even_units",
-    "parametros_ejemplo/example_params"
+    "ganancia_por_unidad/profit_per_unit",
+    "precio_con_margen/price_with_margin",
+    "punto_equilibrio/break_even_units",
+    "ganancia_mensual/monthly_profit"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 825,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/hotel-pequeno.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -18452,16 +18514,17 @@
    "para_que_es": "Cuentas de servicio de limpieza: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 55%).",
    "para_que_en": "Cleaning service math: price from cost, unit profit and break-even (example parameters: 55% margin).",
    "funciones": [
+    "margen_ejemplo/example_margin",
     "precio_desde_costo/price_from_cost",
-    "costo_desde_precio/cost_from_price",
-    "ganancia_unidad/unit_profit",
-    "punto_equilibrio_unidades/break_even_units",
-    "parametros_ejemplo/example_params"
+    "ganancia_por_unidad/profit_per_unit",
+    "precio_con_margen/price_with_margin",
+    "punto_equilibrio/break_even_units",
+    "ganancia_mensual/monthly_profit"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 826,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/servicio-limpieza.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -18475,16 +18538,17 @@
    "para_que_es": "Cuentas de plomería: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 55%).",
    "para_que_en": "Plumbing math: price from cost, unit profit and break-even (example parameters: 55% margin).",
    "funciones": [
+    "margen_ejemplo/example_margin",
     "precio_desde_costo/price_from_cost",
-    "costo_desde_precio/cost_from_price",
-    "ganancia_unidad/unit_profit",
-    "punto_equilibrio_unidades/break_even_units",
-    "parametros_ejemplo/example_params"
+    "ganancia_por_unidad/profit_per_unit",
+    "precio_con_margen/price_with_margin",
+    "punto_equilibrio/break_even_units",
+    "ganancia_mensual/monthly_profit"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 827,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/plomeria.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -18498,16 +18562,17 @@
    "para_que_es": "Cuentas de electricista: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 55%).",
    "para_que_en": "Electrician service math: price from cost, unit profit and break-even (example parameters: 55% margin).",
    "funciones": [
+    "margen_ejemplo/example_margin",
     "precio_desde_costo/price_from_cost",
-    "costo_desde_precio/cost_from_price",
-    "ganancia_unidad/unit_profit",
-    "punto_equilibrio_unidades/break_even_units",
-    "parametros_ejemplo/example_params"
+    "ganancia_por_unidad/profit_per_unit",
+    "precio_con_margen/price_with_margin",
+    "punto_equilibrio/break_even_units",
+    "ganancia_mensual/monthly_profit"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 828,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/electricista.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -18521,16 +18586,17 @@
    "para_que_es": "Cuentas de jardinería: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 50%).",
    "para_que_en": "Landscaping math: price from cost, unit profit and break-even (example parameters: 50% margin).",
    "funciones": [
+    "margen_ejemplo/example_margin",
     "precio_desde_costo/price_from_cost",
-    "costo_desde_precio/cost_from_price",
-    "ganancia_unidad/unit_profit",
-    "punto_equilibrio_unidades/break_even_units",
-    "parametros_ejemplo/example_params"
+    "ganancia_por_unidad/profit_per_unit",
+    "precio_con_margen/price_with_margin",
+    "punto_equilibrio/break_even_units",
+    "ganancia_mensual/monthly_profit"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 829,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/jardineria.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -18544,16 +18610,17 @@
    "para_que_es": "Cuentas de fotografía: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 65%).",
    "para_que_en": "Photography math: price from cost, unit profit and break-even (example parameters: 65% margin).",
    "funciones": [
+    "margen_ejemplo/example_margin",
     "precio_desde_costo/price_from_cost",
-    "costo_desde_precio/cost_from_price",
-    "ganancia_unidad/unit_profit",
-    "punto_equilibrio_unidades/break_even_units",
-    "parametros_ejemplo/example_params"
+    "ganancia_por_unidad/profit_per_unit",
+    "precio_con_margen/price_with_margin",
+    "punto_equilibrio/break_even_units",
+    "ganancia_mensual/monthly_profit"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 830,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/fotografia.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -18567,16 +18634,17 @@
    "para_que_es": "Cuentas de diseño web: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 70%).",
    "para_que_en": "Web design math: price from cost, unit profit and break-even (example parameters: 70% margin).",
    "funciones": [
+    "margen_ejemplo/example_margin",
     "precio_desde_costo/price_from_cost",
-    "costo_desde_precio/cost_from_price",
-    "ganancia_unidad/unit_profit",
-    "punto_equilibrio_unidades/break_even_units",
-    "parametros_ejemplo/example_params"
+    "ganancia_por_unidad/profit_per_unit",
+    "precio_con_margen/price_with_margin",
+    "punto_equilibrio/break_even_units",
+    "ganancia_mensual/monthly_profit"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 831,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/diseno-web.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -18590,16 +18658,17 @@
    "para_que_es": "Cuentas de food truck: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 60%).",
    "para_que_en": "Food truck math: price from cost, unit profit and break-even (example parameters: 60% margin).",
    "funciones": [
+    "margen_ejemplo/example_margin",
     "precio_desde_costo/price_from_cost",
-    "costo_desde_precio/cost_from_price",
-    "ganancia_unidad/unit_profit",
-    "punto_equilibrio_unidades/break_even_units",
-    "parametros_ejemplo/example_params"
+    "ganancia_por_unidad/profit_per_unit",
+    "precio_con_margen/price_with_margin",
+    "punto_equilibrio/break_even_units",
+    "ganancia_mensual/monthly_profit"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 832,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/food-truck.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -18613,16 +18682,17 @@
    "para_que_es": "Cuentas de repostería: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 60%).",
    "para_que_en": "Pastry shop math: price from cost, unit profit and break-even (example parameters: 60% margin).",
    "funciones": [
+    "margen_ejemplo/example_margin",
     "precio_desde_costo/price_from_cost",
-    "costo_desde_precio/cost_from_price",
-    "ganancia_unidad/unit_profit",
-    "punto_equilibrio_unidades/break_even_units",
-    "parametros_ejemplo/example_params"
+    "ganancia_por_unidad/profit_per_unit",
+    "precio_con_margen/price_with_margin",
+    "punto_equilibrio/break_even_units",
+    "ganancia_mensual/monthly_profit"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 833,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/reposteria.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -18636,16 +18706,17 @@
    "para_que_es": "Cuentas de veterinaria: precio desde costo, ganancia por unidad y punto de equilibrio (parámetros de ejemplo: margen 55%).",
    "para_que_en": "Veterinary clinic math: price from cost, unit profit and break-even (example parameters: 55% margin).",
    "funciones": [
+    "margen_ejemplo/example_margin",
     "precio_desde_costo/price_from_cost",
-    "costo_desde_precio/cost_from_price",
-    "ganancia_unidad/unit_profit",
-    "punto_equilibrio_unidades/break_even_units",
-    "parametros_ejemplo/example_params"
+    "ganancia_por_unidad/profit_per_unit",
+    "precio_con_margen/price_with_margin",
+    "punto_equilibrio/break_even_units",
+    "ganancia_mensual/monthly_profit"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 834,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/veterinaria.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -18659,15 +18730,14 @@
    "para_que_es": "Costo de receta por ingredientes y porción, con precio sugerido por margen.",
    "para_que_en": "Recipe cost from ingredients and servings, with margin-based suggested price.",
    "funciones": [
-    "total/total",
-    "por_porcion/per_serving",
-    "precio_sugerido/suggested_price",
-    "ingredientes/ingredient_count"
+    "costo_total/total_cost",
+    "costo_por_porcion/cost_per_serving",
+    "precio_sugerido/suggested_price"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 835,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/costo-receta.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -18681,15 +18751,14 @@
    "para_que_es": "Rendimiento de cocina: peso neto, merma y costo efectivo tras limpiar.",
    "para_que_en": "Kitchen yield: net weight, waste and effective cost after trimming.",
    "funciones": [
-    "neto/net_weight",
+    "peso_neto/net_weight",
     "merma/waste",
-    "costo_efectivo/effective_cost",
-    "rendimiento_pct/yield_percent"
+    "costo_efectivo/effective_cost"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 836,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/rendimiento-cocina.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -18703,15 +18772,14 @@
    "para_que_es": "Ocupación hotelera: porcentaje, habitaciones libres y noches vendidas.",
    "para_que_en": "Hotel occupancy: percent, available rooms and room nights sold.",
    "funciones": [
-    "ocupacion_pct/occupancy_percent",
+    "porcentaje/percent",
     "libres/available",
-    "noches_vendidas/room_nights",
-    "promedio_noches/average_nights"
+    "noches_vendidas/room_nights_sold"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 837,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/ocupacion-hotelera.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -18727,13 +18795,12 @@
    "funciones": [
     "revpar/revpar",
     "ingreso_total/total_revenue",
-    "tarifa_para_meta/rate_for_goal",
-    "ingreso_por_disponible/revenue_per_available"
+    "tarifa_para_revpar/rate_for_revpar"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 838,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/ingreso-por-habitacion.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -18748,14 +18815,13 @@
    "para_que_en": "Customer acquisition cost (CAC), payback and LTV/CAC ratio.",
    "funciones": [
     "cac/cac",
-    "clientes_para_meta/customers_for_goal",
-    "recuperacion_meses/payback_months",
+    "meses_recuperacion/payback_months",
     "razon_ltv_cac/ltv_cac_ratio"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 839,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/costo-adquisicion-cliente.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -18771,13 +18837,12 @@
    "funciones": [
     "ltv/ltv",
     "ltv_con_margen/ltv_with_margin",
-    "valor_anual/annual_value",
-    "meses_para_cac/months_to_cover_cac"
+    "valor_anual/annual_value"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 840,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/valor-vida-cliente.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -18791,15 +18856,14 @@
    "para_que_es": "Rotación de inventario y costo de ventas desde inventario inicial y final.",
    "para_que_en": "Inventory turnover and cost of goods from beginning and ending inventory.",
    "funciones": [
-    "rotacion/turnover",
     "inventario_promedio/average_inventory",
-    "costo_ventas/cost_of_goods",
-    "dias_en_inventario/days_in_inventory"
+    "rotacion/turnover",
+    "costo_ventas/cost_of_goods_sold"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 841,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/rotacion-inventario.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -18815,13 +18879,12 @@
    "funciones": [
     "dias/days",
     "inventario_para_dias/inventory_for_days",
-    "venta_diaria/daily_cost",
-    "cobertura_semanas/weeks_of_cover"
+    "vueltas_por_ano/turns_per_year"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 842,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/dias-inventario.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -18836,14 +18899,13 @@
    "para_que_en": "Shipping cost by weight: base plus per-pound price and handling.",
    "funciones": [
     "costo/cost",
-    "por_libra/per_pound",
-    "con_manejo/with_handling",
-    "gratis_desde/free_from"
+    "costo_sin_manejo/cost_without_handling",
+    "libras_para_presupuesto/pounds_for_budget"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 843,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/costo-envio-peso.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -18859,13 +18921,12 @@
    "funciones": [
     "comision/fee",
     "neto/net",
-    "precio_para_neto/price_for_net",
-    "pct_efectivo/effective_percent"
+    "precio_para_neto/price_for_net"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 844,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/comision-tarjeta.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -18879,15 +18940,14 @@
    "para_que_es": "Descuento por volumen con escalones [cantidad, porcentaje] que tú defines.",
    "para_que_en": "Volume discount with [quantity, percent] tiers you define.",
    "funciones": [
-    "pct/pct",
-    "precio_unitario/unit_price",
+    "porcentaje_para/percent_for",
     "total/total",
     "ahorro/savings"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 845,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/descuento-volumen.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -18902,14 +18962,13 @@
    "para_que_en": "Wholesale price from retail and store margin.",
    "funciones": [
     "mayorista/wholesale",
-    "detalle/retail",
-    "margen_tienda/store_margin",
-    "ganancia_caja/case_profit"
+    "detalle_desde_mayorista/retail_from_wholesale",
+    "ganancia_tienda/store_profit"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 846,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/precio-mayorista.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -18925,13 +18984,12 @@
    "funciones": [
     "mensual/monthly",
     "anual/annual",
-    "por_pie/per_sqft",
-    "pct_de_ventas/percent_of_sales"
+    "porciento_de_ventas/percent_of_sales"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 847,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/alquiler-comercial.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -18947,13 +19005,12 @@
    "funciones": [
     "total/total",
     "cargas/burden",
-    "por_hora/per_hour",
-    "anual/annual"
+    "costo_hora/hourly_cost"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 848,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/costo-empleado.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -18969,13 +19026,12 @@
    "funciones": [
     "tarifa/rate",
     "ingreso/revenue",
-    "horas_para_meta/hours_for_goal",
-    "utilizacion_pct/utilization_percent"
+    "horas_para_meta/hours_for_goal"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 849,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/hora-facturable.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -18989,15 +19045,14 @@
    "para_que_es": "Comisión fija de ejemplo $25 por venta: calcular, total y cuántas ventas para una meta.",
    "para_que_en": "Example flat $25 commission per sale: calculate, total and sales needed for a goal.",
    "funciones": [
-    "calcular/calculate",
-    "ahorro_o_ganancia/savings_or_gain",
-    "parametros_ejemplo/example_params",
-    "resumen/summary"
+    "por_venta/per_sale",
+    "total/total",
+    "ventas_para_meta/sales_for_goal"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 850,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/comision-fija-por-venta.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -19011,15 +19066,14 @@
    "para_que_es": "Comisión escalonada de ejemplo: 5% hasta $5,000, 8% hasta $10,000 y 12% después.",
    "para_que_en": "Example tiered commission: 5% up to $5,000, 8% up to $10,000 and 12% after.",
    "funciones": [
-    "calcular/calculate",
-    "ahorro_o_ganancia/savings_or_gain",
-    "parametros_ejemplo/example_params",
-    "resumen/summary"
+    "comision/commission",
+    "tasa_efectiva/effective_rate",
+    "neto_empresa/company_net"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 851,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/comision-escalonada.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -19033,15 +19087,14 @@
    "para_que_es": "Comisión doble nivel de ejemplo: 10% directo y 3% del equipo.",
    "para_que_en": "Example two-tier commission: 10% direct and 3% from the team.",
    "funciones": [
-    "calcular/calculate",
-    "ahorro_o_ganancia/savings_or_gain",
-    "parametros_ejemplo/example_params",
-    "resumen/summary"
+    "directo/direct",
+    "equipo/team",
+    "total/total"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 852,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/comision-doble-nivel.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -19055,15 +19108,14 @@
    "para_que_es": "Oferta 2x1: cuánto paga el cliente y cuánto ahorra según unidades.",
    "para_que_en": "Buy-one-get-one offer: what the customer pays and saves by units.",
    "funciones": [
-    "calcular/calculate",
-    "ahorro_o_ganancia/savings_or_gain",
-    "parametros_ejemplo/example_params",
-    "resumen/summary"
+    "unidades_pagadas/paid_units",
+    "total/total",
+    "ahorro/savings"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 853,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/oferta-2x1.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -19077,15 +19129,14 @@
    "para_que_es": "Segunda unidad a mitad de precio: total y ahorro por pares.",
    "para_que_en": "Second unit at half price: total and savings per pair.",
    "funciones": [
-    "calcular/calculate",
-    "ahorro_o_ganancia/savings_or_gain",
-    "parametros_ejemplo/example_params",
-    "resumen/summary"
+    "total/total",
+    "ahorro/savings",
+    "precio_promedio/average_price"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 854,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/segunda-mitad-precio.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -19099,15 +19150,14 @@
    "para_que_es": "Descuento por cantidad de ejemplo: 10% desde 5 y 15% desde 10 unidades.",
    "para_que_en": "Example quantity discount: 10% from 5 and 15% from 10 units.",
    "funciones": [
-    "calcular/calculate",
-    "ahorro_o_ganancia/savings_or_gain",
-    "parametros_ejemplo/example_params",
-    "resumen/summary"
+    "porcentaje/percent",
+    "total/total",
+    "ahorro/savings"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 855,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/descuento-cantidad.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -19121,15 +19171,14 @@
    "para_que_es": "Descuento por pronto pago de ejemplo 2/10: pagar 2% menos si paga en 10 días.",
    "para_que_en": "Example early-payment discount 2/10: pay 2% less within 10 days.",
    "funciones": [
-    "calcular/calculate",
-    "ahorro_o_ganancia/savings_or_gain",
-    "parametros_ejemplo/example_params",
-    "resumen/summary"
+    "aplica/applies",
+    "total/total",
+    "ahorro/savings"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 856,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/descuento-pronto-pago.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -19143,15 +19192,14 @@
    "para_que_es": "Recargo tardío de ejemplo: 5% del balance con tope de $25 que tú defines.",
    "para_que_en": "Example late fee: 5% of the balance capped at $25, as you define it.",
    "funciones": [
-    "calcular/calculate",
-    "ahorro_o_ganancia/savings_or_gain",
-    "parametros_ejemplo/example_params",
-    "resumen/summary"
+    "recargo/fee",
+    "total/total",
+    "recargo_sin_tope/fee_without_cap"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 857,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/recargo-tardio.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -19165,15 +19213,14 @@
    "para_que_es": "Precio de paquete con 15% de ejemplo menos que comprar por separado.",
    "para_que_en": "Bundle price at an example 15% less than buying separately.",
    "funciones": [
-    "calcular/calculate",
-    "ahorro_o_ganancia/savings_or_gain",
-    "parametros_ejemplo/example_params",
-    "resumen/summary"
+    "separado/separate",
+    "paquete/bundle",
+    "ahorro/savings"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 858,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/precio-paquete.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -19187,15 +19234,14 @@
    "para_que_es": "Suscripción anual con 20% de ejemplo menos que 12 meses sueltos.",
    "para_que_en": "Annual subscription at an example 20% less than 12 separate months.",
    "funciones": [
-    "calcular/calculate",
-    "ahorro_o_ganancia/savings_or_gain",
-    "parametros_ejemplo/example_params",
-    "resumen/summary"
+    "anual/annual",
+    "ahorro/savings",
+    "mensual_equivalente/monthly_equivalent"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 859,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/suscripcion-anual.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -19209,15 +19255,15 @@
    "para_que_es": "Prueba gratis de ejemplo de 14 días: días restantes y conversión a pago.",
    "para_que_en": "Example 14-day free trial: days left and conversion to paid.",
    "funciones": [
-    "calcular/calculate",
-    "ahorro_o_ganancia/savings_or_gain",
-    "parametros_ejemplo/example_params",
-    "resumen/summary"
+    "dias_prueba/trial_days",
+    "dias_restantes/days_left",
+    "convierte/converts",
+    "tasa_conversion/conversion_rate"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 860,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/prueba-gratis.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -19231,15 +19277,14 @@
    "para_que_es": "Pago por referido de ejemplo: $10 por referido que paga, con tope mensual opcional.",
    "para_que_en": "Example referral payout: $10 per paying referral, with optional monthly cap.",
    "funciones": [
-    "calcular/calculate",
-    "ahorro_o_ganancia/savings_or_gain",
-    "parametros_ejemplo/example_params",
-    "resumen/summary"
+    "por_referido/per_referral",
+    "total/total",
+    "total_con_tope/total_with_cap"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 861,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/pago-referido.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -19253,16 +19298,15 @@
    "para_que_es": "Préstamo a 12 meses: pago mensual, total pagado e intereses con la tasa que pases.",
    "para_que_en": "12-month loan: monthly payment, total paid and interest at the rate you pass in.",
    "funciones": [
+    "meses/months",
     "pago_mensual/monthly_payment",
     "total_pagado/total_paid",
-    "intereses_totales/total_interest",
-    "meses/months",
-    "resumen/summary"
+    "interes_total/total_interest"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 862,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/prestamo-12-meses.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -19276,16 +19320,15 @@
    "para_que_es": "Préstamo a 24 meses: pago mensual, total pagado e intereses con la tasa que pases.",
    "para_que_en": "24-month loan: monthly payment, total paid and interest at the rate you pass in.",
    "funciones": [
+    "meses/months",
     "pago_mensual/monthly_payment",
     "total_pagado/total_paid",
-    "intereses_totales/total_interest",
-    "meses/months",
-    "resumen/summary"
+    "interes_total/total_interest"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 863,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/prestamo-24-meses.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -19299,16 +19342,15 @@
    "para_que_es": "Préstamo a 36 meses: pago mensual, total pagado e intereses con la tasa que pases.",
    "para_que_en": "36-month loan: monthly payment, total paid and interest at the rate you pass in.",
    "funciones": [
+    "meses/months",
     "pago_mensual/monthly_payment",
     "total_pagado/total_paid",
-    "intereses_totales/total_interest",
-    "meses/months",
-    "resumen/summary"
+    "interes_total/total_interest"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 864,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/prestamo-36-meses.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -19322,16 +19364,15 @@
    "para_que_es": "Préstamo a 48 meses: pago mensual, total pagado e intereses con la tasa que pases.",
    "para_que_en": "48-month loan: monthly payment, total paid and interest at the rate you pass in.",
    "funciones": [
+    "meses/months",
     "pago_mensual/monthly_payment",
     "total_pagado/total_paid",
-    "intereses_totales/total_interest",
-    "meses/months",
-    "resumen/summary"
+    "interes_total/total_interest"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 865,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/prestamo-48-meses.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -19345,16 +19386,15 @@
    "para_que_es": "Préstamo a 60 meses: pago mensual, total pagado e intereses con la tasa que pases.",
    "para_que_en": "60-month loan: monthly payment, total paid and interest at the rate you pass in.",
    "funciones": [
+    "meses/months",
     "pago_mensual/monthly_payment",
     "total_pagado/total_paid",
-    "intereses_totales/total_interest",
-    "meses/months",
-    "resumen/summary"
+    "interes_total/total_interest"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 866,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/prestamo-60-meses.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -19368,16 +19408,15 @@
    "para_que_es": "Préstamo a 72 meses: pago mensual, total pagado e intereses con la tasa que pases.",
    "para_que_en": "72-month loan: monthly payment, total paid and interest at the rate you pass in.",
    "funciones": [
+    "meses/months",
     "pago_mensual/monthly_payment",
     "total_pagado/total_paid",
-    "intereses_totales/total_interest",
-    "meses/months",
-    "resumen/summary"
+    "interes_total/total_interest"
    ],
    "estado_real": "implementada-tanda-11",
    "en_catalogo": true,
    "posicion_catalogo": 867,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-11/prestamo-72-meses.brakvo + librerias/tanda-11/pruebas.mjs"
   },
   {
@@ -19397,11 +19436,11 @@
     "intereses_ganados/interest_earned",
     "meses/months"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 868,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/ahorro-6-meses.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 877,
@@ -19420,11 +19459,11 @@
     "intereses_ganados/interest_earned",
     "meses/months"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 869,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/ahorro-12-meses.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 878,
@@ -19443,11 +19482,11 @@
     "intereses_ganados/interest_earned",
     "meses/months"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 870,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/ahorro-24-meses.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 879,
@@ -19466,11 +19505,11 @@
     "intereses_ganados/interest_earned",
     "meses/months"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 871,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/ahorro-36-meses.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 880,
@@ -19489,11 +19528,11 @@
     "intereses_ganados/interest_earned",
     "meses/months"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 872,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/ahorro-60-meses.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 881,
@@ -19511,11 +19550,11 @@
     "meses_cubiertos/months_covered",
     "falta/remaining"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 873,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/fondo-emergencia.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 882,
@@ -19534,11 +19573,11 @@
     "uso_pct/usage_percent",
     "dentro/within_budget"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 874,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/presupuesto-alquiler.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 883,
@@ -19557,11 +19596,11 @@
     "uso_pct/usage_percent",
     "dentro/within_budget"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 875,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/presupuesto-nomina.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 884,
@@ -19580,11 +19619,11 @@
     "uso_pct/usage_percent",
     "dentro/within_budget"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 876,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/presupuesto-mercadeo.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 885,
@@ -19603,11 +19642,11 @@
     "uso_pct/usage_percent",
     "dentro/within_budget"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 877,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/presupuesto-inventario.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 886,
@@ -19626,11 +19665,11 @@
     "uso_pct/usage_percent",
     "dentro/within_budget"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 878,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/presupuesto-servicios.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 887,
@@ -19649,11 +19688,11 @@
     "uso_pct/usage_percent",
     "dentro/within_budget"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 879,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/presupuesto-transporte.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 888,
@@ -19672,11 +19711,11 @@
     "uso_pct/usage_percent",
     "dentro/within_budget"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 880,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/presupuesto-seguros.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 889,
@@ -19695,11 +19734,11 @@
     "uso_pct/usage_percent",
     "dentro/within_budget"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 881,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/presupuesto-equipo.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 890,
@@ -19718,11 +19757,11 @@
     "uso_pct/usage_percent",
     "dentro/within_budget"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 882,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/presupuesto-capacitacion.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 891,
@@ -19741,11 +19780,11 @@
     "uso_pct/usage_percent",
     "dentro/within_budget"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 883,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/presupuesto-impuestos.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 892,
@@ -19764,11 +19803,11 @@
     "uso_pct/usage_percent",
     "dentro/within_budget"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 884,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/presupuesto-mantenimiento.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 893,
@@ -19787,11 +19826,11 @@
     "uso_pct/usage_percent",
     "dentro/within_budget"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 885,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/presupuesto-eventos.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 894,
@@ -19810,11 +19849,11 @@
     "merma_esperada/expected_shrinkage",
     "dias_cobertura/days_of_cover"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 886,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/inventario-perecedero.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 895,
@@ -19833,11 +19872,11 @@
     "merma_esperada/expected_shrinkage",
     "dias_cobertura/days_of_cover"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 887,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/inventario-congelado.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 896,
@@ -19856,11 +19895,11 @@
     "merma_esperada/expected_shrinkage",
     "dias_cobertura/days_of_cover"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 888,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/inventario-seco.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 897,
@@ -19879,11 +19918,11 @@
     "merma_esperada/expected_shrinkage",
     "dias_cobertura/days_of_cover"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 889,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/inventario-ropa.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 898,
@@ -19902,11 +19941,11 @@
     "merma_esperada/expected_shrinkage",
     "dias_cobertura/days_of_cover"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 890,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/inventario-electronica.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 899,
@@ -19925,11 +19964,11 @@
     "merma_esperada/expected_shrinkage",
     "dias_cobertura/days_of_cover"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 891,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/inventario-herramientas.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 900,
@@ -19948,11 +19987,11 @@
     "merma_esperada/expected_shrinkage",
     "dias_cobertura/days_of_cover"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 892,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/inventario-limpieza.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 901,
@@ -19971,11 +20010,11 @@
     "merma_esperada/expected_shrinkage",
     "dias_cobertura/days_of_cover"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 893,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/inventario-oficina.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 902,
@@ -19994,11 +20033,11 @@
     "merma_esperada/expected_shrinkage",
     "dias_cobertura/days_of_cover"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 894,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/inventario-bebidas.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 903,
@@ -20017,11 +20056,11 @@
     "merma_esperada/expected_shrinkage",
     "dias_cobertura/days_of_cover"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 895,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/inventario-cosmeticos.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 904,
@@ -20040,11 +20079,11 @@
     "merma_esperada/expected_shrinkage",
     "dias_cobertura/days_of_cover"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 896,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/inventario-repuestos.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 905,
@@ -20063,11 +20102,11 @@
     "merma_esperada/expected_shrinkage",
     "dias_cobertura/days_of_cover"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 897,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/inventario-mascotas.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 906,
@@ -20086,11 +20125,11 @@
     "horas_periodo/hours_per_period",
     "bruto_periodo/period_gross"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 898,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/nomina-semanal.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 907,
@@ -20109,11 +20148,11 @@
     "horas_periodo/hours_per_period",
     "bruto_periodo/period_gross"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 899,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/nomina-quincenal.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 908,
@@ -20132,11 +20171,11 @@
     "horas_periodo/hours_per_period",
     "bruto_periodo/period_gross"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 900,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/nomina-mensual.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 909,
@@ -20154,11 +20193,11 @@
     "total_semanal/weekly_total",
     "extra_sobre_regular/extra_over_regular"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 901,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/horas-extra.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 910,
@@ -20176,11 +20215,11 @@
     "descuento_percibido_pct/perceived_discount_percent",
     "siguiente_nivel/next_tier"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 902,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/precio-99.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 911,
@@ -20198,11 +20237,11 @@
     "descuento_percibido_pct/perceived_discount_percent",
     "siguiente_nivel/next_tier"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 903,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/precio-redondo.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 912,
@@ -20220,11 +20259,11 @@
     "descuento_percibido_pct/perceived_discount_percent",
     "siguiente_nivel/next_tier"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 904,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/precio-ancla.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 913,
@@ -20242,11 +20281,11 @@
     "descuento_percibido_pct/perceived_discount_percent",
     "siguiente_nivel/next_tier"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 905,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/precio-premium.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 914,
@@ -20265,11 +20304,11 @@
     "tasa_total_pct/total_rate_percent",
     "tasa_ejemplo/example_rate"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 906,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/embudo-correo.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 915,
@@ -20288,11 +20327,11 @@
     "tasa_total_pct/total_rate_percent",
     "tasa_ejemplo/example_rate"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 907,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/embudo-redes.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 916,
@@ -20311,11 +20350,11 @@
     "tasa_total_pct/total_rate_percent",
     "tasa_ejemplo/example_rate"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 908,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/embudo-tienda.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 917,
@@ -20334,11 +20373,11 @@
     "tasa_total_pct/total_rate_percent",
     "tasa_ejemplo/example_rate"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 909,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/embudo-llamadas.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 918,
@@ -20357,11 +20396,11 @@
     "hex/hex",
     "tono/base_hue"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 910,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/paleta-tono-rojo.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 919,
@@ -20380,11 +20419,11 @@
     "hex/hex",
     "tono/base_hue"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 911,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/paleta-tono-naranja.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 920,
@@ -20403,11 +20442,11 @@
     "hex/hex",
     "tono/base_hue"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 912,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/paleta-tono-amarillo.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 921,
@@ -20426,11 +20465,11 @@
     "hex/hex",
     "tono/base_hue"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 913,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/paleta-tono-lima.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 922,
@@ -20449,11 +20488,11 @@
     "hex/hex",
     "tono/base_hue"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 914,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/paleta-tono-verde.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 923,
@@ -20472,11 +20511,11 @@
     "hex/hex",
     "tono/base_hue"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 915,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/paleta-tono-turquesa.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 924,
@@ -20495,11 +20534,11 @@
     "hex/hex",
     "tono/base_hue"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 916,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/paleta-tono-cian.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 925,
@@ -20518,11 +20557,11 @@
     "hex/hex",
     "tono/base_hue"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 917,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/paleta-tono-azul.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 926,
@@ -20541,11 +20580,11 @@
     "hex/hex",
     "tono/base_hue"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 918,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/paleta-tono-violeta.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 927,
@@ -20564,11 +20603,11 @@
     "hex/hex",
     "tono/base_hue"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 919,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/paleta-tono-magenta.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 928,
@@ -20586,11 +20625,11 @@
     "hexes/hexes",
     "desplazamientos/offsets"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 920,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/paleta-complementaria.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 929,
@@ -20608,11 +20647,11 @@
     "hexes/hexes",
     "desplazamientos/offsets"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 921,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/paleta-analoga.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 930,
@@ -20630,11 +20669,11 @@
     "hexes/hexes",
     "desplazamientos/offsets"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 922,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/paleta-triadica.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 931,
@@ -20652,11 +20691,11 @@
     "hexes/hexes",
     "desplazamientos/offsets"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 923,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/paleta-tetradica.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 932,
@@ -20674,11 +20713,11 @@
     "hexes/hexes",
     "desplazamientos/offsets"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 924,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/paleta-dividida.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 933,
@@ -20696,11 +20735,11 @@
     "hexes/hexes",
     "desplazamientos/offsets"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 925,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/paleta-monocromatica.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 934,
@@ -20718,11 +20757,11 @@
     "hexes/hexes",
     "desplazamientos/offsets"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 926,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/paleta-cuadrada.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 935,
@@ -20740,11 +20779,11 @@
     "hexes/hexes",
     "desplazamientos/offsets"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 927,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/paleta-doble-complementaria.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 936,
@@ -20763,11 +20802,11 @@
     "css/css",
     "nombre/name"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 928,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/suavizado-cuadratica-entrada.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 937,
@@ -20786,11 +20825,11 @@
     "css/css",
     "nombre/name"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 929,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/suavizado-cuadratica-salida.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 938,
@@ -20809,11 +20848,11 @@
     "css/css",
     "nombre/name"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 930,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/suavizado-cuadratica-ambas.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 939,
@@ -20832,11 +20871,11 @@
     "css/css",
     "nombre/name"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 931,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/suavizado-cubica-entrada.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 940,
@@ -20855,11 +20894,11 @@
     "css/css",
     "nombre/name"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 932,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/suavizado-cubica-salida.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 941,
@@ -20878,11 +20917,11 @@
     "css/css",
     "nombre/name"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 933,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/suavizado-cubica-ambas.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 942,
@@ -20901,11 +20940,11 @@
     "css/css",
     "nombre/name"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 934,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/efecto-seno-entrada.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 943,
@@ -20924,11 +20963,11 @@
     "css/css",
     "nombre/name"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 935,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/efecto-seno-salida.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 944,
@@ -20947,11 +20986,11 @@
     "css/css",
     "nombre/name"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 936,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/suavizado-seno-ambas.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 945,
@@ -20970,11 +21009,11 @@
     "css/css",
     "nombre/name"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 937,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/suavizado-exponencial-entrada.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 946,
@@ -20993,11 +21032,11 @@
     "css/css",
     "nombre/name"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 938,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/efecto-exponencial-salida.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 947,
@@ -21016,11 +21055,11 @@
     "css/css",
     "nombre/name"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 939,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/efecto-circular-salida.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 948,
@@ -21039,11 +21078,11 @@
     "css/css",
     "nombre/name"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 940,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/efecto-retroceso-salida.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 949,
@@ -21062,11 +21101,11 @@
     "css/css",
     "nombre/name"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 941,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/efecto-rebote-salida.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 950,
@@ -21085,11 +21124,11 @@
     "css/css",
     "nombre/name"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 942,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/suavizado-elastica-salida.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 951,
@@ -21108,11 +21147,11 @@
     "svg/svg",
     "perimetro/perimeter"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 943,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/forma-estrella.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 952,
@@ -21131,11 +21170,11 @@
     "svg/svg",
     "perimetro/perimeter"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 944,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/forma-corazon.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 953,
@@ -21154,11 +21193,11 @@
     "svg/svg",
     "perimetro/perimeter"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 945,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/forma-poligono-regular.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 954,
@@ -21177,11 +21216,11 @@
     "svg/svg",
     "perimetro/perimeter"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 946,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/forma-engranaje.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 955,
@@ -21200,11 +21239,11 @@
     "svg/svg",
     "perimetro/perimeter"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 947,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/forma-flecha.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 956,
@@ -21223,11 +21262,11 @@
     "svg/svg",
     "perimetro/perimeter"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 948,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/forma-rayo.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 957,
@@ -21246,11 +21285,11 @@
     "svg/svg",
     "perimetro/perimeter"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 949,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/forma-gota.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 958,
@@ -21269,11 +21308,11 @@
     "svg/svg",
     "perimetro/perimeter"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 950,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/forma-luna-creciente.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 959,
@@ -21292,11 +21331,11 @@
     "svg/svg",
     "perimetro/perimeter"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 951,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/forma-flor.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 960,
@@ -21315,11 +21354,11 @@
     "svg/svg",
     "perimetro/perimeter"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 952,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/forma-hoja.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 961,
@@ -21338,11 +21377,11 @@
     "svg/svg",
     "perimetro/perimeter"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 953,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/forma-escudo.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 962,
@@ -21361,11 +21400,11 @@
     "svg/svg",
     "perimetro/perimeter"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 954,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/forma-corona.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 963,
@@ -21384,11 +21423,11 @@
     "svg/svg",
     "perimetro/perimeter"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 955,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/forma-diamante.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 964,
@@ -21407,11 +21446,11 @@
     "svg/svg",
     "perimetro/perimeter"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 956,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/forma-espiral.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 965,
@@ -21429,11 +21468,11 @@
     "svg/svg",
     "periodo/period"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 957,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/patron-puntos.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 966,
@@ -21451,11 +21490,11 @@
     "svg/svg",
     "periodo/period"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 958,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/patron-rayas.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 967,
@@ -21473,11 +21512,11 @@
     "svg/svg",
     "periodo/period"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 959,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/patron-cuadricula.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 968,
@@ -21495,11 +21534,11 @@
     "svg/svg",
     "periodo/period"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 960,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/patron-rombos.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 969,
@@ -21517,11 +21556,11 @@
     "svg/svg",
     "periodo/period"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 961,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/patron-hexagonos.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 970,
@@ -21539,11 +21578,11 @@
     "svg/svg",
     "periodo/period"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 962,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/patron-ladrillos.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 971,
@@ -21561,11 +21600,11 @@
     "svg/svg",
     "periodo/period"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 963,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/patron-chevron.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 972,
@@ -21583,11 +21622,11 @@
     "svg/svg",
     "periodo/period"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 964,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/patron-ondas.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 973,
@@ -21605,11 +21644,11 @@
     "svg/svg",
     "periodo/period"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 965,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/patron-cruces.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 974,
@@ -21627,11 +21666,11 @@
     "svg/svg",
     "periodo/period"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 966,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/patron-triangulos.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 975,
@@ -21650,11 +21689,11 @@
     "brillo/shine",
     "atenuacion/attenuation"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-12",
    "en_catalogo": true,
    "posicion_catalogo": 967,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-12/material-oro.brakvo + librerias/tanda-12/pruebas.mjs"
   },
   {
    "prioridad": 976,

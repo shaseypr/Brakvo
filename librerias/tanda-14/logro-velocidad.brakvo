@@ -1,0 +1,71 @@
+// brakvo:es
+// modulo: logro-velocidad | speed-achievement | funciones: umbrales=thresholds, nivel=level, siguiente_meta=next_goal, puntos=points, progreso=progress
+// Logros de velocidad: niveles por retos de velocidad completados con umbrales [1, 5, 20, 60]; puntos acumulados [15, 30, 60, 120] por nivel y progreso hacia la siguiente meta.
+
+funcion umbrales() {
+    retorna [1, 5, 20, 60]
+}
+
+funcion nivel(cantidad) {
+    sea n = 0
+    para u en [1, 5, 20, 60] {
+        si cantidad >= u { n = n + 1 }
+    }
+    retorna n
+}
+
+funcion siguiente_meta(cantidad) {
+    para u en [1, 5, 20, 60] {
+        si cantidad < u { retorna u }
+    }
+    retorna 0
+}
+
+funcion puntos(cantidad) {
+    sea valores = [15, 30, 60, 120]
+    sea total = 0
+    para i en 0..nivel(cantidad) {
+        total = total + valores[i]
+    }
+    retorna total
+}
+
+funcion progreso(cantidad) {
+    sea meta = siguiente_meta(cantidad)
+    si meta == 0 { retorna 100 }
+    sea n = nivel(cantidad)
+    si n == 0 { retorna maximo(0, cantidad * 100.0 / meta) }
+    sea anterior = [1, 5, 20, 60][n - 1]
+    retorna maximo(0, minimo(100, (cantidad - anterior) * 100.0 / (meta - anterior)))
+}
+
+sea thresholds = umbrales
+sea level = nivel
+sea next_goal = siguiente_meta
+sea points = puntos
+sea progress = progreso
+
+prueba "logro-velocidad" {
+    afirma umbrales() == [1, 5, 20, 60]
+    afirma nivel(0) == 0
+    afirma nivel(0) == 0
+    afirma nivel(1) == 1
+    afirma nivel(5) == 2
+    afirma nivel(60) == 4
+    afirma nivel(120) == 4
+    afirma siguiente_meta(0) == 1
+    afirma siguiente_meta(1) == 5
+    afirma siguiente_meta(60) == 0
+    afirma puntos(0) == 0
+    afirma puntos(1) == 15
+    afirma puntos(5) == 45
+    afirma puntos(60) == 225
+    afirma progreso(0) == 0
+    afirma absoluto(progreso(3) - 50) < 0.000001
+    afirma progreso(60) == 100
+    afirma thresholds() == umbrales()
+    afirma level(20) == 3
+    afirma next_goal(20) == 60
+    afirma points(60) == 225
+    afirma progress(60) == 100
+}

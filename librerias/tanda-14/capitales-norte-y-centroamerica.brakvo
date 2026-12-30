@@ -1,0 +1,51 @@
+// brakvo:es
+// modulo: capitales-norte-y-centroamerica | north-and-central-america-capitals | funciones: paises=countries,capital_de=capital_of,cantidad=count,quiz=quiz
+// Capitales reales de Norte y Centroamérica: 10 paises con su capital, busqueda por pais y quiz determinista con semilla.
+
+funcion _indice(semilla, n) {
+    sea s = entero(absoluto(semilla))
+    retorna (s * 37 + 11) % n
+}
+funcion _datos() {
+    retorna [["México", "Ciudad de México"], ["Estados Unidos", "Washington D.C."], ["Canadá", "Ottawa"], ["Guatemala", "Ciudad de Guatemala"], ["Belice", "Belmopán"], ["Honduras", "Tegucigalpa"], ["El Salvador", "San Salvador"], ["Nicaragua", "Managua"], ["Costa Rica", "San José"], ["Panamá", "Ciudad de Panamá"]]
+}
+funcion paises() {
+    sea r = []
+    para par en _datos() { r = r + [par[0]] }
+    retorna r
+}
+funcion capital_de(pais) {
+    para par en _datos() { si par[0] == pais { retorna par[1] } }
+    retorna ""
+}
+funcion cantidad() {
+    retorna largo(_datos())
+}
+funcion quiz(semilla) {
+    sea d = _datos()
+    sea i = _indice(semilla, largo(d))
+    sea pos = entero(absoluto(semilla)) % 3
+    sea opciones = [d[(i + 3) % largo(d)][1], d[(i + 7) % largo(d)][1], d[(i + 5) % largo(d)][1]]
+    opciones[pos] = d[i][1]
+    retorna {"pregunta": "¿Cuál es la capital de " + d[i][0] + "?", "respuesta": d[i][1], "opciones": opciones}
+}
+sea countries = paises
+sea capital_of = capital_de
+sea count = cantidad
+
+prueba "capitales-norte-y-centroamerica" {
+    afirma cantidad() == 10
+    afirma largo(paises()) == 10
+    afirma paises()[0] == "México"
+    afirma capital_de("México") == "Ciudad de México"
+    afirma capital_de("Belice") == "Belmopán"
+    afirma capital_de("Panamá") == "Ciudad de Panamá"
+    afirma capital_de("Narnia") == ""
+    afirma quiz(3)["respuesta"] == "Ottawa"
+    afirma quiz(3)["pregunta"] == "¿Cuál es la capital de Canadá?"
+    afirma quiz(3)["opciones"][0] == "Ottawa"
+    afirma quiz(3) == quiz(3)
+    afirma countries() == paises()
+    afirma capital_of("Estados Unidos") == "Washington D.C."
+    afirma count() == 10
+}

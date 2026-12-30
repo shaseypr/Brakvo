@@ -1,0 +1,42 @@
+// brakvo:es
+// modulo: mision-exploracion | exploration-quest | funciones: objetivo=objective, recompensa_oro=gold_reward, recompensa_experiencia=experience_reward, progreso=progress, faltan=remaining, completada=completed
+// Mision de exploracion: objetivo en lugares descubiertos, recompensas de oro y experiencia, y progreso segun nivel del jugador.
+funcion _nivel(nivel) { retorna maximo(1, entero(nivel)) }
+funcion _r2(v) { retorna entero(v * 100 + 0.5) / 100.0 }
+funcion objetivo(nivel) { retorna 4 + 1 * (_nivel(nivel) - 1) }
+funcion recompensa_oro(nivel) { retorna 45 + 14 * (_nivel(nivel) - 1) }
+funcion recompensa_experiencia(nivel) { retorna 80 + 22 * (_nivel(nivel) - 1) }
+funcion progreso(hecho, nivel) { retorna _r2(maximo(0, minimo(1, hecho * 1.0 / objetivo(nivel)))) }
+funcion faltan(hecho, nivel) { retorna maximo(0, objetivo(nivel) - maximo(0, entero(hecho))) }
+funcion completada(hecho, nivel) { retorna hecho >= objetivo(nivel) }
+
+sea objective = objetivo
+sea gold_reward = recompensa_oro
+sea experience_reward = recompensa_experiencia
+sea progress = progreso
+sea remaining = faltan
+sea completed = completada
+
+prueba "mision-exploracion" {
+    afirma objetivo(1) == 4
+    afirma objetivo(5) == 8
+    afirma objetivo(0) == objetivo(1)
+    afirma recompensa_oro(1) == 45
+    afirma recompensa_oro(5) == 101
+    afirma recompensa_experiencia(1) == 80
+    afirma recompensa_experiencia(5) == 168
+    afirma progreso(0, 1) == 0
+    afirma progreso(2, 1) == 0.5
+    afirma progreso(4, 1) == 1
+    afirma progreso(14, 1) == 1
+    afirma faltan(0, 1) == 4
+    afirma faltan(4, 1) == 0
+    afirma completada(4, 1) == verdadero
+    afirma completada(3, 1) == falso
+    afirma objective(1) == objetivo(1)
+    afirma gold_reward(1) == recompensa_oro(1)
+    afirma experience_reward(1) == recompensa_experiencia(1)
+    afirma progress(0, 1) == progreso(0, 1)
+    afirma remaining(0, 1) == faltan(0, 1)
+    afirma completed(4, 1) == completada(4, 1)
+}

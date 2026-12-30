@@ -1,0 +1,53 @@
+// brakvo:es
+// modulo: botin-mazmorra | dungeon-loot | funciones: premios=prizes, pesos=weights, peso_total=total_weight, probabilidad=probability, valor=value, valor_esperado=expected_value, premio_en_rodada=prize_at_roll
+// Tabla de botin de mazmorra por pesos: probabilidad de cada premio segun su peso, valor en oro de cada uno, valor esperado por apertura y premio segun la rodada (0 a 99).
+funcion _r2(v) { retorna entero(v * 100 + 0.5) / 100.0 }
+funcion _indice(i) { retorna maximo(0, minimo(3, entero(i))) }
+funcion premios() { retorna ["monedas", "llave", "reliquia", "tesoro"] }
+funcion pesos() { retorna [60, 20, 15, 5] }
+funcion peso_total() { retorna 100 }
+funcion probabilidad(indice) { retorna pesos()[_indice(indice)] / 100.0 }
+funcion valor(indice) { sea valores = [15, 80, 240, 900]; retorna valores[_indice(indice)] }
+funcion valor_esperado() {
+    sea suma = 0
+    para i en 0..4 { suma = suma + pesos()[i] * valor(i) }
+    retorna _r2(suma * 1.0 / peso_total())
+}
+funcion premio_en_rodada(rodada) {
+    sea r = maximo(0, minimo(99, entero(rodada)))
+    si r < 60 { retorna premios()[0] }
+    si r < 80 { retorna premios()[1] }
+    si r < 95 { retorna premios()[2] }
+    retorna premios()[3]
+}
+
+sea prizes = premios
+sea weights = pesos
+sea total_weight = peso_total
+sea probability = probabilidad
+sea value = valor
+sea expected_value = valor_esperado
+sea prize_at_roll = premio_en_rodada
+
+prueba "botin-mazmorra" {
+    afirma premios()[0] == "monedas"
+    afirma premios()[3] == "tesoro"
+    afirma pesos() == [60, 20, 15, 5]
+    afirma peso_total() == 100
+    afirma probabilidad(0) == 0.6
+    afirma probabilidad(3) == 0.05
+    afirma absoluto(probabilidad(0) + probabilidad(1) + probabilidad(2) + probabilidad(3) - 1) < 0.000001
+    afirma valor(0) == 15
+    afirma valor(3) == 900
+    afirma valor_esperado() == 106
+    afirma premio_en_rodada(0) == "monedas"
+    afirma premio_en_rodada(60) == "llave"
+    afirma premio_en_rodada(99) == "tesoro"
+    afirma prizes()[0] == premios()[0]
+    afirma weights() == pesos()
+    afirma total_weight() == peso_total()
+    afirma probability(0) == probabilidad(0)
+    afirma value(0) == valor(0)
+    afirma expected_value() == valor_esperado()
+    afirma prize_at_roll(0) == premio_en_rodada(0)
+}

@@ -1,0 +1,60 @@
+// brakvo:es
+// modulo: logro-combate | combat-achievement | funciones: umbrales=thresholds, nivel_alcanzado=level_reached, siguiente_meta=next_goal, puntos=points, falta_para_siguiente=remaining_for_next, progreso_siguiente=next_progress
+// Logros de combate por umbrales [10, 50, 200, 1000]: nivel alcanzado (0 a 4), siguiente meta (0 si ya es maximo), puntos acumulados por nivel [10, 25, 50, 100] y progreso hacia la siguiente.
+funcion _r2(v) { retorna entero(v * 100 + 0.5) / 100.0 }
+funcion umbrales() { retorna [10, 50, 200, 1000] }
+funcion nivel_alcanzado(cantidad) {
+    sea n = 0
+    para i en 0..4 { si cantidad >= umbrales()[i] { n = i + 1 } }
+    retorna n
+}
+funcion siguiente_meta(cantidad) {
+    para i en 0..4 { si cantidad < umbrales()[i] { retorna umbrales()[i] } }
+    retorna 0
+}
+funcion puntos(cantidad) {
+    sea tabla = [0, 10, 35, 85, 185]
+    retorna tabla[nivel_alcanzado(cantidad)]
+}
+funcion falta_para_siguiente(cantidad) {
+    sea meta = siguiente_meta(cantidad)
+    si meta == 0 { retorna 0 }
+    retorna meta - maximo(0, entero(cantidad))
+}
+funcion progreso_siguiente(cantidad) {
+    sea meta = siguiente_meta(cantidad)
+    si meta == 0 { retorna 1 }
+    retorna _r2(maximo(0, minimo(1, cantidad * 1.0 / meta)))
+}
+
+sea thresholds = umbrales
+sea level_reached = nivel_alcanzado
+sea next_goal = siguiente_meta
+sea points = puntos
+sea remaining_for_next = falta_para_siguiente
+sea next_progress = progreso_siguiente
+
+prueba "logro-combate" {
+    afirma umbrales() == [10, 50, 200, 1000]
+    afirma nivel_alcanzado(0) == 0
+    afirma nivel_alcanzado(10) == 1
+    afirma nivel_alcanzado(49) == 1
+    afirma nivel_alcanzado(1000) == 4
+    afirma nivel_alcanzado(1500) == 4
+    afirma siguiente_meta(0) == 10
+    afirma siguiente_meta(10) == 50
+    afirma siguiente_meta(1000) == 0
+    afirma puntos(0) == 0
+    afirma puntos(10) == 10
+    afirma puntos(1000) == 185
+    afirma falta_para_siguiente(0) == 10
+    afirma falta_para_siguiente(1000) == 0
+    afirma progreso_siguiente(0) == 0
+    afirma progreso_siguiente(1000) == 1
+    afirma thresholds() == umbrales()
+    afirma level_reached(10) == nivel_alcanzado(10)
+    afirma next_goal(0) == siguiente_meta(0)
+    afirma points(0) == puntos(0)
+    afirma remaining_for_next(0) == falta_para_siguiente(0)
+    afirma next_progress(0) == progreso_siguiente(0)
+}

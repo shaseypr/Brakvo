@@ -1,0 +1,42 @@
+// brakvo:es
+// modulo: hechizo-viento | wind-spell | funciones: dano=damage, costo_mana=mana_cost, dano_continuo=damage_over_time, duracion_efecto=effect_duration, dano_total=total_damage, dps=dps
+// Hechizo de viento: dano por nivel contra resistencia (porcentaje 0-90), costo de mana, efecto continuo de rafaga que desplaza y DPS contando lanzamiento de 0.7s mas el efecto.
+funcion _nivel(nivel) { retorna maximo(1, entero(nivel)) }
+funcion _r2(v) { retorna entero(v * 100 + 0.5) / 100.0 }
+funcion _bruto(nivel) { retorna 24 + 5 * (_nivel(nivel) - 1) }
+funcion dano(nivel, resistencia) {
+    sea r = maximo(0, minimo(90, resistencia))
+    retorna maximo(1, _r2(_bruto(nivel) * (1 - r / 100.0)))
+}
+funcion costo_mana(nivel) { retorna 9 + 1 * (_nivel(nivel) - 1) }
+funcion dano_continuo(nivel) { retorna _r2(_bruto(nivel) * 0.06) }
+funcion duracion_efecto() { retorna 3 }
+funcion dano_total(nivel, resistencia) { retorna _r2(dano(nivel, resistencia) + dano_continuo(nivel) * 3) }
+funcion dps(nivel, resistencia) { retorna _r2(dano_total(nivel, resistencia) / (0.7 + 3)) }
+
+sea damage = dano
+sea mana_cost = costo_mana
+sea damage_over_time = dano_continuo
+sea effect_duration = duracion_efecto
+sea total_damage = dano_total
+
+prueba "hechizo-viento" {
+    afirma dano(1, 0) == 24
+    afirma dano(1, 50) == 12
+    afirma dano(5, 0) == 44
+    afirma dano(5, 0) > dano(1, 0)
+    afirma dano(0, 0) == dano(1, 0)
+    afirma dano(1, 999) == 2.4
+    afirma costo_mana(1) == 9
+    afirma costo_mana(5) == 13
+    afirma dano_continuo(1) == 1.44
+    afirma duracion_efecto() == 3
+    afirma dano_total(1, 0) == 28.32
+    afirma dano_total(1, 0) > dano(1, 0)
+    afirma dps(1, 0) == 7.65
+    afirma damage(1, 0) == dano(1, 0)
+    afirma mana_cost(1) == costo_mana(1)
+    afirma damage_over_time(1) == dano_continuo(1)
+    afirma effect_duration() == duracion_efecto()
+    afirma total_damage(1, 0) == dano_total(1, 0)
+}

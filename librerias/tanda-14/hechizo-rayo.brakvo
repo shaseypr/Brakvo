@@ -1,0 +1,42 @@
+// brakvo:es
+// modulo: hechizo-rayo | lightning-spell | funciones: dano=damage, costo_mana=mana_cost, dano_continuo=damage_over_time, duracion_efecto=effect_duration, dano_total=total_damage, dps=dps
+// Hechizo de rayo: dano por nivel contra resistencia (porcentaje 0-90), costo de mana, efecto continuo de descarga que salta entre enemigos y DPS contando lanzamiento de 0.8s mas el efecto.
+funcion _nivel(nivel) { retorna maximo(1, entero(nivel)) }
+funcion _r2(v) { retorna entero(v * 100 + 0.5) / 100.0 }
+funcion _bruto(nivel) { retorna 38 + 7 * (_nivel(nivel) - 1) }
+funcion dano(nivel, resistencia) {
+    sea r = maximo(0, minimo(90, resistencia))
+    retorna maximo(1, _r2(_bruto(nivel) * (1 - r / 100.0)))
+}
+funcion costo_mana(nivel) { retorna 16 + 3 * (_nivel(nivel) - 1) }
+funcion dano_continuo(nivel) { retorna _r2(_bruto(nivel) * 0.05) }
+funcion duracion_efecto() { retorna 2 }
+funcion dano_total(nivel, resistencia) { retorna _r2(dano(nivel, resistencia) + dano_continuo(nivel) * 2) }
+funcion dps(nivel, resistencia) { retorna _r2(dano_total(nivel, resistencia) / (0.8 + 2)) }
+
+sea damage = dano
+sea mana_cost = costo_mana
+sea damage_over_time = dano_continuo
+sea effect_duration = duracion_efecto
+sea total_damage = dano_total
+
+prueba "hechizo-rayo" {
+    afirma dano(1, 0) == 38
+    afirma dano(1, 50) == 19
+    afirma dano(5, 0) == 66
+    afirma dano(5, 0) > dano(1, 0)
+    afirma dano(0, 0) == dano(1, 0)
+    afirma dano(1, 999) == 3.8
+    afirma costo_mana(1) == 16
+    afirma costo_mana(5) == 28
+    afirma dano_continuo(1) == 1.9
+    afirma duracion_efecto() == 2
+    afirma dano_total(1, 0) == 41.8
+    afirma dano_total(1, 0) > dano(1, 0)
+    afirma dps(1, 0) == 14.93
+    afirma damage(1, 0) == dano(1, 0)
+    afirma mana_cost(1) == costo_mana(1)
+    afirma damage_over_time(1) == dano_continuo(1)
+    afirma effect_duration() == duracion_efecto()
+    afirma total_damage(1, 0) == dano_total(1, 0)
+}

@@ -1,0 +1,46 @@
+// brakvo:es
+// modulo: municipios-este-pr | east-pr-municipalities | funciones: lista=list,cantidad=count,existe=exists,quiz=quiz
+// Municipios reales de la region este de Puerto Rico: lista, busqueda por nombre y quiz determinista con semilla (distractores de otras regiones).
+
+funcion _indice(semilla, n) {
+    sea s = entero(absoluto(semilla))
+    retorna (s * 37 + 11) % n
+}
+funcion lista() {
+    retorna ["Caguas", "Humacao", "Fajardo", "Río Grande", "Luquillo", "Ceiba", "Naguabo", "Yabucoa", "Las Piedras", "Juncos"]
+}
+funcion cantidad() {
+    retorna largo(lista())
+}
+funcion existe(nombre) {
+    para m en lista() { si m == nombre { retorna verdadero } }
+    retorna falso
+}
+funcion quiz(semilla) {
+    sea d = lista()
+    sea i = _indice(semilla, largo(d))
+    sea pos = entero(absoluto(semilla)) % 3
+    sea opciones = ["Mayagüez", "Arecibo", d[(i + 4) % largo(d)]]
+    opciones[pos] = d[i]
+    retorna {"pregunta": "¿Cuál de estos municipios pertenece a la región este de Puerto Rico?", "respuesta": d[i], "opciones": opciones}
+}
+sea list = lista
+sea count = cantidad
+sea exists = existe
+
+prueba "municipios-este-pr" {
+    afirma cantidad() == 10
+    afirma lista()[0] == "Caguas"
+    afirma lista()[9] == "Juncos"
+    afirma existe("Caguas")
+    afirma existe("Ceiba")
+    afirma existe("Mayagüez") == falso
+    afirma existe("Narnia") == falso
+    afirma quiz(5)["respuesta"] == "Naguabo"
+    afirma quiz(5)["opciones"][2] == "Naguabo"
+    afirma existe(quiz(5)["respuesta"])
+    afirma quiz(5) == quiz(5)
+    afirma list() == lista()
+    afirma count() == 10
+    afirma exists("Fajardo")
+}

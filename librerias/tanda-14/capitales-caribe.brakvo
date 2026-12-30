@@ -1,0 +1,51 @@
+// brakvo:es
+// modulo: capitales-caribe | caribbean-capitals | funciones: paises=countries,capital_de=capital_of,cantidad=count,quiz=quiz
+// Capitales reales de el Caribe: 10 paises con su capital, busqueda por pais y quiz determinista con semilla.
+
+funcion _indice(semilla, n) {
+    sea s = entero(absoluto(semilla))
+    retorna (s * 37 + 11) % n
+}
+funcion _datos() {
+    retorna [["Cuba", "La Habana"], ["República Dominicana", "Santo Domingo"], ["Puerto Rico", "San Juan"], ["Jamaica", "Kingston"], ["Haití", "Puerto Príncipe"], ["Bahamas", "Nasáu"], ["Trinidad y Tobago", "Puerto España"], ["Barbados", "Bridgetown"], ["Santa Lucía", "Castries"], ["Granada", "Saint George's"]]
+}
+funcion paises() {
+    sea r = []
+    para par en _datos() { r = r + [par[0]] }
+    retorna r
+}
+funcion capital_de(pais) {
+    para par en _datos() { si par[0] == pais { retorna par[1] } }
+    retorna ""
+}
+funcion cantidad() {
+    retorna largo(_datos())
+}
+funcion quiz(semilla) {
+    sea d = _datos()
+    sea i = _indice(semilla, largo(d))
+    sea pos = entero(absoluto(semilla)) % 3
+    sea opciones = [d[(i + 3) % largo(d)][1], d[(i + 7) % largo(d)][1], d[(i + 5) % largo(d)][1]]
+    opciones[pos] = d[i][1]
+    retorna {"pregunta": "¿Cuál es la capital de " + d[i][0] + "?", "respuesta": d[i][1], "opciones": opciones}
+}
+sea countries = paises
+sea capital_of = capital_de
+sea count = cantidad
+
+prueba "capitales-caribe" {
+    afirma cantidad() == 10
+    afirma largo(paises()) == 10
+    afirma paises()[0] == "Cuba"
+    afirma capital_de("Cuba") == "La Habana"
+    afirma capital_de("Haití") == "Puerto Príncipe"
+    afirma capital_de("Granada") == "Saint George's"
+    afirma capital_de("Narnia") == ""
+    afirma quiz(3)["respuesta"] == "San Juan"
+    afirma quiz(3)["pregunta"] == "¿Cuál es la capital de Puerto Rico?"
+    afirma quiz(3)["opciones"][0] == "San Juan"
+    afirma quiz(3) == quiz(3)
+    afirma countries() == paises()
+    afirma capital_of("República Dominicana") == "Santo Domingo"
+    afirma count() == 10
+}

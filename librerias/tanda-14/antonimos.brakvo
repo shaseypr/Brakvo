@@ -1,0 +1,41 @@
+// brakvo:es
+// modulo: antonimos | antonyms | funciones: pares=pairs, antonimo_de=antonym_of, quiz=quiz, verificar=check
+// Antónimos en español: 10 pares opuestos reales, consulta en ambas direcciones y quiz determinista con semilla.
+
+funcion pares() {
+    retorna [["grande", "pequeño"], ["alto", "bajo"], ["rápido", "lento"], ["caliente", "frío"], ["día", "noche"], ["arriba", "abajo"], ["abierto", "cerrado"], ["feliz", "triste"], ["nuevo", "viejo"], ["cerca", "lejos"]]
+}
+funcion antonimo_de(palabra) {
+    sea lista = pares()
+    para i en 0..largo(lista) {
+        si lista[i][0] == palabra { retorna lista[i][1] }
+        si lista[i][1] == palabra { retorna lista[i][0] }
+    }
+    retorna ""
+}
+funcion quiz(semilla) {
+    sea lista = pares()
+    sea i = ((entero(semilla) * 7 + 3) % 10 + 10) % 10
+    retorna {"pregunta": lista[i][0], "respuesta": lista[i][1], "opciones": [lista[i][1], lista[(i + 3) % 10][1], lista[(i + 6) % 10][1]]}
+}
+funcion verificar(semilla, respuesta) {
+    retorna quiz(semilla)["respuesta"] == respuesta
+}
+sea pairs = pares
+sea antonym_of = antonimo_de
+sea check = verificar
+
+prueba "antonimos" {
+    afirma largo(pares()) == 10
+    afirma pares()[0] == ["grande", "pequeño"]
+    afirma pares()[9] == ["cerca", "lejos"]
+    afirma antonimo_de("grande") == "pequeño" && antonimo_de("pequeño") == "grande"
+    afirma antonimo_de("caliente") == "frío" && antonimo_de("noche") == "día"
+    afirma antonimo_de("xyz-no-existe") == ""
+    afirma quiz(5)["respuesta"] == antonimo_de(quiz(5)["pregunta"])
+    afirma largo(quiz(5)["opciones"]) == 3 && quiz(5)["opciones"][0] == quiz(5)["respuesta"]
+    afirma quiz(5)["opciones"][1] != quiz(5)["respuesta"] && quiz(5)["opciones"][2] != quiz(5)["respuesta"] && quiz(5)["opciones"][1] != quiz(5)["opciones"][2]
+    afirma verificar(5, quiz(5)["respuesta"]) && verificar(5, "xyz") == falso
+    afirma quiz(-3)["respuesta"] == antonimo_de(quiz(-3)["pregunta"])
+    afirma largo(pairs()) == 10 && antonym_of("alto") == "bajo" && check(5, quiz(5)["respuesta"])
+}

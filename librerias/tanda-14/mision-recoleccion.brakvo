@@ -1,0 +1,42 @@
+// brakvo:es
+// modulo: mision-recoleccion | gathering-quest | funciones: objetivo=objective, recompensa_oro=gold_reward, recompensa_experiencia=experience_reward, progreso=progress, faltan=remaining, completada=completed
+// Mision de recoleccion: objetivo en objetos recogidos, recompensas de oro y experiencia, y progreso segun nivel del jugador.
+funcion _nivel(nivel) { retorna maximo(1, entero(nivel)) }
+funcion _r2(v) { retorna entero(v * 100 + 0.5) / 100.0 }
+funcion objetivo(nivel) { retorna 8 + 2 * (_nivel(nivel) - 1) }
+funcion recompensa_oro(nivel) { retorna 30 + 10 * (_nivel(nivel) - 1) }
+funcion recompensa_experiencia(nivel) { retorna 45 + 15 * (_nivel(nivel) - 1) }
+funcion progreso(hecho, nivel) { retorna _r2(maximo(0, minimo(1, hecho * 1.0 / objetivo(nivel)))) }
+funcion faltan(hecho, nivel) { retorna maximo(0, objetivo(nivel) - maximo(0, entero(hecho))) }
+funcion completada(hecho, nivel) { retorna hecho >= objetivo(nivel) }
+
+sea objective = objetivo
+sea gold_reward = recompensa_oro
+sea experience_reward = recompensa_experiencia
+sea progress = progreso
+sea remaining = faltan
+sea completed = completada
+
+prueba "mision-recoleccion" {
+    afirma objetivo(1) == 8
+    afirma objetivo(5) == 16
+    afirma objetivo(0) == objetivo(1)
+    afirma recompensa_oro(1) == 30
+    afirma recompensa_oro(5) == 70
+    afirma recompensa_experiencia(1) == 45
+    afirma recompensa_experiencia(5) == 105
+    afirma progreso(0, 1) == 0
+    afirma progreso(4, 1) == 0.5
+    afirma progreso(8, 1) == 1
+    afirma progreso(18, 1) == 1
+    afirma faltan(0, 1) == 8
+    afirma faltan(8, 1) == 0
+    afirma completada(8, 1) == verdadero
+    afirma completada(7, 1) == falso
+    afirma objective(1) == objetivo(1)
+    afirma gold_reward(1) == recompensa_oro(1)
+    afirma experience_reward(1) == recompensa_experiencia(1)
+    afirma progress(0, 1) == progreso(0, 1)
+    afirma remaining(0, 1) == faltan(0, 1)
+    afirma completed(8, 1) == completada(8, 1)
+}

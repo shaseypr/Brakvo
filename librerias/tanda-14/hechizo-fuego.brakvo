@@ -1,0 +1,42 @@
+// brakvo:es
+// modulo: hechizo-fuego | fire-spell | funciones: dano=damage, costo_mana=mana_cost, dano_continuo=damage_over_time, duracion_efecto=effect_duration, dano_total=total_damage, dps=dps
+// Hechizo de fuego: dano por nivel contra resistencia (porcentaje 0-90), costo de mana, efecto continuo de quemadura y DPS contando lanzamiento de 1.5s mas el efecto.
+funcion _nivel(nivel) { retorna maximo(1, entero(nivel)) }
+funcion _r2(v) { retorna entero(v * 100 + 0.5) / 100.0 }
+funcion _bruto(nivel) { retorna 30 + 6 * (_nivel(nivel) - 1) }
+funcion dano(nivel, resistencia) {
+    sea r = maximo(0, minimo(90, resistencia))
+    retorna maximo(1, _r2(_bruto(nivel) * (1 - r / 100.0)))
+}
+funcion costo_mana(nivel) { retorna 12 + 2 * (_nivel(nivel) - 1) }
+funcion dano_continuo(nivel) { retorna _r2(_bruto(nivel) * 0.15) }
+funcion duracion_efecto() { retorna 4 }
+funcion dano_total(nivel, resistencia) { retorna _r2(dano(nivel, resistencia) + dano_continuo(nivel) * 4) }
+funcion dps(nivel, resistencia) { retorna _r2(dano_total(nivel, resistencia) / (1.5 + 4)) }
+
+sea damage = dano
+sea mana_cost = costo_mana
+sea damage_over_time = dano_continuo
+sea effect_duration = duracion_efecto
+sea total_damage = dano_total
+
+prueba "hechizo-fuego" {
+    afirma dano(1, 0) == 30
+    afirma dano(1, 50) == 15
+    afirma dano(5, 0) == 54
+    afirma dano(5, 0) > dano(1, 0)
+    afirma dano(0, 0) == dano(1, 0)
+    afirma dano(1, 999) == 3
+    afirma costo_mana(1) == 12
+    afirma costo_mana(5) == 20
+    afirma dano_continuo(1) == 4.5
+    afirma duracion_efecto() == 4
+    afirma dano_total(1, 0) == 48
+    afirma dano_total(1, 0) > dano(1, 0)
+    afirma dps(1, 0) == 8.73
+    afirma damage(1, 0) == dano(1, 0)
+    afirma mana_cost(1) == costo_mana(1)
+    afirma damage_over_time(1) == dano_continuo(1)
+    afirma effect_duration() == duracion_efecto()
+    afirma total_damage(1, 0) == dano_total(1, 0)
+}

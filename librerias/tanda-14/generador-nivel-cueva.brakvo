@@ -1,0 +1,84 @@
+// brakvo:es
+// modulo: generador-nivel-cueva | cave-level-generator | funciones: celda=cell, mapa=map, conteo=count_tile, dificultad=difficulty, recursos=resources
+// Generador de niveles de cueva con semilla reproducible (. suelo, # pared, A agua, C cristal, O oro); la misma semilla siempre da el mismo mapa.
+
+funcion _valor(semilla, x, y) {
+    sea s = ((entero(semilla) % 997) + 997) % 997
+    retorna (s * 73 + x * 37 + y * 91 + x * y * 13) % 100
+}
+
+funcion celda(semilla, x, y) {
+    sea v = _valor(semilla, x, y)
+    si v < 55 { retorna "." }
+    si v < 82 { retorna "#" }
+    si v < 90 { retorna "A" }
+    si v < 97 { retorna "C" }
+    retorna "O"
+}
+
+funcion mapa(semilla, ancho, alto) {
+    sea a = maximo(1, minimo(50, entero(ancho)))
+    sea h = maximo(1, minimo(50, entero(alto)))
+    sea filas = []
+    para y en 0..h {
+        sea fila = ""
+        para x en 0..a {
+            fila = fila + celda(semilla, x, y)
+        }
+        filas = agregar(filas, fila)
+    }
+    retorna filas
+}
+
+funcion conteo(semilla, ancho, alto, simbolo) {
+    sea a = maximo(1, minimo(50, entero(ancho)))
+    sea h = maximo(1, minimo(50, entero(alto)))
+    sea n = 0
+    para y en 0..h {
+        para x en 0..a {
+            si celda(semilla, x, y) == simbolo { n = n + 1 }
+        }
+    }
+    retorna n
+}
+
+funcion dificultad(semilla, ancho, alto) {
+    sea a = maximo(1, minimo(50, entero(ancho)))
+    sea h = maximo(1, minimo(50, entero(alto)))
+    sea obstaculos = 0
+    para y en 0..h {
+        para x en 0..a {
+            si celda(semilla, x, y) == "#" || celda(semilla, x, y) == "A" { obstaculos = obstaculos + 1 }
+        }
+    }
+    retorna entero(obstaculos * 100.0 / (a * h))
+}
+
+funcion recursos(semilla, ancho, alto) {
+    retorna {"cristales": conteo(semilla, ancho, alto, "C"), "oro": conteo(semilla, ancho, alto, "O"), "agua": conteo(semilla, ancho, alto, "A")}
+}
+
+sea cell = celda
+sea map = mapa
+sea count_tile = conteo
+sea difficulty = dificultad
+sea resources = recursos
+
+prueba "generador-nivel-cueva" {
+    afirma mapa(7, 6, 5) == mapa(7, 6, 5)
+    afirma mapa(7, 6, 5) != mapa(8, 6, 5)
+    afirma largo(mapa(7, 6, 5)) == 5
+    afirma largo(mapa(7, 6, 5)[0]) == 6
+    afirma celda(7, 0, 0) == mapa(7, 6, 5)[0][0]
+    afirma celda(7, 5, 4) == mapa(7, 6, 5)[4][5]
+    afirma conteo(7, 6, 5, ".") + conteo(7, 6, 5, "#") + conteo(7, 6, 5, "A") + conteo(7, 6, 5, "C") + conteo(7, 6, 5, "O") == 30
+    afirma conteo(7, 6, 5, "?") == 0
+    afirma dificultad(7, 6, 5) >= 0 && dificultad(7, 6, 5) <= 100
+    afirma recursos(7, 6, 5)["cristales"] + recursos(7, 6, 5)["oro"] + recursos(7, 6, 5)["agua"] <= 30
+    afirma largo(mapa(3, 1, 1)) == 1 && largo(mapa(3, 1, 1)[0]) == 1
+    afirma cell(7, 0, 0) == celda(7, 0, 0)
+    afirma map(7, 6, 5) == mapa(7, 6, 5)
+    afirma count_tile(7, 6, 5, ".") == conteo(7, 6, 5, ".")
+    afirma difficulty(7, 6, 5) == dificultad(7, 6, 5)
+    afirma resources(7, 6, 5)["cristales"] == recursos(7, 6, 5)["cristales"]
+}

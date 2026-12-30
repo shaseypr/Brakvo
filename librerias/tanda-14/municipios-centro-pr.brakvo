@@ -1,0 +1,46 @@
+// brakvo:es
+// modulo: municipios-centro-pr | central-pr-municipalities | funciones: lista=list,cantidad=count,existe=exists,quiz=quiz
+// Municipios reales de la region centro de Puerto Rico: lista, busqueda por nombre y quiz determinista con semilla (distractores de otras regiones).
+
+funcion _indice(semilla, n) {
+    sea s = entero(absoluto(semilla))
+    retorna (s * 37 + 11) % n
+}
+funcion lista() {
+    retorna ["Utuado", "Adjuntas", "Jayuya", "Ciales", "Morovis", "Corozal", "Naranjito", "Barranquitas", "Orocovis", "Villalba"]
+}
+funcion cantidad() {
+    retorna largo(lista())
+}
+funcion existe(nombre) {
+    para m en lista() { si m == nombre { retorna verdadero } }
+    retorna falso
+}
+funcion quiz(semilla) {
+    sea d = lista()
+    sea i = _indice(semilla, largo(d))
+    sea pos = entero(absoluto(semilla)) % 3
+    sea opciones = ["San Juan", "Ponce", d[(i + 4) % largo(d)]]
+    opciones[pos] = d[i]
+    retorna {"pregunta": "¿Cuál de estos municipios pertenece a la región centro de Puerto Rico?", "respuesta": d[i], "opciones": opciones}
+}
+sea list = lista
+sea count = cantidad
+sea exists = existe
+
+prueba "municipios-centro-pr" {
+    afirma cantidad() == 10
+    afirma lista()[0] == "Utuado"
+    afirma lista()[9] == "Villalba"
+    afirma existe("Utuado")
+    afirma existe("Corozal")
+    afirma existe("San Juan") == falso
+    afirma existe("Narnia") == falso
+    afirma quiz(5)["respuesta"] == "Naranjito"
+    afirma quiz(5)["opciones"][2] == "Naranjito"
+    afirma existe(quiz(5)["respuesta"])
+    afirma quiz(5) == quiz(5)
+    afirma list() == lista()
+    afirma count() == 10
+    afirma exists("Jayuya")
+}

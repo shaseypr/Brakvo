@@ -1,0 +1,30 @@
+// brakvo:es
+// modulo: comercio-nomina-horas-extra | shop-overtime-pay | funciones: horas_extra=overtime_hours, tarifa_extra=overtime_rate, pago_semana=weekly_pay, costo_extra_equipo=team_overtime_cost
+// Nomina de tienda con horas extra: las horas sobre el umbral semanal (ej. 40) se pagan a tarifa por multiplicador (ej. 1.5 tiempo y medio, 2 doble). pago_semana = horas normales por tarifa + horas extra por tarifa extra.
+funcion horas_extra(horas_semana, umbral) {
+    si horas_semana <= umbral { retorna 0 }
+    retorna horas_semana - umbral
+}
+funcion tarifa_extra(tarifa, multiplicador) { retorna tarifa * multiplicador }
+funcion pago_semana(horas_semana, tarifa, umbral, multiplicador) {
+    sea normales = minimo(horas_semana, umbral)
+    retorna normales * tarifa + horas_extra(horas_semana, umbral) * tarifa_extra(tarifa, multiplicador)
+}
+funcion costo_extra_equipo(empleados, horas_extra_cada, tarifa, multiplicador) {
+    retorna empleados * horas_extra_cada * tarifa_extra(tarifa, multiplicador)
+}
+sea overtime_hours = horas_extra
+sea overtime_rate = tarifa_extra
+sea weekly_pay = pago_semana
+sea team_overtime_cost = costo_extra_equipo
+prueba "comercio-nomina-horas-extra" {
+    afirma horas_extra(45, 40) == 5
+    afirma horas_extra(38, 40) == 0
+    afirma tarifa_extra(10, 1.5) == 15
+    afirma pago_semana(45, 10, 40, 1.5) == 475
+    afirma pago_semana(40, 10, 40, 1.5) == 400
+    afirma pago_semana(50, 12, 40, 2) == 720
+    afirma costo_extra_equipo(3, 5, 10, 1.5) == 225
+    afirma weekly_pay(45, 10, 40, 1.5) == 475
+    afirma overtime_hours(44, 40) == 4
+}

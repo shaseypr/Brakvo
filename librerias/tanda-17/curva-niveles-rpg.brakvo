@@ -1,0 +1,35 @@
+// brakvo:es
+// modulo: curva-niveles-rpg | rpg-level-curve | funciones: xp_para_nivel=xp_for_level, xp_siguiente=xp_to_next, nivel_desde_xp=level_from_xp, progreso_porcentaje=progress_percent
+// Curva RPG cuadratica: xp acumulada para llegar a un nivel = base*(nivel-1)^2 (nivel 1 = 0). xp_siguiente = base*(2*nivel-1). nivel_desde_xp busca el nivel mas alto alcanzado. progreso_porcentaje = avance dentro del nivel actual.
+funcion xp_para_nivel(nivel, base) {
+    retorna base * (nivel - 1) * (nivel - 1)
+}
+funcion xp_siguiente(nivel, base) { retorna base * (2 * nivel - 1) }
+funcion nivel_desde_xp(xp, base) {
+    sea nivel = 1
+    mientras xp_para_nivel(nivel + 1, base) <= xp { nivel = nivel + 1 }
+    retorna nivel
+}
+funcion progreso_porcentaje(xp, nivel, base) {
+    retorna (xp - xp_para_nivel(nivel, base)) / xp_siguiente(nivel, base) * 100
+}
+sea xp_for_level = xp_para_nivel
+sea xp_to_next = xp_siguiente
+sea level_from_xp = nivel_desde_xp
+sea progress_percent = progreso_porcentaje
+prueba "curva-niveles-rpg" {
+    afirma xp_para_nivel(1, 100) == 0
+    afirma xp_para_nivel(2, 100) == 100
+    afirma xp_para_nivel(3, 100) == 400
+    afirma xp_para_nivel(5, 100) == 1600
+    afirma xp_siguiente(1, 100) == 100
+    afirma xp_siguiente(2, 100) == 300
+    afirma nivel_desde_xp(0, 100) == 1
+    afirma nivel_desde_xp(399, 100) == 2
+    afirma nivel_desde_xp(400, 100) == 3
+    afirma progreso_porcentaje(250, 2, 100) == 50
+    afirma progreso_porcentaje(100, 2, 100) == 0
+    afirma xp_for_level(3, 100) == 400
+    afirma level_from_xp(400, 100) == 3
+    afirma progress_percent(250, 2, 100) == 50
+}

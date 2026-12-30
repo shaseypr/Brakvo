@@ -1,0 +1,41 @@
+// brakvo:es
+// modulo: comercio-precio-venta-local | local-selling-price | funciones: precio_con_margen=price_with_margin, margen=margin_percent, ganancia=profit, precio_sugerido=suggested_price
+// Precio de venta para comercio local: precio_con_margen(costo, margen_pct) precio para ganar ese margen sobre la venta; margen(precio, costo) % de margen real; ganancia(precio, costo, unidades) ganancia total; precio_sugerido(costo) el doble del costo redondeado a .99, precio psicologico clasico.
+funcion _centavos(v) {
+    sea escalado = v * 100
+    si escalado >= 0 { retorna entero(escalado + 0.5) / 100 }
+    retorna entero(escalado - 0.5) / 100
+}
+funcion _techo(v) { si v == entero(v) { retorna entero(v) } si v > 0 { retorna entero(v) + 1 } retorna entero(v) }
+funcion precio_con_margen(costo, margen_pct) {
+    retorna _centavos(costo / (1 - margen_pct / 100))
+}
+funcion margen(precio, costo) {
+    si precio <= 0 { retorna 0 }
+    retorna (precio - costo) * 100.0 / precio
+}
+funcion ganancia(precio, costo, unidades) {
+    retorna _centavos((precio - costo) * unidades)
+}
+funcion precio_sugerido(costo) {
+    retorna _centavos(_techo(costo * 2) - 0.01)
+}
+sea price_with_margin = precio_con_margen
+sea margin_percent = margen
+sea profit = ganancia
+sea suggested_price = precio_sugerido
+prueba "comercio-precio-venta-local" {
+    afirma absoluto(precio_con_margen(60, 40) - 100) < 0.001
+    afirma absoluto(precio_con_margen(50, 50) - 100) < 0.001
+    afirma absoluto(precio_con_margen(80, 20) - 100) < 0.001
+    afirma absoluto(margen(100, 60) - 40.0) < 0.001
+    afirma absoluto(margen(25, 15) - 40.0) < 0.001
+    afirma margen(0, 10) == 0
+    afirma absoluto(ganancia(25, 15, 10) - 100) < 0.001
+    afirma absoluto(precio_sugerido(10) - 19.99) < 0.001
+    afirma absoluto(precio_sugerido(3.20) - 6.99) < 0.001
+    afirma absoluto(price_with_margin(30, 40) - 50) < 0.001
+    afirma absoluto(margin_percent(50, 30) - 40.0) < 0.001
+    afirma absoluto(profit(10, 4, 5) - 30) < 0.001
+    afirma absoluto(suggested_price(7.50) - 14.99) < 0.001
+}

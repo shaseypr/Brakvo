@@ -1,0 +1,31 @@
+// brakvo:es
+// modulo: datos-telefonos-pr-area | pr-area-codes | funciones: es_codigo_pr=is_pr_area_code, descripcion_codigo=area_code_description, codigos_pr=pr_area_codes, formatear_numero=format_number
+// Codigos de area de Puerto Rico: 787 y 939 cubren toda la isla (939 es el codigo superpuesto de 787, no una region aparte). formatear_numero arma "787-555-0123" desde sus tres partes como texto para no perder ceros.
+funcion es_codigo_pr(codigo) {
+    retorna codigo == 787 || codigo == 939
+}
+funcion descripcion_codigo(codigo) {
+    si es_codigo_pr(codigo) { retorna "Puerto Rico" }
+    retorna "fuera de Puerto Rico"
+}
+funcion codigos_pr() {
+    retorna [787, 939]
+}
+funcion formatear_numero(codigo, prefijo, resto) {
+    retorna codigo + "-" + prefijo + "-" + resto
+}
+sea is_pr_area_code = es_codigo_pr
+sea area_code_description = descripcion_codigo
+sea pr_area_codes = codigos_pr
+sea format_number = formatear_numero
+prueba "datos-telefonos-pr-area" {
+    afirma es_codigo_pr(787)
+    afirma es_codigo_pr(939)
+    afirma es_codigo_pr(212) == falso
+    afirma descripcion_codigo(939) == "Puerto Rico"
+    afirma descripcion_codigo(305) == "fuera de Puerto Rico"
+    afirma codigos_pr() == [787, 939]
+    afirma formatear_numero("787", "555", "0123") == "787-555-0123"
+    afirma is_pr_area_code(787)
+    afirma format_number("939", "555", "9876") == "939-555-9876"
+}

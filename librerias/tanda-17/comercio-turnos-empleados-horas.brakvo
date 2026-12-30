@@ -1,0 +1,57 @@
+// brakvo:es
+// modulo: comercio-turnos-empleados-horas | employee-shift-hours | funciones: horas_turno=shift_hours, horas_con_descanso=hours_with_break, pago_turno=shift_pay, horas_extra=overtime_hours, pago_semanal=weekly_pay, formato_horas=hours_format
+// Turnos de empleados (horas en decimal, 17.5 = 5:30 PM): horas_turno(inicio, fin) dura el turno, cruzando medianoche si fin es menor; horas_con_descanso resta el descanso en minutos; pago_turno(horas, tarifa); horas_extra(horas_semana) sobre 40; pago_semanal(horas, tarifa) con extra a tiempo y medio; formato_horas(horas) "7h 30m".
+funcion horas_turno(inicio, fin) {
+    sea horas = fin - inicio
+    si horas < 0 { horas = horas + 24 }
+    retorna horas
+}
+funcion horas_con_descanso(inicio, fin, descanso_min) {
+    retorna horas_turno(inicio, fin) - descanso_min / 60
+}
+funcion _centavos(v) {
+    sea escalado = v * 100
+    si escalado >= 0 { retorna entero(escalado + 0.5) / 100 }
+    retorna entero(escalado - 0.5) / 100
+}
+funcion pago_turno(horas, tarifa) { retorna _centavos(horas * tarifa) }
+funcion horas_extra(horas_semana) {
+    si horas_semana <= 40 { retorna 0 }
+    retorna horas_semana - 40
+}
+funcion pago_semanal(horas, tarifa) {
+    sea extra = horas_extra(horas)
+    sea normales = horas - extra
+    retorna _centavos(normales * tarifa + extra * tarifa * 1.5)
+}
+funcion formato_horas(horas) {
+    sea h = entero(horas)
+    sea minutos = entero((horas - h) * 60 + 0.5)
+    si minutos == 60 { h = h + 1
+        minutos = 0 }
+    retorna texto(h) + "h " + texto(minutos) + "m"
+}
+sea shift_hours = horas_turno
+sea hours_with_break = horas_con_descanso
+sea shift_pay = pago_turno
+sea overtime_hours = horas_extra
+sea weekly_pay = pago_semanal
+sea hours_format = formato_horas
+prueba "comercio-turnos-empleados-horas" {
+    afirma absoluto(horas_turno(9, 17.5) - 8.5) < 0.001
+    afirma absoluto(horas_turno(22, 6) - 8) < 0.001
+    afirma absoluto(horas_con_descanso(9, 17, 30) - 7.5) < 0.001
+    afirma absoluto(pago_turno(8, 10.75) - 86) < 0.001
+    afirma horas_extra(45) == 5
+    afirma horas_extra(38) == 0
+    afirma absoluto(pago_semanal(45, 10) - 475) < 0.001
+    afirma absoluto(pago_semanal(40, 10) - 400) < 0.001
+    afirma formato_horas(7.5) == "7h 30m"
+    afirma formato_horas(8) == "8h 0m"
+    afirma absoluto(shift_hours(14, 23) - 9) < 0.001
+    afirma absoluto(hours_with_break(8, 16.5, 30) - 8) < 0.001
+    afirma absoluto(shift_pay(7.5, 12) - 90) < 0.001
+    afirma overtime_hours(40) == 0
+    afirma absoluto(weekly_pay(42, 10) - 430) < 0.001
+    afirma hours_format(8.25) == "8h 15m"
+}

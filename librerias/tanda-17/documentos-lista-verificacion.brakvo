@@ -1,0 +1,44 @@
+// brakvo:es
+// modulo: documentos-lista-verificacion | document-checklist | funciones: porcentaje_listo=percent_ready, faltantes=missing_documents, completo=is_complete, resumen=summary
+// Lista de documentos como mapa nombre -> verdadero/falso (ya lo tienes o no). porcentaje_listo es el % marcado; faltantes lista los que faltan; completo dice si no falta ninguno y hay al menos uno; resumen da "listos/total".
+funcion _listos(docs) {
+    sea n = 0
+    sea ks = claves(docs)
+    para i en 0..largo(ks) { si docs[ks[i]] { n = n + 1 } }
+    retorna n
+}
+funcion porcentaje_listo(docs) {
+    sea total = largo(claves(docs))
+    si total == 0 { retorna 0 }
+    retorna entero(_listos(docs) / total * 100.0 + 0.5)
+}
+funcion faltantes(docs) {
+    sea r = []
+    sea ks = claves(docs)
+    para i en 0..largo(ks) {
+        si docs[ks[i]] == falso { r = agregar(r, ks[i]) }
+    }
+    retorna r
+}
+funcion completo(docs) {
+    retorna largo(claves(docs)) > 0 && largo(faltantes(docs)) == 0
+}
+funcion resumen(docs) {
+    retorna texto(_listos(docs)) + "/" + texto(largo(claves(docs)))
+}
+sea percent_ready = porcentaje_listo
+sea missing_documents = faltantes
+sea is_complete = completo
+sea summary = resumen
+prueba "documentos-lista-verificacion" {
+    afirma porcentaje_listo({"id": verdadero, "acta": verdadero}) == 100
+    afirma porcentaje_listo({"id": verdadero, "acta": falso, "foto": falso}) == 33
+    afirma porcentaje_listo({}) == 0
+    afirma faltantes({"id": verdadero, "acta": falso}) == ["acta"]
+    afirma completo({"id": verdadero})
+    afirma completo({"id": falso}) == falso
+    afirma completo({}) == falso
+    afirma resumen({"id": verdadero, "acta": falso}) == "1/2"
+    afirma percent_ready({"id": verdadero, "acta": falso}) == 50
+    afirma is_complete({"id": verdadero, "acta": verdadero})
+}

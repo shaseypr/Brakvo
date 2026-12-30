@@ -1,0 +1,42 @@
+// brakvo:es
+// modulo: contraste-botones-web | web-button-contrast | funciones: luminancia=luminance, relacion_contraste=contrast_ratio, cumple_aa=meets_aa, nivel=level
+// Contraste de botones: luminancia relativa aproximada (0.2126R+0.7152G+0.0722B)/255, de 0 negro a 1 blanco. relacion_contraste = (clara+0.05)/(oscura+0.05), maximo 21. cumple_aa pide 4.5 para texto normal y 3 para texto grande. nivel: 7+ AAA, 4.5+ AA, 3+ AA grande, si no insuficiente.
+funcion luminancia(rojo, verde, azul) {
+    retorna (0.2126 * rojo + 0.7152 * verde + 0.0722 * azul) / 255
+}
+funcion relacion_contraste(lum_uno, lum_dos) {
+    sea clara = maximo(lum_uno, lum_dos)
+    sea oscura = minimo(lum_uno, lum_dos)
+    retorna (clara + 0.05) / (oscura + 0.05)
+}
+funcion cumple_aa(relacion, texto_grande) {
+    si texto_grande { retorna relacion >= 3 }
+    retorna relacion >= 4.5
+}
+funcion nivel(relacion) {
+    si relacion >= 7 { retorna "AAA" }
+    si relacion >= 4.5 { retorna "AA" }
+    si relacion >= 3 { retorna "AA grande" }
+    retorna "insuficiente"
+}
+sea luminance = luminancia
+sea contrast_ratio = relacion_contraste
+sea meets_aa = cumple_aa
+sea level = nivel
+prueba "contraste-botones-web" {
+    afirma absoluto(luminancia(255, 255, 255) - 1) < 0.001
+    afirma luminancia(0, 0, 0) == 0
+    afirma absoluto(relacion_contraste(1, 0) - 21) < 0.001
+    afirma absoluto(relacion_contraste(0, 1) - 21) < 0.001
+    afirma relacion_contraste(0.5, 0.5) == 1
+    afirma cumple_aa(4.5, falso) == verdadero
+    afirma cumple_aa(3.5, falso) == falso
+    afirma cumple_aa(3.5, verdadero) == verdadero
+    afirma nivel(21) == "AAA"
+    afirma nivel(5) == "AA"
+    afirma nivel(3.5) == "AA grande"
+    afirma nivel(2) == "insuficiente"
+    afirma absoluto(luminance(255, 255, 255) - 1) < 0.001
+    afirma absoluto(contrast_ratio(1, 0) - 21) < 0.001
+    afirma meets_aa(4.5, falso) == verdadero
+}

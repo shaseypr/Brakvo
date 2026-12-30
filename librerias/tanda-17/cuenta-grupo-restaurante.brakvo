@@ -1,0 +1,29 @@
+// brakvo:es
+// modulo: cuenta-grupo-restaurante | restaurant-group-bill | funciones: monto_propina=tip_amount, total_con_cargos=total_with_charges, por_persona=per_person, reparto_igual=equal_split
+// Cuenta de restaurante en grupo: propina e IVU (en PR 11.5%) se calculan sobre el subtotal; el total se reparte igual entre las personas.
+funcion monto_propina(subtotal, propina_pct) { retorna subtotal * propina_pct / 100.0 }
+funcion total_con_cargos(subtotal, propina_pct, ivu_pct) {
+    retorna subtotal + monto_propina(subtotal, propina_pct) + subtotal * ivu_pct / 100.0
+}
+funcion por_persona(total, personas) {
+    si personas <= 0 { retorna total }
+    retorna total / personas
+}
+funcion reparto_igual(subtotal, propina_pct, ivu_pct, personas) {
+    retorna por_persona(total_con_cargos(subtotal, propina_pct, ivu_pct), personas)
+}
+sea tip_amount = monto_propina
+sea total_with_charges = total_con_cargos
+sea per_person = por_persona
+sea equal_split = reparto_igual
+prueba "cuenta-grupo-restaurante" {
+    afirma monto_propina(100, 18) == 18
+    afirma monto_propina(50, 20) == 10
+    afirma absoluto(total_con_cargos(100, 18, 11.5) - 129.5) < 0.001
+    afirma absoluto(total_con_cargos(200, 15, 11.5) - 253) < 0.001
+    afirma por_persona(120, 4) == 30
+    afirma por_persona(120, 0) == 120
+    afirma absoluto(reparto_igual(100, 18, 11.5, 2) - 64.75) < 0.001
+    afirma absoluto(equal_split(100, 18, 11.5, 2) - 64.75) < 0.001
+    afirma tip_amount(80, 15) == 12
+}

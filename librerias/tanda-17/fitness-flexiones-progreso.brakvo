@@ -1,0 +1,37 @@
+// brakvo:es
+// modulo: fitness-flexiones-progreso | pushup-progress | funciones: total_semanal=weekly_total, meta_siguiente=next_goal, porcentaje_meta=percent_of_goal, semanas_para_meta=weeks_to_goal
+// Progreso de flexiones: total semanal, meta siguiente subiendo un porcentaje (redondeada), porcentaje de la meta alcanzado y semanas estimadas para llegar mejorando una cantidad fija por semana (redondeando hacia arriba).
+funcion _techo(x) {
+    sea e = entero(x)
+    si e < x { retorna e + 1 }
+    retorna e
+}
+funcion total_semanal(flexiones_dia, dias) {
+    retorna flexiones_dia * dias
+}
+funcion meta_siguiente(actual, incremento_porciento) {
+    retorna entero(actual * (1 + incremento_porciento / 100) + 0.5)
+}
+funcion porcentaje_meta(actual, meta) {
+    retorna actual / meta * 100
+}
+funcion semanas_para_meta(actual, meta, mejora_semanal) {
+    si actual >= meta { retorna 0 }
+    retorna _techo((meta - actual) / mejora_semanal)
+}
+sea weekly_total = total_semanal
+sea next_goal = meta_siguiente
+sea percent_of_goal = porcentaje_meta
+sea weeks_to_goal = semanas_para_meta
+prueba "fitness-flexiones-progreso" {
+    afirma total_semanal(20, 5) == 100
+    afirma meta_siguiente(20, 10) == 22
+    afirma meta_siguiente(30, 10) == 33
+    afirma absoluto(porcentaje_meta(15, 30) - 50) < 0.001
+    afirma semanas_para_meta(10, 30, 3) == 7
+    afirma semanas_para_meta(10, 28, 3) == 6
+    afirma semanas_para_meta(30, 30, 3) == 0
+    afirma weekly_total(15, 6) == 90
+    afirma next_goal(40, 25) == 50
+    afirma weeks_to_goal(0, 20, 4) == 5
+}

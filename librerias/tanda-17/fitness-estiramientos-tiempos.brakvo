@@ -1,0 +1,34 @@
+// brakvo:es
+// modulo: fitness-estiramientos-tiempos | stretching-times | funciones: tiempo_total_seg=total_seconds, minutos_totales=total_minutes, tiempo_semanal_min=weekly_minutes, respiraciones=respirations_needed
+// Tiempos de estiramiento: segundos totales segun segundos por estiramiento, cantidad y lados (1 o 2); paso a minutos; minutos por semana; y respiraciones que caben en un estiramiento redondeando hacia arriba.
+funcion _techo(x) {
+    sea e = entero(x)
+    si e < x { retorna e + 1 }
+    retorna e
+}
+funcion tiempo_total_seg(seg_por_estiramiento, cantidad, lados) {
+    retorna seg_por_estiramiento * cantidad * lados
+}
+funcion minutos_totales(segundos) {
+    retorna segundos / 60
+}
+funcion tiempo_semanal_min(minutos_sesion, dias_semana) {
+    retorna minutos_sesion * dias_semana
+}
+funcion respiraciones(segundos, seg_por_respiracion) {
+    retorna _techo(segundos / seg_por_respiracion)
+}
+sea total_seconds = tiempo_total_seg
+sea total_minutes = minutos_totales
+sea weekly_minutes = tiempo_semanal_min
+sea respirations_needed = respiraciones
+prueba "fitness-estiramientos-tiempos" {
+    afirma tiempo_total_seg(30, 8, 2) == 480
+    afirma absoluto(minutos_totales(480) - 8) < 0.001
+    afirma tiempo_semanal_min(8, 5) == 40
+    afirma respiraciones(30, 5) == 6
+    afirma respiraciones(32, 5) == 7
+    afirma tiempo_total_seg(20, 6, 1) == 120
+    afirma total_seconds(45, 4, 2) == 360
+    afirma absoluto(total_minutes(90) - 1.5) < 0.001
+}

@@ -1,0 +1,28 @@
+// brakvo:es
+// modulo: fitness-repeticion-maxima | one-rep-max | funciones: una_repeticion_maxima=one_rep_max, peso_para_reps=weight_for_reps, porcentaje_maximo=percent_of_max, reps_estimadas=estimated_reps
+// Repeticion maxima estimada con la formula de Epley: maximo = peso * (1 + reps/30). peso_para_reps despeja el peso para unas reps dadas; reps_estimadas despeja las reps con un peso dado. Estimacion de entrenamiento, no pruebes maximos sin preparacion.
+funcion una_repeticion_maxima(peso, reps) {
+    retorna peso * (1 + reps / 30)
+}
+funcion peso_para_reps(maximo, reps) {
+    retorna maximo / (1 + reps / 30)
+}
+funcion porcentaje_maximo(peso, maximo) {
+    retorna peso / maximo * 100
+}
+funcion reps_estimadas(peso, maximo) {
+    retorna 30 * (maximo / peso - 1)
+}
+sea one_rep_max = una_repeticion_maxima
+sea weight_for_reps = peso_para_reps
+sea percent_of_max = porcentaje_maximo
+sea estimated_reps = reps_estimadas
+prueba "fitness-repeticion-maxima" {
+    afirma absoluto(una_repeticion_maxima(100, 10) - 133.3333) < 0.001
+    afirma absoluto(una_repeticion_maxima(60, 5) - 70) < 0.001
+    afirma absoluto(peso_para_reps(133.3333, 10) - 100) < 0.001
+    afirma absoluto(porcentaje_maximo(80, 100) - 80) < 0.001
+    afirma absoluto(reps_estimadas(100, 133.3333) - 10) < 0.001
+    afirma absoluto(one_rep_max(50, 12) - 70) < 0.001
+    afirma absoluto(weight_for_reps(70, 5) - 60) < 0.001
+}

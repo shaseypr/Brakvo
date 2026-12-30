@@ -1,0 +1,50 @@
+// brakvo:es
+// modulo: hashtags-utiles | hashtag-tools | funciones: es_valido=is_valid, cantidad_recomendada=recommended_count, caracteres_totales=total_characters, promedio_largo=average_length
+// Hashtags: es_valido exige empezar con #, al menos 2 caracteres y ningun espacio. cantidad_recomendada segun plataforma (instagram 5, tiktok 3, x 2, facebook 2, otra 3). caracteres_totales suma el largo de la lista y promedio_largo lo reparte.
+funcion es_valido(etiqueta) {
+    si largo(etiqueta) < 2 { retorna falso }
+    si etiqueta[0] != "#" { retorna falso }
+    sea i = 0
+    mientras i < largo(etiqueta) {
+        si etiqueta[i] == " " { retorna falso }
+        i = i + 1
+    }
+    retorna verdadero
+}
+funcion cantidad_recomendada(plataforma) {
+    si plataforma == "instagram" { retorna 5 }
+    si plataforma == "tiktok" { retorna 3 }
+    si plataforma == "x" { retorna 2 }
+    si plataforma == "facebook" { retorna 2 }
+    retorna 3
+}
+funcion caracteres_totales(etiquetas) {
+    sea total = 0
+    sea i = 0
+    mientras i < largo(etiquetas) { total = total + largo(etiquetas[i]) i = i + 1 }
+    retorna total
+}
+funcion promedio_largo(etiquetas) {
+    si largo(etiquetas) == 0 { retorna 0 }
+    retorna caracteres_totales(etiquetas) / largo(etiquetas)
+}
+sea is_valid = es_valido
+sea recommended_count = cantidad_recomendada
+sea total_characters = caracteres_totales
+sea average_length = promedio_largo
+prueba "hashtags-utiles" {
+    afirma es_valido("#musica") == verdadero
+    afirma es_valido("musica") == falso
+    afirma es_valido("#mi musica") == falso
+    afirma es_valido("#") == falso
+    afirma cantidad_recomendada("instagram") == 5
+    afirma cantidad_recomendada("tiktok") == 3
+    afirma cantidad_recomendada("x") == 2
+    afirma cantidad_recomendada("otra_red") == 3
+    afirma caracteres_totales(["#sol", "#mar"]) == 8
+    afirma promedio_largo(["#sol", "#mar"]) == 4
+    afirma promedio_largo([]) == 0
+    afirma is_valid("#musica") == verdadero
+    afirma recommended_count("instagram") == 5
+    afirma total_characters(["#sol", "#mar"]) == 8
+}

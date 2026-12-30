@@ -1,0 +1,28 @@
+// brakvo:es
+// modulo: hogar-consumo-agua | home-water-use | funciones: litros_por_dia=liters_per_day, costo_mensual=monthly_cost, ahorro_ducha=shower_savings, litros_a_galones=liters_to_gallons
+// Consumo de agua del hogar: litros por dia segun personas, costo mensual con precio por metro cubico (1000 litros, mes de 30 dias), ahorro diario acortando duchas, y conversion a galones (1 galon = 3.78541 litros).
+funcion litros_por_dia(personas, litros_por_persona) {
+    retorna personas * litros_por_persona
+}
+funcion costo_mensual(litros_dia, precio_m3) {
+    retorna litros_dia * 30 / 1000 * precio_m3
+}
+funcion ahorro_ducha(min_antes, min_despues, litros_por_min, duchas_dia) {
+    retorna (min_antes - min_despues) * litros_por_min * duchas_dia
+}
+funcion litros_a_galones(litros) {
+    retorna litros / 3.78541
+}
+sea liters_per_day = litros_por_dia
+sea monthly_cost = costo_mensual
+sea shower_savings = ahorro_ducha
+sea liters_to_gallons = litros_a_galones
+prueba "hogar-consumo-agua" {
+    afirma litros_por_dia(4, 150) == 600
+    afirma absoluto(costo_mensual(600, 2) - 36) < 0.001
+    afirma absoluto(costo_mensual(1000, 1.5) - 45) < 0.001
+    afirma ahorro_ducha(10, 5, 8, 2) == 80
+    afirma absoluto(litros_a_galones(3.78541) - 1) < 0.001
+    afirma absoluto(liters_per_day(2, 120) - 240) < 0.001
+    afirma absoluto(monthly_cost(500, 2) - 30) < 0.001
+}

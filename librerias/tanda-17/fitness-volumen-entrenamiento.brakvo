@@ -1,0 +1,28 @@
+// brakvo:es
+// modulo: fitness-volumen-entrenamiento | training-volume | funciones: volumen_serie=set_volume, volumen_ejercicio=exercise_volume, repeticiones_totales=total_reps, toneladas_semanales=weekly_tons
+// Volumen de entrenamiento: peso por repeticiones por series. toneladas_semanales pasa el volumen de la semana a toneladas (entre 1000) para ver la carga total de un vistazo.
+funcion volumen_serie(peso_kg, reps) {
+    retorna peso_kg * reps
+}
+funcion volumen_ejercicio(peso_kg, reps, series) {
+    retorna peso_kg * reps * series
+}
+funcion repeticiones_totales(reps, series) {
+    retorna reps * series
+}
+funcion toneladas_semanales(volumen_sesion, sesiones_semana) {
+    retorna volumen_sesion * sesiones_semana / 1000
+}
+sea set_volume = volumen_serie
+sea exercise_volume = volumen_ejercicio
+sea total_reps = repeticiones_totales
+sea weekly_tons = toneladas_semanales
+prueba "fitness-volumen-entrenamiento" {
+    afirma volumen_serie(60, 10) == 600
+    afirma volumen_ejercicio(60, 10, 4) == 2400
+    afirma repeticiones_totales(10, 4) == 40
+    afirma absoluto(toneladas_semanales(2400, 3) - 7.2) < 0.001
+    afirma volumen_ejercicio(100, 5, 5) == 2500
+    afirma set_volume(80, 8) == 640
+    afirma absoluto(weekly_tons(5000, 2) - 10) < 0.001
+}

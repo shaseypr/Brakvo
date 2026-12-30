@@ -1,0 +1,57 @@
+// brakvo:es
+// modulo: formulario-solicitud-servicio | service-request-form | funciones: es_valido=is_valid, prioridad=priority, tiempo_respuesta_horas=response_hours, campos_completos=filled_fields
+// Solicitud de servicio: es_valido exige nombre de 2+ caracteres, correo con @ y mensaje de 10+. prioridad suma urgencia (1-3) + 1 si ya es cliente: 4+ alta, 2+ media, si no baja. tiempo_respuesta_horas segun prioridad (alta 4, media 24, baja 72, otra 48). campos_completos cuenta valores no vacios.
+funcion _tiene_arroba(correo) {
+    sea i = 0
+    mientras i < largo(correo) {
+        si correo[i] == "@" { retorna verdadero }
+        i = i + 1
+    }
+    retorna falso
+}
+funcion es_valido(nombre, correo, mensaje) {
+    retorna largo(nombre) >= 2 && _tiene_arroba(correo) && largo(mensaje) >= 10
+}
+funcion prioridad(urgencia, cliente_existente) {
+    sea puntaje = urgencia
+    si cliente_existente { puntaje = puntaje + 1 }
+    si puntaje >= 4 { retorna "alta" }
+    si puntaje >= 2 { retorna "media" }
+    retorna "baja"
+}
+funcion tiempo_respuesta_horas(nivel_prioridad) {
+    si nivel_prioridad == "alta" { retorna 4 }
+    si nivel_prioridad == "media" { retorna 24 }
+    si nivel_prioridad == "baja" { retorna 72 }
+    retorna 48
+}
+funcion campos_completos(valores) {
+    sea cuenta = 0
+    sea i = 0
+    mientras i < largo(valores) {
+        si largo(valores[i]) > 0 { cuenta = cuenta + 1 }
+        i = i + 1
+    }
+    retorna cuenta
+}
+sea is_valid = es_valido
+sea priority = prioridad
+sea response_hours = tiempo_respuesta_horas
+sea filled_fields = campos_completos
+prueba "formulario-solicitud-servicio" {
+    afirma es_valido("Ana", "ana@correo.com", "Necesito una pagina web") == verdadero
+    afirma es_valido("A", "ana@correo.com", "Necesito una pagina web") == falso
+    afirma es_valido("Ana", "ana.correo.com", "Necesito una pagina web") == falso
+    afirma es_valido("Ana", "ana@correo.com", "hola") == falso
+    afirma prioridad(3, verdadero) == "alta"
+    afirma prioridad(2, falso) == "media"
+    afirma prioridad(1, falso) == "baja"
+    afirma tiempo_respuesta_horas("alta") == 4
+    afirma tiempo_respuesta_horas("media") == 24
+    afirma tiempo_respuesta_horas("baja") == 72
+    afirma campos_completos(["Ana", "", "hola"]) == 2
+    afirma campos_completos([]) == 0
+    afirma is_valid("Ana", "ana@correo.com", "Necesito una pagina web") == verdadero
+    afirma priority(3, verdadero) == "alta"
+    afirma response_hours("alta") == 4
+}

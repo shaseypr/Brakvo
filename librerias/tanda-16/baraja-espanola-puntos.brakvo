@@ -1,0 +1,39 @@
+// brakvo:es
+// modulo: baraja-espanola-puntos | spanish-deck-points | funciones: puntos_carta=card_points, puntos_mano=hand_points, total_baraja=deck_total, gana=wins_with
+// Brisca con baraja espanola de 40: as (1) = 11, tres = 10, rey (12) = 4, caballo (11) = 3, sota (10) = 2, el resto 0. Cada palo suma 30 y la baraja completa 120; se gana la partida con 61 o mas puntos.
+funcion puntos_carta(valor) {
+    si valor == 1 { retorna 11 }
+    si valor == 3 { retorna 10 }
+    si valor == 12 { retorna 4 }
+    si valor == 11 { retorna 3 }
+    si valor == 10 { retorna 2 }
+    retorna 0
+}
+funcion puntos_mano(valores) {
+    sea suma = 0
+    para i en 0..largo(valores) { suma = suma + puntos_carta(valores[i]) }
+    retorna suma
+}
+funcion total_baraja() { retorna 120 }
+funcion gana(puntos) { retorna puntos >= 61 }
+sea card_points = puntos_carta
+sea hand_points = puntos_mano
+sea deck_total = total_baraja
+sea wins_with = gana
+prueba "baraja-espanola-puntos" {
+    afirma puntos_carta(1) == 11
+    afirma puntos_carta(3) == 10
+    afirma puntos_carta(12) == 4
+    afirma puntos_carta(11) == 3
+    afirma puntos_carta(10) == 2
+    afirma puntos_carta(7) == 0
+    afirma puntos_carta(2) == 0
+    afirma puntos_mano([1, 3, 12]) == 25
+    afirma puntos_mano([1, 3, 12, 11, 10, 7, 6, 5, 4, 2]) == 30
+    afirma total_baraja() == 120
+    afirma gana(61)
+    afirma gana(60) == falso
+    afirma card_points(1) == 11
+    afirma hand_points([11, 10]) == 5
+    afirma deck_total() == 120
+}

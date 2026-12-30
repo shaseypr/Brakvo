@@ -1,0 +1,27 @@
+// brakvo:es
+// modulo: baloncesto-tiros | basketball-shooting | funciones: porcentaje=percent, efectivo=effective, puntos_por_tiro=points_per_shot, tiro_libre=free_throw_percent
+// Baloncesto: porcentaje = encestados/intentados*100. eFG% ajusta el triple: (encestados + 0.5*triples_encestados)/intentados*100. puntos_por_tiro = puntos/intentos de campo. tiro_libre es el % desde la linea.
+funcion porcentaje(encestados, intentados) { si intentados == 0 { retorna 0 } retorna encestados / intentados * 100 }
+funcion efectivo(encestados, triples_encestados, intentados) {
+    si intentados == 0 { retorna 0 }
+    retorna (encestados + 0.5 * triples_encestados) / intentados * 100
+}
+funcion puntos_por_tiro(puntos, intentados) { si intentados == 0 { retorna 0 } retorna puntos / intentados }
+funcion tiro_libre(encestados, intentados) { retorna porcentaje(encestados, intentados) }
+sea percent = porcentaje
+sea effective = efectivo
+sea points_per_shot = puntos_por_tiro
+sea free_throw_percent = tiro_libre
+prueba "baloncesto-tiros" {
+    afirma absoluto(porcentaje(5, 10) - 50) < 0.001
+    afirma absoluto(porcentaje(7, 10) - 70) < 0.001
+    afirma porcentaje(0, 0) == 0
+    afirma absoluto(efectivo(5, 2, 10) - 60) < 0.001
+    afirma absoluto(efectivo(10, 0, 20) - 50) < 0.001
+    afirma absoluto(puntos_por_tiro(24, 20) - 1.2) < 0.001
+    afirma absoluto(tiro_libre(8, 10) - 80) < 0.001
+    afirma absoluto(tiro_libre(3, 4) - 75) < 0.001
+    afirma absoluto(percent(5, 10) - 50) < 0.001
+    afirma absoluto(effective(5, 2, 10) - 60) < 0.001
+    afirma absoluto(free_throw_percent(9, 10) - 90) < 0.001
+}

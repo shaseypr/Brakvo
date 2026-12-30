@@ -1,0 +1,49 @@
+// brakvo:es
+// modulo: cabeceras-seguridad | security-headers | funciones: cabeceras=headers, recomendadas=recommended, tiene_cabecera=has_header, puntaje=score
+// Cabeceras HTTP de seguridad recomendadas (6): HSTS, X-Content-Type-Options, X-Frame-Options, Content-Security-Policy, Referrer-Policy y Permissions-Policy. cabeceras() devuelve el mapa nombre -> valor recomendado; recomendadas() la lista de nombres; tiene_cabecera(presentes, nombre) busca en la lista de cabeceras presentes; puntaje(presentes) = porcentaje de las 6 recomendadas que estan presentes.
+funcion cabeceras() {
+    retorna {
+        "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Content-Security-Policy": "default-src 'self'",
+        "Referrer-Policy": "no-referrer",
+        "Permissions-Policy": "camera=(), microphone=(), geolocation=()"
+    }
+}
+funcion recomendadas() {
+    retorna ["Strict-Transport-Security", "X-Content-Type-Options", "X-Frame-Options", "Content-Security-Policy", "Referrer-Policy", "Permissions-Policy"]
+}
+funcion tiene_cabecera(presentes, nombre) {
+    para i en 0..largo(presentes) {
+        si presentes[i] == nombre { retorna verdadero }
+    }
+    retorna falso
+}
+funcion puntaje(presentes) {
+    sea rec = recomendadas()
+    sea c = 0
+    para i en 0..largo(rec) {
+        si tiene_cabecera(presentes, rec[i]) { c = c + 1 }
+    }
+    retorna c * 100.0 / largo(rec)
+}
+sea headers = cabeceras
+sea recommended = recomendadas
+sea has_header = tiene_cabecera
+sea score = puntaje
+prueba "cabeceras-seguridad" {
+    afirma largo(recomendadas()) == 6
+    afirma cabeceras()["X-Content-Type-Options"] == "nosniff"
+    afirma cabeceras()["X-Frame-Options"] == "DENY"
+    afirma tiene_cabecera(["X-Frame-Options", "Referrer-Policy"], "Referrer-Policy")
+    afirma tiene_cabecera(["X-Frame-Options"], "Content-Security-Policy") == falso
+    afirma absoluto(puntaje(recomendadas()) - 100.0) < 0.001
+    afirma absoluto(puntaje(["X-Frame-Options", "Referrer-Policy", "X-Content-Type-Options"]) - 50.0) < 0.001
+    afirma puntaje([]) == 0.0
+    afirma puntaje(["Otra-Cabecera"]) == 0.0
+    afirma largo(recommended()) == 6
+    afirma has_header(["X-Frame-Options"], "X-Frame-Options")
+    afirma absoluto(score(recomendadas()) - 100.0) < 0.001
+    afirma headers()["Referrer-Policy"] == "no-referrer"
+}

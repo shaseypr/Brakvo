@@ -1,0 +1,23 @@
+// brakvo:es
+// modulo: audio-muestreo | audio-sampling | funciones: kbps=kbps, mb_por_minuto=mb_per_minute, tamano_mb=size_mb, calidad_cd=cd_quality
+// Audio PCM sin comprimir: kbps = Hz * bits * canales / 1000. MB por minuto = kbps * 60 / 8 / 1000 (MB decimal de 1000 KB). CD = 44100 Hz, 16 bits, 2 canales = 1411.2 kbps.
+funcion kbps(hz, bits, canales) { retorna hz * bits * canales / 1000 }
+funcion mb_por_minuto(hz, bits, canales) { retorna kbps(hz, bits, canales) * 60 / 8 / 1000 }
+funcion tamano_mb(hz, bits, canales, minutos) { retorna mb_por_minuto(hz, bits, canales) * minutos }
+funcion calidad_cd() { retorna [44100, 16, 2] }
+sea mb_per_minute = mb_por_minuto
+sea size_mb = tamano_mb
+sea cd_quality = calidad_cd
+prueba "audio-muestreo" {
+    afirma absoluto(kbps(44100, 16, 2) - 1411.2) < 0.001
+    afirma absoluto(kbps(48000, 24, 2) - 2304) < 0.001
+    afirma absoluto(kbps(8000, 8, 1) - 64) < 0.001
+    afirma absoluto(mb_por_minuto(44100, 16, 2) - 10.584) < 0.001
+    afirma absoluto(tamano_mb(44100, 16, 2, 3) - 31.752) < 0.001
+    afirma tamano_mb(44100, 16, 2, 0) == 0
+    afirma calidad_cd() == [44100, 16, 2]
+    afirma absoluto(kbps(calidad_cd()[0], calidad_cd()[1], calidad_cd()[2]) - 1411.2) < 0.001
+    afirma absoluto(mb_per_minute(44100, 16, 2) - mb_por_minuto(44100, 16, 2)) < 0.0001
+    afirma absoluto(size_mb(48000, 16, 2, 1) - 11.52) < 0.001
+    afirma cd_quality() == [44100, 16, 2]
+}

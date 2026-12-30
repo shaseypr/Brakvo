@@ -1,0 +1,55 @@
+// brakvo:es
+// modulo: audio-niveles-db | audio-levels-db | funciones: db_a_amplitud=db_to_amplitude, amplitud_a_db=amplitude_to_db, ganancia_total=total_gain, margen=headroom
+// Nivel digital: amplitud = 10^(dB/20) (0 dB = 1.0, -6 dB aprox 0.5); vuelta dB = 20*log10(amplitud), amplitud <= 0 retorna -999. ganancia_total suma dB en cadena; margen = distancia del pico a 0 dB (techo).
+
+funcion _raiz(x) { si x <= 0 { retorna 0 } sea g = x / 2 si g < 1 { g = 1 } para i en 0..40 { g = (g + x / g) / 2 } retorna g }
+funcion _ln(x) {
+    si x <= 0 { retorna -999 }
+    sea k = 0
+    mientras x > 1.5 { x = x / 2 k = k + 1 }
+    mientras x < 0.75 { x = x * 2 k = k - 1 }
+    sea t = (x - 1) / (x + 1)
+    sea t2 = t * t
+    sea termino = t
+    sea suma = 0
+    para i en 0..30 { suma = suma + termino / (2 * i + 1) termino = termino * t2 }
+    retorna 2 * suma + k * 0.6931471805599453
+}
+funcion _exp(x) {
+    sea termino = 1
+    sea suma = 1
+    para i en 1..60 { termino = termino * x / i suma = suma + termino }
+    retorna suma
+}
+funcion _potencia(base, exponente) { retorna _exp(exponente * _ln(base)) }
+funcion _log2(x) { retorna _ln(x) / 0.6931471805599453 }
+funcion _log10(x) { retorna _ln(x) / 2.302585092994046 }
+funcion _techo(v) { si v == entero(v) { retorna entero(v) } si v > 0 { retorna entero(v) + 1 } retorna entero(v) }
+funcion _piso(v) { si v >= 0 { retorna entero(v) } si v == entero(v) { retorna entero(v) } retorna entero(v) - 1 }
+
+funcion db_a_amplitud(db) { retorna _potencia(10, db / 20) }
+funcion amplitud_a_db(amplitud) {
+    si amplitud <= 0 { retorna -999 }
+    retorna 20 * _log10(amplitud)
+}
+funcion ganancia_total(db1, db2) { retorna db1 + db2 }
+funcion margen(db_pico) { retorna 0 - db_pico }
+sea db_to_amplitude = db_a_amplitud
+sea amplitude_to_db = amplitud_a_db
+sea total_gain = ganancia_total
+sea headroom = margen
+prueba "audio-niveles-db" {
+    afirma absoluto(db_a_amplitud(0) - 1) < 0.001
+    afirma absoluto(db_a_amplitud(-6) - 0.5012) < 0.001
+    afirma absoluto(db_a_amplitud(20) - 10) < 0.01
+    afirma absoluto(db_a_amplitud(-20) - 0.1) < 0.001
+    afirma absoluto(amplitud_a_db(1) - 0) < 0.001
+    afirma absoluto(amplitud_a_db(0.5) - (-6.0206)) < 0.01
+    afirma amplitud_a_db(0) == -999
+    afirma absoluto(amplitud_a_db(db_a_amplitud(-12)) - (-12)) < 0.01
+    afirma ganancia_total(-3, 6) == 3
+    afirma margen(-3) == 3
+    afirma margen(0) == 0
+    afirma absoluto(db_to_amplitude(-6) - db_a_amplitud(-6)) < 0.0001
+    afirma headroom(-1.5) == 1.5
+}

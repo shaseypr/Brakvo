@@ -1,0 +1,42 @@
+// brakvo:es
+// modulo: boliche-puntuacion | bowling-score | funciones: total=total, es_chuza=is_strike, es_spare=is_spare, maximo=maximum
+// Boliche: 10 cuadros. Chuza (10 en el primer tiro) suma 10 + los 2 tiros siguientes; spare (10 entre los 2 tiros) suma 10 + el tiro siguiente; el decimo cuadro tiene tiros extra. total recibe la lista plana de tiros del juego completo; el maximo es 300.
+funcion es_chuza(pinos_primer_tiro) { retorna pinos_primer_tiro == 10 }
+funcion es_spare(primer_tiro, segundo_tiro) { retorna primer_tiro < 10 && primer_tiro + segundo_tiro == 10 }
+funcion maximo() { retorna 300 }
+funcion total(tiros) {
+    sea suma = 0
+    sea i = 0
+    para cuadro en 0..10 {
+        si tiros[i] == 10 {
+            suma = suma + 10 + tiros[i + 1] + tiros[i + 2]
+            i = i + 1
+        } sino {
+            si tiros[i] + tiros[i + 1] == 10 {
+                suma = suma + 10 + tiros[i + 2]
+            } sino {
+                suma = suma + tiros[i] + tiros[i + 1]
+            }
+            i = i + 2
+        }
+    }
+    retorna suma
+}
+sea is_strike = es_chuza
+sea is_spare = es_spare
+sea maximum = maximo
+prueba "boliche-puntuacion" {
+    afirma total([10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10]) == 300
+    afirma total([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]) == 0
+    afirma total([5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]) == 150
+    afirma total([9, 0, 9, 0, 9, 0, 9, 0, 9, 0, 9, 0, 9, 0, 9, 0, 9, 0, 9, 0]) == 90
+    afirma total([10, 7, 3, 9, 0, 10, 0, 8, 8, 2, 0, 6, 10, 10, 10, 8, 1]) == 167
+    afirma es_chuza(10)
+    afirma es_chuza(9) == falso
+    afirma es_spare(7, 3)
+    afirma es_spare(10, 0) == falso
+    afirma es_spare(7, 2) == falso
+    afirma maximo() == 300
+    afirma is_strike(10)
+    afirma maximum() == 300
+}

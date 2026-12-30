@@ -1,0 +1,36 @@
+// brakvo:es
+// modulo: comercio-costo-receta-venta | recipe-cost-for-sale | funciones: costo_ingredientes=ingredients_cost, costo_porcion=cost_per_serving, precio_venta=sale_price, margen_real=actual_margin_percent
+// Costo de una receta para vender: suma cantidad por precio de cada ingrediente, divide entre porciones y pone precio con margen sobre el costo. margen_real mide el margen sobre el precio de venta.
+funcion costo_ingredientes(cantidades, precios) {
+    sea total = 0.0
+    sea n = minimo(largo(cantidades), largo(precios))
+    para i en 0..n { total = total + cantidades[i] * precios[i] }
+    retorna total
+}
+funcion costo_porcion(costo_total_receta, porciones) {
+    si porciones <= 0 { retorna costo_total_receta }
+    retorna costo_total_receta / porciones
+}
+funcion precio_venta(costo_de_porcion, margen_pct) {
+    retorna costo_de_porcion * (1.0 + margen_pct / 100.0)
+}
+funcion margen_real(precio, costo) {
+    si precio <= 0 { retorna 0 }
+    retorna (precio - costo) * 100.0 / precio
+}
+sea ingredients_cost = costo_ingredientes
+sea cost_per_serving = costo_porcion
+sea sale_price = precio_venta
+sea actual_margin_percent = margen_real
+prueba "comercio-costo-receta-venta" {
+    afirma costo_ingredientes([2, 1, 0.5], [3, 4, 2]) == 11
+    afirma costo_ingredientes([], []) == 0
+    afirma costo_porcion(20, 4) == 5
+    afirma costo_porcion(20, 0) == 20
+    afirma precio_venta(5, 60) == 8
+    afirma precio_venta(4, 100) == 8
+    afirma margen_real(8, 5) == 37.5
+    afirma margen_real(10, 10) == 0
+    afirma ingredients_cost([2, 1], [3, 4]) == 10
+    afirma sale_price(5, 60) == 8
+}

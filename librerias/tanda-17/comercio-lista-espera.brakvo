@@ -1,0 +1,53 @@
+// brakvo:es
+// modulo: comercio-lista-espera | waitlist-tools | funciones: posicion=position_of, siguiente=next_in_line, espera_estimada_min=estimated_wait_minutes, agregar_si_no_esta=add_if_absent, quitar=remove_name
+// Lista de espera de un negocio (restaurante, barberia): posicion 1-based (0 si no esta), espera segun minutos por cliente y cuantos se atienden a la vez. Las listas se devuelven nuevas, sin mutar la original.
+funcion posicion(lista, nombre) {
+    para i en 0..largo(lista) {
+        si lista[i] == nombre { retorna i + 1 }
+    }
+    retorna 0
+}
+funcion siguiente(lista) {
+    si largo(lista) == 0 { retorna "" }
+    retorna lista[0]
+}
+funcion _techo(v) {
+    si v == entero(v) { retorna entero(v) }
+    si v > 0 { retorna entero(v) + 1 }
+    retorna entero(v)
+}
+funcion espera_estimada_min(pos, minutos_por_cliente, atendidos_a_la_vez) {
+    si pos <= 1 { retorna 0 }
+    si atendidos_a_la_vez <= 0 { retorna (pos - 1) * minutos_por_cliente }
+    retorna _techo((pos - 1) / atendidos_a_la_vez) * minutos_por_cliente
+}
+funcion agregar_si_no_esta(lista, nombre) {
+    si posicion(lista, nombre) > 0 { retorna lista }
+    retorna agregar(lista, nombre)
+}
+funcion quitar(lista, nombre) {
+    sea r = []
+    para i en 0..largo(lista) {
+        si lista[i] != nombre { r = agregar(r, lista[i]) }
+    }
+    retorna r
+}
+sea position_of = posicion
+sea next_in_line = siguiente
+sea estimated_wait_minutes = espera_estimada_min
+sea add_if_absent = agregar_si_no_esta
+sea remove_name = quitar
+prueba "comercio-lista-espera" {
+    afirma posicion(["Ana", "Luis", "Eva"], "Luis") == 2
+    afirma posicion(["Ana"], "Eva") == 0
+    afirma siguiente(["Ana", "Luis"]) == "Ana"
+    afirma siguiente([]) == ""
+    afirma espera_estimada_min(1, 15, 1) == 0
+    afirma espera_estimada_min(4, 15, 1) == 45
+    afirma espera_estimada_min(5, 20, 2) == 40
+    afirma largo(agregar_si_no_esta(["Ana"], "Luis")) == 2
+    afirma largo(agregar_si_no_esta(["Ana"], "Ana")) == 1
+    afirma largo(quitar(["Ana", "Luis"], "Ana")) == 1
+    afirma position_of(["Ana", "Luis"], "Luis") == 2
+    afirma estimated_wait_minutes(4, 15, 1) == 45
+}

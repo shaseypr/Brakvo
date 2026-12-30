@@ -1,0 +1,32 @@
+// brakvo:es
+// modulo: comercio-descuento-volumen | volume-discount-tiers | funciones: pct_descuento=discount_percent, precio_unitario=unit_price, total=total_price, ahorro=savings
+// Descuento por volumen en escalones de ejemplo: 10+ unidades 5%, 25+ 10%, 50+ 15%, 100+ 20%. El porciento aplica a todas las unidades de la compra.
+funcion pct_descuento(cantidad) {
+    si cantidad >= 100 { retorna 20 }
+    si cantidad >= 50 { retorna 15 }
+    si cantidad >= 25 { retorna 10 }
+    si cantidad >= 10 { retorna 5 }
+    retorna 0
+}
+funcion precio_unitario(precio, cantidad) {
+    retorna precio * (1.0 - pct_descuento(cantidad) / 100.0)
+}
+funcion total(precio, cantidad) { retorna precio_unitario(precio, cantidad) * cantidad }
+funcion ahorro(precio, cantidad) { retorna precio * cantidad - total(precio, cantidad) }
+sea discount_percent = pct_descuento
+sea unit_price = precio_unitario
+sea total_price = total
+sea savings = ahorro
+prueba "comercio-descuento-volumen" {
+    afirma pct_descuento(5) == 0
+    afirma pct_descuento(10) == 5
+    afirma pct_descuento(25) == 10
+    afirma pct_descuento(60) == 15
+    afirma pct_descuento(150) == 20
+    afirma precio_unitario(100, 10) == 95
+    afirma total(10, 100) == 800
+    afirma total(10, 5) == 50
+    afirma ahorro(10, 100) == 200
+    afirma discount_percent(25) == 10
+    afirma total_price(10, 100) == 800
+}

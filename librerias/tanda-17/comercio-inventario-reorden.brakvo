@@ -1,0 +1,46 @@
+// brakvo:es
+// modulo: comercio-inventario-reorden | inventory-reorder-point | funciones: punto_reorden=reorder_point, stock_seguridad=safety_stock, debe_reordenar=should_reorder, cantidad_pedido=order_quantity, dias_de_stock=days_of_stock
+// Inventario y reorden: punto_reorden(venta_diaria, dias_entrega, seguridad) nivel al que hay que pedir; stock_seguridad(venta_max, entrega_max, venta_prom, entrega_prom) colchon para dias fuertes; debe_reordenar(stock, punto) si ya toca pedir; cantidad_pedido(stock, maximo) cuanto pedir para llenar; dias_de_stock(stock, venta_diaria) dias que dura lo que hay.
+funcion punto_reorden(venta_diaria, dias_entrega, seguridad) {
+    retorna venta_diaria * dias_entrega + seguridad
+}
+funcion stock_seguridad(venta_max, entrega_max, venta_prom, entrega_prom) {
+    sea colchon = venta_max * entrega_max - venta_prom * entrega_prom
+    si colchon < 0 { retorna 0 }
+    retorna colchon
+}
+funcion debe_reordenar(stock_actual, punto) {
+    retorna stock_actual <= punto
+}
+funcion cantidad_pedido(stock_actual, stock_maximo) {
+    sea cantidad = stock_maximo - stock_actual
+    si cantidad < 0 { retorna 0 }
+    retorna cantidad
+}
+funcion dias_de_stock(stock_actual, venta_diaria) {
+    si venta_diaria <= 0 { retorna -1 }
+    retorna stock_actual / venta_diaria
+}
+sea reorder_point = punto_reorden
+sea safety_stock = stock_seguridad
+sea should_reorder = debe_reordenar
+sea order_quantity = cantidad_pedido
+sea days_of_stock = dias_de_stock
+prueba "comercio-inventario-reorden" {
+    afirma punto_reorden(10, 3, 15) == 45
+    afirma punto_reorden(5, 2, 0) == 10
+    afirma stock_seguridad(15, 5, 10, 3) == 45
+    afirma stock_seguridad(8, 2, 10, 3) == 0
+    afirma debe_reordenar(45, 45)
+    afirma debe_reordenar(30, 45)
+    afirma debe_reordenar(46, 45) == falso
+    afirma cantidad_pedido(20, 100) == 80
+    afirma cantidad_pedido(120, 100) == 0
+    afirma absoluto(dias_de_stock(50, 10) - 5) < 0.001
+    afirma dias_de_stock(50, 0) == -1
+    afirma reorder_point(20, 2, 10) == 50
+    afirma safety_stock(12, 4, 10, 3) == 18
+    afirma should_reorder(10, 50)
+    afirma order_quantity(0, 60) == 60
+    afirma absoluto(days_of_stock(30, 4) - 7.5) < 0.001
+}

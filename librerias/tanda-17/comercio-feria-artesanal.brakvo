@@ -1,0 +1,34 @@
+// brakvo:es
+// modulo: comercio-feria-artesanal | craft-fair-sales | funciones: ganancia_neta=net_profit, ventas_para_equilibrio=break_even_sales, ticket_promedio=average_ticket, margen_sobre_ventas=margin_on_sales_percent
+// Ventas en feria artesanal: ganancia neta resta mesa, transporte y materiales; el punto de equilibrio son los costos fijos entre el margen de cada venta.
+funcion ganancia_neta(ventas, costo_mesa, transporte, materiales) {
+    retorna ventas - costo_mesa - transporte - materiales
+}
+funcion ventas_para_equilibrio(costos_fijos, margen_pct) {
+    si margen_pct <= 0 { retorna -1 }
+    retorna costos_fijos / (margen_pct / 100.0)
+}
+funcion ticket_promedio(ventas, clientes) {
+    si clientes <= 0 { retorna 0 }
+    retorna ventas / clientes
+}
+funcion margen_sobre_ventas(ganancia, ventas) {
+    si ventas <= 0 { retorna 0 }
+    retorna ganancia * 100.0 / ventas
+}
+sea net_profit = ganancia_neta
+sea break_even_sales = ventas_para_equilibrio
+sea average_ticket = ticket_promedio
+sea margin_on_sales_percent = margen_sobre_ventas
+prueba "comercio-feria-artesanal" {
+    afirma ganancia_neta(500, 75, 25, 150) == 250
+    afirma ganancia_neta(100, 75, 25, 150) == -150
+    afirma ventas_para_equilibrio(100, 50) == 200
+    afirma ventas_para_equilibrio(120, 60) == 200
+    afirma ventas_para_equilibrio(100, 0) == -1
+    afirma ticket_promedio(500, 25) == 20
+    afirma ticket_promedio(500, 0) == 0
+    afirma margen_sobre_ventas(250, 500) == 50
+    afirma net_profit(500, 75, 25, 150) == 250
+    afirma break_even_sales(100, 50) == 200
+}

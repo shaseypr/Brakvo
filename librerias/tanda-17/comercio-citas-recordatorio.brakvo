@@ -1,0 +1,32 @@
+// brakvo:es
+// modulo: comercio-citas-recordatorio | appointment-reminders | funciones: falta_minutos=minutes_until, cuando_recordar=remind_at, texto_recordatorio=reminder_text, pendientes_en_ventana=pending_in_window
+// Recordatorios de citas usando minutos absolutos (ej. minutos desde medianoche o desde una fecha base): cuando_recordar = cita menos anticipacion; pendientes cuenta las citas dentro de la ventana desde ahora.
+funcion falta_minutos(ahora_min, cita_min) { retorna cita_min - ahora_min }
+funcion cuando_recordar(cita_min, anticipacion_min) { retorna cita_min - anticipacion_min }
+funcion texto_recordatorio(nombre, servicio, hora_texto) {
+    retorna "Hola " + nombre + ", recordatorio: " + servicio + " a las " + hora_texto
+}
+funcion pendientes_en_ventana(citas_min, ahora_min, ventana_min) {
+    sea n = 0
+    para i en 0..largo(citas_min) {
+        sea falta = citas_min[i] - ahora_min
+        si falta >= 0 && falta <= ventana_min { n = n + 1 }
+    }
+    retorna n
+}
+sea minutes_until = falta_minutos
+sea remind_at = cuando_recordar
+sea reminder_text = texto_recordatorio
+sea pending_in_window = pendientes_en_ventana
+prueba "comercio-citas-recordatorio" {
+    afirma falta_minutos(600, 660) == 60
+    afirma falta_minutos(660, 600) == -60
+    afirma cuando_recordar(660, 60) == 600
+    afirma cuando_recordar(1440, 1440) == 0
+    afirma texto_recordatorio("Ana", "corte", "3:00 PM") == "Hola Ana, recordatorio: corte a las 3:00 PM"
+    afirma pendientes_en_ventana([610, 700, 900], 600, 120) == 2
+    afirma pendientes_en_ventana([500, 610], 600, 120) == 1
+    afirma pendientes_en_ventana([], 600, 120) == 0
+    afirma minutes_until(600, 660) == 60
+    afirma pending_in_window([610, 700], 600, 120) == 2
+}

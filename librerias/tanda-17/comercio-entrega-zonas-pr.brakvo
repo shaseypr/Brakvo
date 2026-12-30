@@ -1,0 +1,49 @@
+// brakvo:es
+// modulo: comercio-entrega-zonas-pr | pr-delivery-zones | funciones: cargo_entrega=delivery_fee, tiempo_estimado_min=estimated_minutes, entrega_gratis_desde=free_delivery_from, total_con_entrega=total_with_delivery
+// Zonas de entrega en Puerto Rico con tarifas de EJEMPLO configurables por cada negocio: metro, norte, este, sur, oeste, centro e islas (Vieques y Culebra). Entrega gratis si el subtotal llega al minimo de la zona.
+funcion cargo_entrega(zona) {
+    si zona == "metro" { retorna 5 }
+    si zona == "norte" { retorna 7 }
+    si zona == "este" { retorna 7 }
+    si zona == "sur" { retorna 8 }
+    si zona == "oeste" { retorna 9 }
+    si zona == "centro" { retorna 10 }
+    si zona == "islas" { retorna 15 }
+    retorna 12
+}
+funcion tiempo_estimado_min(zona) {
+    si zona == "metro" { retorna 45 }
+    si zona == "norte" { retorna 75 }
+    si zona == "este" { retorna 75 }
+    si zona == "sur" { retorna 90 }
+    si zona == "oeste" { retorna 105 }
+    si zona == "centro" { retorna 105 }
+    si zona == "islas" { retorna 1440 }
+    retorna 120
+}
+funcion entrega_gratis_desde(zona) {
+    si zona == "metro" { retorna 35 }
+    si zona == "islas" { retorna 100 }
+    retorna 50
+}
+funcion total_con_entrega(subtotal, zona) {
+    si subtotal >= entrega_gratis_desde(zona) { retorna subtotal }
+    retorna subtotal + cargo_entrega(zona)
+}
+sea delivery_fee = cargo_entrega
+sea estimated_minutes = tiempo_estimado_min
+sea free_delivery_from = entrega_gratis_desde
+sea total_with_delivery = total_con_entrega
+prueba "comercio-entrega-zonas-pr" {
+    afirma cargo_entrega("metro") == 5
+    afirma cargo_entrega("islas") == 15
+    afirma cargo_entrega("oeste") == 9
+    afirma tiempo_estimado_min("metro") == 45
+    afirma tiempo_estimado_min("islas") == 1440
+    afirma entrega_gratis_desde("metro") == 35
+    afirma total_con_entrega(20, "metro") == 25
+    afirma total_con_entrega(40, "metro") == 40
+    afirma total_con_entrega(60, "este") == 60
+    afirma delivery_fee("sur") == 8
+    afirma total_with_delivery(20, "metro") == 25
+}

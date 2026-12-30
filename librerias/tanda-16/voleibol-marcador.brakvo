@@ -1,0 +1,34 @@
+// brakvo:es
+// modulo: voleibol-marcador | volleyball-score | funciones: gana_set=wins_set, faltan=points_needed, gana_partido=wins_match, siguiente_rotacion=next_rotation
+// Voleibol: sets 1-4 a 25 puntos y el quinto a 15, siempre ganando por 2; el partido se gana con 3 sets. faltan = puntos para cerrar el set si el rival no anota mas. La rotacion avanza posiciones 1 a 6 y vuelve a 1.
+funcion _meta(numero_set) { si numero_set == 5 { retorna 15 } retorna 25 }
+funcion gana_set(puntos_mios, puntos_rival, numero_set) {
+    retorna puntos_mios >= _meta(numero_set) && puntos_mios - puntos_rival >= 2
+}
+funcion faltan(puntos_mios, puntos_rival, numero_set) {
+    retorna maximo(0, maximo(_meta(numero_set), puntos_rival + 2) - puntos_mios)
+}
+funcion gana_partido(sets_mios, sets_rival) { retorna sets_mios >= 3 }
+funcion siguiente_rotacion(posicion) { retorna posicion % 6 + 1 }
+sea wins_set = gana_set
+sea points_needed = faltan
+sea wins_match = gana_partido
+sea next_rotation = siguiente_rotacion
+prueba "voleibol-marcador" {
+    afirma gana_set(25, 20, 1)
+    afirma gana_set(25, 24, 1) == falso
+    afirma gana_set(26, 24, 2)
+    afirma gana_set(15, 13, 5)
+    afirma gana_set(15, 14, 5) == falso
+    afirma faltan(20, 18, 1) == 5
+    afirma faltan(24, 24, 1) == 2
+    afirma faltan(25, 20, 1) == 0
+    afirma faltan(10, 8, 5) == 5
+    afirma gana_partido(3, 1)
+    afirma gana_partido(2, 2) == falso
+    afirma siguiente_rotacion(1) == 2
+    afirma siguiente_rotacion(6) == 1
+    afirma wins_set(25, 20, 1)
+    afirma points_needed(20, 18, 1) == 5
+    afirma next_rotation(6) == 1
+}

@@ -1,0 +1,32 @@
+// brakvo:es
+// modulo: viento-escala | wind-scale | funciones: nudos_a_mph=knots_to_mph, mph_a_nudos=mph_to_knots, beaufort=beaufort, descripcion=description
+// Viento: 1 nudo = 1.15078 mph. Escala Beaufort por mph: umbrales 1,4,8,13,19,25,32,39,47,55,64,73 para fuerzas 1 a 12.
+funcion nudos_a_mph(nudos) { retorna nudos * 1.15078 }
+funcion mph_a_nudos(mph) { retorna mph / 1.15078 }
+funcion beaufort(mph) {
+    sea umbrales = [1, 4, 8, 13, 19, 25, 32, 39, 47, 55, 64, 73]
+    sea f = 0
+    para i en 0..12 { si mph >= umbrales[i] { f = i + 1 } }
+    retorna f
+}
+funcion descripcion(fuerza) {
+    sea textos = ["calma", "ventolina", "brisa muy debil", "brisa debil", "brisa moderada", "brisa fresca", "brisa fuerte", "viento fuerte", "temporal", "temporal fuerte", "temporal duro", "temporal muy duro", "huracan"]
+    sea i = entero(maximo(0, minimo(12, fuerza)))
+    retorna textos[i]
+}
+sea knots_to_mph = nudos_a_mph
+sea mph_to_knots = mph_a_nudos
+sea description = descripcion
+prueba "viento-escala" {
+    afirma absoluto(nudos_a_mph(10) - 11.5078) < 0.0001
+    afirma absoluto(mph_a_nudos(11.5078) - 10) < 0.0001
+    afirma beaufort(0) == 0
+    afirma beaufort(10) == 3
+    afirma beaufort(20) == 5
+    afirma beaufort(40) == 8
+    afirma beaufort(80) == 12
+    afirma descripcion(0) == "calma"
+    afirma descripcion(12) == "huracan"
+    afirma absoluto(knots_to_mph(10) - 11.5078) < 0.0001
+    afirma description(5) == "brisa fresca"
+}

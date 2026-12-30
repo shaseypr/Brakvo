@@ -1,0 +1,52 @@
+// brakvo:es
+// modulo: versionado-api-url | url-api-versioning | funciones: extraer_version=extract_version, ruta_con_version=versioned_path, es_version_valida=is_valid_version
+// Version en la ruta /vN/: extraer_version busca "/v" seguido de digitos (0 si no hay); ruta_con_version arma "/vN/recurso"; valida si es entero entre 1 y 99.
+funcion _digito(c) {
+    si c == "0" { retorna 0 }
+    si c == "1" { retorna 1 }
+    si c == "2" { retorna 2 }
+    si c == "3" { retorna 3 }
+    si c == "4" { retorna 4 }
+    si c == "5" { retorna 5 }
+    si c == "6" { retorna 6 }
+    si c == "7" { retorna 7 }
+    si c == "8" { retorna 8 }
+    si c == "9" { retorna 9 }
+    retorna -1
+}
+funcion extraer_version(ruta) {
+    para i en 0..largo(ruta) - 1 {
+        si ruta[i] == "/" && ruta[i + 1] == "v" {
+            sea v = 0
+            sea j = i + 2
+            mientras j < largo(ruta) && _digito(ruta[j]) >= 0 {
+                v = v * 10 + _digito(ruta[j])
+                j = j + 1
+            }
+            retorna v
+        }
+    }
+    retorna 0
+}
+funcion ruta_con_version(version, recurso) {
+    retorna "/v" + texto(entero(version)) + "/" + recurso
+}
+funcion es_version_valida(version) {
+    retorna version >= 1 && version <= 99 && version == entero(version)
+}
+sea extract_version = extraer_version
+sea versioned_path = ruta_con_version
+sea is_valid_version = es_version_valida
+prueba "versionado-api-url" {
+    afirma extraer_version("/api/v2/usuarios") == 2
+    afirma extraer_version("/v10/pedidos") == 10
+    afirma extraer_version("/usuarios") == 0
+    afirma extraer_version("/v1") == 1
+    afirma ruta_con_version(2, "usuarios") == "/v2/usuarios"
+    afirma extraer_version(ruta_con_version(3, "pedidos")) == 3
+    afirma es_version_valida(1)
+    afirma es_version_valida(0) == falso
+    afirma es_version_valida(100) == falso
+    afirma extract_version("/api/v2/usuarios") == 2
+    afirma versioned_path(2, "usuarios") == "/v2/usuarios"
+}

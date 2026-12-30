@@ -1,0 +1,46 @@
+// brakvo:es
+// modulo: versionado-api-cabecera | header-api-versioning | funciones: cabecera=header_name, valor=header_value, extraer_version=extract_version
+// Version por cabecera Accept-Version: valor arma "vN"; extraer_version lee los digitos de "v3", "3" o "version=3" (0 si no hay digitos).
+funcion _digito(c) {
+    si c == "0" { retorna 0 }
+    si c == "1" { retorna 1 }
+    si c == "2" { retorna 2 }
+    si c == "3" { retorna 3 }
+    si c == "4" { retorna 4 }
+    si c == "5" { retorna 5 }
+    si c == "6" { retorna 6 }
+    si c == "7" { retorna 7 }
+    si c == "8" { retorna 8 }
+    si c == "9" { retorna 9 }
+    retorna -1
+}
+funcion cabecera() { retorna "Accept-Version" }
+funcion valor(version) { retorna "v" + texto(entero(version)) }
+funcion extraer_version(texto_cabecera) {
+    sea v = 0
+    sea visto = falso
+    para i en 0..largo(texto_cabecera) {
+        si _digito(texto_cabecera[i]) >= 0 {
+            v = v * 10 + _digito(texto_cabecera[i])
+            visto = verdadero
+        }
+    }
+    si visto == falso { retorna 0 }
+    retorna v
+}
+sea header_name = cabecera
+sea header_value = valor
+sea extract_version = extraer_version
+prueba "versionado-api-cabecera" {
+    afirma cabecera() == "Accept-Version"
+    afirma valor(2) == "v2"
+    afirma valor(10) == "v10"
+    afirma extraer_version("v3") == 3
+    afirma extraer_version("3") == 3
+    afirma extraer_version("version=12") == 12
+    afirma extraer_version("") == 0
+    afirma extraer_version(valor(4)) == 4
+    afirma header_name() == "Accept-Version"
+    afirma header_value(2) == "v2"
+    afirma extract_version("v3") == 3
+}

@@ -1,0 +1,27 @@
+// brakvo:es
+// modulo: video-cuadros-segundo | video-frame-rates | funciones: cuadros=frames, segundos=seconds, camara_lenta_factor=slow_motion_factor, duracion_lenta=slow_duration
+// Cuadros = segundos * fps; segundos = cuadros / fps. Al grabar a mas fps de los que se reproduce, el factor de camara lenta = fps_grabado / fps_reproduccion (240 a 30 = 8x mas lento) y la duracion se multiplica por ese factor.
+funcion cuadros(segundos_entrada, fps) { retorna segundos_entrada * fps }
+funcion segundos(cuadros_entrada, fps) { retorna cuadros_entrada / fps }
+funcion camara_lenta_factor(fps_grabado, fps_reproduccion) { retorna fps_grabado / fps_reproduccion }
+funcion duracion_lenta(segundos_reales, fps_grabado, fps_reproduccion) {
+    retorna segundos_reales * camara_lenta_factor(fps_grabado, fps_reproduccion)
+}
+sea frames = cuadros
+sea seconds = segundos
+sea slow_motion_factor = camara_lenta_factor
+sea slow_duration = duracion_lenta
+prueba "video-cuadros-segundo" {
+    afirma cuadros(10, 30) == 300
+    afirma cuadros(2.5, 24) == 60
+    afirma segundos(300, 30) == 10
+    afirma segundos(48, 24) == 2
+    afirma camara_lenta_factor(240, 30) == 8
+    afirma camara_lenta_factor(120, 30) == 4
+    afirma camara_lenta_factor(30, 30) == 1
+    afirma duracion_lenta(5, 240, 30) == 40
+    afirma duracion_lenta(10, 60, 30) == 20
+    afirma frames(10, 30) == 300
+    afirma seconds(90, 30) == 3
+    afirma slow_duration(5, 240, 30) == 40
+}

@@ -1,0 +1,45 @@
+// brakvo:es
+// modulo: video-resoluciones | video-resolutions | funciones: pixeles=pixels, megapixeles=megapixels, nombre=name, aspecto=aspect
+// Resoluciones 16:9 por alto: 720p=1280x720, 1080p=1920x1080, 1440p=2560x1440, 4K=3840x2160, 8K=7680x4320. pixeles(alto) devuelve [ancho, alto]; aspecto = ancho/alto.
+funcion pixeles(alto) {
+    si alto == 720 { retorna [1280, 720] }
+    si alto == 1080 { retorna [1920, 1080] }
+    si alto == 1440 { retorna [2560, 1440] }
+    si alto == 2160 { retorna [3840, 2160] }
+    si alto == 4320 { retorna [7680, 4320] }
+    retorna [0, 0]
+}
+funcion megapixeles(alto) {
+    sea p = pixeles(alto)
+    retorna p[0] * p[1] / 1000000.0
+}
+funcion nombre(alto) {
+    si alto == 720 { retorna "720p" }
+    si alto == 1080 { retorna "1080p" }
+    si alto == 1440 { retorna "1440p" }
+    si alto == 2160 { retorna "4K" }
+    si alto == 4320 { retorna "8K" }
+    retorna "desconocida"
+}
+funcion aspecto(ancho, alto) {
+    si alto <= 0 { retorna 0 }
+    retorna ancho / alto
+}
+sea pixels = pixeles
+sea megapixels = megapixeles
+sea name = nombre
+sea aspect = aspecto
+prueba "video-resoluciones" {
+    afirma pixeles(720) == [1280, 720]
+    afirma pixeles(1080) == [1920, 1080]
+    afirma pixeles(2160) == [3840, 2160]
+    afirma pixeles(999) == [0, 0]
+    afirma absoluto(megapixeles(1080) - 2.0736) < 0.0001
+    afirma absoluto(megapixeles(2160) - 8.2944) < 0.0001
+    afirma nombre(1080) == "1080p"
+    afirma nombre(2160) == "4K"
+    afirma nombre(4320) == "8K"
+    afirma absoluto(aspecto(1920, 1080) - 1.7778) < 0.001
+    afirma pixels(720) == [1280, 720]
+    afirma name(2160) == "4K"
+}

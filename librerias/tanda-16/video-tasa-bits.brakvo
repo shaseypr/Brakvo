@@ -1,0 +1,30 @@
+// brakvo:es
+// modulo: video-tasa-bits | video-bitrate | funciones: mb_por_minuto=mb_per_minute, tamano_mb=size_mb, mbps_para=mbps_for, minutos_en=minutes_in
+// Tasa de bits de video: MB por minuto = Mbps x 60 / 8 (8 bits por byte, MB decimal); tamano = MB/min x minutos; Mbps para un tamano y minutos que caben en un espacio son las inversas.
+funcion mb_por_minuto(mbps) { retorna mbps * 60.0 / 8.0 }
+funcion tamano_mb(mbps, minutos) { retorna mb_por_minuto(mbps) * minutos }
+funcion mbps_para(tamano, minutos) {
+    si minutos <= 0 { retorna 0 }
+    retorna tamano * 8.0 / (minutos * 60.0)
+}
+funcion minutos_en(espacio_mb, mbps) {
+    si mbps <= 0 { retorna 0 }
+    retorna espacio_mb / mb_por_minuto(mbps)
+}
+sea mb_per_minute = mb_por_minuto
+sea size_mb = tamano_mb
+sea mbps_for = mbps_para
+sea minutes_in = minutos_en
+prueba "video-tasa-bits" {
+    afirma mb_por_minuto(8) == 60
+    afirma mb_por_minuto(10) == 75
+    afirma tamano_mb(10, 60) == 4500
+    afirma tamano_mb(25, 10) == 1875
+    afirma absoluto(mbps_para(4500, 60) - 10) < 0.0001
+    afirma absoluto(minutos_en(4500, 10) - 60) < 0.0001
+    afirma minutos_en(750, 10) == 10
+    afirma mbps_para(100, 0) == 0
+    afirma minutos_en(100, 0) == 0
+    afirma mb_per_minute(8) == 60
+    afirma size_mb(10, 60) == 4500
+}

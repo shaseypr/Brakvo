@@ -1,0 +1,81 @@
+// brakvo:es
+// modulo: etiqueta-enlace | link-tag | funciones: crear=create,con_clase=with_class,con_id=with_id,atributos_default=default_attrs,escapar=escape,atributo=attribute,externo=external
+// Componente HTML <a> (enlace). Escapado seguro de texto y atributos (& < > " ').
+
+// Escapa & < > " y comilla simple: seguro para texto y para valores de atributo.
+funcion escapar(texto_entrada) {
+    sea s = texto(texto_entrada)
+    sea salida = ""
+    para c en s {
+        si c == "&" { salida = salida + "&amp;" }
+        sino si c == "<" { salida = salida + "&lt;" }
+        sino si c == ">" { salida = salida + "&gt;" }
+        sino si c == "\"" { salida = salida + "&quot;" }
+        sino si c == "'" { salida = salida + "&#39;" }
+        sino { salida = salida + c }
+    }
+    retorna salida
+}
+funcion _nombre_valido(nombre) {
+    sea s = texto(nombre)
+    si largo(s) == 0 { retorna falso }
+    para c en s {
+        sea ok = falso
+        para p en "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_" {
+            si c == p { ok = verdadero }
+        }
+        si !ok { retorna falso }
+    }
+    retorna verdadero
+}
+// Atributo seguro: nombre validado y valor escapado; nombre invalido da "".
+funcion atributo(nombre, valor) {
+    si !_nombre_valido(nombre) { retorna "" }
+    retorna " " + texto(nombre) + "=\"" + escapar(valor) + "\""
+}
+
+
+funcion atributos_default() { retorna "" }
+// Enlace con href y texto escapados.
+funcion crear(href, contenido) {
+    retorna "<a" + atributos_default() + atributo("href", href) + ">" + escapar(contenido) + "</a>"
+}
+funcion con_clase(href, contenido, clase) {
+    retorna "<a" + atributo("href", href) + atributo("class", clase) + ">" + escapar(contenido) + "</a>"
+}
+funcion con_id(href, contenido, id) {
+    retorna "<a" + atributo("href", href) + atributo("id", id) + ">" + escapar(contenido) + "</a>"
+}
+// Enlace externo seguro: abre en pestana nueva sin dar acceso a window.opener.
+funcion externo(href, contenido) {
+    retorna "<a" + atributo("href", href) + " target=\"_blank\" rel=\"noopener noreferrer\">" + escapar(contenido) + "</a>"
+}
+
+sea create = crear
+sea with_class = con_clase
+sea with_id = con_id
+sea default_attrs = atributos_default
+sea escape = escapar
+sea attribute = atributo
+sea external = externo
+
+prueba "etiqueta-enlace" {
+    afirma crear("https://ejemplo.com", "Visitar") == "<a href=\"https://ejemplo.com\">Visitar</a>"
+    afirma crear("https://e.com/?a=1&b=2", "pan & vino") == "<a href=\"https://e.com/?a=1&amp;b=2\">pan &amp; vino</a>"
+    afirma crear("\"><script>alert(1)</script>", "<b>x</b>") == "<a href=\"&quot;&gt;&lt;script&gt;alert(1)&lt;/script&gt;\">&lt;b&gt;x&lt;/b&gt;</a>"
+    afirma con_clase("/inicio", "Inicio", "principal") == "<a href=\"/inicio\" class=\"principal\">Inicio</a>"
+    afirma con_clase("/x", "x", "\" onmouseover=\"y") == "<a href=\"/x\" class=\"&quot; onmouseover=&quot;y\">x</a>"
+    afirma con_id("/inicio", "Inicio", "menu") == "<a href=\"/inicio\" id=\"menu\">Inicio</a>"
+    afirma externo("https://e.com", "Fuera") == "<a href=\"https://e.com\" target=\"_blank\" rel=\"noopener noreferrer\">Fuera</a>"
+    afirma atributos_default() == ""
+    afirma escapar("<b>&\"'") == "&lt;b&gt;&amp;&quot;&#39;"
+    afirma atributo("title", "a<b") == " title=\"a&lt;b\""
+    afirma atributo("mal nombre", "x") == ""
+    afirma create("/a", "A") == crear("/a", "A")
+    afirma with_class("/a", "A", "c") == con_clase("/a", "A", "c")
+    afirma with_id("/a", "A", "i") == con_id("/a", "A", "i")
+    afirma default_attrs() == ""
+    afirma escape("<") == "&lt;"
+    afirma attribute("href", "/a?x=1&y=2") == " href=\"/a?x=1&amp;y=2\""
+    afirma external("/a", "A") == externo("/a", "A")
+}

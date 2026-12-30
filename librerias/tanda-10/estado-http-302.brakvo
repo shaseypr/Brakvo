@@ -1,0 +1,36 @@
+// brakvo:es
+// modulo: estado-http-302 | http-status-302 | funciones: codigo=code,mensaje=message,mensaje_en=message_en,clase=class_name,es_exito=is_success,reintentar=should_retry,es_redireccion=is_redirect
+// Estado HTTP 302 Found: mensaje ES/EN, clase, exito, reintento y redireccion.
+
+funcion codigo() { retorna 302 }
+funcion mensaje() { retorna "Encontrado" }
+funcion mensaje_en() { retorna "Found" }
+funcion clase() { retorna "redireccion" }
+funcion es_exito() { retorna falso }
+funcion reintentar() { retorna falso }
+funcion es_redireccion() { retorna verdadero }
+
+sea code = codigo
+sea message = mensaje
+sea message_en = mensaje_en
+sea class_name = clase
+sea is_success = es_exito
+sea should_retry = reintentar
+sea is_redirect = es_redireccion
+
+prueba "estado-http-302" {
+    afirma codigo() == 302
+    afirma mensaje() == "Encontrado"
+    afirma mensaje_en() == "Found"
+    afirma clase() == "redireccion"
+    afirma es_exito() == falso
+    afirma reintentar() == falso
+    afirma es_redireccion() == verdadero
+    afirma code() == 302
+    afirma message() == "Encontrado"
+    afirma message_en() == "Found"
+    afirma class_name() == "redireccion"
+    afirma is_success() == falso
+    afirma should_retry() == falso
+    afirma is_redirect() == verdadero
+}

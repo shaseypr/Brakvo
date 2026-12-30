@@ -1,0 +1,60 @@
+// brakvo:es
+// modulo: estado-http-418 | http-status-418 | funciones: codigo=code,mensaje=message,clase=class_name,es_exito=is_success,reintentar=should_retry,es_error_cliente=is_client_error,es_error_servidor=is_server_error,es_error=is_error,es_redireccion=is_redirect,clase_codigo=class_code,mensaje_en=message_en,descripcion=description
+// Estado HTTP 418 Soy una tetera: mensaje ES/EN, clase, éxito y si conviene reintentar.
+
+funcion codigo() { retorna 418 }
+funcion mensaje() { retorna "Soy una tetera" }
+funcion message() { retorna "I am a teapot" }
+funcion clase() { retorna "error-cliente" }
+funcion clase_codigo() { retorna "4xx" }
+funcion mensaje_en() { retorna message() }
+funcion es_redireccion() { retorna falso }
+funcion es_exito() { retorna falso }
+funcion reintentar() { retorna falso }
+funcion es_error_cliente() { retorna verdadero }
+funcion es_error_servidor() { retorna falso }
+funcion es_error() { retorna verdadero }
+funcion descripcion() { retorna "El servidor se niega a preparar café porque es una tetera." }
+funcion description() { retorna "The server refuses to brew coffee because it is a teapot." }
+
+sea code = codigo
+sea class_name = clase
+sea is_success = es_exito
+sea should_retry = reintentar
+sea is_client_error = es_error_cliente
+sea is_server_error = es_error_servidor
+sea is_error = es_error
+sea is_redirect = es_redireccion
+sea class_code = clase_codigo
+sea message_en = mensaje_en
+
+sea message = mensaje
+sea description = descripcion
+
+prueba "estado-http-418" {
+    afirma codigo() == 418
+    afirma code() == 418
+    afirma mensaje() == "Soy una tetera"
+    afirma message() == "I am a teapot"
+    afirma clase() == "error-cliente"
+    afirma class_name() == "error-cliente"
+    afirma clase_codigo() == "4xx"
+    afirma class_code() == "4xx"
+    afirma mensaje_en() == message()
+    afirma message_en() == message()
+    afirma !es_redireccion()
+    afirma !is_redirect()
+    afirma !es_exito()
+    afirma !is_success()
+    afirma reintentar() == falso
+    afirma should_retry() == falso
+    afirma es_error_cliente() == verdadero
+    afirma is_client_error() == verdadero
+    afirma es_error_servidor() == falso
+    afirma is_server_error() == falso
+    afirma es_error()
+    afirma is_error()
+    afirma descripcion() == "El servidor se niega a preparar café porque es una tetera."
+    afirma description() == "The server refuses to brew coffee because it is a teapot."
+    afirma es_error_cliente() != es_error_servidor()
+}

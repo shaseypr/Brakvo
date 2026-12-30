@@ -1,0 +1,95 @@
+// brakvo:es
+// modulo: crc-32 | crc32-checksum | funciones: calcular=compute,hexadecimal=hex,verificar=verify
+// Suma de verificacion CRC-32 (IEEE 802.3, polinomio reflejado 0xEDB88320, inicio y xor final 0xFFFFFFFF) sobre texto ASCII imprimible. Caracter fuera de ASCII imprimible lanza error, nunca se ignora en silencio.
+
+funcion _tabla_ascii() {
+    retorna " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"
+}
+funcion _codigo(c) {
+    sea tabla = _tabla_ascii()
+    para i en 0..largo(tabla) { si tabla[i] == c { retorna i + 32 } }
+    retorna -1
+}
+// XOR aritmetico bit a bit (Brakvo puro, sin operadores de bits).
+funcion _xor(a, b, bits) {
+    sea resultado = 0
+    sea potencia = 1
+    para i en 0..bits {
+        sea bit_a = entero(a / potencia) % 2
+        sea bit_b = entero(b / potencia) % 2
+        si bit_a != bit_b { resultado = resultado + potencia }
+        potencia = potencia * 2
+    }
+    retorna resultado
+}
+funcion _hex_de(valor, digitos) {
+    sea tabla = "0123456789abcdef"
+    sea salida = ""
+    sea resto = valor
+    para i en 0..digitos {
+        salida = tabla[resto % 16] + salida
+        resto = entero(resto / 16)
+    }
+    retorna salida
+}
+
+// CRC-32 IEEE reflejado: por cada byte se mezcla en el byte bajo y se aplican
+// 8 desplazamientos a la derecha con el polinomio reflejado si sale un 1.
+funcion calcular(texto_entrada) {
+    sea crc = 4294967295
+    para i en 0..largo(texto_entrada) {
+        sea codigo = _codigo(texto_entrada[i])
+        si codigo < 0 {
+            lanzar "crc-32: solo texto ASCII imprimible"
+        }
+        crc = _xor(crc, codigo, 32)
+        para paso en 0..8 {
+            si crc % 2 == 1 {
+                crc = _xor(entero(crc / 2), 3988292384, 32)
+            } sino {
+                crc = entero(crc / 2)
+            }
+        }
+    }
+    retorna _xor(crc, 4294967295, 32)
+}
+funcion hexadecimal(texto_entrada) {
+    retorna _hex_de(calcular(texto_entrada), 8)
+}
+// esperado puede ser el numero o su texto hexadecimal (mayusculas o no).
+funcion verificar(texto_entrada, esperado) {
+    si tipo(esperado) == "texto" {
+        sea limpio = ""
+        para i en 0..largo(esperado) {
+            sea c = esperado[i]
+            sea pos = -1
+            para j en 0..16 { si "0123456789ABCDEF"[j] == c { pos = j } }
+            si pos >= 0 { limpio = limpio + "0123456789abcdef"[pos] } sino { limpio = limpio + c }
+        }
+        retorna hexadecimal(texto_entrada) == limpio
+    }
+    retorna calcular(texto_entrada) == esperado
+}
+
+sea compute = calcular
+sea hex = hexadecimal
+sea verify = verificar
+
+prueba "crc-32" {
+    afirma calcular("") == 0
+    afirma calcular("123456789") == 3421780262
+    afirma hexadecimal("123456789") == "cbf43926"
+    afirma calcular("a") == 3904355907
+    afirma hexadecimal("a") == "e8b7be43"
+    afirma calcular("abc") == 891568578
+    afirma hexadecimal("abc") == "352441c2"
+    afirma hexadecimal("") == "00000000"
+    afirma verificar("123456789", 3421780262)
+    afirma verificar("123456789", "cbf43926")
+    afirma verificar("123456789", "CBF43926")
+    afirma !verificar("123456789", 0)
+    afirma !verificar("123456788", "cbf43926")
+    afirma compute("123456789") == 3421780262
+    afirma hex("123456789") == "cbf43926"
+    afirma verify("abc", "352441c2")
+}

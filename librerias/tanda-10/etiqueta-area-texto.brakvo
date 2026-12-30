@@ -1,0 +1,92 @@
+// brakvo:es
+// modulo: etiqueta-area-texto | textarea-tag | funciones: crear=create,con_clase=with_class,con_id=with_id,atributos_default=default_attrs,escapar=escape,atributo=attribute,con_filas=with_rows
+// Componente HTML <textarea> (area de texto) con filas, escapado seguro de texto y atributos.
+
+funcion escapar(texto_entrada) {
+    sea s = texto(texto_entrada)
+    sea salida = ""
+    para c en s {
+        si c == "&" { salida = salida + "&amp;" }
+        sino si c == "<" { salida = salida + "&lt;" }
+        sino si c == ">" { salida = salida + "&gt;" }
+        sino si c == "\"" { salida = salida + "&quot;" }
+        sino si c == "'" { salida = salida + "&#39;" }
+        sino { salida = salida + c }
+    }
+    retorna salida
+}
+
+funcion _nombre_valido(nombre) {
+    sea s = texto(nombre)
+    si largo(s) == 0 { retorna falso }
+    para c en s {
+        sea ok = falso
+        para p en "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_" {
+            si c == p { ok = verdadero }
+        }
+        si !ok { retorna falso }
+    }
+    retorna verdadero
+}
+
+// Atributo seguro: nombre validado y valor escapado; nombre invalido da "".
+funcion atributo(nombre, valor) {
+    si !_nombre_valido(nombre) { retorna "" }
+    retorna " " + texto(nombre) + "=\"" + escapar(valor) + "\""
+}
+
+funcion atributos_default() { retorna " rows=\"4\" cols=\"50\"" }
+
+funcion _filas(filas) {
+    si filas < 1 { retorna 1 }
+    retorna filas
+}
+
+funcion _nombre(nombre) {
+    si texto(nombre) == "" { retorna "" }
+    retorna atributo("name", nombre)
+}
+
+funcion crear(nombre, filas, contenido) {
+    retorna "<textarea" + _nombre(nombre) + atributo("rows", _filas(filas)) + ">" + escapar(contenido) + "</textarea>"
+}
+
+funcion con_filas(filas, contenido) { retorna crear("", filas, contenido) }
+
+funcion con_clase(nombre, filas, contenido, clase) {
+    retorna "<textarea" + _nombre(nombre) + atributo("rows", _filas(filas)) + atributo("class", clase) + ">" + escapar(contenido) + "</textarea>"
+}
+
+funcion con_id(nombre, filas, contenido, id) {
+    retorna "<textarea" + _nombre(nombre) + atributo("rows", _filas(filas)) + atributo("id", id) + ">" + escapar(contenido) + "</textarea>"
+}
+
+sea create = crear
+sea with_class = con_clase
+sea with_id = con_id
+sea default_attrs = atributos_default
+sea escape = escapar
+sea attribute = atributo
+sea with_rows = con_filas
+
+prueba "etiqueta-area-texto" {
+    afirma crear("mensaje", 4, "Hola") == "<textarea name=\"mensaje\" rows=\"4\">Hola</textarea>"
+    afirma crear("mensaje", 1, "") == "<textarea name=\"mensaje\" rows=\"1\"></textarea>"
+    afirma crear("mensaje", 0, "x") == "<textarea name=\"mensaje\" rows=\"1\">x</textarea>"
+    afirma crear("m\"x", 3, "</textarea><script>") == "<textarea name=\"m&quot;x\" rows=\"3\">&lt;/textarea&gt;&lt;script&gt;</textarea>"
+    afirma crear("", 2, "pan & vino") == "<textarea rows=\"2\">pan &amp; vino</textarea>"
+    afirma con_filas(6, "Hola") == "<textarea rows=\"6\">Hola</textarea>"
+    afirma con_clase("mensaje", 4, "Hola", "campo") == "<textarea name=\"mensaje\" rows=\"4\" class=\"campo\">Hola</textarea>"
+    afirma con_id("mensaje", 4, "Hola", "area1") == "<textarea name=\"mensaje\" rows=\"4\" id=\"area1\">Hola</textarea>"
+    afirma atributos_default() == " rows=\"4\" cols=\"50\""
+    afirma escapar("<&>\"'") == "&lt;&amp;&gt;&quot;&#39;"
+    afirma atributo("cols", 50) == " cols=\"50\""
+    afirma atributo("mal nombre", "x") == ""
+    afirma create("m", 2, "x") == crear("m", 2, "x")
+    afirma with_rows(2, "x") == con_filas(2, "x")
+    afirma with_class("m", 2, "x", "c") == con_clase("m", 2, "x", "c")
+    afirma with_id("m", 2, "x", "i") == con_id("m", 2, "x", "i")
+    afirma default_attrs() == atributos_default()
+    afirma escape("<") == "&lt;"
+    afirma attribute("placeholder", "a&b") == " placeholder=\"a&amp;b\""
+}

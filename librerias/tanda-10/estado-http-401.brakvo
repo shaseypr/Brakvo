@@ -1,0 +1,60 @@
+// brakvo:es
+// modulo: estado-http-401 | http-status-401 | funciones: codigo=code,mensaje=message,clase=class_name,es_exito=is_success,reintentar=should_retry,es_error_cliente=is_client_error,es_error_servidor=is_server_error,es_error=is_error,es_redireccion=is_redirect,clase_codigo=class_code,mensaje_en=message_en,descripcion=description
+// Estado HTTP 401 No autorizado: mensaje ES/EN, clase, éxito y si conviene reintentar.
+
+funcion codigo() { retorna 401 }
+funcion mensaje() { retorna "No autorizado" }
+funcion message() { retorna "Unauthorized" }
+funcion clase() { retorna "error-cliente" }
+funcion clase_codigo() { retorna "4xx" }
+funcion mensaje_en() { retorna message() }
+funcion es_redireccion() { retorna falso }
+funcion es_exito() { retorna falso }
+funcion reintentar() { retorna falso }
+funcion es_error_cliente() { retorna verdadero }
+funcion es_error_servidor() { retorna falso }
+funcion es_error() { retorna verdadero }
+funcion descripcion() { retorna "Falta autenticación válida o las credenciales fueron rechazadas." }
+funcion description() { retorna "Valid authentication is missing or the credentials were rejected." }
+
+sea code = codigo
+sea class_name = clase
+sea is_success = es_exito
+sea should_retry = reintentar
+sea is_client_error = es_error_cliente
+sea is_server_error = es_error_servidor
+sea is_error = es_error
+sea is_redirect = es_redireccion
+sea class_code = clase_codigo
+sea message_en = mensaje_en
+
+sea message = mensaje
+sea description = descripcion
+
+prueba "estado-http-401" {
+    afirma codigo() == 401
+    afirma code() == 401
+    afirma mensaje() == "No autorizado"
+    afirma message() == "Unauthorized"
+    afirma clase() == "error-cliente"
+    afirma class_name() == "error-cliente"
+    afirma clase_codigo() == "4xx"
+    afirma class_code() == "4xx"
+    afirma mensaje_en() == message()
+    afirma message_en() == message()
+    afirma !es_redireccion()
+    afirma !is_redirect()
+    afirma !es_exito()
+    afirma !is_success()
+    afirma reintentar() == falso
+    afirma should_retry() == falso
+    afirma es_error_cliente() == verdadero
+    afirma is_client_error() == verdadero
+    afirma es_error_servidor() == falso
+    afirma is_server_error() == falso
+    afirma es_error()
+    afirma is_error()
+    afirma descripcion() == "Falta autenticación válida o las credenciales fueron rechazadas."
+    afirma description() == "Valid authentication is missing or the credentials were rejected."
+    afirma es_error_cliente() != es_error_servidor()
+}

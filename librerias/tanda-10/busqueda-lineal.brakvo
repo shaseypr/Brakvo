@@ -1,0 +1,47 @@
+// brakvo:es
+// modulo: busqueda-lineal | linear-search | funciones: indice=index,buscar=find,contiene=contains,contar=count
+// Busqueda lineal en cualquier lista: barrido secuencial, primera aparicion.
+
+// Lineal: recorre desde el principio y se detiene en la primera coincidencia.
+funcion indice(lista, objetivo) {
+    para i en 0..largo(lista) {
+        si lista[i] == objetivo { retorna i }
+    }
+    retorna -1
+}
+funcion contar(lista, objetivo) {
+    sea total = 0
+    para x en lista { si x == objetivo { total = total + 1 } }
+    retorna total
+}
+
+funcion buscar(lista, objetivo) { retorna indice(lista, objetivo) }
+funcion contiene(lista, objetivo) { retorna indice(lista, objetivo) >= 0 }
+
+sea index = indice
+sea find = buscar
+sea contains = contiene
+sea count = contar
+
+prueba "busqueda-lineal" {
+    sea datos = [5, 3, 9, 3, 1, 9, 3]
+    afirma indice(datos, 5) == 0
+    afirma indice(datos, 3) == 1
+    afirma indice(datos, 1) == 4
+    afirma indice(datos, 8) == -1
+    afirma indice([], 1) == -1
+    afirma indice([4], 4) == 0
+    afirma indice([4], 5) == -1
+    afirma contiene(datos, 9) == verdadero
+    afirma contiene(datos, 8) == falso
+    afirma contar(datos, 3) == 3
+    afirma contar(datos, 9) == 2
+    afirma contar(datos, 8) == 0
+    afirma contar([], 1) == 0
+    afirma buscar(datos, 9) == 2
+    afirma index(datos, 9) == 2
+    afirma find(datos, 9) == 2
+    afirma contains(datos, 9) == verdadero
+    afirma count(datos, 3) == 3
+    afirma datos == [5, 3, 9, 3, 1, 9, 3]
+}

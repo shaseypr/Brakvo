@@ -1,0 +1,36 @@
+// brakvo:es
+// modulo: estado-http-204 | http-status-204 | funciones: codigo=code,mensaje=message,mensaje_en=message_en,clase=class_name,es_exito=is_success,reintentar=should_retry,es_redireccion=is_redirect
+// Estado HTTP 204 No Content: mensaje ES/EN, clase, exito, reintento y redireccion.
+
+funcion codigo() { retorna 204 }
+funcion mensaje() { retorna "Sin contenido" }
+funcion mensaje_en() { retorna "No Content" }
+funcion clase() { retorna "exito" }
+funcion es_exito() { retorna verdadero }
+funcion reintentar() { retorna falso }
+funcion es_redireccion() { retorna falso }
+
+sea code = codigo
+sea message = mensaje
+sea message_en = mensaje_en
+sea class_name = clase
+sea is_success = es_exito
+sea should_retry = reintentar
+sea is_redirect = es_redireccion
+
+prueba "estado-http-204" {
+    afirma codigo() == 204
+    afirma mensaje() == "Sin contenido"
+    afirma mensaje_en() == "No Content"
+    afirma clase() == "exito"
+    afirma es_exito() == verdadero
+    afirma reintentar() == falso
+    afirma es_redireccion() == falso
+    afirma code() == 204
+    afirma message() == "Sin contenido"
+    afirma message_en() == "No Content"
+    afirma class_name() == "exito"
+    afirma is_success() == verdadero
+    afirma should_retry() == falso
+    afirma is_redirect() == falso
+}

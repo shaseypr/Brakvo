@@ -1,0 +1,81 @@
+// brakvo:es
+// modulo: etiqueta-boton | button-tag | funciones: crear=create,con_clase=with_class,con_id=with_id,atributos_default=default_attrs,escapar=escape,atributo=attribute,enviar=submit
+// Componente HTML <button> (boton). Escapado seguro de texto y atributos (& < > " ').
+
+// Escapa & < > " y comilla simple: seguro para texto y para valores de atributo.
+funcion escapar(texto_entrada) {
+    sea s = texto(texto_entrada)
+    sea salida = ""
+    para c en s {
+        si c == "&" { salida = salida + "&amp;" }
+        sino si c == "<" { salida = salida + "&lt;" }
+        sino si c == ">" { salida = salida + "&gt;" }
+        sino si c == "\"" { salida = salida + "&quot;" }
+        sino si c == "'" { salida = salida + "&#39;" }
+        sino { salida = salida + c }
+    }
+    retorna salida
+}
+funcion _nombre_valido(nombre) {
+    sea s = texto(nombre)
+    si largo(s) == 0 { retorna falso }
+    para c en s {
+        sea ok = falso
+        para p en "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_" {
+            si c == p { ok = verdadero }
+        }
+        si !ok { retorna falso }
+    }
+    retorna verdadero
+}
+// Atributo seguro: nombre validado y valor escapado; nombre invalido da "".
+funcion atributo(nombre, valor) {
+    si !_nombre_valido(nombre) { retorna "" }
+    retorna " " + texto(nombre) + "=\"" + escapar(valor) + "\""
+}
+
+
+// Por defecto type="button": no envia formularios sin pedirlo.
+funcion atributos_default() { retorna " type=\"button\"" }
+funcion crear(contenido) {
+    retorna "<button" + atributos_default() + ">" + escapar(contenido) + "</button>"
+}
+funcion con_clase(contenido, clase) {
+    retorna "<button" + atributos_default() + atributo("class", clase) + ">" + escapar(contenido) + "</button>"
+}
+funcion con_id(contenido, id) {
+    retorna "<button" + atributos_default() + atributo("id", id) + ">" + escapar(contenido) + "</button>"
+}
+// Boton que si envia el formulario.
+funcion enviar(contenido) {
+    retorna "<button type=\"submit\">" + escapar(contenido) + "</button>"
+}
+
+sea create = crear
+sea with_class = con_clase
+sea with_id = con_id
+sea default_attrs = atributos_default
+sea escape = escapar
+sea attribute = atributo
+sea submit = enviar
+
+prueba "etiqueta-boton" {
+    afirma crear("Guardar") == "<button type=\"button\">Guardar</button>"
+    afirma crear("<script>alert(1)</script>") == "<button type=\"button\">&lt;script&gt;alert(1)&lt;/script&gt;</button>"
+    afirma crear("pan & vino") == "<button type=\"button\">pan &amp; vino</button>"
+    afirma con_clase("Guardar", "primario") == "<button type=\"button\" class=\"primario\">Guardar</button>"
+    afirma con_clase("x", "\" onclick=\"y") == "<button type=\"button\" class=\"&quot; onclick=&quot;y\">x</button>"
+    afirma con_id("Guardar", "btn-guardar") == "<button type=\"button\" id=\"btn-guardar\">Guardar</button>"
+    afirma enviar("Enviar") == "<button type=\"submit\">Enviar</button>"
+    afirma atributos_default() == " type=\"button\""
+    afirma escapar("<b>&\"'") == "&lt;b&gt;&amp;&quot;&#39;"
+    afirma atributo("title", "a<b") == " title=\"a&lt;b\""
+    afirma atributo("mal nombre", "x") == ""
+    afirma create("Ok") == crear("Ok")
+    afirma with_class("Ok", "c") == con_clase("Ok", "c")
+    afirma with_id("Ok", "i") == con_id("Ok", "i")
+    afirma default_attrs() == atributos_default()
+    afirma escape("<") == "&lt;"
+    afirma attribute("class", "c") == " class=\"c\""
+    afirma submit("Enviar") == enviar("Enviar")
+}

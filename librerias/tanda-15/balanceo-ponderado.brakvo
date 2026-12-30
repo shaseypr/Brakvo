@@ -1,0 +1,43 @@
+// brakvo:es
+// modulo: balanceo-ponderado | weighted-balancing | funciones: elegir=choose, distribuir=distribute, algoritmo=algorithm, descripcion=description
+// Balanceo ponderado: cada servidor recibe segun su peso (peso 3 recibe el triple que peso 1); distribuir simula el reparto exacto.
+funcion algoritmo() { retorna "ponderado" }
+funcion descripcion() { retorna "Cada servidor recibe peticiones segun su peso." }
+funcion _total(pesos) {
+    sea t = 0
+    para p en pesos { t = t + maximo(0, p) }
+    retorna maximo(1, t)
+}
+funcion elegir(peticion, pesos) {
+    sea r = ((entero(peticion) % _total(pesos)) + _total(pesos)) % _total(pesos)
+    sea acumulado = 0
+    para i en 0..largo(pesos) {
+        acumulado = acumulado + maximo(0, pesos[i])
+        si r < acumulado { retorna i }
+    }
+    retorna largo(pesos) - 1
+}
+funcion distribuir(peticiones, pesos) {
+    sea conteo = []
+    para i en 0..largo(pesos) { conteo = conteo + [0] }
+    para p en 0..maximo(0, entero(peticiones)) { sea s = elegir(p, pesos); conteo[s] = conteo[s] + 1 }
+    retorna conteo
+}
+
+sea choose = elegir
+sea distribute = distribuir
+sea algorithm = algoritmo
+sea description = descripcion
+
+prueba "balanceo-ponderado" {
+    afirma algoritmo() == "ponderado"
+    afirma elegir(0, [3, 1]) == 0
+    afirma elegir(3, [3, 1]) == 1
+    afirma elegir(4, [3, 1]) == 0
+    afirma distribuir(100, [3, 1]) == [75, 25]
+    afirma distribuir(60, [5, 3, 2]) == [30, 18, 12]
+    afirma choose(3, [3, 1]) == elegir(3, [3, 1])
+    afirma distribute(100, [3, 1]) == distribuir(100, [3, 1])
+    afirma algorithm() == algoritmo()
+    afirma description() == descripcion()
+}

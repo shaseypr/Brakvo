@@ -1,0 +1,31 @@
+// brakvo:es
+// modulo: balanceo-hash-ip | ip-hash-balancing | funciones: elegir=choose, distribuir=distribute, algoritmo=algorithm, descripcion=description
+// Balanceo hash de IP: la misma IP siempre cae en el mismo servidor (sesion pegajosa); distribuir simula IPs seguidas 1..peticiones.
+funcion algoritmo() { retorna "hash-ip" }
+funcion descripcion() { retorna "La misma IP siempre cae en el mismo servidor." }
+funcion _hash(ip) { retorna ((entero(absoluto(ip)) % 1000003) * 2654435761) % 1000003 }
+funcion elegir(ip, servidores) { retorna _hash(ip) % maximo(1, entero(servidores)) }
+funcion distribuir(peticiones, servidores) {
+    sea n = maximo(1, entero(servidores))
+    sea conteo = []
+    para i en 0..n { conteo = conteo + [0] }
+    para p en 1..(maximo(0, entero(peticiones)) + 1) { sea s = elegir(p, n); conteo[s] = conteo[s] + 1 }
+    retorna conteo
+}
+
+sea choose = elegir
+sea distribute = distribuir
+sea algorithm = algoritmo
+sea description = descripcion
+
+prueba "balanceo-hash-ip" {
+    afirma algoritmo() == "hash-ip"
+    afirma elegir(12345, 4) == 0
+    afirma elegir(12345, 4) == elegir(12345, 4)
+    afirma distribuir(100, 4) == [14, 28, 29, 29]
+    afirma distribuir(30, 3) == [9, 11, 10]
+    afirma choose(12345, 4) == elegir(12345, 4)
+    afirma distribute(100, 4) == distribuir(100, 4)
+    afirma algorithm() == algoritmo()
+    afirma description() == descripcion()
+}

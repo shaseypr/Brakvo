@@ -1,0 +1,40 @@
+// brakvo:es
+// modulo: cache-con-ttl | ttl-cache | funciones: operaciones=operations, lecturas_bd=db_reads, latencia_media=average_latency_ms, consistencia=consistency
+// Cache con TTL: cada clave expira al vencer su TTL y se recarga de la base; consistencia devuelve los segundos maximos de dato obsoleto.
+funcion _pct(v) { retorna maximo(0, minimo(100, v)) }
+funcion _r2(v) { retorna entero(v * 100 + 0.5) / 100.0 }
+funcion _ent(v) { retorna entero(maximo(0, v) + 0.5) }
+funcion _fallos(lecturas, aciertos_pct) { retorna maximo(0, entero(lecturas)) - _ent(maximo(0, entero(lecturas)) * _pct(aciertos_pct) / 100.0) }
+funcion _lat_lectura(aciertos_pct) { retorna _pct(aciertos_pct) / 100.0 * 1 + (1 - _pct(aciertos_pct) / 100.0) * 21 }
+
+funcion _expiraciones(ttl_seg, ventana_seg) {
+    retorna entero(maximo(0, ventana_seg) / maximo(1, entero(ttl_seg)))
+}
+funcion operaciones(lecturas, ttl_seg, ventana_seg) {
+    retorna {"lecturas": maximo(0, entero(lecturas)), "ttl_seg": maximo(1, entero(ttl_seg)), "expiraciones_por_clave": _expiraciones(ttl_seg, ventana_seg)}
+}
+funcion lecturas_bd(lecturas, aciertos_pct, claves, ttl_seg, ventana_seg) {
+    retorna _fallos(lecturas, aciertos_pct) + maximo(0, entero(claves)) * _expiraciones(ttl_seg, ventana_seg)
+}
+funcion latencia_media(aciertos_pct) { retorna _r2(_lat_lectura(aciertos_pct)) }
+funcion consistencia(ttl_seg) { retorna maximo(0, entero(ttl_seg)) }
+
+sea operations = operaciones
+sea db_reads = lecturas_bd
+sea average_latency_ms = latencia_media
+sea consistency = consistencia
+
+prueba "cache-con-ttl" {
+    afirma operaciones(1000, 60, 3600)["expiraciones_por_clave"] == 60
+    afirma operaciones(1000, 3600, 3600)["expiraciones_por_clave"] == 1
+    afirma lecturas_bd(1000, 90, 10, 60, 3600) == 700
+    afirma lecturas_bd(1000, 100, 0, 60, 3600) == 0
+    afirma latencia_media(90) == 3
+    afirma latencia_media(0) == 21
+    afirma consistencia(60) == 60
+    afirma consistencia(0) == 0
+    afirma operations(1000, 60, 3600)["ttl_seg"] == 60
+    afirma db_reads(1000, 90, 10, 60, 3600) == lecturas_bd(1000, 90, 10, 60, 3600)
+    afirma average_latency_ms(90) == latencia_media(90)
+    afirma consistency(60) == consistencia(60)
+}

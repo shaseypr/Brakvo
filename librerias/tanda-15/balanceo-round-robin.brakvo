@@ -1,0 +1,35 @@
+// brakvo:es
+// modulo: balanceo-round-robin | round-robin-balancing | funciones: elegir=choose, distribuir=distribute, algoritmo=algorithm, descripcion=description
+// Balanceo round robin (turnos): cada peticion va al siguiente servidor en rueda; distribuir simula el reparto real peticion a peticion.
+funcion algoritmo() { retorna "round-robin" }
+funcion descripcion() { retorna "Turnos en rueda: cada peticion va al siguiente servidor." }
+funcion elegir(peticion, servidores) {
+    sea n = maximo(1, entero(servidores))
+    retorna ((entero(peticion) % n) + n) % n
+}
+funcion distribuir(peticiones, servidores) {
+    sea n = maximo(1, entero(servidores))
+    sea conteo = []
+    para i en 0..n { conteo = conteo + [0] }
+    para p en 0..maximo(0, entero(peticiones)) { sea s = elegir(p, n); conteo[s] = conteo[s] + 1 }
+    retorna conteo
+}
+
+sea choose = elegir
+sea distribute = distribuir
+sea algorithm = algoritmo
+sea description = descripcion
+
+prueba "balanceo-round-robin" {
+    afirma algoritmo() == "round-robin"
+    afirma elegir(0, 3) == 0
+    afirma elegir(4, 3) == 1
+    afirma elegir(6, 3) == 0
+    afirma distribuir(10, 3) == [4, 3, 3]
+    afirma distribuir(9, 3) == [3, 3, 3]
+    afirma distribuir(0, 3) == [0, 0, 0]
+    afirma choose(4, 3) == elegir(4, 3)
+    afirma distribute(10, 3) == distribuir(10, 3)
+    afirma algorithm() == algoritmo()
+    afirma description() == descripcion()
+}

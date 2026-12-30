@@ -1,0 +1,35 @@
+// brakvo:es
+// modulo: balanceo-menos-conexiones | least-connections-balancing | funciones: elegir=choose, distribuir=distribute, algoritmo=algorithm, descripcion=description
+// Balanceo menos conexiones: la peticion va al servidor con menos conexiones activas; distribuir simula peticiones que se quedan abiertas.
+funcion algoritmo() { retorna "menos-conexiones" }
+funcion descripcion() { retorna "La peticion va al servidor con menos conexiones activas." }
+funcion elegir(conexiones) {
+    sea mejor = 0
+    para i en 0..largo(conexiones) { si conexiones[i] < conexiones[mejor] { mejor = i } }
+    retorna mejor
+}
+funcion distribuir(peticiones, servidores) {
+    sea n = maximo(1, entero(servidores))
+    sea conteo = []
+    para i en 0..n { conteo = conteo + [0] }
+    para p en 0..maximo(0, entero(peticiones)) { sea s = elegir(conteo); conteo[s] = conteo[s] + 1 }
+    retorna conteo
+}
+
+sea choose = elegir
+sea distribute = distribuir
+sea algorithm = algoritmo
+sea description = descripcion
+
+prueba "balanceo-menos-conexiones" {
+    afirma algoritmo() == "menos-conexiones"
+    afirma elegir([5, 2, 9]) == 1
+    afirma elegir([0, 0, 0]) == 0
+    afirma elegir([7, 7, 3]) == 2
+    afirma distribuir(10, 3) == [4, 3, 3]
+    afirma distribuir(7, 2) == [4, 3]
+    afirma choose([5, 2, 9]) == elegir([5, 2, 9])
+    afirma distribute(10, 3) == distribuir(10, 3)
+    afirma algorithm() == algoritmo()
+    afirma description() == descripcion()
+}

@@ -1,0 +1,41 @@
+// brakvo:es
+// modulo: cache-escritura-alrededor | write-around-cache | funciones: operaciones=operations, lecturas_bd=db_reads, latencia_media=average_latency_ms, consistencia=consistency
+// Cache escritura alrededor (write-around): la escritura va directo a la base (20 ms), no puebla el cache e invalida la clave.
+funcion _pct(v) { retorna maximo(0, minimo(100, v)) }
+funcion _r2(v) { retorna entero(v * 100 + 0.5) / 100.0 }
+funcion _ent(v) { retorna entero(maximo(0, v) + 0.5) }
+funcion _fallos(lecturas, aciertos_pct) { retorna maximo(0, entero(lecturas)) - _ent(maximo(0, entero(lecturas)) * _pct(aciertos_pct) / 100.0) }
+funcion _lat_lectura(aciertos_pct) { retorna _pct(aciertos_pct) / 100.0 * 1 + (1 - _pct(aciertos_pct) / 100.0) * 21 }
+
+funcion operaciones(escrituras, lecturas) {
+    sea e = maximo(0, entero(escrituras))
+    retorna {"escrituras_bd": e, "escrituras_cache": 0, "invalidaciones": e, "lecturas": maximo(0, entero(lecturas))}
+}
+funcion lecturas_bd(lecturas, escrituras, aciertos_pct) {
+    retorna _fallos(lecturas, aciertos_pct) + maximo(0, entero(escrituras))
+}
+funcion latencia_media(aciertos_pct, pct_escrituras) {
+    sea e = _pct(pct_escrituras) / 100.0
+    retorna _r2((1 - e) * _lat_lectura(aciertos_pct) + e * 20)
+}
+funcion consistencia() { retorna "la base manda: la escritura no puebla el cache y la clave se invalida" }
+
+sea operations = operaciones
+sea db_reads = lecturas_bd
+sea average_latency_ms = latencia_media
+sea consistency = consistencia
+
+prueba "cache-escritura-alrededor" {
+    afirma operaciones(100, 1000)["escrituras_cache"] == 0
+    afirma operaciones(100, 1000)["invalidaciones"] == 100
+    afirma operaciones(100, 1000)["escrituras_bd"] == 100
+    afirma lecturas_bd(1000, 100, 90) == 200
+    afirma latencia_media(90, 50) == 11.5
+    afirma latencia_media(100, 0) == 1
+    afirma latencia_media(0, 100) == 20
+    afirma consistencia() == "la base manda: la escritura no puebla el cache y la clave se invalida"
+    afirma operations(3, 9)["invalidaciones"] == 3
+    afirma db_reads(1000, 100, 90) == lecturas_bd(1000, 100, 90)
+    afirma average_latency_ms(90, 50) == latencia_media(90, 50)
+    afirma consistency() == consistencia()
+}

@@ -1,0 +1,39 @@
+// brakvo:es
+// modulo: balanceo-menor-latencia | least-latency-balancing | funciones: elegir=choose, distribuir=distribute, algoritmo=algorithm, descripcion=description
+// Balanceo menor latencia: la peticion va al servidor mas rapido; distribuir simula que cada peticion en curso suma su latencia al servidor.
+funcion algoritmo() { retorna "menor-latencia" }
+funcion descripcion() { retorna "La peticion va al servidor que responde mas rapido." }
+funcion elegir(latencias) {
+    sea mejor = 0
+    para i en 0..largo(latencias) { si latencias[i] < latencias[mejor] { mejor = i } }
+    retorna mejor
+}
+funcion distribuir(peticiones, latencias) {
+    sea conteo = []
+    para i en 0..largo(latencias) { conteo = conteo + [0] }
+    para p en 0..maximo(0, entero(peticiones)) {
+        sea mejor = 0
+        para i en 0..largo(latencias) {
+            si latencias[i] * (conteo[i] + 1) < latencias[mejor] * (conteo[mejor] + 1) { mejor = i }
+        }
+        conteo[mejor] = conteo[mejor] + 1
+    }
+    retorna conteo
+}
+
+sea choose = elegir
+sea distribute = distribuir
+sea algorithm = algoritmo
+sea description = descripcion
+
+prueba "balanceo-menor-latencia" {
+    afirma algoritmo() == "menor-latencia"
+    afirma elegir([80, 20, 50]) == 1
+    afirma elegir([10, 10]) == 0
+    afirma distribuir(12, [10, 30]) == [9, 3]
+    afirma distribuir(20, [10, 20, 40]) == [12, 6, 2]
+    afirma choose([80, 20, 50]) == elegir([80, 20, 50])
+    afirma distribute(12, [10, 30]) == distribuir(12, [10, 30])
+    afirma algorithm() == algoritmo()
+    afirma description() == descripcion()
+}

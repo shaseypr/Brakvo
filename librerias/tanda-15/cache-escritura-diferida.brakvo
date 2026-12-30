@@ -1,0 +1,43 @@
+// brakvo:es
+// modulo: cache-escritura-diferida | write-back-cache | funciones: operaciones=operations, lecturas_bd=db_reads, latencia_media=average_latency_ms, consistencia=consistency
+// Cache escritura diferida (write-back): la escritura solo toca el cache (1 ms) y el vaciado a la base agrupa por clave unica.
+funcion _pct(v) { retorna maximo(0, minimo(100, v)) }
+funcion _r2(v) { retorna entero(v * 100 + 0.5) / 100.0 }
+funcion _ent(v) { retorna entero(maximo(0, v) + 0.5) }
+funcion _fallos(lecturas, aciertos_pct) { retorna maximo(0, entero(lecturas)) - _ent(maximo(0, entero(lecturas)) * _pct(aciertos_pct) / 100.0) }
+funcion _lat_lectura(aciertos_pct) { retorna _pct(aciertos_pct) / 100.0 * 1 + (1 - _pct(aciertos_pct) / 100.0) * 21 }
+
+funcion operaciones(escrituras, claves_unicas) {
+    sea n = maximo(0, entero(escrituras))
+    sea k = minimo(n, maximo(0, entero(claves_unicas)))
+    retorna {"escrituras": n, "escrituras_cache": n, "escrituras_bd": k, "ahorradas": n - k}
+}
+funcion lecturas_bd(lecturas, aciertos_pct, escrituras, claves_unicas) {
+    sea n = maximo(0, entero(escrituras))
+    retorna _fallos(lecturas, aciertos_pct) + minimo(n, maximo(0, entero(claves_unicas)))
+}
+funcion latencia_media(aciertos_pct, pct_escrituras) {
+    sea e = _pct(pct_escrituras) / 100.0
+    retorna _r2((1 - e) * _lat_lectura(aciertos_pct) + e * 1)
+}
+funcion consistencia() { retorna "eventual con riesgo: lo no vaciado se pierde si el cache cae" }
+
+sea operations = operaciones
+sea db_reads = lecturas_bd
+sea average_latency_ms = latencia_media
+sea consistency = consistencia
+
+prueba "cache-escritura-diferida" {
+    afirma operaciones(500, 50)["escrituras_bd"] == 50
+    afirma operaciones(500, 50)["ahorradas"] == 450
+    afirma operaciones(10, 99)["escrituras_bd"] == 10
+    afirma lecturas_bd(1000, 90, 500, 50) == 150
+    afirma latencia_media(90, 50) == 2
+    afirma latencia_media(0, 0) == 21
+    afirma latencia_media(100, 100) == 1
+    afirma consistencia() == "eventual con riesgo: lo no vaciado se pierde si el cache cae"
+    afirma operations(500, 50)["ahorradas"] == 450
+    afirma db_reads(1000, 90, 500, 50) == lecturas_bd(1000, 90, 500, 50)
+    afirma average_latency_ms(90, 50) == latencia_media(90, 50)
+    afirma consistency() == consistencia()
+}

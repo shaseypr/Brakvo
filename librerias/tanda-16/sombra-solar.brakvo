@@ -1,0 +1,63 @@
+// brakvo:es
+// modulo: sombra-solar | solar-shadow | funciones: largo=length, angulo_desde=angle_from, altura_desde=height_from, es_mediodia_aprox=approx_noon
+// Geometria de la sombra con angulo de elevacion del sol en grados: largo = altura / tan(angulo); angulo = atan(altura/largo); altura = largo * tan(angulo). es_mediodia_aprox: elevacion de 60 grados o mas (sol alto, tipico cerca del mediodia en el tropico).
+
+funcion _raiz(x) { si x <= 0 { retorna 0 } sea g = x / 2 si g < 1 { g = 1 } para i en 0..40 { g = (g + x / g) / 2 } retorna g }
+funcion _ln(x) {
+    si x <= 0 { retorna -999 }
+    sea k = 0
+    mientras x > 1.5 { x = x / 2 k = k + 1 }
+    mientras x < 0.75 { x = x * 2 k = k - 1 }
+    sea t = (x - 1) / (x + 1)
+    sea t2 = t * t
+    sea termino = t
+    sea suma = 0
+    para i en 0..30 { suma = suma + termino / (2 * i + 1) termino = termino * t2 }
+    retorna 2 * suma + k * 0.6931471805599453
+}
+funcion _exp(x) {
+    sea termino = 1
+    sea suma = 1
+    para i en 1..60 { termino = termino * x / i suma = suma + termino }
+    retorna suma
+}
+funcion _potencia(base, exponente) { retorna _exp(exponente * _ln(base)) }
+funcion _log2(x) { retorna _ln(x) / 0.6931471805599453 }
+funcion _log10(x) { retorna _ln(x) / 2.302585092994046 }
+funcion _techo(v) { si v == entero(v) { retorna entero(v) } si v > 0 { retorna entero(v) + 1 } retorna entero(v) }
+funcion _piso(v) { si v >= 0 { retorna entero(v) } si v == entero(v) { retorna entero(v) } retorna entero(v) - 1 }
+
+funcion _sin(x) { sea t = x sea s = x para i en 1..20 { t = -t * x * x / ((2 * i) * (2 * i + 1)) s = s + t } retorna s }
+funcion _cos(x) { sea t = 1 sea s = 1 para i en 1..20 { t = -t * x * x / ((2 * i - 1) * (2 * i)) s = s + t } retorna s }
+funcion _tan_grados(grados) { sea r = grados * 3.141592653589793 / 180 retorna _sin(r) / _cos(r) }
+funcion _atan(x) {
+    si x > 1 { retorna 3.141592653589793 / 2 - _atan(1 / x) }
+    sea factor = 1
+    para i en 0..4 { x = x / (1 + _raiz(1 + x * x)) factor = factor * 2 }
+    sea t = x
+    sea s = 0
+    para i en 0..15 { sea signo = 1 si i % 2 == 1 { signo = -1 } s = s + signo * t / (2 * i + 1) t = t * x * x }
+    retorna factor * s
+}
+funcion largo(altura, angulo_grados) { retorna altura / _tan_grados(angulo_grados) }
+funcion angulo_desde(altura, largo_sombra) { retorna _atan(altura / largo_sombra) * 180 / 3.141592653589793 }
+funcion altura_desde(largo_sombra, angulo_grados) { retorna largo_sombra * _tan_grados(angulo_grados) }
+funcion es_mediodia_aprox(angulo_grados) { retorna angulo_grados >= 60 }
+sea length = largo
+sea angle_from = angulo_desde
+sea height_from = altura_desde
+sea approx_noon = es_mediodia_aprox
+prueba "sombra-solar" {
+    afirma absoluto(largo(10, 45) - 10) < 0.01
+    afirma absoluto(largo(10, 30) - 17.3205) < 0.01
+    afirma absoluto(largo(2, 60) - 1.1547) < 0.01
+    afirma absoluto(angulo_desde(10, 10) - 45) < 0.01
+    afirma absoluto(angulo_desde(10, 17.3205) - 30) < 0.01
+    afirma absoluto(altura_desde(10, 45) - 10) < 0.01
+    afirma absoluto(altura_desde(largo(5, 40), 40) - 5) < 0.01
+    afirma es_mediodia_aprox(70)
+    afirma es_mediodia_aprox(45) == falso
+    afirma absoluto(length(10, 45) - 10) < 0.01
+    afirma absoluto(angle_from(1, 1) - 45) < 0.01
+    afirma approx_noon(60)
+}

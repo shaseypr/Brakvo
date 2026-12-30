@@ -1,0 +1,48 @@
+// brakvo:es
+// modulo: reloj-24h | clock-24h | funciones: a_24h=to_24h, a_12h=to_12h, minutos_entre=minutes_between, sumar_minutos=add_minutes
+// Reloj 12/24 h: 12 AM=0, 12 PM=12; es_pm es 1 para PM y 0 para AM. a_12h y sumar_minutos devuelven [hora, pm_o_minuto]; minutos_entre avanza hacia adelante modulo 1440.
+
+funcion _mod_pos(a, n) {
+    sea r = a - entero(a / n) * n
+    si r < 0 { r = r + n }
+    si r >= n { r = r - n }
+    retorna r
+}
+
+funcion a_24h(hora12, es_pm) {
+    sea h = entero(hora12) % 12
+    si es_pm == 1 { h = h + 12 }
+    retorna h
+}
+funcion a_12h(hora24) {
+    sea h = entero(_mod_pos(hora24, 24))
+    sea pm = 0
+    si h >= 12 { pm = 1 }
+    sea h12 = h % 12
+    si h12 == 0 { h12 = 12 }
+    retorna [h12, pm]
+}
+funcion minutos_entre(h1, m1, h2, m2) { retorna entero(_mod_pos((h2 * 60 + m2) - (h1 * 60 + m1), 1440)) }
+funcion sumar_minutos(h, m, delta) {
+    sea total = entero(_mod_pos(h * 60 + m + delta, 1440))
+    retorna [entero(total / 60), total % 60]
+}
+sea to_24h = a_24h
+sea to_12h = a_12h
+sea minutes_between = minutos_entre
+sea add_minutes = sumar_minutos
+prueba "reloj-24h" {
+    afirma a_24h(12, 0) == 0
+    afirma a_24h(12, 1) == 12
+    afirma a_24h(1, 1) == 13
+    afirma a_24h(11, 0) == 11
+    afirma a_12h(0) == [12, 0]
+    afirma a_12h(13) == [1, 1]
+    afirma a_12h(12) == [12, 1]
+    afirma minutos_entre(23, 30, 0, 30) == 60
+    afirma minutos_entre(9, 0, 9, 0) == 0
+    afirma sumar_minutos(23, 45, 30) == [0, 15]
+    afirma sumar_minutos(0, 15, -30) == [23, 45]
+    afirma to_24h(3, 1) == 15
+    afirma add_minutes(10, 0, 90) == [11, 30]
+}

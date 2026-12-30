@@ -1,0 +1,55 @@
+// brakvo:es
+// modulo: sensacion-frio | wind-chill | funciones: fahrenheit=wind_chill_f, celsius=wind_chill_c, aplica=applies, diferencia=difference
+// Sensacion de frio NWS 2001: 35.74+0.6215T-35.75V^0.16+0.4275T*V^0.16 (T en F, V en mph); version metrica 13.12+0.6215T-11.37v^0.16+0.3965T*v^0.16 (T en C, v en km/h). Aplica con T<=50 F y viento>3 mph.
+
+funcion _ln(x) {
+    si x <= 0 { retorna 0 }
+    sea k = 0
+    mientras x > 1.41421356237 { x = x / 2.0 k = k + 1 }
+    mientras x < 0.70710678118 { x = x * 2.0 k = k - 1 }
+    sea yy = (x - 1) / (x + 1)
+    sea y2 = yy * yy
+    sea t = yy
+    sea s = yy
+    para i en 1..12 { t = t * y2 s = s + t / (2 * i + 1) }
+    retorna k * 0.6931471805599453 + 2 * s
+}
+funcion _exp(x) {
+    sea k = entero(x / 0.6931471805599453)
+    sea r = x - k * 0.6931471805599453
+    sea t = 1.0
+    sea s = 1.0
+    para i en 1..14 { t = t * r / i s = s + t }
+    mientras k > 0 { s = s * 2.0 k = k - 1 }
+    mientras k < 0 { s = s / 2.0 k = k + 1 }
+    retorna s
+}
+funcion _potencia_real(x, e) { si x <= 0 { retorna 0 } retorna _exp(e * _ln(x)) }
+
+funcion fahrenheit(temp_f, mph) {
+    sea v = _potencia_real(maximo(0.1, mph), 0.16)
+    retorna 35.74 + 0.6215 * temp_f - 35.75 * v + 0.4275 * temp_f * v
+}
+funcion celsius(temp_c, kmh) {
+    sea v = _potencia_real(maximo(0.1, kmh), 0.16)
+    retorna 13.12 + 0.6215 * temp_c - 11.37 * v + 0.3965 * temp_c * v
+}
+funcion aplica(temp_f, mph) { retorna temp_f <= 50 && mph > 3 }
+funcion diferencia(temp_f, mph) { retorna temp_f - fahrenheit(temp_f, mph) }
+sea wind_chill_f = fahrenheit
+sea wind_chill_c = celsius
+sea applies = aplica
+sea difference = diferencia
+prueba "sensacion-frio" {
+    afirma absoluto(fahrenheit(30, 20) - 17.4) < 0.5
+    afirma absoluto(fahrenheit(0, 15) - (-19.4)) < 0.5
+    afirma absoluto(celsius(-10, 30) - (-19.5)) < 0.5
+    afirma fahrenheit(30, 30) < fahrenheit(30, 5)
+    afirma aplica(40, 10) == verdadero
+    afirma aplica(60, 10) == falso
+    afirma aplica(40, 2) == falso
+    afirma diferencia(30, 20) > 10
+    afirma absoluto(diferencia(30, 20) - (30 - fahrenheit(30, 20))) < 0.0001
+    afirma absoluto(wind_chill_f(30, 20) - 17.4) < 0.5
+    afirma absoluto(wind_chill_c(-10, 30) - celsius(-10, 30)) < 0.0001
+}

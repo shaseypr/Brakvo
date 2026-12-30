@@ -1,0 +1,28 @@
+// brakvo:es
+// modulo: reintento-lineal | linear-retry | funciones: espera_en_intento=wait_for_attempt_ms, espera_total=total_wait_ms, max_intentos=max_attempts
+// Espera lineal: intento n (1..5) espera 100*n ms: 100, 200, 300, 400, 500; fuera de rango 0. Total = suma de los 5 intentos.
+funcion max_intentos() { retorna 5 }
+funcion espera_en_intento(intento) {
+    si intento < 1 || intento > max_intentos() { retorna 0 }
+    retorna 100 * entero(intento)
+}
+funcion espera_total() {
+    sea total = 0
+    para i en 1..6 { total = total + espera_en_intento(i) }
+    retorna total
+}
+sea wait_for_attempt_ms = espera_en_intento
+sea total_wait_ms = espera_total
+sea max_attempts = max_intentos
+prueba "reintento-lineal" {
+    afirma espera_en_intento(1) == 100
+    afirma espera_en_intento(2) == 200
+    afirma espera_en_intento(3) == 300
+    afirma espera_en_intento(5) == 500
+    afirma espera_en_intento(6) == 0
+    afirma espera_en_intento(0) == 0
+    afirma espera_total() == 1500
+    afirma max_intentos() == 5
+    afirma wait_for_attempt_ms(4) == 400
+    afirma total_wait_ms() == espera_total()
+}

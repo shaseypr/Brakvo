@@ -1,0 +1,28 @@
+// brakvo:es
+// modulo: reintento-fijo | fixed-retry | funciones: espera_en_intento=wait_for_attempt_ms, espera_total=total_wait_ms, max_intentos=max_attempts
+// Espera fija: cada intento (1..4) espera 250 ms; fuera de rango 0. Total = 250*4 = 1000 ms.
+funcion max_intentos() { retorna 4 }
+funcion espera_en_intento(intento) {
+    si intento < 1 || intento > max_intentos() { retorna 0 }
+    retorna 250
+}
+funcion espera_total() {
+    sea total = 0
+    para i en 1..5 { total = total + espera_en_intento(i) }
+    retorna total
+}
+sea wait_for_attempt_ms = espera_en_intento
+sea total_wait_ms = espera_total
+sea max_attempts = max_intentos
+prueba "reintento-fijo" {
+    afirma espera_en_intento(1) == 250
+    afirma espera_en_intento(2) == 250
+    afirma espera_en_intento(4) == 250
+    afirma espera_en_intento(5) == 0
+    afirma espera_en_intento(0) == 0
+    afirma espera_total() == 1000
+    afirma max_intentos() == 4
+    afirma espera_total() == 250 * max_intentos()
+    afirma wait_for_attempt_ms(3) == 250
+    afirma max_attempts() == 4
+}

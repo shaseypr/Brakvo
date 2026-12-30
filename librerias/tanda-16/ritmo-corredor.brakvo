@@ -1,0 +1,30 @@
+// brakvo:es
+// modulo: ritmo-corredor | running-pace | funciones: paso_min_km=pace_min_km, tiempo_meta=goal_time_min, velocidad_kmh=speed_kmh, paso_a_milla=pace_per_mile
+// Ritmo de corredor: paso = minutos/km; tiempo meta = paso x distancia; velocidad = 60/paso km/h; paso por milla = paso x 1.609344 (km por milla exactos).
+funcion paso_min_km(minutos, distancia_km) {
+    si distancia_km <= 0 { retorna 0 }
+    retorna minutos / distancia_km
+}
+funcion tiempo_meta(paso, distancia_km) { retorna paso * distancia_km }
+funcion velocidad_kmh(paso) {
+    si paso <= 0 { retorna 0 }
+    retorna 60.0 / paso
+}
+funcion paso_a_milla(paso) { retorna paso * 1.609344 }
+sea pace_min_km = paso_min_km
+sea goal_time_min = tiempo_meta
+sea speed_kmh = velocidad_kmh
+sea pace_per_mile = paso_a_milla
+prueba "ritmo-corredor" {
+    afirma paso_min_km(50, 10) == 5
+    afirma paso_min_km(25, 5) == 5
+    afirma tiempo_meta(5, 10) == 50
+    afirma absoluto(tiempo_meta(5.5, 42.195) - 232.0725) < 0.001
+    afirma velocidad_kmh(5) == 12
+    afirma velocidad_kmh(6) == 10
+    afirma absoluto(paso_a_milla(5) - 8.04672) < 0.0001
+    afirma paso_min_km(10, 0) == 0
+    afirma velocidad_kmh(0) == 0
+    afirma pace_min_km(50, 10) == 5
+    afirma speed_kmh(5) == 12
+}

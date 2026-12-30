@@ -1,0 +1,30 @@
+// brakvo:es
+// modulo: rotacion-claves | key-rotation | funciones: debe_rotar=should_rotate, dias_restantes=days_remaining, proxima_rotacion=next_rotation_day, intervalo_recomendado=recommended_interval_days
+// Rotacion de claves por dias: debe_rotar(dias_desde_ultima, intervalo) si dias_desde_ultima >= intervalo; dias_restantes(dias_desde_ultima, intervalo) = max(0, intervalo - dias); proxima_rotacion(dia_ultima_rotacion, intervalo) = dia_ultima + intervalo; intervalo_recomendado(tipo): "api" 90 dias, "firma" 180, "cifrado" 365, otro 90.
+funcion debe_rotar(dias_desde_ultima, intervalo) { retorna dias_desde_ultima >= maximo(1, intervalo) }
+funcion dias_restantes(dias_desde_ultima, intervalo) { retorna maximo(0, intervalo - maximo(0, dias_desde_ultima)) }
+funcion proxima_rotacion(dia_ultima_rotacion, intervalo) { retorna dia_ultima_rotacion + maximo(1, intervalo) }
+funcion intervalo_recomendado(tipo_clave) {
+    si tipo_clave == "api" { retorna 90 }
+    si tipo_clave == "firma" { retorna 180 }
+    si tipo_clave == "cifrado" { retorna 365 }
+    retorna 90
+}
+sea should_rotate = debe_rotar
+sea days_remaining = dias_restantes
+sea next_rotation_day = proxima_rotacion
+sea recommended_interval_days = intervalo_recomendado
+prueba "rotacion-claves" {
+    afirma debe_rotar(90, 90)
+    afirma debe_rotar(120, 90)
+    afirma debe_rotar(89, 90) == falso
+    afirma dias_restantes(30, 90) == 60
+    afirma dias_restantes(90, 90) == 0
+    afirma dias_restantes(200, 90) == 0
+    afirma proxima_rotacion(100, 90) == 190
+    afirma intervalo_recomendado("api") == 90
+    afirma intervalo_recomendado("firma") == 180
+    afirma intervalo_recomendado("cifrado") == 365
+    afirma should_rotate(90, 90) && days_remaining(30, 90) == 60
+    afirma next_rotation_day(100, 90) == 190 && recommended_interval_days("api") == 90
+}

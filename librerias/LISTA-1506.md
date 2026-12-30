@@ -1,15 +1,15 @@
 # Lista priorizada de librerías Brakvo (claim 1,506)
 
-> **Estado real: 1175 implementadas** (25 del editor tanda-01 + 25 tanda-02 + 25 tanda-03  + 100 tanda-04 + 100 tanda-05 + 100 tanda-06 + 100 tanda-07  + 100 tanda-08 + 100 tanda-09 + 100 tanda-10 + 100 tanda-11 + 100 tanda-12 + 100 tanda-13 + 100 tanda-14 en Brakvo puro).
+> **Estado real: 1275 implementadas** (25 del editor tanda-01 + 25 tanda-02 + 25 tanda-03  + 100 tanda-04 + 100 tanda-05 + 100 tanda-06 + 100 tanda-07  + 100 tanda-08 + 100 tanda-09 + 100 tanda-10 + 100 tanda-11 + 100 tanda-12 + 100 tanda-13 + 100 tanda-14 + 100 tanda-15 en Brakvo puro).
 > Todo lo demás está **pendiente**, aunque `registro/catalogo.json` diga
 > `estado: "listo"` en sus 1,506 entradas: ese campo no prueba que el
 > módulo exista en el editor.
 
 - Catálogo (`registro/catalogo.json`): **1514** entradas.
-- Implementadas: **1175** (tanda-01 editor 25 + tanda-02 Brakvo 25 + tanda-03 Brakvo 25 + tanda-04 Brakvo 100 + tanda-05 Brakvo 100 + tanda-06 Brakvo 100 + tanda-07 Brakvo 100 + tanda-08 Brakvo 100 + tanda-09 Brakvo 100 + tanda-10 Brakvo 100 + tanda-11 Brakvo 100 + tanda-12 Brakvo 100 + tanda-13 Brakvo 100 + tanda-14 Brakvo 100), todas en el catálogo.
-- Pendientes del catálogo: **339**.
+- Implementadas: **1275** (tanda-01 editor 25 + tanda-02 Brakvo 25 + tanda-03 Brakvo 25 + tanda-04 Brakvo 100 + tanda-05 Brakvo 100 + tanda-06 Brakvo 100 + tanda-07 Brakvo 100 + tanda-08 Brakvo 100 + tanda-09 Brakvo 100 + tanda-10 Brakvo 100 + tanda-11 Brakvo 100 + tanda-12 Brakvo 100 + tanda-13 Brakvo 100 + tanda-14 Brakvo 100 + tanda-15 Brakvo 100), todas en el catálogo.
+- Pendientes del catálogo: **239**.
 - Filas únicas en esta lista: **1514**
-  (1175 + 339); la meta anunciada sigue siendo 1,506.
+  (1275 + 239); la meta anunciada sigue siendo 1,506.
 - Prioridad: primero la tanda-01 en orden del editor; después el resto
   del catálogo en su orden original, agrupado en tandas (25, 25, 25 y luego 100).
 - Regenerar: `node librerias/generar-lista.mjs` · Datos: `LISTA-1506.json`
@@ -1192,106 +1192,106 @@
 | 1173 | `municipios-sur-pr` | `south-pr-municipalities` | Educación | Municipios de la región sur de Puerto Rico: lista real, búsqueda y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1165 |
 | 1174 | `municipios-este-pr` | `east-pr-municipalities` | Educación | Municipios de la región este de Puerto Rico: lista real, búsqueda y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1166 |
 | 1175 | `municipios-centro-pr` | `central-pr-municipalities` | Educación | Municipios de la región centro de Puerto Rico: lista real, búsqueda y quiz con semilla. | implementada-tanda-14 | tanda-14 | 1167 |
-| 1176 | `elementos-ligeros` | `light-elements` | Educación | Elementos químicos ligeros: símbolo y número atómico correctos, con quiz con semilla. | pendiente | tanda-15 | 1168 |
-| 1177 | `elementos-comunes` | `common-elements` | Educación | Elementos químicos comunes: símbolo y número atómico correctos, con quiz con semilla. | pendiente | tanda-15 | 1169 |
-| 1178 | `elementos-metales-conocidos` | `well-known-metals` | Educación | Elementos químicos metales conocidos: símbolo y número atómico correctos, con quiz con semilla. | pendiente | tanda-15 | 1170 |
-| 1179 | `elementos-gases-nobles` | `noble-gases` | Educación | Elementos químicos gases nobles: símbolo y número atómico correctos, con quiz con semilla. | pendiente | tanda-15 | 1171 |
-| 1180 | `elementos-halogenos` | `halogens` | Educación | Elementos químicos halógenos: símbolo y número atómico correctos, con quiz con semilla. | pendiente | tanda-15 | 1172 |
-| 1181 | `elementos-alcalinos` | `alkali-metals` | Educación | Elementos químicos metales alcalinos: símbolo y número atómico correctos, con quiz con semilla. | pendiente | tanda-15 | 1173 |
-| 1182 | `elementos-alcalinoterreos` | `alkaline-earth-metals` | Educación | Elementos químicos metales alcalinotérreos: símbolo y número atómico correctos, con quiz con semilla. | pendiente | tanda-15 | 1174 |
-| 1183 | `elementos-metaloides` | `metalloids` | Educación | Elementos químicos metaloides: símbolo y número atómico correctos, con quiz con semilla. | pendiente | tanda-15 | 1175 |
-| 1184 | `acorde-do-mayor` | `c-major-chord` | Educación | Acorde de Do mayor: notas, frecuencias por fórmula e intervalos. | pendiente | tanda-15 | 1176 |
-| 1185 | `acorde-do-menor` | `c-minor-chord` | Educación | Acorde de Do menor: notas, frecuencias por fórmula e intervalos. | pendiente | tanda-15 | 1177 |
-| 1186 | `acorde-re-mayor` | `d-major-chord` | Educación | Acorde de Re mayor: notas, frecuencias por fórmula e intervalos. | pendiente | tanda-15 | 1178 |
-| 1187 | `acorde-re-menor` | `d-minor-chord` | Educación | Acorde de Re menor: notas, frecuencias por fórmula e intervalos. | pendiente | tanda-15 | 1179 |
-| 1188 | `acorde-mi-mayor` | `e-major-chord` | Educación | Acorde de Mi mayor: notas, frecuencias por fórmula e intervalos. | pendiente | tanda-15 | 1180 |
-| 1189 | `acorde-mi-menor` | `e-minor-chord` | Educación | Acorde de Mi menor: notas, frecuencias por fórmula e intervalos. | pendiente | tanda-15 | 1181 |
-| 1190 | `acorde-fa-mayor` | `f-major-chord` | Educación | Acorde de Fa mayor: notas, frecuencias por fórmula e intervalos. | pendiente | tanda-15 | 1182 |
-| 1191 | `acorde-fa-menor` | `f-minor-chord` | Educación | Acorde de Fa menor: notas, frecuencias por fórmula e intervalos. | pendiente | tanda-15 | 1183 |
-| 1192 | `acorde-sol-mayor` | `g-major-chord` | Educación | Acorde de Sol mayor: notas, frecuencias por fórmula e intervalos. | pendiente | tanda-15 | 1184 |
-| 1193 | `acorde-sol-menor` | `g-minor-chord` | Educación | Acorde de Sol menor: notas, frecuencias por fórmula e intervalos. | pendiente | tanda-15 | 1185 |
-| 1194 | `acorde-la-mayor` | `a-major-chord` | Educación | Acorde de La mayor: notas, frecuencias por fórmula e intervalos. | pendiente | tanda-15 | 1186 |
-| 1195 | `acorde-la-menor` | `a-minor-chord` | Educación | Acorde de La menor: notas, frecuencias por fórmula e intervalos. | pendiente | tanda-15 | 1187 |
-| 1196 | `acorde-si-mayor` | `b-major-chord` | Educación | Acorde de Si mayor: notas, frecuencias por fórmula e intervalos. | pendiente | tanda-15 | 1188 |
-| 1197 | `acorde-si-menor` | `b-minor-chord` | Educación | Acorde de Si menor: notas, frecuencias por fórmula e intervalos. | pendiente | tanda-15 | 1189 |
-| 1198 | `escala-do-mayor` | `c-major-scale` | Educación | Escala de Do mayor: 7 notas, frecuencias por fórmula e intervalos. | pendiente | tanda-15 | 1190 |
-| 1199 | `escala-re-mayor` | `d-major-scale` | Educación | Escala de Re mayor: 7 notas, frecuencias por fórmula e intervalos. | pendiente | tanda-15 | 1191 |
-| 1200 | `escala-mi-mayor` | `e-major-scale` | Educación | Escala de Mi mayor: 7 notas, frecuencias por fórmula e intervalos. | pendiente | tanda-15 | 1192 |
-| 1201 | `escala-fa-mayor` | `f-major-scale` | Educación | Escala de Fa mayor: 7 notas, frecuencias por fórmula e intervalos. | pendiente | tanda-15 | 1193 |
-| 1202 | `escala-sol-mayor` | `g-major-scale` | Educación | Escala de Sol mayor: 7 notas, frecuencias por fórmula e intervalos. | pendiente | tanda-15 | 1194 |
-| 1203 | `escala-la-mayor` | `a-major-scale` | Educación | Escala de La mayor: 7 notas, frecuencias por fórmula e intervalos. | pendiente | tanda-15 | 1195 |
-| 1204 | `escala-si-mayor` | `b-major-scale` | Educación | Escala de Si mayor: 7 notas, frecuencias por fórmula e intervalos. | pendiente | tanda-15 | 1196 |
-| 1205 | `ejercicios-sumas` | `addition-exercises` | Educación | Generador de ejercicios de sumas con semilla y respuesta verificable. | pendiente | tanda-15 | 1197 |
-| 1206 | `ejercicios-restas` | `subtraction-exercises` | Educación | Generador de ejercicios de restas con semilla y respuesta verificable. | pendiente | tanda-15 | 1198 |
-| 1207 | `ejercicios-multiplicaciones` | `multiplication-exercises` | Educación | Generador de ejercicios de multiplicaciones con semilla y respuesta verificable. | pendiente | tanda-15 | 1199 |
-| 1208 | `ejercicios-divisiones` | `division-exercises` | Educación | Generador de ejercicios de divisiones exactas con semilla y respuesta verificable. | pendiente | tanda-15 | 1200 |
-| 1209 | `ejercicios-fracciones` | `fraction-exercises` | Educación | Generador de ejercicios de suma de fracciones con igual denominador con semilla y respuesta verificable. | pendiente | tanda-15 | 1201 |
-| 1210 | `ejercicios-porcentajes` | `percentage-exercises` | Educación | Generador de ejercicios de porcentajes con semilla y respuesta verificable. | pendiente | tanda-15 | 1202 |
-| 1211 | `ejercicios-ecuaciones` | `equation-exercises` | Educación | Generador de ejercicios de ecuaciones de un paso con semilla y respuesta verificable. | pendiente | tanda-15 | 1203 |
-| 1212 | `ejercicios-geometria` | `geometry-exercises` | Educación | Generador de ejercicios de área de rectángulos con semilla y respuesta verificable. | pendiente | tanda-15 | 1204 |
-| 1213 | `ejercicios-potencias` | `power-exercises` | Educación | Generador de ejercicios de potencias con semilla y respuesta verificable. | pendiente | tanda-15 | 1205 |
-| 1214 | `ejercicios-raices` | `root-exercises` | Educación | Generador de ejercicios de raíces cuadradas exactas con semilla y respuesta verificable. | pendiente | tanda-15 | 1206 |
-| 1215 | `ejercicios-promedios` | `average-exercises` | Educación | Generador de ejercicios de promedios de tres números con semilla y respuesta verificable. | pendiente | tanda-15 | 1207 |
-| 1216 | `ejercicios-secuencias` | `sequence-exercises` | Educación | Generador de ejercicios de secuencias aritméticas con semilla y respuesta verificable. | pendiente | tanda-15 | 1208 |
-| 1217 | `sla-99` | `sla-99-percent` | Nube | Nivel SLA 99%: minutos de inactividad permitidos por mes y año y presupuesto de error. | pendiente | tanda-15 | 1209 |
-| 1218 | `sla-99-5` | `sla-99-5-percent` | Nube | Nivel SLA 99.5%: minutos de inactividad permitidos por mes y año y presupuesto de error. | pendiente | tanda-15 | 1210 |
-| 1219 | `sla-99-9` | `sla-99-9-percent` | Nube | Nivel SLA 99.9%: minutos de inactividad permitidos por mes y año y presupuesto de error. | pendiente | tanda-15 | 1211 |
-| 1220 | `sla-99-95` | `sla-99-95-percent` | Nube | Nivel SLA 99.95%: minutos de inactividad permitidos por mes y año y presupuesto de error. | pendiente | tanda-15 | 1212 |
-| 1221 | `sla-99-99` | `sla-99-99-percent` | Nube | Nivel SLA 99.99%: minutos de inactividad permitidos por mes y año y presupuesto de error. | pendiente | tanda-15 | 1213 |
-| 1222 | `sla-99-999` | `sla-99-999-percent` | Nube | Nivel SLA 99.999%: minutos de inactividad permitidos por mes y año y presupuesto de error. | pendiente | tanda-15 | 1214 |
-| 1223 | `costo-servidor-pequeno` | `small-server-cost` | Nube | Costo de servidor pequeño: precio de ejemplo parametrizable y estimación mensual y anual. | pendiente | tanda-15 | 1215 |
-| 1224 | `costo-servidor-mediano` | `medium-server-cost` | Nube | Costo de servidor mediano: precio de ejemplo parametrizable y estimación mensual y anual. | pendiente | tanda-15 | 1216 |
-| 1225 | `costo-servidor-grande` | `large-server-cost` | Nube | Costo de servidor grande: precio de ejemplo parametrizable y estimación mensual y anual. | pendiente | tanda-15 | 1217 |
-| 1226 | `costo-base-datos` | `database-cost` | Nube | Costo de base de datos administrada: precio de ejemplo parametrizable y estimación mensual y anual. | pendiente | tanda-15 | 1218 |
-| 1227 | `costo-almacenamiento-objetos` | `object-storage-cost` | Nube | Costo de almacenamiento de objetos: precio de ejemplo parametrizable y estimación mensual y anual. | pendiente | tanda-15 | 1219 |
-| 1228 | `costo-transferencia-salida` | `egress-cost` | Nube | Costo de transferencia de salida: precio de ejemplo parametrizable y estimación mensual y anual. | pendiente | tanda-15 | 1220 |
-| 1229 | `costo-balanceador` | `load-balancer-cost` | Nube | Costo de balanceador de carga: precio de ejemplo parametrizable y estimación mensual y anual. | pendiente | tanda-15 | 1221 |
-| 1230 | `costo-cache` | `cache-cost` | Nube | Costo de cache administrada: precio de ejemplo parametrizable y estimación mensual y anual. | pendiente | tanda-15 | 1222 |
-| 1231 | `costo-funciones-sin-servidor` | `serverless-functions-cost` | Nube | Costo de funciones sin servidor: precio de ejemplo parametrizable y estimación mensual y anual. | pendiente | tanda-15 | 1223 |
-| 1232 | `despliegue-azul-verde` | `blue-green-deployment` | Nube | Estrategia de despliegue azul-verde: pasos, porcentaje de tráfico por paso y riesgo. | pendiente | tanda-15 | 1224 |
-| 1233 | `despliegue-canario` | `canary-deployment` | Nube | Estrategia de despliegue canario: pasos, porcentaje de tráfico por paso y riesgo. | pendiente | tanda-15 | 1225 |
-| 1234 | `despliegue-progresivo` | `progressive-deployment` | Nube | Estrategia de despliegue progresivo: pasos, porcentaje de tráfico por paso y riesgo. | pendiente | tanda-15 | 1226 |
-| 1235 | `despliegue-recrear` | `recreate-deployment` | Nube | Estrategia de despliegue recrear: pasos, porcentaje de tráfico por paso y riesgo. | pendiente | tanda-15 | 1227 |
-| 1236 | `despliegue-sombra` | `shadow-deployment` | Nube | Estrategia de despliegue sombra: pasos, porcentaje de tráfico por paso y riesgo. | pendiente | tanda-15 | 1228 |
-| 1237 | `despliegue-con-banderas` | `feature-flag-deployment` | Nube | Estrategia de despliegue con banderas de función: pasos, porcentaje de tráfico por paso y riesgo. | pendiente | tanda-15 | 1229 |
-| 1238 | `escalado-por-cpu` | `cpu-based-scaling` | Nube | Escalado automático por uso de CPU: objetivo 70, réplicas necesarias y enfriamiento. | pendiente | tanda-15 | 1230 |
-| 1239 | `escalado-por-memoria` | `memory-based-scaling` | Nube | Escalado automático por uso de memoria: objetivo 75, réplicas necesarias y enfriamiento. | pendiente | tanda-15 | 1231 |
-| 1240 | `escalado-por-cola` | `queue-based-scaling` | Nube | Escalado automático por profundidad de cola por réplica: objetivo 100, réplicas necesarias y enfriamiento. | pendiente | tanda-15 | 1232 |
-| 1241 | `escalado-por-peticiones` | `request-based-scaling` | Nube | Escalado automático por peticiones por segundo por réplica: objetivo 500, réplicas necesarias y enfriamiento. | pendiente | tanda-15 | 1233 |
-| 1242 | `escalado-por-latencia` | `latency-based-scaling` | Nube | Escalado automático por latencia en ms: objetivo 300, réplicas necesarias y enfriamiento. | pendiente | tanda-15 | 1234 |
-| 1243 | `escalado-por-errores` | `error-based-scaling` | Nube | Escalado automático por tasa de errores en %: objetivo 1, réplicas necesarias y enfriamiento. | pendiente | tanda-15 | 1235 |
-| 1244 | `balanceo-round-robin` | `round-robin-balancing` | Nube | Balanceo round robin (turnos): elegir servidor y simular la distribución de peticiones. | pendiente | tanda-15 | 1236 |
-| 1245 | `balanceo-menos-conexiones` | `least-connections-balancing` | Nube | Balanceo menos conexiones: elegir servidor y simular la distribución de peticiones. | pendiente | tanda-15 | 1237 |
-| 1246 | `balanceo-hash-ip` | `ip-hash-balancing` | Nube | Balanceo hash de IP: elegir servidor y simular la distribución de peticiones. | pendiente | tanda-15 | 1238 |
-| 1247 | `balanceo-ponderado` | `weighted-balancing` | Nube | Balanceo ponderado por pesos: elegir servidor y simular la distribución de peticiones. | pendiente | tanda-15 | 1239 |
-| 1248 | `balanceo-aleatorio-con-semilla` | `seeded-random-balancing` | Nube | Balanceo aleatorio con semilla: elegir servidor y simular la distribución de peticiones. | pendiente | tanda-15 | 1240 |
-| 1249 | `balanceo-menor-latencia` | `least-latency-balancing` | Nube | Balanceo menor latencia: elegir servidor y simular la distribución de peticiones. | pendiente | tanda-15 | 1241 |
-| 1250 | `estrategia-cache-aside` | `cache-aside-strategy` | Nube | Estrategia de cache cache-aside: operaciones, lecturas a base de datos y latencia media según aciertos. | pendiente | tanda-15 | 1242 |
-| 1251 | `cache-lectura-directa` | `read-through-cache` | Nube | Estrategia de cache lectura directa (read-through): operaciones, lecturas a base de datos y latencia media según aciertos. | pendiente | tanda-15 | 1243 |
-| 1252 | `cache-escritura-directa` | `write-through-cache` | Nube | Estrategia de cache escritura directa (write-through): operaciones, lecturas a base de datos y latencia media según aciertos. | pendiente | tanda-15 | 1244 |
-| 1253 | `cache-escritura-diferida` | `write-back-cache` | Nube | Estrategia de cache escritura diferida (write-back): operaciones, lecturas a base de datos y latencia media según aciertos. | pendiente | tanda-15 | 1245 |
-| 1254 | `cache-escritura-alrededor` | `write-around-cache` | Nube | Estrategia de cache escritura alrededor (write-around): operaciones, lecturas a base de datos y latencia media según aciertos. | pendiente | tanda-15 | 1246 |
-| 1255 | `cache-con-ttl` | `ttl-cache` | Nube | Estrategia de cache cache con TTL: operaciones, lecturas a base de datos y latencia media según aciertos. | pendiente | tanda-15 | 1247 |
-| 1256 | `respaldo-completo` | `full-backup` | Nube | Respaldo completo: espacio total según copias y cambios, y tiempo de restauración. | pendiente | tanda-15 | 1248 |
-| 1257 | `respaldo-incremental` | `incremental-backup` | Nube | Respaldo incremental: espacio total según copias y cambios, y tiempo de restauración. | pendiente | tanda-15 | 1249 |
-| 1258 | `respaldo-diferencial` | `differential-backup` | Nube | Respaldo diferencial: espacio total según copias y cambios, y tiempo de restauración. | pendiente | tanda-15 | 1250 |
-| 1259 | `respaldo-espejo` | `mirror-backup` | Nube | Respaldo espejo: espacio total según copias y cambios, y tiempo de restauración. | pendiente | tanda-15 | 1251 |
-| 1260 | `respaldo-3-2-1` | `backup-3-2-1` | Nube | Respaldo 3-2-1: espacio total según copias y cambios, y tiempo de restauración. | pendiente | tanda-15 | 1252 |
-| 1261 | `respaldo-instantaneas` | `snapshot-backup` | Nube | Respaldo instantáneas: espacio total según copias y cambios, y tiempo de restauración. | pendiente | tanda-15 | 1253 |
-| 1262 | `metrica-latencia-p95` | `p95-latency-metric` | Nube | Métrica de latencia p95: umbrales de aviso (300 ms) y crítico (800 ms). | pendiente | tanda-15 | 1254 |
-| 1263 | `metrica-tasa-errores` | `error-rate-metric` | Nube | Métrica de tasa de errores: umbrales de aviso (1 %) y crítico (5 %). | pendiente | tanda-15 | 1255 |
-| 1264 | `metrica-uso-cpu-servidor` | `server-cpu-metric` | Nube | Métrica de uso de CPU del servidor: umbrales de aviso (70 %) y crítico (90 %). | pendiente | tanda-15 | 1256 |
-| 1265 | `metrica-uso-memoria-servidor` | `server-memory-metric` | Nube | Métrica de uso de memoria del servidor: umbrales de aviso (75 %) y crítico (90 %). | pendiente | tanda-15 | 1257 |
-| 1266 | `metrica-uso-disco` | `disk-usage-metric` | Nube | Métrica de uso de disco: umbrales de aviso (80 %) y crítico (95 %). | pendiente | tanda-15 | 1258 |
-| 1267 | `metrica-conexiones-activas` | `active-connections-metric` | Nube | Métrica de conexiones activas: umbrales de aviso (800 conexiones) y crítico (1000 conexiones). | pendiente | tanda-15 | 1259 |
-| 1268 | `metrica-profundidad-cola` | `queue-depth-metric` | Nube | Métrica de profundidad de cola: umbrales de aviso (100 mensajes) y crítico (1000 mensajes). | pendiente | tanda-15 | 1260 |
-| 1269 | `metrica-peticiones-por-segundo` | `requests-per-second-metric` | Nube | Métrica de peticiones por segundo contra capacidad: umbrales de aviso (800 rps) y crítico (1000 rps). | pendiente | tanda-15 | 1261 |
-| 1270 | `metrica-saturacion-hilos` | `thread-saturation-metric` | Nube | Métrica de saturación de hilos: umbrales de aviso (70 %) y crítico (90 %). | pendiente | tanda-15 | 1262 |
-| 1271 | `metrica-tiempo-respuesta-db` | `db-response-time-metric` | Nube | Métrica de tiempo de respuesta de la base de datos: umbrales de aviso (100 ms) y crítico (500 ms). | pendiente | tanda-15 | 1263 |
-| 1272 | `cola-fifo` | `fifo-queue` | Nube | Cola FIFO (primero en entrar, primero en salir): encolar, desencolar y ordenar mensajes de forma pura. | pendiente | tanda-15 | 1264 |
-| 1273 | `cola-de-prioridad` | `priority-queue` | Nube | Cola de prioridad: encolar, desencolar y ordenar mensajes de forma pura. | pendiente | tanda-15 | 1265 |
-| 1274 | `cola-con-retraso` | `delay-queue` | Nube | Cola con retraso: encolar, desencolar y ordenar mensajes de forma pura. | pendiente | tanda-15 | 1266 |
-| 1275 | `cola-de-muertos` | `dead-letter-queue` | Nube | Cola de mensajes muertos: encolar, desencolar y ordenar mensajes de forma pura. | pendiente | tanda-15 | 1267 |
+| 1176 | `elementos-ligeros` | `light-elements` | Educación | Elementos químicos ligeros: símbolo y número atómico correctos, con quiz con semilla. | implementada-tanda-15 | tanda-15 | 1168 |
+| 1177 | `elementos-comunes` | `common-elements` | Educación | Elementos químicos comunes: símbolo y número atómico correctos, con quiz con semilla. | implementada-tanda-15 | tanda-15 | 1169 |
+| 1178 | `elementos-metales-conocidos` | `well-known-metals` | Educación | Elementos químicos metales conocidos: símbolo y número atómico correctos, con quiz con semilla. | implementada-tanda-15 | tanda-15 | 1170 |
+| 1179 | `elementos-gases-nobles` | `noble-gases` | Educación | Elementos químicos gases nobles: símbolo y número atómico correctos, con quiz con semilla. | implementada-tanda-15 | tanda-15 | 1171 |
+| 1180 | `elementos-halogenos` | `halogens` | Educación | Elementos químicos halógenos: símbolo y número atómico correctos, con quiz con semilla. | implementada-tanda-15 | tanda-15 | 1172 |
+| 1181 | `elementos-alcalinos` | `alkali-metals` | Educación | Elementos químicos metales alcalinos: símbolo y número atómico correctos, con quiz con semilla. | implementada-tanda-15 | tanda-15 | 1173 |
+| 1182 | `elementos-alcalinoterreos` | `alkaline-earth-metals` | Educación | Elementos químicos metales alcalinotérreos: símbolo y número atómico correctos, con quiz con semilla. | implementada-tanda-15 | tanda-15 | 1174 |
+| 1183 | `elementos-metaloides` | `metalloids` | Educación | Elementos químicos metaloides: símbolo y número atómico correctos, con quiz con semilla. | implementada-tanda-15 | tanda-15 | 1175 |
+| 1184 | `acorde-do-mayor` | `c-major-chord` | Educación | Acorde de Do mayor: notas, frecuencias por fórmula e intervalos. | implementada-tanda-15 | tanda-15 | 1176 |
+| 1185 | `acorde-do-menor` | `c-minor-chord` | Educación | Acorde de Do menor: notas, frecuencias por fórmula e intervalos. | implementada-tanda-15 | tanda-15 | 1177 |
+| 1186 | `acorde-re-mayor` | `d-major-chord` | Educación | Acorde de Re mayor: notas, frecuencias por fórmula e intervalos. | implementada-tanda-15 | tanda-15 | 1178 |
+| 1187 | `acorde-re-menor` | `d-minor-chord` | Educación | Acorde de Re menor: notas, frecuencias por fórmula e intervalos. | implementada-tanda-15 | tanda-15 | 1179 |
+| 1188 | `acorde-mi-mayor` | `e-major-chord` | Educación | Acorde de Mi mayor: notas, frecuencias por fórmula e intervalos. | implementada-tanda-15 | tanda-15 | 1180 |
+| 1189 | `acorde-mi-menor` | `e-minor-chord` | Educación | Acorde de Mi menor: notas, frecuencias por fórmula e intervalos. | implementada-tanda-15 | tanda-15 | 1181 |
+| 1190 | `acorde-fa-mayor` | `f-major-chord` | Educación | Acorde de Fa mayor: notas, frecuencias por fórmula e intervalos. | implementada-tanda-15 | tanda-15 | 1182 |
+| 1191 | `acorde-fa-menor` | `f-minor-chord` | Educación | Acorde de Fa menor: notas, frecuencias por fórmula e intervalos. | implementada-tanda-15 | tanda-15 | 1183 |
+| 1192 | `acorde-sol-mayor` | `g-major-chord` | Educación | Acorde de Sol mayor: notas, frecuencias por fórmula e intervalos. | implementada-tanda-15 | tanda-15 | 1184 |
+| 1193 | `acorde-sol-menor` | `g-minor-chord` | Educación | Acorde de Sol menor: notas, frecuencias por fórmula e intervalos. | implementada-tanda-15 | tanda-15 | 1185 |
+| 1194 | `acorde-la-mayor` | `a-major-chord` | Educación | Acorde de La mayor: notas, frecuencias por fórmula e intervalos. | implementada-tanda-15 | tanda-15 | 1186 |
+| 1195 | `acorde-la-menor` | `a-minor-chord` | Educación | Acorde de La menor: notas, frecuencias por fórmula e intervalos. | implementada-tanda-15 | tanda-15 | 1187 |
+| 1196 | `acorde-si-mayor` | `b-major-chord` | Educación | Acorde de Si mayor: notas, frecuencias por fórmula e intervalos. | implementada-tanda-15 | tanda-15 | 1188 |
+| 1197 | `acorde-si-menor` | `b-minor-chord` | Educación | Acorde de Si menor: notas, frecuencias por fórmula e intervalos. | implementada-tanda-15 | tanda-15 | 1189 |
+| 1198 | `escala-do-mayor` | `c-major-scale` | Educación | Escala de Do mayor: 7 notas, frecuencias por fórmula e intervalos. | implementada-tanda-15 | tanda-15 | 1190 |
+| 1199 | `escala-re-mayor` | `d-major-scale` | Educación | Escala de Re mayor: 7 notas, frecuencias por fórmula e intervalos. | implementada-tanda-15 | tanda-15 | 1191 |
+| 1200 | `escala-mi-mayor` | `e-major-scale` | Educación | Escala de Mi mayor: 7 notas, frecuencias por fórmula e intervalos. | implementada-tanda-15 | tanda-15 | 1192 |
+| 1201 | `escala-fa-mayor` | `f-major-scale` | Educación | Escala de Fa mayor: 7 notas, frecuencias por fórmula e intervalos. | implementada-tanda-15 | tanda-15 | 1193 |
+| 1202 | `escala-sol-mayor` | `g-major-scale` | Educación | Escala de Sol mayor: 7 notas, frecuencias por fórmula e intervalos. | implementada-tanda-15 | tanda-15 | 1194 |
+| 1203 | `escala-la-mayor` | `a-major-scale` | Educación | Escala de La mayor: 7 notas, frecuencias por fórmula e intervalos. | implementada-tanda-15 | tanda-15 | 1195 |
+| 1204 | `escala-si-mayor` | `b-major-scale` | Educación | Escala de Si mayor: 7 notas, frecuencias por fórmula e intervalos. | implementada-tanda-15 | tanda-15 | 1196 |
+| 1205 | `ejercicios-sumas` | `addition-exercises` | Educación | Generador de ejercicios de sumas con semilla y respuesta verificable. | implementada-tanda-15 | tanda-15 | 1197 |
+| 1206 | `ejercicios-restas` | `subtraction-exercises` | Educación | Generador de ejercicios de restas con semilla y respuesta verificable. | implementada-tanda-15 | tanda-15 | 1198 |
+| 1207 | `ejercicios-multiplicaciones` | `multiplication-exercises` | Educación | Generador de ejercicios de multiplicaciones con semilla y respuesta verificable. | implementada-tanda-15 | tanda-15 | 1199 |
+| 1208 | `ejercicios-divisiones` | `division-exercises` | Educación | Generador de ejercicios de divisiones exactas con semilla y respuesta verificable. | implementada-tanda-15 | tanda-15 | 1200 |
+| 1209 | `ejercicios-fracciones` | `fraction-exercises` | Educación | Generador de ejercicios de suma de fracciones con igual denominador con semilla y respuesta verificable. | implementada-tanda-15 | tanda-15 | 1201 |
+| 1210 | `ejercicios-porcentajes` | `percentage-exercises` | Educación | Generador de ejercicios de porcentajes con semilla y respuesta verificable. | implementada-tanda-15 | tanda-15 | 1202 |
+| 1211 | `ejercicios-ecuaciones` | `equation-exercises` | Educación | Generador de ejercicios de ecuaciones de un paso con semilla y respuesta verificable. | implementada-tanda-15 | tanda-15 | 1203 |
+| 1212 | `ejercicios-geometria` | `geometry-exercises` | Educación | Generador de ejercicios de área de rectángulos con semilla y respuesta verificable. | implementada-tanda-15 | tanda-15 | 1204 |
+| 1213 | `ejercicios-potencias` | `power-exercises` | Educación | Generador de ejercicios de potencias con semilla y respuesta verificable. | implementada-tanda-15 | tanda-15 | 1205 |
+| 1214 | `ejercicios-raices` | `root-exercises` | Educación | Generador de ejercicios de raíces cuadradas exactas con semilla y respuesta verificable. | implementada-tanda-15 | tanda-15 | 1206 |
+| 1215 | `ejercicios-promedios` | `average-exercises` | Educación | Generador de ejercicios de promedios de tres números con semilla y respuesta verificable. | implementada-tanda-15 | tanda-15 | 1207 |
+| 1216 | `ejercicios-secuencias` | `sequence-exercises` | Educación | Generador de ejercicios de secuencias aritméticas con semilla y respuesta verificable. | implementada-tanda-15 | tanda-15 | 1208 |
+| 1217 | `sla-99` | `sla-99-percent` | Nube | Nivel SLA 99%: minutos de inactividad permitidos por mes y año y presupuesto de error. | implementada-tanda-15 | tanda-15 | 1209 |
+| 1218 | `sla-99-5` | `sla-99-5-percent` | Nube | Nivel SLA 99.5%: minutos de inactividad permitidos por mes y año y presupuesto de error. | implementada-tanda-15 | tanda-15 | 1210 |
+| 1219 | `sla-99-9` | `sla-99-9-percent` | Nube | Nivel SLA 99.9%: minutos de inactividad permitidos por mes y año y presupuesto de error. | implementada-tanda-15 | tanda-15 | 1211 |
+| 1220 | `sla-99-95` | `sla-99-95-percent` | Nube | Nivel SLA 99.95%: minutos de inactividad permitidos por mes y año y presupuesto de error. | implementada-tanda-15 | tanda-15 | 1212 |
+| 1221 | `sla-99-99` | `sla-99-99-percent` | Nube | Nivel SLA 99.99%: minutos de inactividad permitidos por mes y año y presupuesto de error. | implementada-tanda-15 | tanda-15 | 1213 |
+| 1222 | `sla-99-999` | `sla-99-999-percent` | Nube | Nivel SLA 99.999%: minutos de inactividad permitidos por mes y año y presupuesto de error. | implementada-tanda-15 | tanda-15 | 1214 |
+| 1223 | `costo-servidor-pequeno` | `small-server-cost` | Nube | Costo de servidor pequeño: precio de ejemplo parametrizable y estimación mensual y anual. | implementada-tanda-15 | tanda-15 | 1215 |
+| 1224 | `costo-servidor-mediano` | `medium-server-cost` | Nube | Costo de servidor mediano: precio de ejemplo parametrizable y estimación mensual y anual. | implementada-tanda-15 | tanda-15 | 1216 |
+| 1225 | `costo-servidor-grande` | `large-server-cost` | Nube | Costo de servidor grande: precio de ejemplo parametrizable y estimación mensual y anual. | implementada-tanda-15 | tanda-15 | 1217 |
+| 1226 | `costo-base-datos` | `database-cost` | Nube | Costo de base de datos administrada: precio de ejemplo parametrizable y estimación mensual y anual. | implementada-tanda-15 | tanda-15 | 1218 |
+| 1227 | `costo-almacenamiento-objetos` | `object-storage-cost` | Nube | Costo de almacenamiento de objetos: precio de ejemplo parametrizable y estimación mensual y anual. | implementada-tanda-15 | tanda-15 | 1219 |
+| 1228 | `costo-transferencia-salida` | `egress-cost` | Nube | Costo de transferencia de salida: precio de ejemplo parametrizable y estimación mensual y anual. | implementada-tanda-15 | tanda-15 | 1220 |
+| 1229 | `costo-balanceador` | `load-balancer-cost` | Nube | Costo de balanceador de carga: precio de ejemplo parametrizable y estimación mensual y anual. | implementada-tanda-15 | tanda-15 | 1221 |
+| 1230 | `costo-cache` | `cache-cost` | Nube | Costo de cache administrada: precio de ejemplo parametrizable y estimación mensual y anual. | implementada-tanda-15 | tanda-15 | 1222 |
+| 1231 | `costo-funciones-sin-servidor` | `serverless-functions-cost` | Nube | Costo de funciones sin servidor: precio de ejemplo parametrizable y estimación mensual y anual. | implementada-tanda-15 | tanda-15 | 1223 |
+| 1232 | `despliegue-azul-verde` | `blue-green-deployment` | Nube | Estrategia de despliegue azul-verde: pasos, porcentaje de tráfico por paso y riesgo. | implementada-tanda-15 | tanda-15 | 1224 |
+| 1233 | `despliegue-canario` | `canary-deployment` | Nube | Estrategia de despliegue canario: pasos, porcentaje de tráfico por paso y riesgo. | implementada-tanda-15 | tanda-15 | 1225 |
+| 1234 | `despliegue-progresivo` | `progressive-deployment` | Nube | Estrategia de despliegue progresivo: pasos, porcentaje de tráfico por paso y riesgo. | implementada-tanda-15 | tanda-15 | 1226 |
+| 1235 | `despliegue-recrear` | `recreate-deployment` | Nube | Estrategia de despliegue recrear: pasos, porcentaje de tráfico por paso y riesgo. | implementada-tanda-15 | tanda-15 | 1227 |
+| 1236 | `despliegue-sombra` | `shadow-deployment` | Nube | Estrategia de despliegue sombra: pasos, porcentaje de tráfico por paso y riesgo. | implementada-tanda-15 | tanda-15 | 1228 |
+| 1237 | `despliegue-con-banderas` | `feature-flag-deployment` | Nube | Estrategia de despliegue con banderas de función: pasos, porcentaje de tráfico por paso y riesgo. | implementada-tanda-15 | tanda-15 | 1229 |
+| 1238 | `escalado-por-cpu` | `cpu-based-scaling` | Nube | Escalado automático por uso de CPU: objetivo 70, réplicas necesarias y enfriamiento. | implementada-tanda-15 | tanda-15 | 1230 |
+| 1239 | `escalado-por-memoria` | `memory-based-scaling` | Nube | Escalado automático por uso de memoria: objetivo 75, réplicas necesarias y enfriamiento. | implementada-tanda-15 | tanda-15 | 1231 |
+| 1240 | `escalado-por-cola` | `queue-based-scaling` | Nube | Escalado automático por profundidad de cola por réplica: objetivo 100, réplicas necesarias y enfriamiento. | implementada-tanda-15 | tanda-15 | 1232 |
+| 1241 | `escalado-por-peticiones` | `request-based-scaling` | Nube | Escalado automático por peticiones por segundo por réplica: objetivo 500, réplicas necesarias y enfriamiento. | implementada-tanda-15 | tanda-15 | 1233 |
+| 1242 | `escalado-por-latencia` | `latency-based-scaling` | Nube | Escalado automático por latencia en ms: objetivo 300, réplicas necesarias y enfriamiento. | implementada-tanda-15 | tanda-15 | 1234 |
+| 1243 | `escalado-por-errores` | `error-based-scaling` | Nube | Escalado automático por tasa de errores en %: objetivo 1, réplicas necesarias y enfriamiento. | implementada-tanda-15 | tanda-15 | 1235 |
+| 1244 | `balanceo-round-robin` | `round-robin-balancing` | Nube | Balanceo round robin (turnos): elegir servidor y simular la distribución de peticiones. | implementada-tanda-15 | tanda-15 | 1236 |
+| 1245 | `balanceo-menos-conexiones` | `least-connections-balancing` | Nube | Balanceo menos conexiones: elegir servidor y simular la distribución de peticiones. | implementada-tanda-15 | tanda-15 | 1237 |
+| 1246 | `balanceo-hash-ip` | `ip-hash-balancing` | Nube | Balanceo hash de IP: elegir servidor y simular la distribución de peticiones. | implementada-tanda-15 | tanda-15 | 1238 |
+| 1247 | `balanceo-ponderado` | `weighted-balancing` | Nube | Balanceo ponderado por pesos: elegir servidor y simular la distribución de peticiones. | implementada-tanda-15 | tanda-15 | 1239 |
+| 1248 | `balanceo-aleatorio-con-semilla` | `seeded-random-balancing` | Nube | Balanceo aleatorio con semilla: elegir servidor y simular la distribución de peticiones. | implementada-tanda-15 | tanda-15 | 1240 |
+| 1249 | `balanceo-menor-latencia` | `least-latency-balancing` | Nube | Balanceo menor latencia: elegir servidor y simular la distribución de peticiones. | implementada-tanda-15 | tanda-15 | 1241 |
+| 1250 | `estrategia-cache-aside` | `cache-aside-strategy` | Nube | Estrategia de cache cache-aside: operaciones, lecturas a base de datos y latencia media según aciertos. | implementada-tanda-15 | tanda-15 | 1242 |
+| 1251 | `cache-lectura-directa` | `read-through-cache` | Nube | Estrategia de cache lectura directa (read-through): operaciones, lecturas a base de datos y latencia media según aciertos. | implementada-tanda-15 | tanda-15 | 1243 |
+| 1252 | `cache-escritura-directa` | `write-through-cache` | Nube | Estrategia de cache escritura directa (write-through): operaciones, lecturas a base de datos y latencia media según aciertos. | implementada-tanda-15 | tanda-15 | 1244 |
+| 1253 | `cache-escritura-diferida` | `write-back-cache` | Nube | Estrategia de cache escritura diferida (write-back): operaciones, lecturas a base de datos y latencia media según aciertos. | implementada-tanda-15 | tanda-15 | 1245 |
+| 1254 | `cache-escritura-alrededor` | `write-around-cache` | Nube | Estrategia de cache escritura alrededor (write-around): operaciones, lecturas a base de datos y latencia media según aciertos. | implementada-tanda-15 | tanda-15 | 1246 |
+| 1255 | `cache-con-ttl` | `ttl-cache` | Nube | Estrategia de cache cache con TTL: operaciones, lecturas a base de datos y latencia media según aciertos. | implementada-tanda-15 | tanda-15 | 1247 |
+| 1256 | `respaldo-completo` | `full-backup` | Nube | Respaldo completo: espacio total según copias y cambios, y tiempo de restauración. | implementada-tanda-15 | tanda-15 | 1248 |
+| 1257 | `respaldo-incremental` | `incremental-backup` | Nube | Respaldo incremental: espacio total según copias y cambios, y tiempo de restauración. | implementada-tanda-15 | tanda-15 | 1249 |
+| 1258 | `respaldo-diferencial` | `differential-backup` | Nube | Respaldo diferencial: espacio total según copias y cambios, y tiempo de restauración. | implementada-tanda-15 | tanda-15 | 1250 |
+| 1259 | `respaldo-espejo` | `mirror-backup` | Nube | Respaldo espejo: espacio total según copias y cambios, y tiempo de restauración. | implementada-tanda-15 | tanda-15 | 1251 |
+| 1260 | `respaldo-3-2-1` | `backup-3-2-1` | Nube | Respaldo 3-2-1: espacio total según copias y cambios, y tiempo de restauración. | implementada-tanda-15 | tanda-15 | 1252 |
+| 1261 | `respaldo-instantaneas` | `snapshot-backup` | Nube | Respaldo instantáneas: espacio total según copias y cambios, y tiempo de restauración. | implementada-tanda-15 | tanda-15 | 1253 |
+| 1262 | `metrica-latencia-p95` | `p95-latency-metric` | Nube | Métrica de latencia p95: umbrales de aviso (300 ms) y crítico (800 ms). | implementada-tanda-15 | tanda-15 | 1254 |
+| 1263 | `metrica-tasa-errores` | `error-rate-metric` | Nube | Métrica de tasa de errores: umbrales de aviso (1 %) y crítico (5 %). | implementada-tanda-15 | tanda-15 | 1255 |
+| 1264 | `metrica-uso-cpu-servidor` | `server-cpu-metric` | Nube | Métrica de uso de CPU del servidor: umbrales de aviso (70 %) y crítico (90 %). | implementada-tanda-15 | tanda-15 | 1256 |
+| 1265 | `metrica-uso-memoria-servidor` | `server-memory-metric` | Nube | Métrica de uso de memoria del servidor: umbrales de aviso (75 %) y crítico (90 %). | implementada-tanda-15 | tanda-15 | 1257 |
+| 1266 | `metrica-uso-disco` | `disk-usage-metric` | Nube | Métrica de uso de disco: umbrales de aviso (80 %) y crítico (95 %). | implementada-tanda-15 | tanda-15 | 1258 |
+| 1267 | `metrica-conexiones-activas` | `active-connections-metric` | Nube | Métrica de conexiones activas: umbrales de aviso (800 conexiones) y crítico (1000 conexiones). | implementada-tanda-15 | tanda-15 | 1259 |
+| 1268 | `metrica-profundidad-cola` | `queue-depth-metric` | Nube | Métrica de profundidad de cola: umbrales de aviso (100 mensajes) y crítico (1000 mensajes). | implementada-tanda-15 | tanda-15 | 1260 |
+| 1269 | `metrica-peticiones-por-segundo` | `requests-per-second-metric` | Nube | Métrica de peticiones por segundo contra capacidad: umbrales de aviso (800 rps) y crítico (1000 rps). | implementada-tanda-15 | tanda-15 | 1261 |
+| 1270 | `metrica-saturacion-hilos` | `thread-saturation-metric` | Nube | Métrica de saturación de hilos: umbrales de aviso (70 %) y crítico (90 %). | implementada-tanda-15 | tanda-15 | 1262 |
+| 1271 | `metrica-tiempo-respuesta-db` | `db-response-time-metric` | Nube | Métrica de tiempo de respuesta de la base de datos: umbrales de aviso (100 ms) y crítico (500 ms). | implementada-tanda-15 | tanda-15 | 1263 |
+| 1272 | `cola-fifo` | `fifo-queue` | Nube | Cola FIFO (primero en entrar, primero en salir): encolar, desencolar y ordenar mensajes de forma pura. | implementada-tanda-15 | tanda-15 | 1264 |
+| 1273 | `cola-de-prioridad` | `priority-queue` | Nube | Cola de prioridad: encolar, desencolar y ordenar mensajes de forma pura. | implementada-tanda-15 | tanda-15 | 1265 |
+| 1274 | `cola-con-retraso` | `delay-queue` | Nube | Cola con retraso: encolar, desencolar y ordenar mensajes de forma pura. | implementada-tanda-15 | tanda-15 | 1266 |
+| 1275 | `cola-de-muertos` | `dead-letter-queue` | Nube | Cola de mensajes muertos: encolar, desencolar y ordenar mensajes de forma pura. | implementada-tanda-15 | tanda-15 | 1267 |
 | 1276 | `cola-publicacion-suscripcion` | `pub-sub-queue` | Nube | Cola publicación-suscripción: encolar, desencolar y ordenar mensajes de forma pura. | pendiente | tanda-16 | 1268 |
 | 1277 | `cola-por-lotes` | `batch-queue` | Nube | Cola por lotes: encolar, desencolar y ordenar mensajes de forma pura. | pendiente | tanda-16 | 1269 |
 | 1278 | `limite-por-minuto` | `per-minute-limit` | Nube | Límite de peticiones por minuto: 100 por ventana de 60 segundos, restantes y reinicio. | pendiente | tanda-16 | 1270 |

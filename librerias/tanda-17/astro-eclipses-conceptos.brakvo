@@ -1,0 +1,40 @@
+// brakvo:es
+// modulo: astro-eclipses-conceptos | eclipse-concepts | funciones: tipo_eclipse=eclipse_type, cobertura_pct=coverage_percent, es_anular=is_annular, es_total=is_total, siguiente_saros=next_saros_year
+// Conceptos de eclipses: si la Luna queda entre el Sol y la Tierra el eclipse es solar; si la Tierra queda en el medio, es lunar. La cobertura compara areas aparentes (radio al cuadrado). Si la Luna se ve mas pequena que el Sol y estan alineados, queda un anillo: eclipse anular. El ciclo de Saros repite eclipses parecidos cada 18.03 anos aprox.
+funcion tipo_eclipse(cuerpo_en_medio) {
+    si cuerpo_en_medio == "luna" { retorna "solar" }
+    si cuerpo_en_medio == "tierra" { retorna "lunar" }
+    retorna "ninguno"
+}
+funcion cobertura_pct(radio_luna_aparente, radio_sol_aparente) {
+    si radio_sol_aparente <= 0 { retorna 0 }
+    sea razon = radio_luna_aparente / radio_sol_aparente
+    retorna minimo(100.0, razon * razon * 100.0)
+}
+funcion es_anular(radio_luna_aparente, radio_sol_aparente, alineados) {
+    retorna alineados && radio_luna_aparente < radio_sol_aparente
+}
+funcion es_total(radio_luna_aparente, radio_sol_aparente, alineados) {
+    retorna alineados && radio_luna_aparente >= radio_sol_aparente
+}
+funcion siguiente_saros(ano) { retorna ano + 18.03 }
+sea eclipse_type = tipo_eclipse
+sea coverage_percent = cobertura_pct
+sea is_annular = es_anular
+sea is_total = es_total
+sea next_saros_year = siguiente_saros
+prueba "astro-eclipses-conceptos" {
+    afirma tipo_eclipse("luna") == "solar"
+    afirma tipo_eclipse("tierra") == "lunar"
+    afirma tipo_eclipse("marte") == "ninguno"
+    afirma cobertura_pct(1, 1) == 100
+    afirma cobertura_pct(0.5, 1) == 25
+    afirma cobertura_pct(2, 1) == 100
+    afirma es_anular(0.95, 1, verdadero)
+    afirma es_anular(1.05, 1, verdadero) == falso
+    afirma es_total(1.05, 1, verdadero)
+    afirma es_total(1.05, 1, falso) == falso
+    afirma absoluto(siguiente_saros(2024) - 2042.03) < 0.001
+    afirma eclipse_type("luna") == "solar"
+    afirma is_annular(0.95, 1, verdadero)
+}

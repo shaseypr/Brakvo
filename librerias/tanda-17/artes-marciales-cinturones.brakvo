@@ -1,0 +1,45 @@
+// brakvo:es
+// modulo: artes-marciales-cinturones | martial-arts-belts | funciones: orden_cinturon=belt_rank, siguiente_cinturon=next_belt, meses_minimos=minimum_months, es_avanzado=is_advanced
+// Cinturones en orden: blanco, amarillo, naranja, verde, azul, marron, negro (1 a 7; desconocido 0). siguiente_cinturon sube un nivel (negro se queda negro, desconocido empieza en blanco). meses_minimos estima 6 meses por nivel superado. es_avanzado desde azul (5).
+funcion orden_cinturon(color) {
+    si color == "blanco" { retorna 1 }
+    si color == "amarillo" { retorna 2 }
+    si color == "naranja" { retorna 3 }
+    si color == "verde" { retorna 4 }
+    si color == "azul" { retorna 5 }
+    si color == "marron" { retorna 6 }
+    si color == "negro" { retorna 7 }
+    retorna 0
+}
+funcion siguiente_cinturon(color) {
+    si color == "blanco" { retorna "amarillo" }
+    si color == "amarillo" { retorna "naranja" }
+    si color == "naranja" { retorna "verde" }
+    si color == "verde" { retorna "azul" }
+    si color == "azul" { retorna "marron" }
+    si color == "marron" { retorna "negro" }
+    si color == "negro" { retorna "negro" }
+    retorna "blanco"
+}
+funcion meses_minimos(color) { retorna maximo(0, orden_cinturon(color) - 1) * 6 }
+funcion es_avanzado(color) { retorna orden_cinturon(color) >= 5 }
+sea belt_rank = orden_cinturon
+sea next_belt = siguiente_cinturon
+sea minimum_months = meses_minimos
+sea is_advanced = es_avanzado
+prueba "artes-marciales-cinturones" {
+    afirma orden_cinturon("blanco") == 1
+    afirma orden_cinturon("negro") == 7
+    afirma orden_cinturon("rosa") == 0
+    afirma siguiente_cinturon("verde") == "azul"
+    afirma siguiente_cinturon("negro") == "negro"
+    afirma siguiente_cinturon("rosa") == "blanco"
+    afirma meses_minimos("blanco") == 0
+    afirma meses_minimos("azul") == 24
+    afirma meses_minimos("negro") == 36
+    afirma es_avanzado("azul") == verdadero
+    afirma es_avanzado("verde") == falso
+    afirma belt_rank("marron") == 6
+    afirma next_belt("blanco") == "amarillo"
+    afirma is_advanced("negro") == verdadero
+}

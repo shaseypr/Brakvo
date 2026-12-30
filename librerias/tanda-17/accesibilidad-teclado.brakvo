@@ -1,0 +1,35 @@
+// brakvo:es
+// modulo: accesibilidad-teclado | keyboard-accessibility | funciones: tiempo_teclado_seg=keyboard_seconds, es_alcanzable=is_reachable, saltos_necesarios=jumps_needed, porcentaje_alcanzable=reachable_percent
+// Teclado accesible: tiempo_teclado_seg = elementos x segundos por elemento navegando con Tab. es_alcanzable: tabindex 0 o mas entra en el orden de Tab (-1 solo por programa). saltos_necesarios redondea hacia arriba elementos/elementos por salto (enlaces de salto). porcentaje_alcanzable = alcanzables/total*100.
+funcion tiempo_teclado_seg(elementos, segundos_por_elemento) {
+    retorna elementos * segundos_por_elemento
+}
+funcion es_alcanzable(indice_tab) { retorna indice_tab >= 0 }
+funcion _techo(x) { sea e = entero(x) si x > e { retorna e + 1 } retorna e }
+funcion saltos_necesarios(elementos, por_salto) {
+    si por_salto <= 0 { retorna 0 }
+    retorna _techo(elementos / por_salto)
+}
+funcion porcentaje_alcanzable(alcanzables, total) {
+    si total <= 0 { retorna 0 }
+    retorna alcanzables / total * 100
+}
+sea keyboard_seconds = tiempo_teclado_seg
+sea is_reachable = es_alcanzable
+sea jumps_needed = saltos_necesarios
+sea reachable_percent = porcentaje_alcanzable
+prueba "accesibilidad-teclado" {
+    afirma tiempo_teclado_seg(20, 0.5) == 10
+    afirma tiempo_teclado_seg(0, 0.5) == 0
+    afirma es_alcanzable(0) == verdadero
+    afirma es_alcanzable(3) == verdadero
+    afirma es_alcanzable(-1) == falso
+    afirma saltos_necesarios(50, 10) == 5
+    afirma saltos_necesarios(51, 10) == 6
+    afirma saltos_necesarios(50, 0) == 0
+    afirma porcentaje_alcanzable(18, 20) == 90
+    afirma porcentaje_alcanzable(0, 0) == 0
+    afirma keyboard_seconds(20, 0.5) == 10
+    afirma is_reachable(-1) == falso
+    afirma jumps_needed(51, 10) == 6
+}

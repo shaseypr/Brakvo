@@ -1,0 +1,58 @@
+// brakvo:es
+// modulo: astro-constelaciones-mes | constellations-by-month | funciones: signo_del_mes=zodiac_sign_of_month, visibles_en_mes=visible_in_month, mes_de_signo=month_of_sign, es_mes_valido=is_valid_month
+// Constelaciones por mes, guia simplificada para el hemisferio norte (PR incluido): signo zodiacal aproximado de mitad de mes y ejemplos de constelaciones bien ubicadas en la noche de ese mes. Es orientativo, depende de la hora y la fecha exacta.
+funcion es_mes_valido(mes) { retorna mes >= 1 && mes <= 12 }
+funcion signo_del_mes(mes) {
+    si mes == 1 { retorna "capricornio" }
+    si mes == 2 { retorna "acuario" }
+    si mes == 3 { retorna "piscis" }
+    si mes == 4 { retorna "aries" }
+    si mes == 5 { retorna "tauro" }
+    si mes == 6 { retorna "geminis" }
+    si mes == 7 { retorna "cancer" }
+    si mes == 8 { retorna "leo" }
+    si mes == 9 { retorna "virgo" }
+    si mes == 10 { retorna "libra" }
+    si mes == 11 { retorna "escorpio" }
+    si mes == 12 { retorna "sagitario" }
+    retorna ""
+}
+funcion visibles_en_mes(mes) {
+    si mes == 1 { retorna ["orion", "tauro", "geminis"] }
+    si mes == 2 { retorna ["orion", "can mayor", "geminis"] }
+    si mes == 3 { retorna ["cancer", "leo", "hidra"] }
+    si mes == 4 { retorna ["leo", "virgo", "osa mayor"] }
+    si mes == 5 { retorna ["virgo", "boyero", "osa mayor"] }
+    si mes == 6 { retorna ["escorpio", "libra", "hercules"] }
+    si mes == 7 { retorna ["escorpio", "sagitario", "lira"] }
+    si mes == 8 { retorna ["cisne", "lira", "aguila"] }
+    si mes == 9 { retorna ["pegaso", "andromeda", "acuario"] }
+    si mes == 10 { retorna ["pegaso", "andromeda", "perseo"] }
+    si mes == 11 { retorna ["andromeda", "perseo", "casiopea"] }
+    si mes == 12 { retorna ["orion", "tauro", "perseo"] }
+    retorna []
+}
+funcion mes_de_signo(signo) {
+    para mes en 1..13 {
+        si signo_del_mes(mes) == signo { retorna mes }
+    }
+    retorna 0
+}
+sea zodiac_sign_of_month = signo_del_mes
+sea visible_in_month = visibles_en_mes
+sea month_of_sign = mes_de_signo
+sea is_valid_month = es_mes_valido
+prueba "astro-constelaciones-mes" {
+    afirma signo_del_mes(1) == "capricornio"
+    afirma signo_del_mes(8) == "leo"
+    afirma signo_del_mes(13) == ""
+    afirma largo(visibles_en_mes(1)) == 3
+    afirma visibles_en_mes(12)[0] == "orion"
+    afirma largo(visibles_en_mes(0)) == 0
+    afirma mes_de_signo("leo") == 8
+    afirma mes_de_signo("orion") == 0
+    afirma es_mes_valido(6)
+    afirma es_mes_valido(13) == falso
+    afirma zodiac_sign_of_month(11) == "escorpio"
+    afirma month_of_sign("aries") == 4
+}

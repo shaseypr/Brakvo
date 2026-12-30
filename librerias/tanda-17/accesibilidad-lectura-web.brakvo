@@ -1,0 +1,32 @@
+// brakvo:es
+// modulo: accesibilidad-lectura-web | web-reading-accessibility | funciones: escala_texto=scale_text, cumple_minimo=meets_minimum, interlineado=line_height, ancho_linea_caracteres=line_width_characters, es_ancho_comodo=is_comfortable_width
+// Lectura web accesible: escala_texto aplica el porcentaje de zoom del usuario al tamano base. cumple_minimo pide 16 px o mas para texto principal. interlineado recomendado = 1.5 x tamano. ancho_linea_caracteres estima caracteres por linea (ancho medio de caracter = mitad del tamano). Comodo: 45 a 75 caracteres.
+funcion escala_texto(base_px, porcentaje) { retorna base_px * porcentaje / 100 }
+funcion cumple_minimo(tamano_px) { retorna tamano_px >= 16 }
+funcion interlineado(tamano_px) { retorna tamano_px * 1.5 }
+funcion ancho_linea_caracteres(ancho_px, tamano_px) {
+    si tamano_px <= 0 { retorna 0 }
+    retorna ancho_px / (tamano_px * 0.5)
+}
+funcion es_ancho_comodo(caracteres) { retorna caracteres >= 45 && caracteres <= 75 }
+sea scale_text = escala_texto
+sea meets_minimum = cumple_minimo
+sea line_height = interlineado
+sea line_width_characters = ancho_linea_caracteres
+sea is_comfortable_width = es_ancho_comodo
+prueba "accesibilidad-lectura-web" {
+    afirma escala_texto(16, 150) == 24
+    afirma escala_texto(16, 100) == 16
+    afirma cumple_minimo(16) == verdadero
+    afirma cumple_minimo(14) == falso
+    afirma interlineado(16) == 24
+    afirma interlineado(20) == 30
+    afirma ancho_linea_caracteres(600, 16) == 75
+    afirma ancho_linea_caracteres(480, 16) == 60
+    afirma es_ancho_comodo(60) == verdadero
+    afirma es_ancho_comodo(90) == falso
+    afirma es_ancho_comodo(30) == falso
+    afirma scale_text(16, 150) == 24
+    afirma meets_minimum(16) == verdadero
+    afirma is_comfortable_width(60) == verdadero
+}

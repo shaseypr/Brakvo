@@ -1,0 +1,67 @@
+// brakvo:es
+// modulo: base-datos | database | funciones: tabla_nueva=new_table, insertar=insert, buscar=search, contar=count_rows, borrar=delete_rows
+// Base de datos en memoria pura: tablas como mapas con lista de filas.
+
+funcion _coincide(fila, campo, valor) {
+    retorna campo en fila && fila[campo] == valor
+}
+
+funcion tabla_nueva(nombre) {
+    retorna {"nombre": nombre, "filas": []}
+}
+
+funcion insertar(tabla, fila) {
+    sea filas = tabla["filas"]
+    agregar(filas, fila)
+    tabla["filas"] = filas
+    retorna tabla
+}
+
+funcion buscar(tabla, campo, valor) {
+    sea halladas = []
+    para fila en tabla["filas"] {
+        si _coincide(fila, campo, valor) {
+            agregar(halladas, fila)
+        }
+    }
+    retorna halladas
+}
+
+funcion contar(tabla) {
+    retorna largo(tabla["filas"])
+}
+
+funcion borrar(tabla, campo, valor) {
+    sea quedan = []
+    para fila en tabla["filas"] {
+        si !_coincide(fila, campo, valor) {
+            agregar(quedan, fila)
+        }
+    }
+    retorna {"nombre": tabla["nombre"], "filas": quedan}
+}
+
+sea new_table = tabla_nueva
+sea insert = insertar
+sea search = buscar
+sea count_rows = contar
+sea delete_rows = borrar
+
+prueba "base-datos" {
+    sea t = tabla_nueva("clientes")
+    afirma contar(t) == 0
+    t = insertar(t, {"id": 1, "pueblo": "Juncos"})
+    t = insertar(t, {"id": 2, "pueblo": "Humacao"})
+    t = insertar(t, {"id": 3, "pueblo": "Juncos"})
+    afirma contar(t) == 3
+    sea de_juncos = buscar(t, "pueblo", "Juncos")
+    afirma largo(de_juncos) == 2
+    afirma de_juncos[0]["id"] == 1
+    afirma de_juncos[1]["id"] == 3
+    afirma largo(buscar(t, "pueblo", "Ponce")) == 0
+    sea t2 = borrar(t, "pueblo", "Juncos")
+    afirma contar(t2) == 1
+    afirma t2["filas"][0]["id"] == 2
+    afirma contar(t) == 3
+    afirma search(t, "id", 2)[0]["pueblo"] == "Humacao"
+}

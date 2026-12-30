@@ -1,0 +1,88 @@
+// brakvo:es
+// modulo: ultra | ultra | funciones: niebla=fog, luz_puntual=point_light, particula=particle, clima=weather, sombra_suave=soft_shadow
+// Efectos visuales ultra por formula: niebla, luz puntual, particulas, clima
+// y sombra suave calculados con numeros, sin shaders ni texturas cargadas.
+usar "matematicas"
+
+funcion _hash(semilla, i) {
+    sea h = absoluto(semilla * 31 + i * 17 + 7)
+    h = (h * 73 + 41) % 1000
+    retorna (h * h + h * 13) % 1000
+}
+
+funcion _unidad(semilla, i) {
+    retorna _hash(semilla, i) / 1000
+}
+
+// Factor de niebla 0..1: 0 pegado a la camara, se acerca a 1 con la distancia.
+funcion niebla(distancia, densidad) {
+    sea d = absoluto(distancia) * absoluto(densidad)
+    retorna d / (1 + d)
+}
+
+// Luz de un foco puntual: intensidad que cae con el cuadrado de la distancia.
+funcion luz_puntual(distancia, intensidad) {
+    sea d = absoluto(distancia)
+    retorna intensidad / (1 + d * d)
+}
+
+// Particula i en el tiempo dado: sube en ciclo de 10, se mece con seno y
+// su vida baja de 1 a 0; x sembrada entre -5 y 5, y entre 0 y 10.
+funcion particula(semilla, i, tiempo) {
+    sea ciclo = tiempo - matematicas.piso(tiempo / 10) * 10
+    retorna {
+        "x": (_unidad(semilla, i) - 0.5) * 10 + matematicas.seno(tiempo + i) * 0.5,
+        "y": ciclo,
+        "vida": 1 - ciclo / 10
+    }
+}
+
+// Clima del minuto actual segun semilla: viento -10..10, lluvia y niebla
+// 0..1, temperatura 18..32; cambia solo al pasar de minuto.
+funcion clima(semilla, tiempo) {
+    sea minuto = matematicas.piso(tiempo / 60)
+    retorna {
+        "viento": (_unidad(semilla, minuto * 3) - 0.5) * 20,
+        "lluvia": _unidad(semilla, minuto * 3 + 1),
+        "niebla": _unidad(semilla, minuto * 3 + 2),
+        "temperatura": 18 + _unidad(semilla, minuto * 3 + 1) * 14
+    }
+}
+
+// Sombra suave bajo un objeto: radio que crece con altura y luz (0..1) y
+// opacidad que baja con la altura; pegado al suelo es radio 0, opacidad 1.
+funcion sombra_suave(altura, luz) {
+    sea h = absoluto(altura)
+    retorna {
+        "radio": h * (0.5 + absoluto(luz)),
+        "opacidad": 1 / (1 + h)
+    }
+}
+
+sea fog = niebla
+sea point_light = luz_puntual
+sea particle = particula
+sea weather = clima
+sea soft_shadow = sombra_suave
+
+prueba "ultra" {
+    afirma niebla(0, 0.5) == 0
+    afirma niebla(2, 0.5) == 0.5
+    afirma niebla(100, 0.5) > 0.98 && niebla(100, 0.5) < 1
+    afirma luz_puntual(0, 10) == 10
+    afirma luz_puntual(1, 10) == 5
+    afirma luz_puntual(3, 10) == 1
+    sea p = particula(7, 0, 25)
+    afirma p["y"] == 5 && p["vida"] == 0.5
+    afirma p["x"] > -5.5 && p["x"] < 5.5
+    afirma particula(7, 0, 25)["x"] == p["x"]
+    sea c = clima(7, 0)
+    afirma c["viento"] > 1.15 && c["viento"] < 1.17
+    afirma c["lluvia"] == 0.198 && c["niebla"] == 0
+    afirma c["temperatura"] > 20.7 && c["temperatura"] < 20.8
+    afirma clima(7, 30)["lluvia"] == c["lluvia"]
+    sea s = sombra_suave(3, 0.5)
+    afirma s["radio"] == 3 && s["opacidad"] == 0.25
+    afirma sombra_suave(0, 1)["radio"] == 0 && sombra_suave(0, 1)["opacidad"] == 1
+    afirma fog(2, 0.5) == 0.5 && point_light(1, 10) == 5
+}

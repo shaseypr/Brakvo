@@ -1,0 +1,94 @@
+// brakvo:es
+// modulo: sonido | sound | funciones: frecuencia_nota=note_frequency, envolvente=envelope, melodia_semilla=seed_melody, ritmo=rhythm, efecto=effect
+// Sonido por formula: frecuencia de notas MIDI, envolvente ataque/decaimiento,
+// melodias pentatonicas desde semilla, ritmo en bpm y efectos parametrizados.
+usar "matematicas"
+
+funcion _hash(semilla, i) {
+    sea h = absoluto(semilla * 31 + i * 17 + 7)
+    h = (h * 73 + 41) % 1000
+    retorna (h * h + h * 13) % 1000
+}
+
+funcion _unidad(semilla, i) {
+    retorna _hash(semilla, i) / 1000
+}
+
+// Frecuencia en Hz de una nota MIDI: 69 = La 440, cada 12 notas duplica.
+funcion frecuencia_nota(midi) {
+    retorna 440 * matematicas.potencia(2, (midi - 69) / 12)
+}
+
+// Envolvente 0..1 en el tiempo t: sube lineal en ataque, baja en decaimiento.
+funcion envolvente(t, ataque, decaimiento) {
+    si t < 0 { retorna 0 }
+    si ataque > 0 && t < ataque { retorna t / ataque }
+    si decaimiento <= 0 { retorna 0 }
+    retorna maximo(0, 1 - (t - ataque) / decaimiento)
+}
+
+// Melodia de cantidad notas MIDI en escala pentatonica de Do (60..72),
+// siempre la misma para la misma semilla.
+funcion melodia_semilla(semilla, cantidad) {
+    sea escala = [60, 62, 64, 67, 69, 72]
+    sea notas = []
+    para i en 0..cantidad {
+        agregar(notas, escala[_hash(semilla, i) % 6])
+    }
+    retorna notas
+}
+
+// Segundos en que cae el paso dado (negra = 1 paso) a los bpm indicados.
+funcion ritmo(bpm, paso) {
+    si bpm <= 0 { retorna 0 }
+    retorna 60 / bpm * paso
+}
+
+// Parametros de un efecto ("eco", "reverb" o "distorsion") con variacion
+// sembrada: retraso en segundos, mezcla 0..1 y ganancia; otro tipo da seco.
+funcion efecto(semilla, tipo) {
+    si tipo == "eco" {
+        retorna {"tipo": tipo, "retraso": 0.2 + _unidad(semilla, 0) * 0.3, "mezcla": 0.2 + _unidad(semilla, 1) * 0.3, "ganancia": 0.8}
+    }
+    sino si tipo == "reverb" {
+        retorna {"tipo": tipo, "retraso": 0.05 + _unidad(semilla, 0) * 0.1, "mezcla": 0.3 + _unidad(semilla, 1) * 0.4, "ganancia": 0.7}
+    }
+    sino si tipo == "distorsion" {
+        retorna {"tipo": tipo, "retraso": 0, "mezcla": 0.5 + _unidad(semilla, 1) * 0.5, "ganancia": 1 + _unidad(semilla, 0)}
+    }
+    retorna {"tipo": tipo, "retraso": 0, "mezcla": 0, "ganancia": 1}
+}
+
+sea note_frequency = frecuencia_nota
+sea envelope = envolvente
+sea seed_melody = melodia_semilla
+sea rhythm = ritmo
+sea effect = efecto
+
+prueba "sonido" {
+    afirma frecuencia_nota(69) == 440
+    afirma frecuencia_nota(81) == 880
+    afirma frecuencia_nota(57) == 220
+    afirma frecuencia_nota(60) > 261 && frecuencia_nota(60) < 262
+    afirma envolvente(0, 1, 2) == 0
+    afirma envolvente(0.5, 1, 2) == 0.5
+    afirma envolvente(1, 1, 2) == 1
+    afirma envolvente(2, 1, 2) == 0.5
+    afirma envolvente(3, 1, 2) == 0
+    afirma envolvente(-1, 1, 2) == 0
+    sea melodia = melodia_semilla(42, 6)
+    afirma largo(melodia) == 6
+    afirma melodia[0] == 60 && melodia[1] == 60 && melodia[2] == 64
+    afirma melodia[3] == 69 && melodia[4] == 60 && melodia[5] == 64
+    afirma largo(melodia_semilla(42, 0)) == 0
+    afirma ritmo(120, 1) == 0.5
+    afirma ritmo(60, 4) == 4
+    afirma ritmo(0, 1) == 0
+    sea eco = efecto(5, "eco")
+    afirma eco["tipo"] == "eco" && eco["ganancia"] == 0.8
+    afirma eco["retraso"] > 0.48 && eco["retraso"] < 0.49
+    afirma eco["mezcla"] > 0.22 && eco["mezcla"] < 0.221
+    afirma efecto(5, "seco")["mezcla"] == 0
+    afirma efecto(5, "distorsion")["ganancia"] > 1.95
+    afirma note_frequency(69) == 440 && rhythm(120, 1) == 0.5
+}

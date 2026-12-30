@@ -1,0 +1,76 @@
+// brakvo:es
+// modulo: duracion | duration | funciones: a_texto=to_text, a_minutos=to_minutes, formato_reloj=clock_format, sumar_duraciones=add_durations
+// Todo entra y sale en segundos; a_texto y formato_reloj truncan la
+// fraccion de segundo y anteponen "-" si la duracion es negativa.
+usar "matematicas"
+
+funcion _partes(segundos) {
+    sea total = matematicas.piso(absoluto(segundos))
+    sea h = matematicas.piso(total / 3600)
+    sea resto = total - h * 3600
+    sea m = matematicas.piso(resto / 60)
+    sea s = resto - m * 60
+    retorna {"h": h, "m": m, "s": s}
+}
+
+funcion _dos_digitos(n) {
+    si n < 10 {
+        retorna "0" + texto(n)
+    }
+    retorna texto(n)
+}
+
+funcion a_texto(segundos) {
+    si segundos < 0 {
+        retorna "-" + a_texto(-segundos)
+    }
+    sea p = _partes(segundos)
+    retorna texto(p["h"]) + "h " + texto(p["m"]) + "m " + texto(p["s"]) + "s"
+}
+
+funcion a_minutos(segundos) {
+    retorna segundos / 60
+}
+
+funcion formato_reloj(segundos) {
+    si segundos < 0 {
+        retorna "-" + formato_reloj(-segundos)
+    }
+    sea p = _partes(segundos)
+    retorna _dos_digitos(p["h"]) + ":" + _dos_digitos(p["m"]) + ":" + _dos_digitos(p["s"])
+}
+
+funcion sumar_duraciones(a, b) {
+    retorna a + b
+}
+
+sea to_text = a_texto
+sea to_minutes = a_minutos
+sea clock_format = formato_reloj
+sea add_durations = sumar_duraciones
+
+prueba "duracion valores exactos" {
+    afirma a_texto(3723) == "1h 2m 3s"
+    afirma a_texto(0) == "0h 0m 0s"
+    afirma a_texto(90) == "0h 1m 30s"
+    afirma a_texto(-3723) == "-1h 2m 3s"
+    afirma a_minutos(120) == 2
+    afirma a_minutos(90) == 1.5
+    afirma a_minutos(-60) == -1
+    afirma formato_reloj(3723) == "01:02:03"
+    afirma formato_reloj(0) == "00:00:00"
+    afirma formato_reloj(86399) == "23:59:59"
+    afirma formato_reloj(360000) == "100:00:00"
+    afirma formato_reloj(-61) == "-00:01:01"
+    afirma sumar_duraciones(90, 30) == 120
+    afirma sumar_duraciones(3600, 60) == 3660
+}
+
+prueba "duracion alias EN y combinaciones" {
+    afirma to_text(3723) == "1h 2m 3s"
+    afirma to_minutes(180) == 3
+    afirma clock_format(3723) == "01:02:03"
+    afirma add_durations(45, 15) == 60
+    afirma formato_reloj(sumar_duraciones(3600, 123)) == "01:02:03"
+    afirma a_texto(3723.9) == "1h 2m 3s"
+}

@@ -1,0 +1,55 @@
+// brakvo:es
+// modulo: geometria | geometry | funciones: area_circulo=circle_area, perimetro_rectangulo=rectangle_perimeter, area_triangulo=triangle_area, distancia=distance, hipotenusa=hypotenuse
+usar "matematicas"
+
+funcion _cerca(a, b) {
+    retorna absoluto(a - b) < 0.000001
+}
+
+funcion area_circulo(r) {
+    retorna matematicas.pi * matematicas.potencia(r, 2)
+}
+
+funcion perimetro_rectangulo(a, b) {
+    retorna 2 * (a + b)
+}
+
+funcion area_triangulo(b, h) {
+    retorna b * h / 2
+}
+
+funcion distancia(x1, y1, x2, y2) {
+    sea dx = x2 - x1
+    sea dy = y2 - y1
+    retorna matematicas.raiz(dx * dx + dy * dy)
+}
+
+funcion hipotenusa(a, b) {
+    retorna matematicas.raiz(a * a + b * b)
+}
+
+sea circle_area = area_circulo
+sea rectangle_perimeter = perimetro_rectangulo
+sea triangle_area = area_triangulo
+sea distance = distancia
+sea hypotenuse = hipotenusa
+
+prueba "geometria valores exactos" {
+    afirma perimetro_rectangulo(3, 4) == 14
+    afirma area_triangulo(6, 4) == 12
+    afirma distancia(0, 0, 3, 4) == 5
+    afirma hipotenusa(3, 4) == 5
+    afirma hipotenusa(5, 12) == 13
+    afirma area_circulo(0) == 0
+}
+
+prueba "geometria tolerancia y alias EN" {
+    afirma _cerca(area_circulo(1), 3.141592653589793)
+    afirma _cerca(area_circulo(2), 12.566370614359172)
+    afirma _cerca(distancia(1, 1, 4, 5), 5)
+    afirma circle_area(1) == area_circulo(1)
+    afirma rectangle_perimeter(3, 4) == 14
+    afirma triangle_area(6, 4) == 12
+    afirma distance(0, 0, 3, 4) == 5
+    afirma hypotenuse(3, 4) == 5
+}

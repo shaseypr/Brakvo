@@ -1,0 +1,65 @@
+// brakvo:es
+// modulo: unidades | units | funciones: km_a_millas=km_to_miles, millas_a_km=miles_to_km, kg_a_lb=kg_to_lb, celsius_a_fahrenheit=celsius_to_fahrenheit, fahrenheit_a_celsius=fahrenheit_to_celsius, metros_a_pies=meters_to_feet
+// Factores exactos: 1 milla = 1.609344 km, 1 lb = 0.45359237 kg,
+// 1 pie = 0.3048 m.
+
+funcion _cerca(a, b) {
+    retorna absoluto(a - b) < 0.000001
+}
+
+funcion km_a_millas(km) {
+    retorna km / 1.609344
+}
+
+funcion millas_a_km(millas) {
+    retorna millas * 1.609344
+}
+
+funcion kg_a_lb(kg) {
+    retorna kg / 0.45359237
+}
+
+funcion celsius_a_fahrenheit(c) {
+    retorna c * 9 / 5 + 32
+}
+
+funcion fahrenheit_a_celsius(f) {
+    retorna (f - 32) * 5 / 9
+}
+
+funcion metros_a_pies(m) {
+    retorna m / 0.3048
+}
+
+sea km_to_miles = km_a_millas
+sea miles_to_km = millas_a_km
+sea kg_to_lb = kg_a_lb
+sea celsius_to_fahrenheit = celsius_a_fahrenheit
+sea fahrenheit_to_celsius = fahrenheit_a_celsius
+sea meters_to_feet = metros_a_pies
+
+prueba "unidades valores exactos" {
+    afirma millas_a_km(1) == 1.609344
+    afirma km_a_millas(1.609344) == 1
+    afirma celsius_a_fahrenheit(0) == 32
+    afirma celsius_a_fahrenheit(100) == 212
+    afirma fahrenheit_a_celsius(32) == 0
+    afirma fahrenheit_a_celsius(212) == 100
+    afirma celsius_a_fahrenheit(-40) == -40
+    afirma metros_a_pies(0.3048) == 1
+    afirma kg_a_lb(0) == 0
+}
+
+prueba "unidades tolerancia, ida y vuelta y alias EN" {
+    afirma _cerca(km_a_millas(10), 6.21371192237334)
+    afirma _cerca(kg_a_lb(1), 2.2046226218487757)
+    afirma _cerca(metros_a_pies(1), 3.280839895013123)
+    afirma _cerca(millas_a_km(km_a_millas(42)), 42)
+    afirma _cerca(fahrenheit_a_celsius(celsius_a_fahrenheit(37)), 37)
+    afirma km_to_miles(1.609344) == 1
+    afirma miles_to_km(1) == 1.609344
+    afirma _cerca(kg_to_lb(1), 2.2046226218487757)
+    afirma celsius_to_fahrenheit(100) == 212
+    afirma fahrenheit_to_celsius(212) == 100
+    afirma meters_to_feet(0.3048) == 1
+}

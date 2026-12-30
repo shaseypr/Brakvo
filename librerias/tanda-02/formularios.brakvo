@@ -1,0 +1,97 @@
+// brakvo:es
+// modulo: formularios | forms | funciones: campo=field, validar_formulario=validate_form, es_correo_simple=is_simple_email, resumen_errores=error_summary
+// Formularios puros: campos, validación y errores. Sin puentes, solo Brakvo.
+
+funcion _vacio(valor) {
+    si valor == nulo {
+        retorna verdadero
+    }
+    retorna texto(valor) == ""
+}
+
+funcion _posicion(t, buscado) {
+    para i en 0..largo(t) {
+        si t[i] == buscado {
+            retorna i
+        }
+    }
+    retorna 0 - 1
+}
+
+funcion campo(nombre, etiqueta, requerido) {
+    retorna {"nombre": nombre, "etiqueta": etiqueta, "requerido": requerido}
+}
+
+funcion es_correo_simple(t) {
+    sea s = texto(t)
+    sea arroba = _posicion(s, "@")
+    si arroba <= 0 || arroba >= largo(s) - 1 {
+        retorna falso
+    }
+    si _posicion(s, " ") >= 0 {
+        retorna falso
+    }
+    sea punto = 0 - 1
+    para i en 0..largo(s) {
+        si s[i] == "@" && i != arroba {
+            retorna falso
+        }
+        si s[i] == "." && i > arroba {
+            punto = i
+        }
+    }
+    retorna punto > arroba + 1 && punto < largo(s) - 1
+}
+
+funcion validar_formulario(campos, valores) {
+    sea errores = []
+    para c en campos {
+        sea nombre = c["nombre"]
+        sea presente = nombre en valores && !_vacio(valores[nombre])
+        si c["requerido"] && !presente {
+            agregar(errores, "Falta: " + c["etiqueta"])
+        } sino {
+            si presente && nombre == "correo" && !es_correo_simple(valores[nombre]) {
+                agregar(errores, "Correo inválido: " + c["etiqueta"])
+            }
+        }
+    }
+    retorna errores
+}
+
+funcion resumen_errores(errores) {
+    si largo(errores) == 0 {
+        retorna "Sin errores"
+    }
+    sea r = texto(largo(errores)) + " error(es): "
+    para i en 0..largo(errores) {
+        si i > 0 {
+            r = r + "; "
+        }
+        r = r + errores[i]
+    }
+    retorna r
+}
+
+sea field = campo
+sea validate_form = validar_formulario
+sea is_simple_email = es_correo_simple
+sea error_summary = resumen_errores
+
+prueba "formularios" {
+    sea campos = [campo("nombre", "Nombre", verdadero), campo("correo", "Correo", verdadero), campo("nota", "Nota", falso)]
+    afirma campos[0]["etiqueta"] == "Nombre"
+    afirma es_correo_simple("isrrra@ejemplo.com") == verdadero
+    afirma es_correo_simple("sin-arroba.com") == falso
+    afirma es_correo_simple("a@b") == falso
+    afirma es_correo_simple("a b@c.com") == falso
+    sea ok = validar_formulario(campos, {"nombre": "Israel", "correo": "isrrra@ejemplo.com"})
+    afirma largo(ok) == 0
+    afirma resumen_errores(ok) == "Sin errores"
+    sea mal = validar_formulario(campos, {"correo": "malo"})
+    afirma largo(mal) == 2
+    afirma mal[0] == "Falta: Nombre"
+    afirma mal[1] == "Correo inválido: Correo"
+    afirma resumen_errores(mal) == "2 error(es): Falta: Nombre; Correo inválido: Correo"
+    afirma validate_form(campos, {"nombre": "Ana", "correo": "ana@x.pr"}) == []
+}

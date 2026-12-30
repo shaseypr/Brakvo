@@ -1,0 +1,102 @@
+// brakvo:es
+// modulo: animacion-huesos | bone-animation | funciones: pose_caminar=walk_pose, pose_apuntar=aim_pose, respiracion=breathing, mezclar_poses=blend_poses
+// Poses deterministas por fórmula: un tiempo crea la pose, sin cargar animaciones.
+// Ángulos en radianes. Cada pose es un mapa hueso -> ángulo (cadera = altura).
+usar "matematicas"
+
+funcion _limitar(valor, minimo_v, maximo_v) {
+    retorna minimo(maximo(valor, minimo_v), maximo_v)
+}
+
+funcion _mezclar(a, b, peso) {
+    retorna a + (b - a) * peso
+}
+
+// Ciclo de caminar: piernas y brazos opuestos, rodillas que doblan al avanzar.
+funcion pose_caminar(tiempo, fase) {
+    sea a = tiempo * 6.0 + fase
+    sea pi = matematicas.pi
+    retorna {
+        "cadera": absoluto(matematicas.seno(a)) * 0.05,
+        "pierna_izq": matematicas.seno(a) * 0.6,
+        "pierna_der": matematicas.seno(a + pi) * 0.6,
+        "rodilla_izq": maximo(0, matematicas.seno(a - pi / 2)) * 0.8,
+        "rodilla_der": maximo(0, matematicas.seno(a + pi / 2)) * 0.8,
+        "brazo_izq": matematicas.seno(a + pi) * 0.45,
+        "brazo_der": matematicas.seno(a) * 0.45,
+        "inclinacion": 0.08 + matematicas.seno(a * 2) * 0.02
+    }
+}
+
+// Apuntar con el brazo hacia un ángulo; cabeza y torso siguen una parte.
+funcion pose_apuntar(angulo) {
+    sea a = _limitar(angulo, -matematicas.pi / 2, matematicas.pi / 2)
+    retorna {
+        "hombro": a,
+        "codo": 0.15,
+        "muneca": -a * 0.2,
+        "cabeza": a * 0.6,
+        "torso": a * 0.25,
+        "brazo_libre": -0.2,
+        "cadera": 0
+    }
+}
+
+// Respiración en reposo: pecho y hombros suben y bajan suave.
+funcion respiracion(tiempo) {
+    sea a = tiempo * 1.6
+    retorna {
+        "pecho": matematicas.seno(a) * 0.03,
+        "hombros": matematicas.seno(a - 0.4) * 0.02,
+        "cabeza": matematicas.seno(a) * 0.01,
+        "cadera": 0
+    }
+}
+
+// Mezcla dos poses hueso a hueso; peso 0 = a, peso 1 = b.
+funcion mezclar_poses(a, b, peso) {
+    sea p = _limitar(peso, 0, 1)
+    sea resultado = {}
+    para hueso en claves(a) {
+        si hueso en b {
+            resultado[hueso] = _mezclar(a[hueso], b[hueso], p)
+        } sino {
+            resultado[hueso] = a[hueso]
+        }
+    }
+    para hueso en claves(b) {
+        si !(hueso en a) {
+            resultado[hueso] = b[hueso]
+        }
+    }
+    retorna resultado
+}
+
+sea walk_pose = pose_caminar
+sea aim_pose = pose_apuntar
+sea breathing = respiracion
+sea blend_poses = mezclar_poses
+
+prueba "caminar: piernas opuestas y determinista" {
+    sea p = pose_caminar(0.5, 0)
+    afirma absoluto(p["pierna_izq"] + p["pierna_der"]) < 0.001
+    afirma p["rodilla_izq"] >= 0 && p["rodilla_der"] >= 0
+    afirma pose_caminar(0.5, 0)["brazo_izq"] == p["brazo_izq"]
+    afirma walk_pose(0.5, 0)["pierna_izq"] == p["pierna_izq"]
+}
+
+prueba "apuntar limita el angulo y respiracion es suave" {
+    afirma pose_apuntar(10)["hombro"] <= matematicas.pi / 2
+    afirma pose_apuntar(0)["hombro"] == 0
+    afirma absoluto(respiracion(2)["pecho"]) <= 0.03
+}
+
+prueba "mezclar poses respeta peso 0, 1 y mitad" {
+    sea a = {"hombro": 0, "codo": 1}
+    sea b = {"hombro": 2, "muneca": 3}
+    afirma mezclar_poses(a, b, 0)["hombro"] == 0
+    afirma mezclar_poses(a, b, 1)["hombro"] == 2
+    afirma mezclar_poses(a, b, 0.5)["hombro"] == 1
+    afirma mezclar_poses(a, b, 0.5)["muneca"] == 3
+    afirma blend_poses(a, b, 5)["hombro"] == 2
+}

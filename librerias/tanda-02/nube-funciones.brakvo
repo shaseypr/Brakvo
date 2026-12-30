@@ -1,0 +1,92 @@
+// brakvo:es
+// modulo: nube-funciones | cloud-functions | funciones: ruta=route, despachar=dispatch, reintento_espera=retry_wait, limite_ok=limit_ok
+// Funciones nube puras: rutas con :parámetro y *, reintentos y límites.
+
+funcion _partes(t) {
+    sea partes = []
+    sea actual = ""
+    para i en 0..largo(t) {
+        si t[i] == "/" {
+            si largo(actual) > 0 {
+                agregar(partes, actual)
+            }
+            actual = ""
+        } sino {
+            actual = actual + t[i]
+        }
+    }
+    si largo(actual) > 0 {
+        agregar(partes, actual)
+    }
+    retorna partes
+}
+
+funcion _coincide_patron(patron, camino) {
+    sea p = _partes(patron)
+    sea c = _partes(camino)
+    para i en 0..largo(p) {
+        si p[i] == "*" {
+            retorna verdadero
+        }
+        si i >= largo(c) {
+            retorna falso
+        }
+        si largo(p[i]) > 0 && p[i][0] == ":" {
+            si largo(c[i]) == 0 {
+                retorna falso
+            }
+        } sino {
+            si p[i] != c[i] {
+                retorna falso
+            }
+        }
+    }
+    retorna largo(p) == largo(c)
+}
+
+funcion ruta(metodo, patron) {
+    retorna {"metodo": metodo, "patron": patron, "nombre": patron}
+}
+
+funcion despachar(rutas, metodo, camino) {
+    para r en rutas {
+        si r["metodo"] == metodo && _coincide_patron(r["patron"], camino) {
+            retorna r["nombre"]
+        }
+    }
+    retorna nulo
+}
+
+funcion reintento_espera(intento) {
+    sea espera = 1
+    sea n = maximo(0, intento)
+    para i en 0..n {
+        espera = espera * 2
+    }
+    retorna minimo(60, espera)
+}
+
+funcion limite_ok(usadas, limite) {
+    retorna usadas < limite
+}
+
+sea route = ruta
+sea dispatch = despachar
+sea retry_wait = reintento_espera
+sea limit_ok = limite_ok
+
+prueba "nube-funciones" {
+    sea rutas = [ruta("GET", "/usuarios/:id"), ruta("POST", "/usuarios"), ruta("GET", "/archivos/*")]
+    afirma despachar(rutas, "GET", "/usuarios/42") == "/usuarios/:id"
+    afirma despachar(rutas, "POST", "/usuarios") == "/usuarios"
+    afirma despachar(rutas, "GET", "/archivos/a/b.txt") == "/archivos/*"
+    afirma despachar(rutas, "DELETE", "/usuarios/42") == nulo
+    afirma despachar(rutas, "GET", "/otra") == nulo
+    afirma reintento_espera(0) == 1
+    afirma reintento_espera(1) == 2
+    afirma reintento_espera(3) == 8
+    afirma reintento_espera(20) == 60
+    afirma limite_ok(9, 10) == verdadero
+    afirma limite_ok(10, 10) == falso
+    afirma dispatch(rutas, "GET", "/usuarios/7") == "/usuarios/:id"
+}

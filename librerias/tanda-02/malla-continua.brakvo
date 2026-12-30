@@ -1,0 +1,74 @@
+// brakvo:es
+// modulo: malla-continua | continuous-mesh | funciones: huesos=bones, posicion_hueso=bone_position, peso_piel=skin_weight, pose=pose
+// Malla continua pura: 17 huesos, posición por fórmula y peso de piel.
+usar "matematicas"
+
+funcion _indice(nombre) {
+    sea lista = huesos()
+    para i en 0..largo(lista) {
+        si lista[i] == nombre {
+            retorna i
+        }
+    }
+    retorna 0 - 1
+}
+
+funcion huesos() {
+    retorna ["cadera", "columna", "pecho", "cuello", "cabeza",
+        "hombro_izq", "codo_izq", "muneca_izq",
+        "hombro_der", "codo_der", "muneca_der",
+        "rodilla_izq", "tobillo_izq", "pie_izq",
+        "rodilla_der", "tobillo_der", "pie_der"]
+}
+
+funcion posicion_hueso(nombre, tiempo) {
+    sea i = _indice(nombre)
+    si i < 0 {
+        retorna nulo
+    }
+    sea fase = tiempo + i * 0.37
+    retorna {
+        "x": matematicas.seno(fase) * (0.1 + i * 0.01),
+        "y": i * 0.09 + matematicas.coseno(fase) * 0.02,
+        "z": matematicas.coseno(fase * 0.5) * 0.05
+    }
+}
+
+funcion peso_piel(distancia) {
+    sea d = maximo(0, distancia)
+    retorna 1 / (1 + d * d)
+}
+
+funcion pose(tiempo) {
+    sea p = {}
+    para nombre en huesos() {
+        p[nombre] = posicion_hueso(nombre, tiempo)
+    }
+    retorna p
+}
+
+sea bones = huesos
+sea bone_position = posicion_hueso
+sea skin_weight = peso_piel
+sea pose = pose
+
+prueba "malla-continua" {
+    afirma largo(huesos()) == 17
+    afirma huesos()[0] == "cadera"
+    afirma huesos()[4] == "cabeza"
+    afirma huesos()[16] == "pie_der"
+    sea cadera = posicion_hueso("cadera", 0)
+    afirma cadera["x"] == 0
+    afirma cadera["y"] == 0.02
+    afirma cadera["z"] == 0.05
+    sea cabeza = posicion_hueso("cabeza", 0)
+    afirma cabeza["y"] > 0.34 && cabeza["y"] < 0.39
+    afirma posicion_hueso("inventado", 0) == nulo
+    afirma peso_piel(0) == 1
+    afirma peso_piel(1) == 0.5
+    afirma peso_piel(3) == 0.1
+    sea p = pose(0)
+    afirma largo(claves(p)) == 17
+    afirma p["cadera"]["x"] == 0
+    afirma largo(bones()) == 17
+}

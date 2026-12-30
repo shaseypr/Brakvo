@@ -228,6 +228,7 @@ type libDef struct {
 	consts  []libConst
 	make    func() *moduleNS // aleatorio: estado propio por instancia
 	call    builtin          // texto: llamable como la función texto(x)
+	fuente  string           // librería escrita en Brakvo (librerias_fuente.go)
 }
 
 var libDefs []*libDef
@@ -270,7 +271,7 @@ func registerLibs() {
 			funcs: libJuegos3DFuncs},
 		{es: "apps", en: "apps", aliases: []string{"aplicaciones", "app"},
 			funcs: libAppsFuncs},
-		{es: "voz", en: "voice", aliases: []string{"audio", "sonido", "sound"},
+		{es: "voz", en: "voice", aliases: []string{"audio"},
 			funcs: libVozFuncs},
 		{es: "pagos", en: "payments", aliases: []string{"pago", "payment", "cobros"},
 			funcs: libPagosFuncs},
@@ -288,6 +289,7 @@ func registerLibs() {
 		{es: "hash", en: "hash", aliases: []string{"cripto", "crypto"},
 			funcs: libHashFuncs},
 	}
+	libDefs = append(libDefs, tanda2LibDefs...)
 	libByName = map[string]*libDef{}
 	for _, def := range libDefs {
 		for _, name := range append([]string{def.es, def.en}, def.aliases...) {
@@ -395,12 +397,20 @@ func (in *interp) importOne(spec useSpec, e *env) error {
 	key := "lib:" + def.es
 	ns, ok := in.modCache[key]
 	if !ok {
-		ns = def.build()
+		if def.fuente != "" {
+			var err error
+			ns, err = in.buildFuente(def, spec.p)
+			if err != nil {
+				return err
+			}
+		} else {
+			ns = def.build()
+		}
 		in.modCache[key] = ns
 	}
-	names := []string{def.es}
+	names := []string{nombreIdentificador(def.es)}
 	if def.en != def.es {
-		names = append(names, def.en)
+		names = append(names, nombreIdentificador(def.en))
 	}
 	if spec.alias != "" {
 		names = []string{spec.alias}

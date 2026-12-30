@@ -1,0 +1,86 @@
+// brakvo:es
+// modulo: graficas-matematicas | math-graphics | funciones: altura_terreno=terrain_height, punto_arbol=tree_point, radio_roca=rock_radius, punto_tubo=tube_point, cuerpo_revolucion=revolution_body
+// Graficas por formula: terreno, arboles, rocas, tubos y cuerpos de revolucion
+// creados desde numeros (semilla y angulos), sin cargar modelos ni texturas.
+usar "matematicas"
+
+funcion _hash(semilla, i) {
+    sea h = absoluto(semilla * 31 + i * 17 + 7)
+    h = (h * 73 + 41) % 1000
+    retorna (h * h + h * 13) % 1000
+}
+
+funcion _unidad(semilla, i) {
+    retorna _hash(semilla, i) / 1000
+}
+
+// Altura del terreno en (x, z): tres ondas senoidales, la semilla mueve la fase.
+funcion altura_terreno(semilla, x, z) {
+    retorna matematicas.seno(x * 0.15 + semilla) * 3 + matematicas.coseno(z * 0.15) * 2 + matematicas.seno((x + z) * 0.05)
+}
+
+// Posicion y altura del arbol i de un bosque sembrado: x/z en -50..50, altura 3..8.
+funcion punto_arbol(semilla, i) {
+    retorna {
+        "x": _unidad(semilla, i * 3) * 100 - 50,
+        "z": _unidad(semilla, i * 3 + 1) * 100 - 50,
+        "altura": 3 + _unidad(semilla, i * 3 + 2) * 5
+    }
+}
+
+// Radio de la roca i: entre 0.5 y 3, siempre el mismo para la misma semilla.
+funcion radio_roca(semilla, i) {
+    retorna 0.5 + _unidad(semilla, i) * 2.5
+}
+
+// Punto sobre un tubo vertical: angulo en radianes, radio y altura dados.
+funcion punto_tubo(angulo, radio, altura) {
+    retorna {
+        "x": matematicas.coseno(angulo) * radio,
+        "y": altura,
+        "z": matematicas.seno(angulo) * radio
+    }
+}
+
+// Cuerpo de revolucion (jarron/torre): segmentos+1 puntos que suben de 0 a
+// altura girando una vuelta completa, el radio se estrecha a la mitad arriba.
+funcion cuerpo_revolucion(radio, altura, segmentos) {
+    sea puntos = []
+    si segmentos <= 0 { retorna puntos }
+    para i en 0..segmentos + 1 {
+        sea fraccion = i / segmentos
+        sea angulo = 2 * matematicas.pi * fraccion
+        sea r = radio * (1 - 0.5 * fraccion)
+        agregar(puntos, punto_tubo(angulo, r, altura * fraccion))
+    }
+    retorna puntos
+}
+
+sea terrain_height = altura_terreno
+sea tree_point = punto_arbol
+sea rock_radius = radio_roca
+sea tube_point = punto_tubo
+sea revolution_body = cuerpo_revolucion
+
+prueba "graficas-matematicas" {
+    afirma altura_terreno(0, 0, 0) == 2
+    afirma altura_terreno(7, 10, 5) == altura_terreno(7, 10, 5)
+    afirma altura_terreno(7, 10, 5) != altura_terreno(8, 10, 5)
+    sea arbol = punto_arbol(7, 0)
+    afirma arbol["x"] > 5.7 && arbol["x"] < 5.9
+    afirma arbol["z"] > -30.3 && arbol["z"] < -30.1
+    afirma arbol["altura"] == 3
+    afirma punto_arbol(7, 0)["x"] == arbol["x"]
+    afirma radio_roca(7, 0) > 1.89 && radio_roca(7, 0) < 1.9
+    afirma radio_roca(7, 1) >= 0.5 && radio_roca(7, 1) < 3
+    sea p = punto_tubo(0, 4, 9)
+    afirma p["x"] == 4 && p["y"] == 9 && p["z"] == 0
+    sea cuerpo = cuerpo_revolucion(2, 10, 4)
+    afirma largo(cuerpo) == 5
+    afirma cuerpo[0]["x"] == 2 && cuerpo[0]["y"] == 0
+    afirma cuerpo[4]["y"] == 10
+    afirma cuerpo[4]["x"] > 0.99 && cuerpo[4]["x"] < 1.01
+    afirma largo(cuerpo_revolucion(2, 10, 0)) == 0
+    afirma tube_point(0, 4, 9)["x"] == 4
+    afirma terrain_height(0, 0, 0) == 2
+}

@@ -1,0 +1,121 @@
+// brakvo:es
+// modulo: mapas-lugares | places | funciones: distancia_km=distance_km, rumbo_grados=bearing_degrees, cerca=nearby, punto_medio=midpoint
+// Lugares puros: haversine, rumbo, cercanía yy punto medio. Solo Brakvo.
+usar "matematicas"
+
+funcion _rad(grados) {
+    retorna grados * matematicas.pi / 180
+}
+
+funcion _arco_tangente(x) {
+    si x < 0 {
+        retorna 0 - _arco_tangente(0 - x)
+    }
+    si x > 1 {
+        retorna matematicas.pi / 2 - _arco_tangente(1 / x)
+    }
+    sea yy = x
+    para i en 0..3 {
+        yy = yy / (1 + matematicas.raiz(1 + yy * yy))
+    }
+    sea termino = yy
+    sea suma = yy
+    sea signo = 0 - 1
+    para n en 1..12 {
+        termino = termino * yy * yy
+        suma = suma + signo * termino / (2 * n + 1)
+        signo = 0 - signo
+    }
+    retorna suma * 8
+}
+
+funcion _arco_tangente2(yy, x) {
+    si x > 0 {
+        retorna _arco_tangente(yy / x)
+    }
+    si x < 0 && yy >= 0 {
+        retorna _arco_tangente(yy / x) + matematicas.pi
+    }
+    si x < 0 {
+        retorna _arco_tangente(yy / x) - matematicas.pi
+    }
+    si yy > 0 {
+        retorna matematicas.pi / 2
+    }
+    si yy < 0 {
+        retorna 0 - matematicas.pi / 2
+    }
+    retorna 0
+}
+
+funcion _arco_seno(x) {
+    sea v = minimo(1, maximo(0 - 1, x))
+    si v == 1 {
+        retorna matematicas.pi / 2
+    }
+    si v == 0 - 1 {
+        retorna 0 - matematicas.pi / 2
+    }
+    retorna _arco_tangente(v / matematicas.raiz(1 - v * v))
+}
+
+funcion distancia_km(lat1, lon1, lat2, lon2) {
+    sea dlat = _rad(lat2 - lat1)
+    sea dlon = _rad(lon2 - lon1)
+    sea a = matematicas.seno(dlat / 2) * matematicas.seno(dlat / 2)
+        + matematicas.coseno(_rad(lat1)) * matematicas.coseno(_rad(lat2))
+        * matematicas.seno(dlon / 2) * matematicas.seno(dlon / 2)
+    retorna 6371 * 2 * _arco_seno(matematicas.raiz(a))
+}
+
+funcion rumbo_grados(lat1, lon1, lat2, lon2) {
+    sea dlon = _rad(lon2 - lon1)
+    sea yy = matematicas.seno(dlon) * matematicas.coseno(_rad(lat2))
+    sea x = matematicas.coseno(_rad(lat1)) * matematicas.seno(_rad(lat2))
+        - matematicas.seno(_rad(lat1)) * matematicas.coseno(_rad(lat2)) * matematicas.coseno(dlon)
+    sea grados = _arco_tangente2(yy, x) * 180 / matematicas.pi
+    mientras grados < 0 {
+        grados = grados + 360
+    }
+    mientras grados >= 360 {
+        grados = grados - 360
+    }
+    retorna grados
+}
+
+funcion cerca(lugares, lat, lon, radio) {
+    sea dentro = []
+    para lugar en lugares {
+        si distancia_km(lat, lon, lugar["lat"], lugar["lon"]) <= radio {
+            agregar(dentro, lugar)
+        }
+    }
+    retorna dentro
+}
+
+funcion punto_medio(lat1, lon1, lat2, lon2) {
+    retorna {"lat": (lat1 + lat2) / 2, "lon": (lon1 + lon2) / 2}
+}
+
+sea distance_km = distancia_km
+sea bearing_degrees = rumbo_grados
+sea nearby = cerca
+sea midpoint = punto_medio
+
+prueba "mapas-lugares" {
+    sea d = distancia_km(0, 0, 0, 1)
+    afirma d > 111.19 && d < 111.20
+    afirma distancia_km(18.227, 0 - 65.921, 18.227, 0 - 65.921) == 0
+    sea juncos_humacao = distancia_km(18.227, 0 - 65.921, 18.15, 0 - 65.827)
+    afirma juncos_humacao > 13.10 && juncos_humacao < 13.12
+    afirma absoluto(rumbo_grados(18, 0 - 66, 19, 0 - 66)) < 0.001
+    sea este = rumbo_grados(0, 0, 0, 1)
+    afirma este > 89.999 && este < 90.001
+    sea lugares = [{"nombre": "Juncos", "lat": 18.227, "lon": 0 - 65.921}, {"nombre": "Ponce", "lat": 18.011, "lon": 0 - 66.614}]
+    sea cercanos = cerca(lugares, 18.227, 0 - 65.921, 20)
+    afirma largo(cercanos) == 1
+    afirma cercanos[0]["nombre"] == "Juncos"
+    sea medio = punto_medio(18, 0 - 66, 19, 0 - 65)
+    afirma medio["lat"] == 18.5
+    afirma medio["lon"] == 0 - 65.5
+}

@@ -1,17 +1,15 @@
 # Lista priorizada de librerías Brakvo (claim 1,506)
 
-> **Estado real: 25 implementadas** (los módulos del editor, tanda-01).
+> **Estado real: 50 implementadas** (25 del editor tanda-01 + 25 en Brakvo puro tanda-02).
 > Todo lo demás está **pendiente**, aunque `registro/catalogo.json` diga
 > `estado: "listo"` en sus 1,506 entradas: ese campo no prueba que el
 > módulo exista en el editor.
 
-- Catálogo (`registro/catalogo.json`): **1506** entradas.
-- Implementadas en el editor (tanda-01): **25** — de ellas
-  17 están en el catálogo y
-  8 **no** (`creacion`, `assets`, `juegos3d`, `apps`, `nube`, `comunidad`, `patrones`, `datos`).
-- Pendientes del catálogo: **1489**.
+- Catálogo (`registro/catalogo.json`): **1514** entradas.
+- Implementadas: **50** (tanda-01 editor 25 + tanda-02 Brakvo 25), todas en el catálogo.
+- Pendientes del catálogo: **1464**.
 - Filas únicas en esta lista: **1514**
-  (25 + 1489); por eso no son 1,506 filas.
+  (50 + 1464); la meta anunciada sigue siendo 1,506.
 - Prioridad: primero la tanda-01 en orden del editor; después el resto
   del catálogo en su orden original, agrupado en tandas de 25.
 - Regenerar: `node librerias/generar-lista.mjs` · Datos: `LISTA-1506.json`
@@ -31,44 +29,44 @@
 | 10 | `validacion` | `validation` | Web y apps | Revisa correos, teléfonos, números, fechas, URL y contraseñas fuertes. Devuelve verdadero/falso. | implementada-editor | tanda-01 | 10 |
 | 11 | `colores` | `colors` | Gráficas matemáticas | Colores para juegos y páginas: rgb, mezclar, aclarar, oscurecer, contraste y nombres listos. | implementada-editor | tanda-01 | 11 |
 | 12 | `utilidades` | `utils` | Núcleo | Ayudas generales: valor por defecto, copiar, comparar, convertir a lista y repetir con función. | implementada-editor | tanda-01 | 12 |
-| 13 | `creacion` | `creation` | — | Recetas vivas: una semilla crea nombre, paleta, personaje, enemigo, mundo, historia, melodía y nivel. Misma semilla, mismo resultado. | implementada-editor | tanda-01 | — |
-| 14 | `assets` | `assets` | — | Sprites y assets como números: sube el tuyo en el Studio, se convierte en código, viaja liviano y se reconstruye idéntico. Y de una semilla nace un asset nuevo. | implementada-editor | tanda-01 | — |
-| 15 | `juegos3d` | `games3d` | — | Juegos 3D con números: cámara, niveles, colisiones, saltos y luz de una semilla. | implementada-editor | tanda-01 | — |
-| 16 | `apps` | `apps` | — | Apps listas: tema de colores, pantalla, formulario y navegación de un toque. | implementada-editor | tanda-01 | — |
+| 13 | `creacion` | `creation` | Gráficas matemáticas | Recetas vivas: una semilla crea nombre, paleta, personaje, enemigo, mundo, historia, melodía y nivel. Misma semilla, mismo resultado. | implementada-editor | tanda-01 | 1507 |
+| 14 | `assets` | `assets` | Gráficas matemáticas | Sprites y assets como números: sube el tuyo en el Studio, se convierte en código, viaja liviano y se reconstruye idéntico. Y de una semilla nace un asset nuevo. | implementada-editor | tanda-01 | 1508 |
+| 15 | `juegos3d` | `games3d` | Juegos | Juegos 3D con números: cámara, niveles, colisiones, saltos y luz de una semilla. | implementada-editor | tanda-01 | 1509 |
+| 16 | `apps` | `apps` | Web y apps | Apps listas: tema de colores, pantalla, formulario y navegación de un toque. | implementada-editor | tanda-01 | 1510 |
 | 17 | `voz` | `voice` | Educación | Voz y sonido con números: melodías, ritmo, tono y duración de un texto. | implementada-editor | tanda-01 | 22 |
 | 18 | `pagos` | `payments` | Negocios | Pagos claros: reparto 85/15 tras el fee, reclamo mínimo $10, IVU y cuotas. | implementada-editor | tanda-01 | 19 |
-| 19 | `nube` | `cloud` | — | Nube Brakvo: plan según ejecuciones, huella, rutas y respaldos. | implementada-editor | tanda-01 | — |
-| 20 | `comunidad` | `community` | — | Comunidad viva: perfiles, niveles, insignias y retos de una semilla. | implementada-editor | tanda-01 | — |
-| 21 | `patrones` | `patterns` | — | Expresiones regulares hechas en Brakvo: coincidir, buscar, reemplazar y dividir texto. | implementada-editor | tanda-01 | — |
-| 22 | `datos` | `data` | — | Consultas sobre listas de mapas, estilo SQL en Brakvo: filtrar, ordenar, agrupar y sumar por campo. | implementada-editor | tanda-01 | — |
+| 19 | `nube` | `cloud` | Nube | Nube Brakvo: plan según ejecuciones, huella, rutas y respaldos. | implementada-editor | tanda-01 | 1511 |
+| 20 | `comunidad` | `community` | Web y apps | Comunidad viva: perfiles, niveles, insignias y retos de una semilla. | implementada-editor | tanda-01 | 1512 |
+| 21 | `patrones` | `patterns` | Núcleo | Expresiones regulares hechas en Brakvo: coincidir, buscar, reemplazar y dividir texto. | implementada-editor | tanda-01 | 1513 |
+| 22 | `datos` | `data` | Datos | Consultas sobre listas de mapas, estilo SQL en Brakvo: filtrar, ordenar, agrupar y sumar por campo. | implementada-editor | tanda-01 | 1514 |
 | 23 | `vectores` | `vectors` | Núcleo | Matemáticas sobre listas: sumar, escalar, producto punto, magnitud y distancia. | implementada-editor | tanda-01 | 36 |
 | 24 | `csv` | `csv` | Datos | CSV propio: analizar texto a filas o mapas y generar CSV desde listas o mapas. | implementada-editor | tanda-01 | 42 |
 | 25 | `hash` | `hash` | Datos | Hash y codificación propios: SHA-256, SHA-512, HMAC, base64 y comparación segura. | implementada-editor | tanda-01 | 45 |
-| 26 | `graficas-matematicas` | `math-graphics` | Gráficas matemáticas | Núcleo nuevo: fórmulas que crean terreno, árboles, rocas, tubos y cuerpos de revolución al momento. Sin assets. | pendiente | tanda-02 | 13 |
-| 27 | `motor-juegos` | `game-engine` | Juegos | Motor WebGL de juegos: escenas, personajes, estadios y plantillas en español o inglés. | pendiente | tanda-02 | 14 |
-| 28 | `ultra` | `ultra` | Gráficas matemáticas | Motor gráfico Ultra: PBR, sombras PCF, niebla, partículas, clima y editor visual. | pendiente | tanda-02 | 15 |
-| 29 | `fisica` | `physics` | Juegos | Gravedad, colisiones y cuerpos rígidos con fórmulas, sin motor pesado. | pendiente | tanda-02 | 16 |
-| 30 | `sonido` | `sound` | Juegos | Música y efectos creados con fórmulas, sin archivos de audio. | pendiente | tanda-02 | 17 |
-| 31 | `formularios` | `forms` | Web y apps | Formularios completos con validación en pocas líneas. | pendiente | tanda-02 | 18 |
-| 32 | `base-datos` | `database` | Datos | Guardar y buscar datos con permisos claros y sandbox. | pendiente | tanda-02 | 20 |
-| 33 | `mapas-lugares` | `places` | Web y apps | Mapas y lugares sin cargar paquetes pesados. | pendiente | tanda-02 | 21 |
-| 34 | `nube-funciones` | `cloud-functions` | Nube | Funciones en la nube con el mismo código del celular. | pendiente | tanda-02 | 23 |
-| 35 | `malla-continua` | `continuous-mesh` | Gráficas matemáticas | Personaje de una sola malla continua con 17 huesos, skinning suave, IK en pies/manos, cara viva y pelo/ropa con física. Con fórmulas, sin assets. | pendiente | tanda-02 | 24 |
-| 36 | `animacion-huesos` | `bone-animation` | Juegos | Poses de animación por huesos con fórmulas: caminar, apuntar y respirar tranquila con micro-movimiento involuntario. | pendiente | tanda-02 | 25 |
-| 37 | `ik` | `inverse-kinematics` | Gráficas matemáticas | Cinemática inversa analítica de dos huesos: pies plantados y manos a objetivo con ley de cosenos. | pendiente | tanda-02 | 26 |
-| 38 | `cara-viva` | `living-face` | Gráficas matemáticas | Parpadeo irregular, vistazos, cejas y sonrisa por fórmulas deterministas. | pendiente | tanda-02 | 27 |
-| 39 | `fisica-secundaria` | `secondary-physics` | Juegos | Pelo y ropa con resortes e inercia: se atrasan y rebotan al moverse. | pendiente | tanda-02 | 28 |
-| 40 | `exportar` | `export` | Web y apps | Exporta tu creación Brakvo a web autónoma de un archivo y a APK Android firmado. | pendiente | tanda-02 | 29 |
-| 41 | `conjuntos` | `sets` | Núcleo | Unión, intersección, diferencia y subconjunto. | pendiente | tanda-02 | 30 |
-| 42 | `colas` | `queues` | Núcleo | Cola FIFO: encolar, desencolar, frente y tamaño. | pendiente | tanda-02 | 31 |
-| 43 | `pilas` | `stacks` | Núcleo | Pila LIFO: apilar, desapilar, cima y vacía. | pendiente | tanda-02 | 32 |
-| 44 | `grafos` | `graphs` | Núcleo | Grafo con aristas, vecinos y ruta más corta BFS. | pendiente | tanda-02 | 33 |
-| 45 | `busqueda` | `searching` | Núcleo | Búsqueda binaria, lineal y por texto sin acentos. | pendiente | tanda-02 | 34 |
-| 46 | `geometria` | `geometry` | Núcleo | Áreas, perímetros, distancia e hipotenusa. | pendiente | tanda-02 | 35 |
-| 47 | `matrices` | `matrix` | Núcleo | Matrices: transponer, sumar, multiplicar e identidad. | pendiente | tanda-02 | 37 |
-| 48 | `fracciones` | `fractions` | Núcleo | Fracciones simplificadas, suma y a decimal. | pendiente | tanda-02 | 38 |
-| 49 | `unidades` | `units` | Núcleo | Conversiones: km/millas, kg/lb, °C/°F y metros/pies. | pendiente | tanda-02 | 39 |
-| 50 | `duracion` | `duration` | Núcleo | Duraciones: segundos a texto, minutos y formato reloj. | pendiente | tanda-02 | 40 |
+| 26 | `graficas-matematicas` | `math-graphics` | Gráficas matemáticas | Núcleo nuevo: fórmulas que crean terreno, árboles, rocas, tubos y cuerpos de revolución al momento. Sin assets. | implementada-tanda-02 | tanda-02 | 13 |
+| 27 | `motor-juegos` | `game-engine` | Juegos | Motor WebGL de juegos: escenas, personajes, estadios y plantillas en español o inglés. | implementada-tanda-02 | tanda-02 | 14 |
+| 28 | `ultra` | `ultra` | Gráficas matemáticas | Motor gráfico Ultra: PBR, sombras PCF, niebla, partículas, clima y editor visual. | implementada-tanda-02 | tanda-02 | 15 |
+| 29 | `fisica` | `physics` | Juegos | Gravedad, colisiones y cuerpos rígidos con fórmulas, sin motor pesado. | implementada-tanda-02 | tanda-02 | 16 |
+| 30 | `sonido` | `sound` | Juegos | Música y efectos creados con fórmulas, sin archivos de audio. | implementada-tanda-02 | tanda-02 | 17 |
+| 31 | `formularios` | `forms` | Web y apps | Formularios completos con validación en pocas líneas. | implementada-tanda-02 | tanda-02 | 18 |
+| 32 | `base-datos` | `database` | Datos | Guardar y buscar datos con permisos claros y sandbox. | implementada-tanda-02 | tanda-02 | 20 |
+| 33 | `mapas-lugares` | `places` | Web y apps | Mapas y lugares sin cargar paquetes pesados. | implementada-tanda-02 | tanda-02 | 21 |
+| 34 | `nube-funciones` | `cloud-functions` | Nube | Funciones en la nube con el mismo código del celular. | implementada-tanda-02 | tanda-02 | 23 |
+| 35 | `malla-continua` | `continuous-mesh` | Gráficas matemáticas | Personaje de una sola malla continua con 17 huesos, skinning suave, IK en pies/manos, cara viva y pelo/ropa con física. Con fórmulas, sin assets. | implementada-tanda-02 | tanda-02 | 24 |
+| 36 | `animacion-huesos` | `bone-animation` | Juegos | Poses de animación por huesos con fórmulas: caminar, apuntar y respirar tranquila con micro-movimiento involuntario. | implementada-tanda-02 | tanda-02 | 25 |
+| 37 | `ik` | `inverse-kinematics` | Gráficas matemáticas | Cinemática inversa analítica de dos huesos: pies plantados y manos a objetivo con ley de cosenos. | implementada-tanda-02 | tanda-02 | 26 |
+| 38 | `cara-viva` | `living-face` | Gráficas matemáticas | Parpadeo irregular, vistazos, cejas y sonrisa por fórmulas deterministas. | implementada-tanda-02 | tanda-02 | 27 |
+| 39 | `fisica-secundaria` | `secondary-physics` | Juegos | Pelo y ropa con resortes e inercia: se atrasan y rebotan al moverse. | implementada-tanda-02 | tanda-02 | 28 |
+| 40 | `exportar` | `export` | Web y apps | Exporta tu creación Brakvo a web autónoma de un archivo y a APK Android firmado. | implementada-tanda-02 | tanda-02 | 29 |
+| 41 | `conjuntos` | `sets` | Núcleo | Unión, intersección, diferencia y subconjunto. | implementada-tanda-02 | tanda-02 | 30 |
+| 42 | `colas` | `queues` | Núcleo | Cola FIFO: encolar, desencolar, frente y tamaño. | implementada-tanda-02 | tanda-02 | 31 |
+| 43 | `pilas` | `stacks` | Núcleo | Pila LIFO: apilar, desapilar, cima y vacía. | implementada-tanda-02 | tanda-02 | 32 |
+| 44 | `grafos` | `graphs` | Núcleo | Grafo con aristas, vecinos y ruta más corta BFS. | implementada-tanda-02 | tanda-02 | 33 |
+| 45 | `busqueda` | `searching` | Núcleo | Búsqueda binaria, lineal y por texto sin acentos. | implementada-tanda-02 | tanda-02 | 34 |
+| 46 | `geometria` | `geometry` | Núcleo | Áreas, perímetros, distancia e hipotenusa. | implementada-tanda-02 | tanda-02 | 35 |
+| 47 | `matrices` | `matrix` | Núcleo | Matrices: transponer, sumar, multiplicar e identidad. | implementada-tanda-02 | tanda-02 | 37 |
+| 48 | `fracciones` | `fractions` | Núcleo | Fracciones simplificadas, suma y a decimal. | implementada-tanda-02 | tanda-02 | 38 |
+| 49 | `unidades` | `units` | Núcleo | Conversiones: km/millas, kg/lb, °C/°F y metros/pies. | implementada-tanda-02 | tanda-02 | 39 |
+| 50 | `duracion` | `duration` | Núcleo | Duraciones: segundos a texto, minutos y formato reloj. | implementada-tanda-02 | tanda-02 | 40 |
 | 51 | `expresiones` | `regex` | Núcleo | Expresiones regulares seguras: probar, extraer y reemplazar. | pendiente | tanda-03 | 41 |
 | 52 | `xml` | `xml` | Datos | XML simple: escapar, etiqueta y extraer texto. | pendiente | tanda-03 | 43 |
 | 53 | `codificacion` | `encoding` | Datos | Base64, hexadecimal y URL codificar/decodificar. | pendiente | tanda-03 | 44 |
@@ -299,7 +297,7 @@
 | 278 | `punto-equilibrio` | `break-even` | Negocios | Punto de equilibrio: unidades, ingresos y rentabilidad. | pendiente | tanda-12 | 270 |
 | 279 | `roi` | `roi-tools` | Negocios | ROI: porcentaje, recuperación y anualizado. | pendiente | tanda-12 | 271 |
 | 280 | `depreciacion` | `depreciation` | Negocios | Depreciación lineal y saldo decreciente, valor en libros. | pendiente | tanda-12 | 272 |
-| 281 | `activos` | `assets` | Negocios | Activos: total, por tipo, liquidez y mayor activo. | pendiente | tanda-12 | 273 |
+| 281 | `activos` | `financial-assets` | Negocios | Activos: total, por tipo, liquidez y mayor activo. | pendiente | tanda-12 | 273 |
 | 282 | `pasivos` | `liabilities` | Negocios | Pasivos: total, por tipo, corto plazo y razón de deuda. | pendiente | tanda-12 | 274 |
 | 283 | `patrimonio` | `equity` | Negocios | Patrimonio neto, cambio y participación. | pendiente | tanda-12 | 275 |
 | 284 | `ratios-financieros` | `financial-ratios` | Negocios | Ratios: corriente, prueba ácida, endeudamiento y rotación. | pendiente | tanda-12 | 276 |

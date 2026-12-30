@@ -1,0 +1,117 @@
+// brakvo:es
+// modulo: fisica-secundaria | secondary-physics | funciones: resorte_paso=spring_step, pelo_paso=hair_step, rebote_ropa=cloth_bounce, cadena_paso=chain_step
+// Física secundaria determinista: resortes, pelo y ropa que siguen al cuerpo.
+// Cada paso devuelve estado nuevo; el estado que entra no se muta.
+usar "matematicas"
+
+funcion _limitar(valor, minimo_v, maximo_v) {
+    retorna minimo(maximo(valor, minimo_v), maximo_v)
+}
+
+funcion _dt_seguro(dt) {
+    retorna _limitar(dt, 0, 0.05)
+}
+
+// Un paso de resorte amortiguado hacia el objetivo (semi-implícito).
+// estado: {"posicion": n, "velocidad": n}; rigidez mayor = sigue más duro.
+funcion resorte_paso(estado, objetivo, rigidez, dt) {
+    sea paso = _dt_seguro(dt)
+    sea amortiguacion = 2 * matematicas.raiz(maximo(rigidez, 0)) * 0.7
+    sea fuerza = (objetivo - estado["posicion"]) * rigidez - estado["velocidad"] * amortiguacion
+    sea velocidad = estado["velocidad"] + fuerza * paso
+    retorna {"posicion": estado["posicion"] + velocidad * paso, "velocidad": velocidad}
+}
+
+// Pelo como cadena de puntos {"x","y"}: raíz fija, el resto cuelga y el
+// viento lo empuja más mientras más lejos de la raíz.
+funcion pelo_paso(puntos, viento, dt) {
+    si largo(puntos) == 0 {
+        retorna []
+    }
+    sea paso = _dt_seguro(dt)
+    sea tiron = minimo(1, paso * 8)
+    sea resultado = [puntos[0]]
+    para i en 1..largo(puntos) {
+        sea previo = resultado[i - 1]
+        sea p = puntos[i]
+        sea meta_x = previo["x"] + viento * 0.05 * i
+        sea meta_y = previo["y"] + 0.25
+        agregar(resultado, {
+            "x": p["x"] + (meta_x - p["x"]) * tiron,
+            "y": p["y"] + (meta_y - p["y"]) * tiron
+        })
+    }
+    retorna resultado
+}
+
+// Rebote de ropa: cuánto se desplaza y cuánta velocidad le queda tras dt.
+funcion rebote_ropa(velocidad, dt) {
+    sea paso = _dt_seguro(dt)
+    sea factor = maximo(0, 1 - paso * 4)
+    retorna {
+        "velocidad": velocidad * factor,
+        "desplazamiento": velocidad * paso,
+        "rebote": absoluto(velocidad) * paso * 0.5
+    }
+}
+
+// Cadena 2D que persigue un objetivo: cada punto resortea hacia el anterior.
+// puntos: [{"x","y","vx","vy"}] (vx/vy opcionales, arrancan en 0).
+funcion cadena_paso(puntos, objetivo, rigidez, dt) {
+    sea paso = _dt_seguro(dt)
+    sea amortiguacion = 2 * matematicas.raiz(maximo(rigidez, 0)) * 0.7
+    sea resultado = []
+    sea previo = objetivo
+    para p en puntos {
+        sea vx = 0
+        sea vy = 0
+        si "vx" en p {
+            vx = p["vx"]
+        }
+        si "vy" en p {
+            vy = p["vy"]
+        }
+        vx = vx + ((previo["x"] - p["x"]) * rigidez - vx * amortiguacion) * paso
+        vy = vy + ((previo["y"] - p["y"]) * rigidez - vy * amortiguacion) * paso
+        sea nuevo = {"x": p["x"] + vx * paso, "y": p["y"] + vy * paso, "vx": vx, "vy": vy}
+        agregar(resultado, nuevo)
+        previo = nuevo
+    }
+    retorna resultado
+}
+
+sea spring_step = resorte_paso
+sea hair_step = pelo_paso
+sea cloth_bounce = rebote_ropa
+sea chain_step = cadena_paso
+
+prueba "resorte avanza sin mutar y converge al objetivo" {
+    sea estado = {"posicion": 0, "velocidad": 0}
+    sea uno = resorte_paso(estado, 10, 50, 0.016)
+    afirma uno["posicion"] > 0 && uno["posicion"] < 10 && uno["velocidad"] > 0
+    afirma estado["posicion"] == 0
+    sea actual = estado
+    para i en 0..300 {
+        actual = spring_step(actual, 10, 50, 0.016)
+    }
+    afirma absoluto(actual["posicion"] - 10) < 0.1
+}
+
+prueba "pelo: raiz fija y viento empuja la punta" {
+    sea puntos = [{"x": 0, "y": 0}, {"x": 0, "y": 0.25}, {"x": 0, "y": 0.5}]
+    sea movido = pelo_paso(puntos, 2, 0.016)
+    afirma largo(movido) == 3
+    afirma movido[0]["x"] == 0 && movido[0]["y"] == 0
+    afirma movido[2]["x"] > 0
+    afirma hair_step([], 2, 0.016) == []
+}
+
+prueba "ropa amortigua y cadena persigue el objetivo" {
+    sea r = rebote_ropa(10, 0.016)
+    afirma r["velocidad"] < 10 && r["velocidad"] > 0
+    afirma r["desplazamiento"] > 0 && r["rebote"] > 0
+    afirma cloth_bounce(-10, 0.016)["desplazamiento"] < 0
+    sea cadena = cadena_paso([{"x": 0, "y": 0}], {"x": 5, "y": 0}, 50, 0.016)
+    afirma cadena[0]["x"] > 0 && cadena[0]["x"] < 5
+    afirma chain_step([{"x": 0, "y": 0, "vx": 0, "vy": 0}], {"x": 5, "y": 0}, 50, 0.016)[0]["x"] == cadena[0]["x"]
+}

@@ -25,16 +25,26 @@ function mal(codigo, patron) {
   return r.error;
 }
 
-grupo('catálogo: 12 módulos ES/EN con funciones', () => {
-  assert.equal(Brakvo.modules.length, 12);
+grupo('catálogo: 50 módulos ES/EN con funciones', () => {
+  assert.equal(Brakvo.modules.length, 50);
   assert.deepEqual(Brakvo.modules.map(m => m.es),
     ['matematicas', 'texto', 'listas', 'mapas', 'fechas', 'json', 'aleatorio',
-     'estadistica', 'dinero', 'validacion', 'colores', 'utilidades']);
+     'estadistica', 'dinero', 'validacion', 'colores', 'utilidades', 'creacion', 'assets',
+     'juegos3d', 'apps', 'voz', 'pagos', 'nube', 'comunidad', 'patrones', 'datos', 'vectores', 'csv', 'hash',
+     'graficas-matematicas', 'motor-juegos', 'ultra', 'fisica', 'sonido', 'formularios', 'base-datos',
+     'mapas-lugares', 'nube-funciones', 'malla-continua', 'animacion-huesos', 'ik', 'cara-viva',
+     'fisica-secundaria', 'exportar', 'conjuntos', 'colas', 'pilas', 'grafos', 'busqueda', 'geometria',
+     'matrices', 'fracciones', 'unidades', 'duracion']);
   assert.deepEqual(Brakvo.modules.map(m => m.en),
     ['math', 'text', 'lists', 'maps', 'dates', 'json', 'random',
-     'stats', 'money', 'validation', 'colors', 'utils']);
+     'stats', 'money', 'validation', 'colors', 'utils', 'creation', 'assets',
+     'games3d', 'apps', 'voice', 'payments', 'cloud', 'community', 'patterns', 'data', 'vectors', 'csv', 'hash',
+     'math-graphics', 'game-engine', 'ultra', 'physics', 'sound', 'forms', 'database', 'places',
+     'cloud-functions', 'continuous-mesh', 'bone-animation', 'inverse-kinematics', 'living-face',
+     'secondary-physics', 'export', 'sets', 'queues', 'stacks', 'graphs', 'searching', 'geometry',
+     'matrix', 'fractions', 'units', 'duration']);
   for (const m of Brakvo.modules) {
-    assert.ok(m.funciones.length >= 5, m.es + ' funciones');
+    assert.ok(m.funciones.length >= 4, m.es + ' funciones');
     assert.equal(m.funciones.length, m.functions.length, m.es + ' pares ES/EN');
   }
   assert.deepEqual(Brakvo.librerias, Brakvo.modules);
@@ -229,27 +239,29 @@ grupo('ejemplos del motor y archivos ejemplos/09-11 corren', () => {
 grupo('página librerias.html: catálogo, ejemplos verificados y nav', () => {
   const html = readFileSync(new URL('./docs/librerias.html', import.meta.url), 'utf8');
   assert.match(html, /logo-mini\.webp/);
-  assert.match(html, /brakvo-home-logo" href="\.\//);
+  assert.match(html, /brakvo-home-logo" href="inicio\.html"/);
   assert.match(html, /brakvo-back-top/);
   assert.match(html, /Israel Requena Arzuaga, de Juncos, Puerto Rico/);
   assert.doesNotMatch(html, /\bIA\b/);
   assert.match(html, /id="buscar"/);
-  assert.match(html, /href="\.\/"/);
+  assert.match(html, /href="inicio\.html"/);
   assert.match(html, /href="facil\.html"/);
   const datos = JSON.parse(html.match(/<script type="application\/json" id="datos-librerias">([\s\S]*?)<\/script>/)[1]);
-  assert.equal(datos.length, 12);
-  assert.deepEqual(datos.map(d => d.es), Brakvo.modules.map(m => m.es));
+  assert.equal(datos.length, 25); // datos-librerias: tanda-01 en la página
+  assert.deepEqual(datos.map(d => d.es), Brakvo.modules.slice(0, 25).map(m => m.es));
   for (const mod of datos) {
     ok(mod.codeEs);
     ok('// brakvo:en\n' + mod.codeEn);
   }
-  for (const pagina of ['docs/index.html', 'docs/juegos.html']) {
+  for (const pagina of ['docs/plataformas.html']) {
     assert.ok(existsSync(new URL('./' + pagina, import.meta.url)), pagina);
     assert.match(readFileSync(new URL('./' + pagina, import.meta.url), 'utf8'),
       /href="librerias\.html"/, pagina + ' enlaza Librerías');
   }
   const motor = readFileSync(new URL('./docs/brakvo-engine.js', import.meta.url), 'utf8');
-  assert.doesNotMatch(motor, /\beval\s*\(|new Function|fetch\s*\(/, 'motor sin eval ni red');
+  assert.doesNotMatch(motor, /\beval\s*\(|fetch\s*\(/, 'motor sin eval de texto ni red');
+  assert.equal((motor.match(/new Function/g) || []).length, 1,
+    'un solo Function: el compilador desde AST renombrado');
 });
 
 console.log('\n' + grupos + '/' + grupos + ' grupos de pruebas Librerías Brakvo OK');

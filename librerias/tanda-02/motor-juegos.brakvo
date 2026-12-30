@@ -1,0 +1,92 @@
+// brakvo:es
+// modulo: motor-juegos | game-engine | funciones: crear_entidad=create_entity, mover_entidad=move_entity, paso_escena=step_scene, colisionan=collide, plantilla_nivel=level_template
+// Motor de juegos minimo: entidades con posicion/velocidad/vida, paso de
+// escena por dt, colision circular y niveles generados desde una semilla.
+usar "matematicas"
+
+funcion _hash(semilla, i) {
+    sea h = absoluto(semilla * 31 + i * 17 + 7)
+    h = (h * 73 + 41) % 1000
+    retorna (h * h + h * 13) % 1000
+}
+
+// Entidad nueva quieta (vx/vy en 0) y activa, lista para paso_escena.
+funcion crear_entidad(nombre, x, y, vida) {
+    retorna {
+        "nombre": nombre,
+        "x": x,
+        "y": y,
+        "vx": 0,
+        "vy": 0,
+        "vida": vida,
+        "activa": verdadero
+    }
+}
+
+// Mueve la entidad dx/dy al instante (sin velocidad) y la retorna.
+funcion mover_entidad(e, dx, dy) {
+    e["x"] = e["x"] + dx
+    e["y"] = e["y"] + dy
+    retorna e
+}
+
+// Avanza dt segundos: cada entidad activa se mueve segun su vx/vy.
+funcion paso_escena(entidades, dt) {
+    para e en entidades {
+        si e["activa"] {
+            e["x"] = e["x"] + e["vx"] * dt
+            e["y"] = e["y"] + e["vy"] * dt
+        }
+    }
+    retorna entidades
+}
+
+// Verdadero si la distancia entre a y b no pasa del radio de choque.
+funcion colisionan(a, b, radio) {
+    sea dx = a["x"] - b["x"]
+    sea dy = a["y"] - b["y"]
+    retorna matematicas.raiz_cuadrada(dx * dx + dy * dy) <= radio
+}
+
+// Plantilla de nivel desde semilla: enemigos 3..7, monedas 10..29,
+// plataformas 5..12 y jefe final si/no, siempre igual para la misma semilla.
+funcion plantilla_nivel(semilla) {
+    retorna {
+        "semilla": semilla,
+        "enemigos": 3 + _hash(semilla, 0) % 5,
+        "monedas": 10 + _hash(semilla, 1) % 20,
+        "plataformas": 5 + _hash(semilla, 2) % 8,
+        "jefe": _hash(semilla, 3) % 2 == 0
+    }
+}
+
+sea create_entity = crear_entidad
+sea move_entity = mover_entidad
+sea step_scene = paso_escena
+sea collide = colisionan
+sea level_template = plantilla_nivel
+
+prueba "motor-juegos" {
+    sea heroe = crear_entidad("heroe", 10, 20, 100)
+    afirma heroe["nombre"] == "heroe" && heroe["x"] == 10 && heroe["vida"] == 100
+    afirma heroe["vx"] == 0 && heroe["activa"]
+    mover_entidad(heroe, 5, -3)
+    afirma heroe["x"] == 15 && heroe["y"] == 17
+    heroe["vx"] = 4
+    heroe["vy"] = -2
+    sea dormido = crear_entidad("dormido", 0, 0, 50)
+    dormido["vx"] = 100
+    dormido["activa"] = falso
+    paso_escena([heroe, dormido], 0.5)
+    afirma heroe["x"] == 17 && heroe["y"] == 16
+    afirma dormido["x"] == 0
+    sea cerca = crear_entidad("cerca", 20, 16, 10)
+    afirma colisionan(heroe, cerca, 3)
+    afirma !colisionan(heroe, cerca, 2)
+    sea nivel = plantilla_nivel(42)
+    afirma nivel["enemigos"] == 6 && nivel["monedas"] == 18
+    afirma nivel["plataformas"] == 5 && nivel["jefe"]
+    afirma plantilla_nivel(42)["enemigos"] == nivel["enemigos"]
+    afirma create_entity("x", 1, 2, 3)["y"] == 2
+    afirma level_template(42)["monedas"] == 18
+}

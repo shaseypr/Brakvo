@@ -78,6 +78,12 @@ var runtimeVelocidad []byte
 //go:embed bibliotecas.go
 var runtimeBibliotecas []byte
 
+//go:embed librerias_fuente.go
+var runtimeLibreriasFuente []byte
+
+//go:embed librerias_tanda2.go
+var runtimeLibreriasTanda2 []byte
+
 const payloadMagic = "BRAKVO-PAYLOAD-v1\n"
 
 // embeddedPayload detecta un programa .brakvo anexado a este ejecutable
@@ -297,6 +303,7 @@ func compileProgramBase(src []byte, outPath string, opts compileOptions, baseDir
 	files := map[string][]byte{
 		"core.go": runtimeCore, "types.go": runtimeTypes, "concurrencia.go": runtimeConcurrencia,
 		"comodidad.go": runtimeComodidad, "velocidad.go": runtimeVelocidad, "bibliotecas.go": runtimeBibliotecas,
+		"librerias_fuente.go": runtimeLibreriasFuente, "librerias_tanda2.go": runtimeLibreriasTanda2,
 		"batteries.go": runtimeBatteries, "dialect.go": runtimeDialect,
 		"compile.go": runtimeCompile, "format.go": runtimeFormat,
 		"transpile.go": runtimeTranspile, "modulos.go": runtimeModulos,
@@ -371,7 +378,7 @@ func compileCachePaths(src []byte, bundle map[string]string, mainName string, op
 		h.Write([]byte{0})
 	}
 	fmt.Fprintf(h, "%s|%s|%s|wasm=%v|wasmWeb=%v|sinTranspilar=%v|", mainName, goos, goarch, opts.wasm, opts.wasmWeb, opts.noTranspile)
-	for _, embedded := range [][]byte{runtimeCore, runtimeTypes, runtimeBatteries, runtimeDialect, runtimeCompile, runtimeFormat, runtimeTranspile, runtimeModulos, runtimeModulosWeb, runtimeConcurrencia, runtimeComodidad, runtimeVelocidad, runtimeBibliotecas} {
+	for _, embedded := range [][]byte{runtimeCore, runtimeTypes, runtimeBatteries, runtimeDialect, runtimeCompile, runtimeFormat, runtimeTranspile, runtimeModulos, runtimeModulosWeb, runtimeConcurrencia, runtimeComodidad, runtimeVelocidad, runtimeBibliotecas, runtimeLibreriasFuente, runtimeLibreriasTanda2} {
 		h.Write(embedded)
 		h.Write([]byte{0})
 	}

@@ -1,0 +1,57 @@
+// brakvo:es
+// modulo: colas | queues | funciones: cola_nueva=new_queue,encolar=enqueue,desencolar=dequeue,frente=front,tamano=size
+// Cola como lista: el frente es el indice 0. Cada operacion devuelve cola nueva.
+
+funcion _copia(cola) {
+    retorna cola + []
+}
+
+funcion cola_nueva() {
+    retorna []
+}
+
+funcion encolar(cola, valor) {
+    sea nueva = _copia(cola)
+    agregar(nueva, valor)
+    retorna nueva
+}
+
+funcion desencolar(cola) {
+    si largo(cola) == 0 { retorna {"valor": nulo, "cola": []} }
+    retorna {"valor": cola[0], "cola": cola[1..largo(cola)]}
+}
+
+funcion frente(cola) {
+    si largo(cola) == 0 { retorna nulo }
+    retorna cola[0]
+}
+
+funcion tamano(cola) {
+    retorna largo(cola)
+}
+
+sea new_queue = cola_nueva
+sea enqueue = encolar
+sea dequeue = desencolar
+sea front = frente
+sea size = tamano
+
+prueba "colas" {
+    sea c = cola_nueva()
+    afirma tamano(c) == 0
+    afirma frente(c) == nulo
+    c = encolar(c, "a")
+    c = encolar(c, "b")
+    afirma c == ["a", "b"]
+    afirma frente(c) == "a"
+    afirma tamano(c) == 2
+    sea r = desencolar(c)
+    afirma r["valor"] == "a"
+    afirma r["cola"] == ["b"]
+    afirma c == ["a", "b"]
+    sea vacia = desencolar(cola_nueva())
+    afirma vacia["valor"] == nulo
+    afirma vacia["cola"] == []
+    afirma front(enqueue(new_queue(), 7)) == 7
+    afirma size(dequeue([1, 2])["cola"]) == 1
+}

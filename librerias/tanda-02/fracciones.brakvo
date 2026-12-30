@@ -1,0 +1,77 @@
+// brakvo:es
+// modulo: fracciones | fractions | funciones: simplificar=simplify, sumar_fracciones=add_fractions, a_decimal=to_decimal, mcd_propio=gcd
+// simplificar yy sumar_fracciones retornan {"numerador": n, "denominador": d}
+// con denominador positivo; denominador 0 retorna nulo.
+
+funcion _cerca(a, b) {
+    retorna absoluto(a - b) < 0.000001
+}
+
+funcion mcd_propio(a, b) {
+    sea x = absoluto(a)
+    sea yy = absoluto(b)
+    mientras yy != 0 {
+        sea resto = x % yy
+        x = yy
+        yy = resto
+    }
+    retorna x
+}
+
+funcion simplificar(n, d) {
+    si d == 0 {
+        retorna nulo
+    }
+    si n == 0 {
+        retorna {"numerador": 0, "denominador": 1}
+    }
+    sea g = mcd_propio(n, d)
+    sea numerador = n / g
+    sea denominador = d / g
+    si denominador < 0 {
+        numerador = -numerador
+        denominador = -denominador
+    }
+    retorna {"numerador": numerador, "denominador": denominador}
+}
+
+funcion sumar_fracciones(a, b, c, d) {
+    retorna simplificar(a * d + c * b, b * d)
+}
+
+funcion a_decimal(n, d) {
+    si d == 0 {
+        retorna nulo
+    }
+    retorna n / d
+}
+
+sea simplify = simplificar
+sea add_fractions = sumar_fracciones
+sea to_decimal = a_decimal
+sea gcd = mcd_propio
+
+prueba "fracciones valores exactos" {
+    afirma mcd_propio(48, 36) == 12
+    afirma mcd_propio(7, 5) == 1
+    afirma mcd_propio(0, 5) == 5
+    afirma mcd_propio(-12, 18) == 6
+    afirma simplificar(6, 8) == {"numerador": 3, "denominador": 4}
+    afirma simplificar(-6, -8) == {"numerador": 3, "denominador": 4}
+    afirma simplificar(6, -8) == {"numerador": -3, "denominador": 4}
+    afirma simplificar(0, 7) == {"numerador": 0, "denominador": 1}
+    afirma simplificar(5, 0) == nulo
+    afirma sumar_fracciones(1, 2, 1, 3) == {"numerador": 5, "denominador": 6}
+    afirma sumar_fracciones(1, 2, 1, 2) == {"numerador": 1, "denominador": 1}
+    afirma a_decimal(1, 4) == 0.25
+    afirma a_decimal(3, 2) == 1.5
+    afirma a_decimal(1, 0) == nulo
+}
+
+prueba "fracciones tolerancia y alias EN" {
+    afirma _cerca(a_decimal(1, 3), 0.333333333333333)
+    afirma simplify(10, 15) == {"numerador": 2, "denominador": 3}
+    afirma add_fractions(1, 4, 1, 4) == {"numerador": 1, "denominador": 2}
+    afirma to_decimal(1, 2) == 0.5
+    afirma gcd(54, 24) == 6
+}

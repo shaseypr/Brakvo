@@ -1,0 +1,115 @@
+// brakvo:es
+// modulo: ik | inverse-kinematics | funciones: angulo_codo=elbow_angle, angulo_hombro=shoulder_angle, resolver_dos_huesos=solve_two_bones, alcance=reach, limitar_objetivo=clamp_target
+// Cinemática inversa de dos huesos por ley de cosenos. Determinista, sin puentes.
+// matematicas no trae arco-coseno: _arco_coseno lo aproxima por bisección con coseno.
+usar "matematicas"
+
+funcion _limitar(valor, minimo_v, maximo_v) {
+    retorna minimo(maximo(valor, minimo_v), maximo_v)
+}
+
+// Arco-coseno propio: bisección sobre coseno (decreciente en 0..pi), 40 pasos.
+funcion _arco_coseno(x) {
+    sea v = _limitar(x, -1, 1)
+    sea bajo = 0
+    sea alto = matematicas.pi
+    para i en 0..40 {
+        sea medio = (bajo + alto) / 2
+        si matematicas.coseno(medio) > v {
+            bajo = medio
+        } sino {
+            alto = medio
+        }
+    }
+    retorna (bajo + alto) / 2
+}
+
+funcion _distancia_segura(l1, l2, distancia) {
+    retorna _limitar(distancia, absoluto(l1 - l2), l1 + l2)
+}
+
+// Ángulo interior del codo: pi = brazo recto, 0 = totalmente doblado.
+funcion angulo_codo(l1, l2, distancia) {
+    si l1 <= 0 || l2 <= 0 {
+        retorna 0
+    }
+    sea d = _distancia_segura(l1, l2, distancia)
+    sea coseno_c = (l1 * l1 + l2 * l2 - d * d) / (2 * l1 * l2)
+    retorna _arco_coseno(coseno_c)
+}
+
+// Ángulo entre el primer hueso y la línea hacia el objetivo.
+funcion angulo_hombro(l1, l2, distancia) {
+    si l1 <= 0 || distancia <= 0 {
+        retorna 0
+    }
+    sea d = _distancia_segura(l1, l2, distancia)
+    sea coseno_a = (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d)
+    retorna _arco_coseno(coseno_a)
+}
+
+// ¿El objetivo cae dentro del anillo que los dos huesos alcanzan?
+funcion alcance(l1, l2, distancia) {
+    retorna distancia <= l1 + l2 && distancia >= absoluto(l1 - l2)
+}
+
+// Acerca el objetivo al alcance máximo/mínimo sin cambiar su dirección.
+funcion limitar_objetivo(x, y, l1, l2) {
+    sea d = matematicas.raiz(x * x + y * y)
+    si d == 0 {
+        retorna {"x": (l1 + l2) / 2, "y": 0}
+    }
+    sea destino = _limitar(d, absoluto(l1 - l2) * 1.001, (l1 + l2) * 0.999)
+    sea escala = destino / d
+    retorna {"x": x * escala, "y": y * escala}
+}
+
+// Resuelve codo y mano para llegar a (x, y) desde el hombro en (0, 0).
+// El codo queda del lado izquierdo de la dirección (convención fija).
+funcion resolver_dos_huesos(x, y, l1, l2) {
+    sea d_original = matematicas.raiz(x * x + y * y)
+    sea objetivo = limitar_objetivo(x, y, l1, l2)
+    sea d = matematicas.raiz(objetivo["x"] * objetivo["x"] + objetivo["y"] * objetivo["y"])
+    sea direccion = _arco_coseno(objetivo["x"] / d)
+    si objetivo["y"] < 0 {
+        direccion = -direccion
+    }
+    sea giro = direccion + angulo_hombro(l1, l2, d)
+    retorna {
+        "codo": {"x": l1 * matematicas.coseno(giro), "y": l1 * matematicas.seno(giro)},
+        "mano": objetivo,
+        "angulo_codo": angulo_codo(l1, l2, d),
+        "alcanzable": alcance(l1, l2, d_original)
+    }
+}
+
+sea elbow_angle = angulo_codo
+sea shoulder_angle = angulo_hombro
+sea solve_two_bones = resolver_dos_huesos
+sea reach = alcance
+sea clamp_target = limitar_objetivo
+
+prueba "ley de cosenos: recto, recto en L y alcance" {
+    afirma absoluto(angulo_codo(1, 1, 2) - matematicas.pi) < 0.001
+    afirma absoluto(angulo_codo(1, 1, matematicas.raiz(2)) - matematicas.pi / 2) < 0.001
+    afirma alcance(1, 1, 2) && !alcance(1, 1, 3) && !alcance(3, 1, 1)
+    afirma reach(2, 2, 3)
+}
+
+prueba "resolver dos huesos llega a la mano con huesos exactos" {
+    sea r = resolver_dos_huesos(1, 0, 1, 1)
+    afirma absoluto(r["mano"]["x"] - 1) < 0.01 && absoluto(r["mano"]["y"]) < 0.01
+    afirma absoluto(r["codo"]["x"] - 0.5) < 0.01
+    afirma absoluto(absoluto(r["codo"]["y"]) - 0.866) < 0.01
+    sea hueso2 = matematicas.raiz((r["mano"]["x"] - r["codo"]["x"]) * (r["mano"]["x"] - r["codo"]["x"]) + (r["mano"]["y"] - r["codo"]["y"]) * (r["mano"]["y"] - r["codo"]["y"]))
+    afirma absoluto(hueso2 - 1) < 0.01
+    afirma r["alcanzable"]
+    afirma solve_two_bones(1, 0, 1, 1)["codo"]["x"] == r["codo"]["x"]
+}
+
+prueba "objetivo lejos se limita y se marca no alcanzable" {
+    sea r = resolver_dos_huesos(10, 0, 1, 1)
+    afirma !r["alcanzable"]
+    afirma r["mano"]["x"] <= 2 && r["mano"]["x"] > 1.9
+    afirma absoluto(limitar_objetivo(0, 0, 1, 1)["x"] - 1) < 0.001
+}

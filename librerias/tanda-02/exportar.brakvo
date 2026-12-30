@@ -1,0 +1,139 @@
+// brakvo:es
+// modulo: exportar | export | funciones: manifiesto=manifest, pagina_autonoma=standalone_page, plan_apk=apk_plan, nombre_archivo=file_name
+// Exportar determinista: manifiesto, página HTML autónoma, plan APK y nombres
+// de archivo limpios. Solo texto y mapas; nada se escribe ni se sube aquí.
+
+funcion _minuscula(caracter) {
+    sea mayusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    sea minusculas = "abcdefghijklmnopqrstuvwxyz"
+    para i en 0..26 {
+        si caracter == mayusculas[i] {
+            retorna minusculas[i]
+        }
+    }
+    retorna caracter
+}
+
+// Deja solo a-z, 0-9 y guiones: "Mi Juego!" -> "mi-juego".
+funcion _limpiar(nombre) {
+    sea resultado = ""
+    para i en 0..largo(nombre) {
+        sea c = _minuscula(nombre[i])
+        si (c >= "a" && c <= "z") || (c >= "0" && c <= "9") {
+            resultado = resultado + c
+        } sino si c == " " || c == "_" || c == "-" {
+            si largo(resultado) > 0 && resultado[largo(resultado) - 1] != "-" {
+                resultado = resultado + "-"
+            }
+        }
+    }
+    mientras largo(resultado) > 0 && resultado[largo(resultado) - 1] == "-" {
+        resultado = resultado[0..largo(resultado) - 1]
+    }
+    retorna resultado
+}
+
+funcion _escapar_html(texto_crudo) {
+    sea resultado = ""
+    para i en 0..largo(texto_crudo) {
+        sea c = texto_crudo[i]
+        si c == "<" {
+            resultado = resultado + "&lt;"
+        } sino si c == ">" {
+            resultado = resultado + "&gt;"
+        } sino si c == "&" {
+            resultado = resultado + "&amp;"
+        } sino si c == "\"" {
+            resultado = resultado + "&quot;"
+        } sino {
+            resultado = resultado + c
+        }
+    }
+    retorna resultado
+}
+
+funcion _contiene(texto_crudo, buscado) {
+    si largo(buscado) == 0 {
+        retorna verdadero
+    }
+    para i en 0..(largo(texto_crudo) - largo(buscado) + 1) {
+        si texto_crudo[i..i + largo(buscado)] == buscado {
+            retorna verdadero
+        }
+    }
+    retorna falso
+}
+
+// Nombre de archivo seguro: nombre limpio + extensión limpia (con o sin punto).
+funcion nombre_archivo(nombre, extension) {
+    sea base = _limpiar(nombre)
+    si largo(base) == 0 {
+        base = "brakvo"
+    }
+    sea ext = extension
+    si largo(ext) > 0 && ext[0] == "." {
+        ext = ext[1..largo(ext)]
+    }
+    ext = _limpiar(ext)
+    si largo(ext) == 0 {
+        ext = "brakvo"
+    }
+    retorna base + "." + ext
+}
+
+// Manifiesto del producto exportado, listo para guardar como datos.
+funcion manifiesto(nombre, version) {
+    retorna {
+        "nombre": nombre,
+        "version": version,
+        "plataforma": "brakvo",
+        "archivo": nombre_archivo(nombre, "brakvo"),
+        "autonomo": verdadero
+    }
+}
+
+// Página HTML autónoma con el código visible y escapado (sin ejecutar nada).
+funcion pagina_autonoma(titulo, codigo) {
+    retorna "<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n<meta charset=\"utf-8\">\n<title>" + _escapar_html(titulo) + "</title>\n</head>\n<body>\n<h1>" + _escapar_html(titulo) + "</h1>\n<pre>" + _escapar_html(codigo) + "</pre>\n</body>\n</html>\n"
+}
+
+// Plan de APK: datos y pasos; compilar/firmar lo hace la herramienta Brakvo.
+funcion plan_apk(nombre, paquete) {
+    retorna {
+        "nombre": nombre,
+        "paquete": paquete,
+        "archivo": nombre_archivo(nombre, "apk"),
+        "version": "1.0",
+        "pasos": ["compilar", "firmar", "instalar"]
+    }
+}
+
+sea manifest = manifiesto
+sea standalone_page = pagina_autonoma
+sea apk_plan = plan_apk
+sea file_name = nombre_archivo
+
+prueba "nombre de archivo limpia nombre y extension" {
+    afirma nombre_archivo("Mi Juego!", ".APK") == "mi-juego.apk"
+    afirma nombre_archivo("  KAIRO  ", "brakvo") == "kairo.brakvo"
+    afirma nombre_archivo("!!!", "") == "brakvo.brakvo"
+    afirma file_name("Mi Juego!", "apk") == "mi-juego.apk"
+}
+
+prueba "pagina autonoma escapa el codigo" {
+    sea pagina = pagina_autonoma("Mi <Juego>", "<script>alert(1)</script>")
+    afirma _contiene(pagina, "&lt;script&gt;alert(1)&lt;/script&gt;")
+    afirma !_contiene(pagina, "<script>")
+    afirma _contiene(pagina, "<title>Mi &lt;Juego&gt;</title>")
+    afirma standalone_page("X", "a && b") != ""
+}
+
+prueba "manifiesto y plan apk traen archivo y pasos" {
+    sea m = manifiesto("Mi Juego", "1.0")
+    afirma m["archivo"] == "mi-juego.brakvo" && m["autonomo"]
+    afirma manifest("Mi Juego", "1.0")["version"] == "1.0"
+    sea plan = plan_apk("Mi Juego", "com.ejemplo.mijuego")
+    afirma plan["archivo"] == "mi-juego.apk"
+    afirma largo(plan["pasos"]) == 3 && plan["pasos"][0] == "compilar"
+    afirma apk_plan("Mi Juego", "com.ejemplo.mijuego")["paquete"] == "com.ejemplo.mijuego"
+}

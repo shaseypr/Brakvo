@@ -28,49 +28,87 @@ func runModBase(t *testing.T, src, baseDir, baseFile string) (string, error) {
 	return out.String(), err
 }
 
-// Catálogo idéntico al del motor JS (docs/brakvo-engine.js): 25 módulos,
+// Catálogo idéntico al del motor JS (docs/brakvo-engine.js): 50 módulos,
 // mismos nombres ES/EN y mismo conjunto de funciones por módulo.
 func TestModulosCatalogoParidadJS(t *testing.T) {
 	registerLibs()
-	if len(libDefs) != 25 {
-		t.Fatalf("módulos=%d, esperaba 25", len(libDefs))
+	if len(libDefs) != 50 {
+		t.Fatalf("módulos=%d, esperaba 50", len(libDefs))
 	}
 	esperadoES := []string{"matematicas", "texto", "listas", "mapas", "fechas", "json",
-		"aleatorio", "estadistica", "dinero", "validacion", "colores", "utilidades", "creacion", "assets", "juegos3d", "apps", "voz", "pagos", "nube", "comunidad", "patrones", "datos", "vectores", "csv", "hash"}
+		"aleatorio", "estadistica", "dinero", "validacion", "colores", "utilidades", "creacion", "assets", "juegos3d", "apps", "voz", "pagos", "nube", "comunidad", "patrones", "datos", "vectores", "csv", "hash",
+		"graficas-matematicas", "motor-juegos", "ultra", "fisica", "sonido", "formularios", "base-datos", "mapas-lugares", "nube-funciones", "malla-continua", "animacion-huesos", "ik", "cara-viva", "fisica-secundaria", "exportar", "conjuntos", "colas", "pilas", "grafos", "busqueda", "geometria", "matrices", "fracciones", "unidades", "duracion"}
 	esperadoEN := []string{"math", "text", "lists", "maps", "dates", "json",
-		"random", "stats", "money", "validation", "colors", "utils", "creation", "assets", "games3d", "apps", "voice", "payments", "cloud", "community", "patterns", "data", "vectors", "csv", "hash"}
+		"random", "stats", "money", "validation", "colors", "utils", "creation", "assets", "games3d", "apps", "voice", "payments", "cloud", "community", "patterns", "data", "vectors", "csv", "hash",
+		"math-graphics", "game-engine", "ultra", "physics", "sound", "forms", "database", "places", "cloud-functions", "continuous-mesh", "bone-animation", "inverse-kinematics", "living-face", "secondary-physics", "export", "sets", "queues", "stacks", "graphs", "searching", "geometry", "matrix", "fractions", "units", "duration"}
 	funcionesES := map[string][]string{
-		"matematicas": {"absoluto", "raiz", "raiz_cuadrada", "potencia", "redondear", "piso", "techo", "truncar", "minimo", "maximo", "limitar", "signo", "es_par", "es_impar", "factorial", "mcd", "mcm", "porcentaje", "hipotenusa", "seno", "coseno", "tangente", "logaritmo", "exponencial", "grados_a_radianes", "radianes_a_grados"},
-		"texto":       {"mayusculas", "minusculas", "capitalizar", "titulo", "recortar", "contiene", "empieza_con", "termina_con", "reemplazar", "dividir", "unir", "repetir", "invertir", "largo", "rellenar_izquierda", "rellenar_derecha", "subtexto", "indice_de", "contar", "quitar_acentos", "es_vacio", "a_lista"},
-		"listas":      {"largo", "agregar", "primero", "ultimo", "sacar", "invertir", "ordenar", "contiene", "indice_de", "unir", "sumar", "filtrar", "mapear", "reducir", "para_cada", "unicos", "aplanar", "trozos", "rango", "copiar", "es_vacia", "mezclar", "tomar", "saltar", "rebanar"},
-		"mapas":       {"claves", "valores", "tiene", "obtener", "poner", "quitar", "fusionar", "copiar", "largo", "es_vacio", "entradas", "de_pares", "invertir", "mapear_valores"},
-		"fechas":      {"hoy", "ahora", "en_zona", "ahora_en", "fecha", "anio", "mes", "dia", "dia_semana", "nombre_dia", "nombre_mes", "sumar_dias", "sumar_meses", "diferencia_dias", "es_bisiesto", "dias_en_mes", "es_valida", "formatear", "comparar", "antes", "despues", "edad"},
-		"json":        {"a_json", "desde_json", "es_valido", "codificar", "decodificar"},
-		"aleatorio":   {"sembrar", "numero", "entre", "decimal_entre", "elegir", "mezclar", "moneda", "dado", "muestra"},
-		"estadistica": {"suma", "promedio", "mediana", "moda", "minimo", "maximo", "rango", "varianza", "desviacion_estandar", "percentil", "conteo", "frecuencias", "resumen", "desviacion", "promedio"},
-		"dinero":      {"formatear", "redondear", "impuesto", "con_impuesto", "monto_descuento", "precio_con_descuento", "propina", "total_con_propina", "dividir_entre", "a_centavos", "desde_centavos", "porcentaje_de", "cambio"},
-		"validacion":  {"es_correo", "es_telefono", "es_numero", "es_entero", "es_texto", "es_lista", "es_mapa", "es_booleano", "no_vacio", "largo_entre", "entre", "es_url", "es_fecha", "es_codigo_postal", "solo_letras", "solo_digitos", "contrasena_fuerte"},
-		"colores":     {"rgb", "rgba", "desde_hex", "mezclar", "aclarar", "oscurecer", "invertir", "es_claro", "contraste", "aleatorio", "hsl_a_hex"},
-		"utilidades":  {"es_nulo", "por_defecto", "tipo", "copiar", "igual", "es_vacio", "a_lista", "a_texto", "a_numero", "rango", "repetir_veces", "intentar", "listar_modulos", "version_librerias"},
-		"creacion":    {"nombre", "paleta", "personaje", "enemigo", "mundo", "historia", "melodia", "nivel", "plataforma", "pagina_viva", "app_viva", "juego_vivo", "arte", "persona_humana"},
-		"assets":      {"sprite", "sprite_desde_numeros", "malla_desde_numeros", "malla", "codigo_sprite"},
-		"juegos3d":    {"camara", "distancia3d", "colision", "salto", "nivel", "luz"},
-		"apps":        {"tema", "pantalla", "formulario", "navegacion", "boton", "lista"},
-		"voz":         {"melodia", "ritmo", "duracion_texto", "tono", "nota"},
-		"pagos":       {"reparto", "puede_reclamar", "con_ivu", "cuotas", "descuento"},
-		"nube":        {"plan", "huella", "ruta", "respaldo", "restantes"},
-		"comunidad":   {"nivel", "insignia", "reto", "perfil", "siguiente_nivel"},
-		"patrones":    {"coincide", "buscar", "buscar_todos", "grupos", "reemplazar", "dividir"},
-		"datos":       {"donde", "seleccionar", "ordenar_por", "agrupar", "contar_por", "suma_por", "promedio_por", "primero"},
-		"vectores":    {"sumar", "restar", "multiplicar", "escalar", "punto", "magnitud", "normalizar", "distancia"},
-		"csv":         {"analizar", "a_mapas", "columnas", "generar", "de_mapas"},
-		"hash":        {"sha256", "sha512", "hmac_sha256", "base64", "de_base64", "igual_seguro"},
+		"matematicas":          {"absoluto", "raiz", "raiz_cuadrada", "potencia", "redondear", "piso", "techo", "truncar", "minimo", "maximo", "limitar", "signo", "es_par", "es_impar", "factorial", "mcd", "mcm", "porcentaje", "hipotenusa", "seno", "coseno", "tangente", "logaritmo", "exponencial", "grados_a_radianes", "radianes_a_grados"},
+		"texto":                {"mayusculas", "minusculas", "capitalizar", "titulo", "recortar", "contiene", "empieza_con", "termina_con", "reemplazar", "dividir", "unir", "repetir", "invertir", "largo", "rellenar_izquierda", "rellenar_derecha", "subtexto", "indice_de", "contar", "quitar_acentos", "es_vacio", "a_lista"},
+		"listas":               {"largo", "agregar", "primero", "ultimo", "sacar", "invertir", "ordenar", "contiene", "indice_de", "unir", "sumar", "filtrar", "mapear", "reducir", "para_cada", "unicos", "aplanar", "trozos", "rango", "copiar", "es_vacia", "mezclar", "tomar", "saltar", "rebanar"},
+		"mapas":                {"claves", "valores", "tiene", "obtener", "poner", "quitar", "fusionar", "copiar", "largo", "es_vacio", "entradas", "de_pares", "invertir", "mapear_valores"},
+		"fechas":               {"hoy", "ahora", "en_zona", "ahora_en", "fecha", "anio", "mes", "dia", "dia_semana", "nombre_dia", "nombre_mes", "sumar_dias", "sumar_meses", "diferencia_dias", "es_bisiesto", "dias_en_mes", "es_valida", "formatear", "comparar", "antes", "despues", "edad"},
+		"json":                 {"a_json", "desde_json", "es_valido", "codificar", "decodificar"},
+		"aleatorio":            {"sembrar", "numero", "entre", "decimal_entre", "elegir", "mezclar", "moneda", "dado", "muestra"},
+		"estadistica":          {"suma", "promedio", "mediana", "moda", "minimo", "maximo", "rango", "varianza", "desviacion_estandar", "percentil", "conteo", "frecuencias", "resumen", "desviacion", "promedio"},
+		"dinero":               {"formatear", "redondear", "impuesto", "con_impuesto", "monto_descuento", "precio_con_descuento", "propina", "total_con_propina", "dividir_entre", "a_centavos", "desde_centavos", "porcentaje_de", "cambio"},
+		"validacion":           {"es_correo", "es_telefono", "es_numero", "es_entero", "es_texto", "es_lista", "es_mapa", "es_booleano", "no_vacio", "largo_entre", "entre", "es_url", "es_fecha", "es_codigo_postal", "solo_letras", "solo_digitos", "contrasena_fuerte"},
+		"colores":              {"rgb", "rgba", "desde_hex", "mezclar", "aclarar", "oscurecer", "invertir", "es_claro", "contraste", "aleatorio", "hsl_a_hex"},
+		"utilidades":           {"es_nulo", "por_defecto", "tipo", "copiar", "igual", "es_vacio", "a_lista", "a_texto", "a_numero", "rango", "repetir_veces", "intentar", "listar_modulos", "version_librerias"},
+		"creacion":             {"nombre", "paleta", "personaje", "enemigo", "mundo", "historia", "melodia", "nivel", "plataforma", "pagina_viva", "app_viva", "juego_vivo", "arte", "persona_humana"},
+		"assets":               {"sprite", "sprite_desde_numeros", "malla_desde_numeros", "malla", "codigo_sprite"},
+		"juegos3d":             {"camara", "distancia3d", "colision", "salto", "nivel", "luz"},
+		"apps":                 {"tema", "pantalla", "formulario", "navegacion", "boton", "lista"},
+		"voz":                  {"melodia", "ritmo", "duracion_texto", "tono", "nota"},
+		"pagos":                {"reparto", "puede_reclamar", "con_ivu", "cuotas", "descuento"},
+		"nube":                 {"plan", "huella", "ruta", "respaldo", "restantes"},
+		"comunidad":            {"nivel", "insignia", "reto", "perfil", "siguiente_nivel"},
+		"patrones":             {"coincide", "buscar", "buscar_todos", "grupos", "reemplazar", "dividir"},
+		"datos":                {"donde", "seleccionar", "ordenar_por", "agrupar", "contar_por", "suma_por", "promedio_por", "primero"},
+		"vectores":             {"sumar", "restar", "multiplicar", "escalar", "punto", "magnitud", "normalizar", "distancia"},
+		"csv":                  {"analizar", "a_mapas", "columnas", "generar", "de_mapas"},
+		"hash":                 {"sha256", "sha512", "hmac_sha256", "base64", "de_base64", "igual_seguro"},
+		"graficas-matematicas": {"altura_terreno", "punto_arbol", "radio_roca", "punto_tubo", "cuerpo_revolucion"},
+		"motor-juegos":         {"crear_entidad", "mover_entidad", "paso_escena", "colisionan", "plantilla_nivel"},
+		"ultra":                {"niebla", "luz_puntual", "particula", "clima", "sombra_suave"},
+		"fisica":               {"gravedad_paso", "cuerpo_paso", "rebote", "friccion", "impulso"},
+		"sonido":               {"frecuencia_nota", "envolvente", "melodia_semilla", "ritmo", "efecto"},
+		"formularios":          {"campo", "validar_formulario", "es_correo_simple", "resumen_errores"},
+		"base-datos":           {"tabla_nueva", "insertar", "buscar", "contar", "borrar"},
+		"mapas-lugares":        {"distancia_km", "rumbo_grados", "cerca", "punto_medio"},
+		"nube-funciones":       {"ruta", "despachar", "reintento_espera", "limite_ok"},
+		"malla-continua":       {"huesos", "posicion_hueso", "peso_piel", "pose"},
+		"animacion-huesos":     {"pose_caminar", "pose_apuntar", "respiracion", "mezclar_poses"},
+		"ik":                   {"angulo_codo", "angulo_hombro", "resolver_dos_huesos", "alcance", "limitar_objetivo"},
+		"cara-viva":            {"parpadeo", "mirada", "sonrisa", "cejas"},
+		"fisica-secundaria":    {"resorte_paso", "pelo_paso", "rebote_ropa", "cadena_paso"},
+		"exportar":             {"manifiesto", "pagina_autonoma", "plan_apk", "nombre_archivo"},
+		"conjuntos":            {"union", "interseccion", "diferencia", "es_subconjunto", "contiene_todos"},
+		"colas":                {"cola_nueva", "encolar", "desencolar", "frente", "tamano"},
+		"pilas":                {"pila_nueva", "apilar", "desapilar", "cima", "vacia"},
+		"grafos":               {"grafo_nuevo", "agregar_arista", "vecinos", "ruta_corta", "grado"},
+		"busqueda":             {"binaria", "lineal", "contiene_texto", "posicion_texto"},
+		"geometria":            {"area_circulo", "perimetro_rectangulo", "area_triangulo", "distancia", "hipotenusa"},
+		"matrices":             {"transponer", "sumar", "multiplicar", "identidad", "escalar"},
+		"fracciones":           {"simplificar", "sumar_fracciones", "a_decimal", "mcd_propio"},
+		"unidades":             {"km_a_millas", "millas_a_km", "kg_a_lb", "celsius_a_fahrenheit", "fahrenheit_a_celsius", "metros_a_pies"},
+		"duracion":             {"a_texto", "a_minutos", "formato_reloj", "sumar_duraciones"},
 	}
 	for i, def := range libDefs {
 		if def.es != esperadoES[i] || def.en != esperadoEN[i] {
 			t.Fatalf("módulo %d = %s/%s, esperaba %s/%s", i, def.es, def.en, esperadoES[i], esperadoEN[i])
 		}
-		ns := def.build()
+		var ns *moduleNS
+		if def.fuente != "" {
+			prog, _ := parseProgram("// brakvo:es\n")
+			in := newInterp(prog, &bytes.Buffer{}, &bytes.Buffer{})
+			var err error
+			ns, err = in.buildFuente(def, pos{1, 1})
+			if err != nil {
+				t.Fatalf("%s: %v", def.es, err)
+			}
+		} else {
+			ns = def.build()
+		}
 		for _, nombre := range funcionesES[def.es] {
 			if _, ok := ns.lookupRaw(nombre); !ok {
 				t.Errorf("%s no tiene %s", def.es, nombre)
@@ -149,7 +187,7 @@ func TestModulosSintaxisAliasAmbito(t *testing.T) {
 		{"funcion area(r) {\n  usar \"matematicas\"\n  retorna matematicas.redondear(matematicas.pi * r * r, 2)\n}\nimprimir(area(1))", "3.14\n"},
 		{"si verdadero {\n  usar \"texto\"\n  imprimir(texto.mayusculas(\"dentro\"))\n}", "DENTRO\n"},
 		{"usar \"utilidades\"\nimprimir(tipo(utilidades), utilidades, utilidades.version_librerias())", "librería <librería utilidades> 1.0\n"},
-		{"usar \"utilidades\"\nimprimir(utilidades.listar_modulos())", "[matematicas, texto, listas, mapas, fechas, json, aleatorio, estadistica, dinero, validacion, colores, utilidades, creacion, assets, juegos3d, apps, voz, pagos, nube, comunidad, patrones, datos, vectores, csv, hash]\n"},
+		{"usar \"utilidades\"\nimprimir(utilidades.listar_modulos())", "[matematicas, texto, listas, mapas, fechas, json, aleatorio, estadistica, dinero, validacion, colores, utilidades, creacion, assets, juegos3d, apps, voz, pagos, nube, comunidad, patrones, datos, vectores, csv, hash, graficas-matematicas, motor-juegos, ultra, fisica, sonido, formularios, base-datos, mapas-lugares, nube-funciones, malla-continua, animacion-huesos, ik, cara-viva, fisica-secundaria, exportar, conjuntos, colas, pilas, grafos, busqueda, geometria, matrices, fracciones, unidades, duracion]\n"},
 		// texto/aleatorio llamables como en el JS; builtins intactos.
 		{"usar \"texto\"\nimprimir(texto(42), texto.mayusculas(\"juncos\"))", "42 JUNCOS\n"},
 		{"usar \"aleatorio\"\naleatorio.sembrar(42)\nimprimir(aleatorio(1, 6))", "4\n"},

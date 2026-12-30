@@ -1,0 +1,72 @@
+// brakvo:es
+// modulo: fisica | physics | funciones: gravedad_paso=gravity_step, cuerpo_paso=body_step, rebote=bounce, friccion=friction, impulso=momentum
+// Fisica de juego por formula: gravedad, paso de un cuerpo con suelo en y=0,
+// rebote elastico, friccion que frena sin cruzar el cero e impulso (masa*vel).
+usar "matematicas"
+
+funcion _limitar_elasticidad(elasticidad) {
+    retorna matematicas.limitar(elasticidad, 0, 1)
+}
+
+// Velocidad vertical tras dt segundos de gravedad (9.8 hacia abajo).
+funcion gravedad_paso(vy, dt) {
+    retorna vy - 9.8 * dt
+}
+
+// Velocidad tras rebotar: se invierte y se escala por elasticidad 0..1.
+funcion rebote(v, elasticidad) {
+    retorna -v * _limitar_elasticidad(elasticidad)
+}
+
+// Avanza un cuerpo {x, y, vx, vy} dt segundos: gravedad, movimiento y
+// rebote contra el suelo y=0 con elasticidad 0.5 si lo cruza.
+funcion cuerpo_paso(c, dt) {
+    c["vy"] = gravedad_paso(c["vy"], dt)
+    c["x"] = c["x"] + c["vx"] * dt
+    c["y"] = c["y"] + c["vy"] * dt
+    si c["y"] < 0 {
+        c["y"] = 0
+        c["vy"] = rebote(c["vy"], 0.5)
+    }
+    retorna c
+}
+
+// Friccion: acerca la velocidad a 0 en coef*dt, nunca cambia de signo.
+funcion friccion(v, coef, dt) {
+    sea freno = absoluto(coef) * absoluto(dt)
+    si v > 0 { retorna maximo(0, v - freno) }
+    retorna minimo(0, v + freno)
+}
+
+// Impulso o cantidad de movimiento: masa por velocidad.
+funcion impulso(masa, velocidad) {
+    retorna masa * velocidad
+}
+
+sea gravity_step = gravedad_paso
+sea body_step = cuerpo_paso
+sea bounce = rebote
+sea friction = friccion
+sea momentum = impulso
+
+prueba "fisica" {
+    afirma gravedad_paso(0, 1) == -9.8
+    afirma gravedad_paso(9.8, 1) == 0
+    afirma rebote(-10, 0.5) == 5
+    afirma rebote(-10, 2) == 10
+    afirma rebote(8, 0) == 0
+    sea c = {"x": 0, "y": 10, "vx": 3, "vy": 0}
+    cuerpo_paso(c, 1)
+    afirma c["x"] == 3 && c["vy"] == -9.8
+    afirma c["y"] > 0.19 && c["y"] < 0.21
+    sea caido = {"x": 0, "y": 1, "vx": 0, "vy": -20}
+    cuerpo_paso(caido, 1)
+    afirma caido["y"] == 0 && caido["vy"] > 14.89 && caido["vy"] < 14.91
+    afirma friccion(10, 2, 1) == 8
+    afirma friccion(-10, 2, 1) == -8
+    afirma friccion(1, 5, 1) == 0
+    afirma friccion(0, 5, 1) == 0
+    afirma impulso(2, 3) == 6
+    afirma impulso(0.5, -4) == -2
+    afirma gravity_step(0, 1) == -9.8 && momentum(2, 3) == 6
+}

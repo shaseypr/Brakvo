@@ -1,0 +1,57 @@
+// brakvo:es
+// modulo: pilas | stacks | funciones: pila_nueva=new_stack,apilar=push,desapilar=pop,cima=top,vacia=is_empty
+// Pila como lista: la cima es el ultimo elemento. Cada operacion devuelve pila nueva.
+
+funcion _copia(pila) {
+    retorna pila + []
+}
+
+funcion pila_nueva() {
+    retorna []
+}
+
+funcion apilar(pila, valor) {
+    sea nueva = _copia(pila)
+    agregar(nueva, valor)
+    retorna nueva
+}
+
+funcion desapilar(pila) {
+    si largo(pila) == 0 { retorna {"valor": nulo, "pila": []} }
+    retorna {"valor": pila[largo(pila) - 1], "pila": pila[0..largo(pila) - 1]}
+}
+
+funcion cima(pila) {
+    si largo(pila) == 0 { retorna nulo }
+    retorna pila[largo(pila) - 1]
+}
+
+funcion vacia(pila) {
+    retorna largo(pila) == 0
+}
+
+sea new_stack = pila_nueva
+sea push = apilar
+sea pop = desapilar
+sea top = cima
+sea is_empty = vacia
+
+prueba "pilas" {
+    sea p = pila_nueva()
+    afirma vacia(p) == verdadero
+    afirma cima(p) == nulo
+    p = apilar(p, 1)
+    p = apilar(p, 2)
+    afirma p == [1, 2]
+    afirma cima(p) == 2
+    afirma vacia(p) == falso
+    sea r = desapilar(p)
+    afirma r["valor"] == 2
+    afirma r["pila"] == [1]
+    afirma p == [1, 2]
+    sea vacio = desapilar(pila_nueva())
+    afirma vacio["valor"] == nulo
+    afirma vacio["pila"] == []
+    afirma top(push(new_stack(), "x")) == "x"
+    afirma is_empty(pop([9])["pila"]) == verdadero
+}

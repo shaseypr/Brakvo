@@ -1,0 +1,69 @@
+// brakvo:es
+// modulo: conjuntos | sets | funciones: union=union,interseccion=intersection,diferencia=difference,es_subconjunto=is_subset,contiene_todos=contains_all
+// Conjuntos como listas sin duplicados.
+
+funcion _contiene(lista, valor) {
+    para i en 0..largo(lista) {
+        si lista[i] == valor { retorna verdadero }
+    }
+    retorna falso
+}
+
+funcion _sin_duplicados(lista) {
+    sea salida = []
+    para i en 0..largo(lista) {
+        si !_contiene(salida, lista[i]) { agregar(salida, lista[i]) }
+    }
+    retorna salida
+}
+
+funcion union(a, b) {
+    retorna _sin_duplicados(a + b)
+}
+
+funcion interseccion(a, b) {
+    sea salida = []
+    para i en 0..largo(a) {
+        si _contiene(b, a[i]) && !_contiene(salida, a[i]) { agregar(salida, a[i]) }
+    }
+    retorna salida
+}
+
+funcion diferencia(a, b) {
+    sea salida = []
+    para i en 0..largo(a) {
+        si !_contiene(b, a[i]) && !_contiene(salida, a[i]) { agregar(salida, a[i]) }
+    }
+    retorna salida
+}
+
+funcion es_subconjunto(a, b) {
+    para i en 0..largo(a) {
+        si !_contiene(b, a[i]) { retorna falso }
+    }
+    retorna verdadero
+}
+
+funcion contiene_todos(a, b) {
+    retorna es_subconjunto(b, a)
+}
+
+sea intersection = interseccion
+sea difference = diferencia
+sea is_subset = es_subconjunto
+sea contains_all = contiene_todos
+
+prueba "conjuntos" {
+    afirma union([1, 2, 2], [2, 3]) == [1, 2, 3]
+    afirma union([], []) == []
+    afirma interseccion([1, 2, 2, 3], [2, 4]) == [2]
+    afirma diferencia([1, 2, 3], [2]) == [1, 3]
+    afirma diferencia([1, 1], [1]) == []
+    afirma es_subconjunto([1, 2], [1, 2, 3]) == verdadero
+    afirma es_subconjunto([1, 9], [1, 2, 3]) == falso
+    afirma es_subconjunto([], [1]) == verdadero
+    afirma contiene_todos([1, 2, 3], [3, 1]) == verdadero
+    afirma contiene_todos([1, 2], [3]) == falso
+    afirma intersection(["a", "b"], ["b"]) == ["b"]
+    afirma is_subset([1], [1, 2]) == verdadero
+}

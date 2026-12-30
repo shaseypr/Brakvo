@@ -1,0 +1,85 @@
+// brakvo:es
+// modulo: busqueda | searching | funciones: binaria=binary_search,lineal=linear_search,contiene_texto=contains_text,posicion_texto=text_position
+// Indices desde 0; -1 cuando no aparece. Texto sin distinguir mayusculas simple.
+
+funcion _minuscula(letra) {
+    sea mayusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZÁÉÍÓÚÜÑ"
+    sea minusculas = "abcdefghijklmnopqrstuvwxyzáéíóúüñ"
+    para i en 0..largo(mayusculas) {
+        si mayusculas[i] == letra { retorna minusculas[i] }
+    }
+    retorna letra
+}
+
+funcion _normalizar(texto_entrada) {
+    sea salida = ""
+    para i en 0..largo(texto_entrada) {
+        salida = salida + _minuscula(texto_entrada[i])
+    }
+    retorna salida
+}
+
+funcion binaria(lista_ordenada, valor) {
+    sea bajo = 0
+    sea alto = largo(lista_ordenada) - 1
+    mientras bajo <= alto {
+        sea suma = bajo + alto
+        sea medio = (suma - suma % 2) / 2
+        si lista_ordenada[medio] == valor { retorna medio }
+        si lista_ordenada[medio] < valor {
+            bajo = medio + 1
+        } sino {
+            alto = medio - 1
+        }
+    }
+    retorna -1
+}
+
+funcion lineal(lista, valor) {
+    para i en 0..largo(lista) {
+        si lista[i] == valor { retorna i }
+    }
+    retorna -1
+}
+
+funcion posicion_texto(texto_entrada, busca) {
+    sea grande = _normalizar(texto_entrada)
+    sea chico = _normalizar(busca)
+    si largo(chico) == 0 { retorna 0 }
+    sea limite = largo(grande) - largo(chico)
+    si limite < 0 { retorna -1 }
+    para i en 0..limite + 1 {
+        si grande[i..i + largo(chico)] == chico { retorna i }
+    }
+    retorna -1
+}
+
+funcion contiene_texto(texto_entrada, busca) {
+    retorna posicion_texto(texto_entrada, busca) != -1
+}
+
+sea binary_search = binaria
+sea linear_search = lineal
+sea contains_text = contiene_texto
+sea text_position = posicion_texto
+
+prueba "busqueda" {
+    afirma binaria([1, 3, 5, 7, 9], 7) == 3
+    afirma binaria([1, 3, 5, 7, 9], 1) == 0
+    afirma binaria([1, 3, 5, 7, 9], 9) == 4
+    afirma binaria([1, 3, 5], 4) == -1
+    afirma binaria([], 4) == -1
+    afirma lineal(["a", "b", "c"], "b") == 1
+    afirma lineal([1, 2], 9) == -1
+    afirma contiene_texto("Hola Puerto Rico", "puerto") == verdadero
+    afirma contiene_texto("Hola", "ADIOS") == falso
+    afirma contiene_texto("Camión", "MIÓ") == verdadero
+    afirma posicion_texto("Hola Puerto Rico", "PUERTO") == 5
+    afirma posicion_texto("abcabc", "BC") == 1
+    afirma posicion_texto("abc", "z") == -1
+    afirma posicion_texto("abc", "") == 0
+    afirma contiene_texto("ab", "abc") == falso
+    afirma binary_search([2, 4, 6], 4) == 1
+    afirma contains_text("Brakvo", "BRAK") == verdadero
+    afirma text_position("Brakvo", "kvo") == 3
+}

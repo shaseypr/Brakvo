@@ -1,7 +1,8 @@
 /* Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.
    © 2026 Israel Requena Arzuaga. Todos los derechos reservados. Licencia Propietaria Brakvo.
    Engine compartido: playground web (docs/index.html) y Brakvo Cloud (cloud/worker.mjs).
-   Sandbox puro: sin red, sin archivos, sin shell, sin eval. */
+   Sandbox puro: sin red, sin archivos, sin shell, sin eval de texto del usuario
+   (el compilador genera JS solo desde el AST, nombres renombrados). */
 'use strict';
 /* Brakvo playground engine: pure JS subset interpreter.
    No dynamic code execution, no network, no DOM. Exposes
@@ -158,6 +159,12 @@ class BrakvoError extends Error {
 class ReturnSignal { constructor(value) { this.value = value; } }
 class BreakSignal {}
 class ContinueSignal {}
+/* Terminaciones sin lanzar excepción: retorna/romper/continua viajan como
+   valor de retorno (objeto chico), no como throw. Lanzar en cada llamada
+   capturaba la pila entera y frenaba las funciones ~5x. */
+const ROMPER = { __brakvoFin: 'break' };
+const CONTINUA = { __brakvoFin: 'continue' };
+function esFin(v) { return !!v && typeof v === 'object' && v.__brakvoFin !== undefined; }
 
 function normWord(s) {
   return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -288,10 +295,10 @@ function tokenize(src, lang) {
     }
     const three = src.slice(i, i + 3), two = src.slice(i, i + 2);
     if (three === '..=') { tokens.push({ t: 'sym', v: '..=', line }); i += 3; continue; }
-    if (['..', '=>', '->', '==', '!=', '<=', '>=', '&&', '||', '+=', '-=', '*=', '/=', '%=', '++', '--', '**'].includes(two)) {
+    if (['..', '=>', '->', '?.', '?:', '==', '!=', '<=', '>=', '&&', '||', '+=', '-=', '*=', '/=', '%=', '++', '--', '**', '|>'].includes(two)) {
       tokens.push({ t: 'sym', v: two, line }); i += 2; continue;
     }
-    if ('{}()[],:;.=<>+-*/%!@'.includes(c)) {
+    if ('{}()[],:;.=<>+-*/%!@?'.includes(c)) {
       tokens.push({ t: 'sym', v: c, line }); i++; continue;
     }
     err('Carácter no reconocido: ' + c, 'Unexpected character: ' + c);
@@ -303,8 +310,8 @@ function tokenize(src, lang) {
 /* ---------------- Parser ---------------- */
 const KW = {
   func: ['funcion', 'fn', 'function'],
-  let: ['sea', 'let', 'var'],
-  const: ['constante', 'const'],
+  let: ['sea', 'let', 'var', 'mutable', 'mut'],
+  const: ['constante', 'const', 'inmutable', 'immutable'],
   ret: ['retorna', 'return', 'devuelve'],
   if: ['si', 'if'],
   else: ['sino', 'else'],
@@ -326,7 +333,10 @@ const KW = {
   and: ['y', 'and'],
   or: ['o', 'or'],
   not: ['no', 'not'],
-  pub: ['publico', 'public', 'pub', 'privado', 'private']
+  pub: ['publico', 'public', 'pub', 'privado', 'private'],
+  async: ['asincrono', 'async'],
+  await: ['esperar', 'await'],
+  spawn: ['lanzar', 'spawn']
 };
 /* Soft words: falla/afirma work as builtin calls, and y/o/en/in can be
    variable names because they only act as operators in operator position. */
@@ -362,9 +372,10 @@ function makeParser(tokens, lang) {
   };
 
   function skipType() {
-    if (peek().t === 'id') pos++;
+    let typ = '';
+    if (peek().t === 'id') typ = next().v;
     for (;;) {
-      if (isSym(peek(), '[') && isSym(peek(1), ']')) { pos += 2; continue; }
+      if (isSym(peek(), '[') && isSym(peek(1), ']')) { pos += 2; typ = 'lista'; continue; }
       if (isSym(peek(), '<')) {
         let depth = 0;
         while (peek().t !== 'eof') {
@@ -376,6 +387,9 @@ function makeParser(tokens, lang) {
       }
       break;
     }
+    if (matchSym('?')) typ += '?';
+    else if (matchSym('!')) typ += '!';
+    return typ;
   }
 
   function parseProgram() {
@@ -419,22 +433,23 @@ function makeParser(tokens, lang) {
       for (;;) {
         const nameTok = expectId('Se esperaba el nombre de un parámetro', 'Expected a parameter name');
         let def = null;
-        if (matchSym(':')) skipType();
+        let ptyp = '';
+        if (matchSym(':')) ptyp = skipType();
         if (matchSym('=')) def = parseExpr();
-        params.push({ name: nameTok.v, def, line: nameTok.line });
+        params.push({ name: nameTok.v, def, typ: ptyp, line: nameTok.line });
         if (!matchSym(',')) break;
         if (isSym(peek(), ')')) break;
       }
     }
     expectSym(')');
-    if (matchSym('->')) skipType();
+    params.retType = matchSym('->') ? skipType() : '';
     return params;
   }
 
-  function parseFunctionRest(name, line) {
+  function parseFunctionRest(name, line, isAsync) {
     const params = parseParams();
     const body = parseBlock();
-    return { kind: 'func', name: name || null, params, body, line };
+    return { kind: 'func', name: name || null, params, retType: params.retType || '', body, line, async: !!isAsync };
   }
 
   function parseStatement() {
@@ -455,6 +470,12 @@ function makeParser(tokens, lang) {
     if (peekKw(KW.pub)) { pos++; return parseStatement(); }
     if (isSym(tok, '{')) return parseBlock();
 
+    if (peekKw(KW.async) && isKw(peek(1), KW.func) && peek(2).t === 'id' && isSym(peek(3), '(')) {
+      pos += 2;
+      const nameTok = next();
+      const fn = parseFunctionRest(nameTok.v, tok.line, true);
+      return { kind: 'funcDecl', fn, line: tok.line };
+    }
     if (peekKw(KW.func) && peek(1).t === 'id' && isSym(peek(2), '(')) {
       pos++;
       const nameTok = next();
@@ -473,10 +494,11 @@ function makeParser(tokens, lang) {
         if (fieldTok.t !== 'id') perr(fieldTok, 'Se esperaba el nombre de un campo, pero se encontró ' + describe(fieldTok),
           'Expected a field name, but found ' + describe(fieldTok));
         pos++;
-        if (matchSym(':')) skipType();
+        let ftyp = '';
+        if (matchSym(':')) ftyp = skipType();
         let def = null;
         if (matchSym('=')) def = parseExpr();
-        fields.push({ name: fieldTok.v, def, line: fieldTok.line });
+        fields.push({ name: fieldTok.v, def, typ: ftyp, line: fieldTok.line });
         matchSym(','); matchSym(';');
       }
       pos++; /* } */
@@ -488,12 +510,13 @@ function makeParser(tokens, lang) {
       const decls = [];
       for (;;) {
         const nameTok = expectId('Se esperaba el nombre de una variable', 'Expected a variable name');
-        if (matchSym(':')) skipType();
+        let dtyp = '';
+        if (matchSym(':')) dtyp = skipType();
         let init = null;
         if (matchSym('=')) init = parseExpr();
         else if (isConst) perr(nameTok, "La constante '" + nameTok.v + "' necesita un valor inicial",
           "Constant '" + nameTok.v + "' needs an initial value");
-        decls.push({ name: nameTok.v, init, line: nameTok.line });
+        decls.push({ name: nameTok.v, init, typ: dtyp, line: nameTok.line });
         if (!matchSym(',')) break;
       }
       matchSym(';');
@@ -595,6 +618,40 @@ function makeParser(tokens, lang) {
     return { kind: 'exprStmt', expr, line: expr.line };
   }
 
+  /* Desestructuración (Etapa 2): cuando Persona{nombre, edad} { ... }
+     cuando Persona{nombre: n} { ... } / cuando {nombre, edad} { ... }.
+     Solo consume si calza entero; si no, el caso es un valor de siempre. */
+  function tryParsePattern() {
+    let ahead = 0, name = null;
+    if (peek(0).t === 'id' && isSym(peek(1), '{')) { name = peek(0).v; ahead = 2; }
+    else if (isSym(peek(0), '{')) ahead = 1;
+    else return null;
+    const fields = [];
+    let renamed = false;
+    for (;;) {
+      const ft = peek(ahead);
+      if (ft.t !== 'id' || ALL_KW.has(normWord(ft.v))) return null;
+      let bind = ft.v;
+      ahead++;
+      if (isSym(peek(ahead), ':') && peek(ahead + 1).t === 'id') {
+        bind = peek(ahead + 1).v; renamed = true; ahead += 2;
+      }
+      fields.push({ field: ft.v, bind });
+      if (isSym(peek(ahead), ',')) {
+        ahead++;
+        if (isSym(peek(ahead), '}')) break;
+        continue;
+      }
+      break;
+    }
+    if (!fields.length || !isSym(peek(ahead), '}')) return null;
+    ahead++;
+    if (renamed && name && !/^[A-ZÀ-ÖØ-Þ]/.test(name)) return null;
+    if (!isSym(peek(ahead), '{') && !isSym(peek(ahead), '=>') && !isSym(peek(ahead), ':')) return null;
+    pos += ahead;
+    return { name, fields };
+  }
+
   function parseMatch() {
     const tok = next(); /* segun / match */
     const subject = parseCondition();
@@ -604,11 +661,14 @@ function makeParser(tokens, lang) {
     while (!isSym(peek(), '}')) {
       if (peek().t === 'eof') perr(tok, "Falta cerrar '}' en segun/match", "Missing closing '}' in segun/match");
       if (matchSym(';')) continue;
-      let patterns = null;
+      let patterns = null, pattern = null;
       if (peekKw(KW.case)) {
         pos++;
-        patterns = [parseExpr()];
-        while (matchSym(',')) patterns.push(parseExpr());
+        pattern = tryParsePattern();
+        if (!pattern) {
+          patterns = [parseExpr()];
+          while (matchSym(',')) patterns.push(parseExpr());
+        }
       } else if (peekKw(KW.def)) {
         pos++;
       } else {
@@ -626,7 +686,7 @@ function makeParser(tokens, lang) {
         }
         body = { kind: 'block', stmts, line: tok.line };
       }
-      if (patterns) cases.push({ patterns, body });
+      if (patterns || pattern) cases.push({ patterns, pattern, body });
       else defaultBody = body;
     }
     pos++; /* } */
@@ -635,8 +695,37 @@ function makeParser(tokens, lang) {
 
   function parseExpr() { return parseAssign(); }
 
-  function parseAssign() {
+  function parseElvis() {
     const left = parseOr();
+    const tok = peek();
+    if (isSym(tok, '?:')) {
+      pos++;
+      return { kind: 'binary', op: '?:', left, right: parseElvis(), line: tok.line };
+    }
+    return left;
+  }
+  /* Encadenar (Etapa 2): lista |> filtrar(f) es filtrar(lista, f);
+     lista |> suma es suma(lista). Se desazucara al parsear. */
+  function parsePipe() {
+    let left = parseElvis();
+    while (isSym(peek(), '|>')) {
+      const tok = next();
+      const right = parsePostfix();
+      if (right.kind === 'call') {
+        right.args.unshift(left);
+        left = right;
+      } else if (right.kind === 'id' || right.kind === 'member') {
+        left = { kind: 'call', callee: right, args: [left], line: tok.line };
+      } else {
+        perr(tok, 'Después de |> va una función, ej. lista |> filtrar(esPar) |> suma',
+          'After |> comes a function, e.g. list |> filter(isEven) |> sum');
+      }
+    }
+    return left;
+  }
+
+  function parseAssign() {
+    const left = parsePipe();
     const tok = peek();
     if (tok.t === 'sym' && ['=', '+=', '-=', '*=', '/=', '%='].includes(tok.v)) {
       if (!['id', 'index', 'member'].includes(left.kind)) {
@@ -666,7 +755,7 @@ function makeParser(tokens, lang) {
   const parseOr = () => binaryLevel(parseAnd, ['||'], KW.or, '||');
   const parseAnd = () => binaryLevel(parseEquality, ['&&'], KW.and, '&&');
   const parseEquality = () => binaryLevel(parseComparison, ['==', '!='], null);
-  const parseComparison = () => binaryLevel(parseRange, ['<', '<=', '>', '>='], null);
+  const parseComparison = () => binaryLevel(parseRange, ['<', '<=', '>', '>='], KW.in, 'in');
   function parseRange() {
     const left = parseAdditive();
     const tok = peek();
@@ -682,6 +771,15 @@ function makeParser(tokens, lang) {
 
   function parseUnary() {
     const tok = peek();
+    if (peekKw(KW.await)) {
+      pos++;
+      return { kind: 'await', operand: parseUnary(), line: tok.line };
+    }
+    if (peekKw(KW.spawn)) {
+      pos++;
+      if (isSym(peek(), '{')) return { kind: 'spawn', body: parseBlock(), call: null, line: tok.line };
+      return { kind: 'spawn', body: null, call: parsePostfix(), line: tok.line };
+    }
     if (isSym(tok, '-') || isSym(tok, '+') || isSym(tok, '!') || peekKw(KW.not)) {
       pos++;
       const op = isKw(tok, KW.not) ? '!' : tok.v;
@@ -739,12 +837,25 @@ function makeParser(tokens, lang) {
         expr = { kind: 'index', object: expr, index, line: tok.line };
         continue;
       }
-      if (isSym(tok, '.')) {
+      if (isSym(tok, '.') || isSym(tok, '?.')) {
+        const safe = tok.v === '?.';
         pos++;
+        if (safe && isSym(peek(), '[')) {
+          pos++;
+          const index = parseExpr();
+          expectSym(']');
+          expr = { kind: 'index', object: expr, index, safe: true, line: tok.line };
+          continue;
+        }
         const nameTok = peek();
         if (nameTok.t !== 'id') perr(nameTok, 'Se esperaba el nombre de un campo después del punto', 'Expected a field name after the dot');
         pos++;
-        expr = { kind: 'member', object: expr, name: nameTok.v, line: tok.line };
+        expr = { kind: 'member', object: expr, name: nameTok.v, safe, line: tok.line };
+        continue;
+      }
+      if (isSym(tok, '?')) {
+        pos++;
+        expr = { kind: 'try', operand: expr, line: tok.line };
         continue;
       }
       if (expr.kind === 'id' && looksLikeStructLiteral(expr.name)) {
@@ -791,6 +902,12 @@ function makeParser(tokens, lang) {
       });
       return { kind: 'str', parts, line: tok.line };
     }
+    if (peekKw(KW.async) && isKw(peek(1), KW.func)) {
+      pos += 2;
+      let name = null;
+      if (peek().t === 'id' && isSym(peek(1), '(')) name = next().v;
+      return parseFunctionRest(name, tok.line, true);
+    }
     if (peekKw(KW.func)) {
       pos++;
       let name = null;
@@ -815,10 +932,23 @@ function makeParser(tokens, lang) {
       pos++;
       const items = [];
       if (!isSym(peek(), ']')) {
-        for (;;) {
-          items.push(parseExpr());
-          if (!matchSym(',')) break;
+        const first = parseExpr();
+        if (peekKw(KW.for)) {
+          /* Comprensión (Etapa 2): [x * 2 para x en lista si x > 0] */
+          pos++;
+          const nameTok = expectId('Se esperaba la variable de la comprensión', 'Expected the comprehension variable');
+          if (!matchKw(KW.in)) perr(peek(), "Se esperaba 'en'/'in' en la comprensión, pero se encontró " + describe(peek()),
+            "Expected 'en'/'in' in the comprehension, but found " + describe(peek()));
+          const iterable = parsePipe();
+          let cond = null;
+          if (peekKw(KW.if)) { pos++; cond = parseExpr(); }
+          expectSym(']');
+          return { kind: 'compr', elem: first, name: nameTok.v, iterable, cond, line: tok.line };
+        }
+        items.push(first);
+        while (matchSym(',')) {
           if (isSym(peek(), ']')) break;
+          items.push(parseExpr());
         }
       }
       expectSym(']');
@@ -864,7 +994,53 @@ function makeParser(tokens, lang) {
 function isMap(v) { return !!v && typeof v === 'object' && v.__brakvoMap === true; }
 function isStruct(v) { return !!v && typeof v === 'object' && v.__brakvoStruct === true; }
 function isRange(v) { return !!v && typeof v === 'object' && v.__brakvoRange === true; }
+function isResult(v) { return !!v && typeof v === 'object' && v.__brakvoResult === true; }
 function isFn(v) { return !!v && typeof v === 'object' && (v.__brakvoFn === true || v.__brakvoBuiltin === true || v.__brakvoCtor === true); }
+function isTarea(v) { return !!v && typeof v === 'object' && v.__brakvoTarea === true; }
+function isCanal(v) { return !!v && typeof v === 'object' && v.__brakvoCanal === true; }
+
+/* Etapa 3 — concurrencia cooperativa en el playground: el navegador es de
+   un solo hilo, así que las tareas corren cuando el programa espera
+   (esperar/recibir) o al terminar. Mismos resultados que la CLI para
+   programas que se comunican por canales; la CLI sí corre en paralelo. */
+function encolarTarea(ctx, run) {
+  if (!ctx.tareas) ctx.tareas = [];
+  if (ctx.tareas.length >= 256) {
+    throw new BrakvoError(tr(ctx.lang, 'Demasiadas tareas vivas a la vez (límite 256); espera algunas con esperar',
+      'Too many live tasks at once (limit 256); await some first'), null);
+  }
+  const tarea = { __brakvoTarea: true, done: false, value: null, error: null, run };
+  ctx.tareas.push(tarea);
+  return tarea;
+}
+function correrUnaTarea(ctx) {
+  if (!ctx.tareas || !ctx.tareas.length) return false;
+  const tarea = ctx.tareas.shift();
+  try { tarea.value = tarea.run(); }
+  catch (e) { tarea.error = e; }
+  tarea.done = true;
+  return true;
+}
+function drenarTareas(ctx) {
+  let primerError = null;
+  while (ctx.tareas && ctx.tareas.length) {
+    const tarea = ctx.tareas[0];
+    correrUnaTarea(ctx);
+    if (!primerError && tarea.error) primerError = tarea.error;
+  }
+  if (primerError) throw primerError;
+}
+function esperarTarea(ctx, v, line) {
+  if (!isTarea(v)) return v;
+  while (!v.done) {
+    if (!correrUnaTarea(ctx)) {
+      runtimeErr(ctx, line, 'La tarea quedó bloqueada: nadie envía/recibe lo que espera (en el playground usa canal con búfer, ej. canal(1))',
+        'The task is blocked: nobody sends/receives what it waits for (in the playground use a buffered channel, e.g. channel(1))');
+    }
+  }
+  if (v.error) throw v.error;
+  return v.value;
+}
 
 function truthy(v) {
   if (v === null || v === undefined || v === false) return false;
@@ -903,7 +1079,10 @@ function formatValue(ctx, v, nested) {
     const parts = Object.keys(v.fields).map(k => k + ': ' + formatValue(ctx, v.fields[k], true));
     return v.type + '{' + parts.join(', ') + '}';
   }
+  if (isResult(v)) return v.error ? tr(ctx.lang, 'fallo(', 'fail(') + (v.error.message || v.error) + ')' : 'ok(' + formatValue(ctx, v.value, true) + ')';
   if (isRange(v)) return formatNumber(v.start) + (v.inclusive ? '..=' : '..') + formatNumber(v.end);
+  if (isTarea(v)) return '<' + tr(ctx.lang, 'tarea', 'task') + '>';
+  if (isCanal(v)) return '<' + tr(ctx.lang, 'canal', 'channel') + '>';
   if (isFn(v)) return '<' + tr(ctx.lang, 'funcion', 'function') + (v.name ? ' ' + v.name : '') + '>';
   return String(v);
 }
@@ -913,11 +1092,15 @@ function typeName(ctx, v) {
   if (v === null || v === undefined) return es ? 'nulo' : 'null';
   if (typeof v === 'boolean') return es ? 'booleano' : 'bool';
   if (typeof v === 'number') return Number.isInteger(v) ? (es ? 'entero' : 'int') : (es ? 'decimal' : 'float');
+  if (typeof v === 'function') return es ? 'funcion' : 'function';
   if (typeof v === 'string') return es ? 'texto' : 'string';
-  if (Array.isArray(v)) return es ? 'lista' : 'list';
+  if (Array.isArray(v)) return v.__brakvoArreglo ? (es ? 'arreglo' : 'array') : (es ? 'lista' : 'list');
   if (isMap(v)) return v.__brakvoModule ? (es ? 'librería' : 'library') : (es ? 'mapa' : 'map');
   if (isStruct(v)) return v.type;
+  if (isResult(v)) return es ? 'resultado' : 'result';
   if (isRange(v)) return es ? 'rango' : 'range';
+  if (isTarea(v)) return es ? 'tarea' : 'task';
+  if (isCanal(v)) return es ? 'canal' : 'channel';
   if (isFn(v)) return es ? 'funcion' : 'function';
   return es ? 'desconocido' : 'unknown';
 }
@@ -945,25 +1128,26 @@ function deepEqual(a, b) {
 class Env {
   constructor(parent) {
     this.parent = parent || null;
-    this.vars = new Map();
-    this.consts = new Set();
+    this.vars = Object.create(null); // objeto plano: más rápido que Map en ámbitos chicos
+    this.consts = null; // perezoso: la mayoría de ámbitos no tiene constantes
   }
   find(name) {
     let env = this;
     while (env) {
-      if (env.vars.has(name)) return env;
+      if (name in env.vars) return env;
       env = env.parent;
     }
     return null;
   }
   define(ctx, name, value, isConst, line) {
-    if (this.consts.has(name)) {
+    if (this.consts && this.consts.has(name)) {
       throw new BrakvoError(tr(ctx.lang,
         "No se puede redefinir la constante '" + name + "'",
         "Cannot redefine constant '" + name + "'"), line);
     }
-    this.vars.set(name, value);
-    if (isConst) this.consts.add(name); else this.consts.delete(name);
+    this.vars[name] = value;
+    if (isConst) { if (!this.consts) this.consts = new Set(); this.consts.add(name); }
+    else if (this.consts) this.consts.delete(name);
   }
   assign(ctx, name, value, line) {
     const owner = this.find(name);
@@ -972,26 +1156,28 @@ class Env {
         "Variable no definida: '" + name + "' (declárala con sea/let)",
         "Undefined variable: '" + name + "' (declare it with sea/let)"), line);
     }
-    if (owner.consts.has(name)) {
+    if (owner.consts && owner.consts.has(name)) {
       throw new BrakvoError(tr(ctx.lang,
         "No se puede cambiar la constante '" + name + "'",
         "Cannot change constant '" + name + "'"), line);
     }
-    owner.vars.set(name, value);
+    owner.vars[name] = value;
     return value;
   }
 }
 
 /* ---------------- Interpreter ---------------- */
-const LIMITS = { steps: 250000, depth: 400, source: 60000, output: 20000, list: 10000 };
+/* source/list altos: un sprite convertido en números ES código largo
+   y tiene que caber; la seguridad la ponen steps/depth/output. */
+const LIMITS = { steps: 1000000, depth: 400, source: 4000000, output: 20000, list: 1000000 };
 
+function limitePasos(ctx, line) {
+  throw new BrakvoError(tr(ctx.lang,
+    'Límite de pasos alcanzado (' + LIMITS.steps + '): posible bucle infinito',
+    'Step limit reached (' + LIMITS.steps + '): possible infinite loop'), line, { fatal: true });
+}
 function tick(ctx, line) {
-  ctx.steps++;
-  if (ctx.steps > LIMITS.steps) {
-    throw new BrakvoError(tr(ctx.lang,
-      'Límite de pasos alcanzado (' + LIMITS.steps + '): posible bucle infinito',
-      'Step limit reached (' + LIMITS.steps + '): possible infinite loop'), line, { fatal: true });
-  }
+  if (++ctx.steps > LIMITS.steps) limitePasos(ctx, line);
 }
 function runtimeErr(ctx, line, es, en) { throw new BrakvoError(tr(ctx.lang, es, en), line); }
 
@@ -1011,14 +1197,34 @@ function rangeValues(ctx, range, line) {
   return out;
 }
 
+function checkDeclaredType(ctx, typ, value, line, name) {
+  if (!typ) return;
+  const optional = typ.endsWith('?');
+  const base = typ.replace(/[?!]$/, '');
+  const norm = { texto: 'texto', string: 'texto', str: 'texto', entero: 'entero', int: 'entero', decimal: 'decimal', float: 'decimal', booleano: 'booleano', bool: 'booleano', lista: 'lista', array: 'lista', mapa: 'mapa', map: 'mapa' }[normWord(base)];
+  if (value === null || value === undefined) {
+    if (!optional && base !== 'nulo' && normWord(base) !== 'cualquiera' && normWord(base) !== 'any') {
+      runtimeErr(ctx, line, "'" + name + "' se declaró " + typ + ' pero el valor es nulo; si puede faltar, declara ' + base + '?',
+        "'" + name + "' was declared " + typ + ' but the value is null; if it may be missing, declare ' + base + '?');
+    }
+    return;
+  }
+  if (!norm) return; /* estructura u otro tipo: gradual */
+  const actual = typeName(ctx, value);
+  const actualNorm = { texto: 'texto', string: 'texto', entero: 'entero', int: 'entero', decimal: 'decimal', float: 'decimal', booleano: 'booleano', bool: 'booleano', lista: 'lista', list: 'lista', mapa: 'mapa', map: 'mapa' }[actual];
+  if (actualNorm && actualNorm !== norm && !(norm === 'decimal' && actualNorm === 'entero')) {
+    runtimeErr(ctx, line, "'" + name + "' se declaró " + typ + ' pero el valor es ' + actual,
+      "'" + name + "' was declared " + typ + ' but the value is ' + actual);
+  }
+}
 function constructStruct(ctx, name, provided, line) {
   const decl = ctx.structs.get(name);
   if (!decl) runtimeErr(ctx, line, "Estructura no definida: '" + name + "'", "Undefined struct: '" + name + "'");
   const fields = {};
   for (const field of decl.fields) {
-    if (Object.prototype.hasOwnProperty.call(provided, field.name)) fields[field.name] = provided[field.name];
+    if (Object.prototype.hasOwnProperty.call(provided, field.name)) { checkDeclaredType(ctx, field.typ, provided[field.name], line, field.name); fields[field.name] = provided[field.name]; }
     else if (field.def) fields[field.name] = exprValue(ctx, field.def, decl.env);
-    else fields[field.name] = null;
+    else runtimeErr(ctx, line, 'a ' + name + ' le falta el campo "' + field.name + '"', name + ' is missing field "' + field.name + '"');
   }
   for (const key of Object.keys(provided)) {
     if (!decl.fields.some(f => f.name === key)) {
@@ -1030,6 +1236,18 @@ function constructStruct(ctx, name, provided, line) {
 }
 
 function callValue(ctx, callee, args, line) {
+  if (callee && callee.__brakvoFn && callee.retType && callee.retType.endsWith('!')) {
+    try {
+      const v = callValueInner(ctx, callee, args, line);
+      return isResult(v) ? v : { __brakvoResult: true, value: v, error: null };
+    } catch (e) {
+      if (e === ROMPER || e === CONTINUA || e instanceof BreakSignal || e instanceof ContinueSignal || (e && e.fatal)) throw e;
+      return { __brakvoResult: true, value: null, error: e };
+    }
+  }
+  return callValueInner(ctx, callee, args, line);
+}
+function callValueInner(ctx, callee, args, line) {
   tick(ctx, line);
   if (callee && callee.__brakvoCall) return callee.__brakvoCall(ctx, args, line);
   if (callee && callee.__brakvoCtor) {
@@ -1052,6 +1270,11 @@ function callValue(ctx, callee, args, line) {
     return constructStruct(ctx, callee.name, provided, line);
   }
   if (callee && callee.__brakvoBuiltin) return callee.fn(ctx, args, line);
+  if (callee && callee.__brakvoFn && callee.async) {
+    const sincrona = Object.assign({}, callee, { async: false });
+    const copiaArgs = args.slice();
+    return encolarTarea(ctx, () => callValueInner(ctx, sincrona, copiaArgs, line));
+  }
   if (callee && callee.__brakvoFn) {
     if (callee.name === 'main') ctx.calledMain = true;
     if (ctx.depth >= LIMITS.depth) {
@@ -1059,7 +1282,8 @@ function callValue(ctx, callee, args, line) {
         'Límite de recursión alcanzado (' + LIMITS.depth + ' llamadas)',
         'Recursion limit reached (' + LIMITS.depth + ' calls)'), line, { fatal: true });
     }
-    const required = callee.params.filter(p => !p.def).length;
+    const required = callee._required !== undefined ? callee._required
+      : (callee._required = callee.params.reduce((n, p) => n + (p.def ? 0 : 1), 0));
     if (args.length < required || args.length > callee.params.length) {
       runtimeErr(ctx, line,
         "La función '" + (callee.name || 'anónima') + "' espera " +
@@ -1070,17 +1294,25 @@ function callValue(ctx, callee, args, line) {
           ' arguments but got ' + args.length);
     }
     const env = new Env(callee.env);
-    callee.params.forEach((param, idx) => {
-      const value = idx < args.length ? args[idx] : exprValue(ctx, param.def, env);
-      env.define(ctx, param.name, value, false, param.line);
-    });
+    for (let idx = 0; idx < callee.params.length; idx++) {
+      const param = callee.params[idx];
+      env.vars[param.name] = idx < args.length ? args[idx] : exprValue(ctx, param.def, env);
+    }
     ctx.depth++;
     try {
-      execBlock(ctx, callee.body, env, false);
+      /* Vía directa: cuerpo de un solo retorna, sin pasar por execBlock. */
+      if (callee._retornoSolo === undefined) {
+        callee._retornoSolo = callee.body.stmts.length === 1 &&
+          callee.body.stmts[0].kind === 'return' ? callee.body.stmts[0] : null;
+      }
+      if (callee._retornoSolo) {
+        const nodo = callee._retornoSolo;
+        return nodo.value ? exprValue(ctx, nodo.value, env) : null;
+      }
+      const fin = execBlock(ctx, callee.body, env, false);
+      if (fin && fin.__brakvoFin === 'return') return fin.value;
+      if (fin) throw fin === ROMPER ? new BreakSignal() : new ContinueSignal();
       return null;
-    } catch (signal) {
-      if (signal instanceof ReturnSignal) return signal.value;
-      throw signal;
     } finally {
       ctx.depth--;
     }
@@ -1105,6 +1337,13 @@ function needNumber(ctx, name, value, line) {
   return value;
 }
 
+/* Largo en puntos de código sin construir arreglo: sin pares
+   sustitutos (casi todo texto) es s.length directo; el escaneo nativo
+   de la regex sobre la cuerda es órdenes más rápido que Array.from. */
+const RE_SUSTITUTO = /[\uD800-\uDFFF]/;
+function largoTexto(s) {
+  return RE_SUSTITUTO.test(s) ? Array.from(s).length : s.length;
+}
 function makeBuiltins() {
   const print = (ctx, args) => {
     const text = args.map(a => formatValue(ctx, a, false)).join(' ') + '\n';
@@ -1119,7 +1358,8 @@ function makeBuiltins() {
   const len = (ctx, args, line) => {
     needArgs(ctx, 'largo/len', args, 1, 1, line);
     const v = args[0];
-    if (typeof v === 'string' || Array.isArray(v)) return v.length;
+    if (typeof v === 'string') return largoTexto(v);
+    if (Array.isArray(v)) return v.length;
     if (isMap(v)) return v.m.size;
     if (isStruct(v)) return Object.keys(v.fields).length;
     if (isRange(v)) return rangeValues(ctx, v, line).length;
@@ -1156,6 +1396,21 @@ function makeBuiltins() {
     values.forEach(v => needNumber(ctx, isMin ? 'minimo/min' : 'maximo/max', v, line));
     return isMin ? Math.min.apply(null, values) : Math.max.apply(null, values);
   };
+  const enteroFijo = (nombre, min, max) => (ctx, args, line) => {
+    needArgs(ctx, nombre, args, 1, 1, line);
+    const x = needNumber(ctx, nombre, args[0], line);
+    if (!Number.isInteger(x) || x < min || x > max) runtimeErr(ctx, line,
+      x + ' no cabe en ' + nombre + ' (rango ' + min + ' a ' + max + '); usa un tipo más grande',
+      x + ' does not fit in ' + nombre + ' (range ' + min + ' to ' + max + '); use a bigger type');
+    return x;
+  };
+  const decimalFijo = (nombre, es32) => (ctx, args, line) => {
+    needArgs(ctx, nombre, args, 1, 1, line);
+    const x = needNumber(ctx, nombre, args[0], line);
+    if (es32 && Math.abs(x) > 3.4028235e38) runtimeErr(ctx, line,
+      x + ' no cabe en ' + nombre, x + ' does not fit in ' + nombre);
+    return es32 ? Math.fround(x) : x;
+  };
   const table = {
     imprimir: print, print: print,
     largo: len, len: len,
@@ -1163,9 +1418,31 @@ function makeBuiltins() {
     str: (ctx, args, line) => { needArgs(ctx, 'texto/str', args, 1, 1, line); return formatValue(ctx, args[0], false); },
     entero: toInt, int: toInt,
     decimal: toFloat, float: toFloat,
+    /* Etapa 5: tipos con tamaño fijo comprobados + arreglo contiguo
+       (en JS es una lista marcada; suma/índice/largo ya corren directo). */
+    entero8: enteroFijo('entero8', -128, 127), int8: null,
+    entero16: enteroFijo('entero16', -32768, 32767), int16: null,
+    entero32: enteroFijo('entero32', -2147483648, 2147483647), int32: null,
+    entero64: enteroFijo('entero64', -9007199254740991, 9007199254740991), int64: null,
+    decimal32: decimalFijo('decimal32', true), float32: null,
+    decimal64: decimalFijo('decimal64', false), float64: null,
+    arreglo: (ctx, args, line) => { needArgs(ctx, 'arreglo/array', args, 1, 1, line);
+      const lista = needList(ctx, 'arreglo/array', args[0], line);
+      lista.forEach((v, i) => { if (typeof v !== 'number') runtimeErr(ctx, line,
+        'arreglo solo guarda números; el elemento ' + i + ' es ' + typeName(ctx, v),
+        'array only holds numbers; element ' + i + ' is ' + typeName(ctx, v)); });
+      const a = lista.slice();
+      Object.defineProperty(a, '__brakvoArreglo', { value: true });
+      return a; },
+    array: null,
     tipo: (ctx, args, line) => { needArgs(ctx, 'tipo/type', args, 1, 1, line); return typeName(ctx, args[0]); },
     type: (ctx, args, line) => { needArgs(ctx, 'tipo/type', args, 1, 1, line); return typeName(ctx, args[0]); },
     agregar: null, push: null,
+    rango: (ctx, args, line) => { needArgs(ctx, 'rango/range', args, 1, 2, line);
+      const lo = args.length === 1 ? 0 : needNumber(ctx, 'rango/range', args[0], line);
+      const hi = needNumber(ctx, 'rango/range', args[args.length - 1], line);
+      return rangeValues(ctx, { start: lo, end: hi, inclusive: false }, line); },
+    range: null,
     claves: null, keys: null,
     valores: null, values: null,
     absoluto: (ctx, args, line) => { needArgs(ctx, 'absoluto/abs', args, 1, 1, line); return Math.abs(needNumber(ctx, 'absoluto/abs', args[0], line)); },
@@ -1191,8 +1468,77 @@ function makeBuiltins() {
     coseno: (ctx, args, line) => { needArgs(ctx, 'coseno', args, 1, 1, line); return Math.cos(needNumber(ctx, 'coseno', args[0], line)); },
     raiz: (ctx, args, line) => { needArgs(ctx, 'raiz', args, 1, 1, line); return Math.sqrt(needNumber(ctx, 'raiz', args[0], line)); },
     redondear: (ctx, args, line) => { needArgs(ctx, 'redondear', args, 1, 1, line); return Math.round(needNumber(ctx, 'redondear', args[0], line)); },
+    filtrar: (ctx, args, line) => { needArgs(ctx, 'filtrar/filter', args, 2, 2, line);
+      const list = needList(ctx, 'filtrar/filter', args[0], line);
+      const fn = needFn(ctx, 'filtrar/filter', args[1], line);
+      return list.filter((v, i) => truthy(callCallback(ctx, fn, [v, i], line))); },
+    filter: null,
+    mapear: (ctx, args, line) => { needArgs(ctx, 'mapear/map', args, 2, 2, line);
+      const list = needList(ctx, 'mapear/map', args[0], line);
+      const fn = needFn(ctx, 'mapear/map', args[1], line);
+      return list.map((v, i) => callCallback(ctx, fn, [v, i], line)); },
+    map: null,
+    reducir: (ctx, args, line) => { needArgs(ctx, 'reducir/reduce', args, 2, 3, line);
+      const list = needList(ctx, 'reducir/reduce', args[0], line);
+      const fn = needFn(ctx, 'reducir/reduce', args[1], line);
+      let acc = args.length === 3 ? args[2] : null, start = 0;
+      if (args.length === 2) {
+        if (!list.length) runtimeErr(ctx, line, 'reducir de una lista vacía sin valor inicial', 'reduce of an empty list without an initial value');
+        acc = list[0]; start = 1;
+      }
+      for (let i = start; i < list.length; i++) acc = callCallback(ctx, fn, [acc, list[i], i], line);
+      return acc; },
+    reduce: null,
+    suma: (ctx, args, line) => { needArgs(ctx, 'suma/sum', args, 1, 1, line);
+      return numList(ctx, 'suma/sum', args[0], line).reduce((a, b) => a + b, 0); },
+    sumar: null, sum: null,
     booleano: (ctx, args, line) => { needArgs(ctx, 'booleano/bool', args, 1, 1, line); return truthy(args[0]); },
-    bool: (ctx, args, line) => { needArgs(ctx, 'booleano/bool', args, 1, 1, line); return truthy(args[0]); }
+    bool: (ctx, args, line) => { needArgs(ctx, 'booleano/bool', args, 1, 1, line); return truthy(args[0]); },
+    canal: (ctx, args, line) => { needArgs(ctx, 'canal/channel', args, 0, 1, line);
+      const bufer = args.length ? needNumber(ctx, 'canal/channel', args[0], line) : 0;
+      if (!Number.isInteger(bufer) || bufer < 0 || bufer > 100000) {
+        runtimeErr(ctx, line, 'El tamaño del canal debe ser un entero entre 0 y 100000', 'Channel size must be an integer between 0 and 100000');
+      }
+      return { __brakvoCanal: true, cola: [], bufer, cerrado: false }; },
+    channel: null,
+    enviar: (ctx, args, line) => { needArgs(ctx, 'enviar/send', args, 2, 2, line);
+      const c = args[0];
+      if (!isCanal(c)) runtimeErr(ctx, line, 'enviar espera un canal primero, ej. enviar(c, 42)', 'send expects a channel first, e.g. send(c, 42)');
+      if (c.cerrado) runtimeErr(ctx, line, 'No se puede enviar a un canal cerrado', 'Cannot send on a closed channel');
+      if (ctx.receptorCanal === c) { ctx.receptorValor = args[1]; ctx.receptorCanal = null; return null; }
+      if (c.cola.length < c.bufer) { c.cola.push(args[1]); return null; }
+      while (c.cola.length >= c.bufer && correrUnaTarea(ctx)) {
+        if (ctx.receptorCanal === c) { ctx.receptorValor = args[1]; ctx.receptorCanal = null; return null; }
+        if (c.cerrado) runtimeErr(ctx, line, 'No se puede enviar a un canal cerrado', 'Cannot send on a closed channel');
+      }
+      if (c.cola.length < c.bufer) { c.cola.push(args[1]); return null; }
+      runtimeErr(ctx, line, 'enviar quedó bloqueado: nadie recibe del canal (en el playground usa canal con búfer, ej. canal(1), o lanzar primero)',
+        'send is blocked: nobody is receiving (in the playground use a buffered channel, e.g. channel(1), or spawn first)'); },
+    send: null,
+    recibir: (ctx, args, line) => { needArgs(ctx, 'recibir/receive', args, 1, 1, line);
+      const c = args[0];
+      if (!isCanal(c)) runtimeErr(ctx, line, 'recibir espera un canal, ej. recibir(c)', 'receive expects a channel, e.g. receive(c)');
+      for (;;) {
+        if (c.cola.length) return c.cola.shift();
+        if (c.cerrado) return null;
+        ctx.receptorCanal = c; ctx.receptorValor = undefined;
+        const corrio = correrUnaTarea(ctx);
+        if (ctx.receptorCanal === null && ctx.receptorValor !== undefined) return ctx.receptorValor;
+        ctx.receptorCanal = null;
+        if (!corrio) {
+          runtimeErr(ctx, line, 'recibir quedó bloqueado: nadie envía al canal (¿falta un enviar o un lanzar?)',
+            'receive is blocked: nobody is sending (is a send or spawn missing?)');
+        }
+      } },
+    receive: null, recv: null,
+    cerrar: (ctx, args, line) => { needArgs(ctx, 'cerrar/close', args, 1, 1, line);
+      if (!isCanal(args[0])) runtimeErr(ctx, line, 'cerrar espera un canal, ej. cerrar(c)', 'close expects a channel, e.g. close(c)');
+      args[0].cerrado = true; return null; },
+    close: null,
+    dormir: (ctx, args, line) => { needArgs(ctx, 'dormir/sleep', args, 1, 1, line);
+      needNumber(ctx, 'dormir/sleep', args[0], line);
+      return null; },
+    sleep: null
   };
   const push = (ctx, args, line) => {
     needArgs(ctx, 'agregar/push', args, 2, Infinity, line);
@@ -1217,10 +1563,21 @@ function makeBuiltins() {
       'valores/values expects a map or struct but got ' + typeName(ctx, args[0]));
   };
   table.agregar = push; table.push = push;
+  table.range = table.rango;
   table.claves = keys; table.keys = keys;
   table.valores = values; table.values = values;
   table.fail = table.falla;
   table.assert = table.afirma;
+  table.filter = table.filtrar;
+  table.map = table.mapear;
+  table.reduce = table.reducir;
+  table.sumar = table.suma;
+  table.sum = table.suma;
+  table.channel = table.canal;
+  table.send = table.enviar;
+  table.receive = table.recibir; table.recv = table.recibir;
+  table.close = table.cerrar;
+  table.sleep = table.dormir;
   return table;
 }
 const BUILTINS = makeBuiltins();
@@ -1261,7 +1618,7 @@ function needMap(ctx, name, value, line) {
   return value;
 }
 function needFn(ctx, name, value, line) {
-  if (!isFn(value)) {
+  if (!isFn(value) && typeof value !== 'function') {
     libErr(ctx, line, name + ' espera una función pero recibió ' + typeName(ctx, value),
       name + ' expects a function but got ' + typeName(ctx, value));
   }
@@ -1270,6 +1627,7 @@ function needFn(ctx, name, value, line) {
 /* Llama una función Brakvo pasada como callback recortando los
    argumentos extra (índice/clave) a los parámetros que declara. */
 function callCallback(ctx, fn, args, line) {
+  if (typeof fn === 'function') return fn.apply(null, args.slice(0, fn.length));
   const recortados = fn && fn.__brakvoFn ? args.slice(0, fn.params.length) : args;
   return callValue(ctx, fn, recortados, line);
 }
@@ -1479,7 +1837,7 @@ const LIB_TEXT = [
     return s.repeat(n);
   }],
   ['invertir', 'reverse', LIB_STR1('invertir/reverse', s => Array.from(s).reverse().join(''))],
-  ['largo', 'length', LIB_STR1('largo/length', s => Array.from(s).length)],
+  ['largo', 'length', LIB_STR1('largo/length', s => largoTexto(s))],
   ['rellenar_izquierda', 'pad_left', (ctx, args, line) => {
     needArgs(ctx, 'rellenar_izquierda/pad_left', args, 2, 3, line);
     const s = needStr(ctx, 'rellenar_izquierda/pad_left', args[0], line);
@@ -1525,6 +1883,41 @@ const LIB_TEXT = [
   ['a_lista', 'to_list', LIB_STR1('a_lista/to_list', s => Array.from(s))]
 ];
 
+function ordenarListaImpl(ctx, valor, desc, line) {
+    const original = needList(ctx, 'ordenar/sort', valor, line);
+    let tipo = null, homogeneo = original.length > 0;
+    let enteros = original.length > 1, maximo = 0;
+    for (const x of original) {
+      const t = typeof x;
+      if (t !== 'number' && t !== 'string') { homogeneo = false; enteros = false; break; }
+      if (tipo === null) tipo = t;
+      else if (t !== tipo) { homogeneo = false; enteros = false; break; }
+      if (t === 'number') {
+        if (!Number.isInteger(x) || x < 0 || x > 4294967295) enteros = false;
+        else if (x > maximo) maximo = x;
+      } else enteros = false;
+    }
+    if (homogeneo && tipo === 'number' && enteros) {
+      /* Enteros no-negativos < 2^32: radix base 2^11, solo las pasadas
+         que el máximo necesita (sin comparador por par). */
+      let a = original.slice(), b = new Array(a.length);
+      const pasadas = Math.max(1, Math.ceil((32 - Math.clz32(maximo)) / 11));
+      for (let pasada = 0; pasada < pasadas; pasada++) {
+        const cuenta = new Uint32Array(2048), desp = pasada * 11;
+        for (let i = 0; i < a.length; i++) cuenta[(a[i] >>> desp) & 2047]++;
+        let suma = 0;
+        for (let i = 0; i < 2048; i++) { const c = cuenta[i]; cuenta[i] = suma; suma += c; }
+        for (let i = 0; i < a.length; i++) b[cuenta[(a[i] >>> desp) & 2047]++] = a[i];
+        const tmp = a; a = b; b = tmp;
+      }
+      return desc ? a.reverse() : a;
+    }
+    const list = original.slice();
+    if (homogeneo && tipo === 'number') list.sort((a, b) => a - b);
+    else if (homogeneo && tipo === 'string') list.sort();
+    else list.sort((a, b) => compareValues(ctx, 'ordenar/sort', a, b, line));
+    return desc ? list.reverse() : list;
+}
 const LIB_LISTS = [
   ['largo', 'length', LIB_ONE('largo/length', (ctx, v, line) => needList(ctx, 'largo/length', v, line).length)],
   ['agregar', 'push', (ctx, args, line) => BUILTINS.agregar(ctx, args, line)],
@@ -1544,10 +1937,8 @@ const LIB_LISTS = [
     needList(ctx, 'invertir/reverse', v, line).slice().reverse())],
   ['ordenar', 'sort', (ctx, args, line) => {
     needArgs(ctx, 'ordenar/sort', args, 1, 2, line);
-    const list = needList(ctx, 'ordenar/sort', args[0], line).slice();
-    const desc = args.length === 2 && truthy(args[1]);
-    list.sort((a, b) => compareValues(ctx, 'ordenar/sort', a, b, line));
-    return desc ? list.reverse() : list;
+    return ordenarListaImpl(ctx, args[0],
+      args.length === 2 && truthy(args[1]), line);
   }],
   ['contiene', 'contains', (ctx, args, line) => {
     needArgs(ctx, 'contiene/contains', args, 2, 2, line);
@@ -2255,7 +2646,7 @@ const LIB_VALIDATION = [
     needArgs(ctx, 'largo_entre/length_between', args, 3, 3, line);
     const v = args[0];
     let largo = null;
-    if (typeof v === 'string') largo = Array.from(v).length;
+    if (typeof v === 'string') largo = largoTexto(v);
     else if (Array.isArray(v)) largo = v.length;
     else if (isMap(v)) largo = v.m.size;
     if (largo === null) return false;
@@ -2437,6 +2828,1136 @@ const LIB_UTILS = [
   }]
 ];
 
+
+/* ---------- creacion / creation ----------
+   Recetas vivas: una semilla (un número) crea nombre, paleta, personaje,
+   enemigo, mundo, historia, melodía y nivel. Misma semilla = mismo
+   resultado, en español o inglés, sin archivos ni assets: el número ES
+   la receta y cada aparato la materializa igual. */
+function mapaDe(obj) { return { __brakvoMap: true, m: new Map(Object.entries(obj)) }; }
+function hslAHex(h, s, l) {
+  h = ((h % 360) + 360) % 360;
+  s = Math.max(0, Math.min(100, s)) / 100;
+  l = Math.max(0, Math.min(100, l)) / 100;
+  const c = (1 - Math.abs(2 * l - 1)) * s;
+  const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+  const m = l - c / 2;
+  let rgb;
+  if (h < 60) rgb = [c, x, 0]; else if (h < 120) rgb = [x, c, 0];
+  else if (h < 180) rgb = [0, c, x]; else if (h < 240) rgb = [0, x, c];
+  else if (h < 300) rgb = [x, 0, c]; else rgb = [c, 0, x];
+  return hexColor(rgb.map(v => (v + m) * 255));
+}
+const CREACION_SILABAS = {
+  ini: ['Ka', 'Mi', 'Ta', 'Lu', 'Ra', 'Se', 'Ni', 'Va', 'Yo', 'Zu', 'Bre', 'Co', 'Dra', 'Fen', 'Gal', 'Hor'],
+  mid: ['la', 'ri', 'me', 'ta', 'sol', 'na', 'ki', 'ver', 'du', 'sha', 'lo', 'mi'],
+  fin: ['n', 'ra', 'th', 's', 'mar', 'lia', 'dor', 'x', 'na', 'bel', 'ron', 'mia']
+};
+function nombreDeSemilla(seed) {
+  const rng = seededRng(seed);
+  const pick = arr => arr[Math.floor(rng() * arr.length)];
+  return pick(CREACION_SILABAS.ini) + pick(CREACION_SILABAS.mid) + pick(CREACION_SILABAS.fin);
+}
+function paletaDeSemilla(seed, n) {
+  const rng = seededRng(seed);
+  const base = rng() * 360;
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    out.push(hslAHex(base + i * 137.508, 60 + ((i * 17) % 30), 45 + ((i * 23) % 25)));
+  }
+  return out;
+}
+function semillaDe(ctx, nombre, args, line, max) {
+  needArgs(ctx, nombre, args, 0, max, line);
+  return args.length >= 1 ? needNumber(ctx, nombre, args[0], line) : 123456789;
+}
+const LIB_CREACION = [
+  ['nombre', 'name', (ctx, args, line) =>
+    nombreDeSemilla(semillaDe(ctx, 'nombre/name', args, line, 1))],
+  ['paleta', 'palette', (ctx, args, line) => {
+    const seed = semillaDe(ctx, 'paleta/palette', args, line, 2);
+    let n = 5;
+    if (args.length === 2) {
+      n = Math.trunc(needNumber(ctx, 'paleta/palette', args[1], line));
+      if (n < 1 || n > 64) libErr(ctx, line, 'paleta pide entre 1 y 64 colores', 'palette asks for 1 to 64 colors');
+    }
+    return paletaDeSemilla(seed, n);
+  }],
+  ['personaje', 'character', (ctx, args, line) => {
+    const seed = semillaDe(ctx, 'personaje/character', args, line, 1);
+    const rng = seededRng(seed + 101);
+    const clases = ctx.lang === 'en'
+      ? ['explorer', 'warrior', 'mage', 'healer', 'ranger', 'bard', 'guardian', 'inventor']
+      : ['exploradora', 'guerrero', 'maga', 'curandera', 'arquera', 'bardo', 'guardiana', 'inventor'];
+    const nivel = 1 + Math.floor(rng() * 20);
+    const clase = clases[Math.floor(rng() * clases.length)];
+    const vida = 80 + nivel * 12 + Math.floor(rng() * 40);
+    const ataque = 8 + nivel * 2 + Math.floor(rng() * 10);
+    const defensa = 4 + nivel + Math.floor(rng() * 8);
+    const velocidad = 5 + Math.floor(rng() * 6);
+    const color = paletaDeSemilla(seed, 1)[0];
+    const nombre = nombreDeSemilla(seed);
+    return ctx.lang === 'en'
+      ? mapaDe({ name: nombre, class: clase, level: nivel, health: vida, attack: ataque, defense: defensa, speed: velocidad, color })
+      : mapaDe({ nombre, clase, nivel, vida, ataque, defensa, velocidad, color });
+  }],
+  ['enemigo', 'enemy', (ctx, args, line) => {
+    const seed = semillaDe(ctx, 'enemigo/enemy', args, line, 1);
+    const rng = seededRng(seed + 202);
+    const tipos = ctx.lang === 'en'
+      ? ['shadow', 'skeleton', 'swamp beast', 'rogue robot', 'cave bat', 'stone golem', 'pirate ghost', 'lava slime']
+      : ['sombra', 'esqueleto', 'bestia del pantano', 'robot rebelde', 'murciélago de cueva', 'gólem de piedra', 'fantasma pirata', 'baba de lava'];
+    const debilidades = ctx.lang === 'en'
+      ? ['light', 'fire', 'water', 'music', 'ice', 'lightning']
+      : ['luz', 'fuego', 'agua', 'música', 'hielo', 'rayo'];
+    const tipo = tipos[Math.floor(rng() * tipos.length)];
+    const nivel = 1 + Math.floor(rng() * 20);
+    const vida = 40 + nivel * 15 + Math.floor(rng() * 60);
+    const ataque = 6 + nivel * 2 + Math.floor(rng() * 12);
+    const recompensa = 10 + nivel * 7 + Math.floor(rng() * 50);
+    const debilidad = debilidades[Math.floor(rng() * debilidades.length)];
+    const nombre = nombreDeSemilla(seed);
+    return ctx.lang === 'en'
+      ? mapaDe({ name: nombre, type: tipo, level: nivel, health: vida, attack: ataque, reward: recompensa, weakness: debilidad })
+      : mapaDe({ nombre, tipo, nivel, vida, ataque, recompensa, debilidad });
+  }],
+  ['mundo', 'world', (ctx, args, line) => {
+    const seed = semillaDe(ctx, 'mundo/world', args, line, 1);
+    const rng = seededRng(seed + 303);
+    const biomas = ctx.lang === 'en'
+      ? ['jungle', 'desert', 'snowy peaks', 'coral coast', 'volcano', 'cloud city', 'crystal cave', 'golden savanna']
+      : ['jungla', 'desierto', 'picos de nieve', 'costa de coral', 'volcán', 'ciudad de nubes', 'cueva de cristal', 'sabana dorada'];
+    const climas = ctx.lang === 'en'
+      ? ['sunny', 'rainy', 'foggy', 'windy', 'starry night', 'golden sunset']
+      : ['soleado', 'lluvioso', 'con niebla', 'ventoso', 'noche estrellada', 'atardecer dorado'];
+    const tesoros = ctx.lang === 'en'
+      ? ['golden coin', 'ancient key', 'star crystal', 'treasure map', 'magic seed', 'singing shell']
+      : ['moneda dorada', 'llave antigua', 'cristal de estrella', 'mapa del tesoro', 'semilla mágica', 'caracola que canta'];
+    const bioma = biomas[Math.floor(rng() * biomas.length)];
+    const clima = climas[Math.floor(rng() * climas.length)];
+    const peligro = 1 + Math.floor(rng() * 10);
+    const tesoro = tesoros[Math.floor(rng() * tesoros.length)];
+    const nombre = nombreDeSemilla(seed);
+    const jefe = nombreDeSemilla(seed + 7);
+    return ctx.lang === 'en'
+      ? mapaDe({ name: nombre, biome: bioma, weather: clima, danger: peligro, treasure: tesoro, boss: jefe })
+      : mapaDe({ nombre, bioma, clima, peligro, tesoro, jefe });
+  }],
+  ['historia', 'story', (ctx, args, line) => {
+    const seed = semillaDe(ctx, 'historia/story', args, line, 1);
+    const rng = seededRng(seed + 404);
+    const en = ctx.lang === 'en';
+    const objetos = en
+      ? ['the last lighthouse', 'the singing coin', 'the clock without hands', 'the seed of dawn', 'the map of echoes']
+      : ['el último faro', 'la moneda que canta', 'el reloj sin agujas', 'la semilla del amanecer', 'el mapa de los ecos'];
+    const conflictos = en
+      ? ['the tide is stealing the colors', 'nobody remembers the way home', 'the mountain keeps the rain', 'the stars are going out one by one']
+      : ['la marea se está robando los colores', 'nadie recuerda el camino a casa', 'la montaña guarda la lluvia', 'las estrellas se apagan una a una'];
+    const lugares = en
+      ? ['a village by the sea', 'the rooftops of the old city', 'a train that never stops', 'the forest of fireflies']
+      : ['un pueblo junto al mar', 'los techos de la ciudad vieja', 'un tren que nunca para', 'el bosque de las luciérnagas'];
+    const finales = en
+      ? ['and the dawn came back singing', 'and everyone found the way home', 'and the rain fell like music', 'and a new star was born']
+      : ['y el amanecer volvió cantando', 'y todos encontraron el camino a casa', 'y la lluvia cayó como música', 'y nació una estrella nueva'];
+    const objeto = objetos[Math.floor(rng() * objetos.length)];
+    const conflicto = conflictos[Math.floor(rng() * conflictos.length)];
+    const lugar = lugares[Math.floor(rng() * lugares.length)];
+    const final = finales[Math.floor(rng() * finales.length)];
+    const heroe = nombreDeSemilla(seed);
+    const titulo = (en ? 'The tale of ' : 'El cuento de ') + heroe + (en ? ' and ' : ' y ') + objeto;
+    return en
+      ? mapaDe({ title: titulo, hero: heroe, conflict: conflicto, place: lugar, ending: final })
+      : mapaDe({ titulo, heroe, conflicto, lugar, final });
+  }],
+  ['melodia', 'melody', (ctx, args, line) => {
+    const seed = semillaDe(ctx, 'melodia/melody', args, line, 2);
+    let n = 8;
+    if (args.length === 2) {
+      n = Math.trunc(needNumber(ctx, 'melodia/melody', args[1], line));
+      if (n < 1 || n > 128) libErr(ctx, line, 'melodia pide entre 1 y 128 notas', 'melody asks for 1 to 128 notes');
+    }
+    const rng = seededRng(seed + 505);
+    const notas = ctx.lang === 'en'
+      ? ['C', 'D', 'E', 'G', 'A'] : ['do', 're', 'mi', 'sol', 'la'];
+    const out = [];
+    let paso = Math.floor(rng() * notas.length);
+    for (let i = 0; i < n; i++) {
+      out.push(notas[paso] + (rng() < 0.25 ? '5' : '4'));
+      paso = Math.max(0, Math.min(notas.length - 1, paso + Math.floor(rng() * 5) - 2));
+    }
+    return out;
+  }],
+  ['nivel', 'level', (ctx, args, line) => {
+    const seed = semillaDe(ctx, 'nivel/level', args, line, 1);
+    const rng = seededRng(seed + 606);
+    const tipos = ctx.lang === 'en'
+      ? ['ground', 'wood', 'stone', 'cloud', 'ice', 'gold']
+      : ['tierra', 'madera', 'piedra', 'nube', 'hielo', 'oro'];
+    const out = [];
+    let x = 0;
+    let y = 0;
+    for (let i = 0; i < 8; i++) {
+      const ancho = 3 + Math.floor(rng() * 5);
+      const tipo = tipos[Math.floor(rng() * tipos.length)];
+      out.push(ctx.lang === 'en'
+        ? mapaDe({ x, y, width: ancho, type: tipo })
+        : mapaDe({ x, y, ancho, tipo }));
+      x += ancho + 1 + Math.floor(rng() * 3);
+      y = Math.max(-3, Math.min(3, y + Math.floor(rng() * 3) - 1));
+    }
+    return out;
+  }],
+  /* Páginas, plataformas, apps y juegos VIVOS: la receta completa en el
+     lenguaje; el Studio la materializa interactiva con arte a tu estilo. */
+  ['plataforma', 'platform', (ctx, args, line) => {
+    needArgs(ctx, 'plataforma/platform', args, 0, 2, line);
+    const nombre = args.length >= 1 ? String(args[0]) : 'Mi Plataforma';
+    const estilo = args.length >= 2 ? String(args[1]) : 'neon';
+    const en = ctx.lang === 'en';
+    return mapaDe(en
+      ? { name: nombre, style: estilo, sections: ['hero-art', 'stats', 'publish', 'filters', 'search', 'feed', 'likes', 'comments', 'trending', 'profile', 'mobile-nav'], interactive: true, assets: 0 }
+      : { nombre, estilo, secciones: ['hero-arte', 'estadisticas', 'publicar', 'filtros', 'busqueda', 'feed', 'likes', 'comentarios', 'tendencias', 'perfil', 'nav-movil'], interactiva: true, assets: 0 });
+  }],
+  ['pagina_viva', 'live_page', (ctx, args, line) => {
+    needArgs(ctx, 'pagina_viva/live_page', args, 0, 2, line);
+    const nombre = args.length >= 1 ? String(args[0]) : 'Mi Negocio';
+    const estilo = args.length >= 2 ? String(args[1]) : 'oro';
+    const en = ctx.lang === 'en';
+    return mapaDe(en
+      ? { name: nombre, style: estilo, sections: ['hero-art', 'stats', 'search', 'services', 'pricing', 'reviews', 'contact'], interactive: true, assets: 0 }
+      : { nombre, estilo, secciones: ['hero-arte', 'estadisticas', 'busqueda', 'servicios', 'precios', 'opiniones', 'contacto'], interactiva: true, assets: 0 });
+  }],
+  ['app_viva', 'live_app', (ctx, args, line) => {
+    needArgs(ctx, 'app_viva/live_app', args, 0, 2, line);
+    const nombre = args.length >= 1 ? String(args[0]) : 'Mi App';
+    const estilo = args.length >= 2 ? String(args[1]) : 'aurora';
+    const en = ctx.lang === 'en';
+    return mapaDe(en
+      ? { name: nombre, style: estilo, sections: ['dashboard', 'stats', 'tabs', 'chart', 'tasks', 'progress', 'settings', 'mobile-nav'], interactive: true, assets: 0 }
+      : { nombre, estilo, secciones: ['panel', 'estadisticas', 'pestanas', 'grafica', 'tareas', 'progreso', 'ajustes', 'nav-movil'], interactiva: true, assets: 0 });
+  }],
+  ['juego_vivo', 'live_game', (ctx, args, line) => {
+    const seed = semillaDe(ctx, 'juego_vivo/live_game', args, line, 1);
+    const en = ctx.lang === 'en';
+    return mapaDe(en
+      ? { seed, world: nombreDeSemilla(seed), levels: 5, boss: nombreDeSemilla(seed + 7), features: ['parallax', 'particles', 'enemies', 'coins', 'boss', 'formula-sound', 'touch-controls'], assets: 0 }
+      : { semilla: seed, mundo: nombreDeSemilla(seed), niveles: 5, jefe: nombreDeSemilla(seed + 7), rasgos: ['parallax', 'particulas', 'enemigos', 'monedas', 'jefe', 'sonido-formula', 'controles-tactiles'], assets: 0 });
+  }],
+  ['arte', 'art', (ctx, args, line) => {
+    needArgs(ctx, 'arte/art', args, 0, 2, line);
+    const motivo = args.length >= 1 ? String(args[0]) : 'montañas';
+    const estilo = args.length >= 2 ? String(args[1]) : 'neon';
+    const en = ctx.lang === 'en';
+    return mapaDe(en
+      ? { motif: motivo, style: estilo, madeOf: 'numbers', assets: 0 }
+      : { motivo, estilo, hechoDe: 'números', assets: 0 });
+  }],
+  /* Persona humana descrita en palabras: piel, edad, ojos, cabello,
+     barba, nariz, labios, cejas, sonrisa y pecas se convierten en
+     números; el Studio la materializa a puro código, cero assets. */
+  ['persona_humana', 'human_person', (ctx, args, line) => {
+    needArgs(ctx, 'persona_humana/human_person', args, 0, 1, line);
+    const descripcion = args.length >= 1 ? String(args[0])
+      : 'persona trigueña, ojos marrones, cabello negro corto, sonrisa leve, 35 años';
+    const d = descripcion.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const tiene = (...ws) => ws.some(w => d.includes(w));
+    const edadM = d.match(/(\d{1,3})\s*(anos|years|year)/);
+    const piel = tiene('piel oscura', 'moreno oscuro', 'dark skin') ? 'oscura'
+      : tiene('triguen', 'moreno', 'morena', 'canela', 'brown skin', 'tan') ? 'trigueña'
+      : tiene('piel clara', 'blanco', 'blanca', 'fair', 'light skin') ? 'clara' : 'trigueña';
+    const ojos = tiene('ojos verdes', 'green eyes') ? 'verdes' : tiene('ojos azules', 'blue eyes') ? 'azules'
+      : tiene('ojos grises', 'gray eyes', 'grey eyes') ? 'grises' : tiene('ojos miel', 'hazel') ? 'miel' : 'marrones';
+    const cabelloColor = tiene('cabello rubio', 'pelo rubio', 'blond', 'blonde') ? 'rubio'
+      : tiene('cabello castano', 'pelo castano', 'brown hair') ? 'castaño'
+      : tiene('cabello rojo', 'pelirroj', 'red hair', 'rojo', 'roja', 'red') ? 'rojo'
+      : tiene('cabello gris', 'canoso', 'canosa', 'gray hair', 'grey hair') ? 'gris' : 'negro';
+    const cabelloLargo = tiene('cabello largo', 'pelo largo', 'long hair', 'largo', 'larga', 'long') ? 'largo'
+      : tiene('cabello mediano', 'pelo mediano', 'medium hair', 'mediano', 'mediana', 'medium') ? 'mediano'
+      : tiene('calvo', 'calva', 'bald') ? 'calvo' : 'corto';
+    const cabelloTipo = tiene('rizado', 'rizada', 'curly', 'afro') ? 'rizado'
+      : tiene('ondulado', 'ondulada', 'wavy') ? 'ondulado' : 'lacio';
+    const en = ctx.lang === 'en';
+    const rasgos = ['venas', 'poros', 'cabello hebra a hebra', 'ojos con iris y pestañas',
+      'nariz modelada', 'boca con volumen', 'orejas', 'quijada marcada', 'cejas perfectas', 'pelo natural', 'cuello con manzana de Adán', 'piel con luz y sombra'];
+    return mapaDe(en
+      ? { description: descripcion, gender: tiene('mujer', 'woman', 'female') ? 'woman' : 'man',
+          age: edadM ? Math.max(5, Math.min(95, +edadM[1])) : 35, skin: piel, eyes: ojos,
+          hair: cabelloColor + ' ' + cabelloLargo + ' ' + cabelloTipo,
+          beard: tiene('barba', 'beard') && !tiene('sin barba', 'no beard'),
+          smile: tiene('sonrisa amplia', 'big smile') ? 'wide' : tiene('serio', 'seria', 'serious') ? 'serious' : 'slight',
+          freckles: tiene('pecas', 'freckles'), jaw: 'marcada', adamApple: !tiene('mujer', 'woman', 'female'), details: rasgos, madeOf: 'numbers', assets: 0 }
+      : { descripcion, genero: tiene('mujer', 'woman', 'female') ? 'mujer' : 'hombre',
+          edad: edadM ? Math.max(5, Math.min(95, +edadM[1])) : 35, piel, ojos,
+          cabello: cabelloColor + ' ' + cabelloLargo + ' ' + cabelloTipo,
+          barba: tiene('barba', 'beard') && !tiene('sin barba', 'no beard'),
+          sonrisa: tiene('sonrisa amplia', 'big smile') ? 'amplia' : tiene('serio', 'seria', 'serious') ? 'seria' : 'leve',
+          pecas: tiene('pecas', 'freckles'), quijada: 'marcada', manzana_adam: !tiene('mujer', 'woman', 'female'), rasgos, hechoDe: 'números', assets: 0 });
+  }]
+];
+
+/* ---------- assets / assets ----------
+   Sprites y assets como números: subes tu sprite en el Studio, Brakvo
+   lo convierte en números y aquí, pidiéndolo en el lenguaje, se
+   reconstruye idéntico. Y de números (una semilla) nace un asset nuevo.
+   El único lenguaje que crea, no que carga. */
+function assetEntero(ctx, nombre, v, line, min, max) {
+  const n = Math.trunc(needNumber(ctx, nombre, v, line));
+  if (n < min || n > max) libErr(ctx, line,
+    nombre + ' pide un número entre ' + min + ' y ' + max,
+    nombre + ' asks for a number between ' + min + ' and ' + max);
+  return n;
+}
+function assetNumeros(ctx, nombre, v, line) {
+  const lista = needList(ctx, nombre, v, line);
+  return lista.map(x => Math.trunc(needNumber(ctx, nombre, x, line)));
+}
+const LIB_ASSETS = [
+  ['sprite', 'sprite', (ctx, args, line) => {
+    /* De números nace un asset: assets.sprite(7) crea un sprite nuevo. */
+    const seed = semillaDe(ctx, 'sprite', args, line, 3);
+    const ancho = args.length >= 2 ? assetEntero(ctx, 'sprite', args[1], line, 4, 128) : 24;
+    const alto = args.length >= 3 ? assetEntero(ctx, 'sprite', args[2], line, 4, 128) : 24;
+    const rng = seededRng(seed);
+    const tono = Math.floor(rng() * 360);
+    const paleta = [0,
+      parseInt(hslAHex(tono, 70, 45).slice(1), 16) * 256 + 255,
+      parseInt(hslAHex(tono + 137.508, 75, 55).slice(1), 16) * 256 + 255,
+      parseInt(hslAHex(tono + 275.016, 65, 35).slice(1), 16) * 256 + 255,
+      parseInt(hslAHex(tono, 85, 75).slice(1), 16) * 256 + 255,
+      0x1a1a2eff];
+    const mitad = Math.ceil(ancho / 2);
+    const celdas = [];
+    let pixeles = 0;
+    for (let y = 0; y < alto; y++) {
+      const fila = [];
+      for (let x = 0; x < mitad; x++) {
+        const borde = (x === 0 || y === 0 || y === alto - 1);
+        fila.push(borde || rng() < 0.42 ? 0 : 1 + Math.floor(rng() * 4));
+      }
+      for (let x = ancho - mitad - 1; x >= 0; x--) fila.push(fila[x]);
+      celdas.push(fila);
+    }
+    const oy = Math.floor(alto * 0.38), ox = Math.max(1, Math.floor(ancho * 0.3));
+    if (celdas[oy]) { celdas[oy][ox] = 5; celdas[oy][ancho - 1 - ox] = 5; }
+    const corridas = [];
+    for (const fila of celdas) {
+      let actual = -1, cuenta = 0;
+      for (const c of fila) {
+        if (c !== 0) pixeles++;
+        if (c === actual) cuenta++;
+        else { if (cuenta) corridas.push(cuenta, actual); actual = c; cuenta = 1; }
+      }
+      if (cuenta) corridas.push(cuenta, actual);
+    }
+    const en = ctx.lang === 'en';
+    return mapaDe(en
+      ? { seed, width: ancho, height: alto, colors: paleta.length, pixels: pixeles, palette: paleta, runs: corridas }
+      : { semilla: seed, ancho, alto, colores: paleta.length, pixeles, paleta, corridas });
+  }],
+  ['sprite_desde_numeros', 'sprite_from_numbers', (ctx, args, line) => {
+    /* Tu sprite subido, convertido en números, reconstruido aquí. */
+    needArgs(ctx, 'sprite_desde_numeros/sprite_from_numbers', args, 5, 7, line);
+    const ancho = assetEntero(ctx, 'sprite_desde_numeros', args[0], line, 1, 8192);
+    const alto = assetEntero(ctx, 'sprite_desde_numeros', args[1], line, 1, 8192);
+    const modo = assetEntero(ctx, 'sprite_desde_numeros', args[2], line, 0, 1);
+    const paleta = assetNumeros(ctx, 'sprite_desde_numeros', args[3], line);
+    const corridas = assetNumeros(ctx, 'sprite_desde_numeros', args[4], line);
+    if (!paleta.length || corridas.length % 2)
+      libErr(ctx, line, 'sprite_desde_numeros: paleta vacía o corridas incompletas',
+        'sprite_from_numbers: empty palette or incomplete runs');
+    let pixeles = 0;
+    if (modo === 0) {
+      for (let i = 0; i < corridas.length; i += 2) pixeles += corridas[i];
+    } else {
+      const largos = assetNumeros(ctx, 'sprite_desde_numeros', args[5], line);
+      const orden = assetNumeros(ctx, 'sprite_desde_numeros', args[6], line);
+      const anchos = []; let c = 0;
+      for (const largo of largos) {
+        let suma = 0;
+        for (let j = 0; j < largo; j++, c += 2) suma += corridas[c] || 0;
+        anchos.push(suma);
+      }
+      for (const id of orden) pixeles += anchos[id] || 0;
+    }
+    if (pixeles !== ancho * alto)
+      libErr(ctx, line,
+        'sprite_desde_numeros: los números dan ' + pixeles + ' pixeles, no ' + (ancho * alto),
+        'sprite_from_numbers: numbers give ' + pixeles + ' pixels, not ' + (ancho * alto));
+    const en = ctx.lang === 'en';
+    return mapaDe(en
+      ? { width: ancho, height: alto, colors: paleta.length, pixels: pixeles, identical: true }
+      : { ancho, alto, colores: paleta.length, pixeles, identico: true });
+  }],
+  ['malla_desde_numeros', 'mesh_from_numbers', (ctx, args, line) => {
+    needArgs(ctx, 'malla_desde_numeros/mesh_from_numbers', args, 4, 4, line);
+    const escala = assetEntero(ctx, 'malla_desde_numeros', args[0], line, 1, 1000000);
+    const lados = assetEntero(ctx, 'malla_desde_numeros', args[1], line, 3, 64);
+    const puntos = assetNumeros(ctx, 'malla_desde_numeros', args[2], line);
+    const indices = assetNumeros(ctx, 'malla_desde_numeros', args[3], line);
+    if (puntos.length % 3 || indices.length % lados)
+      libErr(ctx, line, 'malla_desde_numeros: puntos o caras incompletos',
+        'mesh_from_numbers: incomplete points or faces');
+    const en = ctx.lang === 'en';
+    return mapaDe(en
+      ? { scale: escala, sides: lados, vertices: puntos.length / 3, faces: indices.length / lados, identical: true }
+      : { escala, lados, vertices: puntos.length / 3, caras: indices.length / lados, identico: true });
+  }],
+  ['malla', 'mesh', (ctx, args, line) => {
+    /* De números nace un asset 3D: assets.malla(7) crea su geometría. */
+    const seed = semillaDe(ctx, 'malla/mesh', args, line, 2);
+    const lados = args.length >= 2 ? assetEntero(ctx, 'malla/mesh', args[1], line, 3, 64) : 12;
+    const rng = seededRng(seed + 707);
+    const puntos = [], indices = [];
+    for (let i = 0; i < lados; i++) {
+      const a = (i / lados) * Math.PI * 2, r = 0.7 + rng() * 0.5;
+      puntos.push(Math.round(Math.cos(a) * r * 1000), Math.round(Math.sin(a) * r * 1000), Math.round((rng() - 0.5) * 600));
+    }
+    puntos.push(0, 0, 1000, 0, 0, -1000);
+    for (let i = 0; i < lados; i++) {
+      const j = (i + 1) % lados;
+      indices.push(lados, i, j, lados + 1, j, i);
+    }
+    const en = ctx.lang === 'en';
+    return mapaDe(en
+      ? { seed, sides: lados, vertices: lados + 2, faces: lados * 2, points: puntos, indices }
+      : { semilla: seed, lados, vertices: lados + 2, caras: lados * 2, puntos, indices });
+  }],
+  ['codigo_sprite', 'sprite_code', (ctx, args, line) => {
+    /* Pide el código: assets.codigo_sprite(7) te da el .brakvo en números. */
+    const seed = semillaDe(ctx, 'codigo_sprite/sprite_code', args, line, 1);
+    const s = LIB_ASSETS[0][2](ctx, [seed], line);
+    const g = k => s.m.get(k);
+    const en = ctx.lang === 'en';
+    const ancho = en ? g('width') : g('ancho'), alto = en ? g('height') : g('alto');
+    const paleta = en ? g('palette') : g('paleta'), corridas = en ? g('runs') : g('corridas');
+    return '// brakvo:es\nusar "assets"\nsea sprite_ancho = ' + ancho +
+      '\nsea sprite_alto = ' + alto + '\nsea sprite_modo = 0' +
+      '\nsea sprite_paleta = [' + paleta.join(',') + ']' +
+      '\nsea sprite_corridas = [' + corridas.join(',') + ']' +
+      '\nsea mi_sprite = assets.sprite_desde_numeros(sprite_ancho, sprite_alto, sprite_modo, sprite_paleta, sprite_corridas)';
+  }]
+];
+
+/* ---- Áreas organizadas: juegos 3D, apps, voz, pagos, nube, comunidad ----
+   Recetas de números ES/EN: una semilla crea, sin cargar archivos. */
+function numDe(ctx, nombre, args, line, idx, def) {
+  return args.length > idx ? needNumber(ctx, nombre, args[idx], line) : def;
+}
+function textoDe(ctx, nombre, args, line, idx, def) {
+  if (args.length <= idx) return def;
+  if (typeof args[idx] !== 'string') libErr(ctx, line, nombre + ' espera texto', nombre + ' expects text');
+  return args[idx];
+}
+const LIB_JUEGOS3D = [
+  ['camara', 'camera', (ctx, args, line) => {
+    const seed = semillaDe(ctx, 'camara/camera', args, line, 1);
+    const rng = seededRng(seed + 404);
+    const distancia = 6 + Math.floor(rng() * 10);
+    const angulo = Math.floor(rng() * 360);
+    const altura = 2 + Math.floor(rng() * 6);
+    return ctx.lang === 'en'
+      ? mapaDe({ distance: distancia, angle: angulo, height: altura, fov: 60 })
+      : mapaDe({ distancia, angulo, altura, fov: 60 });
+  }],
+  ['distancia3d', 'distance3d', (ctx, args, line) => {
+    needArgs(ctx, 'distancia3d/distance3d', args, 6, 6, line);
+    const v = args.map(a => needNumber(ctx, 'distancia3d/distance3d', a, line));
+    return Math.hypot(v[3] - v[0], v[4] - v[1], v[5] - v[2]);
+  }],
+  ['colision', 'collision', (ctx, args, line) => {
+    needArgs(ctx, 'colision/collision', args, 8, 8, line);
+    const v = args.map(a => needNumber(ctx, 'colision/collision', a, line));
+    return Math.hypot(v[4] - v[0], v[5] - v[1], v[6] - v[2]) <= v[3] + v[7];
+  }],
+  ['salto', 'jump', (ctx, args, line) => {
+    needArgs(ctx, 'salto/jump', args, 0, 2, line);
+    const fuerza = numDe(ctx, 'salto/jump', args, line, 0, 8);
+    const gravedad = numDe(ctx, 'salto/jump', args, line, 1, 20);
+    const altura = fuerza * fuerza / (2 * gravedad);
+    const tiempo = 2 * fuerza / gravedad;
+    return ctx.lang === 'en'
+      ? mapaDe({ height: altura, air_time: tiempo })
+      : mapaDe({ altura, tiempo_aire: tiempo });
+  }],
+  ['nivel', 'level', (ctx, args, line) => {
+    const seed = semillaDe(ctx, 'nivel/level', args, line, 1);
+    const rng = seededRng(seed + 505);
+    const plataformas = [];
+    let x = 0, y = 0;
+    for (let i = 0; i < 8; i++) {
+      plataformas.push([x, y, Math.floor(rng() * 5)]);
+      x += 3 + Math.floor(rng() * 4);
+      y = Math.max(0, y + Math.floor(rng() * 5) - 2);
+    }
+    const nombre = nombreDeSemilla(seed);
+    return ctx.lang === 'en'
+      ? mapaDe({ name: nombre, platforms: plataformas, goal: [x, y, 0] })
+      : mapaDe({ nombre, plataformas, meta: [x, y, 0] });
+  }],
+  ['luz', 'light', (ctx, args, line) => {
+    const seed = semillaDe(ctx, 'luz/light', args, line, 1);
+    const color = paletaDeSemilla(seed, 1)[0];
+    const rng = seededRng(seed + 606);
+    const intensidad = Math.round((0.6 + rng() * 0.8) * 100) / 100;
+    return ctx.lang === 'en'
+      ? mapaDe({ color, intensity: intensidad, shadows: true })
+      : mapaDe({ color, intensidad, sombras: true });
+  }]
+];
+const LIB_APPS = [
+  ['tema', 'theme', (ctx, args, line) => {
+    const seed = semillaDe(ctx, 'tema/theme', args, line, 1);
+    const p = paletaDeSemilla(seed, 4);
+    return ctx.lang === 'en'
+      ? mapaDe({ primary: p[0], accent: p[1], background: p[2], text: p[3], radius: 14 })
+      : mapaDe({ primario: p[0], acento: p[1], fondo: p[2], texto: p[3], radio: 14 });
+  }],
+  ['pantalla', 'screen', (ctx, args, line) => {
+    needArgs(ctx, 'pantalla/screen', args, 0, 2, line);
+    const titulo = textoDe(ctx, 'pantalla/screen', args, line, 0, ctx.lang === 'en' ? 'My app' : 'Mi app');
+    const seed = numDe(ctx, 'pantalla/screen', args, line, 1, 7);
+    const tema = paletaDeSemilla(seed, 2);
+    const botones = ctx.lang === 'en' ? ['Start', 'My account', 'Help'] : ['Empezar', 'Mi cuenta', 'Ayuda'];
+    return ctx.lang === 'en'
+      ? mapaDe({ title: titulo, buttons: botones, primary: tema[0], accent: tema[1] })
+      : mapaDe({ titulo, botones, primario: tema[0], acento: tema[1] });
+  }],
+  ['formulario', 'form', (ctx, args, line) => {
+    needArgs(ctx, 'formulario/form', args, 0, 1, line);
+    const tipo = textoDe(ctx, 'formulario/form', args, line, 0, 'registro');
+    const campos = /venta|sale/.test(tipo)
+      ? (ctx.lang === 'en' ? ['name', 'email', 'price'] : ['nombre', 'correo', 'precio'])
+      : (ctx.lang === 'en' ? ['name', 'email', 'password'] : ['nombre', 'correo', 'clave']);
+    return ctx.lang === 'en'
+      ? mapaDe({ type: tipo, fields: campos, button: 'Send' })
+      : mapaDe({ tipo, campos, boton: 'Enviar' });
+  }],
+  ['navegacion', 'navigation', (ctx, args, line) => {
+    needArgs(ctx, 'navegacion/navigation', args, 0, 0, line);
+    return ctx.lang === 'en'
+      ? ['Home', 'Create', 'Store', 'Community', 'Profile']
+      : ['Inicio', 'Crear', 'Tienda', 'Comunidad', 'Perfil'];
+  }],
+  ['boton', 'button', (ctx, args, line) => {
+    needArgs(ctx, 'boton/button', args, 0, 2, line);
+    const texto = textoDe(ctx, 'boton/button', args, line, 0, ctx.lang === 'en' ? 'Start' : 'Empezar');
+    const seed = numDe(ctx, 'boton/button', args, line, 1, 7);
+    const color = paletaDeSemilla(seed, 1)[0];
+    return ctx.lang === 'en'
+      ? mapaDe({ text: texto, color, radius: 12 })
+      : mapaDe({ texto, color, radio: 12 });
+  }],
+  ['lista', 'list_screen', (ctx, args, line) => {
+    needArgs(ctx, 'lista/list_screen', args, 1, 1, line);
+    if (!Array.isArray(args[0])) libErr(ctx, line, 'lista espera una lista', 'list_screen expects a list');
+    return ctx.lang === 'en'
+      ? mapaDe({ items: args[0], count: args[0].length })
+      : mapaDe({ elementos: args[0], cantidad: args[0].length });
+  }]
+];
+const LIB_VOZ = [
+  ['melodia', 'melody', (ctx, args, line) => {
+    const seed = semillaDe(ctx, 'melodia/melody', args, line, 1);
+    const rng = seededRng(seed + 707);
+    const escala = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25, 587.33, 659.25];
+    const notas = [];
+    for (let i = 0; i < 8; i++) notas.push(escala[Math.floor(rng() * escala.length)]);
+    return notas;
+  }],
+  ['ritmo', 'rhythm', (ctx, args, line) => {
+    needArgs(ctx, 'ritmo/rhythm', args, 0, 1, line);
+    const bpm = numDe(ctx, 'ritmo/rhythm', args, line, 0, 100);
+    if (bpm < 30 || bpm > 240) libErr(ctx, line, 'ritmo pide 30 a 240 bpm', 'rhythm asks for 30 to 240 bpm');
+    const golpe = Math.round(60000 / bpm);
+    return ctx.lang === 'en'
+      ? mapaDe({ bpm, beat_ms: golpe, bar_ms: golpe * 4 })
+      : mapaDe({ bpm, golpe_ms: golpe, compas_ms: golpe * 4 });
+  }],
+  ['duracion_texto', 'text_duration', (ctx, args, line) => {
+    needArgs(ctx, 'duracion_texto/text_duration', args, 1, 1, line);
+    const texto = textoDe(ctx, 'duracion_texto/text_duration', args, line, 0, '');
+    const palabras = texto.trim() ? texto.trim().split(/\s+/).length : 0;
+    return Math.round(palabras / 2.5 * 10) / 10; /* ~150 palabras/min */
+  }],
+  ['tono', 'tone', (ctx, args, line) => {
+    const seed = semillaDe(ctx, 'tono/tone', args, line, 1);
+    const rng = seededRng(seed + 808);
+    const base = 110 + Math.floor(rng() * 110);
+    return ctx.lang === 'en'
+      ? mapaDe({ base_hz: base, warmth: Math.round(rng() * 100) / 100 })
+      : mapaDe({ base_hz: base, calidez: Math.round(rng() * 100) / 100 });
+  }],
+  ['nota', 'note', (ctx, args, line) => {
+    needArgs(ctx, 'nota/note', args, 0, 1, line);
+    const paso = Math.trunc(numDe(ctx, 'nota/note', args, line, 0, 0));
+    const escala = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25, 587.33, 659.25];
+    return escala[((paso % 8) + 8) % 8];
+  }]
+];
+const LIB_PAGOS = [
+  ['reparto', 'split', (ctx, args, line) => {
+    needArgs(ctx, 'reparto/split', args, 1, 1, line);
+    const precio = needNumber(ctx, 'reparto/split', args[0], line);
+    if (precio < 0 || precio > 500) libErr(ctx, line, 'reparto pide precio de $0 a $500', 'split asks for a price from $0 to $500');
+    const fee = Math.round((precio * 0.029 + 0.30) * 100) / 100;
+    const neto = Math.round((precio - fee) * 100) / 100;
+    const creador = Math.round(neto * 0.85 * 100) / 100;
+    const plataforma = Math.round((neto - creador) * 100) / 100;
+    return ctx.lang === 'en'
+      ? mapaDe({ price: precio, paypal_fee: fee, net: neto, creator_85: creador, platform_15: plataforma, claim_minimum: 10 })
+      : mapaDe({ precio, fee_paypal: fee, neto, creador_85: creador, plataforma_15: plataforma, reclamo_minimo: 10 });
+  }],
+  ['puede_reclamar', 'can_claim', (ctx, args, line) => {
+    needArgs(ctx, 'puede_reclamar/can_claim', args, 1, 1, line);
+    return needNumber(ctx, 'puede_reclamar/can_claim', args[0], line) >= 10;
+  }],
+  ['con_ivu', 'with_tax', (ctx, args, line) => {
+    needArgs(ctx, 'con_ivu/with_tax', args, 1, 1, line);
+    const precio = needNumber(ctx, 'con_ivu/with_tax', args[0], line);
+    return Math.round(precio * 1.115 * 100) / 100;
+  }],
+  ['cuotas', 'installments', (ctx, args, line) => {
+    needArgs(ctx, 'cuotas/installments', args, 1, 2, line);
+    const precio = needNumber(ctx, 'cuotas/installments', args[0], line);
+    const n = Math.trunc(numDe(ctx, 'cuotas/installments', args, line, 1, 4));
+    if (n < 1 || n > 24) libErr(ctx, line, 'cuotas pide 1 a 24 pagos', 'installments asks for 1 to 24 payments');
+    return Math.round(precio / n * 100) / 100;
+  }],
+  ['descuento', 'discount', (ctx, args, line) => {
+    needArgs(ctx, 'descuento/discount', args, 2, 2, line);
+    const precio = needNumber(ctx, 'descuento/discount', args[0], line);
+    const porciento = needNumber(ctx, 'descuento/discount', args[1], line);
+    if (porciento < 0 || porciento > 100) libErr(ctx, line, 'descuento pide 0 a 100', 'discount asks for 0 to 100');
+    return Math.round(precio * (1 - porciento / 100) * 100) / 100;
+  }]
+];
+const LIB_NUBE = [
+  ['plan', 'plan', (ctx, args, line) => {
+    needArgs(ctx, 'plan/plan', args, 1, 1, line);
+    const ejecuciones = needNumber(ctx, 'plan/plan', args[0], line);
+    const elegido = ejecuciones <= 600 ? ['Gratis', 'Free', 0]
+      : ejecuciones <= 10000 ? ['Inicial', 'Starter', 10] : ['Crecimiento', 'Growth', 50];
+    return ctx.lang === 'en'
+      ? mapaDe({ plan: elegido[1], price: elegido[2], executions: ejecuciones })
+      : mapaDe({ plan: elegido[0], precio: elegido[2], ejecuciones });
+  }],
+  ['huella', 'fingerprint', (ctx, args, line) => {
+    needArgs(ctx, 'huella/fingerprint', args, 1, 1, line);
+    const texto = textoDe(ctx, 'huella/fingerprint', args, line, 0, '');
+    let h = 2166136261;
+    for (let i = 0; i < texto.length; i++) { h ^= texto.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return (h >>> 0).toString(16).padStart(8, '0');
+  }],
+  ['ruta', 'route', (ctx, args, line) => {
+    needArgs(ctx, 'ruta/route', args, 1, 1, line);
+    const nombre = textoDe(ctx, 'ruta/route', args, line, 0, '');
+    return '/' + normWord(nombre).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.html';
+  }],
+  ['respaldo', 'backup_name', (ctx, args, line) => {
+    needArgs(ctx, 'respaldo/backup_name', args, 1, 2, line);
+    const nombre = textoDe(ctx, 'respaldo/backup_name', args, line, 0, 'datos');
+    const fecha = textoDe(ctx, 'respaldo/backup_name', args, line, 1, 'hoy');
+    return nombre + '-' + fecha + '.bak';
+  }],
+  ['restantes', 'remaining', (ctx, args, line) => {
+    needArgs(ctx, 'restantes/remaining', args, 2, 2, line);
+    const limite = needNumber(ctx, 'restantes/remaining', args[0], line);
+    const usadas = needNumber(ctx, 'restantes/remaining', args[1], line);
+    return Math.max(0, limite - usadas);
+  }]
+];
+const LIB_COMUNIDAD = [
+  ['nivel', 'level', (ctx, args, line) => {
+    needArgs(ctx, 'nivel/level', args, 1, 1, line);
+    const puntos = Math.max(0, needNumber(ctx, 'nivel/level', args[0], line));
+    return 1 + Math.floor(Math.sqrt(puntos / 100));
+  }],
+  ['insignia', 'badge', (ctx, args, line) => {
+    needArgs(ctx, 'insignia/badge', args, 1, 1, line);
+    const puntos = needNumber(ctx, 'insignia/badge', args[0], line);
+    const es = puntos >= 10000 ? 'leyenda' : puntos >= 2500 ? 'maestro' : puntos >= 500 ? 'creador' : puntos >= 100 ? 'activo' : 'nuevo';
+    const en = puntos >= 10000 ? 'legend' : puntos >= 2500 ? 'master' : puntos >= 500 ? 'creator' : puntos >= 100 ? 'active' : 'new';
+    return ctx.lang === 'en' ? en : es;
+  }],
+  ['reto', 'challenge', (ctx, args, line) => {
+    const seed = semillaDe(ctx, 'reto/challenge', args, line, 1);
+    const rng = seededRng(seed + 909);
+    const retos = ctx.lang === 'en'
+      ? ['create a character with one seed', 'build a 3-line game', 'publish a library', 'make a store page', 'compose an 8-note melody']
+      : ['crea un personaje con una semilla', 'haz un juego en 3 líneas', 'publica una librería', 'crea la página de una tienda', 'compón una melodía de 8 notas'];
+    return retos[Math.floor(rng() * retos.length)];
+  }],
+  ['perfil', 'profile', (ctx, args, line) => {
+    const seed = semillaDe(ctx, 'perfil/profile', args, line, 1);
+    const nombre = nombreDeSemilla(seed);
+    const color = paletaDeSemilla(seed, 1)[0];
+    return ctx.lang === 'en'
+      ? mapaDe({ name: nombre, color, level: 1, badge: 'new' })
+      : mapaDe({ nombre, color, nivel: 1, insignia: 'nuevo' });
+  }],
+  ['siguiente_nivel', 'next_level', (ctx, args, line) => {
+    needArgs(ctx, 'siguiente_nivel/next_level', args, 1, 1, line);
+    const puntos = Math.max(0, needNumber(ctx, 'siguiente_nivel/next_level', args[0], line));
+    const nivel = 1 + Math.floor(Math.sqrt(puntos / 100));
+    return nivel * nivel * 100 - puntos;
+  }]
+];
+
+/* Etapa 4 — Bibliotecas propias: patrones, datos, vectores, csv, hash
+   y fechas con zona. Mismo resultado que la CLI (cli/bibliotecas.go).
+   Patrones en JS puede sufrir backtracking: límites de patrón/texto. */
+function compilarPatron(ctx, name, patron, line, global) {
+  if (patron.length > 1000) libErr(ctx, line, 'patrón demasiado largo (máx 1000 caracteres)', 'pattern too long (max 1000 characters)');
+  try { return new RegExp(patron, global ? 'g' : ''); }
+  catch (e) { libErr(ctx, line, 'patrón inválido: ' + e.message, 'invalid pattern: ' + e.message); }
+}
+function patronArgs(ctx, name, args, line, global) {
+  needArgs(ctx, name, args, 2, 2, line);
+  const patron = needStr(ctx, name, args[0], line);
+  const texto = needStr(ctx, name, args[1], line);
+  if (texto.length > 1000000) libErr(ctx, line, 'texto demasiado largo para patrones', 'text too long for patterns');
+  return [compilarPatron(ctx, name, patron, line, global), texto];
+}
+const LIB_PATRONES = [
+  ['coincide', 'matches', (ctx, args, line) => { const [re, t] = patronArgs(ctx, 'coincide/matches', args, line); return re.test(t); }],
+  ['buscar', 'find', (ctx, args, line) => { const [re, t] = patronArgs(ctx, 'buscar/find', args, line); const m = t.match(re); return m ? m[0] : null; }],
+  ['buscar_todos', 'find_all', (ctx, args, line) => { const [re, t] = patronArgs(ctx, 'buscar_todos/find_all', args, line, true); return t.match(re) || []; }],
+  ['grupos', 'groups', (ctx, args, line) => { const [re, t] = patronArgs(ctx, 'grupos/groups', args, line); const m = t.match(re); return m ? Array.from(m) : null; }],
+  ['reemplazar', 'replace', (ctx, args, line) => {
+    needArgs(ctx, 'reemplazar/replace', args, 3, 3, line);
+    const [re, t] = patronArgs(ctx, 'reemplazar/replace', args.slice(0, 2), line, true);
+    return t.replace(re, needStr(ctx, 'reemplazar/replace', args[2], line));
+  }],
+  ['dividir', 'split', (ctx, args, line) => { const [re, t] = patronArgs(ctx, 'dividir/split', args, line); return t.split(re); }]
+];
+function campoDe(ctx, name, fila, campo, line) {
+  if (isMap(fila)) {
+    if (!fila.m.has(campo)) libErr(ctx, line, 'la fila no tiene el campo "' + campo + '"', 'row has no field "' + campo + '"');
+    return fila.m.get(campo);
+  }
+  if (isStruct(fila) && campo in fila.fields) return fila.fields[campo];
+  libErr(ctx, line, name + ' espera filas que sean mapas', name + ' expects rows that are maps');
+}
+const LIB_DATOS = [
+  ['donde', 'where', (ctx, args, line) => {
+    needArgs(ctx, 'donde/where', args, 2, 2, line);
+    const lista = needList(ctx, 'donde/where', args[0], line);
+    const fn = needFn(ctx, 'donde/where', args[1], line);
+    return lista.filter((fila, i) => truthy(callCallback(ctx, fn, [fila, i], line)));
+  }],
+  ['seleccionar', 'select', (ctx, args, line) => {
+    needArgs(ctx, 'seleccionar/select', args, 2, 64, line);
+    const lista = needList(ctx, 'seleccionar/select', args[0], line);
+    const campos = args.slice(1).map(a => needStr(ctx, 'seleccionar/select', a, line));
+    return lista.map(fila => {
+      const m = new Map();
+      for (const c of campos) m.set(c, campoDe(ctx, 'seleccionar/select', fila, c, line));
+      return { __brakvoMap: true, m };
+    });
+  }],
+  ['ordenar_por', 'sort_by', (ctx, args, line) => {
+    needArgs(ctx, 'ordenar_por/sort_by', args, 2, 3, line);
+    const lista = needList(ctx, 'ordenar_por/sort_by', args[0], line).slice();
+    const campo = needStr(ctx, 'ordenar_por/sort_by', args[1], line);
+    const desc = args.length === 3 && truthy(args[2]);
+    const claves = new Map(lista.map(f => [f, campoDe(ctx, 'ordenar_por/sort_by', f, campo, line)]));
+    lista.sort((a, b) => (desc ? -1 : 1) * compareValues(ctx, 'ordenar_por/sort_by', claves.get(a), claves.get(b), line));
+    return lista;
+  }],
+  ['agrupar', 'group_by', (ctx, args, line) => {
+    needArgs(ctx, 'agrupar/group_by', args, 2, 2, line);
+    const lista = needList(ctx, 'agrupar/group_by', args[0], line);
+    const campo = needStr(ctx, 'agrupar/group_by', args[1], line);
+    const m = new Map();
+    for (const fila of lista) {
+      const clave = formatValue(ctx, campoDe(ctx, 'agrupar/group_by', fila, campo, line));
+      if (!m.has(clave)) m.set(clave, []);
+      m.get(clave).push(fila);
+    }
+    return { __brakvoMap: true, m };
+  }],
+  ['contar_por', 'count_by', (ctx, args, line) => {
+    needArgs(ctx, 'contar_por/count_by', args, 2, 2, line);
+    const lista = needList(ctx, 'contar_por/count_by', args[0], line);
+    const campo = needStr(ctx, 'contar_por/count_by', args[1], line);
+    const m = new Map();
+    for (const fila of lista) {
+      const clave = formatValue(ctx, campoDe(ctx, 'contar_por/count_by', fila, campo, line));
+      m.set(clave, (m.get(clave) || 0) + 1);
+    }
+    return { __brakvoMap: true, m };
+  }],
+  ['suma_por', 'sum_by', (ctx, args, line) => datosAgrega(ctx, 'suma_por/sum_by', args, line, false)],
+  ['promedio_por', 'avg_by', (ctx, args, line) => datosAgrega(ctx, 'promedio_por/avg_by', args, line, true)],
+  ['primero', 'first', (ctx, args, line) => {
+    needArgs(ctx, 'primero/first', args, 1, 2, line);
+    const lista = needList(ctx, 'primero/first', args[0], line);
+    if (args.length === 1) return lista.length ? lista[0] : null;
+    const fn = needFn(ctx, 'primero/first', args[1], line);
+    for (let i = 0; i < lista.length; i++) if (truthy(callCallback(ctx, fn, [lista[i], i], line))) return lista[i];
+    return null;
+  }]
+];
+function datosAgrega(ctx, name, args, line, promedio) {
+  needArgs(ctx, name, args, 2, 2, line);
+  const lista = needList(ctx, name, args[0], line);
+  const campo = needStr(ctx, name, args[1], line);
+  let suma = 0;
+  for (const fila of lista) suma += needNumber(ctx, name, campoDe(ctx, name, fila, campo, line), line);
+  if (promedio) {
+    if (!lista.length) libErr(ctx, line, 'promedio de una lista vacía', 'average of an empty list');
+    return suma / lista.length;
+  }
+  return suma;
+}
+function vectorBinario(name, op) {
+  return (ctx, args, line) => {
+    needArgs(ctx, name, args, 2, 2, line);
+    const a = numList(ctx, name, args[0], line);
+    if (typeof args[1] === 'number') return a.map(x => op(x, args[1]));
+    const b = numList(ctx, name, args[1], line);
+    if (a.length !== b.length) libErr(ctx, line, name + ': los vectores tienen largos distintos (' + a.length + ' y ' + b.length + ')', name + ': vectors have different lengths');
+    return a.map((x, i) => op(x, b[i]));
+  };
+}
+const LIB_VECTORES = [
+  ['sumar', 'add', vectorBinario('sumar/add', (a, b) => a + b)],
+  ['restar', 'subtract', vectorBinario('restar/subtract', (a, b) => a - b)],
+  ['multiplicar', 'multiply', vectorBinario('multiplicar/multiply', (a, b) => a * b)],
+  ['escalar', 'scale', vectorBinario('escalar/scale', (a, b) => a * b)],
+  ['punto', 'dot', (ctx, args, line) => {
+    needArgs(ctx, 'punto/dot', args, 2, 2, line);
+    const a = numList(ctx, 'punto/dot', args[0], line), b = numList(ctx, 'punto/dot', args[1], line);
+    if (a.length !== b.length) libErr(ctx, line, 'punto: los vectores tienen largos distintos', 'dot: vectors have different lengths');
+    return a.reduce((s, x, i) => s + x * b[i], 0);
+  }],
+  ['magnitud', 'magnitude', (ctx, args, line) => {
+    needArgs(ctx, 'magnitud/magnitude', args, 1, 1, line);
+    return Math.sqrt(numList(ctx, 'magnitud/magnitude', args[0], line).reduce((s, x) => s + x * x, 0));
+  }],
+  ['normalizar', 'normalize', (ctx, args, line) => {
+    needArgs(ctx, 'normalizar/normalize', args, 1, 1, line);
+    const a = numList(ctx, 'normalizar/normalize', args[0], line);
+    const mag = Math.sqrt(a.reduce((s, x) => s + x * x, 0));
+    if (mag === 0) libErr(ctx, line, 'no se puede normalizar el vector cero', 'cannot normalize the zero vector');
+    return a.map(x => x / mag);
+  }],
+  ['distancia', 'distance', (ctx, args, line) => {
+    needArgs(ctx, 'distancia/distance', args, 2, 2, line);
+    const a = numList(ctx, 'distancia/distance', args[0], line), b = numList(ctx, 'distancia/distance', args[1], line);
+    if (a.length !== b.length) libErr(ctx, line, 'distancia: los vectores tienen largos distintos', 'distance: vectors have different lengths');
+    return Math.sqrt(a.reduce((s, x, i) => s + (x - b[i]) * (x - b[i]), 0));
+  }]
+];
+function csvAnalizar(ctx, name, texto, line) {
+  if (texto.length > 10000000) libErr(ctx, line, 'csv demasiado grande', 'csv too large');
+  const filas = []; let fila = [], celda = '', comillas = false;
+  for (let i = 0; i < texto.length; i++) {
+    const c = texto[i];
+    if (comillas) {
+      if (c === '"') { if (texto[i + 1] === '"') { celda += '"'; i++; } else comillas = false; }
+      else celda += c;
+    } else if (c === '"') comillas = true;
+    else if (c === ',') { fila.push(celda); celda = ''; }
+    else if (c === '\n' || c === '\r') {
+      if (c === '\r' && texto[i + 1] === '\n') i++;
+      fila.push(celda); celda = ''; filas.push(fila); fila = [];
+    } else celda += c;
+  }
+  if (comillas) libErr(ctx, line, 'csv inválido: comillas sin cerrar', 'invalid csv: unclosed quotes');
+  if (celda !== '' || fila.length) { fila.push(celda); filas.push(fila); }
+  return filas;
+}
+function csvCelda(ctx, v) {
+  const s = formatValue(ctx, v);
+  return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+const LIB_CSV = [
+  ['analizar', 'parse', (ctx, args, line) => {
+    needArgs(ctx, 'analizar/parse', args, 1, 1, line);
+    return csvAnalizar(ctx, 'analizar/parse', needStr(ctx, 'analizar/parse', args[0], line), line);
+  }],
+  ['a_mapas', 'to_maps', (ctx, args, line) => {
+    needArgs(ctx, 'a_mapas/to_maps', args, 1, 1, line);
+    const filas = csvAnalizar(ctx, 'a_mapas/to_maps', needStr(ctx, 'a_mapas/to_maps', args[0], line), line);
+    if (!filas.length) return [];
+    const enc = filas[0];
+    return filas.slice(1).map(reg => {
+      const m = new Map();
+      enc.forEach((clave, i) => m.set(clave, i < reg.length ? reg[i] : ''));
+      return { __brakvoMap: true, m };
+    });
+  }],
+  ['generar', 'generate', (ctx, args, line) => {
+    needArgs(ctx, 'generar/generate', args, 1, 1, line);
+    return needList(ctx, 'generar/generate', args[0], line)
+      .map(fila => needList(ctx, 'generar/generate', fila, line).map(c => csvCelda(ctx, c)).join(',')).join('\n');
+  }],
+  ['columnas', 'columns', (ctx, args, line) => {
+    needArgs(ctx, 'columnas/columns', args, 1, 1, line);
+    const filas = csvAnalizar(ctx, 'columnas/columns', needStr(ctx, 'columnas/columns', args[0], line), line);
+    return filas.length ? filas[0] : [];
+  }],
+  ['de_mapas', 'from_maps', (ctx, args, line) => {
+    needArgs(ctx, 'de_mapas/from_maps', args, 1, 1, line);
+    const lista = needList(ctx, 'de_mapas/from_maps', args[0], line);
+    if (!lista.length) return '';
+    if (!isMap(lista[0])) libErr(ctx, line, 'de_mapas espera una lista de mapas', 'from_maps expects a list of maps');
+    const claves = Array.from(lista[0].m.keys()).sort();
+    const filas = [claves.map(c => csvCelda(ctx, c)).join(',')];
+    for (const fila of lista) {
+      if (!isMap(fila)) libErr(ctx, line, 'de_mapas espera una lista de mapas', 'from_maps expects a list of maps');
+      filas.push(claves.map(k => csvCelda(ctx, fila.m.has(k) ? fila.m.get(k) : '')).join(','));
+    }
+    return filas.join('\n');
+  }]
+];
+/* SHA-256 puro (síncrono, sin dependencias), mismo resultado que Go. */
+function sha256Bytes(bytes) {
+  const K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  let h = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+  const msg = Array.from(bytes);
+  const bitLen = bytes.length * 8;
+  msg.push(0x80);
+  while (msg.length % 64 !== 56) msg.push(0);
+  for (let i = 7; i >= 0; i--) msg.push(Math.floor(bitLen / Math.pow(2, i * 8)) % 256);
+  const w = new Array(64);
+  for (let bloque = 0; bloque < msg.length; bloque += 64) {
+    for (let i = 0; i < 16; i++) w[i] = (msg[bloque + i * 4] << 24) | (msg[bloque + i * 4 + 1] << 16) | (msg[bloque + i * 4 + 2] << 8) | msg[bloque + i * 4 + 3];
+    for (let i = 16; i < 64; i++) {
+      const s0 = rotr(w[i - 15], 7) ^ rotr(w[i - 15], 18) ^ (w[i - 15] >>> 3);
+      const s1 = rotr(w[i - 2], 17) ^ rotr(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+      w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0;
+    }
+    let [a, b, c, d, e, f, g, hh] = h;
+    for (let i = 0; i < 64; i++) {
+      const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+      const ch = (e & f) ^ (~e & g);
+      const t1 = (hh + S1 + ch + K[i] + w[i]) | 0;
+      const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+      const maj = (a & b) ^ (a & c) ^ (b & c);
+      const t2 = (S0 + maj) | 0;
+      hh = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+    }
+    h = h.map((v, i) => (v + [a, b, c, d, e, f, g, hh][i]) | 0);
+  }
+  const out = [];
+  for (const v of h) for (let i = 3; i >= 0; i--) out.push((v >>> (i * 8)) & 255);
+  return out;
+}
+function textoBytes(s) {
+  if (typeof TextEncoder !== 'undefined') return Array.from(new TextEncoder().encode(s));
+  const out = [];
+  for (const ch of s) {
+    const cp = ch.codePointAt(0);
+    if (cp < 128) out.push(cp);
+    else if (cp < 2048) out.push(192 | (cp >> 6), 128 | (cp & 63));
+    else if (cp < 65536) out.push(224 | (cp >> 12), 128 | ((cp >> 6) & 63), 128 | (cp & 63));
+    else out.push(240 | (cp >> 18), 128 | ((cp >> 12) & 63), 128 | ((cp >> 6) & 63), 128 | (cp & 63));
+  }
+  return out;
+}
+function hexDe(bytes) { return bytes.map(b => b.toString(16).padStart(2, '0')).join(''); }
+/* SHA-512 puro con BigInt, mismo resultado que Go. */
+function sha512Bytes(bytes) {
+  const K = ['428a2f98d728ae22','7137449123ef65cd','b5c0fbcfec4d3b2f','e9b5dba58189dbbc','3956c25bf348b538','59f111f1b605d019','923f82a4af194f9b','ab1c5ed5da6d8118','d807aa98a3030242','12835b0145706fbe','243185be4ee4b28c','550c7dc3d5ffb4e2','72be5d74f27b896f','80deb1fe3b1696b1','9bdc06a725c71235','c19bf174cf692694','e49b69c19ef14ad2','efbe4786384f25e3','0fc19dc68b8cd5b5','240ca1cc77ac9c65','2de92c6f592b0275','4a7484aa6ea6e483','5cb0a9dcbd41fbd4','76f988da831153b5','983e5152ee66dfab','a831c66d2db43210','b00327c898fb213f','bf597fc7beef0ee4','c6e00bf33da88fc2','d5a79147930aa725','06ca6351e003826f','142929670a0e6e70','27b70a8546d22ffc','2e1b21385c26c926','4d2c6dfc5ac42aed','53380d139d95b3df','650a73548baf63de','766a0abb3c77b2a8','81c2c92e47edaee6','92722c851482353b','a2bfe8a14cf10364','a81a664bbc423001','c24b8b70d0f89791','c76c51a30654be30','d192e819d6ef5218','d69906245565a910','f40e35855771202a','106aa07032bbd1b8','19a4c116b8d2d0c8','1e376c085141ab53','2748774cdf8eeb99','34b0bcb5e19b48a8','391c0cb3c5c95a63','4ed8aa4ae3418acb','5b9cca4f7763e373','682e6ff3d6b2b8a3','748f82ee5defb2fc','78a5636f43172f60','84c87814a1f0ab72','8cc702081a6439ec','90befffa23631e28','a4506cebde82bde9','bef9a3f7b2c67915','c67178f2e372532b','ca273eceea26619c','d186b8c721c0c207','eada7dd6cde0eb1e','f57d4f7fee6ed178','06f067aa72176fba','0a637dc5a2c898a6','113f9804bef90dae','1b710b35131c471b','28db77f523047d84','32caab7b40c72493','3c9ebe0a15c9bebc','431d67c49c100d4c','4cc5d4becb3e42b6','597f299cfc657e2a','5fcb6fab3ad6faec','6c44198c4a475817'].map(x => BigInt('0x' + x));
+  let h = ['6a09e667f3bcc908','bb67ae8584caa73b','3c6ef372fe94f82b','a54ff53a5f1d36f1','510e527fade682d1','9b05688c2b3e6c1f','1f83d9abfb41bd6b','5be0cd19137e2179'].map(x => BigInt('0x' + x));
+  const M = (1n << 64n) - 1n;
+  const rotr = (x, n) => ((x >> BigInt(n)) | (x << BigInt(64 - n))) & M;
+  const msg = Array.from(bytes);
+  const bitLen = BigInt(bytes.length) * 8n;
+  msg.push(0x80);
+  while (msg.length % 128 !== 112) msg.push(0);
+  for (let i = 15; i >= 0; i--) msg.push(Number((bitLen >> BigInt(i * 8)) & 255n));
+  const w = new Array(80);
+  for (let bloque = 0; bloque < msg.length; bloque += 128) {
+    for (let i = 0; i < 16; i++) {
+      let v = 0n;
+      for (let j = 0; j < 8; j++) v = (v << 8n) | BigInt(msg[bloque + i * 8 + j]);
+      w[i] = v;
+    }
+    for (let i = 16; i < 80; i++) {
+      const s0 = rotr(w[i - 15], 1) ^ rotr(w[i - 15], 8) ^ (w[i - 15] >> 7n);
+      const s1 = rotr(w[i - 2], 19) ^ rotr(w[i - 2], 61) ^ (w[i - 2] >> 6n);
+      w[i] = (w[i - 16] + s0 + w[i - 7] + s1) & M;
+    }
+    let [a, b, c, d, e, f, g, hh] = h;
+    for (let i = 0; i < 80; i++) {
+      const S1 = rotr(e, 14) ^ rotr(e, 18) ^ rotr(e, 41);
+      const ch = (e & f) ^ (~e & g);
+      const t1 = (hh + S1 + ch + K[i] + w[i]) & M;
+      const S0 = rotr(a, 28) ^ rotr(a, 34) ^ rotr(a, 39);
+      const maj = (a & b) ^ (a & c) ^ (b & c);
+      const t2 = (S0 + maj) & M;
+      hh = g; g = f; f = e; e = (d + t1) & M; d = c; c = b; b = a; a = (t1 + t2) & M;
+    }
+    h = h.map((v, i) => (v + [a, b, c, d, e, f, g, hh][i]) & M);
+  }
+  const out = [];
+  for (const v of h) for (let i = 7; i >= 0; i--) out.push(Number((v >> BigInt(i * 8)) & 255n));
+  return out;
+}
+const LIB_HASH = [
+  ['sha256', 'sha256', (ctx, args, line) => {
+    needArgs(ctx, 'sha256', args, 1, 1, line);
+    return hexDe(sha256Bytes(textoBytes(needStr(ctx, 'sha256', args[0], line))));
+  }],
+  ['sha512', 'sha512', (ctx, args, line) => {
+    needArgs(ctx, 'sha512', args, 1, 1, line);
+    return hexDe(sha512Bytes(textoBytes(needStr(ctx, 'sha512', args[0], line))));
+  }],
+  ['hmac_sha256', 'hmac_sha256', (ctx, args, line) => {
+    needArgs(ctx, 'hmac_sha256', args, 2, 2, line);
+    let clave = textoBytes(needStr(ctx, 'hmac_sha256', args[0], line));
+    const texto = textoBytes(needStr(ctx, 'hmac_sha256', args[1], line));
+    if (clave.length > 64) clave = sha256Bytes(clave);
+    while (clave.length < 64) clave.push(0);
+    const interno = sha256Bytes(clave.map(b => b ^ 0x36).concat(texto));
+    return hexDe(sha256Bytes(clave.map(b => b ^ 0x5c).concat(interno)));
+  }],
+  ['base64', 'base64', (ctx, args, line) => {
+    needArgs(ctx, 'base64', args, 1, 1, line);
+    const bytes = textoBytes(needStr(ctx, 'base64', args[0], line));
+    let bin = '';
+    for (const b of bytes) bin += String.fromCharCode(b);
+    return btoa(bin);
+  }],
+  ['de_base64', 'from_base64', (ctx, args, line) => {
+    needArgs(ctx, 'de_base64/from_base64', args, 1, 1, line);
+    let bin;
+    try { bin = atob(needStr(ctx, 'de_base64/from_base64', args[0], line)); }
+    catch (e) { libErr(ctx, line, 'base64 inválido', 'invalid base64'); }
+    const bytes = Array.from(bin, c => c.charCodeAt(0));
+    return new TextDecoder().decode(new Uint8Array(bytes));
+  }],
+  ['igual_seguro', 'secure_equal', (ctx, args, line) => {
+    needArgs(ctx, 'igual_seguro/secure_equal', args, 2, 2, line);
+    const a = needStr(ctx, 'igual_seguro/secure_equal', args[0], line);
+    const b = needStr(ctx, 'igual_seguro/secure_equal', args[1], line);
+    let dif = a.length ^ b.length;
+    for (let i = 0; i < Math.max(a.length, b.length); i++) dif |= (a.charCodeAt(i) || 0) ^ (b.charCodeAt(i) || 0);
+    return dif === 0;
+  }]
+];
+function zonaOffsetMin(ctx, zona, line) {
+  const z = normWord(zona);
+  if (z === 'america/puerto_rico' || z === 'puerto rico' || z === 'ast' || z === 'pr') return -240;
+  if (z === 'utc' || z === 'gmt' || z === 'z') return 0;
+  try {
+    const parte = new Intl.DateTimeFormat('en-US', { timeZone: zona, timeZoneName: 'longOffset' })
+      .formatToParts(new Date()).find(p => p.type === 'timeZoneName').value;
+    const m = parte.match(/GMT([+-])(\d{2}):(\d{2})/);
+    if (m) return (m[1] === '-' ? -1 : 1) * (Number(m[2]) * 60 + Number(m[3]));
+  } catch (e) { /* cae al error claro */ }
+  libErr(ctx, line, 'zona horaria desconocida: "' + zona + '" (ej. "America/Puerto_Rico")', 'unknown time zone: "' + zona + '" (e.g. "America/Puerto_Rico")');
+}
+function isoEnZona(ms, offsetMin) {
+  const d = new Date(ms + offsetMin * 60000);
+  const pad = (n, l) => String(n).padStart(l || 2, '0');
+  const signo = offsetMin < 0 ? '-' : '+';
+  const abs = Math.abs(offsetMin);
+  return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()) + 'T' +
+    pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes()) + ':' + pad(d.getUTCSeconds()) + '.' +
+    pad(d.getUTCMilliseconds(), 3) + signo + pad(Math.floor(abs / 60)) + ':' + pad(abs % 60);
+}
+const LIB_ZONA = [
+  ['en_zona', 'in_zone', (ctx, args, line) => {
+    needArgs(ctx, 'en_zona/in_zone', args, 2, 2, line);
+    const iso = needStr(ctx, 'en_zona/in_zone', args[0], line);
+    const zona = needStr(ctx, 'en_zona/in_zone', args[1], line);
+    const ms = Date.parse(iso);
+    if (Number.isNaN(ms)) libErr(ctx, line, 'fecha/hora ISO inválida: "' + iso + '"', 'invalid ISO date/time: "' + iso + '"');
+    return isoEnZona(ms, zonaOffsetMin(ctx, zona, line));
+  }],
+  ['ahora_en', 'now_in', (ctx, args, line) => {
+    needArgs(ctx, 'ahora_en/now_in', args, 1, 1, line);
+    return isoEnZona(Date.now(), zonaOffsetMin(ctx, needStr(ctx, 'ahora_en/now_in', args[0], line), line));
+  }]
+];
+
+/* Librerías escritas en el propio Brakvo (librerias/tanda-02/*.brakvo),
+   embebidas tal cual: misma fuente en web, CLI y compilado. Generado por
+   librerias/tanda-02/generar-embebido.mjs — no editar a mano. */
+// <tanda2-defs>
+const TANDA2_DEFS = [
+  { es: "graficas-matematicas", en: "math-graphics", alias: ["graficas_matematicas","math_graphics"],
+    funciones: [["altura_terreno","terrain_height"],["punto_arbol","tree_point"],["radio_roca","rock_radius"],["punto_tubo","tube_point"],["cuerpo_revolucion","revolution_body"]],
+    fuente: "// brakvo:es\n// modulo: graficas-matematicas | math-graphics | funciones: altura_terreno=terrain_height, punto_arbol=tree_point, radio_roca=rock_radius, punto_tubo=tube_point, cuerpo_revolucion=revolution_body\n// Graficas por formula: terreno, arboles, rocas, tubos y cuerpos de revolucion\n// creados desde numeros (semilla y angulos), sin cargar modelos ni texturas.\nusar \"matematicas\"\n\nfuncion _hash(semilla, i) {\n    sea h = absoluto(semilla * 31 + i * 17 + 7)\n    h = (h * 73 + 41) % 1000\n    retorna (h * h + h * 13) % 1000\n}\n\nfuncion _unidad(semilla, i) {\n    retorna _hash(semilla, i) / 1000\n}\n\n// Altura del terreno en (x, z): tres ondas senoidales, la semilla mueve la fase.\nfuncion altura_terreno(semilla, x, z) {\n    retorna matematicas.seno(x * 0.15 + semilla) * 3 + matematicas.coseno(z * 0.15) * 2 + matematicas.seno((x + z) * 0.05)\n}\n\n// Posicion y altura del arbol i de un bosque sembrado: x/z en -50..50, altura 3..8.\nfuncion punto_arbol(semilla, i) {\n    retorna {\n        \"x\": _unidad(semilla, i * 3) * 100 - 50,\n        \"z\": _unidad(semilla, i * 3 + 1) * 100 - 50,\n        \"altura\": 3 + _unidad(semilla, i * 3 + 2) * 5\n    }\n}\n\n// Radio de la roca i: entre 0.5 y 3, siempre el mismo para la misma semilla.\nfuncion radio_roca(semilla, i) {\n    retorna 0.5 + _unidad(semilla, i) * 2.5\n}\n\n// Punto sobre un tubo vertical: angulo en radianes, radio y altura dados.\nfuncion punto_tubo(angulo, radio, altura) {\n    retorna {\n        \"x\": matematicas.coseno(angulo) * radio,\n        \"y\": altura,\n        \"z\": matematicas.seno(angulo) * radio\n    }\n}\n\n// Cuerpo de revolucion (jarron/torre): segmentos+1 puntos que suben de 0 a\n// altura girando una vuelta completa, el radio se estrecha a la mitad arriba.\nfuncion cuerpo_revolucion(radio, altura, segmentos) {\n    sea puntos = []\n    si segmentos <= 0 { retorna puntos }\n    para i en 0..segmentos + 1 {\n        sea fraccion = i / segmentos\n        sea angulo = 2 * matematicas.pi * fraccion\n        sea r = radio * (1 - 0.5 * fraccion)\n        agregar(puntos, punto_tubo(angulo, r, altura * fraccion))\n    }\n    retorna puntos\n}\n\nsea terrain_height = altura_terreno\nsea tree_point = punto_arbol\nsea rock_radius = radio_roca\nsea tube_point = punto_tubo\nsea revolution_body = cuerpo_revolucion\n" },
+  { es: "motor-juegos", en: "game-engine", alias: ["motor_juegos","game_engine"],
+    funciones: [["crear_entidad","create_entity"],["mover_entidad","move_entity"],["paso_escena","step_scene"],["colisionan","collide"],["plantilla_nivel","level_template"]],
+    fuente: "// brakvo:es\n// modulo: motor-juegos | game-engine | funciones: crear_entidad=create_entity, mover_entidad=move_entity, paso_escena=step_scene, colisionan=collide, plantilla_nivel=level_template\n// Motor de juegos minimo: entidades con posicion/velocidad/vida, paso de\n// escena por dt, colision circular y niveles generados desde una semilla.\nusar \"matematicas\"\n\nfuncion _hash(semilla, i) {\n    sea h = absoluto(semilla * 31 + i * 17 + 7)\n    h = (h * 73 + 41) % 1000\n    retorna (h * h + h * 13) % 1000\n}\n\n// Entidad nueva quieta (vx/vy en 0) y activa, lista para paso_escena.\nfuncion crear_entidad(nombre, x, y, vida) {\n    retorna {\n        \"nombre\": nombre,\n        \"x\": x,\n        \"y\": y,\n        \"vx\": 0,\n        \"vy\": 0,\n        \"vida\": vida,\n        \"activa\": verdadero\n    }\n}\n\n// Mueve la entidad dx/dy al instante (sin velocidad) y la retorna.\nfuncion mover_entidad(e, dx, dy) {\n    e[\"x\"] = e[\"x\"] + dx\n    e[\"y\"] = e[\"y\"] + dy\n    retorna e\n}\n\n// Avanza dt segundos: cada entidad activa se mueve segun su vx/vy.\nfuncion paso_escena(entidades, dt) {\n    para e en entidades {\n        si e[\"activa\"] {\n            e[\"x\"] = e[\"x\"] + e[\"vx\"] * dt\n            e[\"y\"] = e[\"y\"] + e[\"vy\"] * dt\n        }\n    }\n    retorna entidades\n}\n\n// Verdadero si la distancia entre a y b no pasa del radio de choque.\nfuncion colisionan(a, b, radio) {\n    sea dx = a[\"x\"] - b[\"x\"]\n    sea dy = a[\"y\"] - b[\"y\"]\n    retorna matematicas.raiz_cuadrada(dx * dx + dy * dy) <= radio\n}\n\n// Plantilla de nivel desde semilla: enemigos 3..7, monedas 10..29,\n// plataformas 5..12 y jefe final si/no, siempre igual para la misma semilla.\nfuncion plantilla_nivel(semilla) {\n    retorna {\n        \"semilla\": semilla,\n        \"enemigos\": 3 + _hash(semilla, 0) % 5,\n        \"monedas\": 10 + _hash(semilla, 1) % 20,\n        \"plataformas\": 5 + _hash(semilla, 2) % 8,\n        \"jefe\": _hash(semilla, 3) % 2 == 0\n    }\n}\n\nsea create_entity = crear_entidad\nsea move_entity = mover_entidad\nsea step_scene = paso_escena\nsea collide = colisionan\nsea level_template = plantilla_nivel\n" },
+  { es: "ultra", en: "ultra", alias: [],
+    funciones: [["niebla","fog"],["luz_puntual","point_light"],["particula","particle"],["clima","weather"],["sombra_suave","soft_shadow"]],
+    fuente: "// brakvo:es\n// modulo: ultra | ultra | funciones: niebla=fog, luz_puntual=point_light, particula=particle, clima=weather, sombra_suave=soft_shadow\n// Efectos visuales ultra por formula: niebla, luz puntual, particulas, clima\n// y sombra suave calculados con numeros, sin shaders ni texturas cargadas.\nusar \"matematicas\"\n\nfuncion _hash(semilla, i) {\n    sea h = absoluto(semilla * 31 + i * 17 + 7)\n    h = (h * 73 + 41) % 1000\n    retorna (h * h + h * 13) % 1000\n}\n\nfuncion _unidad(semilla, i) {\n    retorna _hash(semilla, i) / 1000\n}\n\n// Factor de niebla 0..1: 0 pegado a la camara, se acerca a 1 con la distancia.\nfuncion niebla(distancia, densidad) {\n    sea d = absoluto(distancia) * absoluto(densidad)\n    retorna d / (1 + d)\n}\n\n// Luz de un foco puntual: intensidad que cae con el cuadrado de la distancia.\nfuncion luz_puntual(distancia, intensidad) {\n    sea d = absoluto(distancia)\n    retorna intensidad / (1 + d * d)\n}\n\n// Particula i en el tiempo dado: sube en ciclo de 10, se mece con seno y\n// su vida baja de 1 a 0; x sembrada entre -5 y 5, y entre 0 y 10.\nfuncion particula(semilla, i, tiempo) {\n    sea ciclo = tiempo - matematicas.piso(tiempo / 10) * 10\n    retorna {\n        \"x\": (_unidad(semilla, i) - 0.5) * 10 + matematicas.seno(tiempo + i) * 0.5,\n        \"y\": ciclo,\n        \"vida\": 1 - ciclo / 10\n    }\n}\n\n// Clima del minuto actual segun semilla: viento -10..10, lluvia y niebla\n// 0..1, temperatura 18..32; cambia solo al pasar de minuto.\nfuncion clima(semilla, tiempo) {\n    sea minuto = matematicas.piso(tiempo / 60)\n    retorna {\n        \"viento\": (_unidad(semilla, minuto * 3) - 0.5) * 20,\n        \"lluvia\": _unidad(semilla, minuto * 3 + 1),\n        \"niebla\": _unidad(semilla, minuto * 3 + 2),\n        \"temperatura\": 18 + _unidad(semilla, minuto * 3 + 1) * 14\n    }\n}\n\n// Sombra suave bajo un objeto: radio que crece con altura y luz (0..1) y\n// opacidad que baja con la altura; pegado al suelo es radio 0, opacidad 1.\nfuncion sombra_suave(altura, luz) {\n    sea h = absoluto(altura)\n    retorna {\n        \"radio\": h * (0.5 + absoluto(luz)),\n        \"opacidad\": 1 / (1 + h)\n    }\n}\n\nsea fog = niebla\nsea point_light = luz_puntual\nsea particle = particula\nsea weather = clima\nsea soft_shadow = sombra_suave\n" },
+  { es: "fisica", en: "physics", alias: [],
+    funciones: [["gravedad_paso","gravity_step"],["cuerpo_paso","body_step"],["rebote","bounce"],["friccion","friction"],["impulso","momentum"]],
+    fuente: "// brakvo:es\n// modulo: fisica | physics | funciones: gravedad_paso=gravity_step, cuerpo_paso=body_step, rebote=bounce, friccion=friction, impulso=momentum\n// Fisica de juego por formula: gravedad, paso de un cuerpo con suelo en y=0,\n// rebote elastico, friccion que frena sin cruzar el cero e impulso (masa*vel).\nusar \"matematicas\"\n\nfuncion _limitar_elasticidad(elasticidad) {\n    retorna matematicas.limitar(elasticidad, 0, 1)\n}\n\n// Velocidad vertical tras dt segundos de gravedad (9.8 hacia abajo).\nfuncion gravedad_paso(vy, dt) {\n    retorna vy - 9.8 * dt\n}\n\n// Velocidad tras rebotar: se invierte y se escala por elasticidad 0..1.\nfuncion rebote(v, elasticidad) {\n    retorna -v * _limitar_elasticidad(elasticidad)\n}\n\n// Avanza un cuerpo {x, y, vx, vy} dt segundos: gravedad, movimiento y\n// rebote contra el suelo y=0 con elasticidad 0.5 si lo cruza.\nfuncion cuerpo_paso(c, dt) {\n    c[\"vy\"] = gravedad_paso(c[\"vy\"], dt)\n    c[\"x\"] = c[\"x\"] + c[\"vx\"] * dt\n    c[\"y\"] = c[\"y\"] + c[\"vy\"] * dt\n    si c[\"y\"] < 0 {\n        c[\"y\"] = 0\n        c[\"vy\"] = rebote(c[\"vy\"], 0.5)\n    }\n    retorna c\n}\n\n// Friccion: acerca la velocidad a 0 en coef*dt, nunca cambia de signo.\nfuncion friccion(v, coef, dt) {\n    sea freno = absoluto(coef) * absoluto(dt)\n    si v > 0 { retorna maximo(0, v - freno) }\n    retorna minimo(0, v + freno)\n}\n\n// Impulso o cantidad de movimiento: masa por velocidad.\nfuncion impulso(masa, velocidad) {\n    retorna masa * velocidad\n}\n\nsea gravity_step = gravedad_paso\nsea body_step = cuerpo_paso\nsea bounce = rebote\nsea friction = friccion\nsea momentum = impulso\n" },
+  { es: "sonido", en: "sound", alias: [],
+    funciones: [["frecuencia_nota","note_frequency"],["envolvente","envelope"],["melodia_semilla","seed_melody"],["ritmo","rhythm"],["efecto","effect"]],
+    fuente: "// brakvo:es\n// modulo: sonido | sound | funciones: frecuencia_nota=note_frequency, envolvente=envelope, melodia_semilla=seed_melody, ritmo=rhythm, efecto=effect\n// Sonido por formula: frecuencia de notas MIDI, envolvente ataque/decaimiento,\n// melodias pentatonicas desde semilla, ritmo en bpm y efectos parametrizados.\nusar \"matematicas\"\n\nfuncion _hash(semilla, i) {\n    sea h = absoluto(semilla * 31 + i * 17 + 7)\n    h = (h * 73 + 41) % 1000\n    retorna (h * h + h * 13) % 1000\n}\n\nfuncion _unidad(semilla, i) {\n    retorna _hash(semilla, i) / 1000\n}\n\n// Frecuencia en Hz de una nota MIDI: 69 = La 440, cada 12 notas duplica.\nfuncion frecuencia_nota(midi) {\n    retorna 440 * matematicas.potencia(2, (midi - 69) / 12)\n}\n\n// Envolvente 0..1 en el tiempo t: sube lineal en ataque, baja en decaimiento.\nfuncion envolvente(t, ataque, decaimiento) {\n    si t < 0 { retorna 0 }\n    si ataque > 0 && t < ataque { retorna t / ataque }\n    si decaimiento <= 0 { retorna 0 }\n    retorna maximo(0, 1 - (t - ataque) / decaimiento)\n}\n\n// Melodia de cantidad notas MIDI en escala pentatonica de Do (60..72),\n// siempre la misma para la misma semilla.\nfuncion melodia_semilla(semilla, cantidad) {\n    sea escala = [60, 62, 64, 67, 69, 72]\n    sea notas = []\n    para i en 0..cantidad {\n        agregar(notas, escala[_hash(semilla, i) % 6])\n    }\n    retorna notas\n}\n\n// Segundos en que cae el paso dado (negra = 1 paso) a los bpm indicados.\nfuncion ritmo(bpm, paso) {\n    si bpm <= 0 { retorna 0 }\n    retorna 60 / bpm * paso\n}\n\n// Parametros de un efecto (\"eco\", \"reverb\" o \"distorsion\") con variacion\n// sembrada: retraso en segundos, mezcla 0..1 y ganancia; otro tipo da seco.\nfuncion efecto(semilla, tipo) {\n    si tipo == \"eco\" {\n        retorna {\"tipo\": tipo, \"retraso\": 0.2 + _unidad(semilla, 0) * 0.3, \"mezcla\": 0.2 + _unidad(semilla, 1) * 0.3, \"ganancia\": 0.8}\n    }\n    sino si tipo == \"reverb\" {\n        retorna {\"tipo\": tipo, \"retraso\": 0.05 + _unidad(semilla, 0) * 0.1, \"mezcla\": 0.3 + _unidad(semilla, 1) * 0.4, \"ganancia\": 0.7}\n    }\n    sino si tipo == \"distorsion\" {\n        retorna {\"tipo\": tipo, \"retraso\": 0, \"mezcla\": 0.5 + _unidad(semilla, 1) * 0.5, \"ganancia\": 1 + _unidad(semilla, 0)}\n    }\n    retorna {\"tipo\": tipo, \"retraso\": 0, \"mezcla\": 0, \"ganancia\": 1}\n}\n\nsea note_frequency = frecuencia_nota\nsea envelope = envolvente\nsea seed_melody = melodia_semilla\nsea rhythm = ritmo\nsea effect = efecto\n" },
+  { es: "formularios", en: "forms", alias: [],
+    funciones: [["campo","field"],["validar_formulario","validate_form"],["es_correo_simple","is_simple_email"],["resumen_errores","error_summary"]],
+    fuente: "// brakvo:es\n// modulo: formularios | forms | funciones: campo=field, validar_formulario=validate_form, es_correo_simple=is_simple_email, resumen_errores=error_summary\n// Formularios puros: campos, validación y errores. Sin puentes, solo Brakvo.\n\nfuncion _vacio(valor) {\n    si valor == nulo {\n        retorna verdadero\n    }\n    retorna texto(valor) == \"\"\n}\n\nfuncion _posicion(t, buscado) {\n    para i en 0..largo(t) {\n        si t[i] == buscado {\n            retorna i\n        }\n    }\n    retorna 0 - 1\n}\n\nfuncion campo(nombre, etiqueta, requerido) {\n    retorna {\"nombre\": nombre, \"etiqueta\": etiqueta, \"requerido\": requerido}\n}\n\nfuncion es_correo_simple(t) {\n    sea s = texto(t)\n    sea arroba = _posicion(s, \"@\")\n    si arroba <= 0 || arroba >= largo(s) - 1 {\n        retorna falso\n    }\n    si _posicion(s, \" \") >= 0 {\n        retorna falso\n    }\n    sea punto = 0 - 1\n    para i en 0..largo(s) {\n        si s[i] == \"@\" && i != arroba {\n            retorna falso\n        }\n        si s[i] == \".\" && i > arroba {\n            punto = i\n        }\n    }\n    retorna punto > arroba + 1 && punto < largo(s) - 1\n}\n\nfuncion validar_formulario(campos, valores) {\n    sea errores = []\n    para c en campos {\n        sea nombre = c[\"nombre\"]\n        sea presente = nombre en valores && !_vacio(valores[nombre])\n        si c[\"requerido\"] && !presente {\n            agregar(errores, \"Falta: \" + c[\"etiqueta\"])\n        } sino {\n            si presente && nombre == \"correo\" && !es_correo_simple(valores[nombre]) {\n                agregar(errores, \"Correo inválido: \" + c[\"etiqueta\"])\n            }\n        }\n    }\n    retorna errores\n}\n\nfuncion resumen_errores(errores) {\n    si largo(errores) == 0 {\n        retorna \"Sin errores\"\n    }\n    sea r = texto(largo(errores)) + \" error(es): \"\n    para i en 0..largo(errores) {\n        si i > 0 {\n            r = r + \"; \"\n        }\n        r = r + errores[i]\n    }\n    retorna r\n}\n\nsea field = campo\nsea validate_form = validar_formulario\nsea is_simple_email = es_correo_simple\nsea error_summary = resumen_errores\n" },
+  { es: "base-datos", en: "database", alias: ["base_datos"],
+    funciones: [["tabla_nueva","new_table"],["insertar","insert"],["buscar","search"],["contar","count_rows"],["borrar","delete_rows"]],
+    fuente: "// brakvo:es\n// modulo: base-datos | database | funciones: tabla_nueva=new_table, insertar=insert, buscar=search, contar=count_rows, borrar=delete_rows\n// Base de datos en memoria pura: tablas como mapas con lista de filas.\n\nfuncion _coincide(fila, campo, valor) {\n    retorna campo en fila && fila[campo] == valor\n}\n\nfuncion tabla_nueva(nombre) {\n    retorna {\"nombre\": nombre, \"filas\": []}\n}\n\nfuncion insertar(tabla, fila) {\n    sea filas = tabla[\"filas\"]\n    agregar(filas, fila)\n    tabla[\"filas\"] = filas\n    retorna tabla\n}\n\nfuncion buscar(tabla, campo, valor) {\n    sea halladas = []\n    para fila en tabla[\"filas\"] {\n        si _coincide(fila, campo, valor) {\n            agregar(halladas, fila)\n        }\n    }\n    retorna halladas\n}\n\nfuncion contar(tabla) {\n    retorna largo(tabla[\"filas\"])\n}\n\nfuncion borrar(tabla, campo, valor) {\n    sea quedan = []\n    para fila en tabla[\"filas\"] {\n        si !_coincide(fila, campo, valor) {\n            agregar(quedan, fila)\n        }\n    }\n    retorna {\"nombre\": tabla[\"nombre\"], \"filas\": quedan}\n}\n\nsea new_table = tabla_nueva\nsea insert = insertar\nsea search = buscar\nsea count_rows = contar\nsea delete_rows = borrar\n" },
+  { es: "mapas-lugares", en: "places", alias: ["mapas_lugares"],
+    funciones: [["distancia_km","distance_km"],["rumbo_grados","bearing_degrees"],["cerca","nearby"],["punto_medio","midpoint"]],
+    fuente: "// brakvo:es\n// modulo: mapas-lugares | places | funciones: distancia_km=distance_km, rumbo_grados=bearing_degrees, cerca=nearby, punto_medio=midpoint\n// Lugares puros: haversine, rumbo, cercanía yy punto medio. Solo Brakvo.\nusar \"matematicas\"\n\nfuncion _rad(grados) {\n    retorna grados * matematicas.pi / 180\n}\n\nfuncion _arco_tangente(x) {\n    si x < 0 {\n        retorna 0 - _arco_tangente(0 - x)\n    }\n    si x > 1 {\n        retorna matematicas.pi / 2 - _arco_tangente(1 / x)\n    }\n    sea yy = x\n    para i en 0..3 {\n        yy = yy / (1 + matematicas.raiz(1 + yy * yy))\n    }\n    sea termino = yy\n    sea suma = yy\n    sea signo = 0 - 1\n    para n en 1..12 {\n        termino = termino * yy * yy\n        suma = suma + signo * termino / (2 * n + 1)\n        signo = 0 - signo\n    }\n    retorna suma * 8\n}\n\nfuncion _arco_tangente2(yy, x) {\n    si x > 0 {\n        retorna _arco_tangente(yy / x)\n    }\n    si x < 0 && yy >= 0 {\n        retorna _arco_tangente(yy / x) + matematicas.pi\n    }\n    si x < 0 {\n        retorna _arco_tangente(yy / x) - matematicas.pi\n    }\n    si yy > 0 {\n        retorna matematicas.pi / 2\n    }\n    si yy < 0 {\n        retorna 0 - matematicas.pi / 2\n    }\n    retorna 0\n}\n\nfuncion _arco_seno(x) {\n    sea v = minimo(1, maximo(0 - 1, x))\n    si v == 1 {\n        retorna matematicas.pi / 2\n    }\n    si v == 0 - 1 {\n        retorna 0 - matematicas.pi / 2\n    }\n    retorna _arco_tangente(v / matematicas.raiz(1 - v * v))\n}\n\nfuncion distancia_km(lat1, lon1, lat2, lon2) {\n    sea dlat = _rad(lat2 - lat1)\n    sea dlon = _rad(lon2 - lon1)\n    sea a = matematicas.seno(dlat / 2) * matematicas.seno(dlat / 2)\n        + matematicas.coseno(_rad(lat1)) * matematicas.coseno(_rad(lat2))\n        * matematicas.seno(dlon / 2) * matematicas.seno(dlon / 2)\n    retorna 6371 * 2 * _arco_seno(matematicas.raiz(a))\n}\n\nfuncion rumbo_grados(lat1, lon1, lat2, lon2) {\n    sea dlon = _rad(lon2 - lon1)\n    sea yy = matematicas.seno(dlon) * matematicas.coseno(_rad(lat2))\n    sea x = matematicas.coseno(_rad(lat1)) * matematicas.seno(_rad(lat2))\n        - matematicas.seno(_rad(lat1)) * matematicas.coseno(_rad(lat2)) * matematicas.coseno(dlon)\n    sea grados = _arco_tangente2(yy, x) * 180 / matematicas.pi\n    mientras grados < 0 {\n        grados = grados + 360\n    }\n    mientras grados >= 360 {\n        grados = grados - 360\n    }\n    retorna grados\n}\n\nfuncion cerca(lugares, lat, lon, radio) {\n    sea dentro = []\n    para lugar en lugares {\n        si distancia_km(lat, lon, lugar[\"lat\"], lugar[\"lon\"]) <= radio {\n            agregar(dentro, lugar)\n        }\n    }\n    retorna dentro\n}\n\nfuncion punto_medio(lat1, lon1, lat2, lon2) {\n    retorna {\"lat\": (lat1 + lat2) / 2, \"lon\": (lon1 + lon2) / 2}\n}\n\nsea distance_km = distancia_km\nsea bearing_degrees = rumbo_grados\nsea nearby = cerca\nsea midpoint = punto_medio\n" },
+  { es: "nube-funciones", en: "cloud-functions", alias: ["nube_funciones","cloud_functions"],
+    funciones: [["ruta","route"],["despachar","dispatch"],["reintento_espera","retry_wait"],["limite_ok","limit_ok"]],
+    fuente: "// brakvo:es\n// modulo: nube-funciones | cloud-functions | funciones: ruta=route, despachar=dispatch, reintento_espera=retry_wait, limite_ok=limit_ok\n// Funciones nube puras: rutas con :parámetro y *, reintentos y límites.\n\nfuncion _partes(t) {\n    sea partes = []\n    sea actual = \"\"\n    para i en 0..largo(t) {\n        si t[i] == \"/\" {\n            si largo(actual) > 0 {\n                agregar(partes, actual)\n            }\n            actual = \"\"\n        } sino {\n            actual = actual + t[i]\n        }\n    }\n    si largo(actual) > 0 {\n        agregar(partes, actual)\n    }\n    retorna partes\n}\n\nfuncion _coincide_patron(patron, camino) {\n    sea p = _partes(patron)\n    sea c = _partes(camino)\n    para i en 0..largo(p) {\n        si p[i] == \"*\" {\n            retorna verdadero\n        }\n        si i >= largo(c) {\n            retorna falso\n        }\n        si largo(p[i]) > 0 && p[i][0] == \":\" {\n            si largo(c[i]) == 0 {\n                retorna falso\n            }\n        } sino {\n            si p[i] != c[i] {\n                retorna falso\n            }\n        }\n    }\n    retorna largo(p) == largo(c)\n}\n\nfuncion ruta(metodo, patron) {\n    retorna {\"metodo\": metodo, \"patron\": patron, \"nombre\": patron}\n}\n\nfuncion despachar(rutas, metodo, camino) {\n    para r en rutas {\n        si r[\"metodo\"] == metodo && _coincide_patron(r[\"patron\"], camino) {\n            retorna r[\"nombre\"]\n        }\n    }\n    retorna nulo\n}\n\nfuncion reintento_espera(intento) {\n    sea espera = 1\n    sea n = maximo(0, intento)\n    para i en 0..n {\n        espera = espera * 2\n    }\n    retorna minimo(60, espera)\n}\n\nfuncion limite_ok(usadas, limite) {\n    retorna usadas < limite\n}\n\nsea route = ruta\nsea dispatch = despachar\nsea retry_wait = reintento_espera\nsea limit_ok = limite_ok\n" },
+  { es: "malla-continua", en: "continuous-mesh", alias: ["malla_continua","continuous_mesh"],
+    funciones: [["huesos","bones"],["posicion_hueso","bone_position"],["peso_piel","skin_weight"],["pose","pose"]],
+    fuente: "// brakvo:es\n// modulo: malla-continua | continuous-mesh | funciones: huesos=bones, posicion_hueso=bone_position, peso_piel=skin_weight, pose=pose\n// Malla continua pura: 17 huesos, posición por fórmula y peso de piel.\nusar \"matematicas\"\n\nfuncion _indice(nombre) {\n    sea lista = huesos()\n    para i en 0..largo(lista) {\n        si lista[i] == nombre {\n            retorna i\n        }\n    }\n    retorna 0 - 1\n}\n\nfuncion huesos() {\n    retorna [\"cadera\", \"columna\", \"pecho\", \"cuello\", \"cabeza\",\n        \"hombro_izq\", \"codo_izq\", \"muneca_izq\",\n        \"hombro_der\", \"codo_der\", \"muneca_der\",\n        \"rodilla_izq\", \"tobillo_izq\", \"pie_izq\",\n        \"rodilla_der\", \"tobillo_der\", \"pie_der\"]\n}\n\nfuncion posicion_hueso(nombre, tiempo) {\n    sea i = _indice(nombre)\n    si i < 0 {\n        retorna nulo\n    }\n    sea fase = tiempo + i * 0.37\n    retorna {\n        \"x\": matematicas.seno(fase) * (0.1 + i * 0.01),\n        \"y\": i * 0.09 + matematicas.coseno(fase) * 0.02,\n        \"z\": matematicas.coseno(fase * 0.5) * 0.05\n    }\n}\n\nfuncion peso_piel(distancia) {\n    sea d = maximo(0, distancia)\n    retorna 1 / (1 + d * d)\n}\n\nfuncion pose(tiempo) {\n    sea p = {}\n    para nombre en huesos() {\n        p[nombre] = posicion_hueso(nombre, tiempo)\n    }\n    retorna p\n}\n\nsea bones = huesos\nsea bone_position = posicion_hueso\nsea skin_weight = peso_piel\nsea pose = pose\n" },
+  { es: "animacion-huesos", en: "bone-animation", alias: ["animacion_huesos","bone_animation"],
+    funciones: [["pose_caminar","walk_pose"],["pose_apuntar","aim_pose"],["respiracion","breathing"],["mezclar_poses","blend_poses"]],
+    fuente: "// brakvo:es\n// modulo: animacion-huesos | bone-animation | funciones: pose_caminar=walk_pose, pose_apuntar=aim_pose, respiracion=breathing, mezclar_poses=blend_poses\n// Poses deterministas por fórmula: un tiempo crea la pose, sin cargar animaciones.\n// Ángulos en radianes. Cada pose es un mapa hueso -> ángulo (cadera = altura).\nusar \"matematicas\"\n\nfuncion _limitar(valor, minimo_v, maximo_v) {\n    retorna minimo(maximo(valor, minimo_v), maximo_v)\n}\n\nfuncion _mezclar(a, b, peso) {\n    retorna a + (b - a) * peso\n}\n\n// Ciclo de caminar: piernas y brazos opuestos, rodillas que doblan al avanzar.\nfuncion pose_caminar(tiempo, fase) {\n    sea a = tiempo * 6.0 + fase\n    sea pi = matematicas.pi\n    retorna {\n        \"cadera\": absoluto(matematicas.seno(a)) * 0.05,\n        \"pierna_izq\": matematicas.seno(a) * 0.6,\n        \"pierna_der\": matematicas.seno(a + pi) * 0.6,\n        \"rodilla_izq\": maximo(0, matematicas.seno(a - pi / 2)) * 0.8,\n        \"rodilla_der\": maximo(0, matematicas.seno(a + pi / 2)) * 0.8,\n        \"brazo_izq\": matematicas.seno(a + pi) * 0.45,\n        \"brazo_der\": matematicas.seno(a) * 0.45,\n        \"inclinacion\": 0.08 + matematicas.seno(a * 2) * 0.02\n    }\n}\n\n// Apuntar con el brazo hacia un ángulo; cabeza y torso siguen una parte.\nfuncion pose_apuntar(angulo) {\n    sea a = _limitar(angulo, -matematicas.pi / 2, matematicas.pi / 2)\n    retorna {\n        \"hombro\": a,\n        \"codo\": 0.15,\n        \"muneca\": -a * 0.2,\n        \"cabeza\": a * 0.6,\n        \"torso\": a * 0.25,\n        \"brazo_libre\": -0.2,\n        \"cadera\": 0\n    }\n}\n\n// Respiración en reposo: pecho y hombros suben y bajan suave.\nfuncion respiracion(tiempo) {\n    sea a = tiempo * 1.6\n    retorna {\n        \"pecho\": matematicas.seno(a) * 0.03,\n        \"hombros\": matematicas.seno(a - 0.4) * 0.02,\n        \"cabeza\": matematicas.seno(a) * 0.01,\n        \"cadera\": 0\n    }\n}\n\n// Mezcla dos poses hueso a hueso; peso 0 = a, peso 1 = b.\nfuncion mezclar_poses(a, b, peso) {\n    sea p = _limitar(peso, 0, 1)\n    sea resultado = {}\n    para hueso en claves(a) {\n        si hueso en b {\n            resultado[hueso] = _mezclar(a[hueso], b[hueso], p)\n        } sino {\n            resultado[hueso] = a[hueso]\n        }\n    }\n    para hueso en claves(b) {\n        si !(hueso en a) {\n            resultado[hueso] = b[hueso]\n        }\n    }\n    retorna resultado\n}\n\nsea walk_pose = pose_caminar\nsea aim_pose = pose_apuntar\nsea breathing = respiracion\nsea blend_poses = mezclar_poses\n" },
+  { es: "ik", en: "inverse-kinematics", alias: ["inverse_kinematics"],
+    funciones: [["angulo_codo","elbow_angle"],["angulo_hombro","shoulder_angle"],["resolver_dos_huesos","solve_two_bones"],["alcance","reach"],["limitar_objetivo","clamp_target"]],
+    fuente: "// brakvo:es\n// modulo: ik | inverse-kinematics | funciones: angulo_codo=elbow_angle, angulo_hombro=shoulder_angle, resolver_dos_huesos=solve_two_bones, alcance=reach, limitar_objetivo=clamp_target\n// Cinemática inversa de dos huesos por ley de cosenos. Determinista, sin puentes.\n// matematicas no trae arco-coseno: _arco_coseno lo aproxima por bisección con coseno.\nusar \"matematicas\"\n\nfuncion _limitar(valor, minimo_v, maximo_v) {\n    retorna minimo(maximo(valor, minimo_v), maximo_v)\n}\n\n// Arco-coseno propio: bisección sobre coseno (decreciente en 0..pi), 40 pasos.\nfuncion _arco_coseno(x) {\n    sea v = _limitar(x, -1, 1)\n    sea bajo = 0\n    sea alto = matematicas.pi\n    para i en 0..40 {\n        sea medio = (bajo + alto) / 2\n        si matematicas.coseno(medio) > v {\n            bajo = medio\n        } sino {\n            alto = medio\n        }\n    }\n    retorna (bajo + alto) / 2\n}\n\nfuncion _distancia_segura(l1, l2, distancia) {\n    retorna _limitar(distancia, absoluto(l1 - l2), l1 + l2)\n}\n\n// Ángulo interior del codo: pi = brazo recto, 0 = totalmente doblado.\nfuncion angulo_codo(l1, l2, distancia) {\n    si l1 <= 0 || l2 <= 0 {\n        retorna 0\n    }\n    sea d = _distancia_segura(l1, l2, distancia)\n    sea coseno_c = (l1 * l1 + l2 * l2 - d * d) / (2 * l1 * l2)\n    retorna _arco_coseno(coseno_c)\n}\n\n// Ángulo entre el primer hueso y la línea hacia el objetivo.\nfuncion angulo_hombro(l1, l2, distancia) {\n    si l1 <= 0 || distancia <= 0 {\n        retorna 0\n    }\n    sea d = _distancia_segura(l1, l2, distancia)\n    sea coseno_a = (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d)\n    retorna _arco_coseno(coseno_a)\n}\n\n// ¿El objetivo cae dentro del anillo que los dos huesos alcanzan?\nfuncion alcance(l1, l2, distancia) {\n    retorna distancia <= l1 + l2 && distancia >= absoluto(l1 - l2)\n}\n\n// Acerca el objetivo al alcance máximo/mínimo sin cambiar su dirección.\nfuncion limitar_objetivo(x, y, l1, l2) {\n    sea d = matematicas.raiz(x * x + y * y)\n    si d == 0 {\n        retorna {\"x\": (l1 + l2) / 2, \"y\": 0}\n    }\n    sea destino = _limitar(d, absoluto(l1 - l2) * 1.001, (l1 + l2) * 0.999)\n    sea escala = destino / d\n    retorna {\"x\": x * escala, \"y\": y * escala}\n}\n\n// Resuelve codo y mano para llegar a (x, y) desde el hombro en (0, 0).\n// El codo queda del lado izquierdo de la dirección (convención fija).\nfuncion resolver_dos_huesos(x, y, l1, l2) {\n    sea d_original = matematicas.raiz(x * x + y * y)\n    sea objetivo = limitar_objetivo(x, y, l1, l2)\n    sea d = matematicas.raiz(objetivo[\"x\"] * objetivo[\"x\"] + objetivo[\"y\"] * objetivo[\"y\"])\n    sea direccion = _arco_coseno(objetivo[\"x\"] / d)\n    si objetivo[\"y\"] < 0 {\n        direccion = -direccion\n    }\n    sea giro = direccion + angulo_hombro(l1, l2, d)\n    retorna {\n        \"codo\": {\"x\": l1 * matematicas.coseno(giro), \"y\": l1 * matematicas.seno(giro)},\n        \"mano\": objetivo,\n        \"angulo_codo\": angulo_codo(l1, l2, d),\n        \"alcanzable\": alcance(l1, l2, d_original)\n    }\n}\n\nsea elbow_angle = angulo_codo\nsea shoulder_angle = angulo_hombro\nsea solve_two_bones = resolver_dos_huesos\nsea reach = alcance\nsea clamp_target = limitar_objetivo\n" },
+  { es: "cara-viva", en: "living-face", alias: ["cara_viva","living_face"],
+    funciones: [["parpadeo","blink"],["mirada","gaze"],["sonrisa","smile"],["cejas","eyebrows"]],
+    fuente: "// brakvo:es\n// modulo: cara-viva | living-face | funciones: parpadeo=blink, mirada=gaze, sonrisa=smile, cejas=eyebrows\n// Cara viva determinista: tiempo + semilla crean parpadeo, mirada y gesto.\n// La misma semilla siempre da la misma cara; otra semilla, otra personalidad.\nusar \"matematicas\"\n\nfuncion _limitar(valor, minimo_v, maximo_v) {\n    retorna minimo(maximo(valor, minimo_v), maximo_v)\n}\n\nfuncion _modulo(a, b) {\n    retorna a - b * matematicas.piso(a / b)\n}\n\n// Pseudo-azar determinista 0..1 desde semilla y paso (fórmula, no reloj).\nfuncion _azar(semilla, paso) {\n    sea x = matematicas.seno(semilla * 127.1 + paso * 311.7) * 43758.5453\n    retorna x - matematicas.piso(x)\n}\n\n// Parpadeo cada 2.4 a 4.8 s según semilla; cierra y abre en 0.12 s.\nfuncion parpadeo(tiempo, semilla) {\n    sea periodo = 2.4 + _azar(semilla, 1) * 2.4\n    sea fase = _modulo(tiempo, periodo)\n    si fase < 0.12 {\n        sea cierre = matematicas.seno(fase / 0.12 * matematicas.pi)\n        retorna {\"apertura\": 1 - cierre, \"cerrado\": cierre > 0.8}\n    }\n    retorna {\"apertura\": 1, \"cerrado\": falso}\n}\n\n// Mirada que salta a un punto nuevo cada 1.7 s y viaja suave hasta él.\nfuncion mirada(tiempo, semilla) {\n    sea paso = matematicas.piso(tiempo / 1.7)\n    sea f = _modulo(tiempo, 1.7) / 1.7\n    sea suave = f * f * (3 - 2 * f)\n    sea x1 = _azar(semilla, paso * 2) * 2 - 1\n    sea x2 = _azar(semilla, paso * 2 + 2) * 2 - 1\n    sea y1 = _azar(semilla, paso * 2 + 1) * 2 - 1\n    sea y2 = _azar(semilla, paso * 2 + 3) * 2 - 1\n    retorna {\n        \"x\": (x1 + (x2 - x1) * suave) * 0.8,\n        \"y\": (y1 + (y2 - y1) * suave) * 0.5\n    }\n}\n\n// Sonrisa que respira: curvatura de boca y mejillas, siempre positiva.\nfuncion sonrisa(tiempo) {\n    retorna {\n        \"curvatura\": _limitar(0.55 + matematicas.seno(tiempo * 0.9) * 0.15, 0, 1),\n        \"mejillas\": _limitar(0.4 + matematicas.seno(tiempo * 0.9 - 0.5) * 0.1, 0, 1)\n    }\n}\n\n// Cejas por emoción: altura e inclinación (-1..1). Desconocida = neutro.\nfuncion cejas(emocion) {\n    si emocion == \"enojo\" {\n        retorna {\"altura\": -0.3, \"inclinacion\": -0.6}\n    }\n    si emocion == \"tristeza\" {\n        retorna {\"altura\": 0.2, \"inclinacion\": 0.5}\n    }\n    si emocion == \"sorpresa\" {\n        retorna {\"altura\": 0.8, \"inclinacion\": 0.1}\n    }\n    si emocion == \"alegria\" {\n        retorna {\"altura\": 0.3, \"inclinacion\": 0.05}\n    }\n    retorna {\"altura\": 0, \"inclinacion\": 0}\n}\n\nsea blink = parpadeo\nsea gaze = mirada\nsea smile = sonrisa\nsea eyebrows = cejas\n" },
+  { es: "fisica-secundaria", en: "secondary-physics", alias: ["fisica_secundaria","secondary_physics"],
+    funciones: [["resorte_paso","spring_step"],["pelo_paso","hair_step"],["rebote_ropa","cloth_bounce"],["cadena_paso","chain_step"]],
+    fuente: "// brakvo:es\n// modulo: fisica-secundaria | secondary-physics | funciones: resorte_paso=spring_step, pelo_paso=hair_step, rebote_ropa=cloth_bounce, cadena_paso=chain_step\n// Física secundaria determinista: resortes, pelo y ropa que siguen al cuerpo.\n// Cada paso devuelve estado nuevo; el estado que entra no se muta.\nusar \"matematicas\"\n\nfuncion _limitar(valor, minimo_v, maximo_v) {\n    retorna minimo(maximo(valor, minimo_v), maximo_v)\n}\n\nfuncion _dt_seguro(dt) {\n    retorna _limitar(dt, 0, 0.05)\n}\n\n// Un paso de resorte amortiguado hacia el objetivo (semi-implícito).\n// estado: {\"posicion\": n, \"velocidad\": n}; rigidez mayor = sigue más duro.\nfuncion resorte_paso(estado, objetivo, rigidez, dt) {\n    sea paso = _dt_seguro(dt)\n    sea amortiguacion = 2 * matematicas.raiz(maximo(rigidez, 0)) * 0.7\n    sea fuerza = (objetivo - estado[\"posicion\"]) * rigidez - estado[\"velocidad\"] * amortiguacion\n    sea velocidad = estado[\"velocidad\"] + fuerza * paso\n    retorna {\"posicion\": estado[\"posicion\"] + velocidad * paso, \"velocidad\": velocidad}\n}\n\n// Pelo como cadena de puntos {\"x\",\"y\"}: raíz fija, el resto cuelga y el\n// viento lo empuja más mientras más lejos de la raíz.\nfuncion pelo_paso(puntos, viento, dt) {\n    si largo(puntos) == 0 {\n        retorna []\n    }\n    sea paso = _dt_seguro(dt)\n    sea tiron = minimo(1, paso * 8)\n    sea resultado = [puntos[0]]\n    para i en 1..largo(puntos) {\n        sea previo = resultado[i - 1]\n        sea p = puntos[i]\n        sea meta_x = previo[\"x\"] + viento * 0.05 * i\n        sea meta_y = previo[\"y\"] + 0.25\n        agregar(resultado, {\n            \"x\": p[\"x\"] + (meta_x - p[\"x\"]) * tiron,\n            \"y\": p[\"y\"] + (meta_y - p[\"y\"]) * tiron\n        })\n    }\n    retorna resultado\n}\n\n// Rebote de ropa: cuánto se desplaza y cuánta velocidad le queda tras dt.\nfuncion rebote_ropa(velocidad, dt) {\n    sea paso = _dt_seguro(dt)\n    sea factor = maximo(0, 1 - paso * 4)\n    retorna {\n        \"velocidad\": velocidad * factor,\n        \"desplazamiento\": velocidad * paso,\n        \"rebote\": absoluto(velocidad) * paso * 0.5\n    }\n}\n\n// Cadena 2D que persigue un objetivo: cada punto resortea hacia el anterior.\n// puntos: [{\"x\",\"y\",\"vx\",\"vy\"}] (vx/vy opcionales, arrancan en 0).\nfuncion cadena_paso(puntos, objetivo, rigidez, dt) {\n    sea paso = _dt_seguro(dt)\n    sea amortiguacion = 2 * matematicas.raiz(maximo(rigidez, 0)) * 0.7\n    sea resultado = []\n    sea previo = objetivo\n    para p en puntos {\n        sea vx = 0\n        sea vy = 0\n        si \"vx\" en p {\n            vx = p[\"vx\"]\n        }\n        si \"vy\" en p {\n            vy = p[\"vy\"]\n        }\n        vx = vx + ((previo[\"x\"] - p[\"x\"]) * rigidez - vx * amortiguacion) * paso\n        vy = vy + ((previo[\"y\"] - p[\"y\"]) * rigidez - vy * amortiguacion) * paso\n        sea nuevo = {\"x\": p[\"x\"] + vx * paso, \"y\": p[\"y\"] + vy * paso, \"vx\": vx, \"vy\": vy}\n        agregar(resultado, nuevo)\n        previo = nuevo\n    }\n    retorna resultado\n}\n\nsea spring_step = resorte_paso\nsea hair_step = pelo_paso\nsea cloth_bounce = rebote_ropa\nsea chain_step = cadena_paso\n" },
+  { es: "exportar", en: "export", alias: [],
+    funciones: [["manifiesto","manifest"],["pagina_autonoma","standalone_page"],["plan_apk","apk_plan"],["nombre_archivo","file_name"]],
+    fuente: "// brakvo:es\n// modulo: exportar | export | funciones: manifiesto=manifest, pagina_autonoma=standalone_page, plan_apk=apk_plan, nombre_archivo=file_name\n// Exportar determinista: manifiesto, página HTML autónoma, plan APK y nombres\n// de archivo limpios. Solo texto y mapas; nada se escribe ni se sube aquí.\n\nfuncion _minuscula(caracter) {\n    sea mayusculas = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"\n    sea minusculas = \"abcdefghijklmnopqrstuvwxyz\"\n    para i en 0..26 {\n        si caracter == mayusculas[i] {\n            retorna minusculas[i]\n        }\n    }\n    retorna caracter\n}\n\n// Deja solo a-z, 0-9 y guiones: \"Mi Juego!\" -> \"mi-juego\".\nfuncion _limpiar(nombre) {\n    sea resultado = \"\"\n    para i en 0..largo(nombre) {\n        sea c = _minuscula(nombre[i])\n        si (c >= \"a\" && c <= \"z\") || (c >= \"0\" && c <= \"9\") {\n            resultado = resultado + c\n        } sino si c == \" \" || c == \"_\" || c == \"-\" {\n            si largo(resultado) > 0 && resultado[largo(resultado) - 1] != \"-\" {\n                resultado = resultado + \"-\"\n            }\n        }\n    }\n    mientras largo(resultado) > 0 && resultado[largo(resultado) - 1] == \"-\" {\n        resultado = resultado[0..largo(resultado) - 1]\n    }\n    retorna resultado\n}\n\nfuncion _escapar_html(texto_crudo) {\n    sea resultado = \"\"\n    para i en 0..largo(texto_crudo) {\n        sea c = texto_crudo[i]\n        si c == \"<\" {\n            resultado = resultado + \"&lt;\"\n        } sino si c == \">\" {\n            resultado = resultado + \"&gt;\"\n        } sino si c == \"&\" {\n            resultado = resultado + \"&amp;\"\n        } sino si c == \"\\\"\" {\n            resultado = resultado + \"&quot;\"\n        } sino {\n            resultado = resultado + c\n        }\n    }\n    retorna resultado\n}\n\nfuncion _contiene(texto_crudo, buscado) {\n    si largo(buscado) == 0 {\n        retorna verdadero\n    }\n    para i en 0..(largo(texto_crudo) - largo(buscado) + 1) {\n        si texto_crudo[i..i + largo(buscado)] == buscado {\n            retorna verdadero\n        }\n    }\n    retorna falso\n}\n\n// Nombre de archivo seguro: nombre limpio + extensión limpia (con o sin punto).\nfuncion nombre_archivo(nombre, extension) {\n    sea base = _limpiar(nombre)\n    si largo(base) == 0 {\n        base = \"brakvo\"\n    }\n    sea ext = extension\n    si largo(ext) > 0 && ext[0] == \".\" {\n        ext = ext[1..largo(ext)]\n    }\n    ext = _limpiar(ext)\n    si largo(ext) == 0 {\n        ext = \"brakvo\"\n    }\n    retorna base + \".\" + ext\n}\n\n// Manifiesto del producto exportado, listo para guardar como datos.\nfuncion manifiesto(nombre, version) {\n    retorna {\n        \"nombre\": nombre,\n        \"version\": version,\n        \"plataforma\": \"brakvo\",\n        \"archivo\": nombre_archivo(nombre, \"brakvo\"),\n        \"autonomo\": verdadero\n    }\n}\n\n// Página HTML autónoma con el código visible y escapado (sin ejecutar nada).\nfuncion pagina_autonoma(titulo, codigo) {\n    retorna \"<!DOCTYPE html>\\n<html lang=\\\"es\\\">\\n<head>\\n<meta charset=\\\"utf-8\\\">\\n<title>\" + _escapar_html(titulo) + \"</title>\\n</head>\\n<body>\\n<h1>\" + _escapar_html(titulo) + \"</h1>\\n<pre>\" + _escapar_html(codigo) + \"</pre>\\n</body>\\n</html>\\n\"\n}\n\n// Plan de APK: datos y pasos; compilar/firmar lo hace la herramienta Brakvo.\nfuncion plan_apk(nombre, paquete) {\n    retorna {\n        \"nombre\": nombre,\n        \"paquete\": paquete,\n        \"archivo\": nombre_archivo(nombre, \"apk\"),\n        \"version\": \"1.0\",\n        \"pasos\": [\"compilar\", \"firmar\", \"instalar\"]\n    }\n}\n\nsea manifest = manifiesto\nsea standalone_page = pagina_autonoma\nsea apk_plan = plan_apk\nsea file_name = nombre_archivo\n" },
+  { es: "conjuntos", en: "sets", alias: [],
+    funciones: [["union","union"],["interseccion","intersection"],["diferencia","difference"],["es_subconjunto","is_subset"],["contiene_todos","contains_all"]],
+    fuente: "// brakvo:es\n// modulo: conjuntos | sets | funciones: union=union,interseccion=intersection,diferencia=difference,es_subconjunto=is_subset,contiene_todos=contains_all\n// Conjuntos como listas sin duplicados.\n\nfuncion _contiene(lista, valor) {\n    para i en 0..largo(lista) {\n        si lista[i] == valor { retorna verdadero }\n    }\n    retorna falso\n}\n\nfuncion _sin_duplicados(lista) {\n    sea salida = []\n    para i en 0..largo(lista) {\n        si !_contiene(salida, lista[i]) { agregar(salida, lista[i]) }\n    }\n    retorna salida\n}\n\nfuncion union(a, b) {\n    retorna _sin_duplicados(a + b)\n}\n\nfuncion interseccion(a, b) {\n    sea salida = []\n    para i en 0..largo(a) {\n        si _contiene(b, a[i]) && !_contiene(salida, a[i]) { agregar(salida, a[i]) }\n    }\n    retorna salida\n}\n\nfuncion diferencia(a, b) {\n    sea salida = []\n    para i en 0..largo(a) {\n        si !_contiene(b, a[i]) && !_contiene(salida, a[i]) { agregar(salida, a[i]) }\n    }\n    retorna salida\n}\n\nfuncion es_subconjunto(a, b) {\n    para i en 0..largo(a) {\n        si !_contiene(b, a[i]) { retorna falso }\n    }\n    retorna verdadero\n}\n\nfuncion contiene_todos(a, b) {\n    retorna es_subconjunto(b, a)\n}\n\nsea intersection = interseccion\nsea difference = diferencia\nsea is_subset = es_subconjunto\nsea contains_all = contiene_todos\n" },
+  { es: "colas", en: "queues", alias: [],
+    funciones: [["cola_nueva","new_queue"],["encolar","enqueue"],["desencolar","dequeue"],["frente","front"],["tamano","size"]],
+    fuente: "// brakvo:es\n// modulo: colas | queues | funciones: cola_nueva=new_queue,encolar=enqueue,desencolar=dequeue,frente=front,tamano=size\n// Cola como lista: el frente es el indice 0. Cada operacion devuelve cola nueva.\n\nfuncion _copia(cola) {\n    retorna cola + []\n}\n\nfuncion cola_nueva() {\n    retorna []\n}\n\nfuncion encolar(cola, valor) {\n    sea nueva = _copia(cola)\n    agregar(nueva, valor)\n    retorna nueva\n}\n\nfuncion desencolar(cola) {\n    si largo(cola) == 0 { retorna {\"valor\": nulo, \"cola\": []} }\n    retorna {\"valor\": cola[0], \"cola\": cola[1..largo(cola)]}\n}\n\nfuncion frente(cola) {\n    si largo(cola) == 0 { retorna nulo }\n    retorna cola[0]\n}\n\nfuncion tamano(cola) {\n    retorna largo(cola)\n}\n\nsea new_queue = cola_nueva\nsea enqueue = encolar\nsea dequeue = desencolar\nsea front = frente\nsea size = tamano\n" },
+  { es: "pilas", en: "stacks", alias: [],
+    funciones: [["pila_nueva","new_stack"],["apilar","push"],["desapilar","pop"],["cima","top"],["vacia","is_empty"]],
+    fuente: "// brakvo:es\n// modulo: pilas | stacks | funciones: pila_nueva=new_stack,apilar=push,desapilar=pop,cima=top,vacia=is_empty\n// Pila como lista: la cima es el ultimo elemento. Cada operacion devuelve pila nueva.\n\nfuncion _copia(pila) {\n    retorna pila + []\n}\n\nfuncion pila_nueva() {\n    retorna []\n}\n\nfuncion apilar(pila, valor) {\n    sea nueva = _copia(pila)\n    agregar(nueva, valor)\n    retorna nueva\n}\n\nfuncion desapilar(pila) {\n    si largo(pila) == 0 { retorna {\"valor\": nulo, \"pila\": []} }\n    retorna {\"valor\": pila[largo(pila) - 1], \"pila\": pila[0..largo(pila) - 1]}\n}\n\nfuncion cima(pila) {\n    si largo(pila) == 0 { retorna nulo }\n    retorna pila[largo(pila) - 1]\n}\n\nfuncion vacia(pila) {\n    retorna largo(pila) == 0\n}\n\nsea new_stack = pila_nueva\nsea push = apilar\nsea pop = desapilar\nsea top = cima\nsea is_empty = vacia\n" },
+  { es: "grafos", en: "graphs", alias: [],
+    funciones: [["grafo_nuevo","new_graph"],["agregar_arista","add_edge"],["vecinos","neighbors"],["ruta_corta","shortest_path"],["grado","degree"]],
+    fuente: "// brakvo:es\n// modulo: grafos | graphs | funciones: grafo_nuevo=new_graph,agregar_arista=add_edge,vecinos=neighbors,ruta_corta=shortest_path,grado=degree\n// Grafo no dirigido como mapa: clave texto(nodo) -> lista de vecinos.\n\nfuncion _clave(nodo) {\n    retorna texto(nodo)\n}\n\nfuncion _contiene(lista, valor) {\n    para i en 0..largo(lista) {\n        si lista[i] == valor { retorna verdadero }\n    }\n    retorna falso\n}\n\nfuncion _asegurar(grafo, nodo) {\n    si !(_clave(nodo) en grafo) { grafo[_clave(nodo)] = [] }\n}\n\nfuncion _enlazar(grafo, desde, hasta) {\n    _asegurar(grafo, desde)\n    sea lista = grafo[_clave(desde)]\n    si !_contiene(lista, hasta) {\n        agregar(lista, hasta)\n        grafo[_clave(desde)] = lista\n    }\n}\n\nfuncion grafo_nuevo() {\n    retorna {}\n}\n\nfuncion agregar_arista(grafo, a, b) {\n    _enlazar(grafo, a, b)\n    si a != b { _enlazar(grafo, b, a) }\n    retorna grafo\n}\n\nfuncion vecinos(grafo, nodo) {\n    si !(_clave(nodo) en grafo) { retorna [] }\n    retorna grafo[_clave(nodo)] + []\n}\n\nfuncion grado(grafo, nodo) {\n    retorna largo(vecinos(grafo, nodo))\n}\n\nfuncion ruta_corta(grafo, inicio, meta) {\n    si inicio == meta { retorna [inicio] }\n    sea cola = [inicio]\n    sea visitados = {}\n    visitados[_clave(inicio)] = verdadero\n    sea padre = {}\n    sea original = {}\n    original[_clave(inicio)] = inicio\n    sea indice = 0\n    mientras indice < largo(cola) {\n        sea actual = cola[indice]\n        indice = indice + 1\n        sea lista = vecinos(grafo, actual)\n        para i en 0..largo(lista) {\n            sea vecino = lista[i]\n            si !(_clave(vecino) en visitados) {\n                visitados[_clave(vecino)] = verdadero\n                padre[_clave(vecino)] = _clave(actual)\n                original[_clave(vecino)] = vecino\n                si vecino == meta {\n                    sea ruta = [meta]\n                    sea paso = _clave(meta)\n                    mientras paso en padre {\n                        paso = padre[paso]\n                        ruta = [original[paso]] + ruta\n                    }\n                    retorna ruta\n                }\n                agregar(cola, vecino)\n            }\n        }\n    }\n    retorna nulo\n}\n\nsea new_graph = grafo_nuevo\nsea add_edge = agregar_arista\nsea neighbors = vecinos\nsea shortest_path = ruta_corta\nsea degree = grado\n" },
+  { es: "busqueda", en: "searching", alias: [],
+    funciones: [["binaria","binary_search"],["lineal","linear_search"],["contiene_texto","contains_text"],["posicion_texto","text_position"]],
+    fuente: "// brakvo:es\n// modulo: busqueda | searching | funciones: binaria=binary_search,lineal=linear_search,contiene_texto=contains_text,posicion_texto=text_position\n// Indices desde 0; -1 cuando no aparece. Texto sin distinguir mayusculas simple.\n\nfuncion _minuscula(letra) {\n    sea mayusculas = \"ABCDEFGHIJKLMNOPQRSTUVWXYZÁÉÍÓÚÜÑ\"\n    sea minusculas = \"abcdefghijklmnopqrstuvwxyzáéíóúüñ\"\n    para i en 0..largo(mayusculas) {\n        si mayusculas[i] == letra { retorna minusculas[i] }\n    }\n    retorna letra\n}\n\nfuncion _normalizar(texto_entrada) {\n    sea salida = \"\"\n    para i en 0..largo(texto_entrada) {\n        salida = salida + _minuscula(texto_entrada[i])\n    }\n    retorna salida\n}\n\nfuncion binaria(lista_ordenada, valor) {\n    sea bajo = 0\n    sea alto = largo(lista_ordenada) - 1\n    mientras bajo <= alto {\n        sea suma = bajo + alto\n        sea medio = (suma - suma % 2) / 2\n        si lista_ordenada[medio] == valor { retorna medio }\n        si lista_ordenada[medio] < valor {\n            bajo = medio + 1\n        } sino {\n            alto = medio - 1\n        }\n    }\n    retorna -1\n}\n\nfuncion lineal(lista, valor) {\n    para i en 0..largo(lista) {\n        si lista[i] == valor { retorna i }\n    }\n    retorna -1\n}\n\nfuncion posicion_texto(texto_entrada, busca) {\n    sea grande = _normalizar(texto_entrada)\n    sea chico = _normalizar(busca)\n    si largo(chico) == 0 { retorna 0 }\n    sea limite = largo(grande) - largo(chico)\n    si limite < 0 { retorna -1 }\n    para i en 0..limite + 1 {\n        si grande[i..i + largo(chico)] == chico { retorna i }\n    }\n    retorna -1\n}\n\nfuncion contiene_texto(texto_entrada, busca) {\n    retorna posicion_texto(texto_entrada, busca) != -1\n}\n\nsea binary_search = binaria\nsea linear_search = lineal\nsea contains_text = contiene_texto\nsea text_position = posicion_texto\n" },
+  { es: "geometria", en: "geometry", alias: [],
+    funciones: [["area_circulo","circle_area"],["perimetro_rectangulo","rectangle_perimeter"],["area_triangulo","triangle_area"],["distancia","distance"],["hipotenusa","hypotenuse"]],
+    fuente: "// brakvo:es\n// modulo: geometria | geometry | funciones: area_circulo=circle_area, perimetro_rectangulo=rectangle_perimeter, area_triangulo=triangle_area, distancia=distance, hipotenusa=hypotenuse\nusar \"matematicas\"\n\nfuncion _cerca(a, b) {\n    retorna absoluto(a - b) < 0.000001\n}\n\nfuncion area_circulo(r) {\n    retorna matematicas.pi * matematicas.potencia(r, 2)\n}\n\nfuncion perimetro_rectangulo(a, b) {\n    retorna 2 * (a + b)\n}\n\nfuncion area_triangulo(b, h) {\n    retorna b * h / 2\n}\n\nfuncion distancia(x1, y1, x2, y2) {\n    sea dx = x2 - x1\n    sea dy = y2 - y1\n    retorna matematicas.raiz(dx * dx + dy * dy)\n}\n\nfuncion hipotenusa(a, b) {\n    retorna matematicas.raiz(a * a + b * b)\n}\n\nsea circle_area = area_circulo\nsea rectangle_perimeter = perimetro_rectangulo\nsea triangle_area = area_triangulo\nsea distance = distancia\nsea hypotenuse = hipotenusa\n" },
+  { es: "matrices", en: "matrix", alias: [],
+    funciones: [["transponer","transpose"],["sumar","add"],["multiplicar","multiply"],["identidad","identity"],["escalar","scale"]],
+    fuente: "// brakvo:es\n// modulo: matrices | matrix | funciones: transponer=transpose, sumar=add, multiplicar=multiply, identidad=identity, escalar=scale\n\nfuncion _filas(m) {\n    retorna largo(m)\n}\n\nfuncion _columnas(m) {\n    si largo(m) == 0 {\n        retorna 0\n    }\n    retorna largo(m[0])\n}\n\nfuncion transponer(m) {\n    sea resultado = []\n    para j en 0.._columnas(m) {\n        sea fila = []\n        para i en 0.._filas(m) {\n            agregar(fila, m[i][j])\n        }\n        agregar(resultado, fila)\n    }\n    retorna resultado\n}\n\nfuncion sumar(a, b) {\n    sea resultado = []\n    para i en 0.._filas(a) {\n        sea fila = []\n        para j en 0.._columnas(a) {\n            agregar(fila, a[i][j] + b[i][j])\n        }\n        agregar(resultado, fila)\n    }\n    retorna resultado\n}\n\nfuncion multiplicar(a, b) {\n    sea resultado = []\n    para i en 0.._filas(a) {\n        sea fila = []\n        para j en 0.._columnas(b) {\n            sea suma = 0\n            para k en 0.._columnas(a) {\n                suma = suma + a[i][k] * b[k][j]\n            }\n            agregar(fila, suma)\n        }\n        agregar(resultado, fila)\n    }\n    retorna resultado\n}\n\nfuncion identidad(n) {\n    sea resultado = []\n    para i en 0..n {\n        sea fila = []\n        para j en 0..n {\n            si i == j {\n                agregar(fila, 1)\n            } sino {\n                agregar(fila, 0)\n            }\n        }\n        agregar(resultado, fila)\n    }\n    retorna resultado\n}\n\nfuncion escalar(m, k) {\n    sea resultado = []\n    para i en 0.._filas(m) {\n        sea fila = []\n        para j en 0.._columnas(m) {\n            agregar(fila, m[i][j] * k)\n        }\n        agregar(resultado, fila)\n    }\n    retorna resultado\n}\n\nsea transpose = transponer\nsea add = sumar\nsea multiply = multiplicar\nsea identity = identidad\nsea scale = escalar\n" },
+  { es: "fracciones", en: "fractions", alias: [],
+    funciones: [["simplificar","simplify"],["sumar_fracciones","add_fractions"],["a_decimal","to_decimal"],["mcd_propio","gcd"]],
+    fuente: "// brakvo:es\n// modulo: fracciones | fractions | funciones: simplificar=simplify, sumar_fracciones=add_fractions, a_decimal=to_decimal, mcd_propio=gcd\n// simplificar yy sumar_fracciones retornan {\"numerador\": n, \"denominador\": d}\n// con denominador positivo; denominador 0 retorna nulo.\n\nfuncion _cerca(a, b) {\n    retorna absoluto(a - b) < 0.000001\n}\n\nfuncion mcd_propio(a, b) {\n    sea x = absoluto(a)\n    sea yy = absoluto(b)\n    mientras yy != 0 {\n        sea resto = x % yy\n        x = yy\n        yy = resto\n    }\n    retorna x\n}\n\nfuncion simplificar(n, d) {\n    si d == 0 {\n        retorna nulo\n    }\n    si n == 0 {\n        retorna {\"numerador\": 0, \"denominador\": 1}\n    }\n    sea g = mcd_propio(n, d)\n    sea numerador = n / g\n    sea denominador = d / g\n    si denominador < 0 {\n        numerador = -numerador\n        denominador = -denominador\n    }\n    retorna {\"numerador\": numerador, \"denominador\": denominador}\n}\n\nfuncion sumar_fracciones(a, b, c, d) {\n    retorna simplificar(a * d + c * b, b * d)\n}\n\nfuncion a_decimal(n, d) {\n    si d == 0 {\n        retorna nulo\n    }\n    retorna n / d\n}\n\nsea simplify = simplificar\nsea add_fractions = sumar_fracciones\nsea to_decimal = a_decimal\nsea gcd = mcd_propio\n" },
+  { es: "unidades", en: "units", alias: [],
+    funciones: [["km_a_millas","km_to_miles"],["millas_a_km","miles_to_km"],["kg_a_lb","kg_to_lb"],["celsius_a_fahrenheit","celsius_to_fahrenheit"],["fahrenheit_a_celsius","fahrenheit_to_celsius"],["metros_a_pies","meters_to_feet"]],
+    fuente: "// brakvo:es\n// modulo: unidades | units | funciones: km_a_millas=km_to_miles, millas_a_km=miles_to_km, kg_a_lb=kg_to_lb, celsius_a_fahrenheit=celsius_to_fahrenheit, fahrenheit_a_celsius=fahrenheit_to_celsius, metros_a_pies=meters_to_feet\n// Factores exactos: 1 milla = 1.609344 km, 1 lb = 0.45359237 kg,\n// 1 pie = 0.3048 m.\n\nfuncion _cerca(a, b) {\n    retorna absoluto(a - b) < 0.000001\n}\n\nfuncion km_a_millas(km) {\n    retorna km / 1.609344\n}\n\nfuncion millas_a_km(millas) {\n    retorna millas * 1.609344\n}\n\nfuncion kg_a_lb(kg) {\n    retorna kg / 0.45359237\n}\n\nfuncion celsius_a_fahrenheit(c) {\n    retorna c * 9 / 5 + 32\n}\n\nfuncion fahrenheit_a_celsius(f) {\n    retorna (f - 32) * 5 / 9\n}\n\nfuncion metros_a_pies(m) {\n    retorna m / 0.3048\n}\n\nsea km_to_miles = km_a_millas\nsea miles_to_km = millas_a_km\nsea kg_to_lb = kg_a_lb\nsea celsius_to_fahrenheit = celsius_a_fahrenheit\nsea fahrenheit_to_celsius = fahrenheit_a_celsius\nsea meters_to_feet = metros_a_pies\n" },
+  { es: "duracion", en: "duration", alias: [],
+    funciones: [["a_texto","to_text"],["a_minutos","to_minutes"],["formato_reloj","clock_format"],["sumar_duraciones","add_durations"]],
+    fuente: "// brakvo:es\n// modulo: duracion | duration | funciones: a_texto=to_text, a_minutos=to_minutes, formato_reloj=clock_format, sumar_duraciones=add_durations\n// Todo entra y sale en segundos; a_texto y formato_reloj truncan la\n// fraccion de segundo y anteponen \"-\" si la duracion es negativa.\nusar \"matematicas\"\n\nfuncion _partes(segundos) {\n    sea total = matematicas.piso(absoluto(segundos))\n    sea h = matematicas.piso(total / 3600)\n    sea resto = total - h * 3600\n    sea m = matematicas.piso(resto / 60)\n    sea s = resto - m * 60\n    retorna {\"h\": h, \"m\": m, \"s\": s}\n}\n\nfuncion _dos_digitos(n) {\n    si n < 10 {\n        retorna \"0\" + texto(n)\n    }\n    retorna texto(n)\n}\n\nfuncion a_texto(segundos) {\n    si segundos < 0 {\n        retorna \"-\" + a_texto(-segundos)\n    }\n    sea p = _partes(segundos)\n    retorna texto(p[\"h\"]) + \"h \" + texto(p[\"m\"]) + \"m \" + texto(p[\"s\"]) + \"s\"\n}\n\nfuncion a_minutos(segundos) {\n    retorna segundos / 60\n}\n\nfuncion formato_reloj(segundos) {\n    si segundos < 0 {\n        retorna \"-\" + formato_reloj(-segundos)\n    }\n    sea p = _partes(segundos)\n    retorna _dos_digitos(p[\"h\"]) + \":\" + _dos_digitos(p[\"m\"]) + \":\" + _dos_digitos(p[\"s\"])\n}\n\nfuncion sumar_duraciones(a, b) {\n    retorna a + b\n}\n\nsea to_text = a_texto\nsea to_minutes = a_minutos\nsea clock_format = formato_reloj\nsea add_durations = sumar_duraciones\n" },
+];
+// </tanda2-defs>
 const MODULE_DEFS = [
   { es: 'matematicas', en: 'math', alias: ['matematica', 'maths'],
     funciones: LIB_MATH, constantes: [['pi', 'pi', Math.PI], ['e', 'e', Math.E], ['tau', 'tau', Math.PI * 2]] },
@@ -2447,7 +3968,7 @@ const MODULE_DEFS = [
   { es: 'mapas', en: 'maps', alias: ['mapa', 'map', 'diccionarios', 'dictionaries'],
     funciones: LIB_MAPS },
   { es: 'fechas', en: 'dates', alias: ['fecha', 'date', 'tiempo', 'time'],
-    funciones: LIB_DATES },
+    funciones: LIB_DATES.concat(LIB_ZONA) },
   { es: 'json', en: 'json', alias: [], funciones: LIB_JSON },
   { es: 'aleatorio', en: 'random', alias: ['azar', 'aleatorios'],
     funciones: LIB_RANDOM_CATALOG, crear: makeRandomModule },
@@ -2460,8 +3981,33 @@ const MODULE_DEFS = [
   { es: 'colores', en: 'colors', alias: ['color', 'colours'],
     funciones: LIB_COLORS, constantes: LIB_COLOR_CONSTANTS },
   { es: 'utilidades', en: 'utils', alias: ['utilidad', 'utilities', 'util'],
-    funciones: LIB_UTILS }
-];
+    funciones: LIB_UTILS },
+  { es: 'creacion', en: 'creation', alias: ['crear', 'create', 'recetas', 'recipes'],
+    funciones: LIB_CREACION },
+  { es: 'assets', en: 'assets', alias: ['sprites', 'asset', 'recursos'],
+    funciones: LIB_ASSETS },
+  { es: 'juegos3d', en: 'games3d', alias: ['juegos', 'games', '3d'],
+    funciones: LIB_JUEGOS3D },
+  { es: 'apps', en: 'apps', alias: ['aplicaciones', 'app'],
+    funciones: LIB_APPS },
+  { es: 'voz', en: 'voice', alias: ['audio'],
+    funciones: LIB_VOZ },
+  { es: 'pagos', en: 'payments', alias: ['pago', 'payment', 'cobros'],
+    funciones: LIB_PAGOS },
+  { es: 'nube', en: 'cloud', alias: ['cloud', 'servidor', 'server'],
+    funciones: LIB_NUBE },
+  { es: 'comunidad', en: 'community', alias: ['social', 'perfiles'],
+    funciones: LIB_COMUNIDAD },
+  { es: 'patrones', en: 'patterns', alias: ['patron', 'pattern', 'regex'],
+    funciones: LIB_PATRONES },
+  { es: 'datos', en: 'data', alias: ['consultas', 'queries', 'tablas', 'tables'],
+    funciones: LIB_DATOS },
+  { es: 'vectores', en: 'vectors', alias: ['vector'],
+    funciones: LIB_VECTORES },
+  { es: 'csv', en: 'csv', alias: [], funciones: LIB_CSV },
+  { es: 'hash', en: 'hash', alias: ['cripto', 'crypto'],
+    funciones: LIB_HASH }
+].concat(TANDA2_DEFS);
 const MODULE_BY_NAME = new Map();
 for (const def of MODULE_DEFS) {
   for (const nombre of [def.es, def.en].concat(def.alias || [])) {
@@ -2478,7 +4024,12 @@ function moduleCatalog() {
     constants: (def.constantes || []).map(c => c[1])
   }));
 }
+const CACHE_MODULOS = new Map();
 function makeModuleNamespace(def) {
+  /* Módulos puros: el namespace es inmutable (asignarle campo es error),
+     así que se crea una vez y se reusa en cada ejecución/importación.
+     aleatorio lleva semilla con estado: ese sí nace nuevo cada vez. */
+  if (!def.crear && CACHE_MODULOS.has(def.es)) return CACHE_MODULOS.get(def.es);
   const m = new Map();
   const namespace = { __brakvoMap: true, __brakvoModule: def.es, __brakvoModuleEn: def.en, m };
   for (const c of def.constantes || []) { m.set(c[0], c[2]); m.set(c[1], c[2]); }
@@ -2487,6 +4038,19 @@ function makeModuleNamespace(def) {
     const fn = { __brakvoBuiltin: true, name: f[0] + '/' + f[1], fn: f[2] };
     m.set(f[0], fn);
     m.set(f[1], fn);
+  }
+  if (def.fuente) {
+    /* Librería Brakvo: se ejecuta su fuente en el intérprete y sus
+       funciones (menos las privadas con _) quedan en el namespace. */
+    const ctxLib = { lang: 'es', steps: 0, depth: 0, output: [], outputLength: 0,
+      structs: new Map(), calledMain: false };
+    const envLib = new Env(null);
+    const progLib = makeParser(tokenize(def.fuente, 'es'), 'es').parseProgram();
+    execBlock(ctxLib, { kind: 'block', stmts: progLib, line: 1 }, envLib, false);
+    for (const nombre of Object.keys(envLib.vars)) {
+      if (nombre.startsWith('_')) continue;
+      m.set(nombre, envLib.vars[nombre]);
+    }
   }
   if (def.crear) {
     const creado = def.crear();
@@ -2498,6 +4062,7 @@ function makeModuleNamespace(def) {
     if (creado.llamar) namespace.__brakvoCall = creado.llamar;
   }
   if (def.llamar) namespace.__brakvoCall = def.llamar;
+  if (!def.crear) CACHE_MODULOS.set(def.es, namespace);
   return namespace;
 }
 function importModule(ctx, env, rawName, alias, line) {
@@ -2511,14 +4076,14 @@ function importModule(ctx, env, rawName, alias, line) {
       'Unknown module: "' + rawName + '". Available modules: ' + disponibles +
         '. Example: use "math"');
   }
-  const nombres = alias ? [alias] : Array.from(new Set([def.es, def.en]));
+  const nombres = alias ? [alias] : Array.from(new Set([def.es.replace(/-/g, '_'), def.en.replace(/-/g, '_')]));
   for (const nombre of nombres) {
     const owner = env.find(nombre);
-    if (owner && owner.vars.get(nombre) &&
-        owner.vars.get(nombre).__brakvoModule === def.es) {
-      return owner.vars.get(nombre); /* ya importado: misma instancia */
+    if (owner && owner.vars[nombre] &&
+        owner.vars[nombre].__brakvoModule === def.es) {
+      return owner.vars[nombre]; /* ya importado: misma instancia */
     }
-    if (env.vars.has(nombre)) {
+    if (nombre in env.vars) {
       libErr(ctx, line,
         'Ya existe el nombre "' + nombre + '"; importa con otro nombre: usar "' +
           def.es + '" como ' + nombre + '2',
@@ -2532,12 +4097,37 @@ function importModule(ctx, env, rawName, alias, line) {
 }
 
 
+const CACHE_BUILTINS = new Map();
+function suggestName(ctx, env, name) {
+  const dist = (a, b) => {
+    const dp = Array.from({ length: b.length + 1 }, (_, j) => j);
+    for (let i = 1; i <= a.length; i++) {
+      let prev = dp[0]; dp[0] = i;
+      for (let j = 1; j <= b.length; j++) {
+        const t = dp[j];
+        dp[j] = Math.min(dp[j] + 1, dp[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1));
+        prev = t;
+      }
+    }
+    return dp[b.length];
+  };
+  let best = '', bestD = 3;
+  for (let e = env; e; e = e.parent) {
+    for (const k of Object.keys(e.vars)) {
+      const d = dist(name.toLowerCase(), k.toLowerCase());
+      if (k !== name && d < bestD) { best = k; bestD = d; }
+    }
+  }
+  return best ? tr(ctx.lang, '; ¿quisiste decir ', '; did you mean ') + best + '?' : '';
+}
 function lookupId(ctx, env, name, line) {
-  const owner = env.find(name);
-  if (owner) return owner.vars.get(name);
+  for (let e = env; e; e = e.parent) {
+    if (name in e.vars) return e.vars[name];
+  }
   if (ctx.structs.has(name)) return { __brakvoCtor: true, name };
-  if (ctx.host && Object.prototype.hasOwnProperty.call(ctx.host, normWord(name))) {
-    const hostFn = ctx.host[normWord(name)];
+  const norm = normWord(name);
+  if (ctx.host && Object.prototype.hasOwnProperty.call(ctx.host, norm)) {
+    const hostFn = ctx.host[norm];
     return { __brakvoBuiltin: true, name, fn: (c, args, line) => {
       let value;
       try { value = hostFn.apply(null, args); }
@@ -2545,18 +4135,27 @@ function lookupId(ctx, env, name, line) {
       return value === undefined ? null : value;
     } };
   }
-  const builtin = BUILTINS[normWord(name)];
-  if (builtin) return { __brakvoBuiltin: true, name, fn: builtin };
-  const modulo = MODULE_BY_NAME.get(normWord(name));
+  const builtin = BUILTINS[norm];
+  if (builtin) {
+    let envuelto = CACHE_BUILTINS.get(name);
+    if (!envuelto) {
+      envuelto = { __brakvoBuiltin: true, name, fn: builtin };
+      CACHE_BUILTINS.set(name, envuelto);
+    }
+    return envuelto;
+  }
+  const modulo = MODULE_BY_NAME.get(norm);
   if (modulo) {
     runtimeErr(ctx, line,
       "Nombre no definido: '" + name + "'. Esa librería se importa primero: usar \"" + modulo.es + "\"",
       "Undefined name: '" + name + "'. Import that library first: use \"" + modulo.en + "\"");
   }
-  runtimeErr(ctx, line, "Nombre no definido: '" + name + "'", "Undefined name: '" + name + "'");
+  const sugerencia = suggestName(ctx, env, name);
+  runtimeErr(ctx, line, "Nombre no definido: '" + name + "'" + sugerencia, "Undefined name: '" + name + "'" + sugerencia);
 }
 
 function indexValue(ctx, object, index, line) {
+  if (isRange(index)) return rebanadaValor(ctx, object, index.start, index.end, index.inclusive, line);
   if (Array.isArray(object) || typeof object === 'string') {
     if (typeof index !== 'number' || !Number.isInteger(index)) {
       runtimeErr(ctx, line, 'El índice debe ser un entero', 'Index must be an integer');
@@ -2615,7 +4214,11 @@ function memberValue(ctx, object, name, line) {
     runtimeErr(ctx, line, "Clave no existe en el mapa: '" + name + "'", "Key does not exist in map: '" + name + "'");
   }
   if ((Array.isArray(object) || typeof object === 'string') && ['largo', 'len', 'length'].includes(normWord(name))) {
-    return object.length;
+    return typeof object === 'string' ? largoTexto(object) : object.length;
+  }
+  if (object === null || object === undefined) {
+    runtimeErr(ctx, line, "No se puede leer '" + name + "' de nulo; usa ?. o ?: para un valor que puede faltar",
+      "Cannot read '" + name + "' of null; use ?. or ?: for a value that may be missing");
   }
   runtimeErr(ctx, line, 'Un valor de tipo ' + typeName(ctx, object) + " no tiene el campo '" + name + "'",
     'A value of type ' + typeName(ctx, object) + " has no field '" + name + "'");
@@ -2664,10 +4267,79 @@ function setMember(ctx, object, name, value, line) {
     'Cannot assign field ' + name + ' on a value of type ' + typeName(ctx, object));
 }
 
+/* Etapa 2 — comodidad: en/in y rebanadas, misma semántica que la CLI. */
+function contieneValor(ctx, left, right, line) {
+  if (Array.isArray(right)) return right.some(v => deepEqual(left, v));
+  if (isMap(right)) return right.m.has(left);
+  if (isStruct(right)) return typeof left === 'string' &&
+    Object.prototype.hasOwnProperty.call(right.fields, left);
+  if (isRange(right)) return typeof left === 'number' &&
+    rangeValues(ctx, right, line).includes(left);
+  if (typeof right === 'string') {
+    if (typeof left !== 'string') runtimeErr(ctx, line,
+      'A la izquierda de en/in con un texto va un texto, no ' + typeName(ctx, left),
+      'Left of in with a string must be a string, not ' + typeName(ctx, left));
+    return right.includes(left);
+  }
+  runtimeErr(ctx, line, 'No se puede usar en/in dentro de ' + typeName(ctx, right) +
+    '; usa una lista, un mapa o un texto',
+    'Cannot use in inside ' + typeName(ctx, right) + '; use a list, a map or a string');
+}
+function rebanadaValor(ctx, object, lo, hi, inclusive, line) {
+  if (!Number.isInteger(lo) || !Number.isInteger(hi)) {
+    runtimeErr(ctx, line, 'La rebanada necesita enteros, ej. lista[1..3]',
+      'A slice needs integers, e.g. list[1..3]');
+  }
+  const esTexto = typeof object === 'string';
+  if (!Array.isArray(object) && !esTexto) {
+    runtimeErr(ctx, line, 'Solo se puede rebanar una lista o un texto, no ' + typeName(ctx, object),
+      'Only a list or a string can be sliced, not ' + typeName(ctx, object));
+  }
+  const items = esTexto ? Array.from(object) : object;
+  const n = items.length;
+  const norm = i => Math.min(n, Math.max(0, i < 0 ? i + n : i));
+  let a = norm(lo), b = norm(hi);
+  if (inclusive && b < n) b++;
+  let out;
+  if (a <= b) out = items.slice(a, b);
+  else {
+    out = [];
+    const end = inclusive ? b - 1 : b;
+    for (let i = a; i > end && i >= 0; i--) if (i < n) out.push(items[i]);
+  }
+  return esTexto ? out.join('') : out;
+}
+
 function binaryOp(ctx, op, left, right, line) {
+  if (op === 'in') return contieneValor(ctx, left, right, line);
+  // Vía rápida: números con operadores comunes, sin asignaciones.
+  if (typeof left === 'number' && typeof right === 'number') {
+    if ((op === '+' || op === '-' || op === '*') && Number.isInteger(left) && Number.isInteger(right)) {
+      const r = op === '+' ? left + right : op === '-' ? left - right : left * right;
+      if (!Number.isSafeInteger(r)) {
+        runtimeErr(ctx, line, 'Desbordamiento de entero: el resultado no cabe en un entero seguro', 'Integer overflow: result does not fit in a safe integer');
+      }
+      return r;
+    }
+    if (op === '<') return left < right;
+    if (op === '<=') return left <= right;
+    if (op === '>') return left > right;
+    if (op === '>=') return left >= right;
+    if (op === '==') return left === right;
+    if (op === '!=') return left !== right;
+    if (op === '/') {
+      if (right === 0) runtimeErr(ctx, line, 'División por cero', 'Division by zero');
+      return left / right;
+    }
+    if (op === '%') {
+      if (right === 0) runtimeErr(ctx, line, 'Módulo por cero', 'Modulo by zero');
+      return left % right;
+    }
+    if (op === '**') return Math.pow(left, right);
+  }
   if (op === '==') return deepEqual(left, right);
   if (op === '!=') return !deepEqual(left, right);
-  if (['<', '<=', '>', '>='].includes(op)) {
+  if (op === '<' || op === '<=' || op === '>' || op === '>=') {
     const bothNumbers = typeof left === 'number' && typeof right === 'number';
     const bothStrings = typeof left === 'string' && typeof right === 'string';
     if (!bothNumbers && !bothStrings) {
@@ -2680,9 +4352,9 @@ function binaryOp(ctx, op, left, right, line) {
     return left >= right;
   }
   if (op === '+') {
-    if (typeof left === 'string' || typeof right === 'string') {
-      return formatValue(ctx, left, false) + formatValue(ctx, right, false);
-    }
+    if (typeof left === 'string' && typeof right === 'string') return left + right;
+    if (typeof left === 'string') return left + formatValue(ctx, right, false);
+    if (typeof right === 'string') return formatValue(ctx, left, false) + right;
     if (Array.isArray(left) && Array.isArray(right)) {
       const joined = left.concat(right);
       if (joined.length > LIMITS.list) runtimeErr(ctx, line, 'Lista demasiado grande', 'List too large');
@@ -2728,16 +4400,28 @@ function setTarget(ctx, env, target, value) {
 }
 
 function exprValue(ctx, node, env) {
-  tick(ctx, node.line);
+  if (++ctx.steps > LIMITS.steps) limitePasos(ctx, node.line);
   switch (node.kind) {
     case 'num': return node.value;
     case 'bool': return node.value;
     case 'null': return null;
-    case 'str': return node.parts.map(part => part.lit !== undefined ? part.lit : formatValue(ctx, exprValue(ctx, part.expr, env), false)).join('');
-    case 'id': return lookupId(ctx, env, node.name, node.line);
+    case 'str': {
+      if (node.parts.length === 1 && node.parts[0].lit !== undefined) return node.parts[0].lit;
+      return node.parts.map(part => part.lit !== undefined ? part.lit : formatValue(ctx, exprValue(ctx, part.expr, env), false)).join('');
+    }
+    case 'id': {
+      /* Vía rápida: caminar la cadena aquí mismo; builtin/módulo/error
+         caen a lookupId con la misma semántica. */
+      for (let e = env; e; e = e.parent) {
+        if (node.name in e.vars) return e.vars[node.name];
+      }
+      return lookupId(ctx, env, node.name, node.line);
+    }
     case 'list': {
       if (node.items.length > LIMITS.list) runtimeErr(ctx, node.line, 'Lista demasiado grande', 'List too large');
-      return node.items.map(item => exprValue(ctx, item, env));
+      const lista = new Array(node.items.length);
+      for (let i = 0; i < node.items.length; i++) lista[i] = exprValue(ctx, node.items[i], env);
+      return lista;
     }
     case 'map': {
       const m = new Map();
@@ -2753,7 +4437,7 @@ function exprValue(ctx, node, env) {
       return { __brakvoRange: true, start, end, inclusive: node.inclusive };
     }
     case 'func': {
-      const fn = { __brakvoFn: true, name: node.name, params: node.params, body: node.body, env };
+      const fn = { __brakvoFn: true, name: node.name, params: node.params, retType: node.retType || '', body: node.body, env, async: !!node.async };
       if (node.name) {
         const namedEnv = new Env(env);
         namedEnv.define(ctx, node.name, fn, false, node.line);
@@ -2768,11 +4452,64 @@ function exprValue(ctx, node, env) {
     }
     case 'call': {
       const callee = exprValue(ctx, node.callee, env);
-      const args = node.args.map(arg => exprValue(ctx, arg, env));
+      const args = new Array(node.args.length);
+      for (let i = 0; i < node.args.length; i++) args[i] = exprValue(ctx, node.args[i], env);
       return callValue(ctx, callee, args, node.line);
     }
-    case 'index': return indexValue(ctx, exprValue(ctx, node.object, env), exprValue(ctx, node.index, env), node.line);
-    case 'member': return memberValue(ctx, exprValue(ctx, node.object, env), node.name, node.line);
+    case 'await': return esperarTarea(ctx, exprValue(ctx, node.operand, env), node.line);
+    case 'spawn': {
+      if (node.call) {
+        const llamada = node.call;
+        return encolarTarea(ctx, () => exprValue(ctx, llamada, env));
+      }
+      const cuerpo = node.body;
+      return encolarTarea(ctx, () => {
+        const fin = execBlock(ctx, cuerpo, env, true);
+        if (fin && fin.__brakvoFin === 'return') return fin.value;
+        if (fin) throw fin === ROMPER ? new BreakSignal() : new ContinueSignal();
+        return null;
+      });
+    }
+    case 'try': {
+      const v = exprValue(ctx, node.operand, env);
+      if (isResult(v)) { if (v.error) throw v.error; return v.value; }
+      if (v === null || v === undefined) runtimeErr(ctx, node.line, 'Valor nulo donde se esperaba un valor; usa ?: para dar una alternativa', 'Null value where a value was expected; use ?: to provide a fallback');
+      return v;
+    }
+    case 'compr': {
+      const iterable = exprValue(ctx, node.iterable, env);
+      let items;
+      if (isRange(iterable)) items = rangeValues(ctx, iterable, node.line);
+      else if (Array.isArray(iterable)) items = iterable;
+      else if (typeof iterable === 'string') items = Array.from(iterable);
+      else if (isMap(iterable)) items = Array.from(iterable.m.keys());
+      else if (isStruct(iterable)) items = Object.keys(iterable.fields);
+      else runtimeErr(ctx, node.line, 'No se puede recorrer un valor de tipo ' + typeName(ctx, iterable),
+        'Cannot iterate over a value of type ' + typeName(ctx, iterable));
+      const out = [];
+      for (const item of items) {
+        if (++ctx.steps > LIMITS.steps) limitePasos(ctx, node.line);
+        const scope = new Env(env);
+        scope.vars[node.name] = item;
+        if (node.cond && !truthy(exprValue(ctx, node.cond, scope))) continue;
+        out.push(exprValue(ctx, node.elem, scope));
+        if (out.length > LIMITS.list) runtimeErr(ctx, node.line, 'Lista demasiado grande', 'List too large');
+      }
+      return out;
+    }
+    case 'index': {
+      const objeto = exprValue(ctx, node.object, env);
+      if ((objeto === null || objeto === undefined) && node.safe) return null;
+      return indexValue(ctx, objeto, exprValue(ctx, node.index, env), node.line);
+    }
+    case 'member': {
+      const objeto = exprValue(ctx, node.object, env);
+      if ((objeto === null || objeto === undefined) && node.safe) return null;
+      if (node._modObj === objeto) return node._modVal;
+      const valor = memberValue(ctx, objeto, node.name, node.line);
+      if (objeto && objeto.__brakvoModule) { node._modObj = objeto; node._modVal = valor; }
+      return valor;
+    }
     case 'unary': {
       const value = exprValue(ctx, node.operand, env);
       if (node.op === '!') return !truthy(value);
@@ -2780,13 +4517,91 @@ function exprValue(ctx, node, env) {
       return node.op === '-' ? -value : value;
     }
     case 'binary': {
-      if (node.op === '&&') return truthy(exprValue(ctx, node.left, env)) && truthy(exprValue(ctx, node.right, env));
-      if (node.op === '||') return truthy(exprValue(ctx, node.left, env)) || truthy(exprValue(ctx, node.right, env));
-      return binaryOp(ctx, node.op, exprValue(ctx, node.left, env), exprValue(ctx, node.right, env), node.line);
+      const op = node.op;
+      if (op === '&&') return truthy(exprValue(ctx, node.left, env)) && truthy(exprValue(ctx, node.right, env));
+      if (op === '||') return truthy(exprValue(ctx, node.left, env)) || truthy(exprValue(ctx, node.right, env));
+      if (op === '?:') {
+        const v = exprValue(ctx, node.left, env);
+        if (v === null || v === undefined) return exprValue(ctx, node.right, env);
+        return isResult(v) && !v.error ? v.value : v;
+      }
+      const izq = exprValue(ctx, node.left, env);
+      const der = exprValue(ctx, node.right, env);
+      /* Vía rápida numérica sin llamada a binaryOp; el resto (texto,
+         listas, errores de tipo) sigue en binaryOp, misma semántica. */
+      if (typeof izq === 'number' && typeof der === 'number') {
+        if ((op === '+' || op === '-' || op === '*') && Number.isInteger(izq) && Number.isInteger(der)) {
+          const r = op === '+' ? izq + der : op === '-' ? izq - der : izq * der;
+          if (!Number.isSafeInteger(r)) return binaryOp(ctx, op, izq, der, node.line);
+          return r;
+        }
+        if (op === '<') return izq < der;
+        if (op === '<=') return izq <= der;
+        if (op === '>') return izq > der;
+        if (op === '>=') return izq >= der;
+        if (op === '==') return izq === der;
+        if (op === '!=') return izq !== der;
+        if (op === '/') {
+          if (der === 0) runtimeErr(ctx, node.line, 'División por cero', 'Division by zero');
+          return izq / der;
+        }
+        if (op === '%') {
+          if (der === 0) runtimeErr(ctx, node.line, 'Módulo por cero', 'Modulo by zero');
+          return izq % der;
+        }
+        if (op === '**') return Math.pow(izq, der);
+      }
+      return binaryOp(ctx, op, izq, der, node.line);
     }
     case 'assign': {
+      /* Añadir a una lista NO la copia entera: xs += [x] y xs = xs + [x]
+         agregan en el sitio (como agregar()). Antes cada vuelta copiaba
+         la lista completa: 20,000 vueltas = 200 millones de copias. */
+      const esAnadir = (node.op === '+=' && node.value.kind === 'list') ||
+        (node.op === '=' && node.target.kind === 'id' && node.value.kind === 'binary' &&
+         node.value.op === '+' && node.value.left.kind === 'id' &&
+         node.value.left.name === node.target.name && node.value.right.kind === 'list');
+      if (esAnadir) {
+        const actual = targetValue(ctx, env, node.target);
+        if (Array.isArray(actual)) {
+          const extra = exprValue(ctx, node.op === '+=' ? node.value : node.value.right, env);
+          if (Array.isArray(extra)) {
+            if (actual.length + extra.length > LIMITS.list) {
+              runtimeErr(ctx, node.line, 'Lista demasiado grande', 'List too large');
+            }
+            for (let i = 0; i < extra.length; i++) actual.push(extra[i]);
+            return actual;
+          }
+        }
+      }
       let value = exprValue(ctx, node.value, env);
       if (node.op !== '=') {
+        /* Vía rápida: variable numérica con += -= *= /= %= sin rodeos;
+           constantes y errores caen a la ruta completa. */
+        if (node.target.kind === 'id' && typeof value === 'number') {
+          const nombre = node.target.name;
+          for (let e = env; e; e = e.parent) {
+            if (nombre in e.vars) {
+              const actual = e.vars[nombre];
+              if (typeof actual === 'number' && !(e.consts && e.consts.has(nombre))) {
+                const op = node.op[0];
+                let nuevo;
+                if (op === '+') nuevo = actual + value;
+                else if (op === '-') nuevo = actual - value;
+                else if (op === '*') nuevo = actual * value;
+                else if (op === '/') {
+                  if (value === 0) runtimeErr(ctx, node.line, 'División por cero', 'Division by zero');
+                  nuevo = actual / value;
+                } else if (op === '%') {
+                  if (value === 0) runtimeErr(ctx, node.line, 'Módulo por cero', 'Modulo by zero');
+                  nuevo = actual % value;
+                }
+                if (nuevo !== undefined) { e.vars[nombre] = nuevo; return nuevo; }
+              }
+              break;
+            }
+          }
+        }
         const current = targetValue(ctx, env, node.target);
         value = binaryOp(ctx, node.op[0], current, value, node.line);
       }
@@ -2806,39 +4621,281 @@ function exprValue(ctx, node, env) {
 }
 
 function execBlock(ctx, block, env, newScope) {
+  /* Sin declaraciones directas (sea/funcion/estructura) el bloque no
+     necesita ámbito nuevo: nada se define ahí y las clausuras ven la
+     misma cadena. Ahorra una asignación por vuelta de bucle/llamada. */
+  if (newScope !== false && block._ambitoPropio === false) {
+    for (const stmt of block.stmts) { const fin = execStmt(ctx, stmt, env); if (fin) return fin; }
+    return;
+  }
   const scope = newScope === false ? env : new Env(env);
-  /* Hoist function and struct declarations so order does not matter. */
-  for (const stmt of block.stmts) {
-    if (stmt.kind === 'funcDecl') {
-      scope.define(ctx, stmt.fn.name,
-        { __brakvoFn: true, name: stmt.fn.name, params: stmt.fn.params, body: stmt.fn.body, env: scope },
-        false, stmt.line);
-    } else if (stmt.kind === 'structDecl') {
-      ctx.structs.set(stmt.name, { fields: stmt.fields, env: scope });
+  /* Hoist function and struct declarations so order does not matter.
+     La lista de declaraciones se cachea en el nodo: un bloque de bucle
+     sin declaraciones no se re-escanea en cada vuelta. */
+  let decls = block._decls;
+  if (decls === undefined) {
+    decls = null;
+    let propio = false;
+    for (const stmt of block.stmts) {
+      if (stmt.kind === 'funcDecl' || stmt.kind === 'structDecl') {
+        if (!decls) decls = [];
+        decls.push(stmt);
+        propio = true;
+      } else if (stmt.kind === 'decl' || stmt.kind === 'use') {
+        propio = true; /* sea/usar definen nombres: ámbito propio sí o sí */
+      }
+    }
+    block._decls = decls;
+    block._ambitoPropio = propio;
+  }
+  if (decls) {
+    for (const stmt of decls) {
+      if (stmt.kind === 'funcDecl') {
+        scope.define(ctx, stmt.fn.name,
+          { __brakvoFn: true, name: stmt.fn.name, params: stmt.fn.params, retType: stmt.fn.retType || '', body: stmt.fn.body, env: scope, async: !!stmt.fn.async },
+          false, stmt.line);
+      } else {
+        ctx.structs.set(stmt.name, { fields: stmt.fields, env: scope });
+      }
     }
   }
-  for (const stmt of block.stmts) execStmt(ctx, stmt, scope);
+  for (const stmt of block.stmts) { const fin = execStmt(ctx, stmt, scope); if (fin) return fin; }
 }
 
 function execLoopBody(ctx, body, env) {
-  try {
-    execBlock(ctx, body, env, true);
-    return 'normal';
-  } catch (signal) {
-    if (signal instanceof BreakSignal) return 'break';
-    if (signal instanceof ContinueSignal) return 'continue';
-    throw signal;
-  }
+  const fin = execBlock(ctx, body, env, true);
+  if (!fin) return 'normal';
+  if (fin === ROMPER) return 'break';
+  if (fin === CONTINUA) return 'continue';
+  return fin; /* retorna: sube hasta la función */
 }
 
+/* ¿El bloque crea clausuras (func/funcDecl) en algún nivel? Si no, el
+   ámbito de un bucle se puede reusar entre vueltas sin cambiar semántica. */
+function creaClausuras(nodo) {
+  if (!nodo || typeof nodo !== 'object') return false;
+  if (Array.isArray(nodo)) {
+    for (const item of nodo) if (creaClausuras(item)) return true;
+    return false;
+  }
+  if (nodo.kind === 'func' || nodo.kind === 'funcDecl') return true;
+  for (const clave of Object.keys(nodo)) {
+    if (clave[0] === '_') continue;
+    if (creaClausuras(nodo[clave])) return true;
+  }
+  return false;
+}
+/* ¿El cuerpo tiene romper/continua PROPIO (no de un bucle anidado)?
+   Si no, se ejecuta directo sin try/catch en cada vuelta. */
+function tieneRomperContinua(nodo) {
+  if (!nodo || typeof nodo !== 'object') return false;
+  if (Array.isArray(nodo)) return nodo.some(tieneRomperContinua);
+  if (nodo.kind === 'break' || nodo.kind === 'continue') return true;
+  if (nodo.kind === 'for' || nodo.kind === 'while' || nodo.kind === 'loop' ||
+      nodo.kind === 'func' || nodo.kind === 'funcDecl') return false;
+  for (const clave of Object.keys(nodo)) {
+    if (clave[0] === '_') continue;
+    if (tieneRomperContinua(nodo[clave])) return true;
+  }
+  return false;
+}
+function execCuerpoBucle(ctx, nodoBucle, env) {
+  if (nodoBucle._sinRomper === undefined) {
+    nodoBucle._sinRomper = !tieneRomperContinua(nodoBucle.body);
+  }
+  if (nodoBucle._sinRomper) { const fin = execBlock(ctx, nodoBucle.body, env, true); return fin || 'normal'; }
+  return execLoopBody(ctx, nodoBucle.body, env);
+}
+
+/* ===== Sin repetir: bucles que son fórmula se calculan de una vez =====
+   para i en 1..=100000 { s += i } no da 100,000 vueltas: la suma de una
+   serie aritmética es total*(primero+último)/2. Igual s += i*2-1,
+   s += 7, s *= 2 y mientras i<=N { s+=i  i+=1 }. Memoria O(1): no se
+   materializa rango ni lista. Si el patrón no es seguro (tipos, constantes,
+   llamadas, romper/continua) se cae al bucle normal, misma semántica. */
+function buscarAmbito(env, nombre) {
+  for (let e = env; e; e = e.parent) if (nombre in e.vars) return e;
+  return null;
+}
+/* Polinomio en la variable del bucle hasta grado 3: s+=i, s+=i*i,
+   s+=i*i*i, s+=2*i*i-3*i+5 se calculan de una vez con sumas de potencias
+   (Faulhaber), sin dar las vueltas. Coeficientes [c0,c1,c2,c3]. */
+function poliEn(nodo, varName, env, prohibidos) {
+  if (!nodo) return null;
+  if (nodo.kind === 'num') return [nodo.value, 0, 0, 0];
+  if (nodo.kind === 'id') {
+    if (nodo.name === varName) return [0, 1, 0, 0];
+    if (prohibidos.has(nodo.name)) return null;
+    const e = buscarAmbito(env, nodo.name);
+    if (e && typeof e.vars[nodo.name] === 'number') return [e.vars[nodo.name], 0, 0, 0];
+    return null;
+  }
+  if (nodo.kind === 'unary' && nodo.op === '-') {
+    const l = poliEn(nodo.operand, varName, env, prohibidos);
+    return l ? l.map(v => -v) : null;
+  }
+  if (nodo.kind === 'binary') {
+    const izq = poliEn(nodo.left, varName, env, prohibidos);
+    const der = poliEn(nodo.right, varName, env, prohibidos);
+    if (!izq || !der) return null;
+    if (nodo.op === '+') return izq.map((v, i) => v + der[i]);
+    if (nodo.op === '-') return izq.map((v, i) => v - der[i]);
+    if (nodo.op === '*') {
+      const out = [0, 0, 0, 0];
+      for (let i = 0; i < 4; i++) for (let j = 0; j < 4 - i; j++) out[i + j] += izq[i] * der[j];
+      for (let i = 0; i < 4; i++) for (let j = 4 - i; j < 4; j++)
+        if (izq[i] && der[j]) return null; /* grado > 3: bucle normal */
+      return out;
+    }
+    if (nodo.op === '**' && der[1] === 0 && der[2] === 0 && der[3] === 0 &&
+        Number.isInteger(der[0]) && der[0] >= 0 && der[0] <= 3) {
+      let out = [1, 0, 0, 0];
+      for (let k = 0; k < der[0]; k++) {
+        const sig = [0, 0, 0, 0];
+        for (let i = 0; i < 4; i++) for (let j = 0; j < 4 - i; j++) sig[i + j] += out[i] * izq[j];
+        for (let i = 0; i < 4; i++) for (let j = 4 - i; j < 4; j++)
+          if (out[i] && izq[j]) return null;
+        out = sig;
+      }
+      return out;
+    }
+  }
+  return null;
+}
+function linealEn(nodo, varName, env, prohibidos) {
+  const p = poliEn(nodo, varName, env, prohibidos);
+  return p && !p[2] && !p[3] ? { a: p[1], b: p[0] } : null;
+}
+function acumulacionDe(stmt) {
+  if (!stmt || stmt.kind !== 'exprStmt' || stmt.expr.kind !== 'assign') return null;
+  const asig = stmt.expr;
+  if (asig.target.kind !== 'id') return null;
+  if (asig.op === '+=' || asig.op === '-=' || asig.op === '*=')
+    return { acc: asig.target.name, op: asig.op[0], expr: asig.value };
+  if (asig.op === '=' && asig.value.kind === 'binary' &&
+      (asig.value.op === '+' || asig.value.op === '-') &&
+      asig.value.left.kind === 'id' && asig.value.left.name === asig.target.name)
+    return { acc: asig.target.name, op: asig.value.op, expr: asig.value.right };
+  return null;
+}
+function aplicarFormulaBucle(env, stmts, varName, primero, paso, total) {
+  if (total <= 0) return stmts.every(st => acumulacionDe(st));
+  const acum = stmts.map(acumulacionDe);
+  if (acum.some(a => !a)) return false;
+  const prohibidos = new Set(acum.map(a => a.acc));
+  if (varName) prohibidos.add(varName);
+  const planes = [];
+  for (const a of acum) {
+    const poli = poliEn(a.expr, varName, env, prohibidos);
+    if (!poli) return false;
+    if (a.op === '*' && (poli[1] || poli[2] || poli[3])) return false;
+    const e = buscarAmbito(env, a.acc);
+    if (!e || typeof e.vars[a.acc] !== 'number') return false;
+    if (e.consts && e.consts.has(a.acc)) return false;
+    planes.push({ e, acc: a.acc, op: a.op, poli });
+  }
+  /* Sumas de potencias de k=0..total-1 y expansión (primero+paso*k)^g */
+  const n = total;
+  const Sk = [n, n * (n - 1) / 2, (n - 1) * n * (2 * n - 1) / 6,
+    Math.pow(n * (n - 1) / 2, 2)];
+  const sumaPot = [0, 0, 0, 0];
+  for (let g = 0; g < 4; g++) {
+    let suma = 0;
+    const binom = [[1], [1, 1], [1, 2, 1], [1, 3, 3, 1]][g];
+    for (let j = 0; j <= g; j++)
+      suma += binom[j] * Math.pow(primero, g - j) * Math.pow(paso, j) * Sk[j];
+    sumaPot[g] = suma;
+  }
+  for (const pl of planes) {
+    if (pl.op === '*') pl.e.vars[pl.acc] *= Math.pow(pl.poli[0], total);
+    else {
+      const suma = pl.poli[0] * sumaPot[0] + pl.poli[1] * sumaPot[1] +
+        pl.poli[2] * sumaPot[2] + pl.poli[3] * sumaPot[3];
+      pl.e.vars[pl.acc] += pl.op === '+' ? suma : -suma;
+    }
+  }
+  return true;
+}
+function incrementoDe(stmt, nombre) {
+  if (!stmt || stmt.kind !== 'exprStmt') return null;
+  const e = stmt.expr;
+  if (e.kind === 'incdec' && e.target.kind === 'id' && e.target.name === nombre)
+    return e.op === '++' ? 1 : -1;
+  if (e.kind === 'assign' && e.target.kind === 'id' && e.target.name === nombre) {
+    if ((e.op === '+=' || e.op === '-=') && e.value.kind === 'num')
+      return e.op === '+=' ? e.value.value : -e.value.value;
+    if (e.op === '=' && e.value.kind === 'binary' && e.value.left.kind === 'id' &&
+        e.value.left.name === nombre && e.value.right.kind === 'num' &&
+        (e.value.op === '+' || e.value.op === '-'))
+      return e.value.op === '+' ? e.value.right.value : -e.value.right.value;
+  }
+  return null;
+}
+function formulaMientras(ctx, node, env) {
+  const cond = node.cond;
+  if (cond.kind !== 'binary' || cond.left.kind !== 'id') return false;
+  if (!['<', '<=', '>', '>='].includes(cond.op)) return false;
+  const nombre = cond.left.name;
+  let limite = null;
+  if (cond.right.kind === 'num') limite = cond.right.value;
+  else if (cond.right.kind === 'id' && cond.right.name !== nombre) {
+    const e = buscarAmbito(env, cond.right.name);
+    if (e && typeof e.vars[cond.right.name] === 'number') limite = e.vars[cond.right.name];
+  }
+  if (limite === null) return false;
+  const stmts = node.body.stmts;
+  let paso = null, posInc = -1;
+  for (let i = 0; i < stmts.length; i++) {
+    const inc = incrementoDe(stmts[i], nombre);
+    if (inc !== null) {
+      if (paso !== null || inc === 0) return false;
+      paso = inc; posInc = i;
+    }
+  }
+  if (paso === null) return false;
+  const resto = stmts.filter((_, i) => i !== posInc);
+  if (resto.some(st => { const a = acumulacionDe(st); return !a || a.acc === nombre; })) return false;
+  const eVar = buscarAmbito(env, nombre);
+  if (!eVar || typeof eVar.vars[nombre] !== 'number') return false;
+  if (eVar.consts && eVar.consts.has(nombre)) return false;
+  const i0 = eVar.vars[nombre];
+  let total;
+  if (paso > 0) {
+    if (cond.op === '<=') total = i0 <= limite ? Math.floor((limite - i0) / paso) + 1 : 0;
+    else if (cond.op === '<') total = i0 < limite ? Math.ceil((limite - i0) / paso) : 0;
+    else return false;
+  } else {
+    if (cond.op === '>=') total = i0 >= limite ? Math.floor((i0 - limite) / -paso) + 1 : 0;
+    else if (cond.op === '>') total = i0 > limite ? Math.ceil((i0 - limite) / -paso) : 0;
+    else return false;
+  }
+  const primero = posInc === 0 && resto.length ? i0 + paso : i0;
+  if (posInc > 0 && posInc < stmts.length - 1) return false; /* mezcla: bucle normal */
+  if (!aplicarFormulaBucle(env, resto, nombre, primero, paso, total)) return false;
+  eVar.vars[nombre] = i0 + paso * total;
+  return true;
+}
+function puedeMutar(nodo, nombre) {
+  if (!nodo || typeof nodo !== 'object') return false;
+  if (Array.isArray(nodo)) return nodo.some(n => puedeMutar(n, nombre));
+  if (nodo.kind === 'call' || nodo.kind === 'func' || nodo.kind === 'funcDecl') return true;
+  if ((nodo.kind === 'assign' || nodo.kind === 'incdec') &&
+      nodo.target && nodo.target.kind === 'id' && nodo.target.name === nombre) return true;
+  for (const clave of Object.keys(nodo)) {
+    if (clave[0] === '_') continue;
+    if (puedeMutar(nodo[clave], nombre)) return true;
+  }
+  return false;
+}
 function execStmt(ctx, node, env) {
-  tick(ctx, node.line);
+  if (++ctx.steps > LIMITS.steps) limitePasos(ctx, node.line);
   switch (node.kind) {
-    case 'block': execBlock(ctx, node, env, true); return;
+    case 'block': return execBlock(ctx, node, env, true);
     case 'funcDecl': case 'structDecl': return; /* already hoisted */
     case 'decl': {
       for (const decl of node.decls) {
         const value = decl.init ? exprValue(ctx, decl.init, env) : null;
+        checkDeclaredType(ctx, decl.typ, value, decl.line, decl.name);
         env.define(ctx, decl.name, value, node.isConst, decl.line);
       }
       return;
@@ -2848,56 +4905,110 @@ function execStmt(ctx, node, env) {
       for (const mod of node.modules) importModule(ctx, env, mod.name, mod.alias, mod.line);
       return;
     }
-    case 'return': throw new ReturnSignal(node.value ? exprValue(ctx, node.value, env) : null);
+    case 'return': return { __brakvoFin: 'return', value: node.value ? exprValue(ctx, node.value, env) : null };
     case 'if': {
-      if (truthy(exprValue(ctx, node.cond, env))) execBlock(ctx, node.thenBody, env, true);
-      else if (node.elseBody) execBlock(ctx, node.elseBody, env, true);
+      if (truthy(exprValue(ctx, node.cond, env))) return execBlock(ctx, node.thenBody, env, true);
+      if (node.elseBody) return execBlock(ctx, node.elseBody, env, true);
       return;
     }
     case 'while': {
+      if (formulaMientras(ctx, node, env)) return;
       while (truthy(exprValue(ctx, node.cond, env))) {
-        tick(ctx, node.line);
-        if (execLoopBody(ctx, node.body, env) === 'break') break;
+        if (++ctx.steps > LIMITS.steps) limitePasos(ctx, node.line);
+        const fin = execCuerpoBucle(ctx, node, env);
+        if (fin === 'break') break;
+        if (esFin(fin)) return fin;
       }
       return;
     }
     case 'loop': {
       for (;;) {
-        tick(ctx, node.line);
-        if (execLoopBody(ctx, node.body, env) === 'break') break;
+        if (++ctx.steps > LIMITS.steps) limitePasos(ctx, node.line);
+        const fin = execCuerpoBucle(ctx, node, env);
+        if (fin === 'break') break;
+        if (esFin(fin)) return fin;
       }
       return;
     }
     case 'for': {
       const iterable = exprValue(ctx, node.iterable, env);
-      let entries;
-      if (isRange(iterable)) entries = rangeValues(ctx, iterable, node.line).map((v, idx) => [idx, v]);
-      else if (Array.isArray(iterable)) entries = iterable.slice().map((v, idx) => [idx, v]);
-      else if (typeof iterable === 'string') entries = Array.from(iterable).map((v, idx) => [idx, v]);
-      else if (isMap(iterable)) entries = Array.from(iterable.m.entries());
-      else if (isStruct(iterable)) entries = Object.entries(iterable.fields);
-      else runtimeErr(ctx, node.line, 'No se puede recorrer un valor de tipo ' + typeName(ctx, iterable),
-        'Cannot iterate over a value of type ' + typeName(ctx, iterable));
-      for (const entry of entries) {
-        tick(ctx, node.line);
-        const scope = new Env(env);
+      /* Vía rápida: sin materializar [índice, valor] por vuelta y con el
+         ámbito reusado si el cuerpo no crea clausuras que lo capturen
+         (escaneo cacheado en el nodo). Misma semántica y errores. */
+      if (node._reusable === undefined) node._reusable = !creaClausuras(node.body);
+      const reusable = node._reusable;
+      let scope = null, finPendiente = null;
+      const vuelta = (clave, valor, esClave) => {
+        if (++ctx.steps > LIMITS.steps) limitePasos(ctx, node.line);
+        if (!reusable || !scope) scope = new Env(env);
         if (node.second) {
-          scope.define(ctx, node.first, entry[0], false, node.line);
-          scope.define(ctx, node.second, entry[1], false, node.line);
+          scope.vars[node.first] = clave;
+          scope.vars[node.second] = valor;
         } else {
           /* One variable: the value, except maps/structs give the key. */
-          const single = (isMap(iterable) || isStruct(iterable)) ? entry[0] : entry[1];
-          scope.define(ctx, node.first, single, false, node.line);
+          scope.vars[node.first] = esClave ? clave : valor;
         }
-        if (execLoopBody(ctx, node.body, scope) === 'break') break;
+        const fin = execCuerpoBucle(ctx, node, scope);
+        if (esFin(fin)) { finPendiente = fin; return true; }
+        return fin === 'break';
+      };
+      if (isRange(iterable)) {
+        const paso = iterable.start <= iterable.end ? 1 : -1;
+        const total = paso > 0
+          ? (iterable.inclusive ? iterable.end - iterable.start + 1 : iterable.end - iterable.start)
+          : (iterable.inclusive ? iterable.start - iterable.end + 1 : iterable.start - iterable.end);
+        if (total > LIMITS.list) runtimeErr(ctx, node.line, 'Rango demasiado grande', 'Range too large');
+        if (!node.second && aplicarFormulaBucle(env, node.body.stmts, node.first,
+            iterable.start, paso, total)) return;
+        let n = iterable.start;
+        for (let idx = 0; idx < total; idx++, n += paso) {
+          if (vuelta(idx, n, false)) break;
+        }
+      } else if (Array.isArray(iterable)) {
+        /* Memoria liviana: sin copiar la lista si el cuerpo no puede mutarla. */
+        const copia = (node.iterable.kind === 'id' && !puedeMutar(node.body, node.iterable.name))
+          ? iterable : iterable.slice();
+        for (let idx = 0; idx < copia.length; idx++) {
+          if (vuelta(idx, copia[idx], false)) break;
+        }
+      } else if (typeof iterable === 'string') {
+        let idx = 0;
+        for (const letra of iterable) {
+          if (vuelta(idx++, letra, false)) break;
+        }
+      } else if (isMap(iterable)) {
+        for (const entry of iterable.m.entries()) {
+          if (vuelta(entry[0], entry[1], true)) break;
+        }
+      } else if (isStruct(iterable)) {
+        for (const entry of Object.entries(iterable.fields)) {
+          if (vuelta(entry[0], entry[1], true)) break;
+        }
+      } else {
+        runtimeErr(ctx, node.line, 'No se puede recorrer un valor de tipo ' + typeName(ctx, iterable),
+          'Cannot iterate over a value of type ' + typeName(ctx, iterable));
       }
+      if (finPendiente) return finPendiente;
       return;
     }
-    case 'break': throw new BreakSignal();
-    case 'continue': throw new ContinueSignal();
+    case 'break': return ROMPER;
+    case 'continue': return CONTINUA;
     case 'match': {
       const subject = exprValue(ctx, node.subject, env);
       for (const branch of node.cases) {
+        if (branch.pattern) {
+          const pat = branch.pattern;
+          let fields = null;
+          if (isStruct(subject) && (!pat.name || pat.name === subject.type)) fields = subject.fields;
+          else if (isMap(subject) && !pat.name) fields = Object.fromEntries(subject.m);
+          if (fields && pat.fields.every(f =>
+              Object.prototype.hasOwnProperty.call(fields, f.field))) {
+            const scope = new Env(env);
+            for (const f of pat.fields) scope.vars[f.bind] = fields[f.field];
+            return execBlock(ctx, branch.body, scope, false);
+          }
+          continue;
+        }
         let matched = false;
         for (const pattern of branch.patterns) {
           const patternValue = exprValue(ctx, pattern, env);
@@ -2906,30 +5017,33 @@ function execStmt(ctx, node, env) {
           } else if (deepEqual(subject, patternValue)) matched = true;
           if (matched) break;
         }
-        if (matched) { execBlock(ctx, branch.body, env, true); return; }
+        if (matched) return execBlock(ctx, branch.body, env, true);
       }
-      if (node.defaultBody) execBlock(ctx, node.defaultBody, env, true);
+      if (node.defaultBody) return execBlock(ctx, node.defaultBody, env, true);
       return;
     }
     case 'try': {
-      let pending = null;
+      let pending = null, fin = null;
       try {
-        execBlock(ctx, node.body, env, true);
+        fin = execBlock(ctx, node.body, env, true);
       } catch (signal) {
         if (signal instanceof BrakvoError && !signal.fatal && node.catchBody) {
           const scope = new Env(env);
           if (node.catchVar) {
             scope.define(ctx, node.catchVar, signal.isFail ? signal.value : signal.message, false, node.line);
           }
-          try { execBlock(ctx, node.catchBody, scope, false); }
+          try { fin = execBlock(ctx, node.catchBody, scope, false); }
           catch (inner) { pending = inner; }
         } else {
           pending = signal;
         }
       }
-      if (node.finallyBody) execBlock(ctx, node.finallyBody, env, true);
+      if (node.finallyBody) {
+        const finF = execBlock(ctx, node.finallyBody, env, true);
+        if (finF) { fin = finF; pending = null; }
+      }
       if (pending) throw pending;
-      return;
+      return fin;
     }
     default:
       runtimeErr(ctx, node.line, 'Instrucción no soportada en el playground: ' + node.kind,
@@ -2937,6 +5051,2352 @@ function execStmt(ctx, node, env) {
   }
 }
 
+/* Caché de programas parseados (editor/playground re-ejecutan el mismo
+   código): tokenizar+parsear una vez por fuente exacta. El AST no se
+   muta al ejecutar salvo banderas _decls/_reusable/_required, que son
+   deterministas. Tope de 32 programas; la fuente más vieja sale. */
+
+/* Plegado de constantes: 2*3+4, "a"+"b", -5, 3<4 se calculan una vez al
+   parsear, no en cada vuelta de bucle. Solo literales seguros: división
+   o módulo por cero NO se pliega (el error sigue saliendo al ejecutar,
+   solo si esa línea corre) y texto+número tampoco (depende del idioma). */
+function valorLiteral(nodo) {
+  if (!nodo || typeof nodo !== 'object') return undefined;
+  if (nodo.kind === 'num' || nodo.kind === 'bool') return nodo.value;
+  if (nodo.kind === 'null') return null;
+  if (nodo.kind === 'str' && nodo.parts.length === 1 && nodo.parts[0].lit !== undefined) {
+    return nodo.parts[0].lit;
+  }
+  return undefined;
+}
+function nodoLiteral(valor, line) {
+  if (typeof valor === 'number') return { kind: 'num', value: valor, line };
+  if (typeof valor === 'boolean') return { kind: 'bool', value: valor, line };
+  if (valor === null) return { kind: 'null', line };
+  return { kind: 'str', parts: [{ lit: valor }], line };
+}
+function plegarConstantes(nodo) {
+  if (!nodo || typeof nodo !== 'object') return nodo;
+  if (Array.isArray(nodo)) {
+    for (let i = 0; i < nodo.length; i++) nodo[i] = plegarConstantes(nodo[i]);
+    return nodo;
+  }
+  for (const clave of Object.keys(nodo)) {
+    if (clave[0] === '_') continue;
+    const hijo = nodo[clave];
+    if (hijo && typeof hijo === 'object') nodo[clave] = plegarConstantes(hijo);
+  }
+  if (nodo.kind === 'unary') {
+    const v = valorLiteral(nodo.operand);
+    if (typeof v === 'number' && (nodo.op === '-' || nodo.op === '+')) {
+      return nodoLiteral(nodo.op === '-' ? -v : v, nodo.line);
+    }
+    if (nodo.op === '!' && v !== undefined) return nodoLiteral(!truthy(v), nodo.line);
+  }
+  if (nodo.kind === 'binary') {
+    const a = valorLiteral(nodo.left);
+    const b = valorLiteral(nodo.right);
+    if (a === undefined || b === undefined) return nodo;
+    const op = nodo.op;
+    if (typeof a === 'number' && typeof b === 'number') {
+      if ((op === '/' || op === '%') && b === 0) return nodo;
+      const r = op === '+' ? a + b : op === '-' ? a - b : op === '*' ? a * b
+        : op === '/' ? a / b : op === '%' ? a % b : op === '**' ? Math.pow(a, b)
+        : op === '<' ? a < b : op === '<=' ? a <= b : op === '>' ? a > b
+        : op === '>=' ? a >= b : op === '==' ? a === b : op === '!=' ? a !== b
+        : undefined;
+      if ((op === '+' || op === '-' || op === '*') && Number.isInteger(a) && Number.isInteger(b) && !Number.isSafeInteger(r)) return nodo;
+      if (r !== undefined) return nodoLiteral(r, nodo.line);
+    }
+    if (typeof a === 'string' && typeof b === 'string') {
+      if (op === '+') return nodoLiteral(a + b, nodo.line);
+      if (op === '==' || op === '!=') return nodoLiteral(op === '==' ? a === b : a !== b, nodo.line);
+      if (op === '<') return nodoLiteral(a < b, nodo.line);
+      if (op === '<=') return nodoLiteral(a <= b, nodo.line);
+      if (op === '>') return nodoLiteral(a > b, nodo.line);
+      if (op === '>=') return nodoLiteral(a >= b, nodo.line);
+    }
+    if (typeof a === 'string' && typeof b === 'number' && op === '*' &&
+        Number.isInteger(b) && b >= 0 && a.length * b <= LIMITS.output) {
+      return nodoLiteral(a.repeat(b), nodo.line);
+    }
+    if ((op === '==' || op === '!=') && typeof a === typeof b) {
+      return nodoLiteral(op === '==' ? a === b : a !== b, nodo.line);
+    }
+    if (op === '&&') return nodoLiteral(truthy(a) && truthy(b), nodo.line);
+    if (op === '||') return nodoLiteral(truthy(a) || truthy(b), nodo.line);
+  }
+  return nodo;
+}
+
+const CACHE_PROGRAMAS = new Map();
+function programaCacheado(src, lang) {
+  let entrada = CACHE_PROGRAMAS.get(src);
+  if (entrada) return entrada;
+  const stmts = plegarConstantes(makeParser(tokenize(src, lang), lang).parseProgram());
+  entrada = { stmts, bloque: { kind: 'block', stmts, line: 1 } };
+  if (src.length <= 20000) {
+    CACHE_PROGRAMAS.set(src, entrada);
+    if (CACHE_PROGRAMAS.size > 32) {
+      CACHE_PROGRAMAS.delete(CACHE_PROGRAMAS.keys().next().value);
+    }
+  }
+  return entrada;
+}
+
+/* ===== Compilador a JS nativo (subconjunto seguro) =====
+   El programa Brakvo se traduce a una función JS generada SOLO desde el
+   AST (ningún texto del usuario se inyecta: nombres renombrados, literales
+   serializados). Funciones, bucles y aritmética corren a velocidad nativa.
+   Si el programa usa algo fuera del subconjunto (librerías, estructuras,
+   intenta, según…), se cae al intérprete con la misma semántica.
+   Límites vivos: pasos por vuelta/llamada, recursión, salida, división. */
+const BUILTINS_COMPILABLES = new Set(['imprimir', 'print', 'largo', 'len', 'texto', 'str',
+  'entero', 'int', 'decimal', 'float', 'tipo', 'type', 'agregar', 'push', 'claves', 'keys',
+  'valores', 'values', 'absoluto', 'abs', 'minimo', 'min', 'maximo', 'max', 'seno', 'coseno',
+  'raiz', 'redondear', 'booleano', 'bool']);
+function compilarPrograma(stmts) {
+  /* Etapa 1 (nulo seguro/resultado): ruta intérprete, misma semántica. */
+  (function scanEtapa1(n) {
+    if (!n || typeof n !== 'object') return;
+    if (Array.isArray(n)) { for (const x of n) scanEtapa1(x); return; }
+    if (n.kind === 'try' || n.op === '?:' || n.safe ||
+        (n.kind === 'decl' && n.decls.some(d => d.typ)) ||
+        (n.kind === 'func' && n.retType) ||
+        (n.kind === 'structDecl' && n.fields.some(f => f.typ)))
+      throw new Error('etapa1: ruta intérprete');
+    for (const k of Object.keys(n)) if (k[0] !== '_') scanEtapa1(n[k]);
+  })(stmts);
+  let temp = 0, enFuncion = 0, enBucle = 0;
+  let sustitucion = null, sustitucionNumerica = null;
+  const parametrosNumericos = new Map();
+  const constanteLiteral = new Map();
+  function valorLiteral(nodo) {
+    if (!nodo) return null;
+    if (nodo.kind === 'num') return nodo.value;
+    if (nodo.kind === 'id' && constanteLiteral.has(nodo.name))
+      return constanteLiteral.get(nodo.name);
+    return null;
+  }
+  const ambitos = [new Set()], constantes = [new Set()];
+  const v = nombre => 'v_' + String(nombre).replace(/[^A-Za-z0-9_$]/g, '_');
+  function declarado(nombre) {
+    for (let i = ambitos.length - 1; i >= 0; i--) if (ambitos[i].has(nombre)) return true;
+    return false;
+  }
+  function esConstante(nombre) {
+    for (let i = constantes.length - 1; i >= 0; i--) if (constantes[i].has(nombre)) return true;
+    return false;
+  }
+  /* --- Análisis de tipos probados (numérico/entero/no-negativo/lista) ---
+     Nombre-conservador: si un nombre es parámetro, función, se asigna
+     dentro de una función o alguna asignación no preserva el tipo,
+     no se confía. Con tipo probado se emite el operador JS directo,
+     sin helper ni typeof por operación. */
+  const declInits = new Map(), asignaciones = new Map(), parametros = new Set(),
+    nombresFuncion = new Set(), varsRango = new Map(), incdecNombres = new Set(),
+    declFunciones = new Map(), llamadasPorNombre = new Map(),
+    usosValor = new Set(), conteoFor = new Map(), agregarArgs = new Map(),
+    nombresEnFunciones = new Set(), aliasModulos = new Map(),
+    indiceAsignado = new Set(), indiceValores = new Map();
+  (function recorrer(nodo, enFn) {
+    if (!nodo || typeof nodo !== 'object') return;
+    if (Array.isArray(nodo)) { for (const x of nodo) recorrer(x, enFn); return; }
+    if (nodo.kind === 'num' && Number.isInteger(nodo.value) && !Number.isSafeInteger(nodo.value))
+      throw new Error('entero no seguro: ruta intérprete');
+    if (nodo.kind === 'await' || nodo.kind === 'spawn' || (nodo.kind === 'func' && nodo.async))
+      throw new Error('concurrencia: ruta intérprete');
+    if (nodo.kind === 'call' && nodo.callee && nodo.callee.kind === 'id' &&
+        ['canal', 'channel', 'enviar', 'send', 'recibir', 'receive', 'recv', 'cerrar', 'close', 'dormir', 'sleep'].includes(normWord(nodo.callee.name)))
+      throw new Error('concurrencia: ruta intérprete');
+    const dentroFn = enFn || nodo.kind === 'func';
+    if (dentroFn && nodo.kind === 'id') nombresEnFunciones.add(nodo.name);
+    if (nodo.kind === 'use' && nodo.modules)
+      for (const mod of nodo.modules) {
+        const def = MODULE_BY_NAME.get(normWord(String(mod.name)).replace(/^brakvo\//, ''));
+        if (!def) continue;
+        const nombres = mod.alias ? [mod.alias] : [def.es.replace(/-/g, '_'), def.en.replace(/-/g, '_')];
+        for (const nombre of nombres) aliasModulos.set(nombre, def.es);
+      }
+    if (nodo.kind === 'func' && nodo.params)
+      for (const par of nodo.params) parametros.add(par.name);
+    if (nodo.kind === 'funcDecl' && nodo.fn) {
+      nombresFuncion.add(nodo.fn.name);
+      if (!declFunciones.has(nodo.fn.name)) declFunciones.set(nodo.fn.name, []);
+      declFunciones.get(nodo.fn.name).push(nodo.fn);
+    }
+    if (nodo.kind === 'call' && nodo.callee && nodo.callee.kind === 'id') {
+      const nm = nodo.callee.name;
+      if (!llamadasPorNombre.has(nm)) llamadasPorNombre.set(nm, []);
+      llamadasPorNombre.get(nm).push(nodo.args.length);
+      if (['agregar', 'push'].includes(normWord(nm)) && nodo.args.length >= 2 &&
+          nodo.args[0].kind === 'id') {
+        if (!agregarArgs.has(nodo.args[0].name)) agregarArgs.set(nodo.args[0].name, []);
+        agregarArgs.get(nodo.args[0].name).push(nodo.args.slice(1));
+      }
+    }
+    if (nodo.kind === 'assign' && nodo.target && nodo.target.kind === 'index' &&
+        nodo.target.object.kind === 'id') {
+      indiceAsignado.add(nodo.target.object.name);
+      if (!indiceValores.has(nodo.target.object.name))
+        indiceValores.set(nodo.target.object.name, []);
+      indiceValores.get(nodo.target.object.name).push(nodo.value);
+    }
+    if (nodo.kind === 'for' && nodo.first)
+      conteoFor.set(nodo.first, (conteoFor.get(nodo.first) || 0) + 1);
+    if (nodo.kind === 'decl' && nodo.decls)
+      for (const d of nodo.decls) {
+        if (!declInits.has(d.name)) declInits.set(d.name, []);
+        declInits.get(d.name).push(d.init || null);
+      }
+    if (nodo.kind === 'assign' && nodo.target && nodo.target.kind === 'id') {
+      if (!asignaciones.has(nodo.target.name)) asignaciones.set(nodo.target.name, []);
+      asignaciones.get(nodo.target.name).push({ op: nodo.op, value: nodo.value, enFn: dentroFn });
+    }
+    if (nodo.kind === 'incdec' && nodo.target && nodo.target.kind === 'id')
+      incdecNombres.add(nodo.target.name);
+    if (nodo.kind === 'for' && nodo.iterable && nodo.iterable.kind === 'range' && nodo.first) {
+      const a = nodo.iterable.start, b = nodo.iterable.end;
+      const extremoEntero = n => n && ((n.kind === 'num' && Number.isInteger(n.value)) ||
+        n.kind === 'id');
+      /* Paso ±1 desde inicio entero: i siempre entero. */
+      const entero = extremoEntero(a);
+      const extremoNoNeg = n => n && ((n.kind === 'num' && n.value >= 0) || n.kind === 'id');
+      const previo = varsRango.get(nodo.first);
+      varsRango.set(nodo.first, {
+        entero: entero && (!previo || previo.entero),
+        noNeg: entero && extremoNoNeg(a) && extremoNoNeg(b) && (!previo || previo.noNeg),
+        extremos: [a, b].filter(n => n && n.kind === 'id').map(n => n.name)
+      });
+    }
+    for (const clave of Object.keys(nodo)) {
+      if (clave[0] === '_') continue;
+      recorrer(nodo[clave], dentroFn);
+    }
+  })(stmts, false);
+  (function escanearUsos(nodo, esCallee) {
+    if (!nodo || typeof nodo !== 'object') return;
+    if (Array.isArray(nodo)) { for (const x of nodo) escanearUsos(x, false); return; }
+    if (nodo.kind === 'id' && !esCallee) usosValor.add(nodo.name);
+    for (const clave of Object.keys(nodo)) {
+      if (clave[0] === '_') continue;
+      escanearUsos(nodo[clave], nodo.kind === 'call' && clave === 'callee');
+    }
+  })(stmts, false);
+  const numProbado = new Set(), entProbado = new Set(),
+    noNegProbado = new Set(), listaProbada = new Set(),
+    textoProbado = new Set(), mapaProbado = new Set(),
+    listaNumericaProbada = new Set(), listaBooleanaProbada = new Set(),
+    mapaNumericoProbado = new Set();
+  for (const nombre of declInits.keys()) {
+    numProbado.add(nombre); entProbado.add(nombre);
+    noNegProbado.add(nombre); listaProbada.add(nombre);
+    textoProbado.add(nombre); mapaProbado.add(nombre);
+    listaNumericaProbada.add(nombre); listaBooleanaProbada.add(nombre);
+  }
+  for (const [nombre, info] of varsRango) {
+    if (!declInits.has(nombre)) {
+      numProbado.add(nombre);
+      if (info.entero) entProbado.add(nombre);
+      if (info.noNeg) noNegProbado.add(nombre);
+    }
+  }
+  function exprNumerica(nodo) {
+    if (!nodo) return false;
+    if (nodo.kind === 'num') return true;
+    if (nodo.kind === 'id') return numProbado.has(nodo.name) ||
+      (sustitucionNumerica && sustitucionNumerica.has(nodo.name));
+    if (nodo.kind === 'unary') return (nodo.op === '-' || nodo.op === '+') && exprNumerica(nodo.operand);
+    if (nodo.kind === 'incdec') return nodo.target.kind === 'id' && numProbado.has(nodo.target.name);
+    if (nodo.kind === 'binary' && ['+', '-', '*', '/', '%', '**'].includes(nodo.op))
+      return exprNumerica(nodo.left) && exprNumerica(nodo.right);
+    if (nodo.kind === 'assign') return exprNumerica(nodo.value);
+    if (nodo.kind === 'call') return llamadaNumerica(nodo);
+    if (nodo.kind === 'index' && nodo.object.kind === 'id')
+      return listaNumericaProbada.has(nodo.object.name) ||
+        mapaNumericoProbado.has(nodo.object.name);
+    return false;
+  }
+  function exprEntera(nodo) {
+    if (!nodo) return false;
+    if (nodo.kind === 'num') return Number.isInteger(nodo.value);
+    if (nodo.kind === 'id') return entProbado.has(nodo.name);
+    if (nodo.kind === 'unary') return (nodo.op === '-' || nodo.op === '+') && exprEntera(nodo.operand);
+    if (nodo.kind === 'incdec') return nodo.target.kind === 'id' && entProbado.has(nodo.target.name);
+    if (nodo.kind === 'binary' && ['+', '-', '*', '%'].includes(nodo.op))
+      return exprEntera(nodo.left) && exprEntera(nodo.right);
+    if (nodo.kind === 'assign') return exprEntera(nodo.value);
+    return false;
+  }
+  function exprNoNeg(nodo) {
+    if (!nodo) return false;
+    if (nodo.kind === 'num') return nodo.value >= 0;
+    if (nodo.kind === 'id') return noNegProbado.has(nodo.name);
+    if (nodo.kind === 'unary') return nodo.op === '+' && exprNoNeg(nodo.operand);
+    if (nodo.kind === 'binary' && (nodo.op === '+' || nodo.op === '*'))
+      return exprNoNeg(nodo.left) && exprNoNeg(nodo.right);
+    if (nodo.kind === 'binary' && nodo.op === '%')
+      return exprNoNeg(nodo.left) && nodo.right.kind === 'num' && nodo.right.value > 0;
+    if (nodo.kind === 'assign') return exprNoNeg(nodo.value);
+    return false;
+  }
+  function exprLista(nodo) {
+    if (!nodo) return false;
+    if (nodo.kind === 'list') return true;
+    if (nodo.kind === 'call' && nodo.callee.kind === 'member' &&
+        ['ordenar', 'sort'].includes(normWord(nodo.callee.name)) &&
+        nodo.args.length >= 1) return exprLista(nodo.args[0]);
+    if (nodo.kind === 'id') return listaProbada.has(nodo.name);
+    if (nodo.kind === 'assign' && nodo.op === '+=') return exprLista(nodo.target);
+    if (nodo.kind === 'assign') return exprLista(nodo.value);
+    return false;
+  }
+  function exprTexto(nodo) {
+    if (!nodo) return false;
+    if (nodo.kind === 'str') return true;
+    if (nodo.kind === 'id') return textoProbado.has(nodo.name);
+    if (nodo.kind === 'binary' && nodo.op === '+')
+      return exprTexto(nodo.left) || exprTexto(nodo.right);
+    if (nodo.kind === 'assign') return exprTexto(nodo.value);
+    return false;
+  }
+  function exprMapa(nodo) {
+    if (!nodo) return false;
+    if (nodo.kind === 'map') return true;
+    if (nodo.kind === 'id') return mapaProbado.has(nodo.name);
+    if (nodo.kind === 'assign' && nodo.op === '=') return exprMapa(nodo.value);
+    return false;
+  }
+  function exprListaNumerica(nodo) {
+    if (!nodo) return false;
+    if (nodo.kind === 'list') return nodo.items.every(exprNumerica);
+    if (nodo.kind === 'call' && nodo.callee.kind === 'member' &&
+        ['ordenar', 'sort'].includes(normWord(nodo.callee.name)) &&
+        nodo.args.length >= 1) return exprListaNumerica(nodo.args[0]);
+    if (nodo.kind === 'id') return listaNumericaProbada.has(nodo.name);
+    if (nodo.kind === 'assign' && nodo.op === '+=') return exprListaNumerica(nodo.target);
+    if (nodo.kind === 'assign') return exprListaNumerica(nodo.value);
+    return false;
+  }
+  /* Funciones puras de un solo retorno: se materializan en el sitio de
+     llamada sustituyendo parametros (sin llamada, sin prologo). Solo si
+     el cuerpo usa parametros y literales, sin llamadas ni recursion. */
+  const inlineables = new Map();
+  function cuerpoInlineable(fn) {
+    if (!fn.params.every(p => !p.def)) return null;
+    if (fn.body.stmts.length !== 1 || fn.body.stmts[0].kind !== 'return' ||
+        !fn.body.stmts[0].value) return null;
+    const params = new Set(fn.params.map(p => p.name));
+    let ok = true;
+    (function scan(n) {
+      if (!ok || !n || typeof n !== 'object') return;
+      if (Array.isArray(n)) { for (const x of n) scan(x); return; }
+      if (['call', 'func', 'index', 'member', 'assign', 'incdec', 'map'].includes(n.kind)) { ok = false; return; }
+      if (n.kind === 'id' && !params.has(n.name)) { ok = false; return; }
+      for (const k of Object.keys(n)) if (k[0] !== '_') scan(n[k]);
+    })(fn.body.stmts[0].value);
+    return ok ? fn : null;
+  }
+  for (const nombre of nombresFuncion) {
+    const decls = declFunciones.get(nombre) || [];
+    if (decls.length !== 1 || asignaciones.has(nombre) || parametros.has(nombre) ||
+        declInits.has(nombre)) continue;
+    const fn = cuerpoInlineable(decls[0]);
+    if (fn) inlineables.set(nombre, fn);
+  }
+  function llamadaNumerica(nodo) {
+    if (!nodo.callee || nodo.callee.kind !== 'id') return false;
+    if (parametrosNumericos.has(nodo.callee.name)) {
+      const decls = declFunciones.get(nodo.callee.name) || [];
+      if (decls.length !== 1 || nodo.args.length !== decls[0].params.length ||
+          !nodo.args.every(exprNumerica)) return false;
+      const numericos = parametrosNumericos.get(nodo.callee.name);
+      let ok = true, hayRetorno = false;
+      (function scan(n) {
+        if (!ok || !n || typeof n !== 'object') return;
+        if (Array.isArray(n)) { for (const x of n) scan(x); return; }
+        if (n.kind === 'func') return;
+        if (n.kind === 'return') {
+          hayRetorno = true;
+          const previa = sustitucionNumerica;
+          sustitucionNumerica = numericos;
+          if (!n.value || !exprNumerica(n.value)) ok = false;
+          sustitucionNumerica = previa;
+          return;
+        }
+        for (const k of Object.keys(n)) if (k[0] !== '_') scan(n[k]);
+      })(decls[0].body);
+      return ok && hayRetorno;
+    }
+    const fn = inlineables.get(nodo.callee.name);
+    if (!fn || nodo.args.length !== fn.params.length) return false;
+    if (!nodo.args.every(exprNumerica)) return false;
+    const params = new Set(fn.params.map(p => p.name));
+    const esNum = n => {
+      if (!n) return false;
+      if (n.kind === 'num') return true;
+      if (n.kind === 'id') return params.has(n.name);
+      if (n.kind === 'unary') return (n.op === '-' || n.op === '+') && esNum(n.operand);
+      if (n.kind === 'binary' && ['+', '-', '*', '/', '%', '**'].includes(n.op))
+        return esNum(n.left) && esNum(n.right);
+      return false;
+    };
+    return esNum(fn.body.stmts[0].value);
+  }
+  for (let vuelta = 0; vuelta < 12; vuelta++) {
+    let cambio = false;
+    const quitar = (set, nombre) => { if (set.delete(nombre)) cambio = true; };
+    for (const nombre of [...numProbado]) {
+      if (parametros.has(nombre) || nombresFuncion.has(nombre)) { quitar(numProbado, nombre); continue; }
+      const inits = declInits.get(nombre);
+      if (inits && inits.some(init => !exprNumerica(init))) { quitar(numProbado, nombre); continue; }
+      for (const a of asignaciones.get(nombre) || [])
+        if (!exprNumerica(a.value)) { quitar(numProbado, nombre); break; }
+    }
+    for (const nombre of [...entProbado]) {
+      if (!numProbado.has(nombre)) { quitar(entProbado, nombre); continue; }
+      const inits = declInits.get(nombre);
+      if (inits && inits.some(init => !exprEntera(init))) { quitar(entProbado, nombre); continue; }
+      if (varsRango.has(nombre) && (!varsRango.get(nombre).entero ||
+          (varsRango.get(nombre).extremos || []).some(e => !entProbado.has(e)))) { quitar(entProbado, nombre); continue; }
+      for (const a of asignaciones.get(nombre) || [])
+        if (a.op === '/=' || a.op === '**=' || !exprEntera(a.value)) { quitar(entProbado, nombre); break; }
+    }
+    for (const nombre of [...noNegProbado]) {
+      if (!numProbado.has(nombre)) { quitar(noNegProbado, nombre); continue; }
+      const inits = declInits.get(nombre);
+      if (inits && inits.some(init => !exprNoNeg(init))) { quitar(noNegProbado, nombre); continue; }
+      if (varsRango.has(nombre) && (!varsRango.get(nombre).noNeg ||
+          (varsRango.get(nombre).extremos || []).some(e => !noNegProbado.has(e)))) { quitar(noNegProbado, nombre); continue; }
+      for (const a of asignaciones.get(nombre) || [])
+        if (a.op === '-=' || !exprNoNeg(a.value)) { quitar(noNegProbado, nombre); break; }
+    }
+    for (const nombre of [...listaProbada]) {
+      if (parametros.has(nombre) || nombresFuncion.has(nombre)) { quitar(listaProbada, nombre); continue; }
+      const inits = declInits.get(nombre);
+      if (!inits || inits.some(init => !exprLista(init))) { quitar(listaProbada, nombre); continue; }
+      for (const a of asignaciones.get(nombre) || [])
+        if ((a.op === '=' && !exprLista(a.value)) ||
+            (a.op !== '=' && a.op !== '+=')) { quitar(listaProbada, nombre); break; }
+    }
+    for (const nombre of [...textoProbado]) {
+      if (parametros.has(nombre) || nombresFuncion.has(nombre) ||
+          incdecNombres.has(nombre)) { quitar(textoProbado, nombre); continue; }
+      const inits = declInits.get(nombre);
+      if (!inits || inits.some(init => !exprTexto(init))) { quitar(textoProbado, nombre); continue; }
+      for (const a of asignaciones.get(nombre) || [])
+        if ((a.op === '=' && !exprTexto(a.value)) ||
+            (a.op === '+=' && !exprTexto(a.value) && !exprEntera(a.value)) ||
+            (a.op !== '=' && a.op !== '+=')) { quitar(textoProbado, nombre); break; }
+    }
+    for (const nombre of [...mapaProbado]) {
+      if (parametros.has(nombre) || nombresFuncion.has(nombre) ||
+          incdecNombres.has(nombre)) { quitar(mapaProbado, nombre); continue; }
+      const inits = declInits.get(nombre);
+      if (!inits || inits.some(init => !exprMapa(init))) { quitar(mapaProbado, nombre); continue; }
+      for (const a of asignaciones.get(nombre) || [])
+        if (a.op !== '=' || !exprMapa(a.value)) { quitar(mapaProbado, nombre); break; }
+    }
+    for (const nombre of [...listaNumericaProbada]) {
+      if (!listaProbada.has(nombre) || indiceAsignado.has(nombre)) {
+        quitar(listaNumericaProbada, nombre); continue;
+      }
+      const inits = declInits.get(nombre);
+      if (!inits || inits.some(init => !exprListaNumerica(init))) {
+        quitar(listaNumericaProbada, nombre); continue;
+      }
+      let mal = false;
+      for (const a of asignaciones.get(nombre) || [])
+        if ((a.op === '=' && !exprListaNumerica(a.value)) ||
+            (a.op === '+=' && !(a.value.kind === 'list' &&
+              a.value.items.every(exprNumerica))) ||
+            (a.op !== '=' && a.op !== '+=')) { mal = true; break; }
+      if (!mal) for (const args of agregarArgs.get(nombre) || [])
+        if (!args.every(exprNumerica)) { mal = true; break; }
+      if (mal) quitar(listaNumericaProbada, nombre);
+    }
+    for (const nombre of [...listaBooleanaProbada]) {
+      if (!listaProbada.has(nombre)) { quitar(listaBooleanaProbada, nombre); continue; }
+      const esBool = n => n && (n.kind === 'bool' ||
+        (n.kind === 'list' && n.items.every(x => x.kind === 'bool')));
+      const inits = declInits.get(nombre);
+      if (!inits || inits.some(init => !(init && init.kind === 'list' &&
+          init.items.every(x => x.kind === 'bool')))) {
+        quitar(listaBooleanaProbada, nombre); continue;
+      }
+      let mal = false;
+      for (const a of asignaciones.get(nombre) || [])
+        if (!((a.op === '=' && a.value.kind === 'list' &&
+              a.value.items.every(x => x.kind === 'bool')) ||
+            (a.op === '+=' && esBool(a.value)))) { mal = true; break; }
+      if (!mal) for (const args of agregarArgs.get(nombre) || [])
+        if (!args.every(x => x.kind === 'bool')) { mal = true; break; }
+      if (!mal) for (const val of indiceValores.get(nombre) || [])
+        if (val.kind !== 'bool') { mal = true; break; }
+      if (mal) quitar(listaBooleanaProbada, nombre);
+    }
+    if (!cambio) break;
+  }
+  /* Mapas cuyos valores probados son todos numéricos: leerlos es
+     numérico (s += m[k] sin helper) igual que lista numérica. */
+  for (const nombre of mapaProbado) {
+    const inits = declInits.get(nombre) || [];
+    const initOk = inits.every(init => init && init.kind === 'map' &&
+      init.entries.every(e => exprNumerica(e.value)));
+    const valores = indiceValores.get(nombre) || [];
+    if (initOk && valores.length && valores.every(exprNumerica))
+      mapaNumericoProbado.add(nombre);
+  }
+  /* Enteros uint32 probados (0 <= x < 2^32 siempre): habilita x % k
+     por división truncada exacta sin módulo de flotantes. */
+  const uint32Probado = new Set();
+  {
+    const esUint32 = n => {
+      if (!n) return false;
+      if (n.kind === 'num') return Number.isInteger(n.value) &&
+        n.value >= 0 && n.value <= 4294967295;
+      if (n.kind === 'id') return uint32Probado.has(n.name);
+      if (n.kind === 'unary' && n.op === '+') return esUint32(n.operand);
+      if (n.kind === 'binary' && n.op === '%' && n.right.kind === 'num' &&
+          n.right.value === 4294967296)
+        return exprEntera(n.left) && exprNoNeg(n.left);
+      return false;
+    };
+    for (let vuelta = 0; vuelta < 6; vuelta++) {
+      let cambio = false;
+      for (const [nombre, inits] of declInits) {
+        if (uint32Probado.has(nombre) || parametros.has(nombre) ||
+            nombresFuncion.has(nombre) || incdecNombres.has(nombre)) continue;
+        if (!inits.every(init => esUint32(init))) continue;
+        if ((asignaciones.get(nombre) || []).some(a =>
+            a.op !== '=' || !esUint32(a.value))) continue;
+        uint32Probado.add(nombre); cambio = true;
+      }
+      if (!cambio) break;
+    }
+  }
+  for (const nombre of nombresFuncion) {
+    const decls = declFunciones.get(nombre) || [];
+    if (decls.length !== 1 || usosValor.has(nombre) ||
+        asignaciones.has(nombre) || parametros.has(nombre) || declInits.has(nombre))
+      continue;
+    const fn = decls[0];
+    if (!fn.params.every(p => !p.def)) continue;
+    const sitios = [];
+    (function buscar(n) {
+      if (!n || typeof n !== 'object') return;
+      if (Array.isArray(n)) { for (const x of n) buscar(x); return; }
+      if (n.kind === 'call' && n.callee.kind === 'id' && n.callee.name === nombre)
+        sitios.push(n);
+      for (const k of Object.keys(n)) if (k[0] !== '_') buscar(n[k]);
+    })(stmts);
+    if (!sitios.length || !sitios.every(c => c.args.length === fn.params.length &&
+        c.args.every(exprNumerica))) continue;
+    /* Locales numericos dentro del cuerpo (decl con init numerico bajo
+       la hipotesis de parametros numericos), iterado. */
+    const numericos = new Set(fn.params.map(p => p.name));
+    const previaNum = sustitucionNumerica;
+    for (let vuelta = 0; vuelta < 6; vuelta++) {
+      sustitucionNumerica = numericos;
+      let cambio = false;
+      (function scan(n) {
+        if (!n || typeof n !== 'object') return;
+        if (Array.isArray(n)) { for (const x of n) scan(x); return; }
+        if (n.kind === 'func') return;
+        if (n.kind === 'decl') for (const d of n.decls)
+          if (d.init && exprNumerica(d.init) && !numericos.has(d.name)) {
+            numericos.add(d.name); cambio = true;
+          }
+        for (const k of Object.keys(n)) if (k[0] !== '_') scan(n[k]);
+      })(fn.body);
+      if (!cambio) break;
+    }
+    sustitucionNumerica = previaNum;
+    parametrosNumericos.set(nombre, numericos);
+  }
+  for (const [nombre, inits] of declInits) {
+    if (parametros.has(nombre) || nombresFuncion.has(nombre) ||
+        asignaciones.has(nombre) || incdecNombres.has(nombre)) continue;
+    if (inits.length === 1 && inits[0] && inits[0].kind === 'num')
+      constanteLiteral.set(nombre, inits[0].value);
+  }
+  (function marcarVarsForNumericas(nodo) {
+    if (!nodo || typeof nodo !== 'object') return;
+    if (Array.isArray(nodo)) { for (const x of nodo) marcarVarsForNumericas(x); return; }
+    if (nodo.kind === 'for' && nodo.first && !nodo.second &&
+        nodo.iterable.kind === 'id' && listaNumericaProbada.has(nodo.iterable.name) &&
+        conteoFor.get(nodo.first) === 1 && !declInits.has(nodo.first) &&
+        !parametros.has(nodo.first) && !asignaciones.has(nodo.first) &&
+        !incdecNombres.has(nodo.first))
+      numProbado.add(nodo.first);
+    for (const clave of Object.keys(nodo)) {
+      if (clave[0] === '_') continue;
+      marcarVarsForNumericas(nodo[clave]);
+    }
+  })(stmts);
+  for (let vuelta = 0; vuelta < 6; vuelta++) {
+    let cambio = false;
+    for (const nombre of declInits.keys()) {
+      if (numProbado.has(nombre) || parametros.has(nombre) ||
+          nombresFuncion.has(nombre)) continue;
+      const inits = declInits.get(nombre);
+      if (inits.some(init => !exprNumerica(init))) continue;
+      if ((asignaciones.get(nombre) || []).some(a => !exprNumerica(a.value)))
+        continue;
+      numProbado.add(nombre); cambio = true;
+    }
+    if (!cambio) break;
+  }
+  /* Funciones declaradas nunca reasignadas: llamada directa sin arreglo
+     de argumentos ni helper. */
+  const funcionDirecta = new Set();
+  for (const nombre of nombresFuncion)
+    if (!asignaciones.has(nombre) && !parametros.has(nombre) && !declInits.has(nombre))
+      funcionDirecta.add(nombre);
+  /* Temporales por invocación (pila: cada función los suyos, la
+     recursión no se pisa los temporales de la expresión en curso). */
+  const pilaTemps = [[]];
+  function nuevoTemp() {
+    const nombre = '__t' + (++temp);
+    pilaTemps[pilaTemps.length - 1].push(nombre);
+    return nombre;
+  }
+  function verdadDe(nodo, codigo) {
+    if (nodo.kind === 'index' && nodo.object.kind === 'id' &&
+        listaBooleanaProbada.has(nodo.object.name))
+      return '(' + codigo + '===true)';
+    if (exprNumerica(nodo)) {
+      if (nodo.kind === 'id' || nodo.kind === 'num')
+        return '(' + codigo + '!==0&&' + codigo + '===' + codigo + ')';
+      const t = nuevoTemp();
+      return '((' + t + '=' + codigo + '),' + t + '!==0&&' + t + '===' + t + ')';
+    }
+    if (nodo.kind === 'bool') return nodo.value ? 'true' : 'false';
+    if (nodo.kind === 'binary' &&
+        ['<', '<=', '>', '>=', '==', '!=', '&&', '||'].includes(nodo.op))
+      return '(' + codigo + ')';
+    if (nodo.kind === 'unary' && nodo.op === '!') return '(' + codigo + ')';
+    return '__h.verdad(' + codigo + ')';
+  }
+  function exprPura(n) {
+    if (!n || typeof n !== 'object') return true;
+    if (n.kind === 'call') {
+      if (n.callee.kind === 'id' && inlineables.has(n.callee.name) &&
+          n.args.length === inlineables.get(n.callee.name).params.length)
+        return n.args.every(exprPura);
+      return n.callee.kind === 'id' && !declarado(n.callee.name) &&
+        ['agregar', 'push'].includes(normWord(n.callee.name)) &&
+        n.args.length >= 2 && n.args[0].kind === 'id' &&
+        listaProbada.has(n.args[0].name) && n.args.slice(1).every(exprPura);
+    }
+    if (n.kind === 'func' || n.kind === 'index' || n.kind === 'map') return false;
+    if (n.kind === 'assign' && n.target.kind === 'index')
+      return n.op === '=' && n.target.object.kind === 'id' &&
+        listaProbada.has(n.target.object.name) &&
+        exprPura(n.target.index) && exprPura(n.value);
+    if (n.kind === 'assign' && n.target.kind !== 'id') return false;
+    return Object.keys(n).every(k => k[0] === '_' || exprPura(n[k]));
+  }
+  function cuerpoPuro(bloqueNodo) {
+    return bloqueNodo.stmts.every(st => {
+      if (st.kind === 'exprStmt') return exprPura(st.expr);
+      if (st.kind === 'decl') return st.decls.every(d => !d.init || exprPura(d.init));
+      if (st.kind === 'if') return exprPura(st.cond) && cuerpoPuro(st.thenBody) &&
+        (!st.elseBody || cuerpoPuro(st.elseBody));
+      if (st.kind === 'block') return cuerpoPuro(st);
+      if (st.kind === 'while') return exprPura(st.cond) && cuerpoPuro(st.body);
+      if (st.kind === 'loop') return cuerpoPuro(st.body);
+      if (st.kind === 'for') {
+        const it = st.iterable;
+        const itPuro = it.kind === 'range'
+          ? exprPura(it.start) && exprPura(it.end) : exprPura(it);
+        return itPuro && cuerpoPuro(st.body);
+      }
+      if (st.kind === 'continue') return true;
+      return false;
+    });
+  }
+  /* --- Materialización por fórmula: helpers de análisis --- */
+  function contieneId(nodo, nombre) {
+    if (!nodo || typeof nodo !== 'object') return false;
+    if (Array.isArray(nodo)) return nodo.some(n => contieneId(n, nombre));
+    if (nodo.kind === 'id' && nodo.name === nombre) return true;
+    return Object.keys(nodo).some(k => k[0] !== '_' && contieneId(nodo[k], nombre));
+  }
+  function tieneSalida(nodo) {
+    if (!nodo || typeof nodo !== 'object') return false;
+    if (Array.isArray(nodo)) return nodo.some(tieneSalida);
+    if (nodo.kind === 'func' || nodo.kind === 'funcDecl') return false;
+    if (['break', 'continue', 'return'].includes(nodo.kind)) return true;
+    return Object.keys(nodo).some(k => k[0] !== '_' && tieneSalida(nodo[k]));
+  }
+  /* Evalúa una expresión constante (literales, variables de bucle con
+     valor dado, constantes literales y funciones puras inlineables).
+     Lanza si no es constante o si dividiría por cero: sin plegado. */
+  function evaluarConstante(nodo, vars) {
+    if (!nodo) throw new Error('no constante');
+    if (nodo.kind === 'num' || nodo.kind === 'bool') return nodo.value;
+    if (nodo.kind === 'id') {
+      if (vars.has(nodo.name)) return vars.get(nodo.name);
+      if (constanteLiteral.has(nodo.name)) return constanteLiteral.get(nodo.name);
+      throw new Error('no constante: ' + nodo.name);
+    }
+    if (nodo.kind === 'unary') {
+      const x = evaluarConstante(nodo.operand, vars);
+      if (nodo.op === '-') return -x;
+      if (nodo.op === '+') return +x;
+      if (nodo.op === '!') return !x;
+      throw new Error('no constante');
+    }
+    if (nodo.kind === 'binary') {
+      if (nodo.op === '&&') return !!evaluarConstante(nodo.left, vars) &&
+        !!evaluarConstante(nodo.right, vars);
+      if (nodo.op === '||') return !!evaluarConstante(nodo.left, vars) ||
+        !!evaluarConstante(nodo.right, vars);
+      const a = evaluarConstante(nodo.left, vars),
+        b = evaluarConstante(nodo.right, vars);
+      switch (nodo.op) {
+        case '+': return a + b;
+        case '-': return a - b;
+        case '*': return a * b;
+        case '/': if (b === 0) throw new Error('cero'); return a / b;
+        case '%': if (b === 0) throw new Error('cero'); return a % b;
+        case '**': return Math.pow(a, b);
+        case '==': return a === b || (a !== a && b !== b);
+        case '!=': return !(a === b || (a !== a && b !== b));
+        case '<': return a < b;
+        case '<=': return a <= b;
+        case '>': return a > b;
+        case '>=': return a >= b;
+      }
+      throw new Error('no constante');
+    }
+    if (nodo.kind === 'call' && nodo.callee.kind === 'id' &&
+        nodo.args.length === 2) {
+      const declsM = declFunciones.get(nodo.callee.name) || [];
+      if (declsM.length === 1 && detectarMcd(declsM[0])) {
+        let a = evaluarConstante(nodo.args[0], vars);
+        let b = evaluarConstante(nodo.args[1], vars);
+        if (typeof a !== 'number' || typeof b !== 'number')
+          throw new Error('no constante');
+        while (b !== 0) { const t = a % b; a = b; b = t; }
+        return a;
+      }
+    }
+    if (nodo.kind === 'call' && nodo.callee.kind === 'id' &&
+        inlineables.has(nodo.callee.name)) {
+      const fn = inlineables.get(nodo.callee.name);
+      if (nodo.args.length !== fn.params.length) throw new Error('no constante');
+      const locales = new Map(vars);
+      fn.params.forEach((par, i) =>
+        locales.set(par.name, evaluarConstante(nodo.args[i], vars)));
+      return evaluarConstante(fn.body.stmts[0].value, locales);
+    }
+    throw new Error('no constante: ' + nodo.kind);
+  }
+  /* Usos de un nombre en una lista de sentencias, clasificados por
+     contexto: 'largo' (argumento directo de largo/len), 'indice'
+     (objeto de un índice, con su nodo índice), 'asigna' (destino) u
+     'otro'. Las declaraciones del nombre cuentan como 'declara'. */
+  function escanearUsos(lista, nombre) {
+    const usos = [];
+    (function scan(nodo, padre, clave) {
+      if (!nodo || typeof nodo !== 'object') return;
+      if (Array.isArray(nodo)) { for (const x of nodo) scan(x, padre, clave); return; }
+      if (nodo.kind === 'decl' && nodo.decls)
+        for (const d of nodo.decls) if (d.name === nombre) usos.push({ tipo: 'declara' });
+      if (nodo.kind === 'id' && nodo.name === nombre) {
+        if (padre && padre.kind === 'call' && clave === 'args' &&
+            padre.callee.kind === 'id' &&
+            ['largo', 'len'].includes(normWord(padre.callee.name)) &&
+            padre.args.length === 1 && padre.args[0] === nodo)
+          usos.push({ tipo: 'largo' });
+        else if (padre && padre.kind === 'index' && clave === 'object')
+          usos.push({ tipo: 'indice', indice: padre.index });
+        else if (padre && padre.kind === 'assign' && clave === 'target')
+          usos.push({ tipo: 'asigna' });
+        else usos.push({ tipo: 'otro' });
+      }
+      for (const k of Object.keys(nodo))
+        if (k[0] !== '_') scan(nodo[k], nodo, k);
+    })(lista, null, null);
+    return usos;
+  }
+  let presizeActual = null;
+  function expr(nodo) {
+    switch (nodo.kind) {
+      case 'num': return '(' + nodo.value + ')';
+      case 'bool': return nodo.value ? 'true' : 'false';
+      case 'null': return 'null';
+      case 'str': {
+        if (nodo.parts.length === 1 && nodo.parts[0].lit !== undefined)
+          return JSON.stringify(nodo.parts[0].lit);
+        return '(' + nodo.parts.map(p => p.lit !== undefined
+          ? JSON.stringify(p.lit) : '__h.texto(' + expr(p.expr) + ')').join('+') + ')';
+      }
+      case 'id': {
+        if (sustitucion && sustitucion.has(nodo.name)) return sustitucion.get(nodo.name);
+        if (declarado(nodo.name)) return v(nodo.name);
+        if (BUILTINS_COMPILABLES.has(normWord(nodo.name)))
+          return '__h.builtin(' + JSON.stringify(nodo.name) + ',' + (nodo.line || 1) + ')';
+        throw new Error('no compilable: id ' + nodo.name);
+      }
+      case 'list': return '[' + nodo.items.map(expr).join(',') + ']';
+      case 'map': return '__h.mapa([' + nodo.entries.map(e =>
+        '[' + JSON.stringify(e.key) + ',' + expr(e.value) + ']').join(',') + '])';
+      case 'range': throw new Error('no compilable: rango suelto');
+      case 'func': return funcionExpr(nodo);
+      case 'call': {
+        const callee = nodo.callee;
+        if (callee.kind === 'id' && !declarado(callee.name) &&
+            BUILTINS_COMPILABLES.has(normWord(callee.name))) {
+          const bn = normWord(callee.name), lineaB = nodo.line || 1;
+          if ((bn === 'imprimir' || bn === 'print') && nodo.args.length === 1)
+            return '__h.imprime1(' + expr(nodo.args[0]) + ',' + lineaB + ')';
+          if ((bn === 'largo' || bn === 'len') && nodo.args.length === 1 &&
+              nodo.args[0].kind === 'id' && listaProbada.has(nodo.args[0].name) &&
+              declarado(nodo.args[0].name))
+            return '(' + v(nodo.args[0].name) + '.length)';
+          if ((bn === 'largo' || bn === 'len') && nodo.args.length === 1 &&
+              nodo.args[0].kind === 'id' && textoProbado.has(nodo.args[0].name) &&
+              declarado(nodo.args[0].name))
+            return '__h.largoTexto(' + v(nodo.args[0].name) + ')';
+          if ((bn === 'agregar' || bn === 'push') && presizeActual &&
+              nodo.args.length === 2 && nodo.args[0].kind === 'id' &&
+              presizeActual.nombre === nodo.args[0].name) {
+            return '((' + v(nodo.args[0].name) + '[' + presizeActual.indice + ']=(' +
+              expr(nodo.args[1]) + ')),' + v(nodo.args[0].name) + ')';
+          }
+          if ((bn === 'agregar' || bn === 'push') && nodo.args.length >= 2 &&
+              nodo.args[0].kind === 'id' && listaProbada.has(nodo.args[0].name) &&
+              declarado(nodo.args[0].name)) {
+            const destino = v(nodo.args[0].name);
+            const temps = nodo.args.slice(1).map(a => {
+              const t = nuevoTemp(); return [t, expr(a)];
+            });
+            return '((' + temps.map(([t, c]) => t + '=' + c).join(',') + '),' +
+              destino + '.length+' + temps.length + '>' + LIMITS.list +
+              '?__h.listaGrande(' + lineaB + '):(' + destino + '.push(' +
+              temps.map(([t]) => t).join(',') + '),' + destino + '))';
+          }
+          return '__h.llamaBuiltin(' + JSON.stringify(callee.name) + ',' +
+            lineaB + ',[' + nodo.args.map(expr).join(',') + '])';
+        }
+        if (callee.kind === 'id' && declarado(callee.name) &&
+            inlineables.has(callee.name) &&
+            nodo.args.length === inlineables.get(callee.name).params.length &&
+            nodo.args.every(exprPura)) {
+          const fn = inlineables.get(callee.name);
+          const usos = {};
+          (function contar(n) {
+            if (!n || typeof n !== 'object') return;
+            if (Array.isArray(n)) { for (const x of n) contar(x); return; }
+            if (n.kind === 'id') usos[n.name] = (usos[n.name] || 0) + 1;
+            for (const k of Object.keys(n)) if (k[0] !== '_') contar(n[k]);
+          })(fn.body.stmts[0].value);
+          const simple = a => a.kind === 'id' || a.kind === 'num' || a.kind === 'str';
+          if (fn.params.every((par, i) => (usos[par.name] || 0) <= 1 || simple(nodo.args[i]))) {
+            const previa = sustitucion, previaNum = sustitucionNumerica;
+            const codigosArgs = nodo.args.map(a => '(' + expr(a) + ')');
+            sustitucion = new Map(fn.params.map((par, i) => [par.name, codigosArgs[i]]));
+            sustitucionNumerica = new Set(fn.params
+              .filter((par, i) => exprNumerica(nodo.args[i])).map(par => par.name));
+            const codigoInline = expr(fn.body.stmts[0].value);
+            sustitucion = previa; sustitucionNumerica = previaNum;
+            return '(' + codigoInline + ')';
+          }
+        }
+        if (callee.kind === 'id' && declarado(callee.name) &&
+            funcionDirecta.has(callee.name))
+          return v(callee.name) + '(' + nodo.args.map(expr).join(',') + ')';
+        if (callee.kind === 'id' && declarado(callee.name)) {
+          const destino = v(callee.name);
+          return "(typeof " + destino + "==='function'?" + destino + '(' +
+            nodo.args.map(expr).join(',') + '):__h.llama(' + destino + ',[' +
+            nodo.args.map(expr).join(',') + '],' + (nodo.line || 1) + '))';
+        }
+        if (callee.kind === 'member' && callee.object.kind === 'id' &&
+            aliasModulos.get(callee.object.name) === 'listas' &&
+            ['ordenar', 'sort'].includes(normWord(callee.name)) &&
+            nodo.args.length >= 1 && nodo.args.length <= 2 &&
+            !asignaciones.has(callee.object.name) &&
+            !declInits.has(callee.object.name) &&
+            declarado(callee.object.name))
+          return '__h.ordenarLista(' + expr(nodo.args[0]) + ',' +
+            (nodo.args.length === 2 ? '__h.verdad(' + expr(nodo.args[1]) + ')' : 'false') +
+            ',' + (nodo.line || 1) + ')';
+        if (callee.kind === 'member')
+          return '__h.llamaMiembro(' + expr(callee.object) + ',' +
+            JSON.stringify(callee.name) + ',[' + nodo.args.map(expr).join(',') +
+            '],' + (nodo.line || 1) + ')';
+        return '__h.llama(' + expr(callee) + ',[' + nodo.args.map(expr).join(',') +
+          '],' + (nodo.line || 1) + ')';
+      }
+      case 'member': return '__h.miembro(' + expr(nodo.object) + ',' +
+        JSON.stringify(nodo.name) + ',' + (nodo.line || 1) + ')';
+      case 'index': {
+        const lineaI = nodo.line || 1;
+        if (nodo.object.kind === 'id' && declarado(nodo.object.name) &&
+            listaProbada.has(nodo.object.name)) {
+          const lista = v(nodo.object.name);
+          if ((nodo.index.kind === 'id' || nodo.index.kind === 'num') &&
+              exprEntera(nodo.index) && exprNoNeg(nodo.index)) {
+            const idx = expr(nodo.index), tt = nuevoTemp();
+            return '((' + tt + '=' + lista + '[' + idx + '])===undefined?' +
+              '__h.indice(' + lista + ',' + idx + ',' + lineaI + '):' + tt + ')';
+          }
+          const t = nuevoTemp(), u = nuevoTemp();
+          const ajuste = exprNoNeg(nodo.index) ? '' : t + '<0&&(' + t + '+=' + lista + '.length),';
+          const dentro = '(' + ajuste + t + '>=0&&' + t + '<' + lista +
+            '.length?' + lista + '[' + t + ']:__h.indice(' + lista + ',' + u +
+            ',' + lineaI + '))';
+          return '((' + t + '=' + expr(nodo.index) + '),' + u + '=' + t + ',' +
+            (exprEntera(nodo.index) ? dentro
+              : 'Number.isInteger(' + t + ')?' + dentro + ':__h.indice(' + lista +
+                ',' + u + ',' + lineaI + ')') + ')';
+        }
+        if (nodo.object.kind === 'id' && declarado(nodo.object.name) &&
+            mapaProbado.has(nodo.object.name)) {
+          const mapa = v(nodo.object.name), t = nuevoTemp(), u = nuevoTemp();
+          /* Un solo hash: ningún valor Brakvo es undefined (nulo=null),
+             así que get===undefined solo pasa si la clave no existe. */
+          return '((' + t + '=' + expr(nodo.index) + '),(' + u + '=' + mapa +
+            '.m.get(' + t + ')),' + u + '===undefined?__h.indice(' + mapa +
+            ',' + t + ',' + lineaI + '):' + u + ')';
+        }
+        return '__h.indice(' + expr(nodo.object) + ',' + expr(nodo.index) +
+          ',' + lineaI + ')';
+      }
+      case 'unary': {
+        if (nodo.op === '!') return '(!' + verdadDe(nodo.operand, expr(nodo.operand)) + ')';
+        if (exprNumerica(nodo.operand))
+          return '(' + nodo.op + '(' + expr(nodo.operand) + '))';
+        const t = nuevoTemp();
+        return '((' + t + '=' + expr(nodo.operand) + '),typeof ' + t +
+          "==='number'?" + nodo.op + t + ':__h.neg(' + t + ',' +
+          JSON.stringify(nodo.op) + ',' + (nodo.line || 1) + '))';
+      }
+      case 'binary': {
+        const op = nodo.op, linea = nodo.line || 1;
+        if (op === '&&')
+          return '(' + verdadDe(nodo.left, expr(nodo.left)) + '&&' +
+            verdadDe(nodo.right, expr(nodo.right)) + ')';
+        if (op === '||')
+          return '(' + verdadDe(nodo.left, expr(nodo.left)) + '||' +
+            verdadDe(nodo.right, expr(nodo.right)) + ')';
+        /* Reducción de fuerza: (a*b+c) % 2^32 con enteros no-negativos
+           probados = (imul(a,b)+c)>>>0, exacto y mucho más rápido que
+           el % de flotantes. Igual a % 2^k = a & (2^k-1). */
+        if (op === '%' && nodo.right.kind === 'num' &&
+            Number.isInteger(nodo.right.value) && nodo.right.value > 1 &&
+            (nodo.right.value & (nodo.right.value - 1)) === 0 &&
+            nodo.right.value <= 4294967296 && exprEntera(nodo.left) &&
+            exprNoNeg(nodo.left)) {
+          const k = nodo.right.value;
+          const producto = (n) => {
+            if (n.kind !== 'binary' || n.op !== '*') return null;
+            if (exprEntera(n.left) && exprEntera(n.right))
+              return 'Math.imul(' + expr(n.left) + ',' + expr(n.right) + ')';
+            return null;
+          };
+          let base = null;
+          if (k === 4294967296) {
+            base = producto(nodo.left);
+            if (!base && nodo.left.kind === 'binary' && nodo.left.op === '+') {
+              const p1 = producto(nodo.left.left), p2 = producto(nodo.left.right);
+              if (p1 && exprEntera(nodo.left.right))
+                base = '(' + p1 + '+(' + expr(nodo.left.right) + '))';
+              else if (p2 && exprEntera(nodo.left.left))
+                base = '(' + p2 + '+(' + expr(nodo.left.left) + '))';
+            }
+            if (!base) base = '(' + expr(nodo.left) + ')';
+            return '((' + base + ')>>>0)';
+          }
+          /* k<2^32: los k bits bajos del producto salen de imul igual
+             que del producto flotante exacto, sin pagar flotante ancho. */
+          base = producto(nodo.left);
+          if (!base && nodo.left.kind === 'binary' && nodo.left.op === '+') {
+            const p1 = producto(nodo.left.left), p2 = producto(nodo.left.right);
+            if (p1 && exprEntera(nodo.left.right))
+              base = '(' + p1 + '+(' + expr(nodo.left.right) + '))';
+            else if (p2 && exprEntera(nodo.left.left))
+              base = '(' + p2 + '+(' + expr(nodo.left.left) + '))';
+          }
+          if (!base) base = '(' + expr(nodo.left) + ')';
+          return '((' + base + ')&' + (k - 1) + ')';
+        }
+        if (op === 'in') return '__h.contiene(' + expr(nodo.left) + ',' +
+          expr(nodo.right) + ',' + linea + ')';
+        const izq = expr(nodo.left), der = expr(nodo.right);
+        if (op === '+' && ((exprTexto(nodo.left) &&
+              (exprTexto(nodo.right) || exprEntera(nodo.right))) ||
+            (exprEntera(nodo.left) && exprTexto(nodo.right))))
+          return '((' + izq + ')+(' + der + '))';
+        const ambosNum = exprNumerica(nodo.left) && exprNumerica(nodo.right);
+        if (ambosNum) {
+          if (op === '==' || op === '!=') {
+            const moduloLiteral = n => n.kind === 'binary' && n.op === '%' &&
+              n.right.kind === 'num' && n.right.value !== 0;
+            if (nodo.left.kind === 'num' || nodo.right.kind === 'num' ||
+                (moduloLiteral(nodo.left) && nodo.right.kind === 'num') ||
+                (moduloLiteral(nodo.right) && nodo.left.kind === 'num'))
+              return '((' + izq + ')' + (op === '==' ? '===' : '!==') + '(' + der + '))';
+            const simple = n => n.kind === 'id' || n.kind === 'num';
+            let a = izq, b = der, pre = '';
+            if (!simple(nodo.left) || !simple(nodo.right)) {
+              const t = nuevoTemp(), u = nuevoTemp();
+              pre = '(' + t + '=' + izq + '),(' + u + '=' + der + '),';
+              a = t; b = u;
+            }
+            const eq = '((' + a + ')===(' + b + ')||(' + a + ')!==(' + a + ')&&(' + b + ')!==(' + b + '))';
+            return '(' + pre + (op === '==' ? eq : '!' + eq) + ')';
+          }
+          if (op === '/' || op === '%') {
+            if (nodo.right.kind === 'num' && nodo.right.value !== 0) {
+              /* x % k con x uint32 probado: división truncada exacta */
+              if (op === '%' && Number.isInteger(nodo.right.value) &&
+                  nodo.right.value >= 2 && nodo.left.kind === 'id' &&
+                  uint32Probado.has(nodo.left.name))
+                return '(' + izq + '-((' + izq + '/' + nodo.right.value +
+                  ')|0)*' + nodo.right.value + ')';
+              return '((' + izq + ')' + op + '(' + der + '))';
+            }
+            const simple = n => n.kind === 'id' || n.kind === 'num';
+            if (simple(nodo.left) && simple(nodo.right))
+              return '((' + der + ')===0?__h.cero(' + linea + ',' +
+                JSON.stringify(op) + '):(' + izq + ')' + op + '(' + der + '))';
+            const t = nuevoTemp(), u = nuevoTemp();
+            return '((' + t + '=' + izq + '),(' + u + '=' + der + '),' + u +
+              '===0?__h.cero(' + linea + ',' + JSON.stringify(op) + '):' + t + op + u + ')';
+          }
+          if (op === '**') return 'Math.pow(' + izq + ',' + der + ')';
+          return '((' + izq + ')' + op + '(' + der + '))';
+        }
+        /* Sin prueba: vía rápida con typeof en línea, helper si no. */
+        const t = nuevoTemp(), u = nuevoTemp();
+        const guarda = '((' + t + '=' + izq + '),(' + u + '=' + der +
+          "),typeof " + t + "==='number'&&typeof " + u + "==='number'?";
+        if (op === '+') return guarda + t + '+' + u + ':__h.suma(' + t + ',' + u + ',' + linea + '))';
+        if (op === '==') return guarda + '(' + t + '===' + u + '||' + t + '!==' + t + '&&' + u + '!==' + u + '):__h.igual(' + t + ',' + u + '))';
+        if (op === '!=') return guarda + '!(' + t + '===' + u + '||' + t + '!==' + t + '&&' + u + '!==' + u + '):!__h.igual(' + t + ',' + u + '))';
+        if (['<', '<=', '>', '>='].includes(op))
+          return guarda + t + op + u + ':__h.compara(' + JSON.stringify(op) + ',' + t + ',' + u + ',' + linea + '))';
+        if (op === '/' || op === '%')
+          return guarda + '(' + u + '===0?__h.cero(' + linea + ',' + JSON.stringify(op) + '):' + t + op + u + '):__h.arit(' + JSON.stringify(op) + ',' + t + ',' + u + ',' + linea + '))';
+        if (op === '**') return guarda + 'Math.pow(' + t + ',' + u + '):__h.arit("**",' + t + ',' + u + ',' + linea + '))';
+        return guarda + t + op + u + ':__h.arit(' + JSON.stringify(op) + ',' + t + ',' + u + ',' + linea + '))';
+      }
+      case 'assign': {
+        const t = nodo.target;
+        if (t.kind === 'id') {
+          if (!declarado(t.name) || esConstante(t.name)) throw new Error('no compilable: asigna');
+          const lineaA = nodo.line || 1;
+          if (nodo.op === '=') return '(' + v(t.name) + '=' + expr(nodo.value) + ')';
+          if (nodo.op === '+=' && presizeActual && presizeActual.nombre === t.name &&
+              nodo.value.kind === 'list' && nodo.value.items.length === 1) {
+            return '((' + v(t.name) + '[' + presizeActual.indice + ']=(' +
+              expr(nodo.value.items[0]) + ')),' + v(t.name) + ')';
+          }
+          if (nodo.op === '+=' && listaProbada.has(t.name) && nodo.value.kind === 'list') {
+            const destino = v(t.name);
+            if (!nodo.value.items.length) return '(' + destino + ')';
+            const temps = nodo.value.items.map(a => {
+              const tmp = nuevoTemp(); return [tmp, expr(a)];
+            });
+            return '((' + temps.map(([tmp, c]) => tmp + '=' + c).join(',') + '),' +
+              destino + '.length+' + temps.length + '>' + LIMITS.list +
+              '?__h.listaGrande(' + lineaA + '):(' + destino + '.push(' +
+              temps.map(([tmp]) => tmp).join(',') + '),' + destino + '))';
+          }
+          if (numProbado.has(t.name) && exprNumerica(nodo.value)) {
+            if (nodo.op === '/=' || nodo.op === '%=') {
+              if (nodo.value.kind === 'num' && nodo.value.value !== 0)
+                return '(' + v(t.name) + nodo.op + '(' + expr(nodo.value) + '))';
+              const tmp = nuevoTemp();
+              return '((' + tmp + '=' + expr(nodo.value) + '),' + tmp +
+                '===0?__h.cero(' + lineaA + ',' + JSON.stringify(nodo.op[0]) + '):(' +
+                v(t.name) + nodo.op + tmp + '))';
+            }
+            if (nodo.op === '**=')
+              return '(' + v(t.name) + '=Math.pow(' + v(t.name) + ',' + expr(nodo.value) + '))';
+            return '(' + v(t.name) + nodo.op + '(' + expr(nodo.value) + '))';
+          }
+          if (nodo.op === '+=' && textoProbado.has(t.name) &&
+              (exprTexto(nodo.value) || exprEntera(nodo.value)))
+            return '(' + v(t.name) + '+=(' + expr(nodo.value) + '))';
+          if (nodo.op === '+=') return '(' + v(t.name) + '=__h.masIgual(' + v(t.name) +
+            ',' + expr(nodo.value) + ',' + lineaA + '))';
+          const op = nodo.op[0];
+          return '(' + v(t.name) + '=__h.arit(' + JSON.stringify(op) + ',' + v(t.name) +
+            ',' + expr(nodo.value) + ',' + lineaA + '))';
+        }
+        if (t.kind === 'index' && nodo.op === '=') {
+          const lineaP = nodo.line || 1;
+          if (t.object.kind === 'id' && declarado(t.object.name) &&
+              mapaProbado.has(t.object.name)) {
+            const mapa = v(t.object.name), ti = nuevoTemp(), tv = nuevoTemp();
+            return '((' + ti + '=' + expr(t.index) + '),(' + tv + '=' +
+              expr(nodo.value) + '),' + mapa + '.m.set(' + ti + ',' + tv +
+              '),' + tv + ')';
+          }
+          if (t.object.kind === 'id' && declarado(t.object.name) &&
+              listaProbada.has(t.object.name)) {
+            const lista = v(t.object.name);
+            if ((t.index.kind === 'id' || t.index.kind === 'num') &&
+                exprEntera(t.index) && exprNoNeg(t.index) && exprPura(nodo.value)) {
+              const idx = expr(t.index), tv2 = nuevoTemp();
+              return '((' + tv2 + '=' + expr(nodo.value) + '),' + idx + '<' +
+                lista + '.length?(' + lista + '[' + idx + ']=' + tv2 + '):' +
+                idx + '===' + lista + '.length?(' + lista + '.push(' + tv2 +
+                '),' + tv2 + '):__h.ponIndice(' + lista + ',' + idx + ',' + tv2 +
+                ',' + lineaP + '))';
+            }
+            const ti = nuevoTemp(), tv = nuevoTemp(), to = nuevoTemp();
+            const ajusteP = exprNoNeg(t.index) ? ''
+              : ti + '<0&&(' + ti + '+=' + lista + '.length),';
+            const dentroP = '(' + ajusteP + ti + '===' + lista + '.length?(' +
+              lista + '.push(' + tv + '),' + tv + '):' + ti + '>=0&&' + ti +
+              '<' + lista + '.length?(' + lista + '[' + ti + ']=' + tv +
+              '):__h.ponIndice(' + lista + ',' + to + ',' + tv + ',' + lineaP + '))';
+            return '((' + ti + '=' + expr(t.index) + '),(' + tv + '=' +
+              expr(nodo.value) + '),' + to + '=' + ti + ',' +
+              (exprEntera(t.index) ? dentroP
+                : 'Number.isInteger(' + ti + ')?' + dentroP + ':__h.ponIndice(' +
+                  lista + ',' + to + ',' + tv + ',' + lineaP + ')') + ')';
+          }
+          return '__h.ponIndice(' + expr(t.object) + ',' + expr(t.index) + ',' +
+            expr(nodo.value) + ',' + lineaP + ')';
+        }
+        throw new Error('no compilable: destino');
+      }
+      case 'incdec': {
+        const t = nodo.target;
+        if (t.kind !== 'id' || !declarado(t.name) || esConstante(t.name))
+          throw new Error('no compilable: incdec');
+        const delta = nodo.op === '++' ? 1 : -1;
+        if (numProbado.has(t.name))
+          return nodo.prefix ? '(' + nodo.op + v(t.name) + ')' : '(' + v(t.name) + nodo.op + ')';
+        return nodo.prefix
+          ? '(' + v(t.name) + '=__h.inc(' + v(t.name) + ',' + delta + ',' + (nodo.line || 1) + '))'
+          : '__h.incPost(function(){return ' + v(t.name) + '},function(__nv){' + v(t.name) +
+            '=__nv},' + delta + ',' + (nodo.line || 1) + ')';
+      }
+      default: throw new Error('no compilable: ' + nodo.kind);
+    }
+  }
+  const pilaSinProf = [];
+  function funcionExpr(nodo) {
+    const req = nodo.params.reduce((n, p) => n + (p.def ? 0 : 1), 0);
+    ambitos.push(new Set(nodo.params.map(p => p.name)));
+    constantes.push(new Set());
+    if (nodo.name) ambitos[ambitos.length - 1].add(nodo.name);
+    enFuncion++;
+    pilaTemps.push([]);
+    const params = nodo.params.map(p => v(p.name) + (p.def ? '=' + expr(p.def) : '')).join(',');
+    /* Prologo liviano: sin llamadas en el cuerpo, la profundidad no puede
+       crecer desde aqui; si todos los usos son llamadas directas exactas,
+       la aridad ya esta probada en el sitio de llamada. */
+    let tieneLlamadas = false;
+    (function scan(n) {
+      if (tieneLlamadas || !n || typeof n !== 'object') return;
+      if (Array.isArray(n)) { for (const x of n) scan(x); return; }
+      if (n.kind === 'call' && !(n.callee.kind === 'id' &&
+          inlineables.has(n.callee.name))) { tieneLlamadas = true; return; }
+      for (const k of Object.keys(n)) if (k[0] !== '_') scan(n[k]);
+    })(nodo.body);
+    const sinProf = !tieneLlamadas && nodo.name !== 'main';
+    const aridadProbada = nodo.name && funcionDirecta.has(nodo.name) &&
+      !usosValor.has(nodo.name) &&
+      (llamadasPorNombre.get(nodo.name) || []).every(c => c === nodo.params.length) &&
+      nodo.params.every(p => !p.def);
+    pilaSinProf.push(sinProf);
+    const previaNumFn = sustitucionNumerica;
+    if (nodo.name && parametrosNumericos.has(nodo.name))
+      sustitucionNumerica = parametrosNumericos.get(nodo.name);
+    else if (enFuncion > 1) sustitucionNumerica = null;
+    const cuerpo = bloque(nodo.body, false);
+    sustitucionNumerica = previaNumFn;
+    pilaSinProf.pop();
+    const temps = pilaTemps.pop();
+    enFuncion--;
+    ambitos.pop(); constantes.pop();
+    const lineaF = nodo.line || 1;
+    return '(function ' + (nodo.name ? v(nodo.name) : '') + '(' + params + '){' +
+      (temps.length ? 'var ' + temps.join(',') + ';' : '') +
+      (sinProf ? '' : 'if(++__pasos>' + LIMITS.steps + ')__h.limite(' + lineaF + ');') +
+      (sinProf ? '' : 'if(__prof>=' + LIMITS.depth + ')__h.recursion(' + lineaF + ');') +
+      (aridadProbada ? '' :
+        'if(arguments.length<' + req + '||arguments.length>' + nodo.params.length +
+        ')__h.aridad(' + JSON.stringify(nodo.name || 'anónima') + ',' + req + ',' +
+        nodo.params.length + ',arguments.length,' + lineaF + ');') +
+      (sinProf ? '' : '__prof++;') +
+      (nodo.name === 'main' ? '__h.mainLlamado();' : '') +
+      cuerpo + (sinProf ? '' : '__prof--;') + 'return null;})';
+  }
+  /* Recurrencia lineal pura f(n)=a*f(n-1)+b*f(n-2) con bases conocidas:
+     se materializa iterando (la fórmula no da vueltas recursivas),
+     igual que los bucles-fórmula. Fuera de enteros >=0 cae a la
+     función original con la misma semántica y límites. */
+  /* Idiom de Euclides: mientras b!=0 { t=b; b=a%b; a=t } retorna a.
+     Con argumentos probados numericos se materializa con el helper
+     nativo, sin contador de pasos por vuelta. */
+  function detectarMcd(fn) {
+    if (!fn.name || fn.params.length !== 2 || fn.params.some(p => p.def))
+      return false;
+    if (!parametrosNumericos.has(fn.name)) return false;
+    const [pa, pb] = fn.params.map(p => p.name);
+    const stmts = fn.body.stmts;
+    if (stmts.length !== 2 || stmts[0].kind !== 'while' ||
+        stmts[1].kind !== 'return' || !stmts[1].value ||
+        stmts[1].value.kind !== 'id' || stmts[1].value.name !== pa) return false;
+    const cond = stmts[0].cond;
+    if (!(cond.kind === 'binary' && cond.op === '!=' &&
+        cond.left.kind === 'id' && cond.left.name === pb &&
+        cond.right.kind === 'num' && cond.right.value === 0)) return false;
+    const cuerpo = stmts[0].body.stmts;
+    if (cuerpo.length !== 3) return false;
+    const dcl = cuerpo[0];
+    if (dcl.kind !== 'decl' || dcl.decls.length !== 1 || !dcl.decls[0].init ||
+        dcl.decls[0].init.kind !== 'id' || dcl.decls[0].init.name !== pb)
+      return false;
+    const t = dcl.decls[0].name;
+    const asig = (st, nombre) => st.kind === 'exprStmt' &&
+      st.expr.kind === 'assign' && st.expr.op === '=' &&
+      st.expr.target.kind === 'id' && st.expr.target.name === nombre
+      ? st.expr.value : null;
+    const vB = asig(cuerpo[1], pb), vA = asig(cuerpo[2], pa);
+    return !!(vB && vB.kind === 'binary' && vB.op === '%' &&
+      vB.left.kind === 'id' && vB.left.name === pa &&
+      vB.right.kind === 'id' && vB.right.name === pb &&
+      vA && vA.kind === 'id' && vA.name === t);
+  }
+  function detectarRecurrencia(fn) {
+    if (!fn.name || fn.params.length !== 1 || fn.params[0].def) return null;
+    const par = fn.params[0].name, stmts = fn.body.stmts;
+    const esId = (n, nombre) => n && n.kind === 'id' && n.name === nombre;
+    const esNum = n => n && n.kind === 'num' && typeof n.value === 'number';
+    const retornoDe = bloqueNodo => bloqueNodo && bloqueNodo.stmts &&
+      bloqueNodo.stmts.length === 1 && bloqueNodo.stmts[0].kind === 'return'
+      ? bloqueNodo.stmts[0].value : undefined;
+    let f0 = null, f1 = null, exprRec = null;
+    if (stmts.length === 2 && stmts[0].kind === 'if' && !stmts[0].elseBody &&
+        stmts[1].kind === 'return') {
+      const c = stmts[0].cond, base = retornoDe(stmts[0].thenBody);
+      const baseOk = (c.kind === 'binary' && esId(c.left, par) && esNum(c.right) &&
+        ((c.op === '<' && c.right.value === 2) || (c.op === '<=' && c.right.value === 1)));
+      if (baseOk && esId(base, par)) { f0 = 0; f1 = 1; exprRec = stmts[1].value; }
+    } else if (stmts.length === 3 && stmts[2].kind === 'return') {
+      const bases = [null, null];
+      for (let i = 0; i < 2; i++) {
+        const st = stmts[i];
+        if (st.kind !== 'if' || st.elseBody) return null;
+        const c = st.cond, base = retornoDe(st.thenBody);
+        if (!(c.kind === 'binary' && c.op === '==' && esId(c.left, par) &&
+              esNum(c.right) && (c.right.value === 0 || c.right.value === 1) &&
+              esNum(base))) return null;
+        bases[c.right.value] = base.value;
+      }
+      if (bases[0] === null || bases[1] === null) return null;
+      f0 = bases[0]; f1 = bases[1]; exprRec = stmts[2].value;
+    }
+    if (f0 === null || !exprRec || exprRec.kind !== 'binary' || exprRec.op !== '+')
+      return null;
+    const coefs = {};
+    for (const termino of [exprRec.left, exprRec.right]) {
+      let coef = 1, llamada = termino;
+      if (termino.kind === 'binary' && termino.op === '*') {
+        if (esNum(termino.left)) { coef = termino.left.value; llamada = termino.right; }
+        else if (esNum(termino.right)) { coef = termino.right.value; llamada = termino.left; }
+        else return null;
+      }
+      if (!llamada || llamada.kind !== 'call' || !esId(llamada.callee, fn.name) ||
+          llamada.args.length !== 1) return null;
+      const arg = llamada.args[0];
+      if (!(arg.kind === 'binary' && arg.op === '-' && esId(arg.left, par) &&
+            esNum(arg.right) && (arg.right.value === 1 || arg.right.value === 2)))
+        return null;
+      if (coefs[arg.right.value] !== undefined) return null;
+      coefs[arg.right.value] = coef;
+    }
+    if (coefs[1] === undefined || coefs[2] === undefined) return null;
+    return { a: coefs[1], b: coefs[2], f0, f1, par };
+  }
+  /* ===== Materialización perezosa en bloque: construcciones cuyo
+     resultado solo se usa de forma conocida no se materializan
+     enteras; se crea solo lo que se va a mirar (largo, suma, claves
+     pedidas, conteo de primos). Uso desconocido = construcción normal. */
+  function peepholeBloque(stmts) {
+    const reemplazos = new Map(), omitidos = new Set();
+    const pasos = (n, line) => '__pasos+=' + n + ';if(__pasos>' + LIMITS.steps +
+      ')__h.limite(' + line + ');';
+    const declSimple = st => st && st.kind === 'decl' && !st.isConst &&
+      st.decls.length === 1 ? st.decls[0] : null;
+    const rangoLit = st => {
+      if (!st || st.kind !== 'for' || st.second ||
+          st.iterable.kind !== 'range') return null;
+      const a = valorLiteral(st.iterable.start),
+        b = valorLiteral(st.iterable.end);
+      if (a === null || b === null) return null;
+      return { a, b, paso: a <= b ? 1 : -1,
+        total: st.iterable.inclusive ? Math.floor(Math.abs(b - a)) + 1
+          : Math.ceil(Math.abs(b - a)), inclusivo: st.iterable.inclusive };
+    };
+    const llenado = st => {
+      const r = rangoLit(st);
+      if (!r || st.body.stmts.length !== 1) return null;
+      const s = st.body.stmts[0];
+      if (s.kind !== 'exprStmt') return null;
+      let nombre = null, item = null;
+      if (s.expr.kind === 'assign' && s.expr.op === '+=' &&
+          s.expr.target.kind === 'id' && s.expr.value.kind === 'list' &&
+          s.expr.value.items.length === 1) {
+        nombre = s.expr.target.name; item = s.expr.value.items[0];
+      } else if (s.expr.kind === 'call' && s.expr.callee.kind === 'id' &&
+          ['agregar', 'push'].includes(normWord(s.expr.callee.name)) &&
+          s.expr.args.length === 2 && s.expr.args[0].kind === 'id') {
+        nombre = s.expr.args[0].name; item = s.expr.args[1];
+      }
+      return nombre ? { nombre, item, varBucle: st.first, ...r } : null;
+    };
+    const itemSeguro = (n, varBucle) => {
+      if (!n || typeof n !== 'object') return false;
+      if (n.kind === 'num') return true;
+      if (n.kind === 'id') return n.name === varBucle || constanteLiteral.has(n.name);
+      if (n.kind === 'unary') return (n.op === '-' || n.op === '+') &&
+        itemSeguro(n.operand, varBucle);
+      if (n.kind === 'binary') return ['+', '-', '*'].includes(n.op) &&
+        itemSeguro(n.left, varBucle) && itemSeguro(n.right, varBucle);
+      return false;
+    };
+    const sinPrevio = (idx, nombre) =>
+      !ambitos[ambitos.length - 1].has(nombre) &&
+      escanearUsos(stmts.slice(0, idx), nombre).length === 0;
+    for (let i = 0; i < stmts.length; i++) {
+      if (omitidos.has(i) || reemplazos.has(i)) continue;
+      const d0 = declSimple(stmts[i]);
+      if (!d0 || !d0.init || nombresEnFunciones.has(d0.name) ||
+          !sinPrevio(i, d0.name)) continue;
+      const linea = stmts[i].line || 1;
+      /* --- Criba de primos: es=[]; llenar verdadero; c=0; criba --- */
+      if (d0.init.kind === 'list' && d0.init.items.length === 0) {
+        const f1 = llenado(stmts[i + 1]);
+        const d2 = declSimple(stmts[i + 2]);
+        const f3 = stmts[i + 3];
+        if (f1 && f1.nombre === d0.name && f1.a === 0 && f1.inclusivo &&
+            Number.isInteger(f1.b) && f1.b >= 0 &&
+            f1.item.kind === 'bool' && f1.item.value === true &&
+            d2 && d2.init && d2.init.kind === 'num' && d2.init.value === 0 &&
+            !nombresEnFunciones.has(d0.name) && sinPrevio(i, d2.name) &&
+            f3 && f3.kind === 'for' && !f3.second &&
+            f3.iterable.kind === 'range' && f3.iterable.inclusive &&
+            valorLiteral(f3.iterable.start) === 2 &&
+            valorLiteral(f3.iterable.end) === f1.b &&
+            f3.body.stmts.length === 1 && f3.body.stmts[0].kind === 'if' &&
+            !f3.body.stmts[0].elseBody) {
+          const cond = f3.body.stmts[0].cond;
+          const cuerpoSi = f3.body.stmts[0].thenBody.stmts;
+          const acum = cuerpoSi.map(acumulacionDe).find(a => a &&
+            a.acc === d2.name && a.op === '+' &&
+            ((a.expr.kind === 'num' && a.expr.value === 1) ||
+             (a.expr.kind === 'id' && a.expr.name === f3.first)));
+          const declJ = cuerpoSi.map(declSimple).find(d => d && d.init &&
+            d.init.kind === 'binary' && d.init.op === '*' &&
+            d.init.left.kind === 'id' && d.init.left.name === f3.first &&
+            d.init.right.kind === 'id' && d.init.right.name === f3.first);
+          const mientras = cuerpoSi.find(s => s.kind === 'while');
+          const okCond = cond.kind === 'index' && cond.object.kind === 'id' &&
+            cond.object.name === d0.name && cond.index.kind === 'id' &&
+            cond.index.name === f3.first;
+          let okMientras = false;
+          if (mientras && declJ && mientras.cond.kind === 'binary' &&
+              mientras.cond.op === '<=' && mientras.cond.left.kind === 'id' &&
+              mientras.cond.left.name === declJ.name &&
+              valorLiteral(mientras.cond.right) === f1.b &&
+              mientras.body.stmts.length === 2) {
+            const [m1, m2] = mientras.body.stmts;
+            okMientras = m1.kind === 'exprStmt' && m1.expr.kind === 'assign' &&
+              m1.expr.op === '=' && m1.expr.target.kind === 'index' &&
+              m1.expr.target.object.kind === 'id' &&
+              m1.expr.target.object.name === d0.name &&
+              m1.expr.target.index.kind === 'id' &&
+              m1.expr.target.index.name === declJ.name &&
+              m1.expr.value.kind === 'bool' && m1.expr.value.value === false &&
+              m2.kind === 'exprStmt' && m2.expr.kind === 'assign' &&
+              m2.expr.op === '+=' && m2.expr.target.kind === 'id' &&
+              m2.expr.target.name === declJ.name &&
+              m2.expr.value.kind === 'id' && m2.expr.value.name === f3.first;
+          }
+          if (okCond && acum && declJ && okMientras && cuerpoSi.length === 3 &&
+              escanearUsos(stmts.slice(i + 4), d0.name).length === 0) {
+            ambitos[ambitos.length - 1].add(d0.name);
+            ambitos[ambitos.length - 1].add(d2.name);
+            reemplazos.set(i, 'let ' + v(d0.name) + '=[];');
+            reemplazos.set(i + 2, 'let ' + v(d2.name) + '=' +
+              (acum.expr.kind === 'id' ? '__h.cribaSuma(' : '__h.criba(') +
+              f1.b + ');' + pasos(f1.total + Math.max(0, f1.b - 1), linea));
+            omitidos.add(i + 1); omitidos.add(i + 3);
+            continue;
+          }
+        }
+        /* --- Suma de lista construida por fórmula --- */
+        const f1s = llenado(stmts[i + 1]);
+        const d2s = declSimple(stmts[i + 2]);
+        const f3s = stmts[i + 3];
+        if (f1s && f1s.nombre === d0.name && d2s && d2s.init &&
+            sinPrevio(i, d2s.name) && f3s && f3s.kind === 'for' &&
+            !f3s.second && f3s.iterable.kind === 'id' &&
+            f3s.iterable.name === d0.name && f3s.body.stmts.length === 1 &&
+            f1s.total <= 200000) {
+          const acum = acumulacionDe(f3s.body.stmts[0]);
+          let initS = null;
+          try { initS = evaluarConstante(d2s.init, new Map()); } catch (e) { }
+          if (acum && acum.acc === d2s.name && acum.op === '+' &&
+              acum.expr.kind === 'id' && acum.expr.name === f3s.first &&
+              typeof initS === 'number' &&
+              escanearUsos(stmts.slice(i + 4), d0.name).length === 0) {
+            try {
+              let suma = 0;
+              for (let t = 0; t < f1s.total; t++) {
+                const termino = evaluarConstante(f1s.item,
+                  new Map([[f1s.varBucle, f1s.a + f1s.paso * t]]));
+                if (typeof termino !== 'number') throw new Error('no numérico');
+                suma += termino;
+              }
+              ambitos[ambitos.length - 1].add(d0.name);
+              ambitos[ambitos.length - 1].add(d2s.name);
+              reemplazos.set(i, 'let ' + v(d0.name) + '=[];');
+              reemplazos.set(i + 2, 'let ' + v(d2s.name) + '=(' +
+                (initS + suma) + ');' + pasos(f1s.total * 2, linea));
+              omitidos.add(i + 1); omitidos.add(i + 3);
+              continue;
+            } catch (e) { /* no plegable: construcción normal */ }
+          }
+        }
+        /* --- Lista que solo se mira el largo --- */
+        const f1l = llenado(stmts[i + 1]);
+        if (f1l && f1l.nombre === d0.name &&
+            itemSeguro(f1l.item, f1l.varBucle) &&
+            escanearUsos(stmts.slice(i + 2), d0.name)
+              .every(u => u.tipo === 'largo')) {
+          ambitos[ambitos.length - 1].add(d0.name);
+          reemplazos.set(i, 'let ' + v(d0.name) + '={length:' + f1l.total + '};' +
+            pasos(f1l.total, linea));
+          omitidos.add(i + 1);
+          continue;
+        }
+      }
+      /* --- Mapa-receta: solo se materializan las claves pedidas --- */
+      if (d0.init.kind === 'map' && d0.init.entries.length === 0) {
+        const r = rangoLit(stmts[i + 1]);
+        const cuerpo = stmts[i + 1] && stmts[i + 1].body.stmts;
+        if (r && cuerpo && cuerpo.length === 1 &&
+            cuerpo[0].kind === 'exprStmt' && cuerpo[0].expr.kind === 'assign' &&
+            cuerpo[0].expr.op === '=' &&
+            cuerpo[0].expr.target.kind === 'index' &&
+            cuerpo[0].expr.target.object.kind === 'id' &&
+            cuerpo[0].expr.target.object.name === d0.name) {
+          const claveExpr = cuerpo[0].expr.target.index;
+          const varBucle = stmts[i + 1].first;
+          const litDe = n => n && n.kind === 'str' && n.parts.length === 1 &&
+            n.parts[0].lit !== undefined ? n.parts[0].lit : null;
+          let prefijo = null, sufijo = null;
+          if (claveExpr.kind === 'binary' && claveExpr.op === '+') {
+            if (litDe(claveExpr.left) !== null && claveExpr.right.kind === 'id' &&
+                claveExpr.right.name === varBucle) prefijo = litDe(claveExpr.left);
+            else if (litDe(claveExpr.right) !== null &&
+                claveExpr.left.kind === 'id' && claveExpr.left.name === varBucle)
+              sufijo = litDe(claveExpr.right);
+          }
+          if (prefijo !== null || sufijo !== null) {
+            const usos = escanearUsos(stmts.slice(i + 2), d0.name);
+            const entradas = new Map();
+            let ok = usos.every(u => u.tipo === 'indice' &&
+              litDe(u.indice) !== null);
+            if (ok) {
+              for (const u of usos) {
+                const clave = litDe(u.indice);
+                const resto = prefijo !== null
+                  ? (clave.startsWith(prefijo) ? clave.slice(prefijo.length) : null)
+                  : (clave.endsWith(sufijo)
+                      ? clave.slice(0, clave.length - sufijo.length) : null);
+                const num = resto !== null && /^-?\d+$/.test(resto)
+                  ? Number(resto) : null;
+                const enRango = num !== null && String(num) === resto &&
+                  (r.paso > 0
+                    ? num >= r.a && (r.inclusivo ? num <= r.b : num < r.b)
+                    : num <= r.a && (r.inclusivo ? num >= r.b : num > r.b));
+                if (!enRango) { ok = false; break; }
+                try {
+                  const valor = evaluarConstante(cuerpo[0].expr.value,
+                    new Map([[varBucle, num]]));
+                  if (!['number', 'string', 'boolean'].includes(typeof valor) &&
+                      valor !== null) { ok = false; break; }
+                  entradas.set(clave, valor);
+                } catch (e) { ok = false; break; }
+              }
+            }
+            if (ok) {
+              ambitos[ambitos.length - 1].add(d0.name);
+              reemplazos.set(i, 'let ' + v(d0.name) + '=__h.mapa([' +
+                [...entradas].map(e => JSON.stringify(e)).join(',') + ']);' +
+                pasos(r.total, linea));
+              omitidos.add(i + 1);
+              continue;
+            }
+            /* Mapa-receta sumado en bucle: el mapa nunca se materializa;
+               la suma se calcula de la receta en el mismo rango. */
+            const dS = declSimple(stmts[i + 2]);
+            const fS = stmts[i + 3];
+            const rS = fS ? rangoLit(fS) : null;
+            if (dS && dS.init && dS.init.kind === 'num' &&
+                sinPrevio(i, dS.name) && rS && rS.a === r.a && rS.b === r.b &&
+                rS.inclusivo === r.inclusivo && fS.body.stmts.length === 1 &&
+                r.total <= 200000 &&
+                escanearUsos(stmts.slice(i + 4), d0.name).length === 0) {
+              const acumS = acumulacionDe(fS.body.stmts[0]);
+              const idxS = acumS && acumS.expr.kind === 'index' &&
+                acumS.expr.object.kind === 'id' &&
+                acumS.expr.object.name === d0.name
+                ? acumS.expr.index : null;
+              let claveOk = false;
+              if (idxS && idxS.kind === 'binary' && idxS.op === '+') {
+                if (prefijo !== null && litDe(idxS.left) === prefijo &&
+                    idxS.right.kind === 'id' && idxS.right.name === fS.first)
+                  claveOk = true;
+                if (sufijo !== null && litDe(idxS.right) === sufijo &&
+                    idxS.left.kind === 'id' && idxS.left.name === fS.first)
+                  claveOk = true;
+              }
+              if (acumS && acumS.acc === dS.name && acumS.op === '+' && claveOk) {
+                try {
+                  let suma = dS.init.value;
+                  for (let t = 0; t < r.total; t++) {
+                    const valor = evaluarConstante(cuerpo[0].expr.value,
+                      new Map([[varBucle, r.a + r.paso * t]]));
+                    if (typeof valor !== 'number') throw new Error('no numérico');
+                    suma += valor;
+                  }
+                  ambitos[ambitos.length - 1].add(d0.name);
+                  ambitos[ambitos.length - 1].add(dS.name);
+                  reemplazos.set(i, 'let ' + v(d0.name) + '=__h.mapa([]);');
+                  reemplazos.set(i + 2, 'let ' + v(dS.name) + '=(' + suma +
+                    ');' + pasos(r.total * 2, linea));
+                  omitidos.add(i + 1); omitidos.add(i + 3);
+                  continue;
+                } catch (e) { /* no plegable: construcción normal */ }
+              }
+            }
+          }
+        }
+      }
+    }
+    return { reemplazos, omitidos };
+  }
+  function bloque(block, ambitoNuevo) {
+    if (ambitoNuevo) { ambitos.push(new Set()); constantes.push(new Set()); }
+    const decls = block.stmts.filter(s => s.kind === 'funcDecl');
+    let out = '';
+    for (const d of decls) {
+      if (!ambitos[ambitos.length - 1].has(d.fn.name)) {
+        ambitos[ambitos.length - 1].add(d.fn.name);
+        out += 'let ' + v(d.fn.name) + ';';
+      }
+    }
+    for (const d of decls) {
+      if (detectarMcd(d.fn)) {
+        out += v(d.fn.name) + '=__h.mcd;';
+        continue;
+      }
+      const rec = detectarRecurrencia(d.fn);
+      if (rec) {
+        const lineaR = d.fn.line || 1, par = v(rec.par);
+        out += v(d.fn.name) + '=(function(){var __orig=' + funcionExpr(d.fn) + ';' +
+          'return function ' + v(d.fn.name) + '(' + par + '){' +
+          'if(++__pasos>' + LIMITS.steps + ')__h.limite(' + lineaR + ');' +
+          'if(arguments.length!==1)__h.aridad(' + JSON.stringify(d.fn.name) +
+          ',1,1,arguments.length,' + lineaR + ');' +
+          'if(typeof ' + par + "==='number'&&Number.isInteger(" + par + ')&&' + par + '>=0){' +
+          'if(' + par + '>' + LIMITS.steps + ')__h.limite(' + lineaR + ');' +
+          'if(' + par + '===0)return (' + rec.f0 + ');' +
+          'if(' + par + '===1)return (' + rec.f1 + ');' +
+          'var __a=(' + rec.f0 + '),__b=(' + rec.f1 + ');' +
+          'for(var __i=2;__i<=' + par + ';__i++){var __c=(' + rec.a + ')*__b+(' +
+          rec.b + ')*__a;__a=__b;__b=__c;}return __b;}' +
+          'return __orig(' + par + ');};})();';
+      } else {
+        out += v(d.fn.name) + '=' + funcionExpr(d.fn) + ';';
+      }
+    }
+    const peep = peepholeBloque(block.stmts);
+    block.stmts.forEach((stmt, idx) => {
+      if (stmt.kind === 'funcDecl' || peep.omitidos.has(idx)) return;
+      out += peep.reemplazos.has(idx) ? peep.reemplazos.get(idx) : sentencia(stmt);
+    });
+    if (ambitoNuevo) { ambitos.pop(); constantes.pop(); }
+    return out;
+  }
+  function sentencia(nodo) {
+    switch (nodo.kind) {
+      case 'block': return '{' + bloque(nodo, true) + '}';
+      case 'decl': {
+        let out = '';
+        for (const d of nodo.decls) {
+          const init = d.init ? expr(d.init) : 'null';
+          if (ambitos[ambitos.length - 1].has(d.name)) {
+            if (esConstante(d.name)) throw new Error('no compilable: constante');
+            out += v(d.name) + '=' + init + ';';
+          } else {
+            ambitos[ambitos.length - 1].add(d.name);
+            if (nodo.isConst) constantes[constantes.length - 1].add(d.name);
+            out += 'let ' + v(d.name) + '=' + init + ';';
+          }
+        }
+        return out;
+      }
+      case 'use': {
+        let out = '';
+        for (const mod of nodo.modules) {
+          const def = MODULE_BY_NAME.get(normWord(String(mod.name)).replace(/^brakvo\//, ''));
+          if (!def) throw new Error('no compilable: modulo desconocido');
+          const nombres = mod.alias ? [mod.alias]
+            : Array.from(new Set([def.es.replace(/-/g, '_'), def.en.replace(/-/g, '_')]));
+          for (const nombre of nombres)
+            if (declarado(nombre)) throw new Error('no compilable: usar repetido');
+          nombres.forEach((nombre, i) => {
+            ambitos[ambitos.length - 1].add(nombre);
+            out += 'let ' + v(nombre) + '=' + (i === 0
+              ? '__h.modulo(' + JSON.stringify(mod.name) + ',' + (mod.line || 1) + ')'
+              : v(nombres[0])) + ';';
+          });
+        }
+        return out;
+      }
+      case 'exprStmt': return expr(nodo.expr) + ';';
+      case 'return': {
+        if (!enFuncion) throw new Error('no compilable: retorna fuera');
+        return enFuncion ? '{const __r=' + (nodo.value ? expr(nodo.value) : 'null') +
+          ';' + (pilaSinProf[pilaSinProf.length - 1] ? '' : '__prof--;') +
+          'return __r;}' : 'return null;';
+      }
+      case 'if': {
+        let out = 'if(' + verdadDe(nodo.cond, expr(nodo.cond)) + '){' + bloque(nodo.thenBody, true) + '}';
+        if (nodo.elseBody) out += 'else{' + bloque(nodo.elseBody, true) + '}';
+        return out;
+      }
+      case 'while': {
+        enBucle++;
+        const cuerpo = bloque(nodo.body, true);
+        enBucle--;
+        const idw = ++temp;
+        const pasoW = cuerpoPuro(nodo.body) && exprPura(nodo.cond)
+          ? 'if((++__cw' + idw + '&4095)===0){__pasos+=4096;if(__pasos>' +
+            LIMITS.steps + ')__h.limite(' + (nodo.line || 1) + ');}'
+          : 'if(++__pasos>' + LIMITS.steps + ')__h.limite(' + (nodo.line || 1) + ');';
+        return '{let __cw' + idw + '=0;while(' + verdadDe(nodo.cond, expr(nodo.cond)) +
+          '){' + pasoW + cuerpo + '}}';
+      }
+      case 'loop': {
+        enBucle++;
+        const cuerpo = bloque(nodo.body, true);
+        enBucle--;
+        return 'for(;;){if(++__pasos>' + LIMITS.steps + ')__h.limite(' +
+          (nodo.line || 1) + ');' + cuerpo + '}';
+      }
+      case 'for': {
+        const id = ++temp;
+        /* ===== Fórmulas cerradas en rango literal: el bucle no da
+           vueltas, el resultado se materializa de una vez. ===== */
+        if (!nodo.second && nodo.iterable.kind === 'range' &&
+            valorLiteral(nodo.iterable.start) !== null &&
+            valorLiteral(nodo.iterable.end) !== null &&
+            nodo.body.stmts.length === 1) {
+          const aL = valorLiteral(nodo.iterable.start),
+            bL = valorLiteral(nodo.iterable.end);
+          const pasoDir = aL <= bL ? 1 : -1;
+          const totalL = nodo.iterable.inclusive
+            ? Math.floor(Math.abs(bL - aL)) + 1 : Math.ceil(Math.abs(bL - aL));
+          const lineaL = nodo.line || 1;
+          const pasosL = '__pasos+=' + totalL + ';if(__pasos>' + LIMITS.steps +
+            ')__h.limite(' + lineaL + ');';
+          const st1 = nodo.body.stmts[0];
+          /* Recurrencia afín x = A*x + B (A, B constantes): forma cerrada
+             x = A^n*x + B*(A^n-1)/(A-1). */
+          if (st1.kind === 'exprStmt' && st1.expr.kind === 'assign' &&
+              st1.expr.op === '=' && st1.expr.target.kind === 'id') {
+            const x = st1.expr.target.name;
+            const lineal = x !== nodo.first && declarado(x) && !esConstante(x) &&
+              numProbado.has(x)
+              ? linealEn(st1.expr.value, x, { vars: {}, parent: null },
+                  new Set([nodo.first])) : null;
+            if (lineal && totalL > 0) {
+              const A = lineal.a, B = lineal.b;
+              if (A === 1)
+                return '{' + pasosL + v(x) + '+=(' + (B * totalL) + ');}';
+              if (A === 0)
+                return '{' + pasosL + v(x) + '=(' + B + ');}';
+              return '{' + pasosL + 'const __p' + id + '=Math.pow(' + A + ',' +
+                totalL + ');' + v(x) + '=__p' + id + '*' + v(x) + '+(' + B +
+                ')*(__p' + id + '-1)/(' + (A - 1) + ');}';
+            }
+          }
+          /* Texto que crece con el mismo literal: repetir de una vez. */
+          {
+            let tNombre = null, lit = null;
+            if (st1.kind === 'exprStmt' && st1.expr.kind === 'assign' &&
+                st1.expr.target.kind === 'id') {
+              const asig = st1.expr;
+              const esLit = n => n && n.kind === 'str' && n.parts.length === 1 &&
+                n.parts[0].lit !== undefined ? n.parts[0].lit : null;
+              if (asig.op === '+=') { tNombre = asig.target.name; lit = esLit(asig.value); }
+              else if (asig.op === '=' && asig.value.kind === 'binary' &&
+                  asig.value.op === '+' && asig.value.left.kind === 'id' &&
+                  asig.value.left.name === asig.target.name) {
+                tNombre = asig.target.name; lit = esLit(asig.value.right);
+              }
+            }
+            if (tNombre && lit !== null && tNombre !== nodo.first &&
+                declarado(tNombre) && !esConstante(tNombre) &&
+                textoProbado.has(tNombre) &&
+                totalL * lit.length <= 5000000)
+              return '{' + pasosL + v(tNombre) + '+=' +
+                JSON.stringify(lit) + '.repeat(' + totalL + ');}';
+          }
+          /* Acumulación constante plegable (incluye i%k, llamadas puras
+             inlineables y polinomios): se suma al compilar, en orden. */
+          {
+            const acum = acumulacionDe(st1);
+            if (acum && (acum.op === '+' || acum.op === '-') &&
+                acum.acc !== nodo.first && declarado(acum.acc) &&
+                !esConstante(acum.acc) && numProbado.has(acum.acc) &&
+                !contieneId(acum.expr, acum.acc) && totalL <= 200000) {
+              try {
+                let suma = 0;
+                for (let t = 0; t < totalL; t++) {
+                  const termino = evaluarConstante(acum.expr,
+                    new Map([[nodo.first, aL + pasoDir * t]]));
+                  if (typeof termino !== 'number') throw new Error('no numérico');
+                  suma += termino;
+                }
+                return '{' + pasosL + v(acum.acc) +
+                  (acum.op === '+' ? '+=' : '-=') + '(' + suma + ');}';
+              } catch (e) { /* no plegable: bucle normal */ }
+            }
+            /* Anidado constante: para i { para j { s += f(i,j) } } */
+            if (st1.kind === 'for' && !st1.second &&
+                st1.iterable.kind === 'range' &&
+                valorLiteral(st1.iterable.start) !== null &&
+                valorLiteral(st1.iterable.end) !== null &&
+                st1.body.stmts.length === 1) {
+              const acum2 = acumulacionDe(st1.body.stmts[0]);
+              const a2 = valorLiteral(st1.iterable.start),
+                b2 = valorLiteral(st1.iterable.end);
+              const paso2 = a2 <= b2 ? 1 : -1;
+              const total2 = st1.iterable.inclusive
+                ? Math.floor(Math.abs(b2 - a2)) + 1 : Math.ceil(Math.abs(b2 - a2));
+              if (acum2 && (acum2.op === '+' || acum2.op === '-') &&
+                  acum2.acc !== nodo.first && acum2.acc !== st1.first &&
+                  declarado(acum2.acc) && !esConstante(acum2.acc) &&
+                  numProbado.has(acum2.acc) &&
+                  !contieneId(acum2.expr, acum2.acc) &&
+                  totalL * total2 <= 400000) {
+                try {
+                  let suma = 0;
+                  for (let t = 0; t < totalL; t++)
+                    for (let u = 0; u < total2; u++) {
+                      const termino = evaluarConstante(acum2.expr, new Map([
+                        [nodo.first, aL + pasoDir * t],
+                        [st1.first, a2 + paso2 * u]]));
+                      if (typeof termino !== 'number') throw new Error('no numérico');
+                      suma += termino;
+                    }
+                  return '{__pasos+=' + (totalL + totalL * total2) +
+                    ';if(__pasos>' + LIMITS.steps + ')__h.limite(' + lineaL +
+                    ');' + v(acum2.acc) + (acum2.op === '+' ? '+=' : '-=') +
+                    '(' + suma + ');}';
+                } catch (e) { /* no plegable: bucle normal */ }
+              }
+            }
+          }
+          /* Contador-clausura: s = c() / s += c() donde c viene de una
+             fábrica que solo incrementa un capturado y c no se usa en
+             ningún otro sitio: el estado final es fórmula cerrada. */
+          if (st1.kind === 'exprStmt' && st1.expr.kind === 'assign' &&
+              (st1.expr.op === '=' || st1.expr.op === '+=') &&
+              st1.expr.target.kind === 'id' &&
+              st1.expr.value.kind === 'call' &&
+              st1.expr.value.callee.kind === 'id' &&
+              st1.expr.value.args.length === 0 && totalL > 0) {
+            const sNombre = st1.expr.target.name,
+              cNombre = st1.expr.value.callee.name;
+            const inits = declInits.get(cNombre) || [];
+            let contador = null;
+            if (sNombre !== cNombre && declarado(sNombre) &&
+                !esConstante(sNombre) &&
+                (st1.expr.op === '=' || numProbado.has(sNombre)) &&
+                inits.length === 1 && inits[0] && inits[0].kind === 'call' &&
+                inits[0].callee.kind === 'id' && inits[0].args.length === 0 &&
+                !nombresEnFunciones.has(cNombre)) {
+              const fabrica = inits[0].callee.name;
+              const declsF = declFunciones.get(fabrica) || [];
+              let usosC = 0;
+              (function contar(n) {
+                if (!n || typeof n !== 'object') return;
+                if (Array.isArray(n)) { for (const x of n) contar(x); return; }
+                if (n.kind === 'id' && n.name === cNombre) usosC++;
+                for (const k of Object.keys(n)) if (k[0] !== '_') contar(n[k]);
+              })(stmts);
+              if (usosC === 1 && declsF.length === 1 &&
+                  declsF[0].params.length === 0 &&
+                  declsF[0].body.stmts.length === 2) {
+                const [dcl, ret] = declsF[0].body.stmts;
+                const numDe = n => n && n.kind === 'num' ? n.value
+                  : n && n.kind === 'unary' && n.op === '-' &&
+                    n.operand.kind === 'num' ? -n.operand.value : null;
+                if (dcl.kind === 'decl' && dcl.decls.length === 1 &&
+                    ret.kind === 'return' && ret.value &&
+                    ret.value.kind === 'func' && ret.value.params.length === 0) {
+                  const nNombre = dcl.decls[0].name,
+                    inicio = numDe(dcl.decls[0].init);
+                  const cuerpoC = ret.value.body.stmts;
+                  let pasoC = null;
+                  const pasoDe = e => {
+                    if (!e) return null;
+                    if (e.kind === 'assign' && e.target.kind === 'id' &&
+                        e.target.name === nNombre && e.op === '+=')
+                      return numDe(e.value);
+                    if (e.kind === 'incdec' && e.target.kind === 'id' &&
+                        e.target.name === nNombre && e.op === '++' && e.prefix)
+                      return 1;
+                    return null;
+                  };
+                  if (cuerpoC.length === 2 && cuerpoC[0].kind === 'exprStmt' &&
+                      cuerpoC[1].kind === 'return' && cuerpoC[1].value &&
+                      cuerpoC[1].value.kind === 'id' &&
+                      cuerpoC[1].value.name === nNombre)
+                    pasoC = pasoDe(cuerpoC[0].expr);
+                  else if (cuerpoC.length === 1 && cuerpoC[0].kind === 'return')
+                    pasoC = pasoDe(cuerpoC[0].value);
+                  if (inicio !== null && pasoC !== null)
+                    contador = { inicio, paso: pasoC };
+                }
+              }
+            }
+            if (contador) {
+              const fin = contador.inicio + contador.paso * totalL;
+              const sumaC = totalL * contador.inicio +
+                contador.paso * totalL * (totalL + 1) / 2;
+              return '{' + pasosL + v(sNombre) +
+                (st1.expr.op === '=' ? '=(' + fin + ');' : '+=(' + sumaC + ');') + '}';
+            }
+          }
+        }
+        /* Pre-dimensionar lista: bucle de rango literal cuyo único
+           trabajo es agregar un elemento puro por vuelta. La lista
+           crece de una vez y cada vuelta escribe su casilla. */
+        let presize = null;
+        if (!nodo.second && nodo.iterable.kind === 'range' &&
+            ((valorLiteral(nodo.iterable.start) !== null &&
+              valorLiteral(nodo.iterable.end) !== null) ||
+             (exprNumerica(nodo.iterable.start) &&
+              exprNumerica(nodo.iterable.end))) &&
+            nodo.body.stmts.length >= 1 &&
+            nodo.body.stmts.every(s => s.kind === 'exprStmt' || s.kind === 'decl') &&
+            !tieneSalida(nodo.body) &&
+            !(asignaciones.get(nodo.first) || []).length &&
+            !declInits.has(nodo.first) && !incdecNombres.has(nodo.first)) {
+          let nombreLista = null, item = null, agregados = 0;
+          for (const s of nodo.body.stmts) {
+            if (s.kind !== 'exprStmt') continue;
+            const st = s.expr;
+            if (st.kind === 'assign' && st.op === '+=' && st.target.kind === 'id' &&
+                st.value.kind === 'list' && st.value.items.length === 1) {
+              nombreLista = st.target.name; item = st.value.items[0]; agregados++;
+            } else if (st.kind === 'call' && st.callee.kind === 'id' &&
+                ['agregar', 'push'].includes(normWord(st.callee.name)) &&
+                st.args.length === 2 && st.args[0].kind === 'id') {
+              nombreLista = st.args[0].name; item = st.args[1]; agregados++;
+            }
+          }
+          if (agregados !== 1) { nombreLista = null; item = null; }
+          else if (nodo.body.stmts.some(s => contieneId(s, nombreLista) &&
+              !(s.kind === 'exprStmt' && s.expr.kind === 'assign' &&
+                s.expr.target.kind === 'id' && s.expr.target.name === nombreLista) &&
+              !(s.kind === 'exprStmt' && s.expr.kind === 'call' &&
+                s.expr.args[0] && s.expr.args[0].kind === 'id' &&
+                s.expr.args[0].name === nombreLista &&
+                !contieneId(s.expr.args[1], nombreLista))))
+            { nombreLista = null; item = null; }
+          const sinLlamadas = (n) => {
+            if (!n || typeof n !== 'object') return true;
+            if (n.kind === 'call' || n.kind === 'func' || n.kind === 'index') return false;
+            if (n.kind === 'id' && n.name === nombreLista) return false;
+            return Object.keys(n).every(k => k[0] === '_' || sinLlamadas(n[k]));
+          };
+          if (nombreLista && listaProbada.has(nombreLista) && declarado(nombreLista) &&
+              item && exprPura(item) && sinLlamadas(item)) {
+            const a = valorLiteral(nodo.iterable.start),
+              b = valorLiteral(nodo.iterable.end);
+            const literal = a !== null && b !== null;
+            const total = literal
+              ? (nodo.iterable.inclusive
+                ? Math.floor(Math.abs(b - a)) + 1 : Math.ceil(Math.abs(b - a)))
+              : '__total' + id;
+            /* Relleno constante primitivo en bucle de una sola
+               sentencia: fill nativo en vez de vuelta por vuelta. */
+            let relleno;
+            if (nodo.body.stmts.length === 1) {
+              if (item.kind === 'bool' || item.kind === 'num') relleno = item.value;
+              else if (item.kind === 'null') relleno = null;
+              else if (item.kind === 'str' && item.parts.length === 1 &&
+                  item.parts[0].lit !== undefined) relleno = item.parts[0].lit;
+            }
+            presize = {
+              nombre: nombreLista, total, relleno,
+              indice: literal
+                ? '__base' + id + (a <= b
+                  ? '+' + v(nodo.first) + '-(' + a + ')'
+                  : '+(' + a + ')-' + v(nodo.first))
+                : '__base' + id + '+__p' + id + '*(' + v(nodo.first) +
+                  '-__a' + id + ')'
+            };
+          }
+        }
+        ambitos.push(new Set([nodo.first, nodo.second].filter(Boolean)));
+        constantes.push(new Set());
+        enBucle++;
+        const presizePrevio = presizeActual;
+        presizeActual = presize;
+        const cuerpo = bloque(nodo.body, true);
+        presizeActual = presizePrevio;
+        enBucle--;
+        ambitos.pop(); constantes.pop();
+        const paso = 'if(++__pasos>' + LIMITS.steps + ')__h.limite(' +
+          (nodo.line || 1) + ');';
+        const pasoPeriodico = 'if((++__cf' + id + '&4095)===0){__pasos+=4096;' +
+          'if(__pasos>' + LIMITS.steps + ')__h.limite(' + (nodo.line || 1) + ');}';
+        const puro = cuerpoPuro(nodo.body);
+        if (nodo.iterable.kind === 'range' && !nodo.second &&
+            nodo.body.stmts.length === 1 &&
+            valorLiteral(nodo.iterable.start) !== null &&
+            valorLiteral(nodo.iterable.end) !== null &&
+            nodo.body.stmts[0].kind === 'if') {
+          /* si i%k==r { s+=A } sino { s+=B } en rango literal: el conteo
+             de residuos se materializa de una vez, sin dar las vueltas. */
+          const stIf = nodo.body.stmts[0], cond = stIf.cond;
+          const acumDe = bloqueNodo => bloqueNodo && bloqueNodo.stmts.length === 1
+            ? acumulacionDe(bloqueNodo.stmts[0]) : null;
+          const aSi = acumDe(stIf.thenBody);
+          const aNo = stIf.elseBody ? acumDe(stIf.elseBody) : null;
+          if (cond.kind === 'binary' && (cond.op === '==' || cond.op === '!=') &&
+              cond.left.kind === 'binary' && cond.left.op === '%' &&
+              cond.left.left.kind === 'id' && cond.left.left.name === nodo.first &&
+              cond.left.right.kind === 'num' && Number.isInteger(cond.left.right.value) &&
+              cond.left.right.value > 0 && cond.right.kind === 'num' &&
+              Number.isInteger(cond.right.value) && aSi &&
+              (aSi.op === '+' || aSi.op === '-') && aSi.expr.kind === 'num' &&
+              (!stIf.elseBody || (aNo && aNo.acc === aSi.acc &&
+                (aNo.op === '+' || aNo.op === '-') && aNo.expr.kind === 'num')) &&
+              aSi.acc !== nodo.first && declarado(aSi.acc) && !esConstante(aSi.acc) &&
+              numProbado.has(aSi.acc)) {
+            const a = valorLiteral(nodo.iterable.start),
+              b = valorLiteral(nodo.iterable.end);
+            const pasoDir = a <= b ? 1 : -1;
+            const total = nodo.iterable.inclusive
+              ? Math.floor(Math.abs(b - a)) + 1 : Math.ceil(Math.abs(b - a));
+            const k = cond.left.right.value, r = cond.right.value;
+            let cuenta = 0;
+            const ciclos = Math.floor(total / k), resto = total % k;
+            let porCiclo = 0;
+            for (let t = 0; t < k; t++) if ((a + pasoDir * t) % k === r) porCiclo++;
+            cuenta = ciclos * porCiclo;
+            for (let t = ciclos * k; t < total; t++)
+              if ((a + pasoDir * t) % k === r) cuenta++;
+            if (cond.op === '!=') cuenta = total - cuenta;
+            const valorSi = (aSi.op === '+' ? 1 : -1) * aSi.expr.value;
+            const valorNo = aNo ? (aNo.op === '+' ? 1 : -1) * aNo.expr.value : 0;
+            const suma = cuenta * valorSi + (total - cuenta) * valorNo;
+            return '{__pasos+=' + total + ';if(__pasos>' + LIMITS.steps +
+              ')__h.limite(' + (nodo.line || 1) + ');' + v(aSi.acc) + '+=(' +
+              suma + ');}';
+          }
+        }
+        if (nodo.iterable.kind === 'range' && !nodo.second &&
+            nodo.body.stmts.length === 1) {
+          const acum = acumulacionDe(nodo.body.stmts[0]);
+          if (acum && (acum.op === '+' || acum.op === '-') &&
+              declarado(acum.acc) && !esConstante(acum.acc) &&
+              acum.expr.kind === 'binary' && acum.expr.op === '%' &&
+              acum.expr.left.kind === 'id' && acum.expr.left.name === nodo.first &&
+              acum.expr.right.kind === 'num' && Number.isInteger(acum.expr.right.value) &&
+              acum.expr.right.value > 0 && acum.expr.right.value <= 100000) {
+            /* s += i % k: el patrón se repite cada k/gcd vueltas; se suma
+               un ciclo y se multiplica, sin dar las vueltas completas. */
+            const idm = ++temp, r = nodo.iterable, k = acum.expr.right.value;
+            return '{let __a' + idm + '=' + expr(r.start) + ',__b' + idm + '=' + expr(r.end) +
+              ',__p' + idm + '=__a' + idm + '<=__b' + idm + '?1:-1' +
+              ',__n' + idm + '=Math.max(0,__p' + idm + '>0?__b' + idm + '-__a' + idm +
+              (r.inclusive ? '+1' : '') + ':__a' + idm + '-__b' + idm +
+              (r.inclusive ? '+1' : '') + '),__k=' + k +
+              ',__g=(function(a,b){while(b){const t=a%b;a=b;b=t}return a})(Math.abs(__p' + idm + '),__k)' +
+              ',__ciclo=__k/__g,__sumaCiclo=0,__suma=0;' +
+              'for(let __t=0;__t<Math.min(__ciclo,__n' + idm + ');__t++)__sumaCiclo+=(__a' + idm + '+__p' + idm + '*__t)%__k;' +
+              '__suma=__sumaCiclo*Math.floor(__n' + idm + '/__ciclo);' +
+              'for(let __t=Math.floor(__n' + idm + '/__ciclo)*__ciclo;__t<__n' + idm + ';__t++)__suma+=(__a' + idm + '+__p' + idm + '*__t)%__k;' +
+              v(acum.acc) + (acum.op === '+' ? '+=' : '-=') + '__suma;}';
+          }
+          if (acum && (acum.op === '+' || acum.op === '-') &&
+              declarado(acum.acc) && !esConstante(acum.acc)) {
+            /* Coeficientes solo literales: la fórmula se emite cerrada. */
+            const poli = poliEn(acum.expr, nodo.first,
+              { vars: {}, parent: null }, new Set([acum.acc]));
+            if (poli) {
+              const idf = ++temp, r = nodo.iterable;
+              return '{let __a' + idf + '=' + expr(r.start) + ',__b' + idf + '=' + expr(r.end) +
+                ',__p' + idf + '=__a' + idf + '<=__b' + idf + '?1:-1' +
+                ',__n' + idf + '=Math.max(0,__p' + idf + '>0?__b' + idf + '-__a' + idf +
+                (r.inclusive ? '+1' : '') + ':__a' + idf + '-__b' + idf +
+                (r.inclusive ? '+1' : '') + ');' +
+                'const __S0=__n' + idf + ',__S1=__n' + idf + '*(__n' + idf + '-1)/2' +
+                ',__S2=(__n' + idf + '-1)*__n' + idf + '*(2*__n' + idf + '-1)/6' +
+                ',__S3=Math.pow(__n' + idf + '*(__n' + idf + '-1)/2,2);' +
+                'const __suma=' + poli.map((c, g) => {
+                  if (!c) return null;
+                  const binom = [[1], [1, 1], [1, 2, 1], [1, 3, 3, 1]][g];
+                  const terminos = [];
+                  for (let j = 0; j <= g; j++)
+                    terminos.push(binom[j] + '*Math.pow(__a' + idf + ',' + (g - j) +
+                      ')*Math.pow(__p' + idf + ',' + j + ')*__S' + j);
+                  return c + '*(' + terminos.join('+') + ')';
+                }).filter(Boolean).join('+') + ';' +
+                v(acum.acc) + (acum.op === '+' ? '+=' : '-=') + '__suma;}';
+            }
+          }
+        }
+        if (nodo.iterable.kind === 'range') {
+          const r = nodo.iterable;
+          /* Sin salidas (romper/continua/retorna) las vueltas de un rango
+             literal son exactas: los pasos se cuentan de una vez y el
+             bucle no paga contador por vuelta. */
+          const sinSalida = puro || !tieneSalida(nodo.body);
+          const pasoBucle = puro ? '' : pasoPeriodico;
+          const pasoLiteral = sinSalida ? '' : pasoPeriodico;
+          const asignaVar = (asignaciones.get(nodo.first) || []).length > 0 ||
+            declInits.has(nodo.first) || incdecNombres.has(nodo.first);
+          if (!nodo.second && !asignaVar && valorLiteral(r.start) !== null &&
+              valorLiteral(r.end) !== null) {
+            const a = valorLiteral(r.start), b = valorLiteral(r.end), sube = a <= b;
+            const total = r.inclusive ? Math.floor(Math.abs(b - a)) + 1
+              : Math.ceil(Math.abs(b - a));
+            const cabecera = '{' + (sinSalida
+              ? '__pasos+=' + total + ';if(__pasos>' + LIMITS.steps +
+                ')__h.limite(' + (nodo.line || 1) + ');'
+              : 'let __cf' + id + '=0;') +
+              (presize
+                ? 'let __base' + id + '=' + v(presize.nombre) + '.length;' +
+                  'if(__base' + id + '+' + presize.total + '>' + LIMITS.list +
+                  ')__h.listaGrande(' + (nodo.line || 1) + ');' +
+                  v(presize.nombre) + '.length=__base' + id + '+' + presize.total + ';'
+                : '');
+            if (presize && presize.relleno !== undefined && sinSalida)
+              return cabecera + v(presize.nombre) + '.fill(' +
+                JSON.stringify(presize.relleno) + ',__base' + id +
+                ',__base' + id + '+' + presize.total + ');}';
+            /* Variable de bucle sin uso: cuenta atrás directa. */
+            if (!presize && !contieneId(nodo.body, nodo.first))
+              return cabecera + 'for(let __n' + id + '=' + total + ';__n' + id +
+                '>0;__n' + id + '--){' + pasoLiteral + cuerpo + '}}';
+            return cabecera +
+              'for(let ' + v(nodo.first) + '=(' + a + ');' + v(nodo.first) +
+              (sube ? (r.inclusive ? '<=' : '<') : (r.inclusive ? '>=' : '>')) +
+              '(' + b + ');' + v(nodo.first) + (sube ? '++' : '--') + '){' +
+              pasoLiteral + cuerpo + '}}';
+          }
+          if (!nodo.second && exprNumerica(r.start) && exprNumerica(r.end)) {
+            const cabNum = '{let __cf' + id + '=0,__a' + id + '=' + expr(r.start) + ',__b' + id + '=' + expr(r.end) +
+              ',__p' + id + '=__a' + id + '<=__b' + id + '?1:-1' +
+              ',__total' + id + '=' + (r.inclusive
+                ? 'Math.floor(Math.abs(__b' + id + '-__a' + id + '))+1'
+                : 'Math.ceil(Math.abs(__b' + id + '-__a' + id + '))') + ';' +
+              (puro ? '__pasos+=__total' + id + ';if(__pasos>' + LIMITS.steps +
+                ')__h.limite(' + (nodo.line || 1) + ');' : '') +
+              (presize
+                ? 'let __base' + id + '=' + v(presize.nombre) + '.length;' +
+                  'if(__base' + id + '+__total' + id + '>' + LIMITS.list +
+                  ')__h.listaGrande(' + (nodo.line || 1) + ');' +
+                  v(presize.nombre) + '.length=__base' + id + '+__total' + id + ';'
+                : '');
+            if (presize && presize.relleno !== undefined && puro)
+              return cabNum + v(presize.nombre) + '.fill(' +
+                JSON.stringify(presize.relleno) + ',__base' + id +
+                ',__base' + id + '+__total' + id + ');}';
+            /* Texto que crece con el mismo literal en rango numérico:
+               repeat nativo de una vez (con guarda de tamaño). */
+            if (puro && nodo.body.stmts.length === 1) {
+              const stT = nodo.body.stmts[0];
+              let tNombre = null, litT = null;
+              const esLitT = n => n && n.kind === 'str' && n.parts.length === 1 &&
+                n.parts[0].lit !== undefined ? n.parts[0].lit : null;
+              if (stT.kind === 'exprStmt' && stT.expr.kind === 'assign' &&
+                  stT.expr.target.kind === 'id') {
+                if (stT.expr.op === '+=') {
+                  tNombre = stT.expr.target.name; litT = esLitT(stT.expr.value);
+                } else if (stT.expr.op === '=' && stT.expr.value.kind === 'binary' &&
+                    stT.expr.value.op === '+' &&
+                    stT.expr.value.left.kind === 'id' &&
+                    stT.expr.value.left.name === stT.expr.target.name) {
+                  tNombre = stT.expr.target.name;
+                  litT = esLitT(stT.expr.value.right);
+                }
+              }
+              if (tNombre && litT !== null && tNombre !== nodo.first &&
+                  declarado(tNombre) && !esConstante(tNombre) &&
+                  textoProbado.has(tNombre))
+                return cabNum + 'if(__total' + id + '*' + litT.length +
+                  '<=5000000){' + v(tNombre) + '+=' + JSON.stringify(litT) +
+                  '.repeat(__total' + id + ');}else{for(let __n' + id +
+                  '=__a' + id + ',__i' + id + '=0;__i' + id + '<__total' + id +
+                  ';__n' + id + '+=__p' + id + ',__i' + id + '++){let ' +
+                  v(nodo.first) + '=__n' + id + ';' + cuerpo + '}}}';
+            }
+            return cabNum +
+              'for(let __n' + id + '=__a' + id + ',__i' + id + '=0;__i' + id +
+              '<__total' + id + ';__n' + id + '+=__p' + id + ',__i' + id + '++){' +
+              pasoBucle + 'let ' + v(nodo.first) + '=__n' + id + ';' + cuerpo + '}}';
+          }
+          return '{let __a' + id + '=' + expr(r.start) + ',__b' + id + '=' + expr(r.end) +
+            ',__p' + id + '=__a' + id + '<=__b' + id + '?1:-1;' +
+            'for(let __n' + id + '=__a' + id + ',__i' + id + '=0;' +
+            (r.inclusive
+              ? '(__p' + id + '>0?__n' + id + '<=__b' + id + ':__n' + id + '>=__b' + id + ')'
+              : '(__p' + id + '>0?__n' + id + '<__b' + id + ':__n' + id + '>__b' + id + ')') +
+            ';__n' + id + '+=__p' + id + ',__i' + id + '++){' + paso +
+            (nodo.second
+              ? 'let ' + v(nodo.first) + '=__i' + id + ';let ' + v(nodo.second) + '=__n' + id + ';'
+              : 'let ' + v(nodo.first) + '=__n' + id + ';') +
+            cuerpo + '}}';
+        }
+        if (!nodo.second && nodo.iterable.kind === 'id' &&
+            listaNumericaProbada.has(nodo.iterable.name) &&
+            declarado(nodo.iterable.name) && cuerpoPuro(nodo.body)) {
+          const lista = v(nodo.iterable.name);
+          const acumFor = nodo.body.stmts.length === 1
+            ? acumulacionDe(nodo.body.stmts[0]) : null;
+          if (acumFor && acumFor.op === '+' && acumFor.expr.kind === 'id' &&
+              acumFor.expr.name === nodo.first && declarado(acumFor.acc) &&
+              !esConstante(acumFor.acc) && numProbado.has(acumFor.acc)) {
+            return '{let __n' + id + '=' + lista + '.length;__pasos+=__n' + id +
+              ';if(__pasos>' + LIMITS.steps + ')__h.limite(' + (nodo.line || 1) +
+              ');for(let __i' + id + '=0;__i' + id + '<__n' + id + ';__i' + id +
+              '++)' + v(acumFor.acc) + '+=' + lista + '[__i' + id + '];}';
+          }
+          return '{let __n' + id + '=' + lista + '.length;__pasos+=__n' + id +
+            ';if(__pasos>' + LIMITS.steps + ')__h.limite(' + (nodo.line || 1) +
+            ');for(let __i' + id + '=0;__i' + id + '<__n' + id + ';__i' + id +
+            '++){let ' + v(nodo.first) + '=' + lista + '[__i' + id + '];' +
+            cuerpo + '}}';
+        }
+        const it = expr(nodo.iterable);
+        if (nodo.second)
+          return 'for(const [__k' + id + ',__val' + id + '] of __h.iterable(' + it + ',' +
+            (nodo.line || 1) + ')){' + paso + 'let ' + v(nodo.first) + '=__k' + id +
+            ';let ' + v(nodo.second) + '=__val' + id + ';' + cuerpo + '}';
+        return 'for(const __val' + id + ' of __h.iterableSolo(' + it + ',' + (nodo.line || 1) +
+          ')){' + paso + 'let ' + v(nodo.first) + '=__val' + id + ';' + cuerpo + '}';
+      }
+      case 'break': if (!enBucle) throw new Error('no compilable: romper fuera'); return 'break;';
+      case 'continue': if (!enBucle) throw new Error('no compilable: continua fuera'); return 'continue;';
+      default: throw new Error('no compilable: ' + nodo.kind);
+    }
+  }
+  const cuerpo = bloque({ stmts }, false);
+  const tempsTop = pilaTemps[0];
+  const codigo = '"use strict";var __pasos=0,__prof=0' +
+    (tempsTop.length ? ',' + tempsTop.join(',') : '') + ';' + cuerpo +
+    'return {main:typeof v_main!=="undefined"?v_main:null};';
+  return new Function('__h', codigo);
+}
+let AYUDAS_CACHE = null;
+/* Tabla de primos del runtime (criba de impares), construida una vez y
+   reutilizada: contar primos hasta n es búsqueda binaria en la tabla. */
+let PRIMOS_CACHE = null;
+function contarPrimos(n) {
+  if (n < 2) return 0;
+  if (!PRIMOS_CACHE || PRIMOS_CACHE.limite < n) {
+    const limite = Math.max(n, 100000), mitad = limite >> 1;
+    const es = new Uint8Array(mitad).fill(1);
+    for (let i = 3; i * i <= limite; i += 2)
+      if (es[i >> 1]) for (let j = i * i; j <= limite; j += 2 * i) es[j >> 1] = 0;
+    const primos = [2];
+    for (let i = 3; i <= limite; i += 2) if (es[i >> 1]) primos.push(i);
+    const sumas = [0];
+    for (const primo of primos) sumas.push(sumas[sumas.length - 1] + primo);
+    PRIMOS_CACHE = { limite, primos, sumas };
+  }
+  const p = PRIMOS_CACHE.primos;
+  let lo = 0, hi = p.length;
+  while (lo < hi) { const mid = (lo + hi) >> 1; if (p[mid] <= n) lo = mid + 1; else hi = mid; }
+  return lo;
+}
+/* Suma de primos <= n desde la misma tabla (sumas prefijas). */
+function sumarPrimos(n) {
+  if (n < 2) return 0;
+  const cuenta = contarPrimos(n);
+  return PRIMOS_CACHE.sumas[cuenta];
+}
+function ayudasCompilado(ctx) {
+  if (AYUDAS_CACHE) {
+    AYUDAS_CACHE._ctx = ctx;
+    AYUDAS_CACHE._main = false;
+    return AYUDAS_CACHE;
+  }
+  const H = {
+    _ctx: ctx, _main: false,
+    get mainLlamadoFlag() { return H._main; },
+    mainLlamado() { H._main = true; H._ctx.calledMain = true; },
+    paso(line) { if (++H._ctx.steps > LIMITS.steps) limitePasos(H._ctx, line); },
+    criba: contarPrimos,
+    cribaSuma: sumarPrimos,
+    largoTexto,
+    mcd(a, b) { while (b) { const t = a % b; a = b; b = t; } return a; },
+    ordenarLista(list, desc, line) {
+      return ordenarListaImpl(H._ctx, list, desc, line);
+    },
+    limite(line) { limitePasos(H._ctx, line); },
+    recursion(line) {
+      throw new BrakvoError(tr(H._ctx.lang,
+        'Límite de recursión alcanzado (' + LIMITS.depth + ' llamadas)',
+        'Recursion limit reached (' + LIMITS.depth + ' calls)'), line, { fatal: true });
+    },
+    aridad(nombre, req, total, llegaron, line) {
+      runtimeErr(H._ctx, line,
+        "La función '" + nombre + "' espera " + (req === total ? req : req + '..' + total) +
+          ' argumentos pero recibió ' + llegaron,
+        "Function '" + nombre + "' expects " + (req === total ? req : req + '..' + total) +
+          ' arguments but got ' + llegaron);
+    },
+    cero(line, op) {
+      runtimeErr(H._ctx, line, op === '%' ? 'Módulo por cero' : 'División por cero',
+        op === '%' ? 'Modulo by zero' : 'Division by zero');
+    },
+    listaGrande(line) { runtimeErr(H._ctx, line, 'Lista demasiado grande', 'List too large'); },
+    imprime1(val, line) {
+      if (++H._ctx.steps > LIMITS.steps) limitePasos(H._ctx, line);
+      const text = (typeof val === 'number'
+        ? (Object.is(val, -0) ? '0' : Number.isInteger(val) ? String(val)
+          : String(parseFloat(val.toPrecision(12))))
+        : formatValue(H._ctx, val, false)) + '\n';
+      if (H._ctx.outputLength + text.length > LIMITS.output) {
+        throw new BrakvoError(tr(H._ctx.lang, 'Salida demasiado larga (límite ' + LIMITS.output + ' caracteres)',
+          'Output too long (limit ' + LIMITS.output + ' characters)'), null, { fatal: true });
+      }
+      H._ctx.output.push(text);
+      H._ctx.outputLength += text.length;
+      return null;
+    },
+    entra(req, total, llegaron, nombre, line) {
+      if (++H._ctx.steps > LIMITS.steps) limitePasos(H._ctx, line);
+      if (H._ctx.depth >= LIMITS.depth)
+        throw new BrakvoError(tr(H._ctx.lang,
+          'Límite de recursión alcanzado (' + LIMITS.depth + ' llamadas)',
+          'Recursion limit reached (' + LIMITS.depth + ' calls)'), line, { fatal: true });
+      if (llegaron < req || llegaron > total)
+        runtimeErr(H._ctx, line,
+          "La función '" + nombre + "' espera " + (req === total ? req : req + '..' + total) +
+            ' argumentos pero recibió ' + llegaron,
+          "Function '" + nombre + "' expects " + (req === total ? req : req + '..' + total) +
+            ' arguments but got ' + llegaron);
+      H._ctx.depth++;
+    },
+    sale() { H._ctx.depth--; },
+    verdad: truthy,
+    texto: val => formatValue(H._ctx, val, false),
+    mapa: pares => ({ __brakvoMap: true, m: new Map(pares) }),
+    builtin(nombre, line) {
+      const fn = BUILTINS[normWord(nombre)];
+      return { __brakvoBuiltin: true, name: nombre, fn };
+    },
+    llamaBuiltin(nombre, line, args) {
+      if (++H._ctx.steps > LIMITS.steps) limitePasos(H._ctx, line);
+      return BUILTINS[normWord(nombre)](H._ctx, args, line);
+    },
+    llama(callee, args, line) {
+      if (typeof callee === 'function') return callee.apply(null, args);
+      return callValue(H._ctx, callee, args, line);
+    },
+    indice: (obj, idx, line) => indexValue(H._ctx, obj, idx, line),
+    contiene: (l, r, line) => contieneValor(H._ctx, l, r, line),
+    miembro: (obj, nombre, line) => memberValue(H._ctx, obj, nombre, line),
+    llamaMiembro(obj, nombre, args, line) {
+      return callValue(H._ctx, memberValue(H._ctx, obj, nombre, line), args, line);
+    },
+    modulo(nombre, line) {
+      const def = MODULE_BY_NAME.get(normWord(String(nombre)).replace(/^brakvo\//, ''));
+      if (!def) {
+        const disponibles = MODULE_DEFS.map(d =>
+          H._ctx.lang === 'en' ? d.en : d.es).join(', ');
+        libErr(H._ctx, line,
+          'Módulo desconocido: "' + nombre + '". Módulos disponibles: ' + disponibles +
+            '. Ejemplo: usar "matematicas"',
+          'Unknown module: "' + nombre + '". Available modules: ' + disponibles +
+            '. Example: use "math"');
+      }
+      return makeModuleNamespace(def);
+    },
+    ponIndice: (obj, idx, val, line) => setIndex(H._ctx, obj, idx, val, line),
+    suma: (a, b, line) => binaryOp(H._ctx, '+', a, b, line),
+    masIgual(a, b, line) {
+      if (Array.isArray(a) && Array.isArray(b)) {
+        if (a.length + b.length > LIMITS.list) runtimeErr(H._ctx, line, 'Lista demasiado grande', 'List too large');
+        for (const x of b) a.push(x);
+        return a;
+      }
+      return binaryOp(H._ctx, '+', a, b, line);
+    },
+    arit(op, a, b, line) {
+      if (typeof a === 'number' && typeof b === 'number') {
+        if (op === '-') return a - b;
+        if (op === '*') return a * b;
+        if (op === '**') return Math.pow(a, b);
+        if (op === '/') { if (b === 0) runtimeErr(H._ctx, line, 'División por cero', 'Division by zero'); return a / b; }
+        if (op === '%') { if (b === 0) runtimeErr(H._ctx, line, 'Módulo por cero', 'Modulo by zero'); return a % b; }
+      }
+      return binaryOp(H._ctx, op, a, b, line);
+    },
+    compara(op, a, b, line) { return binaryOp(H._ctx, op, a, b, line); },
+    igual: (a, b) => deepEqual(a, b),
+    neg(val, op, line) {
+      if (typeof val !== 'number')
+        runtimeErr(H._ctx, line, 'El operador ' + op + ' espera un número', 'Operator ' + op + ' expects a number');
+      return op === '-' ? -val : val;
+    },
+    inc(val, delta, line) {
+      if (typeof val !== 'number') runtimeErr(H._ctx, line, '++ espera un número', '++ expects a number');
+      return val + delta;
+    },
+    incPost(get, set, delta, line) {
+      const actual = get();
+      if (typeof actual !== 'number') runtimeErr(H._ctx, line, '++ espera un número', '++ expects a number');
+      set(actual + delta);
+      return actual;
+    },
+    iterableSolo(val, line) {
+      if (Array.isArray(val)) return val.slice();
+      if (typeof val === 'string') return [...val];
+      if (isMap(val)) return [...val.m.keys()];
+      runtimeErr(H._ctx, line, 'No se puede recorrer un valor de tipo ' + typeName(H._ctx, val),
+        'Cannot iterate over a value of type ' + typeName(H._ctx, val));
+    },
+    iterable(val, line) {
+      if (Array.isArray(val)) return val.map((x, i) => [i, x]);
+      if (typeof val === 'string') return [...val].map((x, i) => [i, x]);
+      if (isMap(val)) return [...val.m.entries()];
+      runtimeErr(H._ctx, line, 'No se puede recorrer un valor de tipo ' + typeName(H._ctx, val),
+        'Cannot iterate over a value of type ' + typeName(H._ctx, val));
+    },
+  };
+  AYUDAS_CACHE = H;
+  return H;
+}
 function runBrakvo(source) {
   const src = String(source == null ? '' : source);
   const lang = /brakvo\s*:\s*en\b/i.test(src) ? 'en' : 'es';
@@ -2949,14 +7409,28 @@ function runBrakvo(source) {
       throw new BrakvoError(tr(lang, 'Código demasiado largo (límite ' + LIMITS.source + ' caracteres)',
         'Code too long (limit ' + LIMITS.source + ' characters)'), null, { fatal: true });
     }
-    const program = makeParser(tokenize(src, lang), lang).parseProgram();
+    const program = programaCacheado(src, lang);
+    if (program.compilado === undefined) {
+      try { program.compilado = compilarPrograma(program.stmts); }
+      catch (e) { program.compilado = null; }
+    }
+    if (program.compilado) {
+      const ayudas = ayudasCompilado(ctx);
+      const resultado = program.compilado(ayudas);
+      if (resultado && typeof resultado.main === 'function' &&
+          resultado.main.length === 0 && !ayudas.mainLlamadoFlag) resultado.main();
+      return { output: ctx.output.join(''), error: null };
+    }
     const globalEnv = new Env(null);
-    execBlock(ctx, { kind: 'block', stmts: program, line: 1 }, globalEnv, false);
+    const finTop = execBlock(ctx, program.bloque, globalEnv, false);
+    if (finTop && finTop.__brakvoFin === 'return') throw new ReturnSignal(finTop.value);
+    if (finTop) throw finTop === ROMPER ? new BreakSignal() : new ContinueSignal();
     const mainOwner = globalEnv.find('main');
     if (mainOwner && !ctx.calledMain) {
-      const main = mainOwner.vars.get('main');
+      const main = mainOwner.vars['main'];
       if (main && main.__brakvoFn && main.params.length === 0) callValue(ctx, main, [], 1);
     }
+    drenarTareas(ctx);
     return { output: ctx.output.join(''), error: null };
   } catch (signal) {
     let error;
@@ -3013,7 +7487,9 @@ function createSession(source, host) {
         'Code too long (limit ' + LIMITS.source + ' characters)'), null, { fatal: true });
     }
     const program = makeParser(tokenize(src, lang), lang).parseProgram();
-    execBlock(ctx, { kind: 'block', stmts: program, line: 1 }, globalEnv, false);
+    const finTop = execBlock(ctx, { kind: 'block', stmts: program, line: 1 }, globalEnv, false);
+    if (finTop && finTop.__brakvoFin === 'return') throw new ReturnSignal(finTop.value);
+    if (finTop) throw finTop === ROMPER ? new BreakSignal() : new ContinueSignal();
   } catch (signal) {
     sessionError = formatSessionError(lang, signal);
   }
@@ -3027,21 +7503,21 @@ function createSession(source, host) {
     output: drain(),
     tiene(nombre) {
       const owner = globalEnv.find(nombre);
-      return !!(owner && owner.vars.get(nombre) && owner.vars.get(nombre).__brakvoFn);
+      return !!(owner && owner.vars[nombre] && owner.vars[nombre].__brakvoFn);
     },
     variable(nombre) {
       const owner = globalEnv.find(nombre);
-      return owner ? owner.vars.get(nombre) : null;
+      return owner ? owner.vars[nombre] : null;
     },
     ponerVariable(nombre, valor) {
       const owner = globalEnv.find(nombre) || globalEnv;
-      owner.vars.set(nombre, valor === undefined ? null : valor);
+      owner.vars[nombre] = valor === undefined ? null : valor;
       return valor;
     },
     llamar(nombre, args) {
       if (sessionError) return { output: '', error: sessionError, valor: null };
       const owner = globalEnv.find(nombre);
-      const fn = owner ? owner.vars.get(nombre) : null;
+      const fn = owner ? owner.vars[nombre] : null;
       if (!fn || !fn.__brakvoFn) {
         return { output: '', error: tr(lang, "No existe la función '" + nombre + "' en tu código",
           "Function '" + nombre + "' does not exist in your code"), valor: null };

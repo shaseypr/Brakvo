@@ -5,8 +5,8 @@
  "generado": "2026-12-30",
  "meta": 1506,
  "total": 1514,
- "listos": 1375,
- "en_camino": 139,
+ "listos": 1475,
+ "en_camino": 39,
  "limite_shard": 500,
  "categorias": [
   {
@@ -28,35 +28,35 @@
    "es": "Juegos",
    "id": "juegos",
    "total": 189,
-   "listos": 174
+   "listos": 189
   },
   {
    "en": "Web and apps",
    "es": "Web y apps",
    "id": "web",
    "total": 195,
-   "listos": 170
+   "listos": 195
   },
   {
    "en": "Business",
    "es": "Negocios",
    "id": "negocios",
    "total": 189,
-   "listos": 164
+   "listos": 189
   },
   {
    "en": "Data",
    "es": "Datos",
    "id": "datos",
    "total": 190,
-   "listos": 165
+   "listos": 190
   },
   {
    "en": "Education",
    "es": "Educación",
    "id": "educacion",
    "total": 180,
-   "listos": 156
+   "listos": 166
   },
   {
    "en": "Cloud",

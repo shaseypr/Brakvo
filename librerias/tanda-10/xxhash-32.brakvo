@@ -1,0 +1,152 @@
+// brakvo:es
+// modulo: xxhash-32 | xxhash32-checksum | funciones: calcular=compute,hexadecimal=hex,verificar=verify
+// Suma de verificacion xxHash de 32 bits (XXH32) con semilla 0: franjas de 16 bytes si el texto es largo, rondas de 4 y de 1 byte, avalancha final. Calcular, en hexadecimal y verificar. Texto ASCII imprimible; otro caracter lanza error.
+
+// Palabra little-endian de 4 bytes desde la posicion i.
+funcion _palabra_en(texto_entrada, i) {
+    retorna _byte_en(texto_entrada, i) + _byte_en(texto_entrada, i + 1) * 256 + _byte_en(texto_entrada, i + 2) * 65536 + _byte_en(texto_entrada, i + 3) * 16777216
+}
+// Ronda de franja: v = rotl(v + palabra*P2, 13) * P1.
+funcion _ronda(v, palabra) {
+    retorna _mul32(_rotl32(_suma32(v, _mul32(palabra, 2246822519)), 13), 2654435761)
+}
+funcion calcular(texto_entrada) {
+    sea n = largo(texto_entrada)
+    sea i = 0
+    sea h = 0
+    si n >= 16 {
+        sea v1 = _suma32(2654435761, 2246822519)
+        sea v2 = 2246822519
+        sea v3 = 0
+        sea v4 = 4294967296 - 2654435761
+        mientras i + 16 <= n {
+            v1 = _ronda(v1, _palabra_en(texto_entrada, i))
+            v2 = _ronda(v2, _palabra_en(texto_entrada, i + 4))
+            v3 = _ronda(v3, _palabra_en(texto_entrada, i + 8))
+            v4 = _ronda(v4, _palabra_en(texto_entrada, i + 12))
+            i = i + 16
+        }
+        h = _suma32(_suma32(_rotl32(v1, 1), _rotl32(v2, 7)), _suma32(_rotl32(v3, 12), _rotl32(v4, 18)))
+    } sino {
+        h = 374761393
+    }
+    h = _suma32(h, n)
+    mientras i + 4 <= n {
+        h = _suma32(h, _mul32(_palabra_en(texto_entrada, i), 3266489917))
+        h = _mul32(_rotl32(h, 17), 668265263)
+        i = i + 4
+    }
+    mientras i < n {
+        h = _suma32(h, _mul32(_byte_en(texto_entrada, i), 374761393))
+        h = _mul32(_rotl32(h, 11), 2654435761)
+        i = i + 1
+    }
+    h = _xor32(h, entero(h / 32768))
+    h = _mul32(h, 2246822519)
+    h = _xor32(h, entero(h / 8192))
+    h = _mul32(h, 3266489917)
+    h = _xor32(h, entero(h / 65536))
+    retorna h
+}
+
+
+funcion _tabla_ascii() {
+    retorna " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"
+}
+funcion _codigo(c) {
+    sea tabla = _tabla_ascii()
+    para i en 0..largo(tabla) { si tabla[i] == c { retorna i + 32 } }
+    retorna -1
+}
+// Byte ASCII imprimible en la posicion i; fuera de ese rango lanza error, nunca se ignora.
+funcion _byte_en(texto_entrada, i) {
+    sea codigo = _codigo(texto_entrada[i])
+    si codigo < 0 { lanzar "xxhash-32: solo texto ASCII imprimible" }
+    retorna codigo
+}
+// XOR aritmetico de 32 bits (Brakvo puro, sin operadores de bits); exacto bajo 2^53.
+funcion _xor32(a, b) {
+    sea resultado = 0
+    sea potencia = 1
+    para i en 0..32 {
+        si entero(a / potencia) % 2 != entero(b / potencia) % 2 { resultado = resultado + potencia }
+        potencia = potencia * 2
+    }
+    retorna resultado
+}
+// Multiplicacion modulo 2^32 por mitades de 16 bits: ningun producto pasa de 2^33,
+// asi el resultado es exacto tambien con numeros de doble precision (JS).
+funcion _mul32(a, b) {
+    sea a_bajo = a % 65536
+    sea a_alto = entero(a / 65536)
+    sea b_bajo = b % 65536
+    sea b_alto = entero(b / 65536)
+    sea medio = (a_bajo * b_alto + a_alto * b_bajo) % 65536
+    retorna (a_bajo * b_bajo + medio * 65536) % 4294967296
+}
+funcion _suma32(a, b) { retorna (a + b) % 4294967296 }
+funcion _potencia2(n) {
+    sea r = 1
+    para i en 0..n { r = r * 2 }
+    retorna r
+}
+// Rotacion izquierda de 32 bits con aritmetica segura.
+funcion _rotl32(x, r) {
+    sea divisor = _potencia2(32 - r)
+    retorna (x % divisor) * _potencia2(r) + entero(x / divisor)
+}
+// Desplazamiento izquierdo de 32 bits (descarta lo que sale).
+funcion _shl32(x, r) {
+    retorna (x % _potencia2(32 - r)) * _potencia2(r)
+}
+funcion _hex_de(valor, digitos) {
+    sea tabla = "0123456789abcdef"
+    sea salida = ""
+    sea resto = valor
+    para i en 0..digitos {
+        salida = tabla[resto % 16] + salida
+        resto = entero(resto / 16)
+    }
+    retorna salida
+}
+funcion hexadecimal(texto_entrada) {
+    retorna _hex_de(calcular(texto_entrada), 8)
+}
+// esperado puede ser el numero o su texto hexadecimal (mayusculas o no).
+funcion verificar(texto_entrada, esperado) {
+    si tipo(esperado) == "texto" {
+        sea limpio = ""
+        para i en 0..largo(esperado) {
+            sea c = esperado[i]
+            sea pos = -1
+            para j en 0..16 { si "0123456789ABCDEF"[j] == c { pos = j } }
+            si pos >= 0 { limpio = limpio + "0123456789abcdef"[pos] } sino { limpio = limpio + c }
+        }
+        retorna hexadecimal(texto_entrada) == limpio
+    }
+    retorna calcular(texto_entrada) == esperado
+}
+
+sea compute = calcular
+sea hex = hexadecimal
+sea verify = verificar
+
+prueba "xxhash-32" {
+    afirma calcular("") == 46947589
+    afirma hexadecimal("") == "02cc5d05"
+    afirma calcular("a") == 1426945110
+    afirma hexadecimal("a") == "550d7456"
+    afirma calcular("abc") == 852579327
+    afirma hexadecimal("abc") == "32d153ff"
+    afirma hexadecimal("hello") == "fb0077f9"
+    afirma hexadecimal("123456789") == "937bad67"
+    afirma hexadecimal("0123456789abcdef0123") == "6350964e"
+    afirma hexadecimal("The quick brown fox jumps over the lazy dog") == "e85ea4de"
+    afirma verificar("a", 1426945110)
+    afirma verificar("a", "550D7456")
+    afirma !verificar("a", 46947589)
+    afirma !verificar("b", "550d7456")
+    afirma compute("a") == 1426945110
+    afirma hex("a") == "550d7456"
+    afirma verify("a", "550d7456")
+}

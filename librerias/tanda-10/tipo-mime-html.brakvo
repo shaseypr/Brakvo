@@ -1,0 +1,97 @@
+// brakvo:es
+// modulo: tipo-mime-html | mime-type-html | funciones: tipo=type,extension=extension,extensiones=extensions,categoria=category,es_binario=is_binary,es_texto=is_text,coincide_extension=matches_extension,tipo_principal=main_type,subtipo=subtype
+// Tipo MIME text/html: extensiones, categoría y si es binario.
+
+funcion _minusculas(s) {
+    sea salida = ""
+    para i en 0..largo(s) {
+        sea c = s[i]
+        sea convertido = c
+        para j en 0..26 {
+            si c == "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[j] { convertido = "abcdefghijklmnopqrstuvwxyz"[j] }
+        }
+        salida = salida + convertido
+    }
+    retorna salida
+}
+
+// Normaliza "ext", ".ext", ".EXT" o "archivo.ext" a "ext" en minúscula.
+funcion _normalizar(s) {
+    sea t = _minusculas(s)
+    sea desde = 0
+    sea hasta = largo(t)
+    mientras desde < hasta && t[desde] == " " { desde = desde + 1 }
+    mientras hasta > desde && t[hasta - 1] == " " { hasta = hasta - 1 }
+    sea corte = -1
+    para i en desde..hasta { si t[i] == "." { corte = i } }
+    si corte >= 0 { desde = corte + 1 }
+    sea salida = ""
+    para i en desde..hasta { salida = salida + t[i] }
+    retorna salida
+}
+
+funcion tipo() { retorna "text/html" }
+funcion extension() { retorna "html" }
+funcion extensiones() { retorna ["html", "htm"] }
+funcion categoria() { retorna "web" }
+funcion category() { retorna "web" }
+funcion es_binario() { retorna falso }
+funcion es_texto() { retorna verdadero }
+funcion coincide_extension(s) {
+    sea e = _normalizar(s)
+    si largo(e) == 0 { retorna falso }
+    para x en extensiones() { si x == e { retorna verdadero } }
+    retorna falso
+}
+
+funcion tipo_principal() { retorna "text" }
+funcion subtipo() { retorna "html" }
+
+sea type = tipo
+sea main_type = tipo_principal
+sea subtype = subtipo
+sea extensions = extensiones
+sea is_binary = es_binario
+sea is_text = es_texto
+sea matches_extension = coincide_extension
+
+sea category = categoria
+
+prueba "tipo-mime-html" {
+    afirma tipo() == "text/html"
+    afirma type() == "text/html"
+    afirma extension() == "html"
+    afirma largo(extensiones()) == 2
+    afirma largo(extensions()) == 2
+    afirma extensiones()[0] == "html"
+    afirma extensions()[0] == "html"
+    afirma extensiones()[1] == "htm"
+    afirma extensions()[1] == "htm"
+    afirma categoria() == "web"
+    afirma category() == "web"
+    afirma es_binario() == falso
+    afirma is_binary() == falso
+    afirma es_texto() == verdadero
+    afirma is_text() == verdadero
+    afirma es_binario() != es_texto()
+    afirma coincide_extension("html")
+    afirma coincide_extension(".html")
+    afirma coincide_extension(".HTML")
+    afirma matches_extension("HTML")
+    afirma coincide_extension("archivo.html")
+    afirma coincide_extension("htm")
+    afirma coincide_extension(".htm")
+    afirma coincide_extension(".HTM")
+    afirma matches_extension("HTM")
+    afirma coincide_extension("archivo.htm")
+    afirma !coincide_extension("zzz")
+    afirma !coincide_extension(".zzz")
+    afirma !coincide_extension("")
+    afirma !coincide_extension(".")
+    afirma !matches_extension("ZZZ")
+    afirma tipo_principal() == "text"
+    afirma main_type() == "text"
+    afirma subtipo() == "html"
+    afirma subtype() == "html"
+    afirma coincide_extension(" .HTML ")
+}

@@ -1,0 +1,90 @@
+// brakvo:es
+// modulo: ordenamiento-rapido | quick-sort | funciones: ordenar=sort,descendente=sort_desc,esta_ordenado=is_sorted
+// Ordenamiento rapido (quick sort): particion de Lomuto con pivote central. Retorna lista nueva, no muta la entrada.
+
+funcion _copia(lista) {
+    sea salida = []
+    para x en lista { agregar(salida, x) }
+    retorna salida
+}
+funcion _antes(a, b, ascendente) {
+    si ascendente { retorna a < b }
+    retorna a > b
+}
+funcion _antes_o_igual(a, b, ascendente) {
+    si ascendente { retorna a <= b }
+    retorna a >= b
+}
+funcion _intercambiar(lista, i, j) {
+    sea temporal = lista[i]
+    lista[i] = lista[j]
+    lista[j] = temporal
+}
+funcion ordenar(lista) { retorna _ordenar_dir(lista, verdadero) }
+funcion descendente(lista) { retorna _ordenar_dir(lista, falso) }
+funcion esta_ordenado(lista) {
+    si largo(lista) <= 1 { retorna verdadero }
+    para i en 1..largo(lista) {
+        si lista[i] < lista[i - 1] { retorna falso }
+    }
+    retorna verdadero
+}
+funcion es_ordenado(lista) { retorna esta_ordenado(lista) }
+
+sea sort = ordenar
+sea sort_desc = descendente
+sea descending = descendente
+sea is_sorted = esta_ordenado
+
+// Rapido (quick sort) con particion de Lomuto sobre la copia: pivote central
+// movido al final, barrido que deja antes todo lo que va primero, recursion.
+funcion _particionar(salida, desde, hasta, ascendente) {
+    sea centro = entero((desde + hasta) / 2)
+    _intercambiar(salida, centro, hasta)
+    sea pivote = salida[hasta]
+    sea i = desde
+    para j en desde..hasta {
+        si _antes_o_igual(salida[j], pivote, ascendente) {
+            _intercambiar(salida, i, j)
+            i = i + 1
+        }
+    }
+    _intercambiar(salida, i, hasta)
+    retorna i
+}
+funcion _rapido(salida, desde, hasta, ascendente) {
+    si desde < hasta {
+        sea p = _particionar(salida, desde, hasta, ascendente)
+        _rapido(salida, desde, p - 1, ascendente)
+        _rapido(salida, p + 1, hasta, ascendente)
+    }
+}
+funcion _ordenar_dir(lista, ascendente) {
+    sea salida = _copia(lista)
+    _rapido(salida, 0, largo(salida) - 1, ascendente)
+    retorna salida
+}
+
+prueba "ordenamiento-rapido" {
+    sea datos = [5, 2, 9, 1, 7, 2, -3, 0]
+    afirma ordenar(datos) == [-3, 0, 1, 2, 2, 5, 7, 9]
+    afirma descendente(datos) == [9, 7, 5, 2, 2, 1, 0, -3]
+    afirma datos == [5, 2, 9, 1, 7, 2, -3, 0]
+    afirma ordenar([]) == []
+    afirma descendente([]) == []
+    afirma ordenar([4]) == [4]
+    afirma ordenar([3, 3, 3]) == [3, 3, 3]
+    afirma ordenar([1, 2, 3]) == [1, 2, 3]
+    afirma ordenar([3, 2, 1]) == [1, 2, 3]
+    afirma ordenar([2.5, -1.5, 2.5, 0.25]) == [-1.5, 0.25, 2.5, 2.5]
+    afirma descendente([2.5, -1.5, 0.25]) == [2.5, 0.25, -1.5]
+    afirma esta_ordenado([1, 2, 2, 9]) == verdadero
+    afirma esta_ordenado([]) == verdadero
+    afirma esta_ordenado([1, 9, 2]) == falso
+    afirma es_ordenado([1, 2]) == verdadero
+    afirma sort([2, 1]) == [1, 2]
+    afirma sort_desc([2, 1]) == [2, 1]
+    afirma descending([2, 1]) == [2, 1]
+    afirma is_sorted([1, 2]) == verdadero
+    afirma ordenar([10, -10, 5, 5, -10, 7, 0, 3, 3, 1]) == [-10, -10, 0, 1, 3, 3, 5, 5, 7, 10]
+}

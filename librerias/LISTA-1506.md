@@ -1,15 +1,15 @@
 # Lista priorizada de librerías Brakvo (claim 1,506)
 
-> **Estado real: 675 implementadas** (25 del editor tanda-01 + 25 tanda-02 + 25 tanda-03  + 100 tanda-04 + 100 tanda-05 + 100 tanda-06 + 100 tanda-07  + 100 tanda-08 + 100 tanda-09 en Brakvo puro).
+> **Estado real: 775 implementadas** (25 del editor tanda-01 + 25 tanda-02 + 25 tanda-03  + 100 tanda-04 + 100 tanda-05 + 100 tanda-06 + 100 tanda-07  + 100 tanda-08 + 100 tanda-09 + 100 tanda-10 en Brakvo puro).
 > Todo lo demás está **pendiente**, aunque `registro/catalogo.json` diga
 > `estado: "listo"` en sus 1,506 entradas: ese campo no prueba que el
 > módulo exista en el editor.
 
 - Catálogo (`registro/catalogo.json`): **1514** entradas.
-- Implementadas: **675** (tanda-01 editor 25 + tanda-02 Brakvo 25 + tanda-03 Brakvo 25 + tanda-04 Brakvo 100 + tanda-05 Brakvo 100 + tanda-06 Brakvo 100 + tanda-07 Brakvo 100 + tanda-08 Brakvo 100 + tanda-09 Brakvo 100), todas en el catálogo.
-- Pendientes del catálogo: **839**.
+- Implementadas: **775** (tanda-01 editor 25 + tanda-02 Brakvo 25 + tanda-03 Brakvo 25 + tanda-04 Brakvo 100 + tanda-05 Brakvo 100 + tanda-06 Brakvo 100 + tanda-07 Brakvo 100 + tanda-08 Brakvo 100 + tanda-09 Brakvo 100 + tanda-10 Brakvo 100), todas en el catálogo.
+- Pendientes del catálogo: **739**.
 - Filas únicas en esta lista: **1514**
-  (675 + 839); la meta anunciada sigue siendo 1,506.
+  (775 + 739); la meta anunciada sigue siendo 1,506.
 - Prioridad: primero la tanda-01 en orden del editor; después el resto
   del catálogo en su orden original, agrupado en tandas (25, 25, 25 y luego 100).
 - Regenerar: `node librerias/generar-lista.mjs` · Datos: `LISTA-1506.json`
@@ -692,106 +692,106 @@
 | 673 | `validador-isin` | `isin-validator` | Datos | Validador de ISIN: comprobar dígito/formato, limpiar y formatear. | implementada-tanda-09 | tanda-09 | 665 |
 | 674 | `validador-ean-8` | `ean-8-validator` | Datos | Validador de EAN-8: comprobar dígito/formato, limpiar y formatear. | implementada-tanda-09 | tanda-09 | 666 |
 | 675 | `validador-doi` | `doi-validator` | Datos | Validador de DOI: comprobar dígito/formato, limpiar y formatear. | implementada-tanda-09 | tanda-09 | 667 |
-| 676 | `validador-orcid` | `orcid-validator` | Datos | Validador de ORCID: comprobar dígito/formato, limpiar y formatear. | pendiente | tanda-10 | 668 |
-| 677 | `ordenamiento-burbuja` | `bubble-sort` | Datos | Ordenamiento por burbuja: ordenar ascendente, descendente y comprobar si ya está ordenado. | pendiente | tanda-10 | 669 |
-| 678 | `ordenamiento-insercion` | `insertion-sort` | Datos | Ordenamiento por inserción: ordenar ascendente, descendente y comprobar si ya está ordenado. | pendiente | tanda-10 | 670 |
-| 679 | `ordenamiento-seleccion` | `selection-sort` | Datos | Ordenamiento por selección: ordenar ascendente, descendente y comprobar si ya está ordenado. | pendiente | tanda-10 | 671 |
-| 680 | `ordenamiento-mezcla` | `merge-sort` | Datos | Ordenamiento por mezcla (merge): ordenar ascendente, descendente y comprobar si ya está ordenado. | pendiente | tanda-10 | 672 |
-| 681 | `ordenamiento-rapido` | `quick-sort` | Datos | Ordenamiento por rápido (quick): ordenar ascendente, descendente y comprobar si ya está ordenado. | pendiente | tanda-10 | 673 |
-| 682 | `ordenamiento-monticulo` | `heap-sort` | Datos | Ordenamiento por montículo (heap): ordenar ascendente, descendente y comprobar si ya está ordenado. | pendiente | tanda-10 | 674 |
-| 683 | `ordenamiento-concha` | `shell-sort` | Datos | Ordenamiento por concha (Shell): ordenar ascendente, descendente y comprobar si ya está ordenado. | pendiente | tanda-10 | 675 |
-| 684 | `ordenamiento-conteo` | `counting-sort` | Datos | Ordenamiento por conteo (enteros no negativos): ordenar ascendente, descendente y comprobar si ya está ordenado. | pendiente | tanda-10 | 676 |
-| 685 | `ordenamiento-radix` | `radix-sort` | Datos | Ordenamiento por radix (enteros no negativos): ordenar ascendente, descendente y comprobar si ya está ordenado. | pendiente | tanda-10 | 677 |
-| 686 | `ordenamiento-cubetas` | `bucket-sort` | Datos | Ordenamiento por cubetas: ordenar ascendente, descendente y comprobar si ya está ordenado. | pendiente | tanda-10 | 678 |
-| 687 | `ordenamiento-gnomo` | `gnome-sort` | Datos | Ordenamiento por gnomo: ordenar ascendente, descendente y comprobar si ya está ordenado. | pendiente | tanda-10 | 679 |
-| 688 | `ordenamiento-coctel` | `cocktail-sort` | Datos | Ordenamiento por cóctel (burbuja bidireccional): ordenar ascendente, descendente y comprobar si ya está ordenado. | pendiente | tanda-10 | 680 |
-| 689 | `ordenamiento-peine` | `comb-sort` | Datos | Ordenamiento por peine (comb): ordenar ascendente, descendente y comprobar si ya está ordenado. | pendiente | tanda-10 | 681 |
-| 690 | `ordenamiento-panqueque` | `pancake-sort` | Datos | Ordenamiento por panqueque (volteos de prefijo): ordenar ascendente, descendente y comprobar si ya está ordenado. | pendiente | tanda-10 | 682 |
-| 691 | `busqueda-lineal` | `linear-search` | Datos | Búsqueda lineal (cualquier lista): buscar índice, comprobar si contiene y contar apariciones. | pendiente | tanda-10 | 683 |
-| 692 | `busqueda-binaria` | `binary-search` | Datos | Búsqueda binaria (lista ordenada): buscar índice, comprobar si contiene y contar apariciones. | pendiente | tanda-10 | 684 |
-| 693 | `busqueda-salto` | `jump-search` | Datos | Búsqueda por salto (lista ordenada): buscar índice, comprobar si contiene y contar apariciones. | pendiente | tanda-10 | 685 |
-| 694 | `busqueda-interpolacion` | `interpolation-search` | Datos | Búsqueda por interpolación (lista ordenada): buscar índice, comprobar si contiene y contar apariciones. | pendiente | tanda-10 | 686 |
-| 695 | `busqueda-exponencial` | `exponential-search` | Datos | Búsqueda exponencial (lista ordenada): buscar índice, comprobar si contiene y contar apariciones. | pendiente | tanda-10 | 687 |
-| 696 | `busqueda-fibonacci` | `fibonacci-search` | Datos | Búsqueda Fibonacci (lista ordenada): buscar índice, comprobar si contiene y contar apariciones. | pendiente | tanda-10 | 688 |
-| 697 | `busqueda-ternaria` | `ternary-search` | Datos | Búsqueda ternaria (lista ordenada): buscar índice, comprobar si contiene y contar apariciones. | pendiente | tanda-10 | 689 |
-| 698 | `busqueda-centinela` | `sentinel-search` | Datos | Búsqueda con centinela (cualquier lista): buscar índice, comprobar si contiene y contar apariciones. | pendiente | tanda-10 | 690 |
-| 699 | `crc-32` | `crc32-checksum` | Datos | Suma de verificación CRC-32 (IEEE): calcular, en hexadecimal y verificar. | pendiente | tanda-10 | 691 |
-| 700 | `crc-16` | `crc16-checksum` | Datos | Suma de verificación CRC-16/CCITT-FALSE: calcular, en hexadecimal y verificar. | pendiente | tanda-10 | 692 |
-| 701 | `adler-32` | `adler32-checksum` | Datos | Suma de verificación Adler-32: calcular, en hexadecimal y verificar. | pendiente | tanda-10 | 693 |
-| 702 | `fnv1a-32` | `fnv1a-32-checksum` | Datos | Suma de verificación FNV-1a de 32 bits: calcular, en hexadecimal y verificar. | pendiente | tanda-10 | 694 |
-| 703 | `fnv1-32` | `fnv1-32-checksum` | Datos | Suma de verificación FNV-1 de 32 bits: calcular, en hexadecimal y verificar. | pendiente | tanda-10 | 695 |
-| 704 | `djb2` | `djb2-checksum` | Datos | Suma de verificación djb2: calcular, en hexadecimal y verificar. | pendiente | tanda-10 | 696 |
-| 705 | `sdbm` | `sdbm-checksum` | Datos | Suma de verificación sdbm: calcular, en hexadecimal y verificar. | pendiente | tanda-10 | 697 |
-| 706 | `jenkins` | `jenkins-checksum` | Datos | Suma de verificación Jenkins one-at-a-time: calcular, en hexadecimal y verificar. | pendiente | tanda-10 | 698 |
-| 707 | `murmur3-32` | `murmur3-32-checksum` | Datos | Suma de verificación MurmurHash3 de 32 bits (semilla 0): calcular, en hexadecimal y verificar. | pendiente | tanda-10 | 699 |
-| 708 | `fletcher-16` | `fletcher16-checksum` | Datos | Suma de verificación Fletcher-16: calcular, en hexadecimal y verificar. | pendiente | tanda-10 | 700 |
-| 709 | `xxhash-32` | `xxhash32-checksum` | Datos | Suma de verificación xxHash de 32 bits (semilla 0): calcular, en hexadecimal y verificar. | pendiente | tanda-10 | 701 |
-| 710 | `fecha-americana` | `american-date-format` | Datos | Formato de fecha/hora americana MM/DD/AAAA: formatear desde ISO, analizar de vuelta y validar. | pendiente | tanda-10 | 702 |
-| 711 | `fecha-europea` | `european-date-format` | Datos | Formato de fecha/hora europea DD/MM/AAAA: formatear desde ISO, analizar de vuelta y validar. | pendiente | tanda-10 | 703 |
-| 712 | `fecha-larga` | `long-date-format` | Datos | Formato de fecha/hora larga en español: formatear desde ISO, analizar de vuelta y validar. | pendiente | tanda-10 | 704 |
-| 713 | `fecha-rfc-2822` | `rfc-2822-date-format` | Datos | Formato de fecha/hora RFC 2822 (correo): formatear desde ISO, analizar de vuelta y validar. | pendiente | tanda-10 | 705 |
-| 714 | `fecha-unix` | `unix-timestamp-format` | Datos | Formato de fecha/hora marca Unix (segundos desde 1970): formatear desde ISO, analizar de vuelta y validar. | pendiente | tanda-10 | 706 |
-| 715 | `fecha-juliana` | `julian-date-format` | Datos | Formato de fecha/hora día juliano (JDN): formatear desde ISO, analizar de vuelta y validar. | pendiente | tanda-10 | 707 |
-| 716 | `fecha-ordinal` | `ordinal-date-format` | Datos | Formato de fecha/hora ordinal AAAA-DDD: formatear desde ISO, analizar de vuelta y validar. | pendiente | tanda-10 | 708 |
-| 717 | `hora-12-horas` | `twelve-hour-time-format` | Datos | Formato de fecha/hora hora de 12 horas: formatear desde ISO, analizar de vuelta y validar. | pendiente | tanda-10 | 709 |
-| 718 | `semana-iso` | `iso-week-date-format` | Datos | Formato de fecha/hora semana ISO AAAA-Wss-d: formatear desde ISO, analizar de vuelta y validar. | pendiente | tanda-10 | 710 |
-| 719 | `etiqueta-enlace` | `link-tag` | Web y apps | Componente HTML <a> (enlace) con escapado seguro de texto y atributos. | pendiente | tanda-10 | 711 |
-| 720 | `etiqueta-imagen` | `image-tag` | Web y apps | Componente HTML <img> (imagen) con escapado seguro de texto y atributos. | pendiente | tanda-10 | 712 |
-| 721 | `etiqueta-boton` | `button-tag` | Web y apps | Componente HTML <button> (botón) con escapado seguro de texto y atributos. | pendiente | tanda-10 | 713 |
-| 722 | `etiqueta-entrada` | `input-tag` | Web y apps | Componente HTML <input> (entrada de texto) con escapado seguro de texto y atributos. | pendiente | tanda-10 | 714 |
-| 723 | `etiqueta-formulario` | `form-tag` | Web y apps | Componente HTML <form> (formulario) con escapado seguro de texto y atributos. | pendiente | tanda-10 | 715 |
-| 724 | `etiqueta-tabla` | `table-tag` | Web y apps | Componente HTML <table> (tabla) con escapado seguro de texto y atributos. | pendiente | tanda-10 | 716 |
-| 725 | `etiqueta-lista` | `list-tag` | Web y apps | Componente HTML <ul> (lista sin orden) con escapado seguro de texto y atributos. | pendiente | tanda-10 | 717 |
-| 726 | `etiqueta-lista-ordenada` | `ordered-list-tag` | Web y apps | Componente HTML <ol> (lista ordenada) con escapado seguro de texto y atributos. | pendiente | tanda-10 | 718 |
-| 727 | `etiqueta-titulo` | `heading-tag` | Web y apps | Componente HTML <h2> (título h2) con escapado seguro de texto y atributos. | pendiente | tanda-10 | 719 |
-| 728 | `etiqueta-parrafo` | `paragraph-tag` | Web y apps | Componente HTML <p> (párrafo) con escapado seguro de texto y atributos. | pendiente | tanda-10 | 720 |
-| 729 | `etiqueta-division` | `division-tag` | Web y apps | Componente HTML <div> (división) con escapado seguro de texto y atributos. | pendiente | tanda-10 | 721 |
-| 730 | `etiqueta-seccion` | `section-tag` | Web y apps | Componente HTML <section> (sección) con escapado seguro de texto y atributos. | pendiente | tanda-10 | 722 |
-| 731 | `etiqueta-articulo` | `article-tag` | Web y apps | Componente HTML <article> (artículo) con escapado seguro de texto y atributos. | pendiente | tanda-10 | 723 |
-| 732 | `etiqueta-encabezado-pagina` | `page-header-tag` | Web y apps | Componente HTML <header> (encabezado de página) con escapado seguro de texto y atributos. | pendiente | tanda-10 | 724 |
-| 733 | `etiqueta-pie-pagina` | `page-footer-tag` | Web y apps | Componente HTML <footer> (pie de página) con escapado seguro de texto y atributos. | pendiente | tanda-10 | 725 |
-| 734 | `etiqueta-navegacion` | `navigation-tag` | Web y apps | Componente HTML <nav> (navegación) con escapado seguro de texto y atributos. | pendiente | tanda-10 | 726 |
-| 735 | `etiqueta-principal` | `main-tag` | Web y apps | Componente HTML <main> (contenido principal) con escapado seguro de texto y atributos. | pendiente | tanda-10 | 727 |
-| 736 | `etiqueta-lateral` | `aside-tag` | Web y apps | Componente HTML <aside> (contenido lateral) con escapado seguro de texto y atributos. | pendiente | tanda-10 | 728 |
-| 737 | `etiqueta-figura` | `figure-tag` | Web y apps | Componente HTML <figure> (figura) con escapado seguro de texto y atributos. | pendiente | tanda-10 | 729 |
-| 738 | `etiqueta-video` | `video-tag` | Web y apps | Componente HTML <video> (video) con escapado seguro de texto y atributos. | pendiente | tanda-10 | 730 |
-| 739 | `etiqueta-audio` | `audio-tag` | Web y apps | Componente HTML <audio> (audio) con escapado seguro de texto y atributos. | pendiente | tanda-10 | 731 |
-| 740 | `etiqueta-lienzo` | `canvas-tag` | Web y apps | Componente HTML <canvas> (lienzo) con escapado seguro de texto y atributos. | pendiente | tanda-10 | 732 |
-| 741 | `etiqueta-seleccion` | `select-tag` | Web y apps | Componente HTML <select> (selección) con escapado seguro de texto y atributos. | pendiente | tanda-10 | 733 |
-| 742 | `etiqueta-area-texto` | `textarea-tag` | Web y apps | Componente HTML <textarea> (área de texto) con escapado seguro de texto y atributos. | pendiente | tanda-10 | 734 |
-| 743 | `estado-http-200` | `http-status-200` | Web y apps | Estado HTTP 200 OK: mensaje ES/EN, clase, éxito y si conviene reintentar. | pendiente | tanda-10 | 735 |
-| 744 | `estado-http-201` | `http-status-201` | Web y apps | Estado HTTP 201 Creado: mensaje ES/EN, clase, éxito y si conviene reintentar. | pendiente | tanda-10 | 736 |
-| 745 | `estado-http-204` | `http-status-204` | Web y apps | Estado HTTP 204 Sin contenido: mensaje ES/EN, clase, éxito y si conviene reintentar. | pendiente | tanda-10 | 737 |
-| 746 | `estado-http-301` | `http-status-301` | Web y apps | Estado HTTP 301 Movido permanentemente: mensaje ES/EN, clase, éxito y si conviene reintentar. | pendiente | tanda-10 | 738 |
-| 747 | `estado-http-302` | `http-status-302` | Web y apps | Estado HTTP 302 Encontrado: mensaje ES/EN, clase, éxito y si conviene reintentar. | pendiente | tanda-10 | 739 |
-| 748 | `estado-http-304` | `http-status-304` | Web y apps | Estado HTTP 304 No modificado: mensaje ES/EN, clase, éxito y si conviene reintentar. | pendiente | tanda-10 | 740 |
-| 749 | `estado-http-308` | `http-status-308` | Web y apps | Estado HTTP 308 Redirección permanente: mensaje ES/EN, clase, éxito y si conviene reintentar. | pendiente | tanda-10 | 741 |
-| 750 | `estado-http-400` | `http-status-400` | Web y apps | Estado HTTP 400 Solicitud incorrecta: mensaje ES/EN, clase, éxito y si conviene reintentar. | pendiente | tanda-10 | 742 |
-| 751 | `estado-http-401` | `http-status-401` | Web y apps | Estado HTTP 401 No autorizado: mensaje ES/EN, clase, éxito y si conviene reintentar. | pendiente | tanda-10 | 743 |
-| 752 | `estado-http-403` | `http-status-403` | Web y apps | Estado HTTP 403 Prohibido: mensaje ES/EN, clase, éxito y si conviene reintentar. | pendiente | tanda-10 | 744 |
-| 753 | `estado-http-404` | `http-status-404` | Web y apps | Estado HTTP 404 No encontrado: mensaje ES/EN, clase, éxito y si conviene reintentar. | pendiente | tanda-10 | 745 |
-| 754 | `estado-http-405` | `http-status-405` | Web y apps | Estado HTTP 405 Método no permitido: mensaje ES/EN, clase, éxito y si conviene reintentar. | pendiente | tanda-10 | 746 |
-| 755 | `estado-http-409` | `http-status-409` | Web y apps | Estado HTTP 409 Conflicto: mensaje ES/EN, clase, éxito y si conviene reintentar. | pendiente | tanda-10 | 747 |
-| 756 | `estado-http-418` | `http-status-418` | Web y apps | Estado HTTP 418 Soy una tetera: mensaje ES/EN, clase, éxito y si conviene reintentar. | pendiente | tanda-10 | 748 |
-| 757 | `estado-http-422` | `http-status-422` | Web y apps | Estado HTTP 422 Entidad no procesable: mensaje ES/EN, clase, éxito y si conviene reintentar. | pendiente | tanda-10 | 749 |
-| 758 | `estado-http-429` | `http-status-429` | Web y apps | Estado HTTP 429 Demasiadas solicitudes: mensaje ES/EN, clase, éxito y si conviene reintentar. | pendiente | tanda-10 | 750 |
-| 759 | `estado-http-500` | `http-status-500` | Web y apps | Estado HTTP 500 Error interno del servidor: mensaje ES/EN, clase, éxito y si conviene reintentar. | pendiente | tanda-10 | 751 |
-| 760 | `estado-http-502` | `http-status-502` | Web y apps | Estado HTTP 502 Puerta de enlace incorrecta: mensaje ES/EN, clase, éxito y si conviene reintentar. | pendiente | tanda-10 | 752 |
-| 761 | `estado-http-503` | `http-status-503` | Web y apps | Estado HTTP 503 Servicio no disponible: mensaje ES/EN, clase, éxito y si conviene reintentar. | pendiente | tanda-10 | 753 |
-| 762 | `estado-http-504` | `http-status-504` | Web y apps | Estado HTTP 504 Tiempo de espera agotado: mensaje ES/EN, clase, éxito y si conviene reintentar. | pendiente | tanda-10 | 754 |
-| 763 | `tipo-mime-html` | `mime-type-html` | Web y apps | Tipo MIME text/html: extensiones, categoría y si es binario. | pendiente | tanda-10 | 755 |
-| 764 | `tipo-mime-css` | `mime-type-css` | Web y apps | Tipo MIME text/css: extensiones, categoría y si es binario. | pendiente | tanda-10 | 756 |
-| 765 | `tipo-mime-javascript` | `mime-type-javascript` | Web y apps | Tipo MIME text/javascript: extensiones, categoría y si es binario. | pendiente | tanda-10 | 757 |
-| 766 | `tipo-mime-json` | `mime-type-json` | Web y apps | Tipo MIME application/json: extensiones, categoría y si es binario. | pendiente | tanda-10 | 758 |
-| 767 | `tipo-mime-png` | `mime-type-png` | Web y apps | Tipo MIME image/png: extensiones, categoría y si es binario. | pendiente | tanda-10 | 759 |
-| 768 | `tipo-mime-jpeg` | `mime-type-jpeg` | Web y apps | Tipo MIME image/jpeg: extensiones, categoría y si es binario. | pendiente | tanda-10 | 760 |
-| 769 | `tipo-mime-gif` | `mime-type-gif` | Web y apps | Tipo MIME image/gif: extensiones, categoría y si es binario. | pendiente | tanda-10 | 761 |
-| 770 | `tipo-mime-svg` | `mime-type-svg` | Web y apps | Tipo MIME image/svg+xml: extensiones, categoría y si es binario. | pendiente | tanda-10 | 762 |
-| 771 | `tipo-mime-webp` | `mime-type-webp` | Web y apps | Tipo MIME image/webp: extensiones, categoría y si es binario. | pendiente | tanda-10 | 763 |
-| 772 | `tipo-mime-pdf` | `mime-type-pdf` | Web y apps | Tipo MIME application/pdf: extensiones, categoría y si es binario. | pendiente | tanda-10 | 764 |
-| 773 | `tipo-mime-texto` | `mime-type-texto` | Web y apps | Tipo MIME text/plain: extensiones, categoría y si es binario. | pendiente | tanda-10 | 765 |
-| 774 | `tipo-mime-csv` | `mime-type-csv` | Web y apps | Tipo MIME text/csv: extensiones, categoría y si es binario. | pendiente | tanda-10 | 766 |
-| 775 | `tipo-mime-xml` | `mime-type-xml` | Web y apps | Tipo MIME application/xml: extensiones, categoría y si es binario. | pendiente | tanda-10 | 767 |
+| 676 | `validador-orcid` | `orcid-validator` | Datos | Validador de ORCID: comprobar dígito/formato, limpiar y formatear. | implementada-tanda-10 | tanda-10 | 668 |
+| 677 | `ordenamiento-burbuja` | `bubble-sort` | Datos | Ordenamiento por burbuja: ordenar ascendente, descendente y comprobar si ya está ordenado. | implementada-tanda-10 | tanda-10 | 669 |
+| 678 | `ordenamiento-insercion` | `insertion-sort` | Datos | Ordenamiento por inserción: ordenar ascendente, descendente y comprobar si ya está ordenado. | implementada-tanda-10 | tanda-10 | 670 |
+| 679 | `ordenamiento-seleccion` | `selection-sort` | Datos | Ordenamiento por selección: ordenar ascendente, descendente y comprobar si ya está ordenado. | implementada-tanda-10 | tanda-10 | 671 |
+| 680 | `ordenamiento-mezcla` | `merge-sort` | Datos | Ordenamiento por mezcla (merge): ordenar ascendente, descendente y comprobar si ya está ordenado. | implementada-tanda-10 | tanda-10 | 672 |
+| 681 | `ordenamiento-rapido` | `quick-sort` | Datos | Ordenamiento por rápido (quick): ordenar ascendente, descendente y comprobar si ya está ordenado. | implementada-tanda-10 | tanda-10 | 673 |
+| 682 | `ordenamiento-monticulo` | `heap-sort` | Datos | Ordenamiento por montículo (heap): ordenar ascendente, descendente y comprobar si ya está ordenado. | implementada-tanda-10 | tanda-10 | 674 |
+| 683 | `ordenamiento-concha` | `shell-sort` | Datos | Ordenamiento por concha (Shell): ordenar ascendente, descendente y comprobar si ya está ordenado. | implementada-tanda-10 | tanda-10 | 675 |
+| 684 | `ordenamiento-conteo` | `counting-sort` | Datos | Ordenamiento por conteo (enteros no negativos): ordenar ascendente, descendente y comprobar si ya está ordenado. | implementada-tanda-10 | tanda-10 | 676 |
+| 685 | `ordenamiento-radix` | `radix-sort` | Datos | Ordenamiento por radix (enteros no negativos): ordenar ascendente, descendente y comprobar si ya está ordenado. | implementada-tanda-10 | tanda-10 | 677 |
+| 686 | `ordenamiento-cubetas` | `bucket-sort` | Datos | Ordenamiento por cubetas: ordenar ascendente, descendente y comprobar si ya está ordenado. | implementada-tanda-10 | tanda-10 | 678 |
+| 687 | `ordenamiento-gnomo` | `gnome-sort` | Datos | Ordenamiento por gnomo: ordenar ascendente, descendente y comprobar si ya está ordenado. | implementada-tanda-10 | tanda-10 | 679 |
+| 688 | `ordenamiento-coctel` | `cocktail-sort` | Datos | Ordenamiento por cóctel (burbuja bidireccional): ordenar ascendente, descendente y comprobar si ya está ordenado. | implementada-tanda-10 | tanda-10 | 680 |
+| 689 | `ordenamiento-peine` | `comb-sort` | Datos | Ordenamiento por peine (comb): ordenar ascendente, descendente y comprobar si ya está ordenado. | implementada-tanda-10 | tanda-10 | 681 |
+| 690 | `ordenamiento-panqueque` | `pancake-sort` | Datos | Ordenamiento por panqueque (volteos de prefijo): ordenar ascendente, descendente y comprobar si ya está ordenado. | implementada-tanda-10 | tanda-10 | 682 |
+| 691 | `busqueda-lineal` | `linear-search` | Datos | Búsqueda lineal (cualquier lista): buscar índice, comprobar si contiene y contar apariciones. | implementada-tanda-10 | tanda-10 | 683 |
+| 692 | `busqueda-binaria` | `binary-search` | Datos | Búsqueda binaria (lista ordenada): buscar índice, comprobar si contiene y contar apariciones. | implementada-tanda-10 | tanda-10 | 684 |
+| 693 | `busqueda-salto` | `jump-search` | Datos | Búsqueda por salto (lista ordenada): buscar índice, comprobar si contiene y contar apariciones. | implementada-tanda-10 | tanda-10 | 685 |
+| 694 | `busqueda-interpolacion` | `interpolation-search` | Datos | Búsqueda por interpolación (lista ordenada): buscar índice, comprobar si contiene y contar apariciones. | implementada-tanda-10 | tanda-10 | 686 |
+| 695 | `busqueda-exponencial` | `exponential-search` | Datos | Búsqueda exponencial (lista ordenada): buscar índice, comprobar si contiene y contar apariciones. | implementada-tanda-10 | tanda-10 | 687 |
+| 696 | `busqueda-fibonacci` | `fibonacci-search` | Datos | Búsqueda Fibonacci (lista ordenada): buscar índice, comprobar si contiene y contar apariciones. | implementada-tanda-10 | tanda-10 | 688 |
+| 697 | `busqueda-ternaria` | `ternary-search` | Datos | Búsqueda ternaria (lista ordenada): buscar índice, comprobar si contiene y contar apariciones. | implementada-tanda-10 | tanda-10 | 689 |
+| 698 | `busqueda-centinela` | `sentinel-search` | Datos | Búsqueda con centinela (cualquier lista): buscar índice, comprobar si contiene y contar apariciones. | implementada-tanda-10 | tanda-10 | 690 |
+| 699 | `crc-32` | `crc32-checksum` | Datos | Suma de verificación CRC-32 (IEEE): calcular, en hexadecimal y verificar. | implementada-tanda-10 | tanda-10 | 691 |
+| 700 | `crc-16` | `crc16-checksum` | Datos | Suma de verificación CRC-16/CCITT-FALSE: calcular, en hexadecimal y verificar. | implementada-tanda-10 | tanda-10 | 692 |
+| 701 | `adler-32` | `adler32-checksum` | Datos | Suma de verificación Adler-32: calcular, en hexadecimal y verificar. | implementada-tanda-10 | tanda-10 | 693 |
+| 702 | `fnv1a-32` | `fnv1a-32-checksum` | Datos | Suma de verificación FNV-1a de 32 bits: calcular, en hexadecimal y verificar. | implementada-tanda-10 | tanda-10 | 694 |
+| 703 | `fnv1-32` | `fnv1-32-checksum` | Datos | Suma de verificación FNV-1 de 32 bits: calcular, en hexadecimal y verificar. | implementada-tanda-10 | tanda-10 | 695 |
+| 704 | `djb2` | `djb2-checksum` | Datos | Suma de verificación djb2: calcular, en hexadecimal y verificar. | implementada-tanda-10 | tanda-10 | 696 |
+| 705 | `sdbm` | `sdbm-checksum` | Datos | Suma de verificación sdbm: calcular, en hexadecimal y verificar. | implementada-tanda-10 | tanda-10 | 697 |
+| 706 | `jenkins` | `jenkins-checksum` | Datos | Suma de verificación Jenkins one-at-a-time: calcular, en hexadecimal y verificar. | implementada-tanda-10 | tanda-10 | 698 |
+| 707 | `murmur3-32` | `murmur3-32-checksum` | Datos | Suma de verificación MurmurHash3 de 32 bits (semilla 0): calcular, en hexadecimal y verificar. | implementada-tanda-10 | tanda-10 | 699 |
+| 708 | `fletcher-16` | `fletcher16-checksum` | Datos | Suma de verificación Fletcher-16: calcular, en hexadecimal y verificar. | implementada-tanda-10 | tanda-10 | 700 |
+| 709 | `xxhash-32` | `xxhash32-checksum` | Datos | Suma de verificación xxHash de 32 bits (semilla 0): calcular, en hexadecimal y verificar. | implementada-tanda-10 | tanda-10 | 701 |
+| 710 | `fecha-americana` | `american-date-format` | Datos | Formato de fecha/hora americana MM/DD/AAAA: formatear desde ISO, analizar de vuelta y validar. | implementada-tanda-10 | tanda-10 | 702 |
+| 711 | `fecha-europea` | `european-date-format` | Datos | Formato de fecha/hora europea DD/MM/AAAA: formatear desde ISO, analizar de vuelta y validar. | implementada-tanda-10 | tanda-10 | 703 |
+| 712 | `fecha-larga` | `long-date-format` | Datos | Formato de fecha/hora larga en español: formatear desde ISO, analizar de vuelta y validar. | implementada-tanda-10 | tanda-10 | 704 |
+| 713 | `fecha-rfc-2822` | `rfc-2822-date-format` | Datos | Formato de fecha/hora RFC 2822 (correo): formatear desde ISO, analizar de vuelta y validar. | implementada-tanda-10 | tanda-10 | 705 |
+| 714 | `fecha-unix` | `unix-timestamp-format` | Datos | Formato de fecha/hora marca Unix (segundos desde 1970): formatear desde ISO, analizar de vuelta y validar. | implementada-tanda-10 | tanda-10 | 706 |
+| 715 | `fecha-juliana` | `julian-date-format` | Datos | Formato de fecha/hora día juliano (JDN): formatear desde ISO, analizar de vuelta y validar. | implementada-tanda-10 | tanda-10 | 707 |
+| 716 | `fecha-ordinal` | `ordinal-date-format` | Datos | Formato de fecha/hora ordinal AAAA-DDD: formatear desde ISO, analizar de vuelta y validar. | implementada-tanda-10 | tanda-10 | 708 |
+| 717 | `hora-12-horas` | `twelve-hour-time-format` | Datos | Formato de fecha/hora hora de 12 horas: formatear desde ISO, analizar de vuelta y validar. | implementada-tanda-10 | tanda-10 | 709 |
+| 718 | `semana-iso` | `iso-week-date-format` | Datos | Formato de fecha/hora semana ISO AAAA-Wss-d: formatear desde ISO, analizar de vuelta y validar. | implementada-tanda-10 | tanda-10 | 710 |
+| 719 | `etiqueta-enlace` | `link-tag` | Web y apps | Componente HTML <a> (enlace) con escapado seguro de texto y atributos. | implementada-tanda-10 | tanda-10 | 711 |
+| 720 | `etiqueta-imagen` | `image-tag` | Web y apps | Componente HTML <img> (imagen) con escapado seguro de texto y atributos. | implementada-tanda-10 | tanda-10 | 712 |
+| 721 | `etiqueta-boton` | `button-tag` | Web y apps | Componente HTML <button> (botón) con escapado seguro de texto y atributos. | implementada-tanda-10 | tanda-10 | 713 |
+| 722 | `etiqueta-entrada` | `input-tag` | Web y apps | Componente HTML <input> (entrada de texto) con escapado seguro de texto y atributos. | implementada-tanda-10 | tanda-10 | 714 |
+| 723 | `etiqueta-formulario` | `form-tag` | Web y apps | Componente HTML <form> (formulario) con escapado seguro de texto y atributos. | implementada-tanda-10 | tanda-10 | 715 |
+| 724 | `etiqueta-tabla` | `table-tag` | Web y apps | Componente HTML <table> (tabla) con escapado seguro de texto y atributos. | implementada-tanda-10 | tanda-10 | 716 |
+| 725 | `etiqueta-lista` | `list-tag` | Web y apps | Componente HTML <ul> (lista sin orden) con escapado seguro de texto y atributos. | implementada-tanda-10 | tanda-10 | 717 |
+| 726 | `etiqueta-lista-ordenada` | `ordered-list-tag` | Web y apps | Componente HTML <ol> (lista ordenada) con escapado seguro de texto y atributos. | implementada-tanda-10 | tanda-10 | 718 |
+| 727 | `etiqueta-titulo` | `heading-tag` | Web y apps | Componente HTML <h2> (título h2) con escapado seguro de texto y atributos. | implementada-tanda-10 | tanda-10 | 719 |
+| 728 | `etiqueta-parrafo` | `paragraph-tag` | Web y apps | Componente HTML <p> (párrafo) con escapado seguro de texto y atributos. | implementada-tanda-10 | tanda-10 | 720 |
+| 729 | `etiqueta-division` | `division-tag` | Web y apps | Componente HTML <div> (división) con escapado seguro de texto y atributos. | implementada-tanda-10 | tanda-10 | 721 |
+| 730 | `etiqueta-seccion` | `section-tag` | Web y apps | Componente HTML <section> (sección) con escapado seguro de texto y atributos. | implementada-tanda-10 | tanda-10 | 722 |
+| 731 | `etiqueta-articulo` | `article-tag` | Web y apps | Componente HTML <article> (artículo) con escapado seguro de texto y atributos. | implementada-tanda-10 | tanda-10 | 723 |
+| 732 | `etiqueta-encabezado-pagina` | `page-header-tag` | Web y apps | Componente HTML <header> (encabezado de página) con escapado seguro de texto y atributos. | implementada-tanda-10 | tanda-10 | 724 |
+| 733 | `etiqueta-pie-pagina` | `page-footer-tag` | Web y apps | Componente HTML <footer> (pie de página) con escapado seguro de texto y atributos. | implementada-tanda-10 | tanda-10 | 725 |
+| 734 | `etiqueta-navegacion` | `navigation-tag` | Web y apps | Componente HTML <nav> (navegación) con escapado seguro de texto y atributos. | implementada-tanda-10 | tanda-10 | 726 |
+| 735 | `etiqueta-principal` | `main-tag` | Web y apps | Componente HTML <main> (contenido principal) con escapado seguro de texto y atributos. | implementada-tanda-10 | tanda-10 | 727 |
+| 736 | `etiqueta-lateral` | `aside-tag` | Web y apps | Componente HTML <aside> (contenido lateral) con escapado seguro de texto y atributos. | implementada-tanda-10 | tanda-10 | 728 |
+| 737 | `etiqueta-figura` | `figure-tag` | Web y apps | Componente HTML <figure> (figura) con escapado seguro de texto y atributos. | implementada-tanda-10 | tanda-10 | 729 |
+| 738 | `etiqueta-video` | `video-tag` | Web y apps | Componente HTML <video> (video) con escapado seguro de texto y atributos. | implementada-tanda-10 | tanda-10 | 730 |
+| 739 | `etiqueta-audio` | `audio-tag` | Web y apps | Componente HTML <audio> (audio) con escapado seguro de texto y atributos. | implementada-tanda-10 | tanda-10 | 731 |
+| 740 | `etiqueta-lienzo` | `canvas-tag` | Web y apps | Componente HTML <canvas> (lienzo) con escapado seguro de texto y atributos. | implementada-tanda-10 | tanda-10 | 732 |
+| 741 | `etiqueta-seleccion` | `select-tag` | Web y apps | Componente HTML <select> (selección) con escapado seguro de texto y atributos. | implementada-tanda-10 | tanda-10 | 733 |
+| 742 | `etiqueta-area-texto` | `textarea-tag` | Web y apps | Componente HTML <textarea> (área de texto) con escapado seguro de texto y atributos. | implementada-tanda-10 | tanda-10 | 734 |
+| 743 | `estado-http-200` | `http-status-200` | Web y apps | Estado HTTP 200 OK: mensaje ES/EN, clase, éxito y si conviene reintentar. | implementada-tanda-10 | tanda-10 | 735 |
+| 744 | `estado-http-201` | `http-status-201` | Web y apps | Estado HTTP 201 Creado: mensaje ES/EN, clase, éxito y si conviene reintentar. | implementada-tanda-10 | tanda-10 | 736 |
+| 745 | `estado-http-204` | `http-status-204` | Web y apps | Estado HTTP 204 Sin contenido: mensaje ES/EN, clase, éxito y si conviene reintentar. | implementada-tanda-10 | tanda-10 | 737 |
+| 746 | `estado-http-301` | `http-status-301` | Web y apps | Estado HTTP 301 Movido permanentemente: mensaje ES/EN, clase, éxito y si conviene reintentar. | implementada-tanda-10 | tanda-10 | 738 |
+| 747 | `estado-http-302` | `http-status-302` | Web y apps | Estado HTTP 302 Encontrado: mensaje ES/EN, clase, éxito y si conviene reintentar. | implementada-tanda-10 | tanda-10 | 739 |
+| 748 | `estado-http-304` | `http-status-304` | Web y apps | Estado HTTP 304 No modificado: mensaje ES/EN, clase, éxito y si conviene reintentar. | implementada-tanda-10 | tanda-10 | 740 |
+| 749 | `estado-http-308` | `http-status-308` | Web y apps | Estado HTTP 308 Redirección permanente: mensaje ES/EN, clase, éxito y si conviene reintentar. | implementada-tanda-10 | tanda-10 | 741 |
+| 750 | `estado-http-400` | `http-status-400` | Web y apps | Estado HTTP 400 Solicitud incorrecta: mensaje ES/EN, clase, éxito y si conviene reintentar. | implementada-tanda-10 | tanda-10 | 742 |
+| 751 | `estado-http-401` | `http-status-401` | Web y apps | Estado HTTP 401 No autorizado: mensaje ES/EN, clase, éxito y si conviene reintentar. | implementada-tanda-10 | tanda-10 | 743 |
+| 752 | `estado-http-403` | `http-status-403` | Web y apps | Estado HTTP 403 Prohibido: mensaje ES/EN, clase, éxito y si conviene reintentar. | implementada-tanda-10 | tanda-10 | 744 |
+| 753 | `estado-http-404` | `http-status-404` | Web y apps | Estado HTTP 404 No encontrado: mensaje ES/EN, clase, éxito y si conviene reintentar. | implementada-tanda-10 | tanda-10 | 745 |
+| 754 | `estado-http-405` | `http-status-405` | Web y apps | Estado HTTP 405 Método no permitido: mensaje ES/EN, clase, éxito y si conviene reintentar. | implementada-tanda-10 | tanda-10 | 746 |
+| 755 | `estado-http-409` | `http-status-409` | Web y apps | Estado HTTP 409 Conflicto: mensaje ES/EN, clase, éxito y si conviene reintentar. | implementada-tanda-10 | tanda-10 | 747 |
+| 756 | `estado-http-418` | `http-status-418` | Web y apps | Estado HTTP 418 Soy una tetera: mensaje ES/EN, clase, éxito y si conviene reintentar. | implementada-tanda-10 | tanda-10 | 748 |
+| 757 | `estado-http-422` | `http-status-422` | Web y apps | Estado HTTP 422 Entidad no procesable: mensaje ES/EN, clase, éxito y si conviene reintentar. | implementada-tanda-10 | tanda-10 | 749 |
+| 758 | `estado-http-429` | `http-status-429` | Web y apps | Estado HTTP 429 Demasiadas solicitudes: mensaje ES/EN, clase, éxito y si conviene reintentar. | implementada-tanda-10 | tanda-10 | 750 |
+| 759 | `estado-http-500` | `http-status-500` | Web y apps | Estado HTTP 500 Error interno del servidor: mensaje ES/EN, clase, éxito y si conviene reintentar. | implementada-tanda-10 | tanda-10 | 751 |
+| 760 | `estado-http-502` | `http-status-502` | Web y apps | Estado HTTP 502 Puerta de enlace incorrecta: mensaje ES/EN, clase, éxito y si conviene reintentar. | implementada-tanda-10 | tanda-10 | 752 |
+| 761 | `estado-http-503` | `http-status-503` | Web y apps | Estado HTTP 503 Servicio no disponible: mensaje ES/EN, clase, éxito y si conviene reintentar. | implementada-tanda-10 | tanda-10 | 753 |
+| 762 | `estado-http-504` | `http-status-504` | Web y apps | Estado HTTP 504 Tiempo de espera agotado: mensaje ES/EN, clase, éxito y si conviene reintentar. | implementada-tanda-10 | tanda-10 | 754 |
+| 763 | `tipo-mime-html` | `mime-type-html` | Web y apps | Tipo MIME text/html: extensiones, categoría y si es binario. | implementada-tanda-10 | tanda-10 | 755 |
+| 764 | `tipo-mime-css` | `mime-type-css` | Web y apps | Tipo MIME text/css: extensiones, categoría y si es binario. | implementada-tanda-10 | tanda-10 | 756 |
+| 765 | `tipo-mime-javascript` | `mime-type-javascript` | Web y apps | Tipo MIME text/javascript: extensiones, categoría y si es binario. | implementada-tanda-10 | tanda-10 | 757 |
+| 766 | `tipo-mime-json` | `mime-type-json` | Web y apps | Tipo MIME application/json: extensiones, categoría y si es binario. | implementada-tanda-10 | tanda-10 | 758 |
+| 767 | `tipo-mime-png` | `mime-type-png` | Web y apps | Tipo MIME image/png: extensiones, categoría y si es binario. | implementada-tanda-10 | tanda-10 | 759 |
+| 768 | `tipo-mime-jpeg` | `mime-type-jpeg` | Web y apps | Tipo MIME image/jpeg: extensiones, categoría y si es binario. | implementada-tanda-10 | tanda-10 | 760 |
+| 769 | `tipo-mime-gif` | `mime-type-gif` | Web y apps | Tipo MIME image/gif: extensiones, categoría y si es binario. | implementada-tanda-10 | tanda-10 | 761 |
+| 770 | `tipo-mime-svg` | `mime-type-svg` | Web y apps | Tipo MIME image/svg+xml: extensiones, categoría y si es binario. | implementada-tanda-10 | tanda-10 | 762 |
+| 771 | `tipo-mime-webp` | `mime-type-webp` | Web y apps | Tipo MIME image/webp: extensiones, categoría y si es binario. | implementada-tanda-10 | tanda-10 | 763 |
+| 772 | `tipo-mime-pdf` | `mime-type-pdf` | Web y apps | Tipo MIME application/pdf: extensiones, categoría y si es binario. | implementada-tanda-10 | tanda-10 | 764 |
+| 773 | `tipo-mime-texto` | `mime-type-texto` | Web y apps | Tipo MIME text/plain: extensiones, categoría y si es binario. | implementada-tanda-10 | tanda-10 | 765 |
+| 774 | `tipo-mime-csv` | `mime-type-csv` | Web y apps | Tipo MIME text/csv: extensiones, categoría y si es binario. | implementada-tanda-10 | tanda-10 | 766 |
+| 775 | `tipo-mime-xml` | `mime-type-xml` | Web y apps | Tipo MIME application/xml: extensiones, categoría y si es binario. | implementada-tanda-10 | tanda-10 | 767 |
 | 776 | `tipo-mime-mp4` | `mime-type-mp4` | Web y apps | Tipo MIME video/mp4: extensiones, categoría y si es binario. | pendiente | tanda-11 | 768 |
 | 777 | `tipo-mime-mp3` | `mime-type-mp3` | Web y apps | Tipo MIME audio/mpeg: extensiones, categoría y si es binario. | pendiente | tanda-11 | 769 |
 | 778 | `tipo-mime-zip` | `mime-type-zip` | Web y apps | Tipo MIME application/zip: extensiones, categoría y si es binario. | pendiente | tanda-11 | 770 |

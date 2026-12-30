@@ -1,0 +1,91 @@
+// brakvo:es
+// modulo: validador-orcid | orcid-validator | funciones: es_valido=is_valid,limpiar=clean,formatear=format
+// Validador de ORCID: 16 caracteres, digito verificador ISO 7064 MOD 11-2
+// (puede ser X), limpiar y formatear en grupos de 4.
+
+funcion _posicion(c, lista) {
+    para i en 0..largo(lista) { si lista[i] == c { retorna i } }
+    retorna -1
+}
+funcion _valor_digito(c) { retorna _posicion(c, "0123456789") }
+funcion _es_digito(c) { retorna _valor_digito(c) >= 0 }
+funcion _trozo(s, desde, hasta) {
+    sea salida = ""
+    para i en desde..hasta { salida = salida + s[i] }
+    retorna salida
+}
+funcion _sin_prefijo(s) {
+    sea prefijos = ["https://orcid.org/", "http://orcid.org/", "orcid.org/"]
+    para prefijo en prefijos {
+        si largo(s) >= largo(prefijo) && _trozo(s, 0, largo(prefijo)) == prefijo {
+            retorna _trozo(s, largo(prefijo), largo(s))
+        }
+    }
+    retorna s
+}
+
+// Deja solo digitos y X final en mayuscula: quita guiones, espacios y el
+// prefijo de URL orcid.org si viene.
+funcion limpiar(s) {
+    sea t = _sin_prefijo(s)
+    sea salida = ""
+    para i en 0..largo(t) {
+        sea c = t[i]
+        si _es_digito(c) { salida = salida + c }
+        sino si c == "X" || c == "x" { salida = salida + "X" }
+    }
+    retorna salida
+}
+
+// ISO 7064 MOD 11-2: total = (total + digito) * 2 por los primeros 15;
+// verificador = (12 - (total % 11)) % 11, con 10 escrito como X.
+funcion es_valido(s) {
+    sea t = _sin_prefijo(s)
+    para i en 0..largo(t) {
+        si _posicion(t[i], "0123456789Xx- ") < 0 { retorna falso }
+    }
+    sea limpio = limpiar(s)
+    si largo(limpio) != 16 { retorna falso }
+    sea total = 0
+    para i en 0..15 {
+        si !_es_digito(limpio[i]) { retorna falso }
+        total = (total + _valor_digito(limpio[i])) * 2
+    }
+    sea esperado = (12 - (total % 11)) % 11
+    sea ultimo = 10
+    si limpio[15] != "X" { ultimo = _valor_digito(limpio[15]) }
+    retorna ultimo == esperado
+}
+
+funcion formatear(s) {
+    sea limpio = limpiar(s)
+    si !es_valido(s) { retorna limpio }
+    retorna _trozo(limpio, 0, 4) + "-" + _trozo(limpio, 4, 8) + "-" + _trozo(limpio, 8, 12) + "-" + _trozo(limpio, 12, 16)
+}
+
+sea is_valid = es_valido
+sea clean = limpiar
+sea format = formatear
+
+prueba "validador-orcid" {
+    afirma es_valido("0000-0002-1825-0097")
+    afirma es_valido("0000000218250097")
+    afirma es_valido("0000-0002-1694-233X")
+    afirma es_valido("0000-0002-1694-233x")
+    afirma es_valido("https://orcid.org/0000-0002-1825-0097")
+    afirma !es_valido("0000-0002-1825-0098")
+    afirma !es_valido("0000-0002-1694-2330")
+    afirma !es_valido("0000-0002-1825-009")
+    afirma !es_valido("0000-0002-1825-00977")
+    afirma !es_valido("0000-0002-182X-0097")
+    afirma !es_valido("abcd-0002-1825-0097")
+    afirma !es_valido("")
+    afirma limpiar("0000-0002-1694-233x") == "000000021694233X"
+    afirma limpiar("https://orcid.org/0000-0002-1825-0097") == "0000000218250097"
+    afirma formatear("0000000218250097") == "0000-0002-1825-0097"
+    afirma formatear("000000021694233X") == "0000-0002-1694-233X"
+    afirma formatear("0000000218250098") == "0000000218250098"
+    afirma is_valid("0000-0002-1825-0097")
+    afirma clean("0000 0002 1825 0097") == "0000000218250097"
+    afirma format("0000000218250097") == "0000-0002-1825-0097"
+}

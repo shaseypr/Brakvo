@@ -1,0 +1,148 @@
+// brakvo:es
+// modulo: ordenamiento-radix | radix-sort | funciones: ordenar=sort,descendente=sort_desc,esta_ordenado=is_sorted
+// Ordenamiento radix LSD base 10: pasadas estables por digito. Admite negativos y decimales (escala hasta 6 decimales y desplaza por el minimo). Retorna lista nueva, no muta la entrada.
+
+funcion _copia(lista) {
+    sea salida = []
+    para x en lista { agregar(salida, x) }
+    retorna salida
+}
+funcion _antes(a, b, ascendente) {
+    si ascendente { retorna a < b }
+    retorna a > b
+}
+funcion _antes_o_igual(a, b, ascendente) {
+    si ascendente { retorna a <= b }
+    retorna a >= b
+}
+funcion _intercambiar(lista, i, j) {
+    sea temporal = lista[i]
+    lista[i] = lista[j]
+    lista[j] = temporal
+}
+funcion ordenar(lista) { retorna _ordenar_dir(lista, verdadero) }
+funcion descendente(lista) { retorna _ordenar_dir(lista, falso) }
+funcion esta_ordenado(lista) {
+    si largo(lista) <= 1 { retorna verdadero }
+    para i en 1..largo(lista) {
+        si lista[i] < lista[i - 1] { retorna falso }
+    }
+    retorna verdadero
+}
+funcion es_ordenado(lista) { retorna esta_ordenado(lista) }
+
+sea sort = ordenar
+sea sort_desc = descendente
+sea descending = descendente
+sea is_sorted = esta_ordenado
+
+// Los metodos por conteo trabajan con enteros: se escala por 10^k (k<=6) para
+// volver enteros los decimales y se desplaza por el minimo para admitir
+// negativos. Mas de 6 decimales se redondea al sexto al clasificar, pero se
+// devuelven los valores originales.
+funcion _redondear(x) {
+    si x >= 0 { retorna entero(x + 0.5) }
+    retorna -entero(-x + 0.5)
+}
+funcion _escala(lista) {
+    sea factor = 1
+    para paso en 0..6 {
+        sea listo = verdadero
+        para x en lista {
+            si absoluto(x * factor - _redondear(x * factor)) > 0.000001 { listo = falso }
+        }
+        si listo { retorna factor }
+        factor = factor * 10
+    }
+    retorna factor
+}
+funcion _claves(lista) {
+    sea factor = _escala(lista)
+    sea claves = []
+    sea minimo = 0
+    para i en 0..largo(lista) {
+        sea clave = _redondear(lista[i] * factor)
+        agregar(claves, clave)
+        si i == 0 || clave < minimo { minimo = clave }
+    }
+    sea salida = []
+    para clave en claves { agregar(salida, clave - minimo) }
+    retorna salida
+}
+
+// Radix LSD: una pasada estable de conteo por cada digito decimal de la clave
+// desplazada, del menos al mas significativo. Descendente invierte el orden
+// de las cubetas de digito en cada pasada.
+funcion _pasada_digito(valores, claves, divisor, ascendente) {
+    sea conteos = []
+    para d en 0..10 { agregar(conteos, 0) }
+    para clave en claves {
+        sea digito = entero(clave / divisor) % 10
+        conteos[digito] = conteos[digito] + 1
+    }
+    sea posiciones = []
+    sea acumulado = 0
+    si ascendente {
+        para d en 0..10 {
+            agregar(posiciones, acumulado)
+            acumulado = acumulado + conteos[d]
+        }
+    } sino {
+        para d en 0..10 { agregar(posiciones, 0) }
+        sea d = 9
+        mientras d >= 0 {
+            posiciones[d] = acumulado
+            acumulado = acumulado + conteos[d]
+            d = d - 1
+        }
+    }
+    sea nuevos_valores = []
+    sea nuevas_claves = []
+    para i en 0..largo(valores) { agregar(nuevos_valores, 0); agregar(nuevas_claves, 0) }
+    para i en 0..largo(valores) {
+        sea digito = entero(claves[i] / divisor) % 10
+        nuevos_valores[posiciones[digito]] = valores[i]
+        nuevas_claves[posiciones[digito]] = claves[i]
+        posiciones[digito] = posiciones[digito] + 1
+    }
+    retorna [nuevos_valores, nuevas_claves]
+}
+funcion _ordenar_dir(lista, ascendente) {
+    si largo(lista) <= 1 { retorna _copia(lista) }
+    sea valores = _copia(lista)
+    sea claves = _claves(lista)
+    sea maximo = 0
+    para clave en claves { si clave > maximo { maximo = clave } }
+    sea divisor = 1
+    mientras entero(maximo / divisor) > 0 {
+        sea paso = _pasada_digito(valores, claves, divisor, ascendente)
+        valores = paso[0]
+        claves = paso[1]
+        divisor = divisor * 10
+    }
+    retorna valores
+}
+
+prueba "ordenamiento-radix" {
+    sea datos = [5, 2, 9, 1, 7, 2, -3, 0]
+    afirma ordenar(datos) == [-3, 0, 1, 2, 2, 5, 7, 9]
+    afirma descendente(datos) == [9, 7, 5, 2, 2, 1, 0, -3]
+    afirma datos == [5, 2, 9, 1, 7, 2, -3, 0]
+    afirma ordenar([]) == []
+    afirma descendente([]) == []
+    afirma ordenar([4]) == [4]
+    afirma ordenar([3, 3, 3]) == [3, 3, 3]
+    afirma ordenar([1, 2, 3]) == [1, 2, 3]
+    afirma ordenar([3, 2, 1]) == [1, 2, 3]
+    afirma ordenar([2.5, -1.5, 2.5, 0.25]) == [-1.5, 0.25, 2.5, 2.5]
+    afirma descendente([2.5, -1.5, 0.25]) == [2.5, 0.25, -1.5]
+    afirma esta_ordenado([1, 2, 2, 9]) == verdadero
+    afirma esta_ordenado([]) == verdadero
+    afirma esta_ordenado([1, 9, 2]) == falso
+    afirma es_ordenado([1, 2]) == verdadero
+    afirma sort([2, 1]) == [1, 2]
+    afirma sort_desc([2, 1]) == [2, 1]
+    afirma descending([2, 1]) == [2, 1]
+    afirma is_sorted([1, 2]) == verdadero
+    afirma ordenar([10, -10, 5, 5, -10, 7, 0, 3, 3, 1]) == [-10, -10, 0, 1, 3, 3, 5, 5, 7, 10]
+}

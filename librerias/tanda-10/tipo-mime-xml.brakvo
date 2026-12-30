@@ -1,0 +1,90 @@
+// brakvo:es
+// modulo: tipo-mime-xml | mime-type-xml | funciones: tipo=type,extension=extension,extensiones=extensions,categoria=category,es_binario=is_binary,es_texto=is_text,coincide_extension=matches_extension,tipo_principal=main_type,subtipo=subtype
+// Tipo MIME application/xml: extensiones, categoría y si es binario.
+
+funcion _minusculas(s) {
+    sea salida = ""
+    para i en 0..largo(s) {
+        sea c = s[i]
+        sea convertido = c
+        para j en 0..26 {
+            si c == "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[j] { convertido = "abcdefghijklmnopqrstuvwxyz"[j] }
+        }
+        salida = salida + convertido
+    }
+    retorna salida
+}
+
+// Normaliza "ext", ".ext", ".EXT" o "archivo.ext" a "ext" en minúscula.
+funcion _normalizar(s) {
+    sea t = _minusculas(s)
+    sea desde = 0
+    sea hasta = largo(t)
+    mientras desde < hasta && t[desde] == " " { desde = desde + 1 }
+    mientras hasta > desde && t[hasta - 1] == " " { hasta = hasta - 1 }
+    sea corte = -1
+    para i en desde..hasta { si t[i] == "." { corte = i } }
+    si corte >= 0 { desde = corte + 1 }
+    sea salida = ""
+    para i en desde..hasta { salida = salida + t[i] }
+    retorna salida
+}
+
+funcion tipo() { retorna "application/xml" }
+funcion extension() { retorna "xml" }
+funcion extensiones() { retorna ["xml"] }
+funcion categoria() { retorna "datos" }
+funcion category() { retorna "data" }
+funcion es_binario() { retorna falso }
+funcion es_texto() { retorna verdadero }
+funcion coincide_extension(s) {
+    sea e = _normalizar(s)
+    si largo(e) == 0 { retorna falso }
+    para x en extensiones() { si x == e { retorna verdadero } }
+    retorna falso
+}
+
+funcion tipo_principal() { retorna "application" }
+funcion subtipo() { retorna "xml" }
+
+sea type = tipo
+sea main_type = tipo_principal
+sea subtype = subtipo
+sea extensions = extensiones
+sea is_binary = es_binario
+sea is_text = es_texto
+sea matches_extension = coincide_extension
+
+sea category = categoria
+
+prueba "tipo-mime-xml" {
+    afirma tipo() == "application/xml"
+    afirma type() == "application/xml"
+    afirma extension() == "xml"
+    afirma largo(extensiones()) == 1
+    afirma largo(extensions()) == 1
+    afirma extensiones()[0] == "xml"
+    afirma extensions()[0] == "xml"
+    afirma categoria() == "datos"
+    afirma category() == "data"
+    afirma es_binario() == falso
+    afirma is_binary() == falso
+    afirma es_texto() == verdadero
+    afirma is_text() == verdadero
+    afirma es_binario() != es_texto()
+    afirma coincide_extension("xml")
+    afirma coincide_extension(".xml")
+    afirma coincide_extension(".XML")
+    afirma matches_extension("XML")
+    afirma coincide_extension("archivo.xml")
+    afirma !coincide_extension("zzz")
+    afirma !coincide_extension(".zzz")
+    afirma !coincide_extension("")
+    afirma !coincide_extension(".")
+    afirma !matches_extension("ZZZ")
+    afirma tipo_principal() == "application"
+    afirma main_type() == "application"
+    afirma subtipo() == "xml"
+    afirma subtype() == "xml"
+    afirma coincide_extension(" .XML ")
+}

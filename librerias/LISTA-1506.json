@@ -15,12 +15,13 @@
   "implementadas_tanda07": 100,
   "implementadas_tanda08": 100,
   "implementadas_tanda09": 100,
-  "implementadas_total": 675,
+  "implementadas_tanda10": 100,
+  "implementadas_total": 775,
   "solape_editor_en_catalogo": 25,
   "editor_fuera_de_catalogo": [],
-  "pendientes_del_catalogo": 839,
+  "pendientes_del_catalogo": 739,
   "total_entradas_unicas": 1514,
-  "nota": "La meta anunciada es 1,506; el registro (registro/catalogo.json) tiene 1,514 entradas porque la tanda-01 añadió los 8 módulos reales del editor que faltaban en el catálogo. 675 implementadas (25 tanda-01 + 25 tanda-02 + 25 tanda-03 + 100 tanda-04 + 100 tanda-05 + 100 tanda-06 + 100 tanda-07 + 100 tanda-08 + 100 tanda-09 en Brakvo puro) + 839 pendientes. Ninguna pendiente se marca implementada."
+  "nota": "La meta anunciada es 1,506; el registro (registro/catalogo.json) tiene 1,514 entradas porque la tanda-01 añadió los 8 módulos reales del editor que faltaban en el catálogo. 775 implementadas (25 tanda-01 + 25 tanda-02 + 25 tanda-03 + 100 tanda-04 + 100 tanda-05 + 100 tanda-06 + 100 tanda-07 + 100 tanda-08 + 100 tanda-09 + 100 tanda-10 en Brakvo puro) + 739 pendientes. Ninguna pendiente se marca implementada."
  },
  "lista": [
   {
@@ -12596,7 +12597,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 568,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/suavizado-cubico-salida.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -12618,7 +12619,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 569,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/suavizado-cubico-ambos.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -12640,7 +12641,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 570,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/suavizado-seno-entrada.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -12662,7 +12663,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 571,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/suavizado-seno-salida.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -12684,7 +12685,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 572,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/suavizado-seno-ambos.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -12706,7 +12707,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 573,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/suavizado-exponencial-salida.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -12728,7 +12729,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 574,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/suavizado-circular-salida.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -12750,7 +12751,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 575,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/suavizado-rebote-salida.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -12772,7 +12773,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 576,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/suavizado-elastico-salida.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -12794,7 +12795,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 577,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/suavizado-retroceso-salida.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -12815,7 +12816,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 578,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/figura-circulo.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -12836,7 +12837,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 579,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/figura-elipse.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -12857,7 +12858,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 580,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/figura-triangulo-equilatero.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -12878,7 +12879,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 581,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/figura-rectangulo.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -12899,7 +12900,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 582,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/figura-rombo.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -12920,7 +12921,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 583,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/figura-trapecio.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -12941,7 +12942,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 584,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/figura-pentagono-regular.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -12962,7 +12963,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 585,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/figura-hexagono-regular.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -12983,7 +12984,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 586,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/figura-octagono-regular.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -13004,7 +13005,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 587,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/figura-sector-circular.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -13025,7 +13026,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 588,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/solido-esfera.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -13046,7 +13047,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 589,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/solido-cilindro.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -13067,7 +13068,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 590,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/solido-cono.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -13088,7 +13089,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 591,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/solido-cubo.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -13109,7 +13110,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 592,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/solido-piramide-cuadrada.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -13130,7 +13131,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 593,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/solido-toro.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -13151,7 +13152,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 594,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/conversion-millas-kilometros.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -13172,7 +13173,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 595,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/conversion-pies-metros.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -13193,7 +13194,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 596,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/conversion-pulgadas-centimetros.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -13214,7 +13215,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 597,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/conversion-libras-kilogramos.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -13235,7 +13236,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 598,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/conversion-galones-litros.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -13256,7 +13257,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 599,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/conversion-fahrenheit-celsius.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -13278,7 +13279,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 600,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/distribucion-normal.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -13300,7 +13301,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 601,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/distribucion-exponencial.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -13322,7 +13323,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 602,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/distribucion-poisson.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -13344,7 +13345,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 603,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/distribucion-uniforme.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -13366,7 +13367,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 604,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/distribucion-laplace.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -13388,7 +13389,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 605,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/distribucion-logistica.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -13410,7 +13411,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 606,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/distribucion-cauchy.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -13432,7 +13433,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 607,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/distribucion-weibull.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -13454,7 +13455,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 608,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/distribucion-gamma.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -13476,7 +13477,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 609,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/distribucion-beta.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -13498,7 +13499,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 610,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/distribucion-geometrica.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -13520,7 +13521,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 611,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/distribucion-pareto.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -13541,7 +13542,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 612,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/cifrado-cesar-1.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -13562,7 +13563,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 613,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/cifrado-cesar-2.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -13583,7 +13584,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 614,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/cifrado-cesar-3.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -13604,7 +13605,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 615,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/cifrado-cesar-4.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -13625,7 +13626,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 616,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/cifrado-cesar-5.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -13646,7 +13647,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 617,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/cifrado-cesar-6.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -13667,7 +13668,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 618,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/cifrado-cesar-7.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -13688,7 +13689,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 619,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/cifrado-cesar-8.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -13709,7 +13710,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 620,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/cifrado-cesar-9.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -13730,7 +13731,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 621,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/cifrado-cesar-10.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -13751,7 +13752,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 622,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/cifrado-cesar-11.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -13772,7 +13773,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 623,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/cifrado-cesar-12.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -13793,7 +13794,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 624,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/cifrado-cesar-13.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -13814,7 +13815,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 625,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/codificacion-base32.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -13835,7 +13836,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 626,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/codificacion-base58.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -13856,7 +13857,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 627,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/codificacion-base62.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -13877,7 +13878,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 628,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/codificacion-base64.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -13898,7 +13899,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 629,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/codificacion-base85.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -13919,7 +13920,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 630,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/codificacion-base45.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -13940,7 +13941,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 631,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/codigo-morse.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -13961,7 +13962,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 632,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/texto-binario.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -13982,7 +13983,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 633,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/texto-hexadecimal.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -14003,7 +14004,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 634,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/texto-octal.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -14024,7 +14025,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 635,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/codificacion-url.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -14045,7 +14046,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 636,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/entidades-html.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -14066,7 +14067,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 637,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/cifrado-rot47.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -14087,7 +14088,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 638,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/cifrado-atbash.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -14108,7 +14109,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 639,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/texto-braille.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -14129,7 +14130,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 640,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/texto-leet.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -14150,7 +14151,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 641,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/cifrado-vigenere.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -14171,7 +14172,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 642,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/cifrado-afin.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -14192,7 +14193,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 643,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/caso-camel.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -14213,7 +14214,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 644,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/caso-pascal.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -14234,7 +14235,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 645,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/caso-kebab.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -14255,7 +14256,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 646,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/caso-serpiente.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -14276,7 +14277,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 647,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/caso-constante.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -14297,7 +14298,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 648,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/caso-titulo.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -14318,7 +14319,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 649,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/caso-oracion.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -14339,7 +14340,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 650,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/caso-alternado.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -14360,7 +14361,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 651,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/caso-invertido.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -14381,7 +14382,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 652,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/caso-tren.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -14402,7 +14403,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 653,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/caso-punto.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -14423,7 +14424,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 654,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/caso-ruta.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -14444,7 +14445,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 655,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/validador-isbn-10.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -14465,7 +14466,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 656,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/validador-isbn-13.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -14486,7 +14487,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 657,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/validador-issn.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -14507,7 +14508,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 658,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/validador-imei.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -14528,7 +14529,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 659,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/validador-mac.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -14549,7 +14550,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 660,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/validador-uuid.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -14570,7 +14571,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 661,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/validador-ipv4.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -14591,7 +14592,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 662,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/validador-ipv6.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -14612,7 +14613,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 663,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/validador-iban.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -14633,7 +14634,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 664,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/validador-vin.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -14654,7 +14655,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 665,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/validador-isin.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -14675,7 +14676,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 666,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/validador-ean-8.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -14696,7 +14697,7 @@
    "estado_real": "implementada-tanda-09",
    "en_catalogo": true,
    "posicion_catalogo": 667,
-   "estado_en_catalogo": "en-camino",
+   "estado_en_catalogo": "listo",
    "evidencia": "librerias/tanda-09/validador-doi.brakvo + librerias/tanda-09/pruebas.mjs"
   },
   {
@@ -14714,11 +14715,11 @@
     "limpiar/clean",
     "formatear/format"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 668,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/validador-orcid.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 677,
@@ -14732,14 +14733,14 @@
    "para_que_en": "Sorting by burbuja: sort ascending, descending and check if already sorted.",
    "funciones": [
     "ordenar/sort",
-    "descendente/descending",
-    "es_ordenado/is_sorted"
+    "descendente/sort_desc",
+    "esta_ordenado/is_sorted"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 669,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/ordenamiento-burbuja.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 678,
@@ -14753,14 +14754,14 @@
    "para_que_en": "Sorting by inserción: sort ascending, descending and check if already sorted.",
    "funciones": [
     "ordenar/sort",
-    "descendente/descending",
-    "es_ordenado/is_sorted"
+    "descendente/sort_desc",
+    "esta_ordenado/is_sorted"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 670,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/ordenamiento-insercion.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 679,
@@ -14774,14 +14775,14 @@
    "para_que_en": "Sorting by selección: sort ascending, descending and check if already sorted.",
    "funciones": [
     "ordenar/sort",
-    "descendente/descending",
-    "es_ordenado/is_sorted"
+    "descendente/sort_desc",
+    "esta_ordenado/is_sorted"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 671,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/ordenamiento-seleccion.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 680,
@@ -14795,14 +14796,14 @@
    "para_que_en": "Sorting by mezcla (merge): sort ascending, descending and check if already sorted.",
    "funciones": [
     "ordenar/sort",
-    "descendente/descending",
-    "es_ordenado/is_sorted"
+    "descendente/sort_desc",
+    "esta_ordenado/is_sorted"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 672,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/ordenamiento-mezcla.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 681,
@@ -14816,14 +14817,14 @@
    "para_que_en": "Sorting by rápido (quick): sort ascending, descending and check if already sorted.",
    "funciones": [
     "ordenar/sort",
-    "descendente/descending",
-    "es_ordenado/is_sorted"
+    "descendente/sort_desc",
+    "esta_ordenado/is_sorted"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 673,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/ordenamiento-rapido.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 682,
@@ -14837,14 +14838,14 @@
    "para_que_en": "Sorting by montículo (heap): sort ascending, descending and check if already sorted.",
    "funciones": [
     "ordenar/sort",
-    "descendente/descending",
-    "es_ordenado/is_sorted"
+    "descendente/sort_desc",
+    "esta_ordenado/is_sorted"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 674,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/ordenamiento-monticulo.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 683,
@@ -14858,14 +14859,14 @@
    "para_que_en": "Sorting by concha (Shell): sort ascending, descending and check if already sorted.",
    "funciones": [
     "ordenar/sort",
-    "descendente/descending",
-    "es_ordenado/is_sorted"
+    "descendente/sort_desc",
+    "esta_ordenado/is_sorted"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 675,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/ordenamiento-concha.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 684,
@@ -14879,14 +14880,14 @@
    "para_que_en": "Sorting by conteo (enteros no negativos): sort ascending, descending and check if already sorted.",
    "funciones": [
     "ordenar/sort",
-    "descendente/descending",
-    "es_ordenado/is_sorted"
+    "descendente/sort_desc",
+    "esta_ordenado/is_sorted"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 676,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/ordenamiento-conteo.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 685,
@@ -14900,14 +14901,14 @@
    "para_que_en": "Sorting by radix (enteros no negativos): sort ascending, descending and check if already sorted.",
    "funciones": [
     "ordenar/sort",
-    "descendente/descending",
-    "es_ordenado/is_sorted"
+    "descendente/sort_desc",
+    "esta_ordenado/is_sorted"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 677,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/ordenamiento-radix.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 686,
@@ -14921,14 +14922,14 @@
    "para_que_en": "Sorting by cubetas: sort ascending, descending and check if already sorted.",
    "funciones": [
     "ordenar/sort",
-    "descendente/descending",
-    "es_ordenado/is_sorted"
+    "descendente/sort_desc",
+    "esta_ordenado/is_sorted"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 678,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/ordenamiento-cubetas.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 687,
@@ -14942,14 +14943,14 @@
    "para_que_en": "Sorting by gnomo: sort ascending, descending and check if already sorted.",
    "funciones": [
     "ordenar/sort",
-    "descendente/descending",
-    "es_ordenado/is_sorted"
+    "descendente/sort_desc",
+    "esta_ordenado/is_sorted"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 679,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/ordenamiento-gnomo.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 688,
@@ -14963,14 +14964,14 @@
    "para_que_en": "Sorting by cóctel (burbuja bidireccional): sort ascending, descending and check if already sorted.",
    "funciones": [
     "ordenar/sort",
-    "descendente/descending",
-    "es_ordenado/is_sorted"
+    "descendente/sort_desc",
+    "esta_ordenado/is_sorted"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 680,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/ordenamiento-coctel.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 689,
@@ -14984,14 +14985,14 @@
    "para_que_en": "Sorting by peine (comb): sort ascending, descending and check if already sorted.",
    "funciones": [
     "ordenar/sort",
-    "descendente/descending",
-    "es_ordenado/is_sorted"
+    "descendente/sort_desc",
+    "esta_ordenado/is_sorted"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 681,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/ordenamiento-peine.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 690,
@@ -15005,14 +15006,14 @@
    "para_que_en": "Sorting by panqueque (volteos de prefijo): sort ascending, descending and check if already sorted.",
    "funciones": [
     "ordenar/sort",
-    "descendente/descending",
-    "es_ordenado/is_sorted"
+    "descendente/sort_desc",
+    "esta_ordenado/is_sorted"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 682,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/ordenamiento-panqueque.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 691,
@@ -15025,15 +15026,16 @@
    "para_que_es": "Búsqueda lineal (cualquier lista): buscar índice, comprobar si contiene y contar apariciones.",
    "para_que_en": "Search lineal (cualquier lista): find index, check containment and count occurrences.",
    "funciones": [
+    "indice/index",
     "buscar/find",
     "contiene/contains",
     "contar/count"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 683,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/busqueda-lineal.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 692,
@@ -15046,15 +15048,16 @@
    "para_que_es": "Búsqueda binaria (lista ordenada): buscar índice, comprobar si contiene y contar apariciones.",
    "para_que_en": "Search binaria (lista ordenada): find index, check containment and count occurrences.",
    "funciones": [
+    "indice/index",
     "buscar/find",
     "contiene/contains",
     "contar/count"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 684,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/busqueda-binaria.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 693,
@@ -15067,15 +15070,16 @@
    "para_que_es": "Búsqueda por salto (lista ordenada): buscar índice, comprobar si contiene y contar apariciones.",
    "para_que_en": "Search por salto (lista ordenada): find index, check containment and count occurrences.",
    "funciones": [
+    "indice/index",
     "buscar/find",
     "contiene/contains",
     "contar/count"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 685,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/busqueda-salto.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 694,
@@ -15088,15 +15092,16 @@
    "para_que_es": "Búsqueda por interpolación (lista ordenada): buscar índice, comprobar si contiene y contar apariciones.",
    "para_que_en": "Search por interpolación (lista ordenada): find index, check containment and count occurrences.",
    "funciones": [
+    "indice/index",
     "buscar/find",
     "contiene/contains",
     "contar/count"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 686,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/busqueda-interpolacion.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 695,
@@ -15109,15 +15114,16 @@
    "para_que_es": "Búsqueda exponencial (lista ordenada): buscar índice, comprobar si contiene y contar apariciones.",
    "para_que_en": "Search exponencial (lista ordenada): find index, check containment and count occurrences.",
    "funciones": [
+    "indice/index",
     "buscar/find",
     "contiene/contains",
     "contar/count"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 687,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/busqueda-exponencial.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 696,
@@ -15130,15 +15136,16 @@
    "para_que_es": "Búsqueda Fibonacci (lista ordenada): buscar índice, comprobar si contiene y contar apariciones.",
    "para_que_en": "Search Fibonacci (lista ordenada): find index, check containment and count occurrences.",
    "funciones": [
+    "indice/index",
     "buscar/find",
     "contiene/contains",
     "contar/count"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 688,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/busqueda-fibonacci.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 697,
@@ -15151,15 +15158,16 @@
    "para_que_es": "Búsqueda ternaria (lista ordenada): buscar índice, comprobar si contiene y contar apariciones.",
    "para_que_en": "Search ternaria (lista ordenada): find index, check containment and count occurrences.",
    "funciones": [
+    "indice/index",
     "buscar/find",
     "contiene/contains",
     "contar/count"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 689,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/busqueda-ternaria.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 698,
@@ -15172,15 +15180,16 @@
    "para_que_es": "Búsqueda con centinela (cualquier lista): buscar índice, comprobar si contiene y contar apariciones.",
    "para_que_en": "Search con centinela (cualquier lista): find index, check containment and count occurrences.",
    "funciones": [
+    "indice/index",
     "buscar/find",
     "contiene/contains",
     "contar/count"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 690,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/busqueda-centinela.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 699,
@@ -15197,11 +15206,11 @@
     "hexadecimal/hex",
     "verificar/verify"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 691,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/crc-32.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 700,
@@ -15218,11 +15227,11 @@
     "hexadecimal/hex",
     "verificar/verify"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 692,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/crc-16.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 701,
@@ -15239,11 +15248,11 @@
     "hexadecimal/hex",
     "verificar/verify"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 693,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/adler-32.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 702,
@@ -15260,11 +15269,11 @@
     "hexadecimal/hex",
     "verificar/verify"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 694,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/fnv1a-32.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 703,
@@ -15281,11 +15290,11 @@
     "hexadecimal/hex",
     "verificar/verify"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 695,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/fnv1-32.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 704,
@@ -15302,11 +15311,11 @@
     "hexadecimal/hex",
     "verificar/verify"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 696,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/djb2.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 705,
@@ -15323,11 +15332,11 @@
     "hexadecimal/hex",
     "verificar/verify"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 697,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/sdbm.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 706,
@@ -15344,11 +15353,11 @@
     "hexadecimal/hex",
     "verificar/verify"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 698,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/jenkins.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 707,
@@ -15365,11 +15374,11 @@
     "hexadecimal/hex",
     "verificar/verify"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 699,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/murmur3-32.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 708,
@@ -15386,11 +15395,11 @@
     "hexadecimal/hex",
     "verificar/verify"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 700,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/fletcher-16.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 709,
@@ -15407,11 +15416,11 @@
     "hexadecimal/hex",
     "verificar/verify"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 701,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/xxhash-32.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 710,
@@ -15426,13 +15435,13 @@
    "funciones": [
     "formatear/format",
     "analizar/parse",
-    "es_valido/is_valid"
+    "es_valida/is_valid"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 702,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/fecha-americana.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 711,
@@ -15447,13 +15456,13 @@
    "funciones": [
     "formatear/format",
     "analizar/parse",
-    "es_valido/is_valid"
+    "es_valida/is_valid"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 703,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/fecha-europea.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 712,
@@ -15468,13 +15477,13 @@
    "funciones": [
     "formatear/format",
     "analizar/parse",
-    "es_valido/is_valid"
+    "es_valida/is_valid"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 704,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/fecha-larga.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 713,
@@ -15489,13 +15498,13 @@
    "funciones": [
     "formatear/format",
     "analizar/parse",
-    "es_valido/is_valid"
+    "es_valida/is_valid"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 705,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/fecha-rfc-2822.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 714,
@@ -15510,13 +15519,13 @@
    "funciones": [
     "formatear/format",
     "analizar/parse",
-    "es_valido/is_valid"
+    "es_valida/is_valid"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 706,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/fecha-unix.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 715,
@@ -15531,13 +15540,13 @@
    "funciones": [
     "formatear/format",
     "analizar/parse",
-    "es_valido/is_valid"
+    "es_valida/is_valid"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 707,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/fecha-juliana.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 716,
@@ -15552,13 +15561,13 @@
    "funciones": [
     "formatear/format",
     "analizar/parse",
-    "es_valido/is_valid"
+    "es_valida/is_valid"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 708,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/fecha-ordinal.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 717,
@@ -15573,13 +15582,13 @@
    "funciones": [
     "formatear/format",
     "analizar/parse",
-    "es_valido/is_valid"
+    "es_valida/is_valid"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 709,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/hora-12-horas.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 718,
@@ -15594,13 +15603,13 @@
    "funciones": [
     "formatear/format",
     "analizar/parse",
-    "es_valido/is_valid"
+    "es_valida/is_valid"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 710,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/semana-iso.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 719,
@@ -15617,13 +15626,15 @@
     "con_clase/with_class",
     "con_id/with_id",
     "atributos_default/default_attrs",
-    "escapar/escape"
+    "escapar/escape",
+    "atributo/attribute",
+    "externo/external"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 711,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/etiqueta-enlace.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 720,
@@ -15640,13 +15651,15 @@
     "con_clase/with_class",
     "con_id/with_id",
     "atributos_default/default_attrs",
-    "escapar/escape"
+    "escapar/escape",
+    "atributo/attribute",
+    "con_dimensiones/with_dimensions"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 712,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/etiqueta-imagen.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 721,
@@ -15663,13 +15676,15 @@
     "con_clase/with_class",
     "con_id/with_id",
     "atributos_default/default_attrs",
-    "escapar/escape"
+    "escapar/escape",
+    "atributo/attribute",
+    "enviar/submit"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 713,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/etiqueta-boton.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 722,
@@ -15686,13 +15701,15 @@
     "con_clase/with_class",
     "con_id/with_id",
     "atributos_default/default_attrs",
-    "escapar/escape"
+    "escapar/escape",
+    "atributo/attribute",
+    "con_tipo/with_type"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 714,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/etiqueta-entrada.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 723,
@@ -15709,13 +15726,15 @@
     "con_clase/with_class",
     "con_id/with_id",
     "atributos_default/default_attrs",
-    "escapar/escape"
+    "escapar/escape",
+    "atributo/attribute",
+    "con_campos/with_fields"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 715,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/etiqueta-formulario.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 724,
@@ -15732,13 +15751,15 @@
     "con_clase/with_class",
     "con_id/with_id",
     "atributos_default/default_attrs",
-    "escapar/escape"
+    "escapar/escape",
+    "atributo/attribute",
+    "con_encabezado/with_header"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 716,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/etiqueta-tabla.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 725,
@@ -15755,13 +15776,15 @@
     "con_clase/with_class",
     "con_id/with_id",
     "atributos_default/default_attrs",
-    "escapar/escape"
+    "escapar/escape",
+    "atributo/attribute",
+    "ordenada/ordered"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 717,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/etiqueta-lista.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 726,
@@ -15778,13 +15801,15 @@
     "con_clase/with_class",
     "con_id/with_id",
     "atributos_default/default_attrs",
-    "escapar/escape"
+    "escapar/escape",
+    "atributo/attribute",
+    "con_inicio/with_start"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 718,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/etiqueta-lista-ordenada.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 727,
@@ -15801,13 +15826,14 @@
     "con_clase/with_class",
     "con_id/with_id",
     "atributos_default/default_attrs",
-    "escapar/escape"
+    "escapar/escape",
+    "atributo/attribute"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 719,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/etiqueta-titulo.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 728,
@@ -15824,13 +15850,14 @@
     "con_clase/with_class",
     "con_id/with_id",
     "atributos_default/default_attrs",
-    "escapar/escape"
+    "escapar/escape",
+    "atributo/attribute"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 720,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/etiqueta-parrafo.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 729,
@@ -15847,13 +15874,14 @@
     "con_clase/with_class",
     "con_id/with_id",
     "atributos_default/default_attrs",
-    "escapar/escape"
+    "escapar/escape",
+    "atributo/attribute"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 721,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/etiqueta-division.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 730,
@@ -15870,13 +15898,14 @@
     "con_clase/with_class",
     "con_id/with_id",
     "atributos_default/default_attrs",
-    "escapar/escape"
+    "escapar/escape",
+    "atributo/attribute"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 722,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/etiqueta-seccion.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 731,
@@ -15893,13 +15922,14 @@
     "con_clase/with_class",
     "con_id/with_id",
     "atributos_default/default_attrs",
-    "escapar/escape"
+    "escapar/escape",
+    "atributo/attribute"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 723,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/etiqueta-articulo.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 732,
@@ -15916,13 +15946,14 @@
     "con_clase/with_class",
     "con_id/with_id",
     "atributos_default/default_attrs",
-    "escapar/escape"
+    "escapar/escape",
+    "atributo/attribute"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 724,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/etiqueta-encabezado-pagina.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 733,
@@ -15939,13 +15970,14 @@
     "con_clase/with_class",
     "con_id/with_id",
     "atributos_default/default_attrs",
-    "escapar/escape"
+    "escapar/escape",
+    "atributo/attribute"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 725,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/etiqueta-pie-pagina.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 734,
@@ -15962,13 +15994,14 @@
     "con_clase/with_class",
     "con_id/with_id",
     "atributos_default/default_attrs",
-    "escapar/escape"
+    "escapar/escape",
+    "atributo/attribute"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 726,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/etiqueta-navegacion.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 735,
@@ -15985,13 +16018,14 @@
     "con_clase/with_class",
     "con_id/with_id",
     "atributos_default/default_attrs",
-    "escapar/escape"
+    "escapar/escape",
+    "atributo/attribute"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 727,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/etiqueta-principal.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 736,
@@ -16008,13 +16042,14 @@
     "con_clase/with_class",
     "con_id/with_id",
     "atributos_default/default_attrs",
-    "escapar/escape"
+    "escapar/escape",
+    "atributo/attribute"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 728,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/etiqueta-lateral.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 737,
@@ -16031,13 +16066,15 @@
     "con_clase/with_class",
     "con_id/with_id",
     "atributos_default/default_attrs",
-    "escapar/escape"
+    "escapar/escape",
+    "atributo/attribute",
+    "con_pie/with_caption"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 729,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/etiqueta-figura.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 738,
@@ -16054,13 +16091,16 @@
     "con_clase/with_class",
     "con_id/with_id",
     "atributos_default/default_attrs",
-    "escapar/escape"
+    "escapar/escape",
+    "atributo/attribute",
+    "con_controles/with_controls",
+    "con_fuente/with_source"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 730,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/etiqueta-video.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 739,
@@ -16077,13 +16117,16 @@
     "con_clase/with_class",
     "con_id/with_id",
     "atributos_default/default_attrs",
-    "escapar/escape"
+    "escapar/escape",
+    "atributo/attribute",
+    "con_controles/with_controls",
+    "con_fuente/with_source"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 731,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/etiqueta-audio.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 740,
@@ -16100,13 +16143,15 @@
     "con_clase/with_class",
     "con_id/with_id",
     "atributos_default/default_attrs",
-    "escapar/escape"
+    "escapar/escape",
+    "atributo/attribute",
+    "con_tamano/with_size"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 732,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/etiqueta-lienzo.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 741,
@@ -16123,13 +16168,15 @@
     "con_clase/with_class",
     "con_id/with_id",
     "atributos_default/default_attrs",
-    "escapar/escape"
+    "escapar/escape",
+    "atributo/attribute",
+    "con_opciones/with_options"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 733,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/etiqueta-seleccion.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 742,
@@ -16146,13 +16193,15 @@
     "con_clase/with_class",
     "con_id/with_id",
     "atributos_default/default_attrs",
-    "escapar/escape"
+    "escapar/escape",
+    "atributo/attribute",
+    "con_filas/with_rows"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 734,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/etiqueta-area-texto.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 743,
@@ -16167,15 +16216,17 @@
    "funciones": [
     "codigo/code",
     "mensaje/message",
+    "mensaje_en/message_en",
     "clase/class_name",
     "es_exito/is_success",
-    "reintentar/should_retry"
+    "reintentar/should_retry",
+    "es_redireccion/is_redirect"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 735,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/estado-http-200.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 744,
@@ -16190,15 +16241,17 @@
    "funciones": [
     "codigo/code",
     "mensaje/message",
+    "mensaje_en/message_en",
     "clase/class_name",
     "es_exito/is_success",
-    "reintentar/should_retry"
+    "reintentar/should_retry",
+    "es_redireccion/is_redirect"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 736,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/estado-http-201.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 745,
@@ -16213,15 +16266,17 @@
    "funciones": [
     "codigo/code",
     "mensaje/message",
+    "mensaje_en/message_en",
     "clase/class_name",
     "es_exito/is_success",
-    "reintentar/should_retry"
+    "reintentar/should_retry",
+    "es_redireccion/is_redirect"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 737,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/estado-http-204.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 746,
@@ -16236,15 +16291,17 @@
    "funciones": [
     "codigo/code",
     "mensaje/message",
+    "mensaje_en/message_en",
     "clase/class_name",
     "es_exito/is_success",
-    "reintentar/should_retry"
+    "reintentar/should_retry",
+    "es_redireccion/is_redirect"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 738,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/estado-http-301.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 747,
@@ -16259,15 +16316,17 @@
    "funciones": [
     "codigo/code",
     "mensaje/message",
+    "mensaje_en/message_en",
     "clase/class_name",
     "es_exito/is_success",
-    "reintentar/should_retry"
+    "reintentar/should_retry",
+    "es_redireccion/is_redirect"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 739,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/estado-http-302.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 748,
@@ -16282,15 +16341,17 @@
    "funciones": [
     "codigo/code",
     "mensaje/message",
+    "mensaje_en/message_en",
     "clase/class_name",
     "es_exito/is_success",
-    "reintentar/should_retry"
+    "reintentar/should_retry",
+    "es_redireccion/is_redirect"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 740,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/estado-http-304.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 749,
@@ -16305,15 +16366,17 @@
    "funciones": [
     "codigo/code",
     "mensaje/message",
+    "mensaje_en/message_en",
     "clase/class_name",
     "es_exito/is_success",
-    "reintentar/should_retry"
+    "reintentar/should_retry",
+    "es_redireccion/is_redirect"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 741,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/estado-http-308.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 750,
@@ -16328,15 +16391,17 @@
    "funciones": [
     "codigo/code",
     "mensaje/message",
+    "mensaje_en/message_en",
     "clase/class_name",
     "es_exito/is_success",
-    "reintentar/should_retry"
+    "reintentar/should_retry",
+    "es_redireccion/is_redirect"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 742,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/estado-http-400.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 751,
@@ -16353,13 +16418,20 @@
     "mensaje/message",
     "clase/class_name",
     "es_exito/is_success",
-    "reintentar/should_retry"
+    "reintentar/should_retry",
+    "es_error_cliente/is_client_error",
+    "es_error_servidor/is_server_error",
+    "es_error/is_error",
+    "es_redireccion/is_redirect",
+    "clase_codigo/class_code",
+    "mensaje_en/message_en",
+    "descripcion/description"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 743,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/estado-http-401.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 752,
@@ -16376,13 +16448,20 @@
     "mensaje/message",
     "clase/class_name",
     "es_exito/is_success",
-    "reintentar/should_retry"
+    "reintentar/should_retry",
+    "es_error_cliente/is_client_error",
+    "es_error_servidor/is_server_error",
+    "es_error/is_error",
+    "es_redireccion/is_redirect",
+    "clase_codigo/class_code",
+    "mensaje_en/message_en",
+    "descripcion/description"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 744,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/estado-http-403.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 753,
@@ -16399,13 +16478,20 @@
     "mensaje/message",
     "clase/class_name",
     "es_exito/is_success",
-    "reintentar/should_retry"
+    "reintentar/should_retry",
+    "es_error_cliente/is_client_error",
+    "es_error_servidor/is_server_error",
+    "es_error/is_error",
+    "es_redireccion/is_redirect",
+    "clase_codigo/class_code",
+    "mensaje_en/message_en",
+    "descripcion/description"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 745,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/estado-http-404.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 754,
@@ -16422,13 +16508,20 @@
     "mensaje/message",
     "clase/class_name",
     "es_exito/is_success",
-    "reintentar/should_retry"
+    "reintentar/should_retry",
+    "es_error_cliente/is_client_error",
+    "es_error_servidor/is_server_error",
+    "es_error/is_error",
+    "es_redireccion/is_redirect",
+    "clase_codigo/class_code",
+    "mensaje_en/message_en",
+    "descripcion/description"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 746,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/estado-http-405.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 755,
@@ -16445,13 +16538,20 @@
     "mensaje/message",
     "clase/class_name",
     "es_exito/is_success",
-    "reintentar/should_retry"
+    "reintentar/should_retry",
+    "es_error_cliente/is_client_error",
+    "es_error_servidor/is_server_error",
+    "es_error/is_error",
+    "es_redireccion/is_redirect",
+    "clase_codigo/class_code",
+    "mensaje_en/message_en",
+    "descripcion/description"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 747,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/estado-http-409.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 756,
@@ -16468,13 +16568,20 @@
     "mensaje/message",
     "clase/class_name",
     "es_exito/is_success",
-    "reintentar/should_retry"
+    "reintentar/should_retry",
+    "es_error_cliente/is_client_error",
+    "es_error_servidor/is_server_error",
+    "es_error/is_error",
+    "es_redireccion/is_redirect",
+    "clase_codigo/class_code",
+    "mensaje_en/message_en",
+    "descripcion/description"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 748,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/estado-http-418.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 757,
@@ -16491,13 +16598,20 @@
     "mensaje/message",
     "clase/class_name",
     "es_exito/is_success",
-    "reintentar/should_retry"
+    "reintentar/should_retry",
+    "es_error_cliente/is_client_error",
+    "es_error_servidor/is_server_error",
+    "es_error/is_error",
+    "es_redireccion/is_redirect",
+    "clase_codigo/class_code",
+    "mensaje_en/message_en",
+    "descripcion/description"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 749,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/estado-http-422.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 758,
@@ -16514,13 +16628,20 @@
     "mensaje/message",
     "clase/class_name",
     "es_exito/is_success",
-    "reintentar/should_retry"
+    "reintentar/should_retry",
+    "es_error_cliente/is_client_error",
+    "es_error_servidor/is_server_error",
+    "es_error/is_error",
+    "es_redireccion/is_redirect",
+    "clase_codigo/class_code",
+    "mensaje_en/message_en",
+    "descripcion/description"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 750,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/estado-http-429.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 759,
@@ -16537,13 +16658,20 @@
     "mensaje/message",
     "clase/class_name",
     "es_exito/is_success",
-    "reintentar/should_retry"
+    "reintentar/should_retry",
+    "es_error_cliente/is_client_error",
+    "es_error_servidor/is_server_error",
+    "es_error/is_error",
+    "es_redireccion/is_redirect",
+    "clase_codigo/class_code",
+    "mensaje_en/message_en",
+    "descripcion/description"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 751,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/estado-http-500.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 760,
@@ -16560,13 +16688,20 @@
     "mensaje/message",
     "clase/class_name",
     "es_exito/is_success",
-    "reintentar/should_retry"
+    "reintentar/should_retry",
+    "es_error_cliente/is_client_error",
+    "es_error_servidor/is_server_error",
+    "es_error/is_error",
+    "es_redireccion/is_redirect",
+    "clase_codigo/class_code",
+    "mensaje_en/message_en",
+    "descripcion/description"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 752,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/estado-http-502.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 761,
@@ -16583,13 +16718,20 @@
     "mensaje/message",
     "clase/class_name",
     "es_exito/is_success",
-    "reintentar/should_retry"
+    "reintentar/should_retry",
+    "es_error_cliente/is_client_error",
+    "es_error_servidor/is_server_error",
+    "es_error/is_error",
+    "es_redireccion/is_redirect",
+    "clase_codigo/class_code",
+    "mensaje_en/message_en",
+    "descripcion/description"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 753,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/estado-http-503.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 762,
@@ -16606,13 +16748,20 @@
     "mensaje/message",
     "clase/class_name",
     "es_exito/is_success",
-    "reintentar/should_retry"
+    "reintentar/should_retry",
+    "es_error_cliente/is_client_error",
+    "es_error_servidor/is_server_error",
+    "es_error/is_error",
+    "es_redireccion/is_redirect",
+    "clase_codigo/class_code",
+    "mensaje_en/message_en",
+    "descripcion/description"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 754,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/estado-http-504.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 763,
@@ -16629,13 +16778,17 @@
     "extension/extension",
     "extensiones/extensions",
     "categoria/category",
-    "es_binario/is_binary"
+    "es_binario/is_binary",
+    "es_texto/is_text",
+    "coincide_extension/matches_extension",
+    "tipo_principal/main_type",
+    "subtipo/subtype"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 755,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/tipo-mime-html.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 764,
@@ -16652,13 +16805,17 @@
     "extension/extension",
     "extensiones/extensions",
     "categoria/category",
-    "es_binario/is_binary"
+    "es_binario/is_binary",
+    "es_texto/is_text",
+    "coincide_extension/matches_extension",
+    "tipo_principal/main_type",
+    "subtipo/subtype"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 756,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/tipo-mime-css.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 765,
@@ -16675,13 +16832,17 @@
     "extension/extension",
     "extensiones/extensions",
     "categoria/category",
-    "es_binario/is_binary"
+    "es_binario/is_binary",
+    "es_texto/is_text",
+    "coincide_extension/matches_extension",
+    "tipo_principal/main_type",
+    "subtipo/subtype"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 757,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/tipo-mime-javascript.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 766,
@@ -16698,13 +16859,17 @@
     "extension/extension",
     "extensiones/extensions",
     "categoria/category",
-    "es_binario/is_binary"
+    "es_binario/is_binary",
+    "es_texto/is_text",
+    "coincide_extension/matches_extension",
+    "tipo_principal/main_type",
+    "subtipo/subtype"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 758,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/tipo-mime-json.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 767,
@@ -16721,13 +16886,17 @@
     "extension/extension",
     "extensiones/extensions",
     "categoria/category",
-    "es_binario/is_binary"
+    "es_binario/is_binary",
+    "es_texto/is_text",
+    "coincide_extension/matches_extension",
+    "tipo_principal/main_type",
+    "subtipo/subtype"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 759,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/tipo-mime-png.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 768,
@@ -16744,13 +16913,17 @@
     "extension/extension",
     "extensiones/extensions",
     "categoria/category",
-    "es_binario/is_binary"
+    "es_binario/is_binary",
+    "es_texto/is_text",
+    "coincide_extension/matches_extension",
+    "tipo_principal/main_type",
+    "subtipo/subtype"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 760,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/tipo-mime-jpeg.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 769,
@@ -16767,13 +16940,17 @@
     "extension/extension",
     "extensiones/extensions",
     "categoria/category",
-    "es_binario/is_binary"
+    "es_binario/is_binary",
+    "es_texto/is_text",
+    "coincide_extension/matches_extension",
+    "tipo_principal/main_type",
+    "subtipo/subtype"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 761,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/tipo-mime-gif.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 770,
@@ -16790,13 +16967,17 @@
     "extension/extension",
     "extensiones/extensions",
     "categoria/category",
-    "es_binario/is_binary"
+    "es_binario/is_binary",
+    "es_texto/is_text",
+    "coincide_extension/matches_extension",
+    "tipo_principal/main_type",
+    "subtipo/subtype"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 762,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/tipo-mime-svg.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 771,
@@ -16813,13 +16994,17 @@
     "extension/extension",
     "extensiones/extensions",
     "categoria/category",
-    "es_binario/is_binary"
+    "es_binario/is_binary",
+    "es_texto/is_text",
+    "coincide_extension/matches_extension",
+    "tipo_principal/main_type",
+    "subtipo/subtype"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 763,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/tipo-mime-webp.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 772,
@@ -16836,13 +17021,17 @@
     "extension/extension",
     "extensiones/extensions",
     "categoria/category",
-    "es_binario/is_binary"
+    "es_binario/is_binary",
+    "es_texto/is_text",
+    "coincide_extension/matches_extension",
+    "tipo_principal/main_type",
+    "subtipo/subtype"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 764,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/tipo-mime-pdf.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 773,
@@ -16859,13 +17048,17 @@
     "extension/extension",
     "extensiones/extensions",
     "categoria/category",
-    "es_binario/is_binary"
+    "es_binario/is_binary",
+    "es_texto/is_text",
+    "coincide_extension/matches_extension",
+    "tipo_principal/main_type",
+    "subtipo/subtype"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 765,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/tipo-mime-texto.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 774,
@@ -16882,13 +17075,17 @@
     "extension/extension",
     "extensiones/extensions",
     "categoria/category",
-    "es_binario/is_binary"
+    "es_binario/is_binary",
+    "es_texto/is_text",
+    "coincide_extension/matches_extension",
+    "tipo_principal/main_type",
+    "subtipo/subtype"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 766,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/tipo-mime-csv.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 775,
@@ -16905,13 +17102,17 @@
     "extension/extension",
     "extensiones/extensions",
     "categoria/category",
-    "es_binario/is_binary"
+    "es_binario/is_binary",
+    "es_texto/is_text",
+    "coincide_extension/matches_extension",
+    "tipo_principal/main_type",
+    "subtipo/subtype"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-10",
    "en_catalogo": true,
    "posicion_catalogo": 767,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-10/tipo-mime-xml.brakvo + librerias/tanda-10/pruebas.mjs"
   },
   {
    "prioridad": 776,

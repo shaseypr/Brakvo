@@ -1,0 +1,26 @@
+// brakvo:es
+// modulo: costo-adquisicion-cliente | customer-acquisition-cost | funciones: cac=cac,meses_recuperacion=payback_months,razon_ltv_cac=ltv_cac_ratio
+// Costo de adquirir un cliente (CAC), recuperación y razón LTV/CAC.
+usar "matematicas"
+funcion _r(v) { retorna matematicas.redondear(v, 2) }
+funcion cac(gasto, clientes) {
+    si clientes <= 0 { retorna 0 }
+    retorna _r(gasto / clientes)
+}
+funcion meses_recuperacion(cac_valor, ganancia_mensual) {
+    si ganancia_mensual <= 0 { retorna 0 }
+    retorna _r(cac_valor / ganancia_mensual)
+}
+funcion razon_ltv_cac(ltv, cac_valor) {
+    si cac_valor <= 0 { retorna 0 }
+    retorna _r(ltv / cac_valor)
+}
+
+sea payback_months = meses_recuperacion
+sea ltv_cac_ratio = razon_ltv_cac
+
+prueba "costo-adquisicion-cliente" {
+    afirma cac(1000, 50) == 20
+    afirma meses_recuperacion(60, 20) == 3
+    afirma razon_ltv_cac(100, 20) == 5
+}

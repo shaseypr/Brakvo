@@ -1,0 +1,21 @@
+// brakvo:es
+// modulo: comision-tarjeta | card-processing-fee | funciones: comision=fee,neto=net,precio_para_neto=price_for_net
+// Comisión de tarjeta con porcentaje y fijo que tú pasas: neto y precio para neto.
+usar "matematicas"
+funcion _r(v) { retorna matematicas.redondear(v, 2) }
+funcion comision(monto, porciento, fijo) { retorna _r(monto * porciento / 100 + fijo) }
+funcion neto(monto, porciento, fijo) { retorna _r(monto - comision(monto, porciento, fijo)) }
+funcion precio_para_neto(meta, porciento, fijo) {
+    si porciento < 0 || porciento >= 100 { retorna 0 }
+    retorna _r((meta + fijo) / (1 - porciento / 100))
+}
+
+sea fee = comision
+sea net = neto
+sea price_for_net = precio_para_neto
+
+prueba "comision-tarjeta" {
+    afirma comision(100, 3, 1) == 4
+    afirma neto(100, 3, 1) == 96
+    afirma precio_para_neto(96, 3, 1) == 100
+}

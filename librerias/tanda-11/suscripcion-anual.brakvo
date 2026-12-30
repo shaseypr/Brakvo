@@ -1,0 +1,18 @@
+// brakvo:es
+// modulo: suscripcion-anual | annual-subscription | funciones: anual=annual,ahorro=savings,mensual_equivalente=monthly_equivalent
+// Suscripción anual con 20% de ejemplo menos que 12 meses sueltos.
+usar "matematicas"
+funcion _r(v) { retorna matematicas.redondear(v, 2) }
+funcion anual(precio_mensual) { retorna _r(precio_mensual * 12 * 0.80) }
+funcion ahorro(precio_mensual) { retorna _r(precio_mensual * 12 - anual(precio_mensual)) }
+funcion mensual_equivalente(precio_mensual) { retorna _r(anual(precio_mensual) / 12) }
+
+sea annual = anual
+sea savings = ahorro
+sea monthly_equivalent = mensual_equivalente
+
+prueba "suscripcion-anual" {
+    afirma anual(10) == 96
+    afirma ahorro(10) == 24
+    afirma mensual_equivalente(10) == 8
+}

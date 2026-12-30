@@ -1,0 +1,21 @@
+// brakvo:es
+// modulo: alquiler-comercial | commercial-rent | funciones: mensual=monthly,anual=annual,porciento_de_ventas=percent_of_sales
+// Alquiler comercial por pies cuadrados y su peso sobre ventas.
+usar "matematicas"
+funcion _r(v) { retorna matematicas.redondear(v, 2) }
+funcion mensual(pies, precio_pie) { retorna _r(pies * precio_pie) }
+funcion anual(pies, precio_pie) { retorna _r(mensual(pies, precio_pie) * 12) }
+funcion porciento_de_ventas(alquiler, ventas) {
+    si ventas <= 0 { retorna 0 }
+    retorna _r(alquiler / ventas * 100)
+}
+
+sea monthly = mensual
+sea annual = anual
+sea percent_of_sales = porciento_de_ventas
+
+prueba "alquiler-comercial" {
+    afirma mensual(1000, 2) == 2000
+    afirma anual(1000, 2) == 24000
+    afirma porciento_de_ventas(2000, 20000) == 10
+}

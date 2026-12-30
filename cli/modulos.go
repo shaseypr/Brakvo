@@ -298,6 +298,7 @@ func registerLibs() {
 	libDefs = append(libDefs, tanda8LibDefs...)
 	libDefs = append(libDefs, tanda9LibDefs...)
 	libDefs = append(libDefs, tanda10LibDefs...)
+	libDefs = append(libDefs, tanda11LibDefs...)
 	libByName = map[string]*libDef{}
 	for _, def := range libDefs {
 		for _, name := range append([]string{def.es, def.en}, def.aliases...) {
@@ -419,6 +420,25 @@ func (in *interp) importOne(spec useSpec, e *env) error {
 	names := []string{nombreIdentificador(def.es)}
 	if def.en != def.es {
 		names = append(names, nombreIdentificador(def.en))
+	}
+	// Alias válidos como identificador también se enlazan (ej.
+	// month_loan_12 para 12-month-loan, que empieza con dígito).
+	for _, a := range def.aliases {
+		if def.fuente == "" {
+			break
+		}
+		if a == "" || strings.Contains(a, "-") || (a[0] >= '0' && a[0] <= '9') {
+			continue
+		}
+		ya := false
+		for _, n := range names {
+			if n == a {
+				ya = true
+			}
+		}
+		if !ya {
+			names = append(names, a)
+		}
 	}
 	if spec.alias != "" {
 		names = []string{spec.alias}

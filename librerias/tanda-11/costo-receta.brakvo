@@ -1,0 +1,29 @@
+// brakvo:es
+// modulo: costo-receta | recipe-cost | funciones: costo_total=total_cost,costo_por_porcion=cost_per_serving,precio_sugerido=suggested_price
+// Costo de receta por ingredientes y porción, con precio sugerido por margen.
+usar "matematicas"
+funcion _r(v) { retorna matematicas.redondear(v, 2) }
+funcion costo_total(ingredientes) {
+    sea total = 0
+    para x en ingredientes { total = total + x }
+    retorna _r(total)
+}
+funcion costo_por_porcion(ingredientes, porciones) {
+    si porciones <= 0 { retorna 0 }
+    retorna _r(costo_total(ingredientes) / porciones)
+}
+funcion precio_sugerido(ingredientes, porciones, margen) {
+    si margen < 0 || margen >= 100 { retorna 0 }
+    retorna _r(costo_por_porcion(ingredientes, porciones) / (1 - margen / 100))
+}
+
+sea total_cost = costo_total
+sea cost_per_serving = costo_por_porcion
+sea suggested_price = precio_sugerido
+
+prueba "costo-receta" {
+    afirma costo_total([10, 5, 5]) == 20
+    afirma costo_por_porcion([10, 5, 5], 4) == 5
+    afirma precio_sugerido([10, 5, 5], 4, 50) == 10
+    afirma costo_por_porcion([10], 0) == 0
+}

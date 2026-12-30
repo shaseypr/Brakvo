@@ -1,0 +1,22 @@
+// brakvo:es
+// modulo: descuento-pronto-pago | early-payment-discount | funciones: aplica=applies,total=total,ahorro=savings
+// Descuento por pronto pago de ejemplo 2/10: pagar 2% menos si paga en 10 días.
+usar "matematicas"
+funcion _r(v) { retorna matematicas.redondear(v, 2) }
+funcion aplica(dias) { retorna dias <= 10 }
+funcion total(factura, dias) {
+    si aplica(dias) { retorna _r(factura * 0.98) }
+    retorna _r(factura)
+}
+funcion ahorro(factura, dias) { retorna _r(factura - total(factura, dias)) }
+
+sea applies = aplica
+sea savings = ahorro
+
+prueba "descuento-pronto-pago" {
+    afirma aplica(10)
+    afirma !aplica(11)
+    afirma total(1000, 5) == 980
+    afirma ahorro(1000, 5) == 20
+    afirma total(1000, 30) == 1000
+}

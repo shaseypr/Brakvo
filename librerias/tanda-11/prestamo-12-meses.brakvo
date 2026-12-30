@@ -1,0 +1,28 @@
+// brakvo:es
+// modulo: prestamo-12-meses | 12-month-loan | funciones: meses=months,pago_mensual=monthly_payment,total_pagado=total_paid,interes_total=total_interest
+// Préstamo a 12 meses: pago mensual, total pagado e intereses con la tasa que pases.
+usar "matematicas"
+funcion _r(v) { retorna matematicas.redondear(v, 2) }
+funcion meses() { retorna 12 }
+funcion pago_mensual(principal, interes_anual) {
+    si principal <= 0 { retorna 0 }
+    si interes_anual == 0 { retorna _r(principal / 12) }
+    sea r = interes_anual / 100 / 12
+    sea factor = matematicas.potencia(1 + r, 12)
+    retorna _r(principal * r * factor / (factor - 1))
+}
+funcion total_pagado(principal, interes_anual) { retorna _r(pago_mensual(principal, interes_anual) * 12) }
+funcion interes_total(principal, interes_anual) { retorna _r(total_pagado(principal, interes_anual) - principal) }
+
+sea months = meses
+sea monthly_payment = pago_mensual
+sea total_paid = total_pagado
+sea total_interest = interes_total
+
+prueba "prestamo-12-meses" {
+    afirma meses() == 12
+    afirma pago_mensual(1200, 0) == 100
+    afirma total_pagado(1200, 0) == 1200
+    afirma interes_total(1200, 0) == 0
+    afirma pago_mensual(1200, 12) > 100
+}

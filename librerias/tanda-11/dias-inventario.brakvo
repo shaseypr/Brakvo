@@ -1,0 +1,25 @@
+// brakvo:es
+// modulo: dias-inventario | days-of-inventory | funciones: dias=days,inventario_para_dias=inventory_for_days,vueltas_por_ano=turns_per_year
+// Días de inventario en mano según costo de ventas anual.
+usar "matematicas"
+funcion _r(v) { retorna matematicas.redondear(v, 2) }
+funcion dias(inventario, costo_ventas_anual) {
+    si costo_ventas_anual <= 0 { retorna 0 }
+    retorna _r(inventario / costo_ventas_anual * 365)
+}
+funcion inventario_para_dias(dias_meta, costo_ventas_anual) { retorna _r(dias_meta / 365 * costo_ventas_anual) }
+funcion vueltas_por_ano(inventario, costo_ventas_anual) {
+    sea d = dias(inventario, costo_ventas_anual)
+    si d <= 0 { retorna 0 }
+    retorna _r(365 / d)
+}
+
+sea days = dias
+sea inventory_for_days = inventario_para_dias
+sea turns_per_year = vueltas_por_ano
+
+prueba "dias-inventario" {
+    afirma dias(100, 365) == 100
+    afirma inventario_para_dias(100, 365) == 100
+    afirma vueltas_por_ano(73, 365) == 5
+}

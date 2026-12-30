@@ -1,0 +1,29 @@
+// brakvo:es
+// modulo: metodo-http-patch | http-method-patch | funciones: nombre=name,es_seguro=is_safe,es_idempotente=is_idempotent,lleva_cuerpo=has_body,descripcion=description,puede_reintentar=can_retry,cambia_estado=changes_state
+// Método HTTP PATCH: seguridad, idempotencia, cuerpo y descripción.
+
+funcion nombre() { retorna "PATCH" }
+funcion es_seguro() { retorna falso }
+funcion es_idempotente() { retorna falso }
+funcion lleva_cuerpo() { retorna verdadero }
+funcion descripcion() { retorna "Modifica parte de un recurso." }
+funcion puede_reintentar() { retorna es_idempotente() }
+funcion cambia_estado() { retorna !es_seguro() }
+
+sea name = nombre
+sea is_safe = es_seguro
+sea is_idempotent = es_idempotente
+sea has_body = lleva_cuerpo
+sea description = descripcion
+sea can_retry = puede_reintentar
+sea changes_state = cambia_estado
+
+prueba "metodo-http-patch" {
+    afirma nombre() == "PATCH"
+    afirma es_seguro() == falso
+    afirma es_idempotente() == falso
+    afirma lleva_cuerpo() == verdadero
+    afirma puede_reintentar() == falso
+    afirma cambia_estado() == verdadero
+    afirma descripcion() == "Modifica parte de un recurso."
+}

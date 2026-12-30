@@ -1,0 +1,28 @@
+// brakvo:es
+// modulo: prueba-gratis | free-trial | funciones: dias_prueba=trial_days,dias_restantes=days_left,convierte=converts,tasa_conversion=conversion_rate
+// Prueba gratis de ejemplo de 14 días: días restantes y conversión a pago.
+usar "matematicas"
+funcion _r(v) { retorna matematicas.redondear(v, 2) }
+funcion dias_prueba() { retorna 14 }
+funcion dias_restantes(dias_usados) {
+    si dias_usados >= dias_prueba() { retorna 0 }
+    retorna dias_prueba() - dias_usados
+}
+funcion convierte(dias_usados, pago) { retorna pago && dias_usados <= dias_prueba() }
+funcion tasa_conversion(convertidos, pruebas) {
+    si pruebas <= 0 { retorna 0 }
+    retorna _r(convertidos / pruebas * 100)
+}
+
+sea trial_days = dias_prueba
+sea days_left = dias_restantes
+sea converts = convierte
+sea conversion_rate = tasa_conversion
+
+prueba "prueba-gratis" {
+    afirma dias_prueba() == 14
+    afirma dias_restantes(4) == 10
+    afirma dias_restantes(20) == 0
+    afirma convierte(10, verdadero)
+    afirma tasa_conversion(25, 100) == 25
+}

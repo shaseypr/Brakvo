@@ -1,0 +1,25 @@
+// brakvo:es
+// modulo: descuento-volumen | volume-discount | funciones: porcentaje_para=percent_for,total=total,ahorro=savings
+// Descuento por volumen con escalones [cantidad, porcentaje] que tú defines.
+usar "matematicas"
+funcion _r(v) { retorna matematicas.redondear(v, 2) }
+funcion porcentaje_para(cantidad, escalones) {
+    sea mejor = 0
+    para e en escalones { si cantidad >= e[0] && e[1] > mejor { mejor = e[1] } }
+    retorna mejor
+}
+funcion total(precio, cantidad, escalones) {
+    sea p = porcentaje_para(cantidad, escalones)
+    retorna _r(precio * cantidad * (1 - p / 100))
+}
+funcion ahorro(precio, cantidad, escalones) { retorna _r(precio * cantidad - total(precio, cantidad, escalones)) }
+
+sea percent_for = porcentaje_para
+sea savings = ahorro
+
+prueba "descuento-volumen" {
+    afirma porcentaje_para(12, [[5, 10], [10, 15]]) == 15
+    afirma porcentaje_para(3, [[5, 10], [10, 15]]) == 0
+    afirma total(10, 10, [[5, 10], [10, 15]]) == 85
+    afirma ahorro(10, 10, [[5, 10], [10, 15]]) == 15
+}

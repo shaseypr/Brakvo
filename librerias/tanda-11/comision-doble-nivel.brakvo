@@ -1,0 +1,17 @@
+// brakvo:es
+// modulo: comision-doble-nivel | two-tier-commission | funciones: directo=direct,equipo=team,total=total
+// Comisión doble nivel de ejemplo: 10% directo y 3% del equipo.
+usar "matematicas"
+funcion _r(v) { retorna matematicas.redondear(v, 2) }
+funcion directo(ventas) { retorna _r(ventas * 0.10) }
+funcion equipo(ventas_equipo) { retorna _r(ventas_equipo * 0.03) }
+funcion total(ventas, ventas_equipo) { retorna _r(directo(ventas) + equipo(ventas_equipo)) }
+
+sea direct = directo
+sea team = equipo
+
+prueba "comision-doble-nivel" {
+    afirma directo(1000) == 100
+    afirma equipo(1000) == 30
+    afirma total(1000, 1000) == 130
+}

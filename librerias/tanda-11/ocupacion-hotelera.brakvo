@@ -1,0 +1,25 @@
+// brakvo:es
+// modulo: ocupacion-hotelera | hotel-occupancy | funciones: porcentaje=percent,libres=available,noches_vendidas=room_nights_sold
+// Ocupación hotelera: porcentaje, habitaciones libres y noches vendidas.
+usar "matematicas"
+funcion _r(v) { retorna matematicas.redondear(v, 2) }
+funcion porcentaje(ocupadas, totales) {
+    si totales <= 0 { retorna 0 }
+    retorna _r(ocupadas / totales * 100)
+}
+funcion libres(ocupadas, totales) {
+    si totales - ocupadas < 0 { retorna 0 }
+    retorna totales - ocupadas
+}
+funcion noches_vendidas(ocupadas, noches) { retorna ocupadas * noches }
+
+sea percent = porcentaje
+sea available = libres
+sea room_nights_sold = noches_vendidas
+
+prueba "ocupacion-hotelera" {
+    afirma porcentaje(15, 20) == 75
+    afirma libres(15, 20) == 5
+    afirma noches_vendidas(15, 3) == 45
+    afirma porcentaje(1, 0) == 0
+}

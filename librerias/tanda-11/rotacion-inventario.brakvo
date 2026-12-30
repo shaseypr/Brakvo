@@ -1,0 +1,22 @@
+// brakvo:es
+// modulo: rotacion-inventario | inventory-turnover | funciones: inventario_promedio=average_inventory,rotacion=turnover,costo_ventas=cost_of_goods_sold
+// Rotación de inventario y costo de ventas desde inventario inicial y final.
+usar "matematicas"
+funcion _r(v) { retorna matematicas.redondear(v, 2) }
+funcion inventario_promedio(inicial, final) { retorna _r((inicial + final) / 2) }
+funcion rotacion(costo_ventas, inicial, final) {
+    sea prom = inventario_promedio(inicial, final)
+    si prom <= 0 { retorna 0 }
+    retorna _r(costo_ventas / prom)
+}
+funcion costo_ventas(inicial, compras, final) { retorna _r(inicial + compras - final) }
+
+sea average_inventory = inventario_promedio
+sea turnover = rotacion
+sea cost_of_goods_sold = costo_ventas
+
+prueba "rotacion-inventario" {
+    afirma inventario_promedio(100, 300) == 200
+    afirma rotacion(1000, 100, 300) == 5
+    afirma costo_ventas(100, 500, 200) == 400
+}

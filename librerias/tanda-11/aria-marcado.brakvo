@@ -1,0 +1,69 @@
+// brakvo:es
+// modulo: aria-marcado | aria-checked-attr | funciones: atributo=attribute,tipo_valor=value_type,descripcion_valor=value_description,validar=validate,construir=build
+// Atributo aria-checked: construir con escapado, validar y tipo de valor.
+
+funcion _contiene(s, sub) {
+    si largo(sub) == 0 { retorna verdadero }
+    para i en 0..largo(s) - largo(sub) + 1 {
+        sea igual = verdadero
+        para j en 0..largo(sub) { si s[i + j] != sub[j] { igual = falso } }
+        si igual { retorna verdadero }
+    }
+    retorna falso
+}
+funcion _empieza(s, pre) {
+    si largo(s) < largo(pre) { retorna falso }
+    para i en 0..largo(pre) { si s[i] != pre[i] { retorna falso } }
+    retorna verdadero
+}
+funcion _recortar(s) {
+    sea a = 0
+    sea b = largo(s)
+    mientras a < b && (s[a] == " " || s[a] == "\t") { a = a + 1 }
+    mientras b > a && (s[b - 1] == " " || s[b - 1] == "\t") { b = b - 1 }
+    sea salida = ""
+    para i en a..b { salida = salida + s[i] }
+    retorna salida
+}
+funcion _dividir(s, sep) {
+    sea partes = []
+    sea actual = ""
+    para i en 0..largo(s) {
+        si s[i] == sep { agregar(partes, _recortar(actual)); actual = "" } sino { actual = actual + s[i] }
+    }
+    agregar(partes, _recortar(actual))
+    retorna partes
+}
+funcion _sin_saltos(s) { retorna !_contiene(s, "\n") && !_contiene(s, "\r") }
+
+funcion atributo() { retorna "aria-checked" }
+funcion tipo_valor() { retorna "tristate" }
+funcion descripcion_valor() { retorna "true, false o mixed" }
+funcion validar(valor) {
+    sea v = _recortar(valor)
+    si !_sin_saltos(v) { retorna falso }
+    retorna v == "true" || v == "false" || v == "mixed"
+}
+funcion construir(valor) {
+    sea v = _recortar(valor)
+    si !validar(v) { retorna "" }
+    sea salida = ""
+    para i en 0..largo(v) {
+        si v[i] == "\"" { salida = salida + "&quot;" } sino { salida = salida + v[i] }
+    }
+    retorna "aria-checked=\"" + salida + "\""
+}
+
+sea attribute = atributo
+sea value_type = tipo_valor
+sea value_description = descripcion_valor
+sea validate = validar
+sea build = construir
+
+prueba "aria-marcado" {
+    afirma atributo() == "aria-checked"
+    afirma tipo_valor() == "tristate"
+    afirma validar("true")
+    afirma !validar("si")
+    afirma construir("true") == "aria-checked=\"true\""
+}

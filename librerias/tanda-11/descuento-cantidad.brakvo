@@ -1,0 +1,22 @@
+// brakvo:es
+// modulo: descuento-cantidad | quantity-discount | funciones: porcentaje=percent,total=total,ahorro=savings
+// Descuento por cantidad de ejemplo: 10% desde 5 y 15% desde 10 unidades.
+usar "matematicas"
+funcion _r(v) { retorna matematicas.redondear(v, 2) }
+funcion porcentaje(unidades) {
+    si unidades >= 10 { retorna 15 }
+    si unidades >= 5 { retorna 10 }
+    retorna 0
+}
+funcion total(precio, unidades) { retorna _r(precio * unidades * (1 - porcentaje(unidades) / 100)) }
+funcion ahorro(precio, unidades) { retorna _r(precio * unidades - total(precio, unidades)) }
+
+sea percent = porcentaje
+sea savings = ahorro
+
+prueba "descuento-cantidad" {
+    afirma porcentaje(4) == 0
+    afirma porcentaje(5) == 10
+    afirma porcentaje(10) == 15
+    afirma total(10, 10) == 85
+}

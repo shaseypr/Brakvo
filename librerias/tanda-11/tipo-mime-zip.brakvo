@@ -1,0 +1,84 @@
+// brakvo:es
+// modulo: tipo-mime-zip | mime-type-zip | funciones: tipo=type,extension=extension,extensiones=extensions,categoria=category,es_binario=is_binary,es_texto=is_text,coincide_extension=matches_extension,tipo_principal=main_type,subtipo=subtype
+// Tipo MIME application/zip: extensiones, categoría y si es binario.
+
+funcion _contiene(s, sub) {
+    si largo(sub) == 0 { retorna verdadero }
+    para i en 0..largo(s) - largo(sub) + 1 {
+        sea igual = verdadero
+        para j en 0..largo(sub) { si s[i + j] != sub[j] { igual = falso } }
+        si igual { retorna verdadero }
+    }
+    retorna falso
+}
+funcion _empieza(s, pre) {
+    si largo(s) < largo(pre) { retorna falso }
+    para i en 0..largo(pre) { si s[i] != pre[i] { retorna falso } }
+    retorna verdadero
+}
+funcion _recortar(s) {
+    sea a = 0
+    sea b = largo(s)
+    mientras a < b && (s[a] == " " || s[a] == "\t") { a = a + 1 }
+    mientras b > a && (s[b - 1] == " " || s[b - 1] == "\t") { b = b - 1 }
+    sea salida = ""
+    para i en a..b { salida = salida + s[i] }
+    retorna salida
+}
+funcion _dividir(s, sep) {
+    sea partes = []
+    sea actual = ""
+    para i en 0..largo(s) {
+        si s[i] == sep { agregar(partes, _recortar(actual)); actual = "" } sino { actual = actual + s[i] }
+    }
+    agregar(partes, _recortar(actual))
+    retorna partes
+}
+funcion _sin_saltos(s) { retorna !_contiene(s, "\n") && !_contiene(s, "\r") }
+
+funcion _normalizar(s) {
+    sea t = _recortar(s)
+    sea corte = -1
+    para i en 0..largo(t) { si t[i] == "." { corte = i } }
+    si corte >= 0 {
+        sea salida = ""
+        para i en corte + 1..largo(t) { salida = salida + t[i] }
+        retorna salida
+    }
+    retorna t
+}
+funcion tipo() { retorna "application/zip" }
+funcion extension() { retorna "zip" }
+funcion extensiones() { retorna ["zip"] }
+funcion categoria() { retorna "archivo" }
+funcion es_binario() { retorna verdadero }
+funcion es_texto() { retorna falso }
+funcion coincide_extension(s) {
+    sea e = _normalizar(s)
+    para x en extensiones() { si x == e { retorna verdadero } }
+    retorna falso
+}
+funcion tipo_principal() { retorna "application" }
+funcion subtipo() { retorna "zip" }
+
+sea type = tipo
+sea extensions = extensiones
+sea category = categoria
+sea is_binary = es_binario
+sea is_text = es_texto
+sea matches_extension = coincide_extension
+sea main_type = tipo_principal
+sea subtype = subtipo
+
+prueba "tipo-mime-zip" {
+    afirma tipo() == "application/zip"
+    afirma type() == "application/zip"
+    afirma extension() == "zip"
+    afirma categoria() == "archivo"
+    afirma es_binario()
+    afirma !es_texto()
+    afirma coincide_extension("archivo.zip")
+    afirma matches_extension(".zip")
+    afirma !coincide_extension("zzz")
+    afirma tipo_principal() == "application"
+}

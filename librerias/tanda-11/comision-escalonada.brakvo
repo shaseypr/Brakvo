@@ -1,0 +1,35 @@
+// brakvo:es
+// modulo: comision-escalonada | tiered-commission | funciones: comision=commission,tasa_efectiva=effective_rate,neto_empresa=company_net
+// Comisión escalonada de ejemplo: 5% hasta $5,000, 8% hasta $10,000 y 12% después.
+usar "matematicas"
+funcion _r(v) { retorna matematicas.redondear(v, 2) }
+funcion comision(ventas) {
+    si ventas <= 0 { retorna 0 }
+    sea total_c = 0
+    sea tramo1 = ventas
+    si tramo1 > 5000 { tramo1 = 5000 }
+    total_c = total_c + tramo1 * 0.05
+    si ventas > 5000 {
+        sea tramo2 = ventas - 5000
+        si tramo2 > 5000 { tramo2 = 5000 }
+        total_c = total_c + tramo2 * 0.08
+    }
+    si ventas > 10000 { total_c = total_c + (ventas - 10000) * 0.12 }
+    retorna _r(total_c)
+}
+funcion tasa_efectiva(ventas) {
+    si ventas <= 0 { retorna 0 }
+    retorna _r(comision(ventas) / ventas * 100)
+}
+funcion neto_empresa(ventas) { retorna _r(ventas - comision(ventas)) }
+
+sea commission = comision
+sea effective_rate = tasa_efectiva
+sea company_net = neto_empresa
+
+prueba "comision-escalonada" {
+    afirma comision(5000) == 250
+    afirma comision(10000) == 650
+    afirma comision(20000) == 1850
+    afirma tasa_efectiva(10000) == 6.5
+}

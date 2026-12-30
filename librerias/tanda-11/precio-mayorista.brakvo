@@ -1,0 +1,24 @@
+// brakvo:es
+// modulo: precio-mayorista | wholesale-price | funciones: mayorista=wholesale,detalle_desde_mayorista=retail_from_wholesale,ganancia_tienda=store_profit
+// Precio mayorista desde detalle y margen de la tienda.
+usar "matematicas"
+funcion _r(v) { retorna matematicas.redondear(v, 2) }
+funcion mayorista(precio_detalle, margen_tienda) {
+    si margen_tienda < 0 || margen_tienda >= 100 { retorna 0 }
+    retorna _r(precio_detalle * (1 - margen_tienda / 100))
+}
+funcion detalle_desde_mayorista(precio_mayorista, margen_tienda) {
+    si margen_tienda < 0 || margen_tienda >= 100 { retorna 0 }
+    retorna _r(precio_mayorista / (1 - margen_tienda / 100))
+}
+funcion ganancia_tienda(precio_detalle, margen_tienda) { retorna _r(precio_detalle - mayorista(precio_detalle, margen_tienda)) }
+
+sea wholesale = mayorista
+sea retail_from_wholesale = detalle_desde_mayorista
+sea store_profit = ganancia_tienda
+
+prueba "precio-mayorista" {
+    afirma mayorista(100, 40) == 60
+    afirma detalle_desde_mayorista(60, 40) == 100
+    afirma ganancia_tienda(100, 40) == 40
+}

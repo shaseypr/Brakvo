@@ -1,0 +1,22 @@
+// brakvo:es
+// modulo: pago-referido | referral-payout | funciones: por_referido=per_referral,total=total,total_con_tope=total_with_cap
+// Pago por referido de ejemplo: $10 por referido que paga, con tope mensual opcional.
+usar "matematicas"
+funcion _r(v) { retorna matematicas.redondear(v, 2) }
+funcion por_referido() { retorna 10 }
+funcion total(referidos) { retorna _r(referidos * por_referido()) }
+funcion total_con_tope(referidos, tope) {
+    sea t = total(referidos)
+    si tope > 0 && t > tope { retorna _r(tope) }
+    retorna t
+}
+
+sea per_referral = por_referido
+sea total_with_cap = total_con_tope
+
+prueba "pago-referido" {
+    afirma por_referido() == 10
+    afirma total(7) == 70
+    afirma total_con_tope(20, 100) == 100
+    afirma total_con_tope(5, 100) == 50
+}

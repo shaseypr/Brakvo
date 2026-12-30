@@ -1,0 +1,17 @@
+// brakvo:es
+// modulo: valor-vida-cliente | customer-lifetime-value | funciones: ltv=ltv,ltv_con_margen=ltv_with_margin,valor_anual=annual_value
+// Valor de vida del cliente (LTV) por ticket, frecuencia y años.
+usar "matematicas"
+funcion _r(v) { retorna matematicas.redondear(v, 2) }
+funcion ltv(ticket, compras_por_ano, anos) { retorna _r(ticket * compras_por_ano * anos) }
+funcion ltv_con_margen(ticket, compras_por_ano, anos, margen) { retorna _r(ltv(ticket, compras_por_ano, anos) * margen / 100) }
+funcion valor_anual(ticket, compras_por_ano) { retorna _r(ticket * compras_por_ano) }
+
+sea ltv_with_margin = ltv_con_margen
+sea annual_value = valor_anual
+
+prueba "valor-vida-cliente" {
+    afirma ltv(25, 4, 3) == 300
+    afirma ltv_con_margen(25, 4, 3, 50) == 150
+    afirma valor_anual(25, 4) == 100
+}

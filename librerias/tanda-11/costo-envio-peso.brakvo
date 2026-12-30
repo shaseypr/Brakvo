@@ -1,0 +1,24 @@
+// brakvo:es
+// modulo: costo-envio-peso | shipping-by-weight | funciones: costo=cost,costo_sin_manejo=cost_without_handling,libras_para_presupuesto=pounds_for_budget
+// Costo de envío por peso: base más precio por libra y manejo.
+usar "matematicas"
+funcion _r(v) { retorna matematicas.redondear(v, 2) }
+funcion costo(base, precio_libra, libras, manejo) {
+    si libras < 0 { retorna 0 }
+    retorna _r(base + precio_libra * libras + manejo)
+}
+funcion costo_sin_manejo(base, precio_libra, libras) { retorna costo(base, precio_libra, libras, 0) }
+funcion libras_para_presupuesto(base, precio_libra, presupuesto) {
+    si precio_libra <= 0 || presupuesto <= base { retorna 0 }
+    retorna _r((presupuesto - base) / precio_libra)
+}
+
+sea cost = costo
+sea cost_without_handling = costo_sin_manejo
+sea pounds_for_budget = libras_para_presupuesto
+
+prueba "costo-envio-peso" {
+    afirma costo(5, 2, 10, 3) == 28
+    afirma costo_sin_manejo(5, 2, 10) == 25
+    afirma libras_para_presupuesto(5, 2, 25) == 10
+}

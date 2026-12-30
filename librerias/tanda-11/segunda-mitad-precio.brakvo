@@ -1,0 +1,25 @@
+// brakvo:es
+// modulo: segunda-mitad-precio | second-half-price | funciones: total=total,ahorro=savings,precio_promedio=average_price
+// Segunda unidad a mitad de precio: total y ahorro por pares.
+usar "matematicas"
+funcion _r(v) { retorna matematicas.redondear(v, 2) }
+funcion total(precio, unidades) {
+    sea pares = matematicas.piso(unidades / 2)
+    sea sueltas = unidades - pares * 2
+    retorna _r(pares * precio * 1.5 + sueltas * precio)
+}
+funcion ahorro(precio, unidades) { retorna _r(precio * unidades - total(precio, unidades)) }
+funcion precio_promedio(precio, unidades) {
+    si unidades <= 0 { retorna 0 }
+    retorna _r(total(precio, unidades) / unidades)
+}
+
+sea savings = ahorro
+sea average_price = precio_promedio
+
+prueba "segunda-mitad-precio" {
+    afirma total(10, 4) == 30
+    afirma ahorro(10, 4) == 10
+    afirma precio_promedio(10, 4) == 7.5
+    afirma total(10, 1) == 10
+}

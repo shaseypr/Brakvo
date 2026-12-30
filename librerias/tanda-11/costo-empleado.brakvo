@@ -1,0 +1,20 @@
+// brakvo:es
+// modulo: costo-empleado | employee-cost | funciones: total=total,cargas=burden,costo_hora=hourly_cost
+// Costo total de empleado: salario más cargas en porcentaje que tú pasas.
+usar "matematicas"
+funcion _r(v) { retorna matematicas.redondear(v, 2) }
+funcion total(salario, cargas_porciento) { retorna _r(salario * (1 + cargas_porciento / 100)) }
+funcion cargas(salario, cargas_porciento) { retorna _r(total(salario, cargas_porciento) - salario) }
+funcion costo_hora(salario, cargas_porciento, horas) {
+    si horas <= 0 { retorna 0 }
+    retorna _r(total(salario, cargas_porciento) / horas)
+}
+
+sea burden = cargas
+sea hourly_cost = costo_hora
+
+prueba "costo-empleado" {
+    afirma total(2000, 25) == 2500
+    afirma cargas(2000, 25) == 500
+    afirma costo_hora(2000, 25, 100) == 25
+}

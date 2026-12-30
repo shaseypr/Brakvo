@@ -1,0 +1,20 @@
+// brakvo:es
+// modulo: ingreso-por-habitacion | revpar | funciones: revpar=revpar,ingreso_total=total_revenue,tarifa_para_revpar=rate_for_revpar
+// RevPAR e ingreso por habitación disponible según tarifa y ocupación.
+usar "matematicas"
+funcion _r(v) { retorna matematicas.redondear(v, 2) }
+funcion revpar(tarifa, ocupacion_porciento) { retorna _r(tarifa * ocupacion_porciento / 100) }
+funcion ingreso_total(tarifa, ocupadas) { retorna _r(tarifa * ocupadas) }
+funcion tarifa_para_revpar(meta, ocupacion_porciento) {
+    si ocupacion_porciento <= 0 { retorna 0 }
+    retorna _r(meta / (ocupacion_porciento / 100))
+}
+
+sea total_revenue = ingreso_total
+sea rate_for_revpar = tarifa_para_revpar
+
+prueba "ingreso-por-habitacion" {
+    afirma revpar(100, 75) == 75
+    afirma ingreso_total(100, 15) == 1500
+    afirma tarifa_para_revpar(75, 75) == 100
+}

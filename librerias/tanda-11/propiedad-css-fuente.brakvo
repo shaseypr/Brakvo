@@ -1,0 +1,73 @@
+// brakvo:es
+// modulo: propiedad-css-fuente | css-property-fuente | funciones: propiedad=property,declaracion=declaration,regla=rule,hereda=inherits,valores_comunes=common_values,es_valor_comun=is_common_value
+// Propiedad CSS font-family: generar declaración, con selector, herencia y valores comunes.
+
+funcion _contiene(s, sub) {
+    si largo(sub) == 0 { retorna verdadero }
+    para i en 0..largo(s) - largo(sub) + 1 {
+        sea igual = verdadero
+        para j en 0..largo(sub) { si s[i + j] != sub[j] { igual = falso } }
+        si igual { retorna verdadero }
+    }
+    retorna falso
+}
+funcion _empieza(s, pre) {
+    si largo(s) < largo(pre) { retorna falso }
+    para i en 0..largo(pre) { si s[i] != pre[i] { retorna falso } }
+    retorna verdadero
+}
+funcion _recortar(s) {
+    sea a = 0
+    sea b = largo(s)
+    mientras a < b && (s[a] == " " || s[a] == "\t") { a = a + 1 }
+    mientras b > a && (s[b - 1] == " " || s[b - 1] == "\t") { b = b - 1 }
+    sea salida = ""
+    para i en a..b { salida = salida + s[i] }
+    retorna salida
+}
+funcion _dividir(s, sep) {
+    sea partes = []
+    sea actual = ""
+    para i en 0..largo(s) {
+        si s[i] == sep { agregar(partes, _recortar(actual)); actual = "" } sino { actual = actual + s[i] }
+    }
+    agregar(partes, _recortar(actual))
+    retorna partes
+}
+funcion _sin_saltos(s) { retorna !_contiene(s, "\n") && !_contiene(s, "\r") }
+
+funcion propiedad() { retorna "font-family" }
+funcion declaracion(valor) {
+    sea v = _recortar(valor)
+    si largo(v) == 0 || !_sin_saltos(v) || _contiene(v, ";") || _contiene(v, "{") { retorna "" }
+    retorna "font-family: " + v + ";"
+}
+funcion regla(selector, valor) {
+    sea d = declaracion(valor)
+    si d == "" || largo(_recortar(selector)) == 0 { retorna "" }
+    retorna _recortar(selector) + " { " + d + " }"
+}
+funcion hereda() { retorna verdadero }
+funcion valores_comunes() { retorna ["Arial, sans-serif", "Georgia, serif"] }
+funcion es_valor_comun(valor) {
+    para v en valores_comunes() { si v == valor { retorna verdadero } }
+    retorna falso
+}
+
+sea property = propiedad
+sea declaration = declaracion
+sea rule = regla
+sea inherits = hereda
+sea common_values = valores_comunes
+sea is_common_value = es_valor_comun
+
+prueba "propiedad-css-fuente" {
+    afirma propiedad() == "font-family"
+    afirma declaracion("Arial, sans-serif") == "font-family: Arial, sans-serif;"
+    afirma regla(".caja", "Arial, sans-serif") == ".caja { font-family: Arial, sans-serif; }"
+    afirma hereda() == verdadero
+    afirma largo(valores_comunes()) == 2
+    afirma es_valor_comun("Arial, sans-serif")
+    afirma declaracion("") == ""
+    afirma declaracion("a;b") == ""
+}

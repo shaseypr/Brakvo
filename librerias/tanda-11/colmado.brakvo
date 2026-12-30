@@ -1,0 +1,41 @@
+// brakvo:es
+// modulo: colmado | grocery-store | funciones: margen_ejemplo=example_margin,precio_desde_costo=price_from_cost,ganancia_por_unidad=profit_per_unit,precio_con_margen=price_with_margin,punto_equilibrio=break_even_units,ganancia_mensual=monthly_profit
+// Cuentas de colmado: precio desde costo, ganancia por unidad y punto de equilibrio (margen de ejemplo 25%).
+usar "matematicas"
+funcion _r(v) { retorna matematicas.redondear(v, 2) }
+funcion margen_ejemplo() { retorna 25 }
+funcion precio_desde_costo(costo) {
+    si costo <= 0 { retorna 0 }
+    retorna _r(costo / (1 - 25 / 100))
+}
+funcion ganancia_por_unidad(costo) { retorna _r(precio_desde_costo(costo) - costo) }
+funcion precio_con_margen(costo, margen) {
+    si costo <= 0 || margen < 0 || margen >= 100 { retorna 0 }
+    retorna _r(costo / (1 - margen / 100))
+}
+funcion punto_equilibrio(costos_fijos, costo_unitario) {
+    sea g = ganancia_por_unidad(costo_unitario)
+    si g <= 0 { retorna 0 }
+    retorna matematicas.techo(costos_fijos / g)
+}
+funcion ganancia_mensual(unidades, costo_unitario, costos_fijos) {
+    retorna _r(unidades * ganancia_por_unidad(costo_unitario) - costos_fijos)
+}
+
+sea example_margin = margen_ejemplo
+sea price_from_cost = precio_desde_costo
+sea profit_per_unit = ganancia_por_unidad
+sea price_with_margin = precio_con_margen
+sea break_even_units = punto_equilibrio
+sea monthly_profit = ganancia_mensual
+
+prueba "colmado" {
+    afirma margen_ejemplo() == 25
+    afirma precio_con_margen(50, 50) == 100
+    afirma precio_con_margen(80, 20) == 100
+    afirma precio_desde_costo(0) == 0
+    afirma ganancia_por_unidad(45) > 0
+    afirma precio_desde_costo(45) > 45
+    afirma punto_equilibrio(0, 45) == 0
+    afirma example_margin() == margen_ejemplo()
+}

@@ -1,0 +1,26 @@
+// brakvo:es
+// modulo: rendimiento-cocina | kitchen-yield | funciones: peso_neto=net_weight,merma=waste,costo_efectivo=effective_cost
+// Rendimiento de cocina: peso neto, merma y costo efectivo tras limpiar.
+usar "matematicas"
+funcion _r(v) { retorna matematicas.redondear(v, 2) }
+funcion peso_neto(peso_bruto, merma_porciento) {
+    si peso_bruto <= 0 || merma_porciento < 0 || merma_porciento >= 100 { retorna 0 }
+    retorna _r(peso_bruto * (1 - merma_porciento / 100))
+}
+funcion merma(peso_bruto, merma_porciento) { retorna _r(peso_bruto - peso_neto(peso_bruto, merma_porciento)) }
+funcion costo_efectivo(costo_total, peso_bruto, merma_porciento) {
+    sea neto = peso_neto(peso_bruto, merma_porciento)
+    si neto <= 0 { retorna 0 }
+    retorna _r(costo_total / neto)
+}
+
+sea net_weight = peso_neto
+sea waste = merma
+sea effective_cost = costo_efectivo
+
+prueba "rendimiento-cocina" {
+    afirma peso_neto(10, 20) == 8
+    afirma merma(10, 20) == 2
+    afirma costo_efectivo(40, 10, 20) == 5
+    afirma peso_neto(10, 100) == 0
+}

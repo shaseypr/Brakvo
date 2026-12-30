@@ -1,0 +1,29 @@
+// brakvo:es
+// modulo: metodo-http-delete | http-method-delete | funciones: nombre=name,es_seguro=is_safe,es_idempotente=is_idempotent,lleva_cuerpo=has_body,descripcion=description,puede_reintentar=can_retry,cambia_estado=changes_state
+// Método HTTP DELETE: seguridad, idempotencia, cuerpo y descripción.
+
+funcion nombre() { retorna "DELETE" }
+funcion es_seguro() { retorna falso }
+funcion es_idempotente() { retorna verdadero }
+funcion lleva_cuerpo() { retorna falso }
+funcion descripcion() { retorna "Borra un recurso." }
+funcion puede_reintentar() { retorna es_idempotente() }
+funcion cambia_estado() { retorna !es_seguro() }
+
+sea name = nombre
+sea is_safe = es_seguro
+sea is_idempotent = es_idempotente
+sea has_body = lleva_cuerpo
+sea description = descripcion
+sea can_retry = puede_reintentar
+sea changes_state = cambia_estado
+
+prueba "metodo-http-delete" {
+    afirma nombre() == "DELETE"
+    afirma es_seguro() == falso
+    afirma es_idempotente() == verdadero
+    afirma lleva_cuerpo() == falso
+    afirma puede_reintentar() == verdadero
+    afirma cambia_estado() == verdadero
+    afirma descripcion() == "Borra un recurso."
+}

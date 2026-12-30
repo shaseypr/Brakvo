@@ -1,0 +1,22 @@
+// brakvo:es
+// modulo: precio-paquete | bundle-price | funciones: separado=separate,paquete=bundle,ahorro=savings
+// Precio de paquete con 15% de ejemplo menos que comprar por separado.
+usar "matematicas"
+funcion _r(v) { retorna matematicas.redondear(v, 2) }
+funcion separado(precios) {
+    sea total_p = 0
+    para p en precios { total_p = total_p + p }
+    retorna _r(total_p)
+}
+funcion paquete(precios) { retorna _r(separado(precios) * 0.85) }
+funcion ahorro(precios) { retorna _r(separado(precios) - paquete(precios)) }
+
+sea separate = separado
+sea bundle = paquete
+sea savings = ahorro
+
+prueba "precio-paquete" {
+    afirma separado([40, 60]) == 100
+    afirma paquete([40, 60]) == 85
+    afirma ahorro([40, 60]) == 15
+}

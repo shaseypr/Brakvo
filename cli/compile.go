@@ -108,6 +108,9 @@ var runtimeLibreriasTanda9 []byte
 //go:embed librerias_tanda10.go
 var runtimeLibreriasTanda10 []byte
 
+//go:embed librerias_tanda11.go
+var runtimeLibreriasTanda11 []byte
+
 const payloadMagic = "BRAKVO-PAYLOAD-v1\n"
 
 // embeddedPayload detecta un programa .brakvo anexado a este ejecutable
@@ -327,7 +330,7 @@ func compileProgramBase(src []byte, outPath string, opts compileOptions, baseDir
 	files := map[string][]byte{
 		"core.go": runtimeCore, "types.go": runtimeTypes, "concurrencia.go": runtimeConcurrencia,
 		"comodidad.go": runtimeComodidad, "velocidad.go": runtimeVelocidad, "bibliotecas.go": runtimeBibliotecas,
-		"librerias_fuente.go": runtimeLibreriasFuente, "librerias_tanda2.go": runtimeLibreriasTanda2, "librerias_tanda3.go": runtimeLibreriasTanda3, "librerias_tanda4.go": runtimeLibreriasTanda4, "librerias_tanda5.go": runtimeLibreriasTanda5, "librerias_tanda6.go": runtimeLibreriasTanda6, "librerias_tanda7.go": runtimeLibreriasTanda7, "librerias_tanda8.go": runtimeLibreriasTanda8, "librerias_tanda9.go": runtimeLibreriasTanda9, "librerias_tanda10.go": runtimeLibreriasTanda10,
+		"librerias_fuente.go": runtimeLibreriasFuente, "librerias_tanda2.go": runtimeLibreriasTanda2, "librerias_tanda3.go": runtimeLibreriasTanda3, "librerias_tanda4.go": runtimeLibreriasTanda4, "librerias_tanda5.go": runtimeLibreriasTanda5, "librerias_tanda6.go": runtimeLibreriasTanda6, "librerias_tanda7.go": runtimeLibreriasTanda7, "librerias_tanda8.go": runtimeLibreriasTanda8, "librerias_tanda9.go": runtimeLibreriasTanda9, "librerias_tanda10.go": runtimeLibreriasTanda10, "librerias_tanda11.go": runtimeLibreriasTanda11,
 		"batteries.go": runtimeBatteries, "dialect.go": runtimeDialect,
 		"compile.go": runtimeCompile, "format.go": runtimeFormat,
 		"transpile.go": runtimeTranspile, "modulos.go": runtimeModulos,

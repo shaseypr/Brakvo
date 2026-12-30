@@ -1,0 +1,20 @@
+// brakvo:es
+// modulo: comision-fija-por-venta | flat-sale-commission | funciones: por_venta=per_sale,total=total,ventas_para_meta=sales_for_goal
+// Comisión fija de ejemplo $25 por venta: calcular, total y cuántas ventas para una meta.
+usar "matematicas"
+funcion _r(v) { retorna matematicas.redondear(v, 2) }
+funcion por_venta() { retorna 25 }
+funcion total(ventas) { retorna _r(ventas * por_venta()) }
+funcion ventas_para_meta(meta) {
+    si meta <= 0 { retorna 0 }
+    retorna matematicas.techo(meta / por_venta())
+}
+
+sea per_sale = por_venta
+sea sales_for_goal = ventas_para_meta
+
+prueba "comision-fija-por-venta" {
+    afirma por_venta() == 25
+    afirma total(8) == 200
+    afirma ventas_para_meta(210) == 9
+}

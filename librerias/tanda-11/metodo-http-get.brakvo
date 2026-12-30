@@ -1,0 +1,29 @@
+// brakvo:es
+// modulo: metodo-http-get | http-method-get | funciones: nombre=name,es_seguro=is_safe,es_idempotente=is_idempotent,lleva_cuerpo=has_body,descripcion=description,puede_reintentar=can_retry,cambia_estado=changes_state
+// Método HTTP GET: seguridad, idempotencia, cuerpo y descripción.
+
+funcion nombre() { retorna "GET" }
+funcion es_seguro() { retorna verdadero }
+funcion es_idempotente() { retorna verdadero }
+funcion lleva_cuerpo() { retorna falso }
+funcion descripcion() { retorna "Lee un recurso sin cambiarlo." }
+funcion puede_reintentar() { retorna es_idempotente() }
+funcion cambia_estado() { retorna !es_seguro() }
+
+sea name = nombre
+sea is_safe = es_seguro
+sea is_idempotent = es_idempotente
+sea has_body = lleva_cuerpo
+sea description = descripcion
+sea can_retry = puede_reintentar
+sea changes_state = cambia_estado
+
+prueba "metodo-http-get" {
+    afirma nombre() == "GET"
+    afirma es_seguro() == verdadero
+    afirma es_idempotente() == verdadero
+    afirma lleva_cuerpo() == falso
+    afirma puede_reintentar() == verdadero
+    afirma cambia_estado() == falso
+    afirma descripcion() == "Lee un recurso sin cambiarlo."
+}

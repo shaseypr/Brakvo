@@ -1,0 +1,22 @@
+// brakvo:es
+// modulo: recargo-tardio | late-fee | funciones: recargo=fee,total=total,recargo_sin_tope=fee_without_cap
+// Recargo tardío de ejemplo: 5% del balance con tope de $25 que tú defines.
+usar "matematicas"
+funcion _r(v) { retorna matematicas.redondear(v, 2) }
+funcion recargo(balance, tope) {
+    sea r = balance * 0.05
+    si r > tope { r = tope }
+    retorna _r(r)
+}
+funcion total(balance, tope) { retorna _r(balance + recargo(balance, tope)) }
+funcion recargo_sin_tope(balance) { retorna _r(balance * 0.05) }
+
+sea fee = recargo
+sea fee_without_cap = recargo_sin_tope
+
+prueba "recargo-tardio" {
+    afirma recargo(200, 25) == 10
+    afirma recargo(1000, 25) == 25
+    afirma total(1000, 25) == 1025
+    afirma recargo_sin_tope(1000) == 50
+}

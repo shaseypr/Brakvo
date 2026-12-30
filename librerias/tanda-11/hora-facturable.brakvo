@@ -1,0 +1,24 @@
+// brakvo:es
+// modulo: hora-facturable | billable-hour | funciones: tarifa=rate,ingreso=revenue,horas_para_meta=hours_for_goal
+// Tarifa por hora facturable para llegar a una meta mensual con gastos.
+usar "matematicas"
+funcion _r(v) { retorna matematicas.redondear(v, 2) }
+funcion tarifa(meta_mensual, gastos, horas_facturables) {
+    si horas_facturables <= 0 { retorna 0 }
+    retorna _r((meta_mensual + gastos) / horas_facturables)
+}
+funcion ingreso(tarifa_hora, horas) { retorna _r(tarifa_hora * horas) }
+funcion horas_para_meta(meta_mensual, gastos, tarifa_hora) {
+    si tarifa_hora <= 0 { retorna 0 }
+    retorna _r((meta_mensual + gastos) / tarifa_hora)
+}
+
+sea rate = tarifa
+sea revenue = ingreso
+sea hours_for_goal = horas_para_meta
+
+prueba "hora-facturable" {
+    afirma tarifa(3000, 1000, 80) == 50
+    afirma ingreso(50, 80) == 4000
+    afirma horas_para_meta(3000, 1000, 50) == 80
+}

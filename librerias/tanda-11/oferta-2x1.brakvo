@@ -1,0 +1,21 @@
+// brakvo:es
+// modulo: oferta-2x1 | bogo-offer | funciones: unidades_pagadas=paid_units,total=total,ahorro=savings
+// Oferta 2x1: cuánto paga el cliente y cuánto ahorra según unidades.
+usar "matematicas"
+funcion _r(v) { retorna matematicas.redondear(v, 2) }
+funcion unidades_pagadas(unidades) {
+    sea pares = matematicas.piso(unidades / 2)
+    retorna unidades - pares
+}
+funcion total(precio, unidades) { retorna _r(precio * unidades_pagadas(unidades)) }
+funcion ahorro(precio, unidades) { retorna _r(precio * unidades - total(precio, unidades)) }
+
+sea paid_units = unidades_pagadas
+sea savings = ahorro
+
+prueba "oferta-2x1" {
+    afirma unidades_pagadas(5) == 3
+    afirma total(10, 5) == 30
+    afirma ahorro(10, 5) == 20
+    afirma total(10, 1) == 10
+}

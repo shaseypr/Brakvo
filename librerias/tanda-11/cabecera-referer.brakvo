@@ -1,0 +1,80 @@
+// brakvo:es
+// modulo: cabecera-referer | header-referer | funciones: nombre=name,construir=build,validar=validate,parsear=parse,es_valida_linea=is_valid_line
+// Cabecera HTTP Referer: construir, parsear y validar sin saltos de línea.
+
+funcion _contiene(s, sub) {
+    si largo(sub) == 0 { retorna verdadero }
+    para i en 0..largo(s) - largo(sub) + 1 {
+        sea igual = verdadero
+        para j en 0..largo(sub) { si s[i + j] != sub[j] { igual = falso } }
+        si igual { retorna verdadero }
+    }
+    retorna falso
+}
+funcion _empieza(s, pre) {
+    si largo(s) < largo(pre) { retorna falso }
+    para i en 0..largo(pre) { si s[i] != pre[i] { retorna falso } }
+    retorna verdadero
+}
+funcion _recortar(s) {
+    sea a = 0
+    sea b = largo(s)
+    mientras a < b && (s[a] == " " || s[a] == "\t") { a = a + 1 }
+    mientras b > a && (s[b - 1] == " " || s[b - 1] == "\t") { b = b - 1 }
+    sea salida = ""
+    para i en a..b { salida = salida + s[i] }
+    retorna salida
+}
+funcion _dividir(s, sep) {
+    sea partes = []
+    sea actual = ""
+    para i en 0..largo(s) {
+        si s[i] == sep { agregar(partes, _recortar(actual)); actual = "" } sino { actual = actual + s[i] }
+    }
+    agregar(partes, _recortar(actual))
+    retorna partes
+}
+funcion _sin_saltos(s) { retorna !_contiene(s, "\n") && !_contiene(s, "\r") }
+
+funcion _es_numero(s) {
+    si largo(s) == 0 { retorna falso }
+    para i en 0..largo(s) { si !_contiene("0123456789", s[i]) { retorna falso } }
+    retorna verdadero
+}
+funcion nombre() { retorna "Referer" }
+funcion construir(valor) {
+    sea v = _recortar(valor)
+    si !validar(v) { retorna "" }
+    retorna "Referer: " + v
+}
+funcion validar(valor) {
+    sea v = _recortar(valor)
+    si largo(v) == 0 { retorna falso }
+    si !_sin_saltos(v) { retorna falso }
+    retorna _empieza(v, "https://") || _empieza(v, "http://")
+}
+funcion parsear(linea) {
+    sea prefijo = "Referer:"
+    si !_empieza(linea, prefijo) { retorna "" }
+    sea salida = ""
+    para i en largo(prefijo)..largo(linea) { salida = salida + linea[i] }
+    retorna _recortar(salida)
+}
+funcion es_valida_linea(linea) { retorna validar(parsear(linea)) }
+
+sea name = nombre
+sea build = construir
+sea validate = validar
+sea parse = parsear
+sea is_valid_line = es_valida_linea
+
+prueba "cabecera-referer" {
+    afirma nombre() == "Referer"
+    afirma construir("https://brakvo.pages.dev/") == "Referer: https://brakvo.pages.dev/"
+    afirma validar("https://brakvo.pages.dev/")
+    afirma !validar("brakvo.pages.dev")
+    afirma !validar("")
+    afirma parsear("Referer: https://brakvo.pages.dev/") == "https://brakvo.pages.dev/"
+    afirma es_valida_linea("Referer: https://brakvo.pages.dev/")
+    afirma build("https://brakvo.pages.dev/") == construir("https://brakvo.pages.dev/")
+}

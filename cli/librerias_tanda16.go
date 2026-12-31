@@ -1777,7 +1777,51 @@ sea minutes_in = minutos_en
 	{es: "video-resoluciones", en: "video-resolutions", aliases: []string{"video_resoluciones", "video_resolutions"}, fuente: `// brakvo:es
 // modulo: video-resoluciones | video-resolutions | funciones: pixeles=pixels, megapixeles=megapixels, nombre=name, aspecto=aspect
 // Resoluciones 16:9 por alto: 720p=1280x720, 1080p=1920x1080, 1440p=2560x1440, 4K=3840x2160, 8K=7680x4320. pixeles(alto) devuelve [ancho, alto]; aspecto = ancho/alto.
-funcion pixeles(alto) {
+funcion _digito(c) {
+    para i en 0..10 { si "0123456789"[i] == c { retorna decimal(c) } }
+    retorna -1
+}
+funcion _numero_texto(t) {
+    sea valor = 0; sea digitos = 0
+    para i en 0..largo(t) {
+        sea d = _digito(t[i])
+        si d < 0 { retorna nulo }
+        valor = valor * 10 + d; digitos = digitos + 1
+    }
+    si digitos == 0 { retorna nulo }
+    retorna entero(valor)
+}
+funcion _dimensiones(v) {
+    si tipo(v) != "texto" { retorna nulo }
+    sea limpio = ""
+    para i en 0..largo(v) { si v[i] != " " { limpio = limpio + v[i] } }
+    para i en 0..largo(limpio) {
+        si limpio[i] == "x" || limpio[i] == "X" || limpio[i] == "×" {
+            sea ancho = _numero_texto(limpio[0..i])
+            sea alto = _numero_texto(limpio[i + 1..largo(limpio)])
+            si ancho == nulo || alto == nulo { retorna nulo }
+            retorna [ancho, alto]
+        }
+    }
+    retorna nulo
+}
+funcion _alto(v) {
+    sea d = _dimensiones(v)
+    si d != nulo { retorna d[1] }
+    si tipo(v) == "texto" {
+        sea limpio = ""
+        para i en 0..largo(v) { si v[i] != " " && v[i] != "p" && v[i] != "P" { limpio = limpio + v[i] } }
+        si limpio == "4K" || limpio == "4k" { retorna 2160 }
+        si limpio == "8K" || limpio == "8k" { retorna 4320 }
+        sea n = _numero_texto(limpio)
+        si n != nulo { retorna n }
+    }
+    retorna v
+}
+funcion pixeles(entrada) {
+    sea d = _dimensiones(entrada)
+    si d != nulo { retorna d }
+    sea alto = _alto(entrada)
     si alto == 720 { retorna [1280, 720] }
     si alto == 1080 { retorna [1920, 1080] }
     si alto == 1440 { retorna [2560, 1440] }
@@ -1785,11 +1829,12 @@ funcion pixeles(alto) {
     si alto == 4320 { retorna [7680, 4320] }
     retorna [0, 0]
 }
-funcion megapixeles(alto) {
-    sea p = pixeles(alto)
+funcion megapixeles(entrada) {
+    sea p = pixeles(entrada)
     retorna p[0] * p[1] / 1000000.0
 }
-funcion nombre(alto) {
+funcion nombre(entrada) {
+    sea alto = _alto(entrada)
     si alto == 720 { retorna "720p" }
     si alto == 1080 { retorna "1080p" }
     si alto == 1440 { retorna "1440p" }

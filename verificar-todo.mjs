@@ -38,7 +38,9 @@ try {
   const ejemplos = readdirSync("ejemplos").filter((f) => f.endsWith(".brakvo"));
   paso("ejemplos/*.brakvo", ejemplos.length >= 15, `${ejemplos.length} ejemplos`);
   const bin = "docs/descargas/nativo/brakvo-linux-amd64";
-  if (existsSync(bin)) {
+  if (!existsSync(bin)) {
+    paso("humo binario 01-hola", false, `falta ${bin}; no se salta en silencio`);
+  } else {
     const r = spawnSync(bin, ["ejecutar", "ejemplos/01-hola.brakvo"], { encoding: "utf8", timeout: 30000 });
     paso("humo binario 01-hola", r.status === 0, (r.stdout || "").trim().split("\n")[0] || "");
   }
@@ -46,7 +48,7 @@ try {
 
 // 4) Pruebas Go (la compuerta de verdad antes de publicar).
 {
-  const r = spawnSync("go", ["test", "./..."], { encoding: "utf8", timeout: 600000 });
+  const r = spawnSync("go", ["test", "./..."], { cwd: "cli", encoding: "utf8", timeout: 600000 });
   if (r.error && r.error.code === "ENOENT") paso("go test ./...", false, "Go no está en PATH en esta máquina");
   else {
     paso("go test ./...", r.status === 0);

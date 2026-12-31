@@ -240,7 +240,28 @@ sea languages = idiomas
 	{es: "geografia-capitales-caribe", en: "caribbean-capitals-study", aliases: []string{"geografia_capitales_caribe", "caribbean_capitals_study"}, fuente: `// brakvo:es
 // modulo: geografia-capitales-caribe | caribbean-capitals-study | funciones: capital=capital, existe=has, contar=count, paises=countries
 // Capitales del Caribe para estudiar: capital(pais) con pais en minusculas, existe, contar y lista de paises.
-funcion capital(pais) {
+funcion _normalizar(t) {
+    si tipo(t) != "texto" { retorna "" }
+    sea mayusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZÁÉÍÓÚÜÑ"
+    sea minusculas = "abcdefghijklmnopqrstuvwxyzáéíóúüñ"
+    sea salida = ""
+    para i en 0..largo(t) {
+        sea c = t[i]
+        para j en 0..largo(mayusculas) { si mayusculas[j] == c { c = minusculas[j] } }
+        si c == "á" { c = "a" }
+        si c == "é" { c = "e" }
+        si c == "í" { c = "i" }
+        si c == "ó" { c = "o" }
+        si c == "ú" || c == "ü" { c = "u" }
+        si c == "ñ" { c = "n" }
+        salida = salida + c
+    }
+    mientras largo(salida) > 0 && salida[0] == " " { salida = salida[1..largo(salida)] }
+    mientras largo(salida) > 0 && salida[largo(salida) - 1] == " " { salida = salida[0..largo(salida) - 1] }
+    retorna salida
+}
+funcion capital(entrada) {
+    sea pais = _normalizar(entrada)
     si pais == "cuba" { retorna "La Habana" }
     si pais == "puerto rico" { retorna "San Juan" }
     si pais == "republica dominicana" { retorna "Santo Domingo" }

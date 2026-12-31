@@ -2528,26 +2528,75 @@ funcion _envolver(hora) {
     retorna h
 }
 
+funcion _es_digito(c) {
+    para i en 0..10 { si "0123456789"[i] == c { retorna verdadero } }
+    retorna falso
+}
+funcion _numero_texto(t) {
+    sea signo = 1
+    sea i = 0
+    si largo(t) > 0 && t[0] == "-" { signo = -1; i = 1 }
+    si largo(t) > 0 && t[0] == "+" { i = 1 }
+    sea valor = 0
+    sea digitos = 0
+    mientras i < largo(t) && _es_digito(t[i]) {
+        valor = valor * 10 + decimal(t[i]); digitos = digitos + 1; i = i + 1
+    }
+    si digitos == 0 { retorna nulo }
+    si i < largo(t) && (t[i] == "." || t[i] == ",") {
+        i = i + 1; sea divisor = 10; sea decimales = 0
+        mientras i < largo(t) && _es_digito(t[i]) {
+            valor = valor + decimal(t[i]) / divisor; divisor = divisor * 10; decimales = decimales + 1; i = i + 1
+        }
+        si decimales == 0 { retorna nulo }
+    }
+    si i != largo(t) { retorna nulo }
+    retorna signo * valor
+}
+funcion _a_numero(v) {
+    si tipo(v) == "texto" {
+        sea limpio = ""
+        para i en 0..largo(v) { si v[i] != " " { limpio = limpio + v[i] } }
+        sea colon = -1
+        para i en 0..largo(limpio) { si limpio[i] == ":" { colon = i } }
+        si colon >= 0 {
+            sea horas = _numero_texto(limpio[0..colon])
+            sea minutos = _numero_texto(limpio[colon + 1..largo(limpio)])
+            si horas == nulo || minutos == nulo || minutos < 0 || minutos >= 60 { retorna nulo }
+            si horas < 0 { retorna horas - minutos / 60 }
+            retorna horas + minutos / 60
+        }
+        retorna _numero_texto(limpio)
+    }
+    si tipo(v) == "entero" || tipo(v) == "decimal" || tipo(v) == "numero" { retorna v }
+    retorna nulo
+}
 funcion convertir_hora(hora, desde, hasta) {
-    retorna _envolver(hora - desde + hasta)
+    sea h = _a_numero(hora); sea d = _a_numero(desde); sea t = _a_numero(hasta)
+    si h == nulo || d == nulo || t == nulo { lanzar "zonas-horarias: hora y offsets deben ser numeros o texto como 10:00 y -4" }
+    retorna _envolver(h - d + t)
 }
-
 funcion desplazar(hora, horas) {
-    retorna _envolver(hora + horas)
+    sea h = _a_numero(hora); sea n = _a_numero(horas)
+    si h == nulo || n == nulo { lanzar "zonas-horarias: hora y horas deben ser numeros o texto como 10:00" }
+    retorna _envolver(h + n)
 }
-
 funcion es_valido_offset(offset) {
-    si offset < -12 || offset > 14 { retorna falso }
-    sea cuartos = offset * 4
+    sea o = _a_numero(offset)
+    si o == nulo { retorna falso }
+    si o < -12 || o > 14 { retorna falso }
+    sea cuartos = o * 4
     retorna cuartos == entero(cuartos)
 }
 
 funcion formato_offset(offset) {
+    sea o = _a_numero(offset)
+    si o == nulo { lanzar "zonas-horarias: offset debe ser numero o texto como -4" }
     sea signo = "+"
-    sea valor = offset
-    si offset < 0 {
+    sea valor = o
+    si o < 0 {
         signo = "-"
-        valor = -offset
+        valor = -o
     }
     sea horas = entero(valor)
     sea minutos = entero((valor - horas) * 60 + 0.5)

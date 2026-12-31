@@ -2404,7 +2404,10 @@ funcion _palabra_en(texto_entrada, i) {
 funcion _ronda(v, palabra) {
     retorna _mul32(_rotl32(_suma32(v, _mul32(palabra, 2246822519)), 13), 2654435761)
 }
-funcion calcular(texto_entrada) {
+funcion calcular(entrada) {
+    sea texto_entrada = entrada
+    si tipo(entrada) == "entero" || tipo(entrada) == "decimal" || tipo(entrada) == "numero" { texto_entrada = texto(entrada) }
+    si tipo(texto_entrada) != "texto" { lanzar "xxhash-32: calcular espera texto o numero" }
     sea n = largo(texto_entrada)
     sea i = 0
     sea h = 0

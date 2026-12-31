@@ -10,7 +10,10 @@ funcion _palabra_en(texto_entrada, i) {
 funcion _ronda(v, palabra) {
     retorna _mul32(_rotl32(_suma32(v, _mul32(palabra, 2246822519)), 13), 2654435761)
 }
-funcion calcular(texto_entrada) {
+funcion calcular(entrada) {
+    sea texto_entrada = entrada
+    si tipo(entrada) == "entero" || tipo(entrada) == "decimal" || tipo(entrada) == "numero" { texto_entrada = texto(entrada) }
+    si tipo(texto_entrada) != "texto" { lanzar "xxhash-32: calcular espera texto o numero" }
     sea n = largo(texto_entrada)
     sea i = 0
     sea h = 0
@@ -146,6 +149,8 @@ prueba "xxhash-32" {
     afirma verificar("a", "550D7456")
     afirma !verificar("a", 46947589)
     afirma !verificar("b", "550d7456")
+    afirma calcular(123) == calcular("123")
+    afirma hexadecimal(123) == hexadecimal("123")
     afirma compute("a") == 1426945110
     afirma hex("a") == "550d7456"
     afirma verify("a", "550d7456")

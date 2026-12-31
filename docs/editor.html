@@ -63,7 +63,7 @@ textarea{min-height:230px}
 </details>
 <div class="row" id="ejemplos-1clic" aria-label="Ejemplos de un clic"><span style="align-self:center;color:#b9cbdc;font-weight:700">🚀 Ejemplos de un clic:</span></div>
 <div class="wrap"><textarea id="codigo" spellcheck="false" aria-label="Código Brakvo"></textarea><div id="sug" role="listbox"></div></div>
-<p id="ayuda" role="status"></p><div class="acciones"><button class="gold" id="ejecutar">▶ Ejecutar</button></div><p class="sub" id="conteo" style="margin:0;font-size:12px"></p>
+<p id="ayuda" role="status"></p><div class="acciones"><button class="gold" id="ejecutar">▶ Ejecutar</button><span id="estado-run" role="status" style="margin-left:12px;font-size:13px;font-weight:800"></span></div><p class="sub" id="conteo" style="margin:0;font-size:12px"></p>
 <div id="salida">Dale a Ejecutar 👆</div>
 <div id="vista-svg" style="display:none;margin-top:10px;background:#04101b;border:1px solid #c9a84c;border-radius:14px;padding:10px;overflow:auto"></div>
 <div id="vista-final" style="display:none;margin-top:10px;background:#04101b;border:1px solid #c9a84c;border-radius:14px;padding:10px"><b style="color:#ffd76a">🏙️ Producto final</b><canvas id="lienzo-final" width="860" height="620" style="width:100%;height:auto;display:block;border-radius:10px;margin-top:8px"></canvas></div>
@@ -96,17 +96,20 @@ function contar(){var ls=cod.value.split('\n'),n=ls.filter(function(l){return l.
 document.getElementById('plantilla').onchange=function(){poner(this.value)};
 cod.oninput=function(){document.getElementById('fila-generar').style.display='none';document.getElementById('apk-panel').style.display='none';contar();sugerir();try{localStorage.setItem('brakvo-studio-codigo',cod.value)}catch(e){}};
 cod.onkeydown=function(ev){if(sug.style.display==='block'&&sugLista.length){if(ev.key==='ArrowDown'||ev.key==='ArrowUp'){ev.preventDefault();sugSel=(sugSel+(ev.key==='ArrowDown'?1:-1)+sugLista.length)%sugLista.length;pintarSug();return}if(ev.key==='Tab'){ev.preventDefault();aceptarSug(sugSel);return}if(ev.key==='Escape'){sug.style.display='none';return}}if(ev.key==='Tab'){ev.preventDefault();insertar('  ')}};
+function estado(txt,color){var e=document.getElementById('estado-run');if(e){e.textContent=txt;e.style.color=color||''}}
 function ejecutar(){
+  if(!cod.value.trim()){sal.textContent='✍️ Escribe código primero, o toca un ejemplo de un clic (🎆 Show neón).';estado('✍️ falta código','#ffd76a');cod.focus();return}
   var t0=performance.now();
   var r=BrakvoPlayground.runBrakvo(cod.value);
   var ms=Math.max(0.1,performance.now()-t0);
-  if(!r.error){sal.textContent=((r.output||'').replace(/EDIFICIO3D\|[^\n]*\n?/,'')||'(sin salida — agrega imprimir(...) pa\' ver algo)')+'\n⏱️ '+ms.toFixed(1)+' ms';dibujarFinal(r.output||'');dibujarSVG(r.output||'');document.getElementById('fila-generar').style.display='flex';return}
+  if(!r.error){estado('✅ corrió en '+ms.toFixed(1)+' ms','#39ff14');sal.textContent=((r.output||'').replace(/EDIFICIO3D\|[^\n]*\n?/,'')||'(sin salida — agrega imprimir(...) pa\' ver algo)')+'\n⏱️ '+ms.toFixed(1)+' ms';dibujarFinal(r.output||'');dibujarSVG(r.output||'');document.getElementById('fila-generar').style.display='flex';return}
   if(/crear_sitio\s*\(/.test(cod.value)&&typeof BrakvoCompat!=='undefined'){
     var nom=(cod.value.match(/nombre\s*:\s*"([^"]+)"/)||[])[1]||'Mi Sitio';
     var rub=(cod.value.match(/rubro\s*:\s*"([^"]+)"/)||[])[1]||'creado con Brakvo';
     BrakvoCompat.crear_sitio({nombre:nom,rubro:rub});
     sal.textContent='✅ Sitio creado: '+nom+' ('+rub+') en 3 líneas.\n🌍 Dale «Exportar a web» pa\' bajarlo, o 🐍/🐹/🟨 pa\' exportarlo a Python/Go/JS.';
     return}
+  estado('⚠️ hay un error, mira abajo','#ff2d95');
   document.getElementById('fila-generar').style.display='none';document.getElementById('apk-panel').style.display='none';sal.textContent=explicarError(r.error);
 }
 

@@ -1,0 +1,91 @@
+<!doctype html>
+<!-- Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico. © 2026 Israel Requena Arzuaga. Todos los derechos reservados. Licencia Propietaria Brakvo. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Brakvo en Android — APK y Termux</title>
+<meta name="description" content="Brakvo para Android: el editor completo en un APK de 2.5 MB que funciona sin internet, o el binario ARM64 para Termux. Instalación paso a paso.">
+<style>
+:root{color-scheme:dark;--bg:#0e1218;--panel:#171e28;--line:#35424f;--text:#f4f7fa;--muted:#c2cdd8;--accent:#afff59;--accent-ink:#16210d;--gold:#ffd166;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 480px at 85% -10%,#1d2b1a 0%,var(--bg) 55%);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(820px,calc(100% - 36px));margin:auto;padding:30px 0 48px}
+a{color:var(--accent)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;margin-top:20px}
+h1{font-size:clamp(1.9rem,5vw,2.7rem);letter-spacing:-.04em;line-height:1.05;margin:0}
+h2{font-size:1.3rem;margin:0 0 10px}
+.kicker{font:700 12px/1.4 var(--mono);letter-spacing:.12em;color:var(--accent);margin:0 0 10px}
+.sub,.nota{color:var(--muted)}
+.owner{color:var(--muted);font-size:.95rem}
+.cta{display:inline-block;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:800;padding:14px 22px;border-radius:12px;margin-top:8px;min-height:48px}
+.cta.secundario{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.datos{font:700 13px/1.6 var(--mono);color:var(--gold);margin:10px 0 0}
+ol,ul{padding-left:22px}
+li{margin:6px 0}
+pre{background:#010409;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;font-size:.9rem}
+code{font-family:var(--mono)}
+footer{margin-top:28px;color:var(--muted);font-size:.92rem;text-align:center}
+.aviso{color:var(--gold);font-weight:700}
+nav a{margin-right:12px}
+</style>
+<link rel="icon" href="favicon.ico" sizes="any">
+</head>
+<body>
+<main>
+  <nav aria-label="Enlaces de Brakvo">
+    <a href="index.html">Inicio</a>
+    <a href="descargar.html">Descargar</a>
+    <a href="aprende.html">Aprende gratis</a>
+    <a href="editor.html">Editor</a>
+  </nav>
+
+  <section class="hero">
+    <p class="kicker">ANDROID</p>
+    <h1>Brakvo en tu celular</h1>
+    <p class="owner">Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.</p>
+    <p class="sub">Dos caminos: la <strong>app con el editor completo</strong> (fácil, sin terminal) o el <strong>binario para Termux</strong> (para quien ya usa la terminal).</p>
+  </section>
+
+  <section class="card" id="apk">
+    <h2>1) La app: editor completo, sin internet</h2>
+    <p>El mismo editor de Brakvo (<code>editor.html</code>) con sus 1,509 módulos metido dentro de un APK. Abre la app, escribe en español o inglés, toca <strong>▶ Ejecutar</strong> y ves el resultado. Nada se conecta a internet: todo vive dentro del APK.</p>
+    <p class="datos">2.5 MB · Android 7.0 o más · paquete com.brakvo.editor · versión 1.0</p>
+    <a class="cta" href="descargas/Brakvo-Editor-1.0.apk">⬇ Descargar el APK</a>
+    <ol>
+      <li>Toca el botón de arriba en tu celular y espera la descarga (2.5 MB).</li>
+      <li>Abre el archivo desde la notificación o desde <strong>Descargas</strong>. Si Android pregunta, permite <strong>instalar apps de esta fuente</strong>: el APK no viene de la tienda, viene de Brakvo.</li>
+      <li>Toca <strong>Instalar</strong>. Va a aparecer en tu pantalla como <strong>Brakvo</strong>.</li>
+      <li>Abre Brakvo: ya viene con un programa de ejemplo. Toca <strong>▶ Ejecutar</strong> y mira el resultado abajo.</li>
+    </ol>
+    <p class="nota">Qué trae: editor con autocompletado, plantillas (Hola, Tienda/dinero, Datos/estadística, Sitio), traductor español/inglés, botón Ejecutar, y las páginas del sitio para consultar la guía sin señal.</p>
+    <p class="aviso">Aviso honesto: este APK está firmado con la llave nueva de Brakvo (no con la del APK de juegos, que es otro paquete). No está en Play Store: se instala a mano. Si Android avisa que es de una fuente desconocida, es normal en apps que no pasan por la tienda.</p>
+  </section>
+
+  <section class="card" id="termux">
+    <h2>2) Termux: el comando <code>brakvo</code> en el celular</h2>
+    <p>Si ya usas Termux, el binario ARM64 hace lo mismo que en Linux: ejecutar, consola y compilar a las demás plataformas. Este camino no necesita el APK.</p>
+<pre>pkg update -y &amp;&amp; pkg install -y curl
+curl -L -o brakvo https://github.com/shaseypr/Brakvo/releases/download/v0.4.0-dev.4/brakvo-android-arm64
+chmod +x brakvo
+printf '// brakvo:es\nimprimir("Hola desde Brakvo")\n' &gt; hola.brakvo
+./brakvo ejecutar hola.brakvo</pre>
+    <p class="nota">Debe imprimir <code>Hola desde Brakvo</code>. Para dejarlo como comando fijo: <code>mkdir -p ~/.local/bin &amp;&amp; mv brakvo ~/.local/bin/</code> y después <code>brakvo ejecutar tu-programa.brakvo</code>.</p>
+    <p class="nota">El binario es para Android ARM64 (casi todos los celulares de los últimos años). No es un APK: es el CLI de Brakvo, igual que en Linux.</p>
+  </section>
+
+  <section class="card">
+    <h2>Lo que todavía no hay</h2>
+    <ul>
+      <li><strong>Play Store:</strong> no está publicado. La instalación es directa con el APK.</li>
+      <li><strong>iPhone:</strong> no hay app nativa. En iPhone se usa la web (brakvo.pages.dev) añadida a la pantalla de inicio.</li>
+      <li><strong>Firma de Play:</strong> el APK usa una llave propia de Brakvo, guardada aparte; si algún día va a la tienda, se firma con esa misma llave.</li>
+    </ul>
+    <p class="nota">¿Prefieres programar en la computadora? <a href="descargar.html">Descarga Brakvo para Windows, Mac o Linux</a>.</p>
+  </section>
+
+  <footer>Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.<br>© 2026 Israel Requena Arzuaga. Todos los derechos reservados. · <a href="precios.html">Precios: gratis para personas, Cloud por uso</a></footer>
+</main>
+</body>
+</html>

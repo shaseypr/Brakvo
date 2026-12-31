@@ -19,15 +19,14 @@ The only language that creates, not loads
 
 Brakvo es un lenguaje de programación creado en Juncos, Puerto Rico, que se
 escribe en español o inglés y crea juegos, apps y documentos desde fórmulas
-matemáticas, sin cargar assets pesados. Trae 1,508 módulos listos y se usa
+matemáticas, sin cargar assets pesados. Trae 1,509 módulos listos hoy y se usa
 gratis en el navegador, sin registro.
 
 ## Short description (EN)
 
 Brakvo is a programming language created in Juncos, Puerto Rico. You write it
 in Spanish or English and it creates games, apps and documents from
-mathematical formulas, without loading heavy assets. It ships 1,508 ready
-modules and is free to use in the browser, with no registration.
+mathematical formulas, without loading heavy assets. It ships 1,509 modules ready and is free to use in the browser, with no registration.
 
 ## Descripción larga (ES)
 
@@ -41,7 +40,7 @@ sonidos, niveles y documentos en el propio dispositivo, y los programas
 resultan más livianos.
 
 - Español o inglés, las dos formas corren igual.
-- 1,508 módulos listos hoy, buscables en la página de librerías.
+- 1,509 módulos listos hoy, buscables en la página de librerías.
 - Gratis sin registro: mirar, programar, ejecutar, editor, jugar y descargar.
   Perfil gratis solo para comprar o vender.
 - Seguro por defecto: sandbox sin shell, red ni archivos salvo que tú lo
@@ -63,7 +62,7 @@ mathematical formulas: numbers create characters, worlds, sounds, levels and
 documents on the device itself, so programs come out lighter.
 
 - Spanish or English; both forms run the same.
-- 1,508 ready modules today, searchable on the libraries page.
+- 1,509 ready modules today, searchable on the libraries page.
 - Free with no registration: browse, program, run, editor, play and download.
   A free profile is only for buying or selling.
 - Secure by default: sandboxed with no shell, network or files unless you
@@ -77,6 +76,6 @@ Brakvo, with no royalties; Brakvo's source code is not copied or redistributed.
 ## Enlaces
 
 - Sitio: https://brakvo.pages.dev/
-- Librerías (1,508 módulos): https://brakvo.pages.dev/librerias
+- Librerías (1,509 módulos): https://brakvo.pages.dev/librerias
 - Repo: https://github.com/shaseypr/Brakvo
-- Guía rápida: docs/aprende-en-minutos.md
+- Guía rápida: https://brakvo.pages.dev/aprende-en-minutos

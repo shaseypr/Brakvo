@@ -77,6 +77,13 @@ intenta {
 usar "racional"
 imprimir(racional.a_texto(racional.crear(2, 4)))
 
+// Dinero: montos en dólares (100 = $100.00), por ciento en puntos
+// (11.5 = 11.5%, no 0.115) y centavos enteros (11150 = $111.50):
+usar "dinero"
+imprimir(dinero.formatear(dinero.con_impuesto(100, 11.5)))
+imprimir(dinero.a_centavos(111.50))
+imprimir(dinero.desde_centavos(11150))
+
 ```
 
 Correlo con `brakvo ejecutar archivo.brakvo` y prueba con
@@ -144,6 +151,13 @@ try {
 // Modules from the 1,509 with usar/use:
 usar "racional"
 print(racional.a_texto(racional.crear(2, 4)))
+
+// Money: amounts in dollars (100 = $100.00), percent in points
+// (11.5 = 11.5%, not 0.115), cents as integers (11150 = $111.50):
+use "money"
+print(money.format(money.with_tax(100, 11.5)))
+print(money.to_cents(111.50))
+print(money.from_cents(11150))
 
 ```
 

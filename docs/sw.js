@@ -3,7 +3,7 @@
    v82 velocidad: precache solo la cáscara (home/motor/editor); cada página
    visitada se guarda al momento y queda disponible sin internet. */
 'use strict';
-var CACHE = 'brakvo-v193-instinct-ejecutar-aviso';
+var CACHE = 'brakvo-v194-instinct-anim-player';
 var ESTATICOS = [
   '/', '/gate.js', '/brakvo-engine.js', '/stats.js', '/organizado.css', '/organizado.js', '/compartir-afiliado.js', '/tienda.html',
   '/inicio.html', '/club.html', '/editor.html', '/generar-apk.js', '/assets-numeros.js', '/compatibilidad.js', '/librerias-vivas.js', '/librerias-catalogo.js', '/librerias.html', '/plataformas-vivas.js', '/persona-humana.js', '/cuenta.html', '/perfil.html', '/apps.html', '/plataformas.html',

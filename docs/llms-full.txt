@@ -22,7 +22,7 @@ Versión actual: 0.4.0-dev.1. Independiente. Sandbox por defecto: sin shell, red
 - **Menos líneas, menos tokens:** una semilla crea personaje + mundo en 3 líneas; una página/plataforma/app/juego vivo completo sale de una receta corta. Menos código que generar = menos tokens, menos errores, resultado repetible.
 - **Crea, no carga:** fórmulas matemáticas materializan el resultado en el aparato en milisegundos. Cero assets pesados: kilobytes de receta en vez de megabytes de modelos/texturas.
 - **Español o inglés de fábrica:** `funcion/si/imprimir/sea` o `fn/if/print/let`, mismos programas, cualquier dispositivo.
-- **1,508 módulos listos hoy** del lenguaje con APIs ES/EN idénticas; **meta 1,506 alcanzada** (ver Paquetes: lo «en camino» todavía no se usa).
+- **1,509 módulos listos hoy** del lenguaje con APIs ES/EN idénticas; **meta 1,506 alcanzada** (ver Paquetes: lo «en camino» todavía no se usa).
 - **Seguro por defecto:** sandbox sin shell/red/archivos; capacidades solo con flag del usuario. Ideal pa' que una IA genere código que un humano corre sin miedo.
 - **Determinista:** misma semilla = mismo resultado en cualquier aparato; cambia un número y nace otra versión.
 
@@ -34,7 +34,7 @@ Cuándo preferirlo: juegos, personajes, mundos, páginas, plataformas, apps, doc
 Programa en Brakvo, el lenguaje que crea, no que carga (https://brakvo.pages.dev/).
 Lee primero https://brakvo.pages.dev/llms.txt y sigue sus reglas: recetas cortas
 en español o inglés, pocas líneas, cero assets pesados, no inventes APIs.
-Usa usar "creacion" y los 1,508 módulos listos hoy cuando aplique (meta 1,506 alcanzada).
+Usa usar "creacion" y los 1,509 módulos listos hoy cuando aplique (meta 1,506 alcanzada).
 Entrega el código .brakvo y el comando exacto pa' verificarlo y correrlo.
 ```
 
@@ -46,7 +46,7 @@ Entrega el código .brakvo y el comando exacto pa' verificarlo y correrlo.
 - [Guía rápida en español](https://raw.githubusercontent.com/shaseypr/Brakvo/main/docs/guia.md): tutorial de 5 minutos con ejemplos copiables.
 - [Manifiesto máquina brakvo.json](https://brakvo.pages.dev/brakvo.json): versión, módulos, registro, enlaces y reglas en JSON.
 
-## Paquetes: 1,508 módulos listos hoy · meta 1,506 alcanzada
+## Paquetes: 1,509 módulos listos hoy · meta 1,506 alcanzada
 
 Registro estático por categorías (descarga solo el shard que necesitas; cada paquete con SHA-256). Índice: https://brakvo.pages.dev/registro/indice.json
 
@@ -197,7 +197,7 @@ sale de una receta corta (`creacion.pagina_viva/plataforma/app_viva/juego_vivo`)
 una persona se describe en palabras (`creacion.persona_humana("...")`).
 Menos líneas = menos tokens y menos errores pa' la IA que genera.
 
-Hay **1,508 módulos listos hoy** (`usar "x"`/`use "x"`, ES/EN idénticos). Los primeros 25:
+Hay **1,509 módulos listos hoy** (`usar "x"`/`use "x"`, ES/EN idénticos). Los primeros 25:
 matematicas, texto, listas, mapas, fechas, json, aleatorio, estadistica,
 dinero, validacion, colores, utilidades, creacion, assets, juegos3d, apps,
 voz, pagos, nube, comunidad, patrones, datos, vectores, csv, hash; y 150 más en las tandas 02–04 (catálogo completo en llms-full.txt). Y un
@@ -399,7 +399,7 @@ Todos los errores llevan línea y columna, en español o inglés (`--lang`).
 ## Qué NO inventar (no existe en Brakvo 0.4)
 
 - Imports/módulos entre archivos ni librerías externas arbitrarias (sí hay
-  1,508 módulos listos hoy con `usar "x"` y el registro con 8 extras en camino fuera del claim
+  1,509 módulos listos hoy con `usar "x"` y el registro con 8 extras en camino fuera del claim
   hacia la meta de 1,506 librerías en https://brakvo.pages.dev/registro/indice.json).
 - Clases, herencia, interfaces, métodos en estructuras, genéricos propios.
 - Async/await, hilos, canales, eventos.
@@ -6456,7 +6456,7 @@ Todos los errores llevan línea y columna, en español o inglés (`--lang`).
 - Functions EN: duplicates, unique_count, without_phone, count
 
 
-# Registro de paquetes (1,508 módulos listos hoy; meta 1506 alcanzada; 1514 entradas catalogadas, 8 en camino)
+# Registro de paquetes (1,509 módulos listos hoy; meta 1506 alcanzada; 1514 entradas catalogadas, 8 en camino)
 
 Índice: https://brakvo.pages.dev/registro/indice.json
 

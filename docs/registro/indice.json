@@ -4,8 +4,8 @@
  "dueno": "Israel Requena Arzuaga, de Juncos, Puerto Rico",
  "generado": "2026-12-30",
  "meta": 1506,
- "total": 1516,
- "listos": 1508,
+ "total": 1517,
+ "listos": 1509,
  "en_camino": 8,
  "limite_shard": 500,
  "categorias": [
@@ -13,8 +13,8 @@
    "en": "Core",
    "es": "Núcleo",
    "id": "nucleo",
-   "total": 196,
-   "listos": 196
+   "total": 197,
+   "listos": 197
   },
   {
    "en": "Math graphics",

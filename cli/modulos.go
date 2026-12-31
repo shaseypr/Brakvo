@@ -339,6 +339,44 @@ func moduleNameHint(name string, p pos) error {
 		"Undefined name: '%s'. Import that library first: use \"%s\"", name, lang(def.es, def.en))
 }
 
+// Mensajes claros en TODOS los módulos (30 dic 2026), paridad con el
+// motor web: error interno del motor dentro de una función de librería
+// se re-lanza con modulo.funcion, parámetros y tipos recibidos. Los
+// mensajes propios del módulo pasan intactos.
+var reErrorInterno = regexp.MustCompile(`El operador|Operator |No se puede comparar|no se puede comparar|Cannot compare|largo/len no aplica|largo no aplica|no se puede aplicar|cannot be applied|No se puede indexar|no se puede indexar|Cannot index|No se puede recorrer|no se puede recorrer|Cannot iterate|índice debe ser|index must be|no es una función|is not a function|espera un número|expects a number|espera un texto|expects a string|espera una lista|expects a list|espera un mapa|expects a map`)
+
+func errorClaroModulo(nombre string, params []string, args []any, p pos, err error) error {
+	if err == nil {
+		return nil
+	}
+	msg := err.Error()
+	if strings.HasPrefix(msg, nombre) || !reErrorInterno.MatchString(msg) {
+		return err
+	}
+	partes := make([]string, 0, len(args))
+	for i, a := range args {
+		n := fmt.Sprintf("arg%d", i+1)
+		if i < len(params) {
+			n = params[i]
+		}
+		partes = append(partes, n+": "+typeName(a))
+	}
+	detalle := strings.Join(partes, ", ")
+	limpio := regexp.MustCompile(`^Línea \d+: `).ReplaceAllString(msg, "")
+	return errfAt(p, "%s: entrada no válida (%s). Revisa los tipos que le pasas. Detalle: %s",
+		"%s: invalid input (%s). Check the types you pass. Detail: %s", nombre, detalle, limpio)
+}
+
+func envolverBuiltin(nombre string, fn builtin) builtin {
+	return func(in *interp, args []any, p pos) (any, error) {
+		v, err := fn(in, args, p)
+		if err != nil {
+			return nil, errorClaroModulo(nombre, nil, args, p, err)
+		}
+		return v, nil
+	}
+}
+
 func (def *libDef) build() *moduleNS {
 	if def.make != nil {
 		return def.make()
@@ -356,7 +394,7 @@ func (def *libDef) build() *moduleNS {
 		add(c.es, c.en, c.v)
 	}
 	for _, f := range def.funcs {
-		add(f.es, f.en, f.fn)
+		add(f.es, f.en, envolverBuiltin(def.es+"."+f.es, f.fn))
 	}
 	return ns
 }

@@ -371,8 +371,18 @@ var rejilla = document.getElementById('rejilla');
 var buscar = document.getElementById('buscar');
 var sinResultados = document.getElementById('sin-resultados');
 function texto(es, en) { return idioma === 'en' ? en : es; }
+/* Buscador sin tildes (fila 17): geografia encuentra geografía y al revés.
+   Se normalizan búsqueda y catálogo (NFD sin diacríticos, minúsculas);
+   el índice de cada módulo se calcula una sola vez. */
+function sinTildes(t) {
+  return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+}
+datos.forEach(function (mod) {
+  mod._busqueda = sinTildes(mod.es + ' ' + mod.en + ' ' + mod.descEs + ' ' + mod.descEn + ' ' +
+    mod.funciones + ' ' + mod.codeEs + ' ' + mod.codeEn);
+});
 function render() {
-  var q = buscar.value.trim().toLowerCase();
+  var q = sinTildes(buscar.value.trim());
   rejilla.innerHTML = '';
   if (!q) {
     document.getElementById('conteo').textContent = texto(
@@ -383,9 +393,7 @@ function render() {
   }
   var visibles = 0;
   datos.forEach(function (mod) {
-    var todo = (mod.es + ' ' + mod.en + ' ' + mod.descEs + ' ' + mod.descEn + ' ' +
-      mod.funciones + ' ' + mod.codeEs + ' ' + mod.codeEn).toLowerCase();
-    if (todo.indexOf(q) === -1) return;
+    if (mod._busqueda.indexOf(q) === -1) return;
     visibles++;
     if (visibles > 80) return;
     var tarjeta = document.createElement('details');

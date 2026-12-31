@@ -1,54 +1,55 @@
 {
-  "fecha": "2026-12-31T00:42:53.292Z",
+  "fecha": "2026-12-31T01:51:09.578Z",
   "commit": null,
   "node": "v24.22.1",
   "plataforma": "linux-x64",
-  "nota": "Mediana de 5 en docs/brakvo-engine.js; comentario distinto por corrida contra la caché de fuente idéntica; 1 calentamiento no contado.",
+  "maquina": "d8efc6acd109",
+  "nota": "Mediana de 5 en docs/brakvo-engine.js; amarillo solo misma máquina (huella); comentario distinto por corrida contra la caché de fuente idéntica; 1 calentamiento no contado.",
   "programas": {
     "bucle-1m": {
       "archivo": "01-bucle-1m.brakvo",
       "esperado": "166666833333",
-      "mediana_ms": 2.318,
+      "mediana_ms": 2.59,
       "corridas_ms": [
-        4.313,
-        2.847,
-        2.318,
-        2.282,
-        2.135
+        5.838,
+        2.82,
+        2.59,
+        2.506,
+        2.211
       ],
-      "anterior_ms": 2.37,
-      "cambio_pct": -2.2,
+      "anterior_ms": 2.373,
+      "cambio_pct": 9.1,
       "estado": "OK"
     },
     "suma-serie": {
       "archivo": "02-suma-serie.brakvo",
       "esperado": "12.0901461299",
-      "mediana_ms": 9.705,
+      "mediana_ms": 12.402,
       "corridas_ms": [
-        14.68,
-        9.637,
-        9.017,
-        11.209,
-        9.705
+        20.233,
+        14.969,
+        12.402,
+        10.002,
+        9.582
       ],
-      "anterior_ms": 8.9,
-      "cambio_pct": 9,
-      "estado": "OK"
+      "anterior_ms": 9.129,
+      "cambio_pct": 35.9,
+      "estado": "AMARILLO"
     },
     "tabla-1000-filas": {
       "archivo": "03-tabla-1000-filas.brakvo",
       "esperado": "1000\n333833500\nfila1000",
-      "mediana_ms": 1.275,
+      "mediana_ms": 1.879,
       "corridas_ms": [
-        1.528,
-        1.275,
-        1.172,
-        1.388,
-        1.109
+        1.873,
+        2.065,
+        1.879,
+        2.066,
+        1.296
       ],
-      "anterior_ms": 1.862,
-      "cambio_pct": -31.5,
-      "estado": "OK"
+      "anterior_ms": 1.442,
+      "cambio_pct": 30.3,
+      "estado": "AMARILLO"
     }
   }
 }

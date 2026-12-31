@@ -132,6 +132,27 @@
       "id": "csv-analizar-numero",
       "llamada": "csv.analizar(2)",
       "modulo": "csv"
+    },
+    {
+      "codigo": "usar \"conjuntos\"\nimprimir(conjuntos.union(5, 6))",
+      "espera_error_contiene": "conjuntos.union: entrada no válida (a: entero, b: entero)",
+      "id": "conjuntos-union-enteros",
+      "llamada": "conjuntos.union(5, 6)",
+      "modulo": "conjuntos"
+    },
+    {
+      "codigo": "usar \"intervalos\"\nimprimir(intervalos.contiene(5, 6))",
+      "espera_error_contiene": "intervalos.contiene: entrada no válida (intervalo: entero, valor: entero)",
+      "id": "intervalos-contiene-enteros",
+      "llamada": "intervalos.contiene(5, 6)",
+      "modulo": "intervalos"
+    },
+    {
+      "codigo": "usar \"bytes\"\nimprimir(bytes.a_hex(5))",
+      "espera_error_contiene": "bytes.a_hex: entrada no válida (bytes: entero)",
+      "id": "bytes-a-hex-entero",
+      "llamada": "bytes.a_hex(5)",
+      "modulo": "bytes"
     }
   ],
   "descripcion": "Casos Instinct de entrada/salida (plan D, 30 dic 2026): 12 casos pedidos + dinero.formatear verificado. 'esperado' es la salida exacta sin el salto de línea final. Un caso también puede usar 'espera_error_contiene' en vez de 'esperado' para exigir una caída con mensaje claro que contenga ese texto."

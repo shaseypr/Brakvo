@@ -318,4 +318,15 @@ grupo('compuerta 1508: cada módulo carga en motor web raíz', () => {
   ok('sea x = 6\nsea y = 3\nmientras y != 0 {\n  sea resto = x % y\n  x = y\n  y = resto\n}\nimprimir(x)', '3');
 });
 
+grupo('fila 17: buscador /librerias sin tildes', () => {
+  const pagina = readFileSync(new URL('./docs/librerias.html', import.meta.url), 'utf8');
+  assert.match(pagina, /normalize\('NFD'\)/, 'normaliza NFD');
+  assert.match(pagina, /mod\._busqueda\.indexOf\(q\)/, 'busca en índice sin tildes');
+  const sinTildes = (t) => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  assert.equal(sinTildes('geografía'), sinTildes('geografia'));
+  assert.equal(sinTildes('matemáticas'), sinTildes('matematicas'));
+  assert.ok(Brakvo.modules.some((m) => m.es === 'geografia'), 'geografia en catálogo');
+  assert.ok(Brakvo.modules.some((m) => m.es === 'matematicas'), 'matematicas en catálogo');
+});
+
 console.log('\n' + grupos + '/' + grupos + ' grupos de pruebas Librerías Brakvo OK');

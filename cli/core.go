@@ -2087,7 +2087,8 @@ type closure struct {
 	env     *env
 	name    string
 	retType string
-	isAsync bool // etapa 3: llamarla devuelve una tarea
+	isAsync bool   // etapa 3: llamarla devuelve una tarea
+	modulo  string // "modulo.funcion" si es función de librería (mensajes claros)
 }
 type resultVal struct {
 	v   any
@@ -3754,6 +3755,9 @@ func (in *interp) call(fn any, args []any, p pos) (result any, err error) {
 			}
 		}()
 		if err := in.execBlock(f.body, child); err != nil {
+			if f.modulo != "" {
+				err = errorClaroModulo(f.modulo, f.params, args, p, err)
+			}
 			if strings.HasSuffix(f.retType, "!") {
 				return &resultVal{err: err}, nil
 			}

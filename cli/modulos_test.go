@@ -1006,6 +1006,8 @@ func TestModulosErroresClaros(t *testing.T) {
 	runModErr(t, "// brakvo:es\nusar \"matematicas\"\nimprimir(matematicas())", "no se puede llamar como función")
 	runModErr(t, "// brakvo:es\nusar \"matematicas\"\nimprimir(matematicas.raiz(\"x\"))", "espera un número")
 	runModErr(t, "// brakvo:es\nusar \"matematicas\"\nimprimir(matematicas.raiz())", "espera 1..2 argumentos")
+	// Mensajes claros resto de módulos: error interno envuelto con modulo.funcion + tipos.
+	runModErr(t, "// brakvo:es\nusar \"conjuntos\"\nimprimir(conjuntos.union(5, 6))", "conjuntos.union: entrada no válida (a: entero, b: entero)")
 }
 
 func TestModulosCallbacksYValores(t *testing.T) {

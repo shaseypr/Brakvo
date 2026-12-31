@@ -1238,6 +1238,26 @@ function constructStruct(ctx, name, provided, line) {
   return { __brakvoStruct: true, type: name, fields };
 }
 
+/* Mensajes claros en TODOS los módulos (30 dic 2026): si una función de
+   librería muere con un error interno del motor (operador, largo, índice…)
+   o un error nativo, se re-lanza con nombre modulo.funcion, parámetros y
+   tipos recibidos. Los mensajes propios del módulo (falla/exigir) ya son
+   claros y pasan intactos; tampoco se envuelven límites fatales. */
+const RE_ERROR_INTERNO = /El operador|Operator |No se puede comparar|no se puede comparar|Cannot compare|largo\/len no aplica|largo no aplica|no se puede aplicar|cannot be applied|No se puede indexar|no se puede indexar|Cannot index|No se puede recorrer|no se puede recorrer|Cannot iterate|índice debe ser|index must be|no es una función|is not a function|espera un número|expects a number|espera un texto|expects a string|espera una lista|expects a list|espera un mapa|expects a map/;
+function errorClaroModulo(ctx, line, nombre, params, args, e) {
+  if (!e || e.fatal || e.isFail || e === ROMPER || e === CONTINUA ||
+      e instanceof BreakSignal || e instanceof ContinueSignal || e instanceof ReturnSignal) return e;
+  const msg = String(e.message || e);
+  const nativo = !(e instanceof BrakvoError);
+  if (!nativo && !RE_ERROR_INTERNO.test(msg)) return e;
+  if (msg.startsWith(nombre)) return e;
+  const detalle = (params && params.length ? params : args.map((_, i) => 'arg' + (i + 1)))
+    .map((n, i) => n + ': ' + (i < args.length ? typeName(ctx, args[i]) : '—')).join(', ');
+  const limpio = msg.replace(/^Línea \d+: /, '');
+  return new BrakvoError(tr(ctx.lang,
+    nombre + ': entrada no válida (' + detalle + '). Revisa los tipos que le pasas. Detalle: ' + limpio,
+    nombre + ': invalid input (' + detalle + '). Check the types you pass. Detail: ' + limpio), line);
+}
 function callValue(ctx, callee, args, line) {
   if (callee && callee.__brakvoFn && callee.retType && callee.retType.endsWith('!')) {
     try {
@@ -1272,7 +1292,11 @@ function callValueInner(ctx, callee, args, line) {
     decl.fields.forEach((field, idx) => { if (idx < args.length) provided[field.name] = args[idx]; });
     return constructStruct(ctx, callee.name, provided, line);
   }
-  if (callee && callee.__brakvoBuiltin) return callee.fn(ctx, args, line);
+  if (callee && callee.__brakvoBuiltin) {
+    if (!callee.__brakvoModuleFn) return callee.fn(ctx, args, line);
+    try { return callee.fn(ctx, args, line); }
+    catch (e) { throw errorClaroModulo(ctx, line, callee.__brakvoModuleFn, null, args, e); }
+  }
   if (callee && callee.__brakvoFn && callee.async) {
     const sincrona = Object.assign({}, callee, { async: false });
     const copiaArgs = args.slice();
@@ -1310,9 +1334,18 @@ function callValueInner(ctx, callee, args, line) {
       }
       if (callee._retornoSolo) {
         const nodo = callee._retornoSolo;
-        return nodo.value ? exprValue(ctx, nodo.value, env) : null;
+        try { return nodo.value ? exprValue(ctx, nodo.value, env) : null; }
+        catch (e) {
+          if (callee.__brakvoModuleFn) throw errorClaroModulo(ctx, line, callee.__brakvoModuleFn, callee.params.map(q => q.name), args, e);
+          throw e;
+        }
       }
-      const fin = execBlock(ctx, callee.body, env, false);
+      let fin;
+      try { fin = execBlock(ctx, callee.body, env, false); }
+      catch (e) {
+        if (callee.__brakvoModuleFn) throw errorClaroModulo(ctx, line, callee.__brakvoModuleFn, callee.params.map(q => q.name), args, e);
+        throw e;
+      }
       if (fin && fin.__brakvoFin === 'return') return fin.value;
       if (fin) throw fin === ROMPER ? new BreakSignal() : new ContinueSignal();
       return null;
@@ -1366,7 +1399,7 @@ function makeBuiltins() {
     if (isMap(v)) return v.m.size;
     if (isStruct(v)) return Object.keys(v.fields).length;
     if (isRange(v)) return rangeValues(ctx, v, line).length;
-    runtimeErr(ctx, line, 'largo/len no aplica a ' + typeName(ctx, v), 'largo/len does not apply to ' + typeName(ctx, v));
+    runtimeErr(ctx, line, 'largo/len no aplica|largo no aplica a ' + typeName(ctx, v), 'largo/len does not apply to ' + typeName(ctx, v));
   };
   const toInt = (ctx, args, line) => {
     needArgs(ctx, 'entero/int', args, 1, 1, line);
@@ -8484,7 +8517,7 @@ function makeModuleNamespace(def) {
   for (const c of def.constantes || []) { m.set(c[0], c[2]); m.set(c[1], c[2]); }
   for (const f of def.funciones) {
     if (!f[2]) continue;
-    const fn = { __brakvoBuiltin: true, name: f[0] + '/' + f[1], fn: f[2] };
+    const fn = { __brakvoBuiltin: true, name: f[0] + '/' + f[1], fn: f[2], __brakvoModuleFn: def.es + '.' + f[0] };
     m.set(f[0], fn);
     m.set(f[1], fn);
   }
@@ -8498,13 +8531,17 @@ function makeModuleNamespace(def) {
     execBlock(ctxLib, { kind: 'block', stmts: progLib, line: 1 }, envLib, false);
     for (const nombre of Object.keys(envLib.vars)) {
       if (nombre.startsWith('_')) continue;
-      m.set(nombre, envLib.vars[nombre]);
+      const valorLib = envLib.vars[nombre];
+      if (valorLib && valorLib.__brakvoFn && !valorLib.__brakvoModuleFn) {
+        valorLib.__brakvoModuleFn = def.es + '.' + nombre;
+      }
+      m.set(nombre, valorLib);
     }
   }
   if (def.crear) {
     const creado = def.crear();
     for (const entrada of creado.entradas) {
-      const fn = { __brakvoBuiltin: true, name: entrada[0] + '/' + entrada[1], fn: entrada[2] };
+      const fn = { __brakvoBuiltin: true, name: entrada[0] + '/' + entrada[1], fn: entrada[2], __brakvoModuleFn: def.es + '.' + entrada[0] };
       m.set(entrada[0], fn);
       m.set(entrada[1], fn);
     }
@@ -8638,7 +8675,7 @@ function indexValue(ctx, object, index, line) {
     return object.fields[key];
   }
   if (isRange(object)) return indexValue(ctx, rangeValues(ctx, object, line), index, line);
-  runtimeErr(ctx, line, 'No se puede indexar un valor de tipo ' + typeName(ctx, object),
+  runtimeErr(ctx, line, 'No se puede indexar|no se puede indexar un valor de tipo ' + typeName(ctx, object),
     'Cannot index a value of type ' + typeName(ctx, object));
 }
 
@@ -8792,7 +8829,7 @@ function binaryOp(ctx, op, left, right, line) {
     const bothNumbers = typeof left === 'number' && typeof right === 'number';
     const bothStrings = typeof left === 'string' && typeof right === 'string';
     if (!bothNumbers && !bothStrings) {
-      runtimeErr(ctx, line, 'No se puede comparar ' + typeName(ctx, left) + ' con ' + typeName(ctx, right),
+      runtimeErr(ctx, line, 'No se puede comparar|no se puede comparar ' + typeName(ctx, left) + ' con ' + typeName(ctx, right),
         'Cannot compare ' + typeName(ctx, left) + ' with ' + typeName(ctx, right));
     }
     if (op === '<') return left < right;
@@ -8933,7 +8970,7 @@ function exprValue(ctx, node, env) {
       else if (typeof iterable === 'string') items = Array.from(iterable);
       else if (isMap(iterable)) items = Array.from(iterable.m.keys());
       else if (isStruct(iterable)) items = Object.keys(iterable.fields);
-      else runtimeErr(ctx, node.line, 'No se puede recorrer un valor de tipo ' + typeName(ctx, iterable),
+      else runtimeErr(ctx, node.line, 'No se puede recorrer|no se puede recorrer un valor de tipo ' + typeName(ctx, iterable),
         'Cannot iterate over a value of type ' + typeName(ctx, iterable));
       const out = [];
       for (const item of items) {
@@ -9434,7 +9471,7 @@ function execStmt(ctx, node, env) {
           if (vuelta(entry[0], entry[1], true)) break;
         }
       } else {
-        runtimeErr(ctx, node.line, 'No se puede recorrer un valor de tipo ' + typeName(ctx, iterable),
+        runtimeErr(ctx, node.line, 'No se puede recorrer|no se puede recorrer un valor de tipo ' + typeName(ctx, iterable),
           'Cannot iterate over a value of type ' + typeName(ctx, iterable));
       }
       if (finPendiente) return finPendiente;
@@ -11832,14 +11869,14 @@ function ayudasCompilado(ctx) {
       if (Array.isArray(val)) return val.slice();
       if (typeof val === 'string') return [...val];
       if (isMap(val)) return [...val.m.keys()];
-      runtimeErr(H._ctx, line, 'No se puede recorrer un valor de tipo ' + typeName(H._ctx, val),
+      runtimeErr(H._ctx, line, 'No se puede recorrer|no se puede recorrer un valor de tipo ' + typeName(H._ctx, val),
         'Cannot iterate over a value of type ' + typeName(H._ctx, val));
     },
     iterable(val, line) {
       if (Array.isArray(val)) return val.map((x, i) => [i, x]);
       if (typeof val === 'string') return [...val].map((x, i) => [i, x]);
       if (isMap(val)) return [...val.m.entries()];
-      runtimeErr(H._ctx, line, 'No se puede recorrer un valor de tipo ' + typeName(H._ctx, val),
+      runtimeErr(H._ctx, line, 'No se puede recorrer|no se puede recorrer un valor de tipo ' + typeName(H._ctx, val),
         'Cannot iterate over a value of type ' + typeName(H._ctx, val));
     },
   };

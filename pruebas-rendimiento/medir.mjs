@@ -11,6 +11,8 @@
 import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { cpus, hostname, totalmem } from "node:os";
+import { createHash } from "node:crypto";
 
 const require = createRequire(import.meta.url);
 require("../docs/brakvo-engine.js");
@@ -25,6 +27,16 @@ const CORRIDAS = 5;
 const UMBRAL_AMARILLO_PCT = 10;
 const guardar = !process.argv.includes("--sin-guardar");
 const rutaResultados = new URL("./resultados.json", import.meta.url);
+
+/* Rendimiento entre máquinas (30 dic 2026): el amarillo solo significa
+   algo comparando la MISMA máquina. Cada corrida guarda su huella
+   (host+CPU+plataforma+Node mayor, hasheada, sin datos personales);
+   si la anterior es de otra máquina, estado BASE y el número queda
+   como dato, sin amarillo falso ni juicio en la compuerta. */
+const huellaMaquina = createHash("sha256")
+  .update([hostname(), cpus()[0]?.model || "", process.platform, process.arch,
+    process.version.split(".")[0], String(Math.round(totalmem() / 2 ** 30))].join("|"))
+  .digest("hex").slice(0, 12);
 
 let anterior = null;
 if (existsSync(rutaResultados)) {
@@ -68,7 +80,8 @@ for (const prog of PROGRAMAS) {
 
   const ordenados = [...tiempos].sort((a, b) => a - b);
   const mediana = ordenados[Math.floor(CORRIDAS / 2)];
-  const previa = anterior?.programas?.[prog.id]?.mediana_ms;
+  const mismaMaquina = anterior?.maquina === huellaMaquina;
+  const previa = mismaMaquina ? anterior?.programas?.[prog.id]?.mediana_ms : undefined;
   let estado = "BASE", cambioPct = null;
   if (typeof previa === "number" && previa > 0) {
     cambioPct = ((mediana - previa) / previa) * 100;
@@ -87,7 +100,9 @@ for (const prog of PROGRAMAS) {
   console.log(
     `${estado.padEnd(8)} ${prog.id} mediana ${mediana.toFixed(2)} ms` +
     (cambioPct === null
-      ? " (sin anterior guardado)"
+      ? (anterior && anterior.maquina !== huellaMaquina
+          ? " (otra máquina: dato sin comparar, sin amarillo)"
+          : " (sin anterior guardado)")
       : ` vs anterior ${previa.toFixed(2)} ms (${cambioPct >= 0 ? "+" : ""}${cambioPct.toFixed(1)}%${estado === "AMARILLO" ? ", >10% más lento" : ""})`)
   );
 }
@@ -103,7 +118,8 @@ if (guardar) {
     commit,
     node: process.version,
     plataforma: `${process.platform}-${process.arch}`,
-    nota: "Mediana de 5 en docs/brakvo-engine.js; comentario distinto por corrida contra la caché de fuente idéntica; 1 calentamiento no contado.",
+    maquina: huellaMaquina,
+    nota: "Mediana de 5 en docs/brakvo-engine.js; amarillo solo misma máquina (huella); comentario distinto por corrida contra la caché de fuente idéntica; 1 calentamiento no contado.",
     programas,
   }, null, 2) + "\n");
 }

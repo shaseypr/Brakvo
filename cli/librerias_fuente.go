@@ -43,7 +43,11 @@ func (in *interp) buildFuente(def *libDef, p pos) (*moduleNS, error) {
 		moduleEnv.define(name, makeStructConstructor(name), true)
 	}
 	for name, fn := range prog.funcs {
-		moduleEnv.define(name, &closure{params: fn.params, body: fn.body, env: moduleEnv, name: name, retType: fn.retType, isAsync: fn.isAsync}, false)
+		mod := ""
+		if !strings.HasPrefix(name, "_") {
+			mod = def.es + "." + name
+		}
+		moduleEnv.define(name, &closure{params: fn.params, body: fn.body, env: moduleEnv, name: name, retType: fn.retType, isAsync: fn.isAsync, modulo: mod}, false)
 	}
 	savedReturning, savedRet := in.returning, in.retVal
 	in.returning, in.retVal = false, nil

@@ -33,7 +33,7 @@ func runModBase(t *testing.T, src, baseDir, baseFile string) (string, error) {
 func TestModulosCatalogoParidadJS(t *testing.T) {
 	registerLibs()
 	if len(libDefs) != 1511 {
-		t.Fatalf("módulos=%d, esperaba 1509", len(libDefs))
+		t.Fatalf("módulos=%d, esperaba 1511", len(libDefs))
 	}
 	esperadoES := []string{"matematicas", "texto", "listas", "mapas", "fechas", "json",
 		"aleatorio", "estadistica", "dinero", "validacion", "colores", "utilidades", "creacion", "assets", "juegos3d", "apps", "voz", "pagos", "nube", "comunidad", "patrones", "datos", "vectores", "csv", "hash",

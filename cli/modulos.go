@@ -2609,7 +2609,7 @@ func init() {
 			}
 			patron := lang("DD/MM/AAAA", "MM/DD/YYYY")
 			if len(args) == 2 {
-				if patron, err = needStr("formatear/format", args[1], p); err != nil {
+				if patron, err = needStr("dinero.formatear: el simbolo", args[1], p); err != nil {
 					return nil, err
 				}
 			}
@@ -3216,7 +3216,7 @@ func init() {
 			if err := needArgs("formatear/format", args, 1, 2, p); err != nil {
 				return nil, err
 			}
-			x, err := needNum("formatear/format", args[0], p)
+			x, err := needNum("dinero.formatear: el monto", args[0], p)
 			if err != nil {
 				return nil, err
 			}

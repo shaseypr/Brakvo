@@ -542,7 +542,7 @@ var libCSVFuncs = []libFunc{
 		if err := needArgs("analizar/parse", args, 1, 1, p); err != nil {
 			return nil, err
 		}
-		texto, err := needStr("analizar/parse", args[0], p)
+		texto, err := needStr("csv.analizar: el texto", args[0], p)
 		if err != nil {
 			return nil, err
 		}

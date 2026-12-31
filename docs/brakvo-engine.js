@@ -4205,6 +4205,7 @@ function tresdDe(ctx) {
       luz2: null,
       niebla: 0,
       nieblaColor: [10, 14, 22],
+      textura: 0,
       calidad: 1
     };
   }
@@ -4286,6 +4287,12 @@ function normalDeCamara(m, n) {
   const c0 = Math.cos(m.inclinar * TRESD_RAD), s0 = Math.sin(m.inclinar * TRESD_RAD);
   return [n[0], n[1] * c0 - n[2] * s0, n[1] * s0 + n[2] * c0];
 }
+/* Ruido determinista por posición: la misma cara da siempre el mismo valor,
+   así la textura no baila entre cuadros. */
+function ruidoTresd(x, y, z) {
+  const h = Math.sin(x * 12.9898 + y * 78.233 + z * 37.719) * 43758.5453;
+  return h - Math.floor(h);
+}
 /* Color final de una cara. Con mejorado apagado se usa el sombreado clásico
    (una sola luz, sin brillo ni niebla) para poder comparar el antes y el
    después con la misma escena. */
@@ -4306,6 +4313,15 @@ function colorCaraTresd(m, color, n, centro, profundidad) {
   let r = base[0] * (amb + dif);
   let g = base[1] * (amb + dif);
   let b = base[2] * (amb + dif);
+  if (m.textura > 0) {
+    /* manchas de la "piel": dos escalas de ruido, una gruesa y una fina, para
+       que no parezca confeti. A poca resolución esto se lee como textura. */
+    const gruesa = ruidoTresd(centro[0] * 1.7, centro[1] * 1.7, centro[2] * 1.7) - 0.5;
+    const fina = ruidoTresd(centro[0] * 6.1 + 11, centro[1] * 6.1, centro[2] * 6.1) - 0.5;
+    const mancha = (gruesa * 0.7 + fina * 0.3) * 2 * m.textura;
+    const k = 1 + mancha * 0.75;
+    r *= k; g *= k; b *= k;
+  }
   if (m.luz2) {
     const d2 = Math.max(0, n[0] * m.luz2.x + n[1] * m.luz2.y + n[2] * m.luz2.z) * m.luz2.intensidad;
     if (d2 > 0) {
@@ -4458,6 +4474,22 @@ function carasColgante(w, h, d) {
     [v[3], v[7], v[6], v[2]], [v[4], v[0], v[1], v[5]]
   ];
 }
+/* Cilindro que cuelga del pivote (0,0,0) hasta -alto: brazos y piernas
+   redondos, con sombreado suave, en vez de cajas. */
+function carasColganteCil(radio, alto, segmentos) {
+  const caras = [];
+  for (let j = 0; j < segmentos; j++) {
+    const a0 = 2 * Math.PI * (j / segmentos), a1 = 2 * Math.PI * ((j + 1) / segmentos);
+    const c0 = Math.cos(a0), s0 = Math.sin(a0), c1 = Math.cos(a1), s1 = Math.sin(a1);
+    caras.push({
+      p: [[radio * c0, -alto, radio * s0], [radio * c0, 0, radio * s0], [radio * c1, 0, radio * s1], [radio * c1, -alto, radio * s1]],
+      n: [[c0, 0, s0], [c0, 0, s0], [c1, 0, s1], [c1, 0, s1]]
+    });
+    caras.push({ p: [[0, -alto, 0], [radio * c0, -alto, radio * s0], [radio * c1, -alto, radio * s1]], n: [[0, -1, 0], [0, -1, 0], [0, -1, 0]] });
+    caras.push({ p: [[0, 0, 0], [radio * c1, 0, radio * s1], [radio * c0, 0, radio * s0]], n: [[0, 1, 0], [0, 1, 0], [0, 1, 0]] });
+  }
+  return caras;
+}
 function carasPiramide(t) {
   const h = t / 2;
   const base = [[-h, -h, -h], [h, -h, -h], [h, -h, h], [-h, -h, h]];
@@ -4600,6 +4632,110 @@ function dibujarPersonaje(ctx, x, y, z, s, color, paso, piel, line) {
   n += pintarCaras(ctx, carasEsfera(0.2 * s, seg), piel, [0, vaiven * 6, 0], [x, base + 1.74 * s, z], line);
   return n;
 }
+/* Monstruo: criatura pesada, original, armada con las mismas piezas del
+   módulo (cajas, esferas, conos y cilindros) y articulada por huesos.
+   Nada de modelos ni imágenes: son números. Diseño propio, no copia de
+   ningún juego. */
+function dibujarMonstruo(ctx, x, y, z, s, color, paso, boca, line) {
+  const rad = paso * TRESD_RAD;
+  const vaiven = Math.sin(rad);
+  const balanceo = Math.cos(rad);
+  const piel = color;
+  const placa = sombrear(color, 0.58);
+  const hueso = '#c9b9a0';
+  const m = tresdDe(ctx);
+  const seg = 10 * m.calidad;
+  const base = y + Math.abs(balanceo) * 0.05 * s;
+  const caderaY = base + 1.08 * s;
+  let n = 0;
+  /* El orden manda: el pintor dibuja en el orden de las llamadas, así que
+     primero lo de atrás (espinas) y al final lo de adelante (ojos). */
+  for (let i = 0; i < 5; i++) {
+    const sy = base + (1.52 + i * 0.2) * s;
+    n += pintarCaras(ctx, carasCono((0.12 - i * 0.013) * s, (0.34 - i * 0.045) * s, 5), hueso, [-64, 0, 0], [x, sy, z - 0.34 * s], line);
+  }
+  /* piernas digitígradas: muslo al frente, espinilla atrás, pata al frente */
+  for (const lado of [-1, 1]) {
+    const cadera = [x + lado * 0.33 * s, caderaY, z];
+    const a1 = -16 + (lado > 0 ? vaiven : -vaiven) * 24;
+    n += pintarCaras(ctx, carasColganteCil(0.2 * s, 0.54 * s, seg), piel, [a1, 0, 0], cadera, line);
+    const r1 = rotarPunto([0, -0.54 * s, 0], a1, 0, 0);
+    const rodilla = [cadera[0] + r1[0], cadera[1] + r1[1], cadera[2] + r1[2]];
+    n += pintarCaras(ctx, carasEsfera(0.19 * s, seg), placa, [0, 0, 0], rodilla, line);
+    const a2 = a1 + 54;
+    n += pintarCaras(ctx, carasColganteCil(0.15 * s, 0.5 * s, seg), piel, [a2, 0, 0], rodilla, line);
+    const r2 = rotarPunto([0, -0.5 * s, 0], a2, 0, 0);
+    const tobillo = [rodilla[0] + r2[0], rodilla[1] + r2[1], rodilla[2] + r2[2]];
+    n += pintarCaras(ctx, carasColgante(0.34 * s, 0.14 * s, 0.46 * s), hueso, [4, 0, 0], tobillo, line);
+    n += pintarCaras(ctx, carasCono(0.07 * s, 0.18 * s, 5), hueso, [112, 0, 0], [tobillo[0], tobillo[1] - 0.02 * s, tobillo[2] + 0.26 * s], line);
+  }
+  /* cadera, vientre y torso */
+  n += pintarCaras(ctx, carasEsfera(0.44 * s, seg), placa, [0, 0, 0], [x, caderaY + 0.04 * s, z], line);
+  n += pintarCaras(ctx, carasEsfera(0.42 * s, seg), piel, [0, 0, 0], [x, base + 1.48 * s, z + 0.06 * s], line);
+  n += pintarCaras(ctx, carasCaja(1.06 * s, 0.62 * s, 0.6 * s), piel, [0, 0, 0], [x, base + 1.94 * s, z], line);
+  /* pectorales: dos esferas grandes que dan el volumen de bestia */
+  for (const lado of [-1, 1]) {
+    n += pintarCaras(ctx, carasEsfera(0.42 * s, seg), piel, [0, 0, 0], [x + lado * 0.3 * s, base + 2.02 * s, z + 0.24 * s], line);
+    n += pintarCaras(ctx, carasEsfera(0.36 * s, seg), placa, [0, 0, 0], [x + lado * 0.74 * s, base + 2.16 * s, z], line);
+  }
+  /* brazos largos con garras */
+  for (const lado of [-1, 1]) {
+    const hombro = [x + lado * 0.74 * s, base + 2.08 * s, z];
+    const b1 = (lado > 0 ? -vaiven : vaiven) * 14 + lado * 8;
+    n += pintarCaras(ctx, carasColganteCil(0.17 * s, 0.68 * s, seg), piel, [b1, 0, lado * -9], hombro, line);
+    const q1 = rotarPunto([0, -0.68 * s, 0], b1, 0, lado * -9);
+    const codo = [hombro[0] + q1[0], hombro[1] + q1[1], hombro[2] + q1[2]];
+    n += pintarCaras(ctx, carasEsfera(0.16 * s, seg), placa, [0, 0, 0], codo, line);
+    const b2 = b1 - 26;
+    n += pintarCaras(ctx, carasColganteCil(0.15 * s, 0.6 * s, seg), piel, [b2, 0, lado * -6], codo, line);
+    const q2 = rotarPunto([0, -0.6 * s, 0], b2, 0, lado * -6);
+    const mano = [codo[0] + q2[0], codo[1] + q2[1], codo[2] + q2[2]];
+    n += pintarCaras(ctx, carasCaja(0.3 * s, 0.22 * s, 0.32 * s), placa, [b2 * 0.4, 0, 0], mano, line);
+    for (let k = -1; k <= 1; k++) {
+      n += pintarCaras(ctx, carasCono(0.05 * s, 0.24 * s, 5), hueso, [204, 0, k * 14], [mano[0] + k * 0.1 * s, mano[1] - 0.1 * s, mano[2] + 0.07 * s], line);
+    }
+  }
+  /* cuello corto y cabeza metida entre los hombros: así se ve encorvado */
+  const cuelloY = base + 2.3 * s;
+  n += pintarCaras(ctx, carasCilindro(0.24 * s, 0.22 * s, Math.max(6, Math.round(seg / 2))), placa, [0, 0, 0], [x, cuelloY, z + 0.06 * s], line);
+  const cabezaY = base + 2.52 * s;
+  n += pintarCaras(ctx, carasCaja(0.56 * s, 0.46 * s, 0.6 * s), piel, [0, 0, 0], [x, cabezaY, z + 0.1 * s], line);
+  n += pintarCaras(ctx, carasCaja(0.6 * s, 0.14 * s, 0.2 * s), placa, [0, 0, 0], [x, cabezaY + 0.15 * s, z + 0.36 * s], line);
+  const apertura = Math.max(0, Math.min(1, boca)) * 34;
+  n += pintarCaras(ctx, carasCaja(0.42 * s, 0.16 * s, 0.3 * s), '#2a0d0d', [0, 0, 0], [x, cabezaY - 0.12 * s, z + 0.28 * s], line);
+  const quijada = [x, cabezaY - 0.22 * s, z + 0.2 * s];
+  n += pintarCaras(ctx, carasColgante(0.5 * s, 0.22 * s, 0.52 * s), placa, [apertura, 0, 0], quijada, line);
+  for (const lado of [-1, 1]) {
+    n += pintarCaras(ctx, carasCono(0.05 * s, 0.17 * s, 5), hueso, [200 - apertura, 0, 0], [quijada[0] + lado * 0.17 * s, quijada[1] - 0.05 * s, quijada[2] + 0.24 * s], line);
+  }
+  /* cuernos grandes: del cráneo hacia arriba y atrás */
+  for (const lado of [-1, 1]) {
+    /* cuerno en dos tramos: nace arriba y se barre hacia atrás */
+    const b0 = [x + lado * 0.26 * s, cabezaY + 0.18 * s, z + 0.02 * s];
+    const g1 = [-22, 0, lado * -40];
+    n += pintarCaras(ctx, carasCono(0.21 * s, 1.15 * s, 7), hueso, g1, b0, line);
+    const q = rotarPunto([0, 0.5 * s, 0], g1[0], 0, g1[2]);
+    n += pintarCaras(ctx, carasCono(0.1 * s, 0.55 * s, 6), hueso, [-56, 0, lado * -54], [b0[0] + q[0], b0[1] + q[1], b0[2] + q[2]], line);
+    /* púa de la hombrera */
+    n += pintarCaras(ctx, carasCono(0.11 * s, 0.34 * s, 6), hueso, [-20, 0, lado * -34], [x + lado * 0.86 * s, base + 2.34 * s, z], line);
+    /* ceja en punta sobre el ojo */
+    n += pintarCaras(ctx, carasCono(0.06 * s, 0.22 * s, 5), hueso, [40, 0, lado * -70], [x + lado * 0.28 * s, cabezaY + 0.16 * s, z + 0.3 * s], line);
+  }
+  /* dientes: una hilera arriba y otra abajo, para que la boca se lea */
+  for (let k = -2; k <= 2; k++) {
+    n += pintarCaras(ctx, carasCono(0.035 * s, 0.13 * s, 5), hueso, [186, 0, 0], [x + k * 0.08 * s, cabezaY - 0.13 * s, z + 0.4 * s], line);
+    n += pintarCaras(ctx, carasCono(0.03 * s, 0.11 * s, 5), hueso, [180 + apertura, 0, 0], [x + k * 0.08 * s, quijada[1] - 0.02 * s, quijada[2] + 0.28 * s], line);
+  }
+  /* ojos que brillan, al final, encima de la cara */
+  const radio = Math.max(1.6, (0.06 * s * m.focal) / Math.max(0.6, m.cz - z));
+  for (const lado of [-1, 1]) {
+    const ojo = proyectar(ctx, [x + lado * 0.15 * s, cabezaY + 0.04 * s, z + 0.4 * s]);
+    lienzoEmpujar(ctx, ['C', ojo[0], ojo[1], radio, '#ffb43a'], line);
+    lienzoEmpujar(ctx, ['C', ojo[0], ojo[1], radio * 0.55, '#fff0b8'], line);
+  }
+  return n;
+}
+
 const LIB_TRESD = [
   ['camara', 'camera', (ctx, args, line) => {
     /* camara(distancia, focal): qué tan lejos está la cámara y cuánto abre. */
@@ -4672,6 +4808,14 @@ const LIB_TRESD = [
     if (v < 0 || v > 1) libErr(ctx, line, 'niebla: la densidad va de 0 a 1', 'fog: density goes from 0 to 1');
     m.niebla = v;
     if (args.length > 1) m.nieblaColor = hexRgb(colorLienzo(ctx, args[1], 'niebla/fog', line));
+    return v;
+  }],
+  ['textura', 'texture', (ctx, args, line) => {
+    /* textura(0..1): manchas deterministas en las caras, tipo piel o piedra. */
+    needArgs(ctx, 'textura/texture', args, 1, 1, line);
+    const v = tresdNum(ctx, 'textura', args[0], line);
+    if (v < 0 || v > 1) libErr(ctx, line, 'textura: va de 0 a 1', 'texture: goes from 0 to 1');
+    tresdDe(ctx).textura = v;
     return v;
   }],
   ['calidad', 'quality', (ctx, args, line) => {
@@ -4801,9 +4945,9 @@ const LIB_TRESD = [
     return pintarCaras(ctx, carasPiso(y, tamano, div, color, color2), color, [0, 0, 0], [0, 0, 0], line);
   }],
   ['sombra', 'shadow', (ctx, args, line) => {
-    /* sombra(x, z, radio, opacidad): mancha blanda en el piso, para que la
-       figura no parezca flotando. */
-    needArgs(ctx, 'sombra/shadow', args, 3, 4, line);
+    /* sombra(x, z, radio, opacidad, altura): mancha blanda en el piso, para
+       que la figura no parezca flotando. */
+    needArgs(ctx, 'sombra/shadow', args, 3, 5, line);
     const x = tresdNum(ctx, 'sombra', args[0], line), z = tresdNum(ctx, 'sombra', args[1], line);
     const r = tresdNum(ctx, 'sombra: el radio', args[2], line);
     if (r <= 0 || r > 20) libErr(ctx, line, 'sombra: el radio va de 0 a 20', 'shadow: radius goes from 0 to 20');
@@ -4813,10 +4957,11 @@ const LIB_TRESD = [
       if (op < 0 || op > 1) libErr(ctx, line, 'sombra: la opacidad va de 0 a 1', 'shadow: opacity goes from 0 to 1');
     }
     const alfa = Math.max(0, Math.min(255, Math.round(op * 255))).toString(16).padStart(2, '0');
+    const altura = args.length > 4 ? tresdNum(ctx, 'sombra: la altura', args[4], line) : 0;
     const plano = [];
     for (let i = 0; i < 14; i++) {
       const a = 2 * Math.PI * (i / 14);
-      const q = proyectar(ctx, [x + Math.cos(a) * r, 0.004, z + Math.sin(a) * r * 1.15]);
+      const q = proyectar(ctx, [x + Math.cos(a) * r, altura + 0.004, z + Math.sin(a) * r * 1.15]);
       plano.push(q[0], q[1]);
     }
     return lienzoEmpujar(ctx, ['P', plano, '#000000' + alfa], line);
@@ -4833,6 +4978,24 @@ const LIB_TRESD = [
     if (args.length > 5) paso = tresdNum(ctx, 'personaje: el paso', args[5], line);
     const piel = args.length > 6 ? colorLienzo(ctx, args[6], 'personaje/character', line) : '#d9a06b';
     return dibujarPersonaje(ctx, x, y, z, s, color, paso, piel, line);
+  }],
+  ['monstruo', 'monster', (ctx, args, line) => {
+    /* monstruo(x, y, z, escala, color, paso, boca): criatura pesada y
+       articulada, diseño original. paso la hace caminar; boca 0..1 abre
+       la quijada. */
+    needArgs(ctx, 'monstruo/monster', args, 5, 7, line);
+    const x = tresdNum(ctx, 'monstruo', args[0], line), y = tresdNum(ctx, 'monstruo', args[1], line), z = tresdNum(ctx, 'monstruo', args[2], line);
+    const s = tresdNum(ctx, 'monstruo: la escala', args[3], line);
+    if (s <= 0 || s > 10) libErr(ctx, line, 'monstruo: la escala va de 0 a 10', 'monster: scale goes from 0 to 10');
+    const color = colorLienzo(ctx, args[4], 'monstruo/monster', line);
+    let paso = 0;
+    if (args.length > 5) paso = tresdNum(ctx, 'monstruo: el paso', args[5], line);
+    let boca = 0;
+    if (args.length > 6) {
+      boca = tresdNum(ctx, 'monstruo: la boca', args[6], line);
+      if (boca < 0 || boca > 1) libErr(ctx, line, 'monstruo: la boca va de 0 a 1', 'monster: mouth goes from 0 to 1');
+    }
+    return dibujarMonstruo(ctx, x, y, z, s, color, paso, boca, line);
   }],
   ['linea3d', 'line3d', (ctx, args, line) => {
     /* linea3d(x1,y1,z1,x2,y2,z2,color,grosor): alambre, sin luz. */

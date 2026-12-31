@@ -571,4 +571,35 @@ grupo('tresd 3.1: sombreado suave, segunda luz, figuras nuevas y personaje artic
   mal(base + 'tresd.toro(0,0,0,1,2,"#b06cf0")', /el grueso va de 0 al radio/);
 });
 
+grupo('tresd 3.2: textura de manchas, monstruo articulado y sombra con altura', () => {
+  const caras = (r) => r.dibujos.filter((d) => d[0] === 'P');
+  const base = 'usar "lienzo"\nusar "tresd"\n';
+  // textura: la misma cara con textura 0 y 0.9 da colores distintos y estables
+  const lisa = Brakvo.runBrakvo(base + 'tresd.esfera(0,0,0,1,"#808080")', { ancho: 360, alto: 640 });
+  const conTex = Brakvo.runBrakvo(base + 'tresd.textura(0.9)\ntresd.esfera(0,0,0,1,"#808080")', { ancho: 360, alto: 640 });
+  const otraVez = Brakvo.runBrakvo(base + 'tresd.textura(0.9)\ntresd.esfera(0,0,0,1,"#808080")', { ancho: 360, alto: 640 });
+  const colores = (r) => caras(r).map((c) => c[2]);
+  assert.notDeepEqual(colores(conTex), colores(lisa), 'la textura cambia los colores de las caras');
+  assert.deepEqual(colores(conTex), colores(otraVez), 'la textura es determinista: no baila entre cuadros');
+  const distintos = new Set(colores(conTex)).size;
+  assert.ok(distintos > new Set(colores(lisa)).size, 'con textura hay más variedad de tonos: ' + distintos);
+  // el monstruo: muchas piezas, ojos encendidos y quijada que abre
+  const quieto = Brakvo.runBrakvo(base + 'tresd.monstruo(0,0,0,1,"#3b2b26",0,0)', { ancho: 360, alto: 640 });
+  const rugiendo = Brakvo.runBrakvo(base + 'tresd.monstruo(0,0,0,1,"#3b2b26",0,1)', { ancho: 360, alto: 640 });
+  assert.equal(quieto.error, null, 'el monstruo corre');
+  assert.ok(caras(quieto).length > 60, 'el monstruo son muchas piezas: ' + caras(quieto).length);
+  const ojos = (r) => r.dibujos.filter((d) => d[0] === 'C');
+  assert.ok(ojos(quieto).length >= 2, 'el monstruo tiene los ojos encendidos');
+  assert.notDeepEqual(caras(quieto).map((c) => c[1]), caras(rugiendo).map((c) => c[1]), 'la boca cambia la pose de la quijada');
+  // la sombra puede ir a la altura del piso que se dibuje
+  const sombraAlta = Brakvo.runBrakvo(base + 'tresd.sombra(0,0,1,0.5,-2)', { ancho: 360, alto: 640 });
+  const sombraBaja = Brakvo.runBrakvo(base + 'tresd.sombra(0,0,1,0.5,2)', { ancho: 360, alto: 640 });
+  const ySombra = (r) => caras(r)[0][1].filter((_, i) => i % 2 === 1).reduce((a, b) => a + b, 0);
+  assert.ok(ySombra(sombraAlta) > ySombra(sombraBaja), 'la sombra baja en pantalla cuando su altura baja en el mundo');
+  // validaciones
+  mal(base + 'tresd.textura(2)', /textura: va de 0 a 1/);
+  mal(base + 'tresd.monstruo(0,0,0,0,"#3b2b26")', /la escala va de 0 a 10/);
+  mal(base + 'tresd.monstruo(0,0,0,1,"#3b2b26",0,2)', /la boca va de 0 a 1/);
+});
+
 console.log('\n' + grupos + '/' + grupos + ' grupos de pruebas Librerías Brakvo OK');

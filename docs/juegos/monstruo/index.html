@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>El Guardián — 3D de Brakvo</title>
+<style>
+:root{color-scheme:dark;--bg:#0a0708;--panel:#141012;--line:#3a2a26;--text:#f6ece6;--muted:#c0a89c;--accent:#ff8a3d;--bone:#e8dcc0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{display:flex;align-items:center;gap:10px;padding:14px 16px 6px}
+.logo{width:38px;height:38px;border-radius:10px;background:var(--accent);display:grid;place-items:center;font:800 20px/1 system-ui;color:#1a0d05;flex:none}
+h1{font-size:1.05rem;margin:0;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:.78rem;margin:0}
+main{padding:0 14px 16px}
+.marco{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px}
+canvas{display:block;width:100%;aspect-ratio:3/4;border-radius:12px;background:#0a0708;image-rendering:pixelated;image-rendering:crisp-edges}
+.barra{display:flex;gap:8px;margin-top:10px}
+.barra button{flex:1;background:var(--accent);color:#1a0d05;border:0;border-radius:12px;padding:14px 8px;font:800 .95rem system-ui;min-height:50px}
+.barra button.sec{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+#estado{font:600 .72rem ui-monospace,monospace;color:var(--muted);text-align:center;margin:8px 0 0;min-height:1em}
+.nota{color:var(--muted);font-size:.76rem;margin:12px 2px 0}
+.nota b{color:var(--bone)}
+#flash{position:fixed;inset:0;background:#ff5a1f;opacity:0;pointer-events:none;transition:opacity .12s}
+footer{color:var(--muted);font-size:.72rem;text-align:center;padding:8px 16px 18px}
+footer a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body>
+<div id="flash"></div>
+<header>
+  <div class="logo">B</div>
+  <div>
+    <h1>El Guardián</h1>
+    <p class="sub">Criatura original hecha con el motor 3D de Brakvo</p>
+  </div>
+</header>
+<main>
+  <div class="marco">
+    <canvas id="lienzo"></canvas>
+    <div class="barra">
+      <button id="rugir" type="button">Rugir</button>
+      <button id="vista" class="sec" type="button">Cambiar vista</button>
+    </div>
+    <div id="estado"></div>
+  </div>
+  <p class="nota"><b>Diseño original.</b> No es ningún personaje de ningún juego: es una criatura armada con cajas, esferas, conos y cilindros del módulo <b>tresd</b>, con textura de manchas, sombras duras y ojos encendidos. Se pinta a 206 píxeles de ancho y se estira, como los juegos de 1993.</p>
+</main>
+<footer>Brakvo — lenguaje creado en Juncos, Puerto Rico · <a href="/">brakvo.pages.dev</a> · <a href="/juegos/">más juegos</a></footer>
+<script src="../../brakvo-engine.js"></script>
+<script src="../../brakvo-lienzo.js"></script>
+<script>var PROGRAMA = "// brakvo:es\n// El Guardian \u2014 criatura original de Brakvo. Todo lo que se ve lo dibuja el\n// modulo tresd del lenguaje: ni un modelo, ni una imagen, ni una libreria.\n// El host cambia PASO, BOCA y VISTA antes de correr el programa.\nusar \"lienzo\"\nusar \"tresd\"\n\nsea PASO = 0\nsea BOCA = 0\nsea VISTA = 0\n\nsea ANCHO = lienzo.ancho()\nsea ALTO = lienzo.alto()\n// el foco se ajusta al ancho para que la criatura se vea igual en cualquier\n// resolucion (la pagina puede pintar a 206 pixeles y estirar, estilo 1993)\nsea FOCO = 620 * ANCHO / 412\n\n// cielo: bandas oscuras con algo de brasa en el horizonte\nsea banda = 0\nmientras banda < 22 {\n    sea t = banda / 21\n    lienzo.rect_lleno(0, entero(banda * ALTO / 22), ANCHO, entero(ALTO / 22) + 1, lienzo.color(entero(6 + t * 26), entero(5 + t * 10), entero(7 + t * 6)))\n    banda = banda + 1\n}\n\ntresd.camara(8.2, FOCO)\ntresd.inclinar(16)\nsi VISTA == 1 {\n    tresd.camara(6.4, FOCO)\n    tresd.inclinar(22)\n}\n\ntresd.ambiente(0.22)\ntresd.brillo(0.22, 30)\ntresd.luz(-0.45, -0.72, 0.6)\ntresd.luz2(0.7, 0.15, -0.6, \"#c0412a\", 0.45)\ntresd.calidad(2)\ntresd.textura(0.75)\n\ntresd.piso(-1.15, 34, \"#2a2622\", 14, \"#332c26\")\ntresd.sombra(0, 0, 1.05, 0.7, -1.15)\n\n// brasas que suben: puntos que se mueven con el paso, sin azar\nsea i = 0\nmientras i < 26 {\n    sea s1 = (i * 7919 + 104729) % 9973\n    sea x = (s1 % 97) / 97 * ANCHO\n    sea sube = ((s1 % 53) + PASO * 1.5) % 100\n    sea y = ALTO - sube / 100 * ALTO\n    sea tam = 1 + (s1 % 3) / 2\n    lienzo.circulo_lleno(x, y, tam, \"#ff8a3d\")\n    i = i + 1\n}\n\ntresd.monstruo(0, -1.15, 0, 1.05, \"#3b2b26\", PASO, BOCA)\n\n// vi\u00f1eta: esquinas oscuras, como los juegos de antes\nsea v = 0\nmientras v < 6 {\n    lienzo.rect_lleno(0, v * 6, ANCHO, 6, \"#00000055\")\n    lienzo.rect_lleno(0, ALTO - v * 6 - 6, ANCHO, 6, \"#00000055\")\n    v = v + 1\n}\n\nimprimir(\"@FIN|\" + lienzo.cuantos())\n";</script>
+<script>
+(function () {
+  var lienzo = document.getElementById('lienzo');
+  var estado = document.getElementById('estado');
+  var flash = document.getElementById('flash');
+  var cuadro = 0;
+  var paso = 0;
+  var boca = 0;
+  var vista = 0;
+  var rugiendo = 0;
+  var timer = 0;
+  var ANCHO_PIXELES = 206;   // ancho interno: de aquí sale el look de 1993
+  var VISTAS = [0, 1];
+
+  function medidas() {
+    var caja = lienzo.getBoundingClientRect();
+    var alto = ANCHO_PIXELES;
+    if (caja.width > 0 && caja.height > 0) alto = Math.round(ANCHO_PIXELES * (caja.height / caja.width));
+    if (alto < 200) alto = 200;
+    if (alto > 700) alto = 700;
+    return { ancho: ANCHO_PIXELES, alto: alto };
+  }
+
+  function fuente() {
+    return PROGRAMA
+      .replace(/^sea PASO = .*$/m, 'sea PASO = ' + paso)
+      .replace(/^sea BOCA = .*$/m, 'sea BOCA = ' + boca.toFixed(2))
+      .replace(/^sea VISTA = .*$/m, 'sea VISTA = ' + vista);
+  }
+
+  function pintar() {
+    var m = medidas();
+    var r;
+    try {
+      r = BrakvoPlayground.runBrakvo(fuente(), { ancho: m.ancho, alto: m.alto, cuadro: cuadro });
+    } catch (e) { estado.textContent = 'Error: ' + e; return; }
+    if (r && r.error) { estado.textContent = 'Error: ' + r.error; return; }
+    BrakvoLienzo.pintar(lienzo, r.dibujos, r.fondo, { ancho: m.ancho, alto: m.alto, sprites: r.sprites });
+    window.__dibujos = (r.dibujos || []).length;
+  }
+
+  function pasoAnimacion() {
+    cuadro = cuadro + 1;
+    paso = (paso + 9) % 360;
+    if (rugiendo > 0) {
+      rugiendo = rugiendo - 1;
+      boca = rugiendo > 8 ? 1 : (rugiendo > 0 ? 0.35 : 0);
+    }
+    pintar();
+    if (cuadro % 20 === 0) estado.textContent = 'cuadro ' + cuadro + ' · ' + window.__dibujos + ' polígonos · ' + medidas().ancho + '×' + medidas().alto + ' px';
+  }
+
+  function arrancar() { if (!timer) timer = setInterval(pasoAnimacion, 40); }
+
+  document.getElementById('rugir').onclick = function () {
+    rugiendo = 14;
+    flash.style.opacity = '0.35';
+    setTimeout(function () { flash.style.opacity = '0'; }, 130);
+    pasoAnimacion();
+  };
+  document.getElementById('vista').onclick = function () {
+    vista = (vista + 1) % VISTAS.length;
+    pasoAnimacion();
+  };
+
+  pintar();
+  arrancar();
+  window.__listo = true;
+})();
+</script>
+</body>
+</html>

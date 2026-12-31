@@ -413,5 +413,50 @@ grupo('lienzo: formas nuevas, alfa, sprites y cuadros (Nivel 2)', () => {
   assert.notDeepEqual(a1.dibujos, a2.dibujos, 'cada cuadro dibuja distinto');
 });
 
+grupo('sonido: notas, efectos, secuencias y comandos al host (Nivel 3)', () => {
+  const r = Brakvo.runBrakvo('// brakvo:es\nusar "sonido"\nsonido.efecto_sonido("moneda")\nsonido.nota(60,200,0.4,"triangular")\nsonido.tono(880,100,0.5,"seno")\nsonido.secuencia(["do4","mi4","sol4"],180)\nsonido.silencio(100)\nimprimir(sonido.cuantos_sonidos()+"|"+sonido.duracion_sonido())');
+  assert.equal(r.error, null, 'el módulo sonido corre');
+  assert.equal(r.output.trim(), '8|966', 'cuenta (8 comandos, el silencio cuenta) y duración');
+  assert.deepEqual(r.sonidos[0], ['t', 988, 70, 0.35, 'square', 0], 'la moneda empieza con su nota');
+  assert.deepEqual(r.sonidos[2], ['n', 60, 200, 0.4, 'triangle'], 'la nota va por MIDI y forma');
+  assert.deepEqual(r.sonidos[3], ['t', 880, 100, 0.5, 'sine'], 'el tono va por Hz');
+  assert.deepEqual(r.sonidos[7], ['s', 100], 'el silencio avanza el cursor');
+  assert.equal(Brakvo.runBrakvo('usar "sonido"\nimprimir(sonido.frecuencia(69))').output.trim(), '440', 'La 440');
+  assert.equal(Brakvo.runBrakvo('usar "sonido"\nimprimir(sonido.midi("la4"))').output.trim(), '69', 'la4 = 69');
+  assert.equal(Brakvo.runBrakvo('usar "sonido"\nimprimir(sonido.midi("do#5"))').output.trim(), '73', 'do#5 = 73');
+  mal('usar "sonido"\nsonido.nota(200,100)', /va de 0 a 127/);
+  mal('usar "sonido"\nsonido.nota(60,100,0.5,"flauta")', /forma no válida/);
+  mal('usar "sonido"\nsonido.efecto_sonido("explosion")', /no existe el efecto/);
+  mal('usar "sonido"\nsonido.midi("do9x")', /no entiendo la nota/);
+  const tope = Brakvo.runBrakvo('usar "sonido"\npara i en 0..4100 { sonido.nota(60,10) }');
+  assert.ok(tope.error && /Demasiados sonidos/.test(tope.error), 'tope de sonidos por corrida');
+  // Reproductor real con un Web Audio de mentira: cuenta fuentes.
+  let fuentes = 0;
+  const ganar = () => ({ gain: { setValueAtTime() {}, linearRampToValueAtTime() {}, exponentialRampToValueAtTime() {}, value: 1 }, connect() {}, disconnect() {} });
+  const fuente = () => { fuentes++; return { frequency: { setValueAtTime() {} }, type: '', buffer: null, connect() {}, start() {}, stop() {}, onended: null }; };
+  globalThis.AudioContext = class {
+    constructor() { this.currentTime = 0; this.sampleRate = 48000; this.state = 'running'; this.destination = {}; }
+    createGain() { return ganar(); }
+    createOscillator() { return fuente(); }
+    createBufferSource() { return fuente(); }
+    createBuffer(a, b, c) { return { getChannelData: () => new Float32Array(Math.max(1, c)) }; }
+    resume() {}
+  };
+  const Reproductor = require('./docs/brakvo-sonido.js');
+  assert.equal(Reproductor.disponible(), true, 'el reproductor ve el audio');
+  const ms = Reproductor.reproducir(r.sonidos);
+  assert.equal(ms, 966, 'el reproductor calcula la misma duración que el motor');
+  assert.equal(fuentes, 7, 'una fuente por nota (2 moneda + 1 nota + 1 tono + 3 secuencia)');
+  assert.equal(Reproductor.estado(), 'sonando', 'queda sonando');
+  Reproductor.parar();
+  assert.equal(Reproductor.estado(), 'quieto', 'parar lo calla');
+  assert.equal(Reproductor.reproducir([['x']]), 0, 'parar como comando');
+  assert.equal(Reproductor.hz(69), 440, 'La 440 en el reproductor');
+  const antes = fuentes;
+  assert.equal(Reproductor.reproducir([['v', 0.2], ['s', 50], ['n', 60, 100, 0.3, 'square']]), 150, 'volumen y silencio corren el cursor');
+  assert.equal(fuentes - antes, 1, 'solo la nota crea fuente');
+});
+
+
 
 console.log('\n' + grupos + '/' + grupos + ' grupos de pruebas Librerías Brakvo OK');

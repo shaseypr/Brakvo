@@ -3925,6 +3925,207 @@ const LIB_ZONA = [
    embebidas tal cual: misma fuente en web, CLI y compilado. Generado por
    librerias/tanda-02/generar-embebido.mjs — no editar a mano. */
 // <tanda2-defs>
+/* ------------------------------------------------------------------
+   Módulo sonido — reproducción real (Nivel 3).
+   El programa Brakvo no toca Web Audio: empuja comandos de sonido a una
+   lista y el host (carcasa del APK, editor, playground) los toca con
+   docs/brakvo-sonido.js. Así el audio sigue siendo determinista: la misma
+   corrida produce exactamente los mismos comandos, y el motor se puede
+   probar sin tarjeta de sonido.
+   Comandos: ['n', midi, ms, vol, forma, inicio?]  nota por número MIDI
+             ['t', hz, ms, vol, forma, inicio?]    tono por frecuencia
+             ['s', ms]                             silencio (avanza el cursor)
+             ['v', vol]                            volumen maestro
+             ['x']                                 parar todo
+   ------------------------------------------------------------------ */
+const MAX_SONIDOS = 4000;
+const FORMAS_SONIDO = {
+  cuadrada: 'square', square: 'square', pulso: 'square',
+  triangular: 'triangle', triangulo: 'triangle', triangle: 'triangle',
+  seno: 'sine', sine: 'sine', suave: 'sine',
+  sierra: 'sawtooth', sawtooth: 'sawtooth', diente: 'sawtooth',
+  ruido: 'noise', noise: 'noise', percusion: 'noise'
+};
+const NOMBRES_NOTA = { do: 0, re: 2, mi: 4, fa: 5, sol: 7, la: 9, si: 11, c: 0, d: 2, e: 4, f: 5, g: 7, a: 9, b: 11 };
+/* Efectos chiptune: [comando, valor, ms, volumen, forma, inicio ms]. */
+const EFECTOS_SONIDO = {
+  moneda: [['t', 988, 70, 0.35, 'square', 0], ['t', 1319, 110, 0.35, 'square', 70]],
+  punto: [['t', 880, 45, 0.3, 'square', 0]],
+  salto: [['t', 392, 70, 0.3, 'triangle', 0], ['t', 587, 90, 0.3, 'triangle', 60]],
+  golpe: [['t', 120, 140, 0.5, 'noise', 0]],
+  repartir: [['t', 320, 40, 0.22, 'noise', 0]],
+  carta: [['t', 440, 55, 0.3, 'triangle', 0]],
+  nivel: [['t', 523, 80, 0.3, 'triangle', 0], ['t', 659, 80, 0.3, 'triangle', 80], ['t', 784, 120, 0.3, 'triangle', 160]],
+  error: [['t', 220, 130, 0.4, 'sawtooth', 0], ['t', 165, 160, 0.4, 'sawtooth', 130]],
+  victoria: [['t', 523, 90, 0.35, 'square', 0], ['t', 659, 90, 0.35, 'square', 90], ['t', 784, 90, 0.35, 'square', 180], ['t', 1047, 200, 0.35, 'square', 270]],
+  derrota: [['t', 392, 140, 0.35, 'sawtooth', 0], ['t', 330, 140, 0.35, 'sawtooth', 140], ['t', 262, 220, 0.35, 'sawtooth', 280]]
+};
+function sonidoDe(ctx) {
+  if (!ctx.sonido) ctx.sonido = { comandos: [] };
+  return ctx.sonido;
+}
+function sonidoNum(ctx, nombre, valor, line, minimo, maximo) {
+  const n = needNumber(ctx, nombre, valor, line);
+  if (!Number.isFinite(n)) libErr(ctx, line, nombre + ': el número no es válido', nombre + ': invalid number');
+  if (n < minimo || n > maximo) {
+    libErr(ctx, line, nombre + ': el valor va de ' + minimo + ' a ' + maximo + ' (dio ' + n + ')',
+      nombre + ': value goes from ' + minimo + ' to ' + maximo + ' (got ' + n + ')');
+  }
+  return n;
+}
+function formaSonido(ctx, valor, nombre, line) {
+  const clave = normWord(String(needStr(ctx, nombre, valor, line)).trim());
+  const forma = FORMAS_SONIDO[clave];
+  if (!forma) {
+    libErr(ctx, line, nombre + ': forma no válida "' + clave + '". Usa cuadrada, triangular, seno, sierra o ruido',
+      nombre + ': invalid shape "' + clave + '". Use square, triangle, sine, sawtooth or noise');
+  }
+  return forma;
+}
+function sonidoEmpujar(ctx, comando, line) {
+  const s = sonidoDe(ctx);
+  if (s.comandos.length >= MAX_SONIDOS) {
+    libErr(ctx, line, 'Demasiados sonidos (máximo ' + MAX_SONIDOS + ' por corrida). Toca menos notas o usa una secuencia.',
+      'Too many sounds (max ' + MAX_SONIDOS + ' per run). Play fewer notes or use a sequence.');
+  }
+  s.comandos.push(comando);
+  return null;
+}
+function midiDeNota(nombre) {
+  const s = String(nombre).trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const m = s.match(/^(do|re|mi|fa|sol|la|si|[a-g])([#b]?)(-?\d)$/);
+  if (!m) return null;
+  let base = NOMBRES_NOTA[m[1]];
+  if (m[2] === '#') base += 1;
+  else if (m[2] === 'b') base -= 1;
+  return (Number(m[3]) + 1) * 12 + base;
+}
+function sonidoDuracion(comandos) {
+  /* cursor = donde cae la proxima nota sin inicio; fin = el final mas lejano.
+     Una nota con inicio explicito no mueve el cursor: suena encima. */
+  let fin = 0;
+  let cursor = 0;
+  for (const c of comandos) {
+    if (c[0] === 'n' || c[0] === 't') {
+      if (c.length > 5) {
+        if (c[5] + c[2] > fin) fin = c[5] + c[2];
+      } else {
+        cursor += c[2];
+        if (cursor > fin) fin = cursor;
+      }
+    } else if (c[0] === 's') {
+      cursor += c[1];
+      if (cursor > fin) fin = cursor;
+    }
+  }
+  return fin;
+}
+const LIB_SONIDO_JUGAR = [
+  ['nota', 'note', (ctx, args, line) => {
+    needArgs(ctx, 'nota/note', args, 1, 5, line);
+    const midi = sonidoNum(ctx, 'nota: el número MIDI', args[0], line, 0, 127);
+    const ms = args.length > 1 ? sonidoNum(ctx, 'nota: la duración en ms', args[1], line, 1, 10000) : 200;
+    const vol = args.length > 2 ? sonidoNum(ctx, 'nota: el volumen', args[2], line, 0, 1) : 0.35;
+    const forma = args.length > 3 ? formaSonido(ctx, args[3], 'nota/note', line) : 'square';
+    const inicio = args.length > 4 ? sonidoNum(ctx, 'nota: el inicio en ms', args[4], line, 0, 600000) : null;
+    const cmd = ['n', midi, ms, vol, forma];
+    if (inicio !== null) cmd.push(inicio);
+    return sonidoEmpujar(ctx, cmd, line);
+  }],
+  ['tono', 'tone', (ctx, args, line) => {
+    needArgs(ctx, 'tono/tone', args, 1, 5, line);
+    const hz = sonidoNum(ctx, 'tono: la frecuencia', args[0], line, 20, 20000);
+    const ms = args.length > 1 ? sonidoNum(ctx, 'tono: la duración en ms', args[1], line, 1, 10000) : 200;
+    const vol = args.length > 2 ? sonidoNum(ctx, 'tono: el volumen', args[2], line, 0, 1) : 0.35;
+    const forma = args.length > 3 ? formaSonido(ctx, args[3], 'tono/tone', line) : 'square';
+    const inicio = args.length > 4 ? sonidoNum(ctx, 'tono: el inicio en ms', args[4], line, 0, 600000) : null;
+    const cmd = ['t', hz, ms, vol, forma];
+    if (inicio !== null) cmd.push(inicio);
+    return sonidoEmpujar(ctx, cmd, line);
+  }],
+  ['efecto_sonido', 'play_effect', (ctx, args, line) => {
+    /* Presets de juego: moneda, punto, salto, golpe, repartir, carta, nivel,
+       error, victoria, derrota. Todos son cuadros de notas, no archivos. */
+    needArgs(ctx, 'efecto_sonido/play_effect', args, 1, 2, line);
+    const nombre = normWord(String(needStr(ctx, 'efecto_sonido/play_effect', args[0], line)).trim());
+    const preset = EFECTOS_SONIDO[nombre];
+    if (!preset) {
+      libErr(ctx, line, 'efecto_sonido: no existe el efecto "' + nombre + '". Hay: ' + Object.keys(EFECTOS_SONIDO).join(', '),
+        'play_effect: no such effect "' + nombre + '". Available: ' + Object.keys(EFECTOS_SONIDO).join(', '));
+    }
+    const vol = args.length > 1 ? sonidoNum(ctx, 'efecto_sonido: el volumen', args[1], line, 0, 1) : 1;
+    for (const c of preset) {
+      const cmd = c.slice(0, 5);
+      cmd[3] = Math.round(c[3] * vol * 1000) / 1000;
+      cmd.push(c[5]);
+      sonidoEmpujar(ctx, cmd, line);
+    }
+    return null;
+  }],
+  ['secuencia', 'sequence', (ctx, args, line) => {
+    /* Melodía de un tirón: notas MIDI o nombres ("do4", "la#3"), bpm. */
+    needArgs(ctx, 'secuencia/sequence', args, 1, 4, line);
+    const notas = needList(ctx, 'secuencia/sequence', args[0], line);
+    if (notas.length > 512) libErr(ctx, line, 'secuencia: máximo 512 notas', 'sequence: max 512 notes');
+    const bpm = args.length > 1 ? sonidoNum(ctx, 'secuencia: los bpm', args[1], line, 20, 400) : 120;
+    const vol = args.length > 2 ? sonidoNum(ctx, 'secuencia: el volumen', args[2], line, 0, 1) : 0.3;
+    const forma = args.length > 3 ? formaSonido(ctx, args[3], 'secuencia/sequence', line) : 'square';
+    const paso = Math.round(60000 / bpm);
+    let inicio = 0;
+    for (const nota of notas) {
+      let midi = null;
+      if (typeof nota === 'number') midi = nota;
+      else if (typeof nota === 'string') midi = midiDeNota(nota);
+      if (midi === null || !Number.isFinite(midi) || midi < 0 || midi > 127) {
+        libErr(ctx, line, 'secuencia: cada nota es un número MIDI (0 a 127) o un nombre como "do4"',
+          'sequence: each note is a MIDI number (0 to 127) or a name like "c4"');
+      }
+      sonidoEmpujar(ctx, ['n', midi, Math.max(1, Math.round(paso * 0.9)), vol, forma, inicio], line);
+      inicio += paso;
+    }
+    return null;
+  }],
+  ['silencio', 'silence', (ctx, args, line) => {
+    needArgs(ctx, 'silencio/silence', args, 1, 1, line);
+    return sonidoEmpujar(ctx, ['s', sonidoNum(ctx, 'silencio: la duración en ms', args[0], line, 1, 600000)], line);
+  }],
+  ['volumen', 'volume', (ctx, args, line) => {
+    needArgs(ctx, 'volumen/volume', args, 1, 1, line);
+    return sonidoEmpujar(ctx, ['v', sonidoNum(ctx, 'volumen', args[0], line, 0, 1)], line);
+  }],
+  ['parar', 'stop', (ctx, args, line) => {
+    needArgs(ctx, 'parar/stop', args, 0, 0, line);
+    return sonidoEmpujar(ctx, ['x'], line);
+  }],
+  ['cuantos_sonidos', 'sound_count', (ctx, args, line) => {
+    needArgs(ctx, 'cuantos_sonidos/sound_count', args, 0, 0, line);
+    return sonidoDe(ctx).comandos.length;
+  }],
+  ['duracion_sonido', 'sound_duration', (ctx, args, line) => {
+    needArgs(ctx, 'duracion_sonido/sound_duration', args, 0, 0, line);
+    return sonidoDuracion(sonidoDe(ctx).comandos);
+  }],
+  ['frecuencia', 'frequency', (ctx, args, line) => {
+    needArgs(ctx, 'frecuencia/frequency', args, 1, 1, line);
+    const midi = sonidoNum(ctx, 'frecuencia: el número MIDI', args[0], line, 0, 127);
+    return Math.round(440 * Math.pow(2, (midi - 69) / 12) * 100) / 100;
+  }],
+  ['midi', 'to_midi', (ctx, args, line) => {
+    needArgs(ctx, 'midi/to_midi', args, 1, 1, line);
+    const nombre = String(needStr(ctx, 'midi/to_midi', args[0], line));
+    const midi = midiDeNota(nombre);
+    if (midi === null) {
+      libErr(ctx, line, 'midi: no entiendo la nota "' + nombre + '". Usa "do4", "la#3" o "c4"',
+        'to_midi: cannot read the note "' + nombre + '". Use "c4", "a#3" or "do4"');
+    }
+    return midi;
+  }],
+  ['efectos', 'effects', (ctx, args, line) => {
+    needArgs(ctx, 'efectos/effects', args, 0, 0, line);
+    return Object.keys(EFECTOS_SONIDO);
+  }]
+];
+
 const TANDA2_DEFS = [
   { es: "graficas-matematicas", en: "math-graphics", alias: ["graficas_matematicas","math_graphics"],
     funciones: [["altura_terreno","terrain_height"],["punto_arbol","tree_point"],["radio_roca","rock_radius"],["punto_tubo","tube_point"],["cuerpo_revolucion","revolution_body"]],
@@ -3939,7 +4140,7 @@ const TANDA2_DEFS = [
     funciones: [["gravedad_paso","gravity_step"],["cuerpo_paso","body_step"],["rebote","bounce"],["friccion","friction"],["impulso","momentum"]],
     fuente: "// brakvo:es\n// modulo: fisica | physics | funciones: gravedad_paso=gravity_step, cuerpo_paso=body_step, rebote=bounce, friccion=friction, impulso=momentum\n// Fisica de juego por formula: gravedad, paso de un cuerpo con suelo en y=0,\n// rebote elastico, friccion que frena sin cruzar el cero e impulso (masa*vel).\nusar \"matematicas\"\n\nfuncion _limitar_elasticidad(elasticidad) {\n    retorna matematicas.limitar(elasticidad, 0, 1)\n}\n\n// Velocidad vertical tras dt segundos de gravedad (9.8 hacia abajo).\nfuncion gravedad_paso(vy, dt) {\n    retorna vy - 9.8 * dt\n}\n\n// Velocidad tras rebotar: se invierte y se escala por elasticidad 0..1.\nfuncion rebote(v, elasticidad) {\n    retorna -v * _limitar_elasticidad(elasticidad)\n}\n\n// Avanza un cuerpo {x, y, vx, vy} dt segundos: gravedad, movimiento y\n// rebote contra el suelo y=0 con elasticidad 0.5 si lo cruza.\nfuncion cuerpo_paso(c, dt) {\n    c[\"vy\"] = gravedad_paso(c[\"vy\"], dt)\n    c[\"x\"] = c[\"x\"] + c[\"vx\"] * dt\n    c[\"y\"] = c[\"y\"] + c[\"vy\"] * dt\n    si c[\"y\"] < 0 {\n        c[\"y\"] = 0\n        c[\"vy\"] = rebote(c[\"vy\"], 0.5)\n    }\n    retorna c\n}\n\n// Friccion: acerca la velocidad a 0 en coef*dt, nunca cambia de signo.\nfuncion friccion(v, coef, dt) {\n    sea freno = absoluto(coef) * absoluto(dt)\n    si v > 0 { retorna maximo(0, v - freno) }\n    retorna minimo(0, v + freno)\n}\n\n// Impulso o cantidad de movimiento: masa por velocidad.\nfuncion impulso(masa, velocidad) {\n    retorna masa * velocidad\n}\n\nsea gravity_step = gravedad_paso\nsea body_step = cuerpo_paso\nsea bounce = rebote\nsea friction = friccion\nsea momentum = impulso\n" },
   { es: "sonido", en: "sound", alias: [],
-    funciones: [["frecuencia_nota","note_frequency"],["envolvente","envelope"],["melodia_semilla","seed_melody"],["ritmo","rhythm"],["efecto","effect"]],
+    funciones: [["frecuencia_nota","note_frequency"],["envolvente","envelope"],["melodia_semilla","seed_melody"],["ritmo","rhythm"],["efecto","effect"]].concat(LIB_SONIDO_JUGAR),
     fuente: "// brakvo:es\n// modulo: sonido | sound | funciones: frecuencia_nota=note_frequency, envolvente=envelope, melodia_semilla=seed_melody, ritmo=rhythm, efecto=effect\n// Sonido por formula: frecuencia de notas MIDI, envolvente ataque/decaimiento,\n// melodias pentatonicas desde semilla, ritmo en bpm y efectos parametrizados.\nusar \"matematicas\"\n\nfuncion _hash(semilla, i) {\n    sea h = absoluto(semilla * 31 + i * 17 + 7)\n    h = (h * 73 + 41) % 1000\n    retorna (h * h + h * 13) % 1000\n}\n\nfuncion _unidad(semilla, i) {\n    retorna _hash(semilla, i) / 1000\n}\n\n// Frecuencia en Hz de una nota MIDI: 69 = La 440, cada 12 notas duplica.\nfuncion frecuencia_nota(midi) {\n    retorna 440 * matematicas.potencia(2, (midi - 69) / 12)\n}\n\n// Envolvente 0..1 en el tiempo t: sube lineal en ataque, baja en decaimiento.\nfuncion envolvente(t, ataque, decaimiento) {\n    si t < 0 { retorna 0 }\n    si ataque > 0 && t < ataque { retorna t / ataque }\n    si decaimiento <= 0 { retorna 0 }\n    retorna maximo(0, 1 - (t - ataque) / decaimiento)\n}\n\n// Melodia de cantidad notas MIDI en escala pentatonica de Do (60..72),\n// siempre la misma para la misma semilla.\nfuncion melodia_semilla(semilla, cantidad) {\n    sea escala = [60, 62, 64, 67, 69, 72]\n    sea notas = []\n    para i en 0..cantidad {\n        agregar(notas, escala[_hash(semilla, i) % 6])\n    }\n    retorna notas\n}\n\n// Segundos en que cae el paso dado (negra = 1 paso) a los bpm indicados.\nfuncion ritmo(bpm, paso) {\n    si bpm <= 0 { retorna 0 }\n    retorna 60 / bpm * paso\n}\n\n// Parametros de un efecto (\"eco\", \"reverb\" o \"distorsion\") con variacion\n// sembrada: retraso en segundos, mezcla 0..1 y ganancia; otro tipo da seco.\nfuncion efecto(semilla, tipo) {\n    si tipo == \"eco\" {\n        retorna {\"tipo\": tipo, \"retraso\": 0.2 + _unidad(semilla, 0) * 0.3, \"mezcla\": 0.2 + _unidad(semilla, 1) * 0.3, \"ganancia\": 0.8}\n    }\n    sino si tipo == \"reverb\" {\n        retorna {\"tipo\": tipo, \"retraso\": 0.05 + _unidad(semilla, 0) * 0.1, \"mezcla\": 0.3 + _unidad(semilla, 1) * 0.4, \"ganancia\": 0.7}\n    }\n    sino si tipo == \"distorsion\" {\n        retorna {\"tipo\": tipo, \"retraso\": 0, \"mezcla\": 0.5 + _unidad(semilla, 1) * 0.5, \"ganancia\": 1 + _unidad(semilla, 0)}\n    }\n    retorna {\"tipo\": tipo, \"retraso\": 0, \"mezcla\": 0, \"ganancia\": 1}\n}\n\nsea note_frequency = frecuencia_nota\nsea envelope = envolvente\nsea seed_melody = melodia_semilla\nsea rhythm = ritmo\nsea effect = efecto\n" },
   { es: "formularios", en: "forms", alias: [],
     funciones: [["campo","field"],["validar_formulario","validate_form"],["es_correo_simple","is_simple_email"],["resumen_errores","error_summary"]],
@@ -12223,7 +12424,7 @@ function runBrakvo(source, opciones) {
       const resultado = program.compilado(ayudas);
       if (resultado && typeof resultado.main === 'function' &&
           resultado.main.length === 0 && !ayudas.mainLlamadoFlag) resultado.main();
-      return { output: ctx.output.join(''), error: null, dibujos: ctx.lienzo ? ctx.lienzo.comandos : [], sprites: ctx.lienzo ? ctx.lienzo.sprites : {}, fondo: ctx.lienzo && ctx.lienzo.fondo ? ctx.lienzo.fondo : null };
+      return { output: ctx.output.join(''), error: null, dibujos: ctx.lienzo ? ctx.lienzo.comandos : [], sprites: ctx.lienzo ? ctx.lienzo.sprites : {}, sonidos: ctx.sonido ? ctx.sonido.comandos : [], fondo: ctx.lienzo && ctx.lienzo.fondo ? ctx.lienzo.fondo : null };
     }
     const globalEnv = new Env(null);
     const finTop = execBlock(ctx, program.bloque, globalEnv, false);
@@ -12235,7 +12436,7 @@ function runBrakvo(source, opciones) {
       if (main && main.__brakvoFn && main.params.length === 0) callValue(ctx, main, [], 1);
     }
     drenarTareas(ctx);
-    return { output: ctx.output.join(''), error: null, dibujos: ctx.lienzo ? ctx.lienzo.comandos : [], sprites: ctx.lienzo ? ctx.lienzo.sprites : {}, fondo: ctx.lienzo && ctx.lienzo.fondo ? ctx.lienzo.fondo : null };
+    return { output: ctx.output.join(''), error: null, dibujos: ctx.lienzo ? ctx.lienzo.comandos : [], sprites: ctx.lienzo ? ctx.lienzo.sprites : {}, sonidos: ctx.sonido ? ctx.sonido.comandos : [], fondo: ctx.lienzo && ctx.lienzo.fondo ? ctx.lienzo.fondo : null };
   } catch (signal) {
     let error;
     if (signal instanceof BrakvoError) {
@@ -12332,7 +12533,8 @@ function createSession(source, host, opciones) {
       try {
         const valor = callValue(ctx, fn, Array.isArray(args) ? args : [], 1);
         const dibujos = ctx.lienzo ? ctx.lienzo.comandos.splice(0, ctx.lienzo.comandos.length) : [];
-        return { output: drain(), error: null, valor: valor === undefined ? null : valor, dibujos, fondo: ctx.lienzo && ctx.lienzo.fondo ? ctx.lienzo.fondo : null };
+        const sonidos = ctx.sonido ? ctx.sonido.comandos.splice(0, ctx.sonido.comandos.length) : [];
+        return { output: drain(), error: null, valor: valor === undefined ? null : valor, dibujos, sonidos, fondo: ctx.lienzo && ctx.lienzo.fondo ? ctx.lienzo.fondo : null };
       } catch (signal) {
         return { output: drain(), error: formatSessionError(lang, signal), valor: null };
       }

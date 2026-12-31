@@ -83,7 +83,7 @@ textarea{min-height:230px}
 </div></details>
 <footer>Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.</footer>
 </main>
-<script src="brakvo-engine.js"></script><script src="brakvo-lienzo.js"></script><script src="generar-apk.js"></script><script src="assets-numeros.js"></script><script src="compatibilidad.js"></script><script src="librerias-vivas.js"></script><script src="plataformas-vivas.js"></script><script src="persona-humana.js"></script><script src="stats.js"></script>
+<script src="brakvo-engine.js"></script><script src="brakvo-lienzo.js"></script><script src="brakvo-sonido.js"></script><script src="generar-apk.js"></script><script src="assets-numeros.js"></script><script src="compatibilidad.js"></script><script src="librerias-vivas.js"></script><script src="plataformas-vivas.js"></script><script src="persona-humana.js"></script><script src="stats.js"></script>
 <script>
 var PLANTILLAS={
 hola:'// brakvo:es\nfuncion saludar(nombre) {\n  retorna "Hola ${nombre}, desde Juncos"\n}\nimprimir(saludar("mundo"))\npara i en 1..=3 { imprimir("vuelta ${i}") }',
@@ -116,7 +116,7 @@ function ejecutar(){
       iniciarAnimacion(parseInt(mAnim[1],10),parseInt(mAnim[2],10));
       return;
     }
-    estado('✅ corrió en '+ms.toFixed(1)+' ms','#39ff14');sal.textContent=((r.output||'').replace(/EDIFICIO3D\|[^\n]*\n?/,'')||'(sin salida — agrega imprimir(...) pa\' ver algo)')+'\n⏱️ '+ms.toFixed(1)+' ms';dibujarFinal(r.output||'');dibujarSVG(r.output||'');dibujarLienzo(r);document.getElementById('fila-generar').style.display='flex';return}
+    estado('✅ corrió en '+ms.toFixed(1)+' ms','#39ff14');sal.textContent=((r.output||'').replace(/EDIFICIO3D\|[^\n]*\n?/,'')||'(sin salida — agrega imprimir(...) pa\' ver algo)')+'\n⏱️ '+ms.toFixed(1)+' ms';dibujarFinal(r.output||'');dibujarSVG(r.output||'');dibujarLienzo(r);sonarSonidos(r);document.getElementById('fila-generar').style.display='flex';return}
   if(/crear_sitio\s*\(/.test(cod.value)&&typeof BrakvoCompat!=='undefined'){
     var nom=(cod.value.match(/nombre\s*:\s*"([^"]+)"/)||[])[1]||'Mi Sitio';
     var rub=(cod.value.match(/rubro\s*:\s*"([^"]+)"/)||[])[1]||'creado con Brakvo';
@@ -135,9 +135,17 @@ function detenerAnimacion(){
   if(animTimer){cancelAnimationFrame(animTimer);animTimer=null}
   var b=document.getElementById('anim-barra'); if(b) b.style.display='none';
 }
+var sonidosCuadroAnim='';
 function pintarCuadroAnim(i){
   var r=BrakvoPlayground.runBrakvo(cod.value,{cuadro:i});
-  if(r&&!r.error) dibujarLienzo(r);
+  if(r&&!r.error){
+    dibujarLienzo(r);
+    var clave=JSON.stringify((r&&r.sonidos)||[]);
+    if(clave!==sonidosCuadroAnim){
+      sonidosCuadroAnim=clave;
+      if(r.sonidos&&r.sonidos.length&&typeof BrakvoSonido!=='undefined'){try{BrakvoSonido.reproducir(r.sonidos)}catch(e){}}
+    }
+  }
   var t=document.getElementById('anim-cuadro');
   if(t) t.textContent='Cuadro '+(i+1)+'/'+animTotal;
 }
@@ -172,6 +180,18 @@ document.getElementById('anim-pausa').onclick=function(){
 document.getElementById('anim-reiniciar').onclick=function(){
   animCuadro=0; pintarCuadroAnim(0);
 };
+function sonarSonidos(r){
+  /* El sonido del programa se toca aquí, solo al ejecutar de verdad:
+     escribir en el editor no dispara audio. */
+  if(typeof BrakvoSonido==='undefined')return;
+  try{
+    BrakvoSonido.parar();
+    var lista=(r&&r.sonidos)||[];
+    if(!lista.length)return;
+    BrakvoSonido.reproducir(lista);
+  }catch(e){}
+}
+
 function dibujarLienzo(r){
   var caja=document.getElementById('vista-lienzo-caja'), c=document.getElementById('vista-lienzo');
   var dibujos=(r&&r.dibujos)||[];

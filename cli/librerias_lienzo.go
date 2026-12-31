@@ -36,7 +36,6 @@ type lienzoEstado struct {
 	ancho    int
 	alto     int
 	fondo    string
-	comandos int
 	sprites  map[string]*lienzoSprite
 	cuadro   int
 }
@@ -116,7 +115,7 @@ func makeLienzoModule() *moduleNS {
 
 	// emitir escribe una línea de comando y cuenta el dibujo.
 	emitir := func(in *interp, partes ...string) error {
-		est.comandos++
+		in.dibujos++
 		_, err := io.WriteString(in.out, "@DIBUJO|"+strings.Join(partes, "|")+"\n")
 		return err
 	}
@@ -135,7 +134,7 @@ func makeLienzoModule() *moduleNS {
 				fondo = c
 			}
 			est.fondo = fondo
-			est.comandos = 0
+			in.dibujos = 0
 			if _, err := io.WriteString(in.out, "@DIBUJO|LIMPIAR|"+fondo+"\n"); err != nil {
 				return nil, err
 			}
@@ -598,7 +597,7 @@ func makeLienzoModule() *moduleNS {
 			if err := needArgs("cuantos/count", args, 0, 0, p); err != nil {
 				return nil, err
 			}
-			return numResult(float64(est.comandos)), nil
+			return numResult(float64(in.dibujos)), nil
 		}},
 		{"color", "color", func(in *interp, args []any, p pos) (any, error) {
 			if err := needArgs("color", args, 3, 3, p); err != nil {

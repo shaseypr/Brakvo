@@ -309,6 +309,7 @@ func tresdPintarCaras(in *interp, caras []caraTresd, color string, giro [3]float
 		if _, err := io.WriteString(in.out, "@DIBUJO|P|"+sb.String()+"|"+cara.color+"\n"); err != nil {
 			return 0
 		}
+		in.dibujos++
 		conBorde := m.aristas == 1 || (m.aristas == 0 && !cara.suave)
 		pl := cara.plano
 		if !conBorde && cara.suave && m.mejorado {
@@ -530,6 +531,95 @@ func tresdCarasPiso(y, tamano float64, divisiones int, colorA, colorB string) []
 
 // ---------- módulo ----------
 
+// figuraConPosicion: cubo(x, y, z, tamaño, color, giro_x, giro_y, giro_z),
+// igual que el motor web. Así un programa 3D de la web corre igual aquí.
+func figuraConPosicion(in *interp, nombre string, args []any, p pos, generador func(float64) []caraTresd) (any, error) {
+	if err := needArgs(nombre, args, 5, 8, p); err != nil {
+		return nil, err
+	}
+	var v [3]float64
+	for i := 0; i < 3; i++ {
+		f, err := needNum(nombre, args[i], p)
+		if err != nil {
+			return nil, err
+		}
+		v[i] = f
+	}
+	t, err := needNum(nombre+": el tamaño", args[3], p)
+	if err != nil {
+		return nil, err
+	}
+	if t <= 0 || t > 40 {
+		return nil, errAt(p, nombre+": el tamaño va de 0 a 40", nombre+": size goes from 0 to 40")
+	}
+	color, err := lienzoColor(nombre, args[4], p)
+	if err != nil {
+		return nil, err
+	}
+	giro := [3]float64{0, 0, 0}
+	for k := 0; k < 3 && 5+k < len(args); k++ {
+		f, err := needNum(nombre+": el giro", args[5+k], p)
+		if err != nil {
+			return nil, err
+		}
+		giro[k] = f
+	}
+	return numResult(float64(tresdPintarCaras(in, generador(t), color, giro, v))), nil
+}
+
+// cuerpoRedondo: esfera(x,y,z,radio,color,gx,gy,gz,segmentos) y sus primas
+// cilindro, cono y toro con dos medidas. Misma firma que el motor web.
+func cuerpoRedondo(in *interp, nombre string, args []any, p pos, medidas int, generador func([]float64, int) []caraTresd) (any, error) {
+	min := 3 + medidas + 1 // x, y, z + medidas + color
+	max := min + 3 + 1     // + giro + segmentos
+	if err := needArgs(nombre, args, min, max, p); err != nil {
+		return nil, err
+	}
+	var v [3]float64
+	for i := 0; i < 3; i++ {
+		f, err := needNum(nombre, args[i], p)
+		if err != nil {
+			return nil, err
+		}
+		v[i] = f
+	}
+	m := make([]float64, medidas)
+	for i := 0; i < medidas; i++ {
+		f, err := needNum(nombre, args[3+i], p)
+		if err != nil {
+			return nil, err
+		}
+		if f <= 0 || f > 40 {
+			return nil, errAt(p, nombre+": las medidas van de 0 a 40", nombre+": sizes go from 0 to 40")
+		}
+		m[i] = f
+	}
+	color, err := lienzoColor(nombre, args[3+medidas], p)
+	if err != nil {
+		return nil, err
+	}
+	giro := [3]float64{0, 0, 0}
+	for k := 0; k < 3 && 4+medidas+k < len(args); k++ {
+		f, err := needNum(nombre+": el giro", args[4+medidas+k], p)
+		if err != nil {
+			return nil, err
+		}
+		giro[k] = f
+	}
+	segmentos := 12 * tresdDeCtx(in).calidad
+	if len(args) > 4+medidas+3 {
+		f, err := needNum(nombre+": los segmentos", args[4+medidas+3], p)
+		if err != nil {
+			return nil, err
+		}
+		if f < 4 || f > 64 {
+			return nil, errAt(p, nombre+": los segmentos van de 4 a 64", nombre+": segments go from 4 to 64")
+		}
+		segmentos = int(f)
+	}
+	return numResult(float64(tresdPintarCaras(in, generador(m, segmentos), color, giro, v))), nil
+}
+
 func makeTresdModule() *moduleNS {
 	// centrar: lee tres números
 	tres := func(nombre string, args []any, p pos) ([3]float64, error) {
@@ -546,30 +636,7 @@ func makeTresdModule() *moduleNS {
 	pintar := func(in *interp, caras []caraTresd, color string, giro, centro [3]float64) (any, error) {
 		return numResult(float64(tresdPintarCaras(in, caras, color, giro, centro))), nil
 	}
-	figura := func(nombre string, generador func(t float64) []caraTresd) libFunc {
-		return libFunc{nombre, nombre, func(in *interp, args []any, p pos) (any, error) {
-			if err := needArgs(nombre, args, 1, 2, p); err != nil {
-				return nil, err
-			}
-			t, err := needNum(nombre, args[0], p)
-			if err != nil {
-				return nil, err
-			}
-			if t <= 0 || t > 20 {
-				return nil, errAt(p, nombre+": el tamaño va de 0 a 20", nombre+": size goes from 0 to 20")
-			}
-			centro := [3]float64{0, 0, 0}
-			color := "#9aa0a6"
-			if len(args) == 2 {
-				c, err := lienzoColor(nombre, args[1], p)
-				if err != nil {
-					return nil, err
-				}
-				color = c
-			}
-			return pintar(in, generador(t), color, [3]float64{0, 0, 0}, centro)
-		}}
-	}
+
 
 	funcs := []libFunc{
 		{"camara", "camera", func(in *interp, args []any, p pos) (any, error) {
@@ -805,102 +872,33 @@ func makeTresdModule() *moduleNS {
 			x, y, _ := tresdProyectar(in, tresdDeCtx(in), v)
 			return []any{numResult(x), numResult(y)}, nil
 		}},
-		figura("cubo", func(t float64) []caraTresd { return tresdCarasCaja(t, t, t) }),
-		figura("piramide", tresdCarasPiramide),
+		{"cubo", "cube", func(in *interp, args []any, p pos) (any, error) {
+			return figuraConPosicion(in, "cubo/cube", args, p, func(t float64) []caraTresd {
+				return tresdCarasCaja(t, t, t)
+			})
+		}},
+		{"piramide", "pyramid", func(in *interp, args []any, p pos) (any, error) {
+			return figuraConPosicion(in, "piramide/pyramid", args, p, tresdCarasPiramide)
+		}},
 		{"esfera", "sphere", func(in *interp, args []any, p pos) (any, error) {
-			if err := needArgs("esfera/sphere", args, 1, 3, p); err != nil {
-				return nil, err
-			}
-			r, err := needNum("esfera: el radio", args[0], p)
-			if err != nil {
-				return nil, err
-			}
-			if r <= 0 || r > 20 {
-				return nil, errAt(p, "esfera: el radio va de 0 a 20", "sphere: radius goes from 0 to 20")
-			}
-			color := "#9aa0a6"
-			if len(args) > 1 {
-				c, err := lienzoColor("esfera/sphere", args[1], p)
-				if err != nil {
-					return nil, err
-				}
-				color = c
-			}
-			segmentos := 10 * tresdDeCtx(in).calidad
-			return pintar(in, tresdCarasEsfera(r, segmentos), color, [3]float64{0, 0, 0}, [3]float64{0, 0, 0})
+			return cuerpoRedondo(in, "esfera/sphere", args, p, 1, func(a []float64, seg int) []caraTresd {
+				return tresdCarasEsfera(a[0], seg)
+			})
 		}},
 		{"cilindro", "cylinder", func(in *interp, args []any, p pos) (any, error) {
-			if err := needArgs("cilindro/cylinder", args, 2, 3, p); err != nil {
-				return nil, err
-			}
-			r, err := needNum("cilindro: el radio", args[0], p)
-			if err != nil {
-				return nil, err
-			}
-			h, err := needNum("cilindro: el alto", args[1], p)
-			if err != nil {
-				return nil, err
-			}
-			color := "#9aa0a6"
-			if len(args) > 2 {
-				c, err := lienzoColor("cilindro/cylinder", args[2], p)
-				if err != nil {
-					return nil, err
-				}
-				color = c
-			}
-			segmentos := 10 * tresdDeCtx(in).calidad
-			return pintar(in, tresdCarasCilindro(r, h, segmentos), color, [3]float64{0, 0, 0}, [3]float64{0, 0, 0})
+			return cuerpoRedondo(in, "cilindro/cylinder", args, p, 2, func(a []float64, seg int) []caraTresd {
+				return tresdCarasCilindro(a[0], a[1], seg)
+			})
 		}},
 		{"cono", "cone", func(in *interp, args []any, p pos) (any, error) {
-			if err := needArgs("cono/cone", args, 2, 3, p); err != nil {
-				return nil, err
-			}
-			r, err := needNum("cono: el radio", args[0], p)
-			if err != nil {
-				return nil, err
-			}
-			h, err := needNum("cono: el alto", args[1], p)
-			if err != nil {
-				return nil, err
-			}
-			color := "#9aa0a6"
-			if len(args) > 2 {
-				c, err := lienzoColor("cono/cone", args[2], p)
-				if err != nil {
-					return nil, err
-				}
-				color = c
-			}
-			segmentos := 10 * tresdDeCtx(in).calidad
-			return pintar(in, tresdCarasCono(r, h, segmentos), color, [3]float64{0, 0, 0}, [3]float64{0, 0, 0})
+			return cuerpoRedondo(in, "cono/cone", args, p, 2, func(a []float64, seg int) []caraTresd {
+				return tresdCarasCono(a[0], a[1], seg)
+			})
 		}},
 		{"toro", "torus", func(in *interp, args []any, p pos) (any, error) {
-			if err := needArgs("toro/torus", args, 1, 3, p); err != nil {
-				return nil, err
-			}
-			r, err := needNum("toro: el radio", args[0], p)
-			if err != nil {
-				return nil, err
-			}
-			grueso := r * 0.35
-			if len(args) > 1 {
-				g, err := needNum("toro: el grueso", args[1], p)
-				if err != nil {
-					return nil, err
-				}
-				grueso = g
-			}
-			color := "#9aa0a6"
-			if len(args) > 2 {
-				c, err := lienzoColor("toro/torus", args[2], p)
-				if err != nil {
-					return nil, err
-				}
-				color = c
-			}
-			segmentos := 12 * tresdDeCtx(in).calidad
-			return pintar(in, tresdCarasToro(r, grueso, segmentos), color, [3]float64{0, 0, 0}, [3]float64{0, 0, 0})
+			return cuerpoRedondo(in, "toro/torus", args, p, 2, func(a []float64, seg int) []caraTresd {
+				return tresdCarasToro(a[0], a[1], seg)
+			})
 		}},
 		{"piso", "floor", func(in *interp, args []any, p pos) (any, error) {
 			if err := needArgs("piso/floor", args, 0, 5, p); err != nil {

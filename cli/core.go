@@ -2134,6 +2134,9 @@ type interp struct {
 	caps         capabilities
 	// tresd: estado del módulo 3D del binario (cámara, luces, calidad).
 	tresd *tresdEstado
+	// dibujos: lo que llevan pintado lienzo y tresd en esta corrida; es lo
+	// que devuelve lienzo.cuantos(), igual que en el motor web.
+	dibujos int
 	db           *brakvoDB
 	// returning/retVal: retorna sin panic. Antes cada llamada pagaba un
 	// panic+recover al retornar; ahora returnStmt marca la bandera,

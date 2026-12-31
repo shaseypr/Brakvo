@@ -94,7 +94,7 @@ grupo('catálogo: 1508 módulos ES/EN con funciones', () => {
   assert.deepEqual(Brakvo.librerias, Brakvo.modules);
 });
 
-grupo('cada módulo corre en español', () => {
+grupo('módulos núcleo corren en español', () => {
   ok('usar "matematicas"\nimprimir(matematicas.raiz(81), matematicas.factorial(5), matematicas.es_par(4))', '9 120 verdadero');
   ok('usar "texto"\nimprimir(texto.mayusculas("juncos"), texto.quitar_acentos("áéí"), texto.unir(["a","b"], "-"))', 'JUNCOS aei a-b');
   ok('usar "listas"\nimprimir(listas.ordenar([3,1,2]), listas.sumar([1,2,3]), listas.unicos([1,1,2]))', '[1, 2, 3] 6 [1, 2]');
@@ -306,6 +306,16 @@ grupo('página librerias.html: catálogo, ejemplos verificados y nav', () => {
   assert.doesNotMatch(motor, /\beval\s*\(|fetch\s*\(/, 'motor sin eval de texto ni red');
   assert.equal((motor.match(/new Function/g) || []).length, 1,
     'un solo Function: el compilador desde AST renombrado');
+});
+
+grupo('compuerta 1508: cada módulo carga en motor web raíz', () => {
+  assert.equal(Brakvo.modules.length, 1508);
+  for (const mod of Brakvo.modules) {
+    const r = Brakvo.runBrakvo('usar "' + mod.es + '"');
+    assert.equal(r.error, null, mod.es + ' -> ' + r.error);
+  }
+  ok('usar "racional"\nimprimir(racional.a_texto(racional.crear(2, 4)))', '1/2');
+  ok('sea x = 6\nsea y = 3\nmientras y != 0 {\n  sea resto = x % y\n  x = y\n  y = resto\n}\nimprimir(x)', '3');
 });
 
 console.log('\n' + grupos + '/' + grupos + ' grupos de pruebas Librerías Brakvo OK');

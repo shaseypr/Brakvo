@@ -744,7 +744,10 @@ function makeParser(tokens, lang) {
       const tok = peek();
       let op = null;
       if (tok.t === 'sym' && syms.includes(tok.v)) op = tok.v;
-      else if (kwList && isKw(tok, kwList)) op = kind;
+      /* y/o/en/in suaves: operador solo en la misma línea que el operando.
+         Si no, `x = y` y la línea siguiente `y = resto` se leía como
+         `x = (y y = resto)` y el motor web rechazaba racional (fila 15). */
+      else if (kwList && isKw(tok, kwList) && pos > 0 && tok.line === tokens[pos - 1].line) op = kind;
       if (!op) break;
       pos++;
       const right = parseOperand();

@@ -1,15 +1,15 @@
 # Lista priorizada de librerías Brakvo (claim 1,506)
 
-> **Estado real: 1475 implementadas** (25 del editor tanda-01 + 25 tanda-02 + 25 tanda-03  + 100 tanda-04 + 100 tanda-05 + 100 tanda-06 + 100 tanda-07  + 100 tanda-08 + 100 tanda-09 + 100 tanda-10 + 100 tanda-11 + 100 tanda-12 + 100 tanda-13 + 100 tanda-14 + 100 tanda-15 + 100 tanda-16 + 100 tanda-17 en Brakvo puro).
-> Todo lo demás está **pendiente**, aunque `registro/catalogo.json` diga
-> `estado: "listo"` en sus 1,506 entradas: ese campo no prueba que el
-> módulo exista en el editor.
+> **Estado real: 1506 implementadas** (25 del editor tanda-01 + 25 tanda-02 + 25 tanda-03  + 100 tanda-04 + 100 tanda-05 + 100 tanda-06 + 100 tanda-07  + 100 tanda-08 + 100 tanda-09 + 100 tanda-10 + 100 tanda-11 + 100 tanda-12 + 100 tanda-13 + 100 tanda-14 + 100 tanda-15 + 100 tanda-16  + 100 tanda-17 + 31 tanda-18 en Brakvo puro).
+> Los 8 extras están **pendientes** (prioridad 1507–1514), fuera del claim.
+> Reconciliación: catálogo 1,514 = 1,506 implementadas + 8 pendientes.
+> `estado: "listo"` solo vale con su `.brakvo` y prueba corriendo.
 
 - Catálogo (`registro/catalogo.json`): **1514** entradas.
-- Implementadas: **1475** (tanda-01 editor 25 + tanda-02 Brakvo 25 + tanda-03 Brakvo 25 + tanda-04 Brakvo 100 + tanda-05 Brakvo 100 + tanda-06 Brakvo 100 + tanda-07 Brakvo 100 + tanda-08 Brakvo 100 + tanda-09 Brakvo 100 + tanda-10 Brakvo 100 + tanda-11 Brakvo 100 + tanda-12 Brakvo 100 + tanda-13 Brakvo 100 + tanda-14 Brakvo 100 + tanda-15 Brakvo 100 + tanda-16 Brakvo 100 + tanda-17 Brakvo 100), todas en el catálogo.
-- Pendientes del catálogo: **39**.
+- Implementadas: **1506** (tanda-01 editor 25 + tanda-02 Brakvo 25 + tanda-03 Brakvo 25 + tanda-04 Brakvo 100 + tanda-05 Brakvo 100 + tanda-06 Brakvo 100 + tanda-07 Brakvo 100 + tanda-08 Brakvo 100 + tanda-09 Brakvo 100 + tanda-10 Brakvo 100 + tanda-11 Brakvo 100 + tanda-12 Brakvo 100 + tanda-13 Brakvo 100 + tanda-14 Brakvo 100 + tanda-15 Brakvo 100 + tanda-16 Brakvo 100 + tanda-17 Brakvo 100 + tanda-18 Brakvo 31), todas en el catálogo.
+- Pendientes del catálogo: **8**.
 - Filas únicas en esta lista: **1514**
-  (1475 + 39); la meta anunciada sigue siendo 1,506.
+  (1506 + 8); claim exacto 1,506 alcanzado, 8 extras fuera del claim.
 - Prioridad: primero la tanda-01 en orden del editor; después el resto
   del catálogo en su orden original, agrupado en tandas (25, 25, 25 y luego 100).
 - Regenerar: `node librerias/generar-lista.mjs` · Datos: `LISTA-1506.json`
@@ -1492,42 +1492,42 @@
 | 1473 | `fitness-estiramientos-tiempos` | `stretching-times` | Educación | Estiramientos: tiempo total de rutina por lados. | implementada-tanda-17 | tanda-17 | 1465 |
 | 1474 | `cocina-temperaturas-horno` | `oven-temperatures` | Educación | Horno: gas mark, Celsius y Fahrenheit en tabla guía. | implementada-tanda-17 | tanda-17 | 1466 |
 | 1475 | `cocina-tiempos-coccion` | `cooking-times-guide` | Educación | Tiempos guía de cocción de alimentos comunes. | implementada-tanda-17 | tanda-17 | 1467 |
-| 1476 | `cocina-sustituciones` | `ingredient-substitutions` | Educación | Sustituciones comunes de ingredientes en la cocina. | pendiente | tanda-18 | 1468 |
-| 1477 | `cocina-pesos-ingredientes` | `ingredient-weights` | Educación | Peso en gramos de una taza de ingredientes comunes. | pendiente | tanda-18 | 1469 |
-| 1478 | `musica-tempo-bpm` | `tempo-bpm` | Educación | Tempo musical: milisegundos por pulso y duración del compás. | pendiente | tanda-18 | 1470 |
-| 1479 | `musica-compases` | `musical-measures` | Educación | Compases: pulsos, notas por compás y compases totales. | pendiente | tanda-18 | 1471 |
-| 1480 | `musica-afinacion-instrumentos` | `instrument-tuning` | Educación | Afinación guía de guitarra, ukelele y cuatro puertorriqueño. | pendiente | tanda-18 | 1472 |
-| 1481 | `musica-transponer-notas` | `note-transposition` | Educación | Transponer notas por semitonos en la escala cromática. | pendiente | tanda-18 | 1473 |
-| 1482 | `musica-escala-mayor-notas` | `major-scale-notes` | Educación | Notas de la escala mayor desde cualquier raíz. | pendiente | tanda-18 | 1474 |
-| 1483 | `musica-lectura-ritmica` | `rhythm-reading` | Educación | Figuras rítmicas: duración en pulsos de negra. | pendiente | tanda-18 | 1475 |
-| 1484 | `idiomas-saludos-viaje` | `travel-greetings` | Educación | Saludos de viaje en español, inglés, francés y portugués. | pendiente | tanda-18 | 1476 |
-| 1485 | `geografia-capitales-caribe` | `caribbean-capitals-study` | Educación | Capitales del Caribe para estudiar geografía. | pendiente | tanda-18 | 1477 |
-| 1486 | `historia-fechas-pr` | `pr-history-dates` | Educación | Fechas clave de la historia de Puerto Rico. | pendiente | tanda-18 | 1478 |
-| 1487 | `ciencias-diluciones-laboratorio` | `lab-dilutions` | Educación | Diluciones de laboratorio escolar: C1V1 igual a C2V2. | pendiente | tanda-18 | 1479 |
-| 1488 | `matematicas-dinero-escolar` | `school-money-math` | Educación | Dinero escolar: cambio y conteo de monedas y billetes. | pendiente | tanda-18 | 1480 |
-| 1489 | `lectura-velocidad-libros` | `reading-speed-books` | Educación | Velocidad de lectura: tiempo para terminar un libro. | pendiente | tanda-18 | 1481 |
-| 1490 | `nube-respaldo-fotos` | `photo-backup-planning` | Nube | Respaldo de fotos: espacio y meses para llenar el plan. | pendiente | tanda-18 | 1482 |
-| 1491 | `nube-archivos-plan` | `cloud-storage-plan-fit` | Nube | Plan de almacenamiento: si cabe y cuánto queda. | pendiente | tanda-18 | 1483 |
-| 1492 | `nube-sincronizacion-conflictos` | `sync-conflict-tools` | Nube | Conflictos de sincronización: versión reciente y copia. | pendiente | tanda-18 | 1484 |
-| 1493 | `nube-carpetas-organizacion` | `folder-organization` | Nube | Organizar carpetas por año, mes y tema. | pendiente | tanda-18 | 1485 |
-| 1494 | `nube-nombres-archivo-seguros` | `safe-file-names` | Nube | Nombres de archivo seguros sin espacios ni acentos. | pendiente | tanda-18 | 1486 |
-| 1495 | `productividad-lista-tareas-prioridad` | `task-priority-list` | Nube | Prioridad de tareas: urgente e importante primero. | pendiente | tanda-18 | 1487 |
-| 1496 | `productividad-pomodoro-plan` | `pomodoro-planning` | Nube | Plan pomodoro: sesiones, descansos y hora de terminar. | pendiente | tanda-18 | 1488 |
-| 1497 | `productividad-bloques-tiempo` | `time-blocking` | Nube | Bloques de tiempo del día y huecos libres. | pendiente | tanda-18 | 1489 |
-| 1498 | `productividad-reunion-agenda` | `meeting-agenda-tools` | Nube | Agenda de reunión: tiempos por tema y total. | pendiente | tanda-18 | 1490 |
-| 1499 | `productividad-notas-accion` | `action-notes` | Nube | Notas con acciones marcadas y pendientes claros. | pendiente | tanda-18 | 1491 |
-| 1500 | `documentos-carta-formal` | `formal-letter-tools` | Nube | Carta formal genérica: saludo, cierre y estructura. | pendiente | tanda-18 | 1492 |
-| 1501 | `documentos-resume-secciones` | `resume-sections` | Nube | Resumé: secciones clave y años de experiencia. | pendiente | tanda-18 | 1493 |
-| 1502 | `documentos-recibo-digital` | `digital-receipt-text` | Nube | Recibo digital en texto: líneas, total y referencia. | pendiente | tanda-18 | 1494 |
-| 1503 | `documentos-acuerdo-simple-lista` | `simple-agreement-checklist` | Nube | Lista genérica para un acuerdo simple entre dos partes. | pendiente | tanda-18 | 1495 |
-| 1504 | `nube-correo-archivo-busqueda` | `email-archive-search` | Nube | Buscar en archivo de correo por remitente, año o palabra. | pendiente | tanda-18 | 1496 |
-| 1505 | `nube-calendario-respaldo-ics` | `calendar-backup-ics` | Nube | Respaldo de calendario: eventos a texto ICS. | pendiente | tanda-18 | 1497 |
-| 1506 | `nube-contactos-respaldo` | `contacts-backup-tools` | Nube | Respaldo de contactos: duplicados por teléfono. | pendiente | tanda-18 | 1498 |
-| 1507 | `nube-claves-recuperacion-lista` | `recovery-key-checklist` | Nube | Lista de recuperación de cuentas: respaldo y verificación. | pendiente | tanda-18 | 1499 |
-| 1508 | `productividad-habitos-racha` | `habit-streaks` | Nube | Hábitos: racha actual y porcentaje del mes. | pendiente | tanda-18 | 1500 |
-| 1509 | `productividad-metas-semanales` | `weekly-goals` | Nube | Metas semanales: progreso y lo que falta. | pendiente | tanda-18 | 1501 |
-| 1510 | `nube-subida-tiempo` | `upload-time-estimator` | Nube | Tiempo de subida según tamaño y velocidad. | pendiente | tanda-18 | 1502 |
-| 1511 | `nube-ancho-banda-hogar` | `home-bandwidth-needs` | Nube | Ancho de banda del hogar según usos simultáneos. | pendiente | tanda-18 | 1503 |
-| 1512 | `nube-video-respaldo-tamano` | `video-backup-size` | Nube | Tamaño de respaldo de video por minutos y calidad. | pendiente | tanda-18 | 1504 |
-| 1513 | `productividad-enfoque-sesiones` | `focus-session-planner` | Nube | Sesiones de enfoque con pausas entre bloques. | pendiente | tanda-18 | 1505 |
-| 1514 | `nube-compartir-enlaces-permisos` | `shared-link-permissions` | Nube | Enlaces compartidos: nivel de acceso y vencimiento. | pendiente | tanda-18 | 1506 |
+| 1476 | `cocina-sustituciones` | `ingredient-substitutions` | Educación | Sustituciones comunes de ingredientes en la cocina. | implementada-tanda-18 | tanda-18 | 1468 |
+| 1477 | `cocina-pesos-ingredientes` | `ingredient-weights` | Educación | Peso en gramos de una taza de ingredientes comunes. | implementada-tanda-18 | tanda-18 | 1469 |
+| 1478 | `musica-tempo-bpm` | `tempo-bpm` | Educación | Tempo musical: milisegundos por pulso y duración del compás. | implementada-tanda-18 | tanda-18 | 1470 |
+| 1479 | `musica-compases` | `musical-measures` | Educación | Compases: pulsos, notas por compás y compases totales. | implementada-tanda-18 | tanda-18 | 1471 |
+| 1480 | `musica-afinacion-instrumentos` | `instrument-tuning` | Educación | Afinación guía de guitarra, ukelele y cuatro puertorriqueño. | implementada-tanda-18 | tanda-18 | 1472 |
+| 1481 | `musica-transponer-notas` | `note-transposition` | Educación | Transponer notas por semitonos en la escala cromática. | implementada-tanda-18 | tanda-18 | 1473 |
+| 1482 | `musica-escala-mayor-notas` | `major-scale-notes` | Educación | Notas de la escala mayor desde cualquier raíz. | implementada-tanda-18 | tanda-18 | 1474 |
+| 1483 | `musica-lectura-ritmica` | `rhythm-reading` | Educación | Figuras rítmicas: duración en pulsos de negra. | implementada-tanda-18 | tanda-18 | 1475 |
+| 1484 | `idiomas-saludos-viaje` | `travel-greetings` | Educación | Saludos de viaje en español, inglés, francés y portugués. | implementada-tanda-18 | tanda-18 | 1476 |
+| 1485 | `geografia-capitales-caribe` | `caribbean-capitals-study` | Educación | Capitales del Caribe para estudiar geografía. | implementada-tanda-18 | tanda-18 | 1477 |
+| 1486 | `historia-fechas-pr` | `pr-history-dates` | Educación | Fechas clave de la historia de Puerto Rico. | implementada-tanda-18 | tanda-18 | 1478 |
+| 1487 | `ciencias-diluciones-laboratorio` | `lab-dilutions` | Educación | Diluciones de laboratorio escolar: C1V1 igual a C2V2. | implementada-tanda-18 | tanda-18 | 1479 |
+| 1488 | `matematicas-dinero-escolar` | `school-money-math` | Educación | Dinero escolar: cambio y conteo de monedas y billetes. | implementada-tanda-18 | tanda-18 | 1480 |
+| 1489 | `lectura-velocidad-libros` | `reading-speed-books` | Educación | Velocidad de lectura: tiempo para terminar un libro. | implementada-tanda-18 | tanda-18 | 1481 |
+| 1490 | `nube-respaldo-fotos` | `photo-backup-planning` | Nube | Respaldo de fotos: espacio y meses para llenar el plan. | implementada-tanda-18 | tanda-18 | 1482 |
+| 1491 | `nube-archivos-plan` | `cloud-storage-plan-fit` | Nube | Plan de almacenamiento: si cabe y cuánto queda. | implementada-tanda-18 | tanda-18 | 1483 |
+| 1492 | `nube-sincronizacion-conflictos` | `sync-conflict-tools` | Nube | Conflictos de sincronización: versión reciente y copia. | implementada-tanda-18 | tanda-18 | 1484 |
+| 1493 | `nube-carpetas-organizacion` | `folder-organization` | Nube | Organizar carpetas por año, mes y tema. | implementada-tanda-18 | tanda-18 | 1485 |
+| 1494 | `nube-nombres-archivo-seguros` | `safe-file-names` | Nube | Nombres de archivo seguros sin espacios ni acentos. | implementada-tanda-18 | tanda-18 | 1486 |
+| 1495 | `productividad-lista-tareas-prioridad` | `task-priority-list` | Nube | Prioridad de tareas: urgente e importante primero. | implementada-tanda-18 | tanda-18 | 1487 |
+| 1496 | `productividad-pomodoro-plan` | `pomodoro-planning` | Nube | Plan pomodoro: sesiones, descansos y hora de terminar. | implementada-tanda-18 | tanda-18 | 1488 |
+| 1497 | `productividad-bloques-tiempo` | `time-blocking` | Nube | Bloques de tiempo del día y huecos libres. | implementada-tanda-18 | tanda-18 | 1489 |
+| 1498 | `productividad-reunion-agenda` | `meeting-agenda-tools` | Nube | Agenda de reunión: tiempos por tema y total. | implementada-tanda-18 | tanda-18 | 1490 |
+| 1499 | `productividad-notas-accion` | `action-notes` | Nube | Notas con acciones marcadas y pendientes claros. | implementada-tanda-18 | tanda-18 | 1491 |
+| 1500 | `documentos-carta-formal` | `formal-letter-tools` | Nube | Carta formal genérica: saludo, cierre y estructura. | implementada-tanda-18 | tanda-18 | 1492 |
+| 1501 | `documentos-resume-secciones` | `resume-sections` | Nube | Resumé: secciones clave y años de experiencia. | implementada-tanda-18 | tanda-18 | 1493 |
+| 1502 | `documentos-recibo-digital` | `digital-receipt-text` | Nube | Recibo digital en texto: líneas, total y referencia. | implementada-tanda-18 | tanda-18 | 1494 |
+| 1503 | `documentos-acuerdo-simple-lista` | `simple-agreement-checklist` | Nube | Lista genérica para un acuerdo simple entre dos partes. | implementada-tanda-18 | tanda-18 | 1495 |
+| 1504 | `nube-correo-archivo-busqueda` | `email-archive-search` | Nube | Buscar en archivo de correo por remitente, año o palabra. | implementada-tanda-18 | tanda-18 | 1496 |
+| 1505 | `nube-calendario-respaldo-ics` | `calendar-backup-ics` | Nube | Respaldo de calendario: eventos a texto ICS. | implementada-tanda-18 | tanda-18 | 1497 |
+| 1506 | `nube-contactos-respaldo` | `contacts-backup-tools` | Nube | Respaldo de contactos: duplicados por teléfono. | implementada-tanda-18 | tanda-18 | 1498 |
+| 1507 | `nube-claves-recuperacion-lista` | `recovery-key-checklist` | Nube | Lista de recuperación de cuentas: respaldo y verificación. | pendiente | extra-pendiente | 1499 |
+| 1508 | `productividad-habitos-racha` | `habit-streaks` | Nube | Hábitos: racha actual y porcentaje del mes. | pendiente | extra-pendiente | 1500 |
+| 1509 | `productividad-metas-semanales` | `weekly-goals` | Nube | Metas semanales: progreso y lo que falta. | pendiente | extra-pendiente | 1501 |
+| 1510 | `nube-subida-tiempo` | `upload-time-estimator` | Nube | Tiempo de subida según tamaño y velocidad. | pendiente | extra-pendiente | 1502 |
+| 1511 | `nube-ancho-banda-hogar` | `home-bandwidth-needs` | Nube | Ancho de banda del hogar según usos simultáneos. | pendiente | extra-pendiente | 1503 |
+| 1512 | `nube-video-respaldo-tamano` | `video-backup-size` | Nube | Tamaño de respaldo de video por minutos y calidad. | pendiente | extra-pendiente | 1504 |
+| 1513 | `productividad-enfoque-sesiones` | `focus-session-planner` | Nube | Sesiones de enfoque con pausas entre bloques. | pendiente | extra-pendiente | 1505 |
+| 1514 | `nube-compartir-enlaces-permisos` | `shared-link-permissions` | Nube | Enlaces compartidos: nivel de acceso y vencimiento. | pendiente | extra-pendiente | 1506 |

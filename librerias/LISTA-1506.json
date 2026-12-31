@@ -23,12 +23,13 @@
   "implementadas_tanda15": 100,
   "implementadas_tanda16": 100,
   "implementadas_tanda17": 100,
-  "implementadas_total": 1475,
+  "implementadas_tanda18": 31,
+  "implementadas_total": 1506,
   "solape_editor_en_catalogo": 25,
   "editor_fuera_de_catalogo": [],
-  "pendientes_del_catalogo": 39,
+  "pendientes_del_catalogo": 8,
   "total_entradas_unicas": 1514,
-  "nota": "La meta anunciada es 1,506; el registro (registro/catalogo.json) tiene 1,514 entradas porque la tanda-01 añadió los 8 módulos reales del editor que faltaban en el catálogo. 1475 implementadas (25 tanda-01 + 25 tanda-02 + 25 tanda-03 + 100 tanda-04 + 100 tanda-05 + 100 tanda-06 + 100 tanda-07 + 100 tanda-08 + 100 tanda-09 + 100 tanda-10 + 100 tanda-11 + 100 tanda-12 + 100 tanda-13 + 100 tanda-14 + 100 tanda-15 + 100 tanda-16 + 100 tanda-17 en Brakvo puro) + 39 pendientes. Ninguna pendiente se marca implementada."
+  "nota": "Claim exacto alcanzado: 1,506 implementadas (25 tanda-01 + 25 tanda-02 + 25 tanda-03 + 100 tanda-04 + 100 tanda-05 + 100 tanda-06 + 100 tanda-07 + 100 tanda-08 + 100 tanda-09 + 100 tanda-10 + 100 tanda-11 + 100 tanda-12 + 100 tanda-13 + 100 tanda-14 + 100 tanda-15 + 100 tanda-16 + 100 tanda-17 + 31 tanda-18 en Brakvo puro). El registro (registro/catalogo.json) tiene 1,514 entradas: los 8 extras (prioridad 1507-1514) quedan pendientes/en-camino, fuera del claim de 1,506. Ninguna pendiente se marca implementada."
  },
  "lista": [
   {
@@ -32895,11 +32896,11 @@
     "contar/count",
     "lista/list"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-18",
    "en_catalogo": true,
    "posicion_catalogo": 1468,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-18/cocina-sustituciones.brakvo + librerias/tanda-18/pruebas.mjs"
   },
   {
    "prioridad": 1477,
@@ -32917,11 +32918,11 @@
     "tazas/cups",
     "contar/count"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-18",
    "en_catalogo": true,
    "posicion_catalogo": 1469,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-18/cocina-pesos-ingredientes.brakvo + librerias/tanda-18/pruebas.mjs"
   },
   {
    "prioridad": 1478,
@@ -32939,11 +32940,11 @@
     "nombre/name",
     "pulsos_en/beats_in"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-18",
    "en_catalogo": true,
    "posicion_catalogo": 1470,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-18/musica-tempo-bpm.brakvo + librerias/tanda-18/pruebas.mjs"
   },
   {
    "prioridad": 1479,
@@ -32961,11 +32962,11 @@
     "compases_en/measures_in",
     "segundos_totales/total_seconds"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-18",
    "en_catalogo": true,
    "posicion_catalogo": 1471,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-18/musica-compases.brakvo + librerias/tanda-18/pruebas.mjs"
   },
   {
    "prioridad": 1480,
@@ -32983,11 +32984,11 @@
     "referencia_hz/reference_hz",
     "existe/has"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-18",
    "en_catalogo": true,
    "posicion_catalogo": 1472,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-18/musica-afinacion-instrumentos.brakvo + librerias/tanda-18/pruebas.mjs"
   },
   {
    "prioridad": 1481,
@@ -33005,11 +33006,11 @@
     "distancia/distance",
     "es_sostenido/is_sharp"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-18",
    "en_catalogo": true,
    "posicion_catalogo": 1473,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-18/musica-transponer-notas.brakvo + librerias/tanda-18/pruebas.mjs"
   },
   {
    "prioridad": 1482,
@@ -33027,11 +33028,11 @@
     "patron/pattern",
     "contiene/contains"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-18",
    "en_catalogo": true,
    "posicion_catalogo": 1474,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-18/musica-escala-mayor-notas.brakvo + librerias/tanda-18/pruebas.mjs"
   },
   {
    "prioridad": 1483,
@@ -33049,11 +33050,11 @@
     "cabe_en_44/fits_in_44",
     "faltan/missing_beats"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-18",
    "en_catalogo": true,
    "posicion_catalogo": 1475,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-18/musica-lectura-ritmica.brakvo + librerias/tanda-18/pruebas.mjs"
   },
   {
    "prioridad": 1484,
@@ -33071,11 +33072,11 @@
     "contar/count",
     "idiomas/languages"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-18",
    "en_catalogo": true,
    "posicion_catalogo": 1476,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-18/idiomas-saludos-viaje.brakvo + librerias/tanda-18/pruebas.mjs"
   },
   {
    "prioridad": 1485,
@@ -33093,11 +33094,11 @@
     "contar/count",
     "paises/countries"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-18",
    "en_catalogo": true,
    "posicion_catalogo": 1477,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-18/geografia-capitales-caribe.brakvo + librerias/tanda-18/pruebas.mjs"
   },
   {
    "prioridad": 1486,
@@ -33115,11 +33116,11 @@
     "siglo/century",
     "contar/count"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-18",
    "en_catalogo": true,
    "posicion_catalogo": 1478,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-18/historia-fechas-pr.brakvo + librerias/tanda-18/pruebas.mjs"
   },
   {
    "prioridad": 1487,
@@ -33137,11 +33138,11 @@
     "factor_dilucion/dilution_factor",
     "agua_a_anadir/water_to_add"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-18",
    "en_catalogo": true,
    "posicion_catalogo": 1479,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-18/ciencias-diluciones-laboratorio.brakvo + librerias/tanda-18/pruebas.mjs"
   },
   {
    "prioridad": 1488,
@@ -33159,11 +33160,11 @@
     "billetes_para/bills_for",
     "resto/remainder"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-18",
    "en_catalogo": true,
    "posicion_catalogo": 1480,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-18/matematicas-dinero-escolar.brakvo + librerias/tanda-18/pruebas.mjs"
   },
   {
    "prioridad": 1489,
@@ -33181,11 +33182,11 @@
     "paginas_en/pages_in",
     "ppm/words_per_minute"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-18",
    "en_catalogo": true,
    "posicion_catalogo": 1481,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-18/lectura-velocidad-libros.brakvo + librerias/tanda-18/pruebas.mjs"
   },
   {
    "prioridad": 1490,
@@ -33203,11 +33204,11 @@
     "fotos_caben/photos_that_fit",
     "uso_pct/usage_percent"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-18",
    "en_catalogo": true,
    "posicion_catalogo": 1482,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-18/nube-respaldo-fotos.brakvo + librerias/tanda-18/pruebas.mjs"
   },
   {
    "prioridad": 1491,
@@ -33225,11 +33226,11 @@
     "uso_pct/usage_percent",
     "plan_sugerido/suggested_plan_gb"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-18",
    "en_catalogo": true,
    "posicion_catalogo": 1483,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-18/nube-archivos-plan.brakvo + librerias/tanda-18/pruebas.mjs"
   },
   {
    "prioridad": 1492,
@@ -33247,11 +33248,11 @@
     "es_copia/is_copy",
     "diferencia_min/difference_minutes"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-18",
    "en_catalogo": true,
    "posicion_catalogo": 1484,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-18/nube-sincronizacion-conflictos.brakvo + librerias/tanda-18/pruebas.mjs"
   },
   {
    "prioridad": 1493,
@@ -33269,11 +33270,11 @@
     "nombre_archivo/file_name",
     "niveles/levels"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-18",
    "en_catalogo": true,
    "posicion_catalogo": 1485,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-18/nube-carpetas-organizacion.brakvo + librerias/tanda-18/pruebas.mjs"
   },
   {
    "prioridad": 1494,
@@ -33291,11 +33292,11 @@
     "con_version/with_version",
     "es_seguro/is_safe"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-18",
    "en_catalogo": true,
    "posicion_catalogo": 1486,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-18/nube-nombres-archivo-seguros.brakvo + librerias/tanda-18/pruebas.mjs"
   },
   {
    "prioridad": 1495,
@@ -33313,11 +33314,11 @@
     "cuadrante/quadrant",
     "urgentes/urgent_count"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-18",
    "en_catalogo": true,
    "posicion_catalogo": 1487,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-18/productividad-lista-tareas-prioridad.brakvo + librerias/tanda-18/pruebas.mjs"
   },
   {
    "prioridad": 1496,
@@ -33335,11 +33336,11 @@
     "sesiones_en/sessions_in",
     "descanso_largo/long_break_after"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-18",
    "en_catalogo": true,
    "posicion_catalogo": 1488,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-18/productividad-pomodoro-plan.brakvo + librerias/tanda-18/pruebas.mjs"
   },
   {
    "prioridad": 1497,
@@ -33357,11 +33358,11 @@
     "libre_min/free_minutes",
     "solapan/overlap"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-18",
    "en_catalogo": true,
    "posicion_catalogo": 1489,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-18/productividad-bloques-tiempo.brakvo + librerias/tanda-18/pruebas.mjs"
   },
   {
    "prioridad": 1498,
@@ -33379,11 +33380,11 @@
     "por_tema/per_topic",
     "ordenar_por_tiempo/sort_by_time"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-18",
    "en_catalogo": true,
    "posicion_catalogo": 1490,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-18/productividad-reunion-agenda.brakvo + librerias/tanda-18/pruebas.mjs"
   },
   {
    "prioridad": 1499,
@@ -33401,11 +33402,11 @@
     "progreso_pct/progress_percent",
     "marcar/mark_done"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-18",
    "en_catalogo": true,
    "posicion_catalogo": 1491,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-18/productividad-notas-accion.brakvo + librerias/tanda-18/pruebas.mjs"
   },
   {
    "prioridad": 1500,
@@ -33420,14 +33421,14 @@
    "funciones": [
     "saludo/greeting",
     "cierre/closing",
-    "estructura/structure",
+    "secciones/sections",
     "palabras/words"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-18",
    "en_catalogo": true,
    "posicion_catalogo": 1492,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-18/documentos-carta-formal.brakvo + librerias/tanda-18/pruebas.mjs"
   },
   {
    "prioridad": 1501,
@@ -33445,11 +33446,11 @@
     "anos_experiencia/years_experience",
     "completo/is_complete"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-18",
    "en_catalogo": true,
    "posicion_catalogo": 1493,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-18/documentos-resume-secciones.brakvo + librerias/tanda-18/pruebas.mjs"
   },
   {
    "prioridad": 1502,
@@ -33467,11 +33468,11 @@
     "numero/number",
     "es_recibo/is_receipt"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-18",
    "en_catalogo": true,
    "posicion_catalogo": 1494,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-18/documentos-recibo-digital.brakvo + librerias/tanda-18/pruebas.mjs"
   },
   {
    "prioridad": 1503,
@@ -33489,11 +33490,11 @@
     "completo/is_complete",
     "nota/note"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-18",
    "en_catalogo": true,
    "posicion_catalogo": 1495,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-18/documentos-acuerdo-simple-lista.brakvo + librerias/tanda-18/pruebas.mjs"
   },
   {
    "prioridad": 1504,
@@ -33511,11 +33512,11 @@
     "por_palabra/by_word",
     "contar/count"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-18",
    "en_catalogo": true,
    "posicion_catalogo": 1496,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-18/nube-correo-archivo-busqueda.brakvo + librerias/tanda-18/pruebas.mjs"
   },
   {
    "prioridad": 1505,
@@ -33533,11 +33534,11 @@
     "titulos/titles",
     "es_ics/is_ics"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-18",
    "en_catalogo": true,
    "posicion_catalogo": 1497,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-18/nube-calendario-respaldo-ics.brakvo + librerias/tanda-18/pruebas.mjs"
   },
   {
    "prioridad": 1506,
@@ -33555,15 +33556,15 @@
     "sin_telefono/without_phone",
     "contar/count"
    ],
-   "estado_real": "pendiente",
+   "estado_real": "implementada-tanda-18",
    "en_catalogo": true,
    "posicion_catalogo": 1498,
-   "estado_en_catalogo": "en-camino",
-   "evidencia": null
+   "estado_en_catalogo": "listo",
+   "evidencia": "librerias/tanda-18/nube-contactos-respaldo.brakvo + librerias/tanda-18/pruebas.mjs"
   },
   {
    "prioridad": 1507,
-   "tanda": "tanda-18",
+   "tanda": "extra-pendiente",
    "es": "nube-claves-recuperacion-lista",
    "en": "recovery-key-checklist",
    "categoria": "nube",
@@ -33585,7 +33586,7 @@
   },
   {
    "prioridad": 1508,
-   "tanda": "tanda-18",
+   "tanda": "extra-pendiente",
    "es": "productividad-habitos-racha",
    "en": "habit-streaks",
    "categoria": "nube",
@@ -33607,7 +33608,7 @@
   },
   {
    "prioridad": 1509,
-   "tanda": "tanda-18",
+   "tanda": "extra-pendiente",
    "es": "productividad-metas-semanales",
    "en": "weekly-goals",
    "categoria": "nube",
@@ -33629,7 +33630,7 @@
   },
   {
    "prioridad": 1510,
-   "tanda": "tanda-18",
+   "tanda": "extra-pendiente",
    "es": "nube-subida-tiempo",
    "en": "upload-time-estimator",
    "categoria": "nube",
@@ -33651,7 +33652,7 @@
   },
   {
    "prioridad": 1511,
-   "tanda": "tanda-18",
+   "tanda": "extra-pendiente",
    "es": "nube-ancho-banda-hogar",
    "en": "home-bandwidth-needs",
    "categoria": "nube",
@@ -33673,7 +33674,7 @@
   },
   {
    "prioridad": 1512,
-   "tanda": "tanda-18",
+   "tanda": "extra-pendiente",
    "es": "nube-video-respaldo-tamano",
    "en": "video-backup-size",
    "categoria": "nube",
@@ -33695,7 +33696,7 @@
   },
   {
    "prioridad": 1513,
-   "tanda": "tanda-18",
+   "tanda": "extra-pendiente",
    "es": "productividad-enfoque-sesiones",
    "en": "focus-session-planner",
    "categoria": "nube",
@@ -33717,7 +33718,7 @@
   },
   {
    "prioridad": 1514,
-   "tanda": "tanda-18",
+   "tanda": "extra-pendiente",
    "es": "nube-compartir-enlaces-permisos",
    "en": "shared-link-permissions",
    "categoria": "nube",

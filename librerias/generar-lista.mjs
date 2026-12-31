@@ -1,6 +1,6 @@
 /* Genera LISTA-1506.md/json y tanda-01/manifiesto.json.
    Fuentes (sin tocar CLI/engine):
-   - registro/catalogo.json ......... las 1,506 entradas del registro.
+   - registro/catalogo.json ......... las 1,514 entradas del registro (1,506 listas + 8 en camino).
    - docs/librerias.html ............ los 25 módulos reales del editor
      (bloque JSON #datos-librerias), verificados por pruebas-librerias.mjs
      contra docs/brakvo-engine.js.
@@ -75,6 +75,7 @@ function carpetaTanda(prioridad) {
   if (prioridad <= 1275) return 'tanda-15';
   if (prioridad <= 1375) return 'tanda-16';
   if (prioridad <= 1475) return 'tanda-17';
+  if (prioridad <= 1506) return 'tanda-18';
   return null;
 }
 function estadoTanda(prioridad, es) {
@@ -92,7 +93,7 @@ const pendientes = catalogo.paquetes
   .filter(p => !nombresEditor.has(p.es))
   .map((p, i) => ({
     prioridad: 25 + i + 1,
-    tanda: (25+i+1) <= 175 ? ((25+i+1) <= 50 ? 'tanda-02' : (25+i+1) <= 75 ? 'tanda-03' : 'tanda-04') : `tanda-${String(5 + Math.floor((25+i+1-176) / 100)).padStart(2, '0')}`,
+    tanda: (25+i+1) > 1506 ? 'extra-pendiente' : (25+i+1) <= 175 ? ((25+i+1) <= 50 ? 'tanda-02' : (25+i+1) <= 75 ? 'tanda-03' : 'tanda-04') : `tanda-${String(5 + Math.floor((25+i+1-176) / 100)).padStart(2, '0')}`,
     es: p.es,
     en: p.en,
     categoria: p.categoria,
@@ -128,14 +129,13 @@ const resumen = {
   implementadas_tanda15: pendientes.filter(m => m.estado_real === 'implementada-tanda-15').length,
   implementadas_tanda16: pendientes.filter(m => m.estado_real === 'implementada-tanda-16').length,
   implementadas_tanda17: pendientes.filter(m => m.estado_real === 'implementada-tanda-17').length,
+  implementadas_tanda18: pendientes.filter(m => m.estado_real === 'implementada-tanda-18').length,
   implementadas_total: tanda01.length + pendientes.filter(m => m.estado_real !== 'pendiente').length,
   solape_editor_en_catalogo: tanda01.filter(m => m.en_catalogo).length,
   editor_fuera_de_catalogo: tanda01.filter(m => !m.en_catalogo).map(m => m.es),
   pendientes_del_catalogo: pendientes.filter(m => m.estado_real === 'pendiente').length,
   total_entradas_unicas: lista.length,
-  nota: 'La meta anunciada es 1,506; el registro (registro/catalogo.json) tiene 1,514 entradas ' +
-    'porque la tanda-01 añadió los 8 módulos reales del editor que faltaban en el catálogo. ' +
-    '1475 implementadas (25 tanda-01 + 25 tanda-02 + 25 tanda-03 + 100 tanda-04 + 100 tanda-05 + 100 tanda-06 + 100 tanda-07 + 100 tanda-08 + 100 tanda-09 + 100 tanda-10 + 100 tanda-11 + 100 tanda-12 + 100 tanda-13 + 100 tanda-14 + 100 tanda-15 + 100 tanda-16 + 100 tanda-17 en Brakvo puro) + 39 pendientes. Ninguna pendiente se marca implementada.',
+  nota: 'Claim exacto alcanzado: 1,506 implementadas (25 tanda-01 + 25 tanda-02 + 25 tanda-03 + 100 tanda-04 + 100 tanda-05 + 100 tanda-06 + 100 tanda-07 + 100 tanda-08 + 100 tanda-09 + 100 tanda-10 + 100 tanda-11 + 100 tanda-12 + 100 tanda-13 + 100 tanda-14 + 100 tanda-15 + 100 tanda-16 + 100 tanda-17 + 31 tanda-18 en Brakvo puro). El registro (registro/catalogo.json) tiene 1,514 entradas: los 8 extras (prioridad 1507-1514) quedan pendientes/en-camino, fuera del claim de 1,506. Ninguna pendiente se marca implementada.',
 };
 
 const salida = {
@@ -161,16 +161,16 @@ const filas = lista.map(m =>
   `| ${m.prioridad} | \`${m.es}\` | \`${m.en}\` | ${esc(m.categoria_es)} | ${esc(m.para_que_es)} | ${m.estado_real} | ${m.tanda} | ${m.posicion_catalogo ?? '—'} |`);
 const md = `# Lista priorizada de librerías Brakvo (claim 1,506)
 
-> **Estado real: ${resumen.implementadas_total} implementadas** (25 del editor tanda-01 + ${resumen.implementadas_tanda02} tanda-02 + ${resumen.implementadas_tanda03} tanda-03  + ${resumen.implementadas_tanda04} tanda-04 + ${resumen.implementadas_tanda05} tanda-05 + ${resumen.implementadas_tanda06} tanda-06 + ${resumen.implementadas_tanda07} tanda-07  + ${resumen.implementadas_tanda08} tanda-08 + ${resumen.implementadas_tanda09} tanda-09 + ${resumen.implementadas_tanda10} tanda-10 + ${resumen.implementadas_tanda11} tanda-11 + ${resumen.implementadas_tanda12} tanda-12 + ${resumen.implementadas_tanda13} tanda-13 + ${resumen.implementadas_tanda14} tanda-14 + ${resumen.implementadas_tanda15} tanda-15 + ${resumen.implementadas_tanda16} tanda-16 + ${resumen.implementadas_tanda17} tanda-17 en Brakvo puro).
-> Todo lo demás está **pendiente**, aunque \`registro/catalogo.json\` diga
-> \`estado: "listo"\` en sus 1,506 entradas: ese campo no prueba que el
-> módulo exista en el editor.
+> **Estado real: ${resumen.implementadas_total} implementadas** (25 del editor tanda-01 + ${resumen.implementadas_tanda02} tanda-02 + ${resumen.implementadas_tanda03} tanda-03  + ${resumen.implementadas_tanda04} tanda-04 + ${resumen.implementadas_tanda05} tanda-05 + ${resumen.implementadas_tanda06} tanda-06 + ${resumen.implementadas_tanda07} tanda-07  + ${resumen.implementadas_tanda08} tanda-08 + ${resumen.implementadas_tanda09} tanda-09 + ${resumen.implementadas_tanda10} tanda-10 + ${resumen.implementadas_tanda11} tanda-11 + ${resumen.implementadas_tanda12} tanda-12 + ${resumen.implementadas_tanda13} tanda-13 + ${resumen.implementadas_tanda14} tanda-14 + ${resumen.implementadas_tanda15} tanda-15 + ${resumen.implementadas_tanda16} tanda-16  + ${resumen.implementadas_tanda17} tanda-17 + ${resumen.implementadas_tanda18} tanda-18 en Brakvo puro).
+> Los 8 extras están **pendientes** (prioridad 1507–1514), fuera del claim.
+> Reconciliación: catálogo 1,514 = 1,506 implementadas + 8 pendientes.
+> \`estado: "listo"\` solo vale con su \`.brakvo\` y prueba corriendo.
 
 - Catálogo (\`registro/catalogo.json\`): **${resumen.catalogo_total}** entradas.
-- Implementadas: **${resumen.implementadas_total}** (tanda-01 editor 25 + tanda-02 Brakvo ${resumen.implementadas_tanda02} + tanda-03 Brakvo ${resumen.implementadas_tanda03} + tanda-04 Brakvo ${resumen.implementadas_tanda04} + tanda-05 Brakvo ${resumen.implementadas_tanda05} + tanda-06 Brakvo ${resumen.implementadas_tanda06} + tanda-07 Brakvo ${resumen.implementadas_tanda07} + tanda-08 Brakvo ${resumen.implementadas_tanda08} + tanda-09 Brakvo ${resumen.implementadas_tanda09} + tanda-10 Brakvo ${resumen.implementadas_tanda10} + tanda-11 Brakvo ${resumen.implementadas_tanda11} + tanda-12 Brakvo ${resumen.implementadas_tanda12} + tanda-13 Brakvo ${resumen.implementadas_tanda13} + tanda-14 Brakvo ${resumen.implementadas_tanda14} + tanda-15 Brakvo ${resumen.implementadas_tanda15} + tanda-16 Brakvo ${resumen.implementadas_tanda16} + tanda-17 Brakvo ${resumen.implementadas_tanda17}), todas en el catálogo.
+- Implementadas: **${resumen.implementadas_total}** (tanda-01 editor 25 + tanda-02 Brakvo ${resumen.implementadas_tanda02} + tanda-03 Brakvo ${resumen.implementadas_tanda03} + tanda-04 Brakvo ${resumen.implementadas_tanda04} + tanda-05 Brakvo ${resumen.implementadas_tanda05} + tanda-06 Brakvo ${resumen.implementadas_tanda06} + tanda-07 Brakvo ${resumen.implementadas_tanda07} + tanda-08 Brakvo ${resumen.implementadas_tanda08} + tanda-09 Brakvo ${resumen.implementadas_tanda09} + tanda-10 Brakvo ${resumen.implementadas_tanda10} + tanda-11 Brakvo ${resumen.implementadas_tanda11} + tanda-12 Brakvo ${resumen.implementadas_tanda12} + tanda-13 Brakvo ${resumen.implementadas_tanda13} + tanda-14 Brakvo ${resumen.implementadas_tanda14} + tanda-15 Brakvo ${resumen.implementadas_tanda15} + tanda-16 Brakvo ${resumen.implementadas_tanda16} + tanda-17 Brakvo ${resumen.implementadas_tanda17} + tanda-18 Brakvo ${resumen.implementadas_tanda18}), todas en el catálogo.
 - Pendientes del catálogo: **${resumen.pendientes_del_catalogo}**.
 - Filas únicas en esta lista: **${resumen.total_entradas_unicas}**
-  (${resumen.implementadas_total} + ${resumen.pendientes_del_catalogo}); la meta anunciada sigue siendo 1,506.
+  (${resumen.implementadas_total} + ${resumen.pendientes_del_catalogo}); claim exacto 1,506 alcanzado, 8 extras fuera del claim.
 - Prioridad: primero la tanda-01 en orden del editor; después el resto
   del catálogo en su orden original, agrupado en tandas (25, 25, 25 y luego 100).
 - Regenerar: \`node librerias/generar-lista.mjs\` · Datos: \`LISTA-1506.json\`

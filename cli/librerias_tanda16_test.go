@@ -11,8 +11,8 @@ import (
 
 func TestLibreriasTanda16Paridad(t *testing.T) {
 	registerLibs()
-	if len(libDefs) != 1509 {
-		t.Fatalf("catálogo: %d módulos, quiero 1509", len(libDefs))
+	if len(libDefs) != 1511 {
+		t.Fatalf("catálogo: %d módulos, quiero 1511", len(libDefs))
 	}
 	casos := []struct{ es, en, codigoES, codigoEN, esperado string }{
 		{"ajedrez-reloj", "chess-clock", "imprimir(ajedrez_reloj.segundos_por_jugada(10, 40, 0))", "print(chess_clock.seconds_per_move(10, 40, 0))", "15"},

@@ -10,8 +10,8 @@ import (
 // catálogo exacto 1509. Los 8 extras del catálogo quedan fuera.
 func TestLibreriasTanda18Paridad(t *testing.T) {
 	registerLibs()
-	if len(libDefs) != 1509 {
-		t.Fatalf("catálogo: %d módulos, quiero 1509", len(libDefs))
+	if len(libDefs) != 1511 {
+		t.Fatalf("catálogo: %d módulos, quiero 1511", len(libDefs))
 	}
 	casos := []struct{ es, en, codigoES, codigoEN string }{
 		{es: "cocina-sustituciones", en: "ingredient-substitutions", codigoES: "imprimir(cocina_sustituciones.sustituto(\"huevo\"))", codigoEN: "print(ingredient_substitutions.substitute(\"huevo\"))"},

@@ -12,8 +12,8 @@ import (
 
 func TestLibreriasTanda7Paridad(t *testing.T) {
 	registerLibs()
-	if len(libDefs) != 1509 {
-		t.Fatalf("catálogo: %d módulos, quiero 1509", len(libDefs))
+	if len(libDefs) != 1511 {
+		t.Fatalf("catálogo: %d módulos, quiero 1511", len(libDefs))
 	}
 	casos := []struct{ es, en, codigoES, codigoEN, esperado string }{
 		{"memoria-juego", "memory-game", "imprimir(memoria_juego.parejas(12))", "print(memory_game.pairs(12))", "6"},

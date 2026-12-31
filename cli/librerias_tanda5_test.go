@@ -12,8 +12,8 @@ import (
 
 func TestLibreriasTanda5Paridad(t *testing.T) {
 	registerLibs()
-	if len(libDefs) != 1509 {
-		t.Fatalf("catálogo: %d módulos, quiero 1509", len(libDefs))
+	if len(libDefs) != 1511 {
+		t.Fatalf("catálogo: %d módulos, quiero 1511", len(libDefs))
 	}
 	casos := []struct{ es, en, codigoES, codigoEN, esperado string }{
 		{"normalizacion", "normalization", "imprimir(normalizacion.texto(\"  HOLA   Mundo  \"))", "print(normalization.text(\"  HOLA   Mundo  \"))", "hola mundo"},

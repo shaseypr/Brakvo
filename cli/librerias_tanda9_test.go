@@ -10,8 +10,8 @@ import (
 
 func TestLibreriasTanda9Paridad(t *testing.T) {
 	registerLibs()
-	if len(libDefs) != 1509 {
-		t.Fatalf("catálogo: %d módulos, quiero 1509", len(libDefs))
+	if len(libDefs) != 1511 {
+		t.Fatalf("catálogo: %d módulos, quiero 1511", len(libDefs))
 	}
 	casos := []struct{ es, en, codigoES, codigoEN, esperado string }{
 		{"suavizado-cubico-salida", "ease-out-cubic", "imprimir(entero(suavizado_cubico_salida.aplicar(0.5) * 1000000 + 0.5) / 1000000.0)", "print(int(ease_out_cubic.apply(0.5) * 1000000 + 0.5) / 1000000.0)", "0.875"},

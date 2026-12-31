@@ -485,6 +485,13 @@ grupo('tresd: proyección, luz, caras y giro alrededor del centro (Nivel 3)', ()
   const esf = Brakvo.runBrakvo('usar "lienzo"\nusar "tresd"\ntresd.esfera(0,0,0,1,"#e5484d",0,0,0,6)', { ancho: 360, alto: 640 });
   assert.equal(esf.error, null, 'la esfera corre');
   assert.ok(caras(esf).length >= 6 && caras(esf).length < 24, 'la esfera enseña solo la mitad de sus caras');
+  // inclinar la cámara baja el horizonte: el mismo punto se ve más abajo
+  const plano = Brakvo.runBrakvo('usar "lienzo"\nusar "tresd"\nimprimir(tresd.proyectar(0,-1.35,-20))', { ancho: 360, alto: 800 });
+  const inclinado = Brakvo.runBrakvo('usar "lienzo"\nusar "tresd"\ntresd.inclinar(15)\nimprimir(tresd.proyectar(0,-1.35,-20))', { ancho: 360, alto: 800 });
+  const yPlano = Number(plano.output.replace(/[\[\]]/g, '').split(',')[1]);
+  const yIncl = Number(inclinado.output.replace(/[\[\]]/g, '').split(',')[1]);
+  assert.ok(yIncl < yPlano, 'inclinar la cámara sube el horizonte: ' + yIncl + ' vs ' + yPlano);
+  mal('usar "lienzo"\nusar "tresd"\ntresd.inclinar(80)', /los grados van de -60 a 60/);
   // aristas se pueden apagar
   const sinAristas = Brakvo.runBrakvo('usar "lienzo"\nusar "tresd"\ntresd.aristas(falso)\ntresd.cubo(0,0,0,2,"#4a9df8",0,0,0)', { ancho: 360, alto: 640 });
   assert.equal(lineas(sinAristas).length, 0, 'sin aristas no se dibujan líneas');

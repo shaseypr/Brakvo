@@ -4182,6 +4182,7 @@ function tresdDe(ctx) {
     ctx.tresd = {
       focal: TRESD_FOCAL,
       cz: 6.5,
+      inclinar: 0,
       aristas: true,
       luz: { x: TRESD_LUZ.x, y: TRESD_LUZ.y, z: TRESD_LUZ.z }
     };
@@ -4232,10 +4233,19 @@ function tresdAncho(ctx) { return ctx.lienzo ? ctx.lienzo.w : (ctx.lienzoAncho |
 function tresdAlto(ctx) { return ctx.lienzo ? ctx.lienzo.h : (ctx.lienzoAlto || 640); }
 function proyectar(ctx, p) {
   const m = tresdDe(ctx);
-  const dz = m.cz - p[2];
+  /* inclinar la cámara hacia abajo hace que el piso se vea en fuga: se gira
+     el mundo alrededor de X antes de proyectar. */
+  let x = p[0], y = p[1], z = p[2];
+  if (m.inclinar) {
+    const c0 = Math.cos(m.inclinar * TRESD_RAD), s0 = Math.sin(m.inclinar * TRESD_RAD);
+    const y2 = y * c0 - z * s0;
+    const z2 = y * s0 + z * c0;
+    y = y2; z = z2;
+  }
+  const dz = m.cz - z;
   const prof = dz < 0.2 ? 0.2 : dz;
   const s = m.focal / prof;
-  return [tresdAncho(ctx) / 2 + p[0] * s, tresdAlto(ctx) / 2 - p[1] * s, dz];
+  return [tresdAncho(ctx) / 2 + x * s, tresdAlto(ctx) / 2 - y * s, dz];
 }
 function normalCara(pts) {
   const [a, b, c] = pts;
@@ -4414,6 +4424,14 @@ const LIB_TRESD = [
     const v = args[0];
     m.aristas = !(v === false || normWord(String(v)) === 'falso' || normWord(String(v)) === 'false');
     return m.aristas;
+  }],
+  ['inclinar', 'tilt', (ctx, args, line) => {
+    /* inclinar(grados): la cámara mira hacia abajo. 0 = al frente. */
+    needArgs(ctx, 'inclinar/tilt', args, 1, 1, line);
+    const g = tresdNum(ctx, 'inclinar', args[0], line);
+    if (g < -60 || g > 60) libErr(ctx, line, 'inclinar: los grados van de -60 a 60', 'tilt: degrees go from -60 to 60');
+    tresdDe(ctx).inclinar = g;
+    return g;
   }],
   ['girar', 'rotate', (ctx, args, line) => {
     /* girar(x,y,z, grados_x, grados_y, grados_z) -> punto girado */

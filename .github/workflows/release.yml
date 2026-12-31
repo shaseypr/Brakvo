@@ -6,9 +6,7 @@ on:
         description: Version sin la v inicial (vacío = la que diga el binario)
         required: false
         default: ''
-  push:
-    paths:
-      - '.github/workflows/release.yml'
+
 permissions:
   contents: write
 jobs:

@@ -317,6 +317,10 @@ func registerLibs() {
 	libDefs = append(libDefs, &libDef{es: "tresd", en: "threed",
 		aliases: []string{"3d", "tridimensional", "solido", "solidos", "tres-de"},
 		make:    makeTresdModule})
+	// Sonido de juego en Go (sonido_juego.go): se suma al módulo sonido
+	// que viene de librerias/tanda-02/sonido.brakvo, sin cambiar sus cinco
+	// funciones puras.
+	anexarSonidoJuego()
 	libByName = map[string]*libDef{}
 	for _, def := range libDefs {
 		for _, name := range append([]string{def.es, def.en}, def.aliases...) {

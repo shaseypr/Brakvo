@@ -4164,6 +4164,12 @@ const LIB_SONIDO_JUGAR = [
   ['efectos', 'effects', (ctx, args, line) => {
     needArgs(ctx, 'efectos/effects', args, 0, 0, line);
     return Object.keys(EFECTOS_SONIDO);
+  }],
+  ['comandos_sonido', 'sound_commands', (ctx, args, line) => {
+    /* La lista que el host toca, para poder verla y probarla desde el
+       programa. El binario en Go la expone igual (sonido_juego.go). */
+    needArgs(ctx, 'comandos_sonido/sound_commands', args, 0, 0, line);
+    return sonidoDe(ctx).comandos.map((c) => c.slice());
   }]
 ];
 

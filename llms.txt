@@ -80,11 +80,14 @@ lienzo.circulo_lleno(78, 140, 15, "#c8342f")
 imprimir("lienzo: " + lienzo.cuantos() + " comandos")   // 6 comandos
 ```
 
-### sonido / sound — 16 funciones
+### sonido / sound — 20 funciones
 nota, tono, secuencia, silencio, volumen, parar, frecuencia, midi,
 cuantos_sonidos, duracion_sonido, efecto_sonido, efectos, musica, musica_parar,
-frecuencia_nota, envolvente, melodia_semilla, ritmo. Sin archivos: cada nota es
-un oscilador; la música va por su propia capa y no la cortan los efectos.
+comandos_sonido, frecuencia_nota, envolvente, melodia_semilla, ritmo, efecto.
+Sin archivos: cada nota es un oscilador; la música va por su propia capa y no
+la cortan los efectos. El programa no toca audio: empuja comandos a una lista
+y el host los toca. `comandos_sonido()` devuelve esa lista, igual en la web y
+en el binario, así se puede ver y probar sin tarjeta de sonido.
 
 ```brakvo
 // brakvo:es
@@ -135,9 +138,12 @@ imprimir("linea: " + largo(svg) + " caracteres")   // 1700 caracteres de SVG
 ### Paridad web / binario (hoy)
 - lienzo: **solo web**. El binario no lo tiene.
 - tresd: **solo web**. El binario no lo tiene.
-- sonido: el binario trae las cinco puras (frecuencia_nota, envolvente,
-  melodia_semilla, ritmo, efecto). Los efectos de juego, la música y el
-  reproductor son **solo web**.
+- sonido: **corre igual en la web y en el binario**. El binario trae el módulo
+  completo (las cinco puras más las quince de juego) y empuja los mismos
+  comandos; lo prueban `pruebas-sonido-paridad.mjs` y
+  `cli/sonido_juego_test.go` contra el mismo patrón. Lo único que el binario no
+  trae es el altavoz: tocar los comandos es del host (la web o la carcasa del
+  APK).
 - graficas-svg: genera texto SVG; sirve en cualquier host que pueda imprimir.
 
 Todos los ejemplos de esta sección se corrieron contra el motor de hoy antes de

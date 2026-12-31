@@ -110,7 +110,7 @@ func TestModulosCatalogoParidadJS(t *testing.T) {
 		"motor-juegos":                    {"crear_entidad", "mover_entidad", "paso_escena", "colisionan", "plantilla_nivel"},
 		"ultra":                           {"niebla", "luz_puntual", "particula", "clima", "sombra_suave"},
 		"fisica":                          {"gravedad_paso", "cuerpo_paso", "rebote", "friccion", "impulso"},
-		"sonido":                          {"frecuencia_nota", "envolvente", "melodia_semilla", "ritmo", "efecto"},
+		"sonido":                          {"frecuencia_nota", "envolvente", "melodia_semilla", "ritmo", "efecto", "nota", "tono", "efecto_sonido", "secuencia", "silencio", "volumen", "parar", "cuantos_sonidos", "duracion_sonido", "frecuencia", "midi", "musica", "musica_parar", "efectos", "comandos_sonido"},
 		"formularios":                     {"campo", "validar_formulario", "es_correo_simple", "resumen_errores"},
 		"base-datos":                      {"tabla_nueva", "insertar", "buscar", "contar", "borrar"},
 		"mapas-lugares":                   {"distancia_km", "rumbo_grados", "cerca", "punto_medio"},

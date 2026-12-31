@@ -2156,6 +2156,9 @@ type interp struct {
 	// clausuras copian los parámetros a su entorno.
 	argFree [][]any
 	shared  *estadoCompartido // etapa 3: tareas/canales (nil sin concurrencia)
+	// sonido: comandos de sonido de juego acumulados en la corrida
+	// (sonido_juego.go). El host los toca con docs/brakvo-sonido.js.
+	sonido *estadoSonido
 }
 
 type breakSignal struct{}

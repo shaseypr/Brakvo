@@ -49,6 +49,14 @@ func (in *interp) buildFuente(def *libDef, p pos) (*moduleNS, error) {
 		}
 		moduleEnv.define(name, &closure{params: fn.params, body: fn.body, env: moduleEnv, name: name, retType: fn.retType, isAsync: fn.isAsync, modulo: mod}, false)
 	}
+	// Funciones nativas que acompañan a una librería escrita en Brakvo
+	// (módulo sonido: el sonido de juego vive en sonido_juego.go). Se suman
+	// al namespace con los mismos nombres ES/EN; las puras no se tocan.
+	for _, f := range def.funcs {
+		fn := envolverBuiltin(def.es+"."+f.es, f.fn)
+		moduleEnv.define(f.es, fn, false)
+		moduleEnv.define(f.en, fn, false)
+	}
 	savedReturning, savedRet := in.returning, in.retVal
 	in.returning, in.retVal = false, nil
 	execErr := in.execBlock(prog.top, moduleEnv)

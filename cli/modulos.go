@@ -307,6 +307,11 @@ func registerLibs() {
 	libDefs = append(libDefs, tanda17LibDefs...)
 	libDefs = append(libDefs, tanda18LibDefs...)
 	libDefs = append(libDefs, tanda19LibDefs...)
+	// El lienzo del binario (Etapa A del port del 3D): misma API que el
+	// motor web, dibuja emitiendo líneas @DIBUJO|... para el host.
+	libDefs = append(libDefs, &libDef{es: "lienzo", en: "canvas",
+		aliases: []string{"pintar", "dibujo", "dibujar", "graficos", "draw"},
+		make:    makeLienzoModule})
 	libByName = map[string]*libDef{}
 	for _, def := range libDefs {
 		for _, name := range append([]string{def.es, def.en}, def.aliases...) {

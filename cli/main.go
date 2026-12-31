@@ -13,7 +13,7 @@ import (
 
 const huellaOrigen = "brakvo-38e0e7e31f90"
 
-const version = "Brakvo 0.4.0-dev.5 (independiente, compila nativo/WASM, sin Blood)\n" +
+const version = "Brakvo 0.4.0-dev.6 (independiente, compila nativo/WASM, sin Blood)\n" +
 	"Origen: Juncos, Puerto Rico · Huella: " + huellaOrigen + "\n" +
 	"© 2026 Israel Requena Arzuaga. Todos los derechos reservados."
 

@@ -4167,6 +4167,264 @@ const LIB_SONIDO_JUGAR = [
   }]
 ];
 
+/* ------------------------------------------------------------------
+   Módulo tresd — 3D de verdad, pintado por software (Nivel 3).
+   Igual que el lienzo y el sonido: el programa Brakvo no toca WebGL ni
+   librerías. El módulo proyecta los vértices, sombrea las caras con una luz
+   y empuja polígonos al mismo lienzo de siempre, así que el host no cambia.
+   Ángulos en grados (giro_x, giro_y, giro_z). Colores como el lienzo.
+   ------------------------------------------------------------------ */
+const TRESD_FOCAL = 420;
+const TRESD_LUZ = { x: -0.35, y: -0.75, z: 0.55 };
+
+function tresdDe(ctx) {
+  if (!ctx.tresd) {
+    ctx.tresd = {
+      focal: TRESD_FOCAL,
+      cz: 6.5,
+      aristas: true,
+      luz: { x: TRESD_LUZ.x, y: TRESD_LUZ.y, z: TRESD_LUZ.z }
+    };
+  }
+  return ctx.tresd;
+}
+function tresdNum(ctx, nombre, valor, line) {
+  const n = needNumber(ctx, nombre, valor, line);
+  if (!Number.isFinite(n)) libErr(ctx, line, nombre + ': el número no es válido', nombre + ': invalid number');
+  return n;
+}
+function hexRgb(hex) {
+  let s = String(hex).replace('#', '');
+  if (s.length === 3) s = s[0] + s[0] + s[1] + s[1] + s[2] + s[2];
+  if (s.length > 6) s = s.slice(0, 6);
+  return [parseInt(s.slice(0, 2), 16) || 0, parseInt(s.slice(2, 4), 16) || 0, parseInt(s.slice(4, 6), 16) || 0];
+}
+function rgbHex(r, g, b) {
+  const dos = (n) => {
+    const v = Math.max(0, Math.min(255, Math.round(n)));
+    return (v < 16 ? '0' : '') + v.toString(16);
+  };
+  return '#' + dos(r) + dos(g) + dos(b);
+}
+function sombrear(hex, brillo) {
+  const [r, g, b] = hexRgb(hex);
+  /* el brillo se mezcla con el negro: 0 apagado, 1 color pleno */
+  return rgbHex(r * brillo, g * brillo, b * brillo);
+}
+const TRESD_RAD = Math.PI / 180;
+function rotarPunto(p, ax, ay, az) {
+  /* Euler XYZ en grados, primero X, luego Y, luego Z. */
+  let [x, y, z] = p;
+  const cx = Math.cos(ax * TRESD_RAD), sx = Math.sin(ax * TRESD_RAD);
+  let y1 = y * cx - z * sx;
+  let z1 = y * sx + z * cx;
+  y = y1; z = z1;
+  const cy = Math.cos(ay * TRESD_RAD), sy = Math.sin(ay * TRESD_RAD);
+  let x1 = x * cy + z * sy;
+  z1 = -x * sy + z * cy;
+  x = x1; z = z1;
+  const cz = Math.cos(az * TRESD_RAD), sz = Math.sin(az * TRESD_RAD);
+  x1 = x * cz - y * sz;
+  y1 = x * sz + y * cz;
+  return [x1, y1, z];
+}
+function tresdAncho(ctx) { return ctx.lienzo ? ctx.lienzo.w : (ctx.lienzoAncho || 360); }
+function tresdAlto(ctx) { return ctx.lienzo ? ctx.lienzo.h : (ctx.lienzoAlto || 640); }
+function proyectar(ctx, p) {
+  const m = tresdDe(ctx);
+  const dz = m.cz - p[2];
+  const prof = dz < 0.2 ? 0.2 : dz;
+  const s = m.focal / prof;
+  return [tresdAncho(ctx) / 2 + p[0] * s, tresdAlto(ctx) / 2 - p[1] * s, dz];
+}
+function normalCara(pts) {
+  const [a, b, c] = pts;
+  const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+  const v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+  const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+  const largo = Math.hypot(n[0], n[1], n[2]) || 1;
+  return [n[0] / largo, n[1] / largo, n[2] / largo];
+}
+/* Pinta caras: gira, descarta las que dan la espalda, sombrea y ordena por
+   profundidad (de atrás hacia adelante) antes de empujar los polígonos. */
+function pintarCaras(ctx, caras, color, giro, centro, line) {
+  const m = tresdDe(ctx);
+  const salida = [];
+  for (const cara of caras) {
+    /* primero se gira la figura sobre su propio centro y despues se coloca:
+       si se girara ya movida, orbitaria alrededor del origen del mundo. */
+    const pts = cara.map((p) => {
+      const q = rotarPunto(p, giro[0], giro[1], giro[2]);
+      return [q[0] + centro[0], q[1] + centro[1], q[2] + centro[2]];
+    });
+    const n = normalCara(pts);
+    /* la cámara mira desde +z: si la normal apunta lejos, la cara se esconde */
+    const haciaCamara = n[2] > 0.001;
+    if (!haciaCamara) continue;
+    const luz = n[0] * m.luz.x + n[1] * m.luz.y + n[2] * m.luz.z;
+    const brillo = 0.32 + 0.68 * Math.max(0, luz);
+    const plano = [];
+    let prof = 0;
+    for (const p of pts) {
+      const q = proyectar(ctx, p);
+      plano.push(q[0], q[1]);
+      prof += q[2];
+    }
+    salida.push({ plano, prof: prof / pts.length, color: sombrear(color, brillo) });
+  }
+  salida.sort((a, b) => b.prof - a.prof);
+  for (const cara of salida) {
+    lienzoEmpujar(ctx, ['P', cara.plano, cara.color], line);
+    if (m.aristas) {
+      /* una línea oscura por lado: sin ella dos caras del mismo color se
+         funden y la figura se ve plana. */
+      const borde = sombrear(cara.color, 0.55);
+      const pl = cara.plano;
+      for (let k = 0; k < pl.length; k += 2) {
+        const j = (k + 2) % pl.length;
+        lienzoEmpujar(ctx, ['l', pl[k], pl[k + 1], pl[j], pl[j + 1], borde, 1], line);
+      }
+    }
+  }
+  return salida.length;
+}
+function carasCubo(t) {
+  const h = t / 2;
+  const v = [
+    [-h, -h, -h], [h, -h, -h], [h, h, -h], [-h, h, -h],
+    [-h, -h, h], [h, -h, h], [h, h, h], [-h, h, h]
+  ];
+  return [
+    [v[4], v[5], v[6], v[7]], [v[1], v[0], v[3], v[2]],
+    [v[5], v[1], v[2], v[6]], [v[0], v[4], v[7], v[3]],
+    [v[3], v[7], v[6], v[2]], [v[4], v[0], v[1], v[5]]
+  ];
+}
+function carasPiramide(t) {
+  const h = t / 2;
+  const base = [[-h, -h, -h], [h, -h, -h], [h, -h, h], [-h, -h, h]];
+  const cima = [0, h * 1.3, 0];
+  return [
+    [base[3], base[2], base[1], base[0]],
+    [base[0], base[1], cima], [base[1], base[2], cima],
+    [base[2], base[3], cima], [base[3], base[0], cima]
+  ];
+}
+function carasEsfera(radio, segmentos) {
+  const anillos = Math.max(3, Math.round(segmentos / 2));
+  const caras = [];
+  for (let i = 0; i < anillos; i++) {
+    const t0 = Math.PI * (i / anillos), t1 = Math.PI * ((i + 1) / anillos);
+    for (let j = 0; j < segmentos; j++) {
+      const p0 = 2 * Math.PI * (j / segmentos), p1 = 2 * Math.PI * ((j + 1) / segmentos);
+      const punto = (t, p) => [radio * Math.sin(t) * Math.cos(p), radio * Math.cos(t), radio * Math.sin(t) * Math.sin(p)];
+      caras.push([punto(t0, p0), punto(t0, p1), punto(t1, p1), punto(t1, p0)]);
+    }
+  }
+  return caras;
+}
+const LIB_TRESD = [
+  ['camara', 'camera', (ctx, args, line) => {
+    /* camara(distancia, focal): qué tan lejos está la cámara y cuánto abre. */
+    needArgs(ctx, 'camara/camera', args, 0, 2, line);
+    const m = tresdDe(ctx);
+    if (args.length > 0) {
+      const d = tresdNum(ctx, 'camara: la distancia', args[0], line);
+      if (d < 1.2 || d > 40) libErr(ctx, line, 'camara: la distancia va de 1.2 a 40', 'camera: distance goes from 1.2 to 40');
+      m.cz = d;
+    }
+    if (args.length > 1) {
+      const f = tresdNum(ctx, 'camara: el foco', args[1], line);
+      if (f < 50 || f > 3000) libErr(ctx, line, 'camara: el foco va de 50 a 3000', 'camera: focal goes from 50 to 3000');
+      m.focal = f;
+    }
+    return null;
+  }],
+  ['luz', 'light', (ctx, args, line) => {
+    /* luz(x, y, z): dirección desde donde pega la luz. */
+    needArgs(ctx, 'luz/light', args, 3, 3, line);
+    const m = tresdDe(ctx);
+    const x = tresdNum(ctx, 'luz', args[0], line), y = tresdNum(ctx, 'luz', args[1], line), z = tresdNum(ctx, 'luz', args[2], line);
+    const largo = Math.hypot(x, y, z) || 1;
+    m.luz = { x: x / largo, y: y / largo, z: z / largo };
+    return null;
+  }],
+  ['cubo', 'cube', (ctx, args, line) => {
+    /* cubo(x, y, z, tamano, color, giro_x, giro_y, giro_z) */
+    needArgs(ctx, 'cubo/cube', args, 5, 8, line);
+    const x = tresdNum(ctx, 'cubo', args[0], line), y = tresdNum(ctx, 'cubo', args[1], line), z = tresdNum(ctx, 'cubo', args[2], line);
+    const t = tresdNum(ctx, 'cubo: el tamaño', args[3], line);
+    if (t <= 0 || t > 40) libErr(ctx, line, 'cubo: el tamaño va de 0 a 40', 'cube: size goes from 0 to 40');
+    const color = colorLienzo(ctx, args[4], 'cubo/cube', line);
+    const giro = [0, 0, 0];
+    for (let k = 0; k < 3 && 5 + k < args.length; k++) giro[k] = tresdNum(ctx, 'cubo: el giro', args[5 + k], line);
+    return pintarCaras(ctx, carasCubo(t), color, giro, [x, y, z], line);
+  }],
+  ['piramide', 'pyramid', (ctx, args, line) => {
+    needArgs(ctx, 'piramide/pyramid', args, 5, 8, line);
+    const x = tresdNum(ctx, 'piramide', args[0], line), y = tresdNum(ctx, 'piramide', args[1], line), z = tresdNum(ctx, 'piramide', args[2], line);
+    const t = tresdNum(ctx, 'piramide: el tamaño', args[3], line);
+    if (t <= 0 || t > 40) libErr(ctx, line, 'piramide: el tamaño va de 0 a 40', 'pyramid: size goes from 0 to 40');
+    const color = colorLienzo(ctx, args[4], 'piramide/pyramid', line);
+    const giro = [0, 0, 0];
+    for (let k = 0; k < 3 && 5 + k < args.length; k++) giro[k] = tresdNum(ctx, 'piramide: el giro', args[5 + k], line);
+    return pintarCaras(ctx, carasPiramide(t), color, giro, [x, y, z], line);
+  }],
+  ['esfera', 'sphere', (ctx, args, line) => {
+    /* esfera(x, y, z, radio, color, giro_x, giro_y, giro_z, segmentos) */
+    needArgs(ctx, 'esfera/sphere', args, 5, 9, line);
+    const x = tresdNum(ctx, 'esfera', args[0], line), y = tresdNum(ctx, 'esfera', args[1], line), z = tresdNum(ctx, 'esfera', args[2], line);
+    const r = tresdNum(ctx, 'esfera: el radio', args[3], line);
+    if (r <= 0 || r > 20) libErr(ctx, line, 'esfera: el radio va de 0 a 20', 'sphere: radius goes from 0 to 20');
+    const color = colorLienzo(ctx, args[4], 'esfera/sphere', line);
+    const giro = [0, 0, 0];
+    for (let k = 0; k < 3 && 5 + k < args.length; k++) giro[k] = tresdNum(ctx, 'esfera: el giro', args[5 + k], line);
+    let seg = 10;
+    if (args.length > 8) {
+      seg = Math.round(tresdNum(ctx, 'esfera: los segmentos', args[8], line));
+      if (seg < 4 || seg > 24) libErr(ctx, line, 'esfera: los segmentos van de 4 a 24', 'sphere: segments go from 4 to 24');
+    }
+    return pintarCaras(ctx, carasEsfera(r, seg), color, giro, [x, y, z], line);
+  }],
+  ['linea3d', 'line3d', (ctx, args, line) => {
+    /* linea3d(x1,y1,z1,x2,y2,z2,color,grosor): alambre, sin luz. */
+    needArgs(ctx, 'linea3d/line3d', args, 7, 8, line);
+    const n = [];
+    for (let k = 0; k < 6; k++) n.push(tresdNum(ctx, 'linea3d', args[k], line));
+    const color = colorLienzo(ctx, args[6], 'linea3d/line3d', line);
+    const grosor = args.length > 7 ? tresdNum(ctx, 'linea3d: el grosor', args[7], line) : 1;
+    const a = proyectar(ctx, [n[0], n[1], n[2]]);
+    const b = proyectar(ctx, [n[3], n[4], n[5]]);
+    return lienzoEmpujar(ctx, ['l', a[0], a[1], b[0], b[1], color, grosor], line);
+  }],
+  ['proyectar', 'project', (ctx, args, line) => {
+    /* proyectar(x,y,z) -> [x de pantalla, y de pantalla] pa' geometría propia. */
+    needArgs(ctx, 'proyectar/project', args, 3, 3, line);
+    const q = proyectar(ctx, [
+      tresdNum(ctx, 'proyectar', args[0], line),
+      tresdNum(ctx, 'proyectar', args[1], line),
+      tresdNum(ctx, 'proyectar', args[2], line)
+    ]);
+    return [Math.round(q[0] * 100) / 100, Math.round(q[1] * 100) / 100];
+  }],
+  ['aristas', 'edges', (ctx, args, line) => {
+    /* aristas(verdadero) dibuja el borde de cada cara (por defecto sí). */
+    needArgs(ctx, 'aristas/edges', args, 1, 1, line);
+    const m = tresdDe(ctx);
+    const v = args[0];
+    m.aristas = !(v === false || normWord(String(v)) === 'falso' || normWord(String(v)) === 'false');
+    return m.aristas;
+  }],
+  ['girar', 'rotate', (ctx, args, line) => {
+    /* girar(x,y,z, grados_x, grados_y, grados_z) -> punto girado */
+    needArgs(ctx, 'girar/rotate', args, 6, 6, line);
+    const p = [];
+    for (let k = 0; k < 6; k++) p.push(tresdNum(ctx, 'girar', args[k], line));
+    const q = rotarPunto([p[0], p[1], p[2]], p[3], p[4], p[5]);
+    return [Math.round(q[0] * 1000) / 1000, Math.round(q[1] * 1000) / 1000, Math.round(q[2] * 1000) / 1000];
+  }]
+];
+
 const TANDA2_DEFS = [
   { es: "graficas-matematicas", en: "math-graphics", alias: ["graficas_matematicas","math_graphics"],
     funciones: [["altura_terreno","terrain_height"],["punto_arbol","tree_point"],["radio_roca","rock_radius"],["punto_tubo","tube_point"],["cuerpo_revolucion","revolution_body"]],
@@ -8985,7 +9243,9 @@ const MODULE_DEFS = [
   { es: 'lienzo', en: 'canvas', alias: ['pintar', 'dibujo', 'dibujar', 'graficos', 'draw'],
     funciones: LIB_LIENZO,
     constantes: ['negro', 'blanco', 'rojo', 'verde', 'azul', 'amarillo', 'naranja', 'morado', 'cian', 'rosa', 'gris', 'oro']
-      .map(n => [n, n, COLORES_LIENZO[n]]) }
+      .map(n => [n, n, COLORES_LIENZO[n]]) },
+  { es: 'tresd', en: 'threed', alias: ['3d', 'tridimensional', 'solido', 'solidos', 'tres-de'],
+    funciones: LIB_TRESD }
 ].concat(TANDA2_DEFS).concat(TANDA3_DEFS).concat(TANDA4_DEFS).concat(TANDA5_DEFS).concat(TANDA6_DEFS).concat(TANDA7_DEFS).concat(TANDA8_DEFS).concat(TANDA9_DEFS).concat(TANDA10_DEFS).concat(TANDA11_DEFS).concat(TANDA12_DEFS).concat(TANDA13_DEFS).concat(TANDA14_DEFS).concat(TANDA15_DEFS).concat(TANDA16_DEFS).concat(TANDA17_DEFS).concat(TANDA18_DEFS).concat(TANDA19_DEFS);
 const MODULE_BY_NAME = new Map();
 for (const def of MODULE_DEFS) {

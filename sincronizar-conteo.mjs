@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 const verificar = process.argv.includes("--verificar");
 const catalogo = JSON.parse(readFileSync("docs/librerias-catalogo.js", "utf8").replace(/^window\.BRAKVO_CATALOGO=/, "").replace(/;\s*$/, ""));
 const indice = JSON.parse(readFileSync("docs/registro/indice.json", "utf8"));
-const listos = catalogo.length + 25;
+const listos = catalogo.length + 26;
 if (listos !== indice.listos) { console.error(`ROJO conteo: catálogo+25=${listos}, índice listos=${indice.listos}`); process.exit(1); }
 const fmt = (n) => n.toLocaleString("en-US");
 const L = fmt(listos), T = fmt(indice.total);

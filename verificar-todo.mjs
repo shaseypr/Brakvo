@@ -21,8 +21,8 @@ try {
   const html = readFileSync("docs/librerias.html", "utf8");
   const titulo = html.match(/([\d,]+) módulos listos hoy/);
   const anunciado = titulo ? Number(titulo[1].replace(/,/g, "")) : NaN;
-  // 25 módulos oficiales con ejemplos viven en el HTML; el resto en el catálogo.
-  paso("catálogo /librerias vs anunciado", catalogo.length + 25 === anunciado, `${catalogo.length} catálogo + 25 HTML = ${catalogo.length + 25}, anunciado ${anunciado}`);
+  // 26 módulos oficiales con ejemplos viven en el HTML; el resto en el catálogo.
+  paso("catálogo /librerias vs anunciado", catalogo.length + 26 === anunciado, `${catalogo.length} catálogo + 26 HTML = ${catalogo.length + 26}, anunciado ${anunciado}`);
   const sync = spawnSync("node", ["sincronizar-conteo.mjs", "--verificar"], { encoding: "utf8", timeout: 60000 });
   paso("conteo público sincronizado (sincronizar-conteo.mjs)", sync.status === 0, (sync.stdout || sync.stderr || "").trim().split("\n").pop() || "");
 } catch (e) {

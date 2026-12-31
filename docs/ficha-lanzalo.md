@@ -19,14 +19,14 @@ The only language that creates, not loads
 
 Brakvo es un lenguaje de programación creado en Juncos, Puerto Rico, que se
 escribe en español o inglés y crea juegos, apps y documentos desde fórmulas
-matemáticas, sin cargar assets pesados. Trae 1,510 módulos listos hoy y se usa
+matemáticas, sin cargar assets pesados. Trae 1,511 módulos listos hoy y se usa
 gratis en el navegador, sin registro.
 
 ## Short description (EN)
 
 Brakvo is a programming language created in Juncos, Puerto Rico. You write it
 in Spanish or English and it creates games, apps and documents from
-mathematical formulas, without loading heavy assets. It ships 1,510 modules ready and is free to use in the browser, with no registration.
+mathematical formulas, without loading heavy assets. It ships 1,511 modules ready and is free to use in the browser, with no registration.
 
 ## Descripción larga (ES)
 
@@ -40,7 +40,7 @@ sonidos, niveles y documentos en el propio dispositivo, y los programas
 resultan más livianos.
 
 - Español o inglés, las dos formas corren igual.
-- 1,510 módulos listos hoy, buscables en la página de librerías.
+- 1,511 módulos listos hoy, buscables en la página de librerías.
 - Gratis sin registro: mirar, programar, ejecutar, editor, jugar y descargar.
   Perfil gratis solo para comprar o vender.
 - Seguro por defecto: sandbox sin shell, red ni archivos salvo que tú lo

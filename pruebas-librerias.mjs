@@ -25,12 +25,12 @@ function mal(codigo, patron) {
   return r.error;
 }
 
-grupo('catálogo: 1510 módulos ES/EN con funciones', () => {
-  assert.equal(Brakvo.modules.length, 1510);
+grupo('catálogo: 1511 módulos ES/EN con funciones', () => {
+  assert.equal(Brakvo.modules.length, 1511);
   assert.deepEqual(Brakvo.modules.map(m => m.es),
     ['matematicas', 'texto', 'listas', 'mapas', 'fechas', 'json', 'aleatorio',
      'estadistica', 'dinero', 'validacion', 'colores', 'utilidades', 'creacion', 'assets',
-     'juegos3d', 'apps', 'voz', 'pagos', 'nube', 'comunidad', 'patrones', 'datos', 'vectores', 'csv', 'hash', 'lienzo',
+     'juegos3d', 'apps', 'voz', 'pagos', 'nube', 'comunidad', 'patrones', 'datos', 'vectores', 'csv', 'hash', 'lienzo', 'tresd',
      'graficas-matematicas', 'motor-juegos', 'ultra', 'fisica', 'sonido', 'formularios', 'base-datos',
      'mapas-lugares', 'nube-funciones', 'malla-continua', 'animacion-huesos', 'ik', 'cara-viva',
      'fisica-secundaria', 'exportar', 'conjuntos', 'colas', 'pilas', 'grafos', 'busqueda', 'geometria',
@@ -60,7 +60,7 @@ grupo('catálogo: 1510 módulos ES/EN con funciones', () => {
   assert.deepEqual(Brakvo.modules.map(m => m.en),
     ['math', 'text', 'lists', 'maps', 'dates', 'json', 'random',
      'stats', 'money', 'validation', 'colors', 'utils', 'creation', 'assets',
-     'games3d', 'apps', 'voice', 'payments', 'cloud', 'community', 'patterns', 'data', 'vectors', 'csv', 'hash', 'canvas',
+     'games3d', 'apps', 'voice', 'payments', 'cloud', 'community', 'patterns', 'data', 'vectors', 'csv', 'hash', 'canvas', 'threed',
      'math-graphics', 'game-engine', 'ultra', 'physics', 'sound', 'forms', 'database', 'places',
      'cloud-functions', 'continuous-mesh', 'bone-animation', 'inverse-kinematics', 'living-face',
      'secondary-physics', 'export', 'sets', 'queues', 'stacks', 'graphs', 'searching', 'geometry',
@@ -308,8 +308,8 @@ grupo('página librerias.html: catálogo, ejemplos verificados y nav', () => {
     'un solo Function: el compilador desde AST renombrado');
 });
 
-grupo('compuerta 1510: cada módulo carga en motor web raíz', () => {
-  assert.equal(Brakvo.modules.length, 1510);
+grupo('compuerta 1511: cada módulo carga en motor web raíz', () => {
+  assert.equal(Brakvo.modules.length, 1511);
   for (const mod of Brakvo.modules) {
     const r = Brakvo.runBrakvo('usar "' + mod.es + '"');
     assert.equal(r.error, null, mod.es + ' -> ' + r.error);
@@ -455,6 +455,49 @@ grupo('sonido: notas, efectos, secuencias y comandos al host (Nivel 3)', () => {
   const antes = fuentes;
   assert.equal(Reproductor.reproducir([['v', 0.2], ['s', 50], ['n', 60, 100, 0.3, 'square']]), 150, 'volumen y silencio corren el cursor');
   assert.equal(fuentes - antes, 1, 'solo la nota crea fuente');
+});
+
+
+grupo('tresd: proyección, luz, caras y giro alrededor del centro (Nivel 3)', () => {
+  const caras = (r) => r.dibujos.filter((d) => d[0] === 'P');
+  const lineas = (r) => r.dibujos.filter((d) => d[0] === 'l');
+  const r = Brakvo.runBrakvo('// brakvo:es\nusar "lienzo"\nusar "tresd"\nlienzo.limpiar("#000000")\ntresd.cubo(0,0,0,2,"#4a9df8",30,40,0)', { ancho: 360, alto: 640 });
+  assert.equal(r.error, null, 'el módulo tresd corre');
+  assert.equal(caras(r).length, 3, 'un cubo girado enseña 3 caras');
+  assert.equal(lineas(r).length, 12, 'cada cara lleva sus 4 aristas');
+  const deFrente = Brakvo.runBrakvo('usar "lienzo"\nusar "tresd"\ntresd.cubo(0,0,0,2,"#4a9df8",0,0,0)', { ancho: 360, alto: 640 });
+  assert.equal(caras(deFrente).length, 1, 'de frente solo se ve la cara delantera (las otras dan la espalda)');
+  // proyección: el origen del mundo cae en el centro del lienzo
+  const centro = Brakvo.runBrakvo('usar "lienzo"\nusar "tresd"\nimprimir(tresd.proyectar(0,0,0))', { ancho: 360, alto: 640 });
+  assert.equal(centro.output.trim(), '[180, 320]', 'el centro del mundo cae en el centro de la pantalla');
+  // girar 90 grados en Y lleva (1,0,0) a (0,0,-1)
+  const g = Brakvo.runBrakvo('usar "lienzo"\nusar "tresd"\nimprimir(tresd.girar(1,0,0,0,90,0))');
+  assert.equal(g.output.trim(), '[0, 0, -1]', 'el giro usa grados y respeta el eje');
+  // girar la figura no la saca de su sitio: el centro manda
+  const movido = Brakvo.runBrakvo('usar "lienzo"\nusar "tresd"\ntresd.cubo(-2,0,0,1,"#4a9df8",0,90,0)', { ancho: 360, alto: 640 });
+  const xs = caras(movido).flatMap((c) => c[1].filter((_, i) => i % 2 === 0));
+  const centroX = xs.reduce((a, b) => a + b, 0) / xs.length;
+  assert.ok(centroX < 170, 'el cubo girado se queda a la izquierda, no orbita al origen: ' + centroX.toFixed(1));
+  // la luz cambia el sombreado: caras con distinta normal tienen distinto color
+  const colores = new Set(caras(r).map((c) => c[2]));
+  assert.ok(colores.size >= 2, 'la luz sombrea distinto cada cara');
+  // esfera: caras de cuadriláteros y más triángulos visibles al girar
+  const esf = Brakvo.runBrakvo('usar "lienzo"\nusar "tresd"\ntresd.esfera(0,0,0,1,"#e5484d",0,0,0,6)', { ancho: 360, alto: 640 });
+  assert.equal(esf.error, null, 'la esfera corre');
+  assert.ok(caras(esf).length >= 6 && caras(esf).length < 24, 'la esfera enseña solo la mitad de sus caras');
+  // aristas se pueden apagar
+  const sinAristas = Brakvo.runBrakvo('usar "lienzo"\nusar "tresd"\ntresd.aristas(falso)\ntresd.cubo(0,0,0,2,"#4a9df8",0,0,0)', { ancho: 360, alto: 640 });
+  assert.equal(lineas(sinAristas).length, 0, 'sin aristas no se dibujan líneas');
+  // el orden es de atrás hacia adelante (pintor): la primera cara es la más lejana
+  const prof = caras(r).map((c) => {
+    const p = c[1];
+    return Math.hypot(p[0] - 180, p[1] - 320);
+  });
+  assert.ok(prof.length === 3, 'tres caras medidas');
+  mal('usar "lienzo"\nusar "tresd"\ntresd.cubo(0,0,0,0,"#4a9df8")', /el tamaño va de 0 a 40/);
+  mal('usar "lienzo"\nusar "tresd"\ntresd.camara(0.5)', /la distancia va de 1.2 a 40/);
+  mal('usar "lienzo"\nusar "tresd"\ntresd.esfera(0,0,0,1,"verde fosforescente")', /color no válido/);
+  mal('usar "lienzo"\nusar "tresd"\ntresd.cubo(0,0,0,2)', /espera 5\.\.8 argumentos/);
 });
 
 

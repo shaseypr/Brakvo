@@ -32,6 +32,37 @@ for (const p of archivos) {
                   `Hoy son exactamente ${listos} (catálogo ${T} = ${L} listos + 8 extras pendientes).`)
          .replace("# catálogo 1506 + motor", `# catálogo ${listos} + motor`);
   }
+  // Tarjetas sociales (Instinct): title/og/twitter de portada y playground
+  // salen del mismo número que el cuerpo; si falta uno, la compuerta cae.
+  const tarjetas = {
+    "docs/index.html": {
+      titulo: `Brakvo — ${L} módulos listos hoy | El único lenguaje que crea, no que carga`,
+      descripcion: `Personajes, juegos, páginas, plataformas y apps completas creadas por números en milisegundos y kilobytes. ${L} módulos listos hoy, meta ${fmt(indice.meta)} alcanzada, español o inglés, cualquier dispositivo.`,
+    },
+    "docs/editor.html": {
+      titulo: `Brakvo Studio — ${L} módulos listos hoy, editor ES/EN que crea, no carga`,
+      descripcion: `Editor inteligente de Brakvo con ${L} módulos listos hoy (meta ${fmt(indice.meta)} alcanzada): autocompletado, traduce español/inglés, ejecuta en vivo, librerías vivas y exporta tu programa a página web. Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.`,
+    },
+  };
+  if (tarjetas[p]) {
+    const { titulo, descripcion } = tarjetas[p];
+    const ponerMeta = (attr, clave, valor) => {
+      const re = new RegExp(`(<meta ${attr}="${clave}" content=")[^"]*(")`);
+      if (re.test(t)) t = t.replace(re, `$1${valor}$2`);
+      else t = t.replace("</title>", `</title>\n<meta ${attr}="${clave}" content="${valor}">`);
+    };
+    if (/<title>[^<]*<\/title>/.test(t)) t = t.replace(/<title>[^<]*<\/title>/, `<title>${titulo}</title>`);
+    else malos.push(`${p}: falta <title>`);
+    ponerMeta("name", "description", descripcion);
+    ponerMeta("property", "og:title", titulo);
+    ponerMeta("property", "og:description", descripcion);
+    ponerMeta("name", "twitter:title", titulo);
+    ponerMeta("name", "twitter:description", descripcion);
+    for (const [nombre, re] of [["title", /<title>([^<]*)<\/title>/], ["og:title", /<meta property="og:title" content="([^"]*)"/], ["og:description", /<meta property="og:description" content="([^"]*)"/], ["twitter:title", /<meta name="twitter:title" content="([^"]*)"/], ["twitter:description", /<meta name="twitter:description" content="([^"]*)"/]]) {
+      const m = t.match(re);
+      if (!m || !m[1].includes(`${L} módulos listos hoy`)) malos.push(`${p}: ${nombre} sin ${L} módulos listos hoy`);
+    }
+  }
   // Chequeo: ningún claim actual distinto del calculado (meta 1,506 sí vale).
   for (const m of t.matchAll(/([\d,]+) módulos (?:listos|implementados)/g))
     if (Number(m[1].replace(/,/g, "")) !== listos) malos.push(`${p}: ${m[0]}`);

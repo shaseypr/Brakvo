@@ -2,24 +2,41 @@
 // modulo: presupuestos | budgets | funciones: restante=remaining,porcentaje=percent_used,alerta=alert,excedido=is_over,cuidado=is_warning
 // Presupuesto: cuanto queda, porcentaje usado y alerta al pasar el 80%.
 
+funcion _exigir_numero(valor, nombre) {
+    si tipo(valor) != "entero" && tipo(valor) != "decimal" {
+        falla("presupuestos." + nombre + " debe ser un número (recibí " + tipo(valor) + ")")
+    }
+    retorna valor
+}
+
 funcion restante(total, gastado) {
+    _exigir_numero(total, "restante: total")
+    _exigir_numero(gastado, "restante: gastado")
     retorna total - gastado
 }
 
 funcion porcentaje(total, gastado) {
+    _exigir_numero(total, "porcentaje: total")
+    _exigir_numero(gastado, "porcentaje: gastado")
     si total <= 0 { retorna 0 }
     retorna gastado / total * 100
 }
 
 funcion excedido(total, gastado) {
+    _exigir_numero(total, "excedido: total")
+    _exigir_numero(gastado, "excedido: gastado")
     retorna gastado > total
 }
 
 funcion cuidado(total, gastado) {
+    _exigir_numero(total, "cuidado: total")
+    _exigir_numero(gastado, "cuidado: gastado")
     retorna porcentaje(total, gastado) >= 80 && !excedido(total, gastado)
 }
 
 funcion alerta(total, gastado) {
+    _exigir_numero(total, "alerta: total")
+    _exigir_numero(gastado, "alerta: gastado")
     si excedido(total, gastado) { retorna "excedido" }
     si cuidado(total, gastado) { retorna "cuidado" }
     retorna "bien"

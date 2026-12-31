@@ -3,7 +3,46 @@
 // Ventas como mapas {"producto","monto"}: totales y mejor producto.
 usar "matematicas"
 
+funcion _exigir_numero(valor, nombre) {
+    si tipo(valor) != "entero" && tipo(valor) != "decimal" {
+        falla("ventas." + nombre + " debe ser un número (recibí " + tipo(valor) + ")")
+    }
+    retorna valor
+}
+
+funcion _exigir_texto(valor, nombre) {
+    si tipo(valor) != "texto" {
+        falla("ventas." + nombre + " debe ser un texto (recibí " + tipo(valor) + ")")
+    }
+    retorna valor
+}
+
+funcion _exigir_lista(valor, nombre) {
+    si tipo(valor) != "lista" {
+        falla("ventas." + nombre + " debe ser una lista (recibí " + tipo(valor) + ")")
+    }
+    retorna valor
+}
+
+funcion _exigir_mapa(valor, nombre) {
+    si tipo(valor) != "mapa" {
+        falla("ventas." + nombre + " debe ser un mapa (recibí " + tipo(valor) + ")")
+    }
+    retorna valor
+}
+
+funcion _exigir_ventas(ventas, nombre) {
+    _exigir_lista(ventas, nombre + ": ventas")
+    para venta en ventas {
+        _exigir_mapa(venta, nombre + ": cada venta")
+        _exigir_texto(venta["producto"], nombre + ": producto de cada venta")
+        _exigir_numero(venta["monto"], nombre + ": monto de cada venta")
+    }
+    retorna ventas
+}
+
 funcion total_dia(ventas) {
+    _exigir_ventas(ventas, "total_dia")
     sea total = 0
     para venta en ventas {
         total = total + venta["monto"]
@@ -12,11 +51,13 @@ funcion total_dia(ventas) {
 }
 
 funcion promedio(ventas) {
+    _exigir_ventas(ventas, "promedio")
     si largo(ventas) == 0 { retorna 0 }
     retorna matematicas.redondear(total_dia(ventas) / largo(ventas), 2)
 }
 
 funcion por_producto(ventas) {
+    _exigir_ventas(ventas, "por_producto")
     sea totales = {}
     para venta en ventas {
         sea producto = venta["producto"]
@@ -30,6 +71,7 @@ funcion por_producto(ventas) {
 }
 
 funcion mejor_producto(ventas) {
+    _exigir_ventas(ventas, "mejor_producto")
     si largo(ventas) == 0 { retorna "" }
     sea totales = por_producto(ventas)
     sea mejor = ""

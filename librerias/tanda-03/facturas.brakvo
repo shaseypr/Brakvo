@@ -4,11 +4,50 @@
 // porcentaje y total redondeado a centavos.
 usar "matematicas"
 
+funcion _exigir_numero(valor, nombre) {
+    si tipo(valor) != "entero" && tipo(valor) != "decimal" {
+        falla("facturas." + nombre + " debe ser un número (recibí " + tipo(valor) + ")")
+    }
+    retorna valor
+}
+
+funcion _exigir_texto(valor, nombre) {
+    si tipo(valor) != "texto" {
+        falla("facturas." + nombre + " debe ser un texto (recibí " + tipo(valor) + ")")
+    }
+    retorna valor
+}
+
+funcion _exigir_lista(valor, nombre) {
+    si tipo(valor) != "lista" {
+        falla("facturas." + nombre + " debe ser una lista (recibí " + tipo(valor) + ")")
+    }
+    retorna valor
+}
+
+funcion _exigir_mapa(valor, nombre) {
+    si tipo(valor) != "mapa" {
+        falla("facturas." + nombre + " debe ser un mapa (recibí " + tipo(valor) + ")")
+    }
+    retorna valor
+}
+
+funcion _exigir_lineas(lineas, nombre) {
+    _exigir_lista(lineas, nombre + ": lineas")
+    para linea en lineas {
+        _exigir_mapa(linea, nombre + ": cada linea")
+        _exigir_numero(linea["cantidad"], nombre + ": cantidad de cada linea")
+        _exigir_numero(linea["precio"], nombre + ": precio de cada linea")
+    }
+    retorna lineas
+}
+
 funcion _centavos(valor) {
     retorna matematicas.redondear(valor, 2)
 }
 
 funcion subtotal(lineas) {
+    _exigir_lineas(lineas, "subtotal")
     sea total_lineas = 0
     para linea en lineas {
         total_lineas = total_lineas + linea["cantidad"] * linea["precio"]
@@ -17,14 +56,20 @@ funcion subtotal(lineas) {
 }
 
 funcion impuesto(lineas, porcentaje) {
+    _exigir_lineas(lineas, "impuesto")
+    _exigir_numero(porcentaje, "impuesto: porcentaje")
     retorna _centavos(subtotal(lineas) * porcentaje / 100)
 }
 
 funcion total(lineas, porcentaje) {
+    _exigir_lineas(lineas, "total")
+    _exigir_numero(porcentaje, "total: porcentaje")
     retorna _centavos(subtotal(lineas) + impuesto(lineas, porcentaje))
 }
 
 funcion numero_factura(serie, consecutivo) {
+    _exigir_texto(serie, "numero_factura: serie")
+    _exigir_numero(consecutivo, "numero_factura: consecutivo")
     sea numero = texto(consecutivo)
     mientras largo(numero) < 4 {
         numero = "0" + numero
@@ -33,6 +78,8 @@ funcion numero_factura(serie, consecutivo) {
 }
 
 funcion resumen(lineas, porcentaje) {
+    _exigir_lineas(lineas, "resumen")
+    _exigir_numero(porcentaje, "resumen: porcentaje")
     retorna "Subtotal $" + texto(subtotal(lineas)) +
         " + impuesto $" + texto(impuesto(lineas, porcentaje)) +
         " = $" + texto(total(lineas, porcentaje))

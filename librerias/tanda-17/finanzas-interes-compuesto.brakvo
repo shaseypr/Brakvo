@@ -1,7 +1,17 @@
 // brakvo:es
 // modulo: finanzas-interes-compuesto | compound-interest | funciones: monto_final=future_value, interes_ganado=interest_earned, con_aportes=with_contributions, regla_72=rule_of_72
 // Interes compuesto: monto_final(principal, tasa_anual_pct, anos) crecimiento capitalizando cada ano; interes_ganado igual pero solo la ganancia; con_aportes(principal, aporte_mensual, tasa_anual_pct, anos) suma aporte cada mes capitalizando mensual; regla_72(tasa_pct) anos aproximados para duplicar el dinero.
+funcion _exigir_numero(valor, nombre) {
+    si tipo(valor) != "entero" && tipo(valor) != "decimal" {
+        falla("finanzas-interes-compuesto." + nombre + " debe ser un número (recibí " + tipo(valor) + ")")
+    }
+    retorna valor
+}
+
 funcion monto_final(principal, tasa_anual_pct, anos) {
+    _exigir_numero(principal, "monto_final: principal")
+    _exigir_numero(tasa_anual_pct, "monto_final: tasa_anual_pct")
+    _exigir_numero(anos, "monto_final: anos")
     sea balance = principal
     para i en 0..entero(anos) {
         balance = balance * (1 + tasa_anual_pct / 100)
@@ -9,9 +19,16 @@ funcion monto_final(principal, tasa_anual_pct, anos) {
     retorna balance
 }
 funcion interes_ganado(principal, tasa_anual_pct, anos) {
+    _exigir_numero(principal, "interes_ganado: principal")
+    _exigir_numero(tasa_anual_pct, "interes_ganado: tasa_anual_pct")
+    _exigir_numero(anos, "interes_ganado: anos")
     retorna monto_final(principal, tasa_anual_pct, anos) - principal
 }
 funcion con_aportes(principal, aporte_mensual, tasa_anual_pct, anos) {
+    _exigir_numero(principal, "con_aportes: principal")
+    _exigir_numero(aporte_mensual, "con_aportes: aporte_mensual")
+    _exigir_numero(tasa_anual_pct, "con_aportes: tasa_anual_pct")
+    _exigir_numero(anos, "con_aportes: anos")
     sea balance = principal
     sea tasa_mensual = tasa_anual_pct / 100 / 12
     para i en 0..(entero(anos) * 12) {
@@ -19,7 +36,7 @@ funcion con_aportes(principal, aporte_mensual, tasa_anual_pct, anos) {
     }
     retorna balance
 }
-funcion regla_72(tasa_pct) { retorna 72 / tasa_pct }
+funcion regla_72(tasa_pct) { _exigir_numero(tasa_pct, "regla_72: tasa_pct"); retorna 72 / tasa_pct }
 sea future_value = monto_final
 sea interest_earned = interes_ganado
 sea with_contributions = con_aportes

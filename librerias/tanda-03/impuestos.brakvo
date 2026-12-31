@@ -3,6 +3,13 @@
 // Impuestos: IVU de Puerto Rico 11.5% y precio con/sin impuesto.
 usar "matematicas"
 
+funcion _exigir_numero(valor, nombre) {
+    si tipo(valor) != "entero" && tipo(valor) != "decimal" {
+        falla("impuestos." + nombre + " debe ser un número (recibí " + tipo(valor) + ")")
+    }
+    retorna valor
+}
+
 funcion ivu_pr() {
     retorna 11.5
 }
@@ -12,14 +19,20 @@ funcion _centavos(valor) {
 }
 
 funcion impuesto_de(precio, porcentaje) {
+    _exigir_numero(precio, "impuesto_de: precio")
+    _exigir_numero(porcentaje, "impuesto_de: porcentaje")
     retorna _centavos(precio * porcentaje / 100)
 }
 
 funcion con_impuesto(precio, porcentaje) {
+    _exigir_numero(precio, "con_impuesto: precio")
+    _exigir_numero(porcentaje, "con_impuesto: porcentaje")
     retorna _centavos(precio + impuesto_de(precio, porcentaje))
 }
 
 funcion sin_impuesto(precio_con, porcentaje) {
+    _exigir_numero(precio_con, "sin_impuesto: precio_con")
+    _exigir_numero(porcentaje, "sin_impuesto: porcentaje")
     retorna _centavos(precio_con / (1 + porcentaje / 100))
 }
 

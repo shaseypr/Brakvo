@@ -3,6 +3,20 @@
 // JSON por lineas (JSONL) con lector JSON propio: objetos, listas, texto,
 // numeros, verdadero/falso (true/false) y nulo (null).
 
+funcion _exigir_texto(valor, nombre) {
+    si tipo(valor) != "texto" {
+        falla("json-lineas." + nombre + " debe ser un texto (recibí " + tipo(valor) + ")")
+    }
+    retorna valor
+}
+
+funcion _exigir_lista(valor, nombre) {
+    si tipo(valor) != "lista" {
+        falla("json-lineas." + nombre + " debe ser una lista (recibí " + tipo(valor) + ")")
+    }
+    retorna valor
+}
+
 funcion _lineas(t) {
     sea salida = []
     sea actual = ""
@@ -136,6 +150,7 @@ funcion _una_linea(linea) {
 }
 
 funcion leer(texto_jsonl) {
+    _exigir_texto(texto_jsonl, "leer: texto_jsonl")
     sea salida = []
     para linea en _lineas(texto_jsonl) {
         sea r = _una_linea(linea)
@@ -144,9 +159,10 @@ funcion leer(texto_jsonl) {
     retorna salida
 }
 
-funcion contar(texto_jsonl) { retorna largo(_lineas(texto_jsonl)) }
+funcion contar(texto_jsonl) { _exigir_texto(texto_jsonl, "contar: texto_jsonl"); retorna largo(_lineas(texto_jsonl)) }
 
 funcion validas(texto_jsonl) {
+    _exigir_texto(texto_jsonl, "validas: texto_jsonl")
     sea total = 0
     para linea en _lineas(texto_jsonl) {
         si _una_linea(linea)[0] { total = total + 1 }
@@ -189,6 +205,7 @@ funcion _a_json(v) {
 }
 
 funcion escribir(lista) {
+    _exigir_lista(lista, "escribir: lista")
     sea salida = ""
     para v en lista { salida = salida + _a_json(v) + "\n" }
     retorna salida

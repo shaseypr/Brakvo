@@ -1498,11 +1498,50 @@ sea export_json = exportar_json
 // porcentaje y total redondeado a centavos.
 usar "matematicas"
 
+funcion _exigir_numero(valor, nombre) {
+    si tipo(valor) != "entero" && tipo(valor) != "decimal" {
+        falla("facturas." + nombre + " debe ser un número (recibí " + tipo(valor) + ")")
+    }
+    retorna valor
+}
+
+funcion _exigir_texto(valor, nombre) {
+    si tipo(valor) != "texto" {
+        falla("facturas." + nombre + " debe ser un texto (recibí " + tipo(valor) + ")")
+    }
+    retorna valor
+}
+
+funcion _exigir_lista(valor, nombre) {
+    si tipo(valor) != "lista" {
+        falla("facturas." + nombre + " debe ser una lista (recibí " + tipo(valor) + ")")
+    }
+    retorna valor
+}
+
+funcion _exigir_mapa(valor, nombre) {
+    si tipo(valor) != "mapa" {
+        falla("facturas." + nombre + " debe ser un mapa (recibí " + tipo(valor) + ")")
+    }
+    retorna valor
+}
+
+funcion _exigir_lineas(lineas, nombre) {
+    _exigir_lista(lineas, nombre + ": lineas")
+    para linea en lineas {
+        _exigir_mapa(linea, nombre + ": cada linea")
+        _exigir_numero(linea["cantidad"], nombre + ": cantidad de cada linea")
+        _exigir_numero(linea["precio"], nombre + ": precio de cada linea")
+    }
+    retorna lineas
+}
+
 funcion _centavos(valor) {
     retorna matematicas.redondear(valor, 2)
 }
 
 funcion subtotal(lineas) {
+    _exigir_lineas(lineas, "subtotal")
     sea total_lineas = 0
     para linea en lineas {
         total_lineas = total_lineas + linea["cantidad"] * linea["precio"]
@@ -1511,14 +1550,20 @@ funcion subtotal(lineas) {
 }
 
 funcion impuesto(lineas, porcentaje) {
+    _exigir_lineas(lineas, "impuesto")
+    _exigir_numero(porcentaje, "impuesto: porcentaje")
     retorna _centavos(subtotal(lineas) * porcentaje / 100)
 }
 
 funcion total(lineas, porcentaje) {
+    _exigir_lineas(lineas, "total")
+    _exigir_numero(porcentaje, "total: porcentaje")
     retorna _centavos(subtotal(lineas) + impuesto(lineas, porcentaje))
 }
 
 funcion numero_factura(serie, consecutivo) {
+    _exigir_texto(serie, "numero_factura: serie")
+    _exigir_numero(consecutivo, "numero_factura: consecutivo")
     sea numero = texto(consecutivo)
     mientras largo(numero) < 4 {
         numero = "0" + numero
@@ -1527,6 +1572,8 @@ funcion numero_factura(serie, consecutivo) {
 }
 
 funcion resumen(lineas, porcentaje) {
+    _exigir_lineas(lineas, "resumen")
+    _exigir_numero(porcentaje, "resumen: porcentaje")
     retorna "Subtotal $" + texto(subtotal(lineas)) +
         " + impuesto $" + texto(impuesto(lineas, porcentaje)) +
         " = $" + texto(total(lineas, porcentaje))
@@ -1599,7 +1646,46 @@ sea total_purchases = total_compras
 // Ventas como mapas {"producto","monto"}: totales y mejor producto.
 usar "matematicas"
 
+funcion _exigir_numero(valor, nombre) {
+    si tipo(valor) != "entero" && tipo(valor) != "decimal" {
+        falla("ventas." + nombre + " debe ser un número (recibí " + tipo(valor) + ")")
+    }
+    retorna valor
+}
+
+funcion _exigir_texto(valor, nombre) {
+    si tipo(valor) != "texto" {
+        falla("ventas." + nombre + " debe ser un texto (recibí " + tipo(valor) + ")")
+    }
+    retorna valor
+}
+
+funcion _exigir_lista(valor, nombre) {
+    si tipo(valor) != "lista" {
+        falla("ventas." + nombre + " debe ser una lista (recibí " + tipo(valor) + ")")
+    }
+    retorna valor
+}
+
+funcion _exigir_mapa(valor, nombre) {
+    si tipo(valor) != "mapa" {
+        falla("ventas." + nombre + " debe ser un mapa (recibí " + tipo(valor) + ")")
+    }
+    retorna valor
+}
+
+funcion _exigir_ventas(ventas, nombre) {
+    _exigir_lista(ventas, nombre + ": ventas")
+    para venta en ventas {
+        _exigir_mapa(venta, nombre + ": cada venta")
+        _exigir_texto(venta["producto"], nombre + ": producto de cada venta")
+        _exigir_numero(venta["monto"], nombre + ": monto de cada venta")
+    }
+    retorna ventas
+}
+
 funcion total_dia(ventas) {
+    _exigir_ventas(ventas, "total_dia")
     sea total = 0
     para venta en ventas {
         total = total + venta["monto"]
@@ -1608,11 +1694,13 @@ funcion total_dia(ventas) {
 }
 
 funcion promedio(ventas) {
+    _exigir_ventas(ventas, "promedio")
     si largo(ventas) == 0 { retorna 0 }
     retorna matematicas.redondear(total_dia(ventas) / largo(ventas), 2)
 }
 
 funcion por_producto(ventas) {
+    _exigir_ventas(ventas, "por_producto")
     sea totales = {}
     para venta en ventas {
         sea producto = venta["producto"]
@@ -1626,6 +1714,7 @@ funcion por_producto(ventas) {
 }
 
 funcion mejor_producto(ventas) {
+    _exigir_ventas(ventas, "mejor_producto")
     si largo(ventas) == 0 { retorna "" }
     sea totales = por_producto(ventas)
     sea mejor = ""
@@ -1649,6 +1738,13 @@ sea by_product = por_producto
 // Impuestos: IVU de Puerto Rico 11.5% y precio con/sin impuesto.
 usar "matematicas"
 
+funcion _exigir_numero(valor, nombre) {
+    si tipo(valor) != "entero" && tipo(valor) != "decimal" {
+        falla("impuestos." + nombre + " debe ser un número (recibí " + tipo(valor) + ")")
+    }
+    retorna valor
+}
+
 funcion ivu_pr() {
     retorna 11.5
 }
@@ -1658,14 +1754,20 @@ funcion _centavos(valor) {
 }
 
 funcion impuesto_de(precio, porcentaje) {
+    _exigir_numero(precio, "impuesto_de: precio")
+    _exigir_numero(porcentaje, "impuesto_de: porcentaje")
     retorna _centavos(precio * porcentaje / 100)
 }
 
 funcion con_impuesto(precio, porcentaje) {
+    _exigir_numero(precio, "con_impuesto: precio")
+    _exigir_numero(porcentaje, "con_impuesto: porcentaje")
     retorna _centavos(precio + impuesto_de(precio, porcentaje))
 }
 
 funcion sin_impuesto(precio_con, porcentaje) {
+    _exigir_numero(precio_con, "sin_impuesto: precio_con")
+    _exigir_numero(porcentaje, "sin_impuesto: porcentaje")
     retorna _centavos(precio_con / (1 + porcentaje / 100))
 }
 
@@ -1679,26 +1781,41 @@ sea tax_amount = impuesto_de
 // Nomina simple: horas hasta 40 a tarifa normal, extra a tiempo y medio.
 usar "matematicas"
 
+funcion _exigir_numero(valor, nombre) {
+    si tipo(valor) != "entero" && tipo(valor) != "decimal" {
+        falla("nomina." + nombre + " debe ser un número (recibí " + tipo(valor) + ")")
+    }
+    retorna valor
+}
+
 funcion _centavos(valor) {
     retorna matematicas.redondear(valor, 2)
 }
 
 funcion horas_extra(horas) {
+    _exigir_numero(horas, "horas_extra: horas")
     si horas > 40 { retorna horas - 40 }
     retorna 0
 }
 
 funcion pago_bruto(horas, tarifa) {
+    _exigir_numero(horas, "pago_bruto: horas")
+    _exigir_numero(tarifa, "pago_bruto: tarifa")
     sea normales = horas
     si normales > 40 { normales = 40 }
     retorna _centavos(normales * tarifa + horas_extra(horas) * tarifa * 1.5)
 }
 
 funcion neto_simple(bruto, porcentaje_descuento) {
+    _exigir_numero(bruto, "neto_simple: bruto")
+    _exigir_numero(porcentaje_descuento, "neto_simple: porcentaje_descuento")
     retorna _centavos(bruto * (1 - porcentaje_descuento / 100))
 }
 
 funcion pago_semanal(horas, tarifa, porcentaje_descuento) {
+    _exigir_numero(horas, "pago_semanal: horas")
+    _exigir_numero(tarifa, "pago_semanal: tarifa")
+    _exigir_numero(porcentaje_descuento, "pago_semanal: porcentaje_descuento")
     retorna neto_simple(pago_bruto(horas, tarifa), porcentaje_descuento)
 }
 
@@ -1712,11 +1829,21 @@ sea weekly_pay = pago_semanal
 // Prestamos: cuota mensual con interes anual y tabla corta de saldos.
 usar "matematicas"
 
+funcion _exigir_numero(valor, nombre) {
+    si tipo(valor) != "entero" && tipo(valor) != "decimal" {
+        falla("prestamos." + nombre + " debe ser un número (recibí " + tipo(valor) + ")")
+    }
+    retorna valor
+}
+
 funcion _centavos(valor) {
     retorna matematicas.redondear(valor, 2)
 }
 
 funcion cuota_mensual(principal, interes_anual, meses) {
+    _exigir_numero(principal, "cuota_mensual: principal")
+    _exigir_numero(interes_anual, "cuota_mensual: interes_anual")
+    _exigir_numero(meses, "cuota_mensual: meses")
     si meses <= 0 { retorna 0 }
     si interes_anual == 0 {
         retorna _centavos(principal / meses)
@@ -1727,14 +1854,24 @@ funcion cuota_mensual(principal, interes_anual, meses) {
 }
 
 funcion total_pagado(principal, interes_anual, meses) {
+    _exigir_numero(principal, "total_pagado: principal")
+    _exigir_numero(interes_anual, "total_pagado: interes_anual")
+    _exigir_numero(meses, "total_pagado: meses")
     retorna _centavos(cuota_mensual(principal, interes_anual, meses) * meses)
 }
 
 funcion interes_total(principal, interes_anual, meses) {
+    _exigir_numero(principal, "interes_total: principal")
+    _exigir_numero(interes_anual, "interes_total: interes_anual")
+    _exigir_numero(meses, "interes_total: meses")
     retorna _centavos(total_pagado(principal, interes_anual, meses) - principal)
 }
 
 funcion tabla_corta(principal, interes_anual, meses, filas) {
+    _exigir_numero(principal, "tabla_corta: principal")
+    _exigir_numero(interes_anual, "tabla_corta: interes_anual")
+    _exigir_numero(meses, "tabla_corta: meses")
+    _exigir_numero(filas, "tabla_corta: filas")
     sea cuota = cuota_mensual(principal, interes_anual, meses)
     sea r = interes_anual / 100 / 12
     sea saldo = principal

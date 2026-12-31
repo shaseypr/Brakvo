@@ -8,24 +8,41 @@ var tanda4LibDefs = []*libDef{
 // modulo: presupuestos | budgets | funciones: restante=remaining,porcentaje=percent_used,alerta=alert,excedido=is_over,cuidado=is_warning
 // Presupuesto: cuanto queda, porcentaje usado y alerta al pasar el 80%.
 
+funcion _exigir_numero(valor, nombre) {
+    si tipo(valor) != "entero" && tipo(valor) != "decimal" {
+        falla("presupuestos." + nombre + " debe ser un número (recibí " + tipo(valor) + ")")
+    }
+    retorna valor
+}
+
 funcion restante(total, gastado) {
+    _exigir_numero(total, "restante: total")
+    _exigir_numero(gastado, "restante: gastado")
     retorna total - gastado
 }
 
 funcion porcentaje(total, gastado) {
+    _exigir_numero(total, "porcentaje: total")
+    _exigir_numero(gastado, "porcentaje: gastado")
     si total <= 0 { retorna 0 }
     retorna gastado / total * 100
 }
 
 funcion excedido(total, gastado) {
+    _exigir_numero(total, "excedido: total")
+    _exigir_numero(gastado, "excedido: gastado")
     retorna gastado > total
 }
 
 funcion cuidado(total, gastado) {
+    _exigir_numero(total, "cuidado: total")
+    _exigir_numero(gastado, "cuidado: gastado")
     retorna porcentaje(total, gastado) >= 80 && !excedido(total, gastado)
 }
 
 funcion alerta(total, gastado) {
+    _exigir_numero(total, "alerta: total")
+    _exigir_numero(gastado, "alerta: gastado")
     si excedido(total, gastado) { retorna "excedido" }
     si cuidado(total, gastado) { retorna "cuidado" }
     retorna "bien"
@@ -130,7 +147,48 @@ sea estimate = estimado
 // modulo: inventario | inventory | funciones: bajo_stock=low_stock,valor=value,reordenar=reorder_qty,total_unidades=total_units
 // Inventario: productos bajo el minimo, valor total y cantidad a reordenar.
 
+funcion _exigir_numero(valor, nombre) {
+    si tipo(valor) != "entero" && tipo(valor) != "decimal" {
+        falla("inventario." + nombre + " debe ser un número (recibí " + tipo(valor) + ")")
+    }
+    retorna valor
+}
+
+funcion _exigir_texto(valor, nombre) {
+    si tipo(valor) != "texto" {
+        falla("inventario." + nombre + " debe ser un texto (recibí " + tipo(valor) + ")")
+    }
+    retorna valor
+}
+
+funcion _exigir_lista(valor, nombre) {
+    si tipo(valor) != "lista" {
+        falla("inventario." + nombre + " debe ser una lista (recibí " + tipo(valor) + ")")
+    }
+    retorna valor
+}
+
+funcion _exigir_mapa(valor, nombre) {
+    si tipo(valor) != "mapa" {
+        falla("inventario." + nombre + " debe ser un mapa (recibí " + tipo(valor) + ")")
+    }
+    retorna valor
+}
+
+funcion _exigir_productos(productos, nombre) {
+    _exigir_lista(productos, nombre + ": productos")
+    para p en productos {
+        _exigir_mapa(p, nombre + ": cada producto")
+        _exigir_texto(p["nombre"], nombre + ": nombre de cada producto")
+        _exigir_numero(p["cantidad"], nombre + ": cantidad de cada producto")
+        _exigir_numero(p["precio"], nombre + ": precio de cada producto")
+        _exigir_numero(p["minimo"], nombre + ": minimo de cada producto")
+    }
+    retorna productos
+}
+
 funcion bajo_stock(productos) {
+    _exigir_productos(productos, "bajo_stock")
     sea salida = []
     para p en productos {
         si p["cantidad"] <= p["minimo"] { agregar(salida, p["nombre"]) }
@@ -139,6 +197,7 @@ funcion bajo_stock(productos) {
 }
 
 funcion valor(productos) {
+    _exigir_productos(productos, "valor")
     sea total = 0
     para p en productos {
         total = total + p["cantidad"] * p["precio"]
@@ -147,11 +206,15 @@ funcion valor(productos) {
 }
 
 funcion reordenar(producto) {
+    _exigir_mapa(producto, "reordenar: producto")
+    _exigir_numero(producto["cantidad"], "reordenar: cantidad del producto")
+    _exigir_numero(producto["minimo"], "reordenar: minimo del producto")
     si producto["cantidad"] > producto["minimo"] { retorna 0 }
     retorna producto["minimo"] * 2 - producto["cantidad"]
 }
 
 funcion total_unidades(productos) {
+    _exigir_productos(productos, "total_unidades")
     sea total = 0
     para p en productos { total = total + p["cantidad"] }
     retorna total
@@ -4921,6 +4984,20 @@ sea to_csv = a_csv
 // JSON por lineas (JSONL) con lector JSON propio: objetos, listas, texto,
 // numeros, verdadero/falso (true/false) y nulo (null).
 
+funcion _exigir_texto(valor, nombre) {
+    si tipo(valor) != "texto" {
+        falla("json-lineas." + nombre + " debe ser un texto (recibí " + tipo(valor) + ")")
+    }
+    retorna valor
+}
+
+funcion _exigir_lista(valor, nombre) {
+    si tipo(valor) != "lista" {
+        falla("json-lineas." + nombre + " debe ser una lista (recibí " + tipo(valor) + ")")
+    }
+    retorna valor
+}
+
 funcion _lineas(t) {
     sea salida = []
     sea actual = ""
@@ -5054,6 +5131,7 @@ funcion _una_linea(linea) {
 }
 
 funcion leer(texto_jsonl) {
+    _exigir_texto(texto_jsonl, "leer: texto_jsonl")
     sea salida = []
     para linea en _lineas(texto_jsonl) {
         sea r = _una_linea(linea)
@@ -5062,9 +5140,10 @@ funcion leer(texto_jsonl) {
     retorna salida
 }
 
-funcion contar(texto_jsonl) { retorna largo(_lineas(texto_jsonl)) }
+funcion contar(texto_jsonl) { _exigir_texto(texto_jsonl, "contar: texto_jsonl"); retorna largo(_lineas(texto_jsonl)) }
 
 funcion validas(texto_jsonl) {
+    _exigir_texto(texto_jsonl, "validas: texto_jsonl")
     sea total = 0
     para linea en _lineas(texto_jsonl) {
         si _una_linea(linea)[0] { total = total + 1 }
@@ -5107,6 +5186,7 @@ funcion _a_json(v) {
 }
 
 funcion escribir(lista) {
+    _exigir_lista(lista, "escribir: lista")
     sea salida = ""
     para v en lista { salida = salida + _a_json(v) + "\n" }
     retorna salida

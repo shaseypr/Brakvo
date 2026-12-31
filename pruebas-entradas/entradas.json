@@ -174,7 +174,175 @@
       "esperado": "15511210043330985984000000",
       "modulo": "enteros-grandes",
       "llamada": "enteros-grandes-imprimir"
+    },
+    {
+      "id": "facturas-total-ok",
+      "modulo": "facturas",
+      "llamada": "facturas.total(lineas, 11.5)",
+      "codigo": "usar \"facturas\"\nimprimir(facturas.total([{\"descripcion\":\"Web\",\"cantidad\":1,\"precio\":150}], 11.5))",
+      "esperado": "167.25"
+    },
+    {
+      "id": "facturas-subtotal-texto",
+      "modulo": "facturas",
+      "llamada": "facturas.subtotal(\"hola\")",
+      "codigo": "usar \"facturas\"\nimprimir(facturas.subtotal(\"hola\"))",
+      "espera_error_contiene": "facturas.subtotal: lineas debe ser una lista (recibí texto)"
+    },
+    {
+      "id": "impuestos-con-impuesto-ok",
+      "modulo": "impuestos",
+      "llamada": "impuestos.con_impuesto(100, 11.5)",
+      "codigo": "usar \"impuestos\"\nimprimir(impuestos.con_impuesto(100, 11.5))",
+      "esperado": "111.5"
+    },
+    {
+      "id": "impuestos-con-impuesto-texto",
+      "modulo": "impuestos",
+      "llamada": "impuestos.con_impuesto(\"cien\", 11.5)",
+      "codigo": "usar \"impuestos\"\nimprimir(impuestos.con_impuesto(\"cien\", 11.5))",
+      "espera_error_contiene": "impuestos.con_impuesto: precio debe ser un número (recibí texto)"
+    },
+    {
+      "id": "nomina-pago-bruto-ok",
+      "modulo": "nomina",
+      "llamada": "nomina.pago_bruto(45, 10)",
+      "codigo": "usar \"nomina\"\nimprimir(nomina.pago_bruto(45, 10))",
+      "esperado": "475"
+    },
+    {
+      "id": "nomina-pago-bruto-texto",
+      "modulo": "nomina",
+      "llamada": "nomina.pago_bruto(\"45\", 10)",
+      "codigo": "usar \"nomina\"\nimprimir(nomina.pago_bruto(\"45\", 10))",
+      "espera_error_contiene": "nomina.pago_bruto: horas debe ser un número (recibí texto)"
+    },
+    {
+      "id": "prestamos-cuota-ok",
+      "modulo": "prestamos",
+      "llamada": "prestamos.cuota_mensual(10000, 12, 60)",
+      "codigo": "usar \"prestamos\"\nimprimir(prestamos.cuota_mensual(10000, 12, 60))",
+      "esperado": "222.44"
+    },
+    {
+      "id": "prestamos-cuota-meses-texto",
+      "modulo": "prestamos",
+      "llamada": "prestamos.cuota_mensual(10000, 12, \"60\")",
+      "codigo": "usar \"prestamos\"\nimprimir(prestamos.cuota_mensual(10000, 12, \"60\"))",
+      "espera_error_contiene": "prestamos.cuota_mensual: meses debe ser un número (recibí texto)"
+    },
+    {
+      "id": "ventas-total-dia-ok",
+      "modulo": "ventas",
+      "llamada": "ventas.total_dia(ventas)",
+      "codigo": "usar \"ventas\"\nimprimir(ventas.total_dia([{\"producto\":\"KAIRO\",\"monto\":1.99},{\"producto\":\"Club\",\"monto\":10}]))",
+      "esperado": "11.99"
+    },
+    {
+      "id": "ventas-total-dia-monto-texto",
+      "modulo": "ventas",
+      "llamada": "ventas.total_dia([{producto, monto:\"10\"}])",
+      "codigo": "usar \"ventas\"\nimprimir(ventas.total_dia([{\"producto\":\"Club\",\"monto\":\"10\"}]))",
+      "espera_error_contiene": "ventas.total_dia: monto de cada venta debe ser un número (recibí texto)"
+    },
+    {
+      "id": "inventario-valor-ok",
+      "modulo": "inventario",
+      "llamada": "inventario.valor(productos)",
+      "codigo": "usar \"inventario\"\nimprimir(inventario.valor([{\"nombre\":\"tornillos\",\"cantidad\":3,\"precio\":2,\"minimo\":5}]))",
+      "esperado": "6"
+    },
+    {
+      "id": "inventario-valor-texto",
+      "modulo": "inventario",
+      "llamada": "inventario.valor(\"hola\")",
+      "codigo": "usar \"inventario\"\nimprimir(inventario.valor(\"hola\"))",
+      "espera_error_contiene": "inventario.valor: productos debe ser una lista (recibí texto)"
+    },
+    {
+      "id": "presupuestos-alerta-ok",
+      "modulo": "presupuestos",
+      "llamada": "presupuestos.alerta(100, 90)",
+      "codigo": "usar \"presupuestos\"\nimprimir(presupuestos.alerta(100, 90))",
+      "esperado": "cuidado"
+    },
+    {
+      "id": "presupuestos-alerta-texto",
+      "modulo": "presupuestos",
+      "llamada": "presupuestos.alerta(\"100\", 90)",
+      "codigo": "usar \"presupuestos\"\nimprimir(presupuestos.alerta(\"100\", 90))",
+      "espera_error_contiene": "presupuestos.alerta: total debe ser un número (recibí texto)"
+    },
+    {
+      "id": "json-lineas-contar-ok",
+      "modulo": "json-lineas",
+      "llamada": "json_lineas.contar(\"1\\n2\\n3\")",
+      "codigo": "usar \"json-lineas\"\nimprimir(json_lineas.contar(\"1\\n2\\n3\"))",
+      "esperado": "3"
+    },
+    {
+      "id": "json-lineas-leer-numero",
+      "modulo": "json-lineas",
+      "llamada": "json_lineas.leer(2)",
+      "codigo": "usar \"json-lineas\"\nimprimir(json_lineas.leer(2))",
+      "espera_error_contiene": "json-lineas.leer: texto_jsonl debe ser un texto (recibí entero)"
+    },
+    {
+      "id": "comercio-ivu-pr-total-ok",
+      "modulo": "comercio-ivu-pr",
+      "llamada": "comercio_ivu_pr.total_con_ivu(100)",
+      "codigo": "usar \"comercio-ivu-pr\"\nimprimir(comercio_ivu_pr.total_con_ivu(100))",
+      "esperado": "111.5"
+    },
+    {
+      "id": "comercio-ivu-pr-ivu-texto",
+      "modulo": "comercio-ivu-pr",
+      "llamada": "comercio_ivu_pr.ivu(\"cien\")",
+      "codigo": "usar \"comercio-ivu-pr\"\nimprimir(comercio_ivu_pr.ivu(\"cien\"))",
+      "espera_error_contiene": "comercio-ivu-pr.ivu: monto debe ser un número (recibí texto)"
+    },
+    {
+      "id": "comercio-nomina-pago-ok",
+      "modulo": "comercio-nomina-horas-extra",
+      "llamada": "comercio_nomina_horas_extra.pago_semana(45,10,40,1.5)",
+      "codigo": "usar \"comercio-nomina-horas-extra\"\nimprimir(comercio_nomina_horas_extra.pago_semana(45, 10, 40, 1.5))",
+      "esperado": "475"
+    },
+    {
+      "id": "comercio-nomina-pago-texto",
+      "modulo": "comercio-nomina-horas-extra",
+      "llamada": "comercio_nomina_horas_extra.pago_semana(\"45\",10,40,1.5)",
+      "codigo": "usar \"comercio-nomina-horas-extra\"\nimprimir(comercio_nomina_horas_extra.pago_semana(\"45\", 10, 40, 1.5))",
+      "espera_error_contiene": "comercio-nomina-horas-extra.pago_semana: horas_semana debe ser un número (recibí texto)"
+    },
+    {
+      "id": "finanzas-interes-monto-ok",
+      "modulo": "finanzas-interes-compuesto",
+      "llamada": "finanzas_interes_compuesto.monto_final(1000,10,2)",
+      "codigo": "usar \"finanzas-interes-compuesto\"\nimprimir(finanzas_interes_compuesto.monto_final(1000, 10, 2))",
+      "esperado": "1210"
+    },
+    {
+      "id": "finanzas-interes-monto-texto",
+      "modulo": "finanzas-interes-compuesto",
+      "llamada": "finanzas_interes_compuesto.monto_final(\"1000\",10,2)",
+      "codigo": "usar \"finanzas-interes-compuesto\"\nimprimir(finanzas_interes_compuesto.monto_final(\"1000\", 10, 2))",
+      "espera_error_contiene": "finanzas-interes-compuesto.monto_final: principal debe ser un número (recibí texto)"
+    },
+    {
+      "id": "finanzas-presupuesto-evaluar-ok",
+      "modulo": "finanzas-presupuesto-503020",
+      "llamada": "finanzas_presupuesto_503020.evaluar(2000,900,500,400)",
+      "codigo": "usar \"finanzas-presupuesto-503020\"\nimprimir(finanzas_presupuesto_503020.evaluar(2000, 900, 500, 400))",
+      "esperado": "en regla"
+    },
+    {
+      "id": "finanzas-presupuesto-evaluar-texto",
+      "modulo": "finanzas-presupuesto-503020",
+      "llamada": "finanzas_presupuesto_503020.evaluar(\"2000\",900,500,400)",
+      "codigo": "usar \"finanzas-presupuesto-503020\"\nimprimir(finanzas_presupuesto_503020.evaluar(\"2000\", 900, 500, 400))",
+      "espera_error_contiene": "finanzas-presupuesto-503020.evaluar: ingreso debe ser un número (recibí texto)"
     }
   ],
-  "descripcion": "Casos Instinct de entrada/salida (plan D, 30 dic 2026): 12 casos pedidos + dinero.formatear verificado. 'esperado' es la salida exacta sin el salto de línea final. Un caso también puede usar 'espera_error_contiene' en vez de 'esperado' para exigir una caída con mensaje claro que contenga ese texto."
+  "descripcion": "Casos Instinct de entrada/salida: banco creciente por tandas. Cada módulo cliente tiene llamada válida y caída clara cuando aplica. Un caso usa esperado o espera_error_contiene."
 }

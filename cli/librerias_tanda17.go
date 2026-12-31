@@ -1348,10 +1348,21 @@ sea bar_html = barra_html
 	{es: "finanzas-presupuesto-503020", en: "budget-50-30-20", aliases: []string{"finanzas_presupuesto_503020", "budget_50_30_20"}, fuente: `// brakvo:es
 // modulo: finanzas-presupuesto-503020 | budget-50-30-20 | funciones: necesidades=needs_amount, gustos=wants_amount, ahorro=savings_amount, evaluar=evaluate_budget
 // Presupuesto 50/30/20: del ingreso, 50% necesidades (renta, comida, biles), 30% gustos y 20% ahorro/deudas. necesidades(ingreso), gustos(ingreso) y ahorro(ingreso) dan cada monto; evaluar(ingreso, gasto_necesidades, gasto_gustos, ahorro_real) dice que parte ajustar primero o "en regla".
-funcion necesidades(ingreso) { retorna ingreso * 0.50 }
-funcion gustos(ingreso) { retorna ingreso * 0.30 }
-funcion ahorro(ingreso) { retorna ingreso * 0.20 }
+funcion _exigir_numero(valor, nombre) {
+    si tipo(valor) != "entero" && tipo(valor) != "decimal" {
+        falla("finanzas-presupuesto-503020." + nombre + " debe ser un número (recibí " + tipo(valor) + ")")
+    }
+    retorna valor
+}
+
+funcion necesidades(ingreso) { _exigir_numero(ingreso, "necesidades: ingreso"); retorna ingreso * 0.50 }
+funcion gustos(ingreso) { _exigir_numero(ingreso, "gustos: ingreso"); retorna ingreso * 0.30 }
+funcion ahorro(ingreso) { _exigir_numero(ingreso, "ahorro: ingreso"); retorna ingreso * 0.20 }
 funcion evaluar(ingreso, gasto_necesidades, gasto_gustos, ahorro_real) {
+    _exigir_numero(ingreso, "evaluar: ingreso")
+    _exigir_numero(gasto_necesidades, "evaluar: gasto_necesidades")
+    _exigir_numero(gasto_gustos, "evaluar: gasto_gustos")
+    _exigir_numero(ahorro_real, "evaluar: ahorro_real")
     si gasto_necesidades > necesidades(ingreso) { retorna "necesidades altas" }
     si gasto_gustos > gustos(ingreso) { retorna "gustos altos" }
     si ahorro_real < ahorro(ingreso) { retorna "ahorro bajo" }
@@ -1388,7 +1399,17 @@ sea fund_level = nivel
 	{es: "finanzas-interes-compuesto", en: "compound-interest", aliases: []string{"finanzas_interes_compuesto", "compound_interest"}, fuente: `// brakvo:es
 // modulo: finanzas-interes-compuesto | compound-interest | funciones: monto_final=future_value, interes_ganado=interest_earned, con_aportes=with_contributions, regla_72=rule_of_72
 // Interes compuesto: monto_final(principal, tasa_anual_pct, anos) crecimiento capitalizando cada ano; interes_ganado igual pero solo la ganancia; con_aportes(principal, aporte_mensual, tasa_anual_pct, anos) suma aporte cada mes capitalizando mensual; regla_72(tasa_pct) anos aproximados para duplicar el dinero.
+funcion _exigir_numero(valor, nombre) {
+    si tipo(valor) != "entero" && tipo(valor) != "decimal" {
+        falla("finanzas-interes-compuesto." + nombre + " debe ser un número (recibí " + tipo(valor) + ")")
+    }
+    retorna valor
+}
+
 funcion monto_final(principal, tasa_anual_pct, anos) {
+    _exigir_numero(principal, "monto_final: principal")
+    _exigir_numero(tasa_anual_pct, "monto_final: tasa_anual_pct")
+    _exigir_numero(anos, "monto_final: anos")
     sea balance = principal
     para i en 0..entero(anos) {
         balance = balance * (1 + tasa_anual_pct / 100)
@@ -1396,9 +1417,16 @@ funcion monto_final(principal, tasa_anual_pct, anos) {
     retorna balance
 }
 funcion interes_ganado(principal, tasa_anual_pct, anos) {
+    _exigir_numero(principal, "interes_ganado: principal")
+    _exigir_numero(tasa_anual_pct, "interes_ganado: tasa_anual_pct")
+    _exigir_numero(anos, "interes_ganado: anos")
     retorna monto_final(principal, tasa_anual_pct, anos) - principal
 }
 funcion con_aportes(principal, aporte_mensual, tasa_anual_pct, anos) {
+    _exigir_numero(principal, "con_aportes: principal")
+    _exigir_numero(aporte_mensual, "con_aportes: aporte_mensual")
+    _exigir_numero(tasa_anual_pct, "con_aportes: tasa_anual_pct")
+    _exigir_numero(anos, "con_aportes: anos")
     sea balance = principal
     sea tasa_mensual = tasa_anual_pct / 100 / 12
     para i en 0..(entero(anos) * 12) {
@@ -1406,7 +1434,7 @@ funcion con_aportes(principal, aporte_mensual, tasa_anual_pct, anos) {
     }
     retorna balance
 }
-funcion regla_72(tasa_pct) { retorna 72 / tasa_pct }
+funcion regla_72(tasa_pct) { _exigir_numero(tasa_pct, "regla_72: tasa_pct"); retorna 72 / tasa_pct }
 sea future_value = monto_final
 sea interest_earned = interes_ganado
 sea with_contributions = con_aportes
@@ -1488,16 +1516,24 @@ sea payment_to_reach = pago_para_bajar
 	{es: "comercio-ivu-pr", en: "puerto-rico-sales-tax", aliases: []string{"comercio_ivu_pr", "puerto_rico_sales_tax"}, fuente: `// brakvo:es
 // modulo: comercio-ivu-pr | puerto-rico-sales-tax | funciones: tasa=tax_rate, ivu=tax_amount, total_con_ivu=total_with_tax, precio_sin_ivu=price_before_tax, desglose=tax_breakdown
 // IVU de Puerto Rico (11.5% = 10.5% estatal + 1% municipal): tasa() 0.115; ivu(monto) impuesto sobre el monto; total_con_ivu(monto) monto con impuesto; precio_sin_ivu(total) saca el precio base de un total que ya incluye IVU; desglose(monto) mapa con subtotal, ivu y total redondeados a centavos.
+funcion _exigir_numero(valor, nombre) {
+    si tipo(valor) != "entero" && tipo(valor) != "decimal" {
+        falla("comercio-ivu-pr." + nombre + " debe ser un número (recibí " + tipo(valor) + ")")
+    }
+    retorna valor
+}
+
 funcion _centavos(v) {
     sea escalado = v * 100
     si escalado >= 0 { retorna entero(escalado + 0.5) / 100 }
     retorna entero(escalado - 0.5) / 100
 }
 funcion tasa() { retorna 0.115 }
-funcion ivu(monto) { retorna _centavos(monto * tasa()) }
-funcion total_con_ivu(monto) { retorna _centavos(monto + ivu(monto)) }
-funcion precio_sin_ivu(total) { retorna _centavos(total / (1 + tasa())) }
+funcion ivu(monto) { _exigir_numero(monto, "ivu: monto"); retorna _centavos(monto * tasa()) }
+funcion total_con_ivu(monto) { _exigir_numero(monto, "total_con_ivu: monto"); retorna _centavos(monto + ivu(monto)) }
+funcion precio_sin_ivu(total) { _exigir_numero(total, "precio_sin_ivu: total"); retorna _centavos(total / (1 + tasa())) }
 funcion desglose(monto) {
+    _exigir_numero(monto, "desglose: monto")
     retorna {"subtotal": _centavos(monto), "ivu": ivu(monto), "total": total_con_ivu(monto)}
 }
 sea tax_rate = tasa
@@ -1634,16 +1670,33 @@ sea hours_format = formato_horas
 	{es: "comercio-nomina-horas-extra", en: "shop-overtime-pay", aliases: []string{"comercio_nomina_horas_extra", "shop_overtime_pay"}, fuente: `// brakvo:es
 // modulo: comercio-nomina-horas-extra | shop-overtime-pay | funciones: horas_extra=overtime_hours, tarifa_extra=overtime_rate, pago_semana=weekly_pay, costo_extra_equipo=team_overtime_cost
 // Nomina de tienda con horas extra: las horas sobre el umbral semanal (ej. 40) se pagan a tarifa por multiplicador (ej. 1.5 tiempo y medio, 2 doble). pago_semana = horas normales por tarifa + horas extra por tarifa extra.
+funcion _exigir_numero(valor, nombre) {
+    si tipo(valor) != "entero" && tipo(valor) != "decimal" {
+        falla("comercio-nomina-horas-extra." + nombre + " debe ser un número (recibí " + tipo(valor) + ")")
+    }
+    retorna valor
+}
+
 funcion horas_extra(horas_semana, umbral) {
+    _exigir_numero(horas_semana, "horas_extra: horas_semana")
+    _exigir_numero(umbral, "horas_extra: umbral")
     si horas_semana <= umbral { retorna 0 }
     retorna horas_semana - umbral
 }
-funcion tarifa_extra(tarifa, multiplicador) { retorna tarifa * multiplicador }
+funcion tarifa_extra(tarifa, multiplicador) { _exigir_numero(tarifa, "tarifa_extra: tarifa"); _exigir_numero(multiplicador, "tarifa_extra: multiplicador"); retorna tarifa * multiplicador }
 funcion pago_semana(horas_semana, tarifa, umbral, multiplicador) {
+    _exigir_numero(horas_semana, "pago_semana: horas_semana")
+    _exigir_numero(tarifa, "pago_semana: tarifa")
+    _exigir_numero(umbral, "pago_semana: umbral")
+    _exigir_numero(multiplicador, "pago_semana: multiplicador")
     sea normales = minimo(horas_semana, umbral)
     retorna normales * tarifa + horas_extra(horas_semana, umbral) * tarifa_extra(tarifa, multiplicador)
 }
 funcion costo_extra_equipo(empleados, horas_extra_cada, tarifa, multiplicador) {
+    _exigir_numero(empleados, "costo_extra_equipo: empleados")
+    _exigir_numero(horas_extra_cada, "costo_extra_equipo: horas_extra_cada")
+    _exigir_numero(tarifa, "costo_extra_equipo: tarifa")
+    _exigir_numero(multiplicador, "costo_extra_equipo: multiplicador")
     retorna empleados * horas_extra_cada * tarifa_extra(tarifa, multiplicador)
 }
 sea overtime_hours = horas_extra

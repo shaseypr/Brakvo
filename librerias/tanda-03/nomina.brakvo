@@ -3,26 +3,41 @@
 // Nomina simple: horas hasta 40 a tarifa normal, extra a tiempo y medio.
 usar "matematicas"
 
+funcion _exigir_numero(valor, nombre) {
+    si tipo(valor) != "entero" && tipo(valor) != "decimal" {
+        falla("nomina." + nombre + " debe ser un número (recibí " + tipo(valor) + ")")
+    }
+    retorna valor
+}
+
 funcion _centavos(valor) {
     retorna matematicas.redondear(valor, 2)
 }
 
 funcion horas_extra(horas) {
+    _exigir_numero(horas, "horas_extra: horas")
     si horas > 40 { retorna horas - 40 }
     retorna 0
 }
 
 funcion pago_bruto(horas, tarifa) {
+    _exigir_numero(horas, "pago_bruto: horas")
+    _exigir_numero(tarifa, "pago_bruto: tarifa")
     sea normales = horas
     si normales > 40 { normales = 40 }
     retorna _centavos(normales * tarifa + horas_extra(horas) * tarifa * 1.5)
 }
 
 funcion neto_simple(bruto, porcentaje_descuento) {
+    _exigir_numero(bruto, "neto_simple: bruto")
+    _exigir_numero(porcentaje_descuento, "neto_simple: porcentaje_descuento")
     retorna _centavos(bruto * (1 - porcentaje_descuento / 100))
 }
 
 funcion pago_semanal(horas, tarifa, porcentaje_descuento) {
+    _exigir_numero(horas, "pago_semanal: horas")
+    _exigir_numero(tarifa, "pago_semanal: tarifa")
+    _exigir_numero(porcentaje_descuento, "pago_semanal: porcentaje_descuento")
     retorna neto_simple(pago_bruto(horas, tarifa), porcentaje_descuento)
 }
 

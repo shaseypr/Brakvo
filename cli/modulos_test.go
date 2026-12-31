@@ -1009,6 +1009,11 @@ func TestModulosErroresClaros(t *testing.T) {
 	runModErr(t, "// brakvo:es\nusar \"matematicas\"\nimprimir(matematicas.raiz())", "espera 1..2 argumentos")
 	// Mensajes claros resto de módulos: error interno envuelto con modulo.funcion + tipos.
 	runModErr(t, "// brakvo:es\nusar \"conjuntos\"\nimprimir(conjuntos.union(5, 6))", "conjuntos.union: entrada no válida (a: entero, b: entero)")
+	// Tanda cliente: validación explícita _exigir_* en la fuente Brakvo.
+	runModErr(t, "// brakvo:es\nusar \"facturas\"\nimprimir(facturas.subtotal(\"hola\"))", "facturas.subtotal: lineas debe ser una lista (recibí texto)")
+	runModErr(t, "// brakvo:es\nusar \"prestamos\"\nimprimir(prestamos.cuota_mensual(10000, 12, \"60\"))", "prestamos.cuota_mensual: meses debe ser un número (recibí texto)")
+	runModErr(t, "// brakvo:es\nusar \"json-lineas\"\nimprimir(json_lineas.leer(2))", "json-lineas.leer: texto_jsonl debe ser un texto (recibí entero)")
+	runModErr(t, "// brakvo:es\nusar \"comercio-ivu-pr\"\nimprimir(comercio_ivu_pr.ivu(\"cien\"))", "comercio-ivu-pr.ivu: monto debe ser un número (recibí texto)")
 }
 
 func TestModulosCallbacksYValores(t *testing.T) {

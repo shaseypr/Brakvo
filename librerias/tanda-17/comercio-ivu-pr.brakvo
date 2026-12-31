@@ -1,16 +1,24 @@
 // brakvo:es
 // modulo: comercio-ivu-pr | puerto-rico-sales-tax | funciones: tasa=tax_rate, ivu=tax_amount, total_con_ivu=total_with_tax, precio_sin_ivu=price_before_tax, desglose=tax_breakdown
 // IVU de Puerto Rico (11.5% = 10.5% estatal + 1% municipal): tasa() 0.115; ivu(monto) impuesto sobre el monto; total_con_ivu(monto) monto con impuesto; precio_sin_ivu(total) saca el precio base de un total que ya incluye IVU; desglose(monto) mapa con subtotal, ivu y total redondeados a centavos.
+funcion _exigir_numero(valor, nombre) {
+    si tipo(valor) != "entero" && tipo(valor) != "decimal" {
+        falla("comercio-ivu-pr." + nombre + " debe ser un número (recibí " + tipo(valor) + ")")
+    }
+    retorna valor
+}
+
 funcion _centavos(v) {
     sea escalado = v * 100
     si escalado >= 0 { retorna entero(escalado + 0.5) / 100 }
     retorna entero(escalado - 0.5) / 100
 }
 funcion tasa() { retorna 0.115 }
-funcion ivu(monto) { retorna _centavos(monto * tasa()) }
-funcion total_con_ivu(monto) { retorna _centavos(monto + ivu(monto)) }
-funcion precio_sin_ivu(total) { retorna _centavos(total / (1 + tasa())) }
+funcion ivu(monto) { _exigir_numero(monto, "ivu: monto"); retorna _centavos(monto * tasa()) }
+funcion total_con_ivu(monto) { _exigir_numero(monto, "total_con_ivu: monto"); retorna _centavos(monto + ivu(monto)) }
+funcion precio_sin_ivu(total) { _exigir_numero(total, "precio_sin_ivu: total"); retorna _centavos(total / (1 + tasa())) }
 funcion desglose(monto) {
+    _exigir_numero(monto, "desglose: monto")
     retorna {"subtotal": _centavos(monto), "ivu": ivu(monto), "total": total_con_ivu(monto)}
 }
 sea tax_rate = tasa

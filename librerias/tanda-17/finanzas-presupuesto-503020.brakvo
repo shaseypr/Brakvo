@@ -1,10 +1,21 @@
 // brakvo:es
 // modulo: finanzas-presupuesto-503020 | budget-50-30-20 | funciones: necesidades=needs_amount, gustos=wants_amount, ahorro=savings_amount, evaluar=evaluate_budget
 // Presupuesto 50/30/20: del ingreso, 50% necesidades (renta, comida, biles), 30% gustos y 20% ahorro/deudas. necesidades(ingreso), gustos(ingreso) y ahorro(ingreso) dan cada monto; evaluar(ingreso, gasto_necesidades, gasto_gustos, ahorro_real) dice que parte ajustar primero o "en regla".
-funcion necesidades(ingreso) { retorna ingreso * 0.50 }
-funcion gustos(ingreso) { retorna ingreso * 0.30 }
-funcion ahorro(ingreso) { retorna ingreso * 0.20 }
+funcion _exigir_numero(valor, nombre) {
+    si tipo(valor) != "entero" && tipo(valor) != "decimal" {
+        falla("finanzas-presupuesto-503020." + nombre + " debe ser un número (recibí " + tipo(valor) + ")")
+    }
+    retorna valor
+}
+
+funcion necesidades(ingreso) { _exigir_numero(ingreso, "necesidades: ingreso"); retorna ingreso * 0.50 }
+funcion gustos(ingreso) { _exigir_numero(ingreso, "gustos: ingreso"); retorna ingreso * 0.30 }
+funcion ahorro(ingreso) { _exigir_numero(ingreso, "ahorro: ingreso"); retorna ingreso * 0.20 }
 funcion evaluar(ingreso, gasto_necesidades, gasto_gustos, ahorro_real) {
+    _exigir_numero(ingreso, "evaluar: ingreso")
+    _exigir_numero(gasto_necesidades, "evaluar: gasto_necesidades")
+    _exigir_numero(gasto_gustos, "evaluar: gasto_gustos")
+    _exigir_numero(ahorro_real, "evaluar: ahorro_real")
     si gasto_necesidades > necesidades(ingreso) { retorna "necesidades altas" }
     si gasto_gustos > gustos(ingreso) { retorna "gustos altos" }
     si ahorro_real < ahorro(ingreso) { retorna "ahorro bajo" }

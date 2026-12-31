@@ -1,16 +1,33 @@
 // brakvo:es
 // modulo: comercio-nomina-horas-extra | shop-overtime-pay | funciones: horas_extra=overtime_hours, tarifa_extra=overtime_rate, pago_semana=weekly_pay, costo_extra_equipo=team_overtime_cost
 // Nomina de tienda con horas extra: las horas sobre el umbral semanal (ej. 40) se pagan a tarifa por multiplicador (ej. 1.5 tiempo y medio, 2 doble). pago_semana = horas normales por tarifa + horas extra por tarifa extra.
+funcion _exigir_numero(valor, nombre) {
+    si tipo(valor) != "entero" && tipo(valor) != "decimal" {
+        falla("comercio-nomina-horas-extra." + nombre + " debe ser un número (recibí " + tipo(valor) + ")")
+    }
+    retorna valor
+}
+
 funcion horas_extra(horas_semana, umbral) {
+    _exigir_numero(horas_semana, "horas_extra: horas_semana")
+    _exigir_numero(umbral, "horas_extra: umbral")
     si horas_semana <= umbral { retorna 0 }
     retorna horas_semana - umbral
 }
-funcion tarifa_extra(tarifa, multiplicador) { retorna tarifa * multiplicador }
+funcion tarifa_extra(tarifa, multiplicador) { _exigir_numero(tarifa, "tarifa_extra: tarifa"); _exigir_numero(multiplicador, "tarifa_extra: multiplicador"); retorna tarifa * multiplicador }
 funcion pago_semana(horas_semana, tarifa, umbral, multiplicador) {
+    _exigir_numero(horas_semana, "pago_semana: horas_semana")
+    _exigir_numero(tarifa, "pago_semana: tarifa")
+    _exigir_numero(umbral, "pago_semana: umbral")
+    _exigir_numero(multiplicador, "pago_semana: multiplicador")
     sea normales = minimo(horas_semana, umbral)
     retorna normales * tarifa + horas_extra(horas_semana, umbral) * tarifa_extra(tarifa, multiplicador)
 }
 funcion costo_extra_equipo(empleados, horas_extra_cada, tarifa, multiplicador) {
+    _exigir_numero(empleados, "costo_extra_equipo: empleados")
+    _exigir_numero(horas_extra_cada, "costo_extra_equipo: horas_extra_cada")
+    _exigir_numero(tarifa, "costo_extra_equipo: tarifa")
+    _exigir_numero(multiplicador, "costo_extra_equipo: multiplicador")
     retorna empleados * horas_extra_cada * tarifa_extra(tarifa, multiplicador)
 }
 sea overtime_hours = horas_extra

@@ -3,11 +3,21 @@
 // Prestamos: cuota mensual con interes anual y tabla corta de saldos.
 usar "matematicas"
 
+funcion _exigir_numero(valor, nombre) {
+    si tipo(valor) != "entero" && tipo(valor) != "decimal" {
+        falla("prestamos." + nombre + " debe ser un número (recibí " + tipo(valor) + ")")
+    }
+    retorna valor
+}
+
 funcion _centavos(valor) {
     retorna matematicas.redondear(valor, 2)
 }
 
 funcion cuota_mensual(principal, interes_anual, meses) {
+    _exigir_numero(principal, "cuota_mensual: principal")
+    _exigir_numero(interes_anual, "cuota_mensual: interes_anual")
+    _exigir_numero(meses, "cuota_mensual: meses")
     si meses <= 0 { retorna 0 }
     si interes_anual == 0 {
         retorna _centavos(principal / meses)
@@ -18,14 +28,24 @@ funcion cuota_mensual(principal, interes_anual, meses) {
 }
 
 funcion total_pagado(principal, interes_anual, meses) {
+    _exigir_numero(principal, "total_pagado: principal")
+    _exigir_numero(interes_anual, "total_pagado: interes_anual")
+    _exigir_numero(meses, "total_pagado: meses")
     retorna _centavos(cuota_mensual(principal, interes_anual, meses) * meses)
 }
 
 funcion interes_total(principal, interes_anual, meses) {
+    _exigir_numero(principal, "interes_total: principal")
+    _exigir_numero(interes_anual, "interes_total: interes_anual")
+    _exigir_numero(meses, "interes_total: meses")
     retorna _centavos(total_pagado(principal, interes_anual, meses) - principal)
 }
 
 funcion tabla_corta(principal, interes_anual, meses, filas) {
+    _exigir_numero(principal, "tabla_corta: principal")
+    _exigir_numero(interes_anual, "tabla_corta: interes_anual")
+    _exigir_numero(meses, "tabla_corta: meses")
+    _exigir_numero(filas, "tabla_corta: filas")
     sea cuota = cuota_mensual(principal, interes_anual, meses)
     sea r = interes_anual / 100 / 12
     sea saldo = principal

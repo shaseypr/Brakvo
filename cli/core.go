@@ -2132,6 +2132,8 @@ type interp struct {
 	proximoLento int
 	depth        int
 	caps         capabilities
+	// tresd: estado del módulo 3D del binario (cámara, luces, calidad).
+	tresd *tresdEstado
 	db           *brakvoDB
 	// returning/retVal: retorna sin panic. Antes cada llamada pagaba un
 	// panic+recover al retornar; ahora returnStmt marca la bandera,

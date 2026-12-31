@@ -312,6 +312,11 @@ func registerLibs() {
 	libDefs = append(libDefs, &libDef{es: "lienzo", en: "canvas",
 		aliases: []string{"pintar", "dibujo", "dibujar", "graficos", "draw"},
 		make:    makeLienzoModule})
+	// 3D por software en el binario (Etapa B): mismas cuentas que el motor
+	// web, emitiendo polígonos para que el host los pinte.
+	libDefs = append(libDefs, &libDef{es: "tresd", en: "threed",
+		aliases: []string{"3d", "tridimensional", "solido", "solidos", "tres-de"},
+		make:    makeTresdModule})
 	libByName = map[string]*libDef{}
 	for _, def := range libDefs {
 		for _, name := range append([]string{def.es, def.en}, def.aliases...) {

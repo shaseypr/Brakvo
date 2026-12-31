@@ -509,4 +509,66 @@ grupo('tresd: proyección, luz, caras y giro alrededor del centro (Nivel 3)', ()
 
 
 
+grupo('tresd 3.1: sombreado suave, segunda luz, figuras nuevas y personaje articulado', () => {
+  const caras = (r) => r.dibujos.filter((d) => d[0] === 'P');
+  const base = 'usar "lienzo"\nusar "tresd"\n';
+  // el render nuevo gasta más polígonos que el clásico: brillo, borde y sombra
+  const nuevo = Brakvo.runBrakvo(base + 'tresd.ambiente(0.4)\ntresd.brillo(0.5,20)\ntresd.calidad(2)\ntresd.esfera(0,0,0,1,"#41c07a")', { ancho: 360, alto: 640 });
+  const clasico = Brakvo.runBrakvo(base + 'tresd.mejorado(falso)\ntresd.esfera(0,0,0,1,"#41c07a")', { ancho: 360, alto: 640 });
+  assert.equal(nuevo.error, null, 'el render nuevo corre');
+  assert.ok(caras(nuevo).length > caras(clasico).length * 2, 'calidad(2) pinta muchos más cuadros que el clásico');
+  // el brillo especular enciende una cara por encima de su color base
+  const apagado = Brakvo.runBrakvo(base + 'tresd.brillo(0)\ntresd.esfera(0,0,0,1,"#204020")', { ancho: 360, alto: 640 });
+  const conBrillo = Brakvo.runBrakvo(base + 'tresd.brillo(1,12)\ntresd.esfera(0,0,0,1,"#204020")', { ancho: 360, alto: 640 });
+  const maxVerde = (r) => Math.max(...caras(r).map((c) => parseInt(c[2].slice(3, 5), 16)));
+  assert.ok(maxVerde(conBrillo) > maxVerde(apagado) + 20, 'el brillo aclara la cara que mira a la luz');
+  // luz2 agrega luz de relleno: la cara en sombra ya no queda negra
+  const sin2 = Brakvo.runBrakvo(base + 'tresd.ambiente(0)\ntresd.brillo(0)\ntresd.cubo(0,0,0,2,"#808080",0,150,0)', { ancho: 360, alto: 640 });
+  const con2 = Brakvo.runBrakvo(base + 'tresd.ambiente(0)\ntresd.brillo(0)\ntresd.luz2(0.5,0.2,0.9,"#ffffff",1)\ntresd.cubo(0,0,0,2,"#808080",0,150,0)', { ancho: 360, alto: 640 });
+  const suma = (r) => caras(r).reduce((a, c) => a + parseInt(c[2].slice(1, 3), 16), 0);
+  assert.ok(suma(con2) > suma(sin2), 'la segunda luz ilumina lo que la primera deja en sombra');
+  // figuras nuevas: cilindro, cono y toro dibujan caras y no fallan
+  for (const figura of ['tresd.cilindro(0,0,0,1,2,"#41c07a")', 'tresd.cono(0,0,0,1,2,"#f5c451")', 'tresd.toro(0,0,0,1,0.3,"#b06cf0")']) {
+    const r = Brakvo.runBrakvo(base + figura, { ancho: 360, alto: 640 });
+    assert.equal(r.error, null, figura + ' corre');
+    assert.ok(caras(r).length >= 4, figura + ' pinta caras');
+  }
+  // piso: cuadros de dos colores y orden de atrás hacia adelante
+  const piso = Brakvo.runBrakvo(base + 'tresd.inclinar(20)\ntresd.piso(0,10,"#102030",4,"#203040")', { ancho: 360, alto: 640 });
+  assert.equal(piso.error, null, 'el piso corre');
+  assert.equal(caras(piso).length, 16, 'el piso son 4x4 cuadros');
+  const coloresPiso = new Set(caras(piso).map((c) => c[2]));
+  assert.ok(coloresPiso.size >= 2, 'el piso alterna dos colores y la luz los separa: ' + coloresPiso.size);
+  // sombra: un polígono oscuro con transparencia
+  const sombra = Brakvo.runBrakvo(base + 'tresd.sombra(0,0,1,0.5)', { ancho: 360, alto: 640 });
+  assert.equal(caras(sombra).length, 1, 'la sombra es un solo polígono');
+  assert.match(caras(sombra)[0][2], /^#000000[0-9a-f]{2}$/, 'la sombra lleva transparencia: ' + caras(sombra)[0][2]);
+  // personaje: muchas piezas y el paso mueve las piernas
+  const quieto = Brakvo.runBrakvo(base + 'tresd.personaje(0,0,0,1,"#3a7bdd",0)', { ancho: 360, alto: 640 });
+  const andando = Brakvo.runBrakvo(base + 'tresd.personaje(0,0,0,1,"#3a7bdd",90)', { ancho: 360, alto: 640 });
+  assert.equal(quieto.error, null, 'el personaje corre');
+  assert.ok(caras(quieto).length > 30, 'el personaje son muchas piezas: ' + caras(quieto).length);
+  assert.notDeepEqual(caras(quieto)[0][1], caras(andando)[0][1], 'el paso cambia la pose');
+  // la escala del personaje responde
+  const grande = Brakvo.runBrakvo(base + 'tresd.personaje(0,0,0,2,"#3a7bdd",0)', { ancho: 360, alto: 640 });
+  const altoDe = (r) => {
+    const ys = caras(r).flatMap((c) => c[1].filter((_, i) => i % 2 === 1));
+    return Math.max(...ys) - Math.min(...ys);
+  };
+  assert.ok(altoDe(grande) > altoDe(quieto) * 1.7, 'el doble de escala se ve casi el doble de alto');
+  // aristas en modo auto: las cajas llevan borde y las curvas no
+  const autoCaja = Brakvo.runBrakvo(base + 'tresd.cubo(0,0,0,2,"#4a9df8",30,40,0)', { ancho: 360, alto: 640 });
+  const autoCurva = Brakvo.runBrakvo(base + 'tresd.esfera(0,0,0,1,"#4a9df8")', { ancho: 360, alto: 640 });
+  const bordes = (r) => r.dibujos.filter((d) => d[0] === 'l').length;
+  assert.ok(bordes(autoCaja) > 0, 'la caja conserva sus aristas');
+  assert.equal(bordes(autoCurva), caras(autoCurva).length * 4, 'la curva cierra las costuras con su propio color, sin aristas negras');
+  // validaciones
+  mal(base + 'tresd.ambiente(2)', /ambiente: va de 0 a 1/);
+  mal(base + 'tresd.brillo(1.5)', /brillo: va de 0 a 1/);
+  mal(base + 'tresd.calidad(4)', /calidad: va de 1 a 3/);
+  mal(base + 'tresd.niebla(-1)', /la densidad va de 0 a 1/);
+  mal(base + 'tresd.personaje(0,0,0,0,"#3a7bdd")', /la escala va de 0 a 10/);
+  mal(base + 'tresd.toro(0,0,0,1,2,"#b06cf0")', /el grueso va de 0 al radio/);
+});
+
 console.log('\n' + grupos + '/' + grupos + ' grupos de pruebas Librerías Brakvo OK');

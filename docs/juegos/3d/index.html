@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Brakvo 3D — antes y después</title>
+<style>
+:root{color-scheme:dark;--bg:#070a11;--panel:#0f1622;--line:#26323f;--text:#eef4fa;--muted:#9fb0c0;--accent:#afff59;--gold:#ffd166}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{display:flex;align-items:center;gap:10px;padding:14px 16px 6px}
+.logo{width:38px;height:38px;border-radius:10px;background:#fff;display:grid;place-items:center;font:800 20px/1 system-ui;color:#070a11;flex:none}
+h1{font-size:1.05rem;margin:0}
+.sub{color:var(--muted);font-size:.78rem;margin:0}
+main{padding:0 14px 18px;display:flex;flex-direction:column;gap:14px}
+.tarjeta{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px 12px 12px}
+.tarjeta h2{font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;margin:0 0 2px;color:var(--accent)}
+.tarjeta p{margin:0 0 8px;color:var(--muted);font-size:.76rem}
+canvas{display:block;width:100%;border-radius:12px;background:#05070b}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.par .tarjeta{padding:8px 8px 10px}
+.par canvas{aspect-ratio:3/4}
+.par h2{font-size:.68rem}
+.par p{font-size:.68rem;margin-bottom:6px}
+#grande{aspect-ratio:1/1}
+.barra{display:flex;gap:8px;margin-top:10px}
+.barra button{flex:1;background:var(--accent);color:#0b1403;border:0;border-radius:12px;padding:13px 10px;font:800 .95rem system-ui;min-height:48px}
+.barra button.sec{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+#estado{font:600 .72rem var(--mono,monospace);color:var(--muted);text-align:center;margin-top:6px;min-height:1em}
+footer{color:var(--muted);font-size:.72rem;text-align:center;padding:0 16px 18px}
+footer a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">B</div>
+  <div>
+    <h1>Brakvo 3D — antes y después</h1>
+    <p class="sub">El motor 3D del lenguaje, pintado por software · sin instalar nada</p>
+  </div>
+</header>
+<main>
+  <section class="par">
+    <div class="tarjeta">
+      <h2>Antes</h2>
+      <p>Una luz, caras planas.</p>
+      <canvas id="antes"></canvas>
+    </div>
+    <div class="tarjeta">
+      <h2>Ahora</h2>
+      <p>Sombra suave, brillo, 2da luz, niebla.</p>
+      <canvas id="ahora"></canvas>
+    </div>
+  </section>
+  <section class="tarjeta">
+    <h2>El personaje, andando</h2>
+    <p>Brazos y piernas articulados por código, con sombra en el piso.</p>
+    <canvas id="grande"></canvas>
+    <div class="barra">
+      <button id="pausa" type="button">Pausa</button>
+      <button id="girar" class="sec" type="button">Cambiar vista</button>
+    </div>
+    <div id="estado"></div>
+  </section>
+</main>
+<footer>Brakvo — lenguaje creado en Juncos, Puerto Rico · <a href="/">brakvo.pages.dev</a> · <a href="/juegos/">más juegos</a></footer>
+<script src="../../brakvo-engine.js"></script>
+<script src="../../brakvo-lienzo.js"></script>
+<script>var PROGRAMA = "// brakvo:es\n// Brakvo 3D \u2014 antes y despues. Todo lo que se ve lo dibuja el modulo tresd\n// del lenguaje: ni una imagen, ni una libreria, ni WebGL. El host cambia\n// MODO y CUADRO antes de correr el programa.\nusar \"lienzo\"\nusar \"tresd\"\n\nsea MODO = \"despues\"\nsea CUADRO = 0\n\nsea ANCHO = lienzo.ancho()\nsea ALTO = lienzo.alto()\n\n// cielo por bandas: se aclara hacia el horizonte y da aire al fondo\nsea banda = 0\nmientras banda < 26 {\n    sea t = banda / 25\n    lienzo.rect_lleno(0, entero(banda * ALTO / 26), ANCHO, entero(ALTO / 26) + 1, lienzo.color(entero(4 + t * 12), entero(7 + t * 20), entero(14 + t * 34)))\n    banda = banda + 1\n}\n\nsi MODO == \"antes\" {\n    tresd.mejorado(falso)\n    tresd.aristas(verdadero)\n}\n\ntresd.camara(9.6, 580)\ntresd.inclinar(14)\ntresd.ambiente(0.42)\ntresd.brillo(0.5, 20)\ntresd.luz(-0.45, -0.75, 0.6)\n\nsi MODO == \"despues\" {\n    tresd.luz2(-0.7, -0.15, -0.6, \"#3f6fff\", 0.55)\n    tresd.niebla(0.028, \"#0a1020\")\n    tresd.calidad(2)\n}\n\n// piso en cuadros: es lo que hace que el ojo lea la profundidad\ntresd.piso(0, 40, \"#1a2431\", 16, \"#222e3d\")\n\n// sombras blandas: sin esto las figuras parecen flotando\ntresd.sombra(0, 0, 0.95, 0.55)\ntresd.sombra(-3.0, -1.6, 0.85, 0.45)\ntresd.sombra(3.0, -1.6, 0.85, 0.45)\n\n// el personaje camina en el sitio: el paso sale del cuadro\nsea paso = CUADRO * 9\ntresd.personaje(0, 0, 0, 1.3, \"#3a7bdd\", paso, \"#d9a06b\")\n\n// figuras alrededor, girando despacio\nsea giro = CUADRO * 3\ntresd.cubo(-2.7, 0.7, -1.6, 1.4, \"#e5484d\", 0, 28 + giro, 0)\ntresd.esfera(2.7, 0.9, -1.6, 0.9, \"#41c07a\")\ntresd.toro(-2.3, 2.4, -3.4, 0.9, 0.3, \"#b06cf0\", 22, giro, 0)\ntresd.cilindro(2.3, 0.75, -3.6, 0.55, 1.5, \"#f5c451\")\ntresd.cono(2.3, 2.2, -3.6, 0.62, 1.1, \"#ff8a3d\")\n\n// dos columnas y dos cajas delante para que el piso no quede vacio\ntresd.cubo(-1.9, 0.35, 1.7, 0.7, \"#3b4a5e\", 0, 20 + giro, 0)\ntresd.cubo(2.0, 0.3, 2.0, 0.6, \"#3b4a5e\", 0, 12 - giro, 0)\ntresd.cilindro(-3.1, 1.1, 1.4, 0.34, 2.2, \"#2f3d4e\")\ntresd.cilindro(3.1, 1.1, 1.4, 0.34, 2.2, \"#2f3d4e\")\n\ntresd.cubo(-2.1, 0.24, 2.7, 0.48, \"#2b3646\", 0, 35 + giro, 0)\ntresd.cubo(2.3, 0.2, 3.0, 0.4, \"#2b3646\", 0, 18 - giro, 0)\n\nimprimir(\"@FIN|\" + lienzo.cuantos())\n";</script>
+<script>
+(function () {
+  var ANCHO_LOGICO = 360;
+  var cuadro = 0;
+  var corriendo = true;
+  var timer = 0;
+  var vista = 0;
+  var VISTAS = [
+    { camara: 9.6, inclinar: 14 },
+    { camara: 7.2, inclinar: 24 }
+  ];
+
+  function conParametros(src, modo, c) {
+    var v = VISTAS[vista];
+    return src
+      .replace(/^sea MODO = .*$/m, 'sea MODO = ' + JSON.stringify(modo))
+      .replace(/^sea CUADRO = .*$/m, 'sea CUADRO = ' + c)
+      .replace(/^tresd\.camara\(.*\)$/m, 'tresd.camara(' + v.camara + ', 520)')
+      .replace(/^tresd\.inclinar\(.*\)$/m, 'tresd.inclinar(' + v.inclinar + ')');
+  }
+
+  function medidas(canvas) {
+    var caja = canvas.getBoundingClientRect();
+    var alto = ANCHO_LOGICO;
+    if (caja.width > 0 && caja.height > 0) alto = Math.round(ANCHO_LOGICO * (caja.height / caja.width));
+    if (alto < 220) alto = 220;
+    if (alto > 900) alto = 900;
+    return { ancho: ANCHO_LOGICO, alto: alto };
+  }
+
+  function pintar(canvas, modo, c) {
+    var m = medidas(canvas);
+    var r;
+    try {
+      r = BrakvoPlayground.runBrakvo(conParametros(PROGRAMA, modo, c), { ancho: m.ancho, alto: m.alto, cuadro: c });
+    } catch (e) { document.getElementById('estado').textContent = 'Error: ' + e; return; }
+    if (r && r.error) { document.getElementById('estado').textContent = 'Error: ' + r.error; return; }
+    BrakvoLienzo.pintar(canvas, r.dibujos, r.fondo, { ancho: m.ancho, alto: m.alto, sprites: r.sprites });
+    return (r.dibujos || []).length;
+  }
+
+  var antes = document.getElementById('antes');
+  var ahora = document.getElementById('ahora');
+  var grande = document.getElementById('grande');
+  var estado = document.getElementById('estado');
+
+  function comparar() {
+    var a = pintar(antes, 'antes', 6);
+    var b = pintar(ahora, 'despues', 6);
+    window.__comparacion = { antes: a, ahora: b };
+  }
+
+  function paso() {
+    var t0 = (window.performance || Date).now();
+    var n = pintar(grande, 'despues', cuadro);
+    var t1 = (window.performance || Date).now();
+    cuadro = cuadro + 1;
+    window.__anim = { cuadro: cuadro, comandos: n, ms: Math.round((t1 - t0) * 10) / 10 };
+    if (cuadro % 15 === 0) estado.textContent = 'cuadro ' + cuadro + ' · ' + n + ' polígonos · ' + Math.round((t1 - t0) * 10) / 10 + ' ms';
+  }
+
+  function arrancar() {
+    if (timer) return;
+    timer = setInterval(paso, 33);
+  }
+  function parar() {
+    if (!timer) return;
+    clearInterval(timer);
+    timer = 0;
+  }
+
+  document.getElementById('pausa').onclick = function () {
+    corriendo = !corriendo;
+    this.textContent = corriendo ? 'Pausa' : 'Seguir';
+    if (corriendo) arrancar(); else parar();
+  };
+  document.getElementById('girar').onclick = function () {
+    vista = (vista + 1) % VISTAS.length;
+    comparar();
+    paso();
+  };
+
+  comparar();
+  paso();
+  arrancar();
+  window.__listo = true;
+})();
+</script>
+</body>
+</html>

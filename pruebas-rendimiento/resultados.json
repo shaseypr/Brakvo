@@ -1,6 +1,6 @@
 {
-  "fecha": "2026-12-31T18:05:43.442Z",
-  "commit": "94a9636e689fe7e9615abd80a7c47baaa9fe32a8",
+  "fecha": "2026-12-31T18:10:09.120Z",
+  "commit": "cda408ed6f81583c6c05686771ae41e861c4aad7",
   "node": "v22.24.0",
   "plataforma": "linux-x64",
   "maquina": "f112c97e79c7",
@@ -9,46 +9,46 @@
     "bucle-1m": {
       "archivo": "01-bucle-1m.brakvo",
       "esperado": "166666833333",
-      "mediana_ms": 2.357,
+      "mediana_ms": 2.849,
       "corridas_ms": [
-        4.486,
-        2.582,
-        2.357,
-        1.884,
-        1.922
+        4.465,
+        3.193,
+        2.849,
+        2.078,
+        1.87
       ],
-      "anterior_ms": 2.395,
-      "cambio_pct": -1.6,
-      "estado": "OK"
+      "anterior_ms": 2.357,
+      "cambio_pct": 20.9,
+      "estado": "AMARILLO"
     },
     "suma-serie": {
       "archivo": "02-suma-serie.brakvo",
       "esperado": "12.0901461299",
-      "mediana_ms": 12.701,
+      "mediana_ms": 12.47,
       "corridas_ms": [
-        14.567,
-        12.752,
-        12.597,
-        12.701,
-        5.56
+        14.351,
+        12.47,
+        12.346,
+        12.952,
+        5.829
       ],
-      "anterior_ms": 12.835,
-      "cambio_pct": -1,
+      "anterior_ms": 12.701,
+      "cambio_pct": -1.8,
       "estado": "OK"
     },
     "tabla-1000-filas": {
       "archivo": "03-tabla-1000-filas.brakvo",
       "esperado": "1000\n333833500\nfila1000",
-      "mediana_ms": 1.232,
+      "mediana_ms": 1.257,
       "corridas_ms": [
-        1.544,
-        1.232,
-        3.051,
-        1.129,
-        1.124
+        1.519,
+        1.257,
+        2.557,
+        1.18,
+        1.098
       ],
-      "anterior_ms": 1.247,
-      "cambio_pct": -1.2,
+      "anterior_ms": 1.232,
+      "cambio_pct": 2,
       "estado": "OK"
     }
   }

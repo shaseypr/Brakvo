@@ -4641,96 +4641,123 @@ function dibujarMonstruo(ctx, x, y, z, s, color, paso, boca, line) {
   const vaiven = Math.sin(rad);
   const balanceo = Math.cos(rad);
   const piel = color;
-  const placa = sombrear(color, 0.58);
-  const hueso = '#c9b9a0';
+  const cuero = sombrear(color, 0.55);
+  const hueso = '#e2d5b6';
   const m = tresdDe(ctx);
   const seg = 10 * m.calidad;
   const base = y + Math.abs(balanceo) * 0.05 * s;
-  const caderaY = base + 1.08 * s;
+  const caderaY = base + 1.06 * s;
   let n = 0;
   /* El orden manda: el pintor dibuja en el orden de las llamadas, así que
      primero lo de atrás (espinas) y al final lo de adelante (ojos). */
   for (let i = 0; i < 5; i++) {
-    const sy = base + (1.52 + i * 0.2) * s;
+    const sy = base + (1.5 + i * 0.19) * s;
     n += pintarCaras(ctx, carasCono((0.12 - i * 0.013) * s, (0.34 - i * 0.045) * s, 5), hueso, [-64, 0, 0], [x, sy, z - 0.34 * s], line);
   }
   /* piernas digitígradas: muslo al frente, espinilla atrás, pata al frente */
   for (const lado of [-1, 1]) {
     const cadera = [x + lado * 0.33 * s, caderaY, z];
     const a1 = -16 + (lado > 0 ? vaiven : -vaiven) * 24;
-    n += pintarCaras(ctx, carasColganteCil(0.2 * s, 0.54 * s, seg), piel, [a1, 0, 0], cadera, line);
+    n += pintarCaras(ctx, carasColganteCil(0.24 * s, 0.54 * s, seg), piel, [a1, 0, 0], cadera, line);
     const r1 = rotarPunto([0, -0.54 * s, 0], a1, 0, 0);
     const rodilla = [cadera[0] + r1[0], cadera[1] + r1[1], cadera[2] + r1[2]];
-    n += pintarCaras(ctx, carasEsfera(0.19 * s, seg), placa, [0, 0, 0], rodilla, line);
+    n += pintarCaras(ctx, carasEsfera(0.2 * s, seg), piel, [0, 0, 0], rodilla, line);
     const a2 = a1 + 54;
     n += pintarCaras(ctx, carasColganteCil(0.15 * s, 0.5 * s, seg), piel, [a2, 0, 0], rodilla, line);
     const r2 = rotarPunto([0, -0.5 * s, 0], a2, 0, 0);
     const tobillo = [rodilla[0] + r2[0], rodilla[1] + r2[1], rodilla[2] + r2[2]];
-    n += pintarCaras(ctx, carasColgante(0.34 * s, 0.14 * s, 0.46 * s), hueso, [4, 0, 0], tobillo, line);
+    n += pintarCaras(ctx, carasColgante(0.4 * s, 0.17 * s, 0.52 * s), cuero, [4, 0, 0], tobillo, line);
     n += pintarCaras(ctx, carasCono(0.07 * s, 0.18 * s, 5), hueso, [112, 0, 0], [tobillo[0], tobillo[1] - 0.02 * s, tobillo[2] + 0.26 * s], line);
   }
-  /* cadera, vientre y torso */
-  n += pintarCaras(ctx, carasEsfera(0.44 * s, seg), placa, [0, 0, 0], [x, caderaY + 0.04 * s, z], line);
-  n += pintarCaras(ctx, carasEsfera(0.42 * s, seg), piel, [0, 0, 0], [x, base + 1.48 * s, z + 0.06 * s], line);
-  n += pintarCaras(ctx, carasCaja(1.06 * s, 0.62 * s, 0.6 * s), piel, [0, 0, 0], [x, base + 1.94 * s, z], line);
-  /* pectorales: dos esferas grandes que dan el volumen de bestia */
-  for (const lado of [-1, 1]) {
-    n += pintarCaras(ctx, carasEsfera(0.42 * s, seg), piel, [0, 0, 0], [x + lado * 0.3 * s, base + 2.02 * s, z + 0.24 * s], line);
-    n += pintarCaras(ctx, carasEsfera(0.36 * s, seg), placa, [0, 0, 0], [x + lado * 0.74 * s, base + 2.16 * s, z], line);
+  /* cadera, abdomen y placas de los abdominales */
+  n += pintarCaras(ctx, carasEsfera(0.42 * s, seg), cuero, [0, 0, 0], [x, caderaY + 0.04 * s, z], line);
+  n += pintarCaras(ctx, carasCaja(0.66 * s, 0.52 * s, 0.5 * s), piel, [0, 0, 0], [x, base + 1.44 * s, z], line);
+  for (let fila = 0; fila < 3; fila++) {
+    for (const lado of [-1, 1]) {
+      const ancho = (0.13 - fila * 0.01) * s;
+      n += pintarCaras(ctx, carasCaja(ancho, 0.11 * s, 0.06 * s), sombrear(piel, 0.74), [0, 0, lado * 6], [x + lado * 0.11 * s, base + (1.3 + fila * 0.15) * s, z + 0.26 * s], line);
+    }
   }
-  /* brazos largos con garras */
+  /* pecho ancho con dos pectorales marcados */
+  n += pintarCaras(ctx, carasCaja(1.1 * s, 0.62 * s, 0.62 * s), piel, [0, 0, 0], [x, base + 1.95 * s, z], line);
   for (const lado of [-1, 1]) {
-    const hombro = [x + lado * 0.74 * s, base + 2.08 * s, z];
+    n += pintarCaras(ctx, carasEsfera(0.34 * s, seg), piel, [0, 0, 0], [x + lado * 0.29 * s, base + 1.99 * s, z + 0.22 * s], line);
+    /* trapecio: del cuello al hombro */
+    n += pintarCaras(ctx, carasCaja(0.34 * s, 0.16 * s, 0.36 * s), piel, [0, 0, lado * 26], [x + lado * 0.34 * s, base + 2.2 * s, z], line);
+    /* hombrera */
+    n += pintarCaras(ctx, carasEsfera(0.3 * s, seg), cuero, [0, 0, 0], [x + lado * 0.7 * s, base + 2.02 * s, z], line);
+  }
+  /* brazos: manga, bíceps, codo, antebrazo y garras */
+  for (const lado of [-1, 1]) {
+    const hombro = [x + lado * 0.7 * s, base + 1.98 * s, z];
     const b1 = (lado > 0 ? -vaiven : vaiven) * 14 + lado * 8;
-    n += pintarCaras(ctx, carasColganteCil(0.17 * s, 0.68 * s, seg), piel, [b1, 0, lado * -9], hombro, line);
-    const q1 = rotarPunto([0, -0.68 * s, 0], b1, 0, lado * -9);
+    n += pintarCaras(ctx, carasColganteCil(0.18 * s, 0.66 * s, seg), piel, [b1, 0, lado * -9], hombro, line);
+    const medio = rotarPunto([0, -0.3 * s, 0], b1, 0, lado * -9);
+    n += pintarCaras(ctx, carasEsfera(0.19 * s, seg), piel, [0, 0, 0], [hombro[0] + medio[0], hombro[1] + medio[1], hombro[2] + medio[2]], line);
+    const q1 = rotarPunto([0, -0.66 * s, 0], b1, 0, lado * -9);
     const codo = [hombro[0] + q1[0], hombro[1] + q1[1], hombro[2] + q1[2]];
-    n += pintarCaras(ctx, carasEsfera(0.16 * s, seg), placa, [0, 0, 0], codo, line);
+    n += pintarCaras(ctx, carasEsfera(0.16 * s, seg), cuero, [0, 0, 0], codo, line);
     const b2 = b1 - 26;
-    n += pintarCaras(ctx, carasColganteCil(0.15 * s, 0.6 * s, seg), piel, [b2, 0, lado * -6], codo, line);
-    const q2 = rotarPunto([0, -0.6 * s, 0], b2, 0, lado * -6);
+    n += pintarCaras(ctx, carasColganteCil(0.15 * s, 0.58 * s, seg), piel, [b2, 0, lado * -6], codo, line);
+    const q2 = rotarPunto([0, -0.58 * s, 0], b2, 0, lado * -6);
     const mano = [codo[0] + q2[0], codo[1] + q2[1], codo[2] + q2[2]];
-    n += pintarCaras(ctx, carasCaja(0.3 * s, 0.22 * s, 0.32 * s), placa, [b2 * 0.4, 0, 0], mano, line);
+    n += pintarCaras(ctx, carasCaja(0.3 * s, 0.22 * s, 0.32 * s), cuero, [b2 * 0.4, 0, 0], mano, line);
     for (let k = -1; k <= 1; k++) {
       n += pintarCaras(ctx, carasCono(0.05 * s, 0.24 * s, 5), hueso, [204, 0, k * 14], [mano[0] + k * 0.1 * s, mano[1] - 0.1 * s, mano[2] + 0.07 * s], line);
     }
   }
-  /* cuello corto y cabeza metida entre los hombros: así se ve encorvado */
-  const cuelloY = base + 2.3 * s;
-  n += pintarCaras(ctx, carasCilindro(0.24 * s, 0.22 * s, Math.max(6, Math.round(seg / 2))), placa, [0, 0, 0], [x, cuelloY, z + 0.06 * s], line);
-  const cabezaY = base + 2.52 * s;
-  n += pintarCaras(ctx, carasCaja(0.56 * s, 0.46 * s, 0.6 * s), piel, [0, 0, 0], [x, cabezaY, z + 0.1 * s], line);
-  n += pintarCaras(ctx, carasCaja(0.6 * s, 0.14 * s, 0.2 * s), placa, [0, 0, 0], [x, cabezaY + 0.15 * s, z + 0.36 * s], line);
-  const apertura = Math.max(0, Math.min(1, boca)) * 34;
-  n += pintarCaras(ctx, carasCaja(0.42 * s, 0.16 * s, 0.3 * s), '#2a0d0d', [0, 0, 0], [x, cabezaY - 0.12 * s, z + 0.28 * s], line);
-  const quijada = [x, cabezaY - 0.22 * s, z + 0.2 * s];
-  n += pintarCaras(ctx, carasColgante(0.5 * s, 0.22 * s, 0.52 * s), placa, [apertura, 0, 0], quijada, line);
-  for (const lado of [-1, 1]) {
-    n += pintarCaras(ctx, carasCono(0.05 * s, 0.17 * s, 5), hueso, [200 - apertura, 0, 0], [quijada[0] + lado * 0.17 * s, quijada[1] - 0.05 * s, quijada[2] + 0.24 * s], line);
+  /* cuello corto */
+  const cuelloY = base + 2.56 * s;
+  n += pintarCaras(ctx, carasCilindro(0.3 * s, 0.34 * s, Math.max(6, Math.round(seg / 2))), piel, [0, 0, 0], [x, cuelloY, z + 0.02 * s], line);
+  /* cabeza: cráneo, ceño que vuela, pómulos, hocico y quijada */
+  const cabezaY = base + 2.98 * s;
+  const hz = z + 0.1 * s;
+  /* cresta de la coronilla: tres púas cortas que rompen el plano del cráneo */
+  for (let c = -1; c <= 1; c++) {
+    const altoCresta = c === 0 ? 0.26 : 0.17;
+    n += pintarCaras(ctx, carasCono(0.06 * s, altoCresta * s, 5), hueso, [-34, 0, c * 12], [x + c * 0.15 * s, cabezaY + 0.34 * s, hz - 0.02 * s], line);
   }
-  /* cuernos grandes: del cráneo hacia arriba y atrás */
+  /* collar: une la cabeza con los hombros */
+  n += pintarCaras(ctx, carasCaja(0.66 * s, 0.14 * s, 0.56 * s), cuero, [0, 0, 0], [x, base + 2.3 * s, z], line);
+  /* cuernos: se dibujan ANTES del cráneo para que la cabeza tape su nacimiento;
+     salen de los lados de arriba y se abren hacia afuera, sin cruzar la cara */
   for (const lado of [-1, 1]) {
-    /* cuerno en dos tramos: nace arriba y se barre hacia atrás */
-    const b0 = [x + lado * 0.26 * s, cabezaY + 0.18 * s, z + 0.02 * s];
-    const g1 = [-22, 0, lado * -40];
-    n += pintarCaras(ctx, carasCono(0.21 * s, 1.15 * s, 7), hueso, g1, b0, line);
-    const q = rotarPunto([0, 0.5 * s, 0], g1[0], 0, g1[2]);
-    n += pintarCaras(ctx, carasCono(0.1 * s, 0.55 * s, 6), hueso, [-56, 0, lado * -54], [b0[0] + q[0], b0[1] + q[1], b0[2] + q[2]], line);
+    const b0 = [x + lado * 0.18 * s, cabezaY + 0.1 * s, hz - 0.14 * s];
+    const g1 = [-18, 0, lado * -40];
+    n += pintarCaras(ctx, carasCono(0.16 * s, 1.02 * s, 7), hueso, g1, b0, line);
+    const q = rotarPunto([0, 0.46 * s, 0], g1[0], 0, g1[2]);
+    n += pintarCaras(ctx, carasCono(0.1 * s, 0.62 * s, 6), hueso, [-34, 0, lado * -58], [b0[0] + q[0], b0[1] + q[1], b0[2] + q[2]], line);
     /* púa de la hombrera */
-    n += pintarCaras(ctx, carasCono(0.11 * s, 0.34 * s, 6), hueso, [-20, 0, lado * -34], [x + lado * 0.86 * s, base + 2.34 * s, z], line);
-    /* ceja en punta sobre el ojo */
-    n += pintarCaras(ctx, carasCono(0.06 * s, 0.22 * s, 5), hueso, [40, 0, lado * -70], [x + lado * 0.28 * s, cabezaY + 0.16 * s, z + 0.3 * s], line);
+    n += pintarCaras(ctx, carasCono(0.11 * s, 0.34 * s, 6), hueso, [-20, 0, lado * -34], [x + lado * 0.88 * s, base + 2.3 * s, z], line);
   }
-  /* dientes: una hilera arriba y otra abajo, para que la boca se lea */
+  n += pintarCaras(ctx, carasCaja(0.62 * s, 0.42 * s, 0.6 * s), piel, [0, 0, 0], [x, cabezaY, hz], line);
+  n += pintarCaras(ctx, carasCaja(0.44 * s, 0.2 * s, 0.42 * s), piel, [-12, 0, 0], [x, cabezaY + 0.25 * s, hz + 0.04 * s], line);
+  n += pintarCaras(ctx, carasCaja(0.64 * s, 0.12 * s, 0.26 * s), piel, [-8, 0, 0], [x, cabezaY + 0.1 * s, hz + 0.32 * s], line);
+  for (const lado of [-1, 1]) {
+    /* cuenca hundida y pómulo salido: la cara deja de ser un plano */
+    n += pintarCaras(ctx, carasCaja(0.22 * s, 0.16 * s, 0.1 * s), '#150c09', [0, 0, 0], [x + lado * 0.19 * s, cabezaY - 0.02 * s, hz + 0.34 * s], line);
+    n += pintarCaras(ctx, carasCaja(0.18 * s, 0.24 * s, 0.2 * s), piel, [0, 0, lado * 8], [x + lado * 0.31 * s, cabezaY - 0.12 * s, hz + 0.26 * s], line);
+    n += pintarCaras(ctx, carasCono(0.045 * s, 0.17 * s, 5), hueso, [8, 0, lado * -78], [x + lado * 0.37 * s, cabezaY - 0.1 * s, hz + 0.2 * s], line);
+    /* hueso de la mandíbula */
+    n += pintarCaras(ctx, carasCaja(0.1 * s, 0.28 * s, 0.18 * s), piel, [0, 0, 0], [x + lado * 0.24 * s, cabezaY - 0.3 * s, hz + 0.2 * s], line);
+  }
+  n += pintarCaras(ctx, carasCaja(0.13 * s, 0.22 * s, 0.14 * s), piel, [-10, 0, 0], [x, cabezaY + 0.02 * s, hz + 0.37 * s], line);
+  n += pintarCaras(ctx, carasCaja(0.44 * s, 0.24 * s, 0.3 * s), piel, [0, 0, 0], [x, cabezaY - 0.17 * s, hz + 0.44 * s], line);
+  const apertura = Math.max(0, Math.min(1, boca)) * 34;
+  n += pintarCaras(ctx, carasCaja(0.34 * s, 0.14 * s, 0.22 * s), '#2a0d0d', [0, 0, 0], [x, cabezaY - 0.31 * s, hz + 0.42 * s], line);
+  const quijada = [x, cabezaY - 0.35 * s, hz + 0.2 * s];
+  n += pintarCaras(ctx, carasColgante(0.42 * s, 0.22 * s, 0.46 * s), piel, [apertura, 0, 0], quijada, line);
+  n += pintarCaras(ctx, carasCaja(0.3 * s, 0.1 * s, 0.16 * s), piel, [apertura, 0, 0], [x, quijada[1] - 0.12 * s, quijada[2] + 0.26 * s], line);
+  /* dientes: dos hileras */
   for (let k = -2; k <= 2; k++) {
-    n += pintarCaras(ctx, carasCono(0.035 * s, 0.13 * s, 5), hueso, [186, 0, 0], [x + k * 0.08 * s, cabezaY - 0.13 * s, z + 0.4 * s], line);
-    n += pintarCaras(ctx, carasCono(0.03 * s, 0.11 * s, 5), hueso, [180 + apertura, 0, 0], [x + k * 0.08 * s, quijada[1] - 0.02 * s, quijada[2] + 0.28 * s], line);
+    n += pintarCaras(ctx, carasCono(0.03 * s, 0.12 * s, 5), hueso, [186, 0, 0], [x + k * 0.072 * s, cabezaY - 0.27 * s, hz + 0.46 * s], line);
+    n += pintarCaras(ctx, carasCono(0.026 * s, 0.1 * s, 5), hueso, [180 + apertura, 0, 0], [x + k * 0.072 * s, quijada[1] - 0.02 * s, quijada[2] + 0.38 * s], line);
   }
-  /* ojos que brillan, al final, encima de la cara */
+  /* ojos encendidos, al final, dentro de sus cuencas */
   const radio = Math.max(1.6, (0.06 * s * m.focal) / Math.max(0.6, m.cz - z));
   for (const lado of [-1, 1]) {
-    const ojo = proyectar(ctx, [x + lado * 0.15 * s, cabezaY + 0.04 * s, z + 0.4 * s]);
-    lienzoEmpujar(ctx, ['C', ojo[0], ojo[1], radio, '#ffb43a'], line);
+    const ojo = proyectar(ctx, [x + lado * 0.19 * s, cabezaY - 0.02 * s, hz + 0.37 * s]);
+    lienzoEmpujar(ctx, ['C', ojo[0], ojo[1], radio, '#ff9a2e'], line);
     lienzoEmpujar(ctx, ['C', ojo[0], ojo[1], radio * 0.55, '#fff0b8'], line);
   }
   return n;

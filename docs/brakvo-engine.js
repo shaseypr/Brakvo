@@ -3958,7 +3958,10 @@ const EFECTOS_SONIDO = {
   nivel: [['t', 523, 80, 0.3, 'triangle', 0], ['t', 659, 80, 0.3, 'triangle', 80], ['t', 784, 120, 0.3, 'triangle', 160]],
   error: [['t', 220, 130, 0.4, 'sawtooth', 0], ['t', 165, 160, 0.4, 'sawtooth', 130]],
   victoria: [['t', 523, 90, 0.35, 'square', 0], ['t', 659, 90, 0.35, 'square', 90], ['t', 784, 90, 0.35, 'square', 180], ['t', 1047, 200, 0.35, 'square', 270]],
-  derrota: [['t', 392, 140, 0.35, 'sawtooth', 0], ['t', 330, 140, 0.35, 'sawtooth', 140], ['t', 262, 220, 0.35, 'sawtooth', 280]]
+  derrota: [['t', 392, 140, 0.35, 'sawtooth', 0], ['t', 330, 140, 0.35, 'sawtooth', 140], ['t', 262, 220, 0.35, 'sawtooth', 280]],
+  ficha: [['t', 240, 30, 0.3, 'noise', 0], ['t', 1200, 25, 0.18, 'square', 18]],
+  doblar: [['t', 523, 70, 0.32, 'square', 0], ['t', 784, 70, 0.32, 'square', 70], ['t', 1047, 120, 0.32, 'square', 140]],
+  fuego: [['t', 180, 60, 0.25, 'noise', 0], ['t', 720, 90, 0.2, 'sawtooth', 60]]
 };
 function sonidoDe(ctx) {
   if (!ctx.sonido) ctx.sonido = { comandos: [], cursor: 0 };
@@ -4145,6 +4148,18 @@ const LIB_SONIDO_JUGAR = [
         'to_midi: cannot read the note "' + nombre + '". Use "c4", "a#3" or "do4"');
     }
     return midi;
+  }],
+  ['musica', 'music', (ctx, args, line) => {
+    /* Musica de fondo generada por codigo. El host la mantiene sonando entre
+       corridas: el programa solo dice "a este volumen y este ritmo". */
+    needArgs(ctx, 'musica/music', args, 0, 2, line);
+    const vol = args.length > 0 ? sonidoNum(ctx, 'musica: el volumen', args[0], line, 0, 1) : 0.1;
+    const bpm = args.length > 1 ? sonidoNum(ctx, 'musica: los bpm', args[1], line, 40, 200) : 92;
+    return sonidoEmpujar(ctx, ['m', vol, bpm], line);
+  }],
+  ['musica_parar', 'music_stop', (ctx, args, line) => {
+    needArgs(ctx, 'musica_parar/music_stop', args, 0, 0, line);
+    return sonidoEmpujar(ctx, ['mx'], line);
   }],
   ['efectos', 'effects', (ctx, args, line) => {
     needArgs(ctx, 'efectos/effects', args, 0, 0, line);

@@ -55,6 +55,24 @@
     return buffer;
   }
 
+  function tocarEn(destino, hz, ms, vol, forma, cuando) {
+    var c = contexto;
+    if (!c || !destino) return;
+    var dur = Math.max(0.01, ms);
+    var ganancia = c.createGain();
+    ganancia.gain.setValueAtTime(0.0001, cuando);
+    ganancia.gain.linearRampToValueAtTime(vol, cuando + 0.008);
+    ganancia.gain.exponentialRampToValueAtTime(0.0001, cuando + dur);
+    ganancia.connect(destino);
+    var osc = c.createOscillator();
+    osc.type = forma || 'sine';
+    osc.frequency.setValueAtTime(hz, cuando);
+    osc.connect(ganancia);
+    osc.start(cuando);
+    osc.stop(cuando + dur + 0.02);
+    osc.onended = function () { try { ganancia.disconnect(); } catch (e) {} };
+  }
+
   function tocarNota(c, hz, ms, vol, forma, cuando) {
     if (vol <= 0 || ms <= 0) return;
     var dur = ms / 1000;
@@ -97,6 +115,8 @@
       var cmd = comandos[i];
       if (!cmd || !cmd.length) continue;
       if (cmd[0] === 'x') { parar(); return 0; }
+      if (cmd[0] === 'm') { arrancarMusica(c, cmd[1], cmd[2]); continue; }
+      if (cmd[0] === 'mx') { pararMusica(); continue; }
       if (cmd[0] === 'v') {
         maestro.gain.setValueAtTime(Math.max(0, Math.min(1, cmd[1])) * VOLUMEN_BASE, base + cursor / 1000);
         continue;
@@ -124,6 +144,54 @@
     return fin;
   }
 
+  /* ---- musica de fondo ----
+     Va en su propia ganancia y su propio reloj: parar() calla los efectos,
+     no la musica. El motor solo manda ['m', volumen, bpm] una vez por corrida;
+     si el ritmo y el volumen no cambian, no se reinicia. */
+  var musicaGanancia = null;
+  var musicaTimer = null;
+  var musicaClave = '';
+  var musicaPaso = 0;
+  /* Do menor tranquilo: bajo, quinta y arpegio pentatonico. */
+  var MUSICA_BAJO = [0, 0, 5, 7];
+  var MUSICA_ARPEGIO = [12, 15, 19, 24, 19, 15, 12, 7];
+
+  function notaMidi(grado) { return 48 + grado; }
+
+  function pararMusica() {
+    if (musicaTimer) { clearInterval(musicaTimer); musicaTimer = null; }
+    musicaClave = '';
+  }
+
+  function arrancarMusica(c, vol, bpm) {
+    var clave = vol + ':' + bpm;
+    if (musicaTimer && musicaClave === clave) return;
+    pararMusica();
+    if (!musicaGanancia) {
+      musicaGanancia = c.createGain();
+      musicaGanancia.connect(maestro);
+    }
+    musicaGanancia.gain.value = Math.max(0, Math.min(1, vol));
+    musicaClave = clave;
+    musicaPaso = 0;
+    var paso = 60000 / Math.max(40, bpm) / 2;
+    var proximo = c.currentTime + 0.1;
+    musicaTimer = setInterval(function () {
+      if (!contexto) return;
+      /* agenda por delante para que no se oiga el hueco del temporizador */
+      while (proximo < contexto.currentTime + 0.4) {
+        var i = musicaPaso % 8;
+        var bajo = notaMidi(MUSICA_BAJO[Math.floor(musicaPaso / 8) % 4]);
+        tocarEn(musicaGanancia, 110 * Math.pow(2, (bajo - 69) / 12), paso * 1.8 / 1000, 0.5, 'triangle', proximo);
+        var arp = notaMidi(MUSICA_ARPEGIO[i]);
+        tocarEn(musicaGanancia, 440 * Math.pow(2, (arp - 69) / 12), paso * 0.7 / 1000, 0.22, 'sine', proximo);
+        proximo += paso / 1000;
+        musicaPaso++;
+      }
+    }, 120);
+    if (musicaTimer && musicaTimer.unref) musicaTimer.unref();
+  }
+
   function parar() {
     for (var i = 0; i < fuentes.length; i++) {
       try { fuentes[i].stop(0); } catch (e) {}
@@ -139,6 +207,8 @@
     parar: parar,
     hz: hzDeMidi,
     estado: function () { return estado; },
+    musica: function () { return musicaClave; },
+    pararMusica: pararMusica,
     contexto: function () { return contexto; }
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

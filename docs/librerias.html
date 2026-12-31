@@ -389,7 +389,7 @@ function lineaFunciones(mod, en) {
     return String(nombre || '').trim().replace(/_/g, ' ');
   }).filter(Boolean);
   var titulo = (en ? mod.en : mod.es).replace(/-/g, ' ');
-  return nombres.length ? titulo + ': ' + nombres.slice(0, 6).join(', ') + '.' : titulo + '.';
+  return nombres.length ? titulo + ': ' + nombres.slice(0, 3).join(', ') + '.' : titulo + '.';
 }
 function descripcion(mod) {
   if (idioma === 'en') return mod.descEn || lineaFunciones(mod, true);

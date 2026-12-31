@@ -1,51 +1,18 @@
 {
-  "version": "0.4.0-dev.2",
-  "generado": "2026-12-30T23:33:12Z",
+  "producto": "Brakvo CLI nativo",
+  "origen": "Juncos, Puerto Rico",
+  "generado": "2026-12-31T00:03:46Z",
+  "toolchain": "go version go1.27.5 linux/amd64",
+  "nota": "Android = ejecutable Termux/adb, no APK. iOS/TV: PWA/WASM en navegador (firma Apple no es gratis).",
   "binarios": [
-    {
-      "nombre": "brakvo-android-arm64",
-      "sha256": "dc7d2b0e1d71b06648c3eb23020898e0433a1af4eb800a4be306cb3624a795e0",
-      "bytes": 13238272
-    },
-    {
-      "nombre": "brakvo-linux-amd64",
-      "sha256": "35838e994321fc2d81b640fa283975d409af5b3d2fd9fc7e1d61c7b4d9a79e9e",
-      "bytes": 12591104
-    },
-    {
-      "nombre": "brakvo-linux-arm64",
-      "sha256": "c7086e2f42bc3541992a983274ec3d2d2a546f7fc0e57972a1403e6a01ae5495",
-      "bytes": 12320768
-    },
-    {
-      "nombre": "brakvo-macos-arm64",
-      "sha256": "d5f121db1b9a139c5930a7b97fce7105347f4a4970e637e5e2d84961bc4eb0d4",
-      "bytes": 12982530
-    },
-    {
-      "nombre": "brakvo-macos-intel",
-      "sha256": "0fd3674d5239010692b3f2afedf3f90704af97df2c00f062715c6765f58cbb4b",
-      "bytes": 13056112
-    },
-    {
-      "nombre": "brakvo-wasi.wasm",
-      "sha256": "4768334889957b370e2e87d33f18f5dd666f53e6a470d9ca0f2cf0ff73216a46",
-      "bytes": 18386481
-    },
-    {
-      "nombre": "brakvo-windows-amd64.exe",
-      "sha256": "2f7f1ec4194c51b3f3a561221657db76496630e0a92413cdebb462d3a178527c",
-      "bytes": 12841472
-    },
-    {
-      "nombre": "brakvo-windows-arm64.exe",
-      "sha256": "6899005df3dfceb3ad44cafeaca0dbec506dfb357de99fe6c81670a7b0ca5884",
-      "bytes": 12368896
-    },
-    {
-      "nombre": "brakvo.wasm",
-      "sha256": "51974db0471d8d8522db789998adc296eb69db536ab13fb71a63978506c99d46",
-      "bytes": 18216957
-    }
+    {"archivo": "brakvo-windows-amd64.exe", "plataforma": "Windows (64-bit)", "goos": "windows", "goarch": "amd64", "bytes": 14824448, "sha256": "9be1352887d931d4e13649539ce2dde93dbeb29979dec3ef4f784dbd727bf668"},
+    {"archivo": "brakvo-windows-arm64.exe", "plataforma": "Windows ARM", "goos": "windows", "goarch": "arm64", "bytes": 13966848, "sha256": "50bd559aa99ae417274584ad0b934f3920f69c30f839530e8adc3860440837e5"},
+    {"archivo": "brakvo-macos-intel", "plataforma": "macOS Intel", "goos": "darwin", "goarch": "amd64", "bytes": 14770784, "sha256": "d09c055fe941794a385768e2df8c5b18ba31b66aa0033d97544a550b72aa48de"},
+    {"archivo": "brakvo-macos-arm64", "plataforma": "macOS Apple Silicon", "goos": "darwin", "goarch": "arm64", "bytes": 14151058, "sha256": "36b5c2e595c91a6f2fcfaa0bc266e7da534714e4e725461798af4afcbace9ea0"},
+    {"archivo": "brakvo-linux-amd64", "plataforma": "Linux (64-bit)", "goos": "linux", "goarch": "amd64", "bytes": 14520480, "sha256": "13f02b78aefd6a8ccebcb2cd633c3790009e48642ca22793add8ab515bb73ac3"},
+    {"archivo": "brakvo-linux-arm64", "plataforma": "Linux ARM64", "goos": "linux", "goarch": "arm64", "bytes": 13828256, "sha256": "e509f08d685b9d2a79761a812195cf0c7730c0f752ed8a959ed4b5999ec39950"},
+    {"archivo": "brakvo-android-arm64", "plataforma": "Android ARM64 (Termux/adb, no APK)", "goos": "android", "goarch": "arm64", "bytes": 15073574, "sha256": "048b2c8a6d07cb3b46bb0edde1c60cb4fc4c35cb2cf1004bdc7a9417a94a2826"},
+    {"archivo": "brakvo-wasi.wasm", "plataforma": "WASM WASI (Node/wasmtime)", "goos": "wasip1", "goarch": "wasm", "bytes": 21781098, "sha256": "49fd152aeb544b2a04d84be5a896118315ef2d700f2776c3703de935cbf24950"},
+    {"archivo": "brakvo-web.wasm", "plataforma": "WASM web (navegador)", "goos": "js", "goarch": "wasm", "bytes": 21882212, "sha256": "7d511d90bc6fab87fa87b38260e52d33d03d8c55f2b4f4cbe1aa7b68eef26b59"}
   ]
 }

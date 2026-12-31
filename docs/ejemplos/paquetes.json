@@ -2,10 +2,10 @@
  "nombre": "Paquetes Brakvo (registro de librerías)",
  "meta": 1506,
  "total": 1514,
- "listas": 1475,
- "en_camino": 39,
- "como_usar_es": "Solo estado \"listo\" se usa hoy (1,075 módulos; meta 1,506 en construcción). En tu programa: usar \"nombre-del-paquete\" y llama nombre.funcion(...). El campo \"instalar\" de cada paquete en su shard trae la línea exacta.",
- "how_to_use_en": "Only \"listo\" (ready) entries work today (1,075 modules; 1,506 goal in progress). In your program: use \"package-name\" and call name.function(...). Each package \"install\" field in its shard has the exact line.",
+ "listas": 1506,
+ "en_camino": 8,
+ "como_usar_es": "Solo estado \"listo\" se usa hoy (1,506 módulos; meta 1,506 alcanzada; catálogo 1,514 con 8 extras en camino fuera del claim). En tu programa: usar \"nombre-del-paquete\" y llama nombre.funcion(...). El campo \"instalar\" de cada paquete en su shard trae la línea exacta.",
+ "how_to_use_en": "Only \"listo\" (ready) entries work today (1,506 modules; 1,506 goal reached; catalog 1,514 with 8 extras in progress outside the claim). In your program: use \"package-name\" and call name.function(...). Each package \"install\" field in its shard has the exact line.",
  "indice": "https://brakvo.pages.dev/registro/indice.json",
  "categorias": [
   {

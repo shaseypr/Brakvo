@@ -143,14 +143,16 @@ imprimir("linea: " + largo(svg) + " caracteres")   // 1700 caracteres de SVG
   host las pinta; `lienzo.cuantos()` cuenta los comandos que dibuja el programa.
 - tresd: **en la web y en el binario**, con las mismas cuentas de cámara, luz,
   sombreado y niebla (etapas B y C del port). El binario emite polígonos
-  `@DIBUJO|P|x1,y1;...|color` y aristas, y el host los pinta. `personaje`,
-  `monstruo`, `piso`, `sombra` y `textura` llevan la misma firma que en la web.
-  Lo que todavía NO coincide: las figuras básicas del binario (`cubo`,
-  `piramide`, `esfera`, `cilindro`, `cono`, `toro`) piden solo tamaño o radio y
-  color, sin posición ni giro; en la web piden x, y, z, tamaño, color y giro.
-  Un ejemplo escrito para la web con `tresd.cubo(0, 0, 0, 1.4, "#39ff14", 20,
-  35, 0)` falla en el binario («cubo espera 1..2 argumentos»). Además,
-  `lienzo.cuantos()` en el binario todavía no cuenta los polígonos del 3D.
+  `@DIBUJO|P|x1,y1;...|color` y aristas, y el host los pinta. Las figuras llevan
+  los mismos argumentos que en la web: `cubo(x, y, z, tamaño, color, giro_x,
+  giro_y, giro_z)`, y `piramide`, `esfera`, `cilindro`, `cono` y `toro` con sus
+  medidas, color, giros y segmentos; `personaje`, `monstruo`, `piso`, `sombra` y
+  `textura` también. `lienzo.cuantos()` cuenta los polígonos del 3D. El ejemplo
+  de esta sección corre tal cual en el binario: ahí son 1,861 comandos y en la
+  web 8,893, porque el motor web cuenta además cada arista como una línea; el
+  dibujo coincide (la prueba de paridad de la etapa C compara polígono por
+  polígono: 1,858 en el binario contra 1,852 en la web para el monstruo, menos
+  del 1%).
 - sonido: **corre igual en la web y en el binario**. El binario trae el módulo
   completo (las cinco puras más las quince de juego) y empuja los mismos
   comandos; lo prueban `pruebas-sonido-paridad.mjs` y

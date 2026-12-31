@@ -29,7 +29,7 @@ jobs:
           curl -sS -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
             "$api/releases?per_page=60" -o /tmp/releases.json
           id=$(jq -r '[.[] | select(.draft == false) | select([.assets[].name] | index("brakvo-linux-amd64"))][0].id // empty' /tmp/releases.json)
-          tag=$(jq -r '[.[] | select(.draft == false) | select([.assets[].name] | index("brakvo-linux-amd64"))][0].tag_name // empty' /tmp/releases.json)
+          tag=$(jq -r '[.[] | select(.draft == false) | select([.assets[].name] | index("brakvo-linux-amd64"))] | sort_by(.created_at) | reverse | .[0].tag_name // empty' /tmp/releases.json)
           echo "Release con binarios mas nuevo: '$tag' (id $id)"
           if [ -z "$id" ]; then
             echo "No hay ningun release con binarios todavia; no hay nada que marcar."

@@ -8,7 +8,7 @@ const { spawnSync } = require('child_process');
 
 const REPO = 'shaseypr/Brakvo';
 // Si GitHub no responde o no hay release nuevo, se usa esta versión conocida.
-const RESPALDO = 'v0.4.0-dev.4';
+const RESPALDO = 'v0.4.0-dev.6';
 // Nombre exacto del binario dentro del release, por plataforma y arquitectura.
 const BINARIOS = {
   'win32-x64': 'brakvo-windows-amd64.exe',
@@ -59,6 +59,8 @@ async function elegirRelease() {
     });
     if (res.ok) {
       const lista = await res.json();
+      // GitHub no garantiza el orden: el más nuevo es el de created_at mayor.
+      lista.sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || '')));
       for (const rel of lista) {
         if (rel.draft) continue;
         const nombres = (rel.assets || []).map((a) => a.name);

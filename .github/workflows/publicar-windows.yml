@@ -1,0 +1,71 @@
+name: Publicar instalador de Windows en el release
+
+# Compila el .exe en Windows de verdad, arma el instalador (el mismo paquete
+# que la gente descarga: brakvo.exe + Instalar-Brakvo.bat + Brakvo-Facil.html
+# + hola.brakvo + LEEME + LICENSE) y lo pega al release publico.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag del release donde pegar el instalador
+        required: true
+        default: 'v0.4.0-dev.4'
+  push:
+    paths:
+      - '.github/workflows/publicar-windows.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    runs-on: windows-latest
+    env:
+      TAG: ${{ github.event.inputs.tag || 'v0.4.0-dev.4' }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: cli/go.mod
+
+      - name: Compilar brakvo.exe y probarlo
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          cd cli
+          go build -trimpath -ldflags='-s -w' -o ../dist/brakvo.exe .
+          cd ..
+          ./dist/brakvo.exe --version
+          ./dist/brakvo.exe ejecutar ejemplos/01-hola.brakvo
+
+      - name: Armar el instalador
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist/instalador
+          cp instaladores/windows/* dist/instalador/
+          cp instaladores/Brakvo-Facil.html dist/instalador/
+          cp LICENSE dist/instalador/LICENSE.txt
+          cp dist/brakvo.exe dist/instalador/brakvo.exe
+          python - <<'PY'
+          import hashlib, os, zipfile
+          root = 'dist/instalador'
+          out = 'dist/Brakvo-Windows-Instalador.zip'
+          with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
+              for n in sorted(os.listdir(root)):
+                  z.write(os.path.join(root, n), n)
+          data = open(out, 'rb').read()
+          print('ZIP:', out, len(data), 'bytes')
+          print('SHA-256:', hashlib.sha256(data).hexdigest())
+          print('Contenido:', ', '.join(sorted(os.listdir(root))))
+          PY
+
+      - name: Pegarlo al release
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release upload "$TAG" dist/Brakvo-Windows-Instalador.zip --clobber
+          gh release view "$TAG" --json url,assets

@@ -1,0 +1,8 @@
+// Programa fijo de rendimiento (plan A, 30 dic 2026): bucle de 1,000,000 vueltas.
+// Suma solo los múltiplos de 3: con suma simple el motor lo resuelve por fórmula
+// y no se mide el bucle. Salida esperada: 166666833333
+sea s = 0
+para i en 1..=1000000 {
+    si i % 3 == 0 { s += i }
+}
+imprimir(s)

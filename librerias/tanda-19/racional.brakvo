@@ -1,0 +1,261 @@
+// brakvo:es
+// modulo: racional | rational | funciones: crear=create, desde_entero=from_integer, desde_decimal=from_decimal, simplificar=simplify, numerador=numerator, denominador=denominator, sumar=add, restar=subtract, multiplicar=multiply, dividir=divide, comparar=compare, igual=equals, menor_que=less_than, mayor_que=greater_than, negar=negate, reciproco=reciprocal, a_texto=to_text, a_decimal=to_decimal
+// Racional exacto: {"numerador": n, "denominador": d} siempre simplificado,
+// con denominador positivo y cero como 0/1. Nunca pasa por decimal para
+// operar ni comparar: 1/3 + 1/3 + 1/3 es 1/1 exacto, y 1/3 no es 0.333333.
+// Las operaciones aceptan racional o numero suelto en ambos lados; un
+// decimal suelto se lee como esta escrito (0.333333 = 333333/1000000,
+// hasta 15 cifras decimales), no como su aproximacion binaria.
+// Entrada invalida (denominador 0, dividir entre cero, no entero en crear,
+// mapa sin numerador/denominador) retorna nulo; igual retorna falso.
+// a_decimal es la unica salida aproximada y no sirve para comparar.
+
+funcion _mcd(a, b) {
+    sea x = absoluto(a)
+    sea y = absoluto(b)
+    mientras y != 0 {
+        sea resto = x % y
+        x = y
+        y = resto
+    }
+    retorna x
+}
+
+funcion _tiene_clave(mapa, clave) {
+    para k en claves(mapa) {
+        si k == clave { retorna verdadero }
+    }
+    retorna falso
+}
+
+funcion _redondear(x) {
+    si x < 0 { retorna entero(x - 0.5) }
+    retorna entero(x + 0.5)
+}
+
+funcion simplificar(r) {
+    si tipo(r) != "mapa" { retorna nulo }
+    si !_tiene_clave(r, "numerador") || !_tiene_clave(r, "denominador") {
+        retorna nulo
+    }
+    sea n = r["numerador"]
+    sea d = r["denominador"]
+    si tipo(n) != "entero" || tipo(d) != "entero" || d == 0 {
+        retorna nulo
+    }
+    si n == 0 {
+        retorna {"numerador": 0, "denominador": 1}
+    }
+    sea g = _mcd(n, d)
+    sea numerador = entero(n / g)
+    sea denominador = entero(d / g)
+    si denominador < 0 {
+        numerador = -numerador
+        denominador = -denominador
+    }
+    retorna {"numerador": numerador, "denominador": denominador}
+}
+
+funcion crear(n, d) {
+    si tipo(n) != "entero" || tipo(d) != "entero" { retorna nulo }
+    retorna simplificar({"numerador": n, "denominador": d})
+}
+
+funcion desde_entero(n) {
+    retorna crear(n, 1)
+}
+
+funcion desde_decimal(x) {
+    si tipo(x) == "entero" { retorna crear(x, 1) }
+    si tipo(x) != "decimal" { retorna nulo }
+    sea escala = 1
+    mientras escala < 1000000000000000 {
+        sea escalado = x * escala
+        sea redondeado = _redondear(escalado)
+        si absoluto(escalado - redondeado) < 0.000000001 {
+            retorna crear(redondeado, escala)
+        }
+        escala = escala * 10
+    }
+    retorna crear(_redondear(x * escala), escala)
+}
+
+funcion _a_racional(x) {
+    si tipo(x) == "mapa" { retorna simplificar(x) }
+    si tipo(x) == "entero" { retorna crear(x, 1) }
+    si tipo(x) == "decimal" { retorna desde_decimal(x) }
+    retorna nulo
+}
+
+funcion numerador(r) {
+    sea v = _a_racional(r)
+    si v == nulo { retorna nulo }
+    retorna v["numerador"]
+}
+
+funcion denominador(r) {
+    sea v = _a_racional(r)
+    si v == nulo { retorna nulo }
+    retorna v["denominador"]
+}
+
+funcion sumar(a, b) {
+    sea x = _a_racional(a)
+    sea y = _a_racional(b)
+    si x == nulo || y == nulo { retorna nulo }
+    retorna crear(
+        x["numerador"] * y["denominador"] + y["numerador"] * x["denominador"],
+        x["denominador"] * y["denominador"]
+    )
+}
+
+funcion restar(a, b) {
+    sea x = _a_racional(a)
+    sea y = _a_racional(b)
+    si x == nulo || y == nulo { retorna nulo }
+    retorna crear(
+        x["numerador"] * y["denominador"] - y["numerador"] * x["denominador"],
+        x["denominador"] * y["denominador"]
+    )
+}
+
+funcion multiplicar(a, b) {
+    sea x = _a_racional(a)
+    sea y = _a_racional(b)
+    si x == nulo || y == nulo { retorna nulo }
+    retorna crear(
+        x["numerador"] * y["numerador"],
+        x["denominador"] * y["denominador"]
+    )
+}
+
+funcion dividir(a, b) {
+    sea x = _a_racional(a)
+    sea y = _a_racional(b)
+    si x == nulo || y == nulo || y["numerador"] == 0 { retorna nulo }
+    retorna crear(
+        x["numerador"] * y["denominador"],
+        x["denominador"] * y["numerador"]
+    )
+}
+
+funcion comparar(a, b) {
+    sea x = _a_racional(a)
+    sea y = _a_racional(b)
+    si x == nulo || y == nulo { retorna nulo }
+    sea izquierda = x["numerador"] * y["denominador"]
+    sea derecha = y["numerador"] * x["denominador"]
+    si izquierda < derecha { retorna -1 }
+    si izquierda > derecha { retorna 1 }
+    retorna 0
+}
+
+funcion igual(a, b) {
+    sea c = comparar(a, b)
+    si c == nulo { retorna falso }
+    retorna c == 0
+}
+
+funcion menor_que(a, b) {
+    sea c = comparar(a, b)
+    si c == nulo { retorna falso }
+    retorna c < 0
+}
+
+funcion mayor_que(a, b) {
+    sea c = comparar(a, b)
+    si c == nulo { retorna falso }
+    retorna c > 0
+}
+
+funcion negar(r) {
+    sea v = _a_racional(r)
+    si v == nulo { retorna nulo }
+    retorna crear(-v["numerador"], v["denominador"])
+}
+
+funcion reciproco(r) {
+    sea v = _a_racional(r)
+    si v == nulo || v["numerador"] == 0 { retorna nulo }
+    retorna crear(v["denominador"], v["numerador"])
+}
+
+funcion a_texto(r) {
+    sea v = _a_racional(r)
+    si v == nulo { retorna nulo }
+    si v["denominador"] == 1 { retorna texto(v["numerador"]) }
+    retorna texto(v["numerador"]) + "/" + texto(v["denominador"])
+}
+
+funcion a_decimal(r) {
+    sea v = _a_racional(r)
+    si v == nulo { retorna nulo }
+    retorna v["numerador"] / v["denominador"]
+}
+
+sea create = crear
+sea from_integer = desde_entero
+sea from_decimal = desde_decimal
+sea simplify = simplificar
+sea numerator = numerador
+sea denominator = denominador
+sea add = sumar
+sea subtract = restar
+sea multiply = multiplicar
+sea divide = dividir
+sea compare = comparar
+sea equals = igual
+sea less_than = menor_que
+sea greater_than = mayor_que
+sea negate = negar
+sea reciprocal = reciproco
+sea to_text = a_texto
+sea to_decimal = a_decimal
+
+prueba "racional crear y simplificar exacto" {
+    afirma crear(2, 4) == {"numerador": 1, "denominador": 2}
+    afirma crear(6, -8) == {"numerador": -3, "denominador": 4}
+    afirma crear(-6, -8) == {"numerador": 3, "denominador": 4}
+    afirma crear(0, 7) == {"numerador": 0, "denominador": 1}
+    afirma crear(5, 0) == nulo
+    afirma simplificar({"numerador": 10, "denominador": 15}) == {"numerador": 2, "denominador": 3}
+    afirma desde_decimal(0.333333) == {"numerador": 333333, "denominador": 1000000}
+    afirma desde_decimal(-1.25) == {"numerador": -5, "denominador": 4}
+}
+
+prueba "racional operaciones exactas" {
+    afirma sumar(crear(1, 3), sumar(crear(1, 3), crear(1, 3))) == {"numerador": 1, "denominador": 1}
+    afirma sumar(crear(1, 2), crear(1, 3)) == {"numerador": 5, "denominador": 6}
+    afirma restar(crear(1, 2), crear(2, 3)) == {"numerador": -1, "denominador": 6}
+    afirma multiplicar(crear(2, 3), crear(3, 4)) == {"numerador": 1, "denominador": 2}
+    afirma dividir(crear(1, 2), crear(3, 4)) == {"numerador": 2, "denominador": 3}
+    afirma dividir(crear(1, 2), crear(0, 5)) == nulo
+    afirma sumar(crear(1, 2), 1) == {"numerador": 3, "denominador": 2}
+    afirma negar(crear(3, 4)) == {"numerador": -3, "denominador": 4}
+    afirma reciproco(crear(-2, 3)) == {"numerador": -3, "denominador": 2}
+}
+
+prueba "racional comparar y texto" {
+    afirma comparar(crear(1, 3), 0.333333) == 1
+    afirma igual(crear(1, 3), 0.333333) == falso
+    afirma igual(crear(2, 4), crear(1, 2)) == verdadero
+    afirma comparar(crear(1, 3), crear(1, 2)) == -1
+    afirma menor_que(crear(2, 7), crear(1, 3)) == verdadero
+    afirma mayor_que(crear(3, 2), 1.25) == verdadero
+    afirma a_texto(crear(2, 4)) == "1/2"
+    afirma a_texto(sumar(crear(1, 3), sumar(crear(1, 3), crear(1, 3)))) == "1"
+    afirma a_texto(crear(-3, 4)) == "-3/4"
+    afirma a_decimal(crear(1, 4)) == 0.25
+}
+
+prueba "racional alias EN" {
+    afirma create(2, 4) == {"numerador": 1, "denominador": 2}
+    afirma to_text(add(create(1, 3), add(create(1, 3), create(1, 3)))) == "1"
+    afirma compare(create(1, 3), 0.333333) == 1
+    afirma equals(create(1, 3), 0.333333) == falso
+    afirma numerator(simplify({"numerador": 6, "denominador": 8})) == 3
+    afirma denominator(from_decimal(0.5)) == 2
+    afirma subtract(create(3, 4), create(1, 4)) == {"numerador": 1, "denominador": 2}
+    afirma multiply(create(2, 5), create(5, 2)) == {"numerador": 1, "denominador": 1}
+    afirma divide(create(3, 4), create(3, 2)) == {"numerador": 1, "denominador": 2}
+}

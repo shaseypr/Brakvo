@@ -1,5 +1,6 @@
 // Brakvo — una sola compuerta antes de publicar (plan Instinct 30 dic 2026).
-// Corre: conteos desde los datos, pruebas de librerías, ejemplos y go test.
+// Corre: conteos desde los datos, pruebas de librerías, ejemplos, entradas
+// Instinct (D), rendimiento fijo (A; amarillo >10% avisa, no bloquea) y go test.
 // Verde = todo pasa. Rojo = algo falló (incluye Go ausente: no se finge verde).
 import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
@@ -46,7 +47,27 @@ try {
   }
 }
 
-// 4) Pruebas Go (la compuerta de verdad antes de publicar).
+// 4) Entradas Instinct (D): casos de pruebas-entradas/entradas.json en el motor.
+// Rojo si una salida no es la esperada o una caída no trae mensaje claro.
+{
+  const r = spawnSync("node", ["pruebas-entradas/correr.mjs"], { encoding: "utf8", timeout: 120000 });
+  const lineas = (r.stdout || "").trim().split("\n");
+  paso("entradas Instinct (pruebas-entradas/correr.mjs)", r.status === 0, lineas[lineas.length - 2] || "");
+  if (r.status !== 0) console.log((r.stdout || "") + (r.stderr || ""));
+}
+
+// 5) Rendimiento fijo (A): 3 programas, mediana de 5, guarda resultados.json.
+// Amarillo >10% vs anterior se imprime pero no bloquea; rojo solo si un
+// programa se cae o da salida distinta a la esperada.
+{
+  const r = spawnSync("node", ["pruebas-rendimiento/medir.mjs"], { encoding: "utf8", timeout: 180000 });
+  console.log((r.stdout || "").trim());
+  if (r.stderr) console.log(r.stderr);
+  paso("rendimiento fijo (pruebas-rendimiento/medir.mjs)", r.status === 0,
+    /AMARILLO/.test(r.stdout || "") ? "con amarillo(s) >10% vs anterior (aviso, no bloquea)" : "sin amarillo");
+}
+
+// 6) Pruebas Go (la compuerta de verdad antes de publicar).
 {
   const r = spawnSync("go", ["test", "./..."], { cwd: "cli", encoding: "utf8", timeout: 600000 });
   if (r.error && r.error.code === "ENOENT") paso("go test ./...", false, "Go no está en PATH en esta máquina");

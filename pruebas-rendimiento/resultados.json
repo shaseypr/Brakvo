@@ -1,0 +1,54 @@
+{
+  "fecha": "2026-12-31T00:42:53.292Z",
+  "commit": null,
+  "node": "v24.22.1",
+  "plataforma": "linux-x64",
+  "nota": "Mediana de 5 en docs/brakvo-engine.js; comentario distinto por corrida contra la caché de fuente idéntica; 1 calentamiento no contado.",
+  "programas": {
+    "bucle-1m": {
+      "archivo": "01-bucle-1m.brakvo",
+      "esperado": "166666833333",
+      "mediana_ms": 2.318,
+      "corridas_ms": [
+        4.313,
+        2.847,
+        2.318,
+        2.282,
+        2.135
+      ],
+      "anterior_ms": 2.37,
+      "cambio_pct": -2.2,
+      "estado": "OK"
+    },
+    "suma-serie": {
+      "archivo": "02-suma-serie.brakvo",
+      "esperado": "12.0901461299",
+      "mediana_ms": 9.705,
+      "corridas_ms": [
+        14.68,
+        9.637,
+        9.017,
+        11.209,
+        9.705
+      ],
+      "anterior_ms": 8.9,
+      "cambio_pct": 9,
+      "estado": "OK"
+    },
+    "tabla-1000-filas": {
+      "archivo": "03-tabla-1000-filas.brakvo",
+      "esperado": "1000\n333833500\nfila1000",
+      "mediana_ms": 1.275,
+      "corridas_ms": [
+        1.528,
+        1.275,
+        1.172,
+        1.388,
+        1.109
+      ],
+      "anterior_ms": 1.862,
+      "cambio_pct": -31.5,
+      "estado": "OK"
+    }
+  }
+}

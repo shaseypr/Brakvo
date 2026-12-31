@@ -1,0 +1,14 @@
+// Programa fijo de rendimiento (plan A, 30 dic 2026): tabla de 1,000 filas
+// (mapas con id, nombre y cuadrado) y suma de la columna cuadrado.
+// Salida esperada: 1000 / 333833500 / fila1000
+sea filas = []
+para i en 1..=1000 {
+    filas += [{"id": i, "nombre": "fila" + texto(i), "cuadrado": i * i}]
+}
+sea s = 0
+para f en filas {
+    s += f["cuadrado"]
+}
+imprimir(largo(filas))
+imprimir(s)
+imprimir(filas[999]["nombre"])

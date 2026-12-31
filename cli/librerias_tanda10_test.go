@@ -10,8 +10,8 @@ import (
 
 func TestLibreriasTanda10Paridad(t *testing.T) {
 	registerLibs()
-	if len(libDefs) != 1506 {
-		t.Fatalf("catálogo: %d módulos, quiero 1506", len(libDefs))
+	if len(libDefs) != 1508 {
+		t.Fatalf("catálogo: %d módulos, quiero 1508", len(libDefs))
 	}
 	casos := []struct{ es, en, codigoES, codigoEN, esperado string }{
 		{"validador-orcid", "orcid-validator", "imprimir(validador_orcid.formatear(\"0000000218250097\"))", "print(orcid_validator.format(\"0000000218250097\"))", "0000-0002-1825-0097"},

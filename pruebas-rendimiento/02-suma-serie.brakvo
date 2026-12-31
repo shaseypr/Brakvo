@@ -1,0 +1,7 @@
+// Programa fijo de rendimiento (plan A, 30 dic 2026): suma de la serie armónica
+// 1 + 1/2 + ... + 1/100000. Salida esperada: 12.0901461299
+sea s = 0
+para i en 1..=100000 {
+    s += 1 / i
+}
+imprimir(s)

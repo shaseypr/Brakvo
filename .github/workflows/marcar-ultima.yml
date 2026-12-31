@@ -1,0 +1,36 @@
+name: Marcar la ultima version con binarios como release principal
+# GitHub muestra como "latest" el release mas nuevo que NO sea pre-release.
+# Los binarios se publican como pre-release (v0.4.0-dev.N), asi que la
+# pagina /releases/latest se quedaba con el release de npm/vsix y sin
+# binarios. Este trabajo toma el release mas nuevo que SI trae binarios y
+# lo marca como principal, sin volver a compilar nada.
+#
+# Se dispara a mano (workflow_dispatch) o al tocar este archivo, para poder
+# arreglarlo una vez sin cuenta ni token: GitHub Actions usa su propio token.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/marcar-ultima.yml'
+permissions:
+  contents: write
+jobs:
+  marcar:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Buscar el release con binarios y marcarlo como principal
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 60 \
+                 --json tagName,isPrerelease,isDraft,assets \
+                 --jq '[.[] | select(.isDraft == false) | select([.assets[].name] | index("brakvo-linux-amd64"))][0].tagName')
+          if [ -z "$tag" ] || [ "$tag" = "null" ]; then
+            echo "No hay ningun release con binarios todavia."
+            exit 0
+          fi
+          echo "Release con binarios mas nuevo: $tag"
+          gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --prerelease=false --latest
+          gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json tagName,isLatest,isPrerelease,assets --jq '{tag: .tagName, latest: .isLatest, pre: .isPrerelease, binarios: [.assets[].name] | length}'

@@ -920,19 +920,20 @@ func makeTresdModule() *moduleNS {
 					return nil, err
 				}
 			}
+			// piso(y, tamaño, colorA, divisiones, colorB), igual que el motor web
 			if len(args) > 2 {
-				d, err := needNum("piso: las divisiones", args[2], p)
+				if colorA, err = lienzoColor("piso/floor", args[2], p); err != nil {
+					return nil, err
+				}
+			}
+			if len(args) > 3 {
+				d, err := needNum("piso: las divisiones", args[3], p)
 				if err != nil {
 					return nil, err
 				}
 				divisiones = int(d)
 				if divisiones < 1 || divisiones > 60 {
 					return nil, errAt(p, "piso: las divisiones van de 1 a 60", "floor: divisions go from 1 to 60")
-				}
-			}
-			if len(args) > 3 {
-				if colorA, err = lienzoColor("piso/floor", args[3], p); err != nil {
-					return nil, err
 				}
 			}
 			if len(args) > 4 {
@@ -997,6 +998,99 @@ func makeTresdModule() *moduleNS {
 				return nil, err
 			}
 			return nil, nil
+		}},
+		{"personaje", "character", func(in *interp, args []any, p pos) (any, error) {
+			if err := needArgs("personaje/character", args, 5, 7, p); err != nil {
+				return nil, err
+			}
+			x, err := needNum("personaje", args[0], p)
+			if err != nil {
+				return nil, err
+			}
+			y, err := needNum("personaje", args[1], p)
+			if err != nil {
+				return nil, err
+			}
+			z, err := needNum("personaje", args[2], p)
+			if err != nil {
+				return nil, err
+			}
+			s, err := needNum("personaje: la escala", args[3], p)
+			if err != nil {
+				return nil, err
+			}
+			if s <= 0 || s > 10 {
+				return nil, errAt(p, "personaje: la escala va de 0 a 10", "character: scale goes from 0 to 10")
+			}
+			color, err := lienzoColor("personaje/character", args[4], p)
+			if err != nil {
+				return nil, err
+			}
+			paso := 0.0
+			if len(args) > 5 {
+				v, err := needNum("personaje: el paso", args[5], p)
+				if err != nil {
+					return nil, err
+				}
+				paso = v
+			}
+			piel := "#d9a06b"
+			if len(args) > 6 {
+				c, err := lienzoColor("personaje/character", args[6], p)
+				if err != nil {
+					return nil, err
+				}
+				piel = c
+			}
+			return numResult(float64(tresdPersonaje(in, x, y, z, s, color, paso, piel))), nil
+		}},
+		{"monstruo", "monster", func(in *interp, args []any, p pos) (any, error) {
+			if err := needArgs("monstruo/monster", args, 5, 7, p); err != nil {
+				return nil, err
+			}
+			x, err := needNum("monstruo", args[0], p)
+			if err != nil {
+				return nil, err
+			}
+			y, err := needNum("monstruo", args[1], p)
+			if err != nil {
+				return nil, err
+			}
+			z, err := needNum("monstruo", args[2], p)
+			if err != nil {
+				return nil, err
+			}
+			s, err := needNum("monstruo: la escala", args[3], p)
+			if err != nil {
+				return nil, err
+			}
+			if s <= 0 || s > 10 {
+				return nil, errAt(p, "monstruo: la escala va de 0 a 10", "monster: scale goes from 0 to 10")
+			}
+			color, err := lienzoColor("monstruo/monster", args[4], p)
+			if err != nil {
+				return nil, err
+			}
+			paso := 0.0
+			if len(args) > 5 {
+				v, err := needNum("monstruo: el paso", args[5], p)
+				if err != nil {
+					return nil, err
+				}
+				paso = v
+			}
+			boca := 0.0
+			if len(args) > 6 {
+				v, err := needNum("monstruo: la boca", args[6], p)
+				if err != nil {
+					return nil, err
+				}
+				if v < 0 || v > 1 {
+					return nil, errAt(p, "monstruo: la boca va de 0 a 1", "monster: mouth goes from 0 to 1")
+				}
+				boca = v
+			}
+			return numResult(float64(tresdMonstruo(in, x, y, z, s, color, paso, boca))), nil
 		}},
 	}
 

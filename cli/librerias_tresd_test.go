@@ -36,7 +36,7 @@ func TestTresdFiguras(t *testing.T) {
 		{"cilindro", "usar \"tresd\"\ntresd.calidad(1)\ntresd.cilindro(0.4, 1.2, \"#4c8bf5\")", 4, 400},
 		{"cono", "usar \"tresd\"\ntresd.calidad(1)\ntresd.cono(0.5, 1.4, \"verde\")", 4, 400},
 		{"toro", "usar \"tresd\"\ntresd.calidad(1)\ntresd.toro(0.8, 0.25, \"gris\")", 20, 1200},
-		{"piso", "usar \"tresd\"\ntresd.inclinar(20)\ntresd.piso(-1, 24, 8)", 64, 64},
+		{"piso", "usar \"tresd\"\ntresd.inclinar(20)\ntresd.piso(-1, 24, \"#2b2b30\", 8, \"#35353c\")", 64, 64},
 	}
 	for _, c := range casos {
 		salida := correrTresd(t, c.codigo)
@@ -89,5 +89,46 @@ func TestTresdErrores(t *testing.T) {
 		if !strings.Contains(err.Error(), c.esperado) {
 			t.Errorf("%s: error %q no menciona %q", c.nombre, err.Error(), c.esperado)
 		}
+	}
+}
+
+// Paridad con el motor web: la misma escena del monstruo da 1,852 polígonos
+// en el navegador (medido con node y docs/brakvo-engine.js) y 1,858 aquí.
+// La diferencia es redondeo de coma flotante al descartar caras de canto:
+// se exige menos del 1% de diferencia.
+func TestTresdMonstruoParidadWeb(t *testing.T) {
+	escena := "usar \"lienzo\"\nusar \"tresd\"\ntresd.camara(7.2, 310)\ntresd.inclinar(10)\n" +
+		"tresd.ambiente(0.45)\ntresd.luz2(0.78, 0.22, -0.5, \"#ef7a44\", 0.95)\ntresd.textura(0.85)\n" +
+		"tresd.calidad(2)\ntresd.piso(-1.15, 34, \"#3d332b\", 14, \"#4c3f33\")\n" +
+		"tresd.sombra(0, 0, 1.05, 0.7, -1.15)\ntresd.monstruo(0, -1.15, 0, 1.12, \"#7d4534\", 0, 1)"
+	salida := correrTresd(t, escena)
+	caras := contarCaras(salida)
+	const web = 1852
+	dif := caras - web
+	if dif < 0 {
+		dif = -dif
+	}
+	if dif*100 > web {
+		t.Fatalf("monstruo: %d polígonos contra %d del motor web (más de 1%% de diferencia)", caras, web)
+	}
+	// dos ojos con dos capas cada uno
+	if n := strings.Count(salida, "@DIBUJO|C|"); n != 4 {
+		t.Fatalf("monstruo: %d círculos de ojo, quiero 4", n)
+	}
+	// la quijada abierta cambia la escena
+	abierta := correrTresd(t, strings.Replace(escena, "\"#7d4534\", 0, 1)", "\"#7d4534\", 0, 0)", 1))
+	if abierta == salida {
+		t.Fatal("la boca del monstruo no cambia nada")
+	}
+}
+
+func TestTresdPersonaje(t *testing.T) {
+	quieto := correrTresd(t, "usar \"tresd\"\ntresd.personaje(0, 0, 0, 1, \"#4c8bf5\", 0)")
+	caminando := correrTresd(t, "usar \"tresd\"\ntresd.personaje(0, 0, 0, 1, \"#4c8bf5\", 90)")
+	if contarCaras(quieto) == 0 || contarCaras(caminando) == 0 {
+		t.Fatal("el personaje no dibujó nada")
+	}
+	if quieto == caminando {
+		t.Fatal("el paso no movió al personaje")
 	}
 }

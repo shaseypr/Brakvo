@@ -3,9 +3,12 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: Version sin la v inicial
-        required: true
-        default: '0.4.0-dev.2'
+        description: Version sin la v inicial (vacío = la que diga el binario)
+        required: false
+        default: ''
+  push:
+    paths:
+      - '.github/workflows/release.yml'
 permissions:
   contents: write
 jobs:
@@ -26,6 +29,12 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p dist/binarios
+          if [ -z "${VERSION}" ]; then
+            (cd cli && go build -o /tmp/ver .)
+            VERSION=$(/tmp/ver --version | head -1 | awk '{print $2}')
+            echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+            echo "Version leida del binario: $VERSION"
+          fi
           build() { (cd cli && GOOS=$1 GOARCH=$2 CGO_ENABLED=0 go build -trimpath -ldflags='-s -w' -o ../dist/binarios/$3 .); }
           build windows amd64 brakvo-windows-amd64.exe
           build windows arm64 brakvo-windows-arm64.exe

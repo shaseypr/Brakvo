@@ -197,9 +197,8 @@ sigue bajo licencia propietaria de su dueño (ver abajo).
   — qué trae Brakvo de fábrica (textos, listas, mapas, archivos, red, base de
   datos embebida, interfaz y motor de juegos 3D) y cómo usar cada parte, en
   español y en inglés.
-- **Estado real:** **1,475 módulos listos hoy** en español o inglés;
-  **meta 1,506 en construcción** (el registro marca «en camino» lo que
-  todavía no se usa).
+- **Estado real:** **1,506 módulos listos hoy** en español o inglés;
+  **meta 1,506 alcanzada** (catálogo 1,514: 8 extras «en camino» fuera del claim).
 - **Uso libre comercial:** las 25 librerías oficiales estándar de Brakvo son
   GRATIS para usarlas en tus programas propios, incluidos programas
   comerciales y programas que vendas, también compilados con las librerías

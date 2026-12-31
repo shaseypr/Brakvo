@@ -1990,6 +1990,29 @@ func (e *env) set(name string, v any, p pos) error {
 	return errfAt(p, "nombre no declarado: %q (decláralo con sea/let)", "undeclared name: %q (declare it with let/sea)", name)
 }
 
+// setFound asigna en una sola subida por la cadena de entornos y dice si el
+// nombre existía (antes assign hacía get + set: dos subidas por asignación,
+// el costo dominante junto al bucle). Mismos errores que set: constante
+// protegida si existe; si no existe, hecho=false y el llamador decide el
+// mensaje (pista de módulo o no declarado).
+func (e *env) setFound(name string, v any, p pos) (error, bool) {
+	for cur := e; cur != nil; cur = cur.parent {
+		if cur.shared {
+			cur.mu.Lock()
+			err, hecho := cur.setLocal(name, v, p)
+			cur.mu.Unlock()
+			if hecho {
+				return err, true
+			}
+			continue
+		}
+		if err, hecho := cur.setLocal(name, v, p); hecho {
+			return err, true
+		}
+	}
+	return nil, false
+}
+
 // setLocal intenta asignar en este entorno; hecho=false si el nombre no
 // vive aquí y hay que seguir subiendo.
 func (e *env) setLocal(name string, v any, p pos) (error, bool) {
@@ -2103,9 +2126,13 @@ type interp struct {
 	global   *env
 	steps    int
 	maxSteps int
-	depth    int
-	caps     capabilities
-	db       *brakvoDB
+	// proximoLento: valor de steps en que toca la ruta lenta de step
+	// (límite propio o lote compartido, lo que llegue primero). Se
+	// recalcula en stepLento y al activar compartido/clonar tarea.
+	proximoLento int
+	depth        int
+	caps         capabilities
+	db           *brakvoDB
 	// returning/retVal: retorna sin panic. Antes cada llamada pagaba un
 	// panic+recover al retornar; ahora returnStmt marca la bandera,
 	// execBlock/loops la propagan parando, y call() la consume. Solo
@@ -2153,21 +2180,47 @@ func (in *interp) putArgs(buf []any) {
 	in.argFree = append(in.argFree, buf[:0])
 }
 
+// step cuenta un paso. Camino caliente mínimo (incremento + dos chequeos)
+// pa' que el compilador lo inlinee en exec/eval/bucles; los errores y el
+// lote compartido viven en funciones aparte. Mismo conteo y mismo límite.
 func (in *interp) step(p pos) error {
 	in.steps++
+	if in.steps >= in.proximoLento {
+		return in.stepLento(p)
+	}
+	return nil
+}
+
+// stepLento corre solo al llegar al límite propio o a un lote compartido
+// (etapa 3: presupuesto de todas las tareas, sumado por lotes de 1024 pa'
+// no pagar un atómico por paso). Mismo conteo, mismos límites y mismos
+// errores que chequear ambas condiciones en cada paso; al salir recalcula
+// proximoLento. Si el error de límite se captura y se sigue ejecutando,
+// steps ya pasó proximoLento y cada paso nuevo vuelve aquí y re-errora,
+// igual que antes.
+func (in *interp) recalcularProximoLento() {
+	proximo := in.maxSteps + 1
+	if in.shared != nil {
+		if lote := (in.steps &^ (pasosPorLote - 1)) + pasosPorLote; lote < proximo {
+			proximo = lote
+		}
+	}
+	in.proximoLento = proximo
+}
+
+//go:noinline
+func (in *interp) stepLento(p pos) error {
 	if in.steps > in.maxSteps {
 		return errAt(p, "límite de pasos alcanzado (posible bucle infinito)", "step limit reached (possible infinite loop)")
 	}
-	// Etapa 3: con tareas vivas el presupuesto es de todas juntas. Se
-	// suma al contador compartido por lotes de 1024 pa' no pagar un
-	// atómico por paso en el camino caliente. Sin concurrencia (etapa 5)
-	// se sale antes de la máscara: el caso normal no paga nada extra.
+	var err error
 	if in.shared != nil && in.steps&(pasosPorLote-1) == 0 {
 		if in.shared.pasos.Add(pasosPorLote) > int64(in.maxSteps) {
-			return errAt(p, "límite de pasos alcanzado entre todas las tareas (posible bucle infinito)", "step limit reached across all tasks (possible infinite loop)")
+			err = errAt(p, "límite de pasos alcanzado entre todas las tareas (posible bucle infinito)", "step limit reached across all tasks (possible infinite loop)")
 		}
 	}
-	return nil
+	in.recalcularProximoLento()
+	return err
 }
 
 func formatValue(v any) string {
@@ -2920,6 +2973,27 @@ func (in *interp) execFor(st *forStmt, e *env) error {
 			if end-loI > 1_000_000 {
 				return errAt(re.p, "rango demasiado grande", "range too large")
 			}
+			// Vuelta directa sin capas (execForItem/execLoopBody/
+			// execBlockScoped) cuando el entorno se reusa y no hay
+			// romper/continua propios: mismo paso por vuelta, misma
+			// variable por índice (entries[0]) y mismos errores/retorna.
+			if reuse && !st.hasBreakCont {
+				hijo := newEnv(e)
+				hijo.define(st.name, loI, false)
+				for i := loI; i < end; i++ {
+					if err := in.step(st.p); err != nil {
+						return err
+					}
+					hijo.entries[0].v = i
+					if err := in.execBlock(st.body, hijo); err != nil {
+						return err
+					}
+					if in.returning {
+						return nil
+					}
+				}
+				return nil
+			}
 			for i := loI; i < end; i++ {
 				done, err := in.execForItem(st, e, &child, reuse, i)
 				if err != nil {
@@ -2939,6 +3013,23 @@ func (in *interp) execFor(st *forStmt, e *env) error {
 		if loI-end > 1_000_000 {
 			return errAt(re.p, "rango demasiado grande", "range too large")
 		}
+		if reuse && !st.hasBreakCont {
+			hijo := newEnv(e)
+			hijo.define(st.name, loI, false)
+			for i := loI; i > end; i-- {
+				if err := in.step(st.p); err != nil {
+					return err
+				}
+				hijo.entries[0].v = i
+				if err := in.execBlock(st.body, hijo); err != nil {
+					return err
+				}
+				if in.returning {
+					return nil
+				}
+			}
+			return nil
+		}
 		for i := loI; i > end; i-- {
 			done, err := in.execForItem(st, e, &child, reuse, i)
 			if err != nil {
@@ -2957,6 +3048,23 @@ func (in *interp) execFor(st *forStmt, e *env) error {
 	items, err := iterable(iter, st.p)
 	if err != nil {
 		return err
+	}
+	if reuse && !st.hasBreakCont {
+		hijo := newEnv(e)
+		hijo.define(st.name, nil, false)
+		for _, item := range items {
+			if err := in.step(st.p); err != nil {
+				return err
+			}
+			hijo.entries[0].v = item
+			if err := in.execBlock(st.body, hijo); err != nil {
+				return err
+			}
+			if in.returning {
+				return nil
+			}
+		}
+		return nil
 	}
 	for _, item := range items {
 		done, err := in.execForItem(st, e, &child, reuse, item)
@@ -3056,12 +3164,13 @@ func (in *interp) assign(target expr, v any, e *env) error {
 		if t.name == "_" {
 			return nil
 		}
-		if _, ok := e.get(t.name); !ok {
-			if hint := moduleNameHint(t.name, t.p); hint != nil {
-				return hint
-			}
+		if err, hecho := e.setFound(t.name, v, t.p); hecho {
+			return err
 		}
-		return e.set(t.name, v, t.p)
+		if hint := moduleNameHint(t.name, t.p); hint != nil {
+			return hint
+		}
+		return errfAt(t.p, "nombre no declarado: %q (decláralo con sea/let)", "undeclared name: %q (declare it with let/sea)", t.name)
 	case *indexExpr:
 		obj, err := in.eval(t.x, e)
 		if err != nil {
@@ -3148,6 +3257,24 @@ func (in *interp) eval(x expr, e *env) (any, error) {
 		}
 		return sb.String(), nil
 	case *varExpr:
+		// Vía rápida por índice: en un bucle la variable vive en el ámbito
+		// local (la del para) o en el padre (el acumulador). Solo entries
+		// sin compartir; cualquier otra forma cae a get completo, mismo
+		// orden de resolución y mismos errores.
+		if !e.shared && e.vars == nil {
+			for i := range e.entries {
+				if e.entries[i].name == ex.name {
+					return e.entries[i].v, nil
+				}
+			}
+			if p := e.parent; p != nil && !p.shared && p.vars == nil {
+				for i := range p.entries {
+					if p.entries[i].name == ex.name {
+						return p.entries[i].v, nil
+					}
+				}
+			}
+		}
 		if v, ok := e.get(ex.name); ok {
 			return v, nil
 		}
@@ -3791,7 +3918,7 @@ func newInterp(prog *program, out, errOut io.Writer) *interp {
 
 func newInterpCaps(prog *program, out, errOut io.Writer, caps capabilities) *interp {
 	muSalida := &sync.Mutex{}
-	in := &interp{out: &escritorSeguro{out, muSalida}, errOut: &escritorSeguro{errOut, muSalida}, prog: prog, maxSteps: 10_000_000, caps: caps,
+	in := &interp{out: &escritorSeguro{out, muSalida}, errOut: &escritorSeguro{errOut, muSalida}, prog: prog, maxSteps: 10_000_000, proximoLento: 10_000_001, caps: caps,
 		baseDir: caps.baseDir, bundle: caps.bundle}
 	if caps.baseFile != "" {
 		// El archivo principal cuenta en la pila: importarse a sí mismo

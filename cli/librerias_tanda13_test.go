@@ -10,8 +10,8 @@ import (
 
 func TestLibreriasTanda13Paridad(t *testing.T) {
 	registerLibs()
-	if len(libDefs) != 1508 {
-		t.Fatalf("catálogo: %d módulos, quiero 1508", len(libDefs))
+	if len(libDefs) != 1509 {
+		t.Fatalf("catálogo: %d módulos, quiero 1509", len(libDefs))
 	}
 	casos := []struct{ es, en, codigoES, codigoEN, esperado string }{
 		{"material-plata", "silver-material", "imprimir(material_plata.fresnel(1))", "print(silver_material.fresnel(1))", "[0.753, 0.753, 0.753]"},

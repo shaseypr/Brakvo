@@ -1,9 +1,15 @@
 // brakvo:es
-// modulo: graficas-svg | svg-charts | funciones: linea=line,barras=bars,dispersion=scatter,histograma=histogram,escala_lineal=linear_scale,escala_log=log_scale
+// modulo: graficas-svg | svg-charts | funciones: linea=line,barras=bars,dispersion=scatter,histograma=histogram,series=series_chart,etiquetas_puntos=point_labels,pastel=pie,mapa_calor=heatmap,escala_lineal=linear_scale,escala_log=log_scale
 // Graficas SVG como texto, sin dependencias: linea/dispersion toman puntos
 // [[x, y], ...]; barras toma valores y etiquetas; histograma toma valores y
-// numero de cubetas. Todas toman (titulo, etiqueta_x, etiqueta_y, escala) al
-// final; escala es "lineal" o "log" y aplica al eje Y (el X siempre lineal).
+// numero de cubetas. series toma [[nombre, [[x, y], ...]], ...] con dominio
+// compartido y leyenda; etiquetas_puntos toma puntos y una etiqueta por punto
+// (sin etiqueta muestra "(x, y)"); pastel toma valores y etiquetas (negativos
+// cuentan 0, empieza arriba y gira en sentido horario, leyenda con %);
+// mapa_calor toma matriz de filas, etiquetas de columnas y de filas, y la
+// escala tiñe cada celda entre el minimo y el maximo. Las de ejes toman
+// (titulo, etiqueta_x, etiqueta_y, escala) al final; escala es "lineal" o
+// "log" y aplica al eje Y (el X siempre lineal).
 // Lienzo fijo 640x400, area de dibujo x 60..620, y 30..350: el minimo cae en
 // el borde izquierdo/abajo y el maximo en el derecho/arriba, sin relleno.
 // En log el dominio Y arranca en el menor valor positivo; valores <= 0 se
@@ -59,9 +65,7 @@ funcion _escapar(s) {
 funcion _contiene(s, sub) {
     si largo(sub) == 0 { retorna verdadero }
     para i en 0..largo(s) - largo(sub) + 1 {
-        sea igual = verdadero
-        para j en 0..largo(sub) { si s[i + j] != sub[j] { igual = falso } }
-        si igual { retorna verdadero }
+        si s[i..i + largo(sub)] == sub { retorna verdadero }
     }
     retorna falso
 }
@@ -253,10 +257,196 @@ funcion histograma(valores, cubetas, titulo, etiqueta_x, etiqueta_y, escala) {
     retorna s + "</svg>"
 }
 
+// Paleta compartida (se repite si hay mas de 8 series/porciones).
+funcion _color(i) {
+    sea colores = ["#2563eb", "#dc2626", "#059669", "#d97706", "#7c3aed", "#db2777", "#0891b2", "#65a30d"]
+    retorna colores[i % 8]
+}
+// Lienzo sin ejes, para pastel y mapa de calor.
+funcion _lienzo(titulo) {
+    sea s = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"640\" height=\"400\" viewBox=\"0 0 640 400\" font-family=\"sans-serif\" role=\"img\">"
+    s = s + "<title>" + _escapar(titulo) + "</title>"
+    s = s + "<rect x=\"0\" y=\"0\" width=\"640\" height=\"400\" fill=\"#ffffff\"/>"
+    s = s + "<text x=\"340\" y=\"20\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#111827\">" + _escapar(titulo) + "</text>"
+    retorna s
+}
+
+funcion series(conjuntos, titulo, etiqueta_x, etiqueta_y, escala) {
+    sea xs = []
+    sea ys = []
+    para conjunto en conjuntos {
+        para p en conjunto[1] { agregar(xs, p[0]) agregar(ys, p[1]) }
+    }
+    sea dx = _dominio(xs, "lineal")
+    sea dy = _dominio(ys, escala)
+    sea s = _marco(titulo, etiqueta_x, etiqueta_y, dx[0], dx[1], dy[0], dy[1], escala, verdadero)
+    para i en 0..largo(conjuntos) {
+        sea puntos = conjuntos[i][1]
+        si largo(puntos) > 0 {
+            sea pts = ""
+            para j en 0..largo(puntos) {
+                si j > 0 { pts = pts + " " }
+                pts = pts + _fmt(_pos_x(puntos[j][0], dx[0], dx[1])) + "," + _fmt(_pos_y(puntos[j][1], dy[0], dy[1], escala))
+            }
+            s = s + "<polyline points=\"" + pts + "\" fill=\"none\" stroke=\"" + _color(i) + "\" stroke-width=\"2.5\"/>"
+            para p en puntos {
+                s = s + "<circle cx=\"" + _fmt(_pos_x(p[0], dx[0], dx[1])) + "\" cy=\"" + _fmt(_pos_y(p[1], dy[0], dy[1], escala)) + "\" r=\"3\" fill=\"" + _color(i) + "\"/>"
+            }
+        }
+    }
+    si largo(conjuntos) > 0 {
+        s = s + "<rect x=\"64\" y=\"36\" width=\"160\" height=\"" + (12 + largo(conjuntos) * 20) + "\" fill=\"#ffffff\" fill-opacity=\"0.85\" stroke=\"#e5e7eb\"/>"
+        para i en 0..largo(conjuntos) {
+            s = s + "<rect x=\"70\" y=\"" + (42 + i * 20) + "\" width=\"18\" height=\"4\" fill=\"" + _color(i) + "\"/>"
+            s = s + "<text x=\"94\" y=\"" + (48 + i * 20) + "\" font-size=\"11\" fill=\"#111827\">" + _escapar(conjuntos[i][0]) + "</text>"
+        }
+    }
+    retorna s + "</svg>"
+}
+
+funcion etiquetas_puntos(puntos, etiquetas, titulo, etiqueta_x, etiqueta_y, escala) {
+    sea dx = _dominio(_columna(puntos, 0), "lineal")
+    sea dy = _dominio(_columna(puntos, 1), escala)
+    sea s = _marco(titulo, etiqueta_x, etiqueta_y, dx[0], dx[1], dy[0], dy[1], escala, verdadero)
+    para i en 0..largo(puntos) {
+        sea px = _pos_x(puntos[i][0], dx[0], dx[1])
+        sea py = _pos_y(puntos[i][1], dy[0], dy[1], escala)
+        sea rotulo = "(" + _num(puntos[i][0]) + ", " + _num(puntos[i][1]) + ")"
+        si i < largo(etiquetas) && etiquetas[i] != "" { rotulo = etiquetas[i] }
+        sea tx = px + 8
+        sea ancla = "start"
+        si px > 520 { tx = px - 8 ancla = "end" }
+        sea ty = py - 8
+        si py < 50 { ty = py + 18 }
+        s = s + "<circle cx=\"" + _fmt(px) + "\" cy=\"" + _fmt(py) + "\" r=\"4\" fill=\"#2563eb\" fill-opacity=\"0.75\"/>"
+        s = s + "<text x=\"" + _fmt(tx) + "\" y=\"" + _fmt(ty) + "\" text-anchor=\"" + ancla + "\" font-size=\"11\" fill=\"#111827\">" + _escapar(rotulo) + "</text>"
+    }
+    retorna s + "</svg>"
+}
+
+// Seno/coseno por serie de Taylor, sin dependencias (angulo en radianes).
+funcion _reducir(a) {
+    mientras a > 3.141592653589793 { a = a - 6.283185307179586 }
+    mientras a < -3.141592653589793 { a = a + 6.283185307179586 }
+    retorna a
+}
+funcion _seno(a) {
+    sea x = _reducir(a)
+    sea termino = x
+    sea suma = 0
+    para i en 0..12 {
+        suma = suma + termino
+        termino = -termino * x * x / ((2 * i + 2) * (2 * i + 3))
+    }
+    retorna suma
+}
+funcion _coseno(a) {
+    sea x = _reducir(a)
+    sea termino = 1
+    sea suma = 0
+    para i en 0..12 {
+        suma = suma + termino
+        termino = -termino * x * x / ((2 * i + 1) * (2 * i + 2))
+    }
+    retorna suma
+}
+
+funcion pastel(valores, etiquetas, titulo) {
+    sea s = _lienzo(titulo)
+    sea total = 0
+    para v en valores { si v > 0 { total = total + v } }
+    si total <= 0 {
+        s = s + "<circle cx=\"230\" cy=\"210\" r=\"140\" fill=\"#e5e7eb\"/>"
+        s = s + "<text x=\"230\" y=\"214\" text-anchor=\"middle\" font-size=\"13\" fill=\"#374151\">sin datos</text>"
+        retorna s + "</svg>"
+    }
+    sea acumulado = 0
+    para i en 0..largo(valores) {
+        sea v = valores[i]
+        si v < 0 { v = 0 }
+        sea fraccion = v / total
+        si fraccion >= 1 {
+            s = s + "<circle cx=\"230.00\" cy=\"210.00\" r=\"140.00\" fill=\"" + _color(i) + "\"/>"
+        } sino si fraccion > 0 {
+            sea a1 = -1.5707963267948966 + 6.283185307179586 * acumulado
+            sea a2 = a1 + 6.283185307179586 * fraccion
+            sea x1 = 230 + 140 * _coseno(a1)
+            sea y1 = 210 + 140 * _seno(a1)
+            sea x2 = 230 + 140 * _coseno(a2)
+            sea y2 = 210 + 140 * _seno(a2)
+            sea arco = 0
+            si fraccion > 0.5 { arco = 1 }
+            s = s + "<path d=\"M 230.00,210.00 L " + _fmt(x1) + "," + _fmt(y1) + " A 140.00,140.00 0 " + arco + " 1 " + _fmt(x2) + "," + _fmt(y2) + " Z\" fill=\"" + _color(i) + "\" stroke=\"#ffffff\" stroke-width=\"1\"/>"
+        }
+        acumulado = acumulado + fraccion
+        sea rotulo = "" + i
+        si i < largo(etiquetas) { rotulo = etiquetas[i] }
+        s = s + "<rect x=\"410\" y=\"" + (100 + i * 28) + "\" width=\"14\" height=\"14\" fill=\"" + _color(i) + "\"/>"
+        s = s + "<text x=\"432\" y=\"" + (112 + i * 28) + "\" font-size=\"12\" fill=\"#111827\">" + _escapar(rotulo) + " " + _num(100 * fraccion) + "%</text>"
+    }
+    retorna s + "</svg>"
+}
+
+funcion _hex2(n) {
+    sea digitos = "0123456789abcdef"
+    retorna digitos[entero(n / 16)] + digitos[n % 16]
+}
+// Color de celda: t=0 claro #eff6ff, t=1 oscuro #1d4ed8.
+funcion _tinte(t) {
+    sea r = entero(239 + (29 - 239) * t)
+    sea g = entero(246 + (78 - 246) * t)
+    sea b = entero(255 + (216 - 255) * t)
+    retorna "#" + _hex2(r) + _hex2(g) + _hex2(b)
+}
+
+funcion mapa_calor(matriz, etiquetas_columnas, etiquetas_filas, titulo, escala) {
+    sea s = _lienzo(titulo)
+    sea filas = largo(matriz)
+    sea columnas = 0
+    si filas > 0 { columnas = largo(matriz[0]) }
+    si filas == 0 || columnas == 0 {
+        s = s + "<text x=\"340\" y=\"210\" text-anchor=\"middle\" font-size=\"13\" fill=\"#374151\">sin datos</text>"
+        retorna s + "</svg>"
+    }
+    sea todos = []
+    para fila en matriz { para v en fila { agregar(todos, v) } }
+    sea dominio = _dominio(todos, escala)
+    sea ancho = 560 / columnas
+    sea alto = 320 / filas
+    para i en 0..filas {
+        para j en 0..columnas {
+            sea v = matriz[i][j]
+            sea t = escala_lineal(v, dominio[0], dominio[1], 0, 1)
+            si _es_log(escala) { t = escala_log(v, dominio[0], dominio[1], 0, 1) }
+            sea x = 60 + j * ancho
+            sea y = 30 + i * alto
+            s = s + "<rect x=\"" + _fmt(x) + "\" y=\"" + _fmt(y) + "\" width=\"" + _fmt(ancho) + "\" height=\"" + _fmt(alto) + "\" fill=\"" + _tinte(t) + "\" stroke=\"#ffffff\" stroke-width=\"1\"/>"
+            sea tinta = "#111827"
+            si t > 0.6 { tinta = "#ffffff" }
+            s = s + "<text x=\"" + _fmt(x + ancho / 2) + "\" y=\"" + _fmt(y + alto / 2 + 4) + "\" text-anchor=\"middle\" font-size=\"11\" fill=\"" + tinta + "\">" + _num(v) + "</text>"
+        }
+        sea rotulo_fila = "" + i
+        si i < largo(etiquetas_filas) { rotulo_fila = etiquetas_filas[i] }
+        s = s + "<text x=\"52\" y=\"" + _fmt(30 + i * alto + alto / 2 + 4) + "\" text-anchor=\"end\" font-size=\"11\" fill=\"#374151\">" + _escapar(rotulo_fila) + "</text>"
+    }
+    para j en 0..columnas {
+        sea rotulo_columna = "" + j
+        si j < largo(etiquetas_columnas) { rotulo_columna = etiquetas_columnas[j] }
+        s = s + "<text x=\"" + _fmt(60 + j * ancho + ancho / 2) + "\" y=\"368\" text-anchor=\"middle\" font-size=\"11\" fill=\"#374151\">" + _escapar(rotulo_columna) + "</text>"
+    }
+    s = s + "<text x=\"60\" y=\"392\" font-size=\"11\" fill=\"#374151\">" + _num(dominio[0]) + "</text>"
+    s = s + "<text x=\"620\" y=\"392\" text-anchor=\"end\" font-size=\"11\" fill=\"#374151\">" + _num(dominio[1]) + "</text>"
+    retorna s + "</svg>"
+}
+
 sea line = linea
 sea bars = barras
 sea scatter = dispersion
 sea histogram = histograma
+sea series_chart = series
+sea point_labels = etiquetas_puntos
+sea pie = pastel
+sea heatmap = mapa_calor
 sea linear_scale = escala_lineal
 sea log_scale = escala_log
 
@@ -313,4 +503,47 @@ prueba "graficas-svg" {
     afirma _contiene(bars([3], ["a"], "T", "X", "Y", "linear"), ">a<")
     afirma _contiene(scatter([[1, 2]], "T", "X", "Y", "linear"), "circle")
     afirma _contiene(histogram([1, 2, 3], 3, "T", "X", "Y", "linear"), "<rect")
+    // Series: dominio compartido 0..10, cada una en su color, con leyenda.
+    sea sr = series([["A", [[0, 0], [10, 10]]], ["B & mas", [[0, 10], [10, 0]]]], "Series", "X", "Y", "lineal")
+    afirma _contiene(sr, "<polyline points=\"60.00,350.00 620.00,30.00\" fill=\"none\" stroke=\"#2563eb\"")
+    afirma _contiene(sr, "<polyline points=\"60.00,30.00 620.00,350.00\" fill=\"none\" stroke=\"#dc2626\"")
+    afirma _contiene(sr, "<rect x=\"70\" y=\"42\" width=\"18\" height=\"4\" fill=\"#2563eb\"/>")
+    afirma _contiene(sr, ">A<")
+    afirma _contiene(sr, ">B &amp; mas<")
+    // Etiquetas de puntos: la de la esquina va a la derecha/abajo del punto,
+    // la de arriba a la derecha se ancla al final y baja para no salirse.
+    sea ep = etiquetas_puntos([[0, 0], [10, 10]], ["inicio &", "fin"], "Puntos", "X", "Y", "lineal")
+    afirma _contiene(ep, "cx=\"60.00\" cy=\"350.00\"")
+    afirma _contiene(ep, "<text x=\"68.00\" y=\"342.00\" text-anchor=\"start\" font-size=\"11\" fill=\"#111827\">inicio &amp;</text>")
+    afirma _contiene(ep, "<text x=\"612.00\" y=\"48.00\" text-anchor=\"end\" font-size=\"11\" fill=\"#111827\">fin</text>")
+    // Sin etiqueta se rotula el par (x, y).
+    afirma _contiene(etiquetas_puntos([[0, 0], [10, 10]], [], "P", "X", "Y", "lineal"), ">(0, 0)<")
+    // Pastel [3, 1]: 75% desde arriba en sentido horario hasta la izquierda
+    // (arco grande), 25% de vuelta arriba; leyenda con porcientos.
+    sea pa = pastel([3, 1], ["a", "b"], "Pastel")
+    afirma _contiene(pa, "<path d=\"M 230.00,210.00 L 230.00,70.00 A 140.00,140.00 0 1 1 90.00,210.00 Z\" fill=\"#2563eb\"")
+    afirma _contiene(pa, "<path d=\"M 230.00,210.00 L 90.00,210.00 A 140.00,140.00 0 0 1 230.00,70.00 Z\" fill=\"#dc2626\"")
+    afirma _contiene(pa, ">a 75%<")
+    afirma _contiene(pa, ">b 25%<")
+    // Pastel de una sola porcion: circulo completo; sin total: sin datos.
+    afirma _contiene(pastel([5], ["todo"], "Uno"), "<circle cx=\"230.00\" cy=\"210.00\" r=\"140.00\" fill=\"#2563eb\"/>")
+    afirma _contiene(pastel([5], ["todo"], "Uno"), ">todo 100%<")
+    afirma _contiene(pastel([0, -2], ["a", "b"], "Cero"), "sin datos")
+    // Mapa de calor [0, 10]: minimo claro a la izquierda, maximo oscuro.
+    sea mc = mapa_calor([[0, 10]], ["a", "b"], ["fila"], "Calor", "lineal")
+    afirma _contiene(mc, "<rect x=\"60.00\" y=\"30.00\" width=\"280.00\" height=\"320.00\" fill=\"#eff6ff\"")
+    afirma _contiene(mc, "<rect x=\"340.00\" y=\"30.00\" width=\"280.00\" height=\"320.00\" fill=\"#1d4ed8\"")
+    afirma _contiene(mc, ">fila<")
+    afirma _contiene(mc, ">a<")
+    afirma _contiene(mc, ">10<")
+    // Mapa de calor log [1, 10, 100]: el 10 es la mitad del recorrido, tinte
+    // intermedio exacto entre el claro y el oscuro.
+    sea mcl = mapa_calor([[1, 10, 100]], ["a", "b", "c"], ["f"], "Calor log", "log")
+    afirma _contiene(mcl, "fill=\"#86a2eb\"")
+    afirma _contiene(mapa_calor([], [], [], "Vacio", "lineal"), "sin datos")
+    // Alias en ingles de las formas nuevas.
+    afirma _contiene(series_chart([["A", [[0, 0], [1, 1]]]], "T", "X", "Y", "linear"), ">A<")
+    afirma _contiene(point_labels([[0, 0], [1, 1]], ["p", "q"], "T", "X", "Y", "linear"), ">p<")
+    afirma _contiene(pie([1, 1], ["a", "b"], "T"), ">a 50%<")
+    afirma _contiene(heatmap([[1]], ["a"], ["f"], "T", "linear"), ">a<")
 }

@@ -11,8 +11,8 @@ import (
 
 func TestLibreriasTanda15Paridad(t *testing.T) {
 	registerLibs()
-	if len(libDefs) != 1508 {
-		t.Fatalf("catálogo: %d módulos, quiero 1508", len(libDefs))
+	if len(libDefs) != 1509 {
+		t.Fatalf("catálogo: %d módulos, quiero 1509", len(libDefs))
 	}
 	casos := []struct{ es, en, codigoES, codigoEN, esperado string }{
 		{"acorde-do-mayor", "c-major-chord", "imprimir(acorde_do_mayor.notas())", "print(c_major_chord.notes())", "[\"Do\", \"Mi\", \"Sol\"]"},

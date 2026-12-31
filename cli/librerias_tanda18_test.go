@@ -6,12 +6,12 @@ import (
 	"testing"
 )
 
-// Tanda-18 (31 módulos, prioridad 1476-1508): paridad ES/EN en CLI y
-// catálogo exacto 1508. Los 8 extras del catálogo quedan fuera.
+// Tanda-18 (31 módulos, prioridad 1476-1509): paridad ES/EN en CLI y
+// catálogo exacto 1509. Los 8 extras del catálogo quedan fuera.
 func TestLibreriasTanda18Paridad(t *testing.T) {
 	registerLibs()
-	if len(libDefs) != 1508 {
-		t.Fatalf("catálogo: %d módulos, quiero 1508", len(libDefs))
+	if len(libDefs) != 1509 {
+		t.Fatalf("catálogo: %d módulos, quiero 1509", len(libDefs))
 	}
 	casos := []struct{ es, en, codigoES, codigoEN string }{
 		{es: "cocina-sustituciones", en: "ingredient-substitutions", codigoES: "imprimir(cocina_sustituciones.sustituto(\"huevo\"))", codigoEN: "print(ingredient_substitutions.substitute(\"huevo\"))"},

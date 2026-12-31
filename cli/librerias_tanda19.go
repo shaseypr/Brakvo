@@ -219,11 +219,17 @@ sea to_text = a_texto
 sea to_decimal = a_decimal
 `},
 	{es: "graficas-svg", en: "svg-charts", aliases: []string{"graficas_svg", "svg_charts"}, fuente: `// brakvo:es
-// modulo: graficas-svg | svg-charts | funciones: linea=line,barras=bars,dispersion=scatter,histograma=histogram,escala_lineal=linear_scale,escala_log=log_scale
+// modulo: graficas-svg | svg-charts | funciones: linea=line,barras=bars,dispersion=scatter,histograma=histogram,series=series_chart,etiquetas_puntos=point_labels,pastel=pie,mapa_calor=heatmap,escala_lineal=linear_scale,escala_log=log_scale
 // Graficas SVG como texto, sin dependencias: linea/dispersion toman puntos
 // [[x, y], ...]; barras toma valores y etiquetas; histograma toma valores y
-// numero de cubetas. Todas toman (titulo, etiqueta_x, etiqueta_y, escala) al
-// final; escala es "lineal" o "log" y aplica al eje Y (el X siempre lineal).
+// numero de cubetas. series toma [[nombre, [[x, y], ...]], ...] con dominio
+// compartido y leyenda; etiquetas_puntos toma puntos y una etiqueta por punto
+// (sin etiqueta muestra "(x, y)"); pastel toma valores y etiquetas (negativos
+// cuentan 0, empieza arriba y gira en sentido horario, leyenda con %);
+// mapa_calor toma matriz de filas, etiquetas de columnas y de filas, y la
+// escala tiñe cada celda entre el minimo y el maximo. Las de ejes toman
+// (titulo, etiqueta_x, etiqueta_y, escala) al final; escala es "lineal" o
+// "log" y aplica al eje Y (el X siempre lineal).
 // Lienzo fijo 640x400, area de dibujo x 60..620, y 30..350: el minimo cae en
 // el borde izquierdo/abajo y el maximo en el derecho/arriba, sin relleno.
 // En log el dominio Y arranca en el menor valor positivo; valores <= 0 se
@@ -279,9 +285,7 @@ funcion _escapar(s) {
 funcion _contiene(s, sub) {
     si largo(sub) == 0 { retorna verdadero }
     para i en 0..largo(s) - largo(sub) + 1 {
-        sea igual = verdadero
-        para j en 0..largo(sub) { si s[i + j] != sub[j] { igual = falso } }
-        si igual { retorna verdadero }
+        si s[i..i + largo(sub)] == sub { retorna verdadero }
     }
     retorna falso
 }
@@ -473,11 +477,806 @@ funcion histograma(valores, cubetas, titulo, etiqueta_x, etiqueta_y, escala) {
     retorna s + "</svg>"
 }
 
+// Paleta compartida (se repite si hay mas de 8 series/porciones).
+funcion _color(i) {
+    sea colores = ["#2563eb", "#dc2626", "#059669", "#d97706", "#7c3aed", "#db2777", "#0891b2", "#65a30d"]
+    retorna colores[i % 8]
+}
+// Lienzo sin ejes, para pastel y mapa de calor.
+funcion _lienzo(titulo) {
+    sea s = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"640\" height=\"400\" viewBox=\"0 0 640 400\" font-family=\"sans-serif\" role=\"img\">"
+    s = s + "<title>" + _escapar(titulo) + "</title>"
+    s = s + "<rect x=\"0\" y=\"0\" width=\"640\" height=\"400\" fill=\"#ffffff\"/>"
+    s = s + "<text x=\"340\" y=\"20\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#111827\">" + _escapar(titulo) + "</text>"
+    retorna s
+}
+
+funcion series(conjuntos, titulo, etiqueta_x, etiqueta_y, escala) {
+    sea xs = []
+    sea ys = []
+    para conjunto en conjuntos {
+        para p en conjunto[1] { agregar(xs, p[0]) agregar(ys, p[1]) }
+    }
+    sea dx = _dominio(xs, "lineal")
+    sea dy = _dominio(ys, escala)
+    sea s = _marco(titulo, etiqueta_x, etiqueta_y, dx[0], dx[1], dy[0], dy[1], escala, verdadero)
+    para i en 0..largo(conjuntos) {
+        sea puntos = conjuntos[i][1]
+        si largo(puntos) > 0 {
+            sea pts = ""
+            para j en 0..largo(puntos) {
+                si j > 0 { pts = pts + " " }
+                pts = pts + _fmt(_pos_x(puntos[j][0], dx[0], dx[1])) + "," + _fmt(_pos_y(puntos[j][1], dy[0], dy[1], escala))
+            }
+            s = s + "<polyline points=\"" + pts + "\" fill=\"none\" stroke=\"" + _color(i) + "\" stroke-width=\"2.5\"/>"
+            para p en puntos {
+                s = s + "<circle cx=\"" + _fmt(_pos_x(p[0], dx[0], dx[1])) + "\" cy=\"" + _fmt(_pos_y(p[1], dy[0], dy[1], escala)) + "\" r=\"3\" fill=\"" + _color(i) + "\"/>"
+            }
+        }
+    }
+    si largo(conjuntos) > 0 {
+        s = s + "<rect x=\"64\" y=\"36\" width=\"160\" height=\"" + (12 + largo(conjuntos) * 20) + "\" fill=\"#ffffff\" fill-opacity=\"0.85\" stroke=\"#e5e7eb\"/>"
+        para i en 0..largo(conjuntos) {
+            s = s + "<rect x=\"70\" y=\"" + (42 + i * 20) + "\" width=\"18\" height=\"4\" fill=\"" + _color(i) + "\"/>"
+            s = s + "<text x=\"94\" y=\"" + (48 + i * 20) + "\" font-size=\"11\" fill=\"#111827\">" + _escapar(conjuntos[i][0]) + "</text>"
+        }
+    }
+    retorna s + "</svg>"
+}
+
+funcion etiquetas_puntos(puntos, etiquetas, titulo, etiqueta_x, etiqueta_y, escala) {
+    sea dx = _dominio(_columna(puntos, 0), "lineal")
+    sea dy = _dominio(_columna(puntos, 1), escala)
+    sea s = _marco(titulo, etiqueta_x, etiqueta_y, dx[0], dx[1], dy[0], dy[1], escala, verdadero)
+    para i en 0..largo(puntos) {
+        sea px = _pos_x(puntos[i][0], dx[0], dx[1])
+        sea py = _pos_y(puntos[i][1], dy[0], dy[1], escala)
+        sea rotulo = "(" + _num(puntos[i][0]) + ", " + _num(puntos[i][1]) + ")"
+        si i < largo(etiquetas) && etiquetas[i] != "" { rotulo = etiquetas[i] }
+        sea tx = px + 8
+        sea ancla = "start"
+        si px > 520 { tx = px - 8 ancla = "end" }
+        sea ty = py - 8
+        si py < 50 { ty = py + 18 }
+        s = s + "<circle cx=\"" + _fmt(px) + "\" cy=\"" + _fmt(py) + "\" r=\"4\" fill=\"#2563eb\" fill-opacity=\"0.75\"/>"
+        s = s + "<text x=\"" + _fmt(tx) + "\" y=\"" + _fmt(ty) + "\" text-anchor=\"" + ancla + "\" font-size=\"11\" fill=\"#111827\">" + _escapar(rotulo) + "</text>"
+    }
+    retorna s + "</svg>"
+}
+
+// Seno/coseno por serie de Taylor, sin dependencias (angulo en radianes).
+funcion _reducir(a) {
+    mientras a > 3.141592653589793 { a = a - 6.283185307179586 }
+    mientras a < -3.141592653589793 { a = a + 6.283185307179586 }
+    retorna a
+}
+funcion _seno(a) {
+    sea x = _reducir(a)
+    sea termino = x
+    sea suma = 0
+    para i en 0..12 {
+        suma = suma + termino
+        termino = -termino * x * x / ((2 * i + 2) * (2 * i + 3))
+    }
+    retorna suma
+}
+funcion _coseno(a) {
+    sea x = _reducir(a)
+    sea termino = 1
+    sea suma = 0
+    para i en 0..12 {
+        suma = suma + termino
+        termino = -termino * x * x / ((2 * i + 1) * (2 * i + 2))
+    }
+    retorna suma
+}
+
+funcion pastel(valores, etiquetas, titulo) {
+    sea s = _lienzo(titulo)
+    sea total = 0
+    para v en valores { si v > 0 { total = total + v } }
+    si total <= 0 {
+        s = s + "<circle cx=\"230\" cy=\"210\" r=\"140\" fill=\"#e5e7eb\"/>"
+        s = s + "<text x=\"230\" y=\"214\" text-anchor=\"middle\" font-size=\"13\" fill=\"#374151\">sin datos</text>"
+        retorna s + "</svg>"
+    }
+    sea acumulado = 0
+    para i en 0..largo(valores) {
+        sea v = valores[i]
+        si v < 0 { v = 0 }
+        sea fraccion = v / total
+        si fraccion >= 1 {
+            s = s + "<circle cx=\"230.00\" cy=\"210.00\" r=\"140.00\" fill=\"" + _color(i) + "\"/>"
+        } sino si fraccion > 0 {
+            sea a1 = -1.5707963267948966 + 6.283185307179586 * acumulado
+            sea a2 = a1 + 6.283185307179586 * fraccion
+            sea x1 = 230 + 140 * _coseno(a1)
+            sea y1 = 210 + 140 * _seno(a1)
+            sea x2 = 230 + 140 * _coseno(a2)
+            sea y2 = 210 + 140 * _seno(a2)
+            sea arco = 0
+            si fraccion > 0.5 { arco = 1 }
+            s = s + "<path d=\"M 230.00,210.00 L " + _fmt(x1) + "," + _fmt(y1) + " A 140.00,140.00 0 " + arco + " 1 " + _fmt(x2) + "," + _fmt(y2) + " Z\" fill=\"" + _color(i) + "\" stroke=\"#ffffff\" stroke-width=\"1\"/>"
+        }
+        acumulado = acumulado + fraccion
+        sea rotulo = "" + i
+        si i < largo(etiquetas) { rotulo = etiquetas[i] }
+        s = s + "<rect x=\"410\" y=\"" + (100 + i * 28) + "\" width=\"14\" height=\"14\" fill=\"" + _color(i) + "\"/>"
+        s = s + "<text x=\"432\" y=\"" + (112 + i * 28) + "\" font-size=\"12\" fill=\"#111827\">" + _escapar(rotulo) + " " + _num(100 * fraccion) + "%</text>"
+    }
+    retorna s + "</svg>"
+}
+
+funcion _hex2(n) {
+    sea digitos = "0123456789abcdef"
+    retorna digitos[entero(n / 16)] + digitos[n % 16]
+}
+// Color de celda: t=0 claro #eff6ff, t=1 oscuro #1d4ed8.
+funcion _tinte(t) {
+    sea r = entero(239 + (29 - 239) * t)
+    sea g = entero(246 + (78 - 246) * t)
+    sea b = entero(255 + (216 - 255) * t)
+    retorna "#" + _hex2(r) + _hex2(g) + _hex2(b)
+}
+
+funcion mapa_calor(matriz, etiquetas_columnas, etiquetas_filas, titulo, escala) {
+    sea s = _lienzo(titulo)
+    sea filas = largo(matriz)
+    sea columnas = 0
+    si filas > 0 { columnas = largo(matriz[0]) }
+    si filas == 0 || columnas == 0 {
+        s = s + "<text x=\"340\" y=\"210\" text-anchor=\"middle\" font-size=\"13\" fill=\"#374151\">sin datos</text>"
+        retorna s + "</svg>"
+    }
+    sea todos = []
+    para fila en matriz { para v en fila { agregar(todos, v) } }
+    sea dominio = _dominio(todos, escala)
+    sea ancho = 560 / columnas
+    sea alto = 320 / filas
+    para i en 0..filas {
+        para j en 0..columnas {
+            sea v = matriz[i][j]
+            sea t = escala_lineal(v, dominio[0], dominio[1], 0, 1)
+            si _es_log(escala) { t = escala_log(v, dominio[0], dominio[1], 0, 1) }
+            sea x = 60 + j * ancho
+            sea y = 30 + i * alto
+            s = s + "<rect x=\"" + _fmt(x) + "\" y=\"" + _fmt(y) + "\" width=\"" + _fmt(ancho) + "\" height=\"" + _fmt(alto) + "\" fill=\"" + _tinte(t) + "\" stroke=\"#ffffff\" stroke-width=\"1\"/>"
+            sea tinta = "#111827"
+            si t > 0.6 { tinta = "#ffffff" }
+            s = s + "<text x=\"" + _fmt(x + ancho / 2) + "\" y=\"" + _fmt(y + alto / 2 + 4) + "\" text-anchor=\"middle\" font-size=\"11\" fill=\"" + tinta + "\">" + _num(v) + "</text>"
+        }
+        sea rotulo_fila = "" + i
+        si i < largo(etiquetas_filas) { rotulo_fila = etiquetas_filas[i] }
+        s = s + "<text x=\"52\" y=\"" + _fmt(30 + i * alto + alto / 2 + 4) + "\" text-anchor=\"end\" font-size=\"11\" fill=\"#374151\">" + _escapar(rotulo_fila) + "</text>"
+    }
+    para j en 0..columnas {
+        sea rotulo_columna = "" + j
+        si j < largo(etiquetas_columnas) { rotulo_columna = etiquetas_columnas[j] }
+        s = s + "<text x=\"" + _fmt(60 + j * ancho + ancho / 2) + "\" y=\"368\" text-anchor=\"middle\" font-size=\"11\" fill=\"#374151\">" + _escapar(rotulo_columna) + "</text>"
+    }
+    s = s + "<text x=\"60\" y=\"392\" font-size=\"11\" fill=\"#374151\">" + _num(dominio[0]) + "</text>"
+    s = s + "<text x=\"620\" y=\"392\" text-anchor=\"end\" font-size=\"11\" fill=\"#374151\">" + _num(dominio[1]) + "</text>"
+    retorna s + "</svg>"
+}
+
 sea line = linea
 sea bars = barras
 sea scatter = dispersion
 sea histogram = histograma
+sea series_chart = series
+sea point_labels = etiquetas_puntos
+sea pie = pastel
+sea heatmap = mapa_calor
 sea linear_scale = escala_lineal
 sea log_scale = escala_log
+`},
+	{es: "enteros-grandes", en: "big-integers", aliases: []string{"enteros_grandes", "big_integers"}, fuente: `// brakvo:es
+// modulo: enteros-grandes | big-integers | funciones: crear=create, desde_texto=from_text, a_texto=to_text, sumar=add, restar=subtract, multiplicar=multiply, dividir=divide, resto=remainder, comparar=compare, igual=equals, negar=negate, absoluto=absolute, potencia=power, factorial=factorial, binomial=binomial, es_primo=is_prime
+// Entero grande exacto de precision arbitraria:
+// {"signo": -1|0|1, "digitos": [d0, d1, ...]} en base 10000000 (10^7),
+// digito menos significativo primero, cada digito 0..9999999, sin ceros
+// sobrantes arriba; el cero es {"signo": 0, "digitos": [0]}. La base es
+// 10^7 y no 10^9 porque el producto de dos digitos (hasta ~10^14) mas el
+// acarreo tiene que caber exacto en un entero seguro (< 2^53); con 10^9
+// desbordaria. Nunca pasa por decimal: factorial(100) sale exacto con sus
+// 158 digitos y potencia(2, 63) es 9223372036854775808, no 9.223e18.
+// Las operaciones aceptan entero grande o entero suelto en ambos lados.
+// dividir trunca hacia cero y resto lleva el signo del dividendo, igual
+// que / y % con enteros comunes: dividir(-7, 2) es -3, resto(-7, 2) es -1.
+// Entrada invalida (texto no numerico, dividir entre cero, exponente
+// negativo, mapa mal formado) retorna nulo; igual retorna falso.
+// es_primo es Miller-Rabin fuerte: con las primeras 13 bases primas
+// (2..41) es determinista (exacto) por debajo de
+// 3317044064679887385961981; por encima usa la base 2 y es primo
+// probable fuerte, para caber en el limite de pasos
+// del motor web incluso con 2^127-1, que da verdadero.
+
+funcion _base() { retorna 10000000 }
+
+funcion _ceros(n) {
+    sea r = []
+    para i en 0..n { agregar(r, 0) }
+    retorna r
+}
+
+funcion _copiar(d) {
+    sea r = []
+    para i en 0..largo(d) { agregar(r, d[i]) }
+    retorna r
+}
+
+funcion _recortar(d) {
+    sea n = largo(d)
+    mientras n > 1 && d[n - 1] == 0 { n = n - 1 }
+    sea r = []
+    para i en 0..n { agregar(r, d[i]) }
+    retorna r
+}
+
+funcion _hacer(signo, digitos) {
+    sea d = _recortar(digitos)
+    si largo(d) == 1 && d[0] == 0 {
+        retorna {"signo": 0, "digitos": [0]}
+    }
+    retorna {"signo": signo, "digitos": d}
+}
+
+funcion _tiene_clave(mapa, clave) {
+    para k en claves(mapa) {
+        si k == clave { retorna verdadero }
+    }
+    retorna falso
+}
+
+// Valida y normaliza un mapa; cualquier desviacion retorna nulo.
+funcion _validar(x) {
+    si tipo(x) != "mapa" { retorna nulo }
+    si !_tiene_clave(x, "signo") || !_tiene_clave(x, "digitos") {
+        retorna nulo
+    }
+    sea signo = x["signo"]
+    sea digitos = x["digitos"]
+    si tipo(signo) != "entero" || tipo(digitos) != "lista" {
+        retorna nulo
+    }
+    si signo != -1 && signo != 0 && signo != 1 { retorna nulo }
+    si largo(digitos) == 0 { retorna nulo }
+    para i en 0..largo(digitos) {
+        sea d = digitos[i]
+        si tipo(d) != "entero" || d < 0 || d >= _base() { retorna nulo }
+    }
+    sea v = _hacer(signo, digitos)
+    si signo == 0 && v["signo"] != 0 { retorna nulo }
+    si signo != 0 && v["signo"] == 0 { retorna nulo }
+    retorna v
+}
+
+funcion crear(n) {
+    si tipo(n) == "mapa" { retorna _validar(n) }
+    si tipo(n) != "entero" { retorna nulo }
+    si n == 0 { retorna {"signo": 0, "digitos": [0]} }
+    sea signo = 1
+    sea x = n
+    si x < 0 { signo = -1 x = -x }
+    sea digitos = []
+    mientras x > 0 {
+        sea d = x % _base()
+        agregar(digitos, d)
+        x = entero((x - d) / _base())
+    }
+    retorna {"signo": signo, "digitos": digitos}
+}
+
+funcion _a_grande(x) {
+    si tipo(x) == "mapa" { retorna _validar(x) }
+    si tipo(x) == "entero" { retorna crear(x) }
+    retorna nulo
+}
+
+// Entero comun equivalente si cabe comodo (< 10^14); si no, nulo.
+funcion _a_nativo(x) {
+    sea v = _a_grande(x)
+    si v == nulo { retorna nulo }
+    sea d = v["digitos"]
+    si largo(d) > 2 { retorna nulo }
+    sea n = d[0]
+    si largo(d) == 2 { n = n + d[1] * _base() }
+    retorna v["signo"] * n
+}
+
+funcion desde_texto(s) {
+    si tipo(s) != "texto" { retorna nulo }
+    sea inicio = 0
+    sea fin = largo(s)
+    mientras inicio < fin && s[inicio] == " " { inicio = inicio + 1 }
+    mientras fin > inicio && s[fin - 1] == " " { fin = fin - 1 }
+    si inicio >= fin { retorna nulo }
+    sea signo = 1
+    si s[inicio] == "-" { signo = -1 inicio = inicio + 1 }
+    sino si s[inicio] == "+" { inicio = inicio + 1 }
+    si inicio >= fin { retorna nulo }
+    para i en inicio..fin {
+        sea c = s[i]
+        si c < "0" || c > "9" { retorna nulo }
+    }
+    // Grupos de 7 cifras desde la derecha = digitos en base 10^7.
+    sea digitos = []
+    sea pos = fin
+    mientras pos > inicio {
+        sea desde = pos - 7
+        si desde < inicio { desde = inicio }
+        sea valor = 0
+        para i en desde..pos {
+            valor = valor * 10 + _cifra(s[i])
+        }
+        agregar(digitos, valor)
+        pos = desde
+    }
+    retorna _hacer(signo, digitos)
+}
+
+funcion _cifra(c) {
+    si c == "0" { retorna 0 }
+    si c == "1" { retorna 1 }
+    si c == "2" { retorna 2 }
+    si c == "3" { retorna 3 }
+    si c == "4" { retorna 4 }
+    si c == "5" { retorna 5 }
+    si c == "6" { retorna 6 }
+    si c == "7" { retorna 7 }
+    si c == "8" { retorna 8 }
+    retorna 9
+}
+
+funcion _rellenar7(d) {
+    sea t = texto(d)
+    mientras largo(t) < 7 { t = "0" + t }
+    retorna t
+}
+
+funcion a_texto(x) {
+    sea v = _a_grande(x)
+    si v == nulo { retorna nulo }
+    sea d = v["digitos"]
+    sea salida = texto(d[largo(d) - 1])
+    sea i = largo(d) - 2
+    mientras i >= 0 {
+        salida = salida + _rellenar7(d[i])
+        i = i - 1
+    }
+    si v["signo"] < 0 { retorna "-" + salida }
+    retorna salida
+}
+
+// ---- Magnitudes (listas de digitos sin signo) ----
+
+funcion _cmp_mag(a, b) {
+    si largo(a) != largo(b) {
+        si largo(a) < largo(b) { retorna -1 }
+        retorna 1
+    }
+    sea i = largo(a) - 1
+    mientras i >= 0 {
+        si a[i] != b[i] {
+            si a[i] < b[i] { retorna -1 }
+            retorna 1
+        }
+        i = i - 1
+    }
+    retorna 0
+}
+
+funcion _sumar_mag(a, b) {
+    sea n = largo(a)
+    si largo(b) > n { n = largo(b) }
+    sea r = _ceros(n + 1)
+    sea acarreo = 0
+    para i en 0..n {
+        sea t = acarreo
+        si i < largo(a) { t = t + a[i] }
+        si i < largo(b) { t = t + b[i] }
+        si t >= _base() { t = t - _base() acarreo = 1 }
+        sino { acarreo = 0 }
+        r[i] = t
+    }
+    r[n] = acarreo
+    retorna _recortar(r)
+}
+
+// Requiere a >= b.
+funcion _restar_mag(a, b) {
+    sea r = _ceros(largo(a))
+    sea prestamo = 0
+    para i en 0..largo(a) {
+        sea t = a[i] - prestamo
+        si i < largo(b) { t = t - b[i] }
+        si t < 0 { t = t + _base() prestamo = 1 }
+        sino { prestamo = 0 }
+        r[i] = t
+    }
+    retorna _recortar(r)
+}
+
+funcion _mul_mag(a, b) {
+    si (largo(a) == 1 && a[0] == 0) || (largo(b) == 1 && b[0] == 0) {
+        retorna [0]
+    }
+    sea na = largo(a)
+    sea nb = largo(b)
+    sea r = _ceros(na + nb)
+    para i en 0..na {
+        sea acarreo = 0
+        sea ai = a[i]
+        para j en 0..nb {
+            // t < 10^7 + (10^7-1)^2 + 10^7 < 2^53: exacto siempre.
+            sea t = r[i + j] + ai * b[j] + acarreo
+            sea d = t % 10000000
+            r[i + j] = d
+            acarreo = entero((t - d) / 10000000)
+        }
+        r[i + nb] = r[i + nb] + acarreo
+    }
+    retorna _recortar(r)
+}
+
+// Cuadrado aprovechando simetria: a[i]*a[j] con i<j cuenta doble.
+// t < 10^7 + 2*(10^7-1)^2 + acarreo < 2^53: exacto siempre.
+funcion _cuadrado_mag(a) {
+    sea n = largo(a)
+    si n == 1 && a[0] == 0 { retorna [0] }
+    sea r = _ceros(2 * n)
+    para i en 0..n {
+        sea acarreo = 0
+        sea ai = a[i]
+        para j en i..n {
+            sea t = r[i + j] + acarreo
+            si j == i { t = t + ai * ai }
+            sino { t = t + 2 * ai * a[j] }
+            sea d = t % 10000000
+            r[i + j] = d
+            acarreo = entero((t - d) / 10000000)
+        }
+        r[i + n] = r[i + n] + acarreo
+    }
+    retorna _recortar(r)
+}
+
+// k entero >= 0 cualquiera; si k >= base se pasa a multiplicacion plena.
+funcion _mul_pequeno(d, k) {
+    si k == 0 { retorna [0] }
+    si k >= _base() { retorna _mul_mag(d, crear(k)["digitos"]) }
+    sea nd = largo(d)
+    sea r = _ceros(nd + 1)
+    sea acarreo = 0
+    para i en 0..nd {
+        sea t = d[i] * k + acarreo
+        sea dig = t % 10000000
+        r[i] = dig
+        acarreo = entero((t - dig) / 10000000)
+    }
+    r[largo(d)] = acarreo
+    retorna _recortar(r)
+}
+
+// Retorna [cociente_digitos, resto_entero]; k entre 1 y base-1.
+funcion _div_pequeno(d, k) {
+    sea r = _ceros(largo(d))
+    sea resto = 0
+    sea i = largo(d) - 1
+    mientras i >= 0 {
+        sea cur = resto * 10000000 + d[i]
+        sea q = entero(cur / k)
+        mientras (q + 1) * k <= cur { q = q + 1 }
+        mientras q * k > cur { q = q - 1 }
+        r[i] = q
+        resto = cur - q * k
+        i = i - 1
+    }
+    retorna [_recortar(r), resto]
+}
+
+// Division larga normalizada (Knuth D simplificado): el cociente de
+// prueba sale de los dos digitos altos y se corrige bajando mientras
+// divisor*qhat supere el segmento; con normalizacion corrige 0-2 veces.
+funcion _divmod_mag(u, v) {
+    si _cmp_mag(u, v) < 0 { retorna [[0], _copiar(u)] }
+    si largo(v) == 1 {
+        sea par = _div_pequeno(u, v[0])
+        retorna [par[0], [par[1]]]
+    }
+    sea n = largo(v)
+    sea m = largo(u) - n
+    sea d = entero(_base() / (v[n - 1] + 1))
+    sea un = _mul_pequeno(u, d)
+    sea vn = _mul_pequeno(v, d)
+    mientras largo(un) < m + n + 1 { agregar(un, 0) }
+    sea q = _ceros(m + 1)
+    sea j = m
+    mientras j >= 0 {
+        sea numer = un[j + n] * 10000000 + un[j + n - 1]
+        sea qhat = entero(numer / vn[n - 1])
+        si qhat >= 10000000 { qhat = 9999999 }
+        sea prod = _mul_pequeno(vn, qhat)
+        mientras largo(prod) < n + 1 { agregar(prod, 0) }
+        mientras qhat > 0 && _supera_segmento(prod, un, j, n) {
+            qhat = qhat - 1
+            prod = _mul_pequeno(vn, qhat)
+            mientras largo(prod) < n + 1 { agregar(prod, 0) }
+        }
+        sea prestamo = 0
+        para i en 0..n + 1 {
+            sea t = un[j + i] - prestamo - prod[i]
+            si t < 0 { t = t + 10000000 prestamo = 1 }
+            sino { prestamo = 0 }
+            un[j + i] = t
+        }
+        q[j] = qhat
+        j = j - 1
+    }
+    sea resto_digitos = []
+    para i en 0..n { agregar(resto_digitos, un[i]) }
+    si d > 1 {
+        resto_digitos = _div_pequeno(_recortar(resto_digitos), d)[0]
+    }
+    retorna [_recortar(q), _recortar(resto_digitos)]
+}
+
+// verdadero si prod (n+1 digitos) > segmento un[j..j+n].
+funcion _supera_segmento(prod, un, j, n) {
+    sea i = n
+    mientras i >= 0 {
+        si prod[i] != un[j + i] { retorna prod[i] > un[j + i] }
+        i = i - 1
+    }
+    retorna falso
+}
+
+// ---- Operaciones con signo ----
+
+funcion comparar(a, b) {
+    sea x = _a_grande(a)
+    sea y = _a_grande(b)
+    si x == nulo || y == nulo { retorna nulo }
+    si x["signo"] != y["signo"] {
+        si x["signo"] < y["signo"] { retorna -1 }
+        retorna 1
+    }
+    si x["signo"] == 0 { retorna 0 }
+    sea c = _cmp_mag(x["digitos"], y["digitos"])
+    si x["signo"] < 0 { retorna -c }
+    retorna c
+}
+
+funcion igual(a, b) {
+    sea c = comparar(a, b)
+    si c == nulo { retorna falso }
+    retorna c == 0
+}
+
+funcion negar(x) {
+    sea v = _a_grande(x)
+    si v == nulo { retorna nulo }
+    retorna {"signo": -v["signo"], "digitos": _copiar(v["digitos"])}
+}
+
+// Con entero suelto devuelve el entero comun (como el absoluto de
+// siempre); con entero grande devuelve entero grande.
+funcion absoluto(x) {
+    si tipo(x) == "entero" {
+        si x < 0 { retorna -x }
+        retorna x
+    }
+    sea v = _a_grande(x)
+    si v == nulo { retorna nulo }
+    sea signo = v["signo"]
+    si signo < 0 { signo = 1 }
+    retorna {"signo": signo, "digitos": _copiar(v["digitos"])}
+}
+
+funcion sumar(a, b) {
+    sea x = _a_grande(a)
+    sea y = _a_grande(b)
+    si x == nulo || y == nulo { retorna nulo }
+    si x["signo"] == 0 { retorna y }
+    si y["signo"] == 0 { retorna x }
+    si x["signo"] == y["signo"] {
+        retorna _hacer(x["signo"], _sumar_mag(x["digitos"], y["digitos"]))
+    }
+    sea c = _cmp_mag(x["digitos"], y["digitos"])
+    si c == 0 { retorna {"signo": 0, "digitos": [0]} }
+    si c > 0 {
+        retorna _hacer(x["signo"], _restar_mag(x["digitos"], y["digitos"]))
+    }
+    retorna _hacer(y["signo"], _restar_mag(y["digitos"], x["digitos"]))
+}
+
+funcion restar(a, b) {
+    sea y = _a_grande(b)
+    si y == nulo { retorna nulo }
+    retorna sumar(a, negar(y))
+}
+
+funcion multiplicar(a, b) {
+    sea x = _a_grande(a)
+    sea y = _a_grande(b)
+    si x == nulo || y == nulo { retorna nulo }
+    retorna _hacer(
+        x["signo"] * y["signo"],
+        _mul_mag(x["digitos"], y["digitos"])
+    )
+}
+
+funcion dividir(a, b) {
+    sea x = _a_grande(a)
+    sea y = _a_grande(b)
+    si x == nulo || y == nulo || y["signo"] == 0 { retorna nulo }
+    sea par = _divmod_mag(x["digitos"], y["digitos"])
+    retorna _hacer(x["signo"] * y["signo"], par[0])
+}
+
+funcion resto(a, b) {
+    sea x = _a_grande(a)
+    sea y = _a_grande(b)
+    si x == nulo || y == nulo || y["signo"] == 0 { retorna nulo }
+    sea par = _divmod_mag(x["digitos"], y["digitos"])
+    retorna _hacer(x["signo"], par[1])
+}
+
+// Exponente entero >= 0 (suelto o grande que quepa); 0^0 es 1.
+funcion potencia(base, exponente) {
+    sea x = _a_grande(base)
+    sea e = _a_nativo(exponente)
+    si x == nulo || e == nulo || e < 0 { retorna nulo }
+    sea resultado = crear(1)
+    sea factor = x
+    mientras e > 0 {
+        si e % 2 == 1 { resultado = multiplicar(resultado, factor) }
+        e = entero(e / 2)
+        si e > 0 { factor = multiplicar(factor, factor) }
+    }
+    retorna resultado
+}
+
+funcion factorial(n) {
+    sea k = _a_nativo(n)
+    si k == nulo || k < 0 { retorna nulo }
+    si k < 2 { retorna {"signo": 1, "digitos": [1]} }
+    sea digitos = [1]
+    para i en 2..k + 1 {
+        digitos = _mul_pequeno(digitos, i)
+    }
+    retorna {"signo": 1, "digitos": digitos}
+}
+
+// Multiplicativo con division exacta en cada paso: nunca hay fracciones
+// intermedias porque el producto parcial siempre es divisible entre i.
+funcion binomial(n, k) {
+    sea nn = _a_nativo(n)
+    sea kk = _a_nativo(k)
+    si nn == nulo || kk == nulo || nn < 0 || kk < 0 || kk > nn {
+        retorna nulo
+    }
+    si kk > nn - kk { kk = nn - kk }
+    sea digitos = [1]
+    para i en 1..kk + 1 {
+        digitos = _mul_pequeno(digitos, nn - kk + i)
+        si i < _base() {
+            digitos = _div_pequeno(digitos, i)[0]
+        }
+        sino {
+            digitos = _divmod_mag(digitos, crear(i)["digitos"])[0]
+        }
+    }
+    retorna {"signo": 1, "digitos": digitos}
+}
+
+// ---- Primalidad: Miller-Rabin fuerte ----
+
+funcion _resto_mag(a, m) {
+    retorna _divmod_mag(a, m)[1]
+}
+
+funcion _mul_mod(a, b, m) {
+    retorna _resto_mag(_mul_mag(a, b), m)
+}
+
+// exponente como digitos; ventana de 4 bits desde el bit alto para
+// bajar multiplicaciones modulares (cada una cuesta en el interprete).
+funcion _potencia_mod(base_digitos, exponente_digitos, m) {
+    sea bits = []
+    sea e = _copiar(exponente_digitos)
+    mientras !(largo(e) == 1 && e[0] == 0) {
+        sea par = _div_pequeno(e, 2)
+        agregar(bits, par[1])
+        e = par[0]
+    }
+    sea factor = _resto_mag(base_digitos, m)
+    sea potencias = [[1], factor]
+    para k en 2..16 {
+        agregar(potencias, _mul_mod(potencias[k - 1], factor, m))
+    }
+    sea resultado = [1]
+    sea i = largo(bits) - 1
+    mientras i >= 0 {
+        si bits[i] == 0 {
+            resultado = _cuadrado_mod(resultado, m)
+            i = i - 1
+        }
+        sino {
+            sea ancho = 4
+            si ancho > i + 1 { ancho = i + 1 }
+            sea valor = 0
+            para t en 0..ancho {
+                valor = valor * 2 + bits[i - t]
+            }
+            para t en 0..ancho {
+                resultado = _cuadrado_mod(resultado, m)
+            }
+            resultado = _mul_mod(resultado, potencias[valor], m)
+            i = i - ancho
+        }
+    }
+    retorna resultado
+}
+
+funcion _cuadrado_mod(a, m) {
+    retorna _resto_mag(_cuadrado_mag(a), m)
+}
+
+funcion es_primo(x) {
+    sea v = _a_grande(x)
+    si v == nulo { retorna falso }
+    si v["signo"] <= 0 { retorna falso }
+    sea d = v["digitos"]
+    si largo(d) == 1 && d[0] < 2 { retorna falso }
+    sea bases = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41]
+    para i en 0..largo(bases) {
+        sea p = bases[i]
+        si largo(d) == 1 && d[0] == p { retorna verdadero }
+        si _div_pequeno(d, p)[1] == 0 { retorna falso }
+    }
+    // n - 1 = impar * 2^s
+    sea menos_uno = _restar_mag(d, [1])
+    sea impar = _copiar(menos_uno)
+    sea s = 0
+    mientras impar[0] % 2 == 0 {
+        impar = _div_pequeno(impar, 2)[0]
+        s = s + 1
+    }
+    sea cuantas = largo(bases)
+    si largo(d) > 4 { cuantas = 1 }
+    para i en 0..cuantas {
+        sea y = _potencia_mod([bases[i]], impar, d)
+        si _cmp_mag(y, [1]) == 0 || _cmp_mag(y, menos_uno) == 0 {
+            // esta base no acusa; seguir con la proxima
+        }
+        sino {
+            sea acusa = verdadero
+            sea r = 1
+            mientras r < s {
+                y = _cuadrado_mod(y, d)
+                si _cmp_mag(y, menos_uno) == 0 { acusa = falso r = s }
+                r = r + 1
+            }
+            si acusa { retorna falso }
+        }
+    }
+    retorna verdadero
+}
+
+sea create = crear
+sea from_text = desde_texto
+sea to_text = a_texto
+sea add = sumar
+sea subtract = restar
+sea multiply = multiplicar
+sea divide = dividir
+sea remainder = resto
+sea compare = comparar
+sea equals = igual
+sea negate = negar
+sea absolute = absoluto
+sea power = potencia
+sea is_prime = es_primo
 `},
 }

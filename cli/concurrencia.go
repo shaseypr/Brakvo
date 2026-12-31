@@ -100,6 +100,7 @@ func (in *interp) compartido() *estadoCompartido {
 	if in.shared == nil {
 		in.shared = &estadoCompartido{}
 		in.shared.pasos.Store(int64(in.steps))
+		in.recalcularProximoLento()
 	}
 	return in.shared
 }
@@ -115,6 +116,7 @@ func (in *interp) clonParaTarea() *interp {
 	clon.retVal = nil
 	clon.argFree = nil
 	clon.steps = 0
+	clon.recalcularProximoLento()
 	if in.modCache != nil {
 		copia := make(map[string]*moduleNS, len(in.modCache))
 		for k, v := range in.modCache {

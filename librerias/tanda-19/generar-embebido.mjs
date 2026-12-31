@@ -10,8 +10,8 @@ import { fileURLToPath } from 'node:url';
 const aqui = dirname(fileURLToPath(import.meta.url));
 const raiz = join(aqui, '..', '..');
 
-// Extras tras la meta 1,506: racional exacto y gráficas SVG (1507-1508).
-const ORDEN = ["racional", "graficas-svg"];
+// Extras tras la meta 1,506: racional, gráficas SVG y enteros grandes (1507-1509).
+const ORDEN = ["racional", "graficas-svg", "enteros-grandes"];
 
 const archivos = readdirSync(aqui).filter(f => f.endsWith('.brakvo'));
 

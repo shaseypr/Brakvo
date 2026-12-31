@@ -1,0 +1,19 @@
+// brakvo:es
+// Dibujo real con el modulo lienzo: una carta y un corazon hechos de
+// rectangulos, circulos y poligonos. Todo son comandos Brakvo.
+usar "lienzo"
+
+funcion corazon(cx, cy, s, color) {
+    lienzo.circulo_lleno(cx - s * 0.5, cy - s * 0.25, s * 0.52, color)
+    lienzo.circulo_lleno(cx + s * 0.5, cy - s * 0.25, s * 0.52, color)
+    lienzo.poligono([[cx - s * 1.02, cy - s * 0.12], [cx + s * 1.02, cy - s * 0.12], [cx, cy + s * 1.02]], color)
+}
+
+lienzo.limpiar("#0f4a3a")
+lienzo.rect_lleno(40, 40, 120, 170, "#f7f7f5")
+lienzo.marco(40, 40, 120, 170, 10, "#c9cfd6", 2)
+lienzo.texto(52, 50, "A", "#c8342f", 30)
+corazon(100, 140, 34, "#c8342f")
+lienzo.texto(180, 60, "Brakvo dibuja", "#8fe3bf", 18)
+lienzo.circulo_lleno(200, 140, 22, "#d4a017")
+imprimir("Carta pintada con " + lienzo.cuantos() + " comandos en un lienzo de " + lienzo.ancho() + "x" + lienzo.alto() + ".")

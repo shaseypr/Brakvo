@@ -3,12 +3,12 @@
 **Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.**
 
 Brakvo se programa en español o inglés, en el navegador o en la terminal.
-Hoy trae **1,509 módulos listos hoy**. Uso gratis sin registro; perfil gratis
+Hoy trae **1,510 módulos listos hoy**. Uso gratis sin registro; perfil gratis
 solo para comprar o vender. Licencia propietaria: gratis usarlo y vender tus
 programas hechos en Brakvo; no es open source.
 
 Brakvo is programmed in Spanish or English, in the browser or terminal. It
-ships **1,509 modules ready** today. Free to use without registration; a free
+ships **1,510 modules ready** today. Free to use without registration; a free
 profile is only for buying or selling. Proprietary license: free to use and
 to sell your programs made in Brakvo; it is not open source.
 

@@ -25,12 +25,12 @@ function mal(codigo, patron) {
   return r.error;
 }
 
-grupo('catálogo: 1509 módulos ES/EN con funciones', () => {
-  assert.equal(Brakvo.modules.length, 1509);
+grupo('catálogo: 1510 módulos ES/EN con funciones', () => {
+  assert.equal(Brakvo.modules.length, 1510);
   assert.deepEqual(Brakvo.modules.map(m => m.es),
     ['matematicas', 'texto', 'listas', 'mapas', 'fechas', 'json', 'aleatorio',
      'estadistica', 'dinero', 'validacion', 'colores', 'utilidades', 'creacion', 'assets',
-     'juegos3d', 'apps', 'voz', 'pagos', 'nube', 'comunidad', 'patrones', 'datos', 'vectores', 'csv', 'hash',
+     'juegos3d', 'apps', 'voz', 'pagos', 'nube', 'comunidad', 'patrones', 'datos', 'vectores', 'csv', 'hash', 'lienzo',
      'graficas-matematicas', 'motor-juegos', 'ultra', 'fisica', 'sonido', 'formularios', 'base-datos',
      'mapas-lugares', 'nube-funciones', 'malla-continua', 'animacion-huesos', 'ik', 'cara-viva',
      'fisica-secundaria', 'exportar', 'conjuntos', 'colas', 'pilas', 'grafos', 'busqueda', 'geometria',
@@ -60,7 +60,7 @@ grupo('catálogo: 1509 módulos ES/EN con funciones', () => {
   assert.deepEqual(Brakvo.modules.map(m => m.en),
     ['math', 'text', 'lists', 'maps', 'dates', 'json', 'random',
      'stats', 'money', 'validation', 'colors', 'utils', 'creation', 'assets',
-     'games3d', 'apps', 'voice', 'payments', 'cloud', 'community', 'patterns', 'data', 'vectors', 'csv', 'hash',
+     'games3d', 'apps', 'voice', 'payments', 'cloud', 'community', 'patterns', 'data', 'vectors', 'csv', 'hash', 'canvas',
      'math-graphics', 'game-engine', 'ultra', 'physics', 'sound', 'forms', 'database', 'places',
      'cloud-functions', 'continuous-mesh', 'bone-animation', 'inverse-kinematics', 'living-face',
      'secondary-physics', 'export', 'sets', 'queues', 'stacks', 'graphs', 'searching', 'geometry',
@@ -308,8 +308,8 @@ grupo('página librerias.html: catálogo, ejemplos verificados y nav', () => {
     'un solo Function: el compilador desde AST renombrado');
 });
 
-grupo('compuerta 1509: cada módulo carga en motor web raíz', () => {
-  assert.equal(Brakvo.modules.length, 1509);
+grupo('compuerta 1510: cada módulo carga en motor web raíz', () => {
+  assert.equal(Brakvo.modules.length, 1510);
   for (const mod of Brakvo.modules) {
     const r = Brakvo.runBrakvo('usar "' + mod.es + '"');
     assert.equal(r.error, null, mod.es + ' -> ' + r.error);
@@ -354,5 +354,37 @@ grupo('fila 19: tarjeta EN nunca muda (descEn o línea de funciones)', () => {
   assert.equal(acc.descEn || linea(acc), 'accessibility: luminance, contrast, meets wcag, alt text.');
   assert.ok(catalogo.find((m) => m.es === 'facturas').descEn.length > 0, 'facturas descEn a mano');
 });
+
+grupo('lienzo: dibujo por comandos (Nivel 1)', () => {
+  const r = Brakvo.runBrakvo('// brakvo:es\nusar "lienzo"\nlienzo.limpiar("#102030")\nlienzo.pixel(1,2,"#fff")\nlienzo.linea(0,0,10,10,"rojo",3)\nlienzo.rect(1,1,4,4,"azul")\nlienzo.rect_lleno(2,2,4,4,"azul")\nlienzo.marco(3,3,20,20,4,"oro",2)\nlienzo.circulo(5,5,3,"cian")\nlienzo.circulo_lleno(6,6,3,"rosa")\nlienzo.poligono([[0,0],[8,0],[4,9]],"verde")\nlienzo.texto(4,4,"hola","blanco",18,"centro")\nimprimir(lienzo.ancho() + "x" + lienzo.alto() + " c=" + lienzo.cuantos())');
+  assert.equal(r.error, null, 'lienzo corre');
+  assert.equal(r.fondo, '#102030', 'fondo del lienzo');
+  assert.equal(r.dibujos.length, 9, 'nueve comandos');
+  assert.deepEqual(r.dibujos[0], ['p', 1, 2, '#fff']);
+  assert.deepEqual(r.dibujos[1], ['l', 0, 0, 10, 10, '#e5484d', 3]);
+  assert.deepEqual(r.dibujos[5], ['c', 5, 5, 3, '#38d6d6', 1]);
+  assert.deepEqual(r.dibujos[6], ['C', 6, 6, 3, '#f472b6']);
+  assert.deepEqual(r.dibujos[7], ['P', [0, 0, 8, 0, 4, 9], '#46d17a']);
+  assert.deepEqual(r.dibujos[8], ['t', 4, 4, 'hola', '#f7f7f5', 18, 'center']);
+  assert.equal(r.output.trim(), '360x640 c=9', 'tamaño lógico por defecto');
+  const r2 = Brakvo.runBrakvo('usar "lienzo"\nimprimir(lienzo.alto())', { ancho: 390, alto: 844 });
+  assert.equal(r2.output.trim(), '844', 'tamaño lógico por opciones');
+  mal('usar "lienzo"\nlienzo.pixel(1,1,"verde fosforescente")', /color no válido/);
+  mal('usar "lienzo"\nlienzo.linea(1,2,3)', /espera 5\.\.6 argumentos/);
+  mal('usar "lienzo"\nlienzo.poligono([[0,0],[1,1]],"rojo")', /al menos 3 puntos/);
+  const tope = Brakvo.runBrakvo('usar "lienzo"\npara i en 0..70000 { lienzo.pixel(0,0,"rojo") }');
+  assert.match(tope.error || '', /Demasiados comandos/);
+  const ses = Brakvo.createSession('// brakvo:es\nusar "lienzo"\nfuncion dibujar(cuadro) {\n lienzo.limpiar("#000000")\n lienzo.rect_lleno(cuadro, 0, 5, 5, "rojo")\n}', null, { ancho: 360, alto: 640 });
+  assert.equal(ses.error, null, 'sesión de dibujo');
+  const q1 = ses.llamar('dibujar', [1]), q2 = ses.llamar('dibujar', [2]);
+  assert.equal(q1.dibujos.length, 1, 'un comando por cuadro');
+  assert.equal(q1.dibujos[0][1], 1);
+  assert.equal(q2.dibujos[0][1], 2, 'el cuadro mueve el dibujo');
+  const ejemplo = readFileSync(new URL('./docs/ejemplos/lienzo.brakvo', import.meta.url), 'utf8');
+  const re = Brakvo.runBrakvo(ejemplo);
+  assert.equal(re.error, null, 'ejemplo docs/ejemplos/lienzo.brakvo corre');
+  assert.ok((re.dibujos || []).length > 5, 'el ejemplo dibuja');
+});
+
 
 console.log('\n' + grupos + '/' + grupos + ' grupos de pruebas Librerías Brakvo OK');

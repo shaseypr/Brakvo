@@ -76,7 +76,7 @@ sale de una receta corta (`creacion.pagina_viva/plataforma/app_viva/juego_vivo`)
 una persona se describe en palabras (`creacion.persona_humana("...")`).
 Menos líneas = menos tokens y menos errores pa' la IA que genera.
 
-Hay **1,509 módulos listos hoy** (`usar "x"`/`use "x"`, ES/EN idénticos). Los primeros 25:
+Hay **1,510 módulos listos hoy** (`usar "x"`/`use "x"`, ES/EN idénticos). Los primeros 25:
 matematicas, texto, listas, mapas, fechas, json, aleatorio, estadistica,
 dinero, validacion, colores, utilidades, creacion, assets, juegos3d, apps,
 voz, pagos, nube, comunidad, patrones, datos, vectores, csv, hash; y 150 más en las tandas 02–04 (catálogo completo en llms-full.txt). Y un
@@ -278,7 +278,7 @@ Todos los errores llevan línea y columna, en español o inglés (`--lang`).
 ## Qué NO inventar (no existe en Brakvo 0.4)
 
 - Imports/módulos entre archivos ni librerías externas arbitrarias (sí hay
-  1,509 módulos listos hoy con `usar "x"` y el registro con 8 extras en camino fuera del claim
+  1,510 módulos listos hoy con `usar "x"` y el registro con 8 extras en camino fuera del claim
   hacia la meta de 1,506 librerías en https://brakvo.pages.dev/registro/indice.json).
 - Clases, herencia, interfaces, métodos en estructuras, genéricos propios.
 - Async/await, hilos, canales, eventos.

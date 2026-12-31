@@ -8452,6 +8452,174 @@ const TANDA19_DEFS = [
     fuente: "// brakvo:es\n// modulo: enteros-grandes | big-integers | funciones: crear=create, desde_texto=from_text, a_texto=to_text, sumar=add, restar=subtract, multiplicar=multiply, dividir=divide, resto=remainder, comparar=compare, igual=equals, negar=negate, absoluto=absolute, potencia=power, factorial=factorial, binomial=binomial, es_primo=is_prime\n// Entero grande exacto de precision arbitraria:\n// {\"signo\": -1|0|1, \"digitos\": [d0, d1, ...]} en base 10000000 (10^7),\n// digito menos significativo primero, cada digito 0..9999999, sin ceros\n// sobrantes arriba; el cero es {\"signo\": 0, \"digitos\": [0]}. La base es\n// 10^7 y no 10^9 porque el producto de dos digitos (hasta ~10^14) mas el\n// acarreo tiene que caber exacto en un entero seguro (< 2^53); con 10^9\n// desbordaria. Nunca pasa por decimal: factorial(100) sale exacto con sus\n// 158 digitos y potencia(2, 63) es 9223372036854775808, no 9.223e18.\n// Las operaciones aceptan entero grande o entero suelto en ambos lados.\n// dividir trunca hacia cero y resto lleva el signo del dividendo, igual\n// que / y % con enteros comunes: dividir(-7, 2) es -3, resto(-7, 2) es -1.\n// Entrada invalida (texto no numerico, dividir entre cero, exponente\n// negativo, mapa mal formado) retorna nulo; igual retorna falso.\n// es_primo es Miller-Rabin fuerte: con las primeras 13 bases primas\n// (2..41) es determinista (exacto) por debajo de\n// 3317044064679887385961981; por encima usa la base 2 y es primo\n// probable fuerte, para caber en el limite de pasos\n// del motor web incluso con 2^127-1, que da verdadero.\n\nfuncion _base() { retorna 10000000 }\n\nfuncion _ceros(n) {\n    sea r = []\n    para i en 0..n { agregar(r, 0) }\n    retorna r\n}\n\nfuncion _copiar(d) {\n    sea r = []\n    para i en 0..largo(d) { agregar(r, d[i]) }\n    retorna r\n}\n\nfuncion _recortar(d) {\n    sea n = largo(d)\n    mientras n > 1 && d[n - 1] == 0 { n = n - 1 }\n    sea r = []\n    para i en 0..n { agregar(r, d[i]) }\n    retorna r\n}\n\nfuncion _hacer(signo, digitos) {\n    sea d = _recortar(digitos)\n    si largo(d) == 1 && d[0] == 0 {\n        retorna {\"signo\": 0, \"digitos\": [0]}\n    }\n    retorna {\"signo\": signo, \"digitos\": d}\n}\n\nfuncion _tiene_clave(mapa, clave) {\n    para k en claves(mapa) {\n        si k == clave { retorna verdadero }\n    }\n    retorna falso\n}\n\n// Valida y normaliza un mapa; cualquier desviacion retorna nulo.\nfuncion _validar(x) {\n    si tipo(x) != \"mapa\" { retorna nulo }\n    si !_tiene_clave(x, \"signo\") || !_tiene_clave(x, \"digitos\") {\n        retorna nulo\n    }\n    sea signo = x[\"signo\"]\n    sea digitos = x[\"digitos\"]\n    si tipo(signo) != \"entero\" || tipo(digitos) != \"lista\" {\n        retorna nulo\n    }\n    si signo != -1 && signo != 0 && signo != 1 { retorna nulo }\n    si largo(digitos) == 0 { retorna nulo }\n    para i en 0..largo(digitos) {\n        sea d = digitos[i]\n        si tipo(d) != \"entero\" || d < 0 || d >= _base() { retorna nulo }\n    }\n    sea v = _hacer(signo, digitos)\n    si signo == 0 && v[\"signo\"] != 0 { retorna nulo }\n    si signo != 0 && v[\"signo\"] == 0 { retorna nulo }\n    retorna v\n}\n\nfuncion crear(n) {\n    si tipo(n) == \"mapa\" { retorna _validar(n) }\n    si tipo(n) != \"entero\" { retorna nulo }\n    si n == 0 { retorna {\"signo\": 0, \"digitos\": [0]} }\n    sea signo = 1\n    sea x = n\n    si x < 0 { signo = -1 x = -x }\n    sea digitos = []\n    mientras x > 0 {\n        sea d = x % _base()\n        agregar(digitos, d)\n        x = entero((x - d) / _base())\n    }\n    retorna {\"signo\": signo, \"digitos\": digitos}\n}\n\nfuncion _a_grande(x) {\n    si tipo(x) == \"mapa\" { retorna _validar(x) }\n    si tipo(x) == \"entero\" { retorna crear(x) }\n    retorna nulo\n}\n\n// Entero comun equivalente si cabe comodo (< 10^14); si no, nulo.\nfuncion _a_nativo(x) {\n    sea v = _a_grande(x)\n    si v == nulo { retorna nulo }\n    sea d = v[\"digitos\"]\n    si largo(d) > 2 { retorna nulo }\n    sea n = d[0]\n    si largo(d) == 2 { n = n + d[1] * _base() }\n    retorna v[\"signo\"] * n\n}\n\nfuncion desde_texto(s) {\n    si tipo(s) != \"texto\" { retorna nulo }\n    sea inicio = 0\n    sea fin = largo(s)\n    mientras inicio < fin && s[inicio] == \" \" { inicio = inicio + 1 }\n    mientras fin > inicio && s[fin - 1] == \" \" { fin = fin - 1 }\n    si inicio >= fin { retorna nulo }\n    sea signo = 1\n    si s[inicio] == \"-\" { signo = -1 inicio = inicio + 1 }\n    sino si s[inicio] == \"+\" { inicio = inicio + 1 }\n    si inicio >= fin { retorna nulo }\n    para i en inicio..fin {\n        sea c = s[i]\n        si c < \"0\" || c > \"9\" { retorna nulo }\n    }\n    // Grupos de 7 cifras desde la derecha = digitos en base 10^7.\n    sea digitos = []\n    sea pos = fin\n    mientras pos > inicio {\n        sea desde = pos - 7\n        si desde < inicio { desde = inicio }\n        sea valor = 0\n        para i en desde..pos {\n            valor = valor * 10 + _cifra(s[i])\n        }\n        agregar(digitos, valor)\n        pos = desde\n    }\n    retorna _hacer(signo, digitos)\n}\n\nfuncion _cifra(c) {\n    si c == \"0\" { retorna 0 }\n    si c == \"1\" { retorna 1 }\n    si c == \"2\" { retorna 2 }\n    si c == \"3\" { retorna 3 }\n    si c == \"4\" { retorna 4 }\n    si c == \"5\" { retorna 5 }\n    si c == \"6\" { retorna 6 }\n    si c == \"7\" { retorna 7 }\n    si c == \"8\" { retorna 8 }\n    retorna 9\n}\n\nfuncion _rellenar7(d) {\n    sea t = texto(d)\n    mientras largo(t) < 7 { t = \"0\" + t }\n    retorna t\n}\n\nfuncion a_texto(x) {\n    sea v = _a_grande(x)\n    si v == nulo { retorna nulo }\n    sea d = v[\"digitos\"]\n    sea salida = texto(d[largo(d) - 1])\n    sea i = largo(d) - 2\n    mientras i >= 0 {\n        salida = salida + _rellenar7(d[i])\n        i = i - 1\n    }\n    si v[\"signo\"] < 0 { retorna \"-\" + salida }\n    retorna salida\n}\n\n// ---- Magnitudes (listas de digitos sin signo) ----\n\nfuncion _cmp_mag(a, b) {\n    si largo(a) != largo(b) {\n        si largo(a) < largo(b) { retorna -1 }\n        retorna 1\n    }\n    sea i = largo(a) - 1\n    mientras i >= 0 {\n        si a[i] != b[i] {\n            si a[i] < b[i] { retorna -1 }\n            retorna 1\n        }\n        i = i - 1\n    }\n    retorna 0\n}\n\nfuncion _sumar_mag(a, b) {\n    sea n = largo(a)\n    si largo(b) > n { n = largo(b) }\n    sea r = _ceros(n + 1)\n    sea acarreo = 0\n    para i en 0..n {\n        sea t = acarreo\n        si i < largo(a) { t = t + a[i] }\n        si i < largo(b) { t = t + b[i] }\n        si t >= _base() { t = t - _base() acarreo = 1 }\n        sino { acarreo = 0 }\n        r[i] = t\n    }\n    r[n] = acarreo\n    retorna _recortar(r)\n}\n\n// Requiere a >= b.\nfuncion _restar_mag(a, b) {\n    sea r = _ceros(largo(a))\n    sea prestamo = 0\n    para i en 0..largo(a) {\n        sea t = a[i] - prestamo\n        si i < largo(b) { t = t - b[i] }\n        si t < 0 { t = t + _base() prestamo = 1 }\n        sino { prestamo = 0 }\n        r[i] = t\n    }\n    retorna _recortar(r)\n}\n\nfuncion _mul_mag(a, b) {\n    si (largo(a) == 1 && a[0] == 0) || (largo(b) == 1 && b[0] == 0) {\n        retorna [0]\n    }\n    sea na = largo(a)\n    sea nb = largo(b)\n    sea r = _ceros(na + nb)\n    para i en 0..na {\n        sea acarreo = 0\n        sea ai = a[i]\n        para j en 0..nb {\n            // t < 10^7 + (10^7-1)^2 + 10^7 < 2^53: exacto siempre.\n            sea t = r[i + j] + ai * b[j] + acarreo\n            sea d = t % 10000000\n            r[i + j] = d\n            acarreo = entero((t - d) / 10000000)\n        }\n        r[i + nb] = r[i + nb] + acarreo\n    }\n    retorna _recortar(r)\n}\n\n// Cuadrado aprovechando simetria: a[i]*a[j] con i<j cuenta doble.\n// t < 10^7 + 2*(10^7-1)^2 + acarreo < 2^53: exacto siempre.\nfuncion _cuadrado_mag(a) {\n    sea n = largo(a)\n    si n == 1 && a[0] == 0 { retorna [0] }\n    sea r = _ceros(2 * n)\n    para i en 0..n {\n        sea acarreo = 0\n        sea ai = a[i]\n        para j en i..n {\n            sea t = r[i + j] + acarreo\n            si j == i { t = t + ai * ai }\n            sino { t = t + 2 * ai * a[j] }\n            sea d = t % 10000000\n            r[i + j] = d\n            acarreo = entero((t - d) / 10000000)\n        }\n        r[i + n] = r[i + n] + acarreo\n    }\n    retorna _recortar(r)\n}\n\n// k entero >= 0 cualquiera; si k >= base se pasa a multiplicacion plena.\nfuncion _mul_pequeno(d, k) {\n    si k == 0 { retorna [0] }\n    si k >= _base() { retorna _mul_mag(d, crear(k)[\"digitos\"]) }\n    sea nd = largo(d)\n    sea r = _ceros(nd + 1)\n    sea acarreo = 0\n    para i en 0..nd {\n        sea t = d[i] * k + acarreo\n        sea dig = t % 10000000\n        r[i] = dig\n        acarreo = entero((t - dig) / 10000000)\n    }\n    r[largo(d)] = acarreo\n    retorna _recortar(r)\n}\n\n// Retorna [cociente_digitos, resto_entero]; k entre 1 y base-1.\nfuncion _div_pequeno(d, k) {\n    sea r = _ceros(largo(d))\n    sea resto = 0\n    sea i = largo(d) - 1\n    mientras i >= 0 {\n        sea cur = resto * 10000000 + d[i]\n        sea q = entero(cur / k)\n        mientras (q + 1) * k <= cur { q = q + 1 }\n        mientras q * k > cur { q = q - 1 }\n        r[i] = q\n        resto = cur - q * k\n        i = i - 1\n    }\n    retorna [_recortar(r), resto]\n}\n\n// Division larga normalizada (Knuth D simplificado): el cociente de\n// prueba sale de los dos digitos altos y se corrige bajando mientras\n// divisor*qhat supere el segmento; con normalizacion corrige 0-2 veces.\nfuncion _divmod_mag(u, v) {\n    si _cmp_mag(u, v) < 0 { retorna [[0], _copiar(u)] }\n    si largo(v) == 1 {\n        sea par = _div_pequeno(u, v[0])\n        retorna [par[0], [par[1]]]\n    }\n    sea n = largo(v)\n    sea m = largo(u) - n\n    sea d = entero(_base() / (v[n - 1] + 1))\n    sea un = _mul_pequeno(u, d)\n    sea vn = _mul_pequeno(v, d)\n    mientras largo(un) < m + n + 1 { agregar(un, 0) }\n    sea q = _ceros(m + 1)\n    sea j = m\n    mientras j >= 0 {\n        sea numer = un[j + n] * 10000000 + un[j + n - 1]\n        sea qhat = entero(numer / vn[n - 1])\n        si qhat >= 10000000 { qhat = 9999999 }\n        sea prod = _mul_pequeno(vn, qhat)\n        mientras largo(prod) < n + 1 { agregar(prod, 0) }\n        mientras qhat > 0 && _supera_segmento(prod, un, j, n) {\n            qhat = qhat - 1\n            prod = _mul_pequeno(vn, qhat)\n            mientras largo(prod) < n + 1 { agregar(prod, 0) }\n        }\n        sea prestamo = 0\n        para i en 0..n + 1 {\n            sea t = un[j + i] - prestamo - prod[i]\n            si t < 0 { t = t + 10000000 prestamo = 1 }\n            sino { prestamo = 0 }\n            un[j + i] = t\n        }\n        q[j] = qhat\n        j = j - 1\n    }\n    sea resto_digitos = []\n    para i en 0..n { agregar(resto_digitos, un[i]) }\n    si d > 1 {\n        resto_digitos = _div_pequeno(_recortar(resto_digitos), d)[0]\n    }\n    retorna [_recortar(q), _recortar(resto_digitos)]\n}\n\n// verdadero si prod (n+1 digitos) > segmento un[j..j+n].\nfuncion _supera_segmento(prod, un, j, n) {\n    sea i = n\n    mientras i >= 0 {\n        si prod[i] != un[j + i] { retorna prod[i] > un[j + i] }\n        i = i - 1\n    }\n    retorna falso\n}\n\n// ---- Operaciones con signo ----\n\nfuncion comparar(a, b) {\n    sea x = _a_grande(a)\n    sea y = _a_grande(b)\n    si x == nulo || y == nulo { retorna nulo }\n    si x[\"signo\"] != y[\"signo\"] {\n        si x[\"signo\"] < y[\"signo\"] { retorna -1 }\n        retorna 1\n    }\n    si x[\"signo\"] == 0 { retorna 0 }\n    sea c = _cmp_mag(x[\"digitos\"], y[\"digitos\"])\n    si x[\"signo\"] < 0 { retorna -c }\n    retorna c\n}\n\nfuncion igual(a, b) {\n    sea c = comparar(a, b)\n    si c == nulo { retorna falso }\n    retorna c == 0\n}\n\nfuncion negar(x) {\n    sea v = _a_grande(x)\n    si v == nulo { retorna nulo }\n    retorna {\"signo\": -v[\"signo\"], \"digitos\": _copiar(v[\"digitos\"])}\n}\n\n// Con entero suelto devuelve el entero comun (como el absoluto de\n// siempre); con entero grande devuelve entero grande.\nfuncion absoluto(x) {\n    si tipo(x) == \"entero\" {\n        si x < 0 { retorna -x }\n        retorna x\n    }\n    sea v = _a_grande(x)\n    si v == nulo { retorna nulo }\n    sea signo = v[\"signo\"]\n    si signo < 0 { signo = 1 }\n    retorna {\"signo\": signo, \"digitos\": _copiar(v[\"digitos\"])}\n}\n\nfuncion sumar(a, b) {\n    sea x = _a_grande(a)\n    sea y = _a_grande(b)\n    si x == nulo || y == nulo { retorna nulo }\n    si x[\"signo\"] == 0 { retorna y }\n    si y[\"signo\"] == 0 { retorna x }\n    si x[\"signo\"] == y[\"signo\"] {\n        retorna _hacer(x[\"signo\"], _sumar_mag(x[\"digitos\"], y[\"digitos\"]))\n    }\n    sea c = _cmp_mag(x[\"digitos\"], y[\"digitos\"])\n    si c == 0 { retorna {\"signo\": 0, \"digitos\": [0]} }\n    si c > 0 {\n        retorna _hacer(x[\"signo\"], _restar_mag(x[\"digitos\"], y[\"digitos\"]))\n    }\n    retorna _hacer(y[\"signo\"], _restar_mag(y[\"digitos\"], x[\"digitos\"]))\n}\n\nfuncion restar(a, b) {\n    sea y = _a_grande(b)\n    si y == nulo { retorna nulo }\n    retorna sumar(a, negar(y))\n}\n\nfuncion multiplicar(a, b) {\n    sea x = _a_grande(a)\n    sea y = _a_grande(b)\n    si x == nulo || y == nulo { retorna nulo }\n    retorna _hacer(\n        x[\"signo\"] * y[\"signo\"],\n        _mul_mag(x[\"digitos\"], y[\"digitos\"])\n    )\n}\n\nfuncion dividir(a, b) {\n    sea x = _a_grande(a)\n    sea y = _a_grande(b)\n    si x == nulo || y == nulo || y[\"signo\"] == 0 { retorna nulo }\n    sea par = _divmod_mag(x[\"digitos\"], y[\"digitos\"])\n    retorna _hacer(x[\"signo\"] * y[\"signo\"], par[0])\n}\n\nfuncion resto(a, b) {\n    sea x = _a_grande(a)\n    sea y = _a_grande(b)\n    si x == nulo || y == nulo || y[\"signo\"] == 0 { retorna nulo }\n    sea par = _divmod_mag(x[\"digitos\"], y[\"digitos\"])\n    retorna _hacer(x[\"signo\"], par[1])\n}\n\n// Exponente entero >= 0 (suelto o grande que quepa); 0^0 es 1.\nfuncion potencia(base, exponente) {\n    sea x = _a_grande(base)\n    sea e = _a_nativo(exponente)\n    si x == nulo || e == nulo || e < 0 { retorna nulo }\n    sea resultado = crear(1)\n    sea factor = x\n    mientras e > 0 {\n        si e % 2 == 1 { resultado = multiplicar(resultado, factor) }\n        e = entero(e / 2)\n        si e > 0 { factor = multiplicar(factor, factor) }\n    }\n    retorna resultado\n}\n\nfuncion factorial(n) {\n    sea k = _a_nativo(n)\n    si k == nulo || k < 0 { retorna nulo }\n    si k < 2 { retorna {\"signo\": 1, \"digitos\": [1]} }\n    sea digitos = [1]\n    para i en 2..k + 1 {\n        digitos = _mul_pequeno(digitos, i)\n    }\n    retorna {\"signo\": 1, \"digitos\": digitos}\n}\n\n// Multiplicativo con division exacta en cada paso: nunca hay fracciones\n// intermedias porque el producto parcial siempre es divisible entre i.\nfuncion binomial(n, k) {\n    sea nn = _a_nativo(n)\n    sea kk = _a_nativo(k)\n    si nn == nulo || kk == nulo || nn < 0 || kk < 0 || kk > nn {\n        retorna nulo\n    }\n    si kk > nn - kk { kk = nn - kk }\n    sea digitos = [1]\n    para i en 1..kk + 1 {\n        digitos = _mul_pequeno(digitos, nn - kk + i)\n        si i < _base() {\n            digitos = _div_pequeno(digitos, i)[0]\n        }\n        sino {\n            digitos = _divmod_mag(digitos, crear(i)[\"digitos\"])[0]\n        }\n    }\n    retorna {\"signo\": 1, \"digitos\": digitos}\n}\n\n// ---- Primalidad: Miller-Rabin fuerte ----\n\nfuncion _resto_mag(a, m) {\n    retorna _divmod_mag(a, m)[1]\n}\n\nfuncion _mul_mod(a, b, m) {\n    retorna _resto_mag(_mul_mag(a, b), m)\n}\n\n// exponente como digitos; ventana de 4 bits desde el bit alto para\n// bajar multiplicaciones modulares (cada una cuesta en el interprete).\nfuncion _potencia_mod(base_digitos, exponente_digitos, m) {\n    sea bits = []\n    sea e = _copiar(exponente_digitos)\n    mientras !(largo(e) == 1 && e[0] == 0) {\n        sea par = _div_pequeno(e, 2)\n        agregar(bits, par[1])\n        e = par[0]\n    }\n    sea factor = _resto_mag(base_digitos, m)\n    sea potencias = [[1], factor]\n    para k en 2..16 {\n        agregar(potencias, _mul_mod(potencias[k - 1], factor, m))\n    }\n    sea resultado = [1]\n    sea i = largo(bits) - 1\n    mientras i >= 0 {\n        si bits[i] == 0 {\n            resultado = _cuadrado_mod(resultado, m)\n            i = i - 1\n        }\n        sino {\n            sea ancho = 4\n            si ancho > i + 1 { ancho = i + 1 }\n            sea valor = 0\n            para t en 0..ancho {\n                valor = valor * 2 + bits[i - t]\n            }\n            para t en 0..ancho {\n                resultado = _cuadrado_mod(resultado, m)\n            }\n            resultado = _mul_mod(resultado, potencias[valor], m)\n            i = i - ancho\n        }\n    }\n    retorna resultado\n}\n\nfuncion _cuadrado_mod(a, m) {\n    retorna _resto_mag(_cuadrado_mag(a), m)\n}\n\nfuncion es_primo(x) {\n    sea v = _a_grande(x)\n    si v == nulo { retorna falso }\n    si v[\"signo\"] <= 0 { retorna falso }\n    sea d = v[\"digitos\"]\n    si largo(d) == 1 && d[0] < 2 { retorna falso }\n    sea bases = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41]\n    para i en 0..largo(bases) {\n        sea p = bases[i]\n        si largo(d) == 1 && d[0] == p { retorna verdadero }\n        si _div_pequeno(d, p)[1] == 0 { retorna falso }\n    }\n    // n - 1 = impar * 2^s\n    sea menos_uno = _restar_mag(d, [1])\n    sea impar = _copiar(menos_uno)\n    sea s = 0\n    mientras impar[0] % 2 == 0 {\n        impar = _div_pequeno(impar, 2)[0]\n        s = s + 1\n    }\n    sea cuantas = largo(bases)\n    si largo(d) > 4 { cuantas = 1 }\n    para i en 0..cuantas {\n        sea y = _potencia_mod([bases[i]], impar, d)\n        si _cmp_mag(y, [1]) == 0 || _cmp_mag(y, menos_uno) == 0 {\n            // esta base no acusa; seguir con la proxima\n        }\n        sino {\n            sea acusa = verdadero\n            sea r = 1\n            mientras r < s {\n                y = _cuadrado_mod(y, d)\n                si _cmp_mag(y, menos_uno) == 0 { acusa = falso r = s }\n                r = r + 1\n            }\n            si acusa { retorna falso }\n        }\n    }\n    retorna verdadero\n}\n\nsea create = crear\nsea from_text = desde_texto\nsea to_text = a_texto\nsea add = sumar\nsea subtract = restar\nsea multiply = multiplicar\nsea divide = dividir\nsea remainder = resto\nsea compare = comparar\nsea equals = igual\nsea negate = negar\nsea absolute = absoluto\nsea power = potencia\nsea is_prime = es_primo\n" },
 ];
 // </tanda19-defs>
+/* ------------------------------------------------------------------
+   Módulo lienzo/canvas — dibujo real (Nivel 1: formas y pixeles).
+   El programa Brakvo no dibuja en el DOM: empuja comandos a una lista
+   que el host (carcasa del APK, playground, editor) pinta en un canvas.
+   Así el dibujo sigue siendo determinista y se puede repetir igual.
+   Coordenadas lógicas: 0..ancho, 0..alto (por defecto 360x640); el host
+   escala al tamaño real de la pantalla.
+   ------------------------------------------------------------------ */
+const COLORES_LIENZO = {
+  negro: '#0b0f14', blanco: '#f7f7f5', rojo: '#e5484d', verde: '#46d17a',
+  azul: '#4a9df8', amarillo: '#f5c451', naranja: '#f28b30', morado: '#a06bf5',
+  cian: '#38d6d6', rosa: '#f472b6', gris: '#8a93a3', oro: '#d4a017'
+};
+const MAX_DIBUJOS = 60000;
+const RE_COLOR = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i;
+
+function lienzoDe(ctx) {
+  if (!ctx.lienzo) {
+    ctx.lienzo = { w: ctx.lienzoAncho || 360, h: ctx.lienzoAlto || 640, comandos: [] };
+  }
+  return ctx.lienzo;
+}
+function colorLienzo(ctx, valor, nombre, line) {
+  const s = String(needStr(ctx, nombre, valor, line)).trim();
+  const clave = normWord(s);
+  if (Object.prototype.hasOwnProperty.call(COLORES_LIENZO, clave)) return COLORES_LIENZO[clave];
+  if (RE_COLOR.test(s)) return s.toLowerCase();
+  libErr(ctx, line,
+    nombre + ': color no válido "' + s + '". Usa "#rrggbb", un nombre (negro, blanco, rojo, verde, azul, amarillo, naranja, morado, cian, rosa, gris, oro) o lienzo.color(r, g, b)',
+    nombre + ': invalid color "' + s + '". Use "#rrggbb", a name (black, white, red, green, blue, yellow, orange, purple, cyan, pink, gray, gold) or canvas.color(r, g, b)');
+}
+function lienzoNum(ctx, nombre, valor, line) {
+  const n = needNumber(ctx, nombre, valor, line);
+  if (!Number.isFinite(n)) libErr(ctx, line, nombre + ': el número no es válido', nombre + ': invalid number');
+  return n;
+}
+function lienzoEmpujar(ctx, comando, line) {
+  const l = lienzoDe(ctx);
+  if (l.comandos.length >= MAX_DIBUJOS) {
+    libErr(ctx, line,
+      'Demasiados comandos de dibujo (máximo ' + MAX_DIBUJOS + ' por corrida). Dibuja menos cosas o usa figuras grandes en vez de muchos pixeles.',
+      'Too many drawing commands (max ' + MAX_DIBUJOS + ' per run). Draw fewer things or use big shapes instead of many pixels.');
+  }
+  l.comandos.push(comando);
+  return null;
+}
+const LIB_LIENZO = [
+  ['limpiar', 'clear', (ctx, args, line) => {
+    needArgs(ctx, 'limpiar/clear', args, 0, 1, line);
+    const l = lienzoDe(ctx);
+    const color = args.length ? colorLienzo(ctx, args[0], 'limpiar/clear', line) : COLORES_LIENZO.negro;
+    /* limpiar reinicia la lista: es el fondo de la corrida, no un rect más. */
+    l.comandos.length = 0;
+    l.fondo = color;
+    return null;
+  }],
+  ['fondo', 'background', (ctx, args, line) => {
+    needArgs(ctx, 'fondo/background', args, 1, 1, line);
+    const l = lienzoDe(ctx);
+    l.fondo = colorLienzo(ctx, args[0], 'fondo/background', line);
+    return null;
+  }],
+  ['pixel', 'pixel', (ctx, args, line) => {
+    needArgs(ctx, 'pixel', args, 3, 3, line);
+    const x = lienzoNum(ctx, 'pixel', args[0], line), y = lienzoNum(ctx, 'pixel', args[1], line);
+    return lienzoEmpujar(ctx, ['p', x, y, colorLienzo(ctx, args[2], 'pixel', line)], line);
+  }],
+  ['linea', 'line', (ctx, args, line) => {
+    needArgs(ctx, 'linea/line', args, 5, 6, line);
+    return lienzoEmpujar(ctx, ['l',
+      lienzoNum(ctx, 'linea', args[0], line), lienzoNum(ctx, 'linea', args[1], line),
+      lienzoNum(ctx, 'linea', args[2], line), lienzoNum(ctx, 'linea', args[3], line),
+      colorLienzo(ctx, args[4], 'linea/line', line),
+      args.length > 5 ? lienzoNum(ctx, 'linea', args[5], line) : 1], line);
+  }],
+  ['rect', 'rect', (ctx, args, line) => {
+    needArgs(ctx, 'rect', args, 5, 6, line);
+    return lienzoEmpujar(ctx, ['r',
+      lienzoNum(ctx, 'rect', args[0], line), lienzoNum(ctx, 'rect', args[1], line),
+      lienzoNum(ctx, 'rect', args[2], line), lienzoNum(ctx, 'rect', args[3], line),
+      colorLienzo(ctx, args[4], 'rect', line),
+      args.length > 5 ? lienzoNum(ctx, 'rect', args[5], line) : 1], line);
+  }],
+  ['rect_lleno', 'fill_rect', (ctx, args, line) => {
+    needArgs(ctx, 'rect_lleno/fill_rect', args, 5, 5, line);
+    return lienzoEmpujar(ctx, ['R',
+      lienzoNum(ctx, 'rect_lleno', args[0], line), lienzoNum(ctx, 'rect_lleno', args[1], line),
+      lienzoNum(ctx, 'rect_lleno', args[2], line), lienzoNum(ctx, 'rect_lleno', args[3], line),
+      colorLienzo(ctx, args[4], 'rect_lleno/fill_rect', line)], line);
+  }],
+  ['marco', 'frame', (ctx, args, line) => {
+    /* Rectángulo con esquinas redondeadas: lo que necesita una carta. */
+    needArgs(ctx, 'marco/frame', args, 6, 7, line);
+    return lienzoEmpujar(ctx, ['m',
+      lienzoNum(ctx, 'marco', args[0], line), lienzoNum(ctx, 'marco', args[1], line),
+      lienzoNum(ctx, 'marco', args[2], line), lienzoNum(ctx, 'marco', args[3], line),
+      lienzoNum(ctx, 'marco', args[4], line),
+      colorLienzo(ctx, args[5], 'marco/frame', line),
+      args.length > 6 ? lienzoNum(ctx, 'marco', args[6], line) : 1], line);
+  }],
+  ['circulo', 'circle', (ctx, args, line) => {
+    needArgs(ctx, 'circulo/circle', args, 4, 5, line);
+    return lienzoEmpujar(ctx, ['c',
+      lienzoNum(ctx, 'circulo', args[0], line), lienzoNum(ctx, 'circulo', args[1], line),
+      lienzoNum(ctx, 'circulo', args[2], line), colorLienzo(ctx, args[3], 'circulo/circle', line),
+      args.length > 4 ? lienzoNum(ctx, 'circulo', args[4], line) : 1], line);
+  }],
+  ['circulo_lleno', 'fill_circle', (ctx, args, line) => {
+    needArgs(ctx, 'circulo_lleno/fill_circle', args, 4, 4, line);
+    return lienzoEmpujar(ctx, ['C',
+      lienzoNum(ctx, 'circulo_lleno', args[0], line), lienzoNum(ctx, 'circulo_lleno', args[1], line),
+      lienzoNum(ctx, 'circulo_lleno', args[2], line), colorLienzo(ctx, args[3], 'circulo_lleno/fill_circle', line)], line);
+  }],
+  ['texto', 'text', (ctx, args, line) => {
+    needArgs(ctx, 'texto/text', args, 4, 6, line);
+    const contenido = needStr(ctx, 'texto/text', args[2], line);
+    const tamano = args.length > 4 ? lienzoNum(ctx, 'texto', args[4], line) : 16;
+    if (tamano < 4 || tamano > 200) libErr(ctx, line, 'texto: el tamaño va de 4 a 200', 'text: size goes from 4 to 200');
+    const cmd = ['t', lienzoNum(ctx, 'texto', args[0], line), lienzoNum(ctx, 'texto', args[1], line),
+      contenido, colorLienzo(ctx, args[3], 'texto/text', line), tamano];
+    if (args.length > 5) {
+      const alineado = normWord(needStr(ctx, 'texto/text', args[5], line));
+      if (alineado === 'centro' || alineado === 'center') cmd.push('center');
+      else if (alineado === 'derecha' || alineado === 'right') cmd.push('right');
+      else if (alineado !== 'izquierda' && alineado !== 'left') libErr(ctx, line,
+        'texto: la alineación es "izquierda", "centro" o "derecha"', 'text: alignment is "left", "center" or "right"');
+    }
+    return lienzoEmpujar(ctx, cmd, line);
+  }],
+  ['poligono', 'polygon', (ctx, args, line) => {
+    /* Polígono relleno: puntos = [[x, y], ...]. Con esto salen corazones,
+       diamantes, treboles y picos sin necesitar curvas. */
+    needArgs(ctx, 'poligono/polygon', args, 2, 2, line);
+    const puntos = needList(ctx, 'poligono/polygon', args[0], line);
+    if (puntos.length < 3) libErr(ctx, line, 'poligono: hacen falta al menos 3 puntos', 'polygon: at least 3 points are needed');
+    if (puntos.length > 256) libErr(ctx, line, 'poligono: máximo 256 puntos', 'polygon: max 256 points');
+    const plano = [];
+    for (const punto of puntos) {
+      if (!Array.isArray(punto) || punto.length < 2) libErr(ctx, line,
+        'poligono: cada punto es una lista [x, y]', 'polygon: each point is a list [x, y]');
+      plano.push(lienzoNum(ctx, 'poligono', punto[0], line), lienzoNum(ctx, 'poligono', punto[1], line));
+    }
+    return lienzoEmpujar(ctx, ['P', plano, colorLienzo(ctx, args[1], 'poligono/polygon', line)], line);
+  }],
+  ['ancho', 'width', (ctx, args, line) => {
+    needArgs(ctx, 'ancho/width', args, 0, 0, line);
+    return lienzoDe(ctx).w;
+  }],
+  ['alto', 'height', (ctx, args, line) => {
+    needArgs(ctx, 'alto/height', args, 0, 0, line);
+    return lienzoDe(ctx).h;
+  }],
+  ['cuantos', 'count', (ctx, args, line) => {
+    needArgs(ctx, 'cuantos/count', args, 0, 0, line);
+    return lienzoDe(ctx).comandos.length;
+  }],
+  ['color', 'color', (ctx, args, line) => {
+    needArgs(ctx, 'color', args, 3, 3, line);
+    const parte = (v, i) => {
+      const n = Math.round(needNumber(ctx, 'color', v, line));
+      if (n < 0 || n > 255) libErr(ctx, line, 'color: cada valor va de 0 a 255', 'color: each value goes from 0 to 255');
+      return n.toString(16).padStart(2, '0');
+    };
+    return '#' + parte(args[0], 0) + parte(args[1], 1) + parte(args[2], 2);
+  }]
+];
+
+
 const MODULE_DEFS = [
   { es: 'matematicas', en: 'math', alias: ['matematica', 'maths'],
     funciones: LIB_MATH, constantes: [['pi', 'pi', Math.PI], ['e', 'e', Math.E], ['tau', 'tau', Math.PI * 2]] },
@@ -8500,7 +8668,11 @@ const MODULE_DEFS = [
     funciones: LIB_VECTORES },
   { es: 'csv', en: 'csv', alias: [], funciones: LIB_CSV },
   { es: 'hash', en: 'hash', alias: ['cripto', 'crypto'],
-    funciones: LIB_HASH }
+    funciones: LIB_HASH },
+  { es: 'lienzo', en: 'canvas', alias: ['pintar', 'dibujo', 'dibujar', 'graficos', 'draw'],
+    funciones: LIB_LIENZO,
+    constantes: ['negro', 'blanco', 'rojo', 'verde', 'azul', 'amarillo', 'naranja', 'morado', 'cian', 'rosa', 'gris', 'oro']
+      .map(n => [n, n, COLORES_LIENZO[n]]) }
 ].concat(TANDA2_DEFS).concat(TANDA3_DEFS).concat(TANDA4_DEFS).concat(TANDA5_DEFS).concat(TANDA6_DEFS).concat(TANDA7_DEFS).concat(TANDA8_DEFS).concat(TANDA9_DEFS).concat(TANDA10_DEFS).concat(TANDA11_DEFS).concat(TANDA12_DEFS).concat(TANDA13_DEFS).concat(TANDA14_DEFS).concat(TANDA15_DEFS).concat(TANDA16_DEFS).concat(TANDA17_DEFS).concat(TANDA18_DEFS).concat(TANDA19_DEFS);
 const MODULE_BY_NAME = new Map();
 for (const def of MODULE_DEFS) {
@@ -11955,12 +12127,14 @@ function ayudasCompilado(ctx) {
   AYUDAS_CACHE = H;
   return H;
 }
-function runBrakvo(source) {
+function runBrakvo(source, opciones) {
   const src = String(source == null ? '' : source);
   const lang = /brakvo\s*:\s*en\b/i.test(src) ? 'en' : 'es';
   const ctx = {
     lang, steps: 0, depth: 0, output: [], outputLength: 0,
-    structs: new Map(), calledMain: false
+    structs: new Map(), calledMain: false,
+    lienzoAncho: opciones && typeof opciones.ancho === 'number' ? opciones.ancho : 0,
+    lienzoAlto: opciones && typeof opciones.alto === 'number' ? opciones.alto : 0
   };
   try {
     if (src.length > LIMITS.source) {
@@ -11977,7 +12151,7 @@ function runBrakvo(source) {
       const resultado = program.compilado(ayudas);
       if (resultado && typeof resultado.main === 'function' &&
           resultado.main.length === 0 && !ayudas.mainLlamadoFlag) resultado.main();
-      return { output: ctx.output.join(''), error: null };
+      return { output: ctx.output.join(''), error: null, dibujos: ctx.lienzo ? ctx.lienzo.comandos : [], fondo: ctx.lienzo && ctx.lienzo.fondo ? ctx.lienzo.fondo : null };
     }
     const globalEnv = new Env(null);
     const finTop = execBlock(ctx, program.bloque, globalEnv, false);
@@ -11989,7 +12163,7 @@ function runBrakvo(source) {
       if (main && main.__brakvoFn && main.params.length === 0) callValue(ctx, main, [], 1);
     }
     drenarTareas(ctx);
-    return { output: ctx.output.join(''), error: null };
+    return { output: ctx.output.join(''), error: null, dibujos: ctx.lienzo ? ctx.lienzo.comandos : [], fondo: ctx.lienzo && ctx.lienzo.fondo ? ctx.lienzo.fondo : null };
   } catch (signal) {
     let error;
     if (signal instanceof BrakvoError) {
@@ -12023,7 +12197,7 @@ function formatSessionError(lang, signal) {
   }
   return tr(lang, 'Error interno: ', 'Internal error: ') + (signal && signal.message ? signal.message : String(signal));
 }
-function createSession(source, host) {
+function createSession(source, host, opciones) {
   const src = String(source == null ? '' : source);
   const lang = /brakvo\s*:\s*en\b/i.test(src) ? 'en' : 'es';
   const hostTable = {};
@@ -12035,7 +12209,9 @@ function createSession(source, host) {
   const ctx = {
     lang, steps: 0, depth: 0, output: [], outputLength: 0,
     structs: new Map(), calledMain: false,
-    host: Object.keys(hostTable).length ? hostTable : null
+    host: Object.keys(hostTable).length ? hostTable : null,
+    lienzoAncho: opciones && typeof opciones.ancho === 'number' ? opciones.ancho : 0,
+    lienzoAlto: opciones && typeof opciones.alto === 'number' ? opciones.alto : 0
   };
   const globalEnv = new Env(null);
   let sessionError = null;
@@ -12083,7 +12259,8 @@ function createSession(source, host) {
       ctx.steps = 0; ctx.depth = 0;
       try {
         const valor = callValue(ctx, fn, Array.isArray(args) ? args : [], 1);
-        return { output: drain(), error: null, valor: valor === undefined ? null : valor };
+        const dibujos = ctx.lienzo ? ctx.lienzo.comandos.splice(0, ctx.lienzo.comandos.length) : [];
+        return { output: drain(), error: null, valor: valor === undefined ? null : valor, dibujos, fondo: ctx.lienzo && ctx.lienzo.fondo ? ctx.lienzo.fondo : null };
       } catch (signal) {
         return { output: drain(), error: formatSessionError(lang, signal), valor: null };
       }

@@ -24736,6 +24736,33 @@
     "primero/first"
    ],
    "version": "0.4.0"
+  },
+  {
+   "categoria": "graficas",
+   "descEn": "Real drawing on a canvas: pixels, lines, rectangles, rounded frames, circles, filled polygons and text, in logical coordinates.",
+   "descEs": "Dibujo real en un lienzo: pixeles, lineas, rectangulos, marcos redondeados, circulos, poligonos rellenos y texto, en coordenadas logicas.",
+   "en": "canvas",
+   "es": "lienzo",
+   "estado": "listo",
+   "funciones": [
+    "limpiar/clear",
+    "fondo/background",
+    "pixel/pixel",
+    "linea/line",
+    "rect/rect",
+    "rect_lleno/fill_rect",
+    "marco/frame",
+    "circulo/circle",
+    "circulo_lleno/fill_circle",
+    "poligono/polygon",
+    "texto/text",
+    "ancho/width",
+    "alto/height",
+    "cuantos/count",
+    "color/color"
+   ],
+   "version": "0.4.0",
+   "archivo": "ejemplos/lienzo.brakvo"
   }
  ],
  "registro": "Brakvo",

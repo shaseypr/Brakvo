@@ -1,0 +1,99 @@
+name: Windows real (prueba + instalador)
+
+# Prueba el CLI de Brakvo en Windows de verdad (windows-latest) y arma el
+# instalador que la gente descarga. No publica nada: solo compila, corre un
+# programa Brakvo con el .exe y deja el ZIP como artefacto del run.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'cli/**'
+      - 'instaladores/windows/**'
+      - 'instaladores/Brakvo-Facil.html'
+      - '.github/workflows/windows.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: cli/go.mod
+
+      - name: Compilar brakvo.exe
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          cd cli
+          go build -trimpath -ldflags='-s -w' -o ../dist/brakvo.exe .
+          ls -lh ../dist/brakvo.exe
+
+      - name: El .exe arranca y corre programas Brakvo
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/prueba-windows
+          cp dist/brakvo.exe /tmp/prueba-windows/
+          cp ejemplos/01-hola.brakvo ejemplos/09-tienda-dinero.brakvo /tmp/prueba-windows/
+          cd /tmp/prueba-windows
+          echo '--- brakvo.exe --version'
+          ./brakvo.exe --version | tee version.txt
+          echo '--- brakvo.exe ejecutar 01-hola.brakvo'
+          ./brakvo.exe ejecutar 01-hola.brakvo | tee hola.txt
+          grep -q 'Hola, Puerto Rico' hola.txt
+          echo '--- brakvo.exe ejecutar 09-tienda-dinero.brakvo'
+          ./brakvo.exe ejecutar 09-tienda-dinero.brakvo | tee dinero.txt
+          grep -q 'Total con impuesto' dinero.txt
+          echo '--- brakvo.exe compilar --todo (cruza a Mac/Linux/Android/WASM desde Windows)'
+          ./brakvo.exe compilar 01-hola.brakvo --todo | tee compilar.txt
+          ls -la 01-hola-todo
+          cp version.txt hola.txt dinero.txt compilar.txt "$GITHUB_WORKSPACE/dist/"
+
+      - name: Pruebas Go en Windows (informativo, no tumba el run)
+        continue-on-error: true
+        shell: bash
+        run: |
+          cd cli
+          go test ./... 2>&1 | tee ../dist/pruebas-windows.txt
+
+      - name: Armar instalador Brakvo para Windows
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf dist/instalador
+          mkdir -p dist/instalador
+          cp instaladores/windows/* dist/instalador/
+          cp instaladores/Brakvo-Facil.html dist/instalador/
+          cp LICENSE dist/instalador/LICENSE.txt
+          cp dist/brakvo.exe dist/instalador/brakvo.exe
+          if [ -f dist/pruebas-windows.txt ]; then cp dist/pruebas-windows.txt dist/instalador/PRUEBAS-WINDOWS.txt; fi
+          python - <<'PY'
+          import hashlib, os, zipfile
+          root = 'dist/instalador'
+          out = 'dist/Brakvo-Windows-Instalador.zip'
+          with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
+              for n in sorted(os.listdir(root)):
+                  z.write(os.path.join(root, n), n)
+          data = open(out, 'rb').read()
+          print('ZIP:', out, len(data), 'bytes')
+          print('SHA-256:', hashlib.sha256(data).hexdigest())
+          print('Contenido:', ', '.join(sorted(os.listdir(root))))
+          PY
+
+      - name: Guardar instalador y resultados
+        uses: actions/upload-artifact@v4
+        with:
+          name: Brakvo-Windows-Instalador
+          path: |
+            dist/Brakvo-Windows-Instalador.zip
+            dist/pruebas-windows.txt
+            dist/version.txt
+            dist/hola.txt
+            dist/dinero.txt
+            dist/compilar.txt

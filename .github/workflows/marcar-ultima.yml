@@ -45,4 +45,15 @@ jobs:
             echo "::error::No se pudo marcar $tag como principal (HTTP $codigo): $(head -c 300 /tmp/patch.json)"
             exit 1
           fi
-          jq -r '"Listo: \(.tag_name) | latest: \(.prerelease | not) | binarios: \(.assets | length)"' /tmp/patch.json
+          jq -r '"Listo: \(.tag_name) | prerelease: \(.prerelease) | binarios: \(.assets | length)"' /tmp/patch.json
+          {
+            echo "### Resultado"
+            echo ""
+            echo "- Release elegido: \`$tag\` (id \`$id\`)"
+            echo "- HTTP del PATCH: \`$codigo\`"
+            echo "- Respuesta:"
+            echo '```json'
+            head -c 800 /tmp/patch.json
+            echo ''
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

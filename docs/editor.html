@@ -61,6 +61,7 @@ textarea{min-height:230px}
 <div id="asset-panel" style="display:none;background:#0a1d2e;border:1px solid #c9a84c;border-radius:14px;padding:14px;margin:10px 0"></div>
 <p class="sub" style="margin:0">Escribe y te sugiero según lo que buscas (prueba <b>tien</b>, <b>prom</b> o <b>usar "</b>). Acepta con <b>Tab</b> o clic · ↑↓ elige · Esc cierra · <b>Ctrl+Enter</b> ejecuta · <b>Ctrl+S</b> descarga · se guarda solo en tu navegador.</p>
 </details>
+<div class="row" id="ejemplos-1clic" aria-label="Ejemplos de un clic"><span style="align-self:center;color:#b9cbdc;font-weight:700">🚀 Ejemplos de un clic:</span></div>
 <div class="wrap"><textarea id="codigo" spellcheck="false" aria-label="Código Brakvo"></textarea><div id="sug" role="listbox"></div></div>
 <p id="ayuda" role="status"></p><div class="acciones"><button class="gold" id="ejecutar">▶ Ejecutar</button></div><p class="sub" id="conteo" style="margin:0;font-size:12px"></p>
 <div id="salida">Dale a Ejecutar 👆</div>
@@ -272,6 +273,22 @@ Object.keys(RECETAS).forEach(function(k){var b=document.createElement('button');
   b.onclick=function(){cod.value='// brakvo:es\n'+RECETAS[k];contar();sug.style.display='none';
     sal.textContent='⚡ Receta «'+k+'» en 3 líneas. Dale ▶ Ejecutar y cámbiala a tu manera.';cod.focus()};
   filaRec.appendChild(b)});
+// Ejemplos de un clic: cargan el codigo y lo corren sin escribir nada (Instinct, 31 dic 2026)
+var EJEMPLOS=[
+ ['👋 Hola','// brakvo:es\nimprimir("¡Hola, Juncos!")\npara i en 1..=3 { imprimir("vuelta ${i}") }'],
+ ['📊 Gráficas','// brakvo:es\nusar "graficas-svg"\nimprimir(graficas_svg.barras([120, 300, 90, 450], ["ene", "feb", "mar", "abr"], "Ventas", "mes", "dolares", "lineal"))'],
+ ['💵 Dinero','// brakvo:es\nusar "dinero"\nsea precio = 150\nsea total = precio + precio * 0.115\nimprimir("Total con IVU: " + dinero.formatear(total))\nimprimir("En 4 cuotas: " + dinero.formatear(total / 4))'],
+ ['🧮 Números gigantes','// brakvo:es\nusar "enteros-grandes"\nimprimir("25! = " + enteros_grandes.a_texto(enteros_grandes.factorial(25)))']
+];
+var filaEjs=document.getElementById('ejemplos-1clic');
+EJEMPLOS.forEach(function(e){var b=document.createElement('button');b.className='chip';b.type='button';
+  b.textContent=e[0];b.title='Cargar y ejecutar sin escribir nada: '+e[0];
+  b.onclick=function(){cod.value=e[1];contar();sug.style.display='none';
+    try{localStorage.setItem('brakvo-studio-codigo',cod.value)}catch(err){}
+    ejecutar();
+    var vs=document.getElementById('vista-svg');
+    if(vs&&vs.style.display!=='none'&&/^\s*<svg/i.test(sal.textContent||'')){sal.textContent='📊 Gráfica lista aquí abajo 👇';vs.scrollIntoView({block:'center'})}};
+  filaEjs.appendChild(b)});
 // Demos de las 8 librerías vivas
 var V=BrakvoVivas,DEMOS=[
 ['🏃 Física',function(){return 'Salto a 9.8 m/s sube '+V.fisica.altura_salto(9.8).toFixed(1)+' m — fórmulas, sin motor pesado.'}],

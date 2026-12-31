@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aprende Brakvo en minutos — 1,509 módulos listos hoy</title>
+<meta name="description" content="Guía Brakvo ES/EN ejecutable en el navegador. 1,509 módulos listos hoy, gratis sin registro.">
+<meta property="og:title" content="Aprende Brakvo en minutos — 1,509 módulos listos hoy">
+<meta property="og:description" content="Guía ES/EN ejecutable. 1,509 módulos listos hoy.">
+<meta property="og:image" content="https://brakvo.pages.dev/logo.png"><link rel="canonical" href="https://brakvo.pages.dev/aprende-en-minutos.html">
+<link rel="icon" href="favicon.ico"><style>body{font:16px/1.6 system-ui;background:#0e1218;color:#f4f7fa;margin:0}main{width:min(880px,calc(100% - 28px));margin:auto;padding:18px 0 40px}.top{text-align:center;position:relative}.top img{height:62px}.back{position:absolute;left:0;top:14px;color:#afff59}a{color:#afff59}textarea{width:100%;min-height:520px;box-sizing:border-box;background:#010409;color:#e8eff7;border:1px solid #35424f;border-radius:12px;padding:14px;font:14px/1.6 ui-monospace,monospace}button{background:#afff59;color:#16210d;border:0;border-radius:11px;padding:13px 18px;font-weight:800;margin:12px 0}pre{white-space:pre-wrap;background:#010409;border:1px solid #35424f;border-radius:12px;padding:14px;min-height:60px}.muted{color:#c2cdd8}</style></head>
+<body><main><div class="top"><a class="back" href="aprende.html">← Atrás</a><a href="inicio.html"><img src="logo-mini.webp" alt="Logo oficial de Brakvo"></a></div>
+<h1>Aprende Brakvo en minutos / Learn Brakvo in Minutes</h1>
+<p><strong>Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.</strong></p>
+<p>1,509 módulos listos hoy · 1,509 modules ready today. Gratis sin registro; perfil gratis solo para comprar o vender. Licencia propietaria, no open source.</p>
+<h2>Español</h2><textarea id="es" spellcheck="false">// brakvo:es
+// Comentarios con dos barras. Imprimir:
+imprimir(&quot;Hola, Puerto Rico&quot;)
+
+// Variables con sea:
+sea nombre = &quot;Israel&quot;
+sea puntos = 10
+puntos = puntos + 5
+imprimir(&quot;${nombre} tiene ${puntos} puntos&quot;)
+
+// Condicionales:
+si puntos &gt;= 15 {
+    imprimir(&quot;Ganaste&quot;)
+} sino {
+    imprimir(&quot;Sigue jugando&quot;)
+}
+
+// Bucles: rangos, listas y mientras:
+para i en 1..=3 { imprimir(i) }
+sea frutas = [&quot;mango&quot;, &quot;piña&quot;, &quot;quenepa&quot;]
+para fruta en frutas { imprimir(fruta) }
+sea cuenta = 3
+mientras cuenta &gt; 0 {
+    imprimir(cuenta)
+    cuenta = cuenta - 1
+}
+
+// Funciones:
+funcion doble(n) { retorna n * 2 }
+imprimir(doble(21))
+
+// Listas, mapas y comodidades:
+sea numeros = [1, 2, 3, 4, 5]
+imprimir(3 en numeros)
+imprimir(numeros[1..3])
+sea persona = {&quot;nombre&quot;: &quot;Ana&quot;, &quot;pueblo&quot;: &quot;Juncos&quot;}
+imprimir(persona[&quot;pueblo&quot;])
+
+// Estructuras:
+estructura Jugador { nombre, nivel }
+sea j = Jugador{nombre: &quot;Mari&quot;, nivel: 7}
+imprimir(&quot;${j.nombre} nivel ${j.nivel}&quot;)
+
+// segun (como match):
+segun j.nivel {
+    cuando 7 { imprimir(&quot;Nivel siete&quot;) }
+    sino { imprimir(&quot;Otro nivel&quot;) }
+}
+
+// Errores con intenta/captura:
+intenta {
+    falla &quot;ejemplo&quot;
+} captura e {
+    imprimir(&quot;Capturado: ${e}&quot;)
+}
+
+// Módulos de los 1,509 con usar:
+usar &quot;racional&quot;
+imprimir(racional.a_texto(racional.crear(2, 4)))
+
+</textarea><button data-run="es">▶ Ejecutar español</button><pre id="out-es">Salida aquí.</pre>
+<h2>English</h2><textarea id="en" spellcheck="false">// Comments with two slashes. Print:
+print(&quot;Hello, Puerto Rico&quot;)
+
+// Variables with let:
+let name = &quot;Israel&quot;
+let points = 10
+points = points + 5
+print(&quot;${name} has ${points} points&quot;)
+
+// Conditionals:
+if points &gt;= 15 {
+    print(&quot;You win&quot;)
+} else {
+    print(&quot;Keep playing&quot;)
+}
+
+// Loops: ranges, lists and while:
+for i in 1..=3 { print(i) }
+let fruits = [&quot;mango&quot;, &quot;pineapple&quot;, &quot;quenepa&quot;]
+for fruit in fruits { print(fruit) }
+let count = 3
+while count &gt; 0 {
+    print(count)
+    count = count - 1
+}
+
+// Functions:
+fn double(n) { return n * 2 }
+print(double(21))
+
+// Lists, maps and comforts:
+let numbers = [1, 2, 3, 4, 5]
+print(3 in numbers)
+print(numbers[1..3])
+let person = {&quot;name&quot;: &quot;Ana&quot;, &quot;town&quot;: &quot;Juncos&quot;}
+print(person[&quot;town&quot;])
+
+// Structs:
+struct Player { name, level }
+let p = Player{name: &quot;Mari&quot;, level: 7}
+print(&quot;${p.name} level ${p.level}&quot;)
+
+// match:
+match p.level {
+    case 7 { print(&quot;Level seven&quot;) }
+    default { print(&quot;Another level&quot;) }
+}
+
+// Errors with try/catch:
+try {
+    fail &quot;example&quot;
+} catch e {
+    print(&quot;Caught: ${e}&quot;)
+}
+
+// Modules from the 1,509 with usar/use:
+usar &quot;racional&quot;
+print(racional.a_texto(racional.crear(2, 4)))
+
+</textarea><button data-run="en">▶ Run English</button><pre id="out-en">Output here.</pre>
+<p class="muted">Terminal: <code>brakvo ejecutar archivo.brakvo</code> · <code>brakvo probar archivo.brakvo</code>. Sandbox por defecto: sin shell, red ni archivos.</p>
+<p><a href="editor.html">Abrir playground</a> · <a href="aprende.html">Curso Aprende</a> · <a href="librerias.html">Módulos</a></p></main>
+<script src="brakvo-engine.js"></script><script>document.querySelectorAll('[data-run]').forEach(b=>b.onclick=()=>{const id=b.dataset.run,r=window.BrakvoPlayground.runBrakvo(document.getElementById(id).value);document.getElementById('out-'+id).textContent=(r.output||'')+(r.error?'\n⚠️ '+r.error:'');});</script></body></html>

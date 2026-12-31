@@ -153,6 +153,27 @@
       "id": "bytes-a-hex-entero",
       "llamada": "bytes.a_hex(5)",
       "modulo": "bytes"
+    },
+    {
+      "id": "rango-2m-suma",
+      "codigo": "sea s = 0\npara i en 0..2000000 { s = s + i }\nimprimir(s)",
+      "esperado": "1999999000000",
+      "modulo": "rango",
+      "llamada": "rango-2m-suma"
+    },
+    {
+      "id": "rango-sobre-limite",
+      "codigo": "sea s = 0\npara i en 0..10000001 { s = s + i }\nimprimir(s)",
+      "espera_error_contiene": "rango demasiado grande (máx 10000000)",
+      "modulo": "rango",
+      "llamada": "rango-sobre-limite"
+    },
+    {
+      "id": "enteros-grandes-imprimir",
+      "codigo": "usar \"enteros-grandes\"\nimprimir(enteros_grandes.factorial(25))",
+      "esperado": "15511210043330985984000000",
+      "modulo": "enteros-grandes",
+      "llamada": "enteros-grandes-imprimir"
     }
   ],
   "descripcion": "Casos Instinct de entrada/salida (plan D, 30 dic 2026): 12 casos pedidos + dinero.formatear verificado. 'esperado' es la salida exacta sin el salto de línea final. Un caso también puede usar 'espera_error_contiene' en vez de 'esperado' para exigir una caída con mensaje claro que contenga ese texto."

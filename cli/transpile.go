@@ -1228,8 +1228,7 @@ func (g *generator) forStmt(st *forStmt, fn *tFunc) {
 		loCode, loType := g.expr(re.lo)
 		hiCode, hiType := g.expr(re.hi)
 		if loType == tInt && hiType == tInt {
-			// Bucle nativo int64. Sin límite de tamaño de rango ni de
-			// pasos: es el propio código del usuario compilado.
+			// Bucle nativo int64, mismo límite de rango que CLI/web.
 			lo, hi, end, ctr := g.tmp("Lo"), g.tmp("Hi"), g.tmp("End"), g.tmp("I")
 			g.line("{")
 			g.indent++
@@ -1241,6 +1240,7 @@ func (g *generator) forStmt(st *forStmt, fn *tFunc) {
 			} else {
 				g.line("var " + end + " int64 = " + hi)
 			}
+			g.line("if " + end + " > " + lo + " && " + end + "-" + lo + " > 10000000 { panic(bkError{msg: \"rango demasiado grande (máx 10000000)\"}) }")
 			g.line("for " + ctr + " := " + lo + "; " + ctr + " < " + end + "; " + ctr + "++ {")
 			g.indent++
 			g.line(fmt.Sprintf("var %s %s = %s", d.goName, d.typ.goName(), convert(ctr, tInt, d.typ)))
@@ -1634,6 +1634,24 @@ func bkFormat(v any) string {
 		}
 		return "[" + strings.Join(parts, ", ") + "]"
 	case map[string]any:
+		if len(x) == 2 {
+			if signo, ok1 := x["signo"].(int64); ok1 {
+				if digitos, ok2 := x["digitos"].([]any); ok2 && len(digitos) > 0 && signo >= -1 && signo <= 1 {
+					partes := make([]string, len(digitos)); valido := true
+					for i, d := range digitos {
+						n, ok := d.(int64)
+						if !ok || n < 0 || n >= 10000000 { valido = false; break }
+						if i == len(digitos)-1 { partes[len(digitos)-1-i] = strconv.FormatInt(n, 10) } else { partes[len(digitos)-1-i] = fmt.Sprintf("%07d", n) }
+					}
+					if valido && signo == 0 && len(digitos) == 1 && digitos[0] == int64(0) { return "0" }
+					if valido && signo != 0 {
+						s := strings.Join(partes, "")
+						if signo < 0 { s = "-" + s }
+						return s
+					}
+				}
+			}
+		}
 		keys := make([]string, 0, len(x))
 		for k := range x {
 			keys = append(keys, k)

@@ -2223,6 +2223,42 @@ func (in *interp) stepLento(p pos) error {
 	return err
 }
 
+// formatoEnteroGrande: imprimir bonito el mapa de enteros-grandes
+// {"signo","digitos" base 10^7} sin obligar a_texto. Solo si calza exacto.
+func formatoEnteroGrande(x map[string]any) (string, bool) {
+	if len(x) != 2 {
+		return "", false
+	}
+	signo, ok1 := x["signo"].(int64)
+	digitos, ok2 := x["digitos"].([]any)
+	if !ok1 || !ok2 || len(digitos) == 0 || signo < -1 || signo > 1 {
+		return "", false
+	}
+	partes := make([]string, len(digitos))
+	for i, d := range digitos {
+		n, ok := d.(int64)
+		if !ok || n < 0 || n >= 10000000 {
+			return "", false
+		}
+		if i == len(digitos)-1 {
+			partes[len(digitos)-1-i] = strconv.FormatInt(n, 10)
+		} else {
+			partes[len(digitos)-1-i] = fmt.Sprintf("%07d", n)
+		}
+	}
+	if signo == 0 {
+		if len(digitos) == 1 && digitos[0] == int64(0) {
+			return "0", true
+		}
+		return "", false
+	}
+	s := strings.Join(partes, "")
+	if signo < 0 {
+		s = "-" + s
+	}
+	return s, true
+}
+
 func formatValue(v any) string {
 	return formatValueDepth(v, 0)
 }
@@ -2255,6 +2291,9 @@ func formatValueDepth(v any, depth int) string {
 		}
 		return "[" + strings.Join(parts, ", ") + "]"
 	case map[string]any:
+		if s, ok := formatoEnteroGrande(x); ok {
+			return s
+		}
 		keys := make([]string, 0, len(x))
 		for k := range x {
 			keys = append(keys, k)
@@ -2945,6 +2984,61 @@ func (in *interp) execForItem(st *forStmt, e *env, child **env, reuse bool, item
 	return true, sig.(error)
 }
 
+// formulaSumaRango: s=s+i / s+=i en rango, serie aritmética exacta
+// (misma idea que el motor web). Solo entero, sin desbordar; si no
+// calza, false y corre el bucle normal con sus errores de siempre.
+func (in *interp) formulaSumaRango(st *forStmt, e *env, primero, ultimo, total int64) (bool, error) {
+	if total <= 0 || len(st.body) != 1 || in.shared != nil {
+		return false, nil
+	}
+	as, ok := st.body[0].(*assignStmt)
+	if !ok {
+		return false, nil
+	}
+	target, ok := as.target.(*varExpr)
+	if !ok || target.name == st.name {
+		return false, nil
+	}
+	esVar := func(x expr, nombre string) bool { v, ok := x.(*varExpr); return ok && v.name == nombre }
+	calza := (as.op == "+=" && esVar(as.value, st.name))
+	if as.op == "=" {
+		if b, ok := as.value.(*binaryExpr); ok && b.op == "+" {
+			calza = (esVar(b.l, target.name) && esVar(b.r, st.name)) || (esVar(b.l, st.name) && esVar(b.r, target.name))
+		}
+	}
+	if !calza {
+		return false, nil
+	}
+	actual, ok := e.get(target.name)
+	acc, esEntero := actual.(int64)
+	if !ok || !esEntero {
+		return false, nil
+	}
+	// suma = total*(primero+ultimo)/2, dividiendo el factor par primero
+	a, b := total, primero+ultimo
+	if (primero > 0 && ultimo > 9223372036854775807-primero) || (primero < 0 && ultimo < -9223372036854775808-primero) {
+		return false, nil
+	}
+	if a%2 == 0 {
+		a /= 2
+	} else {
+		b /= 2
+	}
+	if a != 0 && (b > 9223372036854775807/a || b < -9223372036854775808/a) {
+		return false, nil
+	}
+	suma := a * b
+	if (suma > 0 && acc > 9223372036854775807-suma) || (suma < 0 && acc < -9223372036854775808-suma) {
+		return false, nil
+	}
+	in.steps += int(total)
+	if in.steps > in.maxSteps {
+		return true, errAt(st.p, "límite de pasos alcanzado (posible bucle infinito)", "step limit reached (possible infinite loop)")
+	}
+	in.recalcularProximoLento()
+	return true, e.set(target.name, acc+suma, st.p)
+}
+
 func (in *interp) execFor(st *forStmt, e *env) error {
 	reuse := !st.bodyHasLet && !st.bodyHasFn
 	var child *env
@@ -2970,8 +3064,11 @@ func (in *interp) execFor(st *forStmt, e *env) error {
 			if re.inclusive {
 				end++
 			}
-			if end-loI > 1_000_000 {
-				return errAt(re.p, "rango demasiado grande", "range too large")
+			if end-loI > 10_000_000 {
+				return errAt(re.p, "rango demasiado grande (máx 10000000)", "range too large (max 10000000)")
+			}
+			if hecho, err := in.formulaSumaRango(st, e, loI, end-1, end-loI); hecho {
+				return err
 			}
 			// Vuelta directa sin capas (execForItem/execLoopBody/
 			// execBlockScoped) cuando el entorno se reusa y no hay
@@ -3010,8 +3107,11 @@ func (in *interp) execFor(st *forStmt, e *env) error {
 		if re.inclusive {
 			end--
 		}
-		if loI-end > 1_000_000 {
-			return errAt(re.p, "rango demasiado grande", "range too large")
+		if loI-end > 10_000_000 {
+			return errAt(re.p, "rango demasiado grande (máx 10000000)", "range too large (max 10000000)")
+		}
+		if hecho, err := in.formulaSumaRango(st, e, loI, end+1, loI-end); hecho {
+			return err
 		}
 		if reuse && !st.hasBreakCont {
 			hijo := newEnv(e)

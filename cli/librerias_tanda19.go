@@ -370,7 +370,7 @@ funcion _marco(titulo, etiqueta_x, etiqueta_y, xmin, xmax, ymin, ymax, escala, t
     }
     s = s + "<line x1=\"60\" y1=\"30\" x2=\"60\" y2=\"350\" stroke=\"#374151\" stroke-width=\"1\"/>"
     s = s + "<line x1=\"60\" y1=\"350\" x2=\"620\" y2=\"350\" stroke=\"#374151\" stroke-width=\"1\"/>"
-    s = s + "<text x=\"340\" y=\"392\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111827\">" + _escapar(etiqueta_x) + "</text>"
+    s = s + "<text x=\"340\" y=\"342\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111827\">" + _escapar(etiqueta_x) + "</text>"
     s = s + "<text x=\"18\" y=\"190\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111827\" transform=\"rotate(-90 18 190)\">" + _escapar(etiqueta_y) + "</text>"
     retorna s
 }
@@ -654,8 +654,8 @@ funcion mapa_calor(matriz, etiquetas_columnas, etiquetas_filas, titulo, escala) 
         si j < largo(etiquetas_columnas) { rotulo_columna = etiquetas_columnas[j] }
         s = s + "<text x=\"" + _fmt(60 + j * ancho + ancho / 2) + "\" y=\"368\" text-anchor=\"middle\" font-size=\"11\" fill=\"#374151\">" + _escapar(rotulo_columna) + "</text>"
     }
-    s = s + "<text x=\"60\" y=\"392\" font-size=\"11\" fill=\"#374151\">" + _num(dominio[0]) + "</text>"
-    s = s + "<text x=\"620\" y=\"392\" text-anchor=\"end\" font-size=\"11\" fill=\"#374151\">" + _num(dominio[1]) + "</text>"
+    s = s + "<text x=\"60\" y=\"342\" font-size=\"11\" fill=\"#374151\">" + _num(dominio[0]) + "</text>"
+    s = s + "<text x=\"620\" y=\"342\" text-anchor=\"end\" font-size=\"11\" fill=\"#374151\">" + _num(dominio[1]) + "</text>"
     retorna s + "</svg>"
 }
 

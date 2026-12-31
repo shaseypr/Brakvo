@@ -3,12 +3,12 @@
 **Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.**
 
 Brakvo se programa en español o inglés, en el navegador o en la terminal.
-Hoy trae **1,508 módulos** listos. Uso gratis sin registro; perfil gratis
+Hoy trae **1,509 módulos listos hoy**. Uso gratis sin registro; perfil gratis
 solo para comprar o vender. Licencia propietaria: gratis usarlo y vender tus
 programas hechos en Brakvo; no es open source.
 
 Brakvo is programmed in Spanish or English, in the browser or terminal. It
-ships **1,508 modules** today. Free to use without registration; a free
+ships **1,509 modules ready** today. Free to use without registration; a free
 profile is only for buying or selling. Proprietary license: free to use and
 to sell your programs made in Brakvo; it is not open source.
 
@@ -73,7 +73,7 @@ intenta {
     imprimir("Capturado: ${e}")
 }
 
-// Módulos de los 1,508 con usar:
+// Módulos de los 1,509 con usar:
 usar "racional"
 imprimir(racional.a_texto(racional.crear(2, 4)))
 
@@ -141,7 +141,7 @@ try {
     print("Caught: ${e}")
 }
 
-// Modules from the 1,508 with usar/use:
+// Modules from the 1,509 with usar/use:
 usar "racional"
 print(racional.a_texto(racional.crear(2, 4)))
 

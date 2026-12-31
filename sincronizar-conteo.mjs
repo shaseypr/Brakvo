@@ -10,7 +10,7 @@ const listos = catalogo.length + 25;
 if (listos !== indice.listos) { console.error(`ROJO conteo: catálogo+25=${listos}, índice listos=${indice.listos}`); process.exit(1); }
 const fmt = (n) => n.toLocaleString("en-US");
 const L = fmt(listos), T = fmt(indice.total);
-const archivos = [...new Set([...readdirSync("docs").filter(f=>f.endsWith(".html")).map(f=>"docs/"+f),"README.md","llms.txt","docs/llms.txt","docs/llms-full.txt","docs/brakvo.json","docs/copiar-ia.html","docs/editor.html","docs/index.html","docs/prensa.html","docs/que-es-brakvo.html","docs/registro.html","docs/ia.md","docs/spanish-programming-language.html","docs/librerias.html","librerias/README.md","docs/ejemplos/paquetes.json"])];
+const archivos = [...new Set([...readdirSync("docs").filter(f=>f.endsWith(".html")).map(f=>"docs/"+f),"README.md","llms.txt","docs/llms.txt","docs/llms-full.txt","docs/brakvo.json","docs/copiar-ia.html","docs/editor.html","docs/index.html","docs/prensa.html","docs/que-es-brakvo.html","docs/registro.html","docs/ia.md","docs/spanish-programming-language.html","docs/librerias.html","librerias/README.md","docs/ejemplos/paquetes.json","docs/aprende-en-minutos.md"])];
 let cambiados = [], malos = [];
 for (const p of archivos) {
   let t = readFileSync(p, "utf8"), o = t;

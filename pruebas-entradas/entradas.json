@@ -90,6 +90,48 @@
       "id": "dinero-formatear-1234-5",
       "llamada": "dinero.formatear(1234.5)",
       "modulo": "dinero"
+    },
+    {
+      "codigo": "usar \"dinero\"\nimprimir(dinero.formatear(\"hola\"))",
+      "espera_error_contiene": "dinero.formatear: el monto espera un número pero recibió texto",
+      "id": "dinero-formatear-texto",
+      "llamada": "dinero.formatear(\"hola\")",
+      "modulo": "dinero"
+    },
+    {
+      "codigo": "usar \"fechas\"\nimprimir(fechas.sumar_dias(2, 2))",
+      "espera_error_contiene": "fechas.sumar_dias: la fecha espera un texto",
+      "id": "fechas-sumar-dias-numero",
+      "llamada": "fechas.sumar_dias(2, 2)",
+      "modulo": "fechas"
+    },
+    {
+      "codigo": "usar \"texto\"\nimprimir(texto.mayusculas(2))",
+      "espera_error_contiene": "texto.mayusculas: el texto espera un texto",
+      "id": "texto-mayusculas-numero",
+      "llamada": "texto.mayusculas(2)",
+      "modulo": "texto"
+    },
+    {
+      "codigo": "usar \"listas\"\nimprimir(listas.ordenar(\"hola\"))",
+      "espera_error_contiene": "listas.ordenar: la lista espera una lista",
+      "id": "listas-ordenar-texto",
+      "llamada": "listas.ordenar(\"hola\")",
+      "modulo": "listas"
+    },
+    {
+      "codigo": "usar \"unidades\"\nimprimir(unidades.km_a_millas(\"hola\"))",
+      "espera_error_contiene": "unidades.km_a_millas: km debe ser un número (recibí texto)",
+      "id": "unidades-km-texto",
+      "llamada": "unidades.km_a_millas(\"hola\")",
+      "modulo": "unidades"
+    },
+    {
+      "codigo": "usar \"csv\"\nimprimir(csv.analizar(2))",
+      "espera_error_contiene": "csv.analizar: el texto espera un texto",
+      "id": "csv-analizar-numero",
+      "llamada": "csv.analizar(2)",
+      "modulo": "csv"
     }
   ],
   "descripcion": "Casos Instinct de entrada/salida (plan D, 30 dic 2026): 12 casos pedidos + dinero.formatear verificado. 'esperado' es la salida exacta sin el salto de línea final. Un caso también puede usar 'espera_error_contiene' en vez de 'esperado' para exigir una caída con mensaje claro que contenga ese texto."

@@ -1789,7 +1789,7 @@ const LIB_MATH = [
 ];
 
 const LIB_TEXT = [
-  ['mayusculas', 'upper', LIB_STR1('mayusculas/upper', s => s.toUpperCase())],
+  ['mayusculas', 'upper', LIB_STR1('texto.mayusculas: el texto', s => s.toUpperCase())],
   ['minusculas', 'lower', LIB_STR1('minusculas/lower', s => s.toLowerCase())],
   ['capitalizar', 'capitalize', LIB_STR1('capitalizar/capitalize',
     s => s.length ? s[0].toUpperCase() + s.slice(1).toLowerCase() : s)],
@@ -1887,7 +1887,7 @@ const LIB_TEXT = [
 ];
 
 function ordenarListaImpl(ctx, valor, desc, line) {
-    const original = needList(ctx, 'ordenar/sort', valor, line);
+    const original = needList(ctx, 'listas.ordenar: la lista', valor, line);
     let tipo = null, homogeneo = original.length > 0;
     let enteros = original.length > 1, maximo = 0;
     for (const x of original) {
@@ -2218,8 +2218,8 @@ const LIB_DATES = [
   })],
   ['sumar_dias', 'add_days', (ctx, args, line) => {
     needArgs(ctx, 'sumar_dias/add_days', args, 2, 2, line);
-    const f = parseFecha(ctx, 'sumar_dias/add_days', args[0], line);
-    const n = Math.trunc(needNumber(ctx, 'sumar_dias/add_days', args[1], line));
+    const f = parseFecha(ctx, 'fechas.sumar_dias: la fecha', args[0], line);
+    const n = Math.trunc(needNumber(ctx, 'fechas.sumar_dias: los dias', args[1], line));
     return fechaDeMs(f.ms + n * 86400000);
   }],
   ['sumar_meses', 'add_months', (ctx, args, line) => {
@@ -2264,7 +2264,7 @@ const LIB_DATES = [
     needArgs(ctx, 'formatear/format', args, 1, 2, line);
     const f = parseFecha(ctx, 'formatear/format', args[0], line);
     const patron = args.length === 2
-      ? needStr(ctx, 'formatear/format', args[1], line)
+      ? needStr(ctx, 'dinero.formatear: el simbolo', args[1], line)
       : (ctx.lang === 'en' ? 'MM/DD/YYYY' : 'DD/MM/AAAA');
     return patron
       .replace(/AAAA|YYYY/g, String(f.y).padStart(4, '0'))
@@ -2548,7 +2548,7 @@ function moneyRound(x) {
 const LIB_MONEY = [
   ['formatear', 'format', (ctx, args, line) => {
     needArgs(ctx, 'formatear/format', args, 1, 2, line);
-    const x = moneyRound(needNumber(ctx, 'formatear/format', args[0], line));
+    const x = moneyRound(needNumber(ctx, 'dinero.formatear: el monto', args[0], line));
     const simbolo = args.length === 2 ? needStr(ctx, 'formatear/format', args[1], line) : '$';
     const negativo = x < 0;
     const partes = Math.abs(x).toFixed(2).split('.');
@@ -3678,7 +3678,7 @@ function csvCelda(ctx, v) {
 const LIB_CSV = [
   ['analizar', 'parse', (ctx, args, line) => {
     needArgs(ctx, 'analizar/parse', args, 1, 1, line);
-    return csvAnalizar(ctx, 'analizar/parse', needStr(ctx, 'analizar/parse', args[0], line), line);
+    return csvAnalizar(ctx, 'analizar/parse', needStr(ctx, 'csv.analizar: el texto', args[0], line), line);
   }],
   ['a_mapas', 'to_maps', (ctx, args, line) => {
     needArgs(ctx, 'a_mapas/to_maps', args, 1, 1, line);
@@ -3955,7 +3955,7 @@ const TANDA2_DEFS = [
     fuente: "// brakvo:es\n// modulo: fracciones | fractions | funciones: simplificar=simplify, sumar_fracciones=add_fractions, a_decimal=to_decimal, mcd_propio=gcd\n// simplificar yy sumar_fracciones retornan {\"numerador\": n, \"denominador\": d}\n// con denominador positivo; denominador 0 retorna nulo.\n\nfuncion _cerca(a, b) {\n    retorna absoluto(a - b) < 0.000001\n}\n\nfuncion mcd_propio(a, b) {\n    sea x = absoluto(a)\n    sea yy = absoluto(b)\n    mientras yy != 0 {\n        sea resto = x % yy\n        x = yy\n        yy = resto\n    }\n    retorna x\n}\n\nfuncion simplificar(n, d) {\n    si d == 0 {\n        retorna nulo\n    }\n    si n == 0 {\n        retorna {\"numerador\": 0, \"denominador\": 1}\n    }\n    sea g = mcd_propio(n, d)\n    sea numerador = n / g\n    sea denominador = d / g\n    si denominador < 0 {\n        numerador = -numerador\n        denominador = -denominador\n    }\n    retorna {\"numerador\": numerador, \"denominador\": denominador}\n}\n\nfuncion sumar_fracciones(a, b, c, d) {\n    retorna simplificar(a * d + c * b, b * d)\n}\n\nfuncion a_decimal(n, d) {\n    si d == 0 {\n        retorna nulo\n    }\n    retorna n / d\n}\n\nsea simplify = simplificar\nsea add_fractions = sumar_fracciones\nsea to_decimal = a_decimal\nsea gcd = mcd_propio\n" },
   { es: "unidades", en: "units", alias: [],
     funciones: [["km_a_millas","km_to_miles"],["millas_a_km","miles_to_km"],["kg_a_lb","kg_to_lb"],["celsius_a_fahrenheit","celsius_to_fahrenheit"],["fahrenheit_a_celsius","fahrenheit_to_celsius"],["metros_a_pies","meters_to_feet"]],
-    fuente: "// brakvo:es\n// modulo: unidades | units | funciones: km_a_millas=km_to_miles, millas_a_km=miles_to_km, kg_a_lb=kg_to_lb, celsius_a_fahrenheit=celsius_to_fahrenheit, fahrenheit_a_celsius=fahrenheit_to_celsius, metros_a_pies=meters_to_feet\n// Factores exactos: 1 milla = 1.609344 km, 1 lb = 0.45359237 kg,\n// 1 pie = 0.3048 m.\n\nfuncion _cerca(a, b) {\n    retorna absoluto(a - b) < 0.000001\n}\n\nfuncion km_a_millas(km) {\n    retorna km / 1.609344\n}\n\nfuncion millas_a_km(millas) {\n    retorna millas * 1.609344\n}\n\nfuncion kg_a_lb(kg) {\n    retorna kg / 0.45359237\n}\n\nfuncion celsius_a_fahrenheit(c) {\n    retorna c * 9 / 5 + 32\n}\n\nfuncion fahrenheit_a_celsius(f) {\n    retorna (f - 32) * 5 / 9\n}\n\nfuncion metros_a_pies(m) {\n    retorna m / 0.3048\n}\n\nsea km_to_miles = km_a_millas\nsea miles_to_km = millas_a_km\nsea kg_to_lb = kg_a_lb\nsea celsius_to_fahrenheit = celsius_a_fahrenheit\nsea fahrenheit_to_celsius = fahrenheit_a_celsius\nsea meters_to_feet = metros_a_pies\n" },
+    fuente: "// brakvo:es\n// modulo: unidades | units | funciones: km_a_millas=km_to_miles, millas_a_km=miles_to_km, kg_a_lb=kg_to_lb, celsius_a_fahrenheit=celsius_to_fahrenheit, fahrenheit_a_celsius=fahrenheit_to_celsius, metros_a_pies=meters_to_feet\n// Factores exactos: 1 milla = 1.609344 km, 1 lb = 0.45359237 kg,\n// 1 pie = 0.3048 m.\n\nfuncion _exigir_numero(valor, nombre) {\n    si tipo(valor) != \"entero\" && tipo(valor) != \"decimal\" {\n        falla(\"unidades.\" + nombre + \" debe ser un número (recibí \" + tipo(valor) + \")\")\n    }\n    retorna valor\n}\n\nfuncion _cerca(a, b) {\n    retorna absoluto(a - b) < 0.000001\n}\n\nfuncion km_a_millas(km) {\n    _exigir_numero(km, \"km_a_millas: km\")\n    retorna km / 1.609344\n}\n\nfuncion millas_a_km(millas) {\n    _exigir_numero(millas, \"millas_a_km: millas\")\n    retorna millas * 1.609344\n}\n\nfuncion kg_a_lb(kg) {\n    _exigir_numero(kg, \"kg_a_lb: kg\")\n    retorna kg / 0.45359237\n}\n\nfuncion celsius_a_fahrenheit(c) {\n    _exigir_numero(c, \"celsius_a_fahrenheit: c\")\n    retorna c * 9 / 5 + 32\n}\n\nfuncion fahrenheit_a_celsius(f) {\n    _exigir_numero(f, \"fahrenheit_a_celsius: f\")\n    retorna (f - 32) * 5 / 9\n}\n\nfuncion metros_a_pies(m) {\n    _exigir_numero(m, \"metros_a_pies: m\")\n    retorna m / 0.3048\n}\n\nsea km_to_miles = km_a_millas\nsea miles_to_km = millas_a_km\nsea kg_to_lb = kg_a_lb\nsea celsius_to_fahrenheit = celsius_a_fahrenheit\nsea fahrenheit_to_celsius = fahrenheit_a_celsius\nsea meters_to_feet = metros_a_pies\n" },
   { es: "duracion", en: "duration", alias: [],
     funciones: [["a_texto","to_text"],["a_minutos","to_minutes"],["formato_reloj","clock_format"],["sumar_duraciones","add_durations"]],
     fuente: "// brakvo:es\n// modulo: duracion | duration | funciones: a_texto=to_text, a_minutos=to_minutes, formato_reloj=clock_format, sumar_duraciones=add_durations\n// Todo entra y sale en segundos; a_texto y formato_reloj truncan la\n// fraccion de segundo y anteponen \"-\" si la duracion es negativa.\nusar \"matematicas\"\n\nfuncion _partes(segundos) {\n    sea total = matematicas.piso(absoluto(segundos))\n    sea h = matematicas.piso(total / 3600)\n    sea resto = total - h * 3600\n    sea m = matematicas.piso(resto / 60)\n    sea s = resto - m * 60\n    retorna {\"h\": h, \"m\": m, \"s\": s}\n}\n\nfuncion _dos_digitos(n) {\n    si n < 10 {\n        retorna \"0\" + texto(n)\n    }\n    retorna texto(n)\n}\n\nfuncion a_texto(segundos) {\n    si segundos < 0 {\n        retorna \"-\" + a_texto(-segundos)\n    }\n    sea p = _partes(segundos)\n    retorna texto(p[\"h\"]) + \"h \" + texto(p[\"m\"]) + \"m \" + texto(p[\"s\"]) + \"s\"\n}\n\nfuncion a_minutos(segundos) {\n    retorna segundos / 60\n}\n\nfuncion formato_reloj(segundos) {\n    si segundos < 0 {\n        retorna \"-\" + formato_reloj(-segundos)\n    }\n    sea p = _partes(segundos)\n    retorna _dos_digitos(p[\"h\"]) + \":\" + _dos_digitos(p[\"m\"]) + \":\" + _dos_digitos(p[\"s\"])\n}\n\nfuncion sumar_duraciones(a, b) {\n    retorna a + b\n}\n\nsea to_text = a_texto\nsea to_minutes = a_minutos\nsea clock_format = formato_reloj\nsea add_durations = sumar_duraciones\n" },

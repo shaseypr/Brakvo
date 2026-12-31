@@ -23,6 +23,8 @@ try {
   const anunciado = titulo ? Number(titulo[1].replace(/,/g, "")) : NaN;
   // 25 módulos oficiales con ejemplos viven en el HTML; el resto en el catálogo.
   paso("catálogo /librerias vs anunciado", catalogo.length + 25 === anunciado, `${catalogo.length} catálogo + 25 HTML = ${catalogo.length + 25}, anunciado ${anunciado}`);
+  const sync = spawnSync("node", ["sincronizar-conteo.mjs", "--verificar"], { encoding: "utf8", timeout: 60000 });
+  paso("conteo público sincronizado (sincronizar-conteo.mjs)", sync.status === 0, (sync.stdout || sync.stderr || "").trim().split("\n").pop() || "");
 } catch (e) {
   paso("conteos desde los datos", false, String(e.message || e));
 }
@@ -38,12 +40,16 @@ try {
 {
   const ejemplos = readdirSync("ejemplos").filter((f) => f.endsWith(".brakvo"));
   paso("ejemplos/*.brakvo", ejemplos.length >= 15, `${ejemplos.length} ejemplos`);
-  const bin = "docs/descargas/nativo/brakvo-linux-amd64";
-  if (!existsSync(bin)) {
-    paso("humo binario 01-hola", false, `falta ${bin}; no se salta en silencio`);
+  // Humo binario en 3 estados (Instinct): local / BRAKVO_BIN / NO VERIFICADO.
+  const binLocal = "docs/descargas/nativo/brakvo-linux-amd64";
+  const bin = existsSync(binLocal) ? binLocal : (process.env.BRAKVO_BIN || "");
+  if (!bin) {
+    const version = (readFileSync("cli/main.go", "utf8").match(/Brakvo ([0-9][^ ]*)/) || [])[1] || "0.4.0-dev.4";
+    console.log(`NO VERIFICADO humo binario 01-hola — sin binario local ni BRAKVO_BIN; bájalo: curl -L -o brakvo-linux-amd64 https://github.com/shaseypr/Brakvo/releases/download/v${version}/brakvo-linux-amd64 && chmod +x brakvo-linux-amd64 && BRAKVO_BIN=./brakvo-linux-amd64 node verificar-todo.mjs`);
   } else {
     const r = spawnSync(bin, ["ejecutar", "ejemplos/01-hola.brakvo"], { encoding: "utf8", timeout: 30000 });
-    paso("humo binario 01-hola", r.status === 0, (r.stdout || "").trim().split("\n")[0] || "");
+    const via = bin === binLocal ? binLocal : `BRAKVO_BIN=${bin}`;
+    paso("humo binario 01-hola", r.status === 0 && /Hola/.test(r.stdout || ""), `${via}: ${(r.stdout || r.stderr || "").trim().split("\n")[0] || ""}`);
   }
 }
 

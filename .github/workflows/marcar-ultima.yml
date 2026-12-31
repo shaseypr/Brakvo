@@ -24,12 +24,25 @@ jobs:
         shell: bash
         run: |
           set -eo pipefail
+          api="https://api.github.com/repos/$GITHUB_REPOSITORY"
           echo "Consultando releases de $GITHUB_REPOSITORY"
-          tag=$(curl -sS -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/$GITHUB_REPOSITORY/releases?per_page=60" | jq -r '[.[] | select(.draft == false) | select([.assets[].name] | index("brakvo-linux-amd64"))][0].tag_name // empty')
-          echo "Release con binarios mas nuevo: '$tag'"
-          if [ -z "$tag" ]; then
+          curl -sS -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "$api/releases?per_page=60" -o /tmp/releases.json
+          id=$(jq -r '[.[] | select(.draft == false) | select([.assets[].name] | index("brakvo-linux-amd64"))][0].id // empty' /tmp/releases.json)
+          tag=$(jq -r '[.[] | select(.draft == false) | select([.assets[].name] | index("brakvo-linux-amd64"))][0].tag_name // empty' /tmp/releases.json)
+          echo "Release con binarios mas nuevo: '$tag' (id $id)"
+          if [ -z "$id" ]; then
             echo "No hay ningun release con binarios todavia; no hay nada que marcar."
             exit 0
           fi
-          gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --prerelease=false --latest
-          gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json tagName,isLatest,isPrerelease,assets --jq '{tag: .tagName, latest: .isLatest, pre: .isPrerelease, binarios: (.assets | length)}'
+          codigo=$(curl -sS -o /tmp/patch.json -w '%{http_code}' -X PATCH \
+            -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            -H "Content-Type: application/json" \
+            -d '{"prerelease": false, "make_latest": "true"}' \
+            "$api/releases/$id")
+          echo "HTTP $codigo"
+          if [ "$codigo" != "200" ]; then
+            echo "::error::No se pudo marcar $tag como principal (HTTP $codigo): $(head -c 300 /tmp/patch.json)"
+            exit 1
+          fi
+          jq -r '"Listo: \(.tag_name) | latest: \(.prerelease | not) | binarios: \(.assets | length)"' /tmp/patch.json

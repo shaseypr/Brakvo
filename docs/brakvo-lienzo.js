@@ -19,7 +19,7 @@
     var dx = (cw - ancho * escala) / 2, dy = (ch - alto * escala) / 2;
     var g = canvas.getContext('2d');
     g.setTransform(dpr * escala, 0, 0, dpr * escala, dpr * dx, dpr * dy);
-    return g;
+    return { g: g, escala: escala, dx: dx, dy: dy, ancho: ancho, alto: alto, css: { ancho: cw, alto: ch } };
   }
 
   function marcoRedondo(g, x, y, w, h, r) {
@@ -36,10 +36,12 @@
   function pintar(canvas, dibujos, fondo, opciones) {
     var ancho = (opciones && opciones.ancho) || 360;
     var alto = (opciones && opciones.alto) || 640;
-    var g = ajustar(canvas, ancho, alto, opciones && opciones.modo);
+    var mapa = ajustar(canvas, ancho, alto, opciones && opciones.modo);
+    var g = mapa.g;
     g.fillStyle = fondo || COLOR_FONDO;
     g.fillRect(0, 0, ancho, alto);
     var lista = dibujos || [];
+    var sprites = (opciones && opciones.sprites) || {};
     for (var i = 0; i < lista.length; i++) {
       var c = lista[i];
       switch (c[0]) {
@@ -62,6 +64,32 @@
         case 'm':
           g.strokeStyle = c[6]; g.lineWidth = c[7] || 1;
           marcoRedondo(g, c[1], c[2], c[3], c[4], c[5]); g.stroke(); break;
+        case 'e':
+          g.strokeStyle = c[5]; g.lineWidth = c[6] || 1;
+          g.beginPath(); g.ellipse(c[1], c[2], Math.max(0, c[3]), Math.max(0, c[4]), 0, 0, Math.PI * 2); g.stroke(); break;
+        case 'E':
+          g.fillStyle = c[5];
+          g.beginPath(); g.ellipse(c[1], c[2], Math.max(0, c[3]), Math.max(0, c[4]), 0, 0, Math.PI * 2); g.fill(); break;
+        case 'Q':
+          g.fillStyle = c[6];
+          marcoRedondo(g, c[1], c[2], c[3], c[4], c[5]); g.fill(); break;
+        case 'S':
+          var sp = sprites[c[1]];
+          if (!sp) break;
+          var esc = c[4] || 1, volt = c[5] === 1;
+          for (var fy = 0; fy < sp.filas.length; fy++) {
+            var fila = sp.filas[fy];
+            for (var fx = 0; fx < fila.length; fx++) {
+              var ch = fila.charAt(fx);
+              if (ch === '.') continue;
+              var idx = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'.indexOf(ch.toUpperCase());
+              if (idx < 0 || idx >= sp.colores.length) continue;
+              g.fillStyle = sp.colores[idx];
+              var px = volt ? (fila.length - 1 - fx) : fx;
+              g.fillRect(c[2] + px * esc, c[3] + fy * esc, esc, esc);
+            }
+          }
+          break;
         case 'P':
           var plano = c[1];
           g.fillStyle = c[2];
@@ -78,7 +106,7 @@
         default: break;
       }
     }
-    return lista.length;
+    return { comandos: lista.length, escala: mapa.escala, dx: mapa.dx, dy: mapa.dy, ancho: ancho, alto: alto };
   }
 
   globalThis.BrakvoLienzo = { pintar: pintar };

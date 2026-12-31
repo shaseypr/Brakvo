@@ -387,4 +387,31 @@ grupo('lienzo: dibujo por comandos (Nivel 1)', () => {
 });
 
 
+grupo('lienzo: formas nuevas, alfa, sprites y cuadros (Nivel 2)', () => {
+  const r = Brakvo.runBrakvo('// brakvo:es\nusar "lienzo"\nlienzo.elipse(50,50,40,20,"#ffffffaa",2)\nlienzo.elipse_llena(50,50,30,10,"#00000055")\nlienzo.rect_redondo_lleno(10,10,100,40,8,"#e5484d")');
+  assert.equal(r.error, null, 'elipse, elipse llena y rect redondo');
+  assert.deepEqual(r.dibujos[0], ['e', 50, 50, 40, 20, '#ffffffaa', 2]);
+  assert.deepEqual(r.dibujos[1], ['E', 50, 50, 30, 10, '#00000055']);
+  assert.deepEqual(r.dibujos[2], ['Q', 10, 10, 100, 40, 8, '#e5484d']);
+  const s = Brakvo.runBrakvo('// brakvo:es\nusar "lienzo"\nlienzo.sprite("b", ["00.", ".0."], ["#a3ff3f"])\nlienzo.dibujar_sprite("b", 10, 20, 4)\nlienzo.dibujar_sprite("b", 40, 20, 1, verdadero)\nimprimir(lienzo.cuadro())', { ancho: 360, alto: 640, cuadro: 9 });
+  assert.equal(s.error, null, 'sprites');
+  assert.equal(s.output.trim(), '9', 'cuadro inyectado por el host');
+  assert.deepEqual(s.dibujos[0], ['S', 'b', 10, 20, 4, 0]);
+  assert.deepEqual(s.dibujos[1], ['S', 'b', 40, 20, 1, 1]);
+  assert.ok(s.sprites && s.sprites.b, 'el sprite viaja al host');
+  assert.equal(s.sprites.b.ancho, 3, 'ancho del sprite');
+  assert.equal(s.sprites.b.alto, 2, 'alto del sprite');
+  mal('usar "lienzo"\nlienzo.dibujar_sprite("nada", 1, 1)', /no existe el sprite/);
+  mal('usar "lienzo"\nlienzo.sprite("x", ["00", "0"], ["#fff"])', /todas las filas miden lo mismo/);
+  mal('usar "lienzo"\nlienzo.sprite("x", ["09"], ["#fff"])', /no está en la paleta/);
+  mal('usar "lienzo"\nlienzo.pixel(1,1,"#12345")', /color no válido/);
+  const ejemplo = readFileSync(new URL('./docs/ejemplos/animacion.brakvo', import.meta.url), 'utf8');
+  const a1 = Brakvo.runBrakvo(ejemplo, { ancho: 360, alto: 640, cuadro: 0 });
+  const a2 = Brakvo.runBrakvo(ejemplo, { ancho: 360, alto: 640, cuadro: 30 });
+  assert.equal(a1.error, null, 'la animación corre');
+  assert.match(a1.output, /@ANIM\|60\|30/, 'declara cuadros y ritmo');
+  assert.notDeepEqual(a1.dibujos, a2.dibujos, 'cada cuadro dibuja distinto');
+});
+
+
 console.log('\n' + grupos + '/' + grupos + ' grupos de pruebas Librerías Brakvo OK');

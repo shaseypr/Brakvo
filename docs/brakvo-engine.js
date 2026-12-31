@@ -8466,11 +8466,11 @@ const COLORES_LIENZO = {
   cian: '#38d6d6', rosa: '#f472b6', gris: '#8a93a3', oro: '#d4a017'
 };
 const MAX_DIBUJOS = 60000;
-const RE_COLOR = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i;
+const RE_COLOR = /^#([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
 
 function lienzoDe(ctx) {
   if (!ctx.lienzo) {
-    ctx.lienzo = { w: ctx.lienzoAncho || 360, h: ctx.lienzoAlto || 640, comandos: [] };
+    ctx.lienzo = { w: ctx.lienzoAncho || 360, h: ctx.lienzoAlto || 640, comandos: [], sprites: {} };
   }
   return ctx.lienzo;
 }
@@ -8595,6 +8595,77 @@ const LIB_LIENZO = [
       plano.push(lienzoNum(ctx, 'poligono', punto[0], line), lienzoNum(ctx, 'poligono', punto[1], line));
     }
     return lienzoEmpujar(ctx, ['P', plano, colorLienzo(ctx, args[1], 'poligono/polygon', line)], line);
+  }],
+  ['elipse', 'ellipse', (ctx, args, line) => {
+    needArgs(ctx, 'elipse/ellipse', args, 5, 6, line);
+    return lienzoEmpujar(ctx, ['e',
+      lienzoNum(ctx, 'elipse', args[0], line), lienzoNum(ctx, 'elipse', args[1], line),
+      lienzoNum(ctx, 'elipse', args[2], line), lienzoNum(ctx, 'elipse', args[3], line),
+      colorLienzo(ctx, args[4], 'elipse/ellipse', line),
+      args.length > 5 ? lienzoNum(ctx, 'elipse', args[5], line) : 1], line);
+  }],
+  ['elipse_llena', 'fill_ellipse', (ctx, args, line) => {
+    needArgs(ctx, 'elipse_llena/fill_ellipse', args, 5, 5, line);
+    return lienzoEmpujar(ctx, ['E',
+      lienzoNum(ctx, 'elipse_llena', args[0], line), lienzoNum(ctx, 'elipse_llena', args[1], line),
+      lienzoNum(ctx, 'elipse_llena', args[2], line), lienzoNum(ctx, 'elipse_llena', args[3], line),
+      colorLienzo(ctx, args[4], 'elipse_llena/fill_ellipse', line)], line);
+  }],
+  ['rect_redondo_lleno', 'fill_round_rect', (ctx, args, line) => {
+    needArgs(ctx, 'rect_redondo_lleno/fill_round_rect', args, 6, 6, line);
+    return lienzoEmpujar(ctx, ['Q',
+      lienzoNum(ctx, 'rect_redondo_lleno', args[0], line), lienzoNum(ctx, 'rect_redondo_lleno', args[1], line),
+      lienzoNum(ctx, 'rect_redondo_lleno', args[2], line), lienzoNum(ctx, 'rect_redondo_lleno', args[3], line),
+      lienzoNum(ctx, 'rect_redondo_lleno', args[4], line),
+      colorLienzo(ctx, args[5], 'rect_redondo_lleno/fill_round_rect', line)], line);
+  }],
+  ['sprite', 'sprite', (ctx, args, line) => {
+    /* Un sprite es pixel art escrito en Brakvo: filas de texto donde cada
+       letra es un color de la paleta y "." es transparente. */
+    needArgs(ctx, 'sprite', args, 3, 3, line);
+    const nombre = needStr(ctx, 'sprite', args[0], line).trim();
+    if (!nombre) libErr(ctx, line, 'sprite: el nombre no puede ir vacío', 'sprite: name cannot be empty');
+    const filas = needList(ctx, 'sprite', args[1], line);
+    if (!filas.length) libErr(ctx, line, 'sprite: hacen falta filas', 'sprite: rows are needed');
+    if (filas.length > 128) libErr(ctx, line, 'sprite: máximo 128 filas', 'sprite: max 128 rows');
+    const paleta = needList(ctx, 'sprite', args[2], line);
+    if (!paleta.length) libErr(ctx, line, 'sprite: hace falta la paleta de colores', 'sprite: palette is needed');
+    const colores = paleta.map((c, i) => colorLienzo(ctx, c, 'sprite', line));
+    const limpias = filas.map(f => needStr(ctx, 'sprite', f, line));
+    const ancho = limpias[0].length;
+    for (const f of limpias) {
+      if (f.length !== ancho) libErr(ctx, line,
+        'sprite: todas las filas miden lo mismo (la primera mide ' + ancho + ')',
+        'sprite: every row has the same width (first row is ' + ancho + ')');
+      for (const ch of f) {
+        if (ch === '.') continue;
+        const idx = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'.indexOf(ch.toUpperCase());
+        if (idx < 0 || idx >= colores.length) libErr(ctx, line,
+          'sprite: la letra "' + ch + '" no está en la paleta (usa 0-9 y A-Z, o "." para transparente)',
+          'sprite: letter "' + ch + '" is not in the palette (use 0-9 and A-Z, or "." for transparent)');
+      }
+    }
+    const l = lienzoDe(ctx);
+    l.sprites[nombre] = { filas: limpias, colores, ancho, alto: limpias.length };
+    return null;
+  }],
+  ['dibujar_sprite', 'draw_sprite', (ctx, args, line) => {
+    needArgs(ctx, 'dibujar_sprite/draw_sprite', args, 3, 5, line);
+    const nombre = needStr(ctx, 'dibujar_sprite', args[0], line).trim();
+    const l = lienzoDe(ctx);
+    if (!l.sprites[nombre]) libErr(ctx, line,
+      'dibujar_sprite: no existe el sprite "' + nombre + '". Decláralo antes con lienzo.sprite("' + nombre + '", filas, paleta)',
+      'draw_sprite: there is no sprite "' + nombre + '". Declare it first with canvas.sprite("' + nombre + '", rows, palette)');
+    const escala = args.length > 3 ? lienzoNum(ctx, 'dibujar_sprite', args[3], line) : 1;
+    if (escala <= 0 || escala > 40) libErr(ctx, line, 'dibujar_sprite: la escala va de 0 a 40', 'draw_sprite: scale goes from 0 to 40');
+    const voltear = args.length > 4 ? !!args[4] : false;
+    return lienzoEmpujar(ctx, ['S', nombre,
+      lienzoNum(ctx, 'dibujar_sprite', args[1], line), lienzoNum(ctx, 'dibujar_sprite', args[2], line),
+      escala, voltear ? 1 : 0], line);
+  }],
+  ['cuadro', 'frame', (ctx, args, line) => {
+    needArgs(ctx, 'cuadro/frame', args, 0, 0, line);
+    return ctx.cuadro || 0;
   }],
   ['ancho', 'width', (ctx, args, line) => {
     needArgs(ctx, 'ancho/width', args, 0, 0, line);
@@ -12134,7 +12205,8 @@ function runBrakvo(source, opciones) {
     lang, steps: 0, depth: 0, output: [], outputLength: 0,
     structs: new Map(), calledMain: false,
     lienzoAncho: opciones && typeof opciones.ancho === 'number' ? opciones.ancho : 0,
-    lienzoAlto: opciones && typeof opciones.alto === 'number' ? opciones.alto : 0
+    lienzoAlto: opciones && typeof opciones.alto === 'number' ? opciones.alto : 0,
+    cuadro: opciones && typeof opciones.cuadro === 'number' ? opciones.cuadro : 0
   };
   try {
     if (src.length > LIMITS.source) {
@@ -12151,7 +12223,7 @@ function runBrakvo(source, opciones) {
       const resultado = program.compilado(ayudas);
       if (resultado && typeof resultado.main === 'function' &&
           resultado.main.length === 0 && !ayudas.mainLlamadoFlag) resultado.main();
-      return { output: ctx.output.join(''), error: null, dibujos: ctx.lienzo ? ctx.lienzo.comandos : [], fondo: ctx.lienzo && ctx.lienzo.fondo ? ctx.lienzo.fondo : null };
+      return { output: ctx.output.join(''), error: null, dibujos: ctx.lienzo ? ctx.lienzo.comandos : [], sprites: ctx.lienzo ? ctx.lienzo.sprites : {}, fondo: ctx.lienzo && ctx.lienzo.fondo ? ctx.lienzo.fondo : null };
     }
     const globalEnv = new Env(null);
     const finTop = execBlock(ctx, program.bloque, globalEnv, false);
@@ -12163,7 +12235,7 @@ function runBrakvo(source, opciones) {
       if (main && main.__brakvoFn && main.params.length === 0) callValue(ctx, main, [], 1);
     }
     drenarTareas(ctx);
-    return { output: ctx.output.join(''), error: null, dibujos: ctx.lienzo ? ctx.lienzo.comandos : [], fondo: ctx.lienzo && ctx.lienzo.fondo ? ctx.lienzo.fondo : null };
+    return { output: ctx.output.join(''), error: null, dibujos: ctx.lienzo ? ctx.lienzo.comandos : [], sprites: ctx.lienzo ? ctx.lienzo.sprites : {}, fondo: ctx.lienzo && ctx.lienzo.fondo ? ctx.lienzo.fondo : null };
   } catch (signal) {
     let error;
     if (signal instanceof BrakvoError) {

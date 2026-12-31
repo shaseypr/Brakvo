@@ -1,0 +1,136 @@
+// brakvo:es
+// Animación 100% Brakvo: 60 cuadros a 30 por segundo. El reparto de las
+// cartas, el brillo del "21" y un sprite de pixel art que camina. La app
+// vuelve a correr el programa con cada número de cuadro (CUADRO), así que
+// la animación es determinista: el cuadro 12 se ve igual siempre.
+usar "lienzo"
+
+sea HISTORIAL = []
+sea SEMILLA = 20261231
+
+sea ANCHO = lienzo.ancho()
+sea ALTO = lienzo.alto()
+sea ESC = ALTO / 640
+sea CUADRO = lienzo.cuadro()
+sea TOTAL = 60
+imprimir("@ANIM|" + TOTAL + "|30")
+
+sea ORO = "#d4a017"
+sea ORO_CLARO = "#f0c65a"
+sea HUESO = "#fbfbf7"
+sea TINTA = "#14181f"
+sea ROJO = "#c8342f"
+
+// ---------- utilidades ----------
+funcion avance(inicio, dur) {
+    sea t = (CUADRO - inicio) / dur
+    si t < 0 { retorna 0 }
+    si t > 1 { retorna 1 }
+    retorna t * t * (3 - 2 * t)
+}
+funcion vaiven(vueltas, desfase) {
+    // 0..1 que sube y baja
+    sea f = (CUADRO / TOTAL) * vueltas + desfase
+    sea p = f - entero(f)
+    si p < 0.5 { retorna p * 2 }
+    retorna 2 - p * 2
+}
+
+// ---------- palos ----------
+funcion corazon(cx, cy, s, color) {
+    lienzo.circulo_lleno(cx - s * 0.5, cy - s * 0.25, s * 0.52, color)
+    lienzo.circulo_lleno(cx + s * 0.5, cy - s * 0.25, s * 0.52, color)
+    lienzo.poligono([[cx - s * 1.02, cy - s * 0.12], [cx + s * 1.02, cy - s * 0.12], [cx, cy + s * 1.02]], color)
+}
+funcion pica(cx, cy, s, color) {
+    lienzo.poligono([[cx, cy - s], [cx - s * 0.95, cy + s * 0.28], [cx + s * 0.95, cy + s * 0.28]], color)
+    lienzo.circulo_lleno(cx - s * 0.48, cy + s * 0.22, s * 0.48, color)
+    lienzo.circulo_lleno(cx + s * 0.48, cy + s * 0.22, s * 0.48, color)
+    lienzo.poligono([[cx - s * 0.15, cy + s * 0.3], [cx + s * 0.15, cy + s * 0.3], [cx + s * 0.32, cy + s * 0.92], [cx - s * 0.32, cy + s * 0.92]], color)
+}
+
+// ---------- sprite de pixel art (Brakvo) ----------
+lienzo.sprite("brakvo", [
+    "0000000..",
+    "00000000.",
+    "000..000.",
+    "000..000.",
+    "0000000..",
+    "00000000.",
+    "000..000.",
+    "000..000.",
+    "0000000.."
+], ["#a3ff3f"])
+
+// ---------- fondo y mesa ----------
+sea banda = 0
+mientras banda < 20 {
+    sea t = banda / 19
+    lienzo.rect_lleno(0, entero(banda * ALTO / 20), ANCHO, entero(ALTO / 20) + 1,
+        lienzo.color(entero(7 + t * 11), entero(35 + t * 45), entero(27 + t * 34)))
+    banda = banda + 1
+}
+sea centro_y = ALTO * 0.52
+lienzo.elipse_llena(ANCHO / 2, centro_y + 7 * ESC, ANCHO * 0.49, ALTO * 0.34, "#00000044")
+lienzo.elipse_llena(ANCHO / 2, centro_y, ANCHO * 0.48, ALTO * 0.33, "#0e4537")
+lienzo.elipse(ANCHO / 2, centro_y, ANCHO * 0.48, ALTO * 0.33, "#2b7a5e", 2)
+lienzo.elipse(ANCHO / 2, centro_y, ANCHO * 0.44, ALTO * 0.295, "#17584a", 1)
+
+// ---------- titulo con pulso ----------
+sea pulso = vaiven(2, 0)
+sea tamano = (34 + pulso * 10) * ESC
+lienzo.texto(ANCHO / 2, 24 * ESC, "21", ORO_CLARO, tamano, "centro")
+lienzo.texto(ANCHO / 2, 92 * ESC, "B R A K V O", "#7fd1b0", 11 * ESC, "centro")
+lienzo.texto(ANCHO / 2, 112 * ESC, "reparto animado - 60 cuadros", "#4f8b76", 9 * ESC, "centro")
+// halo del titulo: dos elipses que respiran
+lienzo.elipse(ANCHO / 2, (34 + pulso * 6) * ESC, (46 + pulso * 10) * ESC, (26 + pulso * 8) * ESC, "#d4a01755", 2)
+
+// ---------- el sprite camina por el borde de la mesa ----------
+sea camino = 40 * ESC + avance(0, 48) * (ANCHO - 120 * ESC)
+sea brinco = avance(0, 48)
+lienzo.dibujar_sprite("brakvo", camino, ALTO - 150 * ESC - pulso * 6 * ESC, 4.4 * ESC)
+lienzo.rect_redondo_lleno(camino + 8 * ESC, ALTO - 108 * ESC, 26 * ESC, 5 * ESC, 2.5 * ESC, "#00000055")
+
+// ---------- cartas que se reparten ----------
+funcion carta(x, y, w, h, rango, roja, palo_arriba) {
+    lienzo.rect_redondo_lleno(x + 1, y + 3 * ESC, w, h, 8 * ESC, "#00000038")
+    lienzo.rect_redondo_lleno(x, y, w, h, 8 * ESC, HUESO)
+    lienzo.marco(x, y, w, h, 8 * ESC, "#cfd4d8", 1)
+    lienzo.rect_redondo_lleno(x + 3 * ESC, y + 2 * ESC, w - 6 * ESC, h * 0.3, 6 * ESC, "#ffffff99")
+    sea color = TINTA
+    si roja { color = ROJO }
+    lienzo.texto(x + 5 * ESC, y + 3 * ESC, rango, color, 15 * ESC)
+    si palo_arriba == "corazon" { corazon(x + w / 2, y + h * 0.63, 12 * ESC, color) }
+    si palo_arriba == "pica" { pica(x + w / 2, y + h * 0.63, 12 * ESC, color) }
+}
+
+// tres cartas: entran de la baraja (derecha) a su puesto, una por una
+sea carta_w = 56 * ESC
+sea carta_h = carta_w * 1.42
+sea destino_y = centro_y - carta_h / 2 - 10 * ESC
+sea hueco = 6 * ESC
+sea i = 0
+mientras i < 3 {
+    sea t = avance(6 + i * 12, 18)
+    sea origen_x = ANCHO + 40 * ESC
+    sea fin_x = (ANCHO - (3 * carta_w + 2 * hueco)) / 2 + i * (carta_w + hueco)
+    sea x = origen_x + (fin_x - origen_x) * t
+    sea y = destino_y - (1 - t) * 40 * ESC
+    sea rango = "A"
+    si i == 1 { rango = "K" }
+    si i == 2 { rango = "10" }
+    carta(x, y, carta_w, carta_h, rango, i != 1, "corazon")
+    i = i + 1
+}
+
+// ---------- texto que aparece al final ----------
+sea t_final = avance(44, 12)
+si t_final > 0 {
+    sea alfa = entero(t_final * 255)
+    sea hex_alfa = "0123456789abcdef"
+    sea par = hex_alfa[entero(alfa / 16)] + hex_alfa[alfa % 16]
+    lienzo.texto(ANCHO / 2, 430 * ESC, "Repartiendo con Brakvo", "#8fe3bf" + par, 15 * ESC, "centro")
+}
+
+lienzo.texto(ANCHO / 2, ALTO - 34 * ESC, "cuadro " + CUADRO + " de " + TOTAL, "#4f8b76", 10 * ESC, "centro")
+imprimir("@TITULO|Brakvo Animación")

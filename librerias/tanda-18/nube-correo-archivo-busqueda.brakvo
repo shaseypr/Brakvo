@@ -1,0 +1,42 @@
+// brakvo:es
+// modulo: nube-correo-archivo-busqueda | email-archive-search | funciones: por_remitente=by_sender, por_ano=by_year, por_palabra=by_word, contar=count
+// Buscar en un archivo de correo: correos como mapas con remitente, ano y asunto. Filtra por remitente, por ano o por palabra en el asunto, y cuenta el archivo.
+funcion _contiene_texto(texto_base, parte) {
+    si largo(parte) == 0 { retorna verdadero }
+    si largo(texto_base) < largo(parte) { retorna falso }
+    para i en 0..largo(texto_base) - largo(parte) + 1 {
+        sea igual = verdadero
+        para j en 0..largo(parte) { si texto_base[i + j] != parte[j] { igual = falso } }
+        si igual { retorna verdadero }
+    }
+    retorna falso
+}
+funcion por_remitente(correos, remitente) {
+    sea r = []
+    para i en 0..largo(correos) { si correos[i]["remitente"] == remitente { r = agregar(r, correos[i]) } }
+    retorna r
+}
+funcion por_ano(correos, ano) {
+    sea r = []
+    para i en 0..largo(correos) { si correos[i]["ano"] == ano { r = agregar(r, correos[i]) } }
+    retorna r
+}
+funcion por_palabra(correos, palabra) {
+    sea r = []
+    para i en 0..largo(correos) { si _contiene_texto(correos[i]["asunto"], palabra) { r = agregar(r, correos[i]) } }
+    retorna r
+}
+funcion contar(correos) { retorna largo(correos) }
+sea by_sender = por_remitente
+sea by_year = por_ano
+sea by_word = por_palabra
+sea count = contar
+prueba "nube-correo-archivo-busqueda" {
+    sea archivo = [{"remitente": "ana@x.com", "ano": 2026, "asunto": "Factura de diciembre"}, {"remitente": "luis@x.com", "ano": 2025, "asunto": "Saludos"}, {"remitente": "ana@x.com", "ano": 2025, "asunto": "Otra factura"}]
+    afirma contar(archivo) == 3
+    afirma largo(por_remitente(archivo, "ana@x.com")) == 2
+    afirma largo(por_ano(archivo, 2025)) == 2
+    afirma largo(por_palabra(archivo, "Factura")) == 1
+    afirma count(archivo) == 3
+    afirma largo(by_year(archivo, 2026)) == 1
+}

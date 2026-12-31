@@ -1,0 +1,28 @@
+// brakvo:es
+// modulo: cocina-sustituciones | ingredient-substitutions | funciones: sustituto=substitute, existe=has, contar=count, lista=list
+// Sustituciones caseras orientativas: sustituto(ingrediente) da una alternativa comun; existe, contar y lista dicen que ingredientes conoce. Guia de cocina, no dieta medica.
+funcion sustituto(ingrediente) {
+    si ingrediente == "mantequilla" { retorna "aceite vegetal (3/4 de la cantidad)" }
+    si ingrediente == "huevo" { retorna "1/4 taza de pure de manzana por huevo" }
+    si ingrediente == "leche" { retorna "leche de avena en igual cantidad" }
+    si ingrediente == "azucar" { retorna "miel (3/4 de la cantidad, baja el liquido)" }
+    si ingrediente == "harina" { retorna "harina de avena molida fina" }
+    retorna ""
+}
+funcion existe(ingrediente) { retorna sustituto(ingrediente) != "" }
+funcion contar() { retorna 5 }
+funcion lista() { retorna ["mantequilla", "huevo", "leche", "azucar", "harina"] }
+sea substitute = sustituto
+sea has = existe
+sea count = contar
+sea list = lista
+prueba "cocina-sustituciones" {
+    afirma sustituto("huevo") == "1/4 taza de pure de manzana por huevo"
+    afirma existe("leche")
+    afirma existe("tofu") == falso
+    afirma contar() == 5
+    afirma largo(lista()) == 5
+    afirma substitute("mantequilla") == "aceite vegetal (3/4 de la cantidad)"
+    afirma has("azucar")
+    afirma count() == 5
+}

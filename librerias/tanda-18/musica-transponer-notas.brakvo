@@ -1,0 +1,43 @@
+// brakvo:es
+// modulo: musica-transponer-notas | note-transposition | funciones: escala=scale, transponer=transpose, distancia=distance, es_sostenido=is_sharp
+// Escala cromatica de 12 notas con sostenidos. transponer mueve por semitonos (negativo baja), distancia cuenta semitonos hacia adelante, es_sostenido detecta el #.
+funcion escala() { retorna ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"] }
+funcion _indice(nota) {
+    sea e = escala()
+    para i en 0..12 { si e[i] == nota { retorna i } }
+    retorna -1
+}
+funcion transponer(nota, semitonos) {
+    sea i = _indice(nota)
+    si i < 0 { retorna "" }
+    sea j = (i + semitonos) % 12
+    si j < 0 { j = j + 12 }
+    retorna escala()[j]
+}
+funcion distancia(desde, hasta) {
+    sea a = _indice(desde)
+    sea b = _indice(hasta)
+    si a < 0 || b < 0 { retorna -1 }
+    sea d = b - a
+    si d < 0 { d = d + 12 }
+    retorna d
+}
+funcion es_sostenido(nota) {
+    para i en 0..largo(nota) { si nota[i] == "#" { retorna verdadero } }
+    retorna falso
+}
+sea scale = escala
+sea transpose = transponer
+sea distance = distancia
+sea is_sharp = es_sostenido
+prueba "musica-transponer-notas" {
+    afirma largo(escala()) == 12
+    afirma transponer("C", 2) == "D"
+    afirma transponer("B", 1) == "C"
+    afirma transponer("C", -1) == "B"
+    afirma distancia("C", "G") == 7
+    afirma es_sostenido("F#")
+    afirma es_sostenido("F") == falso
+    afirma transpose("A", 3) == "C"
+    afirma is_sharp("D#")
+}

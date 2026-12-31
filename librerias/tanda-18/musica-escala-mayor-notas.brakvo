@@ -1,0 +1,43 @@
+// brakvo:es
+// modulo: musica-escala-mayor-notas | major-scale-notes | funciones: notas=notes, grado=degree, patron=pattern, contiene=contains
+// Escala mayor desde cualquier raiz: patron de pasos 2-2-1-2-2-2-1 semitonos sobre la cromatica con sostenidos.
+funcion _cromatica() { retorna ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"] }
+funcion patron() { retorna [2, 2, 1, 2, 2, 2, 1] }
+funcion notas(raiz) {
+    sea c = _cromatica()
+    sea inicio = -1
+    para i en 0..12 { si c[i] == raiz { inicio = i } }
+    si inicio < 0 { retorna [] }
+    sea r = [raiz]
+    sea pos = inicio
+    sea p = patron()
+    para i en 0..6 {
+        pos = (pos + p[i]) % 12
+        r = agregar(r, c[pos])
+    }
+    retorna r
+}
+funcion grado(raiz, numero) {
+    sea n = notas(raiz)
+    si numero < 1 || numero > 7 { retorna "" }
+    retorna n[numero - 1]
+}
+funcion contiene(raiz, nota) {
+    sea n = notas(raiz)
+    para i en 0..largo(n) { si n[i] == nota { retorna verdadero } }
+    retorna falso
+}
+sea notes = notas
+sea degree = grado
+sea pattern = patron
+sea contains = contiene
+prueba "musica-escala-mayor-notas" {
+    afirma notas("C") == ["C", "D", "E", "F", "G", "A", "B"]
+    afirma notas("G") == ["G", "A", "B", "C", "D", "E", "F#"]
+    afirma grado("C", 5) == "G"
+    afirma grado("C", 9) == ""
+    afirma contiene("C", "E")
+    afirma contiene("C", "F#") == falso
+    afirma notes("D")[2] == "F#"
+    afirma pattern() == [2, 2, 1, 2, 2, 2, 1]
+}

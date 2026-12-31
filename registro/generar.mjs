@@ -90,4 +90,4 @@ for (const cat of catalogo.categorias) {
   indice.shards[cat.id] = archivos;
 }
 writeFileSync(join(salida, 'indice.json'), JSON.stringify(indice, null, 1));
-console.log(`Registro Brakvo: ${indice.listos} módulos listos hoy, meta ${indice.meta} en construcción (${indice.total} entradas catalogadas, ${indice.en_camino} en camino), ${Object.values(indice.shards).flat().length} shards + indice.json`);
+console.log(`Registro Brakvo: ${indice.listos} módulos listos hoy, meta ${indice.meta} alcanzada (${indice.total} entradas catalogadas, ${indice.en_camino} en camino), ${Object.values(indice.shards).flat().length} shards + indice.json`);

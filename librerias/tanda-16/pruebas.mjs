@@ -1,5 +1,5 @@
 /* Pruebas tanda-16: 100 librerías en Brakvo puro, embebidas web/CLI/compilado.
-   Catálogo 1475, sonda real ES+EN mismo resultado. */
+   Catálogo 1506, sonda real ES+EN mismo resultado. */
 import assert from 'node:assert';
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -8,7 +8,7 @@ const aqui = dirname(fileURLToPath(import.meta.url));
 const raiz = join(aqui, '..', '..');
 await import(join(raiz, 'docs/brakvo-engine.js'));
 const Brakvo = globalThis.BrakvoPlayground;
-assert.equal(Brakvo.modules.length, 1475, 'catálogo total 1475');
+assert.equal(Brakvo.modules.length, 1506, 'catálogo total 1506');
 const SONDAS = {
  "cola-publicacion-suscripcion": [
   "imprimir(cola_publicacion_suscripcion.encolar([], \"noticias\", \"hola\"))",
@@ -435,4 +435,4 @@ for (const archivo of archivos) {
   assert.ok(rEs.output.trim().length > 0, es + ' sonda con salida');
   console.log('OK ' + es + ' / ' + en + ' -> ' + rEs.output.trim());
 }
-console.log('100/100 librerías tanda-16 OK (ES+EN, web) · ' + funciones + ' funciones · catálogo total 1475');
+console.log('100/100 librerías tanda-16 OK (ES+EN, web) · ' + funciones + ' funciones · catálogo total 1506');

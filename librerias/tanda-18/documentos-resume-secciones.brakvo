@@ -1,0 +1,31 @@
+// brakvo:es
+// modulo: documentos-resume-secciones | resume-sections | funciones: secciones=sections, faltantes=missing, anos_experiencia=years_experience, completo=is_complete
+// Resume: secciones clave esperadas, cuales faltan de las presentes, anos de experiencia entre dos anos y si esta completo.
+funcion secciones() { retorna ["contacto", "resumen", "experiencia", "educacion", "habilidades"] }
+funcion _esta(en_lista, valor) {
+    para i en 0..largo(en_lista) { si en_lista[i] == valor { retorna verdadero } }
+    retorna falso
+}
+funcion faltantes(presentes) {
+    sea r = []
+    sea todas = secciones()
+    para i en 0..largo(todas) {
+        si _esta(presentes, todas[i]) == falso { r = agregar(r, todas[i]) }
+    }
+    retorna r
+}
+funcion anos_experiencia(ano_inicio, ano_actual) { retorna ano_actual - ano_inicio }
+funcion completo(presentes) { retorna largo(faltantes(presentes)) == 0 }
+sea sections = secciones
+sea missing = faltantes
+sea years_experience = anos_experiencia
+sea is_complete = completo
+prueba "documentos-resume-secciones" {
+    afirma largo(secciones()) == 5
+    afirma faltantes(["contacto", "experiencia"]) == ["resumen", "educacion", "habilidades"]
+    afirma anos_experiencia(2018, 2026) == 8
+    afirma completo(secciones())
+    afirma completo(["contacto"]) == falso
+    afirma missing(["contacto", "resumen", "experiencia", "educacion"]) == ["habilidades"]
+    afirma years_experience(2020, 2026) == 6
+}

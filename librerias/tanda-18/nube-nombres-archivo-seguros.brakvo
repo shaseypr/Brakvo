@@ -1,0 +1,37 @@
+// brakvo:es
+// modulo: nube-nombres-archivo-seguros | safe-file-names | funciones: limpiar=clean, con_fecha=with_date, con_version=with_version, es_seguro=is_safe
+// Nombres de archivo seguros: limpiar pasa a minusculas, quita acentos comunes y cambia espacios por guiones; con_fecha y con_version agregan sufijos; es_seguro revisa el resultado.
+funcion _limpio_char(c) {
+    si c == " " { retorna "-" }
+    si c == "á" || c == "Á" { retorna "a" }
+    si c == "é" || c == "É" { retorna "e" }
+    si c == "í" || c == "Í" { retorna "i" }
+    si c == "ó" || c == "Ó" { retorna "o" }
+    si c == "ú" || c == "Ú" { retorna "u" }
+    si c == "ñ" || c == "Ñ" { retorna "n" }
+    sea mayus = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    sea minus = "abcdefghijklmnopqrstuvwxyz"
+    para i en 0..26 { si mayus[i] == c { retorna minus[i] } }
+    retorna c
+}
+funcion limpiar(nombre) {
+    sea r = ""
+    para i en 0..largo(nombre) { r = r + _limpio_char(nombre[i]) }
+    retorna r
+}
+funcion con_fecha(nombre, fecha) { retorna limpiar(nombre) + "-" + fecha }
+funcion con_version(nombre, version) { retorna limpiar(nombre) + "-v" + texto(version) }
+funcion es_seguro(nombre) { retorna nombre == limpiar(nombre) && largo(nombre) > 0 }
+sea clean = limpiar
+sea with_date = con_fecha
+sea with_version = con_version
+sea is_safe = es_seguro
+prueba "nube-nombres-archivo-seguros" {
+    afirma limpiar("Mi Foto Ñandú") == "mi-foto-nandu"
+    afirma con_fecha("Informe Final", "2026-12-30") == "informe-final-2026-12-30"
+    afirma con_version("Logo", 3) == "logo-v3"
+    afirma es_seguro("informe-final")
+    afirma es_seguro("Informe Final") == falso
+    afirma clean("Árbol Grande") == "arbol-grande"
+    afirma is_safe("logo-v3")
+}

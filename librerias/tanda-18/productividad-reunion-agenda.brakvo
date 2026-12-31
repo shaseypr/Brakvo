@@ -1,0 +1,40 @@
+// brakvo:es
+// modulo: productividad-reunion-agenda | meeting-agenda-tools | funciones: total_minutos=total_minutes, cabe=fits, por_tema=per_topic, ordenar_por_tiempo=sort_by_time
+// Agenda de reunion: total de minutos por tema, si cabe en el limite, minutos por tema si se reparte parejo y tiempos ordenados de menor a mayor.
+funcion total_minutos(tiempos) {
+    sea t = 0
+    para i en 0..largo(tiempos) { t = t + tiempos[i] }
+    retorna t
+}
+funcion cabe(tiempos, limite) { retorna total_minutos(tiempos) <= limite }
+funcion por_tema(total, temas) {
+    si temas <= 0 { retorna 0 }
+    retorna total / temas
+}
+funcion ordenar_por_tiempo(tiempos) {
+    sea r = []
+    para i en 0..largo(tiempos) { r = agregar(r, tiempos[i]) }
+    para i en 0..largo(r) {
+        para j en 0..largo(r) - 1 {
+            si r[j] > r[j + 1] {
+                sea tmp = r[j]
+                r[j] = r[j + 1]
+                r[j + 1] = tmp
+            }
+        }
+    }
+    retorna r
+}
+sea total_minutes = total_minutos
+sea fits = cabe
+sea per_topic = por_tema
+sea sort_by_time = ordenar_por_tiempo
+prueba "productividad-reunion-agenda" {
+    afirma total_minutos([10, 15, 5]) == 30
+    afirma cabe([10, 15, 5], 30)
+    afirma cabe([10, 15, 5], 20) == falso
+    afirma por_tema(60, 4) == 15
+    afirma ordenar_por_tiempo([15, 5, 10]) == [5, 10, 15]
+    afirma total_minutes([20, 20]) == 40
+    afirma sort_by_time([3, 1]) == [1, 3]
+}

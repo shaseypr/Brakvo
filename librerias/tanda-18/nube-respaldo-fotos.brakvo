@@ -1,0 +1,29 @@
+// brakvo:es
+// modulo: nube-respaldo-fotos | photo-backup-planning | funciones: gb_fotos=photos_gb, meses_para_llenar=months_to_fill, fotos_caben=photos_that_fit, uso_pct=usage_percent
+// Respaldo de fotos: GB que ocupan segun MB por foto, meses para llenar un plan, cuantas fotos caben y porcentaje de uso.
+funcion gb_fotos(cantidad, mb_cada) { retorna cantidad * mb_cada / 1024 }
+funcion meses_para_llenar(plan_gb, gb_mes) {
+    si gb_mes <= 0 { retorna 0 }
+    retorna plan_gb / gb_mes
+}
+funcion fotos_caben(plan_gb, mb_cada) {
+    si mb_cada <= 0 { retorna 0 }
+    retorna entero(plan_gb * 1024 / mb_cada)
+}
+funcion uso_pct(usado_gb, plan_gb) {
+    si plan_gb <= 0 { retorna 0 }
+    retorna usado_gb / plan_gb * 100
+}
+sea photos_gb = gb_fotos
+sea months_to_fill = meses_para_llenar
+sea photos_that_fit = fotos_caben
+sea usage_percent = uso_pct
+prueba "nube-respaldo-fotos" {
+    afirma gb_fotos(1024, 1) == 1
+    afirma meses_para_llenar(100, 10) == 10
+    afirma fotos_caben(1, 4) == 256
+    afirma uso_pct(25, 100) == 25
+    afirma uso_pct(25, 0) == 0
+    afirma photos_gb(2048, 2) == 4
+    afirma months_to_fill(200, 20) == 10
+}

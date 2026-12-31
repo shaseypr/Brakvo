@@ -1,0 +1,30 @@
+// brakvo:es
+// modulo: nube-carpetas-organizacion | folder-organization | funciones: ruta_fecha=date_path, ruta_tema=topic_path, nombre_archivo=file_name, niveles=levels
+// Organizar carpetas: ruta por ano/mes con mes de dos digitos, ruta por tema y ano, nombre de archivo con fecha y niveles de una ruta.
+funcion _dos(n) {
+    si n < 10 { retorna "0" + texto(n) }
+    retorna texto(n)
+}
+funcion ruta_fecha(ano, mes) { retorna texto(ano) + "/" + _dos(mes) }
+funcion ruta_tema(tema, ano) { retorna tema + "/" + texto(ano) }
+funcion nombre_archivo(tema, ano, mes) { retorna tema + "-" + texto(ano) + "-" + _dos(mes) }
+funcion niveles(ruta) {
+    si largo(ruta) == 0 { retorna 0 }
+    sea n = 1
+    para i en 0..largo(ruta) { si ruta[i] == "/" { n = n + 1 } }
+    retorna n
+}
+sea date_path = ruta_fecha
+sea topic_path = ruta_tema
+sea file_name = nombre_archivo
+sea levels = niveles
+prueba "nube-carpetas-organizacion" {
+    afirma ruta_fecha(2026, 3) == "2026/03"
+    afirma ruta_fecha(2026, 12) == "2026/12"
+    afirma ruta_tema("fotos", 2026) == "fotos/2026"
+    afirma nombre_archivo("recibos", 2026, 3) == "recibos-2026-03"
+    afirma niveles("fotos/2026/03") == 3
+    afirma niveles("") == 0
+    afirma date_path(2027, 1) == "2027/01"
+    afirma levels("a/b") == 2
+}

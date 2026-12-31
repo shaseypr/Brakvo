@@ -1,0 +1,35 @@
+// brakvo:es
+// modulo: nube-calendario-respaldo-ics | calendar-backup-ics | funciones: crear=create, contar_eventos=count_events, titulos=titles, es_ics=is_ics
+// Respaldo de calendario en texto ICS: crear un evento con titulo y fecha AAAAMMDD, contar eventos en un texto, titulos de una lista de mapas y detectar ICS.
+funcion crear(titulo, fecha) {
+    retorna "BEGIN:VCALENDAR\nBEGIN:VEVENT\nSUMMARY:" + titulo + "\nDTSTART:" + fecha + "\nEND:VEVENT\nEND:VCALENDAR"
+}
+funcion _contar_marca(texto_base, marca) {
+    sea n = 0
+    si largo(texto_base) < largo(marca) { retorna 0 }
+    para i en 0..largo(texto_base) - largo(marca) + 1 {
+        sea igual = verdadero
+        para j en 0..largo(marca) { si texto_base[i + j] != marca[j] { igual = falso } }
+        si igual { n = n + 1 }
+    }
+    retorna n
+}
+funcion contar_eventos(texto_ics) { retorna _contar_marca(texto_ics, "BEGIN:VEVENT") }
+funcion titulos(eventos) {
+    sea r = []
+    para i en 0..largo(eventos) { r = agregar(r, eventos[i]["titulo"]) }
+    retorna r
+}
+funcion es_ics(texto_base) { retorna _contar_marca(texto_base, "BEGIN:VCALENDAR") > 0 }
+sea create = crear
+sea count_events = contar_eventos
+sea titles = titulos
+sea is_ics = es_ics
+prueba "nube-calendario-respaldo-ics" {
+    afirma contar_eventos(crear("Cita", "20261230")) == 1
+    afirma es_ics(crear("Cita", "20261230"))
+    afirma es_ics("texto plano") == falso
+    afirma titulos([{"titulo": "Cita"}, {"titulo": "Viaje"}]) == ["Cita", "Viaje"]
+    afirma count_events(crear("A", "20270101")) == 1
+    afirma is_ics("BEGIN:VCALENDAR")
+}

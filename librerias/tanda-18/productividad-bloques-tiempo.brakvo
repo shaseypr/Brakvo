@@ -1,0 +1,31 @@
+// brakvo:es
+// modulo: productividad-bloques-tiempo | time-blocking | funciones: minutos_bloque=block_minutes, ocupado_min=busy_minutes, libre_min=free_minutes, solapan=overlap
+// Bloques de tiempo en minutos desde medianoche: duracion de un bloque, minutos ocupados de una lista, minutos libres y si dos bloques se solapan.
+funcion minutos_bloque(inicio, fin) { retorna fin - inicio }
+funcion ocupado_min(duraciones) {
+    sea t = 0
+    para i en 0..largo(duraciones) { t = t + duraciones[i] }
+    retorna t
+}
+funcion libre_min(total, ocupado) {
+    sea l = total - ocupado
+    si l < 0 { retorna 0 }
+    retorna l
+}
+funcion solapan(a_inicio, a_fin, b_inicio, b_fin) {
+    retorna a_inicio < b_fin && b_inicio < a_fin
+}
+sea block_minutes = minutos_bloque
+sea busy_minutes = ocupado_min
+sea free_minutes = libre_min
+sea overlap = solapan
+prueba "productividad-bloques-tiempo" {
+    afirma minutos_bloque(540, 600) == 60
+    afirma ocupado_min([60, 30, 45]) == 135
+    afirma libre_min(480, 135) == 345
+    afirma libre_min(60, 90) == 0
+    afirma solapan(540, 600, 570, 630)
+    afirma solapan(540, 600, 600, 660) == falso
+    afirma block_minutes(0, 90) == 90
+    afirma overlap(0, 60, 30, 90)
+}

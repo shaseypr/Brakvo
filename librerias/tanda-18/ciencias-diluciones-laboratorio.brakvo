@@ -1,0 +1,29 @@
+// brakvo:es
+// modulo: ciencias-diluciones-laboratorio | lab-dilutions | funciones: volumen_final=final_volume, concentracion_final=final_concentration, factor_dilucion=dilution_factor, agua_a_anadir=water_to_add
+// Diluciones escolares con C1*V1 = C2*V2: volumen final, concentracion final, factor de dilucion y agua a anadir. Practica de laboratorio escolar con supervision.
+funcion volumen_final(c1, v1, c2) {
+    si c2 <= 0 { retorna 0 }
+    retorna c1 * v1 / c2
+}
+funcion concentracion_final(c1, v1, v2) {
+    si v2 <= 0 { retorna 0 }
+    retorna c1 * v1 / v2
+}
+funcion factor_dilucion(c1, c2) {
+    si c2 <= 0 { retorna 0 }
+    retorna c1 / c2
+}
+funcion agua_a_anadir(c1, v1, c2) { retorna volumen_final(c1, v1, c2) - v1 }
+sea final_volume = volumen_final
+sea final_concentration = concentracion_final
+sea dilution_factor = factor_dilucion
+sea water_to_add = agua_a_anadir
+prueba "ciencias-diluciones-laboratorio" {
+    afirma volumen_final(10, 50, 2) == 250
+    afirma concentracion_final(10, 50, 250) == 2
+    afirma factor_dilucion(10, 2) == 5
+    afirma agua_a_anadir(10, 50, 2) == 200
+    afirma volumen_final(10, 50, 0) == 0
+    afirma final_volume(6, 10, 3) == 20
+    afirma water_to_add(6, 10, 3) == 10
+}

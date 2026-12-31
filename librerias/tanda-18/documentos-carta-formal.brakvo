@@ -1,0 +1,25 @@
+// brakvo:es
+// modulo: documentos-carta-formal | formal-letter-tools | funciones: saludo=greeting, cierre=closing, secciones=sections, palabras=words
+// Carta formal generica: saludo con nombre, cierre clasico, lista de secciones y conteo de palabras de un texto.
+funcion saludo(nombre) { retorna "Estimado/a " + nombre + ":" }
+funcion cierre() { retorna "Atentamente," }
+funcion secciones() { retorna ["encabezado", "saludo", "cuerpo", "cierre", "firma"] }
+funcion palabras(texto_base) {
+    si largo(texto_base) == 0 { retorna 0 }
+    sea n = 1
+    para i en 0..largo(texto_base) { si texto_base[i] == " " { n = n + 1 } }
+    retorna n
+}
+sea greeting = saludo
+sea closing = cierre
+sea sections = secciones
+sea words = palabras
+prueba "documentos-carta-formal" {
+    afirma saludo("Ana") == "Estimado/a Ana:"
+    afirma cierre() == "Atentamente,"
+    afirma largo(secciones()) == 5
+    afirma palabras("una carta formal breve") == 4
+    afirma palabras("") == 0
+    afirma greeting("Luis") == "Estimado/a Luis:"
+    afirma words("hola mundo") == 2
+}

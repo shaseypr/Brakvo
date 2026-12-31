@@ -1,0 +1,48 @@
+// brakvo:es
+// modulo: productividad-lista-tareas-prioridad | task-priority-list | funciones: puntaje=score, ordenar=sort_tasks, cuadrante=quadrant, urgentes=urgent_count
+// Prioridad de tareas estilo Eisenhower: puntaje 0-3 (urgente vale 2, importante vale 1), ordenar puntajes de mayor a menor, cuadrante en texto y cuantas urgentes hay.
+funcion puntaje(urgente, importante) {
+    sea p = 0
+    si urgente { p = p + 2 }
+    si importante { p = p + 1 }
+    retorna p
+}
+funcion ordenar(puntajes) {
+    sea r = []
+    para i en 0..largo(puntajes) { r = agregar(r, puntajes[i]) }
+    para i en 0..largo(r) {
+        para j en 0..largo(r) - 1 {
+            si r[j] < r[j + 1] {
+                sea tmp = r[j]
+                r[j] = r[j + 1]
+                r[j + 1] = tmp
+            }
+        }
+    }
+    retorna r
+}
+funcion cuadrante(urgente, importante) {
+    si urgente && importante { retorna "hacer_ahora" }
+    si importante { retorna "agendar" }
+    si urgente { retorna "delegar" }
+    retorna "eliminar"
+}
+funcion urgentes(banderas) {
+    sea n = 0
+    para i en 0..largo(banderas) { si banderas[i] { n = n + 1 } }
+    retorna n
+}
+sea score = puntaje
+sea sort_tasks = ordenar
+sea quadrant = cuadrante
+sea urgent_count = urgentes
+prueba "productividad-lista-tareas-prioridad" {
+    afirma puntaje(verdadero, verdadero) == 3
+    afirma puntaje(falso, verdadero) == 1
+    afirma ordenar([1, 3, 0, 2]) == [3, 2, 1, 0]
+    afirma cuadrante(verdadero, verdadero) == "hacer_ahora"
+    afirma cuadrante(falso, verdadero) == "agendar"
+    afirma urgentes([verdadero, falso, verdadero]) == 2
+    afirma score(verdadero, falso) == 2
+    afirma quadrant(falso, falso) == "eliminar"
+}

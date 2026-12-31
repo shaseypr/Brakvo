@@ -1,0 +1,42 @@
+// brakvo:es
+// modulo: musica-compases | musical-measures | funciones: pulsos=beats, valor_nota=note_value, compases_en=measures_in, segundos_totales=total_seconds
+// Compases como texto "4/4": pulsos por compas, valor de una figura en pulsos de negra, compases en un total y segundos totales a un bpm.
+funcion _digito(c) {
+    sea ds = "0123456789"
+    para i en 0..10 { si ds[i] == c { retorna i } }
+    retorna 0
+}
+funcion pulsos(compas) {
+    si largo(compas) == 0 { retorna 0 }
+    retorna _digito(compas[0])
+}
+funcion valor_nota(figura) {
+    si figura == "redonda" { retorna 4 }
+    si figura == "blanca" { retorna 2 }
+    si figura == "negra" { retorna 1 }
+    si figura == "corchea" { retorna 0.5 }
+    si figura == "semicorchea" { retorna 0.25 }
+    retorna 0
+}
+funcion compases_en(total_pulsos, pulsos_compas) {
+    si pulsos_compas <= 0 { retorna 0 }
+    retorna total_pulsos / pulsos_compas
+}
+funcion segundos_totales(compases, pulsos_compas, bpm) {
+    si bpm <= 0 { retorna 0 }
+    retorna compases * pulsos_compas * 60 / bpm
+}
+sea beats = pulsos
+sea note_value = valor_nota
+sea measures_in = compases_en
+sea total_seconds = segundos_totales
+prueba "musica-compases" {
+    afirma pulsos("4/4") == 4
+    afirma pulsos("3/4") == 3
+    afirma valor_nota("blanca") == 2
+    afirma valor_nota("corchea") == 0.5
+    afirma compases_en(32, 4) == 8
+    afirma segundos_totales(8, 4, 60) == 32
+    afirma beats("6/8") == 6
+    afirma note_value("redonda") == 4
+}

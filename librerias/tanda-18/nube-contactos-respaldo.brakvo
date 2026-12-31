@@ -1,0 +1,41 @@
+// brakvo:es
+// modulo: nube-contactos-respaldo | contacts-backup-tools | funciones: duplicados=duplicates, unicos=unique_count, sin_telefono=without_phone, contar=count
+// Respaldo de contactos como mapas nombre/telefono: duplicados por telefono repetido, telefonos unicos, contactos sin telefono y total.
+funcion _veces_antes(contactos, indice) {
+    sea n = 0
+    para i en 0..indice { si contactos[i]["telefono"] == contactos[indice]["telefono"] { n = n + 1 } }
+    retorna n
+}
+funcion duplicados(contactos) {
+    sea n = 0
+    para i en 0..largo(contactos) {
+        si contactos[i]["telefono"] != "" && _veces_antes(contactos, i) > 0 { n = n + 1 }
+    }
+    retorna n
+}
+funcion unicos(contactos) {
+    sea n = 0
+    para i en 0..largo(contactos) {
+        si contactos[i]["telefono"] != "" && _veces_antes(contactos, i) == 0 { n = n + 1 }
+    }
+    retorna n
+}
+funcion sin_telefono(contactos) {
+    sea n = 0
+    para i en 0..largo(contactos) { si contactos[i]["telefono"] == "" { n = n + 1 } }
+    retorna n
+}
+funcion contar(contactos) { retorna largo(contactos) }
+sea duplicates = duplicados
+sea unique_count = unicos
+sea without_phone = sin_telefono
+sea count = contar
+prueba "nube-contactos-respaldo" {
+    sea c = [{"nombre": "Ana", "telefono": "7875550101"}, {"nombre": "Ana copia", "telefono": "7875550101"}, {"nombre": "Luis", "telefono": "9395550102"}, {"nombre": "Eva", "telefono": ""}]
+    afirma duplicados(c) == 1
+    afirma unicos(c) == 2
+    afirma sin_telefono(c) == 1
+    afirma contar(c) == 4
+    afirma duplicates(c) == 1
+    afirma unique_count(c) == 2
+}

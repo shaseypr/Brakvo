@@ -1,0 +1,28 @@
+// brakvo:es
+// modulo: historia-fechas-pr | pr-history-dates | funciones: evento=event, anos_desde=years_since, siglo=century, contar=count
+// Fechas clave de Puerto Rico para estudiar: 1493 llegada de Colon, 1898 cambio de soberania, 1917 ciudadania de EE.UU., 1952 Estado Libre Asociado, 2017 huracan Maria.
+funcion evento(ano) {
+    si ano == 1493 { retorna "Llegada de Cristobal Colon a la isla" }
+    si ano == 1898 { retorna "Puerto Rico pasa a Estados Unidos" }
+    si ano == 1917 { retorna "Ciudadania estadounidense para los puertorriquenos" }
+    si ano == 1952 { retorna "Constitucion del Estado Libre Asociado" }
+    si ano == 2017 { retorna "Huracan Maria" }
+    retorna ""
+}
+funcion anos_desde(ano, ano_actual) { retorna ano_actual - ano }
+funcion siglo(ano) { retorna entero((ano - 1) / 100) + 1 }
+funcion contar() { retorna 5 }
+sea event = evento
+sea years_since = anos_desde
+sea century = siglo
+sea count = contar
+prueba "historia-fechas-pr" {
+    afirma evento(1952) == "Constitucion del Estado Libre Asociado"
+    afirma evento(2000) == ""
+    afirma anos_desde(1898, 2026) == 128
+    afirma siglo(1493) == 15
+    afirma siglo(2017) == 21
+    afirma contar() == 5
+    afirma event(2017) == "Huracan Maria"
+    afirma century(1917) == 20
+}

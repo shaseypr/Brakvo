@@ -1,0 +1,31 @@
+// brakvo:es
+// modulo: productividad-pomodoro-plan | pomodoro-planning | funciones: total_minutos=total_minutes, enfoque_minutos=focus_minutes, sesiones_en=sessions_in, descanso_largo=long_break_after
+// Plan pomodoro clasico: sesiones de 25 min, descansos de 5 y descanso largo de 15 tras cada 4 sesiones. Total, minutos de enfoque, sesiones que caben y cuando toca el largo.
+funcion total_minutos(sesiones) {
+    si sesiones <= 0 { retorna 0 }
+    sea descansos = sesiones - 1
+    sea largos = entero(descansos / 4)
+    retorna sesiones * 25 + (descansos - largos) * 5 + largos * 15
+}
+funcion enfoque_minutos(sesiones) { retorna sesiones * 25 }
+funcion sesiones_en(minutos) {
+    si minutos < 25 { retorna 0 }
+    retorna entero((minutos + 5) / 30)
+}
+funcion descanso_largo(sesion) { retorna sesion > 0 && sesion % 4 == 0 }
+sea total_minutes = total_minutos
+sea focus_minutes = enfoque_minutos
+sea sessions_in = sesiones_en
+sea long_break_after = descanso_largo
+prueba "productividad-pomodoro-plan" {
+    afirma total_minutos(1) == 25
+    afirma total_minutos(2) == 55
+    afirma total_minutos(5) == 5 * 25 + 3 * 5 + 15
+    afirma enfoque_minutos(4) == 100
+    afirma sesiones_en(55) == 2
+    afirma sesiones_en(10) == 0
+    afirma descanso_largo(4)
+    afirma descanso_largo(3) == falso
+    afirma total_minutes(2) == 55
+    afirma long_break_after(8)
+}

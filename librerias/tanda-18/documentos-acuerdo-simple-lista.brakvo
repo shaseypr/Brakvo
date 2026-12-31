@@ -1,0 +1,30 @@
+// brakvo:es
+// modulo: documentos-acuerdo-simple-lista | simple-agreement-checklist | funciones: partes=parts, faltantes=missing, completo=is_complete, nota=note
+// Lista generica para revisar un acuerdo simple entre dos partes: partes, secciones que faltan, si esta completo y nota. Es una lista de cotejo, no asesoria legal.
+funcion partes(parte_a, parte_b) { retorna [parte_a, parte_b] }
+funcion _esperadas() { retorna ["partes", "alcance", "pago", "fecha", "firmas"] }
+funcion faltantes(presentes) {
+    sea r = []
+    sea todas = _esperadas()
+    para i en 0..largo(todas) {
+        sea esta = falso
+        para j en 0..largo(presentes) { si presentes[j] == todas[i] { esta = verdadero } }
+        si esta == falso { r = agregar(r, todas[i]) }
+    }
+    retorna r
+}
+funcion completo(presentes) { retorna largo(faltantes(presentes)) == 0 }
+funcion nota() { retorna "Lista de cotejo generica; no es asesoria legal." }
+sea parts = partes
+sea missing = faltantes
+sea is_complete = completo
+sea note = nota
+prueba "documentos-acuerdo-simple-lista" {
+    afirma partes("Ana", "Luis") == ["Ana", "Luis"]
+    afirma faltantes(["partes", "pago"]) == ["alcance", "fecha", "firmas"]
+    afirma completo(["partes", "alcance", "pago", "fecha", "firmas"])
+    afirma completo(["partes"]) == falso
+    afirma nota() == "Lista de cotejo generica; no es asesoria legal."
+    afirma parts("A", "B")[1] == "B"
+    afirma is_complete(["partes", "alcance", "pago", "fecha", "firmas"])
+}

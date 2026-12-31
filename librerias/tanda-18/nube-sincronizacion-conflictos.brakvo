@@ -1,0 +1,33 @@
+// brakvo:es
+// modulo: nube-sincronizacion-conflictos | sync-conflict-tools | funciones: mas_reciente=newest, nombre_copia=copy_name, es_copia=is_copy, diferencia_min=difference_minutes
+// Conflictos de sincronizacion: cual version es mas reciente segun minutos desde medianoche, nombre de copia, detectar copias y diferencia en minutos.
+funcion mas_reciente(nombre_a, minutos_a, nombre_b, minutos_b) {
+    si minutos_b > minutos_a { retorna nombre_b }
+    retorna nombre_a
+}
+funcion nombre_copia(nombre) { retorna nombre + " (copia)" }
+funcion es_copia(nombre) {
+    sea marca = "(copia)"
+    si largo(nombre) < largo(marca) { retorna falso }
+    para i en 0..largo(nombre) - largo(marca) + 1 {
+        sea igual = verdadero
+        para j en 0..largo(marca) { si nombre[i + j] != marca[j] { igual = falso } }
+        si igual { retorna verdadero }
+    }
+    retorna falso
+}
+funcion diferencia_min(minutos_a, minutos_b) { retorna absoluto(minutos_a - minutos_b) }
+sea newest = mas_reciente
+sea copy_name = nombre_copia
+sea is_copy = es_copia
+sea difference_minutes = diferencia_min
+prueba "nube-sincronizacion-conflictos" {
+    afirma mas_reciente("foto.jpg", 600, "foto2.jpg", 660) == "foto2.jpg"
+    afirma mas_reciente("a.txt", 700, "b.txt", 650) == "a.txt"
+    afirma nombre_copia("informe") == "informe (copia)"
+    afirma es_copia("informe (copia)")
+    afirma es_copia("informe") == falso
+    afirma diferencia_min(600, 660) == 60
+    afirma newest("x", 10, "y", 20) == "y"
+    afirma is_copy("x (copia)")
+}

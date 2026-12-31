@@ -1,0 +1,36 @@
+// brakvo:es
+// modulo: musica-lectura-ritmica | rhythm-reading | funciones: pulsos=beats, total_compas=measure_total, cabe_en_44=fits_in_44, faltan=missing_beats
+// Figuras ritmicas en pulsos de negra: redonda 4, blanca 2, negra 1, corchea 0.5, semicorchea 0.25. Total de una lista, si cabe en 4/4 y cuanto falta.
+funcion pulsos(figura) {
+    si figura == "redonda" { retorna 4 }
+    si figura == "blanca" { retorna 2 }
+    si figura == "negra" { retorna 1 }
+    si figura == "corchea" { retorna 0.5 }
+    si figura == "semicorchea" { retorna 0.25 }
+    retorna 0
+}
+funcion total_compas(figuras) {
+    sea t = 0
+    para i en 0..largo(figuras) { t = t + pulsos(figuras[i]) }
+    retorna t
+}
+funcion cabe_en_44(figuras) { retorna total_compas(figuras) <= 4 }
+funcion faltan(figuras) {
+    sea f = 4 - total_compas(figuras)
+    si f < 0 { retorna 0 }
+    retorna f
+}
+sea beats = pulsos
+sea measure_total = total_compas
+sea fits_in_44 = cabe_en_44
+sea missing_beats = faltan
+prueba "musica-lectura-ritmica" {
+    afirma pulsos("negra") == 1
+    afirma total_compas(["blanca", "negra", "negra"]) == 4
+    afirma cabe_en_44(["redonda"])
+    afirma cabe_en_44(["redonda", "negra"]) == falso
+    afirma faltan(["blanca"]) == 2
+    afirma faltan(["redonda", "negra"]) == 0
+    afirma beats("corchea") == 0.5
+    afirma missing_beats(["negra"]) == 3
+}

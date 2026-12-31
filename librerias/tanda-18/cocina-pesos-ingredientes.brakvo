@@ -1,0 +1,30 @@
+// brakvo:es
+// modulo: cocina-pesos-ingredientes | ingredient-weights | funciones: gramos_taza=grams_per_cup, gramos=grams, tazas=cups, contar=count
+// Peso orientativo de 1 taza: harina 120g, azucar 200g, arroz crudo 185g, avena 90g, cacao 100g. gramos y tazas convierten en ambas direcciones.
+funcion gramos_taza(ingrediente) {
+    si ingrediente == "harina" { retorna 120 }
+    si ingrediente == "azucar" { retorna 200 }
+    si ingrediente == "arroz" { retorna 185 }
+    si ingrediente == "avena" { retorna 90 }
+    si ingrediente == "cacao" { retorna 100 }
+    retorna 0
+}
+funcion gramos(ingrediente, tazas_cantidad) { retorna gramos_taza(ingrediente) * tazas_cantidad }
+funcion tazas(ingrediente, gramos_cantidad) {
+    si gramos_taza(ingrediente) == 0 { retorna 0 }
+    retorna gramos_cantidad / gramos_taza(ingrediente)
+}
+funcion contar() { retorna 5 }
+sea grams_per_cup = gramos_taza
+sea grams = gramos
+sea cups = tazas
+sea count = contar
+prueba "cocina-pesos-ingredientes" {
+    afirma gramos_taza("harina") == 120
+    afirma gramos("azucar", 2) == 400
+    afirma tazas("harina", 240) == 2
+    afirma tazas("tofu", 100) == 0
+    afirma contar() == 5
+    afirma grams_per_cup("cacao") == 100
+    afirma cups("avena", 180) == 2
+}

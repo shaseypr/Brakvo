@@ -1,0 +1,36 @@
+// brakvo:es
+// modulo: documentos-recibo-digital | digital-receipt-text | funciones: crear=create, total_con_ivu=total_with_tax, numero=number, es_recibo=is_receipt
+// Recibo digital en texto: crear con negocio, total y referencia; total con IVU de Puerto Rico (11.5%); numero con ceros y detectar si un texto es recibo nuestro.
+funcion numero(n) {
+    sea s = texto(n)
+    mientras largo(s) < 4 { s = "0" + s }
+    retorna "REC-" + s
+}
+funcion total_con_ivu(subtotal) { retorna subtotal * 1.115 }
+funcion crear(negocio, total, referencia) {
+    retorna "RECIBO " + referencia + " | " + negocio + " | Total: $" + texto(total)
+}
+funcion es_recibo(texto_base) {
+    sea marca = "RECIBO REC-"
+    si largo(texto_base) < largo(marca) { retorna falso }
+    para i en 0..largo(texto_base) - largo(marca) + 1 {
+        sea igual = verdadero
+        para j en 0..largo(marca) { si texto_base[i + j] != marca[j] { igual = falso } }
+        si igual { retorna verdadero }
+    }
+    retorna falso
+}
+sea create = crear
+sea total_with_tax = total_con_ivu
+sea number = numero
+sea is_receipt = es_recibo
+prueba "documentos-recibo-digital" {
+    afirma numero(7) == "REC-0007"
+    afirma numero(1234) == "REC-1234"
+    afirma absoluto(total_con_ivu(100) - 111.5) < 0.001
+    afirma crear("Tienda Ana", 25, numero(7)) == "RECIBO REC-0007 | Tienda Ana | Total: $25"
+    afirma es_recibo(crear("Tienda Ana", 25, numero(7)))
+    afirma es_recibo("hola") == falso
+    afirma number(42) == "REC-0042"
+    afirma is_receipt("RECIBO REC-0001 | X | Total: $1")
+}

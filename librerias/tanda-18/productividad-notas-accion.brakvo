@@ -1,0 +1,46 @@
+// brakvo:es
+// modulo: productividad-notas-accion | action-notes | funciones: pendientes=pending, hechas=done, progreso_pct=progress_percent, marcar=mark_done
+// Notas de accion con casillas de texto: "[ ] tarea" pendiente y "[x] tarea" hecha. Cuenta pendientes y hechas, progreso en % y marca una por indice sin mutar la original.
+funcion _empieza(nota, marca) {
+    si largo(nota) < largo(marca) { retorna falso }
+    para i en 0..largo(marca) { si nota[i] != marca[i] { retorna falso } }
+    retorna verdadero
+}
+funcion pendientes(notas) {
+    sea n = 0
+    para i en 0..largo(notas) { si _empieza(notas[i], "[ ]") { n = n + 1 } }
+    retorna n
+}
+funcion hechas(notas) {
+    sea n = 0
+    para i en 0..largo(notas) { si _empieza(notas[i], "[x]") { n = n + 1 } }
+    retorna n
+}
+funcion progreso_pct(notas) {
+    si largo(notas) == 0 { retorna 0 }
+    retorna hechas(notas) / largo(notas) * 100
+}
+funcion marcar(notas, indice) {
+    sea r = []
+    para i en 0..largo(notas) {
+        si i == indice && _empieza(notas[i], "[ ]") {
+            sea resto = ""
+            para j en 3..largo(notas[i]) { resto = resto + notas[i][j] }
+            r = agregar(r, "[x]" + resto)
+        } sino { r = agregar(r, notas[i]) }
+    }
+    retorna r
+}
+sea pending = pendientes
+sea done = hechas
+sea progress_percent = progreso_pct
+sea mark_done = marcar
+prueba "productividad-notas-accion" {
+    afirma pendientes(["[ ] llamar", "[x] pagar", "[ ] enviar"]) == 2
+    afirma hechas(["[ ] llamar", "[x] pagar"]) == 1
+    afirma progreso_pct(["[x] a", "[ ] b"]) == 50
+    afirma marcar(["[ ] llamar"], 0) == ["[x] llamar"]
+    afirma progreso_pct([]) == 0
+    afirma pending(["[ ] a"]) == 1
+    afirma mark_done(["[ ] a", "[ ] b"], 1) == ["[ ] a", "[x] b"]
+}

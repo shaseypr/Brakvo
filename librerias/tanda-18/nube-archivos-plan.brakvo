@@ -1,0 +1,34 @@
+// brakvo:es
+// modulo: nube-archivos-plan | cloud-storage-plan-fit | funciones: cabe=fits, queda_gb=remaining_gb, uso_pct=usage_percent, plan_sugerido=suggested_plan_gb
+// Plan de almacenamiento: si lo usado cabe, cuanto queda, porcentaje de uso y plan sugerido entre 15, 100, 200 y 2000 GB segun lo que necesitas.
+funcion cabe(usado_gb, plan_gb) { retorna usado_gb <= plan_gb }
+funcion queda_gb(usado_gb, plan_gb) {
+    sea q = plan_gb - usado_gb
+    si q < 0 { retorna 0 }
+    retorna q
+}
+funcion uso_pct(usado_gb, plan_gb) {
+    si plan_gb <= 0 { retorna 0 }
+    retorna usado_gb / plan_gb * 100
+}
+funcion plan_sugerido(necesita_gb) {
+    si necesita_gb <= 15 { retorna 15 }
+    si necesita_gb <= 100 { retorna 100 }
+    si necesita_gb <= 200 { retorna 200 }
+    retorna 2000
+}
+sea fits = cabe
+sea remaining_gb = queda_gb
+sea usage_percent = uso_pct
+sea suggested_plan_gb = plan_sugerido
+prueba "nube-archivos-plan" {
+    afirma cabe(80, 100)
+    afirma cabe(120, 100) == falso
+    afirma queda_gb(80, 100) == 20
+    afirma queda_gb(120, 100) == 0
+    afirma uso_pct(50, 200) == 25
+    afirma plan_sugerido(90) == 100
+    afirma plan_sugerido(500) == 2000
+    afirma fits(10, 15)
+    afirma suggested_plan_gb(10) == 15
+}

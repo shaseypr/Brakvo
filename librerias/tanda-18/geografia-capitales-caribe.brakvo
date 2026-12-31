@@ -1,0 +1,28 @@
+// brakvo:es
+// modulo: geografia-capitales-caribe | caribbean-capitals-study | funciones: capital=capital, existe=has, contar=count, paises=countries
+// Capitales del Caribe para estudiar: capital(pais) con pais en minusculas, existe, contar y lista de paises.
+funcion capital(pais) {
+    si pais == "cuba" { retorna "La Habana" }
+    si pais == "puerto rico" { retorna "San Juan" }
+    si pais == "republica dominicana" { retorna "Santo Domingo" }
+    si pais == "jamaica" { retorna "Kingston" }
+    si pais == "haiti" { retorna "Puerto Principe" }
+    si pais == "bahamas" { retorna "Nasau" }
+    retorna ""
+}
+funcion existe(pais) { retorna capital(pais) != "" }
+funcion contar() { retorna 6 }
+funcion paises() { retorna ["cuba", "puerto rico", "republica dominicana", "jamaica", "haiti", "bahamas"] }
+sea has = existe
+sea count = contar
+sea countries = paises
+prueba "geografia-capitales-caribe" {
+    afirma capital("puerto rico") == "San Juan"
+    afirma capital("cuba") == "La Habana"
+    afirma existe("jamaica")
+    afirma existe("peru") == falso
+    afirma contar() == 6
+    afirma largo(paises()) == 6
+    afirma has("haiti")
+    afirma countries()[1] == "puerto rico"
+}

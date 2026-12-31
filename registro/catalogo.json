@@ -43,7 +43,7 @@
  ],
  "dueno": "Israel Requena Arzuaga, de Juncos, Puerto Rico",
  "meta": 1506,
- "nota": "Fuente de verdad del Registro Brakvo. generar.mjs valida y parte en shards estaticos para docs/registro/. Estado real hoy: 175 modulos listos (usar \"x\" / use \"x\"); meta 1,506 en construccion. Estado 'listo' = existe y se puede usar hoy. Estado 'en-camino' = plan publico, todavia no se puede usar. Catalogo: 1,514 entradas unicas (175 listas + 1,339 en camino).",
+ "nota": "Fuente de verdad del Registro Brakvo. generar.mjs valida y parte en shards estaticos para docs/registro/. Estado real hoy: 1,506 modulos listos (usar \"x\" / use \"x\"), claim exacto alcanzado. Estado 'listo' = existe y se puede usar hoy. Estado 'en-camino' = plan publico, todavia no se puede usar. Catalogo: 1,514 entradas unicas (1,506 listas + 8 en camino, prioridad 1507-1514, fuera del claim).",
  "paquetes": [
   {
    "categoria": "nucleo",
@@ -23980,7 +23980,7 @@
    "descEs": "Sustituciones comunes de ingredientes en la cocina.",
    "en": "ingredient-substitutions",
    "es": "cocina-sustituciones",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "sustituto/substitute",
     "existe/has",
@@ -23996,7 +23996,7 @@
    "descEs": "Peso en gramos de una taza de ingredientes comunes.",
    "en": "ingredient-weights",
    "es": "cocina-pesos-ingredientes",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "gramos_taza/grams_per_cup",
     "gramos/grams",
@@ -24012,7 +24012,7 @@
    "descEs": "Tempo musical: milisegundos por pulso y duración del compás.",
    "en": "tempo-bpm",
    "es": "musica-tempo-bpm",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "ms_por_pulso/ms_per_beat",
     "segundos_compas/measure_seconds",
@@ -24028,7 +24028,7 @@
    "descEs": "Compases: pulsos, notas por compás y compases totales.",
    "en": "musical-measures",
    "es": "musica-compases",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "pulsos/beats",
     "valor_nota/note_value",
@@ -24044,7 +24044,7 @@
    "descEs": "Afinación guía de guitarra, ukelele y cuatro puertorriqueño.",
    "en": "instrument-tuning",
    "es": "musica-afinacion-instrumentos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "cuerdas/strings",
     "cantidad_cuerdas/string_count",
@@ -24060,7 +24060,7 @@
    "descEs": "Transponer notas por semitonos en la escala cromática.",
    "en": "note-transposition",
    "es": "musica-transponer-notas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "escala/scale",
     "transponer/transpose",
@@ -24076,7 +24076,7 @@
    "descEs": "Notas de la escala mayor desde cualquier raíz.",
    "en": "major-scale-notes",
    "es": "musica-escala-mayor-notas",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "notas/notes",
     "grado/degree",
@@ -24092,7 +24092,7 @@
    "descEs": "Figuras rítmicas: duración en pulsos de negra.",
    "en": "rhythm-reading",
    "es": "musica-lectura-ritmica",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "pulsos/beats",
     "total_compas/measure_total",
@@ -24108,7 +24108,7 @@
    "descEs": "Saludos de viaje en español, inglés, francés y portugués.",
    "en": "travel-greetings",
    "es": "idiomas-saludos-viaje",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "saludo/greeting",
     "gracias/thank_you",
@@ -24124,7 +24124,7 @@
    "descEs": "Capitales del Caribe para estudiar geografía.",
    "en": "caribbean-capitals-study",
    "es": "geografia-capitales-caribe",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "capital/capital",
     "existe/has",
@@ -24140,7 +24140,7 @@
    "descEs": "Fechas clave de la historia de Puerto Rico.",
    "en": "pr-history-dates",
    "es": "historia-fechas-pr",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "evento/event",
     "anos_desde/years_since",
@@ -24156,7 +24156,7 @@
    "descEs": "Diluciones de laboratorio escolar: C1V1 igual a C2V2.",
    "en": "lab-dilutions",
    "es": "ciencias-diluciones-laboratorio",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "volumen_final/final_volume",
     "concentracion_final/final_concentration",
@@ -24172,7 +24172,7 @@
    "descEs": "Dinero escolar: cambio y conteo de monedas y billetes.",
    "en": "school-money-math",
    "es": "matematicas-dinero-escolar",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "cambio/change",
     "total_monedas/coin_total",
@@ -24188,7 +24188,7 @@
    "descEs": "Velocidad de lectura: tiempo para terminar un libro.",
    "en": "reading-speed-books",
    "es": "lectura-velocidad-libros",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "horas_libro/book_hours",
     "dias_libro/book_days",
@@ -24204,7 +24204,7 @@
    "descEs": "Respaldo de fotos: espacio y meses para llenar el plan.",
    "en": "photo-backup-planning",
    "es": "nube-respaldo-fotos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "gb_fotos/photos_gb",
     "meses_para_llenar/months_to_fill",
@@ -24220,7 +24220,7 @@
    "descEs": "Plan de almacenamiento: si cabe y cuánto queda.",
    "en": "cloud-storage-plan-fit",
    "es": "nube-archivos-plan",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "cabe/fits",
     "queda_gb/remaining_gb",
@@ -24236,7 +24236,7 @@
    "descEs": "Conflictos de sincronización: versión reciente y copia.",
    "en": "sync-conflict-tools",
    "es": "nube-sincronizacion-conflictos",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "mas_reciente/newest",
     "nombre_copia/copy_name",
@@ -24252,7 +24252,7 @@
    "descEs": "Organizar carpetas por año, mes y tema.",
    "en": "folder-organization",
    "es": "nube-carpetas-organizacion",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "ruta_fecha/date_path",
     "ruta_tema/topic_path",
@@ -24268,7 +24268,7 @@
    "descEs": "Nombres de archivo seguros sin espacios ni acentos.",
    "en": "safe-file-names",
    "es": "nube-nombres-archivo-seguros",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "limpiar/clean",
     "con_fecha/with_date",
@@ -24284,7 +24284,7 @@
    "descEs": "Prioridad de tareas: urgente e importante primero.",
    "en": "task-priority-list",
    "es": "productividad-lista-tareas-prioridad",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "puntaje/score",
     "ordenar/sort_tasks",
@@ -24300,7 +24300,7 @@
    "descEs": "Plan pomodoro: sesiones, descansos y hora de terminar.",
    "en": "pomodoro-planning",
    "es": "productividad-pomodoro-plan",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "total_minutos/total_minutes",
     "enfoque_minutos/focus_minutes",
@@ -24316,7 +24316,7 @@
    "descEs": "Bloques de tiempo del día y huecos libres.",
    "en": "time-blocking",
    "es": "productividad-bloques-tiempo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "minutos_bloque/block_minutes",
     "ocupado_min/busy_minutes",
@@ -24332,7 +24332,7 @@
    "descEs": "Agenda de reunión: tiempos por tema y total.",
    "en": "meeting-agenda-tools",
    "es": "productividad-reunion-agenda",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "total_minutos/total_minutes",
     "cabe/fits",
@@ -24348,7 +24348,7 @@
    "descEs": "Notas con acciones marcadas y pendientes claros.",
    "en": "action-notes",
    "es": "productividad-notas-accion",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "pendientes/pending",
     "hechas/done",
@@ -24364,11 +24364,11 @@
    "descEs": "Carta formal genérica: saludo, cierre y estructura.",
    "en": "formal-letter-tools",
    "es": "documentos-carta-formal",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "saludo/greeting",
     "cierre/closing",
-    "estructura/structure",
+    "secciones/sections",
     "palabras/words"
    ],
    "version": "0.1.0"
@@ -24380,7 +24380,7 @@
    "descEs": "Resumé: secciones clave y años de experiencia.",
    "en": "resume-sections",
    "es": "documentos-resume-secciones",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "secciones/sections",
     "faltantes/missing",
@@ -24396,7 +24396,7 @@
    "descEs": "Recibo digital en texto: líneas, total y referencia.",
    "en": "digital-receipt-text",
    "es": "documentos-recibo-digital",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "total_con_ivu/total_with_tax",
@@ -24412,7 +24412,7 @@
    "descEs": "Lista genérica para un acuerdo simple entre dos partes.",
    "en": "simple-agreement-checklist",
    "es": "documentos-acuerdo-simple-lista",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "partes/parts",
     "faltantes/missing",
@@ -24428,7 +24428,7 @@
    "descEs": "Buscar en archivo de correo por remitente, año o palabra.",
    "en": "email-archive-search",
    "es": "nube-correo-archivo-busqueda",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "por_remitente/by_sender",
     "por_ano/by_year",
@@ -24444,7 +24444,7 @@
    "descEs": "Respaldo de calendario: eventos a texto ICS.",
    "en": "calendar-backup-ics",
    "es": "nube-calendario-respaldo-ics",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "crear/create",
     "contar_eventos/count_events",
@@ -24460,7 +24460,7 @@
    "descEs": "Respaldo de contactos: duplicados por teléfono.",
    "en": "contacts-backup-tools",
    "es": "nube-contactos-respaldo",
-   "estado": "en-camino",
+   "estado": "listo",
    "funciones": [
     "duplicados/duplicates",
     "unicos/unique_count",

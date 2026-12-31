@@ -1,0 +1,25 @@
+// brakvo:es
+// modulo: musica-afinacion-instrumentos | instrument-tuning | funciones: cuerdas=strings, cantidad_cuerdas=string_count, referencia_hz=reference_hz, existe=has
+// Afinacion guia de cuerdas al aire: guitarra E A D G B E, ukelele G C E A, cuatro puertorriqueno B E A D G (de grave a aguda segun el orden usual de estudio). Referencia A4 = 440 Hz.
+funcion cuerdas(instrumento) {
+    si instrumento == "guitarra" { retorna ["E", "A", "D", "G", "B", "E"] }
+    si instrumento == "ukelele" { retorna ["G", "C", "E", "A"] }
+    si instrumento == "cuatro" { retorna ["B", "E", "A", "D", "G"] }
+    retorna []
+}
+funcion cantidad_cuerdas(instrumento) { retorna largo(cuerdas(instrumento)) }
+funcion referencia_hz() { retorna 440 }
+funcion existe(instrumento) { retorna cantidad_cuerdas(instrumento) > 0 }
+sea strings = cuerdas
+sea string_count = cantidad_cuerdas
+sea reference_hz = referencia_hz
+sea has = existe
+prueba "musica-afinacion-instrumentos" {
+    afirma cantidad_cuerdas("guitarra") == 6
+    afirma cantidad_cuerdas("cuatro") == 5
+    afirma cuerdas("ukelele")[0] == "G"
+    afirma referencia_hz() == 440
+    afirma existe("piano") == falso
+    afirma string_count("guitarra") == 6
+    afirma reference_hz() == 440
+}

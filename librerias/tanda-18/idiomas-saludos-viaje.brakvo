@@ -1,0 +1,32 @@
+// brakvo:es
+// modulo: idiomas-saludos-viaje | travel-greetings | funciones: saludo=greeting, gracias=thank_you, contar=count, idiomas=languages
+// Saludos de viaje basicos en espanol, ingles, frances y portugues: saludo, gracias, cuantos idiomas hay y su lista.
+funcion saludo(idioma) {
+    si idioma == "es" { retorna "Hola" }
+    si idioma == "en" { retorna "Hello" }
+    si idioma == "fr" { retorna "Bonjour" }
+    si idioma == "pt" { retorna "Ola" }
+    retorna ""
+}
+funcion gracias(idioma) {
+    si idioma == "es" { retorna "Gracias" }
+    si idioma == "en" { retorna "Thank you" }
+    si idioma == "fr" { retorna "Merci" }
+    si idioma == "pt" { retorna "Obrigado" }
+    retorna ""
+}
+funcion contar() { retorna 4 }
+funcion idiomas() { retorna ["es", "en", "fr", "pt"] }
+sea greeting = saludo
+sea thank_you = gracias
+sea count = contar
+sea languages = idiomas
+prueba "idiomas-saludos-viaje" {
+    afirma saludo("fr") == "Bonjour"
+    afirma gracias("en") == "Thank you"
+    afirma saludo("de") == ""
+    afirma contar() == 4
+    afirma largo(idiomas()) == 4
+    afirma greeting("pt") == "Ola"
+    afirma thank_you("es") == "Gracias"
+}

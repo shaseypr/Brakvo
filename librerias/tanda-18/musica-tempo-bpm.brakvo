@@ -1,0 +1,33 @@
+// brakvo:es
+// modulo: musica-tempo-bpm | tempo-bpm | funciones: ms_por_pulso=ms_per_beat, segundos_compas=measure_seconds, nombre=name, pulsos_en=beats_in
+// Tempo en pulsos por minuto: ms_por_pulso, segundos de un compas, nombre clasico aproximado y pulsos que caben en unos segundos.
+funcion ms_por_pulso(bpm) {
+    si bpm <= 0 { retorna 0 }
+    retorna 60000 / bpm
+}
+funcion segundos_compas(bpm, pulsos) {
+    si bpm <= 0 { retorna 0 }
+    retorna 60 / bpm * pulsos
+}
+funcion nombre(bpm) {
+    si bpm < 60 { retorna "largo" }
+    si bpm < 76 { retorna "adagio" }
+    si bpm < 108 { retorna "andante" }
+    si bpm < 132 { retorna "allegro" }
+    retorna "presto"
+}
+funcion pulsos_en(bpm, segundos) { retorna bpm * segundos / 60 }
+sea ms_per_beat = ms_por_pulso
+sea measure_seconds = segundos_compas
+sea name = nombre
+sea beats_in = pulsos_en
+prueba "musica-tempo-bpm" {
+    afirma ms_por_pulso(60) == 1000
+    afirma ms_por_pulso(120) == 500
+    afirma segundos_compas(60, 4) == 4
+    afirma nombre(50) == "largo"
+    afirma nombre(120) == "allegro"
+    afirma pulsos_en(120, 30) == 60
+    afirma ms_per_beat(100) == 600
+    afirma name(200) == "presto"
+}

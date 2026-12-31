@@ -1,0 +1,32 @@
+// brakvo:es
+// modulo: lectura-velocidad-libros | reading-speed-books | funciones: horas_libro=book_hours, dias_libro=book_days, paginas_en=pages_in, ppm=words_per_minute
+// Velocidad de lectura: horas para un libro segun paginas, palabras por pagina y palabras por minuto; dias segun paginas diarias; paginas en unos minutos; ppm medido.
+funcion horas_libro(paginas, palabras_pagina, ppm_lector) {
+    si ppm_lector <= 0 { retorna 0 }
+    retorna paginas * palabras_pagina / ppm_lector / 60
+}
+funcion dias_libro(paginas, paginas_dia) {
+    si paginas_dia <= 0 { retorna 0 }
+    retorna paginas / paginas_dia
+}
+funcion paginas_en(minutos, ppm_lector, palabras_pagina) {
+    si palabras_pagina <= 0 { retorna 0 }
+    retorna minutos * ppm_lector / palabras_pagina
+}
+funcion ppm(palabras_leidas, minutos) {
+    si minutos <= 0 { retorna 0 }
+    retorna palabras_leidas / minutos
+}
+sea book_hours = horas_libro
+sea book_days = dias_libro
+sea pages_in = paginas_en
+sea words_per_minute = ppm
+prueba "lectura-velocidad-libros" {
+    afirma horas_libro(300, 250, 250) == 5
+    afirma dias_libro(300, 20) == 15
+    afirma paginas_en(60, 250, 250) == 60
+    afirma ppm(500, 2) == 250
+    afirma ppm(500, 0) == 0
+    afirma book_hours(120, 250, 200) == 2.5
+    afirma words_per_minute(1000, 4) == 250
+}

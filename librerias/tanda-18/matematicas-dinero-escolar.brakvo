@@ -1,0 +1,30 @@
+// brakvo:es
+// modulo: matematicas-dinero-escolar | school-money-math | funciones: cambio=change, total_monedas=coin_total, billetes_para=bills_for, resto=remainder
+// Dinero escolar: cambio de una compra, total de monedas en centavos pasado a dolares, billetes completos que caben y el resto.
+funcion cambio(paga, precio) { retorna paga - precio }
+funcion total_monedas(centavos) {
+    sea t = 0
+    para i en 0..largo(centavos) { t = t + centavos[i] }
+    retorna t / 100
+}
+funcion billetes_para(monto, denominacion) {
+    si denominacion <= 0 { retorna 0 }
+    retorna entero(monto / denominacion)
+}
+funcion resto(monto, denominacion) {
+    si denominacion <= 0 { retorna monto }
+    retorna monto - billetes_para(monto, denominacion) * denominacion
+}
+sea change = cambio
+sea coin_total = total_monedas
+sea bills_for = billetes_para
+sea remainder = resto
+prueba "matematicas-dinero-escolar" {
+    afirma cambio(20, 13.5) == 6.5
+    afirma total_monedas([25, 10, 5, 1]) == 0.41
+    afirma billetes_para(47, 20) == 2
+    afirma resto(47, 20) == 7
+    afirma resto(47, 0) == 47
+    afirma change(10, 4) == 6
+    afirma bills_for(100, 20) == 5
+}

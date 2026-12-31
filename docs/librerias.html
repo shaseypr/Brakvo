@@ -119,6 +119,69 @@ print(rand.dice())</pre>
     <p data-es="Cada función tiene nombre en español y en inglés. Copia un ejemplo de abajo, pégalo en el playground y dale Ejecutar; o escoge el ejemplo de librerías en el selector del playground." data-en="Every function has a Spanish and an English name. Copy an example below, paste it into the playground and press Run; or pick the libraries example in the playground selector.">Cada función tiene nombre en español y en inglés. Copia un ejemplo de abajo, pégalo en el playground y dale Ejecutar; o escoge el ejemplo de librerías en el selector del playground.</p>
   </details>
 
+  <details class="bacc" id="lienzo-sonido-3d" open><summary data-es="🎨 Lienzo, sonido y 3D (nuevo, corre en la web)" data-en="🎨 Canvas, sound and 3D (new, runs on the web)">🎨 Lienzo, sonido y 3D (nuevo, corre en la web)</summary>
+    <p data-es="Tres módulos que no calculan: dibujan, suenan y proyectan. Se usan igual que los demás (usar &quot;lienzo&quot;), pero necesitan un host que pinte o reproduzca: el editor y el playground lo hacen; el binario de hoy todavía no." data-en="Three modules that do not compute: they draw, play and project. You import them like any other (use &quot;canvas&quot;), but they need a host that paints or plays: the editor and playground do; today's binary does not yet.">Tres módulos que no calculan: dibujan, suenan y proyectan. Se usan igual que los demás (usar &quot;lienzo&quot;), pero necesitan un host que pinte o reproduzca: el editor y el playground lo hacen; el binario de hoy todavía no.</p>
+    <pre class="solo-es">// brakvo:es
+usar "lienzo"
+lienzo.limpiar("#0f4a3a")                        // fondo
+lienzo.rect_lleno(30, 30, 120, 170, "#f7f7f5")   // carta blanca
+lienzo.marco(30, 30, 120, 170, 10, "#c9cfd6", 2) // borde redondeado
+lienzo.texto(42, 40, "A", "#c8342f", 30)
+lienzo.circulo_lleno(78, 140, 15, "#c8342f")     // corazones
+lienzo.circulo_lleno(102, 140, 15, "#c8342f")
+lienzo.poligono([[60,144],[120,144],[90,176]], "#c8342f")
+imprimir("lienzo: " + lienzo.cuantos() + " comandos")   // lienzo: 6 comandos</pre>
+    <pre class="solo-en" hidden>// brakvo:en
+use "canvas"
+lienzo.limpiar("#0f4a3a")
+lienzo.rect_lleno(30, 30, 120, 170, "#f7f7f5")
+lienzo.texto(42, 40, "A", "#c8342f", 30)
+print("canvas: " + lienzo.cuantos() + " commands")</pre>
+    <p data-es="<b>lienzo</b> (12 funciones): limpiar, fondo, rect, rect_lleno, marco, circulo, circulo_lleno, elipse, linea, poligono, pixel, texto, cuantos. Coordenadas lógicas 0..360 por 0..640; el host escala." data-en="<b>canvas</b> (12 functions): limpiar, fondo, rect, rect_lleno, marco, circulo, circulo_lleno, elipse, linea, poligono, pixel, texto, cuantos. Logical coordinates 0..360 by 0..640; the host scales."><b>lienzo</b> (12 funciones): limpiar, fondo, rect, rect_lleno, marco, circulo, circulo_lleno, elipse, linea, poligono, pixel, texto, cuantos. Coordenadas lógicas 0..360 por 0..640; el host escala.</p>
+    <pre class="solo-es">// brakvo:es
+usar "sonido"
+sonido.efecto_sonido("ficha")   // clic de casino
+sonido.efecto_sonido("doblar")
+sonido.efecto_sonido("fuego")
+sonido.musica(0.06, 96)         // música de fondo, volumen 6%, 96 bpm
+imprimir("sonido: " + sonido.cuantos_sonidos() + " comandos")  // 8 comandos</pre>
+    <pre class="solo-en" hidden>// brakvo:en
+use "sound"
+sonido.efecto_sonido("ficha")
+sonido.musica(0.06, 96)
+print("sound: " + sonido.cuantos_sonidos() + " commands")</pre>
+    <p data-es="<b>sonido</b> (16 funciones): nota, tono, secuencia, silencio, volumen, parar, frecuencia, midi, cuantos_sonidos, duracion_sonido, efecto_sonido, efectos, musica, musica_parar, frecuencia_nota, envolvente, melodia_semilla, ritmo. No carga archivos: cada nota es un oscilador. <b>En el binario hoy</b> solo existen las cinco puras (frecuencia_nota, envolvente, melodia_semilla, ritmo, efecto); los efectos, la música y el reproductor son de la web." data-en="<b>sound</b> (16 functions): note, tone, sequence, silence, volume, stop, frequency, midi, cuantos_sonidos, duracion_sonido, efecto_sonido, efectos, musica, musica_parar, note_frequency, envelope, seed_melody, rhythm. No files: every note is an oscillator. <b>In today's binary</b> only the five pure ones exist (note_frequency, envelope, seed_melody, rhythm, effect); effects, music and the player are web-only."><b>sonido</b> (16 funciones): nota, tono, secuencia, silencio, volumen, parar, frecuencia, midi, cuantos_sonidos, duracion_sonido, efecto_sonido, efectos, musica, musica_parar, frecuencia_nota, envolvente, melodia_semilla, ritmo. No carga archivos: cada nota es un oscilador. <b>En el binario hoy</b> solo existen las cinco puras (frecuencia_nota, envolvente, melodia_semilla, ritmo, efecto); los efectos, la música y el reproductor son de la web.</p>
+    <pre class="solo-es">// brakvo:es
+usar "lienzo", "tresd"
+lienzo.limpiar("#050a12")
+tresd.camara(5.2, 520)          // distancia y foco
+tresd.inclinar(0.3)             // cámara inclinada: piso en fuga
+tresd.luz(-0.45, -0.8, 0.55)
+tresd.calidad(2)                // más segmentos en lo curvo
+tresd.textura(0.35)             // manchas deterministas, tipo piel
+tresd.piso(1.6, 8, "#0d2b3a", 8, "#123a52")
+tresd.sombra(0, 0, 1.2, 0.45)   // para que no parezca flotando
+tresd.cubo(0, 0, 0, 1.4, "#39ff14", 20, 35, 0)
+tresd.esfera(2.2, 0, 0, 0.8, "#00e5ff")
+tresd.monstruo(-2.2, 0, 0, 0.7, "#c8452f", 0.4, 0.3)  // El Guardián: paso y boca
+imprimir("tresd: " + lienzo.cuantos() + " comandos")   // 8,893 comandos</pre>
+    <pre class="solo-en" hidden>// brakvo:en
+use "canvas", "tresd"
+lienzo.limpiar("#050a12")
+tresd.camara(5.2, 520)
+tresd.inclinar(0.3)
+tresd.cubo(0, 0, 0, 1.4, "#39ff14", 20, 35, 0)
+print("3d: " + lienzo.cuantos() + " commands")</pre>
+    <p data-es="<b>tresd</b> (22 funciones): camara, luz, ambiente, brillo, niebla, textura, calidad, mejorado, cubo, piramide, esfera, cilindro, cono, toro, piso, sombra, personaje, monstruo, proyectar, aristas, inclinar, girar. Pinta sobre el lienzo: se combina con lienzo.texto y lienzo.linea. Todo por software, sin WebGL y sin assets." data-en="<b>tresd</b> (22 functions): camera, light, ambient, gloss, fog, texture, quality, enhanced, cube, pyramid, sphere, cylinder, cone, torus, floor, shadow, character, monster, project, edges, tilt, rotate. It paints onto the canvas: combine it with lienzo.texto and lienzo.linea. All software, no WebGL, no assets."><b>tresd</b> (22 funciones): camara, luz, ambiente, brillo, niebla, textura, calidad, mejorado, cubo, piramide, esfera, cilindro, cono, toro, piso, sombra, personaje, monstruo, proyectar, aristas, inclinar, girar. Pinta sobre el lienzo: se combina con lienzo.texto y lienzo.linea. Todo por software, sin WebGL y sin assets.</p>
+    <pre class="solo-es">// brakvo:es
+usar "graficas-svg"
+sea svg = graficas_svg.linea([[0,3],[1,7],[2,4],[3,9]], "Ventas", "mes", "unidades", "lineal")
+imprimir("linea: " + largo(svg) + " caracteres")   // 1700 caracteres de SVG
+// barras(valores, etiquetas, titulo, x, y, escala) · pastel(valores, etiquetas, titulo)</pre>
+    <p data-es="<b>gráficas SVG</b> (10 funciones): linea, barras, dispersion, histograma, series, etiquetas_puntos, pastel, mapa_calor, escala_lineal, escala_log. Devuelven SVG como texto, sin dependencias: se imprimen o se guardan. Lienzo fijo 640x400." data-en="<b>SVG charts</b> (10 functions): linea, barras, dispersion, histograma, series, etiquetas_puntos, pastel, mapa_calor, escala_lineal, escala_log. They return SVG as text, no dependencies: print it or save it. Fixed 640x400 canvas."><b>gráficas SVG</b> (10 funciones): linea, barras, dispersion, histograma, series, etiquetas_puntos, pastel, mapa_calor, escala_lineal, escala_log. Devuelven SVG como texto, sin dependencias: se imprimen o se guardan. Lienzo fijo 640x400.</p>
+    <p data-es="Todos los ejemplos de arriba los corrí en el motor de hoy antes de publicarlos. Si algo no sale como dice aquí, es un fallo: avísanos." data-en="Every example above was run on today's engine before publishing. If something does not match, it is a bug: tell us.">Todos los ejemplos de arriba los corrí en el motor de hoy antes de publicarlos. Si algo no sale como dice aquí, es un fallo: avísanos.</p>
+  </details>
+
   <details class="bacc"><summary data-es="✅ Uso libre comercial" data-en="✅ Free commercial use">✅ Uso libre comercial</summary>
     <p data-es="Las 25 librerías oficiales estándar de Brakvo son GRATIS para usarlas en tus programas propios, incluidos programas comerciales y programas que vendas, también compilados con las librerías embebidas dentro de tu programa, sin regalías y sin pedir permiso. Tus programas siguen siendo tuyos." data-en="The 25 official Brakvo standard libraries are FREE to use in your own programs, including commercial programs and programs you sell, also compiled with the libraries embedded inside your program, with no royalties and no permission needed. Your programs remain yours.">Las 25 librerías oficiales estándar de Brakvo son GRATIS para usarlas en tus programas propios, incluidos programas comerciales y programas que vendas, también compilados con las librerías embebidas dentro de tu programa, sin regalías y sin pedir permiso. Tus programas siguen siendo tuyos.</p>
     <p data-es="Esto no daña ni transfiere el proyecto: las librerías siguen siendo de Israel Requena Arzuaga. No puedes extraerlas ni revenderlas como producto propio, copiar su código fuente para crear otro lenguaje o fork, quitar los avisos de titularidad, ni usar la marca Brakvo para confundir sobre el origen oficial." data-en="This does not harm or transfer the project: the libraries remain the property of Israel Requena Arzuaga. You may not extract or resell them as your own product, copy their source code to create another language or fork, remove ownership notices, or use the Brakvo mark in a way that confuses people about the official origin.">Esto no daña ni transfiere el proyecto: las librerías siguen siendo de Israel Requena Arzuaga. No puedes extraerlas ni revenderlas como producto propio, copiar su código fuente para crear otro lenguaje o fork, quitar los avisos de titularidad, ni usar la marca Brakvo para confundir sobre el origen oficial.</p>

@@ -416,11 +416,11 @@ grupo('lienzo: formas nuevas, alfa, sprites y cuadros (Nivel 2)', () => {
 grupo('sonido: notas, efectos, secuencias y comandos al host (Nivel 3)', () => {
   const r = Brakvo.runBrakvo('// brakvo:es\nusar "sonido"\nsonido.efecto_sonido("moneda")\nsonido.nota(60,200,0.4,"triangular")\nsonido.tono(880,100,0.5,"seno")\nsonido.secuencia(["do4","mi4","sol4"],180)\nsonido.silencio(100)\nimprimir(sonido.cuantos_sonidos()+"|"+sonido.duracion_sonido())');
   assert.equal(r.error, null, 'el módulo sonido corre');
-  assert.equal(r.output.trim(), '8|966', 'cuenta (8 comandos, el silencio cuenta) y duración');
+  assert.equal(r.output.trim(), '8|1546', 'cuenta (8 comandos, el silencio cuenta) y duración');
   assert.deepEqual(r.sonidos[0], ['t', 988, 70, 0.35, 'square', 0], 'la moneda empieza con su nota');
-  assert.deepEqual(r.sonidos[2], ['n', 60, 200, 0.4, 'triangle'], 'la nota va por MIDI y forma');
-  assert.deepEqual(r.sonidos[3], ['t', 880, 100, 0.5, 'sine'], 'el tono va por Hz');
-  assert.deepEqual(r.sonidos[7], ['s', 100], 'el silencio avanza el cursor');
+  assert.deepEqual(r.sonidos[2], ['n', 60, 200, 0.4, 'triangle', 180], 'la nota va por MIDI, forma e inicio absoluto tras la moneda');
+  assert.deepEqual(r.sonidos[3], ['t', 880, 100, 0.5, 'sine', 380], 'el tono va por Hz y arranca donde terminó la nota');
+  assert.deepEqual(r.sonidos[7], ['s', 100], 'el silencio cierra la corrida');
   assert.equal(Brakvo.runBrakvo('usar "sonido"\nimprimir(sonido.frecuencia(69))').output.trim(), '440', 'La 440');
   assert.equal(Brakvo.runBrakvo('usar "sonido"\nimprimir(sonido.midi("la4"))').output.trim(), '69', 'la4 = 69');
   assert.equal(Brakvo.runBrakvo('usar "sonido"\nimprimir(sonido.midi("do#5"))').output.trim(), '73', 'do#5 = 73');
@@ -445,7 +445,7 @@ grupo('sonido: notas, efectos, secuencias y comandos al host (Nivel 3)', () => {
   const Reproductor = require('./docs/brakvo-sonido.js');
   assert.equal(Reproductor.disponible(), true, 'el reproductor ve el audio');
   const ms = Reproductor.reproducir(r.sonidos);
-  assert.equal(ms, 966, 'el reproductor calcula la misma duración que el motor');
+  assert.equal(ms, 1546, 'el reproductor calcula la misma duración que el motor');
   assert.equal(fuentes, 7, 'una fuente por nota (2 moneda + 1 nota + 1 tono + 3 secuencia)');
   assert.equal(Reproductor.estado(), 'sonando', 'queda sonando');
   Reproductor.parar();

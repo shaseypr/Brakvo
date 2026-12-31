@@ -3961,8 +3961,16 @@ const EFECTOS_SONIDO = {
   derrota: [['t', 392, 140, 0.35, 'sawtooth', 0], ['t', 330, 140, 0.35, 'sawtooth', 140], ['t', 262, 220, 0.35, 'sawtooth', 280]]
 };
 function sonidoDe(ctx) {
-  if (!ctx.sonido) ctx.sonido = { comandos: [] };
+  if (!ctx.sonido) ctx.sonido = { comandos: [], cursor: 0 };
   return ctx.sonido;
+}
+/* Cursor: instante (ms) donde cae el proximo comando. Cada comando escribe su
+   inicio absoluto, asi un efecto puede sonar despues de otro sin adivinar. */
+function sonidoCoger(ctx, ms) {
+  const s = sonidoDe(ctx);
+  const inicio = s.cursor;
+  s.cursor = inicio + ms;
+  return inicio;
 }
 function sonidoNum(ctx, nombre, valor, line, minimo, maximo) {
   const n = needNumber(ctx, nombre, valor, line);
@@ -4001,21 +4009,19 @@ function midiDeNota(nombre) {
   return (Number(m[3]) + 1) * 12 + base;
 }
 function sonidoDuracion(comandos) {
-  /* cursor = donde cae la proxima nota sin inicio; fin = el final mas lejano.
-     Una nota con inicio explicito no mueve el cursor: suena encima. */
+  /* Fin mas lejano de la lista. El motor escribe inicios absolutos; una lista
+     escrita a mano puede no traerlos, y entonces se encadena con el cursor.
+     Un silencio siempre empuja el final: es tiempo que suena en silencio. */
   let fin = 0;
   let cursor = 0;
   for (const c of comandos) {
     if (c[0] === 'n' || c[0] === 't') {
-      if (c.length > 5) {
-        if (c[5] + c[2] > fin) fin = c[5] + c[2];
-      } else {
-        cursor += c[2];
-        if (cursor > fin) fin = cursor;
-      }
+      const inicio = c.length > 5 ? c[5] : cursor;
+      if (inicio + c[2] > fin) fin = inicio + c[2];
+      if (c.length <= 5) cursor = inicio + c[2];
     } else if (c[0] === 's') {
-      cursor += c[1];
-      if (cursor > fin) fin = cursor;
+      fin += c[1];
+      cursor = fin;
     }
   }
   return fin;
@@ -4027,9 +4033,14 @@ const LIB_SONIDO_JUGAR = [
     const ms = args.length > 1 ? sonidoNum(ctx, 'nota: la duración en ms', args[1], line, 1, 10000) : 200;
     const vol = args.length > 2 ? sonidoNum(ctx, 'nota: el volumen', args[2], line, 0, 1) : 0.35;
     const forma = args.length > 3 ? formaSonido(ctx, args[3], 'nota/note', line) : 'square';
-    const inicio = args.length > 4 ? sonidoNum(ctx, 'nota: el inicio en ms', args[4], line, 0, 600000) : null;
     const cmd = ['n', midi, ms, vol, forma];
-    if (inicio !== null) cmd.push(inicio);
+    if (args.length > 4) {
+      cmd.push(sonidoNum(ctx, 'nota: el inicio en ms', args[4], line, 0, 600000));
+      const s = sonidoDe(ctx);
+      if (cmd[5] + ms > s.cursor) s.cursor = cmd[5] + ms;
+    } else {
+      cmd.push(sonidoCoger(ctx, ms));
+    }
     return sonidoEmpujar(ctx, cmd, line);
   }],
   ['tono', 'tone', (ctx, args, line) => {
@@ -4038,9 +4049,14 @@ const LIB_SONIDO_JUGAR = [
     const ms = args.length > 1 ? sonidoNum(ctx, 'tono: la duración en ms', args[1], line, 1, 10000) : 200;
     const vol = args.length > 2 ? sonidoNum(ctx, 'tono: el volumen', args[2], line, 0, 1) : 0.35;
     const forma = args.length > 3 ? formaSonido(ctx, args[3], 'tono/tone', line) : 'square';
-    const inicio = args.length > 4 ? sonidoNum(ctx, 'tono: el inicio en ms', args[4], line, 0, 600000) : null;
     const cmd = ['t', hz, ms, vol, forma];
-    if (inicio !== null) cmd.push(inicio);
+    if (args.length > 4) {
+      cmd.push(sonidoNum(ctx, 'tono: el inicio en ms', args[4], line, 0, 600000));
+      const s = sonidoDe(ctx);
+      if (cmd[5] + ms > s.cursor) s.cursor = cmd[5] + ms;
+    } else {
+      cmd.push(sonidoCoger(ctx, ms));
+    }
     return sonidoEmpujar(ctx, cmd, line);
   }],
   ['efecto_sonido', 'play_effect', (ctx, args, line) => {
@@ -4054,12 +4070,17 @@ const LIB_SONIDO_JUGAR = [
         'play_effect: no such effect "' + nombre + '". Available: ' + Object.keys(EFECTOS_SONIDO).join(', '));
     }
     const vol = args.length > 1 ? sonidoNum(ctx, 'efecto_sonido: el volumen', args[1], line, 0, 1) : 1;
+    const s = sonidoDe(ctx);
+    const base = s.cursor;
+    let fin = base;
     for (const c of preset) {
       const cmd = c.slice(0, 5);
       cmd[3] = Math.round(c[3] * vol * 1000) / 1000;
-      cmd.push(c[5]);
+      cmd.push(base + c[5]);
+      if (base + c[5] + c[2] > fin) fin = base + c[5] + c[2];
       sonidoEmpujar(ctx, cmd, line);
     }
+    s.cursor = fin;
     return null;
   }],
   ['secuencia', 'sequence', (ctx, args, line) => {
@@ -4071,7 +4092,8 @@ const LIB_SONIDO_JUGAR = [
     const vol = args.length > 2 ? sonidoNum(ctx, 'secuencia: el volumen', args[2], line, 0, 1) : 0.3;
     const forma = args.length > 3 ? formaSonido(ctx, args[3], 'secuencia/sequence', line) : 'square';
     const paso = Math.round(60000 / bpm);
-    let inicio = 0;
+    let inicio = sonidoDe(ctx).cursor;
+    const base = inicio;
     for (const nota of notas) {
       let midi = null;
       if (typeof nota === 'number') midi = nota;
@@ -4083,11 +4105,15 @@ const LIB_SONIDO_JUGAR = [
       sonidoEmpujar(ctx, ['n', midi, Math.max(1, Math.round(paso * 0.9)), vol, forma, inicio], line);
       inicio += paso;
     }
+    /* el cursor queda al final de la ultima nota, no en la rejilla */
+    sonidoDe(ctx).cursor = inicio - paso + Math.max(1, Math.round(paso * 0.9));
     return null;
   }],
   ['silencio', 'silence', (ctx, args, line) => {
     needArgs(ctx, 'silencio/silence', args, 1, 1, line);
-    return sonidoEmpujar(ctx, ['s', sonidoNum(ctx, 'silencio: la duración en ms', args[0], line, 1, 600000)], line);
+    const ms = sonidoNum(ctx, 'silencio: la duración en ms', args[0], line, 1, 600000);
+    sonidoCoger(ctx, ms);
+    return sonidoEmpujar(ctx, ['s', ms], line);
   }],
   ['volumen', 'volume', (ctx, args, line) => {
     needArgs(ctx, 'volumen/volume', args, 1, 1, line);

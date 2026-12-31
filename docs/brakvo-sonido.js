@@ -102,8 +102,9 @@
         continue;
       }
       if (cmd[0] === 's') {
-        cursor += cmd[1];
-        if (cursor > fin) fin = cursor;
+        /* un silencio siempre empuja el final, igual que en el motor */
+        fin += cmd[1];
+        cursor = fin;
         continue;
       }
       var ms = cmd[2];

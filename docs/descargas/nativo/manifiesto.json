@@ -1,51 +1,51 @@
 {
-  "version": "0.4.0-dev.3",
-  "generado": "2026-12-31T00:18:48Z",
+  "version": "0.4.0-dev.4",
+  "generado": "2026-12-31T01:34:15Z",
   "binarios": [
     {
       "nombre": "brakvo-android-arm64",
-      "sha256": "2e2cd0b103e7320b0e82b2d0f4f9e966686c7dd2115154c2c15bee5ef1f72ad1",
-      "bytes": 13303808
+      "sha256": "80d0c8ac2042a41ea654dc1acd69efea87d9a8d6c3510d880b10f959f87447af",
+      "bytes": 13369344
     },
     {
       "nombre": "brakvo-linux-amd64",
-      "sha256": "fd687e03922fc82f6986865a83502d7e049ad2f37f2c9a349f4912490363fe2a",
-      "bytes": 12664832
+      "sha256": "29455db432c4ff14dca1beb2f95c6fe4956226aac41f583d497c0d5d7a05d10f",
+      "bytes": 12718080
     },
     {
       "nombre": "brakvo-linux-arm64",
-      "sha256": "e45de87c3ca5946dab2a2227bba81f4dbd07ff98261bd0d2b95a5f674dcf2cfd",
-      "bytes": 12386304
+      "sha256": "bf9b31e1c6e429f27d23a1dce4fd17519ff78828a0d73ec946363ddc122694e4",
+      "bytes": 12451840
     },
     {
       "nombre": "brakvo-macos-arm64",
-      "sha256": "d6d1d5e71f5522ad9bbff9a17c705e720210de9e2e9fee9c4c980b090a890bad",
-      "bytes": 13050050
+      "sha256": "72521e1fa1efbc20da415a4ba83b1c97b559133c51d2032ad11296ebb67ece0d",
+      "bytes": 13116290
     },
     {
       "nombre": "brakvo-macos-intel",
-      "sha256": "96857fcd8ec726542e08f40fd753a50dfa1513b7e5b22b38d0e74ef9e8ac44a2",
-      "bytes": 13134048
+      "sha256": "4e766d838e30583f0976d4952219b174bd5951eeaccdbff0216e81b5f640ecb4",
+      "bytes": 13179232
     },
     {
       "nombre": "brakvo-wasi.wasm",
-      "sha256": "f500feb93bd46f8f6d85218a4ee34fdf4cf8e7982ce6204d3c76cf567d411a76",
-      "bytes": 18465586
+      "sha256": "e7c260ab6f4e0a45283f6d5793d8b6b42121b9535fdd7b7ca20ff050dc933f96",
+      "bytes": 18513356
     },
     {
       "nombre": "brakvo-windows-amd64.exe",
-      "sha256": "a663ca29817f314001f2b6a79ceb847b85d12238c792a99b3aed9a6f351c6569",
-      "bytes": 12920320
+      "sha256": "2a41f9c7beb7c1afa8fd9b3dd0a3071113d57980e33913cd9ba2e655dee94b57",
+      "bytes": 12967424
     },
     {
       "nombre": "brakvo-windows-arm64.exe",
-      "sha256": "e338f0c0ad84e7421d1a2e71d5389af8feb564bc5b7b297606fcf94cc59ea2ba",
-      "bytes": 12447744
+      "sha256": "54b644d93931e60018b407d82872d3f6e8522214fc7c0862846292ea4c7b85c6",
+      "bytes": 12494848
     },
     {
       "nombre": "brakvo.wasm",
-      "sha256": "45f1e68aec18d5874eeba5ecacf3bdec546826771e2361be74d286721bf435f6",
-      "bytes": 18296129
+      "sha256": "f95fe9015ac60bcf2abf7f7bb297493db26032ca6995c2014893fe2db3b795fd",
+      "bytes": 18343755
     }
   ]
 }

@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Brakvo 3D Carrera</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1218;--panel:#171e28;--line:#35424f;--text:#f4f7fa;--muted:#c2cdd8;--accent:#afff59;--accent-ink:#16210d;--gold:#ffd166;--rojo:#ff6b6b;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(800px 420px at 80% -12%,#17301c 0%,var(--bg) 62%);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:10px;padding:14px 16px 8px}
+.logo{width:38px;height:38px;border-radius:10px;background:#fff;display:grid;place-items:center;font:800 20px/1 system-ui;color:#0e1218;flex:none}
+h1{font-size:1.05rem;margin:0;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:.78rem;margin:0}
+main{flex:1;display:flex;flex-direction:column;padding:0 14px;min-height:0}
+#mesa{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;overflow:auto;padding:6px 0 10px}
+.bloque{background:rgba(23,30,40,.72);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.quien{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.quien b{font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.puntos{font:800 1.15rem/1 var(--mono);background:#0b1016;border:1px solid var(--line);border-radius:10px;padding:6px 10px;color:var(--gold)}
+.cartas{display:flex;flex-wrap:wrap;gap:8px}
+.carta{width:52px;height:74px;border-radius:9px;background:#f7f7f2;color:#12161c;display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 1.25rem/1 var(--mono);box-shadow:0 3px 0 rgba(0,0,0,.35);border:1px solid #d9d9cf}
+.carta.roja{color:#c62828}
+.carta.oculta{background:linear-gradient(135deg,#1d3a63,#0d1c33);color:#7fa8e0;border-color:#2c4f80;font-size:1.6rem}
+.carta .pinta{font-size:1rem;line-height:1}
+#mensaje{margin:2px 0 0;padding:12px 14px;border-radius:14px;background:rgba(175,255,89,.08);border:1px solid rgba(175,255,89,.28);color:#e9ffd0;font-size:.98rem;min-height:48px;display:flex;align-items:center}
+#mensaje.gana{background:rgba(175,255,89,.16);border-color:var(--accent);color:#f2ffe2;font-weight:700}
+#mensaje.pierde{background:rgba(255,107,107,.12);border-color:rgba(255,107,107,.45);color:#ffd9d9}
+#mensaje.empata{background:rgba(255,209,102,.12);border-color:rgba(255,209,102,.45);color:#fff0c9}
+#botones{display:flex;gap:10px;padding:6px 0 14px}
+#botones button{flex:1;background:var(--accent);color:var(--accent-ink);border:0;font-weight:800;font-size:1.02rem;padding:16px 10px;border-radius:14px;min-height:54px;cursor:pointer}
+#botones button.sec{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+#botones button:active{filter:brightness(.93)}
+#lienzo{display:none;flex:1;width:100%;min-height:0;border-radius:14px;background:#0b0f14}
+#log{white-space:pre-wrap;font-family:var(--mono);font-size:13px;color:#e6ffd2;background:#010409;border:1px solid var(--line);border-radius:14px;padding:14px;margin:0;overflow:auto}
+footer{color:var(--muted);font-size:.72rem;text-align:center;padding:6px 0 12px}
+footer a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">B</div>
+  <div>
+    <h1>Brakvo 3D Carrera</h1>
+    <p class="sub">Hecho con Brakvo · juega sin instalar nada</p>
+  </div>
+</header>
+<main>
+  <canvas id="lienzo"></canvas>
+  <div id="mesa"></div>
+  <div id="mensaje">Cargando…</div>
+  <div id="botones"></div>
+</main>
+<footer>Brakvo — lenguaje creado en Juncos, Puerto Rico · <a href="/">brakvo.pages.dev</a> · <a href="/juegos/">más juegos</a></footer>
+<script src="../../brakvo-engine.js"></script>
+<script src="../../brakvo-lienzo.js"></script>
+<script src="../../brakvo-sonido.js"></script>
+<script>var PROGRAMA = "// brakvo:es\n// Mini juego 3D (Nivel 3, etapa 2): un cubo corre por una pista de tres carriles\n// y esquiva bloques. Todo Brakvo: la pista, los bloques, la luz y las sombras\n// las calcula el m\u00f3dulo tresd; el host solo pinta.\nusar \"lienzo\"\nusar \"tresd\"\nusar \"sonido\"\n\nsea HISTORIAL = []\nsea ANCHO = lienzo.ancho()\nsea ALTO = lienzo.alto()\nsea ESC = ALTO / 640\n\n// ---------- el jugador cambia de carril con toques ----------\nsea carril = 1\nsea reinicios = 0\npara accion en HISTORIAL {\n    si accion == \"izq\" { carril = carril - 1 }\n    si accion == \"der\" { carril = carril + 1 }\n    si carril < 0 { carril = 0 }\n    si carril > 2 { carril = 2 }\n    si accion == \"reiniciar\" { carril = 1 reinicios = reinicios + 1 }\n}\n\nsea cuadro_actual = lienzo.cuadro()\nimprimir(\"@ANIM|9999|30\")\n\n// ---------- mundo ----------\nsea CARRILES = [-1.15, 0, 1.15]\nsea FAR = -26\nsea VELOCIDAD = 0.5\nsea RECORRIDO = 56\nsea HUECO = 28\nsea CUANTOS = 2\nsea jugador_x = CARRILES[carril]\n\ntresd.camara(8.0, 430)\ntresd.inclinar(14)\ntresd.luz(-0.4, -0.85, 0.35)\n\n// ---------- cielo y horizonte ----------\nlienzo.limpiar(\"#05070f\")\nsea banda = 0\nmientras banda < 14 {\n    sea t = banda / 13\n    lienzo.rect_lleno(0, entero(banda * ALTO * 0.45 / 14), ANCHO, entero(ALTO * 0.45 / 14) + 2, lienzo.color(entero(11 - t * 6), entero(15 - t * 8), entero(28 - t * 13)))\n    banda = banda + 1\n}\n// suelo de noche bajo el horizonte: la pista se pinta encima\nlienzo.rect_lleno(0, entero(ALTO * 0.45), ANCHO, entero(ALTO * 0.55) + 2, \"#05070f\")\n// luna y estrellas\nlienzo.circulo_lleno(ANCHO * 0.78, ALTO * 0.13, 22 * ESC, \"#e9e6d2\")\nlienzo.circulo_lleno(ANCHO * 0.78 + 9 * ESC, ALTO * 0.13 - 5 * ESC, 20 * ESC, \"#0a0e1a\")\nsea estrella = 0\nmientras estrella < 26 {\n    sea sx = (estrella * 97 + 31) % ANCHO\n    sea sy = (estrella * 53 + 17) % entero(ALTO * 0.36)\n    lienzo.pixel(sx, sy, \"#ffffffaa\")\n    estrella = estrella + 1\n}\n\n// ---------- la pista: tres carriles en perspectiva ----------\nsea z_far = FAR\nsea z_cerca = 6.4\nsea a = tresd.proyectar(-1.9, -1.35, z_far)\nsea b = tresd.proyectar(1.9, -1.35, z_far)\nsea c = tresd.proyectar(1.9, -1.35, z_cerca)\nsea d = tresd.proyectar(-1.9, -1.35, z_cerca)\nlienzo.poligono([[a[0], a[1]], [b[0], b[1]], [c[0], c[1]], [d[0], d[1]]], \"#232c42\")\n// l\u00edneas de los carriles\nsea linea_carril = -1\nmientras linea_carril <= 1 {\n    sea x_linea = linea_carril * 1.15\n    sea p1 = tresd.proyectar(x_linea, -1.34, z_far)\n    sea p2 = tresd.proyectar(x_linea, -1.34, z_cerca)\n    lienzo.linea(p1[0], p1[1], p2[0], p2[1], \"#3b4a6b\", 2)\n    linea_carril = linea_carril + 2\n}\n// guiones que corren hacia la c\u00e1mara\nsea guion = 0\nmientras guion < 9 {\n    sea zz = z_far + ((cuadro_actual * VELOCIDAD + guion * 2.1) % (z_cerca - z_far))\n    sea q1 = tresd.proyectar(-0.575, -1.33, zz)\n    sea q2 = tresd.proyectar(-0.575, -1.33, zz + 0.7)\n    sea q3 = tresd.proyectar(0.575, -1.33, zz)\n    sea q4 = tresd.proyectar(0.575, -1.33, zz + 0.7)\n    lienzo.linea(q1[0], q1[1], q2[0], q2[1], \"#5b6f9b\", 2)\n    lienzo.linea(q3[0], q3[1], q4[0], q4[1], \"#5b6f9b\", 2)\n    guion = guion + 1\n}\n\n// ---------- bloques que vienen ----------\nsea choque = falso\n// los primeros cuadros son de gracia: da tiempo a ver la pista\nsea k = 0\nmientras k < CUANTOS {\n    si cuadro_actual >= 30 {\n    sea fase_bloque = (cuadro_actual - 30 + k * HUECO) % RECORRIDO\n    sea zb = z_far + fase_bloque * VELOCIDAD\n    sea ciclo = entero((cuadro_actual + k * HUECO) / RECORRIDO)\n    sea carril_bloque = (ciclo * 7 + k * 5 + 2) % 3\n    si zb > z_far - 0.2 y zb < z_cerca + 0.2 {\n        // sombra en la pista\n        sea sombra = tresd.proyectar(CARRILES[carril_bloque], -1.34, zb)\n        lienzo.elipse_llena(sombra[0], sombra[1], 26 * ESC, 8 * ESC, \"#00000066\")\n        tresd.cubo(CARRILES[carril_bloque], -0.875, zb, 0.95, \"#e5484d\", 0, (cuadro_actual * 2 + k * 20) % 360, 0)\n        si zb > -0.6 y zb < 0.6 y carril_bloque == carril { choque = verdadero }\n    }\n    }\n    k = k + 1\n}\n\n// ---------- monedas (decorativas, suenan al pasar) ----------\nsea m = 0\nmientras m < 3 {\n    sea fase_moneda = (cuadro_actual + m * 17 + 9) % RECORRIDO\n    sea zm = z_far + fase_moneda * VELOCIDAD\n    sea carril_moneda = (entero((cuadro_actual + m * 17 + 9) / RECORRIDO) * 5 + m + 2) % 3\n    si zm > z_far - 0.2 y zm < z_cerca + 0.2 {\n        sea sombra_m = tresd.proyectar(CARRILES[carril_moneda], -1.34, zm)\n        lienzo.elipse_llena(sombra_m[0], sombra_m[1], 12 * ESC, 4 * ESC, \"#00000055\")\n        tresd.cubo(CARRILES[carril_moneda], -1.1, zm, 0.42, \"#f5c451\", 0, (cuadro_actual * 6 + m * 40) % 360, 0)\n        si zm > -0.2 y zm < 0.15 { sonido.efecto_sonido(\"moneda\", 0.5) }\n    }\n    m = m + 1\n}\n\n// ---------- el jugador ----------\nsea sombra_j = tresd.proyectar(jugador_x, -1.34, 0)\nlienzo.elipse_llena(sombra_j[0], sombra_j[1], 30 * ESC, 9 * ESC, \"#00000077\")\ntresd.cubo(jugador_x, -0.88, 0, 0.95, \"#4a9df8\", 0, (cuadro_actual * 4) % 360, 0)\n\n// ---------- marcador ----------\nsea metros = entero(cuadro_actual * 2)\nlienzo.texto(20 * ESC, 40 * ESC, \"\" + metros + \" m\", \"#f7f7f5\", 26 * ESC)\nlienzo.texto(20 * ESC, 62 * ESC, \"esquiva los bloques\", \"#8a93a3\", 10 * ESC)\nsi reinicios > 0 { lienzo.texto(ANCHO - 20 * ESC, 40 * ESC, \"carrera \" + (reinicios + 1), \"#4a9df8\", 11 * ESC, \"derecha\") }\n\n// m\u00fasica de fondo de carrera\nsonido.musica(0.08, 132)\n\n// ---------- fin de la partida ----------\nsi choque {\n    lienzo.rect_lleno(0, 0, ANCHO, ALTO, \"#000000aa\")\n    lienzo.texto(ANCHO / 2, ALTO * 0.34, \"GAME OVER\", \"#e5484d\", 34 * ESC, \"centro\")\n    lienzo.texto(ANCHO / 2, ALTO * 0.34 + 40 * ESC, \"llegaste a \" + metros + \" metros\", \"#f7f7f5\", 14 * ESC, \"centro\")\n    lienzo.texto(ANCHO / 2, ALTO * 0.34 + 66 * ESC, \"toca para volver a correr\", \"#8a93a3\", 12 * ESC, \"centro\")\n    imprimir(\"@ZONA|reiniciar|0,0,\" + entero(ANCHO) + \",\" + entero(ALTO))\n    si cuadro_actual > 0 { sonido.efecto_sonido(\"golpe\") }\n    imprimir(\"@PARAR\")\n} sino {\n    // zonas de toque: mitad izquierda y mitad derecha\n    imprimir(\"@ZONA|izq|0,\" + entero(ALTO * 0.45) + \",\" + entero(ANCHO / 2) + \",\" + entero(ALTO * 0.4))\n    imprimir(\"@ZONA|der|\" + entero(ANCHO / 2) + \",\" + entero(ALTO * 0.45) + \",\" + entero(ANCHO / 2) + \",\" + entero(ALTO * 0.4))\n}\n\nsi no choque {\n    lienzo.texto(18 * ESC, ALTO - 30 * ESC, \"izquierda\", \"#3f5a86\", 11 * ESC)\n    lienzo.texto(ANCHO - 18 * ESC, ALTO - 30 * ESC, \"derecha\", \"#3f5a86\", 11 * ESC, \"derecha\")\n}\nimprimir(\"@TITULO|Brakvo 3D - carrera\")\nimprimir(\"@FIN|\" + lienzo.cuantos())\n";</script>
+<script>
+(function () {
+  var CLAVE_H = 'brakvo-historial';
+  var historial = [];
+  var semilla = 20261231;
+  try {
+    var g = localStorage.getItem(CLAVE_H);
+    if (g) historial = JSON.parse(g) || [];
+  } catch (e) {}
+
+  var mesa = document.getElementById('mesa');
+  var lienzo = document.getElementById('lienzo');
+  var ANCHO_LIENZO = 360, ALTO_LIENZO = 640;
+  var zonas = [];
+  var mapaLienzo = null;
+  var anim = null;
+  var animTimer = null;
+  var animRaf = 0;
+  var cuadroActual = 0;
+  var cuadrosPintados = 0;
+  var huboMensaje = false;
+  var modoAnim = 'intervalo';
+  var ultimoAvance = 0;
+  var vigilante = 0;
+  var medidasActuales = null;
+  var cajaMensaje = document.getElementById('mensaje');
+  var cajaBotones = document.getElementById('botones');
+
+  function guardar() {
+    try { localStorage.setItem(CLAVE_H, JSON.stringify(historial)); } catch (e) {}
+  }
+
+  function conHistorial(src) {
+    var s = src.replace(/^sea HISTORIAL = .*$/m, 'sea HISTORIAL = ' + JSON.stringify(historial));
+    s = s.replace(/^sea SEMILLA = .*$/m, 'sea SEMILLA = ' + semilla);
+    return s;
+  }
+
+  function cartaHTML(txt, oculta) {
+    var d = document.createElement('div');
+    if (oculta) { d.className = 'carta oculta'; d.textContent = '?'; return d; }
+    var pinta = txt.slice(-1);
+    var figura = txt.slice(0, -1);
+    d.className = 'carta' + ((pinta === '♥' || pinta === '♦') ? ' roja' : '');
+    var a = document.createElement('span'); a.textContent = figura;
+    var b = document.createElement('span'); b.className = 'pinta'; b.textContent = pinta;
+    d.appendChild(a); d.appendChild(b);
+    return d;
+  }
+
+  function bloque(nombre, cartasTxt, puntos) {
+    var w = document.createElement('div'); w.className = 'bloque';
+    var q = document.createElement('div'); q.className = 'quien';
+    var b = document.createElement('b'); b.textContent = nombre;
+    var p = document.createElement('span'); p.className = 'puntos'; p.textContent = puntos;
+    q.appendChild(b); q.appendChild(p);
+    var c = document.createElement('div'); c.className = 'cartas';
+    cartasTxt.split(/\s+/).forEach(function (t) {
+      if (!t) return;
+      c.appendChild(cartaHTML(t, t === '?'));
+    });
+    w.appendChild(q); w.appendChild(c);
+    return w;
+  }
+
+  function pintarTablero(eventos) {
+    zonas = [];
+    huboMensaje = false;
+    mesa.innerHTML = '';
+    window.__zonas = zonas;
+    cajaBotones.innerHTML = '';
+    var hubo = false;
+    eventos.forEach(function (ev) {
+      var p = ev.split('|');
+      var tipo = p[0];
+      if (tipo === '@JUGADOR') { mesa.appendChild(bloque('Tu mano', p[1] || '', p[2] || '')); hubo = true; }
+      else if (tipo === '@BANCA') { mesa.appendChild(bloque('Banca', p[1] || '', p[2] || '')); hubo = true; }
+      else if (tipo === '@TITULO') { document.title = p[1] || document.title; }
+      else if (tipo === '@MANO') { var m = document.createElement('p'); m.className = 'sub'; m.style.textAlign = 'center'; m.style.margin = '0'; m.textContent = p[1] || ''; mesa.insertBefore(m, mesa.firstChild); }
+      else if (tipo === '@MENSAJE') {
+        huboMensaje = true;
+        cajaMensaje.textContent = p[1] || '';
+        cajaMensaje.className = '';
+        if (/ganaste|le gana|gano/i.test(p[1] || '')) cajaMensaje.className = 'gana';
+        else if (/perdiste|pasaste|banca gana/i.test(p[1] || '')) cajaMensaje.className = 'pierde';
+        else if (/empate/i.test(p[1] || '')) cajaMensaje.className = 'empata';
+      }
+      else if (tipo === '@ANIM') {
+        var total = +p[1], fps = +p[2];
+        var unaVez = (p[3] || '').trim() === 'una';
+        if (total > 1) anim = { total: total, fps: fps > 0 ? fps : 24, una: unaVez };
+      }
+      else if (tipo === '@ZONA') {
+        var partes = (p[2] || '').split(',');
+        if (partes.length === 4) {
+          zonas.push({ accion: p[1] || 'seguir', x: +partes[0], y: +partes[1], w: +partes[2], h: +partes[3] });
+        }
+      }
+      else if (tipo === '@BOTON') {
+        var btn = document.createElement('button');
+        btn.textContent = p[1] || 'Seguir';
+        if ((p[2] || '') === 'nueva') btn.className = 'sec';
+        btn.onclick = function () { tocar(p[2] || 'seguir'); };
+        cajaBotones.appendChild(btn);
+      }
+    });
+    return hubo;
+  }
+
+  function pintarTexto(t) {
+    mesa.innerHTML = '';
+    cajaBotones.innerHTML = '';
+    var pre = document.createElement('pre');
+    pre.id = 'log';
+    pre.textContent = t;
+    mesa.appendChild(pre);
+    cajaMensaje.textContent = '';
+    cajaMensaje.style.display = 'none';
+  }
+
+  function pintarLienzo(r, medidas) {
+    var dibujos = (r && r.dibujos) || [];
+    if (!dibujos.length) {
+      lienzo.style.display = 'none';
+      mesa.style.display = '';
+      return;
+    }
+    mesa.style.display = 'none';
+    lienzo.style.display = 'block';
+    try {
+      mapaLienzo = BrakvoLienzo.pintar(lienzo, dibujos, r.fondo,
+        { ancho: medidas.ancho, alto: medidas.alto, sprites: r.sprites });
+      window.__lienzo = { comandos: dibujos.length, mapa: mapaLienzo };
+    } catch (e) {
+      lienzo.style.display = 'none';
+      mesa.style.display = '';
+      pintarTexto('⚠️ No se pudo pintar el lienzo: ' + e);
+    }
+  }
+
+  lienzo.addEventListener('click', function (ev) {
+    if (!mapaLienzo || !zonas.length) return;
+    var caja = lienzo.getBoundingClientRect();
+    var x = (ev.clientX - caja.left - mapaLienzo.dx) / (mapaLienzo.escala || 1);
+    var y = (ev.clientY - caja.top - mapaLienzo.dy) / (mapaLienzo.escala || 1);
+    window.__ultimoToque = { x: Math.round(x), y: Math.round(y), zonas: zonas.length };
+    var i = 0;
+    for (; i < zonas.length; i++) {
+      var z = zonas[i];
+      if (x >= z.x && x <= z.x + z.w && y >= z.y && y <= z.y + z.h) {
+        if (navigator.vibrate) { try { navigator.vibrate(8); } catch (e) {} }
+        tocar(z.accion);
+        return;
+      }
+    }
+  });
+
+  function medirLienzo() {
+    lienzo.style.display = 'block';
+    var caja = lienzo.getBoundingClientRect();
+    var ancho = ANCHO_LIENZO;
+    var alto = ALTO_LIENZO;
+    if (caja.width > 0 && caja.height > 0) {
+      alto = Math.round(ancho * (caja.height / caja.width));
+      if (alto < 480) alto = 480;
+      if (alto > 900) alto = 900;
+    }
+    return { ancho: ancho, alto: alto };
+  }
+
+  function detenerAnimacion() {
+    if (animRaf) { try { cancelAnimationFrame(animRaf); } catch (e) {} animRaf = 0; }
+    if (animTimer) { clearInterval(animTimer); animTimer = 0; }
+    if (vigilante) { clearInterval(vigilante); vigilante = 0; }
+  }
+
+  function avanzarCuadro() {
+    if (!anim || !medidasActuales) return;
+    if (anim.una) {
+      if (cuadroActual + 1 >= anim.total) {
+        /* una sola pasada: el ultimo cuadro es la mesa quieta */
+        cuadroActual = anim.total;
+        pintarCuadroSuelto();
+        detenerAnimacion();
+        return;
+      }
+      cuadroActual = cuadroActual + 1;
+    } else {
+      cuadroActual = (cuadroActual + 1) % anim.total;
+    }
+    var r;
+    try {
+      r = BrakvoPlayground.runBrakvo(conHistorial(PROGRAMA),
+        { ancho: medidasActuales.ancho, alto: medidasActuales.alto, cuadro: cuadroActual });
+    } catch (e) { detenerAnimacion(); return; }
+    if (r && !r.error && r.dibujos && r.dibujos.length) {
+      mapaLienzo = BrakvoLienzo.pintar(lienzo, r.dibujos, r.fondo,
+        { ancho: medidasActuales.ancho, alto: medidasActuales.alto, sprites: r.sprites });
+    }
+    if (r && r.sonidos && r.sonidos.length) {
+      var claveSonido = JSON.stringify(r.sonidos);
+      if (claveSonido !== sonidosCuadro) { sonidosCuadro = claveSonido; tocarSonidos(r, false); }
+    }
+    cuadrosPintados++;
+    ultimoAvance = Date.now();
+    window.__anim = { cuadro: cuadroActual, total: anim.total, pintados: cuadrosPintados, modo: modoAnim };
+    if (r && r.output && r.output.indexOf('@PARAR') >= 0) {
+      /* el programa dice que la partida terminó: se queda en este cuadro */
+      window.__anim.terminada = true;
+      window.__anim.motivo = 'parar';
+      detenerAnimacion();
+    }
+  }
+
+  function pintarCuadroSuelto() {
+    if (!medidasActuales) return;
+    try {
+      var rf = BrakvoPlayground.runBrakvo(conHistorial(PROGRAMA),
+        { ancho: medidasActuales.ancho, alto: medidasActuales.alto, cuadro: cuadroActual });
+      if (rf && !rf.error && rf.dibujos && rf.dibujos.length) {
+        mapaLienzo = BrakvoLienzo.pintar(lienzo, rf.dibujos, rf.fondo,
+          { ancho: medidasActuales.ancho, alto: medidasActuales.alto, sprites: rf.sprites });
+      }
+      if (rf && rf.sonidos && rf.sonidos.length) {
+        var claveFin = JSON.stringify(rf.sonidos);
+        if (claveFin !== sonidosCuadro) { sonidosCuadro = claveFin; tocarSonidos(rf, false); }
+      }
+      window.__anim = { cuadro: cuadroActual, total: anim ? anim.total : 0, pintados: cuadrosPintados, modo: modoAnim, terminada: true };
+    } catch (e) { window.__anim = { error: String(e) }; }
+  }
+
+  function arrancarAnimacion(medidas) {
+    detenerAnimacion();
+    if (!anim || anim.total <= 1) { window.__anim = null; return; }
+    medidasActuales = medidas;
+    cuadroActual = 0;
+    cuadrosPintados = 0;
+    ultimoAvance = Date.now();
+    var paso = Math.round(1000 / anim.fps);
+    if (paso < 20) paso = 20;
+
+    // setInterval de toda la vida: es lo que responde igual en el WebView
+    // del telefono y en el navegador. Nada de depender de requestAnimationFrame.
+    modoAnim = 'intervalo';
+    animTimer = setInterval(function () { avanzarCuadro(); }, paso);
+    window.__anim = { cuadro: 0, total: anim.total, pintados: 0, modo: modoAnim };
+
+    // vigilante: si el intervalo se queda dormido, se reinicia solo
+    vigilante = setInterval(function () {
+      if (!anim) return;
+      var quieto = Date.now() - ultimoAvance;
+      if (quieto > 1500) {
+        if (animTimer) { clearInterval(animTimer); animTimer = 0; }
+        animTimer = setInterval(function () { avanzarCuadro(); }, paso);
+        ultimoAvance = Date.now();
+        window.__anim = { cuadro: cuadroActual, total: anim.total, pintados: cuadrosPintados, modo: modoAnim, reinicios: (window.__anim && window.__anim.reinicios || 0) + 1 };
+      }
+    }, 700);
+  }
+
+  var sonidosCuadro = '';
+  function tocarSonidos(r, cortar) {
+    /* El motor devuelve r.sonidos: notas ya resueltas. Si el host no tiene
+       audio (WebView viejo), la app sigue igual, en silencio. */
+    if (!window.BrakvoSonido) return;
+    var lista = (r && r.sonidos) || [];
+    try {
+      if (cortar) BrakvoSonido.parar();
+      if (!lista.length) { window.__sonido = { comandos: 0 }; return; }
+      var ms = BrakvoSonido.reproducir(lista);
+      window.__sonido = { comandos: lista.length, duracion_ms: ms, estado: BrakvoSonido.estado() };
+    } catch (e) {
+      window.__sonido = { error: String(e) };
+    }
+  }
+
+  function correr() {
+    if (!PROGRAMA) { cajaMensaje.textContent = 'No se encontró el programa dentro de la app.'; return; }
+    var salida;
+    anim = null;
+    var medidas = medirLienzo();
+    try {
+      var r = BrakvoPlayground.runBrakvo(conHistorial(PROGRAMA), medidas);
+      if (r && r.error) { pintarTexto('⚠️ ' + r.error); return; }
+      salida = (r && r.output) || '';
+    } catch (e) { pintarTexto('⚠️ ' + e); return; }
+    var lineas = salida.split('\n');
+    var eventos = lineas.filter(function (l) { return l.charAt(0) === '@'; });
+    var hayDibujo = !!(r && r.dibujos && r.dibujos.length);
+    if (eventos.length) {
+      cajaMensaje.style.display = '';
+      var ok = pintarTablero(eventos);
+      if (!ok && !hayDibujo) pintarTexto(salida);
+      if (hayDibujo && !huboMensaje) cajaMensaje.style.display = 'none';
+    } else if (!hayDibujo) {
+      pintarTexto(salida || '(el programa no imprimió nada)');
+    }
+    pintarLienzo(r, medidas);
+    sonidosCuadro = JSON.stringify((r && r.sonidos) || []);
+    tocarSonidos(r, true);
+    arrancarAnimacion(medidas);
+  }
+
+  function tocar(accion) {
+    historial.push(accion);
+    guardar();
+    correr();
+  }
+
+  correr();
+})();
+</script>
+</body>
+</html>

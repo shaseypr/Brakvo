@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>21 Brakvo</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1218;--panel:#171e28;--line:#35424f;--text:#f4f7fa;--muted:#c2cdd8;--accent:#afff59;--accent-ink:#16210d;--gold:#ffd166;--rojo:#ff6b6b;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(800px 420px at 80% -12%,#17301c 0%,var(--bg) 62%);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:10px;padding:14px 16px 8px}
+.logo{width:38px;height:38px;border-radius:10px;background:#fff;display:grid;place-items:center;font:800 20px/1 system-ui;color:#0e1218;flex:none}
+h1{font-size:1.05rem;margin:0;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:.78rem;margin:0}
+main{flex:1;display:flex;flex-direction:column;padding:0 14px;min-height:0}
+#mesa{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;overflow:auto;padding:6px 0 10px}
+.bloque{background:rgba(23,30,40,.72);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.quien{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.quien b{font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.puntos{font:800 1.15rem/1 var(--mono);background:#0b1016;border:1px solid var(--line);border-radius:10px;padding:6px 10px;color:var(--gold)}
+.cartas{display:flex;flex-wrap:wrap;gap:8px}
+.carta{width:52px;height:74px;border-radius:9px;background:#f7f7f2;color:#12161c;display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 1.25rem/1 var(--mono);box-shadow:0 3px 0 rgba(0,0,0,.35);border:1px solid #d9d9cf}
+.carta.roja{color:#c62828}
+.carta.oculta{background:linear-gradient(135deg,#1d3a63,#0d1c33);color:#7fa8e0;border-color:#2c4f80;font-size:1.6rem}
+.carta .pinta{font-size:1rem;line-height:1}
+#mensaje{margin:2px 0 0;padding:12px 14px;border-radius:14px;background:rgba(175,255,89,.08);border:1px solid rgba(175,255,89,.28);color:#e9ffd0;font-size:.98rem;min-height:48px;display:flex;align-items:center}
+#mensaje.gana{background:rgba(175,255,89,.16);border-color:var(--accent);color:#f2ffe2;font-weight:700}
+#mensaje.pierde{background:rgba(255,107,107,.12);border-color:rgba(255,107,107,.45);color:#ffd9d9}
+#mensaje.empata{background:rgba(255,209,102,.12);border-color:rgba(255,209,102,.45);color:#fff0c9}
+#botones{display:flex;gap:10px;padding:6px 0 14px}
+#botones button{flex:1;background:var(--accent);color:var(--accent-ink);border:0;font-weight:800;font-size:1.02rem;padding:16px 10px;border-radius:14px;min-height:54px;cursor:pointer}
+#botones button.sec{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+#botones button:active{filter:brightness(.93)}
+#lienzo{display:none;flex:1;width:100%;min-height:0;border-radius:14px;background:#0b0f14}
+#log{white-space:pre-wrap;font-family:var(--mono);font-size:13px;color:#e6ffd2;background:#010409;border:1px solid var(--line);border-radius:14px;padding:14px;margin:0;overflow:auto}
+footer{color:var(--muted);font-size:.72rem;text-align:center;padding:6px 0 12px}
+footer a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">B</div>
+  <div>
+    <h1>21 Brakvo</h1>
+    <p class="sub">Hecho con Brakvo · juega sin instalar nada</p>
+  </div>
+</header>
+<main>
+  <canvas id="lienzo"></canvas>
+  <div id="mesa"></div>
+  <div id="mensaje">Cargando…</div>
+  <div id="botones"></div>
+</main>
+<footer>Brakvo — lenguaje creado en Juncos, Puerto Rico · <a href="/">brakvo.pages.dev</a> · <a href="/juegos/">más juegos</a></footer>
+<script src="../../brakvo-engine.js"></script>
+<script src="../../brakvo-lienzo.js"></script>
+<script src="../../brakvo-sonido.js"></script>
+<script>var PROGRAMA = "// brakvo:es\n// 21 Brakvo \u2014 blackjack contra la app. Las reglas Y el dibujo son Brakvo:\n// este programa pinta la mesa entera con el modulo lienzo y declara las\n// zonas que se pueden tocar. La app solo pinta los comandos y avisa el toque.\nusar \"lienzo\"\nusar \"sonido\"\nusar \"sonido\"\n\n// la app cambia estas dos lineas antes de correrlo\nsea HISTORIAL = []\nsea SEMILLA = 20261231\n\nsea ALTO = lienzo.alto()\nsea ANCHO = lienzo.ancho()\n// todo se dibuja con esta escala para que se vea igual en cualquier telefono\nsea ESC = ALTO / 640\n\n// ---------- paleta ----------\nsea FIELTRE_1 = \"#07231b\"\nsea FIELTRE_2 = \"#12503d\"\nsea MESA = \"#0e4537\"\nsea MESA_BORDE = \"#2b7a5e\"\nsea MESA_LINEA = \"#17584a\"\nsea ORO = \"#d4a017\"\nsea ORO_CLARO = \"#f0c65a\"\nsea HUESO = \"#fbfbf7\"\nsea TINTA = \"#14181f\"\nsea ROJO = \"#c8342f\"\nsea VERDE_UI = \"#a3ff3f\"\nsea VERDE_TEXTO = \"#7fd1b0\"\nsea GRIS = \"#8a93a3\"\n\n// ---------- palos dibujados con circulos y poligonos ----------\nfuncion corazon(cx, cy, s, color) {\n    lienzo.circulo_lleno(cx - s * 0.5, cy - s * 0.25, s * 0.52, color)\n    lienzo.circulo_lleno(cx + s * 0.5, cy - s * 0.25, s * 0.52, color)\n    lienzo.poligono([[cx - s * 1.02, cy - s * 0.12], [cx + s * 1.02, cy - s * 0.12], [cx, cy + s * 1.02]], color)\n}\nfuncion diamante(cx, cy, s, color) {\n    lienzo.poligono([[cx, cy - s], [cx + s * 0.72, cy], [cx, cy + s], [cx - s * 0.72, cy]], color)\n}\nfuncion pica(cx, cy, s, color) {\n    lienzo.poligono([[cx, cy - s], [cx - s * 0.95, cy + s * 0.28], [cx + s * 0.95, cy + s * 0.28]], color)\n    lienzo.circulo_lleno(cx - s * 0.48, cy + s * 0.22, s * 0.48, color)\n    lienzo.circulo_lleno(cx + s * 0.48, cy + s * 0.22, s * 0.48, color)\n    lienzo.poligono([[cx - s * 0.15, cy + s * 0.3], [cx + s * 0.15, cy + s * 0.3], [cx + s * 0.32, cy + s * 0.92], [cx - s * 0.32, cy + s * 0.92]], color)\n}\nfuncion trebol(cx, cy, s, color) {\n    lienzo.circulo_lleno(cx, cy - s * 0.45, s * 0.5, color)\n    lienzo.circulo_lleno(cx - s * 0.5, cy + s * 0.2, s * 0.5, color)\n    lienzo.circulo_lleno(cx + s * 0.5, cy + s * 0.2, s * 0.5, color)\n    lienzo.poligono([[cx - s * 0.15, cy + s * 0.3], [cx + s * 0.15, cy + s * 0.3], [cx + s * 0.32, cy + s * 0.92], [cx - s * 0.32, cy + s * 0.92]], color)\n}\nfuncion palo(nombre, cx, cy, s, color) {\n    si nombre == \"corazon\" { corazon(cx, cy, s, color) }\n    si nombre == \"diamante\" { diamante(cx, cy, s, color) }\n    si nombre == \"pica\" { pica(cx, cy, s, color) }\n    si nombre == \"trebol\" { trebol(cx, cy, s, color) }\n}\n\n// ---------- baraja ----------\nfuncion nombre_carta(id) {\n    sea v = id % 13\n    sea palo_id = (id - v) / 13\n    sea figura = \"\"\n    si v == 0 { figura = \"A\" }\n    si v == 1 { figura = \"2\" }\n    si v == 2 { figura = \"3\" }\n    si v == 3 { figura = \"4\" }\n    si v == 4 { figura = \"5\" }\n    si v == 5 { figura = \"6\" }\n    si v == 6 { figura = \"7\" }\n    si v == 7 { figura = \"8\" }\n    si v == 8 { figura = \"9\" }\n    si v == 9 { figura = \"10\" }\n    si v == 10 { figura = \"J\" }\n    si v == 11 { figura = \"Q\" }\n    si v == 12 { figura = \"K\" }\n    retorna figura\n}\nfuncion palo_carta(id) {\n    sea palo_id = (id - (id % 13)) / 13\n    si palo_id == 0 { retorna \"pica\" }\n    si palo_id == 1 { retorna \"corazon\" }\n    si palo_id == 2 { retorna \"diamante\" }\n    retorna \"trebol\"\n}\nfuncion es_roja(id) {\n    sea palo_id = (id - (id % 13)) / 13\n    retorna palo_id == 1 o palo_id == 2\n}\nfuncion puntos_carta(id) {\n    sea v = id % 13\n    si v == 0 { retorna 11 }\n    si v >= 10 { retorna 10 }\n    retorna v + 1\n}\nfuncion total(mano) {\n    sea suma = 0\n    sea ases = 0\n    para c en mano {\n        suma = suma + puntos_carta(c)\n        si c % 13 == 0 { ases = ases + 1 }\n    }\n    mientras suma > 21 y ases > 0 {\n        suma = suma - 10\n        ases = ases - 1\n    }\n    retorna suma\n}\nfuncion baraja(sem) {\n    sea mazo = []\n    sea i = 0\n    mientras i < 52 {\n        mazo = agregar(mazo, i)\n        i = i + 1\n    }\n    sea s = sem\n    sea j = 51\n    mientras j > 0 {\n        s = (s * 75 + 74) % 65537\n        sea k = s % (j + 1)\n        sea guarda = mazo[j]\n        mazo[j] = mazo[k]\n        mazo[k] = guarda\n        j = j - 1\n    }\n    retorna mazo\n}\n\n// ---------- estado de la partida (se deduce del historial) ----------\n// El historial lo guarda la app en el telefono, asi que las fichas, la racha\n// y las estadisticas siguen ahi cuando vuelves a abrir el juego: cada toque\n// se vuelve a aplicar sobre el mismo estado.\nsea FICHAS_INICIALES = 500\nsea APUESTA_MIN = 5\nsea APUESTA_MAX = 200\nsea APUESTA_BASE = 25\n\nsea fichas = FICHAS_INICIALES\nsea apuesta = APUESTA_BASE\nsea racha = 0\nsea mejor_racha = 0\nsea ganadas = 0\nsea jugadas = 0\nsea manos = 0\nsea fase = \"apostando\"\nsea mazo = baraja(SEMILLA)\nsea mano_j = []\nsea mano_b = []\nsea proxima = 0\nsea doblada = falso\nsea mensaje = \"Toca una ficha y reparte.\"\n\nfuncion apostar(valor) {\n    sea nueva = apuesta + valor\n    si nueva > fichas { nueva = fichas }\n    si nueva > APUESTA_MAX { nueva = APUESTA_MAX }\n    si nueva < apuesta { nueva = apuesta }\n    apuesta = nueva\n}\n\nfuncion resolver() {\n    // la banca juega hasta 17, salvo que el jugador se haya pasado\n    si fase != \"pasado\" {\n        mientras total(mano_b) < 17 y proxima < 52 {\n            mano_b = agregar(mano_b, mazo[proxima])\n            proxima = proxima + 1\n        }\n    }\n    sea tj = total(mano_j)\n    sea tb = total(mano_b)\n    sea gano = falso\n    si fase == \"pasado\" {\n        mensaje = \"Te pasaste con \" + tj + \". Perdiste \" + apuesta + \".\"\n    } sino si tb > 21 {\n        fase = \"gano\"\n        gano = verdadero\n        mensaje = \"La banca se paso con \" + tb + \". Ganaste \" + apuesta + \"!\"\n    } sino si tj > tb {\n        fase = \"gano\"\n        gano = verdadero\n        mensaje = \"Tu \" + tj + \" le gana al \" + tb + \". Ganaste \" + apuesta + \"!\"\n    } sino si tj == tb {\n        fase = \"empate\"\n        mensaje = \"Empate a \" + tj + \". Te quedas igual.\"\n    } sino {\n        fase = \"perdio\"\n        mensaje = \"La banca gana \" + tb + \" a \" + tj + \". Perdiste \" + apuesta + \".\"\n    }\n    si gano {\n        fichas = fichas + apuesta\n        ganadas = ganadas + 1\n        racha = racha + 1\n        si racha > mejor_racha { mejor_racha = racha }\n    } sino si fase == \"empate\" {\n        racha = 0\n    } sino {\n        fichas = fichas - apuesta\n        racha = 0\n    }\n    si fichas < 0 { fichas = 0 }\n}\n\nsea ultima = \"\"\npara accion en HISTORIAL {\n    ultima = accion\n    si accion == \"ficha5\" y fase == \"apostando\" { apostar(5) }\n    si accion == \"ficha25\" y fase == \"apostando\" { apostar(25) }\n    si accion == \"ficha100\" y fase == \"apostando\" { apostar(100) }\n    si accion == \"limpiar_apuesta\" y fase == \"apostando\" { apuesta = APUESTA_MIN }\n    si accion == \"recargar\" { fichas = fichas + FICHAS_INICIALES }\n    si accion == \"repartir\" y fase == \"apostando\" {\n        si apuesta < APUESTA_MIN { apuesta = APUESTA_MIN }\n        si apuesta > fichas { apuesta = fichas }\n        si apuesta >= APUESTA_MIN {\n            manos = manos + 1\n            mazo = baraja(SEMILLA + manos * 7919)\n            mano_j = [mazo[0], mazo[2]]\n            mano_b = [mazo[1], mazo[3]]\n            proxima = 4\n            doblada = falso\n            fase = \"jugando\"\n            jugadas = jugadas + 1\n            mensaje = \"Pide, dobla o plantate.\"\n        }\n    }\n    si accion == \"pedir\" y fase == \"jugando\" {\n        mano_j = agregar(mano_j, mazo[proxima])\n        proxima = proxima + 1\n        si total(mano_j) > 21 {\n            fase = \"pasado\"\n            resolver()\n        } sino si total(mano_j) == 21 {\n            mensaje = \"21 justo! Plantate y ganas.\"\n        }\n    }\n    si accion == \"doblar\" y fase == \"jugando\" {\n        si largo(mano_j) == 2 y fichas >= apuesta {\n            apuesta = apuesta * 2\n            doblada = verdadero\n            mano_j = agregar(mano_j, mazo[proxima])\n            proxima = proxima + 1\n            si total(mano_j) > 21 { fase = \"pasado\" }\n            resolver()\n        }\n    }\n    si accion == \"plantar\" y fase == \"jugando\" { resolver() }\n    si accion == \"nueva\" {\n        si fase != \"jugando\" {\n            fase = \"apostando\"\n            apuesta = APUESTA_BASE\n            doblada = falso\n            mano_j = []\n            mano_b = []\n            mensaje = \"Toca una ficha y reparte.\"\n        }\n    }\n}\n\n// ---------- animaciones y sonidos ----------\nsea cuadro_actual = lienzo.cuadro()\nsea CUADROS_REPARTO = 48\nsea CUADROS_GANO = 44\nsea CUADROS_PERDIO = 36\nsea CUADROS_EMPATE = 24\nsea anim_tipo = \"\"\nsi ultima == \"repartir\" y fase != \"apostando\" { anim_tipo = \"reparto\" }\nsi ultima == \"plantar\" y fase != \"jugando\" { anim_tipo = \"resultado\" }\nsi ultima == \"doblar\" y fase != \"jugando\" { anim_tipo = \"resultado\" }\nsi ultima == \"pedir\" y fase == \"pasado\" { anim_tipo = \"resultado\" }\nsea total_cuadros = 0\nsi anim_tipo == \"reparto\" { total_cuadros = CUADROS_REPARTO }\nsi anim_tipo == \"resultado\" {\n    si fase == \"gano\" { total_cuadros = CUADROS_GANO }\n    sino si fase == \"empate\" { total_cuadros = CUADROS_EMPATE }\n    sino { total_cuadros = CUADROS_PERDIO }\n}\nsea animando = total_cuadros > 0 y cuadro_actual < total_cuadros\nsea p = 1\nsi animando {\n    p = cuadro_actual / total_cuadros\n    imprimir(\"@ANIM|\" + total_cuadros + \"|24|una\")\n}\n\n// musica de fondo de casino, suave: el host la mantiene entre corridas\nsonido.musica(0.1, 92)\n\n// sonidos de cada toque (solo en el disparo, nunca al repintar la mesa)\nsi cuadro_actual == 0 {\n    si ultima == \"ficha5\" o ultima == \"ficha25\" o ultima == \"ficha100\" { sonido.efecto_sonido(\"ficha\") }\n    si ultima == \"limpiar_apuesta\" { sonido.efecto_sonido(\"punto\") }\n    si ultima == \"repartir\" { sonido.efecto_sonido(\"repartir\") }\n    si ultima == \"pedir\" y fase != \"pasado\" { sonido.efecto_sonido(\"carta\") }\n    si ultima == \"doblar\" { sonido.efecto_sonido(\"doblar\") }\n    si ultima == \"nueva\" { sonido.efecto_sonido(\"punto\") }\n    si ultima == \"recargar\" { sonido.efecto_sonido(\"nivel\") }\n    si fase == \"gano\" y anim_tipo == \"resultado\" {\n        sonido.efecto_sonido(\"victoria\")\n        si racha >= 3 { sonido.efecto_sonido(\"fuego\") }\n    }\n    si fase == \"perdio\" o fase == \"pasado\" {\n        si anim_tipo == \"resultado\" { sonido.efecto_sonido(\"derrota\") }\n    }\n    si fase == \"empate\" y anim_tipo == \"resultado\" { sonido.efecto_sonido(\"nivel\") }\n}\nsi anim_tipo == \"reparto\" {\n    si cuadro_actual == 17 { sonido.efecto_sonido(\"carta\", 0.7) }\n    si cuadro_actual == 23 { sonido.efecto_sonido(\"carta\", 0.7) }\n    si cuadro_actual == 29 { sonido.efecto_sonido(\"carta\", 0.7) }\n    si cuadro_actual == 35 { sonido.efecto_sonido(\"carta\", 0.7) }\n}\nsi anim_tipo == \"resultado\" y fase == \"gano\" {\n    si cuadro_actual == 6 { sonido.efecto_sonido(\"moneda\", 0.5) }\n    si cuadro_actual == 14 { sonido.efecto_sonido(\"moneda\", 0.5) }\n    si cuadro_actual == 22 { sonido.efecto_sonido(\"moneda\", 0.5) }\n    si cuadro_actual == 30 { sonido.efecto_sonido(\"moneda\", 0.5) }\n}\n\n// ---------- dibujos de apoyo: color, fuego y monedas ----------\nfuncion hex2(n) {\n    sea digitos = \"0123456789abcdef\"\n    sea v = entero(n)\n    si v < 0 { v = 0 }\n    si v > 255 { v = 255 }\n    retorna digitos[entero(v / 16)] + digitos[v % 16]\n}\nfuncion fuego(cx, cy, s, t) {\n    sea temblor = (t % 6) / 6\n    lienzo.poligono([[cx, cy - s * (1.1 + temblor * 0.3)], [cx + s * 0.55, cy + s * 0.2], [cx, cy + s * 0.5], [cx - s * 0.55, cy + s * 0.2]], \"#ff8a3d\")\n    lienzo.poligono([[cx, cy - s * 0.6], [cx + s * 0.34, cy + s * 0.24], [cx, cy + s * 0.42], [cx - s * 0.34, cy + s * 0.24]], \"#ffd76a\")\n    lienzo.circulo_lleno(cx - s * 0.62, cy + s * 0.22, s * 0.26, \"#ff8a3d\")\n    lienzo.circulo_lleno(cx + s * 0.62, cy + s * 0.22, s * 0.26, \"#ff8a3d\")\n}\nfuncion moneda(x, y, r, giro) {\n    sea aplastado = 0.55 + 0.45 * ((giro + cuadro_actual) % 4) / 4\n    lienzo.elipse_llena(x, y, r * aplastado, r, \"#8a5a00\")\n    lienzo.elipse_llena(x, y - r * 0.12, r * aplastado * 0.86, r * 0.86, \"#f5c451\")\n    lienzo.elipse(x, y - r * 0.12, r * aplastado * 0.55, r * 0.55, \"#8a5a00\", 1)\n}\n\n// ---------- dibujo de la mesa ----------\n// fieltro: bandas suaves de arriba a abajo\nsea banda = 0\nmientras banda < 20 {\n    sea t = banda / 19\n    sea rojo = entero(7 + t * 11)\n    sea verde = entero(35 + t * 45)\n    sea azul = entero(27 + t * 34)\n    lienzo.rect_lleno(0, entero(banda * ALTO / 20), ANCHO, entero(ALTO / 20) + 1, lienzo.color(rojo, verde, azul))\n    banda = banda + 1\n}\n// textura: puntitos deterministicos sobre el fieltro\nsea semilla_textura = 12345\nsea punto = 0\nmientras punto < 46 {\n    semilla_textura = (semilla_textura * 75 + 74) % 65537\n    sea px = semilla_textura % ANCHO\n    semilla_textura = (semilla_textura * 75 + 74) % 65537\n    sea py = semilla_textura % ALTO\n    lienzo.circulo_lleno(px, py, 1.2, \"#ffffff0d\")\n    punto = punto + 1\n}\n\n// la mesa: elipse con sombra, borde y linea interior\nsea centro_y = ALTO * 0.5\nlienzo.elipse_llena(ANCHO / 2, centro_y + 7 * ESC, ANCHO * 0.49, ALTO * 0.34, \"#00000044\")\nlienzo.elipse_llena(ANCHO / 2, centro_y, ANCHO * 0.48, ALTO * 0.33, MESA)\nlienzo.elipse(ANCHO / 2, centro_y, ANCHO * 0.48, ALTO * 0.33, MESA_BORDE, 2)\nlienzo.elipse(ANCHO / 2, centro_y, ANCHO * 0.44, ALTO * 0.295, MESA_LINEA, 1)\n\n// fichas en el centro de la mesa\n\nfuncion ficha(cx, cy, r, color) {\n    lienzo.circulo_lleno(cx, cy, r, \"#00000055\")\n    lienzo.circulo_lleno(cx, cy - 1.5 * ESC, r, color)\n    lienzo.circulo(cx, cy - 1.5 * ESC, r, \"#f7f7f5\", 1.5)\n    lienzo.circulo(cx, cy - 1.5 * ESC, r * 0.55, \"#f7f7f5\", 1.5)\n    lienzo.linea(cx - r, cy - 1.5 * ESC, cx - r * 0.72, cy - 1.5 * ESC, \"#f7f7f5\", 1.5)\n    lienzo.linea(cx + r * 0.72, cy - 1.5 * ESC, cx + r, cy - 1.5 * ESC, \"#f7f7f5\", 1.5)\n}\n// encabezado\nlienzo.texto(ANCHO / 2, 8 * ESC, \"21\", ORO_CLARO, 42 * ESC, \"centro\")\nlienzo.texto(ANCHO / 2, 62 * ESC, \"B R A K V O\", VERDE_TEXTO, 11 * ESC, \"centro\")\nlienzo.linea(ANCHO / 2 - 62 * ESC, 84 * ESC, ANCHO / 2 + 62 * ESC, 84 * ESC, MESA_BORDE, 1)\nsea mano_visible = manos\nsi fase == \"apostando\" { mano_visible = manos + 1 }\nlienzo.texto(ANCHO / 2, 90 * ESC, \"Mano \" + mano_visible, VERDE_TEXTO, 11 * ESC, \"centro\")\n\n// ---------- cartas ----------\nfuncion carta(x, y, w, h, id) {\n    lienzo.rect_redondo_lleno(x + 1, y + 3 * ESC, w, h, 8 * ESC, \"#00000038\")\n    lienzo.rect_redondo_lleno(x, y, w, h, 8 * ESC, HUESO)\n    lienzo.marco(x, y, w, h, 8 * ESC, \"#cfd4d8\", 1)\n    lienzo.rect_redondo_lleno(x + 3 * ESC, y + 2 * ESC, w - 6 * ESC, h * 0.3, 6 * ESC, \"#ffffff99\")\n    sea color = TINTA\n    si es_roja(id) { color = ROJO }\n    lienzo.texto(x + 5 * ESC, y + 3 * ESC, nombre_carta(id), color, 15 * ESC)\n    palo(palo_carta(id), x + 10 * ESC, y + 26 * ESC, 4.2 * ESC, color)\n    palo(palo_carta(id), x + w / 2, y + h * 0.63, 12 * ESC, color)\n}\nfuncion carta_tapada(x, y, w, h) {\n    lienzo.rect_redondo_lleno(x + 1, y + 3, w, h, 8, \"#00000038\")\n    lienzo.rect_redondo_lleno(x, y, w, h, 8, \"#16233d\")\n    lienzo.marco(x, y, w, h, 8, ORO, 2)\n    para i en 0..3 {\n        lienzo.linea(x + 5, y + 10 + i * (h - 20) / 3, x + w - 5, y + 10 + i * (h - 20) / 3, \"#26375c\", 1)\n        lienzo.linea(x + 5 + i * (w - 10) / 3, y + 6, x + 5 + i * (w - 10) / 3, y + h - 6, \"#26375c\", 1)\n    }\n    lienzo.circulo_lleno(x + w / 2, y + h / 2, w * 0.3, \"#0f1a30\")\n    lienzo.texto(x + w / 2, y + h / 2 - 7, \"21\", ORO, 14, \"centro\")\n}\n\nfuncion fila(mano, y, oculta, etiqueta, puntos, avance) {\n    sea cuantas = largo(mano)\n    sea w = 56 * ESC\n    si cuantas > 5 { w = 45 * ESC }\n    sea h = w * 1.42\n    sea hueco = 6 * ESC\n    sea ancho_total = cuantas * w + (cuantas - 1) * hueco\n    sea x = (ANCHO - ancho_total) / 2\n    // etiqueta y marcador\n    lienzo.texto(20 * ESC, y - 21 * ESC, etiqueta, \"#9fd9c1\", 10 * ESC)\n    lienzo.rect_redondo_lleno(ANCHO - 68 * ESC, y - 27 * ESC, 46 * ESC, 23 * ESC, 7 * ESC, \"#00000055\")\n    lienzo.marco(ANCHO - 68 * ESC, y - 27 * ESC, 46 * ESC, 23 * ESC, 7 * ESC, MESA_BORDE, 1)\n    lienzo.texto(ANCHO - 45 * ESC, y - 23 * ESC, puntos, ORO_CLARO, 13 * ESC, \"centro\")\n    sea i = 0\n    mientras i < cuantas {\n        // cuanto ha entrado esta carta (0 = fuera de la mesa, 1 = puesta)\n        sea pi = 1\n        si avance < 1 {\n            pi = (avance - i * 0.13) / 0.35\n            si pi < 0 { pi = 0 }\n            si pi > 1 { pi = 1 }\n        }\n        sea dx = (1 - pi) * 96 * ESC\n        sea dy = -(1 - pi) * 22 * ESC\n        si oculta y i == 1 {\n            carta_tapada(x + dx, y + dy, w, h)\n        } sino {\n            carta(x + dx, y + dy, w, h, mano[i])\n        }\n        x = x + w + hueco\n        i = i + 1\n    }\n}\n\nsea tapada = fase == \"jugando\"\nsi anim_tipo == \"resultado\" y p < 0.5 { tapada = verdadero }\nsea avance_cartas = 1\nsi anim_tipo == \"reparto\" { avance_cartas = p }\nsi fase != \"apostando\" {\n    fila(mano_b, 168 * ESC, tapada, \"BANCA\", \"?\", avance_cartas)\n    si no tapada { fila(mano_b, 168 * ESC, falso, \"BANCA\", \"\" + total(mano_b), avance_cartas) }\n    fila(mano_j, 340 * ESC, falso, \"TU MANO\", \"\" + total(mano_j), avance_cartas)\n} sino {\n    lienzo.texto(ANCHO / 2, 330 * ESC, \"Elige tu apuesta y reparte\", \"#6fae97\", 12 * ESC, \"centro\")\n    lienzo.texto(ANCHO / 2, 352 * ESC, \"Doblar duplica y pide una sola carta\", \"#4f8b76\", 10 * ESC, \"centro\")\n}\n\n\n// ---------- marcador: fichas, racha y estadisticas ----------\nsea marcador_y = 108 * ESC\nlienzo.texto(ANCHO / 2, marcador_y, \"Fichas \" + fichas + \"   Ganadas \" + ganadas + \"   Racha \" + racha, \"#bfe9d6\", 11 * ESC, \"centro\")\nsi mejor_racha > 0 {\n    lienzo.texto(ANCHO / 2, marcador_y + 15 * ESC, \"mejor racha \" + mejor_racha + \"   manos \" + jugadas, \"#6fae97\", 9 * ESC, \"centro\")\n}\nsi racha >= 2 {\n    sea fx = ANCHO - 30 * ESC\n    sea fy = 94 * ESC\n    fuego(fx, fy, 11 * ESC, cuadro_actual)\n    lienzo.texto(fx, fy + 18 * ESC, \"x\" + racha, \"#ffb347\", 9 * ESC, \"centro\")\n}\n\n// ---------- la apuesta en la mesa ----------\nsea monton = entero(apuesta / 25)\nsi monton > 8 { monton = 8 }\nsi apuesta < 25 { monton = 0 }\nsi fase == \"apostando\" {\n    lienzo.texto(ANCHO / 2, 176 * ESC, \"APUESTA\", \"#9fd9c1\", 10 * ESC, \"centro\")\n    lienzo.texto(ANCHO / 2, 208 * ESC, \"\" + apuesta, ORO_CLARO, 32 * ESC, \"centro\")\n    sea k = 0\n    mientras k < monton {\n        sea desvio = (k % 3) - 1\n        ficha(ANCHO / 2 + desvio * 8 * ESC, 316 * ESC - k * 6 * ESC, 11 * ESC, \"#c8342f\")\n        k = k + 1\n    }\n} sino {\n    sea k = 0\n    mientras k < monton {\n        ficha(44 * ESC + k * 4 * ESC, 272 * ESC - k * 5 * ESC, 10 * ESC, \"#c8342f\")\n        k = k + 1\n    }\n    sea etiqueta_apuesta = \"\" + apuesta\n    si doblada { etiqueta_apuesta = \"\" + apuesta + \" x2\" }\n    lienzo.texto(50 * ESC, 294 * ESC, etiqueta_apuesta, ORO_CLARO, 11 * ESC, \"centro\")\n}\n\n\n// ---------- efectos del resultado ----------\nsi anim_tipo == \"resultado\" {\n    si fase == \"gano\" {\n        sea brillo = entero((1 - p) * 64)\n        lienzo.rect_lleno(0, 0, ANCHO, ALTO, \"#ffd76a\" + hex2(brillo))\n        para i en 0..28 {\n            sea s1 = (i * 7919 + 104729) % 9973\n            sea x = (s1 % 97) / 97 * ANCHO\n            sea caida = p * 1.7 - (s1 % 41) / 100\n            si caida > 0 y caida < 1 {\n                moneda(x, caida * (ALTO + 60) - 30, 8 * ESC, i)\n            }\n        }\n    }\n    si fase == \"perdio\" o fase == \"pasado\" {\n        lienzo.rect_lleno(0, 0, ANCHO, ALTO, \"#000000\" + hex2(entero(p * 120)))\n    }\n    si fase == \"empate\" {\n        lienzo.rect_lleno(0, 0, ANCHO, ALTO, \"#fff4cf\" + hex2(entero((1 - p) * 40)))\n    }\n}\n\n// ---------- aviso ----------\nsea color_aviso = \"#0b2a21cc\"\nsea color_texto = \"#e9ffd0\"\nsi fase == \"gano\" { color_aviso = \"#2f7a2aee\" color_texto = \"#dcffc0\" }\nsi fase == \"perdio\" { color_aviso = \"#7a2a2aee\" color_texto = \"#ffdada\" }\nsi fase == \"pasado\" { color_aviso = \"#7a2a2aee\" color_texto = \"#ffdada\" }\nsi fase == \"empate\" { color_aviso = \"#7a6a1aee\" color_texto = \"#fff4cf\" }\nsea aviso_y = ALTO - 150 * ESC\nsi fase == \"apostando\" { aviso_y = ALTO - 224 * ESC }\nlienzo.rect_redondo_lleno(18, aviso_y, ANCHO - 36, 42 * ESC, 12 * ESC, color_aviso)\nlienzo.marco(18, aviso_y, ANCHO - 36, 42 * ESC, 12 * ESC, \"#ffffff22\", 1)\nlienzo.texto(ANCHO / 2, aviso_y + 13 * ESC, mensaje, color_texto, 14 * ESC, \"centro\")\n\n// ---------- botones dibujados + zonas que se tocan ----------\nfuncion boton(x, y, w, h, texto, accion, relleno) {\n    si relleno {\n        lienzo.rect_redondo_lleno(x, y + 3 * ESC, w, h, 14 * ESC, \"#00000055\")\n        lienzo.rect_redondo_lleno(x, y, w, h, 14 * ESC, VERDE_UI)\n        lienzo.texto(x + w / 2, y + h / 2 - 9 * ESC, texto, \"#152009\", 16 * ESC, \"centro\")\n    } sino {\n        lienzo.rect_redondo_lleno(x, y + 3 * ESC, w, h, 14 * ESC, \"#00000044\")\n        lienzo.rect_redondo_lleno(x, y, w, h, 14 * ESC, \"#0d3b2e\")\n        lienzo.marco(x, y, w, h, 14 * ESC, VERDE_UI, 2)\n        lienzo.texto(x + w / 2, y + h / 2 - 9 * ESC, texto, VERDE_UI, 16 * ESC, \"centro\")\n    }\n    imprimir(\"@ZONA|\" + accion + \"|\" + entero(x) + \",\" + entero(y) + \",\" + entero(w) + \",\" + entero(h))\n}\n\n// ---------- botones de cada fase ----------\nsea boton_y = ALTO - 94 * ESC\nsea boton_h = 52 * ESC\nsi fase == \"apostando\" {\n    si fichas < APUESTA_MIN {\n        lienzo.texto(ANCHO / 2, ALTO - 176 * ESC, \"Te quedaste sin fichas\", \"#ffd76a\", 13 * ESC, \"centro\")\n        boton(18, boton_y, ANCHO - 36, boton_h, \"Recargar \" + FICHAS_INICIALES, \"recargar\", verdadero)\n    } sino {\n        sea fila_fichas_y = ALTO - 168 * ESC\n        boton(18, fila_fichas_y, 78, 46 * ESC, \"5\", \"ficha5\", falso)\n        boton(104, fila_fichas_y, 78, 46 * ESC, \"25\", \"ficha25\", falso)\n        boton(190, fila_fichas_y, 78, 46 * ESC, \"100\", \"ficha100\", falso)\n        boton(276, fila_fichas_y, 66, 46 * ESC, \"Borrar\", \"limpiar_apuesta\", falso)\n        boton(18, boton_y, ANCHO - 36, boton_h, \"Repartir\", \"repartir\", verdadero)\n    }\n} sino si fase == \"jugando\" {\n    boton(18, boton_y, 106, boton_h, \"Pedir\", \"pedir\", verdadero)\n    boton(130, boton_y, 100, boton_h, \"Doblar\", \"doblar\", falso)\n    boton(236, boton_y, 106, boton_h, \"Plantar\", \"plantar\", falso)\n} sino {\n    boton(18, boton_y, ANCHO - 36, boton_h, \"Otra mano\", \"nueva\", verdadero)\n}\n\nlienzo.texto(ANCHO / 2, ALTO - 26 * ESC, \"Brakvo - hecho en Juncos, Puerto Rico\", \"#4f8b76\", 9 * ESC, \"centro\")\nimprimir(\"@TITULO|21 Brakvo\")\nimprimir(\"@FIN|\" + lienzo.cuantos())\n";</script>
+<script>
+(function () {
+  var CLAVE_H = 'brakvo-historial';
+  var historial = [];
+  var semilla = 20261231;
+  try {
+    var g = localStorage.getItem(CLAVE_H);
+    if (g) historial = JSON.parse(g) || [];
+  } catch (e) {}
+
+  var mesa = document.getElementById('mesa');
+  var lienzo = document.getElementById('lienzo');
+  var ANCHO_LIENZO = 360, ALTO_LIENZO = 640;
+  var zonas = [];
+  var mapaLienzo = null;
+  var anim = null;
+  var animTimer = null;
+  var animRaf = 0;
+  var cuadroActual = 0;
+  var cuadrosPintados = 0;
+  var huboMensaje = false;
+  var modoAnim = 'intervalo';
+  var ultimoAvance = 0;
+  var vigilante = 0;
+  var medidasActuales = null;
+  var cajaMensaje = document.getElementById('mensaje');
+  var cajaBotones = document.getElementById('botones');
+
+  function guardar() {
+    try { localStorage.setItem(CLAVE_H, JSON.stringify(historial)); } catch (e) {}
+  }
+
+  function conHistorial(src) {
+    var s = src.replace(/^sea HISTORIAL = .*$/m, 'sea HISTORIAL = ' + JSON.stringify(historial));
+    s = s.replace(/^sea SEMILLA = .*$/m, 'sea SEMILLA = ' + semilla);
+    return s;
+  }
+
+  function cartaHTML(txt, oculta) {
+    var d = document.createElement('div');
+    if (oculta) { d.className = 'carta oculta'; d.textContent = '?'; return d; }
+    var pinta = txt.slice(-1);
+    var figura = txt.slice(0, -1);
+    d.className = 'carta' + ((pinta === '♥' || pinta === '♦') ? ' roja' : '');
+    var a = document.createElement('span'); a.textContent = figura;
+    var b = document.createElement('span'); b.className = 'pinta'; b.textContent = pinta;
+    d.appendChild(a); d.appendChild(b);
+    return d;
+  }
+
+  function bloque(nombre, cartasTxt, puntos) {
+    var w = document.createElement('div'); w.className = 'bloque';
+    var q = document.createElement('div'); q.className = 'quien';
+    var b = document.createElement('b'); b.textContent = nombre;
+    var p = document.createElement('span'); p.className = 'puntos'; p.textContent = puntos;
+    q.appendChild(b); q.appendChild(p);
+    var c = document.createElement('div'); c.className = 'cartas';
+    cartasTxt.split(/\s+/).forEach(function (t) {
+      if (!t) return;
+      c.appendChild(cartaHTML(t, t === '?'));
+    });
+    w.appendChild(q); w.appendChild(c);
+    return w;
+  }
+
+  function pintarTablero(eventos) {
+    zonas = [];
+    huboMensaje = false;
+    mesa.innerHTML = '';
+    window.__zonas = zonas;
+    cajaBotones.innerHTML = '';
+    var hubo = false;
+    eventos.forEach(function (ev) {
+      var p = ev.split('|');
+      var tipo = p[0];
+      if (tipo === '@JUGADOR') { mesa.appendChild(bloque('Tu mano', p[1] || '', p[2] || '')); hubo = true; }
+      else if (tipo === '@BANCA') { mesa.appendChild(bloque('Banca', p[1] || '', p[2] || '')); hubo = true; }
+      else if (tipo === '@TITULO') { document.title = p[1] || document.title; }
+      else if (tipo === '@MANO') { var m = document.createElement('p'); m.className = 'sub'; m.style.textAlign = 'center'; m.style.margin = '0'; m.textContent = p[1] || ''; mesa.insertBefore(m, mesa.firstChild); }
+      else if (tipo === '@MENSAJE') {
+        huboMensaje = true;
+        cajaMensaje.textContent = p[1] || '';
+        cajaMensaje.className = '';
+        if (/ganaste|le gana|gano/i.test(p[1] || '')) cajaMensaje.className = 'gana';
+        else if (/perdiste|pasaste|banca gana/i.test(p[1] || '')) cajaMensaje.className = 'pierde';
+        else if (/empate/i.test(p[1] || '')) cajaMensaje.className = 'empata';
+      }
+      else if (tipo === '@ANIM') {
+        var total = +p[1], fps = +p[2];
+        var unaVez = (p[3] || '').trim() === 'una';
+        if (total > 1) anim = { total: total, fps: fps > 0 ? fps : 24, una: unaVez };
+      }
+      else if (tipo === '@ZONA') {
+        var partes = (p[2] || '').split(',');
+        if (partes.length === 4) {
+          zonas.push({ accion: p[1] || 'seguir', x: +partes[0], y: +partes[1], w: +partes[2], h: +partes[3] });
+        }
+      }
+      else if (tipo === '@BOTON') {
+        var btn = document.createElement('button');
+        btn.textContent = p[1] || 'Seguir';
+        if ((p[2] || '') === 'nueva') btn.className = 'sec';
+        btn.onclick = function () { tocar(p[2] || 'seguir'); };
+        cajaBotones.appendChild(btn);
+      }
+    });
+    return hubo;
+  }
+
+  function pintarTexto(t) {
+    mesa.innerHTML = '';
+    cajaBotones.innerHTML = '';
+    var pre = document.createElement('pre');
+    pre.id = 'log';
+    pre.textContent = t;
+    mesa.appendChild(pre);
+    cajaMensaje.textContent = '';
+    cajaMensaje.style.display = 'none';
+  }
+
+  function pintarLienzo(r, medidas) {
+    var dibujos = (r && r.dibujos) || [];
+    if (!dibujos.length) {
+      lienzo.style.display = 'none';
+      mesa.style.display = '';
+      return;
+    }
+    mesa.style.display = 'none';
+    lienzo.style.display = 'block';
+    try {
+      mapaLienzo = BrakvoLienzo.pintar(lienzo, dibujos, r.fondo,
+        { ancho: medidas.ancho, alto: medidas.alto, sprites: r.sprites });
+      window.__lienzo = { comandos: dibujos.length, mapa: mapaLienzo };
+    } catch (e) {
+      lienzo.style.display = 'none';
+      mesa.style.display = '';
+      pintarTexto('⚠️ No se pudo pintar el lienzo: ' + e);
+    }
+  }
+
+  lienzo.addEventListener('click', function (ev) {
+    if (!mapaLienzo || !zonas.length) return;
+    var caja = lienzo.getBoundingClientRect();
+    var x = (ev.clientX - caja.left - mapaLienzo.dx) / (mapaLienzo.escala || 1);
+    var y = (ev.clientY - caja.top - mapaLienzo.dy) / (mapaLienzo.escala || 1);
+    window.__ultimoToque = { x: Math.round(x), y: Math.round(y), zonas: zonas.length };
+    var i = 0;
+    for (; i < zonas.length; i++) {
+      var z = zonas[i];
+      if (x >= z.x && x <= z.x + z.w && y >= z.y && y <= z.y + z.h) {
+        if (navigator.vibrate) { try { navigator.vibrate(8); } catch (e) {} }
+        tocar(z.accion);
+        return;
+      }
+    }
+  });
+
+  function medirLienzo() {
+    lienzo.style.display = 'block';
+    var caja = lienzo.getBoundingClientRect();
+    var ancho = ANCHO_LIENZO;
+    var alto = ALTO_LIENZO;
+    if (caja.width > 0 && caja.height > 0) {
+      alto = Math.round(ancho * (caja.height / caja.width));
+      if (alto < 480) alto = 480;
+      if (alto > 900) alto = 900;
+    }
+    return { ancho: ancho, alto: alto };
+  }
+
+  function detenerAnimacion() {
+    if (animRaf) { try { cancelAnimationFrame(animRaf); } catch (e) {} animRaf = 0; }
+    if (animTimer) { clearInterval(animTimer); animTimer = 0; }
+    if (vigilante) { clearInterval(vigilante); vigilante = 0; }
+  }
+
+  function avanzarCuadro() {
+    if (!anim || !medidasActuales) return;
+    if (anim.una) {
+      if (cuadroActual + 1 >= anim.total) {
+        /* una sola pasada: el ultimo cuadro es la mesa quieta */
+        cuadroActual = anim.total;
+        pintarCuadroSuelto();
+        detenerAnimacion();
+        return;
+      }
+      cuadroActual = cuadroActual + 1;
+    } else {
+      cuadroActual = (cuadroActual + 1) % anim.total;
+    }
+    var r;
+    try {
+      r = BrakvoPlayground.runBrakvo(conHistorial(PROGRAMA),
+        { ancho: medidasActuales.ancho, alto: medidasActuales.alto, cuadro: cuadroActual });
+    } catch (e) { detenerAnimacion(); return; }
+    if (r && !r.error && r.dibujos && r.dibujos.length) {
+      mapaLienzo = BrakvoLienzo.pintar(lienzo, r.dibujos, r.fondo,
+        { ancho: medidasActuales.ancho, alto: medidasActuales.alto, sprites: r.sprites });
+    }
+    if (r && r.sonidos && r.sonidos.length) {
+      var claveSonido = JSON.stringify(r.sonidos);
+      if (claveSonido !== sonidosCuadro) { sonidosCuadro = claveSonido; tocarSonidos(r, false); }
+    }
+    cuadrosPintados++;
+    ultimoAvance = Date.now();
+    window.__anim = { cuadro: cuadroActual, total: anim.total, pintados: cuadrosPintados, modo: modoAnim };
+  }
+
+  function pintarCuadroSuelto() {
+    if (!medidasActuales) return;
+    try {
+      var rf = BrakvoPlayground.runBrakvo(conHistorial(PROGRAMA),
+        { ancho: medidasActuales.ancho, alto: medidasActuales.alto, cuadro: cuadroActual });
+      if (rf && !rf.error && rf.dibujos && rf.dibujos.length) {
+        mapaLienzo = BrakvoLienzo.pintar(lienzo, rf.dibujos, rf.fondo,
+          { ancho: medidasActuales.ancho, alto: medidasActuales.alto, sprites: rf.sprites });
+      }
+      if (rf && rf.sonidos && rf.sonidos.length) {
+        var claveFin = JSON.stringify(rf.sonidos);
+        if (claveFin !== sonidosCuadro) { sonidosCuadro = claveFin; tocarSonidos(rf, false); }
+      }
+      window.__anim = { cuadro: cuadroActual, total: anim ? anim.total : 0, pintados: cuadrosPintados, modo: modoAnim, terminada: true };
+    } catch (e) { window.__anim = { error: String(e) }; }
+  }
+
+  function arrancarAnimacion(medidas) {
+    detenerAnimacion();
+    if (!anim || anim.total <= 1) { window.__anim = null; return; }
+    medidasActuales = medidas;
+    cuadroActual = 0;
+    cuadrosPintados = 0;
+    ultimoAvance = Date.now();
+    var paso = Math.round(1000 / anim.fps);
+    if (paso < 20) paso = 20;
+
+    // setInterval de toda la vida: es lo que responde igual en el WebView
+    // del telefono y en el navegador. Nada de depender de requestAnimationFrame.
+    modoAnim = 'intervalo';
+    animTimer = setInterval(function () { avanzarCuadro(); }, paso);
+    window.__anim = { cuadro: 0, total: anim.total, pintados: 0, modo: modoAnim };
+
+    // vigilante: si el intervalo se queda dormido, se reinicia solo
+    vigilante = setInterval(function () {
+      if (!anim) return;
+      var quieto = Date.now() - ultimoAvance;
+      if (quieto > 1500) {
+        if (animTimer) { clearInterval(animTimer); animTimer = 0; }
+        animTimer = setInterval(function () { avanzarCuadro(); }, paso);
+        ultimoAvance = Date.now();
+        window.__anim = { cuadro: cuadroActual, total: anim.total, pintados: cuadrosPintados, modo: modoAnim, reinicios: (window.__anim && window.__anim.reinicios || 0) + 1 };
+      }
+    }, 700);
+  }
+
+  var sonidosCuadro = '';
+  function tocarSonidos(r, cortar) {
+    /* El motor devuelve r.sonidos: notas ya resueltas. Si el host no tiene
+       audio (WebView viejo), la app sigue igual, en silencio. */
+    if (!window.BrakvoSonido) return;
+    var lista = (r && r.sonidos) || [];
+    try {
+      if (cortar) BrakvoSonido.parar();
+      if (!lista.length) { window.__sonido = { comandos: 0 }; return; }
+      var ms = BrakvoSonido.reproducir(lista);
+      window.__sonido = { comandos: lista.length, duracion_ms: ms, estado: BrakvoSonido.estado() };
+    } catch (e) {
+      window.__sonido = { error: String(e) };
+    }
+  }
+
+  function correr() {
+    if (!PROGRAMA) { cajaMensaje.textContent = 'No se encontró el programa dentro de la app.'; return; }
+    var salida;
+    anim = null;
+    var medidas = medirLienzo();
+    try {
+      var r = BrakvoPlayground.runBrakvo(conHistorial(PROGRAMA), medidas);
+      if (r && r.error) { pintarTexto('⚠️ ' + r.error); return; }
+      salida = (r && r.output) || '';
+    } catch (e) { pintarTexto('⚠️ ' + e); return; }
+    var lineas = salida.split('\n');
+    var eventos = lineas.filter(function (l) { return l.charAt(0) === '@'; });
+    var hayDibujo = !!(r && r.dibujos && r.dibujos.length);
+    if (eventos.length) {
+      cajaMensaje.style.display = '';
+      var ok = pintarTablero(eventos);
+      if (!ok && !hayDibujo) pintarTexto(salida);
+      if (hayDibujo && !huboMensaje) cajaMensaje.style.display = 'none';
+    } else if (!hayDibujo) {
+      pintarTexto(salida || '(el programa no imprimió nada)');
+    }
+    pintarLienzo(r, medidas);
+    sonidosCuadro = JSON.stringify((r && r.sonidos) || []);
+    tocarSonidos(r, true);
+    arrancarAnimacion(medidas);
+  }
+
+  function tocar(accion) {
+    historial.push(accion);
+    guardar();
+    correr();
+  }
+
+  correr();
+})();
+</script>
+</body>
+</html>

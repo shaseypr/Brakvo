@@ -25,28 +25,11 @@ jobs:
         run: |
           set -eo pipefail
           echo "Consultando releases de $GITHUB_REPOSITORY"
-          curl -sS -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/$GITHUB_REPOSITORY/releases?per_page=60" -o /tmp/releases.json
-          tag=$(python3 - <<'PY'
-import json, os
-with open('/tmp/releases.json') as f:
-    releases = json.load(f)
-if isinstance(releases, dict):
-    print('ERROR_API:', releases.get('message', ''))
-    raise SystemExit(0)
-for rel in releases:
-    if rel.get('draft'):
-        continue
-    nombres = [a.get('name', '') for a in rel.get('assets', [])]
-    if 'brakvo-linux-amd64' in nombres:
-        print(rel['tag_name'])
-        break
-PY
-)
+          tag=$(curl -sS -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/$GITHUB_REPOSITORY/releases?per_page=60" | jq -r '[.[] | select(.draft == false) | select([.assets[].name] | index("brakvo-linux-amd64"))][0].tag_name // empty')
           echo "Release con binarios mas nuevo: '$tag'"
-          case "$tag" in
-            ERROR_API:*|"") echo "No se pudo elegir release; nada que marcar."; exit 0 ;;
-          esac
+          if [ -z "$tag" ]; then
+            echo "No hay ningun release con binarios todavia; no hay nada que marcar."
+            exit 0
+          fi
           gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --prerelease=false --latest
-          gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json tagName,isLatest,isPrerelease,assets \
-            --jq '{tag: .tagName, latest: .isLatest, pre: .isPrerelease, binarios: (.assets | length)}'
+          gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json tagName,isLatest,isPrerelease,assets --jq '{tag: .tagName, latest: .isLatest, pre: .isPrerelease, binarios: (.assets | length)}'

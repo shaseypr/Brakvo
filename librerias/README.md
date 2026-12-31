@@ -1,9 +1,9 @@
 # Librerías Brakvo — estado real
 
-**1,506 módulos implementados hoy**: 25 del editor (tanda-01) + 1,481 escritos
-en Brakvo puro (tanda-02 26–50, tanda-03 51–75, tanda-04 76–175, tanda-05 176–275, tanda-06 276–375, tanda-07 376–475, tanda-08 476–575, tanda-09 576–675, tanda-10 676–775, tanda-11 776–875, tanda-12 876–975, tanda-13 976–1075, tanda-14 1076–1175, tanda-15 1176–1275, tanda-16 1276–1375, tanda-17 1376–1475, tanda-18 1476–1506). La meta anunciada
+**1,508 módulos implementados hoy**: 25 del editor (tanda-01) + 1,483 escritos
+en Brakvo puro (tanda-02 26–50, tanda-03 51–75, tanda-04 76–175, tanda-05 176–275, tanda-06 276–375, tanda-07 376–475, tanda-08 476–575, tanda-09 576–675, tanda-10 676–775, tanda-11 776–875, tanda-12 876–975, tanda-13 976–1075, tanda-14 1076–1175, tanda-15 1176–1275, tanda-16 1276–1375, tanda-17 1376–1475, tanda-18 1476–1506, tanda-19 1507–1508 racional/graficas-svg). La meta anunciada
 es **1,506 y está alcanzada exacta**; el registro (`registro/catalogo.json`)
-tiene 1,514 entradas: **8 extras están pendientes** (prioridad 1507–1514),
+tiene 1,516 entradas: **8 extras están pendientes** (prioridad 1507–1514),
 fuera del claim. Nada pendiente se presenta aquí como implementado.
 
 ## Archivos
@@ -69,13 +69,13 @@ node librerias/tanda-11/pruebas.mjs            # 100/100 ES+EN web
 node librerias/tanda-12/pruebas.mjs            # 100/100 ES+EN web
 brakvo probar librerias/tanda-02/conjuntos.brakvo
 node librerias/tanda-18/pruebas.mjs            # 31/31 ES+EN web
-node pruebas-librerias.mjs                     # catálogo 1506 + motor
+node pruebas-librerias.mjs                     # catálogo 1508 + motor
 ```
 
 ## Regla de estado
 
 - Implementada = se importa con `usar "x"` / `use "x"` en web, CLI y
-  compilado, ES y EN, con prueba que corre. Hoy son exactamente 1506 (catálogo 1,514 = 1,506 + 8 extras pendientes).
+  compilado, ES y EN, con prueba que corre. Hoy son exactamente 1506 (catálogo 1,516 = 1,506 + 8 extras pendientes).
 - `pendiente`: en el catálogo pero no en el lenguaje; `estado: "listo"`
   en `catalogo.json` no basta.
 - Al completar una tanda: prueba corriendo, regenerar lista/embebido y

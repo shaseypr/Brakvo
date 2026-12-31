@@ -7,7 +7,7 @@
 Propietario/Dueño: Israel Requena Arzuaga.
 © 2026 Israel Requena Arzuaga. Todos los derechos reservados. Licencia propietaria Brakvo desde v0.4 (ver [LICENSE](LICENSE), [NOTICE.md](NOTICE.md) y [TRADEMARK.md](TRADEMARK.md)).
 
-**0.4.0-dev.2 — compila nativo/WASM, baterías seguras, segun y estructuras.**
+**0.4.0-dev.4 — compila nativo/WASM, baterías seguras, segun y estructuras.**
 Brakvo ejecuta y compila programas `.brakvo` con su propio lexer, parser e
 intérprete en Go (`cli/`), **sin Blood y sin `BRAKVO_BLOOD`**. Escribe en
 español (`funcion`, `sea`, `si`, `segun`, `estructura`, `retorna`…) con
@@ -197,8 +197,8 @@ sigue bajo licencia propietaria de su dueño (ver abajo).
   — qué trae Brakvo de fábrica (textos, listas, mapas, archivos, red, base de
   datos embebida, interfaz y motor de juegos 3D) y cómo usar cada parte, en
   español y en inglés.
-- **Estado real:** **1,506 módulos listos hoy** en español o inglés;
-  **meta 1,506 alcanzada** (catálogo 1,514: 8 extras «en camino» fuera del claim).
+- **Estado real:** **1,508 módulos listos hoy** en español o inglés;
+  **meta 1,506 alcanzada** (catálogo 1,516: 8 extras «en camino» fuera del claim).
 - **Uso libre comercial:** las 25 librerías oficiales estándar de Brakvo son
   GRATIS para usarlas en tus programas propios, incluidos programas
   comerciales y programas que vendas, también compilados con las librerías

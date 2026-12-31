@@ -329,4 +329,30 @@ grupo('fila 17: buscador /librerias sin tildes', () => {
   assert.ok(Brakvo.modules.some((m) => m.es === 'matematicas'), 'matematicas en catálogo');
 });
 
+grupo('fila 19: tarjeta EN nunca muda (descEn o línea de funciones)', () => {
+  const pagina = readFileSync(new URL('./docs/librerias.html', import.meta.url), 'utf8');
+  assert.match(pagina, /function lineaFunciones/, 'línea generada desde funciones');
+  assert.match(pagina, /mod\.descEn \|\| lineaFunciones\(mod, true\)/, 'fallback EN');
+  assert.match(pagina, /resumen\.textContent=descripcion\(mod\)/, 'resumen usa descripcion');
+  const catalogo = JSON.parse(readFileSync(new URL('./docs/librerias-catalogo.js', import.meta.url), 'utf8')
+    .replace(/^window\.BRAKVO_CATALOGO=/, '').replace(/;\s*$/, ''));
+  const linea = (mod) => {
+    const nombres = String(mod.funciones || '').split('·').map((parte) => {
+      parte = parte.trim(); if (!parte) return '';
+      const nombre = parte.includes('=') ? parte.split('=')[1]
+        : parte.includes('/') ? parte.split('/')[1] : parte;
+      return String(nombre || '').trim().replace(/_/g, ' ');
+    }).filter(Boolean);
+    return nombres.length ? mod.en.replace(/-/g, ' ') + ': ' + nombres.slice(0, 6).join(', ') + '.' : '';
+  };
+  for (const mod of catalogo) {
+    assert.ok((mod.descEn || linea(mod)).trim().length > 0, 'tarjeta EN muda: ' + mod.en);
+  }
+  const conDescEn = catalogo.filter((m) => m.descEn).length;
+  assert.ok(conDescEn >= 150, 'descEn a mano cliente primero: ' + conDescEn);
+  const acc = catalogo.find((m) => m.en === 'accessibility');
+  assert.equal(acc.descEn || linea(acc), 'accessibility: luminance, contrast, meets wcag, alt text.');
+  assert.ok(catalogo.find((m) => m.es === 'facturas').descEn.length > 0, 'facturas descEn a mano');
+});
+
 console.log('\n' + grupos + '/' + grupos + ' grupos de pruebas Librerías Brakvo OK');

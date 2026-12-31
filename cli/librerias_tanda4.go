@@ -175,20 +175,32 @@ funcion _exigir_mapa(valor, nombre) {
     retorna valor
 }
 
-funcion _exigir_productos(productos, nombre) {
+// Fila 20: cada función exige solo los campos que lee (mapa mínimo válido).
+funcion _tiene(mapa, clave) {
+    para k en claves(mapa) { si k == clave { retorna verdadero } }
+    retorna falso
+}
+
+funcion _exigir_productos(productos, nombre, campos) {
     _exigir_lista(productos, nombre + ": productos")
     para p en productos {
         _exigir_mapa(p, nombre + ": cada producto")
-        _exigir_texto(p["nombre"], nombre + ": nombre de cada producto")
-        _exigir_numero(p["cantidad"], nombre + ": cantidad de cada producto")
-        _exigir_numero(p["precio"], nombre + ": precio de cada producto")
-        _exigir_numero(p["minimo"], nombre + ": minimo de cada producto")
+        para campo en campos {
+            si !_tiene(p, campo[0]) {
+                falla("inventario." + nombre + ": falta " + campo[0] + " en cada producto")
+            }
+            si campo[1] == "texto" {
+                _exigir_texto(p[campo[0]], nombre + ": " + campo[0] + " de cada producto")
+            } sino {
+                _exigir_numero(p[campo[0]], nombre + ": " + campo[0] + " de cada producto")
+            }
+        }
     }
     retorna productos
 }
 
 funcion bajo_stock(productos) {
-    _exigir_productos(productos, "bajo_stock")
+    _exigir_productos(productos, "bajo_stock", [["nombre", "texto"], ["cantidad", "numero"], ["minimo", "numero"]])
     sea salida = []
     para p en productos {
         si p["cantidad"] <= p["minimo"] { agregar(salida, p["nombre"]) }
@@ -197,7 +209,7 @@ funcion bajo_stock(productos) {
 }
 
 funcion valor(productos) {
-    _exigir_productos(productos, "valor")
+    _exigir_productos(productos, "valor", [["cantidad", "numero"], ["precio", "numero"]])
     sea total = 0
     para p en productos {
         total = total + p["cantidad"] * p["precio"]
@@ -214,7 +226,7 @@ funcion reordenar(producto) {
 }
 
 funcion total_unidades(productos) {
-    _exigir_productos(productos, "total_unidades")
+    _exigir_productos(productos, "total_unidades", [["cantidad", "numero"]])
     sea total = 0
     para p en productos { total = total + p["cantidad"] }
     retorna total

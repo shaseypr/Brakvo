@@ -342,6 +342,34 @@
       "llamada": "finanzas_presupuesto_503020.evaluar(\"2000\",900,500,400)",
       "codigo": "usar \"finanzas-presupuesto-503020\"\nimprimir(finanzas_presupuesto_503020.evaluar(\"2000\", 900, 500, 400))",
       "espera_error_contiene": "finanzas-presupuesto-503020.evaluar: ingreso debe ser un número (recibí texto)"
+    },
+    {
+      "id": "inventario-valor-mapa-minimo",
+      "modulo": "inventario",
+      "llamada": "inventario.valor([{cantidad,precio}])",
+      "codigo": "usar \"inventario\"\nimprimir(inventario.valor([{\"cantidad\":3,\"precio\":4.25}]))",
+      "esperado": "12.75"
+    },
+    {
+      "id": "inventario-total-mapa-minimo",
+      "modulo": "inventario",
+      "llamada": "inventario.total_unidades([{cantidad}])",
+      "codigo": "usar \"inventario\"\nimprimir(inventario.total_unidades([{\"cantidad\":3},{\"cantidad\":2}]))",
+      "esperado": "5"
+    },
+    {
+      "id": "inventario-bajo-stock-mapa-minimo",
+      "modulo": "inventario",
+      "llamada": "inventario.bajo_stock([{nombre,cantidad,minimo}])",
+      "codigo": "usar \"inventario\"\nimprimir(inventario.bajo_stock([{\"nombre\":\"tornillo\",\"cantidad\":2,\"minimo\":5}]))",
+      "esperado": "[\"tornillo\"]"
+    },
+    {
+      "id": "inventario-valor-falta-precio",
+      "modulo": "inventario",
+      "llamada": "inventario.valor([{cantidad}])",
+      "codigo": "usar \"inventario\"\nimprimir(inventario.valor([{\"cantidad\":3}]))",
+      "espera_error_contiene": "inventario.valor: falta precio en cada producto"
     }
   ],
   "descripcion": "Casos Instinct de entrada/salida: banco creciente por tandas. Cada módulo cliente tiene llamada válida y caída clara cuando aplica. Un caso usa esperado o espera_error_contiene."

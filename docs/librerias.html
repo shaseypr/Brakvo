@@ -361,7 +361,7 @@ print(rand.dice())</pre>
   "codeEn": "use \"hash\"\nprint(len(hash.sha256(\"brakvo\")))"
  }
 ]</script>
-<script src="librerias-catalogo.js?v=176"></script>
+<script src="librerias-catalogo.js?v=187"></script>
 <script>
 var idioma = 'es';
 var datos = JSON.parse(document.getElementById('datos-librerias').textContent);
@@ -377,9 +377,27 @@ function texto(es, en) { return idioma === 'en' ? en : es; }
 function sinTildes(t) {
   return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 }
+/* Fila 19: tarjeta EN nunca muda. Si descEn está vacío se genera una línea
+   verdadera desde las funciones EN del propio catálogo (ej. accessibility:
+   luminance, contrast, meets wcag). Igual en ES si faltara descEs. */
+function lineaFunciones(mod, en) {
+  var nombres = String(mod.funciones || '').split('·').map(function (parte) {
+    parte = parte.trim();
+    if (!parte) return '';
+    var nombre = parte.indexOf('=') !== -1 ? parte.split('=')[en ? 1 : 0]
+      : parte.indexOf('/') !== -1 ? parte.split('/')[en ? 1 : 0] : parte;
+    return String(nombre || '').trim().replace(/_/g, ' ');
+  }).filter(Boolean);
+  var titulo = (en ? mod.en : mod.es).replace(/-/g, ' ');
+  return nombres.length ? titulo + ': ' + nombres.slice(0, 6).join(', ') + '.' : titulo + '.';
+}
+function descripcion(mod) {
+  if (idioma === 'en') return mod.descEn || lineaFunciones(mod, true);
+  return mod.descEs || lineaFunciones(mod, false);
+}
 datos.forEach(function (mod) {
   mod._busqueda = sinTildes(mod.es + ' ' + mod.en + ' ' + mod.descEs + ' ' + mod.descEn + ' ' +
-    mod.funciones + ' ' + mod.codeEs + ' ' + mod.codeEn);
+    lineaFunciones(mod, true) + ' ' + mod.funciones + ' ' + mod.codeEs + ' ' + mod.codeEn);
 });
 function render() {
   var q = sinTildes(buscar.value.trim());
@@ -403,9 +421,9 @@ function render() {
     var otro = document.createElement('span');
     otro.className = 'en';
     otro.textContent = '· ' + texto(mod.en, mod.es);
-    titulo.appendChild(otro); var resumen=document.createElement('span'); resumen.style.cssText='display:block;font-weight:400;font-size:.9rem;color:var(--muted);margin-top:3px'; resumen.textContent=texto(mod.descEs,mod.descEn); titulo.appendChild(resumen);
+    titulo.appendChild(otro); var resumen=document.createElement('span'); resumen.style.cssText='display:block;font-weight:400;font-size:.9rem;color:var(--muted);margin-top:3px'; resumen.textContent=descripcion(mod); titulo.appendChild(resumen);
     var desc = document.createElement('p');
-    desc.textContent = texto(mod.descEs, mod.descEn);
+    desc.textContent = descripcion(mod);
     var funciones = document.createElement('p');
     funciones.className = 'funciones';
     funciones.textContent = mod.funciones;

@@ -613,22 +613,147 @@ func writeWasmWebAssets(goBin, wasmPath string) error {
 	html := `<!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>` + base + ` — Brakvo</title></head>
+<title>` + base + ` — Brakvo</title>
+<style>
+body{margin:0;background:#11151b;color:#f5f7fa;font:16px/1.5 system-ui,sans-serif}
+main{max-width:820px;margin:0 auto;padding:20px}
+h1{font-size:22px;margin:0 0 6px}
+p{color:#b6c1cb;margin:0 0 14px}
+canvas{display:block;max-width:100%;height:auto;background:#0b0f14;border:1px solid #35404c;border-radius:8px}
+pre{white-space:pre-wrap;background:#191f27;border:1px solid #35404c;border-radius:8px;padding:10px;margin:12px 0 0}
+pre:empty{display:none}
+</style></head>
 <body><main>
 <h1>` + base + `</h1>
 <p>Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.</p>
-<pre id="salida">Cargando…</pre>
+<canvas id="lienzo" width="320" height="240"></canvas>
+<pre id="salida"></pre>
 </main>
 <script src="wasm_exec.js"></script>
 <script>
-const salida = document.getElementById('salida');
-salida.textContent = '';
-const origLog = console.log.bind(console);
-console.log = (...a) => { salida.textContent += a.join(' ') + '\n'; origLog(...a); };
-const go = new Go();
-WebAssembly.instantiateStreaming(fetch('` + base + `.wasm'), go.importObject)
-  .then(r => go.run(r.instance))
-  .catch(e => { salida.textContent += 'Error: ' + e; });
+(function () {
+  var canvas = document.getElementById('lienzo');
+  var salida = document.getElementById('salida');
+  var ancho = 320, alto = 240;
+  try {
+    var q = new URLSearchParams(location.search);
+    if (q.get('ancho')) ancho = parseInt(q.get('ancho'), 10) || ancho;
+    if (q.get('alto')) alto = parseInt(q.get('alto'), 10) || alto;
+  } catch (e) {}
+  canvas.width = ancho; canvas.height = alto;
+  var g = canvas.getContext('2d');
+  var sprites = {};
+  var pendiente = '';
+  function num(v) { return parseFloat(v); }
+  function limpiar(color) { g.fillStyle = color || '#0b0f14'; g.fillRect(0, 0, ancho, alto); }
+  function marcoRedondo(x, y, w, h, r) {
+    var radio = Math.max(0, Math.min(r, Math.min(w, h) / 2));
+    g.beginPath();
+    g.moveTo(x + radio, y);
+    g.lineTo(x + w - radio, y); g.quadraticCurveTo(x + w, y, x + w, y + radio);
+    g.lineTo(x + w, y + h - radio); g.quadraticCurveTo(x + w, y + h, x + w - radio, y + h);
+    g.lineTo(x + radio, y + h); g.quadraticCurveTo(x, y + h, x, y + h - radio);
+    g.lineTo(x, y + radio); g.quadraticCurveTo(x, y, x + radio, y);
+    g.closePath();
+  }
+  function dibujar(linea) {
+    if (linea.indexOf('@SPRITE|') === 0) {
+      var d = linea.split('|');
+      if (d.length >= 6) sprites[d[1]] = { colores: d[4].split(','), filas: d[5].split(',') };
+      return true;
+    }
+    if (linea.indexOf('@DIBUJO|') !== 0) return false;
+    var p = linea.split('|'), t = p[1];
+    if (t === 'LIMPIAR' || t === 'FONDO') { limpiar(p[2]); return true; }
+    if (t === 'D' && p.length >= 7) {
+      sprites[p[2]] = { colores: p[5].split(','), filas: p[6].split(',') };
+      return true;
+    }
+    switch (t) {
+      case 'R': g.fillStyle = p[6]; g.fillRect(num(p[2]), num(p[3]), num(p[4]), num(p[5])); break;
+      case 'p': g.fillStyle = p[4]; g.fillRect(num(p[2]), num(p[3]), 1, 1); break;
+      case 'r': g.strokeStyle = p[6]; g.lineWidth = num(p[7]) || 1; g.strokeRect(num(p[2]), num(p[3]), num(p[4]), num(p[5])); break;
+      case 'l': g.strokeStyle = p[6]; g.lineWidth = num(p[7]) || 1; g.lineCap = 'round';
+        g.beginPath(); g.moveTo(num(p[2]), num(p[3])); g.lineTo(num(p[4]), num(p[5])); g.stroke(); break;
+      case 'c': g.strokeStyle = p[5]; g.lineWidth = num(p[6]) || 1;
+        g.beginPath(); g.arc(num(p[2]), num(p[3]), Math.max(0, num(p[4])), 0, Math.PI * 2); g.stroke(); break;
+      case 'C': g.fillStyle = p[5];
+        g.beginPath(); g.arc(num(p[2]), num(p[3]), Math.max(0, num(p[4])), 0, Math.PI * 2); g.fill(); break;
+      case 'm': g.strokeStyle = p[7]; g.lineWidth = num(p[8]) || 1;
+        marcoRedondo(num(p[2]), num(p[3]), num(p[4]), num(p[5]), num(p[6])); g.stroke(); break;
+      case 'e': g.strokeStyle = p[6]; g.lineWidth = num(p[7]) || 1;
+        g.beginPath(); g.ellipse(num(p[2]), num(p[3]), Math.max(0, num(p[4])), Math.max(0, num(p[5])), 0, 0, Math.PI * 2); g.stroke(); break;
+      case 'E': g.fillStyle = p[6];
+        g.beginPath(); g.ellipse(num(p[2]), num(p[3]), Math.max(0, num(p[4])), Math.max(0, num(p[5])), 0, 0, Math.PI * 2); g.fill(); break;
+      case 'Q': g.fillStyle = p[7];
+        marcoRedondo(num(p[2]), num(p[3]), num(p[4]), num(p[5]), num(p[6])); g.fill(); break;
+      case 'S': {
+        var sp = sprites[p[2]];
+        if (!sp) break;
+        var esc = num(p[5]) || 1, volt = num(p[6]) === 1;
+        var x0 = num(p[3]), y0 = num(p[4]);
+        for (var fy = 0; fy < sp.filas.length; fy++) {
+          var fila = sp.filas[fy];
+          for (var fx = 0; fx < fila.length; fx++) {
+            var ch = fila.charAt(fx);
+            if (ch === '.') continue;
+            var idx = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'.indexOf(ch.toUpperCase());
+            if (idx < 0 || idx >= sp.colores.length) continue;
+            g.fillStyle = sp.colores[idx];
+            var px = volt ? (fila.length - 1 - fx) : fx;
+            g.fillRect(x0 + px * esc, y0 + fy * esc, esc, esc);
+          }
+        }
+        break;
+      }
+      case 'P': {
+        var pts = String(p[2] || '').split(';');
+        if (!pts.length || !pts[0]) break;
+        var xy = pts[0].split(',');
+        g.fillStyle = p[3];
+        g.beginPath(); g.moveTo(num(xy[0]), num(xy[1]));
+        for (var k = 1; k < pts.length; k++) {
+          var par = pts[k].split(',');
+          g.lineTo(num(par[0]), num(par[1]));
+        }
+        g.closePath(); g.fill(); break;
+      }
+      case 't': {
+        var col = p[p.length - 3], tam = num(p[p.length - 2]), ali = p[p.length - 1];
+        var contenido = p.slice(4, p.length - 3).join('|');
+        g.fillStyle = col;
+        g.font = '600 ' + tam + 'px system-ui, -apple-system, Segoe UI, sans-serif';
+        g.textAlign = ali === 'center' ? 'center' : (ali === 'right' ? 'right' : 'left');
+        g.textBaseline = 'top';
+        g.fillText(contenido, num(p[2]), num(p[3]));
+        break;
+      }
+      default: break;
+    }
+    return true;
+  }
+  function procesar(texto) {
+    var lineas = (pendiente + texto).split('\n');
+    pendiente = lineas.pop();
+    for (var i = 0; i < lineas.length; i++) {
+      var l = lineas[i];
+      if (dibujar(l)) continue;
+      if (l) salida.textContent += l + '\n';
+    }
+  }
+  limpiar('#0b0f14');
+  var origLog = console.log.bind(console);
+  console.log = function () {
+    var partes = [];
+    for (var i = 0; i < arguments.length; i++) partes.push(arguments[i]);
+    procesar(partes.join(' ') + '\n');
+    origLog.apply(console, arguments);
+  };
+  var go = new Go();
+  WebAssembly.instantiateStreaming(fetch('` + base + `.wasm'), go.importObject)
+    .then(function (r) { go.run(r.instance); })
+    .catch(function (e) { salida.textContent += 'Error: ' + e; });
+})();
 </script></body></html>
 `
 	return os.WriteFile(filepath.Join(dir, base+".html"), []byte(html), 0o644)

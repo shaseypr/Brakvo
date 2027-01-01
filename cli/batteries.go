@@ -70,6 +70,16 @@ func parseCaps(args []string) (capabilities, []string, error) {
 		case a == "--permitir-ui" || a == "--allow-ui":
 			caps.allowUI = true
 			caps.allowLocal = true
+		case a == "--cuadro" || a == "--frame":
+			if i+1 >= len(args) {
+				return caps, nil, fmt.Errorf("%s", lang("falta el número tras --cuadro", "missing number after --frame"))
+			}
+			i++
+			os.Setenv("BRAKVO_LIENZO_CUADRO", args[i])
+		case strings.HasPrefix(a, "--cuadro="):
+			os.Setenv("BRAKVO_LIENZO_CUADRO", strings.TrimPrefix(a, "--cuadro="))
+		case strings.HasPrefix(a, "--frame="):
+			os.Setenv("BRAKVO_LIENZO_CUADRO", strings.TrimPrefix(a, "--frame="))
 		default:
 			rest = append(rest, a)
 		}

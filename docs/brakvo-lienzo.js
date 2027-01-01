@@ -33,18 +33,92 @@
     g.closePath();
   }
 
+  // parsear convierte la salida del binario (líneas @DIBUJO|..., @SPRITE|...)
+  // en lo mismo que devuelve BrakvoPlayground.runBrakvo: comandos, sprites,
+  // fondo y texto suelto. Así un host pinta la salida de la CLI con este
+  // mismo pintor, sprites incluidos.
+  function parsear(texto) {
+    var dibujos = [], sprites = {}, fondo = COLOR_FONDO, lineas = [];
+    var crudas = String(texto == null ? '' : texto).split(/\r?\n/);
+    for (var i = 0; i < crudas.length; i++) {
+      var linea = crudas[i];
+      if (linea.indexOf('@SPRITE|') === 0) {
+        var d = linea.split('|');
+        if (d.length >= 6) {
+          sprites[d[1]] = { colores: d[4].split(','), filas: d[5].split(',') };
+          dibujos.push(['D', d[1], d[4].split(','), d[5].split(',')]);
+        }
+        continue;
+      }
+      if (linea.indexOf('@DIBUJO|') !== 0) {
+        if (linea.charAt(0) !== '@') lineas.push(linea);
+        continue;
+      }
+      var p = linea.split('|');
+      var t = p[1];
+      if (t === 'LIMPIAR') { dibujos.length = 0; fondo = p[2] || COLOR_FONDO; continue; }
+      if (t === 'FONDO') { fondo = p[2] || fondo; continue; }
+      if (t === 'D' && p.length >= 7) {
+        sprites[p[2]] = { colores: p[5].split(','), filas: p[6].split(',') };
+        dibujos.push(['D', p[2], p[5].split(','), p[6].split(',')]);
+        continue;
+      }
+      var n = function (v) { return parseFloat(v); };
+      switch (t) {
+        case 'R': dibujos.push(['R', n(p[2]), n(p[3]), n(p[4]), n(p[5]), p[6]]); break;
+        case 'p': dibujos.push(['p', n(p[2]), n(p[3]), p[4]]); break;
+        case 'r': dibujos.push(['r', n(p[2]), n(p[3]), n(p[4]), n(p[5]), p[6], n(p[7])]); break;
+        case 'l': dibujos.push(['l', n(p[2]), n(p[3]), n(p[4]), n(p[5]), p[6], n(p[7])]); break;
+        case 'c': dibujos.push(['c', n(p[2]), n(p[3]), n(p[4]), p[5], n(p[6])]); break;
+        case 'C': dibujos.push(['C', n(p[2]), n(p[3]), n(p[4]), p[5]]); break;
+        case 'm': dibujos.push(['m', n(p[2]), n(p[3]), n(p[4]), n(p[5]), n(p[6]), p[7], n(p[8])]); break;
+        case 'e': dibujos.push(['e', n(p[2]), n(p[3]), n(p[4]), n(p[5]), p[6], n(p[7])]); break;
+        case 'E': dibujos.push(['E', n(p[2]), n(p[3]), n(p[4]), n(p[5]), p[6]]); break;
+        case 'Q': dibujos.push(['Q', n(p[2]), n(p[3]), n(p[4]), n(p[5]), n(p[6]), p[7]]); break;
+        case 'S': dibujos.push(['S', p[2], n(p[3]), n(p[4]), n(p[5]), n(p[6])]); break;
+        case 'P': {
+          var plano = [];
+          var pts = String(p[2] || '').split(';');
+          for (var k = 0; k < pts.length; k++) {
+            var xy = pts[k].split(',');
+            plano.push(n(xy[0]), n(xy[1]));
+          }
+          dibujos.push(['P', plano, p[3]]);
+          break;
+        }
+        case 't': {
+          var col = p[p.length - 3], tam = n(p[p.length - 2]), ali = p[p.length - 1];
+          var contenido = p.slice(4, p.length - 3).join('|');
+          dibujos.push(['t', n(p[2]), n(p[3]), contenido, col, tam, ali]);
+          break;
+        }
+        default: break;
+      }
+    }
+    return { dibujos: dibujos, sprites: sprites, fondo: fondo, texto: lineas.join('\n') };
+  }
+
   function pintar(canvas, dibujos, fondo, opciones) {
     var ancho = (opciones && opciones.ancho) || 360;
     var alto = (opciones && opciones.alto) || 640;
     var mapa = ajustar(canvas, ancho, alto, opciones && opciones.modo);
     var g = mapa.g;
+    var sprites = (opciones && opciones.sprites) || {};
+    var lista = dibujos || [];
+    if (typeof dibujos === 'string') {
+      var parsed = parsear(dibujos);
+      lista = parsed.dibujos;
+      fondo = parsed.fondo;
+      sprites = Object.assign({}, parsed.sprites, sprites);
+    }
     g.fillStyle = fondo || COLOR_FONDO;
     g.fillRect(0, 0, ancho, alto);
-    var lista = dibujos || [];
-    var sprites = (opciones && opciones.sprites) || {};
     for (var i = 0; i < lista.length; i++) {
       var c = lista[i];
       switch (c[0]) {
+        case 'D':
+          sprites[c[1]] = { colores: c[2], filas: c[3] };
+          break;
         case 'R':
           g.fillStyle = c[5]; g.fillRect(c[1], c[2], c[3], c[4]); break;
         case 'p':
@@ -109,5 +183,5 @@
     return { comandos: lista.length, escala: mapa.escala, dx: mapa.dx, dy: mapa.dy, ancho: ancho, alto: alto };
   }
 
-  globalThis.BrakvoLienzo = { pintar: pintar };
+  globalThis.BrakvoLienzo = { pintar: pintar, parsear: parsear };
 })();

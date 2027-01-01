@@ -29,6 +29,8 @@ func TestLienzoComandos(t *testing.T) {
 		{"poligono", "usar \"lienzo\"\nlienzo.poligono([[0, 0], [4, 0], [2, 3]], \"#010203\")", "@DIBUJO|P|0,0;4,0;2,3|#010203"},
 		{"pixel", "usar \"lienzo\"\nlienzo.pixel(1, 2, \"negro\")", "@DIBUJO|p|1|2|#000000"},
 		{"elipse llena", "usar \"lienzo\"\nlienzo.elipse_llena(1, 2, 3, 4, \"gris\")", "@DIBUJO|E|1|2|3|4|#868e96"},
+		{"alfa conservado", "usar \"lienzo\"\nlienzo.rect_lleno(0, 0, 1, 1, \"#ff000080\")", "@DIBUJO|R|0|0|1|1|#ff000080"},
+		{"alfa en circulo", "usar \"lienzo\"\nlienzo.circulo_lleno(1, 2, 3, \"#00FF00AA\")", "@DIBUJO|C|1|2|3|#00ff00aa"},
 	}
 	for _, c := range casos {
 		salida := correrLienzo(t, c.codigo)
@@ -57,6 +59,29 @@ func TestLienzoSprites(t *testing.T) {
 	}
 	if !strings.Contains(salida, "@DIBUJO|S|nave|10|20|2|0") {
 		t.Fatalf("dibujar_sprite: salió %q", salida)
+	}
+	if !strings.Contains(salida, "@DIBUJO|D|nave|3|3|#e03131|0.0,.0.,0.0") {
+		t.Fatalf("sprite: falta la definición en el flujo @DIBUJO, salió %q", salida)
+	}
+}
+
+func TestLienzoCuadro(t *testing.T) {
+	t.Setenv("BRAKVO_LIENZO_CUADRO", "37")
+	salida := correrLienzo(t, "usar \"lienzo\"\nimprimir(lienzo.cuadro())")
+	if !strings.Contains(salida, "37") {
+		t.Fatalf("cuadro desde el ambiente: salió %q", salida)
+	}
+	t.Setenv("BRAKVO_LIENZO_CUADRO", "0")
+	caps, extra, err := parseCaps([]string{"--cuadro", "12"})
+	if err != nil || len(extra) != 0 {
+		t.Fatalf("parseCaps --cuadro: extra=%v err=%v", extra, err)
+	}
+	var out bytes.Buffer
+	if _, err := runSourceCaps("usar \"lienzo\"\nimprimir(lienzo.cuadro())", &out, &out, nil, caps); err != nil {
+		t.Fatalf("cuadro con --cuadro: %v", err)
+	}
+	if !strings.Contains(out.String(), "12") {
+		t.Fatalf("cuadro con --cuadro: salió %q", out.String())
 	}
 }
 

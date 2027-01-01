@@ -141,6 +141,11 @@ imprimir("linea: " + largo(svg) + " caracteres")   // 1700 caracteres de SVG
 - lienzo: **en la web y en el binario**, con la misma API (21 funciones en el
   binario). El binario dibuja emitiendo líneas `@DIBUJO|...` por la salida, y el
   host las pinta; `lienzo.cuantos()` cuenta los comandos que dibuja el programa.
+  Los colores `#rrggbbaa` conservan el alfa. Los sprites emiten su definición
+  (`@SPRITE|...` y `@DIBUJO|D|...`) antes de cada `@DIBUJO|S|...`, y
+  `docs/brakvo-lienzo.js` acepta la salida tal cual (`BrakvoLienzo.parsear` o
+  `BrakvoLienzo.pintar(canvas, texto)`). El cuadro de una animación se pasa con
+  `--cuadro N` o `BRAKVO_LIENZO_CUADRO=N`; `lienzo.cuadro()` lo devuelve.
 - tresd: **en la web y en el binario**, con las mismas cuentas de cámara, luz,
   sombreado y niebla (etapas B y C del port). El binario emite polígonos
   `@DIBUJO|P|x1,y1;...|color` y aristas, y el host los pinta. Las figuras llevan

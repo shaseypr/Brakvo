@@ -33,11 +33,11 @@ type lienzoSprite struct {
 }
 
 type lienzoEstado struct {
-	ancho    int
-	alto     int
-	fondo    string
-	sprites  map[string]*lienzoSprite
-	cuadro   int
+	ancho   int
+	alto    int
+	fondo   string
+	sprites map[string]*lienzoSprite
+	cuadro  int
 }
 
 var lienzoColores = map[string]string{
@@ -67,11 +67,27 @@ func lienzoEnteroAmbiente(nombre string, porDefecto int) int {
 	return n
 }
 
+// lienzoCuadroAmbiente lee el número de cuadro que el host pasa al binario
+// para las animaciones (BRAKVO_LIENZO_CUADRO o la bandera --cuadro N).
+// Sin host, es 0, como antes.
+func lienzoCuadroAmbiente() int {
+	v := strings.TrimSpace(os.Getenv("BRAKVO_LIENZO_CUADRO"))
+	if v == "" {
+		return 0
+	}
+	n, err := strconv.Atoi(v)
+	if err != nil || n < 0 {
+		return 0
+	}
+	return n
+}
+
 func lienzoNumero(v float64) string {
 	return strconv.FormatFloat(v, 'f', -1, 64)
 }
 
-// lienzoColor normaliza un color a #rrggbb, igual que el motor web.
+// lienzoColor normaliza un color a #rrggbb o #rrggbbaa (con alfa), igual
+// que el motor web: el alfa no se pierde.
 func lienzoColor(nombre string, valor any, p pos) (string, error) {
 	texto, err := needStr(nombre, valor, p)
 	if err != nil {
@@ -97,12 +113,12 @@ func lienzoColor(nombre string, valor any, p pos) (string, error) {
 			}
 		case 6, 8:
 			if valido {
-				return "#" + cuerpo[:6], nil
+				return "#" + cuerpo, nil
 			}
 		}
 	}
-	return "", errfAt(p, "color: '%s' no es un color. Usa un nombre (rojo, azul, oro...) o #rrggbb",
-		"color: '%s' is not a color. Use a name (red, blue, gold...) or #rrggbb", texto)
+	return "", errfAt(p, "color: '%s' no es un color. Usa un nombre (rojo, azul, oro...) o #rrggbb o #rrggbbaa",
+		"color: '%s' is not a color. Use a name (red, blue, gold...) or #rrggbb or #rrggbbaa", texto)
 }
 
 func makeLienzoModule() *moduleNS {
@@ -111,6 +127,7 @@ func makeLienzoModule() *moduleNS {
 		alto:    lienzoEnteroAmbiente("BRAKVO_LIENZO_ALTO", 240),
 		fondo:   "#000000",
 		sprites: map[string]*lienzoSprite{},
+		cuadro:  lienzoCuadroAmbiente(),
 	}
 
 	// emitir escribe una línea de comando y cuenta el dibujo.
@@ -528,8 +545,11 @@ func makeLienzoModule() *moduleNS {
 				}
 			}
 			est.sprites[nombre] = &lienzoSprite{filas: limpias, colores: colores, ancho: ancho, alto: len(limpias)}
-			linea := "@SPRITE|" + nombre + "|" + strconv.Itoa(ancho) + "|" + strconv.Itoa(len(limpias)) + "|" + strings.Join(colores, ",") + "|" + strings.Join(limpias, ",")
-			if _, err := io.WriteString(in.out, linea+"\n"); err != nil {
+			definicion := nombre + "|" + strconv.Itoa(ancho) + "|" + strconv.Itoa(len(limpias)) + "|" + strings.Join(colores, ",") + "|" + strings.Join(limpias, ",")
+			// @SPRITE se conserva para hosts viejos; @DIBUJO|D lleva la misma
+			// definición dentro del flujo de dibujo para que el pintor oficial
+			// la vea junto a los @DIBUJO|S que la usan.
+			if _, err := io.WriteString(in.out, "@SPRITE|"+definicion+"\n@DIBUJO|D|"+definicion+"\n"); err != nil {
 				return nil, err
 			}
 			return nil, nil

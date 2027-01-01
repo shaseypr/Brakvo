@@ -19,10 +19,27 @@ jobs:
       HF_SPACE_ID: ${{ vars.HF_SPACE_ID }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: cli/go.mod
       - uses: actions/setup-node@v4
         with:
           node-version: 20
           registry-url: https://registry.npmjs.org
+      - name: Compilar binarios para incluirlos en el paquete npm
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p npm/binarios
+          build() { (cd cli && GOOS=$1 GOARCH=$2 CGO_ENABLED=0 go build -trimpath -ldflags='-s -w' -o ../npm/binarios/$3 .); }
+          build windows amd64 brakvo-windows-amd64.exe
+          build windows arm64 brakvo-windows-arm64.exe
+          build darwin amd64 brakvo-macos-intel
+          build darwin arm64 brakvo-macos-arm64
+          build linux amd64 brakvo-linux-amd64
+          build linux arm64 brakvo-linux-arm64
+          chmod +x npm/binarios/brakvo-linux-* npm/binarios/brakvo-macos-*
+          ls -lh npm/binarios
       - name: Empaquetar extension VSCode (.vsix)
         working-directory: vscode-brakvo
         run: npx --yes @vscode/vsce package --no-dependencies --allow-missing-repository --out ../brakvo.vsix

@@ -154,3 +154,28 @@ func TestCompileNativeAndWasm(t *testing.T) {
 		t.Fatalf("invalid wasm magic: err=%v len=%d", err, len(raw))
 	}
 }
+
+func TestWasmWebHtmlDibuja(t *testing.T) {
+	goBin := findGo()
+	if goBin == "" {
+		t.Skip("Go toolchain not available")
+	}
+	dir := t.TempDir()
+	wasm := filepath.Join(dir, "programa.wasm")
+	if err := os.WriteFile(wasm, []byte("\x00asm\x01\x00\x00\x00"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := writeWasmWebAssets(goBin, wasm); err != nil {
+		t.Fatalf("writeWasmWebAssets: %v", err)
+	}
+	raw, err := os.ReadFile(filepath.Join(dir, "programa.html"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	html := string(raw)
+	for _, want := range []string{"<canvas", "getContext('2d')", "@DIBUJO|", "case 'R':", "case 'S':"} {
+		if !strings.Contains(html, want) {
+			t.Fatalf("HTML sin %q", want)
+		}
+	}
+}

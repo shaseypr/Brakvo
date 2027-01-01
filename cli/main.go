@@ -23,7 +23,7 @@ Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.
   brakvo consola                         (pantalla negra: CMD/PowerShell en Windows,
                                           Terminal en macOS/Linux, Termux en Android)
   brakvo sistema                         (tu sistema operativo y cómo usarlo)
-  brakvo ejecutar archivo.brakvo [capacidades] [-- argumentos]
+  brakvo ejecutar archivo.brakvo [capacidades] [--cuadro N] [-- argumentos]
   brakvo verificar archivo.brakvo        (incluye chequeo de tipos gradual)
   brakvo probar archivo.brakvo [capacidades]
   brakvo compilar archivo.brakvo -o programa
@@ -63,7 +63,7 @@ Owner: Israel Requena Arzuaga, from Juncos, Puerto Rico.
   brakvo console                         (black screen: CMD/PowerShell on Windows,
                                           Terminal on macOS/Linux, Termux on Android)
   brakvo system                          (your operating system and how to use it)
-  brakvo run file.brakvo [capabilities] [-- arguments]
+  brakvo run file.brakvo [capabilities] [--frame N] [-- arguments]
   brakvo check file.brakvo            (includes gradual type checking)
   brakvo test file.brakvo [capabilities]
   brakvo build file.brakvo -o program

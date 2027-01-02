@@ -15,22 +15,23 @@ Esta es la **Fase 1**: medir honesto. Donde Brakvo pierde, aquí se dice.
 
 ## Resumen, sin adornos
 
-- **El intérprete de Brakvo no le gana a Go hoy.** Va de **1.1x a 36x más
+- **El intérprete de Brakvo no le gana a Go hoy.** Va de **1.1x a 65x más
   lento** según la prueba. La única donde empata es concatenación de texto
   (1.1x), y es porque Go también es cuadrático ahí.
-- **El Brakvo compilado empata con Go en aritmética pura** (fib 1.04x, bucle
-  1.10x). No es magia: `brakvo compilar` transpila a Go y compila con el
+- **El Brakvo compilado empata con Go en aritmética pura** (fib 1.00x, bucle
+  1.12x). No es magia: `brakvo compilar` transpila a Go y compila con el
   toolchain de Go, así que en esos dos casos el binario es Go.
-- **Donde el compilado sigue dinámico, pierde:** listas 6.3x, mapas 2.3x,
-  parseo 1.5x (mediana total contra Go). Con el arranque descontado: listas
-  **9.8x**, mapas **2.5x**, parseo **1.5x**.
-- **Rust gana casi todo.** La excepción es mapas: Go 15.5 ms contra Rust
-  25.6 ms (el hasher por defecto de Rust es más caro que el mapa de Go).
-- **El arranque del intérprete cuesta 20.3 ms**, contra 2.4 ms de Go y 1.6 ms
-  de Rust. Es el 14–100 % del tiempo total en las pruebas cortas.
+- **Donde el compilado sigue dinámico, pierde:** listas 9.8x, mapas 2.5x,
+  parseo 1.4x (mediana total contra Go; con el arranque descontado casi no
+  cambia porque los dos arrancan en ~1 ms).
+- **Rust gana casi todo.** La excepción es mapas: Go 13.6 ms contra Rust
+  25.3 ms (el hasher por defecto de Rust es más caro que el mapa de Go).
+- **El arranque del intérprete cuesta 2.12 ms**, contra 0.81 ms de Go y
+  0.92 ms de Rust: 2.6x, no 8x. Con las pruebas ya en milisegundos, el
+  arranque solo pesa en las más cortas.
 
 En una línea: **Brakvo no le gana a Go ni a Rust en cómputo clásico todavía.**
-La brecha real está en el intérprete (13x–36x) y en cómo el código compilado
+La brecha real está en el intérprete (13x–65x) y en cómo el código compilado
 maneja listas y mapas (2.5x–9.8x). Ahí es donde ataca la Fase 2.
 
 ## Metodología
@@ -51,6 +52,13 @@ maneja listas y mapas (2.5x–9.8x). Ahí es donde ataca la Fase 2.
   Por eso la mediana y no el promedio.
 - **Sin flags de rendimiento especiales**: `go build` por defecto (con
   optimizaciones), `rustc -O`, `CGO_ENABLED=0` para el CLI de Brakvo.
+- **Binarios en disco local**: los ejecutables se compilan fuera del repo, en
+  `$TMPDIR/brakvo-bench-bin`. Este repo se trabaja en una carpeta montada por
+  red (FUSE), y ejecutar ahí un binario de 18 MB le suma ~16 ms de arranque
+  solo por paginar el ejecutable. La primera versión de esta página midió con
+  los binarios dentro del repo y le puso al intérprete un arranque de 20 ms
+  que era del sistema de archivos, no del lenguaje. Corregido: el arranque
+  real es ~2.1 ms. `build.sh` y `run.py` ya usan disco local.
 - **Tope del intérprete**: el intérprete de Brakvo corta a los 10 millones de
   pasos. El tamaño de cada prueba está elegido para que las cuatro versiones
   corran el mismo trabajo dentro de ese tope. Consecuencia honesta: el
@@ -61,15 +69,15 @@ maneja listas y mapas (2.5x–9.8x). Ahí es donde ataca la Fase 2.
 
 | Prueba | Brakvo intérprete | Brakvo compilado | Go | Rust | intérp. / Go |
 |---|---:|---:|---:|---:|---:|
-| 01-fib — fibonacci recursivo `fib(27)` | 139.7 | 4.0 | 3.8 | 2.5 | 36.5x |
-| 02-loop — bucle aritmético 1..=1,000,000 | 121.4 | 3.7 | 3.4 | 2.3 | 35.7x |
-| 03-strings — 20,000 concatenaciones | 345.0 | 299.5 | 321.0 | 2.2 | 1.1x |
-| 04-arrays — 600,000 celdas: llenar y sumar | 153.0 | 36.1 | 5.7 | 3.5 | 26.6x |
-| 05-allocs — 400,000 mapas de 2 claves | 213.0 | 35.7 | 15.5 | 25.6 | 13.7x |
-| 06-parse — 600,000 enteros texto⇄número | 294.0 | 33.4 | 22.8 | 14.1 | 12.9x |
+| 01-fib — fibonacci recursivo `fib(27)` | 110.4 | 1.7 | 1.7 | 1.4 | 64.7x |
+| 02-loop — bucle aritmético 1..=1,000,000 | 96.5 | 1.7 | 1.5 | 1.6 | 62.7x |
+| 03-strings — 20,000 concatenaciones | 339.3 | 314.4 | 299.3 | 1.4 | 1.1x |
+| 04-arrays — 600,000 celdas: llenar y sumar | 121.5 | 32.7 | 3.3 | 2.7 | 36.3x |
+| 05-allocs — 400,000 mapas de 2 claves | 190.7 | 34.1 | 13.6 | 25.3 | 14.0x |
+| 06-parse — 600,000 enteros texto⇄número | 269.6 | 27.7 | 20.4 | 13.0 | 13.2x |
 
-Arranque del proceso (mediana): **intérprete 20.29 ms** · Brakvo compilado
-2.67 ms · Go 2.39 ms · Rust 1.61 ms.
+Arranque del proceso (mediana): **intérprete 2.12 ms** · Brakvo compilado
+0.92 ms · Go 0.81 ms · Rust 0.92 ms.
 
 ![benchmarks/run.py: tabla de la corrida publicada, mediana de 15 corridas por prueba](benchmarks/capturas/terminal-resultados.png)
 
@@ -83,22 +91,26 @@ Lo que de verdad cuesta el trabajo, sin el costo de iniciar el proceso:
 
 | Prueba | Brakvo intérprete | Brakvo compilado | Go | Rust | compilado / Go |
 |---|---:|---:|---:|---:|---:|
-| 01-fib | 119.4 | 1.3 | 1.4 | 0.9 | 1.04x |
-| 02-loop | 101.1 | 1.1 | 1.0 | 0.7 | 1.10x |
-| 03-strings | 324.7 | 296.8 | 318.6 | 0.6 | 0.93x |
-| 04-arrays | 132.7 | 33.4 | 3.4 | 1.8 | 9.8x |
-| 05-allocs | 192.7 | 33.0 | 13.1 | 24.0 | 2.5x |
-| 06-parse | 273.7 | 30.7 | 20.4 | 12.5 | 1.5x |
+| 01-fib | 108.3 | 0.8 | 0.9 | 0.4 | 0.89x |
+| 02-loop | 94.4 | 0.8 | 0.7 | 0.7 | 1.14x |
+| 03-strings | 337.2 | 313.5 | 298.5 | 0.5 | 1.05x |
+| 04-arrays | 119.4 | 31.7 | 2.5 | 1.8 | 12.7x |
+| 05-allocs | 188.6 | 33.2 | 12.8 | 24.3 | 2.6x |
+| 06-parse | 267.5 | 26.8 | 19.6 | 12.1 | 1.37x |
+
+Ojo con los números de menos de ~2 ms: ahí el ruido de la máquina (5–15 %)
+pesa más que la diferencia que se quiere ver.
 
 ## Qué dicen los números, prueba por prueba
 
-**fib (36.5x intérprete).** Cada llamada de función en el intérprete cuesta
-~85x lo que cuesta compilada. `fib(27)` son 393,000 llamadas: ahí se va el
-tiempo. El compilado empata con Go porque es Go.
+**fib (64.7x intérprete).** Cada llamada de función en el intérprete cuesta
+~135x lo que cuesta compilada (108.3 ms contra 0.8 ms de cómputo neto).
+`fib(27)` son 393,000 llamadas: ahí se va el tiempo. El compilado empata con
+Go porque es Go.
 
-**loop (35.7x intérprete).** Un millón de vueltas de aritmética simple. El
-intérprete gasta ~100 ns por vuelta; Go y Rust, ~1 ns. Toda la diferencia es
-despacho dinámico de operadores y cajas de `any`.
+**loop (62.7x intérprete).** Un millón de vueltas de aritmética simple. El
+intérprete gasta ~94 ns por vuelta; Go y Rust, menos de 1 ns. Toda la
+diferencia es despacho dinámico de operadores y cajas de `any`.
 
 **strings (1.1x intérprete).** La única donde el intérprete casi empata. En
 Brakvo y en Go `s = s + trozo` copia la cadena entera cada vuelta (cuadrático
@@ -107,18 +119,18 @@ misma prueba en **0.6 ms de cómputo neto** contra 318 ms de Go. No es que Rust
 sea 500 veces más rápido concatenando: es que Rust no recorre el mismo camino
 cuadrático. Es un objetivo claro para Brakvo (buffer mutable de texto).
 
-**arrays (26.6x intérprete, 9.8x compilado).** La peor del compilado. Llenar y
-sumar 600,000 celdas cuesta 33.4 ms compilado contra 3.4 ms de Go: la lista
+**arrays (36.3x intérprete, 9.8x compilado).** La peor del compilado. Llenar y
+sumar 600,000 celdas cuesta 32.7 ms compilado contra 3.3 ms de Go: la lista
 sigue siendo dinámica (cada celda pasa por `any`), así que cada acceso paga
 caja y desempate de tipo. Con listas de enteros especializadas esto se cierra
 casi entero.
 
-**allocs (13.7x intérprete, 2.5x compilado).** 400,000 mapas de dos claves.
-Brakvo compilado paga 33 ms contra 13.1 ms de Go por el mismo motivo. Dato
-curioso y honesto: **Go le gana a Rust** aquí (15.5 contra 25.6 ms totales);
+**allocs (14.0x intérprete, 2.5x compilado).** 400,000 mapas de dos claves.
+Brakvo compilado paga 34.1 ms contra 13.6 ms de Go por el mismo motivo. Dato
+curioso y honesto: **Go le gana a Rust** aquí (13.6 contra 25.3 ms totales);
 el hasher por defecto de Rust es más caro que el mapa de Go.
 
-**parse (12.9x intérprete, 1.5x compilado).** Convertir 600,000 números a texto
+**parse (13.2x intérprete, 1.4x compilado).** Convertir 600,000 números a texto
 y de vuelta. El compilado ya está cerca de Go; el intérprete paga el costo de
 `texto()` y `entero()` en cada vuelta.
 
@@ -181,13 +193,13 @@ Objetivos medibles, todos con esta misma suite como juez:
 
 1. **Listas de enteros especializadas** en el transpilador (hoy cada celda es
    dinámica). Brecha a cerrar: 9.8x contra Go en `arrays`.
-2. **Arranque del intérprete: 20.3 ms.** Inicialización perezosa de módulos y
-   tablas de baterías. Brecha: 8.5x contra Go en programas cortos.
-3. **Buffer mutable de texto** para concatenación e interpolación. Brecha
-   contra Rust: 500x en `strings`.
-4. **Despacho de operadores y cajas de `any`** en el intérprete (fib, loop):
-   es el 13x–36x. Sin tocar el diseño seguro, se puede memorizar el tipo por
-   sitio de bytecode.
+2. **Llamada de función en el intérprete**: 108 ms de cómputo para 393,000
+   llamadas. El perfil de CPU da 31 % en asignaciones, 23 % en crear el
+   entorno de cada llamada y 10 % en definir variables.
+3. **Despacho de operadores y cajas de `any`** (fib, loop): es el 13x–65x.
+4. **Buffer mutable de texto** para concatenación e interpolación. Brecha
+   contra Rust: 300x en `strings` (Rust reutiliza el buffer, los otros dos
+   copian la cadena entera cada vuelta).
 5. **Mapas**: 2.5x contra Go en el compilado.
 
 Cada tanda se publica aquí con antes/después, misma máquina y misma salida.

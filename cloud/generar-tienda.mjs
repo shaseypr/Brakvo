@@ -12,7 +12,7 @@ const leer = (ruta) => readFileSync(join(raiz, ruta), 'utf8');
 
 const FIRMA = `Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico.
 Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.
-© 2026 Israel Requena Arzuaga. Todos los derechos reservados.
+© 2026 Israel Requena Arzuaga. Licencia MIT (ver LICENSE).
 Soporte WhatsApp: 787 914 8153 · https://brakvo.pages.dev
 `;
 

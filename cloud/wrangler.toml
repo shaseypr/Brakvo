@@ -1,6 +1,6 @@
 # Brakvo Cloud — Cloudflare Worker ($0 en el plan gratis).
 # Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.
-# © 2026 Israel Requena Arzuaga. Todos los derechos reservados.
+# © 2026 Israel Requena Arzuaga. Licencia MIT (ver LICENSE).
 #
 # Desplegar todo (esquema + Worker + chequeo):  bash desplegar.sh
 # Secreto admin (una sola vez, nunca en el repo):

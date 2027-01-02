@@ -1,7 +1,7 @@
 // Tienda Brakvo 85/15 — catálogo en servidor, órdenes PayPal, entrega
 // protegida de packs ZIP y ledger de reparto a creadores.
 // Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.
-// © 2026 Israel Requena Arzuaga. Todos los derechos reservados.
+// © 2026 Israel Requena Arzuaga. Licencia MIT (ver LICENSE).
 //
 // Modelo honesto: el comprador paga al PayPal Business de IRA Digital
 // Services (isrrrawebsymuchomas@gmail.com), separado del receptor Cloud. El reparto es

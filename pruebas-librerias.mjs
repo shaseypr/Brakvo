@@ -534,7 +534,9 @@ grupo('tresd 3.1: sombreado suave, segunda luz, figuras nuevas y personaje artic
     assert.ok(caras(r).length >= 4, figura + ' pinta caras');
   }
   // piso: cuadros de dos colores y orden de atrás hacia adelante
-  const piso = Brakvo.runBrakvo(base + 'tresd.inclinar(20)\ntresd.piso(0,10,"#102030",4,"#203040")', { ancho: 360, alto: 640 });
+  // lienzo ancho: con el descarte de caras fuera de pantalla el piso de 4x4
+  // solo se pinta entero si todos los cuadros caben en el lienzo
+  const piso = Brakvo.runBrakvo(base + 'tresd.inclinar(20)\ntresd.piso(0,10,"#102030",4,"#203040")', { ancho: 1200, alto: 1200 });
   assert.equal(piso.error, null, 'el piso corre');
   assert.equal(caras(piso).length, 16, 'el piso son 4x4 cuadros');
   const coloresPiso = new Set(caras(piso).map((c) => c[2]));
@@ -568,6 +570,11 @@ grupo('tresd 3.1: sombreado suave, segunda luz, figuras nuevas y personaje artic
   mal(base + 'tresd.calidad(4)', /calidad: va de 1 a 3/);
   mal(base + 'tresd.niebla(-1)', /la densidad va de 0 a 1/);
   mal(base + 'tresd.personaje(0,0,0,0,"#3a7bdd")', /la escala va de 0 a 10/);
+  // pelo propio y melena: el pelo largo agrega piezas y solo va de 0 a 1
+  const melena = Brakvo.runBrakvo(base + 'tresd.personaje(0,0,0,1,"#a34a6b",0,"#d9a06b","#3b2a1e",1)', { ancho: 412, alto: 640 });
+  assert.equal(melena.error, null, 'el personaje con melena corre');
+  assert.ok(caras(melena).length > caras(quieto).length, 'la melena agrega pelo: ' + caras(melena).length);
+  mal(base + 'tresd.personaje(0,0,0,1,"#a34a6b",0,"#d9a06b","#3b2a1e",2)', /el pelo largo va de 0 a 1/);
   mal(base + 'tresd.toro(0,0,0,1,2,"#b06cf0")', /el grueso va de 0 al radio/);
 });
 

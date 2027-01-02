@@ -20,10 +20,18 @@
     'juego-pelota.html': 'juego-pelota', 'librerias.html': 'librerias',
     'gracias.html': 'gracias', 'en-vivo.html': 'en-vivo', 'ultra.html': 'ultra', 'zombies.html': 'zombies', 'personaje.html': 'personaje', 'exploradora.html': 'exploradora', 'exploradora-3d.html': 'exploradora-3d'
   };
-  var archivo = location.pathname.split('/').pop() || '';
+  /* El nombre de la pagina sale de la ruta completa, no del ultimo trozo:
+     /juegos/malla/ tiene que contar como "malla" y no como "home". Las
+     paginas de una carpeta usan el nombre de la carpeta. */
+  var partes = location.pathname.split('/').filter(function (t) {
+    return t && t !== 'index.html';
+  });
+  var archivo = partes.length ? partes[partes.length - 1] : '';
   // Cloudflare Pages sirve URLs limpias (/landing, sin .html) con 308:
   // aceptar ambas formas o el beacon se apaga fuera del home.
   var pagina = MAPA[archivo] || MAPA[archivo + '.html'];
+  // pagina dentro de una carpeta: /juegos/malla/ -> malla, /juegos/tiempo-real/ -> tiempo-real
+  if (!pagina && partes.length > 1) pagina = archivo;
   if (!pagina) return;
 
   var origen = 'directo';

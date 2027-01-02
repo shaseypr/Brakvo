@@ -631,12 +631,21 @@ func (in *interp) loadLocalModule(spec string, use useSpec, e *env) (*moduleNS, 
 		if strings.Contains(spec, "://") || path.IsAbs(strings.ReplaceAll(spec, "\\", "/")) {
 			return nil, "", errfAt(p, "el módulo %q no viene empaquetado en el programa compilado; usa una ruta local relativa, ej. usar \"./mi_modulo.brakvo\"", "module %q is not bundled in the compiled program; use a relative local path, e.g. use \"./my_module.brakvo\"", spec)
 		}
-		if !strings.HasSuffix(strings.ToLower(spec), ".brakvo") {
-			return nil, "", errfAt(p, "el módulo local debe ser un archivo .brakvo: %q", "the local module must be a .brakvo file: %q", spec)
-		}
 		fromRel := e.dir
 		if fromRel == "" {
 			fromRel = "."
+		}
+		if usuario, paquete, esPaquete := partirSpecPaquete(spec); esPaquete {
+			nueva, ok := specPaqueteEnBundle(spec, in.bundle, fromRel)
+			if !ok {
+				return nil, "", errfAt(p, "el paquete %q no viene empaquetado en el programa compilado; instálalo y compila otra vez", "package %q is not bundled in the compiled program; install it and build again", spec)
+			}
+			_ = usuario
+			_ = paquete
+			spec = nueva
+		}
+		if !strings.HasSuffix(strings.ToLower(spec), ".brakvo") {
+			return nil, "", errfAt(p, "el módulo local debe ser un archivo .brakvo: %q", "the local module must be a .brakvo file: %q", spec)
 		}
 		key := path.Clean(path.Join(fromRel, strings.ReplaceAll(spec, "\\", "/")))
 		if key == ".." || strings.HasPrefix(key, "../") {
@@ -659,6 +668,11 @@ func (in *interp) loadLocalModule(spec string, use useSpec, e *env) (*moduleNS, 
 		if fromDir == "" {
 			fromDir = root
 		}
+		renombrada, errSpec := resolverSpecPaquete(spec, root, fromDir, p)
+		if errSpec != nil {
+			return nil, "", errSpec
+		}
+		spec = renombrada
 		resolved, relKey, err := resolveLocalFile(root, fromDir, spec, p)
 		if err != nil {
 			return nil, "", err
@@ -784,6 +798,21 @@ func collectLocalBundle(mainSrc, baseDir string) map[string]string {
 			}
 			if !isLocalSpec(name) || len(bundle) >= maxBundleFiles {
 				continue
+			}
+			if usuario, paquete, esPaquete := partirSpecPaquete(name); esPaquete {
+				nueva, ok := specPaqueteRelativa(usuario+"/"+paquete, baseDir, fromDir)
+				if !ok {
+					continue
+				}
+				name = nueva
+				// El manifiesto viaja también: el binario lo necesita para
+				// saber cuál archivo es el principal del paquete.
+				claveMan := carpetaPaquetes + "/" + usuario + "/" + paquete + "/" + manifiestoPaquete
+				if _, ya := bundle[claveMan]; !ya {
+					if raw, err := os.ReadFile(filepath.Join(baseDir, filepath.FromSlash(claveMan))); err == nil && len(raw) <= maxLocalModuleBytes {
+						bundle[claveMan] = string(raw)
+					}
+				}
 			}
 			resolved, relKey, err := resolveLocalFile(baseDir, fromDir, name, spec.p)
 			if err != nil {

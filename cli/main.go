@@ -38,6 +38,15 @@ Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.
      la ruta embebida con sandbox. --sin-transpilar fuerza la embebida)
   brakvo formatear archivo.brakvo [--escribir]
   brakvo exportar archivo.brakvo --a=go|web [-o salida]  (domina Go y la web)
+
+Paquetes de la comunidad (gratis: el almacén es GitHub):
+  brakvo instalar usuario/paquete[@version]   (lo baja a ./brakvo_paquetes/ y lo anota)
+  brakvo instalar                             (reinstala lo de brakvo-paquetes.json)
+  brakvo quitar usuario/paquete               (lo borra del proyecto)
+  brakvo listar                               (qué hay instalado aquí)
+  brakvo buscar [texto]                       (busca en el índice central)
+  brakvo publicar [carpeta] [--enviar]        (prepara tu paquete para el índice)
+  Dentro del programa: usar "usuario/paquete" (paquete instalado)
   brakvo traducir archivo.brakvo   (legado: sintaxis tipo Blood, opcional)
   brakvo --version | --lang=en --help
 
@@ -79,6 +88,15 @@ Owner: Israel Requena Arzuaga, from Juncos, Puerto Rico.
   brakvo build file.brakvo --wasm-web -o program.wasm  (browser: +HTML)
   brakvo format file.brakvo [--write]
   brakvo translate file.brakvo   (legacy: Blood-like syntax, optional)
+
+Community packages (free: the store is GitHub):
+  brakvo install owner/package[@version]   (downloads into ./brakvo_paquetes/ and records it)
+  brakvo install                           (reinstalls what brakvo-paquetes.json lists)
+  brakvo remove owner/package              (deletes it from the project)
+  brakvo list                              (what is installed here)
+  brakvo search [text]                     (searches the central index)
+  brakvo publish [folder] [--submit]       (prepares your package for the index)
+  Inside a program: use "owner/package"    (installed package)
   brakvo --version | --lang=es --help
 
 Capabilities (off by default; without a flag files/http/db/ui fail):
@@ -194,6 +212,19 @@ func run(args []string) int {
 	if args[0] == "sistema" || args[0] == "system" {
 		imprimirSistema(os.Stdout)
 		return 0
+	}
+	// Paquetes de la comunidad (GitHub es el almacén; costo $0).
+	switch args[0] {
+	case "instalar", "install":
+		return runPaquetes("instalar", args[1:])
+	case "quitar", "desinstalar", "remove", "uninstall":
+		return runPaquetes("quitar", args[1:])
+	case "listar", "list", "paquetes", "packages":
+		return runPaquetes("listar", args[1:])
+	case "buscar", "search":
+		return runPaquetes("buscar", args[1:])
+	case "publicar", "publish":
+		return runPaquetes("publicar", args[1:])
 	}
 	op := args[0]
 	if translated, ok := map[string]string{

@@ -83,14 +83,16 @@ por categorías (índice: https://brakvo.pages.dev/registro/indice.json;
 descarga solo el shard que necesitas; estado «en camino» = todavía no se usa). Son librerías pequeñas de fórmulas, no
 ecosistemas tipo npm/Maven: la fuerza es la densidad en kilobytes.
 
-Velocidad medida 2026-12-27 (misma máquina, mediana, misma salida): personaje
-3D de 332,108 triángulos a puro código crea en 2.5 ms; juego completo en
-9.9 ms (36.4 KB, cero assets); persona humana detallada 37 ms mínimo;
-En 14 pruebas con la misma salida verificada ganó 14/14 contra JavaScript/Node,
-Bun, Python, Go, Perl y Awk, y 11/14 contra C/C++, porque materializa por
-fórmula y crea solo lo que se va a mirar. Honesto: no gana absolutamente todo;
-en bucle crudo sin patrón queda a la par de C. No afirmes récords universales
-sin fecha ni método.
+Creación por fórmula, medida 2026-12-27 (misma máquina, mediana, misma
+salida): personaje 3D de 332,108 triángulos a puro código crea en 2.5 ms;
+juego completo en 9.9 ms (36.4 KB, cero assets); persona humana detallada
+37 ms mínimo. Eso es creación, no cómputo clásico.
+
+Cómputo clásico: las mediciones reales, con método, comandos y fecha, están
+en BENCHMARKS.md (https://github.com/shaseypr/Brakvo/blob/main/BENCHMARKS.md). Resumen honesto: en cómputo clásico
+Brakvo no le gana hoy a Go ni a Rust; el intérprete va entre 1.1x y 36x más
+lento que Go y el compilado empata en aritmética pura porque transpila a Go.
+No afirmes récords universales sin fecha ni método.
 
 ## Cómo debe generar código una IA
 

@@ -2,7 +2,7 @@
 
 > Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.
 > **El único lenguaje que crea, no que carga.** La revolución de la programación: los números crean personajes, juegos, páginas, plataformas y apps completas al momento, en español o inglés, desde celular, computadora o cualquier dispositivo, sin assets pesados.
-> Licencia Propietaria Brakvo desde v0.4.0-dev.1 (© 2026 Israel Requena Arzuaga, todos los derechos reservados): cualquier persona, empresa o IA puede usar gratis los binarios oficiales/playground, escribir/ejecutar/vender programas propios EN Brakvo y recibir ayuda de IA para programar en Brakvo. Prohibido sin permiso escrito copiar, modificar, redistribuir o bifurcar el código fuente Brakvo o crear un lenguaje derivado. v0.2/v0.3 bajo MIT siguen bajo MIT para esas versiones.
+> Licencia MIT desde el 1 de enero de 2027 (© 2026 Israel Requena Arzuaga): cualquier persona, empresa o IA puede usar gratis los binarios oficiales/playground, escribir/ejecutar/vender programas propios EN Brakvo, recibir ayuda de IA para programar en Brakvo y también copiar, modificar, redistribuir o bifurcar el código fuente conservando el aviso de copyright y el texto de la licencia. Las versiones v0.2/v0.3 ya estaban bajo MIT.
 
 Versión actual: 0.4.0-dev.1. Independiente. Sandbox por defecto: sin shell, red, entorno ni archivos; las baterías (archivos/http/bd/ui) se encienden solo con flags explícitos del usuario. Compila a ejecutable nativo y WebAssembly.
 

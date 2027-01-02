@@ -232,9 +232,9 @@ func generatedMain(src string, bundle map[string]string, mainName string) string
 	bundleLit.WriteString("}")
 	return `// Generado por brakvo compilar. Brakvo — lenguaje súper seguro creado en
 // Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.
-// Runtime Brakvo embebido: © 2026 Israel Requena Arzuaga, todos los derechos
-// reservados (Licencia Propietaria Brakvo). Tu programa .brakvo es tuyo y
-// puedes distribuirlo/venderlo compilado con el runtime sin modificar.
+// Runtime Brakvo embebido: © 2026 Israel Requena Arzuaga, licencia MIT.
+// Tu programa .brakvo es tuyo y puedes distribuirlo/venderlo compilado con
+// el runtime sin modificar.
 package main
 
 import (

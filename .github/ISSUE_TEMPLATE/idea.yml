@@ -8,8 +8,8 @@ body:
       value: |
         Las ideas claras y pequeñas tienen más oportunidad. Cuenta el problema
         que resuelve y cómo se vería en código.
-        Nota: el núcleo de Brakvo es propietario; las propuestas que lo tocan
-        necesitan el visto bueno de su dueño, Israel Requena Arzuaga, antes de
+        Nota: el código de Brakvo es abierto (licencia MIT); las propuestas que
+        tocan el núcleo se revisan con su dueño, Israel Requena Arzuaga, antes de
         escribir código. Ejemplos y documentación siempre son bienvenidos.
   - type: textarea
     id: problema

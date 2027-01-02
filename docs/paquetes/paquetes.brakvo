@@ -1,0 +1,341 @@
+// brakvo:es
+// Página de paquetes de Brakvo — escrita en Brakvo, no en JavaScript.
+// Lee el índice de la comunidad, pinta las tarjetas, filtra al escribir y
+// copia el comando de instalar al portapapeles.
+//
+// El HTML solo trae el estilo y el <main> vacío: todo lo que se ve aquí
+// lo construye este programa con documento.*, red.* y portapapeles.*
+// (etapa 79 del motor). Si el índice no existe todavía, se dice con gracia.
+
+usar "documento", "red", "portapapeles"
+
+sea INDICE = "https://raw.githubusercontent.com/shaseypr/brakvo-paquetes/main/indice.json"
+
+sea paquetes = []
+sea lista = nada
+sea contador = nada
+sea buscador = nada
+sea boton_copiado = nada
+sea tarjetas = []
+
+// ---------- ayudas de texto (Brakvo puro, sin depender de librerías) ----------
+
+sea MAYUSCULAS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+sea minusculas_abc = "abcdefghijklmnopqrstuvwxyz"
+
+funcion indice_de(donde, cual) {
+    sea i = 0
+    mientras i < largo(donde) {
+        si donde[i] == cual { retorna i }
+        i = i + 1
+    }
+    retorna -1
+}
+
+funcion minusculas(s) {
+    sea salida = ""
+    para c en texto(s) {
+        sea k = indice_de(MAYUSCULAS, c)
+        si k >= 0 { salida = salida + minusculas_abc[k] } sino { salida = salida + c }
+    }
+    retorna salida
+}
+
+funcion trozo(s, desde, hasta) {
+    sea salida = ""
+    sea i = desde
+    mientras i < hasta && i < largo(s) {
+        salida = salida + s[i]
+        i = i + 1
+    }
+    retorna salida
+}
+
+funcion contiene_texto(pajar, aguja) {
+    si aguja == "" { retorna verdadero }
+    si largo(aguja) > largo(pajar) { retorna falso }
+    sea i = 0
+    mientras i + largo(aguja) <= largo(pajar) {
+        si trozo(pajar, i, i + largo(aguja)) == aguja { retorna verdadero }
+        i = i + 1
+    }
+    retorna falso
+}
+
+funcion empieza_con(s, principio) {
+    si largo(principio) > largo(s) { retorna falso }
+    retorna trozo(s, 0, largo(principio)) == principio
+}
+
+// ---------- ayudas de datos ----------
+
+funcion tiene_llave(mapa, llave) {
+    para k en claves(mapa) {
+        si k == llave { retorna verdadero }
+    }
+    retorna falso
+}
+
+funcion campo(mapa, llave, por_defecto) {
+    si mapa == nada { retorna por_defecto }
+    si tiene_llave(mapa, llave) {
+        sea v = mapa[llave]
+        si v != nada {
+            si texto(v) != "" { retorna texto(v) }
+        }
+    }
+    retorna por_defecto
+}
+
+funcion nombre_de(p) {
+    retorna campo(p, "usuario", "alguien") + "/" + campo(p, "nombre", "paquete")
+}
+
+// ---------- ayudas de página ----------
+
+funcion crear(etiqueta, clases, contenido) {
+    sea n = documento.crear(etiqueta)
+    si clases != "" { documento.clase(n, clases) }
+    si contenido != "" { documento.texto(n, contenido) }
+    retorna n
+}
+
+funcion seccion(titulo) {
+    sea caja = crear("section", "", "")
+    si titulo != "" { documento.agregar(caja, crear("h2", "", titulo)) }
+    retorna caja
+}
+
+funcion fila_de_pasos() {
+    retorna crear("div", "pasos", "")
+}
+
+funcion paso(caja, titulo, explicacion) {
+    sea bloque = crear("div", "paso", "")
+    documento.agregar(bloque, crear("b", "", titulo))
+    documento.agregar(bloque, crear("p", "muted", explicacion))
+    documento.agregar(caja, bloque)
+    retorna bloque
+}
+
+funcion copiar_y_avisar(boton, comando) {
+    portapapeles.copiar(comando)
+    si boton_copiado != nada {
+        documento.texto(boton_copiado, "Copiar")
+        documento.quitar_clase(boton_copiado, "copiado")
+    }
+    documento.texto(boton, "¡Copiado!")
+    documento.clase(boton, "copiado")
+    boton_copiado = boton
+}
+
+funcion caja_de_comando(comando) {
+    sea caja = crear("div", "comando", "")
+    documento.agregar(caja, crear("code", "", comando))
+    sea boton = crear("button", "", "Copiar")
+    documento.atributo(boton, "type", "button")
+    documento.atributo(boton, "aria-label", "Copiar: " + comando)
+    documento.escuchar(boton, "clic", funcion(e) { copiar_y_avisar(boton, comando) })
+    documento.agregar(caja, boton)
+    retorna caja
+}
+
+// ---------- tarjetas ----------
+
+funcion tarjeta(p) {
+    sea nombre = nombre_de(p)
+    sea comando = "brakvo instalar " + nombre
+    sea art = crear("article", "tarjeta", "")
+
+    sea fila = crear("div", "fila", "")
+    documento.agregar(fila, crear("b", "", nombre))
+    documento.agregar(fila, crear("span", "chip", "v" + campo(p, "version", "0.0.0")))
+    documento.agregar(art, fila)
+
+    sea descripcion = campo(p, "descripcion", campo(p, "description", "Sin descripción todavía."))
+    documento.agregar(art, crear("p", "muted", descripcion))
+
+    documento.agregar(art, caja_de_comando(comando))
+
+    sea pie = crear("div", "pie", "")
+    sea licencia = crear("span", "chip", campo(p, "licencia", "sin licencia"))
+    documento.clase(licencia, "lic")
+    documento.agregar(pie, licencia)
+    sea repo = campo(p, "repo", "")
+    si empieza_con(minusculas(repo), "https://github.com/") {
+        sea enlace = crear("a", "", "repo ↗")
+        documento.atributo(enlace, "href", repo)
+        documento.atributo(enlace, "target", "_blank")
+        documento.atributo(enlace, "rel", "noopener noreferrer")
+        documento.agregar(pie, enlace)
+    }
+    documento.agregar(art, pie)
+    retorna art
+}
+
+// ---------- pintar estados ----------
+
+funcion limpiar_lista() {
+    para t en tarjetas { documento.quitar(t) }
+    tarjetas = []
+}
+
+funcion estado(titulo, detalle, con_reintentar) {
+    limpiar_lista()
+    sea caja = crear("div", "estado", "")
+    documento.estilo(caja, "grid-column", "1 / -1")
+    documento.agregar(caja, crear("b", "", titulo))
+    sea texto_estado = crear("span", "muted", detalle)
+    documento.estilo(texto_estado, "display", "block")
+    documento.agregar(caja, texto_estado)
+    si con_reintentar {
+        sea boton = crear("button", "sec", "Reintentar")
+        documento.atributo(boton, "type", "button")
+        documento.estilo(boton, "display", "block")
+        documento.estilo(boton, "margin", "12px auto 0")
+        documento.escuchar(boton, "clic", funcion(e) { cargar() })
+        documento.agregar(caja, boton)
+    }
+    documento.agregar(lista, caja)
+    tarjetas = [caja]
+}
+
+funcion pintar(filtro) {
+    limpiar_lista()
+    sea q = minusculas(filtro)
+    sea vistos = 0
+    para p en paquetes {
+        sea pajar = minusculas(nombre_de(p) + " " + campo(p, "descripcion", "") + " " + campo(p, "description", "") + " " + campo(p, "palabras", "") + " " + campo(p, "licencia", ""))
+        si q == "" || contiene_texto(pajar, q) {
+            sea t = tarjeta(p)
+            documento.agregar(lista, t)
+            tarjetas = agregar(tarjetas, t)
+            vistos = vistos + 1
+        }
+    }
+    si vistos == 0 {
+        si q == "" {
+            estado("Aún no hay paquetes publicados", "El índice está vacío. El primero puede ser el tuyo: brakvo publicar.", falso)
+        } sino {
+            estado("Nada con eso", "Prueba con otra palabra: nombre, descripción o categoría.", falso)
+        }
+        documento.texto(contador, "")
+        retorna
+    }
+    si vistos == largo(paquetes) {
+        documento.texto(contador, "· " + texto(vistos))
+    } sino {
+        documento.texto(contador, "· " + texto(vistos) + " de " + texto(largo(paquetes)))
+    }
+}
+
+// ---------- red ----------
+
+funcion recibir(datos) {
+    paquetes = []
+    si tiene_llave(datos, "paquetes") { paquetes = datos["paquetes"] }
+    si largo(paquetes) == 0 {
+        estado("Aún no hay paquetes publicados", "El índice está vacío. El primero puede ser el tuyo: brakvo publicar.", falso)
+        documento.texto(contador, "")
+        retorna
+    }
+    pintar(documento.valor(buscador))
+}
+
+funcion fallo(mensaje) {
+    paquetes = []
+    documento.texto(contador, "")
+    estado("No pude leer el índice", "Puede que el repo del índice todavía no exista o que no haya internet. El comando funciona igual: brakvo instalar usuario/paquete.", verdadero)
+}
+
+funcion cargar() {
+    estado("Cargando el índice…", "Un segundo.", falso)
+    documento.texto(contador, "")
+    red.obtener_json(INDICE, funcion(datos) { recibir(datos) }, funcion(mensaje) { fallo(mensaje) })
+}
+
+// ---------- la página ----------
+
+funcion encabezado(raiz) {
+    sea atras = crear("a", "atras", "← Atrás")
+    documento.atributo(atras, "href", "../inicio.html")
+    documento.agregar(raiz, atras)
+
+    sea logo = crear("a", "logo", "")
+    documento.atributo(logo, "href", "../inicio.html")
+    documento.atributo(logo, "aria-label", "Brakvo")
+    documento.agregar(logo, crear("span", "logo-b", "B"))
+    documento.agregar(raiz, logo)
+
+    documento.agregar(raiz, crear("h1", "", "Paquetes de Brakvo"))
+    documento.agregar(raiz, crear("p", "lema", "El ecosistema se construye entre todos."))
+    documento.agregar(raiz, crear("p", "sub", "Cada paquete es un repo público de GitHub con su brakvo-paquete.json. Sin servidores, sin cuentas, sin pagar nada: el almacén es GitHub. Esta página está escrita en Brakvo."))
+}
+
+funcion seccion_buscar(raiz) {
+    sea caja = seccion("")
+    sea titulo = crear("h2", "", "🔎 Buscar paquetes ")
+    contador = crear("span", "oro", "")
+    documento.agregar(titulo, contador)
+    documento.agregar(caja, titulo)
+
+    buscador = crear("input", "", "")
+    documento.atributo(buscador, "type", "search")
+    documento.atributo(buscador, "placeholder", "Buscar por nombre, descripción o palabra… ej. dados, juego, 3d")
+    documento.atributo(buscador, "aria-label", "Buscar paquetes")
+    documento.atributo(buscador, "autocomplete", "off")
+    documento.escuchar(buscador, "entrada", funcion(e) { pintar(campo(e, "valor", "")) })
+    documento.agregar(caja, buscador)
+
+    lista = crear("div", "grid", "")
+    documento.agregar(caja, lista)
+    documento.agregar(raiz, caja)
+}
+
+funcion seccion_instalar(raiz) {
+    sea caja = seccion("🚀 Instalar en 2 pasos")
+    sea fila = fila_de_pasos()
+    paso(fila, "1 · Copia el comando", "Cada tarjeta trae su brakvo instalar usuario/paquete con botón de copiar.")
+    sea dos = paso(fila, "2 · Úsalo en tu programa", "Se instala dentro del proyecto, en brakvo_paquetes/, y se importa así:")
+    documento.agregar(dos, caja_de_comando("usar \"usuario/paquete\""))
+    paso(fila, "Al compilar", "El paquete viaja dentro del binario: corre sin Brakvo, sin Go y sin la carpeta de paquetes al lado.")
+    documento.agregar(caja, fila)
+    documento.agregar(raiz, caja)
+}
+
+funcion seccion_publicar(raiz) {
+    sea caja = seccion("📦 Publica el tuyo")
+    sea fila = fila_de_pasos()
+    sea uno = paso(fila, "1 · Arma el paquete", "Un repo público con brakvo-paquete.json y tus archivos .brakvo.")
+    documento.agregar(uno, caja_de_comando("brakvo publicar"))
+    sea dos = paso(fila, "2 · Mándalo al índice", "Con tu token de GitHub abre el alta en el índice central.")
+    documento.agregar(dos, caja_de_comando("brakvo publicar --enviar --token TU_TOKEN"))
+    sea tres = paso(fila, "3 · Aparece aquí", "El índice es un indice.json público. Reglas y formato en docs/paquetes.md del repo de Brakvo.")
+    sea enlace = crear("a", "", "docs/paquetes.md")
+    documento.atributo(enlace, "href", "https://github.com/shaseypr/Brakvo/blob/main/docs/paquetes.md")
+    documento.estilo(enlace, "color", "#35d3ff")
+    documento.agregar(tres, enlace)
+    documento.agregar(caja, fila)
+    documento.agregar(raiz, caja)
+}
+
+funcion pie(raiz) {
+    sea caja = crear("footer", "", "")
+    documento.agregar(caja, crear("p", "", "Costo $0: el almacén es GitHub. Hecho en Juncos, Puerto Rico. Buscador, tarjetas y botones escritos en Brakvo."))
+    sea enlaces = crear("p", "", "")
+    documento.agregar(enlaces, crear("span", "", "Brakvo 0.4 · "))
+    sea codigo = crear("a", "", "Código")
+    documento.atributo(codigo, "href", "https://github.com/shaseypr/Brakvo")
+    documento.agregar(enlaces, codigo)
+    documento.agregar(caja, enlaces)
+    documento.agregar(raiz, caja)
+}
+
+arrancar(funcion(raiz) {
+    encabezado(raiz)
+    seccion_buscar(raiz)
+    seccion_instalar(raiz)
+    seccion_publicar(raiz)
+    pie(raiz)
+    cargar()
+})

@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"io"
 	"math"
+	"os"
 	"reflect"
 	"sort"
 	"strconv"
@@ -4020,13 +4021,34 @@ func (in *interp) call(fn any, args []any, p pos) (result any, err error) {
 
 // ---------- Entry points ----------
 
+// maxPasosPorDefecto es el tope de pasos del intérprete: 10 millones.
+// Protege al que corre un .brakvo ajeno de un bucle infinito. Se puede
+// subir con BRAKVO_MAX_PASOS o con --max-pasos N (el default no cambia).
+const maxPasosPorDefecto = 10_000_000
+
+// maxPasosAmbiente lee el tope de pasos del entorno. Sin variable, o con
+// un valor inválido, devuelve el de siempre (nunca deja el intérprete sin
+// tope por un error de tipeo).
+func maxPasosAmbiente() int {
+	s := strings.TrimSpace(os.Getenv("BRAKVO_MAX_PASOS"))
+	if s == "" {
+		return maxPasosPorDefecto
+	}
+	n, err := strconv.Atoi(s)
+	if err != nil || n <= 0 {
+		return maxPasosPorDefecto
+	}
+	return n
+}
+
 func newInterp(prog *program, out, errOut io.Writer) *interp {
 	return newInterpCaps(prog, out, errOut, capabilities{})
 }
 
 func newInterpCaps(prog *program, out, errOut io.Writer, caps capabilities) *interp {
 	muSalida := &sync.Mutex{}
-	in := &interp{out: &escritorSeguro{out, muSalida}, errOut: &escritorSeguro{errOut, muSalida}, prog: prog, maxSteps: 10_000_000, proximoLento: 10_000_001, caps: caps,
+		tope := maxPasosAmbiente()
+	in := &interp{out: &escritorSeguro{out, muSalida}, errOut: &escritorSeguro{errOut, muSalida}, prog: prog, maxSteps: tope, proximoLento: tope + 1, caps: caps,
 		baseDir: caps.baseDir, bundle: caps.bundle}
 	if caps.baseFile != "" {
 		// El archivo principal cuenta en la pila: importarse a sí mismo

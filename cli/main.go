@@ -46,6 +46,8 @@ Capacidades (apagadas por defecto; sin flag, archivos/http/bd/ui fallan):
   --permitir-red                  http.obtener/publicar (sin IPs privadas)
   --permitir-red-local            además localhost y http.servidor (127.0.0.1)
   --permitir-ui                   ui.servir página local segura
+  --max-pasos N                   sube el tope de pasos del intérprete
+                                  (10,000,000 por defecto; también BRAKVO_MAX_PASOS)
 
 Módulos: usar "matematicas", "dinero" · usar "aleatorio" como azar ·
   usar "./mi_modulo.brakvo" (local, confinado a la carpeta del programa).
@@ -84,6 +86,8 @@ Capabilities (off by default; without a flag files/http/db/ui fail):
   --allow-network           http.get/post (no private IPs)
   --allow-local-network     plus localhost and http.server (127.0.0.1)
   --allow-ui                ui.serve safe local page
+  --max-steps N             raise the interpreter step limit
+                            (10,000,000 by default; also BRAKVO_MAX_PASOS)
 
 Modules: use "math", "money" · use "random" as rand ·
   use "./my_module.brakvo" (local, confined to the program folder).

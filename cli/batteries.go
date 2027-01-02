@@ -80,6 +80,16 @@ func parseCaps(args []string) (capabilities, []string, error) {
 			os.Setenv("BRAKVO_LIENZO_CUADRO", strings.TrimPrefix(a, "--cuadro="))
 		case strings.HasPrefix(a, "--frame="):
 			os.Setenv("BRAKVO_LIENZO_CUADRO", strings.TrimPrefix(a, "--frame="))
+		case a == "--max-pasos" || a == "--max-steps":
+			if i+1 >= len(args) {
+				return caps, nil, fmt.Errorf("%s", lang("falta el número tras --max-pasos", "missing number after --max-steps"))
+			}
+			i++
+			os.Setenv("BRAKVO_MAX_PASOS", args[i])
+		case strings.HasPrefix(a, "--max-pasos="):
+			os.Setenv("BRAKVO_MAX_PASOS", strings.TrimPrefix(a, "--max-pasos="))
+		case strings.HasPrefix(a, "--max-steps="):
+			os.Setenv("BRAKVO_MAX_PASOS", strings.TrimPrefix(a, "--max-steps="))
 		default:
 			rest = append(rest, a)
 		}

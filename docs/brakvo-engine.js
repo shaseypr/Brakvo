@@ -1,5 +1,5 @@
 /* Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.
-   © 2026 Israel Requena Arzuaga. Todos los derechos reservados. Licencia Propietaria Brakvo.
+   © 2026 Israel Requena Arzuaga. Licencia MIT.
    Engine compartido: playground web (docs/index.html) y Brakvo Cloud (cloud/worker.mjs).
    Sandbox puro: sin red, sin archivos, sin shell, sin eval de texto del usuario
    (el compilador genera JS solo desde el AST, nombres renombrados). */

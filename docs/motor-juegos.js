@@ -1,7 +1,7 @@
 /* Brakvo Juegos — motor 3D potente pero liviano.
    Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico.
    Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.
-   © 2026 Israel Requena Arzuaga. Todos los derechos reservados. Licencia Propietaria Brakvo.
+   © 2026 Israel Requena Arzuaga. Licencia MIT.
    Motor WebGL propio, sin librerías ni CDN: shaders, luz, niebla, cielo,
    objetos procedurales, partículas, cámara, física simple, entrada y sonido.
    API en español: var juego = BrakvoJuegos.crear(canvas);

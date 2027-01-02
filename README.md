@@ -5,7 +5,7 @@
 **Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.**
 
 Propietario/Dueño: Israel Requena Arzuaga.
-© 2026 Israel Requena Arzuaga. Todos los derechos reservados. Licencia propietaria Brakvo desde v0.4 (ver [LICENSE](LICENSE), [NOTICE.md](NOTICE.md) y [TRADEMARK.md](TRADEMARK.md)).
+© 2026 Israel Requena Arzuaga. Licencia **MIT** desde el 1 de enero de 2027: código abierto, úsalo, modifícalo y compártelo (ver [LICENSE](LICENSE), [NOTICE.md](NOTICE.md) y [TRADEMARK.md](TRADEMARK.md)).
 
 **0.4.0-dev.4 — compila nativo/WASM, baterías seguras, segun y estructuras.**
 Brakvo ejecuta y compila programas `.brakvo` con su propio lexer, parser e
@@ -151,7 +151,7 @@ programas hechos en Brakvo. Las apps y empresas pagan
 por Brakvo Cloud (ejecuciones en sandbox seguro, ya en producción con compra 100% automática por PayPal: 10,000 por $10 o 100,000 por $50, clave entregada sola al confirmar el pago; WhatsApp 787 914 8153 solo soporte),
 soporte, plan Pro/Empresa y licencia comercial. Precios:
 https://brakvo.pages.dev/precios.html — el código fuente de Brakvo
-sigue bajo licencia propietaria de su dueño (ver abajo).
+es libre y abierto bajo licencia MIT desde el 1 de enero de 2027 (ver abajo).
 
 ## Comunidad
 
@@ -167,8 +167,8 @@ sigue bajo licencia propietaria de su dueño (ver abajo).
   [plantilla de idea](https://github.com/shaseypr/Brakvo/issues/new?template=idea.yml) ·
   [temas abiertos](https://github.com/shaseypr/Brakvo/issues)
 - **Cómo aportar:** [CONTRIBUTING.md](CONTRIBUTING.md) — ejemplos,
-  documentación y retos bienvenidos; el núcleo es propietario y no se forkea
-  sin permiso de su dueño. Conducta: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+  documentación y retos bienvenidos; el código es MIT, así que también puedes
+  forkearlo y mandar cambios. Conducta: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 - **Aprende gratis:** https://brakvo.pages.dev/aprende.html ·
   **Juegos:** https://brakvo.pages.dev/juegos.html ·
   **Descargar:** https://brakvo.pages.dev/descargar.html ·
@@ -213,14 +213,12 @@ sigue bajo licencia propietaria de su dueño (ver abajo).
 
 ## Propiedad y licencias
 
-El código original de Brakvo es de su dueño, **Israel Requena Arzuaga, de
-Juncos, Puerto Rico**, bajo la **Licencia Propietaria Brakvo** desde
-v0.4.0-dev.1: gratis usar binarios oficiales/playground y escribir, ejecutar
-y vender programas propios escritos EN Brakvo (incluidos compilados con el
-runtime embebido); prohibido sin permiso escrito copiar, modificar,
-redistribuir o bifurcar el código fuente, o crear un lenguaje derivado de él.
-Las versiones v0.2/v0.3 publicadas bajo MIT siguen bajo MIT para esas
-versiones. El material legado de Blood conserva sus avisos MIT de terceros.
+El código de Brakvo es de **Israel Requena Arzuaga, de Juncos, Puerto
+Rico**, y se publica bajo la **licencia MIT** desde el 1 de enero de 2027
+(ver [LICENSE](LICENSE)): puedes usarlo, copiarlo, modificarlo, fusionarlo,
+publicarlo, distribuirlo, sublicenciarlo y venderlo, conservando el aviso de
+copyright y el texto de la licencia. Es el mismo espíritu con el que las
+versiones v0.2/v0.3 se publicaron bajo MIT. El material legado de Blood conserva sus avisos MIT de terceros.
 Ver [LICENSE](LICENSE), [NOTICE.md](NOTICE.md), [TRADEMARK.md](TRADEMARK.md)
 y [licenses/](licenses/).
 

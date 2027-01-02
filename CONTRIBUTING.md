@@ -11,14 +11,15 @@ documentación y compartir proyectos hechos en Brakvo.
 
 ## Nota honesta sobre la licencia
 
-Brakvo es **software propietario** desde v0.4 (ver [LICENSE](LICENSE),
-[NOTICE.md](NOTICE.md) y [TRADEMARK.md](TRADEMARK.md)). En resumen:
+Brakvo es **software libre bajo licencia MIT** desde el 1 de enero de 2027
+(ver [LICENSE](LICENSE), [NOTICE.md](NOTICE.md) y [TRADEMARK.md](TRADEMARK.md)).
+En resumen:
 
 - Puedes usar gratis los binarios oficiales y el playground, y escribir,
   ejecutar y vender **tus propios programas hechos en Brakvo**.
-- **El núcleo de Brakvo no se forkea ni se redistribuye sin permiso escrito
-  de su dueño.** No copies el código fuente para crear otro lenguaje o una
-  versión derivada.
+- **El código es abierto:** puedes copiarlo, forkearlo, modificarlo y
+  redistribuirlo bajo los términos de la licencia MIT, conservando el aviso
+  de copyright y el texto de la licencia.
 - Las contribuciones de **ejemplos, documentación, retos, traducciones y
   proyectos de la comunidad** son bienvenidas. Al enviarlas por este
   repositorio aceptas que se publiquen en el proyecto Brakvo con tu crédito,

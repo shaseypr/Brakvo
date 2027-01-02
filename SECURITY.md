@@ -59,7 +59,7 @@ favor da un tiempo razonable para corregir antes de divulgar públicamente.
 
 ## Licencia y autoría
 
-Desde v0.4.0-dev.1 Brakvo es software propietario de Israel Requena
-Arzuaga, de Juncos, Puerto Rico (© 2026, todos los derechos reservados;
-ver LICENSE y TRADEMARK.md). Reportar vulnerabilidades no concede derechos
-sobre el código fuente. Las versiones v0.2/v0.3 bajo MIT siguen bajo MIT.
+Brakvo es software libre bajo licencia MIT (© 2026 Israel Requena
+Arzuaga, de Juncos, Puerto Rico; ver LICENSE y TRADEMARK.md) desde el 1 de
+enero de 2027. Reportar vulnerabilidades se agradece y se acredita si lo
+pides.

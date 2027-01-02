@@ -29,5 +29,5 @@ ante la USPTO ni otra oficina. No se afirma registro alguno.
 - Quitar la atribución de origen: «Brakvo — lenguaje súper seguro creado en
   Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.»
 
-La licencia del código está en [LICENSE](LICENSE) (propietaria desde
-v0.4.0-dev.1) y la propiedad en [NOTICE.md](NOTICE.md).
+La licencia del código está en [LICENSE](LICENSE) (MIT desde el 1 de enero
+de 2027) y los avisos en [NOTICE.md](NOTICE.md).

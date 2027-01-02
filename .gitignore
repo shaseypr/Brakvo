@@ -8,3 +8,7 @@
 
 # Contenido generado de la Tienda (se regenera al desplegar)
 cloud/tienda-contenido.mjs
+
+# copias que genera npm/sincronizar-licencia.js al empaquetar
+npm/LICENSE
+npm/NOTICE.md

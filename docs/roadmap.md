@@ -26,7 +26,8 @@
 - Transpilador AST→Go/máquina propio: binarios livianos y velocidad real
   (hoy el nativo embebe el runtime intérprete, ~8 MB, rinde parecido).
 - Adaptador SQLite real además del almacén `bd.*` propio.
-- Imports entre archivos/módulos y gestor de paquetes, sin romper el sandbox.
+- Índice central de paquetes y altas de terceros (el gestor ya existe:
+  `brakvo instalar`, `brakvo publicar`; ver [paquetes.md](paquetes.md)).
 - Enumeraciones con semántica completa; tipos más estrictos opcionales.
 - Publicar la extensión VS Code al marketplace y binarios firmados.
 

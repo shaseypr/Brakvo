@@ -8,7 +8,7 @@
    Uso: node generar-ejemplos-ia.mjs
    Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico.
    Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.
-   © 2026 Israel Requena Arzuaga. Todos los derechos reservados. */
+   © 2026 Israel Requena Arzuaga. Licencia MIT (ver LICENSE). */
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
@@ -21,7 +21,7 @@ vm.runInNewContext(readFileSync(join(raiz, 'docs/brakvo-engine.js'), 'utf8'), ct
 const run = ctx.BrakvoPlayground.runBrakvo;
 
 const SITIO = 'https://brakvo.pages.dev';
-const ATRIBUCION = 'Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico. © 2026 Israel Requena Arzuaga. Todos los derechos reservados.';
+const ATRIBUCION = 'Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico. © 2026 Israel Requena Arzuaga. Licencia MIT (ver LICENSE).';
 
 // Cada ejemplo: prompt natural (como lo pediría una persona a una IA) y el
 // código Brakvo correcto. La salida NO se escribe a mano: se captura
@@ -831,7 +831,7 @@ const indice = {
   nombre: 'Ejemplos Brakvo verificados',
   descripcion: 'Corpus público de ejemplos Brakvo ejecutados y verificados en el motor real, pa que humanos e IA aprendan el lenguaje con código correcto. Sin spam: publicación oficial enlazada desde llms.txt y el sitemap.',
   dueno: 'Israel Requena Arzuaga, de Juncos, Puerto Rico',
-  copyright: '© 2026 Israel Requena Arzuaga. Todos los derechos reservados.',
+  copyright: '© 2026 Israel Requena Arzuaga. Licencia MIT (ver LICENSE).',
   licencia: 'Programas de ejemplo escritos EN Brakvo: úsalos, cópialos y véndelos en tus programas Brakvo. El código fuente del lenguaje es abierto bajo licencia MIT.',
   generado: '2026-12-27',
   total: EJEMPLOS.length,

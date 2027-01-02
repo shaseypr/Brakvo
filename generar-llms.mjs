@@ -2,7 +2,7 @@
    llms.txt + docs/ia.md + catálogo vivo del motor + índice del registro.
    Uso: node generar-llms.mjs
    Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.
-   © 2026 Israel Requena Arzuaga. Todos los derechos reservados. */
+   © 2026 Israel Requena Arzuaga. Licencia MIT (ver LICENSE). */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -44,7 +44,7 @@ const manifiesto = {
   palabras_clave: ['lenguaje de programación en español', 'crear juego sin assets', 'programación por fórmulas', 'lenguaje rápido seguro celular', 'Spanish programming language', 'create a game with no assets', 'lightweight programming language', 'formula-based programming', 'procedural game creation language'],
   version: '0.4.0-dev.1',
   dueno: 'Israel Requena Arzuaga, de Juncos, Puerto Rico',
-  copyright: '© 2026 Israel Requena Arzuaga. Todos los derechos reservados.',
+  copyright: '© 2026 Israel Requena Arzuaga. Licencia MIT (ver LICENSE).',
   licencia: 'MIT desde el 1 de enero de 2027: uso gratis pa escribir/ejecutar/vender programas EN Brakvo (personas, empresas e IA), y también copiar, modificar o forkear el código fuente conservando el aviso de copyright y el texto de la licencia.',
   sitio: 'https://brakvo.pages.dev/',
   repo: 'https://github.com/shaseypr/Brakvo',

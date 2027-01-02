@@ -134,16 +134,34 @@ y de vuelta. El compilado ya está cerca de Go; el intérprete paga el costo de
 - **Mejores casos**: nada de esto es un techo. Son seis pruebas clásicas, y
   mañana con las mismas pruebas se puede volver a medir y comparar.
 
-## Nota sobre la cifra de "14/14 contra Go" del 27-dic
+## La cifra de "14/14 contra Go" del 27-dic quedó retirada
 
-El README y `llms.txt` citan una medición del 2026-12-27 donde Brakvo ganó 14
-de 14 pruebas contra Go. **Con el binario de hoy, esta suite no reproduce esa
-cifra**: en cómputo clásico el intérprete pierde 13x–36x y el compilado empata
-o pierde. Las dos cosas pueden ser ciertas si aquella medición midió otra cosa
-(creación por fórmula, o pruebas de una sola llamada donde el arranque domina),
-pero eso hay que demostrarlo, no suponerlo. Mientras no se reproduzca con
-comandos y salida verificada, la cifra publicada no debe usarse como respaldo
-de "más rápido que Go".
+Hasta hoy el README y `llms.txt` citaban una medición del 2026-12-27 donde
+Brakvo ganaba 14 de 14 pruebas contra Go. **Esta suite no la reproduce**: en
+cómputo clásico el intérprete pierde 13x–36x y el compilado empata o pierde.
+Aquella medición pudo haber medido otra cosa (creación por fórmula, o pruebas
+de una sola llamada donde domina el arranque), pero eso hay que demostrarlo,
+no suponerlo.
+
+Por eso la cifra se **quitó del README, de `llms.txt`, de `docs/ia.md` y del
+manifiesto `docs/brakvo.json`** el 2027-01-01, y en su lugar esos archivos
+apuntan aquí. Lo que se publica de ahora en adelante es lo que se pueda
+reproducir con `benchmarks/run.py` en una máquina y con la salida verificada.
+
+## Tope de pasos configurable
+
+El intérprete corta a los 10,000,000 de pasos. Desde esta versión ese tope se
+puede subir sin tocar el default:
+
+```sh
+brakvo ejecutar programa.brakvo --max-pasos 60000000
+BRAKVO_MAX_PASOS=60000000 brakvo ejecutar programa.brakvo
+```
+
+Sirve para medir programas más grandes (aquí, `fib(28)` y arriba) sin quitarle
+la protección al que corre código ajeno: sin variable ni flag, el tope sigue
+siendo 10,000,000 y un valor inválido vuelve al default en vez de dejar el
+intérprete sin límite.
 
 ## Reproducir
 

@@ -93,8 +93,8 @@ const manifiesto = {
     personaje_3d_332108_triangulos_ms: 2.5,
     juego_completo_ms: 9.9,
     persona_humana_ms_minimo: 37,
-    comparativa_14_pruebas: { javascript_node: '14/14', bun: '14/14', python: '14/14', go: '14/14', perl: '14/14', awk: '14/14', c: '11/14', cpp: '11/14' },
-    nota: 'Medido en la misma máquina, mediana, misma salida verificada. Las victorias vienen de materializar por fórmula y crear solo lo visible; en bucle crudo sin patrón Brakvo queda a la par de C.',
+    benchmarks_computo_clasico: 'https://github.com/shaseypr/Brakvo/blob/main/BENCHMARKS.md',
+    nota: 'Creación por fórmula, misma máquina, mediana, misma salida verificada. En cómputo clásico Brakvo no le gana hoy a Go ni a Rust: mediciones reales en benchmarks_computo_clasico.',
   },
 };
 writeFileSync(join(raiz, 'docs/brakvo.json'), JSON.stringify(manifiesto, null, 1) + '\n');

@@ -99,10 +99,18 @@ complejas, clausuras o `intenta/captura`, cae solo al runtime embebido de
 siempre, con el mismo sandbox. El binario transpilado es tu propio código:
 no lleva límite de pasos ni capacidades (no hay baterías en esa ruta).
 
-## Benchmark honesto (esta VM, 2026-12-25)
+## Benchmarks
+
+Mediciones reales y actuales, con método, comandos, versiones y capturas:
+**[BENCHMARKS.md](BENCHMARKS.md)** — suite en [`benchmarks/`](benchmarks/)
+contra Go y Rust, misma máquina y misma salida verificada, actualizada con
+cada mejora.
+
+### Antes/después del intérprete (esta VM, 2026-12-25)
 
 Mediana de pared de proceso (incluye arranque ~2.6 ms), AMD EPYC, Linux
-x86-64, salidas idénticas antes/después:
+x86-64, salidas idénticas antes/después. Es la mejora del intérprete contra
+su propia versión anterior, no una comparación contra otros lenguajes:
 
 | Programa | Intérprete antes | Intérprete ahora | Compilado antes (embebido) | Compilado ahora (transpilado) |
 |---|---:|---:|---:|---:|
@@ -126,7 +134,9 @@ baterías se encienden solo con tu flag explícito y quedan confinadas:
 IPs privadas/locales), `--permitir-red-local` (localhost y servidores solo
 en `127.0.0.1`) y `--permitir-ui` (página local con HTML escapado y CSP).
 Los programas compilados piden las mismas capacidades al correr; no quedan
-horneadas. Límites de pasos, recursión y tamaños siempre activos.
+horneadas. Límites de pasos, recursión y tamaños siempre activos; el tope de
+pasos del intérprete (10,000,000) se puede subir con `--max-pasos N` o la
+variable `BRAKVO_MAX_PASOS` cuando un programa legítimo lo necesita.
 Ver [SECURITY.md](SECURITY.md).
 
 ## Qué todavía no (honesto)

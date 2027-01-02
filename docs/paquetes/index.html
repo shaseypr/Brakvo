@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paquetes de Brakvo — el ecosistema se construye entre todos</title>
+<meta name="description" content="Paquetes de la comunidad de Brakvo: busca, copia el comando y listo. El almacén es GitHub, costo $0. Publica el tuyo y aparece aquí.">
+<meta name="theme-color" content="#07182b">
+<style>
+:root{--bg:#07182b;--panel:#0d2440;--tarjeta:#081c34;--text:#f2f7ff;--muted:#b9d6ee;--accent:#35d3ff;--gold:#f5b921;--green:#22c55e;--line:#1d4d79}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#07182b,#030910);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(980px,calc(100% - 24px));margin:auto;padding:16px 0 40px}
+.logo{display:block;margin:0 auto;width:96px}
+.logo img{width:96px;height:96px;object-fit:contain}
+h1{text-align:center;margin:6px 0 2px;font-size:clamp(1.6rem,5vw,2.4rem)}
+.lema{text-align:center;color:var(--green);font-weight:800;margin:0 0 6px}
+.sub{text-align:center;color:var(--muted);margin:0 auto 4px;max-width:62ch}
+.atras{color:var(--accent);font-weight:700;text-decoration:none}
+section{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:16px}
+h2{margin:0 0 10px;font-size:1.2rem}
+code{background:#04101f;border-radius:6px;padding:1px 6px;color:#9be7ff;font-size:.95em}
+.muted{color:var(--muted)}.oro{color:var(--gold);font-weight:800}.verde{color:var(--green);font-weight:800}
+input[type=search]{width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:#04101f;color:var(--text);font:inherit;margin:2px 0 4px}
+input[type=search]:focus{outline:2px solid var(--green);outline-offset:1px}
+.grid.sin-grid{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:14px}
+.tarjeta{background:var(--tarjeta);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.tarjeta .fila{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tarjeta b{font-size:1.06rem;word-break:break-word}
+.tarjeta p{margin:0;color:var(--muted);font-size:.95rem}
+.chip{display:inline-block;border-radius:999px;padding:1px 9px;font-size:.78rem;font-weight:800;background:#14532d;color:#bbf7d0;white-space:nowrap}
+.chip.lic{background:#3b2f08;color:#fde68a}
+.comando{display:flex;align-items:center;gap:8px;background:#04101f;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-top:auto}
+.comando code{background:none;padding:0;color:#d8f3ff;flex:1;overflow-wrap:anywhere;font-size:.86rem}
+button{background:var(--green);color:#04230f;border:0;border-radius:10px;padding:9px 14px;font-weight:900;font:inherit;cursor:pointer}
+button:hover{filter:brightness(1.08)}
+button.copiado{background:var(--gold);color:#231600}
+button.sec{background:var(--panel);color:var(--accent);border:1px solid var(--line)}
+button.sec:hover{filter:none;border-color:var(--accent)}
+.pie{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.82rem;color:var(--muted)}
+.pie a{color:var(--accent);text-decoration:none}
+.pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.paso{background:var(--tarjeta);border:1px solid var(--line);border-radius:14px;padding:12px}
+.paso b{display:block;margin-bottom:6px}
+.estado{text-align:center;padding:22px 10px;color:var(--muted)}
+.estado b{display:block;color:var(--text);font-size:1.05rem;margin-bottom:6px}
+footer{text-align:center;color:var(--muted);margin-top:22px;font-size:.9rem}
+footer a{color:var(--accent);text-decoration:none}
+@media (max-width:520px){section{padding:14px}.comando{flex-wrap:wrap}}
+</style>
+<link rel="canonical" href="https://brakvo.pages.dev/paquetes/">
+<meta property="og:title" content="Paquetes de Brakvo">
+<meta property="og:description" content="Paquetes de la comunidad de Brakvo: busca, copia el comando y listo. Publica el tuyo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://brakvo.pages.dev/paquetes/">
+<meta property="og:image" content="https://brakvo.pages.dev/logo.png">
+<meta name="twitter:card" content="summary">
+</head>
+<body>
+<main>
+<a class="atras" href="../inicio.html">← Atrás</a>
+<a class="logo" href="../inicio.html" aria-label="Brakvo">
+<svg viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="Brakvo">
+  <rect x="4" y="4" width="88" height="88" rx="24" fill="#0d2440" stroke="#22c55e" stroke-width="3"/>
+  <path d="M30 24h20c9 0 15 5 15 13 0 6-3 10-8 12 6 2 10 7 10 14 0 10-7 17-18 17H30z" fill="#22c55e"/>
+  <path d="M42 34v12h8c4 0 6-2 6-6s-2-6-6-6zm0 22v14h9c5 0 8-3 8-7s-3-7-8-7z" fill="#07182b"/>
+</svg>
+</a>
+<h1>Paquetes de Brakvo</h1>
+<p class="lema">El ecosistema se construye entre todos.</p>
+<p class="sub">Cada paquete es un repo público de GitHub con su <code>brakvo-paquete.json</code>. Sin servidores, sin cuentas, sin pagar nada: el almacén es GitHub.</p>
+
+<section>
+<h2>🔎 Buscar paquetes <span id="conteo" class="oro"></span></h2>
+<input id="buscar" type="search" placeholder="Buscar por nombre, descripción o palabra… ej. dados, juego, 3d" autocomplete="off" spellcheck="false" aria-label="Buscar paquetes">
+<div id="lista" class="grid" aria-live="polite">
+  <div class="estado"><b>Cargando el índice…</b><span class="muted">Un segundo.</span></div>
+</div>
+</section>
+
+<section>
+<h2>🚀 Instalar en 2 pasos</h2>
+<div class="pasos">
+  <div class="paso"><b>1 · Copia el comando</b><p class="muted">Cada tarjeta trae su <code>brakvo instalar usuario/paquete</code> con botón de copiar.</p></div>
+  <div class="paso"><b>2 · Úsalo en tu programa</b><p class="muted">Se instala dentro del proyecto, en <code>brakvo_paquetes/</code>, y se importa así:</p>
+    <div class="comando"><code>usar "usuario/paquete"</code><button data-copiar="usar &quot;usuario/paquete&quot;">Copiar</button></div>
+  </div>
+  <div class="paso"><b>Al compilar</b><p class="muted">El paquete viaja dentro del binario: corre sin Brakvo, sin Go y sin la carpeta de paquetes al lado.</p></div>
+</div>
+</section>
+
+<section>
+<h2>📦 Publica el tuyo</h2>
+<div class="pasos">
+  <div class="paso"><b>1 · Arma el paquete</b><p class="muted">Un repo público con <code>brakvo-paquete.json</code> y tus archivos <code>.brakvo</code>.</p>
+    <div class="comando"><code>brakvo publicar</code><button data-copiar="brakvo publicar">Copiar</button></div>
+  </div>
+  <div class="paso"><b>2 · Mándalo al índice</b><p class="muted">Con tu token de GitHub abre el alta en el índice central.</p>
+    <div class="comando"><code>brakvo publicar --enviar --token TU_TOKEN</code><button data-copiar="brakvo publicar --enviar --token TU_TOKEN">Copiar</button></div>
+  </div>
+  <div class="paso"><b>3 · Aparece aquí</b><p class="muted">El índice es un <code>indice.json</code> público. Reglas y formato: <a href="https://github.com/shaseypr/Brakvo/blob/main/docs/paquetes.md" style="color:var(--accent)">docs/paquetes.md</a>.</p></div>
+</div>
+</section>
+
+<footer>
+  <p>Costo $0: el almacén es GitHub. Hecho en Juncos, Puerto Rico.</p>
+  <p><a href="../inicio.html">Inicio</a> · <a href="https://github.com/shaseypr/Brakvo/blob/main/docs/paquetes.md">Cómo publicar</a> · <a href="https://github.com/shaseypr/Brakvo">Código</a></p>
+</footer>
+</main>
+<script>
+// Índice central: un JSON estático en GitHub. Se puede apuntar a otro con
+// ?indice=https://... (para espejos o pruebas).
+const INDICE = "https://raw.githubusercontent.com/shaseypr/brakvo-paquetes/main/indice.json";
+const porParametro = new URLSearchParams(location.search).get("indice");
+const URL_INDICE = porParametro || INDICE;
+
+const lista = document.getElementById("lista");
+const conteo = document.getElementById("conteo");
+const buscador = document.getElementById("buscar");
+let paquetes = [];
+
+function texto(valor, max) {
+  if (typeof valor !== "string") return "";
+  const limpio = valor.trim();
+  return limpio.length > (max || 400) ? limpio.slice(0, max || 400) + "…" : limpio;
+}
+
+function nombrePaquete(p) {
+  const usuario = texto(p.usuario, 64);
+  const nombre = texto(p.nombre, 64);
+  if (!usuario || !nombre) return "";
+  return usuario + "/" + nombre;
+}
+
+function copiar(dato, boton) {
+  const escribir = async () => {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(dato);
+      return;
+    }
+    const area = document.createElement("textarea");
+    area.value = dato;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.top = "-1000px";
+    document.body.appendChild(area);
+    area.select();
+    document.execCommand("copy");
+    area.remove();
+  };
+  escribir().then(() => {
+    const antes = boton.textContent;
+    boton.textContent = "¡Copiado!";
+    boton.classList.add("copiado");
+    setTimeout(() => {
+      boton.textContent = antes;
+      boton.classList.remove("copiado");
+    }, 1400);
+  }).catch(() => {
+    boton.textContent = "Copia a mano";
+  });
+}
+
+function tarjeta(p) {
+  const id = nombrePaquete(p);
+  const comando = "brakvo instalar " + id;
+  const art = document.createElement("article");
+  art.className = "tarjeta";
+
+  const fila = document.createElement("div");
+  fila.className = "fila";
+  const titulo = document.createElement("b");
+  titulo.textContent = id;
+  const version = document.createElement("span");
+  version.className = "chip";
+  version.textContent = "v" + (texto(p.version, 24) || "0.0.0");
+  fila.append(titulo, version);
+
+  const desc = document.createElement("p");
+  desc.textContent = texto(p.descripcion, 220) || texto(p.description, 220) || "Sin descripción todavía.";
+
+  const caja = document.createElement("div");
+  caja.className = "comando";
+  const codigo = document.createElement("code");
+  codigo.textContent = comando;
+  const boton = document.createElement("button");
+  boton.type = "button";
+  boton.textContent = "Copiar";
+  boton.setAttribute("aria-label", "Copiar el comando para instalar " + id);
+  boton.addEventListener("click", () => copiar(comando, boton));
+  caja.append(codigo, boton);
+
+  const pie = document.createElement("div");
+  pie.className = "pie";
+  const lic = document.createElement("span");
+  lic.className = "chip lic";
+  lic.textContent = texto(p.licencia, 24) || "sin licencia";
+  pie.append(lic);
+  const repo = texto(p.repo, 300);
+  if (/^https:\/\/github\.com\//i.test(repo)) {
+    const enlace = document.createElement("a");
+    enlace.href = repo;
+    enlace.textContent = "repo ↗";
+    enlace.rel = "noopener noreferrer";
+    enlace.target = "_blank";
+    pie.append(enlace);
+  }
+
+  art.append(fila, desc, caja, pie);
+  return art;
+}
+
+function estado(titulo, detalle, conBoton) {
+  lista.textContent = "";
+  lista.classList.add("sin-grid");
+  const caja = document.createElement("div");
+  caja.className = "estado";
+  const b = document.createElement("b");
+  b.textContent = titulo;
+  const s = document.createElement("span");
+  s.className = "muted";
+  s.textContent = detalle;
+  caja.append(b, s);
+  if (conBoton) {
+    const boton = document.createElement("button");
+    boton.className = "sec";
+    boton.type = "button";
+    boton.textContent = "Reintentar";
+    boton.style.marginTop = "10px";
+    boton.addEventListener("click", cargar);
+    caja.append(document.createElement("br"), boton);
+  }
+  lista.append(caja);
+}
+
+function pintar(filtro) {
+  const q = (filtro || "").toLowerCase().trim();
+  lista.textContent = "";
+  lista.classList.remove("sin-grid");
+  const vistos = paquetes.filter((p) => {
+    if (!q) return true;
+    const palabras = Array.isArray(p.palabras) ? p.palabras.join(" ") : "";
+    return (nombrePaquete(p) + " " + texto(p.descripcion, 400) + " " + texto(p.description, 400) + " " + palabras).toLowerCase().includes(q);
+  });
+  if (!vistos.length) {
+    estado(q ? "Nada con eso" : "Aún no hay paquetes publicados", q ? "Prueba con otra palabra: nombre, descripción o categoría." : "Sé el primero: arma tu repo con brakvo-paquete.json y mándalo con brakvo publicar.", false);
+    conteo.textContent = q ? "" : "";
+    return;
+  }
+  for (const p of vistos) lista.append(tarjeta(p));
+  conteo.textContent = vistos.length === paquetes.length ? "· " + paquetes.length : "· " + vistos.length + " de " + paquetes.length;
+}
+
+async function cargar() {
+  estado("Cargando el índice…", "Un segundo.", false);
+  conteo.textContent = "";
+  try {
+    const respuesta = await fetch(URL_INDICE + (URL_INDICE.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" });
+    if (!respuesta.ok) throw new Error("HTTP " + respuesta.status);
+    const datos = await respuesta.json();
+    const crudos = Array.isArray(datos.paquetes) ? datos.paquetes : [];
+    paquetes = crudos.filter((p) => p && typeof p === "object" && nombrePaquete(p));
+    if (!paquetes.length) {
+      estado("Aún no hay paquetes publicados", "El índice está vacío. El primero puede ser el tuyo: brakvo publicar.", false);
+      return;
+    }
+    pintar(buscador.value);
+  } catch (error) {
+    paquetes = [];
+    estado("No pude leer el índice", "Puede que el repo del índice todavía no exista o que no haya internet. El comando funciona igual: brakvo instalar usuario/paquete.", true);
+  }
+}
+
+buscador.addEventListener("input", () => pintar(buscador.value));
+document.querySelectorAll("[data-copiar]").forEach((boton) => {
+  boton.addEventListener("click", () => copiar(boton.getAttribute("data-copiar"), boton));
+});
+cargar();
+</script>
+</body>
+</html>

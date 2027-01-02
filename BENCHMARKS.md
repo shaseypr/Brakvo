@@ -5,8 +5,8 @@ Esta es la **Fase 1**: medir honesto. Donde Brakvo pierde, aquí se dice.
 
 | | |
 |---|---|
-| Fecha de la corrida | 2027-01-01, 23:22 (America/Puerto_Rico) |
-| Commit medido | `9e42d73` (rama `main`) |
+| Fecha de la corrida | 2027-01-01, 23:34 (America/Puerto_Rico) |
+| Commit medido | `a4b90dc` (rama `main`) |
 | Brakvo | 0.4.0-dev.7 (binario compilado desde `cli/`) |
 | Go | go1.26.6 linux/amd64 |
 | Rust | rustc 1.101.0 (2026-12-22), `-O` |

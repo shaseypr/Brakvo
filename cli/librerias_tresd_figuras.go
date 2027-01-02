@@ -27,56 +27,155 @@ func tresdEmiteCirculo(in *interp, p [3]float64, radio float64, color string) {
 	io.WriteString(in.out, "@DIBUJO|C|"+tresdNumero(x)+"|"+tresdNumero(y)+"|"+tresdNumero(radio)+"|"+color+"\n")
 }
 
-// tresdPersonaje: muñeco articulado. paso en grados mueve brazos y piernas.
-func tresdPersonaje(in *interp, x, y, z, s float64, color string, paso float64, piel string) int {
+// tresdColgar: coloca una pieza que cuelga de una articulación: se gira y se
+// baja desde el hueso hasta su extremo.
+func tresdColgar(giro [3]float64, articulacion [3]float64, alto float64) [3]float64 {
+	r := tresdRotar([3]float64{0, -alto, 0}, giro[0], giro[1], giro[2])
+	return tresdSumar(articulacion, r)
+}
+
+// tresdPersonaje: muñeco articulado de proporciones humanas armado con
+// elipsoides. paso en grados mueve brazos y piernas; melena 0..1 alarga el
+// pelo. Mismo orden de dibujo que el motor web.
+func tresdPersonaje(in *interp, x, y, z, s float64, color string, paso float64, piel, peloPropio string, melena float64) int {
 	rad := paso * tresdRad
 	vaiven := math.Sin(rad)
-	pierna := vaiven * 34
-	brazo := -vaiven * 30
-	rodilla := math.Max(0, -vaiven) * 44
-	codo := math.Max(0, vaiven) * 34
-	rebote := math.Abs(math.Cos(rad)) * 0.035 * s
+	pierna := vaiven * 26
+	brazo := -vaiven * 24
+	rodilla := math.Max(0, -vaiven) * 42
+	codo := math.Max(0, vaiven) * 26
+	rebote := math.Abs(math.Cos(rad)) * 0.03 * s
 	base := y + rebote
-	caderaY := base + 0.86*s
-	pantalon := tresdSombrear(color, 0.52)
-	zapa := tresdSombrear(color, 0.3)
-	seg := 10 * tresdDeCtx(in).calidad
+	// el cuerpo se mece de lado al caminar: los pies quedan plantados y el
+	// tronco, los brazos y la cabeza acompañan el paso
+	meneo := vaiven * 0.014 * s
+	xT := x + meneo
+	seg := int(math.Max(6, math.Round(10*float64(tresdDeCtx(in).calidad)/2)))
+	segP := int(math.Max(6, math.Round(float64(seg)/2)))
+	pantalon := tresdSombrear(color, 0.5)
+	zapa := tresdSombrear(color, 0.24)
+	suela := tresdSombrear(color, 0.12)
+	pelo := tresdSombrear(color, 0.3)
+	if peloPropio != "" {
+		pelo = peloPropio
+	}
+	camisa := color
+	cuello := tresdSombrear(color, 0.72)
+	cinto := tresdSombrear(color, 0.2)
+	boca := tresdSombrear(piel, 0.42)
+	pielSombra := tresdSombrear(piel, 0.8)
 	sinGiro := [3]float64{0, 0, 0}
+	cabeceo := [3]float64{0, vaiven * 5, 0}
 	n := 0
+	// la nuca va primero: el pintor dibuja en orden de llamada
+	n += tresdPinta(in, tresdCarasElipsoide(0.135*s, 0.13*s, 0.13*s, seg), pelo, cabeceo, [3]float64{xT, base + 1.79*s, z - 0.05*s})
+	if melena > 0 {
+		// melena: masa que cae por la espalda y dos mechones a los lados
+		caida := 0.1 + 0.14*melena
+		n += tresdPinta(in, tresdCarasElipsoide(0.142*s, (0.15+0.1*melena)*s, 0.085*s, seg), pelo, cabeceo, [3]float64{xT, base + (1.78 - 0.1*melena) * s, z - 0.1*s})
+		n += tresdPinta(in, tresdCarasElipsoide(0.13*s, (0.1+caida)*s, 0.075*s, seg), pelo, cabeceo, [3]float64{xT, base + (1.62 - 0.12*melena) * s, z - 0.085*s})
+		for _, lado := range []float64{-1, 1} {
+			n += tresdPinta(in, tresdCarasElipsoide(0.045*s, (0.09+0.09*melena)*s, 0.07*s, seg), pelo, sinGiro, [3]float64{xT + lado*0.128*s, base + (1.72 - 0.06*melena) * s, z - 0.015*s})
+		}
+	}
+	// piernas: muslo, rodilla, espinilla, caña del zapato, zapato y suela
 	for _, lado := range []float64{-1, 1} {
-		// piernas: muslo, espinilla y zapato, cada tramo colgando de su hueso
-		cadera := [3]float64{x + lado*0.17*s, caderaY, z}
+		cadera := [3]float64{x + lado*0.108*s, base + 0.92*s, z}
 		a1 := pierna
 		if lado < 0 {
 			a1 = -pierna
 		}
-		n += tresdPinta(in, tresdCarasColgante(0.22*s, 0.44*s, 0.24*s), pantalon, [3]float64{a1, 0, 0}, cadera)
-		r1 := tresdRotar([3]float64{0, -0.44 * s, 0}, a1, 0, 0)
-		rodillaPos := tresdSumar(cadera, r1)
+		muslo := [3]float64{0.079 * s, 0.235 * s, 0.085 * s}
+		gMuslo := [3]float64{a1, 0, 0}
+		n += tresdPinta(in, tresdCarasElipsoide(muslo[0], muslo[1], muslo[2], seg), pantalon, gMuslo, tresdColgar(gMuslo, cadera, muslo[1]))
+		rodillaPos := tresdColgar(gMuslo, cadera, muslo[1]*2)
+		n += tresdPinta(in, tresdCarasEsfera(0.082*s, seg), pantalon, sinGiro, rodillaPos)
 		a2 := a1 + rodilla
-		n += tresdPinta(in, tresdCarasColgante(0.19*s, 0.42*s, 0.21*s), pantalon, [3]float64{a2, 0, 0}, rodillaPos)
-		r2 := tresdRotar([3]float64{0, -0.42 * s, 0}, a2, 0, 0)
-		pie := tresdSumar(rodillaPos, r2)
-		n += tresdPinta(in, tresdCarasColgante(0.21*s, 0.09*s, 0.34*s), zapa, sinGiro, pie)
-		// brazos: manga, antebrazo y mano
-		hombro := [3]float64{x + lado*0.43*s, base + 1.36*s, z}
+		espinilla := [3]float64{0.064 * s, 0.205 * s, 0.07 * s}
+		gEsp := [3]float64{a2, 0, 0}
+		n += tresdPinta(in, tresdCarasElipsoide(espinilla[0], espinilla[1], espinilla[2], seg), pantalon, gEsp, tresdColgar(gEsp, rodillaPos, espinilla[1]))
+		pie := tresdColgar(gEsp, rodillaPos, espinilla[1]*2)
+		n += tresdPinta(in, tresdCarasCilindro(0.074*s, 0.03*s, segP), tresdSombrear(color, 0.62), gEsp, [3]float64{pie[0], pie[1] + 0.045*s, pie[2]})
+		n += tresdPinta(in, tresdCarasColgante(0.16*s, 0.085*s, 0.28*s), zapa, sinGiro, pie)
+		n += tresdPinta(in, tresdCarasCaja(0.145*s, 0.05*s, 0.075*s), tresdSombrear(color, 0.34), sinGiro, [3]float64{pie[0], pie[1] - 0.012*s, pie[2] + 0.115*s})
+		n += tresdPinta(in, tresdCarasCaja(0.165*s, 0.026*s, 0.29*s), suela, sinGiro, [3]float64{pie[0], pie[1] - 0.052*s, pie[2]})
+	}
+	// cadera, cinturón, cintura y pecho
+	n += tresdPinta(in, tresdCarasElipsoide(0.158*s, 0.115*s, 0.122*s, seg), pantalon, sinGiro, [3]float64{xT, base + 0.96*s, z})
+	n += tresdPinta(in, tresdCarasElipsoide(0.166*s, 0.03*s, 0.127*s, seg), cinto, sinGiro, [3]float64{xT, base + 1.04*s, z})
+	n += tresdPinta(in, tresdCarasElipsoide(0.152*s, 0.115*s, 0.12*s, seg), camisa, sinGiro, [3]float64{xT, base + 1.13*s, z})
+	n += tresdPinta(in, tresdCarasElipsoide(0.212*s, 0.185*s, 0.148*s, seg), camisa, sinGiro, [3]float64{xT, base + 1.3*s, z})
+	n += tresdPinta(in, tresdCarasElipsoide(0.188*s, 0.058*s, 0.135*s, seg), camisa, sinGiro, [3]float64{xT, base + 1.44*s, z})
+	// cuello de camisa en V y botones
+	for _, lado := range []float64{-1, 1} {
+		n += tresdPinta(in, tresdCarasCaja(0.05*s, 0.07*s, 0.02*s), cuello, [3]float64{0, 0, lado * 26}, [3]float64{xT + lado*0.045*s, base + 1.43*s, z + 0.128*s})
+	}
+	n += tresdPinta(in, tresdCarasCaja(0.02*s, 0.09*s, 0.015*s), tresdSombrear(color, 0.3), sinGiro, [3]float64{xT, base + 1.4*s, z + 0.13*s})
+	for b := 0; b < 3; b++ {
+		n += tresdPinta(in, tresdCarasEsfera(0.009*s, segP), tresdSombrear(color, 0.35), sinGiro, [3]float64{xT, base + (1.34 - float64(b)*0.075) * s, z + 0.142*s})
+	}
+	n += tresdPinta(in, tresdCarasCaja(0.05*s, 0.035*s, 0.02*s), "#c9ccd4", sinGiro, [3]float64{xT, base + 1.04*s, z + 0.126*s})
+	// brazos: hombro, manga, puño, codo, antebrazo y mano con pulgar
+	for _, lado := range []float64{-1, 1} {
+		hombro := [3]float64{xT + lado*0.196*s, base + 1.398*s, z}
+		n += tresdPinta(in, tresdCarasElipsoide(0.078*s, 0.084*s, 0.084*s, seg), camisa, sinGiro, hombro)
 		b1 := brazo
 		if lado < 0 {
 			b1 = -brazo
 		}
-		n += tresdPinta(in, tresdCarasColgante(0.17*s, 0.33*s, 0.18*s), color, [3]float64{b1, 0, 0}, hombro)
-		q1 := tresdRotar([3]float64{0, -0.33 * s, 0}, b1, 0, 0)
-		codoPos := tresdSumar(hombro, q1)
-		b2 := b1 + codo
-		n += tresdPinta(in, tresdCarasColgante(0.14*s, 0.3*s, 0.15*s), piel, [3]float64{b2, 0, 0}, codoPos)
-		q2 := tresdRotar([3]float64{0, -0.3 * s, 0}, b2, 0, 0)
-		mano := tresdSumar(codoPos, q2)
-		n += tresdPinta(in, tresdCarasColgante(0.14*s, 0.12*s, 0.14*s), piel, sinGiro, mano)
+		gManga := [3]float64{b1, 0, lado * -5}
+		manga := [3]float64{0.068 * s, 0.155 * s, 0.07 * s}
+		n += tresdPinta(in, tresdCarasElipsoide(manga[0], manga[1], manga[2], seg), camisa, gManga, tresdColgar(gManga, hombro, manga[1]))
+		codoPos := tresdColgar(gManga, hombro, manga[1]*2)
+		n += tresdPinta(in, tresdCarasElipsoide(0.07*s, 0.026*s, 0.07*s, seg), camisa, gManga, [3]float64{codoPos[0], codoPos[1] + 0.02*s, codoPos[2]})
+		n += tresdPinta(in, tresdCarasEsfera(0.06*s, seg), piel, sinGiro, codoPos)
+		b2 := b1 + codo + 8
+		gAnte := [3]float64{b2, 0, lado * -5}
+		antebrazo := [3]float64{0.052 * s, 0.15 * s, 0.055 * s}
+		n += tresdPinta(in, tresdCarasElipsoide(antebrazo[0], antebrazo[1], antebrazo[2], seg), piel, gAnte, tresdColgar(gAnte, codoPos, antebrazo[1]))
+		mano := tresdColgar(gAnte, codoPos, antebrazo[1]*2)
+		n += tresdPinta(in, tresdCarasCaja(0.072*s, 0.07*s, 0.05*s), piel, sinGiro, [3]float64{mano[0], mano[1] - 0.025*s, mano[2]})
+		for dedo := -1.0; dedo <= 1; dedo++ {
+			n += tresdPinta(in, tresdCarasCaja(0.018*s, 0.05*s, 0.038*s), piel, sinGiro, [3]float64{mano[0] + dedo*0.021*s, mano[1] - 0.078*s, mano[2]})
+		}
+		n += tresdPinta(in, tresdCarasCaja(0.024*s, 0.042*s, 0.032*s), pielSombra, [3]float64{0, 0, lado * 26}, [3]float64{mano[0] + lado*0.038*s, mano[1] - 0.03*s, mano[2] + 0.008*s})
 	}
-	// torso, cuello y cabeza
-	n += tresdPinta(in, tresdCarasCaja(0.62*s, 0.66*s, 0.38*s), color, sinGiro, [3]float64{x, base + 1.14*s, z})
-	n += tresdPinta(in, tresdCarasCilindro(0.09*s, 0.14*s, maxInt(6, seg/2)), piel, sinGiro, [3]float64{x, base + 1.52*s, z})
-	n += tresdPinta(in, tresdCarasEsfera(0.2*s, seg), piel, [3]float64{0, vaiven * 6, 0}, [3]float64{x, base + 1.74*s, z})
+	// cuello, cabeza ovalada, mandíbula y mentón
+	n += tresdPinta(in, tresdCarasCilindro(0.052*s, 0.16*s, segP), piel, sinGiro, [3]float64{xT, base + 1.55*s, z})
+	n += tresdPinta(in, tresdCarasCilindro(0.072*s, 0.04*s, segP), cuello, sinGiro, [3]float64{xT, base + 1.49*s, z})
+	n += tresdPinta(in, tresdCarasElipsoide(0.139*s, 0.16*s, 0.144*s, seg), piel, cabeceo, [3]float64{xT, base + 1.8*s, z - 0.005*s})
+	n += tresdPinta(in, tresdCarasElipsoide(0.116*s, 0.116*s, 0.12*s, seg), piel, cabeceo, [3]float64{xT, base + 1.712*s, z + 0.012*s})
+	n += tresdPinta(in, tresdCarasElipsoide(0.086*s, 0.092*s, 0.09*s, seg), piel, cabeceo, [3]float64{xT, base + 1.645*s, z + 0.022*s})
+	// pómulos y orejas
+	for _, lado := range []float64{-1, 1} {
+		n += tresdPinta(in, tresdCarasEsfera(0.038*s, segP), piel, sinGiro, [3]float64{xT + lado*0.078*s, base + 1.694*s, z + 0.052*s})
+	}
+	for _, lado := range []float64{-1, 1} {
+		n += tresdPinta(in, tresdCarasEsfera(0.028*s, segP), pielSombra, sinGiro, [3]float64{xT + lado*0.136*s, base + 1.722*s, z - 0.01*s})
+	}
+	// pelo: cúpula que sigue la curva del cráneo, con mechones al frente
+	n += tresdPinta(in, tresdCarasCilindro(0.148*s, 0.05*s, seg), pelo, cabeceo, [3]float64{xT, base + 1.845*s, z - 0.005*s})
+	n += tresdPinta(in, tresdCarasCilindro(0.14*s, 0.045*s, seg), pelo, cabeceo, [3]float64{xT, base + 1.888*s, z - 0.005*s})
+	n += tresdPinta(in, tresdCarasCilindro(0.114*s, 0.04*s, seg), pelo, cabeceo, [3]float64{xT, base + 1.925*s, z - 0.005*s})
+	n += tresdPinta(in, tresdCarasCilindro(0.072*s, 0.03*s, seg), pelo, cabeceo, [3]float64{xT, base + 1.955*s, z - 0.005*s})
+	n += tresdPinta(in, tresdCarasCaja(0.068*s, 0.032*s, 0.048*s), pelo, [3]float64{0, 0, 7}, [3]float64{xT - 0.052*s, base + 1.832*s, z + 0.09*s})
+	n += tresdPinta(in, tresdCarasCaja(0.08*s, 0.024*s, 0.044*s), pelo, [3]float64{0, 0, -5}, [3]float64{xT + 0.044*s, base + 1.838*s, z + 0.088*s})
+	// cejas, nariz con punta, boca con labios y ojos de dos capas
+	for _, lado := range []float64{-1, 1} {
+		n += tresdPinta(in, tresdCarasCaja(0.055*s, 0.011*s, 0.024*s), pelo, [3]float64{0, 0, lado * 9}, [3]float64{xT + lado*0.052*s, base + 1.79*s, z + 0.135*s})
+	}
+	n += tresdPinta(in, tresdCarasCaja(0.021*s, 0.05*s, 0.028*s), pielSombra, sinGiro, [3]float64{xT, base + 1.714*s, z + 0.134*s})
+	n += tresdPinta(in, tresdCarasCaja(0.038*s, 0.025*s, 0.048*s), pielSombra, sinGiro, [3]float64{xT, base + 1.687*s, z + 0.142*s})
+	n += tresdPinta(in, tresdCarasCaja(0.056*s, 0.011*s, 0.02*s), boca, sinGiro, [3]float64{xT, base + 1.66*s, z + 0.136*s})
+	n += tresdPinta(in, tresdCarasCaja(0.044*s, 0.012*s, 0.018*s), tresdSombrear(piel, 0.66), sinGiro, [3]float64{xT, base + 1.649*s, z + 0.138*s})
+	segOjo := int(math.Max(6, math.Round(float64(seg)/2)))
+	for _, lado := range []float64{-1, 1} {
+		ox := xT + lado*0.053*s
+		oy := base + 1.753*s
+		oz := z + 0.12*s
+		n += tresdPinta(in, tresdCarasEsfera(0.018*s, segOjo), "#f7f2e9", sinGiro, [3]float64{ox, oy, oz})
+		n += tresdPinta(in, tresdCarasEsfera(0.0125*s, segOjo), "#2b1f16", sinGiro, [3]float64{ox, oy, oz + 0.008*s})
+	}
 	return n
 }
 

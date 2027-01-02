@@ -33,6 +33,10 @@ MOTORES = [
     ("brakvo-nat", "Brakvo compilado (brakvo compilar)", lambda n: [os.path.join(BIN, "b-" + n)]),
     ("go", "Go", lambda n: [os.path.join(BIN, "g-" + n)]),
     ("rust", "Rust", lambda n: [os.path.join(BIN, "r-" + n)]),
+    # Python entra como rival interpretado directo: si el interprete de Brakvo
+    # le gana en algo, esa es una victoria real del lenguaje. Se ejecuta el
+    # .py con el mismo python3 del sistema, un proceso por corrida.
+    ("python3", "Python", lambda n: [sys.executable or "python3", os.path.join(RAIZ, n + ".py")]),
 ]
 
 
@@ -81,6 +85,7 @@ def main():
             "go": version(["go", "version"]),
             "rustc": version([os.path.expanduser("~/.cargo/bin/rustc"), "--version"]),
             "brakvo": version([os.path.join(BIN, "brakvo"), "--version"]),
+            "python3": version([sys.executable or "python3", "--version"]),
         },
         "metodo": {
             "corridas_medidas": CORRIDAS,
@@ -114,8 +119,8 @@ def main():
     # tabla markdown (se guarda en resultados.md y se copia en BENCHMARKS.md)
     arranque = {k: datos["pruebas"]["00-arranque"]["motores"].get(k, {}).get("mediana_ms") for k, _, _ in MOTORES}
     lineas = []
-    lineas.append("| Prueba | Brakvo intérprete | Brakvo compilado | Go | Rust | intérp. / Go |")
-    lineas.append("|---|---:|---:|---:|---:|---:|")
+    lineas.append("| Prueba | Brakvo intérprete | Python | Brakvo compilado | Go | Rust | intérp. / Go | intérp. / Python |")
+    lineas.append("|---|---:|---:|---:|---:|---:|---:|---:|")
     for nombre, _, desc in PRUEBAS[1:]:
         m = datos["pruebas"][nombre]["motores"]
         def cel(k):
@@ -124,8 +129,10 @@ def main():
                 return v.get("estado", "?")
             return "%.1f" % v["mediana_ms"]
         bi, bg = m.get("brakvo-int", {}).get("mediana_ms"), m.get("go", {}).get("mediana_ms")
+        bp = m.get("python3", {}).get("mediana_ms")
         ratio = "%.1fx" % (bi / bg) if bi and bg else "?"
-        lineas.append("| %s | %s | %s | %s | %s | %s |" % (nombre, cel("brakvo-int"), cel("brakvo-nat"), cel("go"), cel("rust"), ratio))
+        ratiopy = "%.2fx" % (bi / bp) if bi and bp else "?"
+        lineas.append("| %s | %s | %s | %s | %s | %s | %s | %s |" % (nombre, cel("brakvo-int"), cel("python3"), cel("brakvo-nat"), cel("go"), cel("rust"), ratio, ratiopy))
     lineas.append("")
     lineas.append("Arranque del proceso (mediana, ms): " + " · ".join("%s %.2f" % (k, v) for k, v in arranque.items() if v))
     tabla = "\n".join(lineas)

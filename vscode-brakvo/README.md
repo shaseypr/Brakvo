@@ -18,4 +18,4 @@ editor para archivos `.brakvo`. Sin publicar al marketplace todavía.
 
 Formatear desde terminal: `brakvo formatear archivo.brakvo --escribir`.
 
-© 2026 Israel Requena Arzuaga. Todos los derechos reservados. Licencia propietaria Brakvo (ver ../LICENSE y ../TRADEMARK.md): puedes usar la extensión oficial; no copies ni redistribuyas su código sin permiso escrito del dueño.
+© 2026 Israel Requena Arzuaga. Licencia MIT (ver ../LICENSE y ../TRADEMARK.md): puedes usar, copiar, modificar y redistribuir la extensión conservando el aviso de copyright y el texto de la licencia.

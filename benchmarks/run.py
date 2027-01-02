@@ -9,10 +9,12 @@ Metodo (igual para los cuatro motores):
     la corrida se marca FALLO y no se reporta tiempo.
 Escribe resultados.json y la tabla en Markdown.
 """
-import json, os, platform, shutil, statistics, subprocess, sys, time
+import json, os, platform, shutil, statistics, subprocess, sys, tempfile, time
 
 RAIZ = os.path.dirname(os.path.abspath(__file__))
-BIN = os.path.join(RAIZ, "bin")
+# Binarios en disco local: en una carpeta de red un binario de 18 MB tarda
+# ~16 ms mas en arrancar solo por paginar el ejecutable (ver LEEME.md).
+BIN = os.environ.get("BRAKVO_BIN") or os.path.join(tempfile.gettempdir(), "brakvo-bench-bin")
 CORRIDAS = int(os.environ.get("CORRIDAS", "9"))
 
 # nombre: (esperado, descripcion)

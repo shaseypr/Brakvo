@@ -1,10 +1,10 @@
 | Prueba | Brakvo intérprete | Brakvo compilado | Go | Rust | intérp. / Go |
 |---|---:|---:|---:|---:|---:|
-| 01-fib | 110.4 | 1.7 | 1.7 | 1.4 | 64.7x |
-| 02-loop | 96.5 | 1.7 | 1.5 | 1.6 | 62.7x |
-| 03-strings | 339.3 | 314.4 | 299.3 | 1.4 | 1.1x |
-| 04-arrays | 121.5 | 32.7 | 3.3 | 2.7 | 36.3x |
-| 05-allocs | 190.7 | 34.1 | 13.6 | 25.3 | 14.0x |
-| 06-parse | 269.6 | 27.7 | 20.4 | 13.0 | 13.2x |
+| 01-fib | 111.6 | 1.7 | 1.7 | 1.4 | 66.5x |
+| 02-loop | 99.0 | 1.7 | 1.9 | 2.0 | 51.3x |
+| 03-strings | 370.8 | 318.0 | 333.6 | 1.4 | 1.1x |
+| 04-arrays | 121.8 | 18.6 | 3.2 | 2.7 | 38.1x |
+| 05-allocs | 186.6 | 33.6 | 13.4 | 25.1 | 13.9x |
+| 06-parse | 275.0 | 29.6 | 18.5 | 12.9 | 14.9x |
 
-Arranque del proceso (mediana, ms): brakvo-int 2.12 · brakvo-nat 0.92 · go 0.81 · rust 0.92
+Arranque del proceso (mediana, ms): brakvo-int 2.43 · brakvo-nat 1.05 · go 1.15 · rust 0.99

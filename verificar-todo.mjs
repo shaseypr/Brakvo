@@ -36,6 +36,13 @@ try {
   if (r.status !== 0) console.log((r.stdout || "") + (r.stderr || ""));
 }
 
+// 2a) Página viva: documento, red, portapapeles y arrancar (etapa 79).
+{
+  const r = spawnSync("node", ["pruebas-pagina.mjs"], { encoding: "utf8", timeout: 120000 });
+  paso("node pruebas-pagina.mjs", r.status === 0, (r.stdout || "").trim().split("\n").pop() || "");
+  if (r.status !== 0) console.log((r.stdout || "") + (r.stderr || ""));
+}
+
 // 2b) Paridad del sonido de juego: motor web contra binario en Go (etapa D).
 // El patrón lo escribe la web (pruebas-sonido-paridad.mjs --actualizar) y el
 // binario lo verifica en cli/sonido_juego_test.go. Si se desvían, rojo.

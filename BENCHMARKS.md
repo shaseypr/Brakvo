@@ -5,7 +5,7 @@ Esta es la **Fase 1**: medir honesto. Donde Brakvo pierde, aquí se dice.
 
 | | |
 |---|---|
-| Fecha de la corrida | 2027-01-01, 23:34 (America/Puerto_Rico) |
+| Fecha de la corrida | 2027-01-02, 01:23 (America/Puerto_Rico) |
 | Commit medido | `a4b90dc` (rama `main`) |
 | Brakvo | 0.4.0-dev.7 (binario compilado desde `cli/`) |
 | Go | go1.26.6 linux/amd64 |
@@ -72,12 +72,12 @@ maneja listas y mapas (2.5x–9.8x). Ahí es donde ataca la Fase 2.
 | 01-fib — fibonacci recursivo `fib(27)` | 110.4 | 1.7 | 1.7 | 1.4 | 64.7x |
 | 02-loop — bucle aritmético 1..=1,000,000 | 96.5 | 1.7 | 1.5 | 1.6 | 62.7x |
 | 03-strings — 20,000 concatenaciones | 339.3 | 314.4 | 299.3 | 1.4 | 1.1x |
-| 04-arrays — 600,000 celdas: llenar y sumar | 121.5 | 32.7 | 3.3 | 2.7 | 36.3x |
+| 04-arrays — 600,000 celdas: llenar y sumar | 121.8 | 18.6 | 3.2 | 2.7 | 38.1x |
 | 05-allocs — 400,000 mapas de 2 claves | 190.7 | 34.1 | 13.6 | 25.3 | 14.0x |
 | 06-parse — 600,000 enteros texto⇄número | 269.6 | 27.7 | 20.4 | 13.0 | 13.2x |
 
-Arranque del proceso (mediana): **intérprete 2.12 ms** · Brakvo compilado
-0.92 ms · Go 0.81 ms · Rust 0.92 ms.
+Arranque del proceso (mediana): **intérprete 2.43 ms** · Brakvo compilado
+1.05 ms · Go 1.15 ms · Rust 0.99 ms.
 
 ![benchmarks/run.py: tabla de la corrida publicada, mediana de 15 corridas por prueba](benchmarks/capturas/terminal-resultados.png)
 
@@ -91,12 +91,12 @@ Lo que de verdad cuesta el trabajo, sin el costo de iniciar el proceso:
 
 | Prueba | Brakvo intérprete | Brakvo compilado | Go | Rust | compilado / Go |
 |---|---:|---:|---:|---:|---:|
-| 01-fib | 108.3 | 0.8 | 0.9 | 0.4 | 0.89x |
-| 02-loop | 94.4 | 0.8 | 0.7 | 0.7 | 1.14x |
-| 03-strings | 337.2 | 313.5 | 298.5 | 0.5 | 1.05x |
-| 04-arrays | 119.4 | 31.7 | 2.5 | 1.8 | 12.7x |
-| 05-allocs | 188.6 | 33.2 | 12.8 | 24.3 | 2.6x |
-| 06-parse | 267.5 | 26.8 | 19.6 | 12.1 | 1.37x |
+| 01-fib | 109.2 | 0.7 | 0.6 | 0.4 | 1.17x |
+| 02-loop | 96.6 | 0.7 | 0.8 | 1.0 | 0.88x |
+| 03-strings | 368.4 | 317.0 | 332.5 | 0.4 | 0.95x |
+| 04-arrays | 119.4 | 17.6 | 2.1 | 1.7 | 8.4x |
+| 05-allocs | 184.2 | 32.6 | 12.3 | 24.1 | 2.65x |
+| 06-parse | 272.6 | 28.6 | 17.4 | 11.9 | 1.64x |
 
 Ojo con los números de menos de ~2 ms: ahí el ruido de la máquina (5–15 %)
 pesa más que la diferencia que se quiere ver.
@@ -119,11 +119,10 @@ misma prueba en **0.6 ms de cómputo neto** contra 318 ms de Go. No es que Rust
 sea 500 veces más rápido concatenando: es que Rust no recorre el mismo camino
 cuadrático. Es un objetivo claro para Brakvo (buffer mutable de texto).
 
-**arrays (36.3x intérprete, 9.8x compilado).** La peor del compilado. Llenar y
-sumar 600,000 celdas cuesta 32.7 ms compilado contra 3.3 ms de Go: la lista
-sigue siendo dinámica (cada celda pasa por `any`), así que cada acceso paga
-caja y desempate de tipo. Con listas de enteros especializadas esto se cierra
-casi entero.
+**arrays (38.1x intérprete, 5.8x compilado).** Era la peor del compilado y ya
+no lo es: la tanda 1 de abajo le quitó el 40%. Sigue perdiendo contra Go
+porque el acumulador y la lectura pasan por `any`; la lista en sí ya es de
+enteros.
 
 **allocs (14.0x intérprete, 2.5x compilado).** 400,000 mapas de dos claves.
 Brakvo compilado paga 34.1 ms contra 13.6 ms de Go por el mismo motivo. Dato
@@ -187,6 +186,36 @@ CORRIDAS=15 python3 benchmarks/run.py     # lo que se publicó aquí
 Salida de esta corrida: la captura de arriba y
 [`benchmarks/resultados.json`](benchmarks/resultados.json).
 
+## Tanda 1 de rendimiento: listas de enteros tipadas en el transpilador
+
+**Qué se cambió** (`cli/transpile.go`): `rango(n)` ahora devuelve una lista de
+enteros tipada en vez de una lista de `any`, la asignación a un índice emite
+`bkSetIndexInt64` cuando el índice y el valor son enteros (sin pasar por una
+caja), y los ayudantes del runtime (`bkIndex`, `bkLen`, `bkFormat`, `bkIterable`,
+`bkSlice`, `bkContains`, `bkEqual`, `truthy`, `bkTypeName`) entienden las dos
+formas de lista.
+
+**Antes/después, A/B intercalado con los dos binarios en disco local, 15 pares,
+misma salida verificada:**
+
+| Prueba (compilado) | Antes | Ahora | Cambio |
+|---|---:|---:|---:|
+| 04-arrays — 600,000 celdas | 31.68 ms | 19.00 ms | **-40.0%** |
+| 01-fib | 1.72 ms | 1.72 ms | -0.3% |
+| 02-loop | 1.62 ms | 1.68 ms | +3.9% (ruido) |
+| 03-strings | 324.8 ms | 316.7 ms | -2.5% (ruido) |
+| 05-allocs | 32.9 ms | 33.6 ms | +2.2% (ruido) |
+| 06-parse | 27.6 ms | 27.4 ms | -0.7% (ruido) |
+
+Solo cambia arrays, que es justo lo que la tanda ataca: crear la lista de
+600,000 celdas y escribir en ella ya no asigna una caja por celda. La brecha
+contra Go en esa prueba pasa de 9.8x a 5.8x. `go vet` limpio y
+`go test ./...` en verde (11.3 s) antes de subirlo.
+
+**Lo que NO arregla**: el acumulador (`total = total + a[i]`) y la lectura
+siguen pasando por `any`, así que quedan ~600,000 cajas en la suma. Eso lo
+cierra la tanda grande (representación de valores), no esta.
+
 ## Norte del roadmap: compilador 100% propio, sin emitir Go
 
 Meta del dueño (2027-01-02): un backend nativo propio. Hoy `brakvo compilar`
@@ -232,8 +261,8 @@ Esto es lo que se puede explotar sin trampa, con los números de esta corrida:
 
 Objetivos medibles, todos con esta misma suite como juez:
 
-1. **Listas de enteros especializadas** en el transpilador (hoy cada celda es
-   dinámica). Brecha a cerrar: 9.8x contra Go en `arrays`.
+1. ~~**Listas de enteros especializadas** en el transpilador.~~ HECHO en la
+   tanda 1: -40% en `arrays`, brecha de 9.8x a 5.8x contra Go.
 2. **Llamada de función en el intérprete**: 108 ms de cómputo para 393,000
    llamadas. El perfil de CPU da 31 % en asignaciones, 23 % en crear el
    entorno de cada llamada y 10 % en definir variables.

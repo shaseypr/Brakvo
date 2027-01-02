@@ -146,8 +146,10 @@ Ver [SECURITY.md](SECURITY.md).
   binarios livianos: roadmap.
 - `bd.*` es almacén clave-valor propio, **no SQLite** ni SQL. Adaptador
   SQLite real: roadmap.
-- Sin gestor de paquetes, sin imports entre archivos, sin enumeraciones con
-  semántica completa, sin servidor HTTP público (solo `127.0.0.1`).
+- Paquetes de la comunidad ya funcionan (`brakvo instalar usuario/paquete`,
+  ver [docs/paquetes.md](docs/paquetes.md)), pero el índice central y el
+  registro de terceros están empezando. Sin enumeraciones con semántica
+  completa y sin servidor HTTP público (solo `127.0.0.1`).
 - Playground JS es un subconjunto del lenguaje (sin baterías ni tipos
   estáticos); la CLI Go es la referencia completa.
 - `traducir` y `compiler/Brakvo-lexer.patch` son legado opcional de la etapa

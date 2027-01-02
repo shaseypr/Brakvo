@@ -7,7 +7,7 @@
     "type": "git",
     "url": "git+https://github.com/shaseypr/Brakvo.git"
   },
-  "license": "UNLICENSED",
+  "license": "MIT",
   "author": "Israel Requena Arzuaga",
   "bin": {
     "brakvo": "bin/brakvo.js"

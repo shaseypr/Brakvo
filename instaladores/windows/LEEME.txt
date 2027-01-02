@@ -1,6 +1,6 @@
 BRAKVO PARA WINDOWS
 Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.
-Licencia Propietaria Brakvo (ver LICENSE.txt). Gratis para personas:
+Licencia MIT (ver LICENSE.txt). Gratis para todos:
 puedes escribir, ejecutar y vender tus propios programas en Brakvo.
 
 INSTALAR (1 minuto)

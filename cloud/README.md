@@ -1,7 +1,7 @@
 # Brakvo Cloud — venta y operación 100% automáticas
 
 Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.
-© 2026 Israel Requena Arzuaga. Todos los derechos reservados. Licencia Propietaria Brakvo.
+© 2026 Israel Requena Arzuaga. Licencia MIT.
 
 API en producción: `https://brakvo-cloud.shaseytheproducer.workers.dev`
 Comprar: https://brakvo.pages.dev/precios.html#comprar ·

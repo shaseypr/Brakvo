@@ -1,6 +1,6 @@
 // Brakvo Cloud — API segura para ejecutar Brakvo en sandbox + venta automática.
 // Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.
-// © 2026 Israel Requena Arzuaga. Todos los derechos reservados. Licencia Propietaria Brakvo.
+// © 2026 Israel Requena Arzuaga. Licencia MIT.
 //
 // Sin archivos, sin red saliente, sin shell, sin entorno y sin eval para el
 // código Brakvo: corre en el engine JS compartido (docs/brakvo-engine.js)
@@ -483,7 +483,7 @@ function generarManualPdf(orden) {
     P('10. CLI: ejecutar, verificar y compilar nativo/WASM'),
     P('11. Brakvo Cloud API'),
     P('12. Ejemplos completos'),
-    P('13. Licencia propietaria y soporte'),
+    P('13. Licencia MIT y soporte'),
     B(), H('1. Qué es Brakvo y cómo empezar'),
     P('Brakvo es un lenguaje de programación en español e inglés, súper seguro por defecto. Puedes programar en el playground sin instalar nada, descargar el CLI gratis para tu computadora, o ejecutar código en servidor con Brakvo Cloud pagando por ejecución.'),
     P('Tu primer programa es una sola línea:'),
@@ -621,9 +621,9 @@ function generarManualPdf(orden) {
     C('si cliente["activo"] {'),
     C('  imprimir("${cliente["nombre"]} de ${cliente["pueblo"]} está activa")'),
     C('}'),
-    B(), H('13. Licencia propietaria y soporte'),
+    B(), H('13. Licencia MIT y soporte'),
     P('Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.'),
-    P('© 2026 Israel Requena Arzuaga. Todos los derechos reservados. Licencia Propietaria Brakvo: puedes usar Brakvo gratis y escribir, ejecutar y vender tus propios programas escritos en Brakvo, incluida tu clave de Cloud según tu paquete. No puedes copiar, modificar, redistribuir ni bifurcar el código fuente de Brakvo, ni crear un lenguaje derivado de él, sin permiso escrito de Israel Requena Arzuaga. Brakvo es marca reclamada de su dueño.'),
+    P('© 2026 Israel Requena Arzuaga. Licencia MIT: puedes usar Brakvo gratis y escribir, ejecutar y vender tus propios programas escritos en Brakvo, incluida tu clave de Cloud según tu paquete. También puedes copiar, modificar, redistribuir o bifurcar el código fuente de Brakvo conservando el aviso de copyright y el texto de la licencia. Brakvo es marca reclamada de su dueño.'),
     P('Librerías estándar — uso libre comercial: las 12 librerías oficiales estándar de Brakvo son GRATIS para usarlas en tus programas propios, incluidos programas comerciales y programas que vendas, también compilados con las librerías embebidas dentro de tu programa, sin regalías y sin pedir permiso. Tus programas siguen siendo tuyos. Las librerías siguen siendo de Israel Requena Arzuaga: no puedes extraerlas ni revenderlas como producto propio, copiar su código fuente para crear otro lenguaje o fork, quitar los avisos de titularidad, ni usar la marca Brakvo para confundir sobre el origen oficial.'),
     P('Soporte: WhatsApp 787 914 8153. Sitio: https://brakvo.pages.dev · Curso gratis: https://brakvo.pages.dev/aprende.html · Precios: https://brakvo.pages.dev/precios.html · Código y descargas: https://github.com/shaseypr/Brakvo'),
     P('Gracias por apoyar un lenguaje creado en Juncos, Puerto Rico. De Juncos para el mundo.'),

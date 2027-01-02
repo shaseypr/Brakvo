@@ -1,23 +1,30 @@
-# Benchmarks de Brakvo contra Go y Rust
+# Benchmarks de Brakvo contra Go, Rust y Python
 
 Cómputo clásico, mismo trabajo, misma máquina, misma salida verificada.
 Esta es la **Fase 1**: medir honesto. Donde Brakvo pierde, aquí se dice.
 
 | | |
 |---|---|
-| Fecha de la corrida | 2027-01-02, 01:23 (America/Puerto_Rico) |
-| Commit medido | `a4b90dc` (rama `main`) |
+| Fecha de la corrida | 2027-01-02, 02:13 (America/Puerto_Rico) |
+| Commit medido | `3e66ac3` (rama `main`) |
 | Brakvo | 0.4.0-dev.7 (binario compilado desde `cli/`) |
 | Go | go1.26.6 linux/amd64 |
 | Rust | rustc 1.101.0 (2026-12-22), `-O` |
+| Python | CPython 3.10.12 (sin `-O`, un proceso por corrida) |
 | Máquina | Intel Xeon, 2 núcleos, 2.1 GB RAM, Linux 6.1.190, x86_64 |
 | Suite | [`benchmarks/`](benchmarks/) · resultados crudos en [`benchmarks/resultados.json`](benchmarks/resultados.json) |
 
 ## Resumen, sin adornos
 
-- **El intérprete de Brakvo no le gana a Go hoy.** Va de **1.1x a 65x más
+- **El intérprete de Brakvo no le gana a Go hoy.** Va de **1.2x a 68x más
   lento** según la prueba. La única donde empata es concatenación de texto
-  (1.1x), y es porque Go también es cuadrático ahí.
+  (1.2x), y es porque Go también es cuadrático ahí.
+- **Tampoco le gana a Python todavía**, y esto se mide desde hoy: Python está
+  entre **1.2x y 3.0x más rápido** que el intérprete de Brakvo en las seis
+  pruebas de cómputo. No hay ninguna victoria de cómputo contra Python que
+  declarar. La única victoria real de Brakvo sobre Python es el **arranque**:
+  2.24 ms contra 9.09 ms (4.1x más rápido arrancar), que importa para una
+  herramienta de línea de comandos.
 - **El Brakvo compilado empata con Go en aritmética pura** (fib 1.00x, bucle
   1.12x). No es magia: `brakvo compilar` transpila a Go y compila con el
   toolchain de Go, así que en esos dos casos el binario es Go.
@@ -30,24 +37,25 @@ Esta es la **Fase 1**: medir honesto. Donde Brakvo pierde, aquí se dice.
   0.92 ms de Rust: 2.6x, no 8x. Con las pruebas ya en milisegundos, el
   arranque solo pesa en las más cortas.
 
-En una línea: **Brakvo no le gana a Go ni a Rust en cómputo clásico todavía.**
-La brecha real está en el intérprete (13x–65x) y en cómo el código compilado
-maneja listas y mapas (2.5x–9.8x). Ahí es donde ataca la Fase 2.
+En una línea: **Brakvo no le gana a Go, a Rust ni a Python en cómputo clásico
+todavía.** La brecha real está en el intérprete (1.2x–68x) y en cómo el código
+compilado maneja listas y mapas (2.5x–9.8x). Ahí es donde ataca la Fase 2.
 
 ## Metodología
 
-- **Mismo trabajo en los tres lenguajes**: cada prueba está escrita tres veces
-  (`.brakvo`, `.go`, `.rs`) con el mismo algoritmo y los mismos tipos (enteros
-  de 64 bits). `benchmarks/build.sh` verifica que las **cuatro** salidas
-  (intérprete Brakvo, Brakvo compilado, Go, Rust) sean idénticas y aborta si
-  alguna difiere.
+- **Mismo trabajo en cada lenguaje**: cada prueba está escrita en cuatro
+  archivos (`.brakvo`, `.go`, `.rs`, `.py`) con el mismo algoritmo y los mismos
+  tipos (enteros de 64 bits). `benchmarks/build.sh` verifica que las salidas de
+  intérprete Brakvo, Brakvo compilado, Go y Rust sean idénticas y aborta si
+  alguna difiere; `run.py` verifica lo mismo para cada corrida de Python antes
+  de aceptar el tiempo.
 - **Un proceso por corrida**, tiempo de pared completo con
   `time.perf_counter()` alrededor del proceso (incluye arranque; el arranque se
   mide aparte y se descuenta en la tabla de cómputo neto).
 - **1 corrida de calentamiento** que no se cuenta + **15 corridas medidas**.
   Se publica la **mediana**; el mínimo y todas las corridas quedan en
   `resultados.json`.
-- **Misma máquina y mismo momento** para los cuatro motores, máquina ociosa.
+- **Misma máquina y mismo momento** para los cinco motores, máquina ociosa.
   Es un Xeon de 2 núcleos compartido: el ruido entre corridas ronda el 5–15 %.
   Por eso la mediana y no el promedio.
 - **Sin flags de rendimiento especiales**: `go build` por defecto (con
@@ -67,14 +75,17 @@ maneja listas y mapas (2.5x–9.8x). Ahí es donde ataca la Fase 2.
 
 ## Resultados (mediana de 15 corridas, ms por proceso completo)
 
-| Prueba | Brakvo intérprete | Brakvo compilado | Go | Rust | intérp. / Go |
-|---|---:|---:|---:|---:|---:|
-| 01-fib — fibonacci recursivo `fib(27)` | 110.4 | 1.7 | 1.7 | 1.4 | 64.7x |
-| 02-loop — bucle aritmético 1..=1,000,000 | 96.5 | 1.7 | 1.5 | 1.6 | 62.7x |
-| 03-strings — 20,000 concatenaciones | 339.3 | 314.4 | 299.3 | 1.4 | 1.1x |
-| 04-arrays — 600,000 celdas: llenar y sumar | 121.8 | 18.6 | 3.2 | 2.7 | 38.1x |
-| 05-allocs — 400,000 mapas de 2 claves | 190.7 | 34.1 | 13.6 | 25.3 | 14.0x |
-| 06-parse — 600,000 enteros texto⇄número | 269.6 | 27.7 | 20.4 | 13.0 | 13.2x |
+| Prueba | Brakvo intérprete | Python | Brakvo compilado | Go | Rust | intérp. / Go | intérp. / Python |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 01-fib — fibonacci recursivo `fib(27)` | 116.1 | 38.2 | 1.8 | 1.7 | 1.4 | 67.9x | 3.04x |
+| 02-loop — bucle aritmético 1..=1,000,000 | 99.4 | 68.2 | 1.6 | 1.5 | 1.6 | 66.3x | 1.46x |
+| 03-strings — 20,000 concatenaciones | 371.4 | 234.9 | 300.2 | 313.7 | 1.4 | 1.2x | 1.58x |
+| 04-arrays — 600,000 celdas: llenar y sumar | 125.6 | 104.9 | 18.8 | 3.2 | 2.7 | 38.9x | 1.20x |
+| 05-allocs — 400,000 mapas de 2 claves | 189.4 | 66.8 | 33.4 | 13.4 | 25.3 | 14.1x | 2.83x |
+| 06-parse — 600,000 enteros texto⇄número | 277.8 | 140.4 | 27.2 | 18.4 | 12.9 | 15.1x | 1.98x |
+
+Arranque del proceso (mediana, ms): **Brakvo intérprete 2.24** · Brakvo
+compilado 0.86 · Go 0.79 · Rust 0.89 · **Python 9.09**.
 
 Arranque del proceso (mediana): **intérprete 2.43 ms** · Brakvo compilado
 1.05 ms · Go 1.15 ms · Rust 0.99 ms.
@@ -84,6 +95,52 @@ Arranque del proceso (mediana): **intérprete 2.43 ms** · Brakvo compilado
 _Captura de la corrida real (no es un dibujo): el texto de la imagen es la salida
 de `python3 benchmarks/run.py` en la máquina de la tabla. Crudo completo en
 [`benchmarks/resultados.json`](benchmarks/resultados.json)._
+
+
+## Python entra a la suite (rival interpretado directo)
+
+Se agregó **CPython 3.10.12** porque es el rival interpretado más honesto que
+existe: si el intérprete de Brakvo le gana en algo, eso sí es una victoria del
+lenguaje y no del compilador de Go. Mismo método que los demás: un proceso por
+corrida, una corrida de calentamiento, 15 medidas, mediana, salida verificada
+antes de aceptar el tiempo.
+
+**Resultado: hoy Python le gana a Brakvo en las seis pruebas de cómputo**, por
+1.20x (arrays) a 3.04x (fib). No hay victoria de cómputo contra Python que
+declarar, y así queda escrito.
+
+La única victoria real de Brakvo sobre Python es el **arranque del proceso**:
+2.24 ms contra 9.09 ms, **4.1x más rápido**. Para una herramienta de línea de
+comandos eso cuenta: `brakvo ejecutar hola.brakvo` responde antes que
+`python hola.py`.
+
+Por qué gana Python, técnicamente:
+
+- **CPython compila a bytecode una vez y despacha con una tabla**, no recorre
+  el árbol de sintaxis. Brakvo interpreta el AST: en cada nodo vuelve a
+  preguntar "¿qué tipo de nodo eres?" y después "¿qué tipo de valor eres?".
+  Son dos despachos por operación contra uno.
+- **CPython 3.10 especializa** las operaciones más usadas (BINARY_ADD sobre
+  enteros, llamadas) y reutiliza marcos de pila; Brakvo crea un entorno nuevo
+  por llamada.
+- **Los enteros pequeños de Python están pre-empaquetados** (-5..256) igual que
+  los nuestros, pero además su máquina virtual evita crear objetos temporales
+  en las operaciones encadenadas.
+
+Dónde Brakvo está más cerca de Python y por qué: **arrays (1.20x)** y **bucle
+(1.46x)**. Ahí el intérprete tiene camino rápido: el bucle sobre un rango
+literal itera en `int64` sin materializar la lista, y la aritmética entera va
+por la vía directa sin pasar por conversiones. **Fib (3.04x)** es donde más
+duele: cada llamada paga entorno nuevo, conteo de pasos y despacho de la
+clausura, y `fib(27)` son ~635 mil llamadas.
+
+## Java: no se pudo medir en este entorno
+
+El entorno tiene **JRE 11 (`java` 11.0.30) pero no `javac`**, así que no hay
+forma de compilar las pruebas Java de manera limpia y comparable. No se
+incluye Java con números inventados ni medido con otro runtime: se dirá en
+esta misma página el día que haya JDK. Lo que sí queda claro con Go y Rust es
+la distancia contra la élite compilada: el intérprete está 15x–68x por detrás.
 
 ## Cómputo neto (mediana menos el arranque del mismo motor, ms)
 

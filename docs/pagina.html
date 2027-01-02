@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Página hecha en Brakvo — documento, red y portapapeles</title>
+<meta name="description" content="Una página entera creada por código Brakvo: el HTML lo hace documento.crear, los datos los trae red.obtener_json y cada clic vuelve al motor.">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #070d13; color: #e8f1f8;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 28px 18px 60px; }
+  .titulo { font-size: 26px; line-height: 1.15; margin: 0 0 10px; letter-spacing: -0.02em; }
+  .nota { color: #9db2c4; font-size: 15px; line-height: 1.5; margin: 0 0 18px; }
+  .fila-entrada { display: flex; gap: 8px; margin: 0 0 14px; }
+  .campo { flex: 1; padding: 11px 12px; border-radius: 10px; border: 1px solid #24384a;
+    background: #0d1822; color: #e8f1f8; font-size: 15px; }
+  .campo:focus { outline: 2px solid #2f9fd0; outline-offset: 1px; }
+  .boton { padding: 11px 16px; border-radius: 10px; border: 0; background: #2f9fd0;
+    color: #04121a; font-weight: 650; font-size: 15px; cursor: pointer; }
+  .boton:hover { background: #46b4e2; }
+  .secundario { background: #172836; color: #cfe6f4; border: 1px solid #2a4256; }
+  .secundario:hover { background: #1e3546; }
+  .lista { list-style: none; padding: 0; margin: 0 0 14px; display: grid; gap: 6px; }
+  .fila { padding: 10px 12px; border-radius: 9px; background: #0e1a24;
+    border-left: 3px solid #2f9fd0; font-size: 15px; }
+  .cuenta { color: #7fe3ff; font-size: 14px; margin: 0 0 18px; }
+  .paquetes { display: grid; gap: 10px; margin: 8px 0 20px; }
+  .paquete { padding: 12px 14px; border-radius: 12px; background: #0d1822; border: 1px solid #1d3142; }
+  .paquete h3 { margin: 0 0 4px; font-size: 16px; }
+  .paquete code { color: #7fe3ff; font-size: 13px; }
+  .paquete p { margin: 6px 0 0; color: #9db2c4; font-size: 14px; line-height: 1.45; }
+  .lienzo { width: 100%; max-width: 360px; height: 60px; display: block; margin: 0 0 20px;
+    border-radius: 10px; background: #0b0f14; }
+  .pie { color: #64798a; font-size: 13px; line-height: 1.5; margin-top: 26px; }
+  .pie code { color: #9db2c4; }
+</style>
+</head>
+<body>
+<main>
+  <canvas id="lienzo" class="lienzo" width="360" height="60"></canvas>
+  <div id="app"></div>
+  <p class="pie">Cero HTML a mano dentro de <code>#app</code>: lo crea <code>documento.crear</code>.
+  Los datos vienen de <code>red.obtener_json</code>. El motor sigue sin tocar el navegador:
+  <code>docs/brakvo-pagina.js</code> hace de anfitrión.</p>
+</main>
+
+<script id="codigo" type="text/brakvo">// brakvo:es
+// Esta página la escribe Brakvo: el HTML lo crea documento, los datos los trae
+// red y cada clic vuelve a entrar al motor con el estado vivo.
+usar "documento", "red", "portapapeles", "lienzo"
+
+arrancar(funcion(raiz) {
+  sea titulo = documento.crear("h1")
+  documento.clase(titulo, "titulo")
+  documento.texto(titulo, "Esta página la escribió Brakvo")
+  documento.agregar(raiz, titulo)
+
+  sea nota = documento.crear("p")
+  documento.clase(nota, "nota")
+  documento.texto(nota, "Cada elemento de esta pantalla salió de documento.crear. Los botones escuchan de verdad, la lista guarda lo que escribes y los paquetes los trajo la red.")
+  documento.agregar(raiz, nota)
+
+  sea form = documento.crear("div")
+  documento.clase(form, "fila-entrada")
+  documento.agregar(raiz, form)
+  sea campo = documento.crear("input")
+  documento.clase(campo, "campo")
+  documento.atributo(campo, "id", "campo-tarea")
+  documento.atributo(campo, "placeholder", "Escribe algo y pulsa Añadir")
+  documento.agregar(form, campo)
+  sea boton = documento.crear("button")
+  documento.clase(boton, "boton")
+  documento.texto(boton, "Añadir")
+  documento.agregar(form, boton)
+
+  sea lista = documento.crear("ul")
+  documento.clase(lista, "lista")
+  documento.agregar(raiz, lista)
+
+  sea cuenta = documento.crear("p")
+  documento.clase(cuenta, "cuenta")
+  documento.texto(cuenta, "0 cosas en la lista")
+  documento.agregar(raiz, cuenta)
+
+  sea total = 0
+
+  funcion pintar_barra() {
+    lienzo.limpiar("#0b0f14")
+    sea ancho_barra = 24 + total * 34
+    si ancho_barra > 336 { ancho_barra = 336 }
+    lienzo.rect_lleno(12, 12, ancho_barra, 16, "cian")
+    lienzo.texto(14, 38, "total: " + texto(total), "blanco", 13, "izquierda")
+  }
+
+  funcion anadir() {
+    sea lo = documento.valor(campo)
+    si largo(lo) == 0 { retorna nulo }
+    sea renglon = documento.crear("li")
+    documento.clase(renglon, "fila")
+    documento.texto(renglon, lo)
+    documento.agregar(lista, renglon)
+    documento.valor(campo, "")
+    total = total + 1
+    documento.texto(cuenta, texto(total) + " cosas en la lista")
+    pintar_barra()
+  }
+
+  documento.escuchar(boton, "clic", funcion(e) { anadir() })
+  documento.escuchar(campo, "tecla", funcion(e) {
+    si e["tecla"] == "Enter" { anadir() }
+  })
+
+  sea copiar = documento.crear("button")
+  documento.clase(copiar, "boton")
+  documento.clase(copiar, "secundario")
+  documento.texto(copiar, "Copiar el resumen")
+  documento.agregar(raiz, copiar)
+  documento.escuchar(copiar, "clic", funcion(e) {
+    si portapapeles.copiar("Brakvo hizo esta página con " + texto(total) + " cosas en la lista") {
+      documento.texto(copiar, "Copiado")
+    } sino {
+      documento.texto(copiar, "No se pudo copiar")
+    }
+  })
+
+  sea estado = documento.crear("p")
+  documento.clase(estado, "nota")
+  documento.texto(estado, "Leyendo paquetes del servidor…")
+  documento.agregar(raiz, estado)
+
+  red.obtener_json("pagina-datos.json", funcion(datos) {
+    sea paquetes = datos["paquetes"]
+    documento.texto(estado, "red.obtener_json trajo " + texto(largo(paquetes)) + " paquetes del servidor:")
+    sea caja = documento.crear("div")
+    documento.clase(caja, "paquetes")
+    documento.agregar(raiz, caja)
+    para p en paquetes {
+      sea tarjeta = documento.crear("article")
+      documento.clase(tarjeta, "paquete")
+      sea nombre = documento.crear("h3")
+      documento.texto(nombre, p["nombre"])
+      documento.agregar(tarjeta, nombre)
+      sea version = documento.crear("code")
+      documento.texto(version, p["version"])
+      documento.agregar(tarjeta, version)
+      sea desc = documento.crear("p")
+      documento.texto(desc, p["descripcion"])
+      documento.agregar(tarjeta, desc)
+      documento.agregar(caja, tarjeta)
+    }
+  }, funcion(mal) {
+    documento.texto(estado, "La red falló: " + mal)
+  })
+
+  pintar_barra()
+})</script>
+
+<script src="brakvo-engine.js"></script>
+<script src="brakvo-lienzo.js"></script>
+<script src="brakvo-pagina.js"></script>
+<script>
+  var codigo = document.getElementById('codigo').textContent;
+  var res = BrakvoPagina.montar(codigo, document.getElementById('app'), {
+    lienzo: document.getElementById('lienzo'), ancho: 360, alto: 60,
+    alError: function (m) {
+      var caja = document.createElement('pre');
+      caja.style.color = '#ff9d9d';
+      caja.textContent = 'Brakvo: ' + m;
+      document.getElementById('app').appendChild(caja);
+    }
+  });
+  if (res.error) console.error(res.error);
+</script>
+</body>
+</html>

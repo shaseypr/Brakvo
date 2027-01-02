@@ -1,0 +1,8 @@
+{
+  "paquetes": [
+    { "nombre": "brakvo", "version": "1.4.2", "descripcion": "El lenguaje completo: compilador, motor y consola." },
+    { "nombre": "@brakvo/lienzo", "version": "0.9.0", "descripcion": "Dibujo por comandos para juegos y páginas." },
+    { "nombre": "@brakvo/tresd", "version": "0.8.1", "descripcion": "3D por software: figura, cámara y luz." },
+    { "nombre": "@brakvo/pagina", "version": "0.1.0", "descripcion": "documento, red y portapapeles: páginas hechas en Brakvo." }
+  ]
+}

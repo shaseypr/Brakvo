@@ -147,3 +147,48 @@ ejecución, recursión ≤1000, rangos/listas ≤1,000,000, textos generados
 `cuando=case`, `caso=case`, `defecto=default`, `romper=break`,
 `continua=continue`, `mutable=mut`, `mueve=move`, `bucle=loop`, `falla=fail`,
 `intenta=try`, `captura=catch`, `nulo/nada=nil`.
+
+## Página viva: `arrancar` y los módulos `documento`, `red`, `portapapeles`
+
+`arrancar(funcion(raiz) { ... })` es una llamada de nivel superior: registra la
+función para que corra cuando la página termina de montarse, y le pasa la raíz
+donde escribir. Con ella, un programa Brakvo puede crear la página entera.
+
+| Módulo | ES | EN | Qué hace |
+| --- | --- | --- | --- |
+| `documento` | `documento` | `document` | `crear(etiqueta)`, `agregar(padre, hijo)`, `texto(nodo, s)`, `leer_texto(nodo)`, `clase(nodo, c)`, `quitar_clase(nodo, c)`, `atributo(nodo, nombre [, valor])`, `estilo(nodo, prop, valor)`, `valor(nodo [, v])`, `quitar(nodo)`, `buscar(selector)`, `escuchar(nodo, evento, funcion)` |
+| `red` | `red` | `net` | `obtener_json(url, al_llegar [, al_fallar])`, `obtener_texto(url, al_llegar [, al_fallar])`, `disponible()` |
+| `portapapeles` | `portapapeles` | `clipboard` | `copiar(texto)`, `pegar(al_llegar [, al_fallar])`, `disponible()` |
+
+Eventos de `escuchar`: `clic`, `doble_clic`, `entrada`, `cambiar`, `enviar`,
+`tecla`, `foco`, `salir`, `raton`, `soltar` (en inglés `click`, `dblclick`,
+`input`, `change`, `submit`, `keydown`, `focus`, `blur`, `mousemove`,
+`mouseup`). El manejador recibe un mapa con `tipo`/`type` y, cuando aplica,
+`valor`/`value` y `tecla`/`key`.
+
+```brakvo
+// brakvo:es
+usar "documento", "red"
+arrancar(funcion(raiz) {
+  sea titulo = documento.crear("h1")
+  documento.texto(titulo, "Hola")
+  documento.agregar(raiz, titulo)
+  red.obtener_json("datos.json", funcion(datos) {
+    documento.texto(titulo, datos["saludo"])
+  })
+})
+```
+
+El nodo es un valor opaco (`tipo(nodo)` es `"nodo"`); se pasa de una función a
+otra sin mirar dentro. Los eventos y las respuestas de red vuelven a entrar al
+motor con las variables capturadas vivas, así el mismo `sea` sigue contando
+entre clics. Direcciones de `red`: `http://`, `https://` o una ruta de la misma
+página; `javascript:`, `data:` y demás esquemas se rechazan.
+
+Sin página (playground, consola, binario) estas funciones fallan con un error
+claro: el motor sigue sin DOM y sin red. El anfitrión que las conecta con el
+navegador es `docs/brakvo-pagina.js`, y se usa así:
+
+```js
+BrakvoPagina.montar(codigo, document.getElementById('app'), { lienzo: canvas })
+```

@@ -1096,6 +1096,7 @@ function formatValue(ctx, v, nested) {
   if (isTarea(v)) return '<' + tr(ctx.lang, 'tarea', 'task') + '>';
   if (isCanal(v)) return '<' + tr(ctx.lang, 'canal', 'channel') + '>';
   if (isFn(v)) return '<' + tr(ctx.lang, 'funcion', 'function') + (v.name ? ' ' + v.name : '') + '>';
+  if (isNodo(v)) return '<' + tr(ctx.lang, 'nodo', 'node') + '>';
   return String(v);
 }
 
@@ -1114,6 +1115,7 @@ function typeName(ctx, v) {
   if (isTarea(v)) return es ? 'tarea' : 'task';
   if (isCanal(v)) return es ? 'canal' : 'channel';
   if (isFn(v)) return es ? 'funcion' : 'function';
+  if (isNodo(v)) return es ? 'nodo' : 'node';
   return es ? 'desconocido' : 'unknown';
 }
 
@@ -1580,6 +1582,18 @@ function makeBuiltins() {
       if (!isCanal(args[0])) runtimeErr(ctx, line, 'cerrar espera un canal, ej. cerrar(c)', 'close expects a channel, e.g. close(c)');
       args[0].cerrado = true; return null; },
     close: null,
+    arrancar: (ctx, args, line) => {
+      needArgs(ctx, 'arrancar/start', args, 1, 1, line);
+      const fn = needFn(ctx, 'arrancar/start', args[0], line);
+      const pagina = paginaDe(ctx, line, 'arrancar');
+      if (!ctx.arranques) ctx.arranques = [];
+      ctx.arranques.push(fn);
+      const ejecutar = (raiz) => ejecutarEnPagina(ctx, fn, [envolverNodo(raiz)], line);
+      if (typeof pagina.arrancar === 'function') pagina.arrancar(ejecutar);
+      else ejecutar(pagina.raiz === undefined ? null : pagina.raiz);
+      return null;
+    },
+    start: null,
     dormir: (ctx, args, line) => { needArgs(ctx, 'dormir/sleep', args, 1, 1, line);
       needNumber(ctx, 'dormir/sleep', args[0], line);
       return null; },
@@ -1623,6 +1637,7 @@ function makeBuiltins() {
   table.receive = table.recibir; table.recv = table.recibir;
   table.close = table.cerrar;
   table.sleep = table.dormir;
+  table.start = table.arrancar;
   return table;
 }
 const BUILTINS = makeBuiltins();
@@ -11266,6 +11281,304 @@ const LIB_LIENZO = [
 ];
 
 
+/* ---------------- Página viva (etapa 79): documento, red, portapapeles ----
+   El motor NO toca el navegador: recibe un anfitrión ("página") al correr el
+   programa y todo pasa por ahí:
+     runBrakvo(codigo, { pagina: BrakvoPagina.crear({ raiz: div, lienzo: cv }) })
+   Sin página estas funciones fallan con un error claro, así el playground, la
+   consola y el binario siguen sin DOM y sin red (el motor no llama a fetch ni
+   a document: lo hace el anfitrión, en docs/brakvo-pagina.js).
+   Un nodo es un valor opaco del motor: { __brakvoNodo: true, el: <nodo> }.
+   Los eventos y las respuestas de red vuelven a Brakvo como una corrida corta
+   del motor: mismo idioma, mismas variables capturadas, mismos dibujos. */
+
+const EVENTOS_PAGINA = {
+  clic: 'click', click: 'click',
+  dobleclic: 'dblclick', doble_clic: 'dblclick', dblclick: 'dblclick',
+  entrada: 'input', input: 'input',
+  cambiar: 'change', change: 'change',
+  enviar: 'submit', submit: 'submit',
+  tecla: 'keydown', keydown: 'keydown',
+  foco: 'focus', focus: 'focus',
+  salir: 'blur', blur: 'blur',
+  raton: 'mousemove', mousemove: 'mousemove',
+  soltar: 'mouseup', mouseup: 'mouseup'
+};
+const EVENTOS_PAGINA_ES = ['clic', 'doble_clic', 'entrada', 'cambiar', 'enviar', 'tecla', 'foco', 'salir', 'raton', 'soltar'];
+
+function isNodo(v) { return !!v && typeof v === 'object' && v.__brakvoNodo === true; }
+function envolverNodo(el) { return el === undefined || el === null ? null : { __brakvoNodo: true, el }; }
+function paginaDe(ctx, line, quien) {
+  if (!ctx.pagina || typeof ctx.pagina !== 'object') {
+    runtimeErr(ctx, line,
+      quien + ' solo funciona dentro de una página: ábrelo con BrakvoPagina.montar; el playground y la consola no tienen página',
+      quien + ' only works inside a page: open it with BrakvoPagina.montar; the playground and the console have no page');
+  }
+  return ctx.pagina;
+}
+function accionPagina(ctx, pagina, nombre, line) {
+  const f = pagina[nombre];
+  if (typeof f !== 'function') {
+    libErr(ctx, line, 'esta página no ofrece ' + nombre,
+      'this page does not offer ' + nombre);
+  }
+  return f.bind(pagina);
+}
+function nodoDe(ctx, name, v, line) {
+  if (!isNodo(v)) {
+    libErr(ctx, line, name + ' espera un nodo (lo que devuelve documento.crear) pero recibió ' + typeName(ctx, v),
+      name + ' expects a node (what documento.crear returns) but got ' + typeName(ctx, v));
+  }
+  return v.el;
+}
+function textoDeNodo(ctx, name, v, line) {
+  if (typeof v === 'string') return v;
+  if (typeof v === 'number') return formatNumber(v);
+  if (typeof v === 'boolean') return v ? tr(ctx.lang, 'verdadero', 'true') : tr(ctx.lang, 'falso', 'false');
+  libErr(ctx, line, name + ' espera un texto pero recibió ' + typeName(ctx, v),
+    name + ' expects a string but got ' + typeName(ctx, v));
+}
+/* Corrida corta del motor para un evento o una respuesta de red: hereda el
+   contexto vivo (variables capturadas, idioma, página) y estrena salida y
+   lienzo, para que el anfitrión pinte un cuadro completo por evento. */
+function ejecutarEnPagina(base, fn, args, line) {
+  const ctx = Object.create(base);
+  ctx.output = []; ctx.outputLength = 0; ctx.steps = 0; ctx.depth = 0; ctx.tareas = [];
+  if (base.lienzo) {
+    ctx.lienzo = { w: base.lienzo.w, h: base.lienzo.h, comandos: [], sprites: {}, fondo: base.lienzo.fondo };
+  }
+  const res = { output: '', error: null, valor: null, dibujos: [], sprites: {}, fondo: null, sonidos: [] };
+  try {
+    if (fn) {
+      res.valor = (typeof fn === 'function' && !fn.__brakvoFn)
+        ? fn.apply(null, args || [])
+        : callValue(ctx, fn, args || [], line || 1);
+    }
+    drenarTareas(ctx);
+  } catch (e) {
+    res.error = formatSessionError(base.lang, e);
+  }
+  res.output = ctx.output.join('');
+  if (ctx.lienzo) {
+    res.dibujos = ctx.lienzo.comandos;
+    res.sprites = ctx.lienzo.sprites;
+    res.fondo = ctx.lienzo.fondo || null;
+  }
+  if (ctx.sonido) res.sonidos = ctx.sonido.comandos;
+  return res;
+}
+/* El evento llega del anfitrión y vuelve a Brakvo como mapa: tipo, valor y
+   tecla en español y en inglés, para que el mismo programa sirva en los dos. */
+function eventoAPlano(info) {
+  const src = info && typeof info === 'object' ? info : {};
+  const tipo = src.tipo !== undefined ? src.tipo : (src.type !== undefined ? src.type : '');
+  const valor = src.valor !== undefined ? src.valor : src.value;
+  const tecla = src.tecla !== undefined ? src.tecla : src.key;
+  const salida = { tipo: tipo == null ? '' : String(tipo), type: tipo == null ? '' : String(tipo) };
+  if (valor !== undefined && valor !== null) { salida.valor = String(valor); salida.value = String(valor); }
+  if (tecla !== undefined && tecla !== null) { salida.tecla = String(tecla); salida.key = String(tecla); }
+  return salida;
+}
+function errorDePagina(ctx, mensaje) {
+  return { output: '', error: mensaje, valor: null, dibujos: [], sprites: {}, fondo: null, sonidos: [] };
+}
+
+const LIB_DOCUMENTO = [
+  ['crear', 'create', (ctx, args, line) => {
+    needArgs(ctx, 'crear/create', args, 1, 1, line);
+    const pagina = paginaDe(ctx, line, 'documento');
+    const etiqueta = needStr(ctx, 'crear/create', args[0], line);
+    return envolverNodo(accionPagina(ctx, pagina, 'crear', line)(etiqueta));
+  }],
+  ['agregar', 'append', (ctx, args, line) => {
+    needArgs(ctx, 'agregar/append', args, 2, 2, line);
+    const pagina = paginaDe(ctx, line, 'documento');
+    const padre = nodoDe(ctx, 'agregar/append', args[0], line);
+    const hijo = nodoDe(ctx, 'agregar/append', args[1], line);
+    accionPagina(ctx, pagina, 'agregar', line)(padre, hijo);
+    return args[0];
+  }],
+  ['texto', 'text', (ctx, args, line) => {
+    needArgs(ctx, 'texto/text', args, 2, 2, line);
+    const pagina = paginaDe(ctx, line, 'documento');
+    const el = nodoDe(ctx, 'texto/text', args[0], line);
+    accionPagina(ctx, pagina, 'texto', line)(el, textoDeNodo(ctx, 'texto/text', args[1], line));
+    return args[0];
+  }],
+  ['leer_texto', 'read_text', (ctx, args, line) => {
+    needArgs(ctx, 'leer_texto/read_text', args, 1, 1, line);
+    const pagina = paginaDe(ctx, line, 'documento');
+    const el = nodoDe(ctx, 'leer_texto/read_text', args[0], line);
+    const t = accionPagina(ctx, pagina, 'leer_texto', line)(el);
+    return t == null ? '' : String(t);
+  }],
+  ['clase', 'add_class', (ctx, args, line) => {
+    needArgs(ctx, 'clase/add_class', args, 2, 2, line);
+    const pagina = paginaDe(ctx, line, 'documento');
+    const el = nodoDe(ctx, 'clase/add_class', args[0], line);
+    accionPagina(ctx, pagina, 'clase', line)(el, needStr(ctx, 'clase/add_class', args[1], line));
+    return args[0];
+  }],
+  ['quitar_clase', 'remove_class', (ctx, args, line) => {
+    needArgs(ctx, 'quitar_clase/remove_class', args, 2, 2, line);
+    const pagina = paginaDe(ctx, line, 'documento');
+    const el = nodoDe(ctx, 'quitar_clase/remove_class', args[0], line);
+    accionPagina(ctx, pagina, 'quitar_clase', line)(el, needStr(ctx, 'quitar_clase/remove_class', args[1], line));
+    return args[0];
+  }],
+  ['atributo', 'attr', (ctx, args, line) => {
+    needArgs(ctx, 'atributo/attr', args, 2, 3, line);
+    const pagina = paginaDe(ctx, line, 'documento');
+    const el = nodoDe(ctx, 'atributo/attr', args[0], line);
+    const nombre = needStr(ctx, 'atributo/attr', args[1], line);
+    if (args.length === 2) {
+      const v = accionPagina(ctx, pagina, 'atributo', line)(el, nombre, undefined);
+      return v == null ? null : String(v);
+    }
+    accionPagina(ctx, pagina, 'atributo', line)(el, nombre, textoDeNodo(ctx, 'atributo/attr', args[2], line));
+    return args[0];
+  }],
+  ['estilo', 'style', (ctx, args, line) => {
+    needArgs(ctx, 'estilo/style', args, 3, 3, line);
+    const pagina = paginaDe(ctx, line, 'documento');
+    const el = nodoDe(ctx, 'estilo/style', args[0], line);
+    accionPagina(ctx, pagina, 'estilo', line)(el,
+      needStr(ctx, 'estilo/style', args[1], line),
+      textoDeNodo(ctx, 'estilo/style', args[2], line));
+    return args[0];
+  }],
+  ['valor', 'value', (ctx, args, line) => {
+    needArgs(ctx, 'valor/value', args, 1, 2, line);
+    const pagina = paginaDe(ctx, line, 'documento');
+    const el = nodoDe(ctx, 'valor/value', args[0], line);
+    if (args.length === 1) {
+      const v = accionPagina(ctx, pagina, 'valor', line)(el, undefined);
+      return v == null ? '' : String(v);
+    }
+    accionPagina(ctx, pagina, 'valor', line)(el, textoDeNodo(ctx, 'valor/value', args[1], line));
+    return args[0];
+  }],
+  ['quitar', 'remove', (ctx, args, line) => {
+    needArgs(ctx, 'quitar/remove', args, 1, 1, line);
+    const pagina = paginaDe(ctx, line, 'documento');
+    accionPagina(ctx, pagina, 'quitar', line)(nodoDe(ctx, 'quitar/remove', args[0], line));
+    return null;
+  }],
+  ['buscar', 'find', (ctx, args, line) => {
+    needArgs(ctx, 'buscar/find', args, 1, 1, line);
+    const pagina = paginaDe(ctx, line, 'documento');
+    const el = accionPagina(ctx, pagina, 'buscar', line)(needStr(ctx, 'buscar/find', args[0], line));
+    return envolverNodo(el);
+  }],
+  ['escuchar', 'listen', (ctx, args, line) => {
+    needArgs(ctx, 'escuchar/listen', args, 3, 3, line);
+    const pagina = paginaDe(ctx, line, 'documento');
+    const el = nodoDe(ctx, 'escuchar/listen', args[0], line);
+    const bruto = needStr(ctx, 'escuchar/listen', args[1], line);
+    const evento = EVENTOS_PAGINA[normWord(bruto)];
+    if (!evento) {
+      libErr(ctx, line,
+        'escuchar/listen: evento desconocido "' + bruto + '". Usa: ' + EVENTOS_PAGINA_ES.join(', '),
+        'escuchar/listen: unknown event "' + bruto + '". Use: ' + EVENTOS_PAGINA_ES.join(', '));
+    }
+    const fn = needFn(ctx, 'escuchar/listen', args[2], line);
+    const ejecutar = (info) => ejecutarEnPagina(ctx, fn, [fromPlain(eventoAPlano(info))], line);
+    accionPagina(ctx, pagina, 'escuchar', line)(el, evento, ejecutar);
+    return args[0];
+  }]
+];
+
+/* Solo http, https y rutas de la misma página: fuera javascript:, data: y
+   cualquier otro esquema que la página no debería pedir desde Brakvo. */
+function direccionValida(url) {
+  const s = String(url).trim();
+  if (!s) return false;
+  const esquema = s.match(/^([a-zA-Z][a-zA-Z0-9+.-]*):/);
+  if (!esquema) return true;
+  const nombre = esquema[1].toLowerCase();
+  return nombre === 'http' || nombre === 'https';
+}
+
+const LIB_RED = [
+  ['obtener_json', 'fetch_json', (ctx, args, line) => {
+    needArgs(ctx, 'obtener_json/fetch_json', args, 2, 3, line);
+    const pagina = paginaDe(ctx, line, 'red');
+    const url = needStr(ctx, 'obtener_json/fetch_json', args[0], line);
+    if (!direccionValida(url)) {
+      libErr(ctx, line, 'obtener_json/fetch_json: la dirección "' + url + '" no sirve: usa http://, https:// o una ruta de la misma página',
+        'obtener_json/fetch_json: the address "' + url + '" is not usable: use http://, https:// or a path on the same page');
+    }
+    const alLlegar = needFn(ctx, 'obtener_json/fetch_json', args[1], line);
+    const alFallar = args.length > 2 ? needFn(ctx, 'obtener_json/fetch_json', args[2], line) : null;
+    const exito = (datos) => ejecutarEnPagina(ctx, alLlegar, [fromPlain(datos)], line);
+    const fallo = (mensaje) => {
+      const texto = mensaje == null ? '' : String(mensaje);
+      if (alFallar) return ejecutarEnPagina(ctx, alFallar, [texto], line);
+      return errorDePagina(ctx, tr(ctx.lang, 'red.obtener_json falló: ', 'net.fetch_json failed: ') + texto);
+    };
+    accionPagina(ctx, pagina, 'obtener_json', line)(url, exito, fallo);
+    return null;
+  }],
+  ['obtener_texto', 'fetch_text', (ctx, args, line) => {
+    needArgs(ctx, 'obtener_texto/fetch_text', args, 2, 3, line);
+    const pagina = paginaDe(ctx, line, 'red');
+    const url = needStr(ctx, 'obtener_texto/fetch_text', args[0], line);
+    if (!direccionValida(url)) {
+      libErr(ctx, line, 'obtener_texto/fetch_text: la dirección "' + url + '" no sirve: usa http://, https:// o una ruta de la misma página',
+        'obtener_texto/fetch_text: the address "' + url + '" is not usable: use http://, https:// or a path on the same page');
+    }
+    const alLlegar = needFn(ctx, 'obtener_texto/fetch_text', args[1], line);
+    const alFallar = args.length > 2 ? needFn(ctx, 'obtener_texto/fetch_text', args[2], line) : null;
+    const exito = (texto) => ejecutarEnPagina(ctx, alLlegar, [texto == null ? '' : String(texto)], line);
+    const fallo = (mensaje) => {
+      const texto = mensaje == null ? '' : String(mensaje);
+      if (alFallar) return ejecutarEnPagina(ctx, alFallar, [texto], line);
+      return errorDePagina(ctx, tr(ctx.lang, 'red.obtener_texto falló: ', 'net.fetch_text failed: ') + texto);
+    };
+    accionPagina(ctx, pagina, 'obtener_texto', line)(url, exito, fallo);
+    return null;
+  }],
+  ['disponible', 'available', (ctx, args, line) => {
+    needArgs(ctx, 'disponible/available', args, 0, 0, line);
+    const pagina = paginaDe(ctx, line, 'red');
+    return typeof pagina.obtener_json === 'function';
+  }]
+];
+
+const LIB_PORTAPAPELES = [
+  ['copiar', 'copy', (ctx, args, line) => {
+    needArgs(ctx, 'copiar/copy', args, 1, 1, line);
+    const pagina = paginaDe(ctx, line, 'portapapeles');
+    const texto = textoDeNodo(ctx, 'copiar/copy', args[0], line);
+    return accionPagina(ctx, pagina, 'copiar', line)(texto) !== false;
+  }],
+  ['pegar', 'paste', (ctx, args, line) => {
+    needArgs(ctx, 'pegar/paste', args, 1, 2, line);
+    const pagina = paginaDe(ctx, line, 'portapapeles');
+    const alLlegar = needFn(ctx, 'pegar/paste', args[0], line);
+    const alFallar = args.length > 1 ? needFn(ctx, 'pegar/paste', args[1], line) : null;
+    const exito = (texto) => ejecutarEnPagina(ctx, alLlegar, [texto == null ? '' : String(texto)], line);
+    const fallo = (mensaje) => {
+      const texto = mensaje == null ? '' : String(mensaje);
+      if (alFallar) return ejecutarEnPagina(ctx, alFallar, [texto], line);
+      return errorDePagina(ctx, tr(ctx.lang, 'portapapeles.pegar falló: ', 'clipboard.paste failed: ') + texto);
+    };
+    accionPagina(ctx, pagina, 'pegar', line)(exito, fallo);
+    return null;
+  }],
+  ['disponible', 'available', (ctx, args, line) => {
+    needArgs(ctx, 'disponible/available', args, 0, 0, line);
+    const pagina = paginaDe(ctx, line, 'portapapeles');
+    return typeof pagina.copiar === 'function';
+  }]
+];
+
+const PAGINA_DEFS = [
+  { es: 'documento', en: 'document', alias: ['dom'], funciones: LIB_DOCUMENTO },
+  { es: 'red', en: 'net', alias: ['network', 'http'], funciones: LIB_RED },
+  { es: 'portapapeles', en: 'clipboard', alias: ['portapapel'], funciones: LIB_PORTAPAPELES }
+];
+
 const MODULE_DEFS = [
   { es: 'matematicas', en: 'math', alias: ['matematica', 'maths'],
     funciones: LIB_MATH, constantes: [['pi', 'pi', Math.PI], ['e', 'e', Math.E], ['tau', 'tau', Math.PI * 2]] },
@@ -11321,7 +11634,7 @@ const MODULE_DEFS = [
       .map(n => [n, n, COLORES_LIENZO[n]]) },
   { es: 'tresd', en: 'threed', alias: ['3d', 'tridimensional', 'solido', 'solidos', 'tres-de'],
     funciones: LIB_TRESD }
-].concat(TANDA2_DEFS).concat(TANDA3_DEFS).concat(TANDA4_DEFS).concat(TANDA5_DEFS).concat(TANDA6_DEFS).concat(TANDA7_DEFS).concat(TANDA8_DEFS).concat(TANDA9_DEFS).concat(TANDA10_DEFS).concat(TANDA11_DEFS).concat(TANDA12_DEFS).concat(TANDA13_DEFS).concat(TANDA14_DEFS).concat(TANDA15_DEFS).concat(TANDA16_DEFS).concat(TANDA17_DEFS).concat(TANDA18_DEFS).concat(TANDA19_DEFS);
+].concat(TANDA2_DEFS).concat(TANDA3_DEFS).concat(TANDA4_DEFS).concat(TANDA5_DEFS).concat(TANDA6_DEFS).concat(TANDA7_DEFS).concat(TANDA8_DEFS).concat(TANDA9_DEFS).concat(TANDA10_DEFS).concat(TANDA11_DEFS).concat(TANDA12_DEFS).concat(TANDA13_DEFS).concat(TANDA14_DEFS).concat(TANDA15_DEFS).concat(TANDA16_DEFS).concat(TANDA17_DEFS).concat(TANDA18_DEFS).concat(TANDA19_DEFS).concat(PAGINA_DEFS);
 const MODULE_BY_NAME = new Map();
 for (const def of MODULE_DEFS) {
   for (const nombre of [def.es, def.en].concat(def.alias || [])) {
@@ -14783,7 +15096,8 @@ function runBrakvo(source, opciones) {
     structs: new Map(), calledMain: false,
     lienzoAncho: opciones && typeof opciones.ancho === 'number' ? opciones.ancho : 0,
     lienzoAlto: opciones && typeof opciones.alto === 'number' ? opciones.alto : 0,
-    cuadro: opciones && typeof opciones.cuadro === 'number' ? opciones.cuadro : 0
+    cuadro: opciones && typeof opciones.cuadro === 'number' ? opciones.cuadro : 0,
+    pagina: opciones && opciones.pagina && typeof opciones.pagina === 'object' ? opciones.pagina : null
   };
   try {
     if (src.length > LIMITS.source) {
@@ -14791,9 +15105,13 @@ function runBrakvo(source, opciones) {
         'Code too long (limit ' + LIMITS.source + ' characters)'), null, { fatal: true });
     }
     const program = programaCacheado(src, lang);
-    if (program.compilado === undefined) {
-      try { program.compilado = compilarPrograma(program.stmts); }
-      catch (e) { program.compilado = null; }
+    /* Con página se corre en el intérprete: los eventos, la red y los arranques
+       vuelven a entrar por el mismo camino que el programa principal. */
+    if (!ctx.pagina) {
+      if (program.compilado === undefined) {
+        try { program.compilado = compilarPrograma(program.stmts); }
+        catch (e) { program.compilado = null; }
+      }
     }
     if (program.compilado) {
       const ayudas = ayudasCompilado(ctx);
@@ -14860,7 +15178,8 @@ function createSession(source, host, opciones) {
     structs: new Map(), calledMain: false,
     host: Object.keys(hostTable).length ? hostTable : null,
     lienzoAncho: opciones && typeof opciones.ancho === 'number' ? opciones.ancho : 0,
-    lienzoAlto: opciones && typeof opciones.alto === 'number' ? opciones.alto : 0
+    lienzoAlto: opciones && typeof opciones.alto === 'number' ? opciones.alto : 0,
+    pagina: opciones && opciones.pagina && typeof opciones.pagina === 'object' ? opciones.pagina : null
   };
   const globalEnv = new Env(null);
   let sessionError = null;

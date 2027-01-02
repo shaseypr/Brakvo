@@ -187,6 +187,47 @@ CORRIDAS=15 python3 benchmarks/run.py     # lo que se publicó aquí
 Salida de esta corrida: la captura de arriba y
 [`benchmarks/resultados.json`](benchmarks/resultados.json).
 
+## Norte del roadmap: compilador 100% propio, sin emitir Go
+
+Meta del dueño (2027-01-02): un backend nativo propio. Hoy `brakvo compilar`
+**transpila a Go** y compila con el toolchain de Go; por eso empata con Go en
+aritmética: en esa ruta el binario es Go. Un backend propio (IR propia,
+selección de instrucciones, sin runtime de Go) es lo único que puede dar
+binarios chicos, arranque por debajo del milisegundo y velocidad de lenguaje
+compilado de verdad.
+
+Etapas, en orden:
+
+1. IR propia desde el AST (hoy se genera texto Go).
+2. Backend nativo x86-64 y ARM64 (Linux/Android primero), sin Go en el medio.
+3. Manejo de memoria propio para listas, mapas y texto (GC o conteo de
+   referencias).
+4. WASM propio (hoy también pasa por Go).
+
+Mientras eso exista, la ruta compilada se queda como está y esta página sigue
+diciendo la verdad de esa ruta. Cuando haya backend propio, se vuelve a medir
+con esta misma suite y se compara contra estas cifras.
+
+## Dónde Go y Rust son débiles (objetivos de ataque)
+
+Esto es lo que se puede explotar sin trampa, con los números de esta corrida:
+
+- **Mapas en Rust**: su hasher por defecto es más caro que el mapa de Go.
+  Aquí: 25.3 ms contra 13.6 ms. Un mapa propio con hash rápido puede ganarle
+  a los dos.
+- **Mapas en Go con valores dinámicos**: `map[string]any` paga caja por
+  valor. El compilado de Brakvo paga 34.1 ms por eso mismo. Un mapa con
+  valores tipados cierra la brecha de 2.5x.
+- **Texto cuadrático en Go y en Brakvo**: los dos copian la cadena entera en
+  cada `s = s + trozo`. Rust no (reutiliza el buffer: 1.4 ms contra ~300 ms).
+  Un buffer mutable de texto en Brakvo es la victoria más fácil y más
+  honesta que hay sobre Go: no requiere backend propio, solo dejar de copiar.
+- **Arranque**: los dos arrancan en ~0.8-0.9 ms con binarios chicos. Brakvo
+  arrastra 18 MB de binario y arranca en 2.12 ms; un binario propio mucho más
+  chico puede bajar de ahí.
+- **Compilación lenta en Rust**: no entra en esta suite, pero es real y es
+  donde un lenguaje con compilación rápida puede diferenciarse.
+
 ## Fase 2: a qué atacar, en orden de retorno
 
 Objetivos medibles, todos con esta misma suite como juez:

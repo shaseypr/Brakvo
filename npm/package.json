@@ -15,7 +15,9 @@
   "files": [
     "bin",
     "binarios",
-    "README.md"
+    "README.md",
+    "LICENSE",
+    "NOTICE.md"
   ],
   "engines": {
     "node": ">=18"
@@ -27,6 +29,9 @@
     "programming-language",
     "puerto-rico"
   ],
+  "scripts": {
+    "prepack": "node sincronizar-licencia.js"
+  },
   "publishConfig": {
     "access": "public"
   }

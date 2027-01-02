@@ -1,4 +1,4 @@
-// © 2026 Israel Requena Arzuaga. Todos los derechos reservados.
+// © 2026 Israel Requena Arzuaga. Licencia MIT (ver ../LICENSE).
 package main
 
 import "strings"

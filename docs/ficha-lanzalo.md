@@ -48,8 +48,8 @@ resultan más livianos.
 - Corre en el navegador y en terminal (Windows, macOS, Linux, Android).
 - Tienda propia: el creador se queda con el 85% neto de cada venta.
 
-Licencia propietaria: gratis usar Brakvo y vender tus programas hechos en
-Brakvo, sin regalías; el código fuente de Brakvo no se copia ni se redistribuye.
+Licencia MIT: gratis usar Brakvo, vender tus programas hechos en Brakvo sin
+regalías, y también copiar, modificar o forkear el código fuente.
 
 ## Long description (EN)
 
@@ -70,8 +70,8 @@ documents on the device itself, so programs come out lighter.
 - Runs in the browser and in the terminal (Windows, macOS, Linux, Android).
 - Its own store: creators keep 85% net of every sale.
 
-Proprietary license: free to use Brakvo and sell your programs made in
-Brakvo, with no royalties; Brakvo's source code is not copied or redistributed.
+MIT license: free to use Brakvo, sell your programs made in Brakvo with no
+royalties, and also copy, modify or fork the source code.
 
 ## Enlaces
 

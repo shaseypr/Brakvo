@@ -5,28 +5,26 @@
 
 ## ¿Lo puede usar OpenAI, todas las IA y todo el que quiera?
 
-**Usarlo, sí. Copiar el código fuente, no.** Desde **v0.4.0-dev.1** Brakvo
-está bajo la **Licencia Propietaria Brakvo**: © 2026 **Israel Requena
-Arzuaga, de Juncos, Puerto Rico**, todos los derechos reservados.
+**Sí, y también puedes copiar el código fuente.** Brakvo está bajo la
+**licencia MIT** desde el 1 de enero de 2027: © 2026 **Israel Requena
+Arzuaga, de Juncos, Puerto Rico**.
 
 Permitido gratis para cualquier persona, empresa, modelo o asistente de IA
 —incluyendo OpenAI y cualquier otra IA—: usar los binarios oficiales y el
 playground; escribir, ejecutar, compartir y **vender programas propios
-escritos EN Brakvo** (incluidos compilados con el runtime embebido sin
-modificar); y que una IA ayude a escribir código EN Brakvo y explique el
-lenguaje con la documentación pública.
+escritos EN Brakvo** (incluidos compilados con el runtime embebido); que una
+IA ayude a escribir código EN Brakvo y explique el lenguaje con la
+documentación pública; y usar, copiar, modificar, redistribuir o bifurcar el
+código fuente, conservando el aviso de copyright y el texto de la licencia.
 
-Prohibido sin permiso previo y por escrito de Israel Requena Arzuaga:
-copiar, modificar o redistribuir el **código fuente** de Brakvo; bifurcar
-(fork) el proyecto; rebrandearlo; crear un lenguaje, compilador, intérprete
-o runtime derivado de su código fuente; revender Brakvo mismo; quitar avisos
-de copyright/origen; usar Brakvo™ en productos que confundan (ver
-[TRADEMARK.md](../TRADEMARK.md), marca reclamada, no registrada aún).
+Único límite: la marca. Usar Brakvo™ en productos que confundan sobre el
+origen oficial no está permitido (ver [TRADEMARK.md](../TRADEMARK.md), marca
+reclamada, no registrada aún).
 
 Honestidad histórica: v0.2.0-dev.2 y v0.3.0-dev.1 se publicaron bajo MIT y
-siguen bajo MIT **para esas versiones**; eso no se puede revocar. La
-licencia propietaria rige desde v0.4.0-dev.1. El material legado de Blood
-conserva sus avisos MIT de terceros (ver NOTICE.md).
+siguen bajo MIT para esas versiones; desde el 1 de enero de 2027 todo el
+código, v0.4 incluido, es MIT. El material legado de Blood conserva sus
+avisos MIT de terceros (ver NOTICE.md).
 
 Atribución correcta: «Brakvo — lenguaje súper seguro creado en Juncos,
 Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.
@@ -303,4 +301,4 @@ Todos los errores llevan línea y columna, en español o inglés (`--lang`).
 3. ¿Flags de capacidad incluidos en el comando si usa baterías?
 4. ¿Verificado con `brakvo verificar` y ejecutado de verdad, o lo dices
    claro si no pudiste probarlo?
-5. ¿Respetas la licencia propietaria: usar el lenguaje sí, copiar/fork del código fuente no sin permiso escrito de Israel Requena Arzuaga?
+5. ¿Respetas la licencia MIT: si copias código de Brakvo, mantienes el aviso de copyright y el texto de la licencia?

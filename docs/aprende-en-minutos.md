@@ -4,13 +4,13 @@
 
 Brakvo se programa en español o inglés, en el navegador o en la terminal.
 Hoy trae **1,511 módulos listos hoy**. Uso gratis sin registro; perfil gratis
-solo para comprar o vender. Licencia propietaria: gratis usarlo y vender tus
-programas hechos en Brakvo; no es open source.
+solo para comprar o vender. Licencia MIT: gratis usarlo, vender tus
+programas hechos en Brakvo y también leer, copiar o forkear su código.
 
 Brakvo is programmed in Spanish or English, in the browser or terminal. It
 ships **1,511 modules ready** today. Free to use without registration; a free
-profile is only for buying or selling. Proprietary license: free to use and
-to sell your programs made in Brakvo; it is not open source.
+profile is only for buying or selling. MIT license: free to use, to sell
+your programs made in Brakvo, and to read, copy or fork its source code.
 
 Sitio / Website: https://brakvo.pages.dev/ · Repo: https://github.com/shaseypr/Brakvo
 

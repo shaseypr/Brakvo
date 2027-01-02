@@ -36,6 +36,9 @@ if (!asset) {
 
 const cache = path.join(os.homedir(), '.cache', 'brakvo');
 const exe = process.platform === 'win32' ? 'brakvo.exe' : 'brakvo';
+// El paquete puede traer los binarios incluidos (CI los copia a binarios/):
+// si está el de esta plataforma se usa directo, sin tocar la red.
+const incluido = path.join(__dirname, '..', 'binarios', asset);
 
 function leerCache() {
   try { return JSON.parse(fs.readFileSync(path.join(cache, 'releases.json'), 'utf8')); } catch (e) { return null; }
@@ -89,6 +92,13 @@ function descomprimir(zip, dir) {
 }
 
 async function main() {
+  if (fs.existsSync(incluido)) {
+    if (process.platform !== 'win32') {
+      try { fs.chmodSync(incluido, 0o755); } catch (e) { /* ya es ejecutable */ }
+    }
+    const run = spawnSync(incluido, process.argv.slice(2), { stdio: 'inherit' });
+    process.exit(run.status === null ? 1 : run.status);
+  }
   const rel = await elegirRelease();
   const dir = path.join(cache, rel.tag);
   const destino = path.join(dir, exe);

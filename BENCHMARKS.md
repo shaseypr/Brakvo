@@ -71,6 +71,12 @@ maneja listas y mapas (2.5x–9.8x). Ahí es donde ataca la Fase 2.
 Arranque del proceso (mediana): **intérprete 20.29 ms** · Brakvo compilado
 2.67 ms · Go 2.39 ms · Rust 1.61 ms.
 
+![benchmarks/run.py: tabla de la corrida publicada, mediana de 15 corridas por prueba](benchmarks/capturas/terminal-resultados.png)
+
+_Captura de la corrida real (no es un dibujo): el texto de la imagen es la salida
+de `python3 benchmarks/run.py` en la máquina de la tabla. Crudo completo en
+[`benchmarks/resultados.json`](benchmarks/resultados.json)._
+
 ## Cómputo neto (mediana menos el arranque del mismo motor, ms)
 
 Lo que de verdad cuesta el trabajo, sin el costo de iniciar el proceso:
@@ -148,7 +154,8 @@ python3 benchmarks/run.py                 # 9 corridas por prueba
 CORRIDAS=15 python3 benchmarks/run.py     # lo que se publicó aquí
 ```
 
-Salida de esta corrida: [`benchmarks/capturas/terminal-resultados.png`](benchmarks/capturas/terminal-resultados.png).
+Salida de esta corrida: la captura de arriba y
+[`benchmarks/resultados.json`](benchmarks/resultados.json).
 
 ## Fase 2: a qué atacar, en orden de retorno
 

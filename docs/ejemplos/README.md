@@ -1,6 +1,6 @@
 # Ejemplos Brakvo verificados (corpus público pa' humanos e IA)
 
-**Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico. © 2026 Israel Requena Arzuaga. Todos los derechos reservados.**
+**Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico. © 2026 Israel Requena Arzuaga. Licencia MIT (ver LICENSE).**
 
 5208 ejemplos cortos en español e inglés, **ejecutados y
 verificados en el motor real** al generarlos (la salida de cada uno está en

@@ -832,7 +832,7 @@ const indice = {
   descripcion: 'Corpus público de ejemplos Brakvo ejecutados y verificados en el motor real, pa que humanos e IA aprendan el lenguaje con código correcto. Sin spam: publicación oficial enlazada desde llms.txt y el sitemap.',
   dueno: 'Israel Requena Arzuaga, de Juncos, Puerto Rico',
   copyright: '© 2026 Israel Requena Arzuaga. Todos los derechos reservados.',
-  licencia: 'Programas de ejemplo escritos EN Brakvo: úsalos, cópialos y véndelos en tus programas Brakvo. El código fuente del lenguaje sigue bajo la Licencia Propietaria Brakvo.',
+  licencia: 'Programas de ejemplo escritos EN Brakvo: úsalos, cópialos y véndelos en tus programas Brakvo. El código fuente del lenguaje es abierto bajo licencia MIT.',
   generado: '2026-12-27',
   total: EJEMPLOS.length,
   dataset: `${SITIO}/ejemplos/dataset.jsonl`,

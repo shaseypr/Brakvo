@@ -45,7 +45,7 @@ const manifiesto = {
   version: '0.4.0-dev.1',
   dueno: 'Israel Requena Arzuaga, de Juncos, Puerto Rico',
   copyright: '© 2026 Israel Requena Arzuaga. Todos los derechos reservados.',
-  licencia: 'Propietaria Brakvo desde v0.4.0-dev.1: uso gratis pa escribir/ejecutar/vender programas EN Brakvo (personas, empresas e IA); prohibido copiar/fork del código fuente sin permiso escrito.',
+  licencia: 'MIT desde el 1 de enero de 2027: uso gratis pa escribir/ejecutar/vender programas EN Brakvo (personas, empresas e IA), y también copiar, modificar o forkear el código fuente conservando el aviso de copyright y el texto de la licencia.',
   sitio: 'https://brakvo.pages.dev/',
   repo: 'https://github.com/shaseypr/Brakvo',
   para_ia: {

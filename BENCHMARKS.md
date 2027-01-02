@@ -87,9 +87,6 @@ compilado maneja listas y mapas (2.5x–9.8x). Ahí es donde ataca la Fase 2.
 Arranque del proceso (mediana, ms): **Brakvo intérprete 2.24** · Brakvo
 compilado 0.86 · Go 0.79 · Rust 0.89 · **Python 9.09**.
 
-Arranque del proceso (mediana): **intérprete 2.43 ms** · Brakvo compilado
-1.05 ms · Go 1.15 ms · Rust 0.99 ms.
-
 ![benchmarks/run.py: tabla de la corrida publicada, mediana de 15 corridas por prueba](benchmarks/capturas/terminal-resultados.png)
 
 _Captura de la corrida real (no es un dibujo): el texto de la imagen es la salida

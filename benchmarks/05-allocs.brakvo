@@ -1,0 +1,10 @@
+// brakvo:es
+// Asignaciones: 400000 mapas pequenos de dos claves, sumando sus campos.
+publico funcion main() {
+    sea total = 0
+    para i en 0..400000 {
+        sea m = {"a": i, "b": i * 2}
+        total = total + m["a"] + m["b"]
+    }
+    imprimir("allocs total=" + texto(total))
+}

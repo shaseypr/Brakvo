@@ -1,0 +1,9 @@
+// brakvo:es
+// Concatenacion de texto: 20000 vueltas acumulando una linea interpolada.
+publico funcion main() {
+    sea s = ""
+    para i en 0..20000 {
+        s = s + "linea ${i}\n"
+    }
+    imprimir("strings largo=" + texto(largo(s)))
+}

@@ -1,0 +1,10 @@
+// brakvo:es
+// Parseo: convertir 600000 enteros a texto y de vuelta a entero.
+publico funcion main() {
+    sea total = 0
+    para i en 0..600000 {
+        sea s = texto((i * 7919) % 1000000)
+        total = total + entero(s)
+    }
+    imprimir("parse total=" + texto(total))
+}

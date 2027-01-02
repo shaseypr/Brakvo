@@ -1,0 +1,13 @@
+// brakvo:es
+// Lista preasignada: llena 600000 celdas y luego las suma.
+publico funcion main() {
+    sea a = rango(600000)
+    para i en 0..600000 {
+        a[i] = (i * i) % 9973
+    }
+    sea total = 0
+    para i en 0..600000 {
+        total = total + a[i]
+    }
+    imprimir("arrays total=" + texto(total))
+}

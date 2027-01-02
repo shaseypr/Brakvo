@@ -1,0 +1,9 @@
+// brakvo:es
+// Bucle aritmetico: suma de (i*3)%7 en 1..=1_000_000.
+publico funcion main() {
+    sea total = 0
+    para i en 1..=1000000 {
+        total = total + (i * 3) % 7
+    }
+    imprimir("loop=" + texto(total))
+}

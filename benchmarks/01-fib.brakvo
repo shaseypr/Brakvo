@@ -1,0 +1,9 @@
+// brakvo:es
+// Fibonacci recursivo: mide llamadas de funcion y recursion.
+funcion fib(n) {
+    si n < 2 { retorna n }
+    retorna fib(n - 1) + fib(n - 2)
+}
+publico funcion main() {
+    imprimir("fib27=" + texto(fib(27)))
+}

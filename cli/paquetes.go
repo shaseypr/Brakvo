@@ -203,12 +203,16 @@ func descargaBase() string {
 }
 
 func urlsDescarga(base, usuario, paquete, version string) []string {
+	rama := base + "/" + usuario + "/" + paquete + "/tar.gz/HEAD"
 	if version == "" {
-		return []string{base + "/" + usuario + "/" + paquete + "/tar.gz/HEAD"}
+		return []string{rama}
 	}
+	// Etiqueta primero (lo correcto); si el autor no etiquetó, la rama sirve
+	// igual: después se exige que el manifiesto diga esa misma versión.
 	return []string{
 		base + "/" + usuario + "/" + paquete + "/tar.gz/refs/tags/v" + version,
 		base + "/" + usuario + "/" + paquete + "/tar.gz/refs/tags/" + version,
+		rama,
 	}
 }
 

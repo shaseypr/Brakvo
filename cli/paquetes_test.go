@@ -519,3 +519,66 @@ func TestPaqueteEnBinarioCompilado(t *testing.T) {
 		t.Fatalf("binario con paquete: out=%q err=%v", raw, err)
 	}
 }
+
+// TestPaqueteDesdeSubcarpeta: un módulo dentro de una subcarpeta importa el
+// paquete con la forma corta; la ruta relativa tiene que resolverse bien.
+func TestPaqueteDesdeSubcarpeta(t *testing.T) {
+	sp := nuevoServidorPaquetes(t)
+	proy := proyectoDePrueba(t, sp)
+	paquete := tarGz(t, "dados-abc", map[string]string{
+		manifiestoPaquete:  manifiestoPrueba("dados", "0.1.0", "principal.brakvo"),
+		"principal.brakvo": "// brakvo:es\nfuncion tirar() { retorna 6 }\n",
+	})
+	sp.tarballs["/prueba/dados/tar.gz/refs/tags/v0.1.0"] = paquete
+	sp.publicarIndice(t, entradaIndice{Usuario: "prueba", Nombre: "dados", Version: "0.1.0"})
+	if err := instalarPaquete("prueba/dados", opcionesInstalar{carpeta: proy}); err != nil {
+		t.Fatalf("instalar: %v", err)
+	}
+	sub := filepath.Join(proy, "sub")
+	if err := os.MkdirAll(sub, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	modulo := "// brakvo:es\nusar \"prueba/dados\"\nfuncion jugar() { retorna dados.tirar() }\n"
+	if err := os.WriteFile(filepath.Join(sub, "modulo.brakvo"), []byte(modulo), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	prog := "// brakvo:es\nusar \"./sub/modulo.brakvo\"\nimprimir(\"salió \" + texto(modulo.jugar()))\n"
+	var out bytes.Buffer
+	if _, err := runSourceCaps(prog, &out, &out, nil, capabilities{baseDir: proy}); err != nil {
+		t.Fatalf("subcarpeta: %v\nsalida: %s", err, out.String())
+	}
+	if !strings.Contains(out.String(), "salió 6") {
+		t.Fatalf("salida inesperada: %q", out.String())
+	}
+}
+
+// TestInstalarSinTag: el índice dice 0.1.0 pero el autor no etiquetó; la rama
+// sirve mientras el manifiesto diga 0.1.0, y se rechaza si dice otra versión.
+func TestInstalarSinTag(t *testing.T) {
+	sp := nuevoServidorPaquetes(t)
+	proy := proyectoDePrueba(t, sp)
+	sp.tarballs["/prueba/sintag/tar.gz/HEAD"] = tarGz(t, "sintag-abc", map[string]string{
+		manifiestoPaquete:  manifiestoPrueba("sintag", "0.1.0", "principal.brakvo"),
+		"principal.brakvo": "// brakvo:es\nfuncion hola() { retorna 1 }\n",
+	})
+	sp.publicarIndice(t, entradaIndice{Usuario: "prueba", Nombre: "sintag", Version: "0.1.0"})
+	if err := instalarPaquete("prueba/sintag", opcionesInstalar{carpeta: proy}); err != nil {
+		t.Fatalf("instalar sin tag: %v", err)
+	}
+	bl, _ := leerBloqueo(proy)
+	if bl.Paquetes["prueba/sintag"].Version != "0.1.0" {
+		t.Fatalf("versión inesperada: %+v", bl.Paquetes)
+	}
+
+	// La rama ya va por 0.2.0: no se cuela como 0.1.0.
+	proy2 := proyectoDePrueba(t, sp)
+	sp.tarballs["/prueba/otro/tar.gz/HEAD"] = tarGz(t, "otro-abc", map[string]string{
+		manifiestoPaquete:  manifiestoPrueba("otro", "0.2.0", "principal.brakvo"),
+		"principal.brakvo": "// brakvo:es\nfuncion hola() { retorna 1 }\n",
+	})
+	sp.publicarIndice(t, entradaIndice{Usuario: "prueba", Nombre: "otro", Version: "0.1.0"})
+	err := instalarPaquete("prueba/otro", opcionesInstalar{carpeta: proy2})
+	if err == nil || !strings.Contains(err.Error(), "0.2.0") {
+		t.Fatalf("esperaba error de versión, dieron %v", err)
+	}
+}

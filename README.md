@@ -2,6 +2,8 @@
 
 # Brakvo
 
+**Nacido el 25 de diciembre de 2026 en Juncos, Puerto Rico.**
+
 **Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.**
 
 Propietario/Dueño: Israel Requena Arzuaga.

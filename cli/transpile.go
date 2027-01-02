@@ -1179,21 +1179,33 @@ func (g *generator) assign(st *assignStmt, fn *tFunc) {
 	}
 	// Índice o miembro: temporales en el orden del intérprete
 	// (valor, objeto, índice) para no duplicar efectos secundarios.
-	valCode, _ := g.expr(st.value)
+	valCode, valType := g.expr(st.value)
 	valTmp := g.tmp("Val")
+	valInt := valType == tInt
 	g.line("{")
 	g.indent++
-	g.line("var " + valTmp + " any = " + valCode)
+	if valInt {
+		g.line("var " + valTmp + " int64 = " + valCode)
+	} else {
+		g.line("var " + valTmp + " any = " + valCode)
+	}
 	var objCode, idxCode string
 	isIndex := false
+	idxInt := false
 	switch target := st.target.(type) {
 	case *indexExpr:
 		isIndex = true
 		oc, _ := g.expr(target.x)
-		ic, _ := g.expr(target.idx)
+		ic, idxType := g.expr(target.idx)
 		objTmp, idxTmp := g.tmp("Obj"), g.tmp("Idx")
 		g.line("var " + objTmp + " any = " + oc)
-		g.line("var " + idxTmp + " any = " + ic)
+		if idxType == tInt {
+			// El índice entero viaja como int64: sin caja al escribir.
+			idxInt = true
+			g.line("var " + idxTmp + " int64 = " + ic)
+		} else {
+			g.line("var " + idxTmp + " any = " + ic)
+		}
 		objCode, idxCode = objTmp, idxTmp
 	case *memberExpr:
 		oc, _ := g.expr(target.x)
@@ -1212,7 +1224,9 @@ func (g *generator) assign(st *assignStmt, fn *tFunc) {
 		resCode, _ := g.binaryCode(op, cur, tAny, valTmp, tAny)
 		g.line(valTmp + " = " + resCode)
 	}
-	if isIndex {
+	if isIndex && idxInt && valInt && st.op == "=" {
+		g.line("bkSetIndexInt64(" + objCode + ", " + idxCode + ", " + valTmp + ")")
+	} else if isIndex {
 		g.line("bkSetIndex(" + objCode + ", " + idxCode + ", " + valTmp + ")")
 	} else {
 		g.line("bkSetMember(" + objCode + ", " + idxCode + ", " + valTmp + ")")
@@ -1627,6 +1641,12 @@ func bkFormat(v any) string {
 		return strconv.FormatFloat(x, 'g', -1, 64)
 	case string:
 		return x
+	case []int64:
+		parts := make([]string, len(x))
+		for i, e := range x {
+			parts[i] = bkFormat(e)
+		}
+		return "[" + strings.Join(parts, ", ") + "]"
 	case []any:
 		parts := make([]string, len(x))
 		for i, e := range x {
@@ -1678,6 +1698,8 @@ func bkTypeName(v any) string {
 		return "decimal"
 	case string:
 		return "texto"
+	case []int64:
+		return "lista"
 	case []any:
 		return "lista"
 	case map[string]any:
@@ -1697,6 +1719,8 @@ func bkTruthy(v any) bool {
 	case float64:
 		return x != 0
 	case string:
+		return len(x) > 0
+	case []int64:
 		return len(x) > 0
 	case []any:
 		return len(x) > 0
@@ -1730,6 +1754,17 @@ func bkEqual(a, b any) bool {
 	case bool:
 		bv, ok := b.(bool)
 		return ok && av == bv
+	case []int64:
+		bv, ok := b.([]int64)
+		if !ok || len(av) != len(bv) {
+			return false
+		}
+		for i := range av {
+			if av[i] != bv[i] {
+				return false
+			}
+		}
+		return true
 	case []any:
 		bv, ok := b.([]any)
 		if !ok || len(av) != len(bv) {
@@ -1932,6 +1967,8 @@ func bkLen(v any) int64 {
 	switch x := v.(type) {
 	case string:
 		return int64(utf8.RuneCountInString(x))
+	case []int64:
+		return int64(len(x))
 	case []any:
 		return int64(len(x))
 	case map[string]any:
@@ -2108,12 +2145,12 @@ func bkRangeBuiltin(args ...any) any {
 		hi = bkToInt(args[1])
 	}
 	if hi < lo {
-		return []any{}
+		return []int64{}
 	}
 	if hi-lo > 1000000 {
 		panic(bkError{msg: "rango demasiado grande"})
 	}
-	out := make([]any, hi-lo)
+	out := make([]int64, hi-lo)
 	for i := lo; i < hi; i++ {
 		out[i-lo] = i
 	}
@@ -2122,6 +2159,13 @@ func bkRangeBuiltin(args ...any) any {
 
 func bkContains(l, r any) bool {
 	switch c := r.(type) {
+	case []int64:
+		for _, item := range c {
+			if bkEqual(l, item) {
+				return true
+			}
+		}
+		return false
 	case []any:
 		for _, item := range c {
 			if bkEqual(l, item) {
@@ -2165,6 +2209,13 @@ func bkSliceRange(obj, loV, hiV any, inclusive bool) any {
 		return i
 	}
 	switch o := obj.(type) {
+	case []int64:
+		n := int64(len(o))
+		a, b := norm(lo, n), norm(hi, n)
+		if a > b {
+			a = b
+		}
+		return o[a:b]
 	case []any:
 		n := int64(len(o))
 		a, b := norm(lo, n), norm(hi, n)
@@ -2205,6 +2256,18 @@ func bkSliceRange(obj, loV, hiV any, inclusive bool) any {
 
 func bkIndex(obj, idx any) any {
 	switch o := obj.(type) {
+	case []int64:
+		i, ok := idx.(int64)
+		if !ok {
+			panic(bkError{msg: "el índice de una lista debe ser entero"})
+		}
+		if i < 0 {
+			i += int64(len(o))
+		}
+		if i < 0 || i >= int64(len(o)) {
+			panic(bkError{msg: fmt.Sprintf("índice %d fuera de rango (largo %d)", i, len(o))})
+		}
+		return o[i]
 	case []any:
 		i, ok := idx.(int64)
 		if !ok {
@@ -2259,6 +2322,13 @@ func bkMember(obj any, name string) any {
 
 func bkSetIndex(obj, idx, v any) {
 	switch o := obj.(type) {
+	case []int64:
+		i, ok := idx.(int64)
+		if !ok || i < 0 || i >= int64(len(o)) {
+			panic(bkError{msg: "índice fuera de rango"})
+		}
+		o[i] = bkToInt(v)
+		return
 	case []any:
 		i, ok := idx.(int64)
 		if !ok || i < 0 || i >= int64(len(o)) {
@@ -2277,6 +2347,26 @@ func bkSetIndex(obj, idx, v any) {
 	panic(bkError{msg: "no se puede asignar dentro de " + bkTypeName(obj)})
 }
 
+// bkSetIndexInt64 escribe un entero en una lista sin pasar por any:
+// el índice y el valor viajan como int64 y solo se guardan tal cual.
+func bkSetIndexInt64(obj any, idx int64, v int64) {
+	switch o := obj.(type) {
+	case []int64:
+		if idx < 0 || idx >= int64(len(o)) {
+			panic(bkError{msg: "índice fuera de rango"})
+		}
+		o[idx] = v
+		return
+	case []any:
+		if idx < 0 || idx >= int64(len(o)) {
+			panic(bkError{msg: "índice fuera de rango"})
+		}
+		o[idx] = v
+		return
+	}
+	panic(bkError{msg: "no se puede asignar dentro de " + bkTypeName(obj)})
+}
+
 func bkSetMember(obj any, name string, v any) {
 	if m, ok := obj.(map[string]any); ok {
 		m[name] = v
@@ -2287,6 +2377,12 @@ func bkSetMember(obj any, name string, v any) {
 
 func bkIterable(v any) []any {
 	switch x := v.(type) {
+	case []int64:
+		out := make([]any, len(x))
+		for i, e := range x {
+			out[i] = e
+		}
+		return out
 	case []any:
 		return x
 	case string:

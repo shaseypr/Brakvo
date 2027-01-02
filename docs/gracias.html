@@ -115,7 +115,7 @@ header nav,.brand nav,.barra .derecha{justify-content:center!important;margin-le
     <p class="nota" id="tienda-ayuda"></p>
   </section>
 
-  <footer>Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.<br>© 2026 Israel Requena Arzuaga. Todos los derechos reservados. Soporte WhatsApp 787 914 8153.</footer>
+  <footer>Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.<br>© 2026 Israel Requena Arzuaga. Licencia MIT (ver LICENSE). Soporte WhatsApp 787 914 8153.</footer>
 </main>
 <script>
 // Modo Tienda Brakvo: orden tie_... -> descarga ZIP + recibo con reparto.
@@ -178,7 +178,7 @@ header nav,.brand nav,.barra .derecha{justify-content:center!important;margin-le
     if (d.email) lineas.push({ t: 'Email: ' + d.email, f: 'F1', s: 12, salto: 22 });
     if (d.txn_id) lineas.push({ t: 'Transacción PayPal: ' + d.txn_id, f: 'F1', s: 12, salto: 22 });
     lineas.push({ t: 'Soporte WhatsApp: 787 914 8153', f: 'F1', s: 12, salto: 22 });
-    lineas.push({ t: '© 2026 Israel Requena Arzuaga. Todos los derechos reservados.', f: 'F1', s: 11, salto: 16 });
+    lineas.push({ t: '© 2026 Israel Requena Arzuaga. Licencia MIT (ver LICENSE).', f: 'F1', s: 11, salto: 16 });
     var y = 742, contenido = '';
     lineas.forEach(function (l) {
       if (l.t) contenido += 'BT /' + l.f + ' ' + l.s + ' Tf 56 ' + y + ' Td (' + escaparPDF(l.t) + ') Tj ET\n';
@@ -316,7 +316,7 @@ header nav,.brand nav,.barra .derecha{justify-content:center!important;margin-le
     if (clave && clave.length >= 4) lineas.push({ t: 'Clave: terminada en ....' + clave.slice(-4), f: 'F1', s: 12, salto: 34 });
     else lineas.push({ t: '', f: 'F1', s: 12, salto: 12 });
     lineas.push({ t: 'Soporte WhatsApp: 787 914 8153', f: 'F1', s: 12, salto: 22 });
-    lineas.push({ t: '© 2026 Israel Requena Arzuaga. Todos los derechos reservados.', f: 'F1', s: 11, salto: 16 });
+    lineas.push({ t: '© 2026 Israel Requena Arzuaga. Licencia MIT (ver LICENSE).', f: 'F1', s: 11, salto: 16 });
 
     var y = 742, contenido = '';
     lineas.forEach(function (l) {

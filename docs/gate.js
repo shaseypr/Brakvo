@@ -4,7 +4,7 @@
    quién eres, porque tu perfil guarda tus compras y tus ventas.
    El dueño VIP entra con su enlace privado y su sesión pasa igual.
    Brakvo — lenguaje súper seguro creado en Juncos, Puerto Rico. Dueño: Israel Requena Arzuaga, de Juncos, Puerto Rico.
-   © 2026 Israel Requena Arzuaga. Todos los derechos reservados. */
+   © 2026 Israel Requena Arzuaga. Licencia MIT (ver LICENSE). */
 (function () {
   'use strict';
   var API = 'https://brakvo-cloud.shaseytheproducer.workers.dev';
